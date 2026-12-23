@@ -12,7 +12,7 @@ Die Fragen kommen immer aus dem aufgezeichneten Commit. Fremde Änderungen an Fr
 Kurs, Spickzettel und Lexikon stehen im Code (`tabellen/`); werden sie neu erzeugt, färben sich „kurstext“ und „suche“.
 
 ## Umfang
-190.124 Ergebnisse in 60 Gruppen.
+190.160 Ergebnisse in 60 Gruppen.
 
 - **Bewertung:** alle Fragen samt Fallteilen, jeder Typ im Bestand: richtig, je Stelle verfälscht, geleert, anders geschrieben, knapp neben der Toleranz, 21 kaputte Eingaben; dazu Teilpunkte und Bestätigung.
 - **Freitext:** Musterlösungen in mehreren Schreibweisen, Wortsalat, Verneinung, fremde Lösung.
@@ -21,7 +21,7 @@ Kurs, Spickzettel und Lexikon stehen im Code (`tabellen/`); werden sie neu erzeu
 - Auch gemerkt wird, wenn eine Funktion ihre Eingabe verändert.
 
 ## Nachweis
-- `… --probe` (rund zehn Minuten): zwei Läufe ergeben dasselbe, und alle 24 eingebauten Fehler aus `vergleich_probe.json`, quer durch 22 Dateien, fallen auf.
+- `… --probe` (rund zehn Minuten): zwei Läufe ergeben dasselbe, und alle 24 eingebauten Fehler aus `vergleich_probe.json`, quer durch 21 Dateien, fallen auf.
 - Die erste Fassung übersah vier eingebaute Fehler: ein Kreuz zu viel, Werte an der Rundungsgrenze, die Urteile je Kernpunkt; der vierte änderte wirklich nichts und wurde ausgetauscht. Die Eingaben sind ergänzt.
 
 ## Grenzen

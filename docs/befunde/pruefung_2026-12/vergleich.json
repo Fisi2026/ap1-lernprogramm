@@ -1,22 +1,22 @@
 {
- "commit": "31d0761be9514d7abf241e9586ebabbbd32343cb",
- "zeilen": 187710,
+ "commit": "d4856e4d095304c00e1b931c7593b33b8363183c",
+ "zeilen": 190160,
  "gruppen": {
   "bewertung baukasten": [
-   1024,
-   "fecef2053e1a40eb77e7de15"
+   1027,
+   "92b3e7f217612dd510927856"
   ],
   "bewertung beschriftung": [
    1349,
    "89ab54485c8534e24cea8109"
   ],
   "bewertung bild/dropdown": [
-   193,
-   "10a645867ff255bf8b38d672"
+   198,
+   "d6a9b411c61993b387757bea"
   ],
   "bewertung bild/lueckentext": [
-   40,
-   "d9251f68aff393098cf48abf"
+   46,
+   "d9dd9343d1ddf60150d41e4c"
   ],
   "bewertung bild/mc": [
    648,
@@ -28,15 +28,15 @@
   ],
   "bewertung diagramm": [
    396,
-   "47405dd0eb9920eccfd4b860"
+   "620540c63766f0593e5fddd5"
   ],
   "bewertung dropdown": [
-   5494,
-   "fd878d7f3748c33e17f1a58f"
+   5632,
+   "410d2fa06d167421c8bf28f4"
   ],
   "bewertung erklaeren": [
    2125,
-   "2ae1ea03a505426fee558262"
+   "fbb0ff54f657c8de1900ad3c"
   ],
   "bewertung fehlersuche": [
    783,
@@ -44,35 +44,35 @@
   ],
   "bewertung felder": [
    216,
-   "13e1fc3a0786a9819614d08b"
+   "8d91f54334ec43a3f3f7327d"
   ],
   "bewertung freitext": [
    1650,
-   "189dc34daaccb76c4964f316"
+   "2d8c752221f0ee7dff013301"
   ],
   "bewertung gantt": [
    288,
-   "7676ef839d91da8e262242dc"
+   "2e98bd58f636962075c1fb85"
   ],
   "bewertung hotspot": [
    972,
    "a828c0ebe4ea51dc1c7b06fe"
   ],
   "bewertung kalkulation": [
-   1268,
-   "d4a32798c18bca26da0defe3"
+   1512,
+   "c3d61705bfd32268d42d3b65"
   ],
   "bewertung konsole": [
-   1141,
-   "0e05482ea4fad0eabd97800a"
+   1165,
+   "4046edc92049b734e5003020"
   ],
   "bewertung kreuztabelle": [
-   1189,
-   "ca7cd0a75db6c6946421f920"
+   1206,
+   "caf242f0b3620e7d841ecc92"
   ],
   "bewertung lueckentext": [
-   931,
-   "a4be26311aed438fe20ca289"
+   995,
+   "8988f7c9765b832aa0a9b2f3"
   ],
   "bewertung matrix": [
    1115,
@@ -83,40 +83,40 @@
    "5472f1b635f0a04fbcd8ca0b"
   ],
   "bewertung mehrfach": [
-   6351,
-   "deb28eff36a692bf059c8071"
+   6502,
+   "90f60964339ea27807d19652"
   ],
   "bewertung mtf": [
-   1265,
-   "fcc4cb7d4b7ea069866ccf7b"
+   1298,
+   "af32ddc6ceb315c266eabd7b"
   ],
   "bewertung netzplan": [
    288,
-   "a021dc3e2dec4fd7fba7e934"
+   "fd1a677d99df648a4c4ac5f5"
   ],
   "bewertung rechenassistent": [
-   6536,
-   "a5367d1d5bfe2ae571ac7b59"
+   7451,
+   "f32c6ab0e73836a6a5fdd22e"
   ],
   "bewertung rechenweg": [
    3312,
-   "104f52c1bf55f7c177a01e42"
+   "9b4313afce56013728d8b4ff"
   ],
   "bewertung reihenfolge": [
-   1478,
-   "2de600757b6b60a5f9e8e350"
+   1508,
+   "4b6f7e82b2f1fe9a3a1ea95b"
   ],
   "bewertung struktogramm": [
    108,
-   "d00de62039507619ae9444a5"
+   "1595b027d359258ec7f712f9"
   ],
   "bewertung szenario2": [
    1155,
    "b5359cdbade06be233b16eab"
   ],
   "bewertung trace": [
-   1536,
-   "57b95bc5d4d39cc9beafd527"
+   1560,
+   "283273d5bb59e05877c4169e"
   ],
   "bewertung zuordnung": [
    6966,
@@ -131,8 +131,8 @@
    "782fbb62a39d78f2c0d143ca"
   ],
   "rechner und formeln": [
-   36000,
-   "e7cb95b3a0fa8f61028f41ee"
+   36012,
+   "04e4dde70fa14db1095b4f09"
   ],
   "generator uebertragung": [
    2000,
@@ -207,8 +207,8 @@
    "c6f27549f5402ea624f5a816"
   ],
   "auswahl und serien": [
-   272,
-   "63d9b2e809df8030cfd64a7b"
+   340,
+   "5bf1add013f25e9fcfa2a646"
   ],
   "klausurvorbereitung": [
    301,
@@ -216,31 +216,31 @@
   ],
   "simulation": [
    2023,
-   "41643416ab86c97aac5b45af"
+   "988b943432d94be41a7fd0a2"
   ],
   "lernstand": [
-   2086,
-   "e9ff692279c0139a14230fbd"
+   2360,
+   "96c1067f90a9f81769f03c1c"
   ],
   "verbuchen und urteil": [
-   4000,
-   "9644d426f8519692123fc66e"
+   4250,
+   "137dca8e19bd02a7ced7535e"
   ],
   "kennzahlen und lernplan": [
-   2190,
-   "3c567b576fdc0ed0f9d5b95d"
+   2316,
+   "24fbad74fd0590ff9bd1c427"
   ],
   "suche, lexikon, tooltips": [
-   4136,
-   "df153264495044932cf89172"
+   4166,
+   "3442383b45ff922a989cc596"
   ],
   "kurstext": [
    1933,
    "f573c99baa484967df92d17a"
   ],
   "validierung": [
-   18164,
-   "b27ae33398c62d7c2dcc1fc9"
+   18200,
+   "43b197f097524623609a4a70"
   ]
  }
 }
