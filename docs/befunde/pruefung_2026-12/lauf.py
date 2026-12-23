@@ -19,6 +19,7 @@ import datetime as dt
 import json
 import os
 import re
+import subprocess
 import sys
 import tempfile
 import uuid
@@ -61,6 +62,11 @@ ARTEN = ("loesung", "bewertung", "text", "neu", "geloescht", "verweis", "tippfeh
 FRAGE = re.compile(r"M\d\d-\d+|FALL-\d+[a-z]?")
 STATUS = ("offen", "fertig", "klemmt", "verschoben")
 Z_NR = re.compile(r"Z\d")
+# Dritte Pruefung (Nutzer 23.12.2026, AUFTRAG.md Abschnitt 13): erst eichen, dann pruefen; was web.de bestaetigt hat, prueft gmail
+EICH = {"gmail": "Z300", "web.de": "Z320"}
+FREMD_BIS = "2026-12-24T18:00:00+00:00"   # danach darf jedes Konto auch Z301 bis Z307
+NUR_GMAIL = {f"Z{i}" for i in range(301, 308)}
+BRAUCHT.update({"Z319": ["Z0"], "Z321": ["Z0"], "Z322": ["Z317"]})
 
 
 def zeit(s):
@@ -128,9 +134,10 @@ def frei_von(p, alle):
     """Sind alle Voraussetzungen von Paket p erledigt?"""
     offen = {x[0] for x in alle if x[2] == "offen"}
     if Z_NR.match(p) or stamm(p) == "KZ0":
-        return stamm(p) == "KZ0" or "KZ0" not in {stamm(o) for o in offen}
+        if stamm(p) != "KZ0" and "KZ0" in {stamm(o) for o in offen}:
+            return False
     for v in BRAUCHT.get(stamm(p), []):
-        if any(stamm(o) == v or v == "TI" and o.startswith("TI") for o in offen):
+        if any(stamm(o) == v or v in ("TI", "Z0") and o.startswith(v) for o in offen):
             return False
     return True
 
@@ -148,9 +155,23 @@ def klemme(z):
     return neu
 
 
-def waehle(z, alle, konto=""):
-    """Erstes offenes Paket der Spur, dessen Voraussetzungen erledigt sind. QL braucht WebFetch, das hat gmail nicht."""
-    return next((x for x in z[1:] if x[2] == "offen" and frei_von(x[0], alle) and not (konto == "gmail" and x[0].startswith("QL"))), None)
+def darf(p, alle, konto, jetzt):
+    """Darf dieses Konto das Paket nehmen? QL braucht WebFetch, das hat gmail nicht. Dritte Pruefung: Eichung je Konto, danach erst Z301 ff."""
+    if konto == "gmail" and p.startswith("QL"):
+        return False
+    if not konto or not re.match(r"Z3\d\d", p):
+        return True
+    if stamm(p) in EICH.values():
+        return stamm(p) == EICH[konto] or jetzt >= zeit(FREMD_BIS)   # faellt ein Konto aus, darf das andere
+    if stamm(p) in NUR_GMAIL and konto != "gmail" and jetzt < zeit(FREMD_BIS):
+        return False
+    return stamm(p) in ("Z317", "Z318") or not any(stamm(x[0]) == EICH[konto] and x[2] == "offen" for x in alle)
+
+
+def waehle(z, alle, konto="", jetzt=None):
+    """Erstes offenes Paket der Spur, dessen Voraussetzungen erledigt sind und das dieses Konto nehmen darf."""
+    jetzt = jetzt or dt.datetime.now(dt.timezone.utc)
+    return next((x for x in z[1:] if x[2] == "offen" and frei_von(x[0], alle) and darf(x[0], alle, konto, jetzt)), None)
 
 
 def lage(jetzt, eigene=None):
@@ -227,7 +248,7 @@ def nimm(spur, jetzt):
         z, neu = lage(jetzt, spur)
         alle = [y for s in SPUREN for y in z[s][1:]]
         fremd = any(besetzt(lies(s), jetzt) for s in SPUREN if s != spur)
-        x = waehle(z[spur], alle, lies(spur).get("konto", ""))
+        x = waehle(z[spur], alle, lies(spur).get("konto", ""), jetzt)
         if x and jetzt >= zeit(SPAET) and fremd and not x[0].startswith("CG"):
             x = None   # Schluss erst auf ruhigem Stand
         if x:
@@ -266,12 +287,12 @@ def spur_fuer(konto, sperren, arbeit, jetzt):
     return wahl[0] if wahl else None
 
 
-def arbeit(jetzt):
+def arbeit(jetzt, konto=""):
     z, _ = lage(jetzt)
     alle = [y for s in SPUREN for y in z[s][1:]]
     leer = not any(x[2] == "offen" for x in alle)
     ruhig = jetzt < zeit(SPAET) or not any(besetzt(lies(s), jetzt) for s in SPUREN) or all(x[0].startswith("CG") for x in alle if x[2] == "offen")
-    return {s: ruhig and (waehle(z[s], alle) is not None or leer and s == "C") for s in SPUREN}
+    return {s: ruhig and (waehle(z[s], alle, konto, jetzt) is not None or leer and s == "C") for s in SPUREN}
 
 
 def meldung_faellig(sperren, jetzt):
@@ -308,6 +329,11 @@ def probe():
     falsch += [x for x in vor if frei_von(x[0], x[1]) != x[2]]
     ql = [["x"] * 6] + o("QL1", "CR1")
     falsch += [] if (waehle(ql, [], "gmail")[0], waehle(ql, [], "web.de")[0]) == ("CR1", "QL1") else ["QL"]
+    d3 = o("Z300", "Z301", "Z317", "Z320", "Z316")
+    w3 = lambda k, t, *weg: (waehle([["x"] * 6] + [x for x in d3 if x[0] not in weg], [x for x in d3 if x[0] not in weg], k, zeit(t)) or ["-"])[0]
+    falsch += [] if [w3("gmail", "2026-12-23T18:00:00+00:00"), w3("gmail", "2026-12-23T18:00:00+00:00", "Z300"), w3("web.de", "2026-12-23T18:00:00+00:00", "Z300", "Z317"), w3("web.de", "2026-12-23T18:00:00+00:00", "Z300", "Z317", "Z320"),
+                     w3("web.de", "2026-12-24T19:00:00+00:00", "Z300", "Z317", "Z320"), w3("web.de", "2026-12-23T18:00:00+00:00"), w3("web.de", "2026-12-24T19:00:00+00:00")] == ["Z300", "Z301", "Z320", "Z316", "Z301", "Z317", "Z300"] else ["dritte Pruefung"]
+    falsch += [x for x in [("Z319", o("Z041"), False), ("Z319", o("Z301"), True), ("Z322", o("Z317"), False), ("Z301", o("Z041"), True)] if frei_von(x[0], x[1]) != x[2]]
     kopf = [["x"] * 9]
     neu = zweitpakete(kopf + [["t", "p", f"M01-{i:03d}", "tipp" if i > 40 else "text", "tipp" if i > 40 else "frage"] for i in range(1, 101)]
                        + [["t", "p", "M02-001", "loesung", "optionen"], ["t", "p", "M01-001", "geloescht", "-"], ["t", "p", "03_Netz.md", "kurs", "-"], ["t", "p", "Kursdatei 06", "kurs", "6.1"],
@@ -328,7 +354,7 @@ def probe():
     if os.path.exists(pfad(STAND["C"])):   # Listen in sich stimmig?
         ids = [x[0] for s in SPUREN for x in tabelle(STAND[s])[1:]]
         bekannt = set(ids) | {x[0] for x in tabelle("schluss.txt")}
-        falsch += [k for k in list(BRAUCHT) + sum(BRAUCHT.values(), []) if k != "TI" and k not in bekannt]
+        falsch += [k for k in list(BRAUCHT) + sum(BRAUCHT.values(), []) if k not in ("TI", "Z0") and k not in bekannt]
         falsch += sorted({i for i in ids if ids.count(i) > 1})
         for n in list(STAND.values()) + ["schluss.txt"]:   # Format jeder Zeile
             falsch += [f"{n}: {x[0]}" for x in tabelle(n)[n != "schluss.txt":] if len(x) != 6 or not x[3].isdigit() or x[2] not in STATUS]
@@ -349,7 +375,7 @@ def main(a):
         elif jetzt >= zeit(ENDE):
             grund = "Pruefzeitraum vorbei"
         else:
-            spur = spur_fuer(a[1], sperren, arbeit(jetzt), jetzt)
+            spur = spur_fuer(a[1], sperren, arbeit(jetzt, a[1]), jetzt)
             grund = "alle Spuren sind besetzt oder haben gerade nichts Freies"
         if not spur:
             print("NICHTS TUN:", grund)
@@ -407,6 +433,11 @@ def main(a):
         setze(spur, z)
         return 0
     if len(a) == 3 and a[0] == "fertig":
+        if re.match(r"Z[23]\d\d", a[1]):   # Riegel der dritten Pruefung: ohne Messung kein "fertig"
+            p = subprocess.run(["node", "--no-warnings", pfad("mess_d3.js"), a[1], "--pruefe"], capture_output=True, text=True, encoding="utf-8")
+            if p.returncode:
+                print("NICHT FERTIG, Messung unvollstaendig (AUFTRAG.md Abschnitt 13):\n" + (p.stdout + p.stderr)[-3000:])
+                return 1
         z = tabelle(STAND[spur])
         for x in z[1:]:
             if x[0] == a[1]:

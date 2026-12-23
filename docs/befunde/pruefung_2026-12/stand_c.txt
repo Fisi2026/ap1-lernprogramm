@@ -48,21 +48,12 @@ X13	App	fertig	1	Andere Browser: Hauptwege in Firefox und WebKit (Playwright), f
 ZT1	App	fertig	1	Zufallstest: tausende zufaellige Klicks und Eingaben mit festem Startwert, Abstuerze beheben	Zufallstest mit rund 116.000 Klicks, 21.000 Tasten und 11.000 Eingaben, dabei alle 1.672 Fragen geöffnet: kein Absturz, kein Fehler der App, kein Code geändert; drei Fehlalarme im Werkzeug geklärt
 FB1	App	fertig	1	Fremder Blick: neuer Azubi (Handy) und Ausbilder (PC) nutzen die App einen Tag, ehrliche Kritik; klare Stolperstellen beheben	Azubi am Handy und Ausbilder am PC (beide KI) haben die App einen Tag genutzt: 24 Punkte, daraus 15 klare Stolperstellen mit Vorschlag; noch nichts geändert und nicht gegengeprüft, Beheben in FB1b
 FB1b	App	fertig	1	Rest von FB1: die Stolperstellen aus funde/FB1.md nachstellen und beheben (15 Punkte, wichtigste zuerst; je Test zuerst rot, Bild vorher und nachher, Gegenpruefung), M04-052 und Kurs 1.2 ansehen, uebrige Punkte nach offen.md; die beiden Durchgaenge nicht wiederholen	14 von 15 Stolperstellen behoben, dazu Kurslisten und M04-052; Punkt 12 (Bestehen Teil 1) in offen.md; 15 neue Tests, voller check.sh gruen (4625)
+Z300	Dritte Pruefung	offen	0	Eichung gmail: d3/eichung_1.json (Abschnitt 13)	-
+Z301	Dritte Pruefung	offen	0	offene Fragen, blind loesen und messen: M01-007,M01-012,M01-013,M01-052,M01-106,M01-111,M01-114,M01-115,M01-204,M01-965,M01-996	-
+Z303	Dritte Pruefung	offen	0	offene Fragen, blind loesen und messen: M03-750,M03-776,M03-777,M03-780,M03-781,M03-841,M03-843,M03-965,M04-005,M04-009,M04-015,M04-303	-
+Z305	Dritte Pruefung	offen	0	offene Fragen, blind loesen und messen: M05-109,M05-110,M05-306,M05-311,M05-604,M06-007,M06-545,M06-546,M06-547,M06-734,M06-751,M06-995	-
+Z307	Dritte Pruefung	offen	0	offene Fragen, blind loesen und messen: M08-011,M08-012,M08-014,M08-110,M08-112,M08-309,M08-311,M08-312,M08-325,M08-328,M08-336,M06-543	-
+Z317	Dritte Pruefung	offen	0	Konsole: sudo ueberlesen und nbtstat, neu/src/kern/befehl.ts (Abschnitt 13)	-
 KX7	Kontrolle	offen	0	uebernimmt KX4 und KX6 (auch deren Zeilen in fuer_c.md) und KZ0: voller check.sh samt Bau v2/, Rot beheben, BERICHT.md nachziehen	-
-Z041	Zweitpruefung	offen	0	Zweitpruefung: M03-958,M03-959,M03-961,M03-962,M03-964,M03-978,M03-979,M03-980,M03-981,M03-982,M03-983,M03-984,M03-985,M03-986,M03-987	-
-Z044	Zweitpruefung	offen	0	Zweitpruefung: M04-044,M04-045,M04-046,M04-047,M04-054,M04-055,M04-056,M04-057,M04-062,M04-063,M04-101,M04-102,M04-103,M04-104,M04-105	-
-Z047	Zweitpruefung	offen	0	Zweitpruefung: M04-503,M04-504,M04-506,M04-514,M04-515,M04-538,M04-562,M04-570,M04-579,M04-585,M04-587,M04-588,M04-594,M04-701,M04-731	-
-Z050	Zweitpruefung	offen	0	Zweitpruefung: M05-006,M05-008,M05-010,M05-102,M05-104,M05-105,M05-107,M05-111,M05-112,M05-122,M05-125,M05-300,M05-309,M05-310,M05-312	-
-Z053	Zweitpruefung	offen	0	Zweitpruefung: M06-093,M06-103,M06-108,M06-109,M06-110,M06-111,M06-112,M06-116,M06-118,M06-120,M06-200,M06-201,M06-203,M06-205,M06-206	-
 KZ1	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben	-
-Z056	Zweitpruefung	offen	0	Zweitpruefung: M06-740,M06-744,M06-745,M06-750,M06-771,M06-772,M06-773,M06-774,M06-943,M06-944,M06-945,M06-950,M06-970,M06-971,M06-972	-
-Z059	Zweitpruefung	offen	0	Zweitpruefung: M07-213,M07-223,M07-227,M07-230,M07-237,M07-301,M07-303,M07-304,M07-309,M07-311,M07-313,M07-314,M07-401,M07-402,M07-405	-
-Z062	Zweitpruefung	offen	0	Zweitpruefung: M07-984,M07-985,M07-986,M07-987,M07-988,M07-989,M07-990,M07-997,M07-998,M08-003,M08-101,M08-104,M08-105,M08-108,M08-114	-
-Z065	Zweitpruefung	offen	0	Zweitpruefung: M01-006,M01-015,M01-053,M01-054,M01-101,M01-108,M01-112,M01-116,M01-118,M01-202,M01-203,M01-212,M01-216,M01-402,M01-403,M01-433,M01-471,M01-504,M01-506,M01-520,M01-553,M01-601,M01-602,M01-702,M01-703,M01-732,M01-771,M01-777,M01-783,M01-950,M01-951,M01-984,M01-985,M01-986,M01-990,M01-991,M02-001,M02-002,M02-004,M02-005	-
-Z068	Zweitpruefung	offen	0	Zweitpruefung: M03-717,M03-723,M03-742,M03-744,M03-770,M03-771,M03-779,M03-787,M03-791,M03-793,M03-842,M03-844,M03-846,M03-848,M03-850,M03-851,M03-852,M03-854,M03-856,M03-902,M03-963,M03-970,M04-002,M04-003,M04-006,M04-011,M04-031,M04-032,M04-034,M04-037,M04-039,M04-048,M04-050,M04-051,M04-052,M04-053,M04-058,M04-059,M04-060,M04-061	-
 KZ2	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben	-
-Z071	Zweitpruefung	offen	0	Zweitpruefung: M06-031,M06-032,M06-033,M06-034,M06-039,M06-040,M06-045,M06-046,M06-048,M06-050,M06-051,M06-052,M06-053,M06-055,M06-058,M06-059,M06-062,M06-063,M06-064,M06-067,M06-073,M06-087,M06-088,M06-090,M06-091,M06-092,M06-105,M06-106,M06-220,M06-225,M06-227,M06-229,M06-230,M06-232,M06-234,M06-301,M06-304,M06-313,M06-502,M06-503	-
-Z074	Zweitpruefung	offen	0	Zweitpruefung Kursdatei 00 samt kurz/kurz_00*: geaenderte Abschnitte	-
-Z077	Zweitpruefung	offen	0	Zweitpruefung Kursdatei 03 samt kurz/kurz_03*: geaenderte Abschnitte	-
-Z080	Zweitpruefung	offen	0	Zweitpruefung Kursdatei 06 samt kurz/kurz_06*: geaenderte Abschnitte	-
-Z083	Zweitpruefung	offen	0	Zweitpruefung Kursdatei 99 samt kurz/kurz_99*: geaenderte Abschnitte	-

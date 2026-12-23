@@ -142,7 +142,7 @@ auf `verschoben`; im Bericht nennen: Geprüfte Änderungen sind wichtiger als we
    legt `lauf.py naechstes` am Ende selbst als Nachtrag `Z201` … an. Aufteilung:
    Art `loesung` und `neu` zuerst, je 15 Fragen, reine Tipps je 40, dazu je geänderter Kursdatei ein Paket und zwei Prüfläufe `KZ1`, `KZ2` in Spur C. Darum muss jede Änderung mit
    richtiger ID (`M01-001`, `FALL-01c`) und Art in `aenderungen.txt` stehen, Tipps mit Feld `tipp`, Kursdateien mit Dateiname in der Spalte ID und Art `kurs`.
-   Geprüft wird jede Frage in ihrer letzten Fassung mit allen Feldern, auch Tipp, Rechenweg und Punkteliste. Der Prüfer sieht nur die Frage, nicht den alten Grund.
+   Geprüft wird jede Frage in ihrer letzten Fassung mit allen Feldern, auch Tipp, Rechenweg und Punkteliste. Der Prüfer sieht nur die Frage, nicht den alten Grund. **Seit 23.12.2026, 15 Uhr gilt zusätzlich Abschnitt 13:** erst blind lösen, dann vergleichen; `Z2…` und `Z3…` nur mit Messung.
    Hier nur noch echte Fehler ändern (falsch, mehrdeutig, Lösung verraten, Bewertung lehnt Richtiges ab), nichts umformulieren. Wird dabei etwas geändert, prüft es
    ein anderer Subagent im selben Paket gegen. Ergebnis je Frage in `zweitpruefung.txt`: ID, `bestaetigt` / `berichtigt` / `uneinig`, Grund.
 2. Sind alle Z fertig, hängt `lauf.py naechstes` den Inhalt von `schluss.txt` an (dritter Blick, Endprüfung, Livegang-Probe, Freigabeseite, letzter Prüflauf; Abschnitt 11).
@@ -321,3 +321,30 @@ Gehört nicht zur Freigabe: ändert weder Ampel noch `freigabe.html`, keine Frag
   gegen ohne, dann Median und Spannweite über die Fragen, getrennt nach Art der Frage, Gegenprobe, Aufgaben und Opus. Nennen, bei wie vielen Fragen CodeGraph sparsamer war und wie stark die Läufe streuen.
 - **Empfehlung „einbauen“** nur, wenn alles zutrifft: bei den Code-Fragen mindestens 25 % weniger Tokens im Median, sparsamer bei mindestens 16 von 24 Code-Fragen, bei Fragen und Aufgaben nicht mehr Fehler, und bei Aufgaben und Gegenprobe nicht mehr als 10 % Mehrverbrauch.
   Sonst „lassen“. Grenzen nennen (Linux statt Windows, eine Fassung des Werkzeugs). Ergebnis in einfacher Sprache nach `funde/CG11.md`, dazu in `offen.md` eine Zeile: Einbauen, ja oder nein, mit den Zahlen. Eingebaut wird nichts, das entscheidet der Nutzer.
+
+## 13. Dritte Prüfung und schärfere Regeln für Z-Pakete (Nutzer-Auftrag 23.12.2026: „Ja, einbauen“)
+**Warum:** Bei offenen Fragen berichtigte gmail in der Zweitprüfung 17 von 60, web.de 1 von 85. gmail hatte eigene Antworten durch die Bewertung geschickt, web.de selten. Verlangt war es nicht. Jetzt ist es Pflicht und wird gemessen.
+**Gilt für** alle Pakete `Z2…` und `Z3…`: `lauf.py fertig` lehnt ab, solange die Messung fehlt. Für offene `Z0…` gilt nur Nr. 1; ihre offenen und getippten Fragen kommen in `Z319` und `Z321` noch einmal dran.
+1. **Blind lösen:** Ein Subagent (`general-purpose`, `model: "sonnet"`) bekommt nur Fragetext, Bild und Antwortmöglichkeiten, höchstens 12 Fragen auf einmal, und löst sie. Er bekommt weder Lösung noch Erklärung, Punkteliste, `funde/` oder
+   `zweitpruefung.txt` und darf nicht im Repo suchen. Erst danach vergleichen. Weicht er ab: selbst nachrechnen oder nachschlagen, nie die App im Zweifel für richtig halten.
+2. **Offene Fragen** (`erklaeren`, `freitext`): Derselbe Subagent schreibt je Frage 3 richtige Antworten (Fachsprache, Alltagssprache, Stichworte), 1 halbe und 3 falsche: vertauschte Seiten, wo es zwei gibt, ein typischer Irrtum, richtige Fachwörter mit falscher Aussage.
+   Hat die Punkteliste `nennungen`, ist jede Nennung ein eigenes Feld; alles in einem Text ergibt einen Scheinfehler.
+   **Getippte Fragen** (`konsole`, `lueckentext`, `felder`, `rechenweg`, `dropdown` mit `freitext`): 3 andere richtige Schreibweisen oder Rechenwege und 2 falsche; die Musterantwort selbst zählt nicht dazu.
+3. **Messen:** alles nach `d3/<paket>.json`, dann `node $D/mess_d3.js <paket>`; Form im Dateikopf, `--muster <ID>` zeigt sie je Frage. `bestaetigt` gibt es nur mit dieser Messung.
+4. **Auffällig** ist eine richtige Antwort unter 0,75, eine falsche oder der abgeschriebene Fragetext ab 0,5. Dann beheben oder im Feld `grund` sagen, warum nicht. Wenn der Subagent selbst irrte, ist das der Grund, nicht die App.
+   **Vertauschte Begriffe beheben, wo es einfach geht** (Nutzer 23.12.2026): Kernpunkte so schärfen, dass keine richtige Antwort Punkte verliert. Sonst lassen und mit ID in `offen.md` als bekannte Grenze nennen.
+   **Kernpunkt, den die Frage nicht verlangt** (Nutzer 23.12.2026: „Frage ergänzen“): nicht streichen, sondern den Fragetext so ergänzen, dass er danach fragt; Tipp und Musterlösung müssen dazu passen. Schon Gestrichenes (M04-212, M07-302, M07-408) bleibt.
+   **Konsole** (Nutzer 23.12.2026): Alle fachlich gleichwertigen Schreibweisen zählen, auch mit `sudo` davor.
+5. Weiter gilt: nur echte Fehler ändern, jede Änderung in `aenderungen.txt` und von einem anderen Subagenten gegengeprüft. Nach Änderungen an der Bewertung `mess_bewertung.js` mit beiden Testsätzen, vorher und nachher; keiner der vier Werte
+   (zu streng, zu milde, je Satz) darf steigen. Danach `mess_d3.js <paket>` neu. Ergebnis wie bisher in `zweitpruefung.txt` (neue Zeile, die alte bleibt; es gilt die letzte) und `funde/<paket>.md` mit Zahlen: geprüft, berichtigt, Grenzen.
+
+**Z300 (gmail) und Z320 (web.de), Eichung:** Findet dieses Konto echte Fehler? `d3/eichung_1.json` enthält 40 Fragen, 20 davon mit einem echten, inzwischen behobenen Fehler. Ein Subagent prüft je 10 Fragen nach Nr. 1, 2 und den Punkten in Abschnitt 3; er bekommt nur
+Fragen aus dieser Datei, die Regeln und die Bewerter der App, nicht den Pool, die Git-Geschichte oder andere Berichte. Bei den Eichfragen darf er die ganze Frage sehen, aber erst nach dem blinden Lösen. Sein Urteil je Nummer (Fehler ja oder nein, welcher) nach `d3/eich_<paket>.json`,
+committen. **Erst dann** `node $D/mess_d3.js --eichung 1` ansehen. Treffer = derselbe Mangel genannt, nicht nur „irgendetwas“. Eintragen: `"ergebnis": {"satz": 1, "treffer": n, "fehlalarm": n}`.
+Ab 16 von 20 weiter. Sonst die verpassten Fehlerarten als Zeilen in `lehren.md`, den Prüfauftrag nachschärfen und einmal mit `eichung_2.json` (14 Fehler, nötig 11) wiederholen. Reicht auch das nicht: nicht schönen, eine Handy-Nachricht schicken und den Lauf beenden;
+das Paket bleibt offen. Vorher bekommt dieses Konto keine Pakete `Z301` bis `Z321`.
+**Z301–Z307** (offene Fragen, die web.de bestätigt hat) prüft gmail; ab 24.12.2026 18:00 UTC darf es jedes Konto, ebenso die Eichung des anderen. **Z316** löst 60 zufällige geschlossene Fragen blind: Sind 2 oder mehr Lösungen wirklich falsch, alle bestätigten geschlossenen Fragen als neue Zeilen mit `teile` anlegen, je 40 IDs.
+**Z317** (Spur C): In `befehlSchluessel` (`neu/src/kern/befehl.ts`) ein vorangestelltes `sudo` überlesen, auf beiden Seiten gleich; Test zuerst rot; `sudo` allein oder vor einem falschen Befehl bleibt falsch. Den Vorschlag zu `nbtstat -A` aus `fuer_c.md` gleich mit erledigen.
+**Z318:** kleine Textstellen aus `offen.md` nach der dort genannten Empfehlung berichtigen (Nutzer 23.12.2026: „Ja, alle“): M01-702, M03-010, M03-085, M03-086, M07-002, M07-536, M07-604, M01-985. Bei M02-202, M03-115, M04-212, M06-016 und M08-111 die Frage ergänzen (Nr. 4).
+Danach je Punkt in `offen.md` unten „entschieden: …“ anhängen.
+**FS1** nennt zusätzlich: Ergebnis der Eichung je Konto, Zahl der dritten Prüfung, bekannte Grenzen.
