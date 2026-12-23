@@ -4546,3 +4546,9 @@ zeit	paket	id	art	feld	vorher	nachher	grund	beleg
 2026-12-23T19:15Z	Z400	falsch_probe.js	regel	Umfang	mc, mehrfach, Dropdown, getippte Fragen	alle 28 geprüften Typen samt Fällen, Rückgabewert 1 bei Vollzähler	Auftrag Abschnitt 14	rc 0, 2 Ausnahmen
 2026-12-23T19:42Z	Z400	4f_umbau.sh	regel	Untergrenze der Testzahl	4752	4784	neue Tests seit KE1	voller Prüflauf
 2026-12-23T20:00Z	Z400	bewertung.ts	app	Verneinung in der Lücke	„nie Aufgabenanalyse“ galt als Tippfehler von „die Aufgabenanalyse“ (M08-351)	zählt nicht	Gegenteil der Lösung	z400.falsch.test.ts
+2026-12-23T20:33Z	Z403	M04-012	bewertung	punkteliste	keine; Endsumme 6 und Fragetext bekamen 1 bzw. 0,5	p1 Zwischensummen 2 und 6, p2 Endsumme 12	Falsche Endsumme galt als voll richtig	mess_d3.js: falsch 1 auf 0,5, Fragetext 0,5 auf 0
+2026-12-23T20:33Z	Z403	M04-106	bewertung	punkteliste	keine; Bewertung nach Pflichtbegriffen	p1 Ausgaben 7 und 4, p2 Finaler Wert 1	Nur ein Durchlauf (7, Finaler Wert 7) bekam die Hälfte	mess_d3.js: 0,5 auf 0
+2026-12-23T20:33Z	Z403	M04-112	bewertung	punkteliste p1, p2	ohne „übers Internet ins Firmennetz“, „keiner mitlesen“	vier Wendungen zum Firmennetz, „keiner mitlesen“, „keiner mitliest“	Richtige Alltagsantwort bekam 0,25	mess_d3.js: 0,25 auf 1
+2026-12-23T20:33Z	Z403	M04-112	text	musterloesung, punkteliste p2 text	ohne dass Daten abgefangen werden können	ohne dass Fremde die übertragenen Daten mitlesen können	Verschlüsselung verhindert das Mitlesen, nicht das Abfangen	Fachwissen; steht so auch in der Langerklärung der Frage
+2026-12-23T20:33Z	Z403	M04-113	bewertung	punkteliste p1	ohne „einheitlichen Oberfläche“	„einheitlichen Oberfläche“, „gemeinsamen Oberfläche“	Richtige Fachantwort verlor einen Punkt	mess_d3.js: 0,75 auf 1
+2026-12-23T20:33Z	Z403	M04-113	text	musterloesung	Compiler/Interpreter (Quellcode ausführen)	Compiler/Interpreter (Quellcode übersetzen bzw. ausführen)	Ein Compiler übersetzt, er führt nicht aus	Fachwissen

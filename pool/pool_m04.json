@@ -810,6 +810,36 @@
     "wissenspunkt": {
       "id": "M04-schreibtischtest",
       "naehe": "kern"
+    },
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Ablauf-Tabelle: Summe ist nach dem ersten Durchlauf 2 und nach dem zweiten 6",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "2",
+              "zwei"
+            ],
+            [
+              "6",
+              "sechs"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Finale Summe nach dem dritten Durchlauf: 12",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "12",
+              "zwölf"
+            ]
+          ]
+        }
+      ]
     }
   },
   {
@@ -3335,6 +3365,46 @@
     "wissenspunkt": {
       "id": "M04-schreibtischtest",
       "naehe": "kern"
+    },
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Ausgaben in den ersten beiden Durchläufen: 7 und 4",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "7",
+              "sieben"
+            ],
+            [
+              "4",
+              "vier"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Dritter Durchlauf gibt 1 aus, danach endet die Schleife: Finaler Wert: 1",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Finaler Wert",
+              "finale Wert",
+              "Endwert",
+              "Finale Ausgabe",
+              "Schleife endet",
+              "am Ende",
+              "am Schluss",
+              "zum Schluss"
+            ],
+            [
+              "1",
+              "eins"
+            ]
+          ]
+        }
+      ]
     }
   },
   {
@@ -3556,7 +3626,7 @@
     "typ": "erklaeren",
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: VPN (Virtual Private Network)",
-    "musterloesung": "Ein VPN (Virtual Private Network) ist ein Netzwerk-Tunnel, der Datenverkehr verschlüsselt und über unsichere Netze (z. B. das öffentliche Internet oder öffentliches WLAN) leitet. Zweck: Sicherheit und Vertraulichkeit. Anwendung: Remote-Mitarbeiter verbinden sich vom Homeoffice ins Unternehmensnetz, ohne dass Daten abgefangen werden können. Implementierung: OpenVPN, WireGuard, IPsec. Effekt: Der User sieht sich im Unternehmensnetz, obwohl physisch weit entfernt.",
+    "musterloesung": "Ein VPN (Virtual Private Network) ist ein Netzwerk-Tunnel, der Datenverkehr verschlüsselt und über unsichere Netze (z. B. das öffentliche Internet oder öffentliches WLAN) leitet. Zweck: Sicherheit und Vertraulichkeit. Anwendung: Remote-Mitarbeiter verbinden sich vom Homeoffice ins Unternehmensnetz, ohne dass Fremde die übertragenen Daten mitlesen können. Implementierung: OpenVPN, WireGuard, IPsec. Effekt: Der User sieht sich im Unternehmensnetz, obwohl physisch weit entfernt.",
     "punkteliste": {
       "punkte": [
         {
@@ -3576,6 +3646,10 @@
               "abgesicherte Verbindung",
               "Verbindung übers Internet",
               "Verbindung über das Internet",
+              "übers Internet ins Firmennetz",
+              "über das Internet ins Firmennetz",
+              "übers Internet im Firmennetz",
+              "über das Internet im Firmennetz",
               "über fremde Leitungen",
               "öffentliche Leitungen",
               "abgeschottete Verbindung",
@@ -3605,7 +3679,7 @@
         },
         {
           "id": "p2",
-          "text": "Zweck: Sicherheit und Vertraulichkeit, Daten können nicht abgefangen werden",
+          "text": "Zweck: Sicherheit und Vertraulichkeit, abgefangene Daten sind für Fremde nicht lesbar",
           "punkte": 1,
           "begriffe": [
             [
@@ -3634,6 +3708,8 @@
               "ausgespäht",
               "belauschen",
               "niemand mitlesen",
+              "keiner mitlesen",
+              "keiner mitliest",
               "sicher zugreifen",
               "sicher verbinden",
               "sicher übertragen",
@@ -3726,7 +3802,7 @@
     "typ": "erklaeren",
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: IDE (Integrated Development Environment / Integrierte Entwicklungsumgebung)",
-    "musterloesung": "Eine IDE ist ein Softwaretool, das alle notwendigen Werkzeuge für Softwareentwicklung in einer Umgebung integriert: (1) Editor mit Syntax-Highlighting (Quellcode-Bearbeitung). (2) Compiler/Interpreter (Quellcode ausführen). (3) Debugger (Fehlersuche mit Breakpoints, Variable inspizieren). (4) Versionskontrolle (Git-Integration). (5) Build-Tools (Automatisierung). Beispiele: Visual Studio Code (VS Code), JetBrains IntelliJ IDEA (Java), Eclipse, PyCharm (Python). Vorteil: Entwickler müssen nicht zwischen vielen separaten Tools wechseln.",
+    "musterloesung": "Eine IDE ist ein Softwaretool, das alle notwendigen Werkzeuge für Softwareentwicklung in einer Umgebung integriert: (1) Editor mit Syntax-Highlighting (Quellcode-Bearbeitung). (2) Compiler/Interpreter (Quellcode übersetzen bzw. ausführen). (3) Debugger (Fehlersuche mit Breakpoints, Variable inspizieren). (4) Versionskontrolle (Git-Integration). (5) Build-Tools (Automatisierung). Beispiele: Visual Studio Code (VS Code), JetBrains IntelliJ IDEA (Java), Eclipse, PyCharm (Python). Vorteil: Entwickler müssen nicht zwischen vielen separaten Tools wechseln.",
     "punkteliste": {
       "punkte": [
         {
@@ -3772,6 +3848,8 @@
               "mitbringt",
               "All-in-One",
               "einer Oberfläche",
+              "einheitlichen Oberfläche",
+              "gemeinsamen Oberfläche",
               "zusammenführt",
               "aus einer Hand"
             ]

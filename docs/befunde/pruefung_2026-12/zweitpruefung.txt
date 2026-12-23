@@ -2018,3 +2018,14 @@ M03-618	berichtigt	Z402: AHCI gegen NVMe stimmt; Zusatzpunkte waren unklar („j
 M03-619	bestaetigt	Z402: RAM-, VRAM-, Datenträger- und Hitzepaare passen, alle richtigen Antworten erhalten 4 von 4
 M03-779	berichtigt	Z402: zwei Uplinks, gleichwertige Cores und RSTP/VRRP stimmen; „Hauptswitch kann alles alleine übernehmen“ zählt jetzt
 M03-842	bestaetigt	Z402: Ziel-MAC des Gateways, gleichbleibende IP und Routingtabelle stimmen; keine falsche Antwort erhält volle Punkte
+M04-012	berichtigt	Z403: Schleife von Hand nachgerechnet (2, 6, 12); falsche Endsumme 6 bekam volle Punkte, jetzt die Hälfte
+M04-106	berichtigt	Z403: Ausgaben 7, 4, 1 und Finaler Wert 1 stimmen; Abbruch nach einem Durchlauf bringt keine Punkte mehr
+M04-112	berichtigt	Z403: Tunnel und Fernzugriff stimmen; „keiner mitlesen“ zählt jetzt, Musterlösung behauptet kein Abfangverbot mehr
+M04-113	berichtigt	Z403: Editor, Compiler, Debugger stimmen; „einheitliche Oberfläche“ zählt, Compiler übersetzt statt auszuführen
+M04-118	bestaetigt	Z403: /26, 62 Hosts und alle vier Netz- und Broadcastadressen nachgerechnet; vertauschte Adressen bleiben eine Grenze
+M04-206	bestaetigt	Z403: 1:n vom Mitarbeiter zum Gerät, Fremdschlüssel beim Gerät stimmt; drei Attributlisten wurden erkannt
+M04-212	bestaetigt	Z403: leere und ausgefüllte Raute am Ganzen, Existenzabhängigkeit richtig; Fuhrpark, Verein und Rechnung als Beispiele erkannt
+M04-235	bestaetigt	Z403: Individualsoftware folgt aus fehlendem Marktangebot und zwölf Monaten; Abhängigkeit und Kosten als Nachteil erkannt
+M04-238	bestaetigt	Z403: neun verschiedene Kriterien von Schulungsaufwand bis Skalierbarkeit gezählt, Kaufpreis und Funktionen zählen nicht
+M06-016	bestaetigt	Z403: Wissen, Besitz, Biometrie und Nutzen stimmen; zwei Passwörter als „2FA“ bleiben unter der Hälfte
+M06-107	bestaetigt	Z403: Absender, Zeitdruck, Links, Anrede, Anhang und TAN-Abfrage erkannt; drei Scheinmerkmale bekommen nichts
