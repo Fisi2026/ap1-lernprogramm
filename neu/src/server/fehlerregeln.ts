@@ -10,7 +10,7 @@
    ►► Deshalb wird SCHWARZ GEMACHT, und zwar ZWEIMAL: das Gerät vor dem Senden
       und der Server vor dem Speichern (ein alter oder fremder Absender hält
       sich nicht an die erste Stelle).
-   ⚠️ Diese Datei importiert NICHTS Großes (nicht die 1131 Kennungen) – das Gerät
+   ⚠️ Diese Datei importiert NICHTS Großes (nicht die Kennungen) – das Gerät
       bindet sie mit ein. Nur relative Importe (wrangler bündelt ohne `@`).
    ============================================================================ */
 import { BEREICHE } from "../kern/route";

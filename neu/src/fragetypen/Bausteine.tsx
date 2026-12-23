@@ -25,7 +25,7 @@ import { inReihenfolge } from "@/kern/anzeige";
 import { useMischer } from "./mischung";
 
 /* N25 P3: die Auswahl ist shadcns NativeSelect (Grund wie in Dropdown.tsx); schmal
-   im Satz (size="sm"), breit darunter. Die Namen sind Vertrag (eingabe.test.tsx). */
+   im Satz (size="sm"), breit darunter. Die Namen sind Vertrag (testhilfe/eingabe.treiber.ts). */
 
 interface Ziel {
   nr?: number;
@@ -92,7 +92,7 @@ export function Beschriftung({ frage, antwort, aufAntwort, gesperrt }: EingabePr
   return (
     <div className="flex flex-col gap-2.5">
       <p className="text-[0.8125rem] text-muted-foreground">
-        Ordne jeder markierten Stelle den passenden Begriff zu. Nicht jeder Begriff kommt vor.
+        Ordne jeder markierten Stelle den passenden Begriff zu.{labels.length > ziele.length && " Nicht jeder Begriff kommt vor."}
       </p>
 
       {ziele.map((z, i) => (

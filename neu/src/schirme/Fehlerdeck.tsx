@@ -3,7 +3,7 @@
    Wiedervorgelegt wird beim Ueben – dort kommt eine faellige aus dem Deck (A130 R1: bei mehr als 10 faelligen jede
       3. Frage, sonst jede 5.). Seit UE2 (22.12.2026) auch hier, ein Thema am Stueck: `themenRunde` nimmt dieselbe
       Auswahl wie Ueben (`deckKandidat`), gebucht wird ueber dieselbe Stelle – kein zweites Regelwerk.
-   A130 (WP V6, R6): der Satz „nur ueber Ueben“ steht einmal oben. Nachpruefungen (R3) stehen NICHT in den
+   A130 (R6): Nachpruefungen (R3) stehen NICHT in den
    Listen, nur als eigene kleine Zahl (E096 F2). */
 import { useState } from "react";
 import { Kennung } from "./Kennung";
@@ -61,7 +61,8 @@ export function Fehlerdeck({ lernstand, oeffneFrage }: { lernstand: StandHaken; 
         }} />
       )}
       <Abschnitt titel="Jetzt fällig" eintraege={d.faellig} raus={d.raus} betont
-                 oeffne={oeffneFrage} leerText="Nichts fällig — alles liegt in der Zukunft." />
+                 oeffne={oeffneFrage} leerText={d.ausserhalb.length > 0
+                   ? "Nichts fällig, was beim Üben drankommt." : "Nichts fällig — alles liegt in der Zukunft."} />
       {d.ausserhalb.length > 0 && (
         /* Teilfilter-Audit 07.12.2026: faellig, aber beim Ueben nicht ziehbar (anderer Pruefungsteil,
            „Kann ich schon“, Klausurvorbereitung M09). Nicht verschweigen, aber auch nicht als „jetzt faellig“
@@ -76,7 +77,6 @@ export function Fehlerdeck({ lernstand, oeffneFrage }: { lernstand: StandHaken; 
   );
 }
 
-/** Kennungen ohne Frage im Bestand (aus `Fehlerdeck` ausgelagert, Qualitaets-Ratsche 07.12.2026). */
 /** WP V6: ein Satz, wie das Deck zurueckkommt (Quote aus `kern/ziehen.ts` `deckQuote`). */
 const UEBER_UEBEN = `bei bis zu ${DECK_SCHWELLE} fälligen Karten jede fünfte Frage, bei mehr jede dritte.`;
 
@@ -164,9 +164,8 @@ function Nachpruefungen({ n }: { n: { faellig: number; spaeter: number } }) {
 
 function Verwaist({ d, lernstand }: { d: ReturnType<typeof deckStand>; lernstand: StandHaken }) {
   return (
-    /* ⛔ Nicht verschweigen: eine Kennung ohne Frage im Bestand. Die alte App
-       raeumt so etwas in `sanitizeState` auf; bis das hier passiert, soll man
-       es sehen statt es stillschweigend zu verlieren. */
+    /* ⛔ Nicht verschweigen: eine Kennung ohne Frage im Bestand. Aufgeraeumt
+       wird erst auf Klick (`raeumeVerwaiste`), nie still beim Laden. */
     <Card className="gap-3 border-destructive/50 p-5">
       <h2 className="text-[0.9375rem] font-semibold text-destructive">
         Ohne Frage im Bestand ({d.verwaist.length})

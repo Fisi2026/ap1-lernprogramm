@@ -7,7 +7,7 @@ import type { StandHaken } from "./useLernstand";
 
 /* N21: der Lauf der Tagesserie lebt in der App, damit ein Bereichswechsel ihn nicht verwirft.
    Gezogen wird beim Betreten — im Klick bzw. beim Adresswechsel, nicht in einem
-   Effekt; eine abgeschlossene Serie wird dabei durch eine neue ersetzt. */
+   Effekt; eine abgeschlossene oder leere Serie wird dabei durch eine neue ersetzt. */
 export function useSerienLauf(bereich: Bereich, lernstand: StandHaken, poolDa: boolean) {
   const [serienLauf, setSerienLauf] = useState<SerienLauf | null>(
     () => (bereich === "serie" && poolDa ? neuerLauf(lernstand.stand) : null),
@@ -20,7 +20,7 @@ export function useSerienLauf(bereich: Bereich, lernstand: StandHaken, poolDa: b
     if (poolDa && bereich === "serie" && !serienLauf) setSerienLauf(neuerLauf(lernstand.stand));
   }
   /* N31/E27: eine offene Tagesserie ist ein Grund fuer die Rueckfrage im anderen Tab. */
-  const serieOffen = !!serienLauf && !serienLauf.fertig;
+  const serieOffen = !!serienLauf && !serienLauf.fertig && serienLauf.ids.length > 0;
   const quelle = lernstand.quelle;
   useEffect(() => { quelle.setzeLauf("serie", serieOffen); }, [quelle, serieOffen]);
   /* Der Adress-Lauscher lebt länger als ein Zeichnen — er liest den Stand hierüber. */
@@ -30,7 +30,7 @@ export function useSerienLauf(bereich: Bereich, lernstand: StandHaken, poolDa: b
   const zieheBeimBetreten = useCallback((ziel: Bereich) => {
     /* N38 P1: ohne Pool wird nicht gezogen – das holt der Pool-Wechsel oben nach. */
     if (ziel === "serie" && poolStatus() === "da") {
-      setSerienLauf((l) => (!l || l.fertig ? neuerLauf(standRef.current) : l));
+      setSerienLauf((l) => (!l || l.fertig || l.ids.length === 0 ? neuerLauf(standRef.current) : l));
     }
   }, []);
 

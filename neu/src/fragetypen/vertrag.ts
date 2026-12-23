@@ -2,11 +2,11 @@
    WAS EINE FRAGETYP-KOMPONENTE IST
 
    Eine Fragetyp-Komponente zeichnet die Eingabe und sammelt eine Antwort ein.
-   Sie bewertet NICHT. Bewertet wird ausschliesslich in logik.js.
+   Sie bewertet NICHT. Bewertet wird ausschliesslich in `kern/` (`bewertung.ts`, neue Typen in `neutypen/`).
 
    ⛔ Die Form der Antwort ist nicht frei: sie muss genau das sein, was
       `grade(frage, antwort)` fuer diesen Typ erwartet. Welche Form das ist,
-      steht in `src/kern/antwortform.ts` und ist dort an allen 1131 Fragen belegt.
+      steht in `src/kern/antwortform.ts` und ist dort am ganzen Bestand belegt.
    ============================================================================ */
 import type { ComponentType } from "react";
 import type { FrageMitWirkTyp, Fragetyp, OhneGebiet } from "@/daten/typen";
@@ -38,7 +38,7 @@ export type Eingabe<T extends Fragetyp = Fragetyp> = ComponentType<EingabeProps<
     ⚠️ Bewusst ohne den Fragetyp: die Frage "ist ueberhaupt etwas eingetragen" laesst
        sich an der Antwort selbst beantworten. Ein Parameter, den niemand liest, ist
        eine Einladung, spaeter doch typabhaengig zu urteilen — und das gehoert nach
-       logik.js, nicht hierher. */
+       `kern/bewertung.ts`, nicht hierher. */
 export function hatGeantwortet(antwort: unknown): boolean {
   if (antwort === undefined || antwort === null) return false;
   if (Array.isArray(antwort)) {

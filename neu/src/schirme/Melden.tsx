@@ -47,6 +47,8 @@ function useMeldung(id: string, merk: MerkHaken, ablage: Ablage, sende: Sende) {
 
   function melde() {
     const datum = Date.now();
+    /* CR3: der zweite Klick eines Doppelklicks schickte dieselbe Meldung noch einmal. */
+    if (vorhanden && datum - vorhanden.datum < 2000 && vorhanden.grund === (grund || "Sonstiges") && vorhanden.text === text.trim()) return;
     merk.aendere((s) => setzeMeldung(s, id, grund, text, datum));
     vormerken(ablage, { frageId: id, grund: grund || "Sonstiges", text: text.trim(), datum });
     neuZeichnen((n) => n + 1);

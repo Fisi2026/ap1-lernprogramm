@@ -6,6 +6,7 @@ import { bucheMitPunkt } from "./bucheMitPunkt";
 import { GEBIET_KURZ } from "@/daten/typen";
 import type { Frage } from "@/daten/typen";
 import type { StandHaken } from "@/huelle/useLernstand";
+import { neuerVersuch } from "@/kern/instanz";
 import type { Lernstand } from "@/kern/stand";
 import { istFehlerKarte } from "@/kern/fehlerdeck";
 import { uebenUndAuswahl, leerWegenTeil } from "@/kern/auswahl";
@@ -26,13 +27,13 @@ import { useZiehung, type Ziehlage } from "./useZiehung";
       Platzhalter und hat mit Lernen nichts zu tun: keine Wiederholung faelliger
       Fragen, keine Gewichtung, kein Deck. Jetzt entscheidet `kern/ziehen.ts`,
       welche Frage kommt — dieselbe Kaskade wie in der alten App.
-   ⚠️ Die Reiter sind die AUSWAHL und werden im Lernstand gespeichert
-      (`gebiete`), nicht bloss lokal gehalten. Sonst faellt die Wahl bei jedem
+   ⚠️ Die Auswahl trifft der Einstieg (`Einstieg.tsx`, E1); sie wird im Lernstand gespeichert
+      (`gebiete`, `themen`), nicht bloss lokal gehalten. Sonst faellt die Wahl bei jedem
       Neuladen zurueck, und die Ziehung arbeitet auf einer anderen Menge als der,
       die der Lerner sieht.
    ⚠️ Eine Frage aus dem VERLAUF wird nicht noch einmal gebucht — genauso wie in
-      der alten App (#52: "Live" ist die neueste, noch unbeantwortete Frage).
-   N38 Q2 (30.09.2026): die Teile des Schirms (Fachreiter, Serienzeile, Fussleiste) sind
+      der alten App (#52: "Live" ist die neueste, noch unbeantwortete Frage; `istLive`).
+   N38 Q2 (30.09.2026): die Teile des Schirms (Serienzeile, Fussleiste) sind
       Unterkomponenten; die Zufallskarte steht in `Zufallskarte.tsx`. */
 /* Die Ziehregel des Ueben-Schirms; als Modulfunktion stabil fuer `useZiehung`. */
 /* E3 (08.12.2026, PLAN_E3 §4): NUR Üben zieht das Fehler-Deck nach Wissenspunkt (`punktDeck`). Die Gegenstuecke
@@ -108,7 +109,7 @@ function useAehnliche(lernstand: StandHaken, ablauf: UebenZustand, schritt: (a: 
     if (!f) return;
     /* Gebucht und vermerkt wie ein Zug der Themen-Serie, die ebenfalls „mehr zu diesem Thema“ stellt. */
     lernstand.aendere((s) => nachDemZiehen(s, { id: f.id, herkunft: "serie", deckNeu: false, seen: s.seen }, f));
-    schritt({ art: "gezogen", ergebnis: { art: "pool", id: f.id, herkunft: "serie", thema: f.thema }, serieVerbraucht: false });
+    schritt({ art: "gezogen", ergebnis: { art: "pool", id: f.id, herkunft: "serie", thema: f.thema }, serieVerbraucht: false, versuch: neuerVersuch() });
   }
   return { merke, stelle: passt ? stelle : undefined };
 }
@@ -151,7 +152,7 @@ export function UebenKarte({ ablauf, schritt, lernstand, aufErgebnis, naechste, 
     zufall ? (
       <UebenZufall key={zufall.id + "-" + stand.uebenZaehler} aufgabe={zufall} lernstand={lernstand}
                    naechste={naechste} />
-    ) : roh && eintrag ? (
+    ) : roh && eintrag && !leer ? (
       <Karteikarte
         key={`${eintrag.id}-${idx}`}
         frage={roh}
@@ -161,7 +162,11 @@ export function UebenKarte({ ablauf, schritt, lernstand, aufErgebnis, naechste, 
         buche={live ? bucheFuer(lernstand, eintrag.fuer) : undefined}
         merk={lernstand}
         abruf={stand.abrufAn}
-        antwortAusVerlauf={live ? undefined : eintrag.antwort}
+        /* CR3: auch an der live-Karte – wer zurueckblaettert und wiederkommt, findet seine Eingabe vor. */
+        antwortAusVerlauf={eintrag.antwort}
+        versuch={eintrag.versuch}
+        schonGeprueft={eintrag.geprueft}
+        aufGeprueft={live ? () => schritt({ art: "geprueft" }) : undefined}
         aufAntwortGemerkt={live
           ? (a) => schritt({ art: "antwortGemerkt", antwort: a })
           : undefined}
@@ -203,8 +208,6 @@ function UebenZufall({ aufgabe, lernstand, naechste }: {
         lernstand.buche(aufgabe, richtig, { keinFehlerDeck: true });
       }}
       kannIchSchon={naechste ? () => {
-        /* ⚠️ Gezogen wird mit dem Stand dieses Zeichnens (vor dem Ausblenden). Unschaedlich: nach einer
-           Zufallsaufgabe kommt nie gleich die naechste (`lastTyp`, kern/ziehen.ts und kern/klausur.ts). */
         lernstand.aendere((s) => ueberspringeZufall(s, aufgabe, Date.now()));
         naechste();
       } : undefined}

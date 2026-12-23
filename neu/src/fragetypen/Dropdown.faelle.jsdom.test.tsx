@@ -126,9 +126,9 @@ describe("Dropdown – nach dem Prüfen", () => {
     expect(screen.queryByText("Richtig wäre")).toBeNull();
   });
 
-  it("der Kasten nennt bei mehreren Lücken jede mit Nummer", () => {
+  it("der Kasten nennt bei mehreren Lücken jede mit ihrem Namen", () => {
     zeige({ gesperrt: true });
-    expect(screen.getByText("Lücke 1: b · Lücke 2: 10")).toBeTruthy();
+    expect(screen.getByText("Erste: b · Lücke 2: 10")).toBeTruthy();
   });
 
   it("bei einer einzigen Lücke steht nur die Lösung da", () => {

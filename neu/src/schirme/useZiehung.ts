@@ -4,6 +4,7 @@ import { useCallback, useEffect, useEffectEvent, useReducer } from "react";
 import { FRAGEN, frageMitId } from "@/daten/laden";
 import type { Frage } from "@/daten/typen";
 import type { StandHaken } from "@/huelle/useLernstand";
+import { neuerVersuch } from "@/kern/instanz";
 import type { Lernstand } from "@/kern/stand";
 import { nachDemZiehen, type Ziehkontext } from "@/kern/ziehen";
 import { UEBEN_START, uebenSchritt, angebotMoeglich, type UebenZug } from "@/kern/uebenablauf";
@@ -35,12 +36,13 @@ export function useZiehung(
         VORHER, aus dem aktuellen Stand; der Updater tut nur noch eines. */
   const zieheNaechste = useCallback(() => {
     const z = zieher({
-      stand: lernstand.stand, alle: FRAGEN, nachId: (id) => frageMitId(id),
+      /* CR3: der Stand von JETZT, nicht der des letzten Zeichnens – „Kann ich schon“ blendet aus und zieht im selben Klick. */
+      stand: lernstand.quelle.zustand().stand, alle: FRAGEN, nachId: (id) => frageMitId(id),
       letzteThemen: ablauf.letzteThemen, serie: ablauf.serie, heute: Date.now(),
     });
     const zug = z.zug;
     if (zug) lernstand.aendere((alt) => nachDemZiehen(alt, zug, z.frage));
-    schritt({ art: "gezogen", ergebnis: z.ergebnis, serieVerbraucht: z.serieVerbraucht });
+    schritt({ art: "gezogen", ergebnis: z.ergebnis, serieVerbraucht: z.serieVerbraucht, versuch: neuerVersuch() });
   }, [lernstand, ablauf.letzteThemen, ablauf.serie, zieher]);
 
   /* ⛔⛔ HIER LAG EIN FEHLER, GEFUNDEN AM 14.09.2026 BEIM EINHAENGEN DES
@@ -67,6 +69,7 @@ export function useZiehung(
      anbieten — aber nur, wenn gerade keine laeuft und es ueberhaupt etwas zu
      ueben gibt. Die Regel selbst steht in `kern/serie.ts`. */
   function aufErgebnis(f: Frage, korrekt: boolean) {
+    schritt({ art: "beantwortet" });
     if (!angebotMoeglich(ablauf, korrekt)) return;
     const ids = kandidaten(lernstand.stand, f);
     if (ids.length) schritt({ art: "angebot", frage: f, ids });

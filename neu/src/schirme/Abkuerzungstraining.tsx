@@ -13,6 +13,7 @@ import type { Abkuerzung } from "@/kern/glossar";
 
 export function Abkuerzungstraining({ lernstand, liste }: { lernstand: StandHaken; liste: readonly Abkuerzung[] }) {
   const neu = () => ({ aufgaben: abkRunde(lernstand.stand, liste), pos: 0, richtig: 0 });
+  const [runde, setRunde] = useState(0);
   const [lauf, setLauf] = useState(neu);
   const aufgabe = lauf.aufgaben[lauf.pos];
   const n = lauf.aufgaben.length;
@@ -21,7 +22,7 @@ export function Abkuerzungstraining({ lernstand, liste }: { lernstand: StandHake
       <Card className="items-start gap-3 p-5" data-teil="abk-ergebnis">
         <output className="text-[0.9375rem]">Fertig – {lauf.richtig} von {n} Abkürzungen gewusst.</output>
         <p className="text-[0.8125rem] text-muted-foreground">Was nicht saß, kommt in den nächsten Runden öfter.</p>
-        <Button onClick={() => setLauf(neu())}>Noch eine Runde</Button>
+        <FokusKnopf onClick={() => { setLauf(neu()); setRunde(runde + 1); }}>Noch eine Runde</FokusKnopf>
       </Card>
     );
   }
@@ -30,7 +31,7 @@ export function Abkuerzungstraining({ lernstand, liste }: { lernstand: StandHake
       <p className="text-[0.8125rem] text-muted-foreground tabular-nums">
         Abkürzung {lauf.pos + 1} von {n} · bisher {lauf.richtig} gewusst
       </p>
-      <Aufgabe key={lauf.pos} aufgabe={aufgabe} fokus={lauf.pos > 0}
+      <Aufgabe key={lauf.pos} aufgabe={aufgabe} fokus={lauf.pos > 0 || runde > 0}
                buche={(richtig) => {
                  lernstand.aendere((s) => bucheAbk(s, aufgabe.eintrag.kurz, richtig));
                  setLauf((l) => ({ ...l, richtig: l.richtig + (richtig ? 1 : 0) }));
@@ -63,7 +64,7 @@ function Aufgabe({ aufgabe, fokus, buche, weiter, letzte }: {
                   pruefe={(text) => {
                     const u = pruefeLangform(a, text);
                     if (u === "richtig") urteile(true);
-                    else if (u === "unklar") setStufe("unklar");
+                    else setStufe("unklar");   // auch `leer` („???“): sonst täte der Klick nichts (CR3)
                   }}
                   passe={() => urteile(false)} />
       ) : (

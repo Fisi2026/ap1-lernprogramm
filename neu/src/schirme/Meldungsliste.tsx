@@ -149,28 +149,25 @@ async function sendeStatus(sende: Sende, schluessel: string, nr: number, status:
 
 /** Laden, Nachladen und Statuswechsel der Liste. Ohne Schluessel wird nichts geladen. */
 function useMeldungen(schluessel: string, filter: Filter, sende: Sende) {
-  const [zeilen, setZeilen] = useState<Zeile[] | null>(null);
+  const [{ zeilen, weitere }, setSeite] = useState<{ zeilen: Zeile[] | null; weitere: boolean }>({ zeilen: null, weitere: false });
   const [fehler, setFehler] = useState<string | null>(null);
-  const [weitere, setWeitere] = useState(false);
+  /** Hochzaehlen laedt neu – ueber den Effekt, also immer mit dem Filter von jetzt (CR3). */
+  const [anstoss, setAnstoss] = useState(0);
 
   const uebernimm = useCallback((e: Seite) => {
-    setZeilen(e.zeilen);
-    setWeitere(e.weitere);
+    setSeite({ zeilen: e.zeilen, weitere: e.weitere });
     setFehler(e.fehler);
   }, []);
 
-  const lade = useCallback(async () => {
-    if (!schluessel) return;
-    uebernimm(await hole(sende, schluessel, filter));
-  }, [schluessel, filter, sende, uebernimm]);
+  const lade = () => setAnstoss((n) => n + 1);
 
   async function ladeAeltere() {
     const letzte = zeilen?.at(-1)?.nr;
     if (!schluessel || !letzte) return;
     const e = await hole(sende, schluessel, filter, letzte);
     if (e.fehler) { setFehler(e.fehler); return; }
-    setZeilen((alt) => [...(alt ?? []), ...(e.zeilen ?? [])]);
-    setWeitere(e.weitere);
+    /* Nur anhaengen, wenn die Liste noch dort endet: ein Doppelklick oder Filterwechsel macht die Antwort hinfaellig. */
+    setSeite((alt) => (alt.zeilen?.at(-1)?.nr === letzte ? { zeilen: [...alt.zeilen, ...(e.zeilen ?? [])], weitere: e.weitere } : alt));
   }
 
   /* N32: der Effekt setzt erst in der Antwort (oxlint set-state-in-effect) und verwirft eine
@@ -180,15 +177,16 @@ function useMeldungen(schluessel: string, filter: Filter, sende: Sende) {
     let aktiv = true;
     void hole(sende, schluessel, filter).then((e) => { if (aktiv) uebernimm(e); });
     return () => { aktiv = false; };
-  }, [schluessel, filter, sende, uebernimm]);
+  // oxlint-disable-next-line react/exhaustive-effect-dependencies -- `anstoss` ist der Ausloeser, gelesen wird er nicht
+  }, [schluessel, filter, sende, uebernimm, anstoss]);
 
   async function setzeStatus(nr: number, status: Zeile["status"]) {
     const meldung = await sendeStatus(sende, schluessel, nr, status);
     if (meldung !== null) { setFehler(meldung); return; }
-    await lade(); // wirft nicht: `hole` faengt alles ab
+    lade();
   }
 
-  const leere = () => { setZeilen(null); setFehler(null); };
+  const leere = () => { setSeite({ zeilen: null, weitere: false }); setFehler(null); };
 
   return { zeilen, fehler, weitere, lade, ladeAeltere, setzeStatus, leere };
 }
@@ -208,7 +206,7 @@ export function Meldungsliste({ sende = netz, oeffneFrage }: { sende?: Sende; oe
   return (
     <div className="grid min-h-0 auto-rows-max content-start gap-5 overflow-auto p-6">
       <Card className="gap-3 p-5">
-        <Listenkopf filter={filter} setFilter={setFilter} neuLaden={() => void lade()}
+        <Listenkopf filter={filter} setFilter={setFilter} neuLaden={lade}
                     vergiss={() => { setSchluessel(""); setEntwurf(""); leere(); }} />
         {fehler && <p className="text-[0.8125rem] text-destructive" data-teil="fehler">{fehler}</p>}
         {zeilen && zeilen.length === 0 && (

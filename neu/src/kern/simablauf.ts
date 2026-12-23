@@ -42,6 +42,8 @@ export interface Auswertung {
   erg: Ergebnis;
   punkte: number[];
   zeitSek: number;
+  /** Der Platz im Verlauf (`simHistorie`), sobald gebucht ist – die Nachbuchung sucht den Eintrag dort (CR3). */
+  platz?: number;
   /** N47 B (10.10.2026): die gegebenen Antworten – die Auswertung zeigt je Frage die gesperrte
       Eingabe mit markierter Loesung (Nutzer-Entscheid: Loesung ueberall, wo geprueft ist). */
   antworten: Lauf["antworten"];

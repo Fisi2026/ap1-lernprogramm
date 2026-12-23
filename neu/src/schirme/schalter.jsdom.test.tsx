@@ -125,7 +125,7 @@ describe("Abruf-Übung — jeder Übungsweg reicht den Schalter durch", () => {
     function Buehne() {
       const lernstand = useLernstand();
       const [lauf, setLauf] = useState<SerienLauf | null>({
-        gebiet: A.gebiet, ids: [A.id], pos: 0, richtig: 0, beantwortet: false, fertig: false,
+        gebiet: A.gebiet, ids: [A.id], pos: 0, richtig: 0, beantwortet: false, versuch: 1, fertig: false,
       });
       return lauf ? <Tagesserie lernstand={lernstand} lauf={lauf} setzeLauf={setLauf} zumUeben={() => {}} /> : null;
     }

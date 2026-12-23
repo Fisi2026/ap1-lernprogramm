@@ -59,6 +59,7 @@ const fokussiere = (e: HTMLElement | null) => { e?.focus(); };
 
 export function LernstandDatei({ lernstand, neuLesen }: { lernstand: StandHaken; neuLesen: () => void }) {
   const dateiWahl = useRef<HTMLInputElement>(null);
+  const wahl = useRef(0);
   const feld = useRef<HTMLFieldSetElement>(null);
   /* … und gibt ihn danach an ihr Feld zurueck, sonst fiele er auf die Seite. */
   const zurueck = () => feld.current?.focus();
@@ -69,9 +70,11 @@ export function LernstandDatei({ lernstand, neuLesen }: { lernstand: StandHaken;
     e.target.value = "";
     verwerfe();
     if (!datei) return;
+    const nr = ++wahl.current;
     if (datei.size > DATEI_GRENZE) { pruefe({ ok: false, fehler: "Die Datei ist zu groß für einen Lernstand." }); return; }
     /* Das Lesen selbst kann scheitern (Datei verschoben, Cloud-Datei ohne Netz). */
     const text = await datei.text().catch(() => null);
+    if (nr !== wahl.current) return;   // inzwischen ist eine andere Datei gewaehlt (CR3)
     pruefe(text === null ? { ok: false, fehler: "Die Datei ließ sich nicht lesen." } : ausDatei(text));
   }
   function speichere() {

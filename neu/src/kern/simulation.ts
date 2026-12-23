@@ -208,7 +208,10 @@ export function verbucheSimulation(
   return s;
 }
 
-/** Bucht die Selbstbewertung einer offenen Aufgabe NACH der Abgabe: der letzte Historien-Eintrag bekommt das
+/** Wo eine Pruefung im Verlauf steht (`simHistorie` wird nur hinten ergaenzt), dazu ihre Zeit als Gegenprobe. */
+export interface Eintragsort { platz: number; zeitSek: number }
+
+/** Bucht die Selbstbewertung einer offenen Aufgabe NACH der Abgabe: ihr Historien-Eintrag bekommt das
     neue Ergebnis, und liegt die Aufgabe unter ½, kommt sie ins Fehler-Deck (einmal je Wechsel unter ½).
     `vorher` ist die bisherige Selbstbewertung dieser Aufgabe. */
 export function verbucheSelbstbewertung(
@@ -218,28 +221,31 @@ export function verbucheSelbstbewertung(
   neu: SelbstWert,
   erg: Ergebnis,
   jetzt: number = Date.now(),
+  eigener?: Eintragsort,
 ): Lernstand {
   const s = jsonKopie(stand);
   if (neu < DECK_UNTER && (vorher === undefined || vorher >= DECK_UNTER) && !istFallTeil(frage)) {
     simFalsch(s.fehlerDeck, frage.id, jetzt);
   }
-  historieNachziehen(s, erg);
+  historieNachziehen(s, erg, eigener);
   return s;
 }
 
-/** Der letzte Historien-Eintrag bekommt das neue Ergebnis (Selbstbewertung oder Bestaetigung nach der Abgabe). */
-function historieNachziehen(s: Lernstand, erg: Ergebnis): void {
-  const letzter = s.simHistorie[s.simHistorie.length - 1];
-  if (letzter) {
-    letzter.prozent = erg.prozent;
-    letzter.note = erg.note.note;
-    letzter.punkte = erg.punkte;
-    letzter.gesamt = erg.gesamt;
+/** Der Historien-Eintrag dieser Pruefung bekommt das neue Ergebnis (Selbstbewertung oder Bestaetigung nach der Abgabe).
+    CR3: Gesucht wird er an seinem Platz – ein anderer Tab kann inzwischen eine zweite Pruefung gebucht haben, dann ist der
+    letzte Eintrag ein fremder. Passt die Zeit dort nicht (anderer Stand geladen), aendert sich nichts. */
+function historieNachziehen(s: Lernstand, erg: Ergebnis, eigener?: Eintragsort): void {
+  const eintrag = s.simHistorie.at(eigener?.platz ?? -1);
+  if (eintrag && (!eigener || eintrag.zeitSek === eigener.zeitSek)) {
+    eintrag.prozent = erg.prozent;
+    eintrag.note = erg.note.note;
+    eintrag.punkte = erg.punkte;
+    eintrag.gesamt = erg.gesamt;
   }
 }
 
 /** G2 (PLAN 3): bucht den ABSCHLUSS einer Bestaetigung nach der Abgabe – einmal, beim Wechsel auf `fertig`. Liegt die Frage
-    dann unter ½, kommt sie ins Fehler-Deck; der letzte Historien-Eintrag bekommt das neue Ergebnis.
+    dann unter ½, kommt sie ins Fehler-Deck; der Historien-Eintrag dieser Pruefung bekommt das neue Ergebnis.
     `vorher`/`neu` sind die Antworten vor und nach der Bestaetigung, `teil` ist der neue Anteil der Frage. */
 export function verbucheBestaetigung(
   stand: Lernstand,
@@ -249,10 +255,11 @@ export function verbucheBestaetigung(
   teil: number,
   erg: Ergebnis,
   jetzt: number = Date.now(),
+  eigener?: Eintragsort,
 ): Lernstand {
   if (!offenNeu(frage, vorher) || offenNeu(frage, neu)) return stand;   // nur der Wechsel auf „fertig“ bucht
   const s = jsonKopie(stand);
   if (teil < DECK_UNTER && !istFallTeil(frage)) simFalsch(s.fehlerDeck, frage.id, jetzt);
-  historieNachziehen(s, erg);
+  historieNachziehen(s, erg, eigener);
   return s;
 }

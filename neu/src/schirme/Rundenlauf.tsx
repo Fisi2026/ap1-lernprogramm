@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { frageMitId } from "@/daten/laden";
 import type { StandHaken } from "@/huelle/useLernstand";
+import { neuerVersuch } from "@/kern/instanz";
 import type { RundenKarte } from "@/kern/uebungsrunde";
 import { bucheMitPunkt } from "./bucheMitPunkt";
 import { Karteikarte } from "./Karteikarte";
@@ -26,6 +27,7 @@ export function Rundenlauf({ lernstand, karten, name, weiterText, fertigText, hi
   beenden: () => void;
 }) {
   const [lauf, setLauf] = useState({ pos: 0, beantwortet: false, richtig: 0 });
+  const [versuch] = useState(neuerVersuch);
   const karte = karten[lauf.pos];
   if (karte === undefined) {
     return (
@@ -40,7 +42,7 @@ export function Rundenlauf({ lernstand, karten, name, weiterText, fertigText, hi
   const weiter = () => setLauf((l) => ({ ...l, pos: l.pos + 1, beantwortet: false }));
   return (
     <div className="grid min-h-0 grid-rows-[minmax(0,1fr)_auto] gap-3 px-6 pt-4 pb-6">
-      <Karteikarte key={`${karte.id}-${lauf.pos}`} frage={frageMitId(karte.id)!} nummer={lauf.pos + 1}
+      <Karteikarte key={`${karte.id}-${lauf.pos}`} frage={frageMitId(karte.id)!} nummer={lauf.pos + 1} versuch={versuch}
                    herkunft={ausDeck || karte.fuer ? "fehlerdeck" : undefined}
                    buche={bucheMitPunkt(lernstand.buche, karte.fuer)} merk={lernstand} abruf={lernstand.stand.abrufAn}
                    aufErgebnis={(_f, korrekt) => {

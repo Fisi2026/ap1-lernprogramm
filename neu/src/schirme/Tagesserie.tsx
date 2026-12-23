@@ -8,7 +8,7 @@
       abgeschlossene Serie wird beim nächsten Betreten neu gezogen.
    ⛔ Gebiet und Auswahl stehen ab dem Start fest — die alte App rechnete nach
       jeder Antwort neu (gemessen, Kopf von kern/tagesserie.ts). */
-import type { Dispatch, SetStateAction } from "react";
+import { useState, type Dispatch, type SetStateAction } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { frageMitId } from "@/daten/laden";
@@ -33,6 +33,10 @@ export function Tagesserie({
   zumUeben: () => void;
   jetzt?: () => number;
 }) {
+  /* CR3: beim Betreten schon beantwortet? Dann steht die Karte wie im Verlauf da – sonst war sie nach einem Bereichswechsel
+     wieder offen und zaehlte doppelt („6 von 5 richtig“). */
+  const [schon] = useState(() => (lauf.beantwortet ? { ids: lauf.ids, pos: lauf.pos } : null));
+  const gebucht = schon !== null && schon.ids === lauf.ids && schon.pos === lauf.pos;
   const gebietName = gebietNameVon(lauf.gebiet);
   const n = lauf.ids.length;
 
@@ -52,7 +56,7 @@ export function Tagesserie({
       lernstand.aendere((s) => markiereSerieErledigt(s, jetzt()));
       setzeLauf((l) => (l ? { ...l, fertig: true } : l));
     } else {
-      setzeLauf((l) => (l ? { ...l, pos: l.pos + 1, beantwortet: false } : l));
+      setzeLauf((l) => (l ? { ...l, pos: l.pos + 1, beantwortet: false, geprueft: false, antwort: undefined } : l));
     }
   }
 
@@ -60,7 +64,11 @@ export function Tagesserie({
     <div className="grid min-h-0 grid-rows-[auto_minmax(0,1fr)_auto] gap-3 px-6 pt-4 pb-6">
       <SerieKopf gebietName={gebietName} heuteSchon={heuteSchon} />
       <Karteikarte key={`${id}-${lauf.pos}`} frage={frageMitId(id!)!} /* die Serie zieht nur aus FRAGEN */ nummer={lauf.pos + 1}
-                   buche={bucheMitPunkt(lernstand.buche)} merk={lernstand} abruf={lernstand.stand.abrufAn} ueberspringen={weiter}
+                   versuch={lauf.versuch}
+                   herkunft={gebucht ? "verlauf" : undefined} antwortAusVerlauf={lauf.antwort}
+                   schonGeprueft={lauf.geprueft} aufGeprueft={() => setzeLauf((l) => (l ? { ...l, geprueft: true } : l))}
+                   aufAntwortGemerkt={(antwort) => setzeLauf((l) => (l ? { ...l, antwort } : l))}
+                   buche={gebucht ? undefined : bucheMitPunkt(lernstand.buche)} merk={lernstand} abruf={lernstand.stand.abrufAn} ueberspringen={weiter}
                    /* Einmal je Karte: die Sperre dafür sitzt in der Karteikarte (`gebucht`).
                       Eine zweite hier war unerreichbar — die Sabotage blieb grün. */
                    aufErgebnis={(_f, korrekt) => setzeLauf((l) => (l

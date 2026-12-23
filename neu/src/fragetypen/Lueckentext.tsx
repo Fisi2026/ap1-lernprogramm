@@ -4,10 +4,9 @@
    Gross/Klein und Umlaute egal, ein Tippfehler erlaubt, sobald das Wort lang
    genug ist und keine Ziffer enthaelt).
 
-   ⚠️ GEMESSEN AM 11.09.2026: alle 13 Fragen (12 lueckentext + 1 bild mit
-      unterTyp lueckentext) schreiben ihre Luecken als genau `___` (drei
+   ⚠️ Alle Fragen (lueckentext und bild mit unterTyp lueckentext) schreiben ihre Luecken als genau `___` (drei
       Unterstriche), und die Zahl der Platzhalter stimmt bei jeder mit der Zahl
-      der Luecken ueberein. `lueckentext.test.ts` haelt das fest — sonst zeichnet
+      der Luecken ueberein. `lueckentext.bestand.test.ts` haelt das fest — sonst zeichnet
       ein spaeterer Pool-Eintrag stillschweigend eine Luecke zu wenig. */
 import { useId } from "react";
 import type { EingabeProps } from "./vertrag";
@@ -15,9 +14,6 @@ import { zerlegen } from "./luecken";
 import { istText, listeVon } from "@/kern/pruefe";
 import { gradeLueckeTolerant } from "@/kern/bewertung";
 import { cn } from "cn";
-
-/** Genau drei Unterstriche, so wie der Bestand sie schreibt. Bewusst NICHT
-    `_{2,}`: ein weicheres Muster wuerde einen Tippfehler im Pool verdecken. */
 
 /* ⚠️ Ausnahme von N25 P3: das Feld steht MITTEN IM SATZ und bleibt ein rohes
    <input> (shadcns Input ist ein Block mit fester Hoehe). Nur die Klassen folgen
@@ -62,7 +58,7 @@ export function Lueckentext({ frage, antwort, aufAntwort, gesperrt }: EingabePro
       aria-label={`Lücke ${i + 1} von ${luecken.length}`}
       aria-invalid={falsch(i) || undefined}
       className={cn(FELD, falsch(i) && "border-destructive")}
-      size={Math.max(8, Math.min(24, (luecken[i]?.[0] ?? "").length + 2))}
+      size={18}   /* CR3: fest – die Breite nach der Loesung verriet deren Laenge */
     />
   );
 

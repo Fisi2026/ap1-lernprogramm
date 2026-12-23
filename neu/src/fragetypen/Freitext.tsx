@@ -84,7 +84,7 @@ function kernText(befund: AutoBefund | TeilpunkteBefund): string {
   return `${befund.pflichtTreffer} von ${befund.pflichtGesamt} Kernpunkten getroffen` + kuer;
 }
 
-/* Vorschlag wie in der alten App: richtig -> "wusste ich", teilweise -> Mitte,
+/* Vorschlag wie in der alten App: richtig und teilweise -> Mitte (siehe unten),
    leer -> "wusste ich nicht", unvollstaendig/unklar -> kein Vorschlag (B3).
    Die Zahl ist die Stelle in KNOEPFE, -1 = keiner. */
 const VORSCHLAG: Record<Stufe, number> = {
@@ -138,7 +138,7 @@ export function Freitext({ frage, antwort, aufAntwort, gesperrt, nurAnzeige }: P
 
       {typeof frage.musterloesung === "string" && <Musterloesung text={frage.musterloesung} />}
 
-      <Selbsteinschaetzung stand={stand} vorschlag={VORSCHLAG[befund.stufe]} aufAntwort={aufAntwort} />
+      <Selbsteinschaetzung stand={stand} vorschlag={VORSCHLAG[befund.stufe]} aufAntwort={aufAntwort} fest={nurAnzeige === true} />
     </div>
   );
 }
@@ -266,21 +266,26 @@ function Musterloesung({ text }: { text: string }) {
   );
 }
 
-function Selbsteinschaetzung({ stand, vorschlag, aufAntwort }: StandProps & { vorschlag: number }) {
+/** `fest` (CR3): gebucht oder aus dem Verlauf. Die Wahl bleibt sichtbar, aendern laesst sie sich nicht mehr – sonst zeigte sie
+    etwas anderes, als gebucht ist. `aria-disabled` statt `disabled`: der Fokus bleibt auf dem gedrueckten Knopf. */
+function Selbsteinschaetzung({ stand, vorschlag, aufAntwort, fest }: StandProps & { vorschlag: number; fest: boolean }) {
+  if (fest && stand.selbst === undefined) return null;
   return (
     <div>
       <div className="mb-2 text-[0.8125rem] text-muted-foreground">
-        Deine Selbsteinschätzung — sie zählt für die Statistik:
+        {fest ? "Deine Selbsteinschätzung:" : "Deine Selbsteinschätzung — sie zählt für die Statistik:"}
       </div>
       <div className="flex flex-wrap gap-2">
         {KNOEPFE.map((k, i) => (
           <Button
             key={k.label}
             variant={stand.selbst === k.wert && stand.selbst !== undefined ? "default" : "secondary"}
-            onClick={() => aufAntwort({ ...stand, selbst: k.wert })}
+            aria-disabled={fest || undefined}
+            className={cn(fest && "cursor-default", fest && stand.selbst !== k.wert && "opacity-50")}
+            onClick={() => { if (!fest) aufAntwort({ ...stand, selbst: k.wert }); }}
           >
             {k.label}
-            {i === vorschlag && (
+            {i === vorschlag && !fest && (
               <span className="ml-1.5 text-xs opacity-70">(Vorschlag)</span>
             )}
           </Button>

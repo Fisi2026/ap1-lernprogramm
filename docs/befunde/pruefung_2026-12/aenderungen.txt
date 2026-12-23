@@ -3357,3 +3357,36 @@ zeit	paket	id	art	feld	vorher	nachher	grund	beleg
 2026-12-23T03:15Z	CR2	glossar.ts	app	Lexikon	„Kritischer Weg“ und „Bezugspreis“ doppelt	je einmal	Doppelung	cr2.test.ts, vorher rot
 2026-12-23T03:15Z	CR2	abktraining.ts	app	UG	„haftungsbeschränkt“ allein richtig	zählt nicht	ist nur ein Zusatz	cr2.test.ts, vorher rot
 2026-12-23T03:15Z	CR2	lernstanddatei.ts	app	Dateiname	UTC-Datum	Datum am Ort	nachts stand gestern da	cr2.test.ts, vorher rot
+2026-12-23T03:36Z	CR3	uebenablauf.ts	app	Üben, Zurück	beantwortete Karte wieder offen, zählt doppelt; offene Eingabe weg	Karte aus dem Verlauf; Eingabe bleibt	Doppelte Buchung	cr3.jsdom.test.tsx, vorher rot
+2026-12-23T03:36Z	CR3	uebenablauf.ts	app	Üben, Auswahl erschöpft	alte Karte bleibt, „Kann ich schon“ zählt weiter	Hinweis „keine Frage“	Falsche Buchungen	cr3.jsdom.test.tsx, vorher rot
+2026-12-23T03:36Z	CR3	useZiehung.ts	app	Üben, Ziehung	Stand vor dem Ausblenden	Stand von jetzt	Ausgeblendete Frage kam sofort wieder	cr3.jsdom.test.tsx, vorher rot
+2026-12-23T03:36Z	CR3	Karteikarte.tsx	app	„Kann ich schon“	Doppelklick bucht auch die nächste Frage	zweiter Klick zählt nicht	Ungesehene Frage galt als gekonnt	cr3.jsdom.test.tsx, vorher rot; Browser 0 von 25
+2026-12-23T03:36Z	CR3	Tagesserie.tsx	app	Bereichswechsel	beantwortete Karte wieder offen („6 von 5“)	steht als beantwortet da	Doppelte Buchung	cr3.jsdom.test.tsx, vorher rot
+2026-12-23T03:36Z	CR3	useSerienLauf.ts	app	Leere Tagesserie	bleibt leer bis zum Neuladen	wird neu gezogen	Zurückgeholte Fragen fehlten	im Audit nachgestellt
+2026-12-23T03:36Z	CR3	simulation.ts	app	Selbstbewertung	ändert den letzten Verlaufseintrag	ändert den eigenen Eintrag	Zweite Prüfung aus anderem Tab überschrieben	cr3.simulation.jsdom.test.tsx, vorher rot
+2026-12-23T03:36Z	CR3	Simulation.tsx	app	Benötigte Zeit	Stand des letzten Ticks	Wanduhr bei der Abgabe	Nach Ruhezustand 1 statt 90 Minuten	cr3.simulation.jsdom.test.tsx, vorher rot
+2026-12-23T03:36Z	CR3	Simulation.tsx	app	Lückentext	Text doppelt	einmal	Doppelung	gelesen und geändert
+2026-12-23T03:36Z	CR3	instanz.ts	app	Fragen mit wechselnden Zahlen (40)	beim Üben immer dieselben Zahlen	neue Zahlen je Ziehung, im Verlauf dieselben	Auswendig lernbar	cr3.jsdom.test.tsx, vorher rot
+2026-12-23T03:36Z	CR3	Freitext.tsx	app	Selbsteinschätzung	nach der Buchung umstellbar, gebucht bleibt das Alte	Wahl steht fest	Anzeige widersprach der Buchung	cr3.jsdom.test.tsx, vorher rot
+2026-12-23T03:36Z	CR3	Lueckentext.tsx	app	Feldbreite	folgt der Länge der Lösung	immer gleich	Länge verriet die Lösung	Lueckentext.faelle.jsdom.test.tsx
+2026-12-23T03:36Z	CR3	M03-472	text	zonen.label	Schicht 3 – Vermittlung	Schicht 3	Nur die richtige Zone war ausführlich benannt	alle übrigen heißen „Schicht n“
+2026-12-23T03:36Z	CR3	Rechnen.tsx	app	Hinweis	Punkt oder Komma ist egal.	Nachkommastellen mit Komma schreiben, z. B. 2,22.	„2.220“ gilt als Tausenderpunkt	Rechnen.faelle.jsdom.test.tsx
+2026-12-23T03:36Z	CR3	Fragetext.tsx	app	Zeilenumbrüche	Pseudocode in einer Zeile	Zeilen und Einrückung bleiben	20 Fragen kaum lesbar	cr3.jsdom.test.tsx, vorher rot
+2026-12-23T03:36Z	CR3	Einstieg.tsx	app	Auswahl	Gebiet des anderen Teils wirkt unsichtbar	abwählbarer Eintrag	Ziehung unerklärlich begrenzt	cr3.jsdom.test.tsx, vorher rot
+2026-12-23T03:36Z	CR3	Einstieg.tsx	app	Tageszeile	nach Mitternacht Stand von gestern	heute	Widerspruch zum Lernplan	im Audit nachgestellt
+2026-12-23T03:36Z	CR3	Markiert.tsx	app	Leertext	„Noch nichts markiert.“	nennt Markierungen im anderen Teil	Aussage falsch	cr3.jsdom.test.tsx, vorher rot
+2026-12-23T03:36Z	CR3	useRoute.ts	app	„Zurück“ in Kurs und Kurzseiten	konnte die App verlassen	führt zur Startseite	Verlauf falsch gezählt	cr3.jsdom.test.tsx, vorher rot
+2026-12-23T03:36Z	CR3	Kurs.tsx	app	Link auf den offenen Abschnitt	tut nichts	springt	Klick ohne Wirkung	im Audit nachgestellt
+2026-12-23T03:36Z	CR3	Gantt.tsx	app	Legende	Blau, Grau	Hell, Dunkelgrau	Es gibt keinen blauen Balken	Browser 390 und 1280 px
+2026-12-23T03:36Z	CR3	Gantt.tsx, Abkuerzungstraining.tsx	app	Fokus	fällt auf die Seite	Ergebnis bzw. nächster Schritt	Tastatur und Vorlesen	Browser geprüft (Gantt)
+2026-12-23T03:36Z	CR3	Abkuerzungstraining.tsx	app	Eingabe „???“	Prüfen tut nichts	Lösung und eigenes Urteil	Klick ohne Wirkung	im Audit nachgestellt
+2026-12-23T03:36Z	CR3	Rechner.tsx	app	Kleine Ergebnisse	1e-7	0.0000001	Weiterrechnen ging nicht	cr3.jsdom.test.tsx, vorher rot
+2026-12-23T03:36Z	CR3	DiagrammZeilen.tsx	app	Multiplizität	bleibt nach Artwechsel unsichtbar stehen	fällt mit weg	Nicht löschbar	im Audit nachgestellt
+2026-12-23T03:36Z	CR3	Diagramm.tsx	app	Hinweis nach dem Abschluss	„hake es dort an“	entfällt	Keine Haken mehr da	im Audit nachgestellt
+2026-12-23T03:36Z	CR3	Bausteine.tsx, Dropdown.tsx	app	Hinweise	„Nicht jeder Begriff kommt vor“, „Lücke 1“	nur wenn es stimmt; Name des Feldes	Aussage falsch	Dropdown.faelle.jsdom.test.tsx
+2026-12-23T03:36Z	CR3	Fehlerdeck.tsx, Einstellungen.tsx	app	Texte	„alles liegt in der Zukunft“, „1 Tage“	passend, „1 Tag“	Aussage falsch	im Audit nachgestellt
+2026-12-23T03:36Z	CR3	LernstandDatei.tsx	app	Zwei Dateien nacheinander	langsamere erste gewinnt	zuletzt gewählte	Falscher Stand geladen	im Audit nachgestellt
+2026-12-23T03:36Z	CR3	Melden.tsx	app	Doppelklick	zwei gleiche Meldungen	eine	Doppelte Meldung	im Audit nachgestellt
+2026-12-23T03:36Z	CR3	Meldungsliste.tsx	app	Statuswechsel, Ältere laden	alter Filter gewinnt, doppelte Zeilen	neuer Filter, einmal	Liste falsch	cr3.jsdom.test.tsx, vorher rot
+2026-12-23T03:36Z	CR3	aktualisierung.ts	app	Update-Hinweis	fehlt, wenn schon installiert wird	kommt	Neue Fassung blieb unbemerkt	aktualisierung.test.ts
+2026-12-23T03:36Z	CR3	Bereichsgrenze.tsx	app	Absturz der Startseite	„Zur Startseite“ tut nichts	nur „Neu laden“	Knopf ohne Wirkung	im Audit nachgestellt

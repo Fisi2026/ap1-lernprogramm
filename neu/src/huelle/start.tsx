@@ -7,7 +7,7 @@
       „Fragen werden geladen …" (`App.tsx`, `OHNE_POOL`), bis der Pool da ist.
    ⚠️ Scheitert das Laden (kein Netz, alter Stand nach einem Update), sagen es
       genau diese Schirme und bieten „Nochmal versuchen" – keine weiße Seite,
-      und alles Poolfreie (Startseite, Rechnen, Netzplan, Gantt …) geht weiter.
+      und alles Poolfreie (Rechnen, Netzplan, Gantt …) geht weiter.
    ============================================================================ */
 import { StrictMode } from "react";
 import type { Root } from "react-dom/client";

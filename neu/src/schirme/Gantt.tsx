@@ -5,12 +5,11 @@
    Endtag eintragen. Nach dem Pruefen steht der BALKENPLAN da — vorher nicht, denn
    er ist die Loesung.
 
-   ⛔ Gerechnet wird in logik.js (`L.genGantt` / `L.ganttBerechne`), geordnet in
-      `kern/gantt.ts`. Hier wird nur gezeichnet und geklickt.
+   ⛔ Gerechnet wird in `kern/generatoren.ts`, geordnet in `kern/gantt.ts`. Hier wird nur gezeichnet und geklickt.
    ⚠️ Verbucht wird wie auf dem Generator-Schirm: `GEN:gantt` und der Tageszaehler,
       kein Modul. Richtig ab 80 % der Felder — die Regel steht im Kern.
    ============================================================================ */
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -42,6 +41,7 @@ export function Gantt({ lernstand }: { lernstand: StandHaken }) {
   const [eingaben, setEingaben] = useState<Eingaben>({});
   const [geprueft, setGeprueft] = useState(false);
 
+  const seite = useRef<HTMLDivElement>(null);
   const daten = aufgabe.daten;
   const ergebnis = pruefe(daten, eingaben);
 
@@ -64,10 +64,11 @@ export function Gantt({ lernstand }: { lernstand: StandHaken }) {
     setAufgabe(neueAufgabe());
     setEingaben({});
     setGeprueft(false);
+    seite.current?.focus();   // der Knopf verschwindet; die neue Aufgabe beginnt oben
   }
 
   return (
-    <div className="min-h-0 overflow-auto px-6 pt-4 pb-6">
+    <div ref={seite} tabIndex={-1} className="min-h-0 overflow-auto px-6 pt-4 pb-6 outline-none">
       <div className="flex flex-col gap-4">
         <Szenario aufgabe={aufgabe} />
 
@@ -161,6 +162,9 @@ function Planungstabelle({
   );
 }
 
+/** „Planung prüfen“ verschwindet mit dem Klick: das Ergebnis bekommt den Fokus und wird vorgelesen (CR3). */
+const fokussiere = (e: HTMLElement | null) => { e?.focus({ preventScroll: true }); };
+
 /** Nach dem Pruefen: Ergebnis, Balkenplan, Loesungsweg und die naechste Aufgabe. */
 function Auswertung({
   aufgabe, ergebnis, aufNeu,
@@ -172,7 +176,7 @@ function Auswertung({
   const daten = aufgabe.daten;
   return (
     <>
-      <Card className={cn("px-5 py-4",
+      <Card ref={fokussiere} tabIndex={-1} className={cn("px-5 py-4 outline-none",
         ergebnis.quote >= BESTEHENSGRENZE ? "border-chart-1/40" : "border-destructive/50")}>
         <b className="text-[0.9375rem]">
           {ergebnis.richtig} von {ergebnis.gesamt} Feldern richtig ({ergebnis.quote} %).
@@ -260,7 +264,7 @@ function Balkenplan({ aufgabe }: { aufgabe: GanttAufgabe }) {
         </TableBody>
       </Table>
       <p className="mt-2 text-[0.75rem] text-muted-foreground">
-        Rot = kritischer Weg (Puffer 0) · Blau = Balken mit Puffer · Grau = der Puffer selbst.
+        Rot = kritischer Weg (Puffer 0) · Hell = Balken mit Puffer · Dunkelgrau = der Puffer selbst.
       </p>
     </Card>
   );

@@ -10,7 +10,7 @@
       Griff zieht (`touch-none`), der Rest der Zeile scrollt auf dem Handy wie gewohnt. Der
       Griff ist aria-hidden: wer nicht zeigen kann, hat die Knoepfe – kein zweiter Tastaturweg.
    N25 P3: die zwei Knoepfe sind eine ButtonGroup aus shadcn-Buttons; ihre Namen
-   („Schritt n nach oben|unten“) sind Vertrag (eingabe.test.tsx). */
+   („Schritt n nach oben|unten“) sind Vertrag (testhilfe/eingabe.treiber.ts). */
 import { useRef, useState } from "react";
 import type { PointerEvent, ReactNode } from "react";
 import { ChevronDown, ChevronUp, GripVertical } from "lucide-react";

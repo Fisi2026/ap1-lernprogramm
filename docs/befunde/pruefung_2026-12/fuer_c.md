@@ -82,3 +82,6 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - erledigt (KX2): alle Zeilen „für KX2“ (Testzahl 4293, Schnappschüsse, Bau), X17 (`freitext.ts` mit `finally`), Qualitätsgrenzen nachgezogen. Offen bleibt `offline.js` mit „Jetzt abgeben“ (für KX7, braucht Edge oder Chrome).
 - erledigt (CR2): Frage melden bei vollem Speicher (RO1). Voller `check.sh` nach CR2 grün, 4316 Tests, `v2/` gebaut; die Untergrenze 4293 in `4f_umbau.sh` kann das nächste Kontroll-Paket nachziehen.
 - CR2 (für CR3): `historieNachziehen` (`kern/simulation.ts`) ändert immer den letzten Eintrag. Prüfen, ob die Oberfläche eine zweite Simulation vor der Selbstbewertung der ersten zulässt.
+- erledigt (CR3): `historieNachziehen` – der Verdacht traf zu (zweiter Tab), behoben mit Test.
+- CR3 (für KX3): neue Tests in `neu/`, voller `check.sh` nach CR3 grün, `v2/` gebaut, Qualitätsgrenze nachgezogen (jscpd 13 auf 11); die Untergrenze der Testzahl in `4f_umbau.sh` nachziehen.
+- CR3 (für A3): Kopf „heute x/20“ rechnet nach Mitternacht erst nach dem nächsten Zeichnen neu (`App.tsx`), klein.

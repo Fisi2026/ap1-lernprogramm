@@ -1,7 +1,7 @@
 /* Der Kasten „Richtig wäre" unter einer gesperrten Eingabe.
 
    Gebaut zuerst in Bausteine.tsx (beschriftung, baukasten); seit N47 B (10.10.2026) auch
-   unter dropdown und zuordnung – Anlass Lerner-Meldung 5 (M01-486): nach einer falschen
+   unter dropdown und zuordnung, spaeter auch hotspot und reihenfolge – Anlass Lerner-Meldung 5 (M01-486): nach einer falschen
    Antwort stand rechts nur „Nicht richtig.", die Loesung lag in der Rueckseite unter dem
    Bild ausser Sicht. Er steht IMMER nach dem Pruefen, auch nach einer richtigen Antwort
    (Nutzer-Entscheid 10.10.). */

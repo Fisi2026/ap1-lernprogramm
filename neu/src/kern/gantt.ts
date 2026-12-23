@@ -116,7 +116,7 @@ export function loesungsweg(daten: GanttDaten): string[] {
 
 /** Wie eine Zelle des Balkenplans aussieht: Balken, Puffer oder leer.
     ⛔ Die drei Faelle stehen hier, nicht im Schirm: sie sind die Aussage des
-       Bildes (rot = kritisch, blau = Balken mit Puffer, grau = der Puffer). */
+       Bildes (rot = kritisch, hell = Balken mit Puffer, dunkelgrau = der Puffer). */
 export type Zelle = "kritisch" | "balken" | "puffer" | "leer";
 
 export function zelle(v: GanttVorgang, tag: number): Zelle {

@@ -1,7 +1,7 @@
 /* Einstellungen — N25 P2: aus shadcn-Bausteinen neu komponiert (E16).
 
    ⛔ Nicht die alte Karte je Wert nachgebaut, sondern nach Aufgabe gegliedert:
-      „Prüfung", „Üben", „Anzeige und Hilfe", „Gemeldete Fragen". Jede Zeile ist ein
+      „Prüfung", „Üben", „Anzeige und Hilfe", „Gemeldete Fragen", „Speicher", „Datenschutz". Jede Zeile ist ein
       `Field`: Titel, Erklärung, Bedienelement – und der Screenreader hört den Titel
       als NAMEN und die Erklärung als BESCHREIBUNG, nicht beides zusammengeklebt
       (Befund N25 P0: „BeideAP1-Stoff und AP2-Zusatz").
@@ -89,8 +89,7 @@ function useZahlEntwurf(ausStand: string, uebernimm: (eingabe: string) => void) 
 
 function AbschnittPruefung({ lernstand: { stand, aendere } }: { lernstand: StandHaken }) {
   const datum = stand.pruefungsdatum || "";
-  /* N32: die Uhr einmal beim Oeffnen lesen, nicht bei jedem Zeichnen (oxlint purity). Der
-     Abstand in Tagen aendert sich waehrend eines Besuchs der Einstellungen nicht. */
+  /* N32: die Uhr einmal beim Oeffnen lesen, nicht bei jedem Zeichnen (oxlint purity). */
   const [jetzt] = useState(Date.now);
   const tage = tageBis(datum, jetzt);
   const dauer = useZahlEntwurf(String(stand.simDauerMin || 0), (v) => {
@@ -110,8 +109,8 @@ function AbschnittPruefung({ lernstand: { stand, aendere } }: { lernstand: Stand
           {tage === null
             ? "Kein Termin gesetzt — der Kopf zeigt dann keine Tage an."
             : tage >= 0
-              ? `Noch ${tage} Tage.`
-              : `Der Termin liegt ${-tage} Tage zurück.`}
+              ? `Noch ${tage} ${tage === 1 ? "Tag" : "Tage"}.`
+              : `Der Termin liegt ${-tage} ${tage === -1 ? "Tag" : "Tage"} zurück.`}
         </FieldDescription>
       </Field>
       <FieldSeparator />

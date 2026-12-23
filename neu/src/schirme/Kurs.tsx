@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { abschnitte } from "@/kern/kursmd";
 import { KursAbschnitte } from "./KursAbschnitte";
 import { KURS, modulText } from "./kursmodul";
-import { useSprung } from "./useSprung";
+import { springeZu, useSprung } from "./useSprung";
 import { zurueck } from "@/huelle/useRoute";
 
 type GeheZu = (b: "kurs" | "start", frageId?: string | null, ziel?: string) => void;
@@ -54,7 +54,8 @@ export function Kurs({ ziel, geheZu }: { ziel: string | null; geheZu: GeheZu }) 
 
   useSprung(zid, da);
 
-  const springe = (a: string) => geheZu("kurs", null, a);
+  /* Derselbe Abschnitt noch einmal: die Adresse bleibt gleich, also hier springen (CR3, wie in `Kurzseiten`). */
+  const springe = (a: string) => { if (a === ziel && zid) springeZu(zid); else geheZu("kurs", null, a); };
 
   return (
     <div className="min-h-0 overflow-y-auto p-5" data-teil="kurs">

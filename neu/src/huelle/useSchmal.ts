@@ -1,5 +1,5 @@
 /* A68 (18.12.2026, Nutzer-Entscheid „unter 768 px"): schmaler Bildschirm = Handy hoch und quer.
-   Dort steht statt der Schiene links die untere Leiste, der Gebiets-Filter ist zugeklappt und die
+   Dort steht statt der Schiene links die untere Leiste, der Filter im Einstieg ist zugeklappt und die
    Statistik zeigt je Gebiet zwei Zeilen statt der Tabelle.
    ⚠️ Gemessen wird mit `matchMedia`, nicht mit Tailwind-Klassen allein: in jsdom wirken keine
       Klassen, und zwei `nav "Bereiche"` gleichzeitig im Baum brächen jeden Test, der die Schiene sucht.

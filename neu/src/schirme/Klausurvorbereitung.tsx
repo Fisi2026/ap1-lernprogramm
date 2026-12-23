@@ -7,7 +7,7 @@
    K2 (docs/plaene/PLAN_KLAUSUR2.md, 14.10.2026): geuebt wird das Klausur-Set –
    Verweise auf Pool-Fragen je Klausurthema, keine Kopien (K2-E3). Gezogen wird mit derselben Regel wie
    im Bereich Ueben (`kern/klausur.ts` → `ziehe`), gezeichnet mit denselben Teilen (`UebenKarte`,
-   `Serienzeile`, `Fussleiste` aus Ueben.tsx) – kein Nachbau.
+   `Serienzeile`, `Unterleiste` aus Ueben.tsx) – kein Nachbau.
    * K2-E11: Antworten zaehlen ganz normal (Lernstand, Fehler-Deck, Statistik, Bereitschaft).
    * K2-E17: alle Themen gemischt; Themen an-/abwaehlbar. Die Wahl gilt fuer die Sitzung (sie steht
      bewusst NICHT im Lernstand – kein neues Feld, keine Migration).

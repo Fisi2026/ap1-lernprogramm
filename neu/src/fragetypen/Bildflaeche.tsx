@@ -1,6 +1,6 @@
 /* Die Zeichenflaeche fuer alle SVG-Fragen.
 
-   ⛔ GEMESSEN AM 11.09.2026: 96 Fragen tragen ein SVG (bild, hotspot, beschriftung)
+   ⛔ GEMESSEN AM 11.09.2026: Rund 90 Fragen tragen ein SVG (bild, hotspot, beschriftung)
       mit **1762 fest verdrahteten Farbangaben und 0 ueber Token** — die Palette ist
       fuer hellen Grund gezeichnet (#2A2F39 dunkle Linien 486x, #fff Fuellungen 310x).
       Auf dem dunklen Grund waeren die Linien praktisch unsichtbar.

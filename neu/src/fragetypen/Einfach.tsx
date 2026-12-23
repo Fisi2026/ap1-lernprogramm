@@ -1,5 +1,5 @@
 /* Drei Typen, die sich eine Bauweise teilen — jeder liefert genau das, was
-   logik.js erwartet (belegt in kern/antwortform.ts):
+   `kern/bewertung.ts` erwartet (belegt in kern/antwortform.ts):
 
      fehlersuche  -> zeileIndex        (eine Zahl)
      mtf          -> [true, false, …]  (ein Feld von Wahrheitswerten)
@@ -10,7 +10,7 @@
 
    N25 P3: fehlersuche und szenario2 als Wahlkarten (RadioGroup, Karte aus
    Auswahl.tsx), mtf als ToggleGroup je Aussage. Die Rollen und Namen sind
-   Vertrag (eingabe.test.tsx): `radio` je Zeile, `radio` „Aussage i: wahr|falsch“,
+   Vertrag (testhilfe/eingabe.treiber.ts): `radio` je Zeile, `radio` „Aussage i: wahr|falsch“,
    `radiogroup` „Schritt 1|2“. */
 import { useId } from "react";
 import { cn } from "cn";

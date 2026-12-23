@@ -2,7 +2,7 @@
    SCHIRME, DIE ERST BEIM BETRETEN GELADEN WERDEN (N38 P3, E63)
 
    ►► Gemessen 28.09.2026: beim Start waren 121 von 209 KB JS ungenutzt; das
-      Auswerten des Einstiegs kostete 35–46 ms (4× CPU-Drossel). Diese acht
+      Auswerten des Einstiegs kostete 35–46 ms (4× CPU-Drossel). Diese
       Schirme braucht die Startseite nicht – sie kommen als eigene Chunks.
    ⚠️ Offline bleibt alles da: der Service Worker legt JEDE Bau-Datei in den
       Vorab-Cache (`sw/plugin.ts`), die Chunks eingeschlossen.

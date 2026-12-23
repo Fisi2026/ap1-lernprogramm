@@ -4,7 +4,7 @@
 
    N25 P3: Wahlkarten (shadcn „Choice Card“) wie in den Einstellungen – die ganze
    Karte ist anklickbar, der Knopf heißt genau wie die Option (Vertrag aus
-   eingabe.test.tsx: `radio`/`checkbox` mit Namen = Optionstext). Der Buchstabe
+   testhilfe/eingabe.treiber.ts: `radio`/`checkbox` mit Namen = Optionstext). Der Buchstabe
    davor ist Schmuck und bleibt für den Screenreader stumm. */
 import { useId, type ReactNode } from "react";
 import { cn } from "cn";

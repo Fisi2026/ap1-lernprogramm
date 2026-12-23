@@ -29,6 +29,10 @@ export interface VerlaufEintrag {
   /** E3 (08.12.2026, pruefer Fund 4): die Deck-Karte, fuer die diese Frage als Gegenstueck kam –
       hier abgelegt, sonst ist sie bei der Antwort weg. Fehlt bei allen anderen Ziehungen. */
   fuer?: string;
+  /** CR3: geprueft, aber noch nicht gebucht (die Selbsteinschaetzung fehlt). */
+  geprueft?: boolean;
+  /** CR3: die Nummer der Ziehung (`neuerVersuch`) – legt die Zahlen einer veraenderlichen Frage fest. */
+  versuch?: number;
 }
 
 export interface UebenZustand {
@@ -43,6 +47,9 @@ export interface UebenZustand {
   zufall: Zufallsaufgabe | null;
   /** Ob die oberste Karteikarte noch "live" ist (eine Zufallsaufgabe setzt es zurueck). */
   poolLive: boolean;
+  /** CR3: die live-Karte ist gebucht. Wer dann zurueckblaettert, findet sie danach als Karte aus dem Verlauf – sonst zaehlte
+      sie ein zweites Mal. */
+  beantwortet: boolean;
   /** Themen-Serie (#60): Kennungen mit Vorrang bei der naechsten Ziehung. */
   serie: string[];
   /** Das Angebot nach einer falschen Antwort – erst auf Klick wird daraus eine Serie. */
@@ -55,7 +62,7 @@ export interface UebenZustand {
 
 export const UEBEN_START: UebenZustand = {
   verlauf: [], idx: -1, herkunft: "deck", leer: false, zufall: null,
-  poolLive: false, serie: [], angebot: null, letzteThemen: [],
+  poolLive: false, beantwortet: false, serie: [], angebot: null, letzteThemen: [],
 };
 
 /** Was eine Ziehung ergeben hat – berechnet AUSSERHALB des Reducers (`zieheFuerUeben`). */
@@ -68,7 +75,9 @@ type Gezogen =
   | { art: "leer" };
 
 export type UebenAktion =
-  | { art: "gezogen"; ergebnis: Gezogen; serieVerbraucht: boolean }
+  | { art: "gezogen"; ergebnis: Gezogen; serieVerbraucht: boolean; versuch?: number }
+  | { art: "beantwortet" }
+  | { art: "geprueft" }
   | { art: "wechsle" }
   | { art: "zurueck" }
   | { art: "zurAktuellen" }
@@ -83,10 +92,12 @@ function nachZiehung(z: UebenZustand, a: Extract<UebenAktion, { art: "gezogen" }
     ...z,
     serie: a.serieVerbraucht ? z.serie.slice(1) : z.serie,
     angebot: null,
+    beantwortet: false,
     hinweis: a.ergebnis.art === "pool" ? a.ergebnis.hinweis : undefined,
   };
   const e = a.ergebnis;
-  if (e.art === "leer") return { ...basis, leer: true };
+  /* CR3: nichts mehr zu ziehen – die alte Karte geht weg, sonst liesse sie sich mit „Kann ich schon“ immer wieder buchen. */
+  if (e.art === "leer") return { ...basis, leer: true, zufall: null, poolLive: false };
   if (e.art === "zufall") {
     /* Eine Zufallsaufgabe kommt NICHT in den Verlauf: "Zurueck" fuehrt auf die letzte echte Frage. */
     return { ...basis, zufall: e.aufgabe, poolLive: false, herkunft: "generator", leer: false };
@@ -97,7 +108,10 @@ function nachZiehung(z: UebenZustand, a: Extract<UebenAktion, { art: "gezogen" }
     poolLive: true,
     letzteThemen: e.thema ? [...z.letzteThemen, e.thema].slice(-2) : z.letzteThemen,
     herkunft: e.herkunft,
-    verlauf: [...z.verlauf, e.fuer ? { id: e.id, antwort: undefined, fuer: e.fuer } : { id: e.id, antwort: undefined }],
+    verlauf: [...z.verlauf, {
+      id: e.id, antwort: undefined,
+      ...(e.fuer ? { fuer: e.fuer } : {}), ...(a.versuch === undefined ? {} : { versuch: a.versuch }),
+    }],
     idx: z.idx + 1,
     leer: false,
   };
@@ -112,11 +126,17 @@ export function uebenSchritt(z: UebenZustand, a: UebenAktion): UebenZustand {
          (wie vorher): sie wird erst mit der naechsten Ziehung wieder gezeigt. */
       return { ...UEBEN_START, herkunft: z.herkunft };
     case "zurueck":
-      return z.zufall ? { ...z, zufall: null } : { ...z, idx: Math.max(0, z.idx - 1) };
+      if (z.leer) return { ...z, leer: false };   // zur letzten echten Frage, wie nach einer Zufallsaufgabe
+      return z.zufall ? { ...z, zufall: null }
+        : { ...z, idx: Math.max(0, z.idx - 1), poolLive: z.poolLive && !z.beantwortet };
+    case "beantwortet":
+      return { ...z, beantwortet: true };
     case "zurAktuellen":
       return { ...z, idx: z.verlauf.length - 1 };
     case "antwortGemerkt":
       return { ...z, verlauf: z.verlauf.map((e, i) => (i === z.idx ? { ...e, antwort: a.antwort } : e)) };
+    case "geprueft":
+      return { ...z, verlauf: z.verlauf.map((e, i) => (i === z.idx ? { ...e, geprueft: true } : e)) };
     case "angebot":
       return angebotMoeglich(z, false) && a.ids.length ? { ...z, angebot: { frage: a.frage, ids: a.ids } } : z;
     case "serieStarten":
@@ -133,19 +153,19 @@ export function aktuellerEintrag(z: UebenZustand): VerlaufEintrag | undefined {
   return z.verlauf[z.idx];
 }
 
-/** Nur die NEUESTE Pool-Karte ist "live" und wird gebucht. */
+/** Nur die NEUESTE Pool-Karte ist "live" und wird gebucht – einmal (`beantwortet`). */
 export function istLive(z: UebenZustand): boolean {
   return !z.zufall && z.poolLive && z.idx === z.verlauf.length - 1;
 }
 
 /** "Zurueck" ist frei – bei einer Zufallsaufgabe nur, wenn es eine echte Frage davor gibt (N20a). */
 export function kannZurueck(z: UebenZustand): boolean {
-  return z.zufall ? z.verlauf.length > 0 : z.idx > 0;
+  return z.zufall || z.leer ? z.verlauf.length > 0 : z.idx > 0;
 }
 
 /** Steht man AM ENDE (dann "Naechste Frage", sonst "Zur aktuellen")? Bei einer Zufallsaufgabe immer. */
 export function amEnde(z: UebenZustand): boolean {
-  return !!z.zufall || z.idx === z.verlauf.length - 1;
+  return !!z.zufall || z.leer || z.idx === z.verlauf.length - 1;
 }
 
 /** #60: ein Serien-Angebot nur nach einer FALSCHEN Antwort, und nur, wenn weder eine Serie

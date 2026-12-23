@@ -1,5 +1,5 @@
 /* ============================================================================
-   N51 A7 (E075, 11.10.2026): FESTE Stichprobe fuer `eingabe.test.tsx`.
+   N51 A7 (E075, 11.10.2026): FESTE Stichprobe fuer `eingabe.1` bis `.4.test.tsx`.
 
    Vorher zog der Test „jede n-te Frage“ je Typ. Jede neue Frage im Pool
    verschob damit die ganze Auswahl – zweimal wurde der Test am 10.10. rot an

@@ -58,23 +58,9 @@ describe("Lueckentext – Anzeige", () => {
     expect(feld(1).value).toBe("");
   });
 
-  it("die Feldbreite folgt der Länge der ersten Lösung, mindestens 8, höchstens 24", () => {
-    const f = frage({
-      frage: "___ ___ ___ ___",
-      luecken: [["ab"], ["Zehnbuchst."], ["x".repeat(40)], []],
-    });
-    zeige({}, f);
-    const breite = (n: number) => feld(n, 4).size;
-    expect(breite(1)).toBe(8);      // 2 + 2 = 4 -> 8
-    expect(breite(2)).toBe(13);     // 11 + 2
-    expect(breite(3)).toBe(24);     // gedeckelt
-    expect(breite(4)).toBe(8);      // keine Lösung
-  });
-
-  it("Breite genau an den Grenzen: 6 Zeichen → 8, 22 Zeichen → 24", () => {
-    zeige({}, frage({ frage: "___ ___", luecken: [["123456"], ["x".repeat(22)]] }));
-    expect(feld(1).size).toBe(8);
-    expect(feld(2).size).toBe(24);
+  it("CR3: alle Felder sind gleich breit – die Breite verrät die Länge der Lösung nicht", () => {
+    zeige({}, frage({ frage: "___ ___ ___ ___", luecken: [["ab"], ["Zehnbuchst."], ["x".repeat(40)], []] }));
+    expect([1, 2, 3, 4].map((n) => feld(n, 4).size)).toEqual([18, 18, 18, 18]);
   });
 });
 

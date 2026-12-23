@@ -4,7 +4,7 @@
    Fuenf Felder je Vorgang: FAZ, FEZ, SAZ, SEZ, GP. Die Dauer steht vorgegeben in
    der Mitte, der freie Puffer wird nicht abgefragt (Nutzer-Entscheid 22.07.2026).
 
-   ⛔ Gerechnet wird in logik.js, geordnet in `kern/netzplan.ts` — auch die
+   ⛔ Gerechnet wird in `kern/generatoren.ts`, geordnet in `kern/netzplan.ts` — auch die
       Anordnung der Knoten, weil sie aus den Abhaengigkeiten folgt und nicht aus
       dem Geschmack. Hier wird nur gezeichnet.
    ⚠️ Der kritische Weg wird ERST NACH DEM PRUEFEN hervorgehoben: vorher waere er

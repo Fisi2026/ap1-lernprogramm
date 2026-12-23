@@ -31,7 +31,7 @@ export function Diagramm({ frage, antwort, aufAntwort, gesperrt, aufgegeben, nur
           {offen.length > 0 && !aufgegeben && (
             <p className="text-[0.8125rem] text-muted-foreground">
               {`Nicht zugeordnet: ${offen.join(", ")}.`}
-              {!nurAnzeige && " Hast du damit etwas aus der Lösung gleichwertig dargestellt, hake es dort an."}
+              {!nurAnzeige && !a.fertig && " Hast du damit etwas aus der Lösung gleichwertig dargestellt, hake es dort an."}
             </p>
           )}
           <Bestaetigung urteile={neuUrteile(frage, antwort)} texte={texte} maximum={neuMaximum(frage)} antwort={a}

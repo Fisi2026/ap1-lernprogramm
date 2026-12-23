@@ -60,6 +60,9 @@ export class Bereichsgrenze extends Component<Props, Zustand> {
 
   override render(): ReactNode {
     if (!this.state.abgestuerzt) return this.props.children;
+    /* CR3: stuerzt die Startseite selbst ab, fuehrte der Knopf nirgendwohin (gleicher `key`). */
+    const zurStart = this.props.bereich === "start" ? null
+      : <Button variant="outline" onClick={this.props.zurStart}>Zur Startseite</Button>;
     if (this.state.ladefehler) {
       return (
         <div role="alert" className="grid place-items-center p-10">
@@ -70,7 +73,7 @@ export class Bereichsgrenze extends Component<Props, Zustand> {
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
               <Button onClick={this.laden}>Neu laden</Button>
-              <Button variant="outline" onClick={this.props.zurStart}>Zur Startseite</Button>
+              {zurStart}
             </div>
           </div>
         </div>
@@ -86,7 +89,7 @@ export class Bereichsgrenze extends Component<Props, Zustand> {
           <p className="text-muted-foreground" aria-live="polite">{BERICHT_TEXT[this.state.bericht]}</p>
           <div className="flex flex-wrap gap-2 pt-1">
             <Button onClick={this.laden}>Neu laden</Button>
-            <Button variant="outline" onClick={this.props.zurStart}>Zur Startseite</Button>
+            {zurStart}
           </div>
         </div>
       </div>

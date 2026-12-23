@@ -128,6 +128,13 @@ function Artwahl({ name, arten, art, gesperrt, aufArt }: {
   );
 }
 
+/** CR3: eine Art ohne Multiplizitaet nimmt sie mit weg – sonst blieb sie unsichtbar in Antwort und Zeichnung stehen. */
+function mitArt(k: Kante, art: string, hatKard: boolean): Kante {
+  const neu = { ...k, art };
+  if (!hatKard) delete neu.kard;
+  return neu;
+}
+
 function KantenZeile({ nr, kante, neu, palette, gesperrt, wahl, aufKante, aufLoeschen }: Rahmen & {
   nr: number; kante: Kante; neu: boolean; wahl: ReadonlyArray<{ id: string; name: string }>;
   aufKante: (k: Kante) => void; aufLoeschen: () => void;
@@ -153,7 +160,7 @@ function KantenZeile({ nr, kante, neu, palette, gesperrt, wahl, aufKante, aufLoe
       {ende("von", 0)}
       <div className="flex items-center gap-1.5">
         {palette.kanten.size > 1 && (
-          <Artwahl name={`${name}: Art`} arten={palette.kanten} art={kante.art} gesperrt={gesperrt} aufArt={(x) => aufKante({ ...kante, art: x })} />
+          <Artwahl name={`${name}: Art`} arten={palette.kanten} art={kante.art} gesperrt={gesperrt} aufArt={(x) => aufKante(mitArt(kante, x, !!palette.kanten.get(x)?.kard))} />
         )}
         <Textfeld name={`${name}: Name`} sicht={art?.nameTitel ?? "Name der Verbindung"} wert={kante.name ?? ""} gesperrt={gesperrt}
                   aufWert={(w) => aufKante(nurWennVoll({ ...kante, name: w }))} />

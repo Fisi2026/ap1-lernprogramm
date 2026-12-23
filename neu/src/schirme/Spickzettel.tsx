@@ -1,5 +1,5 @@
 /* ============================================================================
-   DER SPICKZETTEL — NEUN ABSCHNITTE, EINE SUCHE
+   DER SPICKZETTEL — ABSCHNITTE, EINE SUCHE
 
    ⛔ Gerechnet und geordnet wird in `kern/spickzettel.ts`; hier wird nur
       gezeichnet. Die Regeln der alten App (`sSpickzettel`) bleiben dieselben:
@@ -156,12 +156,8 @@ export function Spickzettel({ ziel = null }: { ziel?: string | null }) {
             {treffer.map((s) => (
               /* `key` ist der TITEL, nicht der Index - Identitaet statt Platz.
                  ⚠️ GEMESSEN 15.09.2026, damit hier keine Behauptung steht: eine
-                 Sabotage auf `key={i}` bleibt GRUEN, und das ist richtig so. Der
-                 Klappzustand lebt im DOM, und die Suche wirft jeden Abschnitt
-                 heraus, der nicht trifft - danach ist er ohnehin weg, mit jedem
-                 Schluessel. **Das ist eine Ordnungsfrage, keine Zusicherung**; wer
-                 den Zustand ueber die Suche retten will, muss ihn in den Stand
-                 nehmen, und das ist ein eigener Entscheid. */
+                 Sabotage auf `key={i}` bleibt GRUEN, und das ist richtig so: Der
+                 Klappzustand liegt in `offen` und haengt am `value`, nicht am `key`. */
               <AccordionItem key={s.titel} value={s.titel} ref={s.titel === ziel ? zielRef : undefined}
                              className="rounded-lg border bg-card px-4 py-1">
                 <AccordionTrigger className="font-semibold text-foreground">

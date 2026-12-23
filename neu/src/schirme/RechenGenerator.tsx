@@ -3,17 +3,15 @@
 
    Beim Ueben streut die Ziehung jede vierte Runde eine Zufallsaufgabe ein — die
    Art wuerfelt sie. Hier WAEHLT der Lerner: eine Art anklicken, rechnen,
-   Loesungsweg lesen, naechste Aufgabe. Dieselben Generatoren aus `L.GENERATOREN`,
+   Loesungsweg lesen, naechste Aufgabe. Dieselben Generatoren (`kern/generatoren.ts`),
    dieselbe Pruefung mit `gradeLuecke`, dieselbe Karte.
 
    ⛔ GEBUCHT WIRD HIER ANDERS: nur die `GEN:`-Zeile und der Tageszaehler, kein
       Modul und kein Thema (`verbucheAufGeneratorschirm`, Herleitung dort). Wer
       sich die Art aussuchen darf, darf damit nicht seine Trefferquote faerben.
    ⚠️ `netzplan` fehlt in der Liste — genau wie in der alten App (`sGenerator`
-      filtert ihn heraus): die Aufgabe braucht ein eigenes Zeichenwerk. Die alte
-      App setzt daneben einen Knopf ins Netzplan-Training; der Bereich `netzplan`
-      ist im Neubau noch nicht gebaut und sagt das selbst, deshalb steht hier
-      kein Knopf, der ins Leere zeigt.
+      filtert ihn heraus): die Aufgabe braucht ein eigenes Zeichenwerk und
+      hat den eigenen Bereich `netzplan` (`Netzplan.tsx`).
    ============================================================================ */
 import { useState } from "react";
 import { Card } from "@/components/ui/card";

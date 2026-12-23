@@ -20,7 +20,7 @@ export function Zuordnung({ frage, antwort, aufAntwort, gesperrt }: EingabeProps
   /* N32: useMemo, weil das Feld sonst bei jedem Zeichnen neu entsteht und das useMemo darunter
      wirkungslos machte (oxlint exhaustive-deps). */
   const paare = useMemo(
-    () => listeVon(frage.paare, istPaar) ?? [],   // N38 Q1: gemessen – alle 104 Zuordnungen im Bestand bestehen
+    () => listeVon(frage.paare, istPaar) ?? [],   // N38 Q1: gemessen – alle Zuordnungen im Bestand bestehen
     [frage.paare],
   );
   const stand: Record<number, number> = tabelleVon(antwort, istZahl);   // N38 Q1: vorher behauptet

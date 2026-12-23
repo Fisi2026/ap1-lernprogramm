@@ -26,7 +26,7 @@ import { Statistik } from "@/schirme/Statistik";
 import { Markiert } from "@/schirme/Markiert";
 import { browserAblage, sendeAusstehende } from "@/kern/meldeversand";
 import { Tagesserie } from "@/schirme/Tagesserie";
-/* N38 P3: diese erst beim Betreten (`huelle/faulschirme.tsx`). */
+/* N38 P3: diese erst beim Betreten (`huelle/faulschirme.ts`). */
 import { Einstellungen, Meldungsliste, Spickzettel, RechenGenerator, Glossar, Gantt, Netzplan, Simulation, Kurs, Kurzseiten, Fehlerdeck, Suche } from "@/huelle/faulschirme";
 import { Klausurvorbereitung } from "@/schirme/Klausurvorbereitung";
 import type { SerienLauf } from "@/schirme/serienlauf";

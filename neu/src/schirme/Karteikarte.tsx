@@ -1,6 +1,6 @@
 /* Die Karteikarte — eine gestellte Frage mit Eingabe, Pruefen und Rueckseite.
    N32 (23.09.2026): aus Ueben.tsx herausgezogen (die Datei hatte 722 Zeilen). Inhalt unveraendert;
-   benutzt von Ueben, Tagesserie, Markiert und Einzelfrage.
+   benutzt von Ueben, Tagesserie, Einzelfrage und ueber `Rundenlauf` von Markiert, Fehler-Deck, Kurzuebung und Lernplan.
    N38 Q2 (30.09.2026): der ABLAUF (wann gebucht wird, genau einmal) steht als reiner Reducer in
    `kern/kartenablauf.ts` (DOM-frei getestet); die Teile der Karte sind Unterkomponenten. Die
    Gruende der Regeln stehen dort, die Fehler, die sie beheben, hier am Zeichnen. */
@@ -35,6 +35,7 @@ import { instanziiere } from "@/kern/instanz";
 import { abrufGilt, bildBeschriftung } from "@/kern/schalter";
 import { typHilfeFuer, hilfeTyp, blendeHilfeAus } from "@/kern/typhilfe";
 import { beurteilerFuer, kartenBewerterTyp, mitAufgegeben, type kartenStart, type KartenAktion } from "@/kern/kartenablauf";
+import { bestaetigbar, istOffen } from "@/kern/teilpunkte";
 import { BESTAETIGUNG } from "@/kern/typdaten";
 import { leseAntwort } from "@/kern/neutypen/vertrag";
 import type { Herkunft } from "@/kern/ziehen";
@@ -52,20 +53,25 @@ interface KarteProps {
   hinweis?: HerkunftHinweis | undefined;
   /** fehlt bei einer Frage aus dem Verlauf: dann wird nichts gebucht. */
   buche?: ((frage: Frage, korrekt: boolean, opt?: { keinFehlerDeck?: boolean }) => void) | undefined;
-  /** Die damals gegebene Antwort — nur bei einer Karte aus dem Verlauf. */
+  /** Die Antwort aus dem Verlauf; an einer noch offenen Karte die bisherige Eingabe. */
   antwortAusVerlauf?: unknown;
+  /** CR3: die Nummer der Ziehung (`neuerVersuch`), sie legt die Zahlen veraenderlicher Fragen fest. */
+  versuch?: number | undefined;
   /** Meldet jede Eingabe nach oben, damit der Verlauf sie behaelt. */
   aufAntwortGemerkt?: ((antwort: unknown) => void) | undefined;
+  /** CR3: „geprueft“ geht nach oben und kommt zurueck – wer vor der Selbsteinschaetzung blaettert, findet die Karte so wieder. */
+  aufGeprueft?: (() => void) | undefined;
+  schonGeprueft?: boolean | undefined;
   /** Meldet das Ergebnis nach oben — genau einmal je Karte, gleichzeitig mit
       dem Verbuchen. Daran haengt das Serien-Angebot (#60). */
   aufErgebnis?: ((frage: Frage, korrekt: boolean) => void) | undefined;
   /** Lernstand für Stern und Melden (N20a). Fehlt er, gibt es beides nicht. */
   merk?: MerkHaken | undefined;
   /** N24: die Abruf-Übung (#98, `abrufAn`). ⛔ Nur die Übungswege reichen sie
-      durch — Üben, Tagesserie, Markiert. Die Einzelfrage lässt sie weg (E15). */
+      durch, die Einzelfrage nicht (E15). */
   abruf?: boolean;
   /** „Kann ich schon“ (25.11.2026, kern/gekonnt.ts): zur naechsten Frage. ⛔ Nur die Uebungswege
-      reichen es durch – Üben, Tagesserie, Markiert. Fehlt es, gibt es keinen der beiden Knoepfe. */
+      reichen es durch, die Einzelfrage nicht. Fehlt es, gibt es keinen der beiden Knoepfe. */
   ueberspringen?: (() => void) | undefined;
 }
 
@@ -75,7 +81,8 @@ interface KarteProps {
     ist (zweimal auf eine Selbsteinschaetzung klicken), braucht `freitext`. */
 export function Karteikarte({
   frage: roh, nummer, herkunft, hinweis, buche, antwortAusVerlauf, aufAntwortGemerkt, aufErgebnis, merk, abruf = false,
-  ueberspringen,
+  aufGeprueft, schonGeprueft,
+  ueberspringen, versuch,
 }: KarteProps) {
   /* ⛔⛔ EINE KARTE AUS DEM VERLAUF IST BEREITS BEANTWORTET, UND SIE MUSS AUCH SO
      AUSSEHEN. Gefunden am 14.09.2026 vom Schirm-Test: sie wurde als frische Karte
@@ -86,16 +93,16 @@ export function Karteikarte({
         Verlauf haelt sie mit (`VerlaufEintrag`). Vorher stand hier nur die
         Loesung, und gerade bei `freitext` fehlte damit das, worauf es ankommt. */
   const ausVerlauf = herkunft === "verlauf";
-  /* ⛔ DIE GESTELLTE FRAGE, NICHT DIE POOL-FRAGE. 27 Fragen tragen `variablen`
-     und 2 `varianten` — ihr Text traegt Platzhalter, ihre Schritte Formeln.
+  /* ⛔ DIE GESTELLTE FRAGE, NICHT DIE POOL-FRAGE. Einige Fragen tragen `variablen`
+     oder `varianten` — ihr Text traegt Platzhalter, ihre Schritte Formeln.
      Ohne diese Zeile stuende woertlich "{dauerA}" auf der Karte und keine
      Eingabe koennte richtig sein. Fuer alle anderen ist es ein Durchreicher.
      ⚠️ useMemo, nicht bei jedem Zeichnen: sonst wuerfelt die Frage unter der
         laufenden Eingabe neue Zahlen. Der Schluessel ist die Frage selbst —
         die Karte bekommt in Ueben() ohnehin ein frisches `key` je Frage. */
-  const frage = useMemo(() => instanziiere(roh), [roh]);
+  const frage = useMemo(() => instanziiere(roh, versuch), [roh, versuch]);
   const { zustand, tu: schalte, kannIchSchon } = useKartenbuchung({
-    frage, poolId: roh.id, ausVerlauf, antwortAusVerlauf, buche, aufAntwortGemerkt, aufErgebnis, merk, ueberspringen,
+    frage, poolId: roh.id, ausVerlauf, antwortAusVerlauf, schonGeprueft, aufGeprueft, buche, aufAntwortGemerkt, aufErgebnis, merk, ueberspringen,
   });
   const { antwort, geprueft, aufgedeckt } = zustand;
   const tu = (a: KartenAktion) => {
@@ -192,7 +199,8 @@ function Antwortbereich(props: AntwortProps & { verdeckt: boolean }) {
     <>
       {/* N32: createElement, weil `Eingabe` aus dem Register kommt (stabil je Typ) -
           als JSX-Variable hielt oxlint sie fuer eine im Zeichnen gebaute Komponente. */}
-      {createElement(Eingabe, { frage, antwort, gesperrt: geprueft, aufgegeben: props.zustand.aufgegeben, nurAnzeige: props.ausVerlauf,
+      {createElement(Eingabe, { frage, antwort, gesperrt: geprueft, aufgegeben: props.zustand.aufgegeben,
+                                nurAnzeige: props.ausVerlauf || (props.zustand.gebucht && istOffen(frage) && !bestaetigbar(frage)),
                                 aufAntwort: (a: unknown) => tu({ art: "antwort", antwort: a }), bildtext })}
       {geprueft ? <NachDemPruefen {...props} /> : <Pruefleiste {...props} />}
       {/* N26 T4: der Rechner unter den Eingabefeldern bei den Rechen-Typen; K3-E65 / P7 (Meldung 15):
@@ -249,7 +257,9 @@ function Stern({ id, merk }: { id: string; merk: MerkHaken }) {
 /** „Kann ich schon“ vor der Antwort (25.11.2026). */
 function KannIchSchon({ onClick }: { onClick: () => void }) {
   return (
-    <Button variant="outline" onClick={onClick}
+    <Button variant="outline"
+            /* CR3: Der zweite Klick eines Doppelklicks traf schon die naechste, ungesehene Karte. */
+            onClick={(e) => { if (e.detail < 2) onClick(); }}
             title="Zählt als richtig und kommt beim Üben nicht mehr – zurückholen unter „Markierte Fragen“">
       Kann ich schon
     </Button>
@@ -293,8 +303,7 @@ function Fragenseite({ frage, herkunft, hinweis, merk, bildtext, fuss, breit = f
         <Fragetext frage={frage} tooltips={!!merk?.stand.glossarTip}
                    className="max-w-[62ch] text-[1.0625rem] leading-relaxed" />
       )}
-      {/* ⛔ 96 Fragen tragen ein SVG. Bisher wurde es GAR NICHT gezeigt — die
-          bild-Fragen liefen ohne ihr Bild. Siehe Bildflaeche.tsx zum Grund
+      {/* ⛔ Das Bild gehoert zur Frage. Siehe Bildflaeche.tsx zum Grund
           fuer die helle Flaeche. */}
       {"svg" in frage && typeof frage.svg === "string" && !ZEICHNUNG_IST_EINGABE.has(wirkTyp(frage)) ? (
         <Bildflaeche svg={frage.svg} klasse="mt-4 max-w-[62ch]" beschriftung={bildtext} />

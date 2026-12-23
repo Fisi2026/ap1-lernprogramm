@@ -19,7 +19,7 @@ import type { EingabeProps } from "./vertrag";
 import { istText, istWahrheit, listeAus, listeVon } from "@/kern/pruefe";
 
 /* N25 P3: Table + Input (trace), Table + Checkbox (kreuztabelle). Die Namen
-   „<Spalte>, Zelle r“ und „<Zeile> — <Spalte>“ sind Vertrag (eingabe.test.tsx).
+   „<Spalte>, Zelle r“ und „<Zeile> — <Spalte>“ sind Vertrag (testhilfe/eingabe.treiber.ts).
    shadcns Table bringt den waagrechten Scroll-Rahmen selbst mit. */
 const ZELLE = "h-8 min-w-[4.5rem] px-2 font-mono text-[0.8125rem] disabled:opacity-80";
 

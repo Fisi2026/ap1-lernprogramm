@@ -7,7 +7,7 @@
       unsichtbar (`Updatehinweis.tsx`). So wird nie mitten im Lauf umgeschaltet.
    ►► Neu geladen wird nur der Tab, der geklickt hat. Ein ANDERER Tab bekommt
       „aktiv" und zeigt den Hinweis selbst – sein laufender Code bleibt, bis
-      der Lerner dort klickt (alles Noetige ist beim Start geladen).
+      der Lerner dort klickt (fehlt dann ein nachgeladener Schirm: `kern/ladefehler.ts`).
    ⚠️ Die ERSTE Installation loest auch `controllerchange` aus (clients.claim);
       das ist keine neue Fassung und wird uebergangen.
    ►► BEIM START (Nutzer-Entscheid 25.11.2026, BUILD_LOG 277): wartet schon beim Laden der Seite eine
@@ -30,6 +30,16 @@ export interface SwUmgebung {
   umschaltenWennAllein?(w: ServiceWorker): Promise<boolean>
 }
 
+/** Meldet jede fertig installierte Fassung. CR3: auch eine, die beim Registrieren schon installiert wird – sonst fehlte der Hinweis. */
+function beobachte(reg: ServiceWorkerRegistration, installiert: (w: ServiceWorker) => void): void {
+  const pruefe = () => {
+    const neu = reg.installing
+    neu?.addEventListener("statechange", () => { if (neu.state === "installed") installiert(neu) })
+  }
+  reg.addEventListener("updatefound", pruefe)
+  pruefe()
+}
+
 export function erzeugeAktualisierung(u: SwUmgebung | null) {
   let stufe: Stufe = "keine"
   let wartend: ServiceWorker | null = null
@@ -50,6 +60,7 @@ export function erzeugeAktualisierung(u: SwUmgebung | null) {
       setze("aktiv")
     })
     const reg = await c.register(swAdresse(url), { scope })
+    beobachte(reg, (w) => { if (c.controller) bereit(w) })
     if (reg.waiting && c.controller) {
       const w = reg.waiting
       let selbst = false
@@ -58,15 +69,8 @@ export function erzeugeAktualisierung(u: SwUmgebung | null) {
         selbst = await u.umschaltenWennAllein(w).catch(() => false)
         if (!selbst) angefordert = false
       }
-      if (!selbst) bereit(w)
+      if (!selbst) bereit(reg.waiting ?? w)   // waehrend der Frage kann eine noch neuere fertig geworden sein
     }
-    reg.addEventListener("updatefound", () => {
-      const neu = reg.installing
-      if (!neu) return
-      neu.addEventListener("statechange", () => {
-        if (neu.state === "installed" && c.controller) bereit(neu)
-      })
-    })
     u.beiSichtbar(() => { void reg.update().catch(() => undefined) })
   }
 

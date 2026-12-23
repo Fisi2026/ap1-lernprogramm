@@ -31,7 +31,7 @@ import { istSchmal, useSchmal } from "@/huelle/useSchmal";
 import type { Frage, SimKarte } from "@/daten/typen";
 import { FRAGEN } from "@/daten/laden";
 import { FAELLE } from "@/daten/faelle";
-import { eingabeFuer, wirkTyp, ZEICHNUNG_IST_EINGABE } from "@/fragetypen/register";
+import { eingabeFuer, wirkTyp, FRAGETEXT_IST_EINGABE, ZEICHNUNG_IST_EINGABE } from "@/fragetypen/register";
 import { Bildflaeche } from "@/fragetypen/Bildflaeche";
 import { bildBeschriftung } from "@/kern/schalter";
 import { instanziiere } from "@/kern/instanz";
@@ -51,6 +51,8 @@ import { uhrzeit } from "./uhrzeit";
 import { neuerMischer } from "@/kern/anzeige";
 import { beantwortet, liesLauf, merkeLauf, vergissLauf } from "@/kern/simmerker";
 import { MischKontext } from "@/fragetypen/mischung";
+
+const ortVon = (a: Auswertung) => (a.platz === undefined ? undefined : { platz: a.platz, zeitSek: a.zeitSek });
 
 /** Meldet den anderen Tabs, dass hier eine Pruefung laeuft. */
 function useLaufmeldung(quelle: StandHaken["quelle"], laeuft: boolean) {
@@ -110,12 +112,8 @@ export function Simulation({ lernstand, pool }: {
   const [mischer, setzeMischer] = useState(() => neuerMischer());
   const { angefangen, setzeFort, vergiss } = useAngefangen(lauf, schritt);
 
-  /* ⛔ Die Abgabe haengt an der Uhr, und die Uhr laeuft in einem Effekt. Damit der
-     Effekt nicht bei jeder Antwort neu aufgesetzt wird, liegt die Abgabe in einem
-     Ref — sonst startete die Uhr bei jedem Tastendruck von vorn.
-     N32: der Ref wurde im Zeichnen beschrieben (oxlint refs). Jetzt ist die Abgabe eine
-     gewoehnliche Funktion fuer den Knopf, und die Uhr ruft sie ueber ein Effekt-Ereignis
-     (React 19.2) - es sieht immer den neuesten Lauf und ist keine Abhaengigkeit. */
+  /* Die Abgabe ist eine gewoehnliche Funktion fuer den Knopf; die Uhr ruft sie ueber ein Effekt-Ereignis
+     (`useUhr`, React 19.2) - es sieht immer den neuesten Lauf und ist keine Abhaengigkeit. */
 
   function starte() {
     const b = bereiteLauf(stand, anzahl, vorschau, pool ?? FRAGEN, FAELLE, Date.now());
@@ -135,10 +133,10 @@ export function Simulation({ lernstand, pool }: {
 
   function abgeben() {
     if (!lauf) return;
-    const a = werteAus(lauf, restSek);
+    const a = werteAus(lauf, restZeit(lauf, Date.now()));   // CR3: `restSek` ist nach einem Ruhezustand der Stand des letzten Ticks
     lernstand.aendere((s) => verbucheSimulation(s, a.fragen, a.teil, a.erg, a.zeitSek, Date.now(), {}, a.antworten));
     vergissLauf();
-    schritt({ art: "abgegeben", auswertung: a });
+    schritt({ art: "abgegeben", auswertung: { ...a, platz: lernstand.quelle.zustand().stand.simHistorie.length - 1 } });
   }
   useUhr(lauf, schritt, abgeben);
 
@@ -147,7 +145,7 @@ export function Simulation({ lernstand, pool }: {
     if (!fertig) return;
     const neu = mitSelbst(fertig, i, wert);
     const vorher = fertig.selbst[i];
-    lernstand.aendere((s) => verbucheSelbstbewertung(s, fertig.fragen[i]!, vorher, wert, neu.erg));
+    lernstand.aendere((s) => verbucheSelbstbewertung(s, fertig.fragen[i]!, vorher, wert, neu.erg, Date.now(), ortVon(fertig)));
     schritt({ art: "selbst", i, wert });
   }
 
@@ -155,7 +153,7 @@ export function Simulation({ lernstand, pool }: {
   function bestaetige(i: number, antwort: unknown) {
     const neu = fertig && mitBestaetigt(fertig, i, antwort);
     if (!neu || neu === fertig) return;
-    if (!offenNeu(neu.fragen[i]!, neu.antworten[i])) lernstand.aendere((s) => verbucheBestaetigung(s, neu.fragen[i]!, fertig.antworten[i], neu.antworten[i], neu.teil[i] ?? 0, neu.erg));
+    if (!offenNeu(neu.fragen[i]!, neu.antworten[i])) lernstand.aendere((s) => verbucheBestaetigung(s, neu.fragen[i]!, fertig.antworten[i], neu.antworten[i], neu.teil[i] ?? 0, neu.erg, Date.now(), ortVon(fertig)));
     schritt({ art: "bestaetigt", i, antwort });
   }
 
@@ -505,7 +503,10 @@ function Fragekarte({
   const bildtext = bildBeschriftung(frage, ariaAltTexte);
   return (
     <Card className="px-5 py-4">
-      <p className="mb-4 max-w-[80ch] text-[1.0625rem] leading-relaxed">{frage.frage}</p>
+      {/* CR3: beim Lückentext traegt die Eingabe den Fragetext – hier stand er sonst doppelt. */}
+      {!FRAGETEXT_IST_EINGABE.has(wirkTyp(frage)) && (
+        <p className="mb-4 max-w-[80ch] text-[1.0625rem] leading-relaxed whitespace-pre-wrap">{frage.frage}</p>
+      )}
       {/* ⛔ N23: die Zeichnung fehlte hier GANZ — `bild` ist simAuto, also kommen
           Bildfragen in der Pruefung vor und liefen ohne ihr Bild (derselbe Fehler
           wie im Uebungsschirm vor N19). Tooltips gibt es hier bewusst nicht. */}
@@ -624,7 +625,7 @@ function FragenUeberblick({ a, ariaAltTexte, aufSelbst, aufBestaetigt }: {
           ⚠️ Zugeklappt steht die Erklaerung NICHT im DOM (anders als `<details>`). */}
       <Accordion type="multiple" className="flex flex-col gap-2">
         {a.fragen.map((f, i) => (
-          // oxlint-disable-next-line react/no-array-index-key -- Balken ohne Zustand; das Fenster der letzten 12 verschiebt sich, der Index genuegt
+          // oxlint-disable-next-line react/no-array-index-key -- die Fragen einer Auswertung wechseln ihre Reihenfolge nie
           <AccordionItem key={f.id + "-" + i} value={f.id + "-" + i} className="rounded-lg border px-4">
             <AccordionTrigger className="py-2.5 text-[0.875rem] font-normal">
               <span>
@@ -636,7 +637,7 @@ function FragenUeberblick({ a, ariaAltTexte, aufSelbst, aufBestaetigt }: {
               </span>
             </AccordionTrigger>
             <AccordionContent>
-            <p className="mt-2 max-w-[80ch] text-[0.875rem] leading-relaxed">{f.frage}</p>
+            <p className="mt-2 max-w-[80ch] text-[0.875rem] leading-relaxed whitespace-pre-wrap">{f.frage}</p>
             {/* ⚠️ KEINE "Deine Antwort / Richtig"-Zeile: die alte App baut sie
                 fuer genau fuenf Typen aus typspezifischen Feldern zusammen und
                 laesst sie bei allen anderen weg. Diese Zeile hier nachzubauen
@@ -684,7 +685,7 @@ function AuswertungsEingabe({ roh, antwort, ariaAltTexte, selbst, aufSelbst, auf
         antwort: offen
           ? { ...(antwort && typeof antwort === "object" ? antwort : { text: "" }), selbst: selbstFuerEingabe(selbst) }
           : antwort,
-        gesperrt: true, nurAnzeige: !offenNeu(roh, antwort), bildtext: bildBeschriftung(frage, ariaAltTexte),
+        gesperrt: true, nurAnzeige: !offen && !offenNeu(roh, antwort), bildtext: bildBeschriftung(frage, ariaAltTexte),
         aufAntwort: offen
           ? (neu: unknown) => { const w = selbstAnteil(neu); if (w !== undefined) aufSelbst(w); }
           : bestaetigen ? aufBestaetigt : () => {},

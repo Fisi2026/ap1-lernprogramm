@@ -1,7 +1,6 @@
-/* Welche Typen die neue Oberflaeche schon zeichnen kann.
+/* Welche Typen die Oberflaeche zeichnen kann – heute alle im Bestand.
 
-   ⚠️ Diese Liste ist mit Absicht kurz und waechst Typ fuer Typ. Ein Typ steht
-      erst drin, wenn seine Eingabe gebaut UND ihre Antwortform an den echten
+   ⚠️ Ein neuer Typ steht erst drin, wenn seine Eingabe gebaut UND ihre Antwortform an den echten
       Fragen belegt ist. Alles andere zeigt in der Karte einen Platzhalter, der
       sagt was fehlt — statt so zu tun, als sei es fertig. */
 import { MC, Mehrfach } from "./Auswahl";

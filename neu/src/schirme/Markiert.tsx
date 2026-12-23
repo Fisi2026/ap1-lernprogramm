@@ -14,7 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item";
 import { frageMitId } from "@/daten/laden";
-import { markierteIds, verwaisteMarkierungen, entferneMarkierung, modulName } from "@/kern/markiert";
+import { istMarkiert, markierteIds, verwaisteMarkierungen, entferneMarkierung, modulName } from "@/kern/markiert";
 import { teilAus } from "@/kern/wichtigkeit";
 import { notizFuer, notizIds, setzeNotiz } from "@/kern/notiz";
 
@@ -68,6 +68,8 @@ export function Markiert({ lernstand, oeffneFrage }: { lernstand: StandHaken; oe
   const { stand, aendere } = lernstand;
   const ids = markierteIds(stand, nachId);
   const verwaist = verwaisteMarkierungen(stand, nachId);
+  /* CR3: „Noch nichts markiert.“ stimmte nicht, wenn die Markierungen im anderen Teil liegen. */
+  const andere = Object.keys(stand.markiert ?? {}).filter((id) => istMarkiert(stand, id) && nachId(id)).length - ids.length;
   /* Die Übungsrunde: feste Reihenfolge beim Start, danach unabhängig davon,
      ob in der Runde Markierungen entfernt werden. */
   const [runde, setRunde] = useState<string[] | null>(null);
@@ -88,10 +90,16 @@ export function Markiert({ lernstand, oeffneFrage }: { lernstand: StandHaken; oe
         <p className="text-[0.8125rem]">
           Markiert (im eingestellten Prüfungsteil {TEIL_NAME[teilAus(stand.uebenAP)]}): <b className="tabular-nums">{ids.length}</b>
         </p>
+        {andere > 0 && (
+          <p className="text-[0.8125rem] text-muted-foreground" data-teil="markiert-andere">
+            {andere === 1 ? "Eine weitere markierte Frage gehört" : `${andere} weitere markierte Fragen gehören`} zum anderen
+            Prüfungsteil. Du siehst sie, wenn du den Prüfungsteil in den Einstellungen umstellst.
+          </p>
+        )}
         {ids.length === 0 ? (
           <Empty className="border p-6">
             <EmptyHeader>
-              <EmptyTitle>Noch nichts markiert.</EmptyTitle>
+              <EmptyTitle>{andere > 0 ? "In diesem Prüfungsteil ist nichts markiert." : "Noch nichts markiert."}</EmptyTitle>
               <EmptyDescription>Der ★ steht oben rechts auf jeder Karteikarte.</EmptyDescription>
             </EmptyHeader>
           </Empty>

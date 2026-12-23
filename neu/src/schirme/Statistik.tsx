@@ -1,12 +1,12 @@
 /* Der Statistik-Schirm: wie weit bin ich, je Pruefungsgebiet?
 
-   ⛔ GERECHNET WIRD IN logik.js (`L.bereitschaft`), nicht hier. Die Gewichtung
+   ⛔ GERECHNET WIRD IN `kern/bereitschaft.ts`, nicht hier. Die Gewichtung
       nach IHK-Relevanz, die Ampelgrenzen und der Ausschluss von M09 sind
       fachliche Entscheidungen und stehen dort — ein zweiter Rechenweg hier waere
       eine zweite Wahrheit.
 
    ⛔ KEINE ZAHL OHNE GRUNDLAGE. Ein Gebiet ohne beantwortete Frage taucht in
-      `L.bereitschaft` gar nicht auf; es steht dann als "noch nichts" da und
+      `bereitschaft` gar nicht auf; es steht dann als "noch nichts" da und
       bekommt KEINEN Balken auf 0 %. Ein Balken auf 0 saehe aus wie ein Ergebnis. */
 import { useMemo, useState } from "react";
 import { Card } from "@/components/ui/card";
@@ -23,7 +23,7 @@ import { planThemen, type PlanThema } from "@/kern/lernplan";
 import type { Lernstand } from "@/kern/stand";
 import { Punkteschaetzung, Staerkenkarte, Wochenverlauf } from "./Fortschritt";
 
-/** Die Ampel aus logik.js in eine Farbe uebersetzt — die Namen kommen von dort. */
+/** Die Ampel aus `kern/bereitschaft.ts` in eine Farbe uebersetzt — die Namen kommen von dort. */
 /* Proben 18.12.2026 (Nutzer-Entscheid „echte Ampelfarben"): vorher gruen = chart-1 (hellgrau) und gelb = chart-4
    (oklch 0.371, auf der Karte 1,7 : 1 – wirkte ausgegraut). Kontrast je Farbe auf `--card` im Browser gemessen (BUILD_LOG 435). */
 const AMPELFARBE: Record<string, string> = {

@@ -1,14 +1,12 @@
 /* ============================================================================
    DAS GLOSSAR (Bereich `glossar`) — Begriffslexikon und Abkuerzungen
 
-   Zwei Reiter, genau wie `sGlossar` in app_pages2.js, dazu seit UE2 (22.12.2026) „Trainieren“
-   (`Abkuerzungstraining.tsx`). ⛔ Der zweite und dritte sind VERSPERRT,
+   Drei Reiter: Begriffe, Abkuerzungen und seit UE2 (22.12.2026) „Trainieren“ (`Abkuerzungstraining.tsx`). ⛔ Der zweite und dritte sind VERSPERRT,
    solange nicht mehr als `CONFIG.gate` Fragen beantwortet sind — und das Tor
    sagt, wie viele noch fehlen, statt bloss zu fehlen.
 
    ⚠️ Der Modul-Tag zeigt die KENNUNG (M01, M09), nicht den langen Modulnamen wie
-      die alte App: `modulName` wohnt in app_pool.js ohne Export, und der Neubau
-      zeigt ueberall sonst ebenfalls die Kennung (Karteikarte, Zufallskarte). Das
+      die alte App (wie Karteikarte und Zufallskarte). Das
       ist Darstellung, keine Regel — hier steht es, damit es niemand fuer ein
       Versehen haelt.
    ============================================================================ */
@@ -98,7 +96,7 @@ export function Glossar({ lernstand }: { lernstand: StandHaken }) {
   );
 }
 
-/** Die zwei Reiter — bei geschlossenem Tor statt des zweiten die fehlende Zahl. */
+/** Die Reiter — bei geschlossenem Tor nur der erste, dazu die fehlende Zahl. */
 function ReiterWahl({
   stand, offen, begriffeZahl, abkZahl, wechsle,
 }: {

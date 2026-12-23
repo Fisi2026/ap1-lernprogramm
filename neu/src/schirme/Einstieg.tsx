@@ -10,6 +10,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { ChevronRight } from "lucide-react";
 import { cn } from "cn";
 import { FRAGEN, frageMitId, nachPunkt } from "@/daten/laden";
+import { GEBIETE } from "@/daten/typen";
 import type { StandHaken } from "@/huelle/useLernstand";
 import { useSchmal } from "@/huelle/useSchmal";
 import { uebenBestand, uebenUndAuswahl } from "@/kern/auswahl";
@@ -71,7 +72,7 @@ export function Einstieg({ lernstand, starte, zurSimulation, jetzt = Date.now }:
   }
 
   const naechstes = useMemo(
-    () => alsNaechstes({ ...stand, uebenAP: a.teil }, FRAGEN, jetzt()), [stand, a.teil, jetzt]);
+    () => alsNaechstes({ ...stand, uebenAP: a.teil }, FRAGEN, planZeit), [stand, a.teil, planZeit]);
 
   if (runde) {
     const name = runde.art === "kurz" ? "Kurzübung" : "Lernplan";
@@ -226,10 +227,18 @@ function GebietWahl({ a, setA, bestand }: { a: Auswahl; setA: Setze; bestand: Be
   );
 }
 
-/** Je Gebiet ein aufklappbarer Block mit seinen Themen; gewählte Themen stehen darunter als Chips. */
+/** Je Gebiet ein aufklappbarer Block mit seinen Themen; gewählte Themen stehen darunter als Chips. Dort stehen auch gewählte
+    Gebiete, die der Teil oben nicht anbietet (CR3): sie begrenzen die Ziehung weiter und müssen abwählbar bleiben. */
 function ThemenWahl({ a, setA, bestand }: { a: Auswahl; setA: Setze; bestand: Bestand }) {
   const themen = useMemo(() => themenJeGebiet(), []);
   const themaName = (key: string) => key.slice(key.indexOf("|") + 1);
+  const angeboten = new Set<string>(gebieteImTeil(a.teil).map((g) => g.id));
+  const chips: Array<{ art: Vorschlag["art"]; key: string; name: string }> = [
+    ...a.gebiete.filter((id) => !angeboten.has(id))
+      .map((id) => ({ art: "gebiet" as const, key: id, name: `${id} ${GEBIETE.find((g) => g.id === id)?.name ?? ""}`.trim() })),
+    ...(a.wirtschaft && a.teil === "ap2" ? [{ art: "wirtschaft" as const, key: "wirtschaft", name: "Wirtschaft (AP1)" }] : []),
+    ...a.themen.map((k) => ({ art: "thema" as const, key: k, name: themaName(k) })),
+  ];
   return (
     <>
       <div className="flex flex-col gap-1">
@@ -256,12 +265,12 @@ function ThemenWahl({ a, setA, bestand }: { a: Auswahl; setA: Setze; bestand: Be
           </Collapsible>
         ))}
       </div>
-      {a.themen.length > 0 && (
-        <fieldset aria-label="Gewählte Themen" className={cn(GRUPPE, "flex flex-wrap gap-1.5")}>
-          {a.themen.map((k) => (
-            <Button key={k} type="button" size="sm" variant="secondary" aria-label={`${themaName(k)} abwählen`}
-                    onClick={() => setA(umschalten(a, "thema", k))}>
-              {themaName(k)} ✕
+      {chips.length > 0 && (
+        <fieldset aria-label={chips.length > a.themen.length ? "Gewählte Gebiete und Themen" : "Gewählte Themen"} className={cn(GRUPPE, "flex flex-wrap gap-1.5")}>
+          {chips.map((c) => (
+            <Button key={c.art + c.key} type="button" size="sm" variant="secondary" aria-label={`${c.name} abwählen`}
+                    onClick={() => setA(umschalten(a, c.art, c.key))}>
+              {c.name} ✕
             </Button>
           ))}
         </fieldset>

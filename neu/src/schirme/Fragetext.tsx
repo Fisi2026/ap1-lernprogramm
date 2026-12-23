@@ -5,6 +5,7 @@
    ⚠️ Radix-Popover (im Paket `radix-ui` vorhanden): Hover wie am Schreibtisch,
       Tippen wie am Handy, Escape und Klick daneben schließen — die alte App baut
       dasselbe von Hand (`glossarPopEl`).
+   ⚠️ `whitespace-pre-wrap` (CR3): 20 Fragen tragen Zeilenumbrueche und Einrueckung, etwa Pseudocode (M04-751).
    ⛔ In der Simulation gibt es keine Tooltips (alte App: `opts.simulation`), und
       ohne die Einstellung `glossarTip` auch nicht. Beides entscheidet der Aufrufer
       über `tooltips`. */
@@ -25,7 +26,7 @@ export function Fragetext({
   const text = typeof frage.frage === "string" ? frage.frage : "";
   const teile = tipTeile(text, tipTreffer(frage, tooltips));
   return (
-    <p className={className} data-teil="fragetext">
+    <p className={cn("whitespace-pre-wrap", className)} data-teil="fragetext">
       {teile.map((t, i) => (t.treffer
         // oxlint-disable-next-line react/no-array-index-key -- Textteile der Frage, fest
         ? <Begriff key={i} text={t.text} treffer={t.treffer} />

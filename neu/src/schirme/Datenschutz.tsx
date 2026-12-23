@@ -1,7 +1,7 @@
 /* DATENSCHUTZHINWEIS (Audit 26.09.2026, AUD-A2; Art. 13 DSGVO).
    Inhalt vom Nutzer freigegeben am 26.09.2026 (Verantwortlicher: „J. Winterberg", web.de-Adresse).
    ⛔ Die Fristen stehen hier als Text – `datenschutz.jsdom.test.tsx` vergleicht sie mit
-      `AUFBEWAHRUNG` in server/api.ts. Den Server hier zu importieren zoege die 1131 Kennungen
+      `AUFBEWAHRUNG` in server/api.ts. Den Server hier zu importieren zoege alle Kennungen
       ins Buendel.
    ⛔ Wer an Melden, Fehlerbericht, Worker oder Hosting etwas aendert, liest diesen Text mit. */
 import { Field, FieldDescription, FieldTitle } from "@/components/ui/field";
