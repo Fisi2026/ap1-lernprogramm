@@ -11254,7 +11254,16 @@
           "if max <= w[i] then",
           "if w[i] > max",
           "if max < w[i]",
-          "if w[i] >= max"
+          "if w[i] >= max",
+          "if (w[i] > max) then",
+          "if (w[i] > max)",
+          "if (w[i] >= max) then",
+          "if (w[i] >= max)",
+          "if (max < w[i]) then",
+          "if (max < w[i])",
+          "if max <= w[i]",
+          "if (max <= w[i]) then",
+          "if (max <= w[i])"
         ],
         "punkte": 1
       }
@@ -11292,7 +11301,15 @@
           "if betrag >= 500 then",
           "if betrag >= 500",
           "if 500 <= betrag then",
-          "if not (betrag < 500) then"
+          "if not (betrag < 500) then",
+          "if (betrag >= 500) then",
+          "if (betrag >= 500)",
+          "if 500 <= betrag",
+          "if (500 <= betrag) then",
+          "if (500 <= betrag)",
+          "if not (betrag < 500)",
+          "if (not (betrag < 500)) then",
+          "if (not (betrag < 500))"
         ],
         "punkte": 1
       },
@@ -11313,7 +11330,10 @@
           "rabatt = (betrag * 10) / 100",
           "rabatt = (betrag / 100) * 10",
           "rabatt = betrag * 10 / 100.0",
-          "rabatt = betrag * (10 / 100)"
+          "rabatt = betrag * (10 / 100)",
+          "rabatt = betrag * 10 %",
+          "rabatt = 10 / 100 * betrag",
+          "rabatt = (10 / 100) * betrag"
         ],
         "punkte": 1
       }
@@ -11354,7 +11374,38 @@
           "while versuche <= 2 and ok == false",
           "while versuche < 3 and ok = false",
           "while versuche < 3 and ok != true",
-          "while (versuche < 3) and (ok == false)"
+          "while (versuche < 3) and (ok == false)",
+          "while (versuche < 3 and ok == false)",
+          "while (ok == false) and (versuche < 3)",
+          "while (ok == false and versuche < 3)",
+          "while (versuche < 3) and (not ok)",
+          "while (versuche < 3 and not ok)",
+          "while (not ok) and (versuche < 3)",
+          "while (not ok and versuche < 3)",
+          "while (versuche < 3) and (ok != true)",
+          "while (versuche < 3 and ok != true)",
+          "while ok != true and versuche < 3",
+          "while (ok != true) and (versuche < 3)",
+          "while (ok != true and versuche < 3)",
+          "while (versuche < 3) and (ok = false)",
+          "while (versuche < 3 and ok = false)",
+          "while ok = false and versuche < 3",
+          "while (ok = false) and (versuche < 3)",
+          "while (ok = false and versuche < 3)",
+          "while (versuche <= 2) and (ok == false)",
+          "while (versuche <= 2 and ok == false)",
+          "while ok == false and versuche <= 2",
+          "while (ok == false) and (versuche <= 2)",
+          "while (ok == false and versuche <= 2)",
+          "while versuche <= 2 and not ok",
+          "while (versuche <= 2) and (not ok)",
+          "while (versuche <= 2 and not ok)",
+          "while not ok and versuche <= 2",
+          "while (not ok) and (versuche <= 2)",
+          "while (not ok and versuche <= 2)",
+          "while versuche < 3 && ok == false",
+          "while versuche < 3 && !ok",
+          "while ok == false && versuche < 3"
         ],
         "punkte": 2
       },
@@ -11459,7 +11510,27 @@
           "while position == -1 and i <= n - 1",
           "while i < n and position = -1",
           "while (i < n) and (position == -1)",
-          "while i < n and position < 0"
+          "while i < n and position < 0",
+          "while (i < n and position == -1)",
+          "while (position == -1) and (i < n)",
+          "while (position == -1 and i < n)",
+          "while (i < n) and (position = -1)",
+          "while (i < n and position = -1)",
+          "while position = -1 and i < n",
+          "while (position = -1) and (i < n)",
+          "while (position = -1 and i < n)",
+          "while (i <= n - 1) and (position == -1)",
+          "while (i <= n - 1 and position == -1)",
+          "while (position == -1) and (i <= n - 1)",
+          "while (position == -1 and i <= n - 1)",
+          "while i <= n - 1 and position = -1",
+          "while (i <= n - 1) and (position = -1)",
+          "while (i <= n - 1 and position = -1)",
+          "while position = -1 and i <= n - 1",
+          "while (position = -1) and (i <= n - 1)",
+          "while (position = -1 and i <= n - 1)",
+          "while i < n && position == -1",
+          "while position == -1 && i < n"
         ],
         "punkte": 2
       }
@@ -16512,7 +16583,11 @@
         "id": "c1",
         "soll": [
           "while i <= n",
-          "while i < n + 1"
+          "while i < n + 1",
+          "while (i <= n)",
+          "while n >= i",
+          "while (n >= i)",
+          "while (i < n + 1)"
         ],
         "punkte": 1
       },
