@@ -1088,6 +1088,7 @@
     "erklaerungKurz": "Das Diagramm zeigt nur Kunde—Bestellung (1:n), aber nicht die komplexe Beziehung Bestellung—Produkt (m:n). Eine Bestellung mit mehreren Produkten erfordert eine Zwischentabelle wie Auftragsposition, um die m:n-Beziehung datenbankkonform zu speichern.",
     "erklaerungLang": "Ein 1:n zwischen Kunde und Bestellung reicht nicht aus, weil eine Bestellung mehrere Produkte enthalten kann und ein Produkt in mehreren Bestellungen vorkommt.\n• Das Diagramm zeigt 1:n zwischen Kunde und Bestellung – das ist vereinfacht.\n• Ein realistisches E-Commerce-Datenmodell braucht: Kunde (1:n) Bestellung und Bestellung (m:n) Produkt.\n• Die m:n-Beziehung wird durch die Zwischentabelle Auftragsposition aufgelöst: Auftragsposition(BestellID, ProduktID, Menge).\n• Daraus werden zwei 1:n-Beziehungen, und die m:n-Struktur ist in einem relationalen DB-System (DB = Datenbank) handhabbar.\nMerke: Die Kardinalitäten sind zentral für die Datenbankmodellierung.",
     "verweis": "Modul 04, Abschnitt 4.8: ER-Modell, Kardinalitäten und Zwischentabellen",
+    "tipp": "Lies die fehlende Beziehung in beide Richtungen: Wie viele Produkte je Bestellung, wie viele Bestellungen je Produkt? Wie setzt man das in Tabellen um?",
     "wissenspunkt": {
       "id": "M04-er-kardinalitaet",
       "naehe": "kern"
@@ -1123,6 +1124,7 @@
     "erklaerungKurz": "Das Pflichtenheft ist die LÖSUNGSSPEZIFIKATION des IT-Dienstleisters. Es enthält technische Architektur, Installationsschritte, Konfigurationsdetails, Netzwerk-Planung, Termine und Kosten — alles was der Dienstleister implementiert.",
     "erklaerungLang": "Das Lastenheft nennt die Anforderungen, das Pflichtenheft die konkrete Umsetzung mit Technik, Terminen und Kosten.\n• Lastenheft (von der Geschäftsführung der Lauenstein): \"Wir brauchen Windows 11, zentrale Datenspeicherung, Sicherung.\"\n• Pflichtenheft (vom IT-Dienstleister): \"Wir installieren Windows 11 auf 25 Workstations, konfigurieren IP 192.168.20.0/24, setzen einen Dateiserver auf, implementieren tägliche Backups auf ext. Festplatte, Termine Woche 1–3, Kosten 15.000 EUR.\" (IP = Internet Protocol)\n• Das Pflichtenheft nennt also Technik, Mengen, Termine und Preise – das Lastenheft nur den Bedarf.\nMerke: Das Pflichtenheft ist Vertragsbestandteil und verbindlich.",
     "verweis": "Modul 04, Abschnitt 4.1: Lastenheft vs. Pflichtenheft",
+    "tipp": "Kläre zuerst, wer welches der beiden Hefte schreibt und welche Leitfrage es beantwortet. Prüfe daran jeden Inhalt.",
     "wissenspunkt": {
       "id": "M04-lasten-pflichtenheft",
       "naehe": "kern"
@@ -1193,6 +1195,7 @@
     "erklaerungKurz": "Die GPL-Copyleft-Klausel verpflichtet: Wenn Sie GPL-Software modifizieren und das Produkt weitergeben, MÜSSEN Sie Änderungen und Quellcode offenlegen. Das sichert die Gemeinschaft.",
     "erklaerungLang": "Die GPL ist eine Copyleft-Lizenz: Nutzen und Ändern sind frei, aber die Weitergabe verpflichtet zur Offenlegung (GPL = GNU General Public License).\n• Sie dürfen GPL-Software kostenlos nutzen, kopieren und ändern.\n• Geben Sie das modifizierte Produkt weiter (z. B. an Kunden), müssen Sie ihnen den veränderten Quellcode offenlegen.\n• Und Sie müssen unter der GPL bleiben.\n• Beispiel: Rickmers ändert ein ERP-Modul (ERP = Enterprise Resource Planning, Planung der Unternehmensressourcen) und verkauft es an Partnerbetriebe – damit müssen diese Änderungen offengelegt werden. Bliebe das Modul im eigenen Haus, entstünde keine Pflicht.\n• Bei proprietärer Software (Windows, SAP) ist das fundamental anders – dort bleiben Änderungen privat.\nMerke: Erst die Weitergabe löst die Pflichten aus – wer sie juristisch nicht einhält, riskiert Schadensersatzforderungen.",
     "verweis": "Modul 04, Abschnitt 4.4: GPL und Copyleft",
+    "tipp": "Überlege, was die GPL bei Nutzung, Änderung und Weitergabe jeweils verlangt. Welche dieser drei Handlungen kommen hier vor?",
     "wissenspunkt": {
       "id": "M04-gpl-open-source",
       "naehe": "kern"
@@ -1652,6 +1655,7 @@
     "erklaerungKurz": "Funktionale Anforderungen beschreiben, WAS das System tut. Nichtfunktionale beschreiben, WIE GUT es das tut – etwa Antwortzeit, Verfügbarkeit oder Sicherheit. Die 2-Sekunden-Vorgabe ist eine Leistungsanforderung.",
     "erklaerungLang": "Ein Lastenheft trennt funktionale von nichtfunktionalen Anforderungen.\n• Funktional: konkrete Funktionen, z. B. Belege hochladen, PDF erzeugen, Daten ändern.\n• Nichtfunktional: Qualitätsmerkmale wie Leistung (Antwortzeit), Verfügbarkeit, Sicherheit, Bedienbarkeit.\n• Nichtfunktionale Anforderungen müssen messbar sein, sonst lassen sie sich bei der Abnahme nicht prüfen.\nMerke: funktional = WAS das System tut, nichtfunktional = WIE GUT es das tut.",
     "verweis": "Modul 04, Abschnitt 4.1: IT-Systeme konzeptionieren",
+    "tipp": "Frage bei jeder Anforderung: Beschreibt sie, was das Portal tut, oder wie gut es das tut?",
     "wissenspunkt": {
       "id": "M04-anforderungen",
       "naehe": "kern"
@@ -1687,6 +1691,7 @@
     "erklaerungKurz": "Konkrete Adressbereiche, Dienste und Virtualisierung beschreiben das WIE der Umsetzung. Das ist Aufgabe des Pflichtenhefts, das der Auftragnehmer erstellt.",
     "erklaerungLang": "Am Inhalt eines Satzes erkennt man, in welches Dokument er gehört.\n• Lastenheft: Anforderungen aus Kundensicht, z. B. „alle Arbeitsplätze sollen automatisch ins Netz eingebunden werden“.\n• Pflichtenheft: konkrete technische Lösung, z. B. DHCP-Bereich, Servervirtualisierung, Produkte.\n• Das Abnahmeprotokoll dokumentiert erst nach der Umsetzung, ob die Kriterien erfüllt sind.\nMerke: Steht eine konkrete Technik im Satz, ist es Pflichtenheft (WIE).",
     "verweis": "Modul 04, Abschnitt 4.1: IT-Systeme konzeptionieren",
+    "tipp": "Prüfe, ob der Satz einen Wunsch, eine Lösung oder ein Ergebnis nennt. Welches Dokument ist dafür da?",
     "wissenspunkt": {
       "id": "M04-lasten-pflichtenheft",
       "naehe": "kern"
@@ -1722,6 +1727,7 @@
     "erklaerungKurz": "Mit der Freigabe wird das Pflichtenheft zum verbindlichen Vertragsbestandteil. Abweichungen vom Lastenheft muss der Auftraggeber bei der Prüfung des Pflichtenhefts beanstanden – danach ist eine Änderung ein neuer Wunsch (Änderungsantrag).",
     "erklaerungLang": "Die Freigabe des Pflichtenhefts ist ein wichtiger Kontrollpunkt für den Auftraggeber.\n• Der Auftraggeber prüft, ob das Pflichtenheft alle Anforderungen des Lastenhefts erfüllt.\n• Mit der Freigabe wird das Pflichtenheft verbindlicher Vertragsbestandteil.\n• Abgenommen wird gegen die vereinbarten Kriterien – also gegen das Pflichtenheft.\n• Später gewünschte Änderungen laufen über einen Änderungsantrag (Change Request), meist mit Mehrkosten.\nMerke: Pflichtenheft vor der Freigabe genau prüfen – danach gilt es.",
     "verweis": "Modul 04, Abschnitt 4.1: IT-Systeme konzeptionieren",
+    "tipp": "Ordne die Schritte zeitlich und frage bei jedem, wer dabei was erklärt hat. Woran wird bei einer Abnahme gemessen?",
     "wissenspunkt": {
       "id": "M04-abnahme-aenderung",
       "naehe": "kern"
@@ -1757,6 +1763,7 @@
     "erklaerungKurz": "Mit Enterprise (802.1X/RADIUS) meldet sich jeder Benutzer mit eigenem Konto an. Scheidet jemand aus, wird nur sein Konto auf dem RADIUS-Server gesperrt – alle anderen Geräte bleiben unberührt.",
     "erklaerungLang": "PSK und Enterprise unterscheiden sich in der Anmeldung.\n• PSK: ein gemeinsames Passwort für alle – wer ausscheidet, kennt es weiter, also muss es überall geändert werden.\n• Enterprise (802.1X): ein RADIUS-Server prüft jeden Benutzer mit eigenem Konto.\n• Beim Austritt wird nur dieses eine Konto gesperrt; die übrigen Geräte bleiben unverändert.\nMerke: Einzelne Personen aussperren geht nur mit Enterprise.",
     "verweis": "Modul 04, Abschnitt 4.5 – WLAN-Zugang",
+    "tipp": "Prüfe bei jedem Vorschlag: Was passiert beim Austritt einer einzelnen Person, und was merken die übrigen davon?",
     "wissenspunkt": {
       "id": "M04-wlan-wpa",
       "naehe": "kern"
@@ -1875,6 +1882,7 @@
     "erklaerungKurz": "/26 → Blockgröße 64 → Subnetze .0, .64, .128, .192. A (.70) liegt in .64–.127, B (.130) in .128–.191. Für ein fremdes Subnetz schickt jeder PC den Frame an sein Standardgateway – ohne Router kein Austausch.",
     "erklaerungLang": "Ob zwei Hosts direkt kommunizieren, entscheidet die Subnetzmaske, nicht der Switch.\n• /26 → Blockgröße 64 → Subnetze ab .0, .64, .128 und .192.\n• 70 liegt im Block .64 bis .127, 130 im Block .128 bis .191.\n• Für ein Ziel in einem anderen Subnetz schickt ein PC den Frame an sein Standardgateway – fehlt der Router, kommt nichts an.\nMerke: Gleicher Switch heißt nicht gleiches Subnetz.",
     "verweis": "Modul 04, Abschnitt 4.1 – Subnetting: ein Netz in mehrere Netze teilen",
+    "tipp": "Bestimme aus dem Präfix die Blockgröße und schreibe die Grenzen der Subnetze auf. Ordne dann beide Adressen ein.",
     "wissenspunkt": {
       "id": "M04-subnetz-zuordnen",
       "naehe": "kern"
@@ -1953,6 +1961,7 @@
     "erklaerungKurz": "Prüfbar ist eine nichtfunktionale Anforderung nur mit Messgröße, Grenzwert und Bedingung: 30 gleichzeitige Nutzer, höchstens 2 Sekunden. „Schnell“ oder „deutlich schneller“ lässt sich bei der Abnahme nicht messen.",
     "erklaerungLang": "Nichtfunktionale Anforderungen beschreiben, WIE GUT ein System arbeitet.\n• Sie müssen messbar formuliert sein: Messgröße (Antwortzeit), Grenzwert (2 Sekunden) und Bedingung (30 gleichzeitige Nutzer).\n• Wörter wie „schnell“, „angenehm“ oder „deutlich besser“ lassen offen, wann die Anforderung erfüllt ist.\n• Buchen, Verschieben und Stornieren sind Funktionen, also funktionale Anforderungen.\nMerke: nichtfunktional = WIE GUT, und immer mit Zahl.",
     "verweis": "Modul 04, Abschnitt 4.1: IT-Systeme konzeptionieren",
+    "tipp": "Stell dir vor, du stehst bei der Abnahme und sollst abhaken: Was würdest du messen, und wann wäre es bestanden? Achte auch auf die Art der Anforderung.",
     "wissenspunkt": {
       "id": "M04-anforderungen",
       "naehe": "kern"
@@ -1988,6 +1997,7 @@
     "erklaerungKurz": "Die Filiale ist ein ganzes Netz und wird dauerhaft gekoppelt: Site-to-Site an den Routern. Einzelne Notebooks wählen sich per End-to-Site mit VPN-Client ein.",
     "erklaerungLang": "Die Lösung folgt aus dem Endpunkt des Tunnels.\n• Zentrale und Filiale sind zwei ganze Netze, dauerhaft gekoppelt: Site-to-Site, der Tunnel endet an den beiden Routern.\n• Bei Site-to-Site braucht kein Arbeitsplatz eine VPN-Software.\n• Der Außendienst besteht aus einzelnen Geräten, die sich einwählen: End-to-Site mit VPN-Client auf dem Notebook.\nMerke: Der Unterschied liegt im Endpunkt – Gerät = End-to-Site, Router = Site-to-Site.",
     "verweis": "Modul 04, Abschnitt 4.5 – VPN (Virtual Private Network)",
+    "tipp": "Zeichne für jeden Standort und jedes Gerät, wo der Tunnel beginnt und wo er endet. Zähle dann, auf wie vielen Geräten Software nötig wird.",
     "wissenspunkt": {
       "id": "M04-vpn",
       "naehe": "kern"
@@ -2031,6 +2041,7 @@
     "erklaerungKurz": "Perimeter prüft einmal an der Tür, Zero-Trust bei jeder Ressource – mit Identität, Gerätestatus, Ort und Zeit. Ein gestohlener Zugang öffnet dann nicht mehr das ganze Netz.",
     "erklaerungLang": "Perimeter-Sicherheit und Zero-Trust unterscheiden sich darin, wann geprüft wird.\n• Perimeter: einmal an der Tür – wer drin ist (WLAN, VPN-Tunnel), gilt als vertrauenswürdig.\n• Zero-Trust: jeder Zugriff wird erneut authentifiziert und autorisiert, mit Identität, Gerätestatus, Ort und Zeit.\n• Ein gestohlener VPN-Zugang öffnet dadurch nicht mehr das ganze Netz.\nMerke: Perimeter fragt einmal an der Tür, Zero-Trust bei jeder Ressource.",
     "verweis": "Modul 04, Abschnitt 4.5 – VPN (Virtual Private Network)",
+    "tipp": "Spiele den Diebstahl in beiden Konzepten durch: Wann findet eine Prüfung statt, worauf stützt sie sich, und wie weit kommt der Dieb danach?",
     "wissenspunkt": {
       "id": "M04-vpn",
       "naehe": "kern"
@@ -2066,6 +2077,7 @@
     "erklaerungKurz": "Konten pro Person und unterschiedliche Rechte gibt es nur mit WPA2-Enterprise und RADIUS: Authentifizierung für die Anmeldung, Autorisierung für die Rechte.",
     "erklaerungLang": "Die Anforderungen sprechen für WPA2-Enterprise (802.1X) mit RADIUS.\n• Authentifizierung: Jeder Beschäftigte meldet sich mit eigenem Konto an; ein Ausgeschiedener wird einzeln gesperrt.\n• Autorisierung: Gäste erhalten nur den Internetzugang, Beschäftigte das Firmennetz.\n• Beim PSK kennen Ausgeschiedene das gemeinsame Passwort weiter, und Rechte je Person gibt es nicht.\nMerke: PSK = ein Passwort für alle, Enterprise = ein Konto pro Person mit eigenen Rechten.",
     "verweis": "Modul 04, Abschnitt 4.5 – WLAN-Zugang",
+    "tipp": "Prüfe beide Forderungen getrennt: Personen sperren und Gäste begrenzen. Kläre dazu, was Anmelden, Berechtigen und Protokollieren jeweils leisten.",
     "wissenspunkt": {
       "id": "M04-wlan-wpa",
       "naehe": "kern"
@@ -2109,6 +2121,7 @@
     "erklaerungKurz": "Beim Site-to-Site-VPN endet der Tunnel an den Routern: Die Lagerrechner brauchen keinen Client. Die Pakete sind gekapselt; der Unterschied zu End-to-Site ist der Endpunkt.",
     "erklaerungLang": "Ein Site-to-Site-VPN koppelt zwei ganze Netze über die Router.\n• Der Tunnel endet an den beiden Routern, deshalb braucht kein Lagerrechner eine VPN-Software.\n• Im Tunnel werden die Pakete in neue Pakete verpackt (Kapselung); Mitlesende sehen nur den äußeren Umschlag.\n• End-to-Site und Site-to-Site unterscheiden sich im Endpunkt des Tunnels, nicht in der Verschlüsselung.\nMerke: Bei Site-to-Site merken die Endgeräte vom VPN nichts.",
     "verweis": "Modul 04, Abschnitt 4.5 – VPN (Virtual Private Network)",
+    "tipp": "Zeichne den Weg vom Lagerrechner zur Zentrale. Auf welchem Stück sind die Daten geschützt, und welche Geräte müssen dafür etwas tun?",
     "wissenspunkt": {
       "id": "M04-vpn",
       "naehe": "kern"
@@ -2143,6 +2156,7 @@
     "erklaerungKurz": "Ein betroffener Arbeitsplatz, andere Geräte mit gültiger Adresse und eine erloschene Link-LED: Die Ursache liegt am Anschluss, also von unten nach oben zuerst Schicht 1 prüfen.",
     "erklaerungLang": "Gesucht ist die Eingrenzung vor dem ersten Befehl.\n• Nur ein Arbeitsplatz ist betroffen und das Nachbargerät erhält sofort eine Adresse: DHCP-Server und gemeinsame Technik arbeiten, die Ursache liegt am Gerät oder an seinem Anschluss.\n• „Medium getrennt“ heißt: Der Adapter hat keinen Link (Link-LED aus) und deshalb auch keine IP-Adresse. Eine APIPA-Adresse (Automatic Private IP Addressing, 169.254.x.x) entsteht, wenn die Verbindung steht, aber kein DHCP-Server antwortet.\n• Die Suche geht von unten nach oben: Kabel und LED, dann IP-Adresse, Gateway, Namensauflösung. Es wird immer nur eine Änderung auf einmal gemacht.\nMerke: Erst eingrenzen, dann von unten nach oben prüfen – eine Ursache nach der anderen.",
     "verweis": "Modul 04, Abschnitt 4.5 – Strukturierte Fehlersuche; DHCP-Ablauf und APIPA",
+    "tipp": "Werte jede Beobachtung einzeln aus: Was beweist sie, was schließt sie aus? Prüfe dann, welcher Vorschlag zu allen Beobachtungen passt.",
     "gebiet": "A3",
     "wissenspunkt": {
       "id": "M04-fehlersuche-vorgehen",
@@ -2178,6 +2192,7 @@
     "erklaerungKurz": "Pings auf Gateway und IP-Adresse laufen, nur die Namensauflösung scheitert – und nur an diesem Rechner mit manuellem DNS-Eintrag: DNS-Server korrigieren, Zwischenspeicher leeren, erneut prüfen.",
     "erklaerungLang": "Gesucht ist die Ursache einer Namensauflösung, die nur an einem Rechner scheitert.\n• ping 192.168.10.1 und ping 8.8.8.8 antworten: Verbindung, IP-Adresse und Gateway sind in Ordnung.\n• ping nach Namen und nslookup scheitern, und der DNS-Server 192.168.10.5 weicht vom Eintrag der Nachbarn (192.168.10.2) ab: Der von Hand gesetzte Eintrag ist veraltet oder falsch.\n• Abhilfe: automatischen Bezug per DHCP einstellen, den DNS-Zwischenspeicher mit ipconfig /flushdns leeren und mit nslookup erneut prüfen – immer nur eine Änderung auf einmal.\nMerke: Läuft ping auf die IP-Adresse, aber nicht auf den Namen, liegt der Fehler bei der Namensauflösung (DNS).",
     "verweis": "Modul 04, Abschnitt 4.5 – Konsolenbefehle und Strukturierte Fehlersuche",
+    "tipp": "Notiere zu jedem Test, was er beweist. Vergleiche danach die Einstellungen des Rechners mit denen der Nachbarn.",
     "gebiet": "A3",
     "wissenspunkt": {
       "id": "M04-fehlersuche-vorgehen",
@@ -2221,6 +2236,7 @@
     "erklaerungKurz": "Ein sporadischer Fehler wird über die Zeit beobachtet: Dauer-Ping mit Zeitstempel, Logfiles und Auslastung zu den Aussetzerzeiten, Vergleich mit den Stoßzeiten – ein einzelner ping beweist nichts.",
     "erklaerungLang": "Gesucht sind Schritte für einen Fehler, der nur manchmal auftritt.\n• Dauer-Ping mit Zeitstempel (ping -t unter Windows) über Stunden oder Tage: Gesucht sind Paketverluste und Ausreißer, nicht der Durchschnitt.\n• Logfiles und Auslastung des Servers zu genau diesen Zeitpunkten: Läuft ein Cronjob, ein Backup oder ein Virenscan? Fallen die Aussetzer auf Stoßzeiten?\n• Erst die Korrelation von Zeitpunkt und Last macht aus der Beobachtung eine Diagnose. Ein einzelner fehlerfreier ping widerlegt die Meldung nicht, und mehrere gleichzeitige Änderungen verdecken die Ursache.\nMerke: Sporadische Fehler über die Zeit beobachten – erst Zeitpunkt gegen Last, dann Maßnahme.",
     "verweis": "Modul 04, Abschnitt 4.5 – Strukturierte Fehlersuche (sporadischer Fehler)",
+    "tipp": "Der Fehler kommt und geht. Prüfe je Schritt: Liefert er Befunde zu den Störzeiten, und lässt sich daraus die Ursache eindeutig eingrenzen?",
     "gebiet": "A3",
     "wissenspunkt": {
       "id": "M04-fehlersuche-vorgehen",
@@ -2256,6 +2272,7 @@
     "erklaerungKurz": "Betroffen ist genau ein Netzbereich, der Rest läuft: Die gemeinsame Komponente ist der Switch in Halle 2 oder sein Uplink – also dort mit Strom, LEDs und Kabel beginnen.",
     "erklaerungLang": "Gesucht ist die Eingrenzung: ein Gerät, ein Bereich oder alle?\n• Alle 14 Rechner in Halle 2 sind betroffen, das Büro arbeitet: Das deutet auf eine Komponente, die nur Halle 2 gemeinsam nutzt – den Switch oder seine Verbindung zum Hauptgebäude.\n• Das Büro erreicht Internet, Server und DHCP-Server: Anbieter, Router und DHCP-Server sind ausgeschlossen.\n• 169.254.22.9 ist eine APIPA-Adresse, die entsteht, wenn der DHCP-Server nicht erreicht wird; die leuchtende Link-LED zeigt, dass Kabel und Port des Rechners in Ordnung sind.\nMerke: Ein Rechner deutet auf das Gerät, alle auf Switch, Router oder Anbieter – hier auf die Komponente, die nur Halle 2 teilt.",
     "verweis": "Modul 04, Abschnitt 4.5 – Strukturierte Fehlersuche (Eingrenzen); APIPA im Abschnitt DHCP",
+    "tipp": "Frage zuerst: Bei wem klappt es, bei wem nicht? Suche dann, worin sich der Weg der beiden Gruppen zum Server unterscheidet.",
     "gebiet": "A3",
     "wissenspunkt": {
       "id": "M04-fehlersuche-vorgehen",
@@ -2291,6 +2308,7 @@
     "erklaerungKurz": "ping und Dateifreigaben laufen, aber auf Port 80 lauscht nichts: Das Netz ist in Ordnung, der Webdienst auf dem Server läuft nicht – dort ansetzen.",
     "erklaerungLang": "Gesucht ist die Ursache, wenn das Netz bis zum Server funktioniert.\n• ping 192.168.10.40 antwortet und die Dateifreigaben laufen: Verbindung und IP-Adresse des Servers sind in Ordnung, Schicht 1 bis 3 scheiden aus.\n• Der Aufruf über die IP-Adresse scheitert ebenfalls: Die Namensauflösung ist nicht die Ursache.\n• netstat -an zeigt die offenen Ports; ohne LISTENING auf Port 80 nimmt der Server keine Webverbindungen an – der Webdienst läuft nicht oder lauscht an anderer Stelle. Ihn prüft man auf dem Server, zum Beispiel mit tasklist, und startet ihn.\nMerke: Läuft ping, fehlt aber der lauschende Port, liegt der Fehler beim Dienst und nicht im Netz.",
     "verweis": "Modul 04, Abschnitt 4.5 – Konsolenbefehle (netstat, tasklist) und Strukturierte Fehlersuche",
+    "tipp": "Gehe die Schichten von unten nach oben durch und notiere, was jeder Test beweist. Wo hört das Funktionieren auf?",
     "gebiet": "A3",
     "wissenspunkt": {
       "id": "M04-fehlersuche-vorgehen",
@@ -2355,6 +2373,7 @@
     "erklaerungKurz": "Das gierige Wechselgeld-Verfahren: 27 = 2×10 + 1×5 + 1×2 + 0×1, also 4 Münzen. DIV liefert die Anzahl, MOD den verbleibenden Rest.",
     "erklaerungLang": "Der Ablauf ist ein Greedy-Verfahren zur Münzstückelung und lebt vom Zusammenspiel zweier Operatoren.\n• DIV ist die ganzzahlige Division: 27 DIV 10 = 2. Sie sagt, wie viele Münzen dieses Werts hineinpassen.\n• MOD ist der Rest: 27 MOD 10 = 7. Dieser Rest ist die Eingabe für den nächsten Durchlauf.\n• Der vierte Durchlauf ist die eigentliche Prüfung: rest ist bereits 0, also anzahl = 0 und muenzen bleibt bei 4. Wer hier mechanisch weiterzählt, landet bei 5.\n• Die Reihenfolge der Werte ist absteigend – nur dann liefert das Verfahren bei diesem Münzsatz die kleinste Anzahl.\nMerke: DIV nimmt, MOD gibt weiter – und ein Durchlauf mit rest = 0 verändert nichts mehr.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest, DIV und MOD",
+    "tipp": "DIV liefert den ganzzahligen Quotienten, MOD den Rest. Nimm in jedem Durchlauf den Wert von rest aus der vorigen Zeile.",
     "wissenspunkt": {
       "id": "M04-schreibtischtest",
       "naehe": "kern"
@@ -2386,6 +2405,7 @@
     "erklaerungKurz": "In Zeile 5 fehlt die Prüfung auf eine leere Liste. Ist werte leer, wird durch 0 geteilt – die Funktion stürzt ab, statt wie gefordert 0 zurückzugeben.",
     "erklaerungLang": "Der Fehler ist keine falsche Formel, sondern ein nicht behandelter Randfall – genau das macht ihn schwer zu finden.\n• Für jede nicht leere Liste liefert die Funktion das richtige Ergebnis. Bei einem Test mit Beispieldaten fällt der Fehler also nicht auf.\n• Ist die Liste leer, ist LAENGE(werte) = 0, und die Division durch null bricht das Programm ab.\n• Die Aufgabenstellung verlangt ausdrücklich die Rückgabe 0 bei leerer Liste – der Code erfüllt seine eigene Spezifikation nicht.\n• Richtig wäre vor der Rückgabe: WENN LAENGE(werte) = 0 DANN RÜCKGABE 0.\n• Die Schleife selbst ist korrekt: summe startet bei 0 und wird sauber aufsummiert.\nMerke: Randfälle sind kein Sonderfall der Prüfung, sondern ihr Kern – die leere Liste, die Null und das Maximum.",
     "verweis": "Modul 04, Abschnitt 4.7 – Fehler im Pseudocode finden: Kontrollstrukturen und Randfallbehandlung",
+    "tipp": "Spiele die Funktion mit zwei Eingaben durch: einer normalen Liste und dem Sonderfall aus der Aufgabe. In welcher Zeile geht es schief?",
     "wissenspunkt": {
       "id": "M04-programmfehler",
       "naehe": "kern"
@@ -2435,6 +2455,7 @@
     "erklaerungKurz": "Von innen nach außen: erst Loopback, dann Gateway, dann Namensauflösung, dann der Weg ins Internet. Jeder Schritt grenzt den Fehler weiter ein.",
     "erklaerungLang": "Die Reihenfolge ist der eigentliche Inhalt der Aufgabe – sie halbiert bei jedem Schritt den Suchraum.\n• Der Loopback prüft den eigenen Netzwerk-Stack. Schlägt er fehl, liegt der Fehler im Rechner selbst und kein weiterer Test hilft.\n• Das Gateway prüft die Verbindung im lokalen Netz. Antwortet es, sind Kabel, Switch und IP-Konfiguration in Ordnung.\n• Die Namensauflösung ist die häufigste Ursache für „Internet geht nicht“, obwohl alles erreichbar ist: Antwortet der DNS-Server nicht, scheitert der Browser, während ein Ping auf eine IP-Adresse durchgeht.\n• Der Weg der Pakete zeigt, an welcher Station es abbricht – nur sinnvoll, wenn die drei Schritte davor sauber waren.\nMerke: Erst innen, dann außen. Wer mit dem letzten Schritt anfängt, misst ein Ergebnis ohne zu wissen, was es bedeutet.",
     "verweis": "Modul 04, Abschnitt 4.5 – Systematische Netzwerk-Fehlersuche",
+    "tipp": "Überlege je Schritt, was du wissen willst: Antwortet ein Ziel, wird ein Name aufgelöst, oder welchen Weg nehmen die Pakete?",
     "wissenspunkt": {
       "id": "M04-fehlersuche-vorgehen",
       "naehe": "kern"
@@ -2483,6 +2504,7 @@
     "erklaerungKurz": "169.254.x.x ist eine APIPA-Adresse: Der Rechner hat keinen DHCP-Server erreicht. Erst Konfiguration ansehen, dann Adresse freigeben, neu anfordern und den DNS-Zwischenspeicher leeren.",
     "erklaerungLang": "Eine Adresse aus 169.254.0.0/16 ist kein Zufall, sondern eine Selbstvergabe des Rechners (APIPA).\n• Sie entsteht genau dann, wenn kein DHCP-Server geantwortet hat – der Rechner ist damit nur im lokalen Segment erreichbar.\n• `ipconfig /all` zeigt, ob überhaupt ein DHCP-Server eingetragen ist und wann die letzte Lease vergeben wurde.\n• Freigeben und neu anfordern ist die übliche Behebung: `/release` verwirft die alte Konfiguration, `/renew` stellt eine neue DHCP-Anfrage.\n• Der DNS-Zwischenspeicher wird zuletzt geleert: Nach einem Standortwechsel zeigen die alten Einträge auf Server, die es hier nicht gibt.\n• Bleibt es bei 169.254, liegt die Ursache meist im Netz: Kabel, Port, VLAN oder der DHCP-Server selbst.\nMerke: 169.254 heißt immer „kein DHCP erreicht“ – meist liegt die Ursache im Netz (Kabel, Port, VLAN, DHCP-Server).",
     "verweis": "Modul 04, Abschnitt 4.5 – DHCP, APIPA und ipconfig",
+    "tipp": "Alle vier Schritte nutzen dasselbe Werkzeug mit verschiedenen Schaltern. Welcher Schalter passt zum Verb in der Aufgabe?",
     "wissenspunkt": {
       "id": "M04-fehlersuche-vorgehen",
       "naehe": "kern"
@@ -2547,6 +2569,7 @@
     "erklaerungKurz": "Randfall zuerst prüfen, dann das erste Element als Startwert nehmen, ab Index 1 vergleichen und bei einem größeren Wert ersetzen, am Ende den gefundenen Wert zurückgeben.",
     "erklaerungLang": "Die Aufgabe enthält vier Stellen, an denen typische Fehler entstehen.\n• Der Randfall steht ganz vorne: Bei leerer Liste greift `werte[0]` ins Leere, deshalb muss die Prüfung VOR dem Startwert stehen.\n• Der Startwert ist das erste Element, nicht 0 – bei ausschließlich negativen Zahlen wäre 0 falsch.\n• Die Schleife beginnt bei 1, weil Element 0 bereits der Startwert ist. Ein Beginn bei 0 vergleicht das Element sinnlos mit sich selbst.\n• Zugewiesen wird der WERT (`groesster = werte[i]`), nicht der Index – die Verwechslung ist der häufigste Fehler dieser Aufgabenklasse.\n• Zurückgegeben wird der gefundene Wert; `RÜCKGABE werte[0]` wäre der Startwert und ignorierte die ganze Schleife.\nMerke: Randfall vor Startwert, Startwert vor Schleife – und der Vergleich liefert einen Wert, keinen Index.",
     "verweis": "Modul 04, Abschnitt 4.6 – Schleifen, Vergleiche und Randfälle",
+    "tipp": "Spiele das Gerüst mit einer leeren und einer kurzen Liste durch. Unterscheide dabei den Platz in der Liste von dem Wert, der dort steht.",
     "wissenspunkt": {
       "id": "M04-kontrollstrukturen",
       "naehe": "kern"
@@ -2634,6 +2657,7 @@
     "erklaerungKurz": "5 Subnetze brauchen 3 Bits (/27, 30 Hosts), 40 Hosts brauchen /26 (62 Hosts, nur 4 Subnetze). Beide Vorgaben passen nicht in ein /24; es braucht einen größeren Adressblock.",
     "erklaerungLang": "Subnetzzahl und Hostbedarf müssen gleichzeitig erfüllt sein.\n• Subnetze: 2^n ≥ 5 → n = 3 → /27 mit 2^5 − 2 = 30 nutzbaren Hosts. 40 Geräte passen nicht.\n• Hosts: 40 nutzbare Hosts verlangen mindestens /26 (2^6 − 2 = 62). Ein /24 ergibt dann aber nur 4 Subnetze.\n• Ein größerer Block löst es: Aus 192.168.40.0/23 entstehen acht /26-Subnetze mit je 62 Hosts.\nMerke: Erst beide Vorgaben getrennt rechnen – passen die Präfixe nicht zusammen, ist der Adressblock zu klein.",
     "verweis": "Modul 04, Abschnitt 4.1 – Subnetting und Adressierung",
+    "tipp": "Rechne beide Vorgaben getrennt: Welches Präfix braucht die Zahl der Abteilungen, welches die Zahl der Geräte? Vergleiche danach beide.",
     "wissenspunkt": {
       "id": "M04-subnetz-bilden",
       "naehe": "kern"
@@ -2677,6 +2701,7 @@
     "erklaerungKurz": "/28 → Blockgröße 16: Das Subnetz .96 reicht von .96 (Netzadresse) bis .111 (Broadcast), nutzbar sind .97 bis .110 = 14 Hosts. .112 beginnt das nächste Subnetz.",
     "erklaerungLang": "Bei /28 bleiben 4 Bit für den Hostanteil: Blockgröße 16, nutzbare Hosts 2^4 − 2 = 14.\n• Das Subnetz mit der Netzadresse .96 endet bei .111 (Broadcast); die Host-Adressen sind .97 bis .110.\n• 12 PCs + Drucker + Gateway = 14 Geräte: Das Subnetz ist damit voll.\n• .100 und .108 liegen beide zwischen .96 und .111, also im selben Subnetz.\n• .96 ist die Netzadresse (nicht vergebbar), .112 die Netzadresse des nächsten Subnetzes.\nMerke: Nutzbare Hosts = Blockgröße − 2; die erste Host-Adresse ist immer Netzadresse + 1.",
     "verweis": "Modul 04, Abschnitt 4.1 – Subnetting und Adressierung",
+    "tipp": "Bestimme aus dem Präfix die Blockgröße, dann erste und letzte Adresse des Blocks. Welche Adressen darf kein Gerät bekommen?",
     "wissenspunkt": {
       "id": "M04-subnetz-zuordnen",
       "naehe": "kern"
@@ -2719,6 +2744,7 @@
     "erklaerungKurz": "12 Subnetze → 2^4 = 16 ≥ 12 → 4 Bits → /28, Maske .240, 2^4 − 2 = 14 Hosts (genug für 9 Geräte). Das 7. Subnetz beginnt bei 6 × 16 = .96.",
     "erklaerungLang": "Erst die Subnetzzahl, dann den Hostbedarf prüfen.\n• 2^n ≥ 12 → n = 4 (2^3 = 8 wären zu wenig). Neues Präfix: 24 + 4 = /28.\n• Das /28 hat die Maske 255.255.255.240 und 2^4 − 2 = 14 nutzbare Hosts; 9 Geräte passen hinein.\n• Die Blockgröße ist 16: Die Subnetze beginnen bei .0, .16, .32, .48, .64, .80, .96 – das 7. also bei .96.\nMerke: Das n-te Subnetz beginnt bei (n − 1) × Blockgröße.",
     "verweis": "Modul 04, Abschnitt 4.1 – Subnetting und Adressierung",
+    "tipp": "Suche die kleinste Zweierpotenz, die für alle Filialen reicht. Daraus folgen Präfix, Maske und Blockgröße. Zähle die Blöcke ab null.",
     "wissenspunkt": {
       "id": "M04-subnetz-bilden",
       "naehe": "kern"
@@ -2767,6 +2793,7 @@
     "erklaerungKurz": "8 Subnetze → 3 Bits → /27, Blockgröße 32: Subnetze bei .0, .32, .64, .96, .128, .160, .192, .224; 30 nutzbare Hosts je Subnetz.",
     "erklaerungLang": "Alle Ergebnisse folgen aus dem Präfix /27 (24 + 3 Bits, weil 2^3 = 8) und der Blockgröße 32.\n• 5. Subnetz: 4 × 32 = .128.\n• 3. Subnetz: .64 bis .95 – die Broadcastadresse ist .95.\n• .200 liegt zwischen .192 und .223, das Subnetz beginnt also bei .192.\n• Subnetz .32/27 reicht von .32 bis .63; .63 ist der Broadcast, die letzte Host-Adresse also .62.\n• Nutzbare Hosts: 2^5 − 2 = 30.\nMerke: Erst Präfix und Blockgröße bestimmen, dann jede Frage an der Reihe der Blockanfänge ablesen.",
     "verweis": "Modul 04, Abschnitt 4.1 – Subnetting und Adressierung",
+    "tipp": "Bestimme zuerst Präfix und Blockgröße und schreibe alle Blockanfänge auf. Das n-te Subnetz beginnt bei (n − 1) mal Blockgröße.",
     "wissenspunkt": {
       "id": "M04-subnetz-zuordnen",
       "naehe": "kern"
@@ -2802,6 +2829,7 @@
     "erklaerungKurz": "Bedarf: 28 × 1,2 = 33,6 → 34 Geräte je Raum. Vier Subnetze brauchen 2 Bits (/26), und ein /26 hat 62 nutzbare Hosts – genug. Ein /27 hätte nur 30.",
     "erklaerungLang": "Der künftige Bedarf entscheidet, nicht der heutige.\n• Wachstum: 28 × 1,2 = 33,6, aufgerundet 34 Geräte je Raum.\n• Subnetze: 2^n ≥ 4 → n = 2 → /26.\n• Hosts: 2^6 − 2 = 62 ≥ 34. Ein /27 (30 Hosts) würde in drei Jahren nicht mehr reichen.\nMerke: Hostbedarf mit Wachstum rechnen und aufrunden – dann Präfix wählen.",
     "verweis": "Modul 04, Abschnitt 4.1 – Subnetting und Adressierung",
+    "tipp": "Rechne zuerst den Bedarf in drei Jahren aus und runde auf. Prüfe dann je Präfix beides: Zahl der Subnetze und nutzbare Adressen.",
     "wissenspunkt": {
       "id": "M04-subnetz-bilden",
       "naehe": "kern"
@@ -2837,6 +2865,7 @@
     "erklaerungKurz": "255.255.255.240 = /28, Blockgröße 16: .37 liegt im Subnetz .32–.47. Netzadresse .32, Broadcast .47, Gateway (erste Host-Adresse) .33, DHCP-Bereich .34 bis .46.",
     "erklaerungLang": "Aus der Maske wird zuerst das Präfix, dann der Block bestimmt.\n• 255.255.255.240 entspricht /28, die Blockgröße ist 16.\n• 37 liegt zwischen 32 und 47: Netzadresse .32, Broadcastadresse .47.\n• Die erste Host-Adresse ist Netzadresse + 1 = .33 (Standardgateway), die letzte .46.\n• Für DHCP bleiben .34 bis .46, das sind 13 Adressen.\nMerke: Netzadresse und Broadcast sind nie vergebbar; das Gateway muss im selben Subnetz liegen.",
     "verweis": "Modul 04, Abschnitt 4.1 – Subnetting und Adressierung",
+    "tipp": "Bestimme aus der Maske die Blockgröße und damit den Block, in dem die .37 liegt. Welche Adressen darin sind schon vergeben oder gesperrt?",
     "wissenspunkt": {
       "id": "M04-subnetz-zuordnen",
       "naehe": "kern"
@@ -2872,6 +2901,7 @@
     "erklaerungKurz": "Musskriterien sind unverzichtbar und werden bei der Abnahme geprüft. Anbieter A erfüllt alle, Anbieter B nur vier von fünf – B scheidet aus, egal wie günstig er ist.",
     "erklaerungLang": "Muss- und Kannkriterien werden nicht gegeneinander aufgerechnet.\n• Musskriterium: unverzichtbar, wird bei der Abnahme geprüft – ein fehlendes führt zum Ausschluss.\n• Kannkriterium: wünschenswert, verhandelbar nach Zeit und Budget.\n• Anbieter A erfüllt alle fünf Musskriterien, Anbieter B nur vier; B ist trotz 7.000 EUR Preisvorteil und drei Kannkriterien nicht abnahmefähig.\nMerke: Erst alle Musskriterien, dann erst Preis und Wünsche.",
     "verweis": "Modul 04, Abschnitt 4.1: IT-Systeme konzeptionieren",
+    "tipp": "Kläre, was die Wörter „Muss“ und „Kann“ für die Auswahl bedeuten. In welcher Reihenfolge prüfst du Kriterien und Preis?",
     "wissenspunkt": {
       "id": "M04-abnahme-aenderung",
       "naehe": "kern"
@@ -2915,6 +2945,7 @@
     "erklaerungKurz": "Vor der Freigabe prüft der Auftraggeber: Ist jedes Musskriterium aufgegriffen und messbar? (1) ist nicht messbar, (3) fehlt als Zusage, (2) passt. Danach ist nur noch ein Änderungsantrag möglich.",
     "erklaerungLang": "Die Freigabe ist der Kontrollpunkt des Auftraggebers.\n• Nichtfunktionale Anforderungen müssen messbar sein, sonst sind sie bei der Abnahme nicht prüfbar: „hohe Verfügbarkeit“ statt 99,5 %.\n• Ein Musskriterium darf nicht zur späteren Option werden.\n• Punkt (2) übernimmt die Anforderung unverändert – kein Einwand.\n• Mit der Freigabe wird das Pflichtenheft verbindlich; Abweichungen muss der Auftraggeber VOR der Freigabe beanstanden, danach läuft eine Änderung über einen Änderungsantrag.\nMerke: Pflichtenheft vor der Freigabe Punkt für Punkt gegen die Musskriterien prüfen.",
     "verweis": "Modul 04, Abschnitt 4.1: IT-Systeme konzeptionieren",
+    "tipp": "Vergleiche jeden Punkt des Pflichtenhefts Wort für Wort mit dem Lastenheft. Überlege dann, welche Wirkung die Freigabe hat.",
     "wissenspunkt": {
       "id": "M04-anforderungen",
       "naehe": "kern"
@@ -2958,6 +2989,7 @@
     "erklaerungKurz": "Fehlendes Musskriterium = nicht abnahmefähig; Kannkriterium ohne Zusage und Abgrenzung sind kein Mangel; ein neuer Wunsch läuft über einen Änderungsantrag.",
     "erklaerungLang": "Abgenommen wird gegen die vereinbarten Kriterien.\n• Musskriterien sind unverzichtbar und werden bei der Abnahme geprüft.\n• Kannkriterien sind verhandelbare Wünsche; ohne Zusage im Pflichtenheft fehlt nichts Geschuldetes.\n• Abgrenzungskriterien legen fest, was ausdrücklich nicht zum Auftrag gehört.\n• Neue Wünsche nach der Freigabe laufen über einen Änderungsantrag.\nMerke: Muss prüfen, Kann verhandeln, Abgrenzung ausschließen, Neues beantragen.",
     "verweis": "Modul 04, Abschnitt 4.1: IT-Systeme konzeptionieren",
+    "tipp": "Schlage zu jedem Vorgang nach, in welcher Kriterienart er steht, falls überhaupt, und was diese Art zusagt. Eine Bewertung bleibt übrig.",
     "wissenspunkt": {
       "id": "M04-abnahme-aenderung",
       "naehe": "kern"
@@ -2994,6 +3026,7 @@
     "erklaerungKurz": "15 % von 60.000 EUR = 9.000 EUR; neues Budget 51.000 EUR. Nur Kannkriterien sind verhandelbar: Streichen von B (14.000 EUR) reicht (46.000 EUR), A allein (54.000 EUR) nicht.",
     "erklaerungLang": "Gekürzt wird zuerst bei den verhandelbaren Wünschen.\n• Kürzung: 60.000 EUR × 15 % = 9.000 EUR → Budget 51.000 EUR.\n• Musskriterien bleiben, sie sind unverzichtbar. Verhandelbar sind nur die Kannkriterien.\n• Kannkriterium A allein spart nur 6.000 EUR (54.000 EUR > 51.000 EUR), Kannkriterium B spart 14.000 EUR (46.000 EUR ≤ 51.000 EUR).\n• Beide zu streichen (40.000 EUR) würde mehr Leistung opfern als nötig.\nMerke: Erst rechnen, was fehlt – dann nur so viele Kannkriterien streichen, wie nötig.",
     "verweis": "Modul 04, Abschnitt 4.1: IT-Systeme konzeptionieren",
+    "tipp": "Rechne zuerst das gekürzte Budget und die Summe aller Anforderungen aus. Wie viel muss weg, und wo darf überhaupt gestrichen werden?",
     "wissenspunkt": {
       "id": "M04-abnahme-aenderung",
       "naehe": "kern"
@@ -3036,6 +3069,7 @@
     "erklaerungKurz": "Ein /24-Netz mit 256 Adressen wird durch 8 geteilt: 256÷8 = 32 Adressen pro Subnetz. Das Präfix verschärft sich um 3 Bits (/24+3=/27). Nutzbar sind 32-2=30 Adressen (Netz und Broadcast).",
     "erklaerungLang": "Ein /24-Netz wird in 8 Subnetze aufgeteilt, indem 3 zusätzliche Bits verwendet werden – das ergibt ein /27.\n• Ein /24-Netz bietet 2^(32-24)=2^8=256 Adressen.\n• Für 8 Subnetze braucht man 2^3=8, also 3 weitere Bits; das Präfix wird /24+3=/27.\n• Pro Subnetz: 256÷8=32 Adressen; davon sind 2 nicht nutzbar (Netzadresse .0 und Broadcast .31), also 32-2=30 brauchbare Host-Adressen.\n• Die acht Subnetze sind: .0/27 (.0–.31), .32/27 (.32–.63), .64/27 (.64–.95), .96/27 (.96–.127), .128/27 (.128–.159), .160/27 (.160–.191), .192/27 (.192–.223), .224/27 (.224–.255).\nMerke: 3 Subnetz-Bits ergeben 8 Netze zu je 32 Adressen (davon 30 nutzbar).",
     "verweis": "Modul 04, Abschnitt 4.1 – Netzwerkkonfiguration und Subnetting",
+    "tipp": "Wie viele zusätzliche Bits brauchst du, um acht Netze zu unterscheiden? Die übrigen Bits zählen die Adressen, zwei davon sind gesperrt.",
     "wissenspunkt": {
       "id": "M04-subnetz-bilden",
       "naehe": "kern"
@@ -3071,6 +3105,7 @@
     "erklaerungKurz": "/25 = 2^7 = 128 Adressen gesamt, minus 2 (Netz und Broadcast) = 126 nutzbar. Das ist gerade ausreichend für mindestens 100 Hosts. /26 wäre mit 62 Hosts zu klein.",
     "erklaerungLang": "Die nutzbare Hostanzahl je Netz ist (2^n) − 2 mit n = (32 − Präfix); gesucht ist die gerade ausreichende Maske.\n• Für /26: 2^6=64, minus 2 = 62 Hosts (zu wenig).\n• Für /25: 2^7=128, minus 2 = 126 Hosts (ausreichend).\n• /24 hätte 254 Hosts (zu groß, Ressourcenverschwendung), /28 nur 14 Hosts.\n• Die gerade ausreichende Maske ist /25 mit 126 nutzbaren Adressen.\nMerke: Nutzbare Hosts = 2^(32−Präfix) − 2; man wählt das kleinste Netz, das noch genug Hosts bietet.",
     "verweis": "Modul 04, Abschnitt 4.1 – Subnetting und Hostanzahlberechnung",
+    "tipp": "Nutzbare Adressen = 2 hoch Hostbits minus 2, Hostbits = 32 minus Präfix. Rechne die Vorschläge durch und vergleiche mit dem Bedarf.",
     "wissenspunkt": {
       "id": "M04-subnetz-bilden",
       "naehe": "kern"
@@ -3106,6 +3141,7 @@
     "erklaerungKurz": "Bei /26 ist die Blockgröße 64. Das Subnetz 192.168.5.64/26 umfasst die Adressen .64–.127. Die Broadcastadresse ist die letzte Adresse des Blocks: .127.",
     "erklaerungLang": "Für ein /26-Subnetz ergeben sich Netz-, Broadcast- und Host-Adressen aus der Blockgröße 64.\n• /26 bedeutet Blockgröße = 2^(32-26) = 2^6 = 64.\n• Das Subnetz 192.168.5.64/26 läuft von .64 bis .64+64-1 = .127.\n• Netzadresse: .64 (erste Adresse), Broadcastadresse: .127 (letzte Adresse).\n• Nutzbare Host-Adressen: .65 bis .126 (62 insgesamt).\nMerke: Erste Adresse = Netz, letzte = Broadcast, dazwischen liegen die nutzbaren Hosts.",
     "verweis": "Modul 04, Abschnitt 4.1 – Subnetting und Broadcastadresse",
+    "tipp": "Bestimme aus dem Präfix die Blockgröße. Wo beginnt der nächste Block, und welche Adresse liegt direkt davor?",
     "wissenspunkt": {
       "id": "M04-subnetz-zuordnen",
       "naehe": "kern"
@@ -3215,6 +3251,7 @@
     "erklaerungKurz": "Die while-Schleife läuft, solange x > 2. Start: x=10. Iteration 1: 10-3=7 (>2, Ausgabe 7). Iteration 2: 7-3=4 (>2, Ausgabe 4). Iteration 3: 4-3=1 (Ausgabe 1); danach ist 1 > 2 falsch, die Schleife endet. Finaler Wert: 1.",
     "erklaerungLang": "Der Schreibtischtest verfolgt manuell, wie sich x verändert; da die while-Schleife kopfgesteuert ist, wird x > 2 VOR jeder Iteration geprüft.\n• Iteration 1: x=10, 10>2 ja → x:=10-3=7, Ausgabe 7.\n• Iteration 2: x=7, 7>2 ja → x:=7-3=4, Ausgabe 4.\n• Iteration 3: x=4, 4>2 ja → x:=4-3=1, Ausgabe 1.\n• Iteration 4: x=1, 1>2 nein → Schleife endet. Finale Ausgabe: \"Finaler Wert: 1\".\nMerke: Bei einer kopfgesteuerten while-Schleife entscheidet die Prüfung VOR dem Rumpf, ob noch ein Durchlauf folgt.",
     "verweis": "Modul 04, Abschnitt 4.7: Schreibtischtest und while-Schleifen",
+    "tipp": "Schreibe je Durchlauf eine Zeile. Prüfe die Bedingung immer zuerst, rechne danach und notiere dann die Ausgabe.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -3275,6 +3312,7 @@
     "erklaerungKurz": "Preisstufen sind WERTEBEREICHE, keine Einzelwerte. Bereiche prüft man mit einer if-else-if-Kette: Ist der Betrag ≥ 1000? Sonst ≥ 500? Sonst ≥ 100? Sonst 0 %. Eine switch-Anweisung vergleicht dagegen auf Gleichheit mit festen Einzelwerten und ist hier ungeeignet.",
     "erklaerungLang": "Für Wertebereiche ist die if-else-if-Kette die passende Kontrollstruktur, für einzelne feste Werte die switch-Anweisung.\n• Die vier Stufen sind Intervalle: 0–99, 100–499, 500–999 und ab 1000 EUR. Geprüft wird also „liegt der Betrag in diesem Bereich“, nicht „ist der Betrag gleich diesem Wert“.\n• Die if-else-if-Kette fragt der Reihe nach von oben ab: WENN betrag >= 1000 DANN 15 %, SONST WENN betrag >= 500 DANN 10 %, SONST WENN betrag >= 100 DANN 5 %, SONST 0 %.\n• Weil jeder SONST-Zweig nur erreicht wird, wenn alle Bedingungen davor falsch waren, genügt je Stufe eine einzige Grenze – die Untergrenze muss nicht noch einmal geprüft werden.\n• Eine switch-Anweisung vergleicht den Ausdruck auf Gleichheit mit den Werten der case-Zweige. Für den Bereich 100 bis 499 EUR bräuchte man 400 einzelne Zweige.\n• Dazu kommt: Beträge sind Kommazahlen. Bei 249,90 EUR versagt switch vollständig, weil die meisten Sprachen dort nur Ganzzahlen, Zeichen oder Zeichenketten zulassen.\n• Richtig eingesetzt ist switch bei diskreten Einzelwerten, etwa einer Kundengruppe A, B, C oder D.\nMerke: Bereiche prüft man mit if-else-if, feste Einzelwerte mit switch.",
     "verweis": "Modul 04, Abschnitt 4.6: Kontrollstrukturen — switch-Anweisung",
+    "tipp": "Überlege, ob ein einzelner Wert oder ein ganzer Bereich geprüft wird und ob sich dabei etwas wiederholen muss.",
     "wissenspunkt": {
       "id": "M04-kontrollstrukturen",
       "naehe": "kern"
@@ -3443,6 +3481,7 @@
     "erklaerungKurz": "<<include>> signalisiert obligatorische Abhängigkeit (wird immer ausgeführt). <<extend>> signalisiert optionale Abhängigkeit (kann ausgeführt werden).",
     "erklaerungLang": "Im Use-Case-Diagramm (UML) unterscheiden sich include und extend in der Stärke der Abhängigkeit.\n• include (gestrichelter Pfeil mit <<include>>): starke, obligatorische Abhängigkeit – der eingebundene Use-Case wird IMMER mit dem Basis-Use-Case ausgeführt. Beispiel: \"Geld abheben\" include \"PIN prüfen\" – ohne PIN-Prüfung kein Geldabheben (PIN = Personal Identification Number, persönliche Identifikationsnummer).\n• extend (gestrichelt, <<extend>>): schwache, optionale Abhängigkeit – der erweiternde Use-Case KANN, muss aber nicht ausgeführt werden. Beispiel: \"Kontoauszug drucken\" erweitert (<<extend>>) \"Geld abheben\" – der Pfeil zeigt vom erweiternden Fall zum Basisfall; Geldabheben geht auch ohne Auszug.\nMerke: include = immer (Pflicht), extend = optional (Kann).",
     "verweis": "Modul 04, Abschnitt 4.7: UML-Use-Case-Diagramm",
+    "tipp": "Übersetze die beiden Wörter include und extend. Was sagen sie darüber, ob ein Schritt immer oder nur manchmal dazugehört?",
     "wissenspunkt": {
       "id": "M04-uml-diagrammarten",
       "naehe": "kern"
