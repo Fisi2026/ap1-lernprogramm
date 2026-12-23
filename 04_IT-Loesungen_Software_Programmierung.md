@@ -91,7 +91,7 @@ Kannkriterium ohne Zusage und ein Abgrenzungskriterium sind kein Mangel, ein neu
 Tastatur und Maus eines entfernten Windows-Rechners; Standardport ist **3389** (TCP, zusätzlich UDP).
 Schritte am Zielrechner:
 1. **Remotedesktop aktivieren** (Einstellungen → System → Remotedesktop). ⚠️ Als Ziel taugt nur
-   Windows **Pro oder Enterprise**; Windows Home kann nur als Client eine Verbindung
+   Windows **Pro, Enterprise oder Education**; Windows Home kann nur als Client eine Verbindung
    aufbauen, aber keine annehmen.
 2. Berechtigte Konten in die Gruppe **Remotedesktopbenutzer** aufnehmen – nicht jedes Konto
    bekommt Zugriff.

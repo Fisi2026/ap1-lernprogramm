@@ -13520,7 +13520,7 @@
     "gebiet": "A3",
     "typ": "hotspot",
     "schwierigkeit": 2,
-    "frage": "Klicke die Schicht an, die für die physikalische Übertragung der Bits über Kabel oder Funk zuständig ist.",
+    "frage": "Klicke die Schicht an, die Spannungspegel, Lichtimpulse, Funksignale und Steckertypen festlegt.",
     "svg": "<svg viewBox='0 0 260 294' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='12'><rect x='15' y='10' width='230' height='34' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='130' y='32' text-anchor='middle'>Anwendungsschicht</text><rect x='15' y='50' width='230' height='34' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='130' y='72' text-anchor='middle'>Darstellungsschicht</text><rect x='15' y='90' width='230' height='34' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='130' y='112' text-anchor='middle'>Sitzungsschicht</text><rect x='15' y='130' width='230' height='34' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='130' y='152' text-anchor='middle'>Transportschicht</text><rect x='15' y='170' width='230' height='34' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='130' y='192' text-anchor='middle'>Vermittlungsschicht</text><rect x='15' y='210' width='230' height='34' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='130' y='232' text-anchor='middle'>Sicherungsschicht</text><rect x='15' y='250' width='230' height='34' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='130' y='272' text-anchor='middle'>Bitübertragungsschicht</text></svg>",
     "zonen": [
       {
@@ -13630,7 +13630,7 @@
       }
     ],
     "erklaerungKurz": "Glasfaser (LWL) überträgt Daten mit Licht statt elektrischer Signale und ist daher immun gegen elektromagnetische Störungen.",
-    "erklaerungLang": "Lichtwellenleiter (Glasfaser) übertragen Informationen als Lichtimpulse statt als elektrische Signale.\n• Dadurch sind sie unempfindlich gegen elektromagnetische Störungen (EMV) – anders als Twisted-Pair oder Koax.\n• Sie eignen sich für Umgebungen mit starken Störquellen und für sehr lange Strecken (kaum Dämpfung).\nMerke: Glasfaser = störungsimmun und weitreichend.",
+    "erklaerungLang": "Lichtwellenleiter (Glasfaser) übertragen Informationen als Lichtimpulse statt als elektrische Signale.\n• Dadurch sind sie unempfindlich gegen elektromagnetische Störungen – anders als Twisted-Pair oder Koax.\n• Sie eignen sich für Umgebungen mit starken Störquellen und für sehr lange Strecken (kaum Dämpfung).\nMerke: Glasfaser = störungsimmun und weitreichend.",
     "verweis": "Modul 03, Abschnitt 3.3 – Übertragungsmedien",
     "wissenspunkt": {
       "id": "M03-medien-kabel",

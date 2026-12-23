@@ -1334,10 +1334,10 @@
       "",
       "Das Urheberrecht ist in Deutschland nicht übertragbar; es verbleibt beim Urheber. Übertragen werden nur Nutzungsrechte.",
       "Der Quellcode proprietärer Software wird gerade nicht herausgegeben – das unterscheidet sie von Open Source.",
-      "Vervielfältigen und Weiterverkaufen sind durch die Lizenzbedingungen geregelt und meist ausgeschlossen oder beschränkt."
+      "Beliebig vervielfältigen darf man nicht. Weiterverkaufen darf man nur die eigene gekaufte Lizenz, und dann muss man die eigene Kopie unbrauchbar machen."
     ],
     "erklaerungKurz": "Gekauft wird ein Nutzungsrecht, nicht die Software. Das Urheberrecht bleibt beim Hersteller; was der Kunde damit tun darf, steht in den Lizenzbedingungen.",
-    "erklaerungLang": "Beim Softwarekauf wird nicht die Software selbst erworben, sondern die Erlaubnis, sie zu benutzen.\n• Das Urheberrecht ist in Deutschland nicht übertragbar. Es entsteht beim Urheber und bleibt dort – verkauft werden können nur Nutzungsrechte.\n• Der Umfang dieser Rechte steht in der Lizenzvereinbarung (EULA): auf wie vielen Geräten, durch wie viele Nutzer, für welchen Zeitraum.\n• Typische Beschränkungen sind das Verbot der Weitergabe, die Bindung an ein Gerät oder eine bestimmte Zahl gleichzeitiger Nutzer.\n• Wer mehr Installationen betreibt als lizenziert, begeht eine Urheberrechtsverletzung – auch ohne Vorsatz. Deshalb gehört zu jedem Betrieb eine Lizenzübersicht.\n• Bei einem Abonnement endet das Nutzungsrecht mit der Kündigung; die Software lässt sich danach nicht mehr verwenden.\nMerke: Man kauft die Erlaubnis, nicht das Programm.",
+    "erklaerungLang": "Beim Softwarekauf wird nicht die Software selbst erworben, sondern die Erlaubnis, sie zu benutzen.\n• Das Urheberrecht ist in Deutschland nicht übertragbar. Es entsteht beim Urheber und bleibt dort – verkauft werden können nur Nutzungsrechte.\n• Der Umfang dieser Rechte steht in der Lizenzvereinbarung (EULA): auf wie vielen Geräten, durch wie viele Nutzer, für welchen Zeitraum.\n• Typische Beschränkungen sind eine Höchstzahl an Geräten, eine bestimmte Zahl gleichzeitiger Nutzer oder das Verbot, Kopien weiterzugeben.\n• Wer mehr Installationen betreibt als lizenziert, begeht eine Urheberrechtsverletzung – auch ohne Vorsatz. Deshalb gehört zu jedem Betrieb eine Lizenzübersicht.\n• Bei einem Abonnement endet das Nutzungsrecht mit der Kündigung; die Software lässt sich danach nicht mehr verwenden.\nMerke: Man kauft die Erlaubnis, nicht das Programm.",
     "verweis": "Modul 04, Abschnitt 4.4: Lizenzmodelle und Urheberrecht",
     "wissenspunkt": {
       "id": "M04-lizenzmodelle",
@@ -1555,7 +1555,7 @@
     "frage": "In einem Lastenheft werden Anforderungen nach Kriterienarten gegliedert. Ordnen Sie die Beschreibungen der passenden Kriterienart zu.",
     "paare": [
       [
-        "„Die Software muss mit der vorhandenen Warenwirtschaft Daten austauschen.“",
+        "„Ohne Datenaustausch mit der vorhandenen Warenwirtschaft ist die Software für uns nicht einsetzbar.“",
         "Musskriterium"
       ],
       [
@@ -1567,7 +1567,7 @@
         "Abgrenzungskriterium"
       ],
       [
-        "„Das System muss Lieferscheine als PDF erzeugen.“",
+        "„Lieferscheine als PDF zu erzeugen ist unverzichtbar und wird bei der Abnahme geprüft.“",
         "Musskriterium"
       ],
       [
@@ -5019,7 +5019,7 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "In einem Programmablaufplan nach DIN 66001 soll die Prüfung „Ist der Kontostand größer als 0?“ mit den zwei Ausgängen „ja“ und „nein“ dargestellt werden. Welches Symbol wird verwendet?",
+    "frage": "In einem Programmablaufplan nach DIN 66001 soll „Ist der Kontostand größer als 0?“ dargestellt werden. Welches Symbol wird verwendet?",
     "optionen": [
       "Die Raute, denn sie stellt eine Verzweigung (Entscheidung) mit zwei Ausgängen dar",
       "Das Rechteck, denn es stellt eine Anweisung (Operation) mit genau einem Ausgang dar",
@@ -5054,7 +5054,7 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "Im Programmablaufplan nach DIN 66001 soll die Anweisung „Summe = Summe + Betrag“ gezeichnet werden. Welches Symbol ist dafür vorgesehen?",
+    "frage": "Im Programmablaufplan nach DIN 66001 soll „Summe = Summe + Betrag“ gezeichnet werden. Welches Symbol ist dafür vorgesehen?",
     "optionen": [
       "Das Rechteck, denn es stellt eine Anweisung (Operation) mit genau einem Ausgang dar",
       "Die Raute, denn sie stellt eine Verzweigung (Entscheidung) mit zwei Ausgängen dar",
@@ -5092,7 +5092,7 @@
     "frage": "In einer Anwendung der Wittekind Fördertechnik GmbH berechnet ein Unterprogramm aus Nettopreis und Steuersatz den Bruttopreis und liefert diesen an die aufrufende Stelle zurück. Um welche Art Unterprogramm handelt es sich?",
     "optionen": [
       "Eine Funktion, denn sie liefert nach der Berechnung einen Rückgabewert an den Aufrufer",
-      "Eine Prozedur, denn sie führt Anweisungen aus und gibt grundsätzlich keinen Wert zurück",
+      "Eine Prozedur, denn sie führt eine Berechnung aus und bekommt dafür Werte übergeben",
       "Eine Prozedur, denn Prozeduren dürfen im Unterschied zu Funktionen keine Parameter erhalten",
       "Weder noch: Ein Unterprogramm kann niemals einen berechneten Wert an den Aufrufer zurückgeben"
     ],
@@ -5127,7 +5127,7 @@
     "frage": "Ein Unterprogramm der Oberhaus Sanitärgroßhandel GmbH druckt zu einer übergebenen Auftragsnummer einen Lieferschein aus und liefert dem Aufrufer keinen Wert zurück. Wie heißt diese Art Unterprogramm?",
     "optionen": [
       "Eine Prozedur, denn sie führt eine Aktion aus und gibt keinen Wert zurück",
-      "Eine Funktion, denn sie erhält einen Parameter und liefert deshalb immer einen Wert",
+      "Eine Funktion, denn jedes Unterprogramm mit einem Parameter ist eine Funktion",
       "Eine Prozedur, denn sie liefert immer genau einen Wert und besitzt keine Parameter",
       "Eine Funktion, denn sie führt eine Aktion aus und gibt dabei einen Wert zurück"
     ],
@@ -5218,7 +5218,7 @@
       "static – gehört zur Klasse statt zum Objekt"
     ],
     "erklaerungKurz": "Die vier Sichtbarkeiten der UML: + public, - private, # protected, ~ package. Sie stehen vor jedem Attribut und jeder Methode.",
-    "erklaerungLang": "Jedes Attribut und jede Methode einer UML-Klasse beginnt mit einem Sichtbarkeitszeichen, das den Zugriff regelt.\n• + public: von jeder anderen Klasse aus erreichbar – die Schnittstelle der Klasse nach außen.\n• - private: nur innerhalb der eigenen Klasse; typisch für Attribute, die über Getter und Setter gelesen werden.\n• # protected: wie private, aber zusätzlich in allen abgeleiteten Klassen erreichbar.\n• ~ package: innerhalb desselben Pakets erreichbar, außerhalb nicht.\nMerke: Von innen nach außen: private (-), package (~), protected (#), public (+).",
+    "erklaerungLang": "Jedes Attribut und jede Methode einer UML-Klasse beginnt mit einem Sichtbarkeitszeichen, das den Zugriff regelt.\n• + public: von jeder anderen Klasse aus erreichbar – die Schnittstelle der Klasse nach außen.\n• - private: nur innerhalb der eigenen Klasse; typisch für Attribute, die über Getter und Setter gelesen werden.\n• # protected: wie private, aber zusätzlich in allen abgeleiteten Klassen erreichbar.\n• ~ package: innerhalb desselben Pakets erreichbar, außerhalb nicht.\nMerke: - nur die Klasse, # auch Unterklassen, ~ dasselbe Paket, + alle.",
     "verweis": "Modul 04, Abschnitt 4.7: UML-Klassendiagramm und Sichtbarkeit",
     "wissenspunkt": {
       "id": "M04-uml-klassendiagramm",
@@ -6107,7 +6107,7 @@
     "gebiet": "A3",
     "typ": "dropdown",
     "schwierigkeit": 2,
-    "frage": "Ergänzen Sie: Ein Shell-Skript automatisiert Befehlsfolgen unter (1) ___. Das Gegenstück unter Windows heißt (2) ___. Skriptsprachen werden nicht kompiliert, sondern zur Laufzeit (3) ___.",
+    "frage": "Ergänzen Sie: Ein Shell-Skript automatisiert Befehlsfolgen unter (1) ___. Microsoft hat für denselben Zweck (2) ___ entwickelt. Skriptsprachen werden zur Laufzeit Zeile für Zeile (3) ___.",
     "luecken": [
       {
         "optionen": [
@@ -6474,7 +6474,7 @@
     "gebiet": "A3",
     "typ": "mehrfach",
     "schwierigkeit": 2,
-    "frage": "In der Gütersloher Steuerberatung GmbH soll eine Mitarbeiterin per Remote Desktop auf ihren Büro-PC mit Windows 11 Pro zugreifen. Welche Schritte gehören zur Einrichtung am Büro-PC? (Mehrere Antworten richtig)",
+    "frage": "In der Gütersloher Steuerberatung GmbH soll eine Mitarbeiterin ohne Administratorrechte per Remote Desktop auf ihren Büro-PC mit Windows 11 Pro zugreifen. Welche Schritte gehören zur Einrichtung am Büro-PC? (Mehrere Antworten richtig)",
     "optionen": [
       "Remotedesktop in den Einstellungen des Büro-PCs aktivieren",
       "Ihr Konto in die Gruppe Remotedesktopbenutzer aufnehmen",
@@ -6495,7 +6495,7 @@
       "Port 3389 gehört nie direkt ins Internet; von außen geht es nur über VPN oder RD-Gateway."
     ],
     "erklaerungKurz": "Aktivieren, Berechtigung über die Gruppe Remotedesktopbenutzer, Netzwerkebenen-Authentifizierung anlassen – und kein offener Port ins Internet.",
-    "erklaerungLang": "Die Einrichtung folgt den Schritten am Zielrechner.\n• Remotedesktop wird in den Einstellungen unter System aktiviert; als Ziel taugt nur Windows Pro oder Enterprise.\n• Zugriff bekommt nur, wer in der Gruppe Remotedesktopbenutzer steht.\n• Die Netzwerkebenen-Authentifizierung prüft die Anmeldung, bevor eine Sitzung entsteht.\nMerke: Aktivieren, berechtigen, NLA an – Zugang von außen nur per VPN.",
+    "erklaerungLang": "Die Einrichtung folgt den Schritten am Zielrechner.\n• Remotedesktop wird in den Einstellungen unter System aktiviert; als Ziel taugen Windows Pro, Enterprise und Education, nicht aber Home.\n• Zugriff haben Administratoren und alle, die in der Gruppe Remotedesktopbenutzer stehen.\n• Die Netzwerkebenen-Authentifizierung prüft die Anmeldung, bevor eine Sitzung entsteht.\nMerke: Aktivieren, berechtigen, NLA an – Zugang von außen nur per VPN.",
     "verweis": "Modul 04, Abschnitt 4.1 – Remote Desktop einrichten",
     "wissenspunkt": {
       "id": "M04-fernzugriff-rdp",
@@ -6568,7 +6568,7 @@
     "schwierigkeit": 2,
     "frage": "Die Lengericher Pflegedienst GmbH will einen Cloud-Dienst mit künstlicher Intelligenz nutzen, um Pflegeberichte mit Patientendaten zusammenzufassen. Was ist wegen der Patientendaten vor dem Einsatz zwingend zu klären?",
     "optionen": [
-      "Ein Auftragsverarbeitungsvertrag und eine Verarbeitung möglichst in der EU",
+      "Ob ein Auftragsverarbeitungsvertrag besteht und wo Daten verarbeitet werden",
       "Ob der Anbieter ein Abo je Nutzer oder eine Abrechnung nach Nutzung hat",
       "Ob die Software zusätzlich Bilder erzeugen und Texte übersetzen kann",
       "Ob die Mitarbeitenden die Ergebnisse ohne Prüfung direkt übernehmen dürfen"

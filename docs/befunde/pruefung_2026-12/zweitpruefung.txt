@@ -2186,3 +2186,42 @@ M03-462	bestaetigt	Z426: CPU, Cache, SSD; je Lücke bleiben auch grammatisch pas
 M03-471	bestaetigt	Z426: Nur der Router-Kasten hängt am Internet, Switch und PCs liegen in falschen Zonen.
 M03-472	bestaetigt	Z426: Zonen liegen auf den beschrifteten Kästen, IP und Routing gehören zu Kasten 3.
 M03-504	bestaetigt	Z426: Formeln je Schritt nachgerechnet; auf der Rundungsgrenze (170,625) zählen 170,62 und 170,63.
+M03-845	bestaetigt	Z450: Fünf VLAN-Begriffe eindeutig; die übrige Aussage beschreibt Link Aggregation und passt zu keinem.
+M03-855	bestaetigt	Z450: 2^12 ergibt 4096 Werte, ohne 0 und 4095 bleiben 1 bis 4094; die übrigen Zahlen sind falsch.
+M03-900	bestaetigt	Z450: Gemeinsamer Kernel gegen eigenes Betriebssystem ist der Kernunterschied; Docker und Hypervisor sind in Option 3 vertauscht.
+M03-909	uneinig	Z450: 120 m gegen 100 m stimmt; Schritt 2 spricht in jeder Antwort von der Länge und deutet so Schritt 1 an; Ersatz verwarf die Gegenprüfung, steht in offen.md.
+M03-930	bestaetigt	Z450: Nur die Aussage über TCP ist falsch, sie beschreibt UDP; Schichtenzahl und IP auf Schicht 3 stimmen.
+M03-931	bestaetigt	Z450: Netzteilleistung steht in Watt; die Grenze von 4 GiB gilt nur bei 32 Bit.
+M03-932	bestaetigt	Z450: Alle fünf Protokolle gehören zu genau einer der drei angebotenen Schichten, auch DNS als Anwendungsprotokoll.
+M03-960	bestaetigt	Z450: Reihenfolge von oben durch „anwendungsnah“ festgelegt; die Sitzungsschicht gibt es nur im OSI-Modell.
+M03-972	berichtigt	Z450: „Übertragung der Bits“ im Fragetext nannte den Kasten; jetzt nach Spannungspegeln, Lichtimpulsen und Steckertypen gefragt.
+M03-974	berichtigt	Z450: Lösung stimmt; die Erklärung nannte Störungen „EMV“, das heißt aber Verträglichkeit.
+M03-975	bestaetigt	Z450: Von CPU, RAM, SSD und Netzteil behält nur die SSD Daten ohne Strom.
+M03-976	bestaetigt	Z450: Arbeitsspeicher und flüchtig trifft im Bild nur auf den RAM-Kasten zu.
+M03-977	bestaetigt	Z450: Internet und LAN sind Netze, nur die Firewall filtert nach Regeln.
+M03-990	bestaetigt	Z450: Strecken im Bild passen zu Gelände, Steigbereich und Etage; Rangier- und Anschlussbereich gibt es in dieser Gliederung nicht.
+M03-991	bestaetigt	Z450: Dose am Arbeitsplatz, fest verlegtes Kabel zum Patchpanel, Patchkabel zum Switch; Router und Medienkonverter gehören nicht in diese Strecke.
+M04-022	berichtigt	Z450: Lösung stimmt; die Erklärung nannte den Weiterverkauf meist ausgeschlossen, bei gekauften Lizenzen ist er erlaubt.
+M04-024	bestaetigt	Z450: Kennzeichen ist das Durchspielen auf Papier; Testlauf, Abnahme und Ergonomie meinen anderes.
+M04-026	bestaetigt	Z450: Drei Support-Ebenen klar getrennt; die Budgetentscheidung gehört zu keiner.
+M04-028	berichtigt	Z450: Zwei Beispiele enthielten „muss“ und verrieten das Musskriterium; jetzt am Sinn zu erkennen.
+M04-029	bestaetigt	Z450: Jeder Schritt setzt den vorigen voraus, eine andere Reihenfolge ist nicht vertretbar.
+M04-035	bestaetigt	Z450: Sechs Beschreibungen verteilen sich eindeutig auf die drei A von RADIUS.
+M04-038	bestaetigt	Z450: Bon, Lagerbuchung und Kassenabschluss sind Funktionen; Zeit, Verfügbarkeit und Einweisung beschreiben die Güte.
+M04-108	bestaetigt	Z450: Hochkommas und Anführungszeichen trennen char und string; das Array bleibt übrig.
+M04-128	bestaetigt	Z450: Lieferbar ja oder nein hat zwei Zustände; float, char und string gingen nur als Notlösung, gefragt ist der am besten passende Typ.
+M04-130	berichtigt	Z450: „Zwei Ausgänge“ stand im Fragetext und in der Lösung; Hinweis entfernt, Raute bleibt richtig.
+M04-131	berichtigt	Z450: Das Wort „Anweisung“ stand nur in der Lösung und im Fragetext; entfernt, das Rechteck bleibt richtig.
+M04-132	berichtigt	Z450: Falsche Antwort zur Prozedur widersprach dem Fragetext und schied ohne Fachwissen aus; jetzt mit der Übergabe von Werten begründet.
+M04-133	berichtigt	Z450: Alle falschen Antworten behaupteten eine Rückgabe; eine beruft sich jetzt auf den Parameter Auftragsnummer.
+M04-200	berichtigt	Z450: Vier Zeichen stimmen; der Merksatz ordnete protected über package, das gilt in der UML nicht.
+M04-213	bestaetigt	Z450: Vier Sprachen eindeutig; die Datenbankabfrage meint SQL und bleibt übrig.
+M04-216	berichtigt	Z450: Der zweite und dritte Satz schlossen Antworten der ersten und dritten Lücke aus; beide neu gefasst.
+M04-217	bestaetigt	Z450: Vier Werkzeuge ohne Überschneidung; die Versionsverwaltung bleibt übrig.
+M04-222	bestaetigt	Z450: C und Java stehen für beide Sichten; Option 2 ist genau vertauscht, die Übersetzungsart hängt nicht davon ab.
+M04-224	bestaetigt	Z450: Nur mit VPN bleibt der RDP-Dienst im Firmennetz; anderer Port oder langes Passwort lassen ihn offen.
+M04-225	berichtigt	Z450: Gruppe war für Administratoren gar nicht nötig; Fragetext nennt jetzt fehlende Administratorrechte, Education ergänzt.
+M04-226	bestaetigt	Z450: Beide Standardports stimmen; Telnet ist unverschlüsselt und scheidet daher aus.
+M04-227	berichtigt	Z450: Nur die Lösung begann nicht mit „Ob“ und „möglichst“ passte nicht zu „zwingend“; beides angeglichen.
+M04-228	bestaetigt	Z450: Vier Kriterien und Prüffragen passen je einmal; die Lizenzzahl bleibt übrig.
+M04-230	bestaetigt	Z450: alias legt nur die Abkürzung ll fest; Umbenennen macht mv, eine leere Datei touch.
