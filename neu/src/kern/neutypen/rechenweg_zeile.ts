@@ -9,8 +9,10 @@ import { rechne } from "../rechner.ts";
 import { zahlAusText } from "../zahlen.ts";
 import { gleicheEinheit } from "./zahlfeld.ts";
 
-/** Eine Gleichung „links = rechts“ der Zeile; `null` = dieser Teil ist nicht auswertbar. */
-interface Paar { links: number | null; rechts: number | null; text: string }
+/** Eine Gleichung „links = rechts“ der Zeile; `null` = dieser Teil ist nicht auswertbar.
+    `rundung` (Z315): Spielraum fuer ein Ergebnis ab 100 mit EINER Nachkommastelle („… / 1.024^3 = 5.587,9“);
+    darunter waere „0,35 − 0,07 = 0,3“ sonst richtig. */
+interface Paar { links: number | null; rechts: number | null; text: string; rundung?: number }
 export interface Zeile {
   /** 1-basiert, wie der Lerner die Zeilen zaehlt (leere Zeilen zaehlen mit). */
   nr: number;
@@ -160,15 +162,24 @@ function alsProzent(links: number | null, rechts: number | null, rest: string): 
   return Math.abs(links * 100 - rechts) <= 0.01 ? links * 100 : links;
 }
 
+/** Z315: „5 · 4 = 20 · 3 = 60“ rechnet mit dem Zwischenergebnis weiter: rechts vom ersten „=“ steht 20, nicht 60. */
+function fortlaufend(links: number | null, rechts: number | null, term: string): number | null {
+  const anfang = ZAHL.exec(term);
+  if (links === null || rechts === null || anfang?.index !== 0) return rechts;
+  const erste = zahl(anfang[0]);
+  /* Grenze auch relativ: „0,05 · 0,1 = 0,01 · 100“ ist ein Rechenfehler, keine Rundung. */
+  return Math.abs(erste - links) <= Math.min(0.01, 0.0005 * Math.abs(links)) + 1e-9 ? erste : rechts;
+}
+
 /** Die Gleichungen einer Kettenliste; rechts vom letzten „=“ jeder Kette steht deren erste Zahl. */
 function paareAus(liste: readonly string[][], namen: ReadonlyMap<string, number>): Paar[] {
   const paare: Paar[] = [];
   for (const t of liste) {
     for (let k = 0; k + 1 < t.length; k++) {
       const m = k + 2 === t.length ? ZAHL.exec(t[k + 1]!) : null;
-      const rechts = k + 2 === t.length ? (m ? zahl(m[0]) : null) : termWert(t[k + 1]!, namen);
+      const rechts = k + 2 === t.length ? (m ? zahl(m[0]) : null) : fortlaufend(termWert(t[k]!, namen), termWert(t[k + 1]!, namen), t[k + 1]!);
       const links = alsProzent(termWert(t[k]!, namen), rechts, m ? t[k + 1]!.slice(m.index + m[0].length) : "");
-      paare.push({ links: links !== rechts && umgerechnet(t[k]!, t[k + 1]!) ? null : links, rechts: rechts !== null && Number.isFinite(rechts) ? rechts : null, text: t[k]! });
+      paare.push({ links: links !== rechts && umgerechnet(t[k]!, t[k + 1]!) ? null : links, rechts: rechts !== null && Number.isFinite(rechts) ? rechts : null, text: t[k]!, ...(m && /,\d$/.test(m[0]) && Math.abs(rechts ?? 0) >= 100 ? { rundung: 0.05 } : {}) });
     }
   }
   return paare;
@@ -203,8 +214,8 @@ export function zahlText(n: number): string {
 /** Wie die Zeile zu einem Soll-Wert mit Toleranz `tol` steht. */
 export type Lage = { art: "ok" } | { art: "unklar" } | { art: "abweichend"; grund: string };
 export function lage(z: Zeile, tol: number): Lage {
-  const eps = Math.max(tol, 0.01) + 1e-9;
   for (const p of z.paare) {
+    const eps = Math.max(tol, 0.01, p.rundung ?? 0) + 1e-9;
     if (p.links !== null && p.rechts !== null && Math.abs(p.links - p.rechts) > eps)
       return { art: "abweichend", grund: `Zeile ${String(z.nr)}: ${p.text} ergibt ${zahlText(p.links)}, nicht ${zahlText(p.rechts)}.` };
   }
