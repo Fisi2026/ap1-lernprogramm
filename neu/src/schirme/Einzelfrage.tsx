@@ -42,7 +42,7 @@ export function Einzelfrage({
       <div data-teil="einzelfrage-kopf">
         <h2 className="text-[0.9375rem] font-semibold">Einzelne Frage</h2>
         <p className="text-[0.8125rem] text-muted-foreground">
-          {modulName(f.modul)} · {f.thema} · {f.id}
+          {modulName(f.modul)} · {f.thema} <span className="whitespace-nowrap">· {f.id}</span>
         </p>
       </div>
       <Karteikarte key={f.id} frage={f} nummer={1} merk={lernstand} />

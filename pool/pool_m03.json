@@ -2616,7 +2616,7 @@
     "gebiet": "A3",
     "typ": "beschriftung",
     "schwierigkeit": 2,
-    "frage": "Beim Aufruf einer verschlüsselten Webseite entstehen die abgebildeten Datenpakete. Ziehe die Protokolle an die richtige Stelle der Kapselung (außen nach innen).",
+    "frage": "Beim Aufruf einer verschlüsselten Webseite entstehen die abgebildeten Datenpakete. Ordne die Protokolle der richtigen Stelle der Kapselung zu (außen nach innen).",
     "svg": "<svg viewBox='0 0 420 240' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='12'><style>.n{text-anchor:middle;fill:#1b1f27;font-weight:bold;font-size:15}.h{text-anchor:middle;fill:#4a5262;font-size:11}</style><text x='210' y='20' class='n' font-size='13'>Ein Paket beim Aufruf einer Webseite</text><rect x='20'  y='36' width='380' height='170' rx='5' fill='#eef2fb' stroke='#2A2F39' stroke-width='1.5'/><rect x='55'  y='68' width='310' height='118' rx='5' fill='#e3ebfa' stroke='#2A2F39' stroke-width='1.5'/><rect x='90'  y='100' width='240' height='66' rx='5' fill='#d8e4f7' stroke='#2A2F39' stroke-width='1.5'/><rect x='125' y='124' width='170' height='26' rx='5' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='37'  y='54'  class='n'>1</text><text x='72'  y='86'  class='n'>2</text><text x='107' y='118' class='n'>3</text><text x='210' y='142' class='n'>4</text><text x='210' y='228' class='h'>1 ist außen und geht zuerst über die Leitung, 4 trägt die Nutzdaten.</text></svg>",
     "ziele": [
       {
@@ -2665,7 +2665,7 @@
     "gebiet": "A2",
     "typ": "beschriftung",
     "schwierigkeit": 4,
-    "frage": "Ein Arbeitsplatzrechner für CAD-Anwendungen soll aufgerüstet werden. Ziehe die Bauteile an die Engstelle, die sie jeweils beheben.",
+    "frage": "Ein Arbeitsplatzrechner für CAD-Anwendungen soll aufgerüstet werden. Ordne jeder Engstelle das Bauteil zu, das sie behebt.",
     "svg": "<svg viewBox='0 0 360 178' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='12'><rect x='12' y='8' width='336' height='34' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='180' y='24' text-anchor='middle' font-size='11'>Modelle laden sehr langsam vom Laufwerk</text><text x='180' y='37' text-anchor='middle' font-weight='bold' fill='#69707D'>1</text><rect x='12' y='46' width='336' height='34' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='180' y='62' text-anchor='middle' font-size='11'>Bei großen Baugruppen lagert das System aus</text><text x='180' y='75' text-anchor='middle' font-weight='bold' fill='#69707D'>2</text><rect x='12' y='84' width='336' height='34' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='180' y='100' text-anchor='middle' font-size='11'>Die 3D-Ansicht ruckelt beim Drehen</text><text x='180' y='113' text-anchor='middle' font-weight='bold' fill='#69707D'>3</text><rect x='12' y='122' width='336' height='34' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='180' y='138' text-anchor='middle' font-size='11'>Neuberechnungen dauern, ein Kern ist voll ausgelastet</text><text x='180' y='151' text-anchor='middle' font-weight='bold' fill='#69707D'>4</text></svg>",
     "ziele": [
       {
@@ -9381,7 +9381,7 @@
     "gebiet": "A3",
     "typ": "beschriftung",
     "schwierigkeit": 2,
-    "frage": "Benenne die sieben Schichten des OSI-Modells. Ziehe jeden Schichtnamen auf die passende Nummer (7 = oben, 1 = unten).",
+    "frage": "Benenne die sieben Schichten des OSI-Modells. Ordne jeden Schichtnamen der passenden Nummer zu (7 = oben, 1 = unten).",
     "svg": "<svg viewBox='0 0 250 300' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='13'><rect x='20' y='5' width='210' height='38' rx='5' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='125' y='29' text-anchor='middle'>Schicht 7</text><rect x='20' y='45' width='210' height='38' rx='5' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='125' y='69' text-anchor='middle'>Schicht 6</text><rect x='20' y='85' width='210' height='38' rx='5' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='125' y='109' text-anchor='middle'>Schicht 5</text><rect x='20' y='125' width='210' height='38' rx='5' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='125' y='149' text-anchor='middle'>Schicht 4</text><rect x='20' y='165' width='210' height='38' rx='5' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='125' y='189' text-anchor='middle'>Schicht 3</text><rect x='20' y='205' width='210' height='38' rx='5' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='125' y='229' text-anchor='middle'>Schicht 2</text><rect x='20' y='245' width='210' height='38' rx='5' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='125' y='269' text-anchor='middle'>Schicht 1</text></svg>",
     "ziele": [
       {
@@ -11149,7 +11149,7 @@
     "gebiet": "A2",
     "typ": "beschriftung",
     "schwierigkeit": 2,
-    "frage": "Benenne die nummerierten Komponenten auf dem Mainboard-Schema. Ziehe jeden Begriff auf die passende Nummer.",
+    "frage": "Benenne die nummerierten Komponenten auf dem Mainboard-Schema. Ordne jeder Nummer den passenden Begriff zu.",
     "svg": "<svg viewBox='0 0 400 250' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='15'><rect x='10' y='10' width='380' height='230' rx='6' fill='#fff' stroke='#2A2F39' stroke-width='2'/><rect x='40' y='40' width='90' height='90' fill='#fff' stroke='#2A2F39' stroke-width='2'/><text x='85' y='92' text-anchor='middle' font-weight='bold' fill='#69707D'>1</text><rect x='170' y='35' width='10' height='100' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><rect x='188' y='35' width='10' height='100' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><rect x='206' y='35' width='10' height='100' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><rect x='224' y='35' width='10' height='100' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='202' y='160' text-anchor='middle' font-weight='bold' fill='#69707D'>2</text><rect x='60' y='185' width='160' height='18' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='140' y='226' text-anchor='middle' font-weight='bold' fill='#69707D'>3</text><rect x='290' y='180' width='14' height='10' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><rect x='310' y='180' width='14' height='10' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><rect x='290' y='196' width='14' height='10' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><rect x='310' y='196' width='14' height='10' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='345' y='198' text-anchor='middle' font-weight='bold' fill='#69707D'>4</text></svg>",
     "ziele": [
       {
@@ -11198,7 +11198,7 @@
     "gebiet": "B2",
     "typ": "beschriftung",
     "schwierigkeit": 1,
-    "frage": "Benenne die drei abgebildeten Netzwerk-Topologien. Ziehe den passenden Begriff auf jede Nummer.",
+    "frage": "Benenne die drei abgebildeten Netzwerk-Topologien. Ordne jeder Nummer den passenden Begriff zu.",
     "svg": "<svg viewBox='0 0 480 175' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='16'><line x1='80' y1='75' x2='80' y2='30' stroke='#2A2F39' stroke-width='2'/><line x1='80' y1='75' x2='38' y2='110' stroke='#2A2F39' stroke-width='2'/><line x1='80' y1='75' x2='122' y2='110' stroke='#2A2F39' stroke-width='2'/><circle cx='80' cy='75' r='11' fill='#2A2F39'/><circle cx='80' cy='30' r='9' fill='#fff' stroke='#2A2F39' stroke-width='2'/><circle cx='38' cy='110' r='9' fill='#fff' stroke='#2A2F39' stroke-width='2'/><circle cx='122' cy='110' r='9' fill='#fff' stroke='#2A2F39' stroke-width='2'/><text x='80' y='160' text-anchor='middle' font-weight='bold' fill='#69707D'>1</text><line x1='175' y1='105' x2='305' y2='105' stroke='#2A2F39' stroke-width='3'/><line x1='200' y1='105' x2='200' y2='55' stroke='#2A2F39' stroke-width='2'/><line x1='240' y1='105' x2='240' y2='55' stroke='#2A2F39' stroke-width='2'/><line x1='280' y1='105' x2='280' y2='55' stroke='#2A2F39' stroke-width='2'/><circle cx='200' cy='46' r='9' fill='#fff' stroke='#2A2F39' stroke-width='2'/><circle cx='240' cy='46' r='9' fill='#fff' stroke='#2A2F39' stroke-width='2'/><circle cx='280' cy='46' r='9' fill='#fff' stroke='#2A2F39' stroke-width='2'/><text x='240' y='160' text-anchor='middle' font-weight='bold' fill='#69707D'>2</text><circle cx='400' cy='75' r='45' fill='none' stroke='#2A2F39' stroke-width='2'/><circle cx='400' cy='30' r='9' fill='#fff' stroke='#2A2F39' stroke-width='2'/><circle cx='361' cy='98' r='9' fill='#fff' stroke='#2A2F39' stroke-width='2'/><circle cx='439' cy='98' r='9' fill='#fff' stroke='#2A2F39' stroke-width='2'/><text x='400' y='160' text-anchor='middle' font-weight='bold' fill='#69707D'>3</text></svg>",
     "ziele": [
       {
@@ -11242,7 +11242,7 @@
     "gebiet": "A3",
     "typ": "beschriftung",
     "schwierigkeit": 2,
-    "frage": "Beschrifte die ergonomischen Richtwerte am Bildschirmarbeitsplatz. Ziehe die passenden Angaben auf die Nummern 1 bis 4.",
+    "frage": "Beschrifte die ergonomischen Richtwerte am Bildschirmarbeitsplatz. Ordne den Nummern 1 bis 4 die passenden Angaben zu.",
     "svg": "<svg viewBox='0 0 480 320' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><style>.k{stroke:#2A2F39;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}.m{stroke:#2A2F39;stroke-width:1.8;fill:#fff}.n{font-size:16px;font-weight:bold;fill:#69707D;text-anchor:middle}.hilf{stroke:#8b93a1;stroke-width:1.2;stroke-dasharray:5 4;fill:none}</style><line class='k' x1='20' y1='290' x2='460' y2='290'/><line class='k' x1='108' y1='206' x2='186' y2='206'/><line class='k' x1='124' y1='206' x2='124' y2='290'/><circle class='m' cx='152' cy='92' r='18'/><line class='k' x1='152' y1='110' x2='152' y2='192'/><path class='k' d='M152 126 L166 132 L166 172 L244 172'/><circle cx='166' cy='172' r='4' fill='#2A2F39'/><line class='k' x1='152' y1='192' x2='222' y2='192'/><line class='k' x1='222' y1='192' x2='222' y2='286'/><line class='k' x1='222' y1='286' x2='252' y2='286'/><rect class='m' x='244' y='176' width='196' height='9'/><line class='k' x1='428' y1='185' x2='428' y2='290'/><line class='k' x1='340' y1='176' x2='340' y2='158'/><rect class='m' x='312' y='96' width='56' height='62'/><line class='hilf' x1='171' y1='92' x2='310' y2='98'/><text x='240' y='80' class='n'>1</text><line class='hilf' x1='370' y1='97' x2='400' y2='80'/><text x='410' y='76' class='n'>3</text><line class='hilf' x1='160' y1='171' x2='86' y2='150'/><text x='76' y='144' class='n'>2</text><line class='hilf' x1='224' y1='194' x2='268' y2='226'/><text x='278' y='232' class='n'>4</text></svg>",
     "ziele": [
       {

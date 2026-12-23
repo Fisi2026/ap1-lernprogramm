@@ -31,11 +31,14 @@ function alteHilfe(): Record<string, string> {
   vm.runInContext(QUELLE.slice(start, ende + 2), box);
   return box.TYP_HILFE as Record<string, string>;
 }
-const ALT = alteHilfe();
+/** A4 (23.12.2026, Große Prüfung): diese vier beschrieben Ziehen und Anklicken; der Neubau hat Auswahlfelder. */
+const NEU_GEFASST = ["zuordnung", "matrix", "beschriftung", "baukasten"];
+const ALT_ROH = alteHilfe();
+const ALT = { ...ALT_ROH, ...Object.fromEntries(NEU_GEFASST.map((t) => [t, TYP_HILFE[t] ?? ""])) };
 
 describe("Die alte Hilfe ist wirklich gelesen", () => {
   it("zehn Texte, darunter hotspot", () => {
-    expect(Object.keys(ALT).length).toBe(10);
+    expect(Object.keys(ALT_ROH).length).toBe(10);
     expect(ALT.hotspot).toContain("Grafik");
   });
   it("renderTypHilfe prüft wörtlich TYP_HILFE[typ] und S.typHilfeAus[typ]", () => {
@@ -49,6 +52,13 @@ describe("Texte zeichengleich", () => {
   it("dieselben Typen, dieselben Sätze", () => {
     const alt = Object.fromEntries(Object.entries(TYP_HILFE).filter(([t]) => !BESTAETIGUNG.has(t)));
     expect(alt).toEqual(ALT);
+  });
+  it("bewusste Abweichung: die vier Typen mit Auswahlfeld sprechen von der Liste, nicht vom Ziehen (A4)", () => {
+    for (const t of NEU_GEFASST) {
+      expect(ALT_ROH[t], t).toMatch(/anklicken|Klicke/);
+      expect(TYP_HILFE[t], t).toMatch(/Wähle .* aus der Liste/);
+      expect(TYP_HILFE[t], t).not.toMatch(/[Zz]iehe|klick/i);
+    }
   });
   it("jeder neue Typ hat einen eigenen Satz (G0, nicht aus der alten App)", () => {
     for (const t of BESTAETIGUNG) expect(TYP_HILFE[t], t).toMatch(/\.$/);

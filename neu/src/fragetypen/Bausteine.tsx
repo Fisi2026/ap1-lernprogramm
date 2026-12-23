@@ -16,12 +16,14 @@
       abgeschaltet. Das haelt die Hilfe der alten App (dort verschwand er aus dem
       Vorrat), ohne die Liste unter den Fingern springen zu lassen. */
 import { useMemo } from "react";
+import { cn } from "cn";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import type { EingabeProps } from "./vertrag";
 import { istText, tabelleVon } from "@/kern/pruefe";
 import { zerlegeZeile } from "./zeilen";
 import { RichtigWaere } from "./RichtigWaere";
 import { mitStelle } from "./stelle";
+import { VolleWahl } from "./VolleWahl";
 import { inReihenfolge } from "@/kern/anzeige";
 import { useMischer } from "./mischung";
 
@@ -53,21 +55,24 @@ function Bausteinwahl({
   }, [stand, ziel]);
 
   return (
-    <NativeSelect
-      aria-label={name}
-      disabled={gesperrt}
-      value={wert}
-      onChange={(e) => aufWahl(e.target.value)}
-      size={breit ? "default" : "sm"}
-      className={breit ? "w-full" : "inline-block min-w-[7rem] align-baseline"}
-    >
-      <NativeSelectOption value="">— wählen —</NativeSelectOption>
-      {bausteine.map((b) => (
-        <NativeSelectOption key={b} value={b} disabled={vergeben.has(b)}>
-          {b}
-        </NativeSelectOption>
-      ))}
-    </NativeSelect>
+    <>
+      <NativeSelect
+        aria-label={name}
+        disabled={gesperrt}
+        value={wert}
+        onChange={(e) => aufWahl(e.target.value)}
+        size={breit ? "default" : "sm"}
+        className={breit ? "w-full" : "inline-block min-w-[7rem] align-baseline"}
+      >
+        <NativeSelectOption value="">— wählen —</NativeSelectOption>
+        {bausteine.map((b) => (
+          <NativeSelectOption key={b} value={b} disabled={vergeben.has(b)}>
+            {b}
+          </NativeSelectOption>
+        ))}
+      </NativeSelect>
+      <VolleWahl text={wert} className={cn("whitespace-normal", breit ? "col-start-2 -mt-2" : "basis-full")} />
+    </>
   );
 }
 
@@ -143,11 +148,11 @@ export function Baukasten({ frage, antwort, aufAntwort, gesperrt }: EingabeProps
       <div className="overflow-x-auto rounded-md border border-input px-3 py-2.5">
         {geruest.map((zeile, r) => (
           // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
-          <div key={r} className="flex min-h-8 flex-wrap items-center font-mono text-[0.8125rem] leading-7 whitespace-pre">
+          <div key={r} className="flex min-h-8 flex-wrap items-center font-mono text-[0.8125rem] leading-7 whitespace-pre-wrap">
             {zerlegeZeile(zeile, nummern).map((t, k) =>
               "text" in t ? (
                 // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
-                <span key={k}>{t.text}</span>
+                <span key={k} className="min-w-0">{t.text}</span>
               ) : (
                 <Bausteinwahl
                   // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle

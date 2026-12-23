@@ -105,3 +105,6 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - erledigt (A3): Kopf am Handy quer (HA1), Umbruch in Kurstabellen (KS5), Kopf nach Mitternacht (CR3), FALL-10 bis FALL-15 bei 390 px (KX1).
 - A3 (für KX4): 5 neue Tests in `neu/`, gemessen 4553 bestanden und 2 übersprungen; Untergrenze 4546 in `4f_umbau.sh` nachziehen. `v2/` ist gebaut.
 - A3 (für A5): `useFlach` und `useTageswechsel` sind neu. Aufklapper im Kurs (`summary`) sind 23 px hoch, die Bedienhilfen verlangen 24 px; bei „Themen in …“ am PC 19 px.
+- A4 (für KX4): 6 neue Tests in `neu/`, gemessen 4559 bestanden; Untergrenze 4546 in `4f_umbau.sh` nachziehen. `v2/` ist gebaut.
+- A4 (für A5): Auswahlfelder zeigen eine zu lange Wahl als eigene Zeile darunter, für den Screenreader stumm (`VolleWahl.tsx`); Kontrast des Konsolen-Platzhalters mit axe nachmessen.
+- A4 (für A8): `check.sh` meldet als Hinweis zwei Lücken, deren Lösungswort im Aufgabentext steht (FALL-11, Teil 2 „gering“, FALL-12, Teil 1 „normal“). Einzeln lesen, der Filter meldet auch Harmloses.

@@ -16,6 +16,8 @@ import { istZahl, tabelleVon } from "@/kern/pruefe";
 import { inReihenfolge } from "@/kern/anzeige";
 import { useMischer } from "./mischung";
 import { mitStelle } from "./stelle";
+import { VolleWahl } from "./VolleWahl";
+import { wahlRaster } from "./wahlraster";
 
 /* N25 P3: NativeSelect (Grund wie in Dropdown.tsx). Der Name „Element i“ ist Vertrag.
    Die Klasse sitzt am Rahmen des Bausteins, der Rand am <select> darin. */
@@ -84,18 +86,18 @@ function Karte({ quadranten, elemente, stand, xAchse, yAchse }: FelderProps & { 
             {yAchse}
           </div>
         )}
-        <div className="grid flex-1 grid-cols-2 gap-1.5">
+        <div className="grid min-w-0 flex-1 grid-cols-2 gap-1.5">
           {quadranten.map((q, qi) => {
             const drin = elemente.filter((_, ei) => stand[ei] === qi);
             return (
               // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
-              <div key={qi} className="min-h-20 rounded-md border border-dashed border-input p-2.5">
-                <div className="text-xs font-medium tracking-wide text-muted-foreground">
+              <div key={qi} className="min-h-20 min-w-0 rounded-md border border-dashed border-input p-2.5">
+                <div className="text-xs font-medium tracking-wide wrap-anywhere text-muted-foreground hyphens-auto">
                   {q}
                 </div>
                 <div className="mt-1.5 flex flex-col gap-1">
                   {drin.map((e) => (
-                    <span key={e.text} className="line-clamp-2 text-[0.75rem] leading-snug text-foreground">
+                    <span key={e.text} className="line-clamp-2 wrap-anywhere text-[0.75rem] leading-snug text-foreground">
                       {e.text}
                     </span>
                   ))}
@@ -114,9 +116,9 @@ function Zuordnen({ quadranten, anzeige, stand, gesperrt, setze }:
   Omit<FelderProps, "elemente"> & { anzeige: ReadonlyArray<{ wert: Element; index: number }>; gesperrt: boolean;
                                     setze: (i: number, q: string) => void }) {
   return (
-    <div className="flex flex-col gap-2.5">
+    <div className="flex flex-col gap-3.5">
       {anzeige.map(({ wert: e, index: i }, k) => (
-        <div key={i} className="grid grid-cols-[minmax(0,1fr)_minmax(0,13rem)] items-center gap-3">
+        <div key={i} className={wahlRaster(quadranten)}>
           <span className="text-[0.875rem] leading-snug">{e.text}</span>
           <NativeSelect
             aria-label={`Element ${k + 1}`}
@@ -131,6 +133,7 @@ function Zuordnen({ quadranten, anzeige, stand, gesperrt, setze }:
               <NativeSelectOption key={qi} value={qi}>{q}</NativeSelectOption>
             ))}
           </NativeSelect>
+          <VolleWahl text={quadranten[stand[i] ?? -1]} />
         </div>
       ))}
     </div>

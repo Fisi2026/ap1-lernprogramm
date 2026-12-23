@@ -53,7 +53,7 @@ export function Hotspot({ frage, antwort, aufAntwort, gesperrt, bildtext }: Eing
       </p>
       <div
         style={{ background: BILDGRUND }}
-        className="relative overflow-x-auto rounded-md border border-border p-2"
+        className="relative overflow-x-auto rounded-md border border-border p-2 max-sm:pt-10"
       >
         <div className="relative" style={{ minWidth }}>
         {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- Inhalt ist eingebettetes SVG (dangerouslySetInnerHTML); <img> darf keinen Inhalt haben */}

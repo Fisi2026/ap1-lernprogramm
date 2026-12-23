@@ -53,11 +53,14 @@ export function Trace({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"tr
       <FieldDescription>Führ das im Kopf aus (Schreibtischtest) und trag die Werte je Schritt ein.</FieldDescription>
 
       {code.length > 0 && (
-        /* N46-20: lange Zeilen rollen waagerecht – dann muss die Tastatur hineinkommen. */
-        // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- scrollbarer Bereich muss per Tastatur erreichbar sein (axe scrollable-region-focusable)
-        <section tabIndex={0} aria-label="Programmcode" className="overflow-x-auto rounded-md border border-input">
-          <pre className="w-max px-3 py-2 font-mono text-[0.8125rem] leading-relaxed text-foreground">
-            {code.join("\n")}
+        /* A4: lange Zeilen brechen um (vorher rollten sie, M03-315 war doppelt so breit wie die Karte); die Fortsetzung
+           ist eingerueckt, damit sie nicht wie eine eigene Zeile aussieht. */
+        <section aria-label="Programmcode" className="rounded-md border border-input">
+          <pre className="px-3 py-2 font-mono text-[0.8125rem] leading-relaxed whitespace-pre-wrap text-foreground">
+            {code.map((z, i) => (
+              // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
+              <span key={i} className="block min-h-[1lh] pl-8 -indent-8 wrap-break-word">{i < code.length - 1 ? `${z}\n` : z}</span>
+            ))}
           </pre>
         </section>
       )}

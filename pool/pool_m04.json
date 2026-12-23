@@ -2523,7 +2523,7 @@
     "gebiet": "A3",
     "typ": "baukasten",
     "schwierigkeit": 4,
-    "frage": "Vervollständige die Funktion, die den größten Wert einer Liste sucht und bei leerer Liste -1 zurückgibt. Ziehe die passenden Bausteine auf die Stellen 1 bis 4.",
+    "frage": "Vervollständige die Funktion, die den größten Wert einer Liste sucht und bei leerer Liste -1 zurückgibt. Setze die passenden Bausteine in die Stellen 1 bis 4 ein.",
     "geruest": [
       "FUNKTION maximum(werte)",
       "    [1]",
@@ -2588,7 +2588,7 @@
     "gebiet": "A2",
     "typ": "baukasten",
     "schwierigkeit": 2,
-    "frage": "Vervollständige die Prüflogik für den Lizenzbedarf eines Arbeitsplatzes. Ziehe die passenden Bausteine auf die Stellen 1 bis 3.",
+    "frage": "Vervollständige die Prüflogik für den Lizenzbedarf eines Arbeitsplatzes. Setze die passenden Bausteine in die Stellen 1 bis 3 ein.",
     "geruest": [
       "WENN software.typ = \"OEM\" DANN",
       "    [1]",
@@ -9825,7 +9825,7 @@
     "gebiet": "B1",
     "typ": "beschriftung",
     "schwierigkeit": 1,
-    "frage": "Benenne die drei Grundsymbole eines ER-Modells. Ziehe den passenden Begriff auf jede nummerierte Form.",
+    "frage": "Benenne die drei Grundsymbole eines ER-Modells. Ordne jeder nummerierten Form den passenden Begriff zu.",
     "svg": "<svg viewBox='0 0 270 100' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='15'><rect x='12' y='28' width='66' height='44' rx='2' fill='#fff' stroke='#2A2F39' stroke-width='2'/><text x='45' y='55' text-anchor='middle' font-weight='bold' fill='#69707D'>1</text><ellipse cx='140' cy='50' rx='46' ry='24' fill='#fff' stroke='#2A2F39' stroke-width='2'/><text x='140' y='55' text-anchor='middle' font-weight='bold' fill='#69707D'>2</text><polygon points='230,22 262,50 230,78 198,50' fill='#fff' stroke='#2A2F39' stroke-width='2'/><text x='230' y='55' text-anchor='middle' font-weight='bold' fill='#69707D'>3</text></svg>",
     "ziele": [
       {
@@ -9911,7 +9911,7 @@
     "gebiet": "A3",
     "typ": "beschriftung",
     "schwierigkeit": 2,
-    "frage": "Benenne die Symbole des Programmablaufplans (PAP nach DIN 66001). Ziehe jeden Begriff auf die passende Nummer.",
+    "frage": "Benenne die Symbole des Programmablaufplans (PAP nach DIN 66001). Ordne jeder Nummer den passenden Begriff zu.",
     "svg": "<svg viewBox='0 0 490 120' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='15'><ellipse cx='60' cy='60' rx='45' ry='25' fill='#fff' stroke='#2A2F39' stroke-width='2'/><text x='60' y='65' text-anchor='middle' font-weight='bold' fill='#69707D'>1</text><polygon points='140,85 160,35 240,35 220,85' fill='#fff' stroke='#2A2F39' stroke-width='2'/><text x='190' y='65' text-anchor='middle' font-weight='bold' fill='#69707D'>2</text><rect x='270' y='35' width='80' height='50' fill='#fff' stroke='#2A2F39' stroke-width='2'/><text x='310' y='65' text-anchor='middle' font-weight='bold' fill='#69707D'>3</text><polygon points='420,25 470,60 420,95 370,60' fill='#fff' stroke='#2A2F39' stroke-width='2'/><text x='420' y='65' text-anchor='middle' font-weight='bold' fill='#69707D'>4</text></svg>",
     "ziele": [
       {
@@ -12457,7 +12457,7 @@
     "gebiet": "A3",
     "typ": "baukasten",
     "schwierigkeit": 2,
-    "frage": "Vervollständige das Pseudocode-Gerüst, das die Summe der Zahlen 1 bis 10 berechnet. Ziehe die passenden Bausteine auf die Stellen 1 und 2.",
+    "frage": "Vervollständige das Pseudocode-Gerüst, das die Summe der Zahlen 1 bis 10 berechnet. Setze die passenden Bausteine in die Stellen 1 und 2 ein.",
     "geruest": [
       "summe = 0",
       "[1] i = 1 BIS 10:",
@@ -12502,7 +12502,7 @@
     "gebiet": "A3",
     "typ": "baukasten",
     "schwierigkeit": 2,
-    "frage": "Vervollständige die Verzweigung, die prüft, ob das Guthaben für eine Zahlung ausreicht. Ziehe die passenden Bausteine auf die Stellen 1 bis 3.",
+    "frage": "Vervollständige die Verzweigung, die prüft, ob das Guthaben für eine Zahlung ausreicht. Setze die passenden Bausteine in die Stellen 1 bis 3 ein.",
     "geruest": [
       "[1] guthaben >= betrag DANN",
       "    ausgabe(\"Zahlung ausgeführt\")",
@@ -12552,7 +12552,7 @@
     "gebiet": "A3",
     "typ": "baukasten",
     "schwierigkeit": 2,
-    "frage": "Vervollständige die kopfgesteuerte Schleife, die die Zahlen 1 bis 5 ausgibt. Ziehe die passenden Bausteine auf die Stellen 1 und 2.",
+    "frage": "Vervollständige die kopfgesteuerte Schleife, die die Zahlen 1 bis 5 ausgibt. Setze die passenden Bausteine in die Stellen 1 und 2 ein.",
     "geruest": [
       "i = 1",
       "[1] i <= 5:",
@@ -12598,7 +12598,7 @@
     "gebiet": "A3",
     "typ": "baukasten",
     "schwierigkeit": 2,
-    "frage": "Vervollständige die Zählschleife, die von 10 rückwärts bis 1 zählt. Ziehe die passenden Bausteine auf die Stellen 1 und 2.",
+    "frage": "Vervollständige die Zählschleife, die von 10 rückwärts bis 1 zählt. Setze die passenden Bausteine in die Stellen 1 und 2 ein.",
     "geruest": [
       "[1] i = 10 BIS 1 SCHRITT -1:",
       "    ausgabe(i)",
@@ -12642,7 +12642,7 @@
     "gebiet": "A3",
     "typ": "baukasten",
     "schwierigkeit": 3,
-    "frage": "Vervollständige die mehrfache Verzweigung zur Notenausgabe. Ziehe die passenden Bausteine auf die Stellen 1 und 2.",
+    "frage": "Vervollständige die mehrfache Verzweigung zur Notenausgabe. Setze die passenden Bausteine in die Stellen 1 und 2 ein.",
     "geruest": [
       "WENN note = 1 DANN",
       "    ausgabe(\"sehr gut\")",
@@ -12691,7 +12691,7 @@
     "gebiet": "A3",
     "typ": "baukasten",
     "schwierigkeit": 3,
-    "frage": "Vervollständige die fußgesteuerte Schleife zur Passwortabfrage (mindestens ein Durchlauf). Ziehe die passenden Bausteine auf die Stellen 1 und 2.",
+    "frage": "Vervollständige die fußgesteuerte Schleife zur Passwortabfrage (mindestens ein Durchlauf). Setze die passenden Bausteine in die Stellen 1 und 2 ein.",
     "geruest": [
       "[1]",
       "    eingabe(passwort)",
@@ -12737,7 +12737,7 @@
     "gebiet": "A3",
     "typ": "baukasten",
     "schwierigkeit": 2,
-    "frage": "Vervollständige die Funktion, die die Fläche eines Rechtecks berechnet und den Wert zurückgibt. Ziehe die passenden Bausteine auf die Stellen 1 und 2.",
+    "frage": "Vervollständige die Funktion, die die Fläche eines Rechtecks berechnet und den Wert zurückgibt. Setze die passenden Bausteine in die Stellen 1 und 2 ein.",
     "geruest": [
       "[1] flaeche(a, b)",
       "    ergebnis = a * b",
@@ -14196,7 +14196,7 @@
     "gebiet": "A3",
     "typ": "baukasten",
     "schwierigkeit": 2,
-    "frage": "Vervollständige den Pseudocode, der die Fakultät der Zahl n berechnet. Ziehe die passenden Bausteine auf die Stellen 1 und 2.",
+    "frage": "Vervollständige den Pseudocode, der die Fakultät der Zahl n berechnet. Setze die passenden Bausteine in die Stellen 1 und 2 ein.",
     "geruest": [
       "produkt = 1",
       "[1] i = 1 BIS n:",

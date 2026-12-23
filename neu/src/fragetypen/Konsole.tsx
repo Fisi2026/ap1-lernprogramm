@@ -49,7 +49,7 @@ export function Konsole({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"
             </span>
             <span>{a.prompt}</span>
           </div>
-          <InputGroup style={{ background: TERMINALGRUND }} className="h-10 border-transparent dark:bg-transparent">
+          <InputGroup style={{ background: TERMINALGRUND }} className="h-10">
             <InputGroupAddon aria-hidden>
               <InputGroupText className="font-mono text-[0.875rem] text-[#7a8290]">&gt;</InputGroupText>
             </InputGroupAddon>
@@ -62,7 +62,7 @@ export function Konsole({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"
               onChange={(e) => setze(i, e.target.value)}
               aria-label={`Befehl ${i + 1}: ${a.prompt}`}
               style={{ color: TERMINALSCHRIFT }}
-              className="font-mono text-[0.875rem] placeholder:text-[#4d5460]"
+              className="font-mono text-[0.875rem] placeholder:text-[#7a8290]"
               placeholder={gesperrt ? "" : "Befehl …"}
             />
           </InputGroup>

@@ -28,7 +28,7 @@ import { istObjekt, istText, istZahl, listeAus, listeVon, optional, tabelleVon }
 const FELD = "h-8 min-w-[5.5rem] px-2 font-mono text-[0.8125rem] disabled:opacity-80";
 
 const KOPF =
-  "px-2 pb-2 text-left text-xs font-medium tracking-wider text-muted-foreground uppercase";
+  "px-2 pb-2 text-left text-xs font-medium tracking-wider text-muted-foreground uppercase whitespace-normal align-bottom";
 
 interface Schritt {
   text: string;

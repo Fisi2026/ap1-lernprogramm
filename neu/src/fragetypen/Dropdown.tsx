@@ -16,6 +16,7 @@ import { istZahl, listeVon, oderNull } from "@/kern/pruefe";
 import { bleibtGeordnet, inReihenfolge, zahlenReihenfolge } from "@/kern/anzeige";
 import { useMischer } from "./mischung";
 import { RichtigWaere } from "./RichtigWaere";
+import { VolleWahl } from "./VolleWahl";
 
 interface Luecke {
   optionen: string[];
@@ -60,6 +61,7 @@ export function Dropdown({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<
               <NativeSelectOption key={k} value={k}>{o}</NativeSelectOption>
             ))}
           </NativeSelect>
+          <VolleWahl text={l.optionen[stand[i] ?? -1]} />
         </Field>
       ))}
       {/* N47 B: nach dem Pruefen die Loesung je Luecke (Lerner-Meldung 5, M01-486). */}

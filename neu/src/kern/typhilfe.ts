@@ -6,9 +6,10 @@
    „Diese Bedienhilfe nicht mehr zeigen" je Typ (`S.typHilfeAus[typ] = true`).
    Ein Knopf in den Einstellungen holt alle zurück (`typHilfeAus = {}`).
 
-   ⛔ Die Texte sind DATEN der alten App und werden hier nicht umformuliert:
-      typhilfe.gleichheit.test.ts liest `TYP_HILFE` aus app_ui.js und verlangt
-      Zeichengleichheit. Ändert sich dort ein Text, wird der Test rot.
+   ⛔ Die Texte stammen aus der alten App: typhilfe.gleichheit.test.ts liest `TYP_HILFE`
+      aus app_ui.js und verlangt Zeichengleichheit.
+      A4 (23.12.2026): vier Texte weichen ab (zuordnung, matrix, beschriftung, baukasten). Sie
+      beschrieben Ziehen und Anklicken, der Neubau hat dort seit N25 Auswahlfelder.
    ⚠️ Nicht in der Simulation (dort gibt es keine Karteikarte). In der Abruf-
       Übung bleibt sie sichtbar – sie verrät keine Lösung (app_loeser.js R6);
       die zehn Typen sind ohnehin keine Auswahl-Typen.
@@ -18,12 +19,12 @@ import type { Lernstand } from "./stand";
 import { wirkTyp } from "./wirktyp";
 
 export const TYP_HILFE: Readonly<Record<string, string>> = {
-  zuordnung: "Klicke erst ein Element, dann sein Gegenstück – oder ziehe es hinüber. Eine Zuordnung durch erneutes Klicken lösen.",
+  zuordnung: "Wähle zu jeder Aussage das passende Gegenstück aus der Liste. Manchmal passt eine Antwort mehrmals.",
   reihenfolge: "Bringe die Schritte in die richtige Reihenfolge – mit den Pfeilen verschieben oder ziehen.",
-  matrix: "Ordne jedes Element der passenden Zelle zu: Element anklicken, dann Zielzelle.",
-  beschriftung: "Ziehe jeden Begriff auf die passende nummerierte Stelle – oder Begriff anklicken, dann Stelle.",
+  matrix: "Wähle zu jedem Element das passende Feld aus der Liste. Es erscheint dann oben in der Matrix.",
+  beschriftung: "Wähle zu jeder Nummer in der Zeichnung den passenden Begriff aus der Liste.",
   hotspot: "Klicke die richtige Stelle direkt in der Grafik an.",
-  baukasten: "Setze die Lösung aus den Bausteinen zusammen – anklicken oder ziehen.",
+  baukasten: "Wähle für jede Lücke den passenden Baustein aus der Liste.",
   trace: "Trage die Werte Schritt für Schritt in die Tabelle ein (Schreibtischtest).",
   konsole: "Gib den passenden Befehl bzw. die fehlenden Teile ein.",
   rechenassistent: "Trage Zwischen- und Endergebnisse in die Felder ein. Kommazahlen mit Komma oder Punkt.",

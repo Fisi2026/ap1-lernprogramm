@@ -37,7 +37,7 @@ export function Karte({ id, i, text, knopf, marke, textKlasse, urteil }: {
       <Field orientation="horizontal">
         {knopf}
         <FieldContent>
-          <FieldTitle className={cn("font-normal text-[0.9375rem] leading-normal", textKlasse)}>
+          <FieldTitle className={cn("items-baseline font-normal text-[0.9375rem] leading-normal", textKlasse)}>
             <span aria-hidden className="mr-1 font-mono text-xs text-muted-foreground tabular-nums">
               {marke ?? String.fromCharCode(65 + i)}
             </span>

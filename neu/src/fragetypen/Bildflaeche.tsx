@@ -41,7 +41,7 @@ export function Lupe({ svg, beschriftung, tap = true }: { svg: string; beschrift
     <Dialog open={offen} onOpenChange={setOffen}>
       <DialogTrigger asChild>
         <Button type="button" variant="outline" size="icon" title="Vergrößern" aria-label={`${beschriftung} vergrößern`}
-                className="absolute top-1.5 right-1.5 z-10 bg-background/85 text-foreground opacity-80 hover:opacity-100">
+                className="absolute top-1.5 right-1.5 z-10 bg-background/85 text-foreground hover:bg-background dark:bg-background/85 dark:hover:bg-background">
           <Maximize2 className="size-4" strokeWidth={1.75} aria-hidden />
         </Button>
       </DialogTrigger>
@@ -96,7 +96,8 @@ export function Bildflaeche({
         role="img"
         aria-label={beschriftung}
         style={{ background: BILDGRUND }}
-        className="overflow-x-auto rounded-md border border-border p-2"
+        /* A4: am Handy Platz fuer den Knopf ueber der Zeichnung – er lag in 18 von 93 Bildern auf Text. */
+        className="overflow-x-auto rounded-md border border-border p-2 max-sm:pt-10"
         dangerouslySetInnerHTML={svgInhalt(svg)}
       />
       {zoom && <Lupe svg={svg} beschriftung={beschriftung} />}
