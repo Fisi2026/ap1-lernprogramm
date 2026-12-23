@@ -252,6 +252,7 @@
     "erklaerungKurz": "Je Monitor Punkte · Gewichtung summieren: A = 7,1, B = 7,5. Monitor B gewinnt mit 0,4 Punkten.",
     "erklaerungLang": "Nutzwertanalyse: je Kriterium Punkte · Gewichtung, die Summe ist der Gesamtnutzwert; der höhere Wert gewinnt.\n• Monitor A: 7 · 0,30 + 8 · 0,40 + 6 · 0,30 = 2,1 + 3,2 + 1,8 = 7,1\n• Monitor B: 9 · 0,30 + 6 · 0,40 + 8 · 0,30 = 2,7 + 2,4 + 2,4 = 7,5\n• Monitor B gewinnt: 7,5 − 7,1 = 0,4\n• Typischer Fehler: Wer die Punkte ohne Gewichtung addiert, erhält 21 zu 23 und damit 2 statt 0,4 Punkte Vorsprung.\nMerke: Die Gewichtungen ergeben zusammen 100 % (30 + 40 + 30); das Ergebnis ist nur so gut wie Gewichtung und Bewertung.",
     "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse",
+    "tipp": "Je Kriterium Punkte mal Gewichtung rechnen und für jeden Monitor alles addieren. Der Vorsprung ist die Differenz der beiden Summen.",
     "wissenspunkt": {
       "id": "M02-nutzwert-rechnen",
       "naehe": "kern"
@@ -288,6 +289,7 @@
     "erklaerungKurz": "Bezugspreis = Listenpreis × (1 - Rabatt%) × (1 - Skonto%) + Lieferkosten. Rabatt und Skonto werden hintereinander (kaskadierend) abgezogen, nicht gleichzeitig.",
     "erklaerungLang": "Die Bezugskalkulation rechnet Rabatt und Skonto NACHEINANDER (Kaskade), nie zusammengefasst.\n• Schritt 1 – Rabatt: 2.000 × 0,90 = 1.800 EUR.\n• Schritt 2 – Skonto auf den Zwischenbetrag: 1.800 × 0,98 = 1.764 EUR.\n• Schritt 3 – Lieferkosten addieren: 1.764 + 50 = 1.814 EUR.\nMerke: Rabatt und Skonto nicht addieren – das ist der häufigste Fehler.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: Rabatt und Skonto",
+    "tipp": "Jeder Prozentsatz bezieht sich auf den Betrag, der in diesem Moment noch übrig ist. Rechne Zeile für Zeile und prüfe jeden Grundwert.",
     "wissenspunkt": {
       "id": "M02-bezugskalkulation",
       "naehe": "kern"
@@ -334,6 +336,7 @@
     "erklaerungKurz": "Marktformen unterscheiden sich nach Anzahl von Anbietern und Nachfragern. Käufer- und Verkäufermärkte beschreiben das Angebot-Nachfrage-Verhältnis.",
     "erklaerungLang": "Die Marktformenlehre ordnet Märkte nach der Zahl der Anbieter und Nachfrager.\n• Monopol: selten in modernen Märkten.\n• Oligopol: dominiert viele Hightech-Branchen (Cloud, Prozessoren).\n• Polypol: typisch für fragmentierte Märkte wie regionale IT-Services.\n• Das Angebot-Nachfrage-Verhältnis entscheidet über Käufer- oder Verkäufermarkt – unabhängig von der Marktform.\nMerke: Ein Oligopol kann je nach Lage Käufer- oder Verkäufermarkt sein.",
     "verweis": "Modul 02, Abschnitt 2.1 Marktsituationen bewerten können",
+    "tipp": "Trenne zwei Fragen: Wie viele stehen auf jeder Seite des Marktes? Und: Was ist gerade knapp, die Ware oder die Kundschaft?",
     "frage": "Ordnen Sie die Marktformen bzw. Marktsituationen der passenden Beschreibung zu.",
     "wissenspunkt": {
       "id": "M02-marktformen",
@@ -824,6 +827,7 @@
     "erklaerungKurz": "Indirekter Vertrieb nutzt Handelspartner (Distributoren, Reseller) und ermöglicht breite Marktabdeckung mit niedrigeren Kosten. Direkter Vertrieb hätte höhere Marge, aber auch höhere Vertriebskosten.",
     "erklaerungLang": "Beim indirekten Vertrieb verkauft der Hersteller über Zwischenhändler (Distributoren, Reseller, Systemintegratoren).\n• Vorteile: niedrigere Vertriebskosten, breite Marktabdeckung, schnellerer Marktzutritt.\n• Nachteile: geringere Marge je Verkauf (Partner nimmt seinen Anteil), weniger Kontrolle über die Kundenbeziehung.\n• Direktvertrieb hätte höhere Marge und Kontrolle, aber hohe Fixkosten für eigene Verkäufer.\nMerke: Reichweite gegen Marge und Kontrolle abwägen.",
     "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
+    "tipp": "Kläre zuerst, ob der Hersteller selbst an den Endkunden verkauft. Prüfe dann, ob der genannte Vorteil zu dieser Form wirklich passt.",
     "wissenspunkt": {
       "id": "M02-vertriebsformen",
       "naehe": "kern"
@@ -965,6 +969,7 @@
     "erklaerungKurz": "Skonto ist ein Anreiz für schnelle Zahlung. Der implizierte Effektivzinssatz ist oft sehr hoch (hier rund 24,5 % p. a.), weshalb schnelle Zahlung finanziell sinnvoll ist.",
     "erklaerungLang": "Skonto verschafft dem Lieferanten schneller Geld und gibt dem Käufer einen Anreiz, zügig zu zahlen.\n• Auf 2 % Skonto zu verzichten (bei 30 Tagen Verzögerung) entspricht rund 24,5 % Jahreszins.\n• Das liegt deutlich über üblichen Kreditkonditionen.\n• Also Skonto nutzen, wenn Kapital verfügbar ist oder ein Kredit billiger ist.\nMerke: Skonto ziehen lohnt fast immer – es gehört zur Liquiditätsplanung.",
     "verweis": "Modul 02, Abschnitt 2.1 – Zahlungsbedingungen lesen und Skonto bewerten",
+    "tipp": "Wie viele Tage gewinnt, wer auf das Skonto verzichtet? Skontosatz auf den tatsächlich gezahlten Betrag beziehen, dann auf 360 Tage hochrechnen.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -1058,6 +1063,7 @@
     "erklaerungKurz": "Störungen werden üblicherweise in drei Gruppen eingeteilt: technisch (Verbindung), semantisch (Verständnis) und organisatorisch (Prozess). In dieser E-Mail sind alle drei möglich.",
     "erklaerungLang": "Störquellen im Sender-Empfänger-Modell, in der üblichen Dreiteilung:\n• Technisch: die E-Mail kommt nicht an oder landet im Spam.\n• Semantisch: „Ticket #12345“ ist Jargon – nicht jeder Kunde kennt das System.\n• Organisatorisch: die Zusage „bis morgen 18 Uhr“ ist bei Überlastung evtl. nicht haltbar.\nMerke: Klarer schreiben – „Referenznummer“ statt „Ticket“ und realistische Fristen setzen.",
     "verweis": "Modul 02, Abschnitt 2.3 Zielgerichtete Methoden zur Kundenberatung kennen und beurteilen können",
+    "tipp": "Verfolge die Nachricht vom Schreiben bis zur zugesagten Lösung: Wo kann etwas schiefgehen? Prüfe dann jede Aussage am Fall.",
     "wissenspunkt": {
       "id": "M02-sender-empfaenger",
       "naehe": "kern"
@@ -1486,6 +1492,7 @@
     "erklaerungKurz": "Neue Gewichtung, neue Teilnutzwerte: Mit Preis 45 % führt C (7,40) vor B (7,25) und A (7,05); vorher lag B mit 7,45 vorn.",
     "erklaerungLang": "Der Gesamtnutzwert ist die Summe aus Punkte × Gewicht.\n• Neu: A = 4,05 + 1,50 + 1,00 + 0,50 = 7,05; B = 2,70 + 2,25 + 1,60 + 0,70 = 7,25; C = 3,60 + 2,00 + 1,20 + 0,60 = 7,40.\n• Alt (30/25/25/20): A 6,45, B 7,45, C 7,10 – dort gewann B.\n• Die Gewichtung bildet ab, worauf es dem Kunden ankommt; sie kann die Entscheidung drehen.\nMerke: Andere Gewichtung heißt andere Teilnutzwerte – und womöglich ein anderer Sieger.",
     "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse (Scoring-Modell / Scoring Matrix)",
+    "tipp": "Rechne für alle drei Angebote neu: Punkte mal neue Gewichtung, dann addieren. Erst danach die Begründungen lesen.",
     "gebiet": "A1",
     "wissenspunkt": {
       "id": "M02-nutzwert-methode",
@@ -1522,6 +1529,7 @@
     "erklaerungKurz": "Erst der Bezugspreis vergleicht: X 7.568,00 EUR, Y 7.420,96 EUR – Y ist trotz höherem Listenpreis um 147,04 EUR günstiger.",
     "erklaerungLang": "Beide Angebote werden nach dem Stufenschema auf den Bezugspreis gerechnet.\n• X: 8.000,00 − 5 % Rabatt = 7.600,00 − 2 % Skonto = 7.448,00 + 120,00 Fracht = 7.568,00 EUR.\n• Y: 8.600,00 − 12 % Rabatt = 7.568,00 − 3 % Skonto = 7.340,96 + 80,00 Fracht = 7.420,96 EUR.\n• Differenz: 147,04 EUR zugunsten von Y.\nMerke: Rabatt vom Listenpreis, Skonto vom Zieleinkaufspreis, dann die Bezugskosten dazu.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
+    "tipp": "Rechne beide Angebote vollständig durch: Menge mal Listenpreis, dann Rabatt, davon Skonto, zuletzt die Fracht. Dann erst vergleichen.",
     "gebiet": "A2",
     "wissenspunkt": {
       "id": "M02-bezugskalkulation",
@@ -1590,6 +1598,7 @@
     "erklaerungKurz": "Das Skonto wird vom Zieleinkaufspreis berechnet: 3 % von 2.000,00 EUR sind 60,00 EUR, nicht 75,00 EUR. Die 75,00 EUR wären 3 % vom Listenpreis.",
     "erklaerungLang": "Der Fehler steckt in der Bezugsgröße, nicht in der Rechenart – und genau das macht ihn schwer zu sehen.\n• Die Kalkulation läuft in fester Reihenfolge: Listenpreis, minus Rabatt, ergibt Zieleinkaufspreis; davon Skonto, ergibt Bareinkaufspreis; plus Bezugskosten, ergibt Bezugspreis.\n• Jeder Abzug bezieht sich auf die Zeile UNMITTELBAR darüber. Das Skonto gehört also auf 2.000,00 EUR gerechnet: 3 % sind 60,00 EUR.\n• Die eingetragenen 75,00 EUR sind 3 % von 2.500,00 EUR – die Bezugsgröße wurde eine Stufe zu weit oben genommen.\n• Richtig wären: Bareinkaufspreis 1.940,00 EUR und Bezugspreis 2.020,00 EUR.\n• Alle übrigen Zeilen sind korrekt: 20 % von 2.500,00 sind 500,00, die Fracht wird unverändert addiert.\nMerke: Rabatt und Skonto sind Prozentsätze auf VERSCHIEDENE Grundwerte – wer beide vom Listenpreis nimmt, rechnet zu viel ab.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: Reihenfolge und Bezugsgrößen",
+    "tipp": "Rechne die Kalkulation von oben selbst nach und vergleiche Zeile für Zeile, bevor du eine Zeile anklickst.",
     "wissenspunkt": {
       "id": "M02-bezugskalkulation",
       "naehe": "kern"
@@ -1648,6 +1657,7 @@
     "erklaerungKurz": "Rabatt und Skonto werden nacheinander abgezogen, die Lieferkosten kommen zum Schluss dazu: 1.529,10 €.",
     "erklaerungLang": "Bezugskalkulation: Listenpreis − Rabatt = Zieleinkaufspreis, − Skonto = Bareinkaufspreis, + Bezugskosten = Bezugspreis.\n• Listenpreis gesamt: 10 · 180 € = 1.800 €\n• Zieleinkaufspreis: 1.800 € · 0,85 = 1.530 € (Rabatt 15 %: 270 €)\n• Bareinkaufspreis: 1.530 € · 0,97 = 1.484,10 € (Skonto 3 %: 45,90 €)\n• Bezugspreis: 1.484,10 € + 45 € = 1.529,10 €\n• Typischer Fehler: Wer 15 % und 3 % zu 18 % zusammenzählt, erhält 1.521 € statt 1.529,10 €.\nMerke: Rabatt und Skonto werden kaskadiert abgezogen (nicht 15 % + 3 % addiert); Bezugskosten zählen erst am Ende.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
+    "tipp": "Menge mal Stückpreis, dann Rabatt abziehen, vom Rest das Skonto abziehen, zuletzt die Lieferkosten einmal für alle addieren.",
     "wissenspunkt": {
       "id": "M02-bezugskalkulation",
       "naehe": "kern"
@@ -1702,6 +1712,7 @@
     "erklaerungKurz": "Bei sehr knappen Nutzwertanalyse-Ergebnissen ist eine Sensitivitätsanalyse sinnvoll: Sie prüft, ob die Entscheidung kippt, wenn einzelne Gewichtungen leicht verschoben werden.",
     "erklaerungLang": "Die Sensitivitätsanalyse prüft, ob kleine Änderungen der Gewichtung das Ergebnis umkehren.\n• Beispiel: Steigt „Preis“ von 35 % auf 40 %, gewinnt dann A statt B?\n• Wenn ja, ist die Entscheidung nicht robust – die Gewichtung neu diskutieren.\n• Auch Verhandlung möglich: Kann Angebot A seinen Preis um 5 % senken?\nMerke: Best Practice bei knappen Entscheidungen in der IT-Beschaffung.",
     "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
+    "tipp": "Überlege, woraus die Gesamtpunktzahl entsteht und welche dieser Eingaben auf Einschätzungen beruhen.",
     "wissenspunkt": {
       "id": "M02-nutzwert-methode",
       "naehe": "kern"
@@ -1745,6 +1756,7 @@
     "erklaerungKurz": "Teilnutzwert = Punkte × Gewichtung. 6 × 0,25 = 1,5. Die Summe aller Teilnutzwerte = Gesamtnutzwert.",
     "erklaerungLang": "Die Nutzwertanalyse rechnet zweistufig.\n• Schritt 1: je Kriterium Bewertungspunkte × Gewichtung = Teilnutzwert.\n• Schritt 2: alle Teilnutzwerte addieren = Gesamtpunktzahl (Gesamtnutzwert).\n• Typischer Fehler: mit 25 statt mit 0,25 rechnen. 6 × 25 = 150 ist hundertmal zu groß.\nMerke: Die Alternative mit der höchsten Gesamtpunktzahl wird ausgewählt.",
     "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
+    "tipp": "Eine Prozentzahl wird beim Rechnen zur Dezimalzahl. Frage dich bei der zweiten Lücke, wofür die Summe am Ende steht.",
     "wissenspunkt": {
       "id": "M02-nutzwert-rechnen",
       "naehe": "kern"
@@ -1780,6 +1792,7 @@
     "erklaerungKurz": "Sekundärdaten sind bereits vorhandene Daten (z. B. aus Ticketing-Systemen, Anforderungskatalogen), die neu ausgewertet werden. Primärdaten sind neu durch Befragung oder Experiment erhoben.",
     "erklaerungLang": "Für die Bedarfsanalyse ist die Unterscheidung Primär- vs. Sekundärdaten zentral.\n• Sekundärdaten: schneller, günstiger, oft schon aufbereitet – ideal für Häufigkeitsauswertungen.\n• Primärdaten: erfordern neue Befragungen, sind aber aktueller.\n• Für die Stauffenbiel Versandhandel GmbH ist die Ticketing-Auswertung sinnvoll: reale Support-Anfragen zeigen echte Bedürfnisse.\nMerke: Vorhandene Daten zuerst nutzen, bevor man neu erhebt.",
     "verweis": "Modul 02, Abschnitt 2.2 Zielgruppengerechte Bedarfsanalyse durchführen können",
+    "tipp": "Entscheidend ist, zu welchem Zweck und wann die Daten ursprünglich erhoben wurden.",
     "wissenspunkt": {
       "id": "M02-marktforschung",
       "naehe": "kern"
@@ -1850,6 +1863,7 @@
     "erklaerungKurz": "Aktives Zuhören nutzt mehrere Techniken: Paraphrasieren (in eigenen Worten wiederholen), Nachfragen (Präzisierung), Empathie (Verständnis signalisieren). Der Berater stellt hier präzisierende Nachfragen.",
     "erklaerungLang": "Aktives Zuhören ist eine Kernkompetenz der Kundenberatung: gezielte Nachfragen statt passivem Zuhören.\n• Typische Nachfragen: „Wie oft?“, „Auf welchen Systemen?“.\n• Sie zeigen: der Berater hat das Problem verstanden, er braucht mehr Infos, der Kunde wird ernst genommen.\nMerke: Gute Nachfragen führen zu besseren Diagnosen und Lösungen.",
     "verweis": "Modul 02, Abschnitt 2.3 Zielgerichtete Methoden zur Kundenberatung kennen und beurteilen können",
+    "tipp": "Vergleiche die Antwort mit jeder Technik: Was genau tut der Berater mit dem, was der Kunde gesagt hat?",
     "wissenspunkt": {
       "id": "M02-sender-empfaenger",
       "naehe": "kern"
@@ -1892,6 +1906,7 @@
     "erklaerungKurz": "Eine Präsentation muss zielgruppengerecht angepasst werden: Geschäftsführung braucht Wirtschaft, IT braucht Technik, Endnutzer braucht Praktisches.",
     "erklaerungLang": "Zielgruppenorientierung ist Kern der Präsentationskompetenz – dieselbe Lösung (z. B. ein neues ERP-System) wird je Gruppe anders präsentiert.\n• Geschäftsführung: „Spart das Geld? Schneller am Markt?“\n• IT-Team: „Läuft es auf unserer Infrastruktur? Wie ist die Schnittstelle zu SAP?“\n• Endnutzer: „Muss ich umschulen? Ist es leicht zu bedienen?“\n• Einkauf: „Was kostet es? Wann? Welche Vertragslaufzeit?“\nMerke: Gute Berater haben 4 Versionen einer Präsentation – nicht eine für alle.",
     "verweis": "Modul 02, Abschnitt 2.4 Informationen aufbereiten und präsentieren sowie Quellen auswerten können",
+    "tipp": "Versetze dich in jede Gruppe: Wofür ist sie im Betrieb verantwortlich, und welche Frage würde sie zuerst stellen?",
     "frage": "Ordnen Sie die Zielgruppe dem passenden Präsentations-Fokus zu.",
     "wissenspunkt": {
       "id": "M02-praesentation",
@@ -2235,6 +2250,7 @@
     "erklaerungKurz": "Offene Fragen zur Bedarfsermittlung ermöglichen freie Antworten und helfen, echte Kundenprobleme zu verstehen — nicht nur oberflächliche Anforderungen.",
     "erklaerungLang": "Ein häufiger Fehler ist, zu früh auf geschlossene Fragen zu wechseln („Farbe oder Schwarzweiß?“).\n• Besser offen fragen: „Was drucken Sie täglich, und in welchem Volumen?“\n• Der Kunde erzählt dann von echten Problemen (Engpässe bei Hochlast, teuer wartbarer Altdrucker).\n• So kann der Berater eine maßgeschneiderte Lösung anbieten statt einer Standardantwort.\nMerke: Offene Fragen zuerst – sie decken den echten Bedarf auf.",
     "verweis": "Modul 02, Abschnitt 2.2 Zielgruppengerechte Bedarfsanalyse durchführen können",
+    "tipp": "Offene Fragen beginnen mit einem W-Wort und lassen sich nicht mit Ja oder Nein beantworten. Bilde zu jedem Stichwort der Klammer eine.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -2296,6 +2312,7 @@
     "erklaerungKurz": "Oligopol (wenige Anbieter, viele Nachfrager) = Verhandlungsmacht beim Anbieter. Für das Unternehmen ist es schwierig, günstigere Preise zu erzielen.",
     "erklaerungLang": "In Oligopolen dominieren wenige Anbieter und können Preise quasi diktieren.\n• AWS (Amazon Web Services), Azure und Google Cloud sind Marktführer – ein Wechsel ist schwer, wenn Dienste nicht unterstützt werden oder die Migration teuer ist.\n• Der Anbieter weiß das und kann höhere Preise verlangen.\n• Ausnahme: sehr große Kunden können verhandeln („Volume Discount“).\nMerke: Für kleine und mittlere Unternehmen ist die Verhandlungsmacht begrenzt.",
     "verweis": "Modul 02, Abschnitt 2.1 Marktsituationen bewerten können",
+    "tipp": "Überlege, wie leicht das Unternehmen zu einem anderen Anbieter wechseln kann und wer in Verhandlungen darauf angewiesen ist.",
     "wissenspunkt": {
       "id": "M02-marktformen",
       "naehe": "kern"
@@ -2333,6 +2350,7 @@
     "erklaerungKurz": "Die Kurve steigt kontinuierlich: Das ist typisch für einen Verkäufermarkt — die Nachfrage übersteigt das Angebot (z. B. Chipknappheit), Anbieter setzen höhere Preise durch.",
     "erklaerungLang": "Über längere Zeit steigende Preise deuten auf Knappheit hin: Nachfrage > Angebot = Verkäufermarkt.\n• Beispiel aus der IT: die Chipkrise, in der Grafikkarten und Server deutlich teurer wurden.\n• Das Gegenteil (fallende Preise) wäre ein Käufermarkt mit Überangebot.\nMerke: Wer im Markt die „knappe Seite“ stellt, hat die Preismacht.",
     "verweis": "Modul 02, Abschnitt 2.1 Marktsituationen bewerten können",
+    "tipp": "Lies zuerst die Richtung der Kurve ab. Überlege dann, wie sich Preise verhalten, wenn eine Seite des Marktes knapp ist.",
     "wissenspunkt": {
       "id": "M02-marktsituation",
       "naehe": "kern"
@@ -2376,6 +2394,7 @@
     "erklaerungKurz": "Teilnutzwert Preis: 8 × 0,40 = 3,2. Gesamtnutzwert A: 3,2 + (7 × 0,30 = 2,1) + (6 × 0,20 = 1,2) + (9 × 0,10 = 0,9) = 7,4.",
     "erklaerungLang": "Jeder Teilnutzwert = Punkte × Gewichtung.\n• Preis: 8 × 0,40 = 3,2.\n• Leistung: 7 × 0,30 = 2,1.\n• Service: 6 × 0,20 = 1,2.\n• Garantie: 9 × 0,10 = 0,9.\n• Gesamtnutzwert = 3,2 + 2,1 + 1,2 + 0,9 = 7,4.\n• Typischer Fehler: den einfachen Durchschnitt nehmen. (8 + 7 + 6 + 9) ÷ 4 = 7,5 lässt die Gewichtung weg.\nMerke: Kontrolle – die Gewichte müssen zusammen 100 % ergeben (40 + 30 + 20 + 10 = 100).",
     "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
+    "tipp": "Punkte mal Gewichtung als Dezimalzahl ergibt den Wert je Kriterium. Für die zweite Lücke brauchst du die Werte aller vier Kriterien.",
     "wissenspunkt": {
       "id": "M02-nutzwert-rechnen",
       "naehe": "kern"
@@ -2449,7 +2468,8 @@
     ],
     "erklaerungKurz": "Die Unsicherheit war ihm bekannt, den anderen nicht – also geheim. Indem er sie selbst mitteilt, wird das geheime Feld kleiner und das öffentliche größer.",
     "erklaerungLang": "Das Johari-Fenster unterscheidet öffentlich, blinder Fleck, geheim und unbekannt.\n• Vorher: Er weiß von seiner Unsicherheit, das Team nicht – das ist das geheime Feld.\n• Durch eigenes Mitteilen wandert der Inhalt ins öffentliche Feld: geheim wird kleiner, öffentlich größer.\n• Den blinden Fleck verkleinert dagegen die Rückmeldung anderer.\nMerke: Rückmeldung verkleinert den blinden Fleck, eigenes Mitteilen das Geheime.",
-    "verweis": "Modul 02, Abschnitt 2.3 – Kommunikationsmodelle (Johari-Fenster)"
+    "verweis": "Modul 02, Abschnitt 2.3 – Kommunikationsmodelle (Johari-Fenster)",
+    "tipp": "Zwei Fragen helfen: Wer wusste vorher davon, er selbst oder die anderen? Und wer weiß es nachher?"
   },
   {
     "id": "M02-200",
@@ -2516,6 +2536,7 @@
     "erklaerungKurz": "Direktvertrieb vs. indirekter Vertrieb: Direkt = günstiger, aber Selbstverantwortung; Systemhaus = teurer, aber mit Service und Unterstützung.",
     "erklaerungLang": "Ein klassischer Vergleich im IT-Beschaffungsprozess: direkt beim Hersteller vs. über ein Systemhaus.\n• Direktkauf (Hersteller-Webshop): niedrigere Preise (keine Zwischenmarge), schnelle Online-Bestellung, breite Palette – aber kein lokaler Support, keine Vor-Ort-Beratung/Installation; der Kunde trägt das Kompatibilitätsrisiko.\n• Systemhaus/Distributor (indirekt): Ortsnähe, Beratung, Installation und Konfiguration vor Ort, lokaler Support – aber höhere Preise und weniger Produktvielfalt.\nMerke: Für ein Unternehmen wie Denneberg Kunststofftechnik hängt die Wahl von Budget, Komplexität und gewünschtem Service-Level ab.",
     "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
+    "tipp": "Wer in der Lieferkette mitverdient, beeinflusst den Preis. Überlege, welche Leistung der Kunde dafür jeweils bekommt.",
     "wissenspunkt": {
       "id": "M02-vertriebsformen",
       "naehe": "kern"
@@ -2850,6 +2871,7 @@
     "erklaerungKurz": "Eine Anfrage nennt den Grund, den Bedarf nach Menge und Qualität, erfragt Preise und Lieferungs-/Zahlungsbedingungen und nennt ggf. den Liefertermin. Sie ist unverbindlich – eine verbindliche Bestellung oder Mahnung gehört nicht hinein.",
     "erklaerungLang": "Eine Anfrage enthält: den Grund der Anfrage, die benötigte Hardware nach Quantität und Qualität, die Frage nach Preisen sowie Lieferungs- und Zahlungsbedingungen und ggf. den gewünschten Liefertermin. Es sollten mindestens drei Anfragen an verschiedene Anbieter verschickt werden; rechtlich ist die Anfrage unverbindlich und bekundet nur ein Kaufinteresse.",
     "verweis": "Modul 08, Abschnitt 8.9 – Vertragsanbahnung: Anfrage",
+    "tipp": "Überlege, was eine Anfrage bezweckt. Prüfe bei jedem Baustein, in welche Phase eines Kaufs er gehört und welche Zeile er beantwortet.",
     "wissenspunkt": {
       "id": "M02-anfrage-angebot",
       "naehe": "kern"
@@ -3116,6 +3138,7 @@
     "erklaerungKurz": "Die Bedarfserhebung bestimmt Leistungsumfang und Kalkulation. Zu knapp erhoben entstehen unbezahlte Nacharbeiten und Vorleistungen, zu großzügig wird das Angebot unbezahlbar. Fragekategorien: funktional, technisch, organisatorisch.",
     "erklaerungLang": "Die Anfragephase kostet wenig Zeit und entscheidet über die Marge des gesamten Auftrags.\n• Wertschöpfung ist die Differenz zwischen dem Wert der erbrachten Leistung und den eingesetzten Vorleistungen. Nacharbeit erhöht die Vorleistungen, ohne den vereinbarten Preis zu erhöhen.\n• Ein zu knapp erhobener Bedarf führt zu Nachträgen, die der Kunde oft nicht akzeptiert – die Kosten bleiben beim Dienstleister.\n• Ein zu großzügig erhobener Bedarf verteuert das Angebot; der Auftrag geht verloren, obwohl er machbar gewesen wäre.\n• Fragekategorien: funktional (was soll die Lösung fachlich können), technisch (Systeme, Schnittstellen, Datenmengen, Nutzerzahl), organisatorisch (Termine, Budget, Ansprechpartner, Schulung, Datenschutz).\nMerke: Was in der Anfrage nicht gefragt wurde, steht später als unbezahlte Zusatzleistung im Projektplan.",
     "verweis": "Modul 02, Abschnitt 2.2 – Zielgruppengerechte Bedarfsanalyse durchführen können",
+    "tipp": "Denke vom Ende her: Was passiert im Projekt, wenn anfangs etwas falsch verstanden wurde? Für die Kategorien: Was musst du vom Kunden wissen?",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -3423,6 +3446,7 @@
     "erklaerungKurz": "Bei einer Arztpraxis kann ein Ausfall teuer werden. Support und Referenzen sind qualitative Kriterien, die neben dem Preis bewertet werden müssen.",
     "erklaerungLang": "Der billigste Anbieter ist nicht automatisch der beste.\n• Quantitativ: Angebot A ist 800 EUR günstiger.\n• Qualitativ: Angebot B bietet Support rund um die Uhr und Erfahrung mit Praxen – wichtig, wenn das Telefon nicht ausfallen darf.\n• Eine Nutzwertanalyse gewichtet beide Kriterienarten und macht die Entscheidung nachvollziehbar.\nMerke: Preis ist ein Kriterium, nicht das einzige.",
     "verweis": "Modul 02, Abschnitt 2.1 – Quantitative und qualitative Angebotsbewertung",
+    "tipp": "Trenne, was sich in Zahlen messen und was sich nur beurteilen lässt. Welche Rolle spielt beides bei der Wahl eines Angebots?",
     "wissenspunkt": {
       "id": "M02-kriterien-quant-qual",
       "naehe": "kern"
@@ -3510,6 +3534,7 @@
     "erklaerungKurz": "Kaskadierende Berechnung: Listenpreis × (1 − Rabatt) × (1 − Skonto) + Lieferkosten = 5.000 × 0,88 × 0,975 + 150 = 4.440 EUR.",
     "erklaerungLang": "Schrittweise Berechnung des Bezugspreises:\n• Schritt 1 – Rabatt 12 %: 5.000 × (1 − 0,12) = 5.000 × 0,88 = 4.400 EUR.\n• Schritt 2 – Skonto 2,5 % auf den rabattierten Preis: 4.400 × (1 − 0,025) = 4.400 × 0,975 = 4.290 EUR.\n• Schritt 3 – Lieferkosten addieren: 4.290 + 150 = 4.440 EUR → Bezugspreis 4.440 EUR.\n• Häufige Fehler: Rabatt und Skonto zusammenfassen (0,12 + 0,025 = 0,145), Lieferkosten vergessen, Prozente als feste Beträge behandeln.\nMerke: Rabatt und Skonto NACHEINANDER (kaskadierend), nicht addiert.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: Rabatt, Skonto und Bezugskosten",
+    "tipp": "Rechne zuerst selbst: Rabatt vom Listenpreis, Skonto vom verbleibenden Betrag, zuletzt die Lieferkosten dazu. Vergleiche erst dann.",
     "wissenspunkt": {
       "id": "M02-bezugskalkulation",
       "naehe": "kern"
@@ -3546,6 +3571,7 @@
     "erklaerungKurz": "Effektivzins Skontoverzicht = (Skonto % ÷ (100 − Skonto %)) × (360 ÷ (Zahlungsziel − Skontofrist)). Mit 18,4 % p. a. gegen 7 % Bankkredit gilt: Skonto nutzen.",
     "erklaerungLang": "Effektivzins beim Skontoverzicht – so entsteht er:\n• Zahlungsziel 50 Tage, Skontofrist 10 Tage, Skonto 2 % → zusätzliche Frist 50 − 10 = 40 Tage.\n• Formel: Effektivzins p. a. = (Skonto% ÷ (100 − Skonto%)) × (360 ÷ (Zahlungsziel − Skontofrist)).\n• Schritt 1: 2 ÷ 98 = 0,020408 (2,04 %). Schritt 2: 360 ÷ 40 = 9. Schritt 3: 0,020408 × 9 = 0,18367 ≈ 18,4 % p. a.\n• Wer nicht zieht, „leiht“ sich den Betrag für 40 Tage zu 18,4 % p. a. – teurer als ein Bankkredit zu 7 %.\nMerke: Skonto nutzen; notfalls einen Kredit zu 7 % aufnehmen – die Ersparnis entspricht rund 11,4 Prozentpunkten Zins pro Jahr (18,4 − 7).",
     "verweis": "Modul 02, Abschnitt 2.1 – Effektivzins des Skontoverzichts",
+    "tipp": "Skonto durch (100 minus Skonto), mal 360 geteilt durch die zusätzlichen Tage. Vergleiche den Satz dann mit den Kosten des Bankkredits.",
     "wissenspunkt": {
       "id": "M02-skonto",
       "naehe": "kern"
@@ -3597,6 +3623,7 @@
     "erklaerungKurz": "Bezugskalkulation-Sequenz: Listenpreis - Rabatt = Zieleinkaufspreis - Skonto = Bareinkaufspreis + Lieferkosten = Bezugspreis.",
     "erklaerungLang": "Die Bezugskosten-Kalkulation läuft in fester Reihenfolge.\n• Listenpreis: veröffentlichter Katalogpreis des Herstellers.\n• Rabatt abziehen: Mengenermäßigung (z. B. 10 %, 15 %).\n• Zieleinkaufspreis: Listenpreis nach Rabatt.\n• Skonto abziehen: Zahlungsrabatt für schnelle Zahlung (z. B. 2 %, 3 %).\n• Bareinkaufspreis: Kaufpreis ohne Bezugskosten.\n• Lieferkosten addieren: Transport, Versand, Verpackung, Zoll, Versicherung.\n• Bezugspreis: was die Ware bis ins eigene Lager kostet (auch Einstandspreis).\nMerke: Rabatt und Skonto kaskadierend (nicht addiert), Lieferkosten zuletzt.",
     "verweis": "Modul 02, Abschnitt 2.1 – Stufen der Bezugskalkulation",
+    "tipp": "Der Name verrät die Stufe: Was gilt, wenn man das Zahlungsziel ausnutzt, und was, wenn man sofort bezahlt?",
     "wissenspunkt": {
       "id": "M02-bezugskalkulation",
       "naehe": "kern"
@@ -3632,6 +3659,7 @@
     "erklaerungKurz": "Kippt das Ergebnis schon bei einer Verschiebung der Gewichtung um 5 Prozentpunkte, ist die Entscheidung nicht robust. Dann muss die Gewichtung neu begründet oder nachverhandelt werden.",
     "erklaerungLang": "Die Sensitivitätsanalyse beantwortet nicht die Frage „wer gewinnt“, sondern „wie sicher gewinnt er“.\n• Ausgangslage: A = 7,2, B = 7,3 – ein Vorsprung von 0,1 Punkten.\n• Die Probe verschiebt die Preisgewichtung von 30 auf 35 %. Schon das dreht das Ergebnis: A führt.\n• Antwort JA (Ergebnis kippt) → nicht robust: Die Gewichtung muss neu begründet werden, oder es wird nachverhandelt.\n• Antwort NEIN (Ergebnis hält) → robust: kleine Schwankungen ändern nichts.\n• Nachverhandeln ist der zweite Weg: Ein besserer Preis oder Service ändert die Punkte und kann für einen klaren Vorsprung sorgen.\nMerke: Ein knapper Vorsprung ist kein Ergebnis, sondern ein Prüfauftrag.",
     "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
+    "tipp": "Überlege, wozu man nach einer Nutzwertanalyse Gewichte probeweise verschiebt, und deute das Ergebnis mit diesem Zweck.",
     "wissenspunkt": {
       "id": "M02-nutzwert-methode",
       "naehe": "kern"
@@ -3831,6 +3859,7 @@
     "erklaerungKurz": "Teilnutzwert = Punkte x Gewichtung (für ein Kriterium). Gesamtnutzwert = Summe aller Teilnutzwerte. Gewichtung bestimmt, welche Kriterien wichtiger sind.",
     "erklaerungLang": "In der Nutzwertanalyse zeigt die Gewichtung die relativen Prioritäten.\n• Eine unausgesprochene oder falsche Gewichtung führt zu Fehlentscheidungen.\n• Best Practice: die Gewichtung VOR der Bewertung der Alternativen vereinbaren, um spätere Konflikte zu vermeiden.\nMerke: Die Nutzwertanalyse ist nur so gut wie ihre Eingaben (Gewichtung und Punkte).",
     "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
+    "tipp": "Erkläre erst, wie man beide Werte berechnet und wofür sie gelten. Überlege dann, was sich ändert, wenn der Preis plötzlich doppelt zählt.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -3889,6 +3918,7 @@
     "erklaerungKurz": "Polypol = viele Anbieter + viele Nachfrager = vollständiger Wettbewerb. Typisch für regionale IT-Services, Online-Handel, kleine Läden.",
     "erklaerungLang": "Der IT-Consulting-Markt ist fragmentiert.\n• Zwar dominieren McKinsey, Accenture und IBM die Großprojekte, aber es gibt hunderte kleinere, regional oder fachlich spezialisierte Beratungen.\n• Das macht ihn zum Polypol – jeder Anbieter muss den Marktpreis akzeptieren.\n• Für regionale IT-Systemintegratoren typisch: viele Konkurrenten, leichter Kundenwechsel, niedrige Margen.\nMerke: Viele Anbieter und Nachfrager = Polypol mit starkem Wettbewerb.",
     "verweis": "Modul 02, Abschnitt 2.1 Marktsituationen bewerten können",
+    "tipp": "Zähle beide Seiten des Marktes getrennt: Anbieter und Nachfrager. Vergleiche die Größenordnung mit jeder Beschreibung.",
     "wissenspunkt": {
       "id": "M02-marktformen",
       "naehe": "kern"
@@ -3959,6 +3989,7 @@
     "erklaerungKurz": "Der Berater fragt nach Fehlermeldung und Zeitpunkt, also nach Fakten: Er hat die Nachricht auf der Sachebene gehört. Stress, Vorwurf und Aufforderung stecken ebenfalls im Satz, darauf geht er hier nicht ein.",
     "erklaerungLang": "Das 4-Ohren-Modell (Schulz von Thun): Eine Aussage lässt sich auf vier Ebenen deuten.\n• Sachebene: die reine Information („Firewall blockiert App“).\n• Selbstoffenbarung: was der Sender über sich verrät („Ich bin gestresst“).\n• Beziehungsebene: wie der Sender zum Empfänger steht („Ich traue dem Support nicht“).\n• Appell: was der Sender will („Behebe das sofort“).\nMerke: Der IT-Berater reagiert auf der SACHEBENE, fragt nach Fakten und löst das Problem – nicht emotional und nicht defensiv („Das ist nicht meine Schuld“).",
     "verweis": "Modul 02, Abschnitt 2.3 Zielgerichtete Methoden zur Kundenberatung kennen und beurteilen können",
+    "tipp": "Beurteile nicht den Anruf des Kunden, sondern die Reaktion: Auf welchen Teil der Nachricht geht der Berater ein?",
     "wissenspunkt": {
       "id": "M02-vier-ohren",
       "naehe": "kern"
@@ -3998,6 +4029,7 @@
     "erklaerungKurz": "Die vier Ebenen des 4-Ohren-Modells nach Schulz von Thun: Sachebene (Information), Selbstoffenbarungsebene (Gefühle), Beziehungsebene (Beziehung), Appellebene (Aufforderung).",
     "erklaerungLang": "Professionelle Beratung erkennt und bedient alle vier Ebenen.\n• Sachebene: die Fakten hören, fachlich und lösungsorientiert antworten.\n• Selbstoffenbarung: Stress/Frust erkennen, mit Verständnis reagieren („Ich verstehe, das ist frustrierend“).\n• Beziehungsebene: Vertrauensfragen bemerken, zuverlässig auftreten („Ich kümmere mich darum“).\n• Appell: die Handlungserwartung verstehen, mit Zeitrahmen und Maßnahmen antworten.\nMerke: Häufiger Fehler – nur die Sachebene hören und die emotionale Dimension verpassen.",
     "verweis": "Modul 02, Abschnitt 2.3 Zielgerichtete Methoden zur Kundenberatung kennen und beurteilen können",
+    "tipp": "Frage bei jedem Satz: Was will die Kundin damit vor allem mitteilen? Überlege dazu, wofür jedes der vier Ohren zuständig ist.",
     "frage": "Ordnen Sie jeder Ebene des 4-Ohren-Modells die Aussage der IT-Kundin zu, bei der diese Ebene im Vordergrund steht.",
     "wissenspunkt": {
       "id": "M02-vier-ohren",
@@ -4085,6 +4117,7 @@
     "erklaerungKurz": "Der indirekte Vertrieb spart Vertriebskosten und bringt Reichweite – bezahlt wird das mit Marge und mit Nähe zum Kunden, die nun der Partner hält.",
     "erklaerungLang": "Indirekter Vertrieb ist sinnvoll für Softwarehersteller ohne eigene Salesforce (Vertriebsmannschaft).\n• Vorteile: niedrigere Vertriebskosten, breite geografische Abdeckung, schnellerer Marktzugang, Spezialisierung der Partner.\n• Nachteile: geringere Marge je Verkauf, weniger Kontrolle über Kundenbeziehung und Botschaft, Kanal-Konflikte.\n• Beispiele: Microsoft verkauft Office über Distributoren (SoftwareOne, Ingram Micro) und Reseller; Autodesk verkauft CAD-Software (Computer-Aided Design) über Systemintegratoren.\nMerke: Typisch für B2B-SaaS und Enterprise-Software.",
     "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
+    "tipp": "Vergleiche den Weg über Partner mit einem eigenen Verkaufsteam: Was ändert sich für den Hersteller zwischen ihm und dem Endkunden?",
     "wissenspunkt": {
       "id": "M02-vertriebsformen",
       "naehe": "kern"
@@ -4131,6 +4164,7 @@
     "erklaerungKurz": "Vertriebsformen unterscheiden sich in Struktur und Rollen: direkt (Hersteller-Kunde), indirekt (mit Zwischenhändlern), multi-channel (Kanalmix).",
     "erklaerungLang": "Die Vertriebskanal-Struktur in der IT.\n• Direkt: Hersteller (z. B. HP, Dell, SAP) → Kunde.\n• Indirekt: Hersteller → Distributor → Reseller/Systemhaus → Kunde (auch über Fachhandel).\n• Rollen: Distributor = Logistik, Lager, Großmengenrabatte, Finanzierung; Systemhaus = Beratung, Implementierung, Anpassung, Support; Reseller = Weiterverkauf mit eigener Marge (oft ohne Service).\n• Multi-Channel-Beispiel Microsoft Office: direkt (Microsoft.com), Distributor (SoftwareOne, Ingram Micro), Systemhaus (lokale IT-Firmen), Marktplatz (Amazon Business, Microsoft AppSource).\nMerke: Jede Rolle deckt eine andere Aufgabe im Weg zum Kunden ab.",
     "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
+    "tipp": "Unterscheide Vertriebswege und Akteure. Frage bei den Akteuren, ob ihr Schwerpunkt auf Ware oder auf Dienstleistung liegt.",
     "frage": "Ordnen Sie die Vertriebsformen und Akteure den Charakteristiken zu.",
     "wissenspunkt": {
       "id": "M02-vertriebsformen",
@@ -4381,6 +4415,7 @@
     "erklaerungKurz": "Qualitative Methoden erfassen tiefgehendes Verständnis (Interviews, Fokusgruppen, Beobachtung). Quantitativ sind Statistiken und Großstichproben.",
     "erklaerungLang": "Qualitative Marktforschung will Motive, Bedürfnisse und Verhalten verstehen – über offene Gespräche und Beobachtung.\n• Experteninterviews: erlauben Detailfragen.\n• Fokusgruppen: erzeugen Diskussion und neue Ideen.\n• Beobachtung: zeigt tatsächliches Verhalten, nicht nur Aussagen.\n• Quantitative Methoden dagegen zählen und werten statistisch aus (Massen-Fragebogen, Datenbank-Auswertung).\nMerke: Für die Bedarfsanalyse einer Arbeitsplatz-Modernisierung sind qualitative Methoden oft besser als riesige Umfragen.",
     "verweis": "Modul 02, Abschnitt 2.2 – Zielgruppengerechte Bedarfsanalyse durchführen können",
+    "tipp": "Qualitativ fragt nach dem Warum und arbeitet mit wenigen Personen, quantitativ zählt und misst. Ordne jede Methode danach ein.",
     "distraktorErklaerungen": [
       "",
       "Statistische Auswertungen sind quantitative Marktforschung, keine qualitative Methode.",
@@ -4446,6 +4481,7 @@
     "erklaerungKurz": "Bezugskalkulation folgt einem festen Schema: Listenpreis minus Rabatte und Skonti, plus Bezugskosten (Fracht, Verpackung, Zoll) ergibt den Einstandspreis.",
     "erklaerungLang": "Der Weg vom Angebot zum Einstandspreis.\n• Listenpreis: das Angebot.\n• Rabatt: reduziert ihn (Mengen-, Treue-, Konditionsrabatt).\n• Skonto: zeitabhängig (z. B. 2 % bei Zahlung innerhalb von 10 Tagen).\n• Bezugskosten: Fracht, Verpackung und bei Import der Zoll. Die Einfuhrumsatzsteuer gehört nicht dazu – sie ist als Vorsteuer abziehbar.\n• Bezugspreis, auch Einstandspreis genannt: die Basis der weiteren Kalkulation. Er ist NICHT dasselbe wie die Selbstkosten – dort kommen Handlungs-, Verwaltungs- und Vertriebskosten noch hinzu.\nMerke: Zentral für Beschaffung und Kostencontrolling.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation Schritt für Schritt",
+    "tipp": "Überlege, auf welchen Betrag sich jeder Abzug bezieht und welche Kosten erst mit dem Transport entstehen.",
     "wissenspunkt": {
       "id": "M02-bezugskalkulation",
       "naehe": "kern"
@@ -4880,6 +4916,7 @@
     "erklaerungKurz": "A = 7,15; B = 7,60; B gewinnt mit 0,45 Punkten Vorsprung.",
     "erklaerungLang": "So rechnest du den Nutzwert = Summe(Punkte × Gewichtung):\n• A: 7 × 0,35 + 8 × 0,40 + 6 × 0,25 = 2,45 + 3,20 + 1,50 = 7,15.\n• B: 8 × 0,35 + 7 × 0,40 + 8 × 0,25 = 2,80 + 2,80 + 2,00 = 7,60.\n• Vorsprung: B − A = 7,60 − 7,15 = 0,45 Punkte.\n• Typischer Fehler: Wer die Punkte ohne Gewichtung addiert, erhält 21 zu 23 und damit 2 statt 0,45 Punkte Vorsprung.\nMerke: Erst gewichten, dann addieren; der höhere Nutzwert gewinnt.",
     "verweis": "Modul 02, Abschnitt 2.5 Nutzwertanalyse durchführen",
+    "tipp": "Je Kriterium Punkte mal Gewichtung als Dezimalzahl, dann addieren. Der Vorsprung ist die Differenz der beiden Gesamtwerte.",
     "varianten": [
       {
         "frage": "Die Sonnenmoser Seniorenresidenz GmbH wählt zwischen zwei IT-Dienstleistern. Bewertungskriterien: Kosten (Gewichtung 30%), Verfügbarkeit (Gewichtung 50%), Support-Qualität (Gewichtung 20%). Dienstleister A: Kosten 6 Punkte, Verfügbarkeit 8 Punkte, Support 7 Punkte. Dienstleister B: Kosten 9 Punkte, Verfügbarkeit 7 Punkte, Support 8 Punkte. Führe die Nutzwertanalyse durch und bestimme den Gewinner.",
@@ -5044,6 +5081,7 @@
     "erklaerungKurz": "Die Marktform ergibt sich allein aus der Anzahl auf beiden Marktseiten: 1 Anbieter gegen 4.000 Nachfrager = Angebotsmonopol, 40 Anbieter gegen 1 Nachfrager = Nachfragemonopol, 900 Anbieter gegen Millionen Nachfrager = Polypol, 1 gegen 1 = bilaterales Monopol.",
     "erklaerungLang": "Marktformen werden nach der Zahl der Anbieter und der Nachfrager eingeteilt – die Zahlen im Text sind die einzige Grundlage.\n• Ein Anbieter, viele Nachfrager = ANGEBOTSMONOPOL: der CAD-Hersteller (Computer-Aided Design) setzt den Preis weitgehend selbst, weil 4.000 Betriebe keine Alternative haben.\n• Viele Anbieter, ein Nachfrager = NACHFRAGEMONOPOL (Monopson): die 40 Zulieferer konkurrieren um denselben Abnehmer, der die Preise drückt.\n• Viele auf beiden Seiten = POLYPOL, der stärkste Wettbewerb – die Notebook-Preise unterscheiden sich nur um wenige Euro.\n• Einer auf beiden Seiten = BILATERALES (zweiseitiges) MONOPOL: der Preis entsteht durch Verhandlungsmacht, nicht durch den Markt.\nMerke: Nicht die Größe des Unternehmens entscheidet, sondern die ANZAHL der Marktteilnehmer je Seite.",
     "verweis": "Modul 02, Abschnitt 2.1 – Marktformen",
+    "tipp": "Achte nur auf die Anzahl der Beteiligten je Seite, nicht auf ihre Größe. Bestimme erst die Zeile (Anbieter), dann die Spalte (Nachfrager).",
     "wissenspunkt": {
       "id": "M02-marktformen",
       "naehe": "kern"
