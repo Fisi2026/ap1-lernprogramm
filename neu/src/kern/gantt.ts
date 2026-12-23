@@ -14,7 +14,7 @@
 import { genGantt } from "./generatoren.ts";
 import type { Lernstand } from "./stand";
 import { jsonKopie } from "./kopie.ts";
-import { dayKey } from "./lernen.ts";
+import { zaehleAntwort, zaehleHeute } from "./zaehlen.ts";
 
 export interface GanttVorgang {
   id: string;
@@ -93,13 +93,8 @@ export const BESTEHENSGRENZE = 80;
     kein Thema, kein Fehler-Deck. ⚠️ `richtig` haengt an der 80-Prozent-Grenze. */
 export function verbucheGantt(stand: Lernstand, quote: number, jetzt: number = Date.now()): Lernstand {
   const s = jsonKopie(stand);
-  const st = s.statistik;
-  const e = (st["GEN:gantt"] ??= { richtig: 0, gesamt: 0 });
-  e.gesamt++;
-  if (quote >= BESTEHENSGRENZE) e.richtig++;
-  const tag = dayKey(jetzt);
-  const tage = s.dailyCounts;
-  tage[tag] = (tage[tag] ?? 0) + 1;
+  zaehleAntwort(s, "GEN:gantt", quote >= BESTEHENSGRENZE);
+  zaehleHeute(s, jetzt);
   return s;
 }
 

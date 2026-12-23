@@ -13,7 +13,7 @@
 import type { Abkuerzung } from "./glossar.ts";
 import type { Lernstand } from "./stand";
 import { jsonKopie } from "./kopie.ts";
-import { dayKey } from "./lernen.ts";
+import { zaehleAntwort, zaehleHeute } from "./zaehlen.ts";
 import { pickGewichtet, shuffle, type Zufall } from "./zufall.ts";
 
 export const ABK_RUNDE = 10;
@@ -131,10 +131,7 @@ export function pruefeLangform(a: Pick<Abkuerzung, "lang">, eingabe: string): Ab
 
 export function bucheAbk(stand: Lernstand, kurz: string, richtig: boolean, jetzt: number = Date.now()): Lernstand {
   const s = jsonKopie(stand);
-  const e = (s.statistik[zeile(kurz)] ??= { richtig: 0, gesamt: 0 });
-  e.gesamt++;
-  if (richtig) e.richtig++;
-  const tag = dayKey(jetzt);
-  s.dailyCounts[tag] = (s.dailyCounts[tag] ?? 0) + 1;
+  zaehleAntwort(s, zeile(kurz), richtig);
+  zaehleHeute(s, jetzt);
   return s;
 }

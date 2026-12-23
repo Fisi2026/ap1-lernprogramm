@@ -22,7 +22,8 @@ import { GENERATOREN } from "./generatoren.ts";
 import { gradeLuecke } from "./bewertung.ts";
 import type { Lernstand } from "./stand";
 import { jsonKopie } from "./kopie.ts";
-import { dayKey, gebietFuer } from "./lernen.ts";
+import { gebietFuer } from "./lernen.ts";
+import { zaehleAntwort, zaehleHeute } from "./zaehlen.ts";
 import { pick, pickGewichtet } from "./zufall.ts";
 import { istArtGekonnt, genSchluessel, setzeGekonnt } from "./gekonnt.ts";
 import { verbuche } from "./verbuchen.ts";
@@ -200,11 +201,7 @@ export function alleRichtig(f: Zufallsaufgabe, eingaben: string[]): boolean {
        daneben `verbuche(...)` mit `keinFehlerDeck: true`. */
 export function verbucheZufall(stand: Lernstand, f: Zufallsaufgabe, richtig: boolean, serie = true): Lernstand {
   const s = jsonKopie(stand);
-  const st = s.statistik;
-  const schluessel = "GEN:" + f.generator;
-  const e = (st[schluessel] ??= { richtig: 0, gesamt: 0 });
-  e.gesamt++;
-  if (richtig) e.richtig++;
+  zaehleAntwort(s, "GEN:" + f.generator, richtig);
   /* A130 ZI V8 (R4 `genSerie`): Treffer in Folge je Art – richtig +1, falsch 0. Nur die Einstreuung beim Ueben
      (`serie`); der Rechen-Generator-Schirm, auf dem man die Art selbst waehlt, zaehlt nicht mit. */
   if (serie && f.generatorArt) {
@@ -234,9 +231,7 @@ export function verbucheAufGeneratorschirm(
   jetzt: number = Date.now(),
 ): Lernstand {
   const s = verbucheZufall(stand, f, richtig, false);
-  const tag = dayKey(jetzt);
-  const tage = s.dailyCounts;
-  tage[tag] = (tage[tag] ?? 0) + 1;
+  zaehleHeute(s, jetzt);
   return s;
 }
 

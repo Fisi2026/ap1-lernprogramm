@@ -20,7 +20,8 @@ import { CONFIG } from "./tabellen/konfig.ts";
 import type { Lernstand } from "./stand";
 import { jsonKopie } from "./kopie.ts";
 import { istObjekt } from "./pruefe.ts";
-import { adaptivBuchen, dayKey, fdOnCorrect, fdOnWrong, themaKey } from "./lernen.ts";
+import { adaptivBuchen, fdOnCorrect, fdOnWrong, themaKey } from "./lernen.ts";
+import { zaehleAntwort, zaehleHeute } from "./zaehlen.ts";
 import {
   fdAustritt, fdNachpruefungAnlegen, fdPunktFalsch, fdPunktNurGut, fdPunktOriginalRichtig, fdPunktRichtig, merkeSeit,
   punktZiel,
@@ -81,13 +82,6 @@ export interface VerbuchOptionen {
 const NACHPRUEF_TYPEN: ReadonlySet<string> = new Set(["mc", "mehrfach", "mtf"]);
 /** A130 R4 (LS V2): so viele Antworten je Thema merkt `themaVerlauf`. */
 const THEMA_VERLAUF_LAENGE = 10;
-
-/** Zaehlt eine Antwort unter `schluessel` (Modul oder Feinthema). */
-function zaehle(statistik: Lernstand["statistik"], schluessel: string, korrekt: boolean): void {
-  const e = (statistik[schluessel] ??= { richtig: 0, gesamt: 0 });
-  e.gesamt++;
-  if (korrekt) e.richtig++;
-}
 
 /* --- Fehler-Deck ---
    ⚠️ M09 bekommt ein Erstintervall von 0 Tagen: eine falsch beantwortete Frage
@@ -255,18 +249,15 @@ export function verbuche(
   const s = jsonKopie(stand);
 
   /* --- Statistik je Modul und je Feinthema --- */
-  zaehle(s.statistik, frage.modul, korrekt);
-  zaehle(s.statistik, "T:" + frage.modul + ":" + frage.thema, korrekt);
+  zaehleAntwort(s, frage.modul, korrekt);
+  zaehleAntwort(s, "T:" + frage.modul + ":" + frage.thema, korrekt);
 
   /* --- die letzten 30 Antworten (Adaptivitaet) --- */
   const antworten = s.antworten;
   antworten.push({ richtig: korrekt });
   if (antworten.length > 30) antworten.shift();
 
-  /* --- Tageszaehler --- */
-  const tag = dayKey(jetzt);
-  const tage = s.dailyCounts;
-  tage[tag] = (tage[tag] || 0) + 1;
+  zaehleHeute(s, jetzt);
 
   /* A130: `geprueft` VOR dem Deck lesen – eine Frage, die gerade erst ins Deck kam (falsch), bekommt keine. */
   const ersterTreffer = korrekt && !s.fehlerDeck[frage.id];
