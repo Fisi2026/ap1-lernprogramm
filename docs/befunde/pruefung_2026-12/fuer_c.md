@@ -97,3 +97,4 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - erledigt (TA1): Schalter in `freitext.gleichheit.test.ts` (X17). 179 Testdateien ohne Browser-Umgebung laufen zehnmal in verschiedener Reihenfolge grün; nur vier mit `vi.mock` brauchen getrennten Speicher.
 - TA1 (für K8): 9 Tests mehr in `neu/`, gemessen 4494; die Untergrenze 4485 in `4f_umbau.sh` nachziehen. `v2/` ist unverändert.
 - TA1 (für RG1 oder das nächste Code-Paket): `EIGENES_URTEIL` steht zweimal, in `kern/verbuchen.ts` und `fragetypen/register.ts`. Die Oberfläche könnte die Menge aus dem Kern nehmen; vorher Startbündel messen.
+- erledigt (RG1): Schadtext in Meldungen und `dangerouslySetInnerHTML` nur mit `svgInhalt` sind feste Regeln (SI3).
