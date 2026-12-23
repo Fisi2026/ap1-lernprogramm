@@ -383,3 +383,18 @@ M04-934	bestaetigt	Z048: FÜR und ENDE FÜR, Schritt -1 passt nur dort
 M04-935	bestaetigt	Z048: SONST WENN und SONST, bloßes WENN ließe ein Ende offen
 M04-936	bestaetigt	Z048: WIEDERHOLE und BIS, SOLANGE hätte die Bedingung umgekehrt
 M04-937	bestaetigt	Z048: FUNKTION und RÜCKGABE eindeutig
+M05-701	bestaetigt	Z051: Standard festschreiben ist Act, Zone passt
+M05-704	bestaetigt	Z051: Testfall, Datum und Tester, Soll und Ist, Umgebung
+M05-770	bestaetigt	Z051: Testen ist Check, Folgerungen sind Act
+M05-964	bestaetigt	Z051: Vorbedingung fehlte: ungültig, beide Läufe ins Protokoll
+M06-005	bestaetigt	Z051: Symmetrisch ist am schnellsten und üblich für ruhende Daten
+M06-011	bestaetigt	Z051: Anmeldung gelungen, Datei gesperrt: Zugriffskontrolle
+M06-013	bestaetigt	Z051: Fünf Rechte eindeutig, überzählig ist die Meldepflicht
+M06-014	bestaetigt	Z051: Vier Verfahren eindeutig, überzählig ist die Kodierung
+M06-019	bestaetigt	Z051: Punkt liegt bei über 50 % und sehr hohem Schaden im roten Feld
+M06-029	bestaetigt	Z051: Hälfte netto, je Paar ein Ausfall, nicht zwei beliebige
+M06-038	bestaetigt	Z051: Einzelner Rechner gegen Netzsegment
+M06-042	bestaetigt	Z051: Spiegelport liefert Kopie, Verkehr läuft ungestört weiter
+M06-043	bestaetigt	Z051: IPS greift ein, IDS ergänzt, Signaturen brauchen Updates
+M06-054	bestaetigt	Z051: Anwendungserkennung und oft IPS
+M06-068	bestaetigt	Z051: Eigenes Segment schützt das LAN bei Übernahme
