@@ -153,7 +153,7 @@ export function gewichteFrage<F extends MitThema>(f: F, ctx?: GewichtKontext<F> 
    NUR über tatsächlich geübte Themen (gesamt>=1). Ungeübte Themen fließen NICHT ein
    (Nutzer-Entscheid "nur Geübtes werten") – sie werden im Render separat als "offen" gezeigt.
    Quote = richtig/gesamt*100 (roh, wie die Modul-Balken). Rein aus statistik ableitbar
-   (Keys "T:<modul>:<thema>") → ohne Pool testbar. Rückgabe je Modul + gesamt.
+   (Keys "T:<modul>:<thema>") → ohne Pool testbar. Rückgabe je Gebiet + gesamt.
    (Die Grenzen `BEREITSCHAFT_AMPEL` stehen seit T1 in `tabellen/noten.ts`.) */
 export type Ampel = "keine" | "rot" | "gelb" | "gruen";
 export function ampelFuer(score: number | null | undefined): Ampel {

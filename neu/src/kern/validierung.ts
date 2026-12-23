@@ -31,21 +31,21 @@ type Pruefung = (f: Roh, need: Need) => void;
    ⚠️ Ausdruecke, die werfen koennen (`(f.frage || "").match`, `(f.schritte || []).forEach`, `r.some` …),
       stehen wortgleich wie vorher: V8 baut aus ihrem Text die Meldung, und die vergleicht der Gleichheitstest. */
 /** Ein nicht leerer Text. */
-const text = (x: Roh): boolean => typeof x === "string" && x.length > 0;
+const nichtLeer = (x: Roh): boolean => typeof x === "string" && x.length > 0;
 /** Mindestens `min` nicht leere Texte. */
-const textListe = (x: Roh, min: number): boolean => Array.isArray(x) && x.length >= min && x.every(text);
+const textListe = (x: Roh, min: number): boolean => Array.isArray(x) && x.length >= min && x.every(nichtLeer);
 const istSvg = (x: Roh): boolean => typeof x === "string" && x.indexOf("<svg") >= 0;
 
 function pruefeKopf(f: Roh, ids: Record<string, boolean>, probleme: string[], need: Need): void {
-  need("id", text(f.id));
+  need("id", nichtLeer(f.id));
   if (f.id && ids[f.id]) probleme.push("doppelte ID '" + f.id + "'");
   if (f.id) ids[f.id] = true;
   need("pruefungsteil", f.pruefungsteil === "AP1" || f.pruefungsteil === "AP2");
   need("modul", typeof f.modul === "string" && /^M0[1-9]$/.test(f.modul));   // M09 = „Klausurvorbereitung" (2026-07-20)
-  need("thema", text(f.thema));
+  need("thema", nichtLeer(f.thema));
   need("typ", ALLE_TYPEN.indexOf(f.typ) >= 0);
   need("schwierigkeit", [1, 2, 3, 4].indexOf(f.schwierigkeit) >= 0);
-  need("frage", text(f.frage));
+  need("frage", nichtLeer(f.frage));
 }
 
 function pruefeBild(f: Roh, need: Need): void {
@@ -55,7 +55,7 @@ function pruefeBild(f: Roh, need: Need): void {
 
 function pruefeMc(f: Roh, need: Need): void {
   need("optionen", Array.isArray(f.optionen) && f.optionen.length === 4 &&
-    f.optionen.every((o: Roh) => text(o)));
+    f.optionen.every(nichtLeer));
   need("loesungIndex", typeof f.loesungIndex === "number" && f.loesungIndex >= 0 &&
     f.optionen && f.loesungIndex < f.optionen.length);
 }
@@ -82,7 +82,7 @@ const strListe = (a: Roh): boolean => Array.isArray(a) && a.every(eintragOk);
 
 function pruefeFreitext(f: Roh, need: Need): void {
   if (f.punkteliste != null) pruefePunkteliste(f.punkteliste, need, f.musterloesung);   // G0: optional, nicht in logik.js
-  need("musterloesung", text(f.musterloesung));
+  need("musterloesung", nichtLeer(f.musterloesung));
   if (f.schluesselbegriffe != null) {   // #76: optional, abwärtskompatibel
     const sb = f.schluesselbegriffe;
     need("schluesselbegriffe.pflicht (nicht leer)", sb && typeof sb === "object" && strListe(sb.pflicht) && sb.pflicht.length >= 1);
@@ -98,7 +98,7 @@ function pruefeMehrfach(f: Roh, need: Need): void {
 
 function pruefeMtf(f: Roh, need: Need): void {
   need("aussagen", Array.isArray(f.aussagen) && f.aussagen.length >= 3 &&
-    f.aussagen.every((a: Roh) => a && text(a.text) && typeof a.wahr === "boolean"));
+    f.aussagen.every((a: Roh) => a && nichtLeer(a.text) && typeof a.wahr === "boolean"));
 }
 
 function pruefeKreuztabelle(f: Roh, need: Need): void {
@@ -111,9 +111,9 @@ function pruefeKreuztabelle(f: Roh, need: Need): void {
 }
 
 const okSchritt = (s: Roh): boolean =>
-  s && typeof s === "object" && text(s.frage) &&
+  s && typeof s === "object" && nichtLeer(s.frage) &&
     Array.isArray(s.optionen) && s.optionen.length >= 2 &&
-    s.optionen.every((o: Roh) => text(o)) &&
+    s.optionen.every(nichtLeer) &&
     typeof s.loesungIndex === "number" && s.loesungIndex >= 0 && s.loesungIndex < s.optionen.length;
 
 function pruefeSzenario2(f: Roh, need: Need): void {
@@ -121,7 +121,7 @@ function pruefeSzenario2(f: Roh, need: Need): void {
   need("schritt2", okSchritt(f.schritt2));
   need("feedback1 (je Schritt-1-Option)", Array.isArray(f.feedback1) && f.schritt1 && Array.isArray(f.schritt1.optionen) &&
     f.feedback1.length === f.schritt1.optionen.length &&
-    f.feedback1.every((x: Roh) => text(x)));
+    f.feedback1.every(nichtLeer));
 }
 
 function pruefeReihenfolge(f: Roh, need: Need): void {
@@ -155,9 +155,9 @@ function pruefeRechenassistent(f: Roh, need: Need): void {
   const randomisiert = !!(f.variablen && typeof f.variablen === "object" && !Array.isArray(f.variablen));
   need("schritte", Array.isArray(f.schritte) && f.schritte.length >= 2 &&
     f.schritte.every((s: Roh) => {
-      if (!s || typeof s.text !== "string" || !s.text.length) return false;
+      if (!s || !nichtLeer(s.text)) return false;
       /* #35: randomisierte Aufgaben tragen je Schritt eine Formel statt fester Lösungen. */
-      if (randomisiert) return text(s.formel);
+      if (randomisiert) return nichtLeer(s.formel);
       return Array.isArray(s.loesung) && s.loesung.length >= 1;
     }));
   if (randomisiert) pruefeRandomisiert(f, need);
@@ -233,14 +233,14 @@ function offenePlatzhalter(f: Roh, probe: Record<string, number>): string[] {
 }
 
 function pruefeMatrix(f: Roh, need: Need): void {
-  need("quadranten", Array.isArray(f.quadranten) && f.quadranten.length === 4 && f.quadranten.every((q: Roh) => text(q)));
+  need("quadranten", Array.isArray(f.quadranten) && f.quadranten.length === 4 && f.quadranten.every(nichtLeer));
   need("elemente", Array.isArray(f.elemente) && f.elemente.length >= 2 &&
-    f.elemente.every((e: Roh) => e && text(e.text) && typeof e.quadrant === "number" && e.quadrant >= 0 && e.quadrant < 4));
+    f.elemente.every((e: Roh) => e && nichtLeer(e.text) && typeof e.quadrant === "number" && e.quadrant >= 0 && e.quadrant < 4));
 }
 
 function pruefeBeschriftung(f: Roh, need: Need): void {
   need("svg", istSvg(f.svg));
-  need("ziele", Array.isArray(f.ziele) && f.ziele.length >= 2 && f.ziele.every((z: Roh) => z && text(z.loesung)));
+  need("ziele", Array.isArray(f.ziele) && f.ziele.length >= 2 && f.ziele.every((z: Roh) => z && nichtLeer(z.loesung)));
   need("labels", Array.isArray(f.labels) && f.labels.length >= (f.ziele || []).length &&
     (f.ziele || []).every((z: Roh) => (f.labels || []).indexOf(z.loesung) >= 0));
 }
@@ -254,7 +254,7 @@ function pruefeTrace(f: Roh, need: Need): void {
 
 function pruefeKonsole(f: Roh, need: Need): void {
   need("aufgaben", Array.isArray(f.aufgaben) && f.aufgaben.length >= 1 &&
-    f.aufgaben.every((a: Roh) => a && text(a.prompt) && Array.isArray(a.akzeptiert) && a.akzeptiert.length >= 1));
+    f.aufgaben.every((a: Roh) => a && nichtLeer(a.prompt) && Array.isArray(a.akzeptiert) && a.akzeptiert.length >= 1));
 }
 
 function pruefeKalkulation(f: Roh, need: Need): void {
@@ -267,7 +267,7 @@ function pruefeKalkulation(f: Roh, need: Need): void {
 
 function pruefeBaukasten(f: Roh, need: Need): void {
   need("geruest", Array.isArray(f.geruest) && f.geruest.length >= 1 && f.geruest.every((l: Roh) => typeof l === "string"));
-  need("ziele", Array.isArray(f.ziele) && f.ziele.length >= 2 && f.ziele.every((z: Roh) => z && text(z.loesung)));
+  need("ziele", Array.isArray(f.ziele) && f.ziele.length >= 2 && f.ziele.every((z: Roh) => z && nichtLeer(z.loesung)));
   need("bausteine", Array.isArray(f.bausteine) && f.bausteine.length >= (f.ziele || []).length &&
     (f.ziele || []).every((z: Roh) => (f.bausteine || []).indexOf(z.loesung) >= 0));
 }
@@ -293,7 +293,7 @@ function problemeDerFrage(f: Roh, ids: Record<string, boolean>): string[] {
   NACH_TYP.get(t)?.(f, need);
   NACH_INNENTYP.get(iTyp)?.(f, need);
   neuTypFuer(t)?.pruefe(f, need);   // G0 (PLAN_IHK_TYPEN 2.3): die neuen Typen pruefen sich selbst
-  need("erklaerungKurz", text(f.erklaerungKurz));
+  need("erklaerungKurz", nichtLeer(f.erklaerungKurz));
   if (t === "mc") {
     need("distraktorErklaerungen", Array.isArray(f.distraktorErklaerungen) && f.distraktorErklaerungen.length === 4);
   }
