@@ -1010,3 +1010,43 @@ M03-621	bestaetigt	Z067: System X deckt RAM, Grafikspeicher und Budget
 M03-622	bestaetigt	Z067: 250 Euro über Budget nachgerechnet, Wahrheitswerte stimmen
 M03-629	bestaetigt	Z067: 551 W, mit Reserve 689 W, also 750 W
 M03-704	bestaetigt	Z067: Laserdrucker gehört nicht an die USV, Fläche passt zum Bild
+M04-580	bestaetigt	Z070: Reihenfolge folgt der Zeitachse der Lease
+M04-582	bestaetigt	Z070: Broadcast rein, Unicast raus, eigene Schnittstelle als Gateway-Adresse
+M04-583	bestaetigt	Z070: 169.254 nach /renew heißt: kein DHCP-Server erreicht
+M04-586	bestaetigt	Z070: Präfix vom Router, Rest selbst gebildet ist SLAAC
+M04-591	bestaetigt	Z070: Relay gehört auf den Core-Switch, Bild passt zur Frage
+M04-592	bestaetigt	Z070: Ganzes VLAN betroffen, Server läuft: Relay fehlt
+M04-593	bestaetigt	Z070: Lease gilt weiter; gleichzeitig und mit Abgleich ist Lastenausgleich
+M04-703	bestaetigt	Z070: Vier Aussagen richtig, Freeware und Verkauf des Urheberrechts falsch
+M04-732	bestaetigt	Z070: Unverständliche Meldung verletzt die Selbstbeschreibungsfähigkeit
+M04-873	bestaetigt	Z070: Klassen, Vererbung und Multiplizitäten passen zum Text
+M04-901	bestaetigt	Z070: Werte 1, 3, 6, 10 nachgerechnet
+M04-902	bestaetigt	Z070: Werte 7, 4, 1 nachgerechnet
+M04-943	bestaetigt	Z070: Fünf Durchläufe bis 32 nachgerechnet
+M04-945	bestaetigt	Z070: Maximum 10, alle Zwischenwerte nachgerechnet
+M04-947	bestaetigt	Z070: Ziffern 3, 7, 1 nachgerechnet
+M04-950	bestaetigt	Z070: Alle sechs Durchläufe der Folge nachgerechnet
+M04-951	bestaetigt	Z070: Quersumme 15 nachgerechnet
+M04-955	bestaetigt	Z070: Alle sechs Zeilen nachgerechnet
+M04-958	bestaetigt	Z070: m : n und zweimal 1 : n passen zum Text
+M04-959	bestaetigt	Z070: Min-Max-Angaben passen zu genau einem und höchstens einem Fahrer
+M04-964	bestaetigt	Z070: Nur SONST WENN und SONST ergeben gültigen Pseudocode
+M04-965	bestaetigt	Z070: Zählschleife und Produkt eindeutig
+M04-970	bestaetigt	Z070: Größer als und Zuweisung des Werts eindeutig
+M04-972	bestaetigt	Z070: Ungültig prüfen, BIS bei gültiger Eingabe
+M04-982	bestaetigt	Z070: Drei nmcli-Befehle samt Kurzformen richtig
+M04-989	berichtigt	Z070: Lösung stimmt; andere sinnvolle Spaltennamen als „Anzahl“ wurden abgelehnt, die üblichen zählen jetzt
+M04-993	bestaetigt	Z070: Nur die Schleifengrenze 4 ist falsch
+M04-994	bestaetigt	Z070: Nur die Zuweisung im DANN-Zweig ist falsch
+M05-106	bestaetigt	Z070: Messen ist Check, Standard ändern ist Act
+M05-114	berichtigt	Z070: Lösung stimmt; sinngleiche Namen der Kostenarten wurden abgelehnt, zählen jetzt
+M05-121	bestaetigt	Z070: Stabiler Ablauf ist die Voraussetzung der Stichprobe
+M05-123	bestaetigt	Z070: Zwei Schritte gehören zu Act, Messen ist erledigt
+M05-204	bestaetigt	Z070: Nachweis je Arbeitsplatz fehlt, andere Gründe falsch
+M05-601	bestaetigt	Z070: Audit prüft die Einhaltung, also Qualitätssicherung
+M05-702	bestaetigt	Z070: Sechs Beispiele nach Zeitpunkt eindeutig zugeordnet
+M05-962	bestaetigt	Z070: Drei Aussagen wahr, zwei falsch, Phasen richtig
+M05-963	bestaetigt	Z070: Abweichung heißt nicht bestanden, Freigabe nur schriftlich
+M05-973	bestaetigt	Z070: Struktogramm und umgekehrte Prüfung gleichwertig
+M06-004	bestaetigt	Z070: Zeitgesteuerter Wechsel ist überholt, andere Regeln gelten
+M06-008	bestaetigt	Z070: Existenzbedrohung heißt sehr hoch

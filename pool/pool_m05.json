@@ -1811,22 +1811,32 @@
         "Fehlerverhütungskosten",
         "fehlerverhütungskosten",
         "Präventionskosten",
-        "Fehlerverhütung"
+        "Fehlerverhütung",
+        "Verhütungskosten",
+        "Vorbeugungskosten",
+        "Vorbeugekosten",
+        "Fehlervermeidungskosten"
       ],
       [
         "Prüfkosten",
         "prüfkosten",
         "Prüfungskosten",
-        "Fehlerentdeckungskosten"
+        "Fehlerentdeckungskosten",
+        "Kontrollkosten",
+        "Fehlerermittlungskosten"
       ],
       [
         "interne Fehlerkosten",
         "Interne Fehlerkosten",
-        "interne Fehlerkosten (Nacharbeit)"
+        "interne Fehlerkosten (Nacharbeit)",
+        "interne Fehlerfolgekosten",
+        "interne Fehlerbeseitigungskosten"
       ],
       [
         "externe Fehlerkosten",
-        "Externe Fehlerkosten"
+        "Externe Fehlerkosten",
+        "externe Fehlerfolgekosten",
+        "externe Fehlerbeseitigungskosten"
       ]
     ],
     "erklaerungKurz": "Vier Arten nach Zeitpunkt: Fehlerverhütung (vorher), Prüfkosten (währenddessen), interne (im Haus) und externe Fehlerkosten (beim Kunden).",

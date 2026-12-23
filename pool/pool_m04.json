@@ -16136,6 +16136,70 @@
             [
               "standort",
               "count(ticketnr) as anzahl"
+            ],
+            [
+              "standort",
+              "count(*) as anzahltickets"
+            ],
+            [
+              "standort",
+              "count(ticketnr) as anzahltickets"
+            ],
+            [
+              "standort",
+              "count(*) as anzahl_tickets"
+            ],
+            [
+              "standort",
+              "count(ticketnr) as anzahl_tickets"
+            ],
+            [
+              "standort",
+              "count(*) as tickets"
+            ],
+            [
+              "standort",
+              "count(ticketnr) as tickets"
+            ],
+            [
+              "standort",
+              "count(*) as offenetickets"
+            ],
+            [
+              "standort",
+              "count(ticketnr) as offenetickets"
+            ],
+            [
+              "standort",
+              "count(*) as offene_tickets"
+            ],
+            [
+              "standort",
+              "count(ticketnr) as offene_tickets"
+            ],
+            [
+              "standort",
+              "count(*) as anzahloffen"
+            ],
+            [
+              "standort",
+              "count(ticketnr) as anzahloffen"
+            ],
+            [
+              "standort",
+              "count(*) as anzahl_offen"
+            ],
+            [
+              "standort",
+              "count(ticketnr) as anzahl_offen"
+            ],
+            [
+              "standort",
+              "count(status)"
+            ],
+            [
+              "standort",
+              "count(status) as anzahl"
             ]
           ],
           "punkte": 1
