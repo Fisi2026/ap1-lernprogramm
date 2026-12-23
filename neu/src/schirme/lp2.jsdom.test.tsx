@@ -135,12 +135,17 @@ describe("Lernplan auf der Startseite", () => {
     start("#start");
     expect(schritte().join()).not.toContain("Fehler-Deck");
   });
-  it("sagt es, wenn zu einem Schritt keine Frage frei ist", async () => {
-    /* Alle Gegenstücke gerade gezeigt: die Karte wartet. */
-    lege({ tagesziel: 20, pruefungsdatum: inTagen(60), fehlerDeck: { "M05-105": { streak: 0, due: Date.now() - TAG } }, lastShown: ["M05-121", "M05-312"] });
-    const n = start("#start");
-    await n.click(plan().getByRole("button", { name: /^Üben: 1 Frage aus dem Fehler-Deck/ }));
-    expect(plan().getByText(/gerade keine Frage frei/)).toBeTruthy();
+  it("A2: eine Karte, die gerade warten muss, wird nicht als Schritt angeboten", () => {
+    /* Alle Gegenstücke gerade gezeigt: die Karte wartet. Vorher führte der Schritt zu „gerade keine Frage frei“. */
+    const karte = { tagesziel: 20, pruefungsdatum: inTagen(60), fehlerDeck: { "M05-105": { streak: 0, due: Date.now() - TAG } } };
+    lege({ ...karte, lastShown: ["M05-121", "M05-312"] });
+    start("#start");
+    expect(plan().queryByRole("button", { name: /aus dem Fehler-Deck/ })).toBeNull();
+    expect(plan().getAllByRole("button", { name: /^Üben/ }).length).toBeGreaterThan(0);
+    cleanup();
+    lege(karte);
+    start("#start");
+    expect(plan().getByRole("button", { name: /^Üben: 1 Frage aus dem Fehler-Deck/ })).toBeTruthy();
   });
   it("Quoten stehen gerundet da (2 von 3 = 67 %)", () => {
     lege({ ...geuebt(3, 2), tagesziel: 20, pruefungsdatum: inTagen(60) });

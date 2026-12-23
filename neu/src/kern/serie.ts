@@ -39,8 +39,14 @@ export function serienKandidaten(
       return !!x && id !== f.id && passt(x);
     });
   const imThema = gefiltert((x) => x.thema === f.thema && x.modul === f.modul);
+  const imModul = gefiltert((x) => x.modul === f.modul);
+  /* A2 (23.12.2026): Was eben erst dran war, kommt nicht in die Serie. Bleibt im Thema dann zu wenig, gilt derselbe Rueckfall
+     auf das Modul; erst wenn auch dort nichts Frisches ist, duerfen die letzten zehn wiederkommen. */
+  const letzte10 = stand.lastShown.slice(-10);
+  const frisch = (liste: string[]) => liste.filter((id) => !letzte10.includes(id));
   /* "< 2", nicht "=== 0": eine einzelne Nachbarfrage ist keine Serie. */
-  return imThema.length < 2 ? gefiltert((x) => x.modul === f.modul) : imThema;
+  const serie = [frisch(imThema), frisch(imModul), imThema].find((l) => l.length >= 2);
+  return serie ?? imModul;
 }
 
 /** Aus den Kandidaten die Warteschlange bauen — gemischt, hoechstens fuenf. */

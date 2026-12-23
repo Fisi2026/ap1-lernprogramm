@@ -99,3 +99,6 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - TA1 (für RG1 oder das nächste Code-Paket): `EIGENES_URTEIL` steht zweimal, in `kern/verbuchen.ts` und `fragetypen/register.ts`. Die Oberfläche könnte die Menge aus dem Kern nehmen; vorher Startbündel messen.
 - erledigt (RG1): Schadtext in Meldungen und `dangerouslySetInnerHTML` nur mit `svgInhalt` sind feste Regeln (SI3).
 - erledigt (K8): `EIGENES_URTEIL` nur noch im Kern, Untergrenze der Testzahl 4546, `v2/` gebaut (TA1, RG1).
+- A2 (für KX4): 2 neue Tests in `neu/`, gemessen 4548 bestanden und 2 übersprungen; Untergrenze nachziehen, `v2/` bauen (nicht gebaut).
+- A2 (für A8): Sind im Thema weniger als zwei Fragen frisch, kommen in „Mehr zu diesem Thema üben“ Fragen aus dem ganzen Modul, der Knopf nennt trotzdem nur das Thema (`Ueben.tsx`, `Serienzeile`). Galt schon bei dünnen Themen. Text anpassen?
+- A2 (für A8 oder KX4): Die Meldung „Dazu ist gerade keine Frage frei“ (`Lernplan.tsx`) hat keinen Test mehr, weil der einzige bekannte Weg dorthin wegfiel. Prüfen, ob sie noch erreichbar ist.

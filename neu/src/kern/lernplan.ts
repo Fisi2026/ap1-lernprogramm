@@ -13,6 +13,7 @@
 import type { Lernstand } from "./stand";
 import { MIN_ANTWORTEN, themaQuote } from "./bereitschaft.ts";
 import type { Frage } from "@/daten/typen";
+import { uebenPasst } from "./auswahl.ts";
 import { faelligImUeben } from "./fehlerdeck.ts";
 import { istGekonnt } from "./gekonnt.ts";
 import { tageBis } from "./kennzahlen.ts";
@@ -20,6 +21,7 @@ import { dayKey } from "./lernen.ts";
 import { themenPunkte, type SimFrage } from "./pruefung.ts";
 import { BEREITSCHAFT_AMPEL } from "./tabellen/noten.ts";
 import { imTeil } from "./wichtigkeit.ts";
+import { faelligeAusDeck } from "./ziehen.ts";
 
 /* ---------------------------------------------------------------- Themen */
 
@@ -103,10 +105,15 @@ export interface Tempo {
   reicht: boolean;
 }
 
-/** Karten im Fehler-Deck, die Üben ziehen kann: jetzt faellig und insgesamt. */
+/** Karten im Fehler-Deck: `faellig` = kaemen jetzt wirklich dran, `imDeck` = alle, die Üben stellen darf.
+    A2 (23.12.2026): Eine Karte unter den letzten zehn oder ohne freies Gegenstueck wartet. Mitgezaehlt, hiesse der Plan
+    „1 Karte wiederholen“, und die Runde waere leer. */
 export interface PlanKarten { faellig: number; imDeck: number }
-export function planKarten(stand: Lernstand, nachId: (id: string) => Frage | undefined, jetzt: number): PlanKarten {
-  return { faellig: faelligImUeben(stand, nachId, jetzt).length, imDeck: faelligImUeben(stand, nachId, Infinity).length };
+export function planKarten(
+  stand: Lernstand, nachId: (id: string) => Frage | undefined, jetzt: number, nachPunkt: (punkt: string) => readonly Frage[],
+): PlanKarten {
+  const k = { stand, alle: [], nachId, nachPunkt, letzteThemen: [], serie: [], heute: jetzt, punktDeck: true };
+  return { faellig: faelligeAusDeck(k, (f) => uebenPasst(stand, f)).length, imDeck: faelligImUeben(stand, nachId, Infinity).length };
 }
 
 const istOffen = (t: PlanThema): boolean => t.ziehbar && t.antworten < MIN_ANTWORTEN;

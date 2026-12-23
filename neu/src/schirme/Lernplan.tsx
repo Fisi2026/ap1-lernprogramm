@@ -26,7 +26,7 @@ export function Lernplan({ stand, nurAp2, jetzt, starte, zurSimulation }: {
   const ap1 = useMemo<Lernstand>(() => ({ ...stand, uebenAP: "ap1" }), [stand]);
   const { plan, takt, nichtsMehr } = useMemo(() => {
     const themen = planThemen(ap1, FRAGEN);
-    const karten = planKarten(ap1, frageMitId, jetzt);
+    const karten = planKarten(ap1, frageMitId, jetzt, nachPunkt);
     const v = tagesvorschlag(ap1, themen, karten, jetzt);
     /* Alles auf „Kann ich schon“: dann gibt es nichts zu ziehen, nur die Simulation bleibt. */
     const ohneFragen = !themen.some((t) => t.ziehbar);

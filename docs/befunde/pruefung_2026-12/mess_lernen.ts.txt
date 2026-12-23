@@ -1,0 +1,119 @@
+/* A2: vier Wochen Lernen mit vier gedachten Lernern (je drei Startwerte). Nach neu/src/a2sim.test.ts kopieren, `npx vitest run src/a2sim.test.ts`, danach löschen. Ausgabe: Umgebungsvariable A2_AUS, sonst /tmp/a2.txt */
+/* oxlint-disable */
+import { test } from "vitest";
+import { writeFileSync } from "node:fs";
+import { FRAGEN, frageMitId, nachPunkt } from "@/daten/laden";
+import { FAELLE } from "@/daten/faelle";
+import { leererStand, pruefe } from "@/kern/stand";
+import { nachDemZiehen } from "@/kern/ziehen";
+import { zieheFuerUeben } from "@/kern/uebenablauf";
+import { uebenUndAuswahl, uebenPasst } from "@/kern/auswahl";
+import { verbuche, merkeGezeigt } from "@/kern/verbuchen";
+import { zufallsaufgabe, verbucheZufall } from "@/kern/generator";
+import { baueTagesserie, markiereSerieErledigt } from "@/kern/tagesserie";
+import { themenRunde, planRunde, baueKurzuebung } from "@/kern/uebungsrunde";
+import { serienKandidaten, starteSerie } from "@/kern/serie";
+import { planThemen, planKarten, tagesvorschlag, tempo, geschaetztePunkte, entwicklung, staerken } from "@/kern/lernplan";
+import { bereitschaftJeTeil } from "@/kern/kennzahlen";
+import { bauePruefung, punkteVerteilung, ergebnis, verbucheSimulation } from "@/kern/simulation";
+import { faelligImUeben, istFehlerKarte, istPruefKarte } from "@/kern/fehlerdeck";
+import { setzeGekonnt } from "@/kern/gekonnt";
+import { aktivitaet } from "@/kern/bereitschaft";
+
+const TAG = 864e5, START = new Date(2026, 11, 28, 17).getTime();
+const mb = (s: number) => () => { s |= 0; s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const RATEN: Record<string, number> = { mc: 0.25, mtf: 0.15, mehrfach: 0.07, dropdown: 0.1 };
+const typen = [
+  { name: "Gelegentlich", start: -0.6, tage: [1, 3, 5], ziel: 15, weg: "frei" },
+  { name: "Gelegentlich nach Plan", start: -0.6, tage: [1, 3, 5], ziel: 15, weg: "plan" },
+  { name: "Nach Plan", start: 0.2, tage: [1, 2, 3, 4, 5, 6], ziel: 25, weg: "plan" },
+  { name: "Viel", start: 1.2, tage: [0, 1, 2, 3, 4, 5, 6], ziel: 60, weg: "viel" },
+];
+test("vier Wochen", () => {
+  const aus: string[] = [], fehler: string[] = [];
+  for (const L of typen) for (let seed = 1; seed <= 3; seed++) {
+    const rng = mb(100 * seed + 7), echt = Math.random; Math.random = rng;
+    let s: any = leererStand(); s.uebenAP = "ap1"; s.tagesziel = L.ziel; s.pruefungsdatum = "2027-01-27";
+    const koennen = new Map<string, number>(), erinnert = new Map<string, { t: number; halt: number }>();
+    const k = (f: any) => f.modul + "|" + f.thema;
+    const kann = (f: any) => koennen.get(k(f)) ?? L.start;
+    /* ANGENOMMEN: Koennen je Thema, Stufe erschwert, Raten je Typ, Gemerktes verblasst */
+    const p = (f: any, t: number) => {
+      const g = RATEN[f.typ] ?? 0.02, basis = 1 / (1 + Math.exp(-(kann(f) - 0.7 * ((f.schwierigkeit ?? 2) - 2))));
+      const m = erinnert.get(f.id), merk = m ? Math.exp(-(t - m.t) / TAG / m.halt) : 0;
+      return g + (1 - g) * (basis + (1 - basis) * 0.85 * merk);
+    };
+    const lerne = (f: any, ok: boolean, t: number) => {
+      koennen.set(k(f), kann(f) + (ok ? 0.06 : 0.12));
+      const m = erinnert.get(f.id); erinnert.set(f.id, { t, halt: m ? (ok ? m.halt * 2 : 3) : ok ? 6 : 3 });
+    };
+    let n = 0, richtig = 0, minuten = 0; const gesehen = new Map<string, number[]>(), wege: Record<string, number> = {}, abst: number[] = [];
+    const nimm = (id: string, weg: string, t: number, fuer?: string) => {
+      const f: any = frageMitId(id); if (!f) { fehler.push("unbekannt " + id); return false; }
+      if (!uebenPasst(s, f)) fehler.push(`${L.name} ${weg}: ${id} passt nicht zum Teil`);
+      const a = gesehen.get(id); if (a) { abst.push(n - a.at(-1)!); if (n - a.at(-1)! < 5 && n - a.at(-1)! <= minuten) fehler.push(`${L.name} ${weg}: ${id} nach ${n - a.at(-1)!} Fragen wieder`); }
+      gesehen.set(id, [...(a ?? []), n]); wege[weg] = (wege[weg] ?? 0) + 1; n++;
+      const ok = rng() < p(f, t); if (ok) richtig++; lerne(f, ok, t);
+      s = verbuche(s, f, ok, { heute: t, frageZu: frageMitId as any, ...(fuer ? { deckFuer: fuer } : {}) });
+      return ok;
+    };
+    const runde = (karten: any[], weg: string, t: number) => { for (const c of karten) { nimm(c.id, weg, t + minuten++ * 6e4, c.fuer); s = merkeGezeigt(s, c.id); } };
+    const kon = (t: number) => ({ stand: s, alle: FRAGEN, nachId: frageMitId, nachPunkt, heute: t, rng }) as any;
+    let le: string[] = [], serie: string[] = [];
+    const frei = (z: number, t0: number) => { for (let i = 0; i < z; i++) {
+      const t = t0 + minuten++ * 6e4;
+      const r: any = zieheFuerUeben({ ...kon(t), letzteThemen: le, serie, punktDeck: true } as any, (f) => uebenUndAuswahl(s, f), () => zufallsaufgabe(s, rng));
+      if (!r.zug) { fehler.push(L.name + ": Üben leer"); break; }
+      if (r.serieVerbraucht) serie = serie.slice(1);
+      s = nachDemZiehen(s, r.zug, r.frage);
+      if (r.ergebnis.art === "zufall") { const ok = rng() < 0.6; s = verbucheZufall(s, r.ergebnis.aufgabe, ok); s = verbuche(s, r.ergebnis.aufgabe, ok, { heute: t, keinFehlerDeck: true }); wege.zufall = (wege.zufall ?? 0) + 1; continue; }
+      const f = r.frage; le = [...le, f.thema].slice(-2);
+      const ok = nimm(f.id, "üben:" + r.ergebnis.herkunft, t, r.ergebnis.fuer);
+      if (L.weg === "viel" && !ok && !serie.length && rng() < 0.3) serie = starteSerie(serienKandidaten(s, FRAGEN, frageMitId as any, f), rng);
+      if (L.weg === "viel" && ok && (f.schwierigkeit ?? 2) === 1 && rng() < 0.2) s = setzeGekonnt(s, f.id, t);
+    } };
+    const pruefung = (t: number, buchen: boolean) => {
+      const pk = punkteVerteilung(), b = bauePruefung(s, 40, pk, FRAGEN, FAELLE);
+      const teil = b.fragen.map((f: any) => (rng() < p(f, t) ? 1 : rng() < 0.4 ? 0.5 : 0));
+      const e = ergebnis(b.fragen, teil, pk);
+      if (buchen) { s.simUsedIds = b.benutzt; s = verbucheSimulation(s, b.fragen, teil, e, 4000, t, Object.fromEntries(teil.map((x, i) => [i, x])) as any);
+        b.fragen.forEach((f: any, i) => lerne(f, teil[i] === 1, t)); }
+      return e.prozent;
+    };
+    const zeilen: string[] = []; let schritteFalsch = 0, sims = 0;
+    for (let d = 0; d < 28; d++) {
+      const t0 = START + d * TAG; minuten = 0;
+      if (L.tage.includes(new Date(t0).getDay())) {
+        if (L.weg === "plan") {
+          for (let halt = 0; halt < 12; halt++) {
+            const v = tagesvorschlag(s, planThemen(s, FRAGEN), planKarten(s, frageMitId as any, t0 + minuten * 6e4, nachPunkt), t0 + minuten * 6e4);
+            const x: any = v.schritte.find((y) => y.art !== "simulation"); if (!x) break;
+            const kk = kon(t0 + minuten * 6e4), ka = x.art === "wiederholen" ? themenRunde(kk, null, x.n) : planRunde(kk, x.art === "thema" ? x.thema.key : null, x.n);
+            if (!ka.length) { schritteFalsch++; fehler.push(`Tag ${d}: Schritt ${x.art} ${x.thema?.key ?? ""} n=${x.n} liefert nichts, fällig ${faelligImUeben(s, frageMitId as any, t0).length}`); break; }
+            runde(ka, "plan:" + x.art, t0);
+          }
+          if (tagesvorschlag(s, planThemen(s, FRAGEN), planKarten(s, frageMitId as any, t0, nachPunkt), t0).schritte.some((y) => y.art === "simulation")) { pruefung(t0 + 5 * 36e5, true); sims++; }
+        } else {
+          const ser = baueTagesserie(s, FRAGEN, rng, t0); for (const id of ser.ids) nimm(id, "tagesserie", t0 + minuten++ * 6e4); s = markiereSerieErledigt(s, t0);
+          if (L.weg === "viel") runde(baueKurzuebung(kon(t0)).karten, "kurz", t0);
+          frei(Math.max(0, L.ziel - minuten), t0);
+          if (L.weg === "viel" && d % 7 === 6) { pruefung(t0 + 5 * 36e5, true); sims++; }
+        }
+      }
+      const rund = JSON.parse(JSON.stringify(s)), g: any = pruefe(rund);
+      const wert = g.stand ?? g; if (JSON.stringify(wert).length < JSON.stringify(s).length - 5) fehler.push(`Tag ${d}: Lernstand beim Laden verkürzt ${JSON.stringify(Object.keys(g))}`);
+      if (d % 7 === 6) {
+        const t = t0 + 6 * 36e5, th = planThemen(s, FRAGEN), sch: any = geschaetztePunkte(s, th, t), b = bereitschaftJeTeil(s, FRAGEN).ap1 as any;
+        const alt = s, wahr = Array.from({ length: 40 }, () => pruefung(t + 12 * 36e5, false)); s = alt; const m = wahr.reduce((a, x) => a + x, 0) / 40;
+        const karten = Object.entries(s.fehlerDeck) as any[], fk = karten.filter(([, e]) => istFehlerKarte(e)), te = tempo(s, th, planKarten(s, frageMitId as any, t, nachPunkt), t);
+        const st = [0, 0, 0, 0]; Object.values(s.themaLevel).forEach((x: any) => st[x - 1]!++); const sk = staerken(th);
+        zeilen.push(`  W${(d + 1) / 7}: n ${n}, richtig ${Math.round(100 * richtig / n)} %, Fragen ${gesehen.size}, dünn ${sk.duenn.length}/${th.length}, Deck ${fk.length} fällig ${faelligImUeben(s, frageMitId as any, t).length} >7T ${fk.filter(([, e]) => e.due < t - 7 * TAG).length}, Nachpr. ${karten.filter(([, e]) => istPruefKarte(e)).length}, Stufen ${st}, Bereit ${b.gesamt?.score ?? b.score ?? JSON.stringify(b).slice(0, 80)}, Schätzung ${sch.art === "punkte" ? `${sch.von}-${sch.mitte}-${sch.bis}` : "zu wenig"}, Prüfung im Mittel ${m.toFixed(0)} (${Math.min(...wahr)}-${Math.max(...wahr)}), in Spanne ${sch.art === "punkte" ? wahr.filter((x) => x >= sch.von && x <= sch.bis).length + "/40" : "-"}, Tempo ${te ? te.proTag + (te.reicht ? " reicht" : " zu langsam") : "-"}, Entw. ${JSON.stringify(entwicklung(s, th))}`);
+      }
+    }
+    Math.random = echt;
+    const nie = [...new Set(FRAGEN.filter((f) => uebenPasst(s, f)).map(k))].filter((x) => ![...gesehen.keys()].some((id) => k(frageMitId(id)) === x));
+    aus.push(`${L.name} seed ${seed}: Wege ${JSON.stringify(wege)}, Sims ${sims}, Verlauf ${s.simHistorie.map((x: any) => x.prozent)}, kleinster Abstand ${Math.min(...abst)}, unter 10: ${abst.filter((x) => x < 10).length}, gekonnt ${Object.keys(s.gekonnt).length}, ${Math.round(JSON.stringify(s).length / 1024)} KB, Tage aktiv ${aktivitaet(s.dailyCounts, START + 27 * TAG, 28).filter((x) => x.n > 0).length}, nie ${nie.length}: ${nie.join("; ")}`, ...zeilen);
+  }
+  const z = new Map<string, number>(); fehler.forEach((f) => { const g = f.replace(/M\d\d-\d+/, "M..").replace(/Tag \d+/, "Tag"); z.set(g, (z.get(g) ?? 0) + 1); });
+  writeFileSync(process.env.A2_AUS ?? "/tmp/a2.txt", aus.join("\n") + "\n\nAUFFÄLLIG\n" + [...z].map(([a, b]) => b + "x " + a).join("\n") + "\n" + fehler.slice(0, 15).join("\n"));
+}, 900000);

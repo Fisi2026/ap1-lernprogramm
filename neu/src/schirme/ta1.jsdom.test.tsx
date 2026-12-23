@@ -4,7 +4,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import App from "@/App";
-import { FRAGEN, frageMitId } from "@/daten/laden";
+import { FRAGEN, frageMitId, nachPunkt } from "@/daten/laden";
 import { Wurzelgrenze } from "@/huelle/Wurzelgrenze";
 import { dayKey } from "@/kern/lernen";
 import { planKarten, planThemen, tagesvorschlag } from "@/kern/lernplan";
@@ -52,7 +52,7 @@ describe("Lernplan", () => {
     const themen = planThemen(mitZiel(1), FRAGEN);
     const ziel = Array.from({ length: 40 }, (_x, i) => i + 1).find((n) => {
       const st = mitZiel(n);
-      return tagesvorschlag(st, themen, planKarten(st, frageMitId, Date.now()), Date.now()).schritte.length === 4;
+      return tagesvorschlag(st, themen, planKarten(st, frageMitId, Date.now(), nachPunkt), Date.now()).schritte.length === 4;
     });
     expect(ziel, "Ausgangslage: ein Tagesziel mit vier Schritten").toBeDefined();
     lege(mitZiel(ziel!));

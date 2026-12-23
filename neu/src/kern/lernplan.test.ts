@@ -1,7 +1,8 @@
 /* LP1: Lernplan und Fortschritt – am echten Pool. */
 import { describe, expect, it } from "vitest";
-import { FRAGEN, frageMitId } from "@/daten/laden";
+import { FRAGEN, frageMitId, nachPunkt } from "@/daten/laden";
 import { leererStand, type Lernstand } from "./stand";
+import { themenRunde } from "./uebungsrunde";
 import { dayKey } from "./lernen";
 import { aufgabeVon, baueAP1Pruefung, simErgebnis, themenPunkte } from "./pruefung";
 import {
@@ -100,7 +101,15 @@ describe("tempo und phase", () => {
     const ids = FRAGEN.filter((f) => f.modul === "M01" && f.wichtigkeit!.ap1 > 0).slice(0, 3).map((f) => f.id) as [string, string, string];
     s.fehlerDeck = { [ids[0]]: { streak: 0, due: 0 }, [ids[1]]: { streak: 0, due: HEUTE + 9e8 }, [ids[2]]: { streak: 0, due: 0 }, "M01-GIBTSNICHT": { streak: 0, due: 0 } };
     s.gekonnt = { [ids[2]]: 1 };
-    expect(planKarten(s, frageMitId, HEUTE)).toEqual({ faellig: 1, imDeck: 2 });
+    expect(planKarten(s, frageMitId, HEUTE, nachPunkt)).toEqual({ faellig: 1, imDeck: 2 });
+  });
+  it("A2: eine Karte, die gerade warten muss, verspricht keinen Schritt „wiederholen“ – die Runde dazu waere leer", () => {
+    const s = leererStand();
+    s.fehlerDeck = { "M05-105": { streak: 0, due: 0 } };
+    expect(planKarten(s, frageMitId, HEUTE, nachPunkt)).toEqual({ faellig: 1, imDeck: 1 });
+    s.lastShown = ["M05-121", "M05-312"];   // alle Gegenstuecke eben gezeigt
+    expect(themenRunde({ stand: s, alle: FRAGEN, nachId: frageMitId, nachPunkt, heute: HEUTE }, null, 1)).toEqual([]);
+    expect(planKarten(s, frageMitId, HEUTE, nachPunkt)).toEqual({ faellig: 0, imDeck: 1 });
   });
 });
 
