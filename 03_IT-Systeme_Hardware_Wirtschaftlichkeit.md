@@ -638,7 +638,7 @@ wieder einen heilen Zustand. **Snapshot:** ein festgehaltener Stand, zu dem man 
 **WLAN-Planung in einem Gebäude — drei Größen entscheiden:**
 - **Reichweite:** 5 GHz trägt rund **15–30 m** und wird von Wänden und dicken Mauern stark
   gedämpft; 2,4 GHz trägt weiter, bietet aber weniger Kanäle und weniger Durchsatz.
-  Im 2,4-GHz-Band liegen die Kanalmitten 5 MHz auseinander, ein Kanal belegt rund 20 MHz – überlappungsfrei sind nur die Kanäle **1, 6 und 11**.
+  Im 2,4-GHz-Band liegen die Kanalmitten 5 MHz auseinander, ein Kanal belegt rund 20 MHz – üblich und überlappungsfrei sind die Kanäle **1, 6 und 11** (in Europa bei 20 MHz auch 1, 5, 9 und 13).
 - **Kapazität:** Ein einzelner Access Point begrenzt den Gesamtdurchsatz — je mehr Clients, desto
   weniger Datenrate je Client. **Reichweite ist nicht das einzige Argument für einen zweiten AP.**
 - **Nahtloser Übergang:** Mehrere APs bekommen **dieselbe SSID** (den WLAN-Namen), damit Geräte

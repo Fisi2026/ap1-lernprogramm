@@ -85,7 +85,7 @@ Acht Themen, je etwa 5 Minuten, am Ende ein Teil nur für die AP2. Hier steht da
 | Wi-Fi 6E | 802.11ax | zusätzlich 6 GHz |
 | Wi-Fi 7 | 802.11be | 2,4, 5 und 6 GHz, eine Verbindung auch über mehrere Bänder gleichzeitig |
 
-**2,4 GHz** reicht weiter, ist aber langsamer. Ohne Überlappung gibt es nur die Kanäle 1, 6 und 11. **5 GHz** ist schneller, Wände dämpfen es stärker. Mehrere Access Points mit **derselben SSID** erlauben den Wechsel beim Gehen (**Roaming**).
+**2,4 GHz** reicht weiter, ist aber langsamer. Ohne Überlappung arbeiten zum Beispiel die Kanäle 1, 6 und 11. **5 GHz** ist schneller, Wände dämpfen es stärker. Mehrere Access Points mit **derselben SSID** erlauben den Wechsel beim Gehen (**Roaming**).
 
 **Ausfall:** Ein **Single Point of Failure** ist ein Teil ohne Ersatz, dessen Ausfall alles stilllegt. Gegenmittel ist **Redundanz**, also ein zweites Gerät oder ein zweiter Weg.
 

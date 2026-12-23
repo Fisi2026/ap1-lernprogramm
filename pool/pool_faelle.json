@@ -63,7 +63,7 @@
         "paare": [
           [
             "Einzelplatzlizenz",
-            "An einen Arbeitsplatz gebunden und nicht auf andere Rechner übertragbar"
+            "Gilt für genau einen Arbeitsplatz, jeder weitere Rechner braucht eine eigene Lizenz"
           ],
           [
             "Concurrent-User-Lizenz",
@@ -267,7 +267,7 @@
       {
         "typ": "mc",
         "schwierigkeit": 2,
-        "frage": "e) Die Werkstatt bekommt einen eigenen Adressbereich im internen Firmennetz. Anzuschließen sind zwölf Notebooks, ein Drucker, zwei Kameras und der Verteiler; dazu soll Reserve bleiben. Welcher Adressbereich ist dafür geeignet?",
+        "frage": "e) Die Werkstatt bekommt einen eigenen Adressbereich im internen Firmennetz. Anzuschließen sind zwölf Notebooks, ein Drucker, zwei Kameras und das aktive Gerät im Verteiler (für seine Verwaltung); dazu soll Reserve bleiben. Welcher Adressbereich ist dafür geeignet?",
         "optionen": [
           "192.168.40.0/24 – privater Bereich nach RFC 1918 mit 254 nutzbaren Adressen",
           "172.32.40.0/24 – privater Bereich nach RFC 1918 mit 254 nutzbaren Adressen",
@@ -282,7 +282,7 @@
           "127.0.0.0/8 ist für Loopback reserviert – 127.x.x.x meint immer den eigenen Rechner und lässt sich keinem Gerät im Netz zuweisen."
         ],
         "erklaerungKurz": "Im internen Netz nimmt man einen privaten Bereich nach RFC 1918 (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16). 192.168.40.0/24 liegt darin und bietet 254 nutzbare Adressen – genug für 16 Geräte plus Reserve.",
-        "erklaerungLang": "Bedarf: 12 Notebooks + 1 Drucker + 2 Kameras + 1 Verteiler = 16 Geräte.\nIm internen Netz verwendet man private Adressen nach RFC 1918: 10.0.0.0/8, 172.16.0.0/12 (172.16 bis 172.31) und 192.168.0.0/16. Sie werden im Internet nicht weitergeleitet und dürfen in jedem Betrieb frei verwendet werden.\n192.168.40.0/24 liegt im privaten Bereich. Ein /24 hat 256 Adressen, davon 254 nutzbar – die Netzadresse und die Broadcastadresse fallen weg. 16 sind belegt, der Rest ist Reserve.\nDie Fallen: 172.32.x.x liegt knapp außerhalb von 172.16.0.0/12 und ist öffentlich; 169.254.x.x ist APIPA (Selbstzuweisung ohne DHCP); 127.x.x.x ist Loopback.\nMerke: Erst prüfen, ob der Bereich privat ist, dann, ob genug Adressen bleiben.",
+        "erklaerungLang": "Bedarf: 12 Notebooks + 1 Drucker + 2 Kameras + 1 Switch (Verwaltungsadresse) = 16 Adressen.\nIm internen Netz verwendet man private Adressen nach RFC 1918: 10.0.0.0/8, 172.16.0.0/12 (172.16 bis 172.31) und 192.168.0.0/16. Sie werden im Internet nicht weitergeleitet und dürfen in jedem Betrieb frei verwendet werden.\n192.168.40.0/24 liegt im privaten Bereich. Ein /24 hat 256 Adressen, davon 254 nutzbar – die Netzadresse und die Broadcastadresse fallen weg. 16 sind belegt, der Rest ist Reserve.\nDie Fallen: 172.32.x.x liegt knapp außerhalb von 172.16.0.0/12 und ist öffentlich; 169.254.x.x ist APIPA (Selbstzuweisung ohne DHCP); 127.x.x.x ist Loopback.\nMerke: Erst prüfen, ob der Bereich privat ist, dann, ob genug Adressen bleiben.",
         "verweis": "Modul 04, Abschnitt 4.1 – IP-Adressierung: Aufbau, Klassen und private Bereiche"
       }
     ]
@@ -755,7 +755,7 @@
             "wahr": true
           },
           {
-            "text": "Zu einem Testfall gehören die Vorbedingungen, die Eingaben, das erwartete Ergebnis und das tatsächliche Ergebnis.",
+            "text": "Zu einem Testfall gehören die Vorbedingungen, die Eingaben und das erwartete Ergebnis.",
             "wahr": true
           },
           {
@@ -1014,8 +1014,8 @@
           "Access Points auf demselben Kanal teilen sich das Medium; der Durchsatz sinkt dadurch, statt zu steigen.",
           "Eine automatische Kanalwahl gibt es zwar in vielen Systemen, sie ersetzt aber keine Planung – und sie hebt die physikalische Überlappung nicht auf."
         ],
-        "erklaerungKurz": "Im 2,4-GHz-Band liegen die Kanalmitten nur 5 MHz auseinander, ein Kanal belegt aber rund 20 MHz. Nur die Kanäle 1, 6 und 11 sind daher überlappungsfrei nutzbar.",
-        "erklaerungLang": "Das 2,4-GHz-Band stellt in Europa die Kanäle 1 bis 13 bereit, deren Mittenfrequenzen jeweils 5 MHz auseinanderliegen. Da eine Übertragung mit 20 MHz Bandbreite arbeitet, überlappen sich unmittelbar benachbarte Kanäle stark. Nur bei einem Abstand von fünf Kanalnummern ist der Überlappungsbereich vernachlässigbar – daraus ergibt sich das klassische Muster 1/6/11. Benachbarte Funkzellen erhalten unterschiedliche dieser Kanäle, sodass sie sich nicht ins Gehege kommen. Access Points auf identischem Kanal stören sich zwar nicht im engeren Sinn, müssen sich das Medium aber teilen, wodurch der verfügbare Durchsatz je Zelle sinkt. In einer Halle mit vielen Geräten ist zusätzlich das 5-GHz-Band attraktiv, weil es deutlich mehr überlappungsfreie Kanäle bietet.",
+        "erklaerungKurz": "Im 2,4-GHz-Band liegen die Kanalmitten nur 5 MHz auseinander, ein Kanal belegt aber rund 20 MHz. Üblich sind deshalb die Kanäle 1, 6 und 11, sie überlappen sich nicht.",
+        "erklaerungLang": "Das 2,4-GHz-Band stellt in Europa die Kanäle 1 bis 13 bereit, deren Mittenfrequenzen jeweils 5 MHz auseinanderliegen. Da eine Übertragung mit 20 MHz Bandbreite arbeitet, überlappen sich unmittelbar benachbarte Kanäle stark. Bei einem Abstand von fünf Kanalnummern ist der Überlappungsbereich vernachlässigbar – daraus ergibt sich das klassische Muster 1/6/11. In Europa ist bei 20 MHz auch 1/5/9/13 möglich. Benachbarte Funkzellen erhalten unterschiedliche dieser Kanäle, sodass sie sich nicht ins Gehege kommen. Access Points auf identischem Kanal stören sich zwar nicht im engeren Sinn, müssen sich das Medium aber teilen, wodurch der verfügbare Durchsatz je Zelle sinkt. In einer Halle mit vielen Geräten ist zusätzlich das 5-GHz-Band attraktiv, weil es deutlich mehr überlappungsfreie Kanäle bietet.",
         "verweis": "Modul 03, Abschnitt 3.3 – WLAN-Kanalplanung"
       },
       {
@@ -1072,7 +1072,7 @@
       {
         "typ": "mehrfach",
         "schwierigkeit": 3,
-        "frage": "d) Welche Maßnahmen verbessern die WLAN-Versorgung in der Halle sinnvoll? (Mehrere Antworten richtig)",
+        "frage": "d) Welche Maßnahmen gehören in die neue Planung von Funknetz und Stromversorgung der Access Points? (Mehrere Antworten richtig)",
         "optionen": [
           "Eine Ausleuchtungsmessung durchführen und die Standorte der Access Points danach festlegen",
           "Benachbarten Funkzellen unterschiedliche, überlappungsfreie Kanäle zuweisen",
@@ -1133,7 +1133,7 @@
       {
         "typ": "mc",
         "schwierigkeit": 3,
-        "frage": "a) Führen Sie einen Schreibtischtest durch. Welchen Wert gibt der folgende Pseudocode aus?\n\nzaehler = 0\nFÜR i VON 1 BIS 5\n    WENN i MOD 2 = 0 DANN\n        zaehler = zaehler + i\n    ENDE WENN\nENDE FÜR\nAUSGABE zaehler",
+        "frage": "a) Gehen Sie den folgenden Pseudocode Zeile für Zeile durch. Welchen Wert gibt er aus?\n\nzaehler = 0\nFÜR i VON 1 BIS 5\n    WENN i MOD 2 = 0 DANN\n        zaehler = zaehler + i\n    ENDE WENN\nENDE FÜR\nAUSGABE zaehler",
         "optionen": [
           "6",
           "9",
@@ -1372,7 +1372,7 @@
       {
         "typ": "dropdown",
         "schwierigkeit": 3,
-        "frage": "e) Der Anbieter von Angebot A speichert Namen und Adressen der Kunden im Auftrag der Rhöntal Gartenbau GmbH. Ergänzen Sie: Dafür schließen beide einen Vertrag zur ___. Verantwortlich für die Daten bleibt gegenüber den Kunden ___. Damit die Daten bei einem späteren Wechsel nicht verloren gehen, wird vorab ein ___ vereinbart.",
+        "frage": "e) Der Anbieter von Angebot A speichert für die Rhöntal Gartenbau GmbH Namen und Adressen der Kunden und nutzt sie nur nach deren Weisung. Ergänzen Sie: Dafür schließen beide einen Vertrag zur ___. Verantwortlich für die Daten bleibt gegenüber den Kunden ___. Damit die Daten bei einem späteren Wechsel nicht verloren gehen, wird vorab ein ___ vereinbart.",
         "luecken": [
           {
             "optionen": [
