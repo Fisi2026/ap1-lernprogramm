@@ -222,7 +222,7 @@ function Uebersprungen({ lernstand, oeffneFrage }: { lernstand: StandHaken; oeff
       <p className="text-[0.8125rem] leading-relaxed text-muted-foreground">
         Per „Kann ich schon“ ausgeblendet: diese Fragen kommen beim Üben, in der Tagesserie und aus dem
         Fehler-Deck nicht mehr. Ausgeblendete Arten von Rechenaufgaben kommen in Üben und
-        Klausurvorbereitung nicht mehr. Die Prüfungssimulation stellt alles weiter.
+        Klausurvorbereitung nicht mehr. In der Prüfungssimulation kommen sie trotzdem.
       </p>
       {n === 0 ? (
         <p className="text-[0.8125rem]">Noch nichts übersprungen.</p>

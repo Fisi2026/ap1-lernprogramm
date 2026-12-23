@@ -1,0 +1,33 @@
+/** A8 (23.12.2026): So heisst ein Fragetyp auf der Karte. Vorher stand dort die interne Kennung („mc“, „mtf“, „trace“). */
+import type { Fragetyp } from "@/daten/typen";
+
+export const TYP_NAME: Readonly<Record<Fragetyp, string>> = {
+  mc: "Auswahl",
+  mehrfach: "Mehrfachauswahl",
+  dropdown: "Lücken mit Auswahl",
+  zuordnung: "Zuordnung",
+  freitext: "Freitext",
+  erklaeren: "Erklären",
+  hotspot: "Stelle anklicken",
+  bild: "Bildfrage",
+  rechenassistent: "Rechnen in Schritten",
+  fehlersuche: "Fehlersuche",
+  beschriftung: "Zeichnung beschriften",
+  matrix: "Vier-Felder-Matrix",
+  baukasten: "Bausteine einsetzen",
+  konsole: "Befehle",
+  reihenfolge: "Reihenfolge",
+  trace: "Schreibtischtest",
+  kalkulation: "Kalkulation",
+  szenario2: "Zwei Schritte",
+  kreuztabelle: "Kreuztabelle",
+  mtf: "Wahr oder falsch",
+  lueckentext: "Lückentext",
+  felder: "Tabelle ausfüllen",
+  rechenweg: "Rechenweg",
+  netzplan: "Netzplan",
+  code: "Code schreiben",
+  struktogramm: "Struktogramm",
+  gantt: "Gantt-Diagramm",
+  diagramm: "Diagramm",
+};

@@ -247,7 +247,7 @@ function Einschaetzung({ befund }: { befund: AutoBefund | TeilpunkteBefund }) {
           ein Begriffs-Abgleich, keine Bedeutungspruefung. Sie darf sich nicht als
           Urteil ausgeben. */}
       <div className="mt-1.5 text-xs text-muted-foreground">
-        Näherung über Begriffs-Abgleich — maßgeblich ist deine eigene Einschätzung.
+        Die App sucht nur nach Fachbegriffen, den Sinn versteht sie nicht. Es zählt deine eigene Einschätzung.
       </div>
     </div>
   );

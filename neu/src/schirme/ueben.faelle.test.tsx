@@ -122,7 +122,7 @@ describe("Der Schirm", () => {
   it("gibt es zur Auswahl keine Frage, sagt es das (und stuerzt nicht ab)", () => {
     legeStand({ themen: ["gibt es nicht"] });
     render(<Buehne />);
-    expect(screen.getByText("Zu dieser Auswahl gibt es keine Frage. Wähle ein anderes Fach.")).toBeTruthy();
+    expect(screen.getByText("Zu dieser Auswahl gibt es keine Frage. Ändere die Auswahl.")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Aufgeben" })).toBeNull();
   });
 
@@ -130,11 +130,11 @@ describe("Der Schirm", () => {
   const zahlIm = (teil: string, gebiet: string) =>
     FRAGEN.filter((f) => f.gebiet === gebiet && uebenPasst({ uebenAP: teil }, f)).length;
 
-  it("AP1 + WiSo: statt 'Wähle ein anderes Fach' der Teil-Hinweis; 'Auf „Beide“ umstellen' stellt um und zieht eine WiSo-Frage", async () => {
+  it("AP1 + WiSo: statt 'Ändere die Auswahl' der Teil-Hinweis; 'Auf „Beide“ umstellen' stellt um und zieht eine WiSo-Frage", async () => {
     legeStand({ uebenAP: "ap1", gebiete: ["B3"], lastTyp: "generator" });
     render(<Buehne />);
     expect(screen.getByText("Diese Auswahl gehört zu Teil 2 (AP2). Dein Prüfungsteil steht auf AP1.")).toBeTruthy();
-    expect(screen.queryByText(/Wähle ein anderes Fach/)).toBeNull();
+    expect(screen.queryByText(/Ändere die Auswahl/)).toBeNull();
     await nutzer().click(screen.getByRole("button", { name: "Auf „Beide“ umstellen" }));
     expect(gespeichert().uebenAP).toBe("beide");
     expect(gespeichert().gebiete).toEqual(["B3"]);
@@ -166,7 +166,7 @@ describe("Der Schirm", () => {
   it("wirklich leere Auswahl (kein Teil-Problem): weiter der allgemeine Text, kein Umstell-Knopf", () => {
     legeStand({ uebenAP: "ap1", themen: ["gibt es nicht"] });
     render(<Buehne />);
-    expect(screen.getByText("Zu dieser Auswahl gibt es keine Frage. Wähle ein anderes Fach.")).toBeTruthy();
+    expect(screen.getByText("Zu dieser Auswahl gibt es keine Frage. Ändere die Auswahl.")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Auf „Beide“ umstellen" })).toBeNull();
   });
 

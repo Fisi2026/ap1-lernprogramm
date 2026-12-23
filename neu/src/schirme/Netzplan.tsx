@@ -115,6 +115,9 @@ function Plan({
       <p className="mt-3 text-[0.75rem] text-muted-foreground">
         Erst vorwärts (FAZ, FEZ), dann rückwärts (SEZ, SAZ), dann GP = SAZ − FAZ.
       </p>
+      <p className="mt-1 text-[0.75rem] text-muted-foreground">
+        FAZ, FEZ: frühester Anfang, frühestes Ende · SAZ, SEZ: spätester Anfang, spätestes Ende · GP: Gesamtpuffer
+      </p>
     </Card>
   );
 }

@@ -92,8 +92,8 @@ function SerieKopf({ gebietName, heuteSchon }: { gebietName: string; heuteSchon:
       </div>
       <h2 className="text-[0.9375rem] font-semibold">{gebietName}</h2>
       <p className="text-[0.8125rem] text-muted-foreground">
-        Beim Start zusammengestellt – mit Daten gegen deine größte Schwäche, am Anfang aus dem am wenigsten geübten Gebiet.
-        {heuteSchon ? " Heute schon absolviert." : ""}
+        Am Anfang kommt das Gebiet dran, das du am wenigsten geübt hast, später dein schwächstes.
+        {heuteSchon ? " Heute schon erledigt." : ""}
       </p>
     </div>
   );
@@ -104,7 +104,7 @@ function SerieLeer({ gebietName }: { gebietName: string }) {
     <div className="grid content-start p-6">
       <Card className="gap-2 p-5">
         <h2 className="text-[0.9375rem] font-semibold">{gebietName}</h2>
-        <p className="text-[0.8125rem] text-muted-foreground">Keine Fragen im Lernfeld verfügbar.</p>
+        <p className="text-[0.8125rem] text-muted-foreground">Zu diesem Gebiet gibt es gerade keine Fragen.</p>
       </Card>
     </div>
   );
@@ -126,8 +126,8 @@ function SerieErgebnis({ gebietName, richtig, n, nochmal, zumUeben }: {
         </p>
         <p className="text-[0.8125rem] text-muted-foreground">
           {richtig >= 4
-            ? "Stark – dieses Lernfeld holt auf."
-            : "Dranbleiben – genau dafür ist die Serie da. Morgen gibt es einen neuen Durchgang."}
+            ? "Stark – dieses Gebiet holt auf."
+            : "Dranbleiben – genau dafür ist die Serie da."}
         </p>
         <div className="flex gap-2">
           <Button onClick={nochmal}>Noch eine Serie</Button>

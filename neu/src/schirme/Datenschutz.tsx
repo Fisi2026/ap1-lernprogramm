@@ -50,7 +50,7 @@ export function DatenschutzHinweis() {
         <FieldTitle>Hosting</FieldTitle>
         <FieldDescription>
           Cloudflare, Inc. (USA, zertifiziert nach dem EU-U.S. Data Privacy Framework) liefert die App aus
-          und verarbeitet dabei technisch deine IP-Adresse, auch für die Mengenbremse. Die App selbst
+          und verarbeitet dabei technisch deine IP-Adresse, auch um zu viele Anfragen abzuwehren. Die App selbst
           speichert keine IP-Adresse.
         </FieldDescription>
       </Field>

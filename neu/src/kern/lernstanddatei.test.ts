@@ -54,7 +54,7 @@ describe("Lernstand als Datei", () => {
   });
   it("lehnt ab: kein JSON, kein Objekt, fremdes Format, ohne Stand, zu groß", () => {
     const nein = (t: string) => { const r = ausDatei(t); expect(r.ok, t.slice(0, 40)).toBe(false); return r.ok ? "" : r.fehler; };
-    expect(nein("{kaputt")).toMatch(/kein gültiges JSON/);
+    expect(nein("{kaputt")).toMatch(/beschädigt oder keine Lernstand-Datei/);
     expect(nein("[1,2]")).toMatch(/keinen Lernstand/);
     expect(nein(JSON.stringify({ format: "anders", fassung: 1, stand: {} }))).toMatch(/keine Lernstand-Datei/);
     expect(nein(JSON.stringify({ format: DATEI_FORMAT, fassung: 1 }))).toMatch(/keinen Lernstand/);

@@ -11,8 +11,8 @@ export function Speicherwarnung({ lernstand }: { lernstand: Pick<StandHaken, "sp
       {lernstand.speicherFehler && (
         <div role="alert" className={KASTEN}>
           Dein Fortschritt kann gerade <b>nicht gespeichert</b> werden (Speicher voll oder
-          blockiert). Was du jetzt übst, geht beim Schließen verloren. Sichern kannst du ihn unter
-          Einstellungen → Speicher als Datei.
+          blockiert). Was du jetzt übst, geht beim Schließen verloren. Sichere ihn als Datei:
+          Einstellungen → Speicher → Lernstand speichern.
         </div>
       )}
       {lernstand.befund === "unlesbar" && (

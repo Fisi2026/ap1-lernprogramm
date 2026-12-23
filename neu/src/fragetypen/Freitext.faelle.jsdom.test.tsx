@@ -100,7 +100,7 @@ describe("Freitext – nach dem Prüfen", () => {
     expect(screen.getByText(/2 von 4 Kernpunkten getroffen →/)).toBeTruthy();
     expect(screen.queryByText(/ %\)/)).toBeNull();   /* A130 FT V7: keine Prozentzahl bei Schlüsselbegriffen */
     expect(screen.getByText("teilweise richtig")).toBeTruthy();
-    expect(screen.getByText("Näherung über Begriffs-Abgleich — maßgeblich ist deine eigene Einschätzung.")).toBeTruthy();
+    expect(screen.getByText("Die App sucht nur nach Fachbegriffen, den Sinn versteht sie nicht. Es zählt deine eigene Einschätzung.")).toBeTruthy();
   });
 
   it("Zusatzpunkte stehen nur da, wenn es welche gibt", () => {

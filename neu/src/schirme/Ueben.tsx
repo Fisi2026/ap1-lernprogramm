@@ -177,7 +177,7 @@ export function UebenKarte({ ablauf, schritt, lernstand, aufErgebnis, naechste, 
     ) : (
       <Card className="grid place-items-center px-8 text-center text-sm text-muted-foreground">
         {leer
-          ? (leerText ?? "Zu dieser Auswahl gibt es keine Frage. Wähle ein anderes Fach.")
+          ? (leerText ?? "Zu dieser Auswahl gibt es keine Frage. Ändere die Auswahl.")
           : "Wird gezogen …"}
       </Card>
     )

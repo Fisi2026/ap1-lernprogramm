@@ -46,9 +46,9 @@ import type { Messwert } from "@/huelle/Kopf";
 
 const TITEL: Partial<Record<Bereich, { titel: string; untertitel: string }>> = {
   start: { titel: "Start", untertitel: "Was willst du heute lernen?" },
-  frage: { titel: "Einzelne Frage", untertitel: "Zum Nachschlagen — zählt nicht" },
-  ueben: { titel: "Üben", untertitel: "Karteikasten — gezogen, nicht durchgeblättert" },
-  serie: { titel: "Tagesserie", untertitel: "Fünf Fragen aus einem Gebiet – gezielt auf deine Schwäche, sobald Daten da sind" },
+  frage: { titel: "Einzelne Frage", untertitel: "Zum Nachschlagen — zählt nicht für die Statistik" },
+  ueben: { titel: "Üben", untertitel: "Karteikasten — die App wählt die nächste Frage aus" },
+  serie: { titel: "Tagesserie", untertitel: "Fünf Fragen aus einem Gebiet" },
   stat: { titel: "Statistik", untertitel: "Bereitschaft je Prüfungsgebiet" },
   einst: { titel: "Einstellungen", untertitel: "Prüfung, Üben, Anzeige und Hilfe" },
   fd: { titel: "Fehler-Deck", untertitel: "Was ansteht — hier nach Thema üben oder nebenbei im Karteikasten" },
@@ -60,10 +60,10 @@ const TITEL: Partial<Record<Bereich, { titel: string; untertitel: string }>> = {
   kurs: { titel: "Kurs", untertitel: "Der Lehrtext zu den acht Modulen" },
   gen: { titel: "Rechen-Generator", untertitel: "Aufgabenart wählen — Werte frisch gewürfelt" },
   glossar: { titel: "Glossar", untertitel: "Begriffslexikon und Abkürzungen" },
-  gantt: { titel: "Gantt-Training", untertitel: "Balkenplan planen — früheste Termine" },
+  gantt: { titel: "Gantt-Training", untertitel: "Balkenplan ausfüllen — früheste Termine" },
   netzplan: { titel: "Netzplan-Training", untertitel: "FAZ, FEZ, SAZ, SEZ und Gesamtpuffer" },
   sim: { titel: "Prüfungssimulation", untertitel: "Vier Aufgaben, 100 Punkte, auf Zeit" },
-  unterricht: { titel: "Klausurvorbereitung", untertitel: "Nächste Klausur — Fragen aus dem Pool, nach Themen" },
+  unterricht: { titel: "Klausurvorbereitung", untertitel: "Nächste Klausur — Fragen aus der Sammlung, nach Themen" },
 };
 
 /** Was ein Schirm von der Huelle bekommt. */

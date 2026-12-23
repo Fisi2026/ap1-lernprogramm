@@ -77,11 +77,10 @@ export function Statistik({ stand, fragen = KEINE }: { stand: Lernstand; fragen?
         <h2 className="mb-4 text-[0.9375rem] font-semibold">Je Prüfungsgebiet</h2>
         <Gebietstabelle nachCode={nachCode} />
         <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-          Die Bereitschaft rechnet jetzt mit Abdeckung: Jedes Feinthema des Prüfungsteils zählt nach
-          Wichtigkeit mit, ein noch nicht geübtes Thema mit 0 %, ein Thema mit weniger als drei
-          Antworten nur anteilig. Die Quote eines Themas stammt aus den letzten zehn Antworten. Die
-          Klausurvorbereitung (M09) zählt bewusst nicht mit. Gebiete ohne Antwort bleiben leer,
-          statt als 0 % zu erscheinen.
+          So entsteht die Bereitschaft: Jedes Thema des Prüfungsteils zählt mit, wichtige stärker. Es gelten
+          deine letzten zehn Antworten je Thema. Ein Thema, das du noch nicht geübt hast, zählt 0 %, eines mit
+          weniger als drei Antworten nur anteilig. Deshalb steigt der Wert auch durch richtige Antworten in neuen Themen.
+          Gebiete ganz ohne Antwort bleiben leer. Die Klausurvorbereitung (M09) zählt nicht mit.
         </p>
       </Card>
     </section>

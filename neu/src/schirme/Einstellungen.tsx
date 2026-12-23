@@ -99,7 +99,7 @@ function AbschnittPruefung({ lernstand: { stand, aendere } }: { lernstand: Stand
     }
   });
   return (
-    <Abschnitt teil="pruefung" titel="Prüfung" beschreibung="Termin und Zeitrahmen der Prüfungssimulation.">
+    <Abschnitt teil="pruefung" titel="Prüfung" beschreibung="Termin der AP1 und Zeit für die Simulation.">
       <Field>
         <FieldLabel htmlFor="pruefungsdatum">Datum der AP1</FieldLabel>
         <Input id="pruefungsdatum" type="date" value={datum}
@@ -142,7 +142,7 @@ function AbschnittUeben({ lernstand: { stand, aendere } }: { lernstand: StandHak
           <InputGroupInput id="tagesziel" type="number" min={1} max={200} {...ziel} />
           <InputGroupAddon align="inline-end"><InputGroupText>Fragen</InputGroupText></InputGroupAddon>
         </InputGroup>
-        <FieldDescription>Steht im Kopf als Nenner von „heute“.</FieldDescription>
+        <FieldDescription>Dein Tagesziel. Oben steht unter „heute“, wie viele du davon schon beantwortet hast.</FieldDescription>
       </Field>
       <FieldSeparator />
       {/* ⚠️ Bewusst kein <fieldset>: die Gruppe hiesse dann zweimal „Prüfungsteil“
@@ -272,9 +272,9 @@ function AbschnittSpeicher({ lernstand }: { lernstand: StandHaken }) {
 function BeimStartGelesen({ lernstand, sicherungenZahl }: { lernstand: StandHaken; sicherungenZahl: number }) {
   return (
     <Field>
-      <FieldTitle>Beim Start gelesen</FieldTitle>
+      <FieldTitle>Lernstand beim Start</FieldTitle>
       {lernstand.reparaturen.length === 0 ? (
-        <FieldDescription>Ohne Reparatur.</FieldDescription>
+        <FieldDescription>{lernstand.befund === "unlesbar" ? "Der gespeicherte Lernstand war nicht lesbar." : "Nichts musste repariert werden."}</FieldDescription>
       ) : (
         <>
           <FieldDescription>

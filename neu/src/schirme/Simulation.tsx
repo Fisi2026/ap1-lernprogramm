@@ -226,7 +226,7 @@ function Startschirm({
         )}
         <Card className="px-5 py-4">
           <p className="max-w-[80ch] text-[0.9375rem] leading-relaxed">
-            Vier Aufgaben, 100 Punkte, eine Zeit. Die Fragen kommen einzeln aus dem Pool, dazu höchstens eine
+            Vier Aufgaben, 100 Punkte, eine Zeit. Die Fragen kommen einzeln aus der Fragensammlung, dazu höchstens eine
             Fallaufgabe mit gemeinsamer Ausgangssituation — in der echten AP1 hat jede Aufgabe eine.
             Rechnen und Befehle sind dabei; offene Aufgaben („Erklären Sie …“) bewertest du nach der Abgabe selbst
             gegen die Musterlösung. Zeit: <b>{dauer}</b>. Während des Laufs wird nichts bewertet und nichts verraten.
@@ -562,7 +562,7 @@ function Auswertungsschirm({ a, ariaAltTexte, aufNeu, aufSelbst, aufBestaetigt }
 
         <Card className="px-5 py-4 text-[0.8125rem] text-muted-foreground">
           Benötigte Zeit: <b className="text-foreground">{uhrzeit(a.zeitSek)}</b> Minuten.
-          Fragen unter der Hälfte der Punkte sind ins Fehler-Deck gewandert.
+          Fragen mit weniger als der Hälfte der Punkte liegen jetzt im Fehler-Deck.
           {selbstOffen > 0 && (
             <b className="mt-1 block text-foreground" data-teil="offene-hinweis">
               {selbstOffen} offene {selbstOffen === 1 ? "Aufgabe wartet" : "Aufgaben warten"} auf deine Selbstbewertung —

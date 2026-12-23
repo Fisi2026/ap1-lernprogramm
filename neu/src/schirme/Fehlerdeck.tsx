@@ -108,7 +108,7 @@ function Spaeter({ d, oeffne }: { d: ReturnType<typeof deckStand>; oeffne: ((id:
   return (
     <Abschnitt titel="Kommt später" eintraege={d.spaeter} raus={d.raus}
                oeffne={oeffne}
-               leerText={d.spaeterFremd > 0 ? "Nichts Ziehbares liegt auf Wiedervorlage." : "Nichts liegt auf Wiedervorlage."}
+               leerText={d.spaeterFremd > 0 ? "Für später liegt nichts bereit, was beim Üben drankommt." : "Nichts liegt auf Wiedervorlage."}
                {...(d.spaeterFremd > 0 && {
                  hinweis: `${d.spaeterFremd} weitere ${d.spaeterFremd === 1 ? "Karte liegt" : "Karten liegen"} auf Wiedervorlage, ` +
                    "kommen beim Üben aber nicht: anderer Prüfungsteil (Einstellungen), „Kann ich schon“ oder Klausurvorbereitung.",
@@ -169,7 +169,7 @@ function Verwaist({ d, lernstand }: { d: ReturnType<typeof deckStand>; lernstand
     <VerwaisteKennungen ids={d.verwaist.map((e) => e.id)}
                         entferne={() => lernstand.aendere((s) => raeumeVerwaiste(s, (id) => frageMitId(id)))}>
       <p className="text-[0.8125rem] leading-relaxed text-muted-foreground">
-        Zu diesen Kennungen gibt es keine Frage mehr — vermutlich aus dem Bestand entfernt.
+        Diese Fragen gibt es nicht mehr, sie wurden vermutlich entfernt.
         Sie werden beim Üben übersprungen.
       </p>
     </VerwaisteKennungen>

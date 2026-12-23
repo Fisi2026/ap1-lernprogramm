@@ -112,3 +112,5 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - erledigt (A5): Aufklapper im Kurs und „Themen in …“ mindestens 24 px (A3), Konsolen-Platzhalter mit axe ohne Verstoß (A4).
 - A5 (für alle App-Pakete): Ein Kasten, der seitlich rollt, bekommt `useRollbar` (`lib/useRollbar.ts`); `Table` hat es schon.
 - A7 (für KX4): 8 neue Tests in `neu/`, gemessen 4572 bestanden; Untergrenze in `4f_umbau.sh` zusammen mit A2 bis A5 nachziehen. `v2/` ist gebaut.
+- erledigt (A8): FALL-11 Teil 2 und FALL-12 Teil 1 gelesen, beide harmlos; der Text nennt nur die Skala.
+- A8 (für KX4): 29 neue Tests in `neu/`, gemessen 4601 bestanden; Untergrenze zusammen mit A7 nachziehen.

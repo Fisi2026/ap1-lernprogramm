@@ -53,7 +53,7 @@ function Klausurkopf({ set, stand, bestand, themen, gesamt, alle, umschalten }: 
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 className="text-[0.9375rem] font-semibold">{set.name}</h2>
         <span className="text-[0.8125rem] text-muted-foreground tabular-nums">
-          Klausur ca. {datumDeutsch(set.datum)} · {punkteSumme ? `${punkteSumme} Punkte · ` : ""}{gesamt} Fragen aus dem Pool
+          Klausur ca. {datumDeutsch(set.datum)} · {punkteSumme ? `${punkteSumme} Punkte · ` : ""}{gesamt} Fragen aus der Sammlung
         </span>
       </div>
       <fieldset className="m-0 mt-2.5 flex min-w-0 flex-wrap gap-1.5 border-0 p-0">

@@ -47,7 +47,7 @@ export type Import =
 export function ausDatei(text: string): Import {
   if (text.length > DATEI_GRENZE) return { ok: false, fehler: "Die Datei ist zu groß für einen Lernstand." };
   let roh: unknown;
-  try { roh = JSON.parse(text); } catch { return { ok: false, fehler: "Die Datei ist kein gültiges JSON." }; }
+  try { roh = JSON.parse(text); } catch { return { ok: false, fehler: "Die Datei ist beschädigt oder keine Lernstand-Datei." }; }
   if (!istObjekt(roh)) return { ok: false, fehler: "Die Datei enthält keinen Lernstand." };
   const o = roh;
   if (o.format !== DATEI_FORMAT) return { ok: false, fehler: "Das ist keine Lernstand-Datei dieser App." };

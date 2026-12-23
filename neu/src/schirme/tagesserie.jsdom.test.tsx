@@ -109,7 +109,7 @@ describe("Tagesserie durch die App", () => {
     const nutzer = userEvent.setup({ delay: null });
     render(<App />);
     await nutzer.click(screen.getByRole("button", { name: "Tagesserie" }));
-    expect(screen.getByText(/Heute schon absolviert/)).toBeTruthy();
+    expect(screen.getByText(/Heute schon erledigt/)).toBeTruthy();
     for (let i = 0; i < 5; i++) {
       expect(screen.getByRole("heading", { name: A1 })).toBeTruthy();
       expect(POOL[kennung()].gebiet).toBe("A1");

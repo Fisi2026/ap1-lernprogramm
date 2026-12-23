@@ -84,7 +84,7 @@ describe("Einstellungen - Speicher (E28)", () => {
     history.replaceState(null, "", "#einst");
     const { container } = render(<App />);
     const teil = container.querySelector("[data-teil='speicher']") as HTMLElement;
-    expect(teil.textContent).toContain("Ohne Reparatur.");
+    expect(teil.textContent).toContain("Nichts musste repariert werden.");
     expect(teil.textContent).not.toContain("Sicherung");
   });
 });

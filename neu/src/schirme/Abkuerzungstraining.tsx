@@ -39,7 +39,7 @@ export function Abkuerzungstraining({ lernstand, liste }: { lernstand: StandHake
                weiter={() => setLauf((l) => ({ ...l, pos: l.pos + 1 }))}
                letzte={lauf.pos + 1 === n} />
       <p className="text-[0.8125rem] text-muted-foreground">
-        Zählt auf deinen Tagesstand, aber nicht auf die Trefferquote und nie ins Fehler-Deck.
+        Zählt für dein Tagesziel, aber nicht für die Trefferquote. Ins Fehler-Deck kommt hier nichts.
       </p>
     </Card>
   );

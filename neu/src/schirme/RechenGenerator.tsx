@@ -78,7 +78,7 @@ export function RechenGenerator({ lernstand }: { lernstand: StandHaken }) {
         <Card className="grid place-items-center px-8 text-center text-sm text-muted-foreground">
           {moeglich.length
             ? "Wähle eine Aufgabenart — die Werte werden bei jedem Klick frisch gewürfelt."
-            : "Zu deiner Auswahl (Prüfungsteil, Gebiete) passt keine Aufgabenart. Ändere sie in den Einstellungen."}
+            : "Zu deiner Auswahl (Prüfungsteil, Gebiete) passt keine Aufgabenart. Ändere den Prüfungsteil in den Einstellungen oder die Gebiete unter „Üben“."}
         </Card>
       ) : (
         <Rechenkarte
@@ -87,7 +87,7 @@ export function RechenGenerator({ lernstand }: { lernstand: StandHaken }) {
           marken={<Badge className="font-normal">{artName(aufgabe.generatorArt)}</Badge>}
           /* ⚠️ Dieselbe Zusage wie auf der Uebungskarte, und sie gilt hier
              noch staerker: was hier gerechnet wird, faerbt keine Statistik. */
-          hinweis="Zählt auf deinen Tagesstand, aber nicht auf die Trefferquote eines Moduls — und nie ins Fehler-Deck."
+          hinweis="Zählt für dein Tagesziel, aber nicht für die Trefferquote. Ins Fehler-Deck kommt die Aufgabe nie."
           nachPruefen={
             <div>
               <Button size="sm" onClick={() => stelle(aufgabe.generatorArt)}>

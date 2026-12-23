@@ -410,7 +410,7 @@ function Urteilszeile({ automatisch, richtig }: { automatisch: boolean; richtig:
     return (
       <Alert className="border-dashed px-4 py-3">
         <AlertDescription className="text-[0.8125rem]">
-          Dieser Fragetyp wird nicht maschinell bewertet — vergleiche selbst mit der Rückseite.
+          Diese Antwort bewertet die App nicht. Vergleiche sie selbst mit der Rückseite.
         </AlertDescription>
       </Alert>
     );
