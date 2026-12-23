@@ -295,6 +295,9 @@ es durch einfacheren Aufbau, nicht durch Suchen nach Kopien. Keine Zielzahl: „
 - **LG1 zusätzlich:** Einmischen von main nur in einem eigenen `git worktree` außerhalb des Baums, dort nie `hoch.sh`. Livegang in mehreren kleinen Schritten mit Rückweg je Schritt, dazu eine Checkliste für die ersten sieben Tage: was ansehen, ab wann zurück.
 - **FS1 zusätzlich:** oben Ampel je Bereich mit Beleg und eine Empfehlung: live, erst nachbessern oder nicht. Bis X19 steht oben „Letzter Prüflauf (X19) steht noch aus“
   und die Gesamtampel höchstens auf Gelb; erst X19 setzt beides auf das gemessene Ergebnis. Rot bei offenem Fachfehler, offener Lücke, rotem Test oder verlorenem Lernstand.
+  Direkt unter der Ampel der Teil **„Deine Entscheide“**: jede noch offene Zeile aus `offen.md`, nach Thema gebündelt zu höchstens 15 Entscheiden in einfacher Sprache, wichtigste zuerst, je mit Empfehlung, Grund und was ohne Antwort geschieht.
+  Entschiedenes und Geklärtes weglassen, die Einzelzeilen aufklappbar darunter; die Zahl der offenen Zeilen und der gezeigten muss übereinstimmen.
+- **X19 zusätzlich:** Der Commit mit dem grünen Prüflauf ist der Stand für den Livegang; seine Kennung nach `livegang.md` und auf die Freigabeseite. Spätere Commits (CG-Pakete) gehören nicht dazu.
 
 ## 12. Werkzeugtest nach dem Plan (CG1 bis CG11; Nutzer-Auftrag 23.12.2026: „den Test, nachdem der aktuelle Plan durch ist, als neues Paket“)
 Frage: Spart CodeGraph (`@colbymchenry/codegraph`, Landkarte des Codes, läuft lokal) bei uns Tokens, ohne dass Antworten und Änderungen schlechter werden? Beginnt erst, wenn X19 erledigt ist. 236 Läufe:
