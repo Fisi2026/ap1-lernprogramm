@@ -66,6 +66,11 @@ Z_NR = re.compile(r"Z\d")
 EICH = {"gmail": "Z300", "web.de": "Z320"}
 FREMD_BIS = "2026-12-24T18:00:00+00:00"   # danach darf jedes Konto auch Z301 bis Z307
 NUR_GMAIL = {f"Z{i}" for i in range(301, 308)}
+# Vierte Runde (Nutzer 23.12.2026, AUFTRAG.md Abschnitt 14): jede Frage beim anderen Konto als zuletzt, solange es arbeitet
+VIERTE = {"gmail": ["Z401", "Z402", "Z403", "Z404", "Z405", "Z414", "Z415", "Z416", "Z417", "Z418", "Z419", "Z422", "Z423", "Z424", "Z425", "Z426", "Z427", "Z428", "Z429", "Z430", "Z431", "Z432", "Z433", "Z434", "Z435", "Z436", "Z437", "Z438", "Z439", "Z440", "Z441"], "web.de": ["Z406", "Z407", "Z408", "Z409", "Z410", "Z411", "Z412", "Z413", "Z420", "Z421", "Z442", "Z443", "Z444", "Z445", "Z446", "Z447", "Z448", "Z449", "Z450", "Z451", "Z452", "Z453", "Z454", "Z455", "Z456"]}
+VIERTE_FREMD_BIS = "2026-12-24T14:00:00+00:00"   # danach darf jedes Konto alle Z4-Pakete
+BRAUCHT.update({"KZ3": ["Z4"], "EF1": ["KE1", "KZ3"]})
+BRAUCHT.update({f"Z{i}": ["Z480"] for i in range(481, 492)})
 BRAUCHT.update({"Z319": ["Z0"], "Z321": ["Z0"], "Z322": ["Z317"]})
 
 
@@ -137,7 +142,7 @@ def frei_von(p, alle):
         if stamm(p) != "KZ0" and "KZ0" in {stamm(o) for o in offen}:
             return False
     for v in BRAUCHT.get(stamm(p), []):
-        if any(stamm(o) == v or v in ("TI", "Z0") and o.startswith(v) for o in offen):
+        if any(stamm(o) == v or v in ("TI", "Z0", "Z4") and o.startswith(v) for o in offen):
             return False
     return True
 
@@ -158,6 +163,8 @@ def klemme(z):
 def darf(p, alle, konto, jetzt):
     """Darf dieses Konto das Paket nehmen? QL braucht WebFetch, das hat gmail nicht. Dritte Pruefung: Eichung je Konto, danach erst Z301 ff."""
     if konto == "gmail" and p.startswith("QL"):
+        return False
+    if konto and jetzt < zeit(VIERTE_FREMD_BIS) and any(stamm(p) in v for k, v in VIERTE.items() if k != konto):
         return False
     if not konto or not re.match(r"Z3\d\d", p):
         return True
@@ -334,6 +341,9 @@ def probe():
     falsch += [] if [w3("gmail", "2026-12-23T18:00:00+00:00"), w3("gmail", "2026-12-23T18:00:00+00:00", "Z300"), w3("web.de", "2026-12-23T18:00:00+00:00", "Z300", "Z317"), w3("web.de", "2026-12-23T18:00:00+00:00", "Z300", "Z317", "Z320"),
                      w3("web.de", "2026-12-24T19:00:00+00:00", "Z300", "Z317", "Z320"), w3("web.de", "2026-12-23T18:00:00+00:00"), w3("web.de", "2026-12-24T19:00:00+00:00")] == ["Z300", "Z301", "Z320", "Z316", "Z301", "Z317", "Z300"] else ["dritte Pruefung"]
     falsch += [x for x in [("Z319", o("Z041"), False), ("Z319", o("Z301"), True), ("Z322", o("Z317"), False), ("Z301", o("Z041"), True)] if frei_von(x[0], x[1]) != x[2]]
+    w4 = lambda k, t: darf(VIERTE["gmail"][0], [], k, zeit(t))
+    falsch += [] if [w4("gmail", "2026-12-23T20:00:00+00:00"), w4("web.de", "2026-12-23T20:00:00+00:00"), w4("web.de", "2026-12-24T15:00:00+00:00")] == [True, False, True] else ["vierte Runde Konto"]
+    falsch += [x for x in [("KZ3", o("Z481"), False), ("KZ3", o("EF1"), True), ("EF1", o("KZ3"), False)] if frei_von(x[0], x[1]) != x[2]]
     kopf = [["x"] * 9]
     neu = zweitpakete(kopf + [["t", "p", f"M01-{i:03d}", "tipp" if i > 40 else "text", "tipp" if i > 40 else "frage"] for i in range(1, 101)]
                        + [["t", "p", "M02-001", "loesung", "optionen"], ["t", "p", "M01-001", "geloescht", "-"], ["t", "p", "03_Netz.md", "kurs", "-"], ["t", "p", "Kursdatei 06", "kurs", "6.1"],
@@ -354,7 +364,7 @@ def probe():
     if os.path.exists(pfad(STAND["C"])):   # Listen in sich stimmig?
         ids = [x[0] for s in SPUREN for x in tabelle(STAND[s])[1:]]
         bekannt = set(ids) | {x[0] for x in tabelle("schluss.txt")}
-        falsch += [k for k in list(BRAUCHT) + sum(BRAUCHT.values(), []) if k not in ("TI", "Z0") and k not in bekannt]
+        falsch += [k for k in list(BRAUCHT) + sum(BRAUCHT.values(), []) if k not in ("TI", "Z0", "Z4") and k not in bekannt]
         falsch += sorted({i for i in ids if ids.count(i) > 1})
         for n in list(STAND.values()) + ["schluss.txt"]:   # Format jeder Zeile
             falsch += [f"{n}: {x[0]}" for x in tabelle(n)[n != "schluss.txt":] if len(x) != 6 or not x[3].isdigit() or x[2] not in STATUS]
@@ -433,7 +443,7 @@ def main(a):
         setze(spur, z)
         return 0
     if len(a) == 3 and a[0] == "fertig":
-        if re.match(r"Z[23]\d\d", a[1]):   # Riegel der dritten Pruefung: ohne Messung kein "fertig"
+        if re.match(r"Z[234]\d\d", a[1]):   # Riegel der dritten Pruefung: ohne Messung kein "fertig"
             p = subprocess.run(["node", "--no-warnings", pfad("mess_d3.js"), a[1], "--pruefe"], capture_output=True, text=True, encoding="utf-8")
             if p.returncode:
                 print("NICHT FERTIG, Messung unvollstaendig (AUFTRAG.md Abschnitt 13):\n" + (p.stdout + p.stderr)[-3000:])

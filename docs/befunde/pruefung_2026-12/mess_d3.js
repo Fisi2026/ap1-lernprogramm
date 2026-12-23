@@ -52,12 +52,16 @@ function muster(/** @type {any} */ f) {
 }
 
 /** Fehlende Angaben und Auffaelliges einer Frage; schreibt `punkte` in die Antworten. */
-function pruefe(/** @type {string} */ id, /** @type {any} */ f, /** @type {any} */ e) {
+function pruefe(/** @type {string} */ id, /** @type {any} */ f, /** @type {any} */ e, /** @type {Set<string> | undefined} */ frueher = undefined) {
   /** @type {string[]} */ const fehlt = [], auffaellig = [];
   if (!e) return { fehlt: [id + ": kein Eintrag"], auffaellig };
   if (!String(e.blind ?? "").trim()) fehlt.push(id + ": eigene Loesung (blind) fehlt");
   if (typeof e.stimmt !== "boolean") fehlt.push(id + ": stimmt (true/false) fehlt");
   if (e.stimmt === false && !e.grund) fehlt.push(id + ": Loesung weicht ab, grund fehlt");
+  if (frueher && Array.isArray(f.optionen) && ["mc", "bild", "mehrfach"].includes(f.typ)) {   // vierte Runde, Abschnitt 14
+    const o = (Array.isArray(e.optionen) ? e.optionen : []).map((/** @type {any} */ x) => String(x).trim()).filter((/** @type {string} */ x) => x.length >= 15);
+    if (o.length !== f.optionen.length || new Set(o).size !== o.length) fehlt.push(`${id}: optionen: je Antwortmoeglichkeit ein eigener Satz (${o.length} von ${f.optionen.length})`);
+  }
   const zahl = { richtig: 0, halb: 0, falsch: 0 };
   const soll = offen(f) ? { richtig: 3, halb: 1, falsch: 3 } : getippt(f) ? { richtig: 3, halb: 0, falsch: 2 } : { richtig: 0, halb: 0, falsch: 0 };
   const gesehen = new Set();
@@ -66,15 +70,50 @@ function pruefe(/** @type {string} */ id, /** @type {any} */ f, /** @type {any} 
     const k = JSON.stringify(x.a);
     if (gesehen.has(k)) { fehlt.push(id + ": dieselbe Antwort doppelt"); continue; }
     gesehen.add(k);
+    if (frueher?.has(id + k)) { fehlt.push(id + ": Antwort steht schon in einem aelteren Paket"); continue; }
     if (offen(f) && f.punkteliste?.nennungen && !Array.isArray(x.a)) { fehlt.push(id + ": Frage hat Felder, Antwort als Liste angeben"); continue; }
     zahl[/** @type {"richtig"} */ (x.art)]++;
     x.punkte = Math.round(punkte(f, x.a) * 100) / 100;
     if (x.art === "richtig" && x.punkte < 0.75) auffaellig.push(`${id}: richtige Antwort bekommt ${x.punkte}`);
+    if (frueher && x.art === "falsch" && x.punkte > 0.995 && !/^Grenze:/.test(e.grund ?? "")) fehlt.push(id + ": falsche Antwort bekommt volle Punkte, beheben oder grund mit 'Grenze:' beginnen");
     if (x.art === "falsch" && x.punkte >= 0.5) auffaellig.push(`${id}: falsche Antwort bekommt ${x.punkte}`);
   }
   for (const [k, n] of Object.entries(soll)) if (zahl[/** @type {"richtig"} */ (k)] < n) fehlt.push(`${id}: ${zahl[/** @type {"richtig"} */ (k)]} von ${n} Antworten '${k}'`);
   if (offen(f)) { e.fragetext = Math.round(punkte(f, f.punkteliste?.nennungen ? String(f.frage).split(/(?<=[.!?])\s+/) : f.frage) * 100) / 100; if (e.fragetext >= 0.5) auffaellig.push(`${id}: abgeschriebener Fragetext bekommt ${e.fragetext}`); }
   if (auffaellig.length && !e.grund) fehlt.push(id + ": auffaellig, beheben oder grund angeben (" + auffaellig.length + ")");
+  return { fehlt, auffaellig };
+}
+
+/** Vierte Runde: alle Antworten aus aelteren Paketen, damit niemand sie noch einmal abgibt. */
+function fruehere(/** @type {string} */ paket) {
+  const s = new Set();
+  for (const n of fs.readdirSync(D3).filter((x) => /^Z[23]\d\d\w*\.json$/.test(x) || (/^Z4\d\d\w*\.json$/.test(x) && x !== paket + ".json")))
+    for (const [id, e] of Object.entries(lies(n))) for (const x of e?.antworten ?? []) s.add(id + JSON.stringify(x.a));
+  return s;
+}
+
+/** Vierte Runde: je Frage eine eigene Zeile mit eigenem Grund in zweitpruefung.txt. */
+function gruende(/** @type {string} */ paket, /** @type {string[]} */ ids) {
+  const z = fs.readFileSync(path.join(__dirname, "zweitpruefung.txt"), "utf8").split("\n").map((x) => x.split("\t")).filter((x) => String(x[2]).startsWith(paket + ":"));
+  const da = new Map(z.map((x) => [x[0], String(x[2]).toLowerCase().replace(/m\d\d-\d+/g, "").replace(/\s+/g, " ")]));
+  const ohne = ids.filter((i) => !da.has(i)), eigene = new Set(ids.map((i) => da.get(i)));
+  return ohne.map((i) => i + ": Zeile in zweitpruefung.txt fehlt").concat(!ohne.length && eigene.size < ids.length * 0.95 ? [`nur ${eigene.size} verschiedene Gruende fuer ${ids.length} Fragen`] : []);
+}
+
+/** Z481 ff.: Fehler in den Antworten der Prueflinge. */
+function schreibfehler(/** @type {string} */ id, /** @type {any} */ f, /** @type {any} */ e) {
+  /** @type {string[]} */ const fehlt = [], auffaellig = [];
+  const zahl = { tippfehler: 0, holprig: 0, aehnlich: 0 }, soll = { tippfehler: 2, holprig: 1, aehnlich: 2 };
+  for (const x of e?.antworten ?? []) {
+    if (!(x.art in zahl) || (x.art === "tippfehler" && (x.sauber === undefined || JSON.stringify(x.sauber) === JSON.stringify(x.a)))) { fehlt.push(`${id}: Antwort unvollstaendig (${x.art})`); continue; }
+    zahl[/** @type {"holprig"} */ (x.art)]++;
+    x.punkte = Math.round(punkte(f, x.a) * 100) / 100;
+    if (x.art === "tippfehler" && x.punkte < (x.punkteSauber = Math.round(punkte(f, x.sauber) * 100) / 100)) auffaellig.push(`${id}: Tippfehler kostet Punkte (${x.punkteSauber} auf ${x.punkte})`);
+    if (x.art === "holprig" && x.punkte < 0.75) auffaellig.push(`${id}: holprige richtige Antwort bekommt ${x.punkte}`);
+    if (x.art === "aehnlich" && x.punkte > 0.995) auffaellig.push(`${id}: aehnlich klingende falsche Antwort bekommt volle Punkte`);
+  }
+  for (const k of /** @type {("holprig")[]} */ (Object.keys(soll))) if (zahl[k] < soll[k]) fehlt.push(`${id}: ${zahl[k]} von ${soll[k]} Antworten '${k}'`);
+  if (auffaellig.length && !e.grund) fehlt.push(id + ": auffaellig, beheben oder grund angeben");
   return { fehlt, auffaellig };
 }
 
@@ -106,7 +145,13 @@ function lauf(/** @type {string} */ paket, /** @type {boolean} */ nurPruefen) {
   }
   const p = pool();
   /** @type {string[]} */ const fehlt = [], auf = [];
-  for (const i of ids) { if (!p[i]) continue; const r = pruefe(i, p[i], d[i]); fehlt.push(...r.fehlt); auf.push(...r.auffaellig); }
+  const sprache = /^Z4[89]/.test(paket), vier = /^Z4/.test(paket) && !sprache, alt = vier ? fruehere(paket) : undefined;
+  for (const i of ids) {
+    if (!p[i]) continue;
+    if (sprache) { const r = schreibfehler(i, p[i], d[i]); fehlt.push(...r.fehlt); auf.push(...r.auffaellig); continue; }
+    const r = pruefe(i, p[i], d[i], alt); fehlt.push(...r.fehlt); auf.push(...r.auffaellig);
+  }
+  if (vier) fehlt.push(...gruende(paket, ids.filter((i) => p[i])));
   if (!nurPruefen) fs.writeFileSync(path.join(D3, datei), JSON.stringify(d, null, 1) + "\n");
   auf.forEach((x) => console.log("  auffaellig", x));
   fehlt.forEach((x) => console.log("[FEHLER]", x));
@@ -126,6 +171,11 @@ function probe() {
   if (pruefe(f.id, f, { ...voll, grund: "Probe" }).fehlt.length) rot.push("vollstaendig");
   const felder = Object.values(p).find((/** @type {any} */ x) => offen(x) && x.punkteliste?.nennungen);
   if (!pruefe("x", felder, { ...voll, grund: "g" }).fehlt.some((x) => x.includes("Liste"))) rot.push("Felder als Text");
+  const m = Object.values(p).find((/** @type {any} */ x) => x.typ === "mc"), eo = { blind: "x", stimmt: true, optionen: m.optionen.map((/** @type {any} */ _, /** @type {number} */ i) => "eigener Grund zur Option " + i) };
+  if (pruefe(m.id, m, eo, new Set()).fehlt.length || !pruefe(m.id, m, { ...eo, optionen: ["kurz"] }, new Set()).fehlt.length || pruefe(m.id, m, { ...eo, optionen: undefined }).fehlt.length) rot.push("optionen");
+  if (!pruefe(f.id, f, { ...voll, grund: "g" }, new Set([f.id + JSON.stringify("r1")])).fehlt.some((x) => x.includes("aelteren"))) rot.push("alte Antwort");
+  const st = { grund: "g", antworten: [{ art: "tippfehler", sauber: "a", a: "b" }, { art: "tippfehler", sauber: "c", a: "d" }, { art: "holprig", a: "e" }, { art: "aehnlich", a: "f" }, { art: "aehnlich", a: "g" }] };
+  if (schreibfehler(f.id, f, st).fehlt.length || !schreibfehler(f.id, f, { ...st, grund: "" }).fehlt.length || !schreibfehler(f.id, f, undefined).fehlt.length) rot.push("schreibfehler");
   console.log(rot.length ? "PROBE ROT " + rot.slice(0, 20).join(" ") : "PROBE OK"); return rot.length ? 1 : 0;
 }
 
