@@ -31,7 +31,7 @@ K7	Kontrolle	fertig	1	voller check.sh samt Bau v2/, Rot beheben	check.sh voll gr
 CK1	Code	fertig	1	Kern kuerzer und klarer: Aehnliches zusammenlegen, Vorhandenes nutzen, grosse Dateien teilen (Abschnitt 10, 11)	Vier Umbauten im Kern ohne Verhaltensänderung (190.160 Vergleichswerte gleich), blind viermal als klarer beurteilt; bewertung.ts 602 auf 512, generatoren.ts 631 auf 541 Zeilen, insgesamt nicht kürzer; Rest in CK1b
 CK1b	Code	fertig	1	Kern, Rest: freitext, lernstandort, validierung, lernplan, lernen, auswahl, simulation, simablauf, klausur, uebenablauf, suche, rechner, neutypen/ (funde/CK1.md, Abschnitt 10, 11)	Zwölf Kern-Dateien gelesen, sechs Umbauten in acht Dateien ohne Verhaltensänderung (190.160 Vergleichswerte gleich), blind fünfmal als klarer beurteilt; doppelte Stellen 10 auf 9; check.sh voll grün; neutypen/ im Folgepaket
 CK1bb	Code	fertig	1	Kern, Rest: nur noch neutypen/ (27 Dateien) beurteilen; alle anderen Kern-Dateien sind durch (funde/CK1.md, funde/CK1b.md, Abschnitt 10, 11)	27 Dateien gelesen, vier Umbauten in zwölf Dateien ohne Verhaltensänderung (190.160 Vergleichswerte gleich), blind viermal als klarer beurteilt; check.sh voll grün
-CK3	Code	offen	0	28 Fragetypen: gemeinsamen Aufbau herausziehen (Abschnitt 11)	-
+CK3	Code	offen	1	28 Fragetypen: gemeinsamen Aufbau herausziehen (Abschnitt 11)	-
 CK2	Code	offen	0	schirme, huelle, components, daten ebenso (Abschnitt 10, 11)	-
 TA1	Code	offen	0	Tests aufraeumen: doppelt oder ohne Beweiskraft (Abschnitt 11)	-
 RG1	Code	offen	0	Funde aus Audit und Kuerzung als feste Pruefregeln, Gegenprobe rot und gruen, Laufzeit messen	-
