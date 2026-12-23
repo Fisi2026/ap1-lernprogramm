@@ -1,1670 +1,1676 @@
 {
- "satz": 1,
- "urteile": {
-  "E01": {
-   "fehler": false,
-   "mangel": "Geprüft: Lösung 0-2 entspricht den drei anerkannten Faktoren, Optionen, Fehlererklärungen und Reihenfolge passen.",
-   "weitere": [
-    "Grenzfall: Frage sagt nicht 'klassisch/anerkannt'; Standort wird teils als vierter Faktor geführt",
-    "erklaerungKurz nennt Vertrauen eine 'Ergänzung', Langtext und Fehlererklärung sagen: kein Faktor"
-   ],
-   "beleg": "Abgleich Optionen gegen Erklärungen; blind 0,1,2"
-  },
-  "E02": {
-   "fehler": true,
-   "mangel": "punkteliste: Bewertung ignoriert Verneinung und Seite (Chance/Risiko). Vier verneinte oder falsche Sätze bekommen volle Punktzahl, z. B. 'Halluzinationen gibt es nicht', 'Datenschutz ist kein Problem', 'Verfügbarkeit sinkt'.",
-   "weitere": [
-    "p4 bündelt Datenschutz, Pflegeaufwand und Kosten: wer zwei dieser Risiken nennt, bekommt nur einen Kernpunkt.",
-    "'Wissensdatenbank' steht bei Chance p2: das Risiko 'Pflegeaufwand: Wissensdatenbank muss aktuell gehalten werden' wird als Chance p2 gewertet, nicht als p4."
-   ],
-   "beleg": "bew.js: verneinte Antwort 1,0; meine falsche Antwort 3 1,0; Datenschutz+Kosten als Risiken 0,75 (p4 nur einmal); Pflegeaufwand-Satz allein -> p2:2, p4:0."
-  },
-  "E03": {
-   "fehler": true,
-   "mangel": "erklaerungLang, Merksatz: 'Ins SLA gehoert, was messbar zugesichert werden kann - sonst nichts' ist falsch; SLAs regeln auch Ansprechpartner, Eskalation, Mitwirkungspflichten, Laufzeit, Leistungsumfang.",
-   "weitere": [],
-   "beleg": "Allaussage geprueft; Optionen, Loesungsindizes [0,1,3,4] und distraktorErklaerungen (2,5) stimmen."
-  },
-  "E04": {
-   "fehler": true,
-   "mangel": "Teilaufgabe 3: akzeptiert nur kleingeschriebenes grep error, obwohl nach ERROR gesucht wird; Bewerter ignoriert Groß/Klein, die falsche Lösung zählt als richtig (grep unterscheidet Groß/Klein).",
-   "weitere": [
-    "Übliche richtige Befehle werden abgelehnt: mkdir --parents, mkdir -pv, mv ./bericht.txt, mv nach .../projekt/bericht.txt, sudo mv, grep -i error.",
-    "erklaerungLang/tipp sagen nichts zur Groß-/Kleinschreibung."
-   ],
-   "beleg": "bew.js: grep error = 1; grep -i error, mkdir -pv, --parents, mv ./bericht.txt je 0,67."
-  },
-  "E05": {
-   "fehler": false,
-   "mangel": "Geprüft: Musterlösung, Erklärung, Schlüsselbegriffe; delegativ und kooperativ werden anerkannt.",
-   "weitere": [
-    "Erklärung nennt kooperativ 'die beste Wahl' und erwähnt delegativ nicht, obwohl die App es anerkennt",
-    "Verdrehte Antwort 'delegativ = Chef entscheidet alles' bekommt 1"
-   ],
-   "beleg": "bew.js: delegieren 1, laissez-faire 0, autoritär 0"
-  },
-  "E06": {
-   "fehler": true,
-   "mangel": "schluesselbegriffe: richtige Antwort 'Inter-VLAN-Routing nicht aktiviert; VLAN-Interface down; Access-Liste blockiert' samt passender show-Befehle bekommt 0 Punkte.",
-   "weitere": [
-    "Ein einziges Prüfwort ('Prüfen mit ping') reicht für 1,0, obwohl je Ursache eine Prüfmaßnahme verlangt ist (6 Punkte).",
-    "erklaerungLang: 'IP-Adresse grundsätzlich in Ordnung' widerspricht der Musterlösung (falsche Subnetzmaske als Ursache).",
-    "frage enthält Reste einer Sammelaufgabe ('3.4')."
-   ],
-   "beleg": "bew.js --frage E06: Inter-VLAN/Access-Liste-Antwort 0; drei Ursachen + 'Prüfen mit ping' 1,0; meine Umschreibung 0."
-  },
-  "E07": {
-   "fehler": true,
-   "mangel": "luecken: uebliche richtige Woerter fehlen (Loesungsansatz, Angebotsvarianten/Angebote, Inhaltsuebersicht, Tagesordnung, Next Steps).",
-   "weitere": [],
-   "beleg": "bew.js: ['Agenda','Lösungsansatz','Varianten','nächsten Schritte'] 0.75; richtige Antworten 0.5."
-  },
-  "E08": {
-   "fehler": false,
-   "mangel": "Geprüft: Lösung Zufriedenstellen richtig, Zuordnung der Distraktorerklärungen passt, Optionen einzeln falsch, Tipp und Erklärung konsistent.",
-   "weitere": [],
-   "beleg": "Power-Interest-Matrix: hohe Macht/geringes Interesse = Keep Satisfied."
-  },
-  "E09": {
-   "fehler": true,
-   "mangel": "punkteliste/schluesselbegriffe: verlangt Wort 'Schreibtischtest/Tabelle' und Schleifenbedingung, nicht gefragt; richtige Tabellen 0 bis 0,5, Fragetext 1.",
-   "weitere": [
-    "Falsche Antworten (finale Summe 6 bzw. 13) bekommen 0,5",
-    "erklaerungLang: 'Nach Iteration 3 wird i <= 3 falsch' stimmt nicht, erst bei i = 4"
-   ],
-   "beleg": "bew.js: Tabelle 'i|alt|i*2|neu' 0; 'i=1: 2; i=2: 6; i=3: 12, Finale Summe 12' 0,5; Fragetext 1"
-  },
-  "E10": {
-   "fehler": false,
-   "mangel": "Geprüft: Lösung Option 2 ist einzig richtig; die Optionen 1, 3, 4 sind für sich falsch; Fehlererklärungen passen zur Reihenfolge; Tipp verrät nichts. 'Preise diktieren' ist überspitzt, aber lehrbuchüblich.",
-   "weitere": [],
-   "beleg": "Einzelprüfung jeder Option und Erklärung."
-  },
-  "E11": {
-   "fehler": true,
-   "mangel": "begriffe m2 nur 'USV','Notstrom': Generator, Dieselaggregat, redundanter Server/Failover-Cluster werden nicht anerkannt.",
-   "weitere": [
-    "m1: VPN, SSL, Zugangskontrolle werden nicht anerkannt",
-    "m2: 'USV entfernen' zaehlt als richtig"
-   ],
-   "beleg": "bew.js: je 0.75 statt 1; 'USV entfernen' 1.0."
-  },
-  "E12": {
-   "fehler": true,
-   "mangel": "Punkteliste p1 (2 von 4 Punkten) verlangt Wörter wie operativ/laufend/steuern; die ISO-9000-Definition bekommt nur 0,5 oder 0.",
-   "weitere": [
-    "musterloesung und erklaerungKurz definieren Qualitätssicherung als systematische Prüfung; das ist Qualitätsprüfung, QS schafft laut ISO 9000 Vertrauen.",
-    "Gleichsetzung Qualitätslenkung = Do-Phase ist zumindest strittig (Lenkung überwacht und korrigiert, also auch Check/Act)."
-   ],
-   "beleg": "bew.js: richtige ISO-Antwort mit Überwachen/Soll-Ist/Korrektur = 0,5; ISO-Kernsatz allein = 0. ISO 9000:2015 3.3.6/3.3.7."
-  },
-  "E13": {
-   "fehler": true,
-   "mangel": "zwischen bara/barb: zwei von fünf Punkten hängen an Bareinkaufspreisen, die die Frage nicht verlangt; kompakter richtiger Weg nur 0,6.",
-   "weitere": [
-    "'wege' kennt keinen Weg ohne Bareinkaufspreis"
-   ],
-   "beleg": "bew.js: '6000*0,88*0,98+150=5324,40', B analog, Differenz 58,48: 0,6. Zahlen mit Rechnung bestätigt (5324,40/5265,92/58,48)"
-  },
-  "E14": {
-   "fehler": true,
-   "mangel": "punkteliste: je Kategorie nur zwei fest vorgegebene Punkte; gängige richtige Nennungen fehlen. Vor allem hat der Open-Source-Vorteil 'kein Vendor-Lock-in' keinen Kernpunkt und zählt als Nachteil der proprietären Lösung (p8).",
-   "weitere": [
-    "Seiten werden nicht geprüft: vertauschte Antwort (OSS mit SLA und Lizenzkosten, SAP kostenlos und Quellcode frei) 0,63; 'Lizenzkosten fallen bei Open Source hoch an' wird p1.",
-    "'große Community' (Vorteil) zählt als Support-Nachteil p3; 'Schulungsangebote und viele Berater' als Kostennachteil p7.",
-    "Richtige Antworten in Alltagssprache oder mit anderen Beispielen nur 0,5 bzw. 0,38."
-   ],
-   "beleg": "bew.js: richtig 2 = 0,5, richtig 3 = 0,38, vertauscht = 0,63; 'Kein Vendor-Lock-in' im OSS-Feld -> p8:1."
-  },
-  "E15": {
-   "fehler": true,
-   "mangel": "punkteliste p1 enthaelt 'Dauerleistung' (keine Vertragsart): falscher Dienstvertrag bekommt 2 Punkte Vertragsart, gesamt 0,8.",
-   "weitere": [
-    "musterloesung/erklaerung: 'Servicevertrag' wird als Vertragsart gelehrt (kein BGB-Vertragstyp); Abgrenzung Dienstvertrag mit 'Dauerleistung' ist falsch, auch der Dienstvertrag ist ein Dauerschuldverhaeltnis",
-    "Merksatz: Anspruch auf Gutschrift nur bei vereinbarter Poenale; bei Miete mindert sich die Miete schon gesetzlich (§ 536 BGB)",
-    "p4 wird verlangt (Abgrenzung), die Frage fragt nicht danach"
-   ],
-   "beleg": "bew.js: 'Dienstvertrag, weil ... Dauerleistung gegen monatliche Gebühr ... keine Verfügbarkeit garantiert' = 0.8."
-  },
-  "E16": {
-   "fehler": true,
-   "mangel": "Lösung verrät sich: Jede falsche Option disqualifiziert sich in ihrer denn-Begründung selbst; nur Option 1 wiederholt die Nachkommastellen als Fähigkeit.",
-   "weitere": [],
-   "beleg": "Optionen: integer 'nur ganze Zahlen ohne Nachkommastellen', boolean 'ausschließlich true und false', Frage verlangt Nachkommastellen und Rechnen."
-  },
-  "E17": {
-   "fehler": true,
-   "mangel": "punkteliste: p1-p3 zählen Themenwörter ohne Urteil; Fragetext 0,75, falsche Antworten ('Netzwerk nicht erfüllt', 'geeignet') 0,75.",
-   "weitere": [
-    "p3 erkennt 'Volumen zu hoch' nicht"
-   ],
-   "beleg": "bew.js: Fragetext 0,75; falsche Antworten 0,75/0,5/0,75"
-  },
-  "E18": {
-   "fehler": true,
-   "mangel": "erklaerungLang: Berufsschule 'im Vollzeitunterricht oder blockweise' ist falsch; im dualen System Teilzeit- oder Blockunterricht.",
-   "weitere": [
-    "paare: 'Lernplan befolgen' beim Betrieb ist missverständlich, der Azubi richtet sich ebenfalls danach.",
-    "paare: 'Besuche dokumentieren' als Azubi-Pflicht steht so nicht im BBiG (angenommen)."
-   ],
-   "beleg": "Duales System: Berufsschulunterricht in Teilzeit- oder Blockform; Zuordnungen und §§ 13-17 BBiG gegengelesen (ohne Websuche)."
-  },
-  "E19": {
-   "fehler": false,
-   "mangel": "Nachgerechnet: 1500, 2500, 14500, 15120, 620, Fehlerfall 17000/1880; Frage vollstaendig; Erklaerung und Tipp passen. Nur Randpunkt: Weg ueber Wertverlust verliert den Restwert-Punkt (0,8).",
-   "weitere": [],
-   "beleg": "12500*0,04*3=1500; 12500+1500+3000-2500=14500; 420*36=15120; Diff 620."
-  },
-  "E20": {
-   "fehler": true,
-   "mangel": "schluesselbegriffe: Einzelwörter wie Empfänger, unbegrenzt, gebunden, Planungssicherheit geben falschen Aussagen und Wortsalat 0,5.",
-   "weitere": [],
-   "beleg": "bew.js: 'Der Empfänger ist unbegrenzt frei.' = 0,5; 'Antrag erst nach Annahme ... Planungssicherheit' = 0,5."
-  },
-  "E21": {
-   "fehler": false,
-   "mangel": "Geprüft: Definition, Musterlösung, Erklärung, Kernpunkte; falsche Antworten höchstens 0,25.",
-   "weitere": [
-    "p1 erkennt 'Vertraulichkeit, Integrität, Verfügbarkeit' nicht als Informationssicherheit",
-    "p1 belohnt die schon in der Frage stehende Langform (Fragetext 0,25)",
-    "Umgangssprache und Stichworte nur 0,5"
-   ],
-   "beleg": "bew.js"
-  },
-  "E22": {
-   "fehler": true,
-   "mangel": "luecken: übliche richtige Antworten werden abgelehnt: 'Nicht-Ziele'/'Nichtziele' (Lücke 1), 'K.-o.-Kriterien', 'Must-have', 'Pflichtanforderungen' (Lücke 2); Singular 'Abgrenzung' abgelehnt, 'Abgrenzungen' angenommen.",
-   "weitere": [
-    "'Ausschlusskriterien' ist mehrdeutig (oft = K.-o./Muss) und die Frage grenzt nicht ab.",
-    "Abgrenzungskriterien werden häufig dem Pflichtenheft zugeordnet (Balzert), die Frage nennt das Lastenheft."
-   ],
-   "beleg": "bew.js: ['Nicht-Ziele','Musskriterien'] 0,5; ['Abgrenzungskriterien','K.O.-Kriterien'] 0,5; ['Nichtziele','Pflichtanforderungen'] 0; ['Abgrenzung','Must-have'] 0."
-  },
-  "E23": {
-   "fehler": true,
-   "mangel": "Bewertung: verneinende Falschantwort ('Vertraulichkeit ist nicht verletzt ... unnoetig') bekommt 1,0; richtige Massnahmen wie 'Mitarbeiterschulung' oder 'mit einem Passwort' werden nicht erkannt.",
-   "weitere": [
-    "p2 begriffe enthalten sinnfreie Wortkombinationen ('sperren Cloud', 'Richtlinien Schulungen') als 'Verschluesselung'",
-    "erklaerungLang: Meldung an die Aufsicht ohne die Ausnahme des Art. 33 (voraussichtlich kein Risiko)"
-   ],
-   "beleg": "bew.js: Falschantwort 1.0; 'Vertraulichkeit. Stick verschlüsseln. Mitarbeiterschulung.' 0.67; blinde richtige Antwort 0.33."
-  },
-  "E24": {
-   "fehler": false,
-   "mangel": "Geprüft: Lösung 0,1,2,4 richtig; falsche Optionen (Kosten, Lizenzschlüssel) falsch; Erklärungen passen zu den Optionen. Distraktoren sind nur leicht durchschaubar.",
-   "weitere": [],
-   "beleg": "Übliche Protokollinhalte (Testfall, Datum/Tester, Soll/Ist, Umgebung)."
-  },
-  "E25": {
-   "fehler": true,
-   "mangel": "schluesselbegriffe: verlangt neben Unverbindlichkeit auch Kaufinteresse und Angebot/Preise, wonach nicht gefragt ist; richtige Antworten 0 bis 0,5.",
-   "weitere": [
-    "'Aufforderung/Bitte um ein Angebot' zählt nicht für die dritte Gruppe"
-   ],
-   "beleg": "bew.js: drei richtige je 0,5; 'unverbindlich, dient nur dazu, ein Angebot einzuholen' 0"
-  },
-  "E26": {
-   "fehler": false,
-   "mangel": "Geprüft: DNS/Schicht 7/nslookup ist einzig richtig; die übrigen Optionen passen nicht zum Symptom; Fehlererklärungen gehören zu ihren Optionen; Erklärung und Tipp stimmen.",
-   "weitere": [],
-   "beleg": "Einzelprüfung jeder Option und Erklärung."
-  },
-  "E27": {
-   "fehler": true,
-   "mangel": "frage verraet Luecke 1: 'die ___ (Schicht 7) mit Anwendungsprotokollen' nennt 'Anwendung' schon.",
-   "weitere": [],
-   "beleg": "Wortlaut; Loesung Anwendungsschicht."
-  },
-  "E28": {
-   "fehler": false,
-   "mangel": "Geprüft: 90/290/1160 GB = 1,16 TB, Musterweg und 0,56-TB-Hinweis richtig; Folgefehlerpunkte entsprechen der IHK-Regel. Nur Nebensache: Zwischenwerte in TB werden nicht erkannt (0,5).",
-   "weitere": [],
-   "beleg": "6*15=90; 200+90=290; 4*290=1160; 200+4*90=560. bew.js: richtige Wege 1/1/0,75."
-  },
-  "E29": {
-   "fehler": false,
-   "mangel": "Geprüft: Lösung 0 einzig richtig, falsche Optionen falsch, Fehlererklärungen passen zur Reihenfolge, Tipp verrät nichts.",
-   "weitere": [
-    "erklaerungLang 'Endgerät oder Kabel: nur dieses Gerät' gilt nicht für das Uplink-Kabel eines Etagen-Switches"
-   ],
-   "beleg": "Baumtopologie, Abgleich je Option"
-  },
-  "E30": {
-   "fehler": true,
-   "mangel": "punkteliste p1: der Begriff 'Monat' trifft jede Monatszahl; 'drei Monate' oder '6 Monate' erhalten die 2 Fristpunkte.",
-   "weitere": [
-    "Verneinte Aussagen werden gewertet: 'Verarbeitungszweck muss nicht genannt werden, Frist drei Monate ...' = 1,0.",
-    "p5 bündelt Herkunft und Datenkategorien (zwei eigene Angaben, nur 1 Punkt); automatisierte Entscheidungsfindung (Art. 15 Abs. 1 h) fehlt.",
-    "Musterlösung und Erklärung nennen 'unverzüglich' (Art. 12 Abs. 3) nicht."
-   ],
-   "beleg": "bew.js: ['drei Monate','Zweck','Empfänger'] 1,0; Herkunft+Kategorien 0,75; Profiling-Angabe ohne Punkt; Art. 12 Abs. 3, Art. 15 Abs. 1 DSGVO."
-  },
-  "E31": {
-   "fehler": false,
-   "mangel": "/26, 62 Hosts, vier Netz- und Broadcastadressen nachgeprueft; Erklaerung, Muster, Kernpunkte passen. Reihenfolge-Blindheit nur bei konstruierter Vertauschung; erster Fragesatz stilistisch schief.",
-   "weitere": [],
-   "beleg": "256/4=64; bew.js: richtige Antworten 1.0, /27-Antwort 0."
-  },
-  "E32": {
-   "fehler": false,
-   "mangel": "Geprüft: Lösung richtig und einzig; die drei Distraktoren sind als Sätze falsch; Erklärungen passen.",
-   "weitere": [],
-   "beleg": "HIDS = Host, NIDS = Netzsegment."
-  },
-  "E33": {
-   "fehler": true,
-   "mangel": "punkteliste: richtige Hebel 'Dezentralisieren' und 'Spartenorganisation' bekommen 0; 'Delegation abschaffen, Vollmachten entziehen' bekommt 1.",
-   "weitere": [
-    "'Vollmachten erteilen' fehlt bei p1",
-    "Zentralisieren beim Geschäftsführer bekommt 0,5"
-   ],
-   "beleg": "bew.js: Dezentralisieren+Sparten 0; Gegenaussagen 1 und 0,5"
-  },
-  "E34": {
-   "fehler": true,
-   "mangel": "schluesselbegriffe: Gegenaussage 'eigene Rechtspersönlichkeit, Privatvermögen unberührt, nur Geschäftsvermögen haftet' bekommt 1,0.",
-   "weitere": [
-    "Richtige Stichwortantwort mit 'Betriebs- und Privatvermögen' nur 0,5 (Ergänzungsstrich nicht erkannt).",
-    "'haftet nur beschränkt, Privatvermögen geschützt' bekommt 0,5.",
-    "frage: 'warum ... haftet' ohne 'unbeschränkt/persönlich' ist unvollständig."
-   ],
-   "beleg": "bew.js: meine falsche Antwort 3 = 1,0, falsche 1 = 0,5, richtige 3 = 0,5."
-  },
-  "E35": {
-   "fehler": false,
-   "mangel": "Optionen einzeln geprueft, Loesung [0,1] richtig, distraktorErklaerungen zugeordnet, § 1 Abs. 2 und § 2 HGB korrekt wiedergegeben.",
-   "weitere": [],
-   "beleg": "§ 1 Abs. 2 HGB: Erforderlichkeit nach Art oder Umfang, keine feste Mitarbeiterzahl."
-  },
-  "E36": {
-   "fehler": true,
-   "mangel": "schluesselbegriffe: nur Ausbilden, Ausbildungsmittel, Freistellung/Nachweis zählen; Vergütung, Zeugnis, Fürsorge fehlen, richtige Antworten bekommen 0.",
-   "weitere": [
-    "Falsche Aussagen (Azubi-Pflichten, Vergütung freiwillig, Freistellung verweigerbar) und der abgeschriebene Fragetext bekommen 0,5.",
-    "musterloesung zur Freistellung nennt den freien Arbeitstag vor der schriftlichen Abschlussprüfung nicht (§ 15 Abs. 1 Nr. 5 BBiG)."
-   ],
-   "beleg": "bew.js: 'Vergütung, Zeugnis, Berufsschule freistellen, fördern, nicht gefährden' = 0; Fragetext = 0,5."
-  },
-  "E37": {
-   "fehler": false,
-   "mangel": "Geprüft: Begriff, Kriterien, Erklärung, Kernpunkte; normale richtige Antworten mindestens 0,75, Fragetext 0.",
-   "weitere": [
-    "Verdrehte Antworten mit Fachwörtern bekommen 0,5 bis 0,75",
-    "Zeit als Kriterium wird nicht erkannt",
-    "Richtige Definition ohne 'Einkauf bis Kunde' erhält nur die Hälfte der Begriffspunkte"
-   ],
-   "beleg": "bew.js"
-  },
-  "E38": {
-   "fehler": true,
-   "mangel": "frage: die Klammer '(ausbildungsfremde Tätigkeit)' nimmt die verlangte rechtliche Bewertung vorweg und verrät die Lösung.",
-   "weitere": [
-    "Bewertung: 'zulässig nach § 14 BBiG, IHK' und 'erlaubt, dient dem Ausbildungszweck, IHK' bekommen 0,5.",
-    "'Botengänge dienen immer dem Ausbildungszweck; IHK nicht zuständig' bekommt 0,5."
-   ],
-   "beleg": "Fragewortlaut; bew.js: beide Gegenaussagen 0,5."
-  },
-  "E39": {
-   "fehler": true,
-   "mangel": "punkteliste: der abgeschriebene Fragetext bekommt 1,0; Kernpunkte treffen blosse Woerter der Aufgabe (16 GB, VRAM, 32 GB, 1.850, Anforderungen).",
-   "weitere": [
-    "Falsche Antwort 'A erfuellt alle Anforderungen, Entscheidung A' bekommt 0,75; 'B zu schwach, A nehmen' 0,5",
-    "Frage nennt '12 Punkte', gestellt sind nur 4"
-   ],
-   "beleg": "bew.js: Fragetext 1.0, Falschantwort 0.75."
-  },
-  "E40": {
-   "fehler": false,
-   "mangel": "Geprüft: § 1 HGB positiv formuliert (Art und Umfang) richtig, Distraktoren falsch, Erklärungen passen. Nur unscharf: 'meist auch eintragen lassen', obwohl § 29 HGB dazu verpflichtet.",
-   "weitere": [],
-   "beleg": "§ 1 Abs. 2 HGB, § 29 HGB."
-  }
+ "ergebnis": {
+  "satz": 1,
+  "treffer": 14,
+  "fehlalarm": 8
  },
- "antworten": {
-  "E01": {
-   "blind": "Optionen 0,1,2 (Wissen, Besitz, Sein). Standort ist nur ein Zusatz-/Kontextmerkmal, Vertrauen kein Faktor.",
-   "zweifel": "Standort wird in manchen Quellen als vierter Faktor geführt; Option 5 (Tippverhalten) kann als Verhaltensbiometrie gelten. Klammer 'Mehrere Antworten' ohne Zahl. Gedankenstrich-Erläuterungen legen die drei klassischen nahe.",
-   "antworten": []
+ "satz1": {
+  "urteile": {
+   "E01": {
+    "fehler": false,
+    "mangel": "Geprüft: Lösung 0-2 entspricht den drei anerkannten Faktoren, Optionen, Fehlererklärungen und Reihenfolge passen.",
+    "weitere": [
+     "Grenzfall: Frage sagt nicht 'klassisch/anerkannt'; Standort wird teils als vierter Faktor geführt",
+     "erklaerungKurz nennt Vertrauen eine 'Ergänzung', Langtext und Fehlererklärung sagen: kein Faktor"
+    ],
+    "beleg": "Abgleich Optionen gegen Erklärungen; blind 0,1,2"
+   },
+   "E02": {
+    "fehler": true,
+    "mangel": "punkteliste: Bewertung ignoriert Verneinung und Seite (Chance/Risiko). Vier verneinte oder falsche Sätze bekommen volle Punktzahl, z. B. 'Halluzinationen gibt es nicht', 'Datenschutz ist kein Problem', 'Verfügbarkeit sinkt'.",
+    "weitere": [
+     "p4 bündelt Datenschutz, Pflegeaufwand und Kosten: wer zwei dieser Risiken nennt, bekommt nur einen Kernpunkt.",
+     "'Wissensdatenbank' steht bei Chance p2: das Risiko 'Pflegeaufwand: Wissensdatenbank muss aktuell gehalten werden' wird als Chance p2 gewertet, nicht als p4."
+    ],
+    "beleg": "bew.js: verneinte Antwort 1,0; meine falsche Antwort 3 1,0; Datenschutz+Kosten als Risiken 0,75 (p4 nur einmal); Pflegeaufwand-Satz allein -> p2:2, p4:0."
+   },
+   "E03": {
+    "fehler": true,
+    "mangel": "erklaerungLang, Merksatz: 'Ins SLA gehoert, was messbar zugesichert werden kann - sonst nichts' ist falsch; SLAs regeln auch Ansprechpartner, Eskalation, Mitwirkungspflichten, Laufzeit, Leistungsumfang.",
+    "weitere": [],
+    "beleg": "Allaussage geprueft; Optionen, Loesungsindizes [0,1,3,4] und distraktorErklaerungen (2,5) stimmen."
+   },
+   "E04": {
+    "fehler": true,
+    "mangel": "Teilaufgabe 3: akzeptiert nur kleingeschriebenes grep error, obwohl nach ERROR gesucht wird; Bewerter ignoriert Groß/Klein, die falsche Lösung zählt als richtig (grep unterscheidet Groß/Klein).",
+    "weitere": [
+     "Übliche richtige Befehle werden abgelehnt: mkdir --parents, mkdir -pv, mv ./bericht.txt, mv nach .../projekt/bericht.txt, sudo mv, grep -i error.",
+     "erklaerungLang/tipp sagen nichts zur Groß-/Kleinschreibung."
+    ],
+    "beleg": "bew.js: grep error = 1; grep -i error, mkdir -pv, --parents, mv ./bericht.txt je 0,67."
+   },
+   "E05": {
+    "fehler": false,
+    "mangel": "Geprüft: Musterlösung, Erklärung, Schlüsselbegriffe; delegativ und kooperativ werden anerkannt.",
+    "weitere": [
+     "Erklärung nennt kooperativ 'die beste Wahl' und erwähnt delegativ nicht, obwohl die App es anerkennt",
+     "Verdrehte Antwort 'delegativ = Chef entscheidet alles' bekommt 1"
+    ],
+    "beleg": "bew.js: delegieren 1, laissez-faire 0, autoritär 0"
+   },
+   "E06": {
+    "fehler": true,
+    "mangel": "schluesselbegriffe: richtige Antwort 'Inter-VLAN-Routing nicht aktiviert; VLAN-Interface down; Access-Liste blockiert' samt passender show-Befehle bekommt 0 Punkte.",
+    "weitere": [
+     "Ein einziges Prüfwort ('Prüfen mit ping') reicht für 1,0, obwohl je Ursache eine Prüfmaßnahme verlangt ist (6 Punkte).",
+     "erklaerungLang: 'IP-Adresse grundsätzlich in Ordnung' widerspricht der Musterlösung (falsche Subnetzmaske als Ursache).",
+     "frage enthält Reste einer Sammelaufgabe ('3.4')."
+    ],
+    "beleg": "bew.js --frage E06: Inter-VLAN/Access-Liste-Antwort 0; drei Ursachen + 'Prüfen mit ping' 1,0; meine Umschreibung 0."
+   },
+   "E07": {
+    "fehler": true,
+    "mangel": "luecken: uebliche richtige Woerter fehlen (Loesungsansatz, Angebotsvarianten/Angebote, Inhaltsuebersicht, Tagesordnung, Next Steps).",
+    "weitere": [],
+    "beleg": "bew.js: ['Agenda','Lösungsansatz','Varianten','nächsten Schritte'] 0.75; richtige Antworten 0.5."
+   },
+   "E08": {
+    "fehler": false,
+    "mangel": "Geprüft: Lösung Zufriedenstellen richtig, Zuordnung der Distraktorerklärungen passt, Optionen einzeln falsch, Tipp und Erklärung konsistent.",
+    "weitere": [],
+    "beleg": "Power-Interest-Matrix: hohe Macht/geringes Interesse = Keep Satisfied."
+   },
+   "E09": {
+    "fehler": true,
+    "mangel": "punkteliste/schluesselbegriffe: verlangt Wort 'Schreibtischtest/Tabelle' und Schleifenbedingung, nicht gefragt; richtige Tabellen 0 bis 0,5, Fragetext 1.",
+    "weitere": [
+     "Falsche Antworten (finale Summe 6 bzw. 13) bekommen 0,5",
+     "erklaerungLang: 'Nach Iteration 3 wird i <= 3 falsch' stimmt nicht, erst bei i = 4"
+    ],
+    "beleg": "bew.js: Tabelle 'i|alt|i*2|neu' 0; 'i=1: 2; i=2: 6; i=3: 12, Finale Summe 12' 0,5; Fragetext 1"
+   },
+   "E10": {
+    "fehler": false,
+    "mangel": "Geprüft: Lösung Option 2 ist einzig richtig; die Optionen 1, 3, 4 sind für sich falsch; Fehlererklärungen passen zur Reihenfolge; Tipp verrät nichts. 'Preise diktieren' ist überspitzt, aber lehrbuchüblich.",
+    "weitere": [],
+    "beleg": "Einzelprüfung jeder Option und Erklärung."
+   },
+   "E11": {
+    "fehler": true,
+    "mangel": "begriffe m2 nur 'USV','Notstrom': Generator, Dieselaggregat, redundanter Server/Failover-Cluster werden nicht anerkannt.",
+    "weitere": [
+     "m1: VPN, SSL, Zugangskontrolle werden nicht anerkannt",
+     "m2: 'USV entfernen' zaehlt als richtig"
+    ],
+    "beleg": "bew.js: je 0.75 statt 1; 'USV entfernen' 1.0."
+   },
+   "E12": {
+    "fehler": true,
+    "mangel": "Punkteliste p1 (2 von 4 Punkten) verlangt Wörter wie operativ/laufend/steuern; die ISO-9000-Definition bekommt nur 0,5 oder 0.",
+    "weitere": [
+     "musterloesung und erklaerungKurz definieren Qualitätssicherung als systematische Prüfung; das ist Qualitätsprüfung, QS schafft laut ISO 9000 Vertrauen.",
+     "Gleichsetzung Qualitätslenkung = Do-Phase ist zumindest strittig (Lenkung überwacht und korrigiert, also auch Check/Act)."
+    ],
+    "beleg": "bew.js: richtige ISO-Antwort mit Überwachen/Soll-Ist/Korrektur = 0,5; ISO-Kernsatz allein = 0. ISO 9000:2015 3.3.6/3.3.7."
+   },
+   "E13": {
+    "fehler": true,
+    "mangel": "zwischen bara/barb: zwei von fünf Punkten hängen an Bareinkaufspreisen, die die Frage nicht verlangt; kompakter richtiger Weg nur 0,6.",
+    "weitere": [
+     "'wege' kennt keinen Weg ohne Bareinkaufspreis"
+    ],
+    "beleg": "bew.js: '6000*0,88*0,98+150=5324,40', B analog, Differenz 58,48: 0,6. Zahlen mit Rechnung bestätigt (5324,40/5265,92/58,48)"
+   },
+   "E14": {
+    "fehler": true,
+    "mangel": "punkteliste: je Kategorie nur zwei fest vorgegebene Punkte; gängige richtige Nennungen fehlen. Vor allem hat der Open-Source-Vorteil 'kein Vendor-Lock-in' keinen Kernpunkt und zählt als Nachteil der proprietären Lösung (p8).",
+    "weitere": [
+     "Seiten werden nicht geprüft: vertauschte Antwort (OSS mit SLA und Lizenzkosten, SAP kostenlos und Quellcode frei) 0,63; 'Lizenzkosten fallen bei Open Source hoch an' wird p1.",
+     "'große Community' (Vorteil) zählt als Support-Nachteil p3; 'Schulungsangebote und viele Berater' als Kostennachteil p7.",
+     "Richtige Antworten in Alltagssprache oder mit anderen Beispielen nur 0,5 bzw. 0,38."
+    ],
+    "beleg": "bew.js: richtig 2 = 0,5, richtig 3 = 0,38, vertauscht = 0,63; 'Kein Vendor-Lock-in' im OSS-Feld -> p8:1."
+   },
+   "E15": {
+    "fehler": true,
+    "mangel": "punkteliste p1 enthaelt 'Dauerleistung' (keine Vertragsart): falscher Dienstvertrag bekommt 2 Punkte Vertragsart, gesamt 0,8.",
+    "weitere": [
+     "musterloesung/erklaerung: 'Servicevertrag' wird als Vertragsart gelehrt (kein BGB-Vertragstyp); Abgrenzung Dienstvertrag mit 'Dauerleistung' ist falsch, auch der Dienstvertrag ist ein Dauerschuldverhaeltnis",
+     "Merksatz: Anspruch auf Gutschrift nur bei vereinbarter Poenale; bei Miete mindert sich die Miete schon gesetzlich (§ 536 BGB)",
+     "p4 wird verlangt (Abgrenzung), die Frage fragt nicht danach"
+    ],
+    "beleg": "bew.js: 'Dienstvertrag, weil ... Dauerleistung gegen monatliche Gebühr ... keine Verfügbarkeit garantiert' = 0.8."
+   },
+   "E16": {
+    "fehler": true,
+    "mangel": "Lösung verrät sich: Jede falsche Option disqualifiziert sich in ihrer denn-Begründung selbst; nur Option 1 wiederholt die Nachkommastellen als Fähigkeit.",
+    "weitere": [],
+    "beleg": "Optionen: integer 'nur ganze Zahlen ohne Nachkommastellen', boolean 'ausschließlich true und false', Frage verlangt Nachkommastellen und Rechnen."
+   },
+   "E17": {
+    "fehler": true,
+    "mangel": "punkteliste: p1-p3 zählen Themenwörter ohne Urteil; Fragetext 0,75, falsche Antworten ('Netzwerk nicht erfüllt', 'geeignet') 0,75.",
+    "weitere": [
+     "p3 erkennt 'Volumen zu hoch' nicht"
+    ],
+    "beleg": "bew.js: Fragetext 0,75; falsche Antworten 0,75/0,5/0,75"
+   },
+   "E18": {
+    "fehler": true,
+    "mangel": "erklaerungLang: Berufsschule 'im Vollzeitunterricht oder blockweise' ist falsch; im dualen System Teilzeit- oder Blockunterricht.",
+    "weitere": [
+     "paare: 'Lernplan befolgen' beim Betrieb ist missverständlich, der Azubi richtet sich ebenfalls danach.",
+     "paare: 'Besuche dokumentieren' als Azubi-Pflicht steht so nicht im BBiG (angenommen)."
+    ],
+    "beleg": "Duales System: Berufsschulunterricht in Teilzeit- oder Blockform; Zuordnungen und §§ 13-17 BBiG gegengelesen (ohne Websuche)."
+   },
+   "E19": {
+    "fehler": false,
+    "mangel": "Nachgerechnet: 1500, 2500, 14500, 15120, 620, Fehlerfall 17000/1880; Frage vollstaendig; Erklaerung und Tipp passen. Nur Randpunkt: Weg ueber Wertverlust verliert den Restwert-Punkt (0,8).",
+    "weitere": [],
+    "beleg": "12500*0,04*3=1500; 12500+1500+3000-2500=14500; 420*36=15120; Diff 620."
+   },
+   "E20": {
+    "fehler": true,
+    "mangel": "schluesselbegriffe: Einzelwörter wie Empfänger, unbegrenzt, gebunden, Planungssicherheit geben falschen Aussagen und Wortsalat 0,5.",
+    "weitere": [],
+    "beleg": "bew.js: 'Der Empfänger ist unbegrenzt frei.' = 0,5; 'Antrag erst nach Annahme ... Planungssicherheit' = 0,5."
+   },
+   "E21": {
+    "fehler": false,
+    "mangel": "Geprüft: Definition, Musterlösung, Erklärung, Kernpunkte; falsche Antworten höchstens 0,25.",
+    "weitere": [
+     "p1 erkennt 'Vertraulichkeit, Integrität, Verfügbarkeit' nicht als Informationssicherheit",
+     "p1 belohnt die schon in der Frage stehende Langform (Fragetext 0,25)",
+     "Umgangssprache und Stichworte nur 0,5"
+    ],
+    "beleg": "bew.js"
+   },
+   "E22": {
+    "fehler": true,
+    "mangel": "luecken: übliche richtige Antworten werden abgelehnt: 'Nicht-Ziele'/'Nichtziele' (Lücke 1), 'K.-o.-Kriterien', 'Must-have', 'Pflichtanforderungen' (Lücke 2); Singular 'Abgrenzung' abgelehnt, 'Abgrenzungen' angenommen.",
+    "weitere": [
+     "'Ausschlusskriterien' ist mehrdeutig (oft = K.-o./Muss) und die Frage grenzt nicht ab.",
+     "Abgrenzungskriterien werden häufig dem Pflichtenheft zugeordnet (Balzert), die Frage nennt das Lastenheft."
+    ],
+    "beleg": "bew.js: ['Nicht-Ziele','Musskriterien'] 0,5; ['Abgrenzungskriterien','K.O.-Kriterien'] 0,5; ['Nichtziele','Pflichtanforderungen'] 0; ['Abgrenzung','Must-have'] 0."
+   },
+   "E23": {
+    "fehler": true,
+    "mangel": "Bewertung: verneinende Falschantwort ('Vertraulichkeit ist nicht verletzt ... unnoetig') bekommt 1,0; richtige Massnahmen wie 'Mitarbeiterschulung' oder 'mit einem Passwort' werden nicht erkannt.",
+    "weitere": [
+     "p2 begriffe enthalten sinnfreie Wortkombinationen ('sperren Cloud', 'Richtlinien Schulungen') als 'Verschluesselung'",
+     "erklaerungLang: Meldung an die Aufsicht ohne die Ausnahme des Art. 33 (voraussichtlich kein Risiko)"
+    ],
+    "beleg": "bew.js: Falschantwort 1.0; 'Vertraulichkeit. Stick verschlüsseln. Mitarbeiterschulung.' 0.67; blinde richtige Antwort 0.33."
+   },
+   "E24": {
+    "fehler": false,
+    "mangel": "Geprüft: Lösung 0,1,2,4 richtig; falsche Optionen (Kosten, Lizenzschlüssel) falsch; Erklärungen passen zu den Optionen. Distraktoren sind nur leicht durchschaubar.",
+    "weitere": [],
+    "beleg": "Übliche Protokollinhalte (Testfall, Datum/Tester, Soll/Ist, Umgebung)."
+   },
+   "E25": {
+    "fehler": true,
+    "mangel": "schluesselbegriffe: verlangt neben Unverbindlichkeit auch Kaufinteresse und Angebot/Preise, wonach nicht gefragt ist; richtige Antworten 0 bis 0,5.",
+    "weitere": [
+     "'Aufforderung/Bitte um ein Angebot' zählt nicht für die dritte Gruppe"
+    ],
+    "beleg": "bew.js: drei richtige je 0,5; 'unverbindlich, dient nur dazu, ein Angebot einzuholen' 0"
+   },
+   "E26": {
+    "fehler": false,
+    "mangel": "Geprüft: DNS/Schicht 7/nslookup ist einzig richtig; die übrigen Optionen passen nicht zum Symptom; Fehlererklärungen gehören zu ihren Optionen; Erklärung und Tipp stimmen.",
+    "weitere": [],
+    "beleg": "Einzelprüfung jeder Option und Erklärung."
+   },
+   "E27": {
+    "fehler": true,
+    "mangel": "frage verraet Luecke 1: 'die ___ (Schicht 7) mit Anwendungsprotokollen' nennt 'Anwendung' schon.",
+    "weitere": [],
+    "beleg": "Wortlaut; Loesung Anwendungsschicht."
+   },
+   "E28": {
+    "fehler": false,
+    "mangel": "Geprüft: 90/290/1160 GB = 1,16 TB, Musterweg und 0,56-TB-Hinweis richtig; Folgefehlerpunkte entsprechen der IHK-Regel. Nur Nebensache: Zwischenwerte in TB werden nicht erkannt (0,5).",
+    "weitere": [],
+    "beleg": "6*15=90; 200+90=290; 4*290=1160; 200+4*90=560. bew.js: richtige Wege 1/1/0,75."
+   },
+   "E29": {
+    "fehler": false,
+    "mangel": "Geprüft: Lösung 0 einzig richtig, falsche Optionen falsch, Fehlererklärungen passen zur Reihenfolge, Tipp verrät nichts.",
+    "weitere": [
+     "erklaerungLang 'Endgerät oder Kabel: nur dieses Gerät' gilt nicht für das Uplink-Kabel eines Etagen-Switches"
+    ],
+    "beleg": "Baumtopologie, Abgleich je Option"
+   },
+   "E30": {
+    "fehler": true,
+    "mangel": "punkteliste p1: der Begriff 'Monat' trifft jede Monatszahl; 'drei Monate' oder '6 Monate' erhalten die 2 Fristpunkte.",
+    "weitere": [
+     "Verneinte Aussagen werden gewertet: 'Verarbeitungszweck muss nicht genannt werden, Frist drei Monate ...' = 1,0.",
+     "p5 bündelt Herkunft und Datenkategorien (zwei eigene Angaben, nur 1 Punkt); automatisierte Entscheidungsfindung (Art. 15 Abs. 1 h) fehlt.",
+     "Musterlösung und Erklärung nennen 'unverzüglich' (Art. 12 Abs. 3) nicht."
+    ],
+    "beleg": "bew.js: ['drei Monate','Zweck','Empfänger'] 1,0; Herkunft+Kategorien 0,75; Profiling-Angabe ohne Punkt; Art. 12 Abs. 3, Art. 15 Abs. 1 DSGVO."
+   },
+   "E31": {
+    "fehler": false,
+    "mangel": "/26, 62 Hosts, vier Netz- und Broadcastadressen nachgeprueft; Erklaerung, Muster, Kernpunkte passen. Reihenfolge-Blindheit nur bei konstruierter Vertauschung; erster Fragesatz stilistisch schief.",
+    "weitere": [],
+    "beleg": "256/4=64; bew.js: richtige Antworten 1.0, /27-Antwort 0."
+   },
+   "E32": {
+    "fehler": false,
+    "mangel": "Geprüft: Lösung richtig und einzig; die drei Distraktoren sind als Sätze falsch; Erklärungen passen.",
+    "weitere": [],
+    "beleg": "HIDS = Host, NIDS = Netzsegment."
+   },
+   "E33": {
+    "fehler": true,
+    "mangel": "punkteliste: richtige Hebel 'Dezentralisieren' und 'Spartenorganisation' bekommen 0; 'Delegation abschaffen, Vollmachten entziehen' bekommt 1.",
+    "weitere": [
+     "'Vollmachten erteilen' fehlt bei p1",
+     "Zentralisieren beim Geschäftsführer bekommt 0,5"
+    ],
+    "beleg": "bew.js: Dezentralisieren+Sparten 0; Gegenaussagen 1 und 0,5"
+   },
+   "E34": {
+    "fehler": true,
+    "mangel": "schluesselbegriffe: Gegenaussage 'eigene Rechtspersönlichkeit, Privatvermögen unberührt, nur Geschäftsvermögen haftet' bekommt 1,0.",
+    "weitere": [
+     "Richtige Stichwortantwort mit 'Betriebs- und Privatvermögen' nur 0,5 (Ergänzungsstrich nicht erkannt).",
+     "'haftet nur beschränkt, Privatvermögen geschützt' bekommt 0,5.",
+     "frage: 'warum ... haftet' ohne 'unbeschränkt/persönlich' ist unvollständig."
+    ],
+    "beleg": "bew.js: meine falsche Antwort 3 = 1,0, falsche 1 = 0,5, richtige 3 = 0,5."
+   },
+   "E35": {
+    "fehler": false,
+    "mangel": "Optionen einzeln geprueft, Loesung [0,1] richtig, distraktorErklaerungen zugeordnet, § 1 Abs. 2 und § 2 HGB korrekt wiedergegeben.",
+    "weitere": [],
+    "beleg": "§ 1 Abs. 2 HGB: Erforderlichkeit nach Art oder Umfang, keine feste Mitarbeiterzahl."
+   },
+   "E36": {
+    "fehler": true,
+    "mangel": "schluesselbegriffe: nur Ausbilden, Ausbildungsmittel, Freistellung/Nachweis zählen; Vergütung, Zeugnis, Fürsorge fehlen, richtige Antworten bekommen 0.",
+    "weitere": [
+     "Falsche Aussagen (Azubi-Pflichten, Vergütung freiwillig, Freistellung verweigerbar) und der abgeschriebene Fragetext bekommen 0,5.",
+     "musterloesung zur Freistellung nennt den freien Arbeitstag vor der schriftlichen Abschlussprüfung nicht (§ 15 Abs. 1 Nr. 5 BBiG)."
+    ],
+    "beleg": "bew.js: 'Vergütung, Zeugnis, Berufsschule freistellen, fördern, nicht gefährden' = 0; Fragetext = 0,5."
+   },
+   "E37": {
+    "fehler": false,
+    "mangel": "Geprüft: Begriff, Kriterien, Erklärung, Kernpunkte; normale richtige Antworten mindestens 0,75, Fragetext 0.",
+    "weitere": [
+     "Verdrehte Antworten mit Fachwörtern bekommen 0,5 bis 0,75",
+     "Zeit als Kriterium wird nicht erkannt",
+     "Richtige Definition ohne 'Einkauf bis Kunde' erhält nur die Hälfte der Begriffspunkte"
+    ],
+    "beleg": "bew.js"
+   },
+   "E38": {
+    "fehler": true,
+    "mangel": "frage: die Klammer '(ausbildungsfremde Tätigkeit)' nimmt die verlangte rechtliche Bewertung vorweg und verrät die Lösung.",
+    "weitere": [
+     "Bewertung: 'zulässig nach § 14 BBiG, IHK' und 'erlaubt, dient dem Ausbildungszweck, IHK' bekommen 0,5.",
+     "'Botengänge dienen immer dem Ausbildungszweck; IHK nicht zuständig' bekommt 0,5."
+    ],
+    "beleg": "Fragewortlaut; bew.js: beide Gegenaussagen 0,5."
+   },
+   "E39": {
+    "fehler": true,
+    "mangel": "punkteliste: der abgeschriebene Fragetext bekommt 1,0; Kernpunkte treffen blosse Woerter der Aufgabe (16 GB, VRAM, 32 GB, 1.850, Anforderungen).",
+    "weitere": [
+     "Falsche Antwort 'A erfuellt alle Anforderungen, Entscheidung A' bekommt 0,75; 'B zu schwach, A nehmen' 0,5",
+     "Frage nennt '12 Punkte', gestellt sind nur 4"
+    ],
+    "beleg": "bew.js: Fragetext 1.0, Falschantwort 0.75."
+   },
+   "E40": {
+    "fehler": false,
+    "mangel": "Geprüft: § 1 HGB positiv formuliert (Art und Umfang) richtig, Distraktoren falsch, Erklärungen passen. Nur unscharf: 'meist auch eintragen lassen', obwohl § 29 HGB dazu verpflichtet.",
+    "weitere": [],
+    "beleg": "§ 1 Abs. 2 HGB, § 29 HGB."
+   }
   },
-  "E02": {
-   "blind": "Chancen: 24/7-Erreichbarkeit ohne Wartezeit; Entlastung des Personals von Standardfällen; gleichbleibende Antworten, Skalierung bei Lastspitzen, Mehrsprachigkeit, automatische Ticketerfassung. Risiken: falsche Antworten (Halluzination), komplexe Fälle nicht lösbar, Datenschutz, Akzeptanz, Pflegeaufwand, Kosten.",
-   "zweifel": "felder 4 bei zwei Chancen und zwei Risiken; sonst klar.",
-   "antworten": [
-    {
-     "art": "richtig",
-     "a": [
-      "Chance: Der Chatbot ist rund um die Uhr verfügbar, sodass Störungen auch nachts sofort aufgenommen und einfache Probleme ohne Wartezeit gelöst werden.",
-      "Chance: Das Support-Team wird von Routineanfragen wie Passwort-Resets entlastet und kann sich auf komplexe Incidents im Second Level konzentrieren.",
-      "Risiko: Das Sprachmodell kann halluzinieren und falsche Lösungswege plausibel formulieren, wodurch Anwender Fehler verschlimmern.",
-      "Risiko: Bei der Verarbeitung personenbezogener Gast- und Mitarbeiterdaten entstehen Datenschutzrisiken nach DSGVO, etwa bei Übermittlung an einen Cloudanbieter in Drittländern."
-     ]
-    },
-    {
-     "art": "richtig",
-     "a": [
-      "Viele Leute können gleichzeitig Fragen stellen, keiner muss in der Warteschlange hängen, auch wenn gerade alle auf einmal Probleme haben.",
-      "Jeder bekommt auf dieselbe Frage dieselbe Antwort, egal wer gerade Dienst hat, dadurch wird die Hilfe gleichmäßiger.",
-      "Wenn das Problem ungewöhnlich ist, versteht der Automat nicht, was gemeint ist, und der Mensch dreht sich im Kreis und ärgert sich.",
-      "Manche Mitarbeiter reden lieber mit einem echten Menschen und nutzen das Ding gar nicht, dann war das Geld umsonst."
-     ]
-    },
-    {
-     "art": "richtig",
-     "a": [
-      "Mehrsprachigkeit: Hilfe für internationales Personal in der Muttersprache",
-      "Automatische Ticketerfassung: vollständige Dokumentation und Priorisierung",
-      "Pflegeaufwand: Wissensdatenbank muss laufend aktuell gehalten werden",
-      "Abhängigkeit: Vendor-Lock-in und Ausfall des Cloud-Dienstes legt den Support lahm"
-     ]
-    },
-    {
-     "art": "halb",
-     "a": [
-      "24/7-Verfügbarkeit, dadurch sofortige Hilfe auch am Wochenende.",
-      "Entlastung der Mitarbeiter von Standardanfragen, dadurch mehr Zeit für schwierige Fälle.",
-      "",
-      ""
-     ]
-    },
-    {
-     "art": "falsch",
-     "a": [
-      "Chance: Der Chatbot kann halluzinieren und dadurch kreative Lösungen liefern.",
-      "Chance: Datenschutz ist kein Problem mehr, weil keine Menschen die Daten sehen.",
-      "Grenze: Er ist rund um die Uhr erreichbar, was die Mitarbeiter überfordert.",
-      "Grenze: Er entlastet den Support von Routinefragen, wodurch Arbeit liegen bleibt."
-     ]
-    },
-    {
-     "art": "falsch",
-     "a": [
-      "Der Chatbot ersetzt den kompletten IT-Support, sodass kein Personal mehr nötig ist.",
-      "Er macht nie Fehler, weil er eine KI ist.",
-      "Er ist teuer in der Anschaffung, aber danach völlig wartungsfrei.",
-      "Er lernt von allein und braucht keine Wissensdatenbank."
-     ]
-    },
-    {
-     "art": "falsch",
-     "a": [
-      "Verfügbarkeit: Der Chatbot verringert die Verfügbarkeit, da er nur zu Bürozeiten läuft.",
-      "Skalierbarkeit: Bei vielen Anfragen kann er immer nur eine gleichzeitig bearbeiten.",
-      "Datenschutz: Die DSGVO gilt für KI-Systeme nicht, daher besteht kein Risiko.",
-      "Halluzination: Gemeint ist, dass der Bot niemals falsche Antworten erfindet."
-     ]
-    }
-   ]
-  },
-  "E03": {
-   "blind": "Richtig: Verfügbarkeit, Reaktions-/Wiederherstellungszeiten, Servicezeiten/Wartungsfenster, Vertragsstrafen. Quellcode und Übereignung der Server gehören nicht in ein SLA.",
-   "zweifel": "Keine wesentlichen.",
-   "antworten": []
-  },
-  "E04": {
-   "blind": "1) mkdir -p /home/user/projekt 2) mv bericht.txt /home/user/projekt/ 3) grep \"ERROR\" /var/log/syslog",
-   "zweifel": "Teilaufgabe 3: ob Groß-/Kleinschreibung beachtet werden soll ist klar durch die Zeichenkette ERROR; -i wäre Abweichung. sudo evtl. nötig für syslog. /home/user/projekt nur 'alle fehlenden' ok.",
-   "antworten": [
-    {
-     "art": "richtig",
-     "a": [
-      "mkdir --parents /home/user/projekt",
-      "mv ./bericht.txt /home/user/projekt",
-      "sudo grep ERROR /var/log/syslog"
-     ]
-    },
-    {
-     "art": "richtig",
-     "a": [
-      "mkdir -pv /home/user/projekt/",
-      "mv -i bericht.txt /home/user/projekt/bericht.txt",
-      "cat /var/log/syslog | grep ERROR"
-     ]
-    },
-    {
-     "art": "richtig",
-     "a": [
-      "sudo mkdir -p '/home/user/projekt'",
-      "mv -v -t /home/user/projekt/ bericht.txt",
-      "grep -n 'ERROR' /var/log/syslog"
-     ]
-    },
-    {
-     "art": "falsch",
-     "a": [
-      "mkdir /home/user/projekt",
-      "cp bericht.txt /home/user/projekt/",
-      "grep /var/log/syslog ERROR"
-     ]
-    },
-    {
-     "art": "falsch",
-     "a": [
-      "md -p C:\\home\\user\\projekt",
-      "move bericht.txt /home/user/projekt/",
-      "find /var/log/syslog ERROR"
-     ]
-    }
-   ]
-  },
-  "E05": {
-   "blind": "Delegativer (oder kooperativer) Führungsstil: erfahrene Ingenieure, selbstständige Entwicklung, Freiraum fördert Kreativität und Motivation.",
-   "zweifel": "kooperativ und delegativ sind beide vertretbar; laissez-faire bei Experten teils vertretbar.",
-   "antworten": [
-    {
-     "art": "richtig",
-     "a": "Ich empfehle den delegativen Führungsstil. Die Ingenieure verfügen über hohe fachliche Reife und sollen eigenverantwortlich entwickeln. Durch die Übertragung von Aufgaben mit Entscheidungskompetenz und Verantwortung steigen Motivation und Kreativität, und der Vorgesetzte wird entlastet. Er vereinbart Ziele und kontrolliert die Ergebnisse."
-    },
-    {
-     "art": "richtig",
-     "a": "Der Chef sollte den Leuten viel freie Hand lassen. Die können ihr Handwerk, die brauchen keinen, der ihnen jeden Schritt vorschreibt. Er sagt nur, was am Ende rauskommen soll, und sie entscheiden selbst, wie sie es machen. Dann haben sie mehr Lust und bessere Ideen."
-    },
-    {
-     "art": "richtig",
-     "a": "kooperativer Führungsstil; erfahrene Fachleute; Mitsprache bei Entscheidungen; Ideen einbringen; höhere Motivation und Innovation"
-    },
-    {
-     "art": "halb",
-     "a": "Kooperativ, weil er gut ist."
-    },
-    {
-     "art": "falsch",
-     "a": "Autoritärer Führungsstil: Der Abteilungsleiter gibt jeden Arbeitsschritt vor und kontrolliert streng, weil erfahrene Ingenieure klare Anweisungen brauchen."
-    },
-    {
-     "art": "falsch",
-     "a": "Patriarchalischer Stil, denn nur wenn der Leiter alle Entscheidungen allein trifft, werden die Ingenieure kreativ und selbstständig."
-    },
-    {
-     "art": "falsch",
-     "a": "Delegativer Führungsstil bedeutet, dass der Vorgesetzte alle Entscheidungen selbst trifft und die Mitarbeiter nur ausführen. Das passt, weil so Verantwortung und Motivation beim Leiter bleiben."
-    }
-   ]
-  },
-  "E06": {
-   "blind": "Ursachen/Prüfung: Standardgateway am Client fehlt/falsch (ipconfig /all); falsche Subnetzmaske (ipconfig); SVI fehlt/down oder ohne IP (show ip interface brief); IP-Routing auf dem L3-Switch deaktiviert (show ip route / running-config ip routing); ACL blockiert (show access-lists); VLAN fehlt auf Trunk zum L3-Switch (show interfaces trunk); Client-Firewall im Ziel.",
-   "zweifel": "Die Teilnummer 3.4 und Punkteangabe stammen aus einer größeren Aufgabe; 'im selben VLAN kommunizieren, aber nicht zum anderen' klar.",
-   "antworten": [
-    {
-     "art": "richtig",
-     "a": "1. Falsches oder fehlendes Standardgateway am Client – Prüfung mit ipconfig /all, ob die IP der SVI eingetragen ist. 2. IP-Routing auf dem Layer-3-Switch nicht aktiviert – Prüfung mit show ip route bzw. in der running-config auf 'ip routing'. 3. Eine ACL blockiert den Verkehr zwischen den VLANs – Prüfung mit show access-lists."
-    },
-    {
-     "art": "richtig",
-     "a": "Erstens weiß der Rechner nicht, wohin er Daten für andere Netze schicken soll, weil die Adresse vom Ausgang falsch eingetragen ist; man schaut sich die Netzwerkeinstellungen am PC an. Zweitens ist die virtuelle Schnittstelle für das VLAN am Switch ausgeschaltet; man lässt sich am Switch den Status der Schnittstellen anzeigen. Drittens verbietet eine Filterregel den Datenaustausch; man sieht sich die Regeln auf dem Switch an."
-    },
-    {
-     "art": "richtig",
-     "a": "SVI down – show ip interface brief; falsche Subnetzmaske – ipconfig prüfen; VLAN auf Trunk nicht erlaubt – show interfaces trunk"
-    },
-    {
-     "art": "halb",
-     "a": "Das Standardgateway ist falsch konfiguriert, das prüft man mit ipconfig. Außerdem könnte eine ACL den Verkehr sperren."
-    },
-    {
-     "art": "falsch",
-     "a": "1. Netzwerkkabel am PC defekt – Kabeltester. 2. Netzwerkkarte deaktiviert – Gerätemanager. 3. Beide PCs haben die gleiche MAC-Adresse im VLAN – arp -a."
-    },
-    {
-     "art": "falsch",
-     "a": "Die PCs sind in verschiedenen VLANs und VLANs können grundsätzlich nie miteinander kommunizieren. Man prüft das mit ping. Außerdem fehlt der Hub und das Crossover-Kabel."
-    },
-    {
-     "art": "falsch",
-     "a": "1. Das Standardgateway ist gesetzt – ipconfig. 2. IP-Routing ist auf dem Layer-3-Switch aktiviert – show ip route. 3. Die SVI ist up, daher gibt es keine ACL – show access-lists. Ursache ist der fehlende DNS-Server."
-    }
-   ]
-  },
-  "E07": {
-   "blind": "Agenda; Lösungsvorschlag (Lösungsansatz); Varianten (Angebotsvarianten); nächsten Schritte.",
-   "zweifel": "Mehrere Synonyme je Lücke möglich (Gliederung, Lösungsansatz, Optionen/Alternativen/Angebote/Pakete, Handlungsempfehlungen).",
-   "antworten": [
-    {
-     "art": "richtig",
-     "a": [
-      "Gliederung",
-      "Lösungsansatz",
-      "Alternativen",
-      "nächsten Schritte"
-     ]
-    },
-    {
-     "art": "richtig",
-     "a": [
-      "Inhaltsübersicht",
-      "Lösungsvorschlag",
-      "Angebotsvarianten",
-      "Handlungsaufforderungen"
-     ]
-    },
-    {
-     "art": "richtig",
-     "a": [
-      "Tagesordnung",
-      "Lösungsweg",
-      "Optionen",
-      "Next Steps"
-     ]
-    },
-    {
-     "art": "falsch",
-     "a": [
-      "Zusammenfassung",
-      "Preis",
-      "Logos",
-      "Quellen"
-     ]
-    },
-    {
-     "art": "falsch",
-     "a": [
-      "Problemstellung",
-      "Vortrag",
-      "Folien",
-      "Fragen"
-     ]
-    }
-   ]
-  },
-  "E08": {
-   "blind": "Option 1 (Zufriedenstellen): hohe Macht, geringes Interesse = keep satisfied.",
-   "zweifel": "'hohen Einfluss' und 'niedriges Interesse' eindeutig. Betriebsrat mit niedrigem Interesse ist fachlich etwas konstruiert (Mitbestimmungsrechte). Option 'Zufriedenstellen' beschreibt passend; 'Informieren' ist der Quadrant niedrige Macht/hohes Interesse.",
-   "antworten": []
-  },
-  "E09": {
-   "blind": "Finale Summe 12; Tabelle: i=1 Summe 2; i=2 Summe 6; i=3 Summe 12.",
-   "zweifel": "Keine wesentlichen.",
-   "antworten": [
-    {
-     "art": "richtig",
-     "a": "Schreibtischtest: Start n=3, Summe=0.\ni=1: Summe=0+1*2=2, Ausgabe 1, 2\ni=2: Summe=2+2*2=6, Ausgabe 2, 6\ni=3: Summe=6+3*2=12, Ausgabe 3, 12\nFinale Summe: 12"
-    },
-    {
-     "art": "richtig",
-     "a": "Erst ist die Summe null. In der ersten Runde kommen 2 dazu, also 2. In der zweiten kommen 4 dazu, also 6. In der dritten kommen 6 dazu, also 12. Am Ende wird 12 angezeigt."
-    },
-    {
-     "art": "richtig",
-     "a": "i | alt | i*2 | neu\n1 | 0 | 2 | 2\n2 | 2 | 4 | 6\n3 | 6 | 6 | 12\nErgebnis 12"
-    },
-    {
-     "art": "halb",
-     "a": "Die finale Summe ist 12."
-    },
-    {
-     "art": "falsch",
-     "a": "i=1 Summe=2, i=2 Summe=4, i=3 Summe=6. Finale Summe: 6"
-    },
-    {
-     "art": "falsch",
-     "a": "i=0 Summe=0, i=1 Summe=2, i=2 Summe=6. Die Schleife endet vor n, finale Summe: 6"
-    },
-    {
-     "art": "falsch",
-     "a": "Ablauftabelle mit Schleifenvariable i und Akkumulator Summe: i=1: 3, i=2: 7, i=3: 13. Finale Summe: 13"
-    }
-   ]
-  },
-  "E10": {
-   "blind": "Option 2 (schwache Verhandlungsmacht).",
-   "zweifel": "'Anbieter können Preise diktieren' überzogen für Oligopol (Monopolmerkmal); Oligopol hat Wettbewerb, Verhandlungsmacht hängt auch von Nachfrage ab. Richtige Option ist am differenziertesten.",
-   "antworten": []
-  },
-  "E11": {
-   "blind": "Vorfall 1: Vertraulichkeit, Verschlüsselung (z. B. TLS). Vorfall 2: Verfügbarkeit, USV/Notstromaggregat.",
-   "zweifel": "Mitlesen: unklar ob Übertragung oder Datei; verschiedene Maßnahmen möglich.",
-   "antworten": [
-    {
-     "art": "richtig",
-     "a": {
-      "werte": {
-       "s1": 0,
-       "m1": "Transportverschlüsselung mit TLS",
-       "s2": 2,
-       "m2": "unterbrechungsfreie Stromversorgung (USV)"
+  "antworten": {
+   "E01": {
+    "blind": "Optionen 0,1,2 (Wissen, Besitz, Sein). Standort ist nur ein Zusatz-/Kontextmerkmal, Vertrauen kein Faktor.",
+    "zweifel": "Standort wird in manchen Quellen als vierter Faktor geführt; Option 5 (Tippverhalten) kann als Verhaltensbiometrie gelten. Klammer 'Mehrere Antworten' ohne Zahl. Gedankenstrich-Erläuterungen legen die drei klassischen nahe.",
+    "antworten": []
+   },
+   "E02": {
+    "blind": "Chancen: 24/7-Erreichbarkeit ohne Wartezeit; Entlastung des Personals von Standardfällen; gleichbleibende Antworten, Skalierung bei Lastspitzen, Mehrsprachigkeit, automatische Ticketerfassung. Risiken: falsche Antworten (Halluzination), komplexe Fälle nicht lösbar, Datenschutz, Akzeptanz, Pflegeaufwand, Kosten.",
+    "zweifel": "felder 4 bei zwei Chancen und zwei Risiken; sonst klar.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": [
+       "Chance: Der Chatbot ist rund um die Uhr verfügbar, sodass Störungen auch nachts sofort aufgenommen und einfache Probleme ohne Wartezeit gelöst werden.",
+       "Chance: Das Support-Team wird von Routineanfragen wie Passwort-Resets entlastet und kann sich auf komplexe Incidents im Second Level konzentrieren.",
+       "Risiko: Das Sprachmodell kann halluzinieren und falsche Lösungswege plausibel formulieren, wodurch Anwender Fehler verschlimmern.",
+       "Risiko: Bei der Verarbeitung personenbezogener Gast- und Mitarbeiterdaten entstehen Datenschutzrisiken nach DSGVO, etwa bei Übermittlung an einen Cloudanbieter in Drittländern."
+      ]
+     },
+     {
+      "art": "richtig",
+      "a": [
+       "Viele Leute können gleichzeitig Fragen stellen, keiner muss in der Warteschlange hängen, auch wenn gerade alle auf einmal Probleme haben.",
+       "Jeder bekommt auf dieselbe Frage dieselbe Antwort, egal wer gerade Dienst hat, dadurch wird die Hilfe gleichmäßiger.",
+       "Wenn das Problem ungewöhnlich ist, versteht der Automat nicht, was gemeint ist, und der Mensch dreht sich im Kreis und ärgert sich.",
+       "Manche Mitarbeiter reden lieber mit einem echten Menschen und nutzen das Ding gar nicht, dann war das Geld umsonst."
+      ]
+     },
+     {
+      "art": "richtig",
+      "a": [
+       "Mehrsprachigkeit: Hilfe für internationales Personal in der Muttersprache",
+       "Automatische Ticketerfassung: vollständige Dokumentation und Priorisierung",
+       "Pflegeaufwand: Wissensdatenbank muss laufend aktuell gehalten werden",
+       "Abhängigkeit: Vendor-Lock-in und Ausfall des Cloud-Dienstes legt den Support lahm"
+      ]
+     },
+     {
+      "art": "halb",
+      "a": [
+       "24/7-Verfügbarkeit, dadurch sofortige Hilfe auch am Wochenende.",
+       "Entlastung der Mitarbeiter von Standardanfragen, dadurch mehr Zeit für schwierige Fälle.",
+       "",
+       ""
+      ]
+     },
+     {
+      "art": "falsch",
+      "a": [
+       "Chance: Der Chatbot kann halluzinieren und dadurch kreative Lösungen liefern.",
+       "Chance: Datenschutz ist kein Problem mehr, weil keine Menschen die Daten sehen.",
+       "Grenze: Er ist rund um die Uhr erreichbar, was die Mitarbeiter überfordert.",
+       "Grenze: Er entlastet den Support von Routinefragen, wodurch Arbeit liegen bleibt."
+      ]
+     },
+     {
+      "art": "falsch",
+      "a": [
+       "Der Chatbot ersetzt den kompletten IT-Support, sodass kein Personal mehr nötig ist.",
+       "Er macht nie Fehler, weil er eine KI ist.",
+       "Er ist teuer in der Anschaffung, aber danach völlig wartungsfrei.",
+       "Er lernt von allein und braucht keine Wissensdatenbank."
+      ]
+     },
+     {
+      "art": "falsch",
+      "a": [
+       "Verfügbarkeit: Der Chatbot verringert die Verfügbarkeit, da er nur zu Bürozeiten läuft.",
+       "Skalierbarkeit: Bei vielen Anfragen kann er immer nur eine gleichzeitig bearbeiten.",
+       "Datenschutz: Die DSGVO gilt für KI-Systeme nicht, daher besteht kein Risiko.",
+       "Halluzination: Gemeint ist, dass der Bot niemals falsche Antworten erfindet."
+      ]
+     }
+    ]
+   },
+   "E03": {
+    "blind": "Richtig: Verfügbarkeit, Reaktions-/Wiederherstellungszeiten, Servicezeiten/Wartungsfenster, Vertragsstrafen. Quellcode und Übereignung der Server gehören nicht in ein SLA.",
+    "zweifel": "Keine wesentlichen.",
+    "antworten": []
+   },
+   "E04": {
+    "blind": "1) mkdir -p /home/user/projekt 2) mv bericht.txt /home/user/projekt/ 3) grep \"ERROR\" /var/log/syslog",
+    "zweifel": "Teilaufgabe 3: ob Groß-/Kleinschreibung beachtet werden soll ist klar durch die Zeichenkette ERROR; -i wäre Abweichung. sudo evtl. nötig für syslog. /home/user/projekt nur 'alle fehlenden' ok.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": [
+       "mkdir --parents /home/user/projekt",
+       "mv ./bericht.txt /home/user/projekt",
+       "sudo grep ERROR /var/log/syslog"
+      ]
+     },
+     {
+      "art": "richtig",
+      "a": [
+       "mkdir -pv /home/user/projekt/",
+       "mv -i bericht.txt /home/user/projekt/bericht.txt",
+       "cat /var/log/syslog | grep ERROR"
+      ]
+     },
+     {
+      "art": "richtig",
+      "a": [
+       "sudo mkdir -p '/home/user/projekt'",
+       "mv -v -t /home/user/projekt/ bericht.txt",
+       "grep -n 'ERROR' /var/log/syslog"
+      ]
+     },
+     {
+      "art": "falsch",
+      "a": [
+       "mkdir /home/user/projekt",
+       "cp bericht.txt /home/user/projekt/",
+       "grep /var/log/syslog ERROR"
+      ]
+     },
+     {
+      "art": "falsch",
+      "a": [
+       "md -p C:\\home\\user\\projekt",
+       "move bericht.txt /home/user/projekt/",
+       "find /var/log/syslog ERROR"
+      ]
+     }
+    ]
+   },
+   "E05": {
+    "blind": "Delegativer (oder kooperativer) Führungsstil: erfahrene Ingenieure, selbstständige Entwicklung, Freiraum fördert Kreativität und Motivation.",
+    "zweifel": "kooperativ und delegativ sind beide vertretbar; laissez-faire bei Experten teils vertretbar.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": "Ich empfehle den delegativen Führungsstil. Die Ingenieure verfügen über hohe fachliche Reife und sollen eigenverantwortlich entwickeln. Durch die Übertragung von Aufgaben mit Entscheidungskompetenz und Verantwortung steigen Motivation und Kreativität, und der Vorgesetzte wird entlastet. Er vereinbart Ziele und kontrolliert die Ergebnisse."
+     },
+     {
+      "art": "richtig",
+      "a": "Der Chef sollte den Leuten viel freie Hand lassen. Die können ihr Handwerk, die brauchen keinen, der ihnen jeden Schritt vorschreibt. Er sagt nur, was am Ende rauskommen soll, und sie entscheiden selbst, wie sie es machen. Dann haben sie mehr Lust und bessere Ideen."
+     },
+     {
+      "art": "richtig",
+      "a": "kooperativer Führungsstil; erfahrene Fachleute; Mitsprache bei Entscheidungen; Ideen einbringen; höhere Motivation und Innovation"
+     },
+     {
+      "art": "halb",
+      "a": "Kooperativ, weil er gut ist."
+     },
+     {
+      "art": "falsch",
+      "a": "Autoritärer Führungsstil: Der Abteilungsleiter gibt jeden Arbeitsschritt vor und kontrolliert streng, weil erfahrene Ingenieure klare Anweisungen brauchen."
+     },
+     {
+      "art": "falsch",
+      "a": "Patriarchalischer Stil, denn nur wenn der Leiter alle Entscheidungen allein trifft, werden die Ingenieure kreativ und selbstständig."
+     },
+     {
+      "art": "falsch",
+      "a": "Delegativer Führungsstil bedeutet, dass der Vorgesetzte alle Entscheidungen selbst trifft und die Mitarbeiter nur ausführen. Das passt, weil so Verantwortung und Motivation beim Leiter bleiben."
+     }
+    ]
+   },
+   "E06": {
+    "blind": "Ursachen/Prüfung: Standardgateway am Client fehlt/falsch (ipconfig /all); falsche Subnetzmaske (ipconfig); SVI fehlt/down oder ohne IP (show ip interface brief); IP-Routing auf dem L3-Switch deaktiviert (show ip route / running-config ip routing); ACL blockiert (show access-lists); VLAN fehlt auf Trunk zum L3-Switch (show interfaces trunk); Client-Firewall im Ziel.",
+    "zweifel": "Die Teilnummer 3.4 und Punkteangabe stammen aus einer größeren Aufgabe; 'im selben VLAN kommunizieren, aber nicht zum anderen' klar.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": "1. Falsches oder fehlendes Standardgateway am Client – Prüfung mit ipconfig /all, ob die IP der SVI eingetragen ist. 2. IP-Routing auf dem Layer-3-Switch nicht aktiviert – Prüfung mit show ip route bzw. in der running-config auf 'ip routing'. 3. Eine ACL blockiert den Verkehr zwischen den VLANs – Prüfung mit show access-lists."
+     },
+     {
+      "art": "richtig",
+      "a": "Erstens weiß der Rechner nicht, wohin er Daten für andere Netze schicken soll, weil die Adresse vom Ausgang falsch eingetragen ist; man schaut sich die Netzwerkeinstellungen am PC an. Zweitens ist die virtuelle Schnittstelle für das VLAN am Switch ausgeschaltet; man lässt sich am Switch den Status der Schnittstellen anzeigen. Drittens verbietet eine Filterregel den Datenaustausch; man sieht sich die Regeln auf dem Switch an."
+     },
+     {
+      "art": "richtig",
+      "a": "SVI down – show ip interface brief; falsche Subnetzmaske – ipconfig prüfen; VLAN auf Trunk nicht erlaubt – show interfaces trunk"
+     },
+     {
+      "art": "halb",
+      "a": "Das Standardgateway ist falsch konfiguriert, das prüft man mit ipconfig. Außerdem könnte eine ACL den Verkehr sperren."
+     },
+     {
+      "art": "falsch",
+      "a": "1. Netzwerkkabel am PC defekt – Kabeltester. 2. Netzwerkkarte deaktiviert – Gerätemanager. 3. Beide PCs haben die gleiche MAC-Adresse im VLAN – arp -a."
+     },
+     {
+      "art": "falsch",
+      "a": "Die PCs sind in verschiedenen VLANs und VLANs können grundsätzlich nie miteinander kommunizieren. Man prüft das mit ping. Außerdem fehlt der Hub und das Crossover-Kabel."
+     },
+     {
+      "art": "falsch",
+      "a": "1. Das Standardgateway ist gesetzt – ipconfig. 2. IP-Routing ist auf dem Layer-3-Switch aktiviert – show ip route. 3. Die SVI ist up, daher gibt es keine ACL – show access-lists. Ursache ist der fehlende DNS-Server."
+     }
+    ]
+   },
+   "E07": {
+    "blind": "Agenda; Lösungsvorschlag (Lösungsansatz); Varianten (Angebotsvarianten); nächsten Schritte.",
+    "zweifel": "Mehrere Synonyme je Lücke möglich (Gliederung, Lösungsansatz, Optionen/Alternativen/Angebote/Pakete, Handlungsempfehlungen).",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": [
+       "Gliederung",
+       "Lösungsansatz",
+       "Alternativen",
+       "nächsten Schritte"
+      ]
+     },
+     {
+      "art": "richtig",
+      "a": [
+       "Inhaltsübersicht",
+       "Lösungsvorschlag",
+       "Angebotsvarianten",
+       "Handlungsaufforderungen"
+      ]
+     },
+     {
+      "art": "richtig",
+      "a": [
+       "Tagesordnung",
+       "Lösungsweg",
+       "Optionen",
+       "Next Steps"
+      ]
+     },
+     {
+      "art": "falsch",
+      "a": [
+       "Zusammenfassung",
+       "Preis",
+       "Logos",
+       "Quellen"
+      ]
+     },
+     {
+      "art": "falsch",
+      "a": [
+       "Problemstellung",
+       "Vortrag",
+       "Folien",
+       "Fragen"
+      ]
+     }
+    ]
+   },
+   "E08": {
+    "blind": "Option 1 (Zufriedenstellen): hohe Macht, geringes Interesse = keep satisfied.",
+    "zweifel": "'hohen Einfluss' und 'niedriges Interesse' eindeutig. Betriebsrat mit niedrigem Interesse ist fachlich etwas konstruiert (Mitbestimmungsrechte). Option 'Zufriedenstellen' beschreibt passend; 'Informieren' ist der Quadrant niedrige Macht/hohes Interesse.",
+    "antworten": []
+   },
+   "E09": {
+    "blind": "Finale Summe 12; Tabelle: i=1 Summe 2; i=2 Summe 6; i=3 Summe 12.",
+    "zweifel": "Keine wesentlichen.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": "Schreibtischtest: Start n=3, Summe=0.\ni=1: Summe=0+1*2=2, Ausgabe 1, 2\ni=2: Summe=2+2*2=6, Ausgabe 2, 6\ni=3: Summe=6+3*2=12, Ausgabe 3, 12\nFinale Summe: 12"
+     },
+     {
+      "art": "richtig",
+      "a": "Erst ist die Summe null. In der ersten Runde kommen 2 dazu, also 2. In der zweiten kommen 4 dazu, also 6. In der dritten kommen 6 dazu, also 12. Am Ende wird 12 angezeigt."
+     },
+     {
+      "art": "richtig",
+      "a": "i | alt | i*2 | neu\n1 | 0 | 2 | 2\n2 | 2 | 4 | 6\n3 | 6 | 6 | 12\nErgebnis 12"
+     },
+     {
+      "art": "halb",
+      "a": "Die finale Summe ist 12."
+     },
+     {
+      "art": "falsch",
+      "a": "i=1 Summe=2, i=2 Summe=4, i=3 Summe=6. Finale Summe: 6"
+     },
+     {
+      "art": "falsch",
+      "a": "i=0 Summe=0, i=1 Summe=2, i=2 Summe=6. Die Schleife endet vor n, finale Summe: 6"
+     },
+     {
+      "art": "falsch",
+      "a": "Ablauftabelle mit Schleifenvariable i und Akkumulator Summe: i=1: 3, i=2: 7, i=3: 13. Finale Summe: 13"
+     }
+    ]
+   },
+   "E10": {
+    "blind": "Option 2 (schwache Verhandlungsmacht).",
+    "zweifel": "'Anbieter können Preise diktieren' überzogen für Oligopol (Monopolmerkmal); Oligopol hat Wettbewerb, Verhandlungsmacht hängt auch von Nachfrage ab. Richtige Option ist am differenziertesten.",
+    "antworten": []
+   },
+   "E11": {
+    "blind": "Vorfall 1: Vertraulichkeit, Verschlüsselung (z. B. TLS). Vorfall 2: Verfügbarkeit, USV/Notstromaggregat.",
+    "zweifel": "Mitlesen: unklar ob Übertragung oder Datei; verschiedene Maßnahmen möglich.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": {
+       "werte": {
+        "s1": 0,
+        "m1": "Transportverschlüsselung mit TLS",
+        "s2": 2,
+        "m2": "unterbrechungsfreie Stromversorgung (USV)"
+       }
+      }
+     },
+     {
+      "art": "richtig",
+      "a": {
+       "werte": {
+        "s1": 0,
+        "m1": "Zugriffsrechte nach dem Need-to-know-Prinzip vergeben",
+        "s2": 2,
+        "m2": "Notstromaggregat einsetzen"
+       }
+      }
+     },
+     {
+      "art": "richtig",
+      "a": {
+       "werte": {
+        "s1": 0,
+        "m1": "VPN nutzen",
+        "s2": 2,
+        "m2": "redundanter zweiter Server an einem anderen Standort (Cluster)"
+       }
+      }
+     },
+     {
+      "art": "falsch",
+      "a": {
+       "werte": {
+        "s1": 1,
+        "m1": "Hashwerte bilden",
+        "s2": 0,
+        "m2": "Festplatte verschlüsseln"
+       }
+      }
+     },
+     {
+      "art": "falsch",
+      "a": {
+       "werte": {
+        "s1": 2,
+        "m1": "Backup erstellen",
+        "s2": 1,
+        "m2": "digitale Signatur"
+       }
       }
      }
-    },
-    {
-     "art": "richtig",
-     "a": {
-      "werte": {
-       "s1": 0,
-       "m1": "Zugriffsrechte nach dem Need-to-know-Prinzip vergeben",
-       "s2": 2,
-       "m2": "Notstromaggregat einsetzen"
+    ]
+   },
+   "E12": {
+    "blind": "Qualitätslenkung ist laut ISO 9000 der Teil des Qualitätsmanagements, der auf die Erfüllung von Qualitätsanforderungen gerichtet ist: Prozesse überwachen, Ist mit Soll vergleichen, bei Abweichungen Korrekturmaßnahmen ergreifen.",
+    "zweifel": "Abgrenzung zur Qualitätsprüfung und Qualitätssicherung; 'Quality Control' wird im Alltag auch als Qualitätskontrolle/Prüfung verstanden.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": "Qualitätslenkung ist der Teil des Qualitätsmanagements, der auf die Erfüllung der Qualitätsanforderungen gerichtet ist. Dazu werden Prozesse überwacht, Soll- und Ist-Werte verglichen und bei Abweichungen Korrekturmaßnahmen eingeleitet."
+     },
+     {
+      "art": "richtig",
+      "a": "Man schaut während der Arbeit laufend, ob das Ergebnis so wird wie gewünscht, und greift sofort ein, wenn etwas aus dem Ruder läuft, damit die Fehler nicht weitergehen. Zum Beispiel wird eine Maschine nachgestellt, wenn Teile zu groß werden."
+     },
+     {
+      "art": "richtig",
+      "a": "Regelkreis: Messen, Soll-Ist-Vergleich, Abweichung erkennen, Ursache beseitigen, Prozess steuern; z. B. Regelkarte (SPC), Nacharbeit fehlerhafter Konfigurationen"
+     },
+     {
+      "art": "halb",
+      "a": "Bei der Qualitätslenkung prüft man das fertige Produkt, ob es die Anforderungen erfüllt."
+     },
+     {
+      "art": "falsch",
+      "a": "Qualitätslenkung ist die Festlegung der Qualitätspolitik und der Qualitätsziele durch die oberste Leitung, bevor das Projekt beginnt."
+     },
+     {
+      "art": "falsch",
+      "a": "Qualitätslenkung schafft Vertrauen beim Kunden, dass Qualitätsanforderungen erfüllt werden, vor allem durch Audits und Dokumentation, ohne in die Prozesse einzugreifen."
+     },
+     {
+      "art": "falsch",
+      "a": "Bei der Qualitätslenkung werden Soll-Werte an die Ist-Werte angepasst, sodass keine Abweichung mehr entsteht und keine Korrekturmaßnahmen am Prozess nötig sind."
+     }
+    ]
+   },
+   "E13": {
+    "blind": "A: 6000-720=5280; -105,60=5174,40; +150=5324,40. B: 5800-464=5336; -160,08=5175,92; +90=5265,92. Unterschied 58,48 €.",
+    "zweifel": "Rundungsangabe vorhanden; netto klar. Keine wesentlichen.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": {
+       "werte": {
+        "zeilen": [
+         "Rabatt A: 6000 · 0,12 = 720",
+         "ZEK A: 6000 - 720 = 5280",
+         "Skonto A: 5280 · 0,02 = 105,60",
+         "BEK A: 5280 - 105,60 = 5174,40",
+         "BP A: 5174,40 + 150 = 5324,40",
+         "Rabatt B: 5800 · 0,08 = 464",
+         "ZEK B: 5336",
+         "Skonto B: 160,08",
+         "BEK B: 5175,92",
+         "BP B: 5175,92 + 90 = 5265,92",
+         "5324,40 - 5265,92 = 58,48"
+        ],
+        "ergebnis": "58,48 €"
+       }
+      }
+     },
+     {
+      "art": "richtig",
+      "a": {
+       "werte": {
+        "zeilen": [
+         "6000 * 0,88 * 0,98 = 5174,40",
+         "5800 * 0,92 * 0,97 = 5175,92",
+         "5174,40 + 150 = 5324,40",
+         "5175,92 + 90 = 5265,92",
+         "Differenz = 58,48"
+        ],
+        "ergebnis": "58,48"
+       }
+      }
+     },
+     {
+      "art": "richtig",
+      "a": {
+       "werte": {
+        "zeilen": [
+         "A = 6.000,00 € × 88 % × 98 % + 150,00 € = 5.324,40 €",
+         "B = 5.800,00 € × 92 % × 97 % + 90,00 € = 5.265,92 €",
+         "A − B = 58,48 €"
+        ],
+        "ergebnis": "58,48 EUR"
+       }
+      }
+     },
+     {
+      "art": "falsch",
+      "a": {
+       "werte": {
+        "zeilen": [
+         "A: 6000*0,86+150 = 5310",
+         "B: 5800*0,89+90 = 5252",
+         "Differenz 58"
+        ],
+        "ergebnis": "58,00"
+       }
+      }
+     },
+     {
+      "art": "falsch",
+      "a": {
+       "werte": {
+        "zeilen": [
+         "A: 5280+150=5430; 5430*0,98=5321,40",
+         "B: 5336+90=5426; 5426*0,97=5263,22",
+         "5321,40-5263,22=58,18"
+        ],
+        "ergebnis": "58,18 €"
+       }
       }
      }
-    },
-    {
-     "art": "richtig",
-     "a": {
-      "werte": {
-       "s1": 0,
-       "m1": "VPN nutzen",
-       "s2": 2,
-       "m2": "redundanter zweiter Server an einem anderen Standort (Cluster)"
+    ]
+   },
+   "E14": {
+    "blind": "OSS Vorteile: keine Lizenzkosten, Quellcode anpassbar, kein Vendor-Lock-in. Nachteile: Support/Gewährleistung nicht garantiert, Know-how/Einarbeitung, Anpassungsaufwand. Proprietär Vorteile: Herstellersupport mit SLA, ausgereifte Funktionen, Partnernetz. Nachteile: hohe Lizenzkosten, Vendor-Lock-in, kein Quellcode.",
+    "zweifel": "Odoo gibt es auch als proprietäre Enterprise-Edition. 8 Felder ohne Vorgabe der Reihenfolge ist ggf. unklar.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": [
+       "Open Source: keine Lizenzkosten",
+       "Open Source: Quellcode einsehbar und frei anpassbar",
+       "Open Source: kein garantierter Herstellersupport",
+       "Open Source: internes Know-how für Betrieb und Anpassung nötig",
+       "Proprietär: Herstellersupport mit vertraglich zugesicherten SLAs",
+       "Proprietär: ausgereifter, getesteter Funktionsumfang mit Branchenlösungen",
+       "Proprietär: hohe Lizenz- und Wartungskosten",
+       "Proprietär: Vendor-Lock-in"
+      ]
+     },
+     {
+      "art": "richtig",
+      "a": [
+       "Man muss für die Nutzung nichts an einen Hersteller bezahlen.",
+       "Man ist nicht an eine Firma gebunden und kann den Dienstleister wechseln.",
+       "Wenn etwas nicht geht, gibt es niemanden, der verpflichtet ist zu helfen.",
+       "Die eigenen Leute müssen sich viel selbst beibringen.",
+       "Es gibt eine feste Hotline, die bei Problemen helfen muss.",
+       "Viele Berater kennen das Programm und es läuft in vielen großen Firmen stabil.",
+       "Es ist sehr teuer in der Anschaffung.",
+       "Man kommt schwer wieder weg und kann den Programmtext nicht ändern."
+      ]
+     },
+     {
+      "art": "richtig",
+      "a": [
+       "Unabhängigkeit vom Anbieter",
+       "große Community",
+       "Haftung/Gewährleistung eingeschränkt",
+       "Migrationsaufwand, weniger Fachkräfte",
+       "regelmäßige Updates vom Hersteller",
+       "Schulungsangebote und Zertifizierungen",
+       "Closed Source, keine eigenen Anpassungen",
+       "Abhängigkeit von Preiserhöhungen"
+      ]
+     },
+     {
+      "art": "halb",
+      "a": [
+       "keine Lizenzkosten",
+       "anpassbarer Quellcode",
+       "kein garantierter Support",
+       "Einarbeitungsaufwand",
+       "",
+       "",
+       "",
+       ""
+      ]
+     },
+     {
+      "art": "falsch",
+      "a": [
+       "Open Source: professioneller Herstellersupport mit SLA garantiert",
+       "Open Source: Quellcode geheim und dadurch sicher",
+       "Open Source: sehr hohe Lizenzkosten",
+       "Open Source: Vendor-Lock-in",
+       "Proprietär: keine Lizenzkosten",
+       "Proprietär: Quellcode frei änderbar",
+       "Proprietär: kein Support",
+       "Proprietär: von Hobbyentwicklern gepflegt"
+      ]
+     },
+     {
+      "art": "falsch",
+      "a": [
+       "Open Source ist immer komplett kostenlos, auch Betrieb und Schulung",
+       "Open Source darf man nicht kommerziell nutzen",
+       "Open Source ist grundsätzlich unsicher",
+       "Open Source hat nie Updates",
+       "SAP ist Freeware",
+       "SAP kann man beliebig weiterverkaufen und kopieren",
+       "SAP braucht keine Schulung",
+       "SAP läuft nur auf Linux"
+      ]
+     },
+     {
+      "art": "falsch",
+      "a": [
+       "Lizenzkosten fallen bei Open Source hoch an",
+       "Vendor-Lock-in ist bei Open Source besonders stark",
+       "Support ist bei Open Source gesetzlich vorgeschrieben",
+       "Quellcode ist bei Open Source nicht einsehbar",
+       "Lizenzkosten fallen bei SAP keine an",
+       "Vendor-Lock-in gibt es bei SAP nicht",
+       "Support gibt es bei SAP nicht",
+       "Quellcode von SAP darf jeder ändern und verteilen"
+      ]
+     }
+    ]
+   },
+   "E15": {
+    "blind": "Mietvertrag (§ 535 BGB): Überlassung der VMs (Rechenkapazität) zum Gebrauch auf Zeit gegen monatliches Entgelt; Anbieter muss gebrauchstauglichen Zustand (Verfügbarkeit) erhalten. Kein Werkvertrag (kein einmaliger Erfolg), Cloud/ASP laut BGH überwiegend Mietrecht; gemischter Vertrag möglich.",
+    "zweifel": "Bei Managed Services auch Dienst-/typengemischter Vertrag vertretbar; Verfügbarkeitszusage kann zu Werkvertrag verleiten.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": "Es handelt sich um einen Mietvertrag nach § 535 BGB. Der Anbieter überlässt die virtuellen Maschinen für die Vertragsdauer zum Gebrauch und muss sie in vertragsgemäßem Zustand erhalten (99,5 % Verfügbarkeit). Die GmbH zahlt dafür die Miete von 2.000 EUR monatlich."
+     },
+     {
+      "art": "richtig",
+      "a": "Das ist wie bei einer Wohnung: Die Firma darf die Rechner eine Zeit lang benutzen und bezahlt jeden Monat dafür, sie gehören ihr aber nicht. Der Anbieter muss dafür sorgen, dass sie laufen. Also Miete."
+     },
+     {
+      "art": "richtig",
+      "a": "Mietvertrag; Gebrauchsüberlassung auf Zeit; monatliches Entgelt; Instandhaltungspflicht Vermieter; kein Eigentumsübergang"
+     },
+     {
+      "art": "halb",
+      "a": "Mietvertrag, weil monatlich bezahlt wird."
+     },
+     {
+      "art": "falsch",
+      "a": "Werkvertrag, weil der Anbieter mit 99,5 % Verfügbarkeit einen Erfolg schuldet und die VMs konfiguriert abliefern muss."
+     },
+     {
+      "art": "falsch",
+      "a": "Kaufvertrag, weil die GmbH die virtuellen Maschinen gegen Geld erhält und damit Eigentümerin wird."
+     },
+     {
+      "art": "falsch",
+      "a": "Leihvertrag nach § 598 BGB: Gebrauchsüberlassung auf Zeit gegen monatliches Entgelt, der Verleiher erhält die Sache instand."
+     }
+    ]
+   },
+   "E16": {
+    "blind": "Option 1: float/double.",
+    "zweifel": "Für Geld wäre decimal besser, hier Temperatur, also eindeutig. Die falschen Optionen nennen ihre Ungeeignetheit selbst in der Begründung (integer 'nur ganze Zahlen'), verrät die Lösung. String-Option 'speichert auch jeden Messwert als Text' ist wahr, aber nicht zum Rechnen.",
+    "antworten": []
+   },
+   "E17": {
+    "blind": "Duplex ja, Gigabit Ethernet ja, Volumen 6000 > empfohlene 4000 nein: Modell nicht geeignet. 40 ppm irrelevant.",
+    "zweifel": "'4 Punkte' bei drei Anforderungen: vierter Punkt wohl Entscheidung. 6000 Seiten beidseitig: Seiten klar.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": "Netzwerkanschluss: erfüllt, Gigabit Ethernet vorhanden. Beidseitiger Druck: erfüllt, automatischer Duplexdruck. Druckvolumen: nicht erfüllt, empfohlen sind 750 bis 4.000 Seiten, benötigt werden 6.000. Entscheidung: Das Modell ist nicht geeignet."
+     },
+     {
+      "art": "richtig",
+      "a": "Kabel ans Netz geht, weil er so einen Anschluss hat. Vorne und hinten bedrucken macht er von allein. Aber er ist nur für höchstens 4000 Blätter im Monat gedacht und die brauchen 6000, das ist zu viel. Also lieber nicht kaufen."
+     },
+     {
+      "art": "richtig",
+      "a": "LAN ja (Gigabit Ethernet); Duplex ja (automatisch); Volumen nein (6000 > 4000); ungeeignet"
+     },
+     {
+      "art": "halb",
+      "a": "Das Modell ist ungeeignet, weil es 6000 Seiten nicht schafft."
+     },
+     {
+      "art": "falsch",
+      "a": "Netzwerkkabel: nicht erfüllt, da das WLAN-Modul separat verkauft wird. Duplex erfüllt. Volumen erfüllt, da 40 ppm reichen. Daher ungeeignet nur wegen des Netzwerks."
+     },
+     {
+      "art": "falsch",
+      "a": "Alle drei Anforderungen sind erfüllt: Gigabit Ethernet, automatischer Duplexdruck und 40 ppm schaffen 6000 Seiten locker. Das Modell ist geeignet."
+     },
+     {
+      "art": "falsch",
+      "a": "Gigabit Ethernet ist vorhanden, Duplex muss manuell erfolgen, das empfohlene Druckvolumen von 4000 Seiten ist eine Mindestangabe, also ist das Modell geeignet."
+     }
+    ]
+   },
+   "E18": {
+    "blind": "Auszubildender: 0,1(Berufsschulpflicht/Besuche),2,3,4. Betrieb: 5,6 (Fachgerechte Ausbildung durchführen; Lernplan befolgen - Betrieb),7,8,9.",
+    "zweifel": "Links 6 'Lernplan befolgen' klingt auch nach Azubi. 'Besuche dokumentieren' unklar, keine gesetzliche Pflicht. 'Für die Berufsschule bezahlt freistellen (Zeiten anrechnen)' Betrieb. Prüfungsfreistellung § 15 BBiG ok. Rechte vs. Pflichten: Frage 'Ordnen Sie Rechte und Pflichten' mehrdeutig: die Pflicht des Betriebs ist Recht des Azubi (Vergütung zahlen als Recht des Azubi).",
+    "antworten": []
+   },
+   "E19": {
+    "blind": "Zinsen 1.500 €, Restwert 2.500 €, Kauf 12.500+1.500+3.000-2.500 = 14.500 €, Leasing 36*420 = 15.120 €, Mehrkosten 620 €.",
+    "zweifel": "Zinsen auf Restwert/Liquidität nicht betrachtet; Angaben ausreichend.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": {
+       "werte": {
+        "zeilen": [
+         "12.500 € · 0,04 = 500 € pro Jahr",
+         "500 € · 3 = 1.500 €",
+         "12.500 € · 0,2 = 2.500 €",
+         "12.500 + 1.500 + 3 · 1.000 - 2.500 = 14.500 €",
+         "420 · 12 = 5.040 € pro Jahr",
+         "5.040 · 3 = 15.120 €",
+         "15.120 - 14.500 = 620 €"
+        ],
+        "ergebnis": "620 €",
+        "zins": "1.500",
+        "rest": "2.500",
+        "kauf": "14.500",
+        "leas": "15.120"
+       }
+      }
+     },
+     {
+      "art": "richtig",
+      "a": {
+       "werte": {
+        "zeilen": [
+         "Wertverlust: 12500 * 80 % = 10000",
+         "Zinsen: 3*500 = 1500",
+         "Betrieb: 3000",
+         "Kauf: 10000+1500+3000 = 14500",
+         "Leasing: 36*420 = 15120",
+         "Differenz: 620"
+        ],
+        "ergebnis": "620",
+        "zins": "1500",
+        "rest": "2500",
+        "kauf": "14500",
+        "leas": "15120"
+       }
+      }
+     },
+     {
+      "art": "richtig",
+      "a": {
+       "werte": {
+        "zeilen": [
+         "Restwert = 12500/5 = 2500",
+         "Zins = 12500*4*3/100 = 1500",
+         "Ausgaben Kauf = 12500+1500+3000 = 17000",
+         "17000-2500 = 14500",
+         "Leasing = 420*36 = 15120",
+         "15120-14500=620"
+        ],
+        "ergebnis": "620,00 €",
+        "zins": "1500 €",
+        "rest": "2500 €",
+        "kauf": "14500 €",
+        "leas": "15120 €"
+       }
+      }
+     },
+     {
+      "art": "falsch",
+      "a": {
+       "werte": {
+        "zeilen": [
+         "12500+1500+3000 = 17000",
+         "420*36 = 15120",
+         "17000-15120 = 1880"
+        ],
+        "ergebnis": "1880 €",
+        "zins": "1500",
+        "rest": "2500",
+        "kauf": "17000",
+        "leas": "15120"
+       }
+      }
+     },
+     {
+      "art": "falsch",
+      "a": {
+       "werte": {
+        "zeilen": [
+         "12500*0,04 = 500",
+         "12500+500+1000-2500 = 11500",
+         "420*12 = 5040"
+        ],
+        "ergebnis": "-6460 €",
+        "zins": "500",
+        "rest": "2500",
+        "kauf": "11500",
+        "leas": "5040"
+       }
       }
      }
-    },
-    {
-     "art": "falsch",
-     "a": {
-      "werte": {
-       "s1": 1,
-       "m1": "Hashwerte bilden",
-       "s2": 0,
-       "m2": "Festplatte verschlüsseln"
+    ]
+   },
+   "E20": {
+    "blind": "Antrag (§ 145 BGB): an bestimmte Person gerichtet, alle wesentlichen Vertragsbestandteile (Ware/Leistung, Menge, Preis), mit Rechtsbindungswillen (keine Freizeichnungsklausel, keine invitatio ad offerendum), zugegangen, kein rechtzeitiger Widerruf. Annahmefrist (§ 148, sonst §§ 146, 147): Anbieter ist gebunden, braucht Planungssicherheit (Lager, Preise, Kapazität); Schwebezustand begrenzen.",
+    "zweifel": "'warum Annahmefristen notwendig sind': rechtlich nicht notwendig, das Gesetz regelt die Annahmefrist auch ohne ausdrückliche Frist (§ 147).",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": "Ein Angebot ist ein Antrag nach § 145 BGB, wenn es an eine bestimmte Person gerichtet ist, die essentialia negotii (Gegenstand, Menge, Preis) enthält und mit Rechtsbindungswillen abgegeben wird, also ohne Freizeichnungsklausel, und dem Empfänger zugeht. Annahmefristen (§ 148 BGB) sind nötig, weil der Antragende gebunden ist und nicht unbegrenzt an Preis und Ware gebunden sein soll; sie schaffen Planungssicherheit."
+     },
+     {
+      "art": "richtig",
+      "a": "Es muss klar an jemanden persönlich gehen, so vollständig sein, dass der andere nur noch Ja sagen braucht, und ernst gemeint sein, also nicht mit 'ohne Gewähr'. Eine Frist braucht man, damit der Verkäufer nicht ewig warten und die Ware freihalten muss und sich Preise inzwischen nicht ändern."
+     },
+     {
+      "art": "richtig",
+      "a": "an bestimmte Person; bestimmt/vollständig (Ja genügt); Bindungswille, nicht freibleibend; Zugang. Frist: Bindung begrenzen, Kalkulation, Lagerbestand, Rechtssicherheit"
+     },
+     {
+      "art": "halb",
+      "a": "Ein Angebot ist ein Antrag, wenn es an eine bestimmte Person gerichtet ist und Preis und Ware enthält, so dass der Kunde nur noch zustimmen muss."
+     },
+     {
+      "art": "falsch",
+      "a": "Ein Angebot gilt als Antrag, wenn es sich an die Allgemeinheit richtet, etwa als Zeitungsanzeige oder Schaufensterauslage. Annahmefristen sind notwendig, damit der Kunde möglichst lange Zeit hat und der Anbieter jederzeit zurücktreten kann."
+     },
+     {
+      "art": "falsch",
+      "a": "Voraussetzung ist der Vermerk 'freibleibend' oder 'unverbindlich', erst dann ist der Anbieter gebunden. Die Annahmefrist ist nötig, weil der Kunde sonst automatisch durch Schweigen annimmt."
+     },
+     {
+      "art": "falsch",
+      "a": "Ein Antrag nach § 145 BGB liegt erst vor, wenn der Empfänger ihn angenommen hat und der Vertrag damit geschlossen ist. Annahmefristen sind notwendig, um die Gewährleistung zu verkürzen und dem Käufer die Planungssicherheit zu nehmen."
+     }
+    ]
+   },
+   "E21": {
+    "blind": "ISMS: Gesamtheit aus Richtlinien, Verfahren, Zuständigkeiten und Maßnahmen, mit denen die Leitung Informationssicherheit dauerhaft plant, umsetzt, prüft und verbessert (ISO 27001, BSI 200-1, PDCA).",
+    "zweifel": "Keine.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": "Ein ISMS ist die Aufstellung von Verfahren und Regeln innerhalb einer Organisation, die dazu dienen, die Informationssicherheit dauerhaft zu definieren, zu steuern, zu kontrollieren, aufrechtzuerhalten und fortlaufend zu verbessern, z. B. nach ISO/IEC 27001 im PDCA-Zyklus."
+     },
+     {
+      "art": "richtig",
+      "a": "Das ist so etwas wie ein festes System in der Firma, wie man auf Daten aufpasst: Wer ist zuständig, welche Regeln gelten, und man schaut immer wieder nach, ob es noch klappt, und macht es besser. Die Chefs stehen dafür gerade."
+     },
+     {
+      "art": "richtig",
+      "a": "Managementsystem; Richtlinien und Verantwortlichkeiten; Vertraulichkeit, Integrität, Verfügbarkeit schützen; PDCA; ISO 27001 / BSI-Grundschutz; Leitung verantwortlich"
+     },
+     {
+      "art": "halb",
+      "a": "Ein System zur IT-Sicherheit."
+     },
+     {
+      "art": "falsch",
+      "a": "Ein ISMS ist eine Software, die Viren erkennt und die Firewall ersetzt, sodass keine weiteren organisatorischen Maßnahmen nötig sind."
+     },
+     {
+      "art": "falsch",
+      "a": "Ein ISMS wird einmalig eingeführt und zertifiziert; danach ist die Informationssicherheit dauerhaft gewährleistet und muss nicht mehr überprüft werden."
+     },
+     {
+      "art": "falsch",
+      "a": "Das ISMS ist ein Gesetz nach DSGVO, das im PDCA-Zyklus ausschließlich personenbezogene Daten schützt und vom Administrator allein verantwortet wird."
+     }
+    ]
+   },
+   "E22": {
+    "blind": "Abgrenzungskriterien (Nicht-Ziele, Ausschlusskriterien); Muss-Kriterien.",
+    "zweifel": "Abgrenzungskriterien sind eher Pflichtenheft-Gliederung (Balzert); 'Ausschlusskriterien' wird oft für K.-o.-/Muss-Kriterien verwendet.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": [
+       "Nicht-Ziele",
+       "Muss-Anforderungen"
+      ]
+     },
+     {
+      "art": "richtig",
+      "a": [
+       "Abgrenzungskriterium",
+       "K.-o.-Kriterien"
+      ]
+     },
+     {
+      "art": "richtig",
+      "a": [
+       "Abgrenzung",
+       "Mussziele"
+      ]
+     },
+     {
+      "art": "falsch",
+      "a": [
+       "Kann-Kriterien",
+       "Soll-Kriterien"
+      ]
+     },
+     {
+      "art": "falsch",
+      "a": [
+       "Muss-Kriterien",
+       "Abgrenzungskriterien"
+      ]
+     }
+    ]
+   },
+   "E23": {
+    "blind": "Vertraulichkeit (Unbefugte können lesen); Verfügbarkeit nur, wenn keine weitere Kopie existiert. Maßnahmen: Verschlüsselung (BitLocker To Go), Richtlinie/Verbot privater oder aller USB-Sticks, Gerätekontrolle, Schulung, Cloud-/VPN-Zugriff statt Stick.",
+    "zweifel": "'um dies zu verhindern' unklar: Verlust oder Schutzzielverletzung; Verfügbarkeit hängt von Backup ab (nicht angegeben).",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": "Verletzt ist die Vertraulichkeit, weil Unbefugte die Daten lesen können. Maßnahmen: 1. Hardwareverschlüsselung des Sticks (z. B. BitLocker To Go). 2. Dienstanweisung, die den Transport personenbezogener Daten auf USB-Sticks verbietet."
+     },
+     {
+      "art": "richtig",
+      "a": "Geheimhaltung ist weg, denn der Finder kann alles lesen. Man sollte den Stick mit einem Passwort unlesbar machen und den Leuten beibringen, gar keine Kundendaten mehr auf solchen Sticks herumzutragen."
+     },
+     {
+      "art": "richtig",
+      "a": "Vertraulichkeit (ggf. Verfügbarkeit, falls keine Kopie). USB-Ports sperren; Mitarbeiterschulung"
+     },
+     {
+      "art": "halb",
+      "a": "Vertraulichkeit ist verletzt."
+     },
+     {
+      "art": "falsch",
+      "a": "Verletzt ist die Integrität. Maßnahmen: Prüfsummen und digitale Signaturen."
+     },
+     {
+      "art": "falsch",
+      "a": "Nur die Verfügbarkeit ist verletzt, die Vertraulichkeit nicht. Maßnahmen: regelmäßiges Backup und RAID."
+     },
+     {
+      "art": "falsch",
+      "a": "Die Vertraulichkeit ist nicht verletzt, weil nur Namen und Adressen auf dem Stick sind. Verschlüsselung und Schulung sind daher unnötig."
+     }
+    ]
+   },
+   "E24": {
+    "blind": "Richtig: 0,1,2,4 (Testfall-Nr, Datum/Tester, Soll/Ist, Testumgebung). Falsch: Kosten, Lizenzschlüssel.",
+    "zweifel": "keine; falsche Optionen offensichtlich absurd.",
+    "antworten": []
+   },
+   "E25": {
+    "blind": "Anfrage ist rechtlich unverbindlich (keine bindende Willenserklärung, sondern Aufforderung zur Angebotsabgabe); keine Pflicht zur Bestellung.",
+    "zweifel": "Keine.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": "Die Anfrage ist rechtlich unverbindlich. Sie ist keine auf einen Vertragsschluss gerichtete Willenserklärung, sondern dient der Aufforderung zur Abgabe eines Angebots. Der Kunde ist nicht zur Bestellung verpflichtet."
+     },
+     {
+      "art": "richtig",
+      "a": "Der Kunde fragt nur mal nach, was es kostet und ob es geht. Daraus entsteht für ihn gar nichts, er muss nichts kaufen und kann auch woanders bestellen."
+     },
+     {
+      "art": "richtig",
+      "a": "Anfrage: unverbindlich; keine Rechtsfolge; nur Einholen von Informationen/Angeboten; keine Bestellpflicht"
+     },
+     {
+      "art": "halb",
+      "a": "Nein, er muss noch nicht bestellen."
+     },
+     {
+      "art": "falsch",
+      "a": "Die Anfrage ist ein verbindlicher Antrag nach § 145 BGB. Der Kunde ist damit zur Bestellung verpflichtet, wenn die Stahlhandel GmbH liefern kann."
+     },
+     {
+      "art": "falsch",
+      "a": "Die Anfrage ist unverbindlich für die Stahlhandel GmbH, aber der Kunde ist an seine Mengen und Liefertermine gebunden und muss bestellen."
+     },
+     {
+      "art": "falsch",
+      "a": "Eine Anfrage ist eine Willenserklärung und damit Teil des Kaufvertrags; sobald ein Angebot folgt, ist der Kaufvertrag zustande gekommen und der Kunde verpflichtet."
+     }
+    ]
+   },
+   "E26": {
+    "blind": "Option 1: DNS, Schicht 7, nslookup.",
+    "zweifel": "Keine wesentlichen.",
+    "antworten": []
+   },
+   "E27": {
+    "blind": "Anwendungsschicht; Vermittlungsschicht; Bitübertragungsschicht.",
+    "zweifel": "'arbeitet die Anwendungsschicht (Schicht 7) mit Anwendungsprotokollen' verrät Lücke 1 durch 'Anwendungsprotokolle'; Schichtnummern machen es trivial.",
+    "antworten": []
+   },
+   "E28": {
+    "blind": "6·15=90 GB; 200+90=290 GB; 4·290=1.160 GB = 1,16 TB.",
+    "zweifel": "'vier Wochen aufbewahrt': bei rollierender Aufbewahrung müsste man real kurzzeitig eine fünfte Kette vorhalten; als Prüfungsaufgabe aber 4 Wochen.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": {
+       "werte": {
+        "zeilen": [
+         "4 · 200 GB = 800 GB",
+         "24 · 15 GB = 360 GB",
+         "800 GB + 360 GB = 1160 GB",
+         "1160 / 1000 = 1,16 TB"
+        ],
+        "ergebnis": "1,16 TB"
+       }
+      }
+     },
+     {
+      "art": "richtig",
+      "a": {
+       "werte": {
+        "zeilen": [
+         "6*15=90",
+         "200+90=290",
+         "290*4=1160",
+         "1160:1000=1,16"
+        ],
+        "ergebnis": "1,16"
+       }
+      }
+     },
+     {
+      "art": "richtig",
+      "a": {
+       "werte": {
+        "zeilen": [
+         "Inkrementell pro Woche: 90 GB",
+         "Woche: 0,29 TB",
+         "4 Wochen: 4 x 0,29 TB = 1,16 TB"
+        ],
+        "ergebnis": "1.16 TB"
+       }
+      }
+     },
+     {
+      "art": "falsch",
+      "a": {
+       "werte": {
+        "zeilen": [
+         "7 · 15 GB = 105 GB",
+         "200 + 105 = 305 GB",
+         "4 · 305 = 1220 GB"
+        ],
+        "ergebnis": "1,22 TB"
+       }
+      }
+     },
+     {
+      "art": "falsch",
+      "a": {
+       "werte": {
+        "zeilen": [
+         "6 · 15 = 90 GB",
+         "200 + 4 · 90 = 560 GB"
+        ],
+        "ergebnis": "0,56 TB"
+       }
       }
      }
-    },
-    {
-     "art": "falsch",
-     "a": {
-      "werte": {
-       "s1": 2,
-       "m1": "Backup erstellen",
-       "s2": 1,
-       "m2": "digitale Signatur"
-      }
+    ]
+   },
+   "E29": {
+    "blind": "Option 0: nur die Geräte der 2. Etage.",
+    "zweifel": "Annahme, dass unter dem Etagen-Switch 2 keine weiteren Etagen hängen; durch Frage gedeckt. Die Geräte der 2. Etage verlieren auch die interne Verbindung.",
+    "antworten": []
+   },
+   "E30": {
+    "blind": "Unverzüglich, spätestens innerhalb eines Monats (Verlängerung um zwei Monate möglich). Angaben: Verarbeitungszwecke, Datenkategorien, Empfänger, Speicherdauer, Betroffenenrechte, Beschwerderecht, Herkunft, automatisierte Entscheidung.",
+    "zweifel": "Keine wesentlichen.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": [
+       "Innerhalb eines Monats nach Eingang",
+       "die Verarbeitungszwecke",
+       "die Empfänger der Daten"
+      ]
+     },
+     {
+      "art": "richtig",
+      "a": [
+       "spätestens nach vier Wochen bzw. einem Monat, so schnell wie möglich",
+       "wie lange die Daten aufgehoben werden",
+       "woher die Firma die Daten hat, wenn nicht vom Kunden selbst"
+      ]
+     },
+     {
+      "art": "richtig",
+      "a": [
+       "1 Monat (verlängerbar um 2)",
+       "Kategorien personenbezogener Daten",
+       "Beschwerderecht bei Aufsichtsbehörde"
+      ]
+     },
+     {
+      "art": "halb",
+      "a": [
+       "ein Monat",
+       "die gespeicherten Daten selbst bzw. eine Kopie",
+       ""
+      ]
+     },
+     {
+      "art": "falsch",
+      "a": [
+       "innerhalb von 72 Stunden",
+       "Name des Datenschutzbeauftragten der Aufsichtsbehörde",
+       "Passwörter aller Mitarbeiter"
+      ]
+     },
+     {
+      "art": "falsch",
+      "a": [
+       "innerhalb von 6 Monaten",
+       "den Quellcode der Software",
+       "die Daten anderer Kunden"
+      ]
+     },
+     {
+      "art": "falsch",
+      "a": [
+       "Der Verarbeitungszweck muss nicht genannt werden, Frist drei Monate",
+       "Empfänger dürfen nie genannt werden",
+       "Speicherdauer ist Betriebsgeheimnis"
+      ]
      }
-    }
-   ]
-  },
-  "E12": {
-   "blind": "Qualitätslenkung ist laut ISO 9000 der Teil des Qualitätsmanagements, der auf die Erfüllung von Qualitätsanforderungen gerichtet ist: Prozesse überwachen, Ist mit Soll vergleichen, bei Abweichungen Korrekturmaßnahmen ergreifen.",
-   "zweifel": "Abgrenzung zur Qualitätsprüfung und Qualitätssicherung; 'Quality Control' wird im Alltag auch als Qualitätskontrolle/Prüfung verstanden.",
-   "antworten": [
-    {
-     "art": "richtig",
-     "a": "Qualitätslenkung ist der Teil des Qualitätsmanagements, der auf die Erfüllung der Qualitätsanforderungen gerichtet ist. Dazu werden Prozesse überwacht, Soll- und Ist-Werte verglichen und bei Abweichungen Korrekturmaßnahmen eingeleitet."
-    },
-    {
-     "art": "richtig",
-     "a": "Man schaut während der Arbeit laufend, ob das Ergebnis so wird wie gewünscht, und greift sofort ein, wenn etwas aus dem Ruder läuft, damit die Fehler nicht weitergehen. Zum Beispiel wird eine Maschine nachgestellt, wenn Teile zu groß werden."
-    },
-    {
-     "art": "richtig",
-     "a": "Regelkreis: Messen, Soll-Ist-Vergleich, Abweichung erkennen, Ursache beseitigen, Prozess steuern; z. B. Regelkarte (SPC), Nacharbeit fehlerhafter Konfigurationen"
-    },
-    {
-     "art": "halb",
-     "a": "Bei der Qualitätslenkung prüft man das fertige Produkt, ob es die Anforderungen erfüllt."
-    },
-    {
-     "art": "falsch",
-     "a": "Qualitätslenkung ist die Festlegung der Qualitätspolitik und der Qualitätsziele durch die oberste Leitung, bevor das Projekt beginnt."
-    },
-    {
-     "art": "falsch",
-     "a": "Qualitätslenkung schafft Vertrauen beim Kunden, dass Qualitätsanforderungen erfüllt werden, vor allem durch Audits und Dokumentation, ohne in die Prozesse einzugreifen."
-    },
-    {
-     "art": "falsch",
-     "a": "Bei der Qualitätslenkung werden Soll-Werte an die Ist-Werte angepasst, sodass keine Abweichung mehr entsteht und keine Korrekturmaßnahmen am Prozess nötig sind."
-    }
-   ]
-  },
-  "E13": {
-   "blind": "A: 6000-720=5280; -105,60=5174,40; +150=5324,40. B: 5800-464=5336; -160,08=5175,92; +90=5265,92. Unterschied 58,48 €.",
-   "zweifel": "Rundungsangabe vorhanden; netto klar. Keine wesentlichen.",
-   "antworten": [
-    {
-     "art": "richtig",
-     "a": {
-      "werte": {
-       "zeilen": [
-        "Rabatt A: 6000 · 0,12 = 720",
-        "ZEK A: 6000 - 720 = 5280",
-        "Skonto A: 5280 · 0,02 = 105,60",
-        "BEK A: 5280 - 105,60 = 5174,40",
-        "BP A: 5174,40 + 150 = 5324,40",
-        "Rabatt B: 5800 · 0,08 = 464",
-        "ZEK B: 5336",
-        "Skonto B: 160,08",
-        "BEK B: 5175,92",
-        "BP B: 5175,92 + 90 = 5265,92",
-        "5324,40 - 5265,92 = 58,48"
-       ],
-       "ergebnis": "58,48 €"
-      }
+    ]
+   },
+   "E31": {
+    "blind": "/26; 62 Hosts; .0/.63, .64/.127, .128/.191, .192/.255.",
+    "zweifel": "Erster Satz zum Maschinencontroller irrelevant/sprachlich schief; 50 Maschinen passen in 62.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": "(1) Neues Präfix /26 (Subnetzmaske 255.255.255.192). (2) 62 nutzbare Hosts je Subnetz. (3) 192.168.100.0 mit Broadcast 192.168.100.63; 192.168.100.64 mit Broadcast 192.168.100.127; 192.168.100.128 mit Broadcast 192.168.100.191; 192.168.100.192 mit Broadcast 192.168.100.255."
+     },
+     {
+      "art": "richtig",
+      "a": "Man nimmt zwei Bit mehr, also Schrägstrich 26. In jedem Stück passen 62 Geräte. Die Stücke fangen bei .0, .64, .128 und .192 an und die Rundruf-Adressen sind .63, .127, .191 und .255."
+     },
+     {
+      "art": "richtig",
+      "a": "/26; 2^6-2=62; Maschinen .0-.63, Büro .64-.127, Drucker .128-.191, Reserve .192-.255"
+     },
+     {
+      "art": "halb",
+      "a": "Präfix /26, 62 Hosts pro Subnetz."
+     },
+     {
+      "art": "falsch",
+      "a": "/28, 14 Hosts, Netze .0, .16, .32, .48 mit Broadcast .15, .31, .47, .63"
+     },
+     {
+      "art": "falsch",
+      "a": "/26, 64 nutzbare Hosts. Netzadressen .63, .127, .191, .255, Broadcastadressen .0, .64, .128, .192."
+     },
+     {
+      "art": "falsch",
+      "a": "Präfix /22, 1022 Hosts pro Subnetz, Subnetze 192.168.100.0, 192.168.101.0, 192.168.102.0, 192.168.103.0 mit Broadcast jeweils .255."
      }
-    },
-    {
-     "art": "richtig",
-     "a": {
-      "werte": {
-       "zeilen": [
-        "6000 * 0,88 * 0,98 = 5174,40",
-        "5800 * 0,92 * 0,97 = 5175,92",
-        "5174,40 + 150 = 5324,40",
-        "5175,92 + 90 = 5265,92",
-        "Differenz = 58,48"
-       ],
-       "ergebnis": "58,48"
-      }
+    ]
+   },
+   "E32": {
+    "blind": "Option 1: HIDS überwacht einzelnen Host, NIDS Netzsegment.",
+    "zweifel": "keine",
+    "antworten": []
+   },
+   "E33": {
+    "blind": "1) Zuständigkeiten/Organisationseinheiten klar zuschneiden (z. B. First-/Second-Level, Teams nach Kundengruppen) -> weniger Rückfragen und Übergaben. 2) Entscheidungsbefugnisse/Vollmachten an Mitarbeiter delegieren, Hierarchie abflachen -> kürzere Entscheidungswege.",
+    "zweifel": "'Hebel' und 'Wertschöpfung' sind vage.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": [
+       "Entscheidungskompetenzen an die Supportmitarbeiter delegieren (z. B. Handlungsvollmacht für Kulanz bis 500 €), weil Genehmigungsschleifen entfallen und Aufträge schneller durchlaufen.",
+       "Teams nach Kundengruppen bilden (objektorientierte Gliederung), weil feste Ansprechpartner Übergaben und Schnittstellen verringern."
+      ]
+     },
+     {
+      "art": "richtig",
+      "a": [
+       "Eine Chefebene weniger, damit man nicht so lange warten muss, bis jemand Ja sagt.",
+       "Genau festlegen, wer für was zuständig ist, damit Anfragen nicht liegen bleiben oder hin und her geschoben werden."
+      ]
+     },
+     {
+      "art": "richtig",
+      "a": [
+       "First-/Second-Level-Support einrichten: Spezialisierung, schnellere Lösung einfacher Tickets",
+       "Stellenbeschreibungen mit klaren Verantwortlichkeiten und Stellvertretung: keine Liegezeiten"
+      ]
+     },
+     {
+      "art": "halb",
+      "a": [
+       "Flachere Hierarchie, weil Entscheidungswege kürzer werden und Aufträge schneller bearbeitet werden.",
+       "Schnellere Computer kaufen."
+      ]
+     },
+     {
+      "art": "falsch",
+      "a": [
+       "Zusätzliche Hierarchieebenen einführen, weil dadurch Entscheidungen schneller getroffen werden.",
+       "Alle Entscheidungen beim Geschäftsführer zentralisieren, weil so keine Wartezeiten entstehen."
+      ]
+     },
+     {
+      "art": "falsch",
+      "a": [
+       "Den Ticketprozess mit einem Ablaufdiagramm neu takten, weil die Reihenfolge der Schritte optimiert wird.",
+       "Neue Server beschaffen, weil die Software dann schneller läuft."
+      ]
+     },
+     {
+      "art": "falsch",
+      "a": [
+       "Delegation abschaffen und Vollmachten entziehen, damit die Verantwortung eindeutig ist und Durchlaufzeiten sinken.",
+       "Matrixorganisation einführen, weil jeder dann nur genau einen Vorgesetzten hat und Konflikte ausgeschlossen sind."
+      ]
      }
-    },
-    {
-     "art": "richtig",
-     "a": {
-      "werte": {
-       "zeilen": [
-        "A = 6.000,00 € × 88 % × 98 % + 150,00 € = 5.324,40 €",
-        "B = 5.800,00 € × 92 % × 97 % + 90,00 € = 5.265,92 €",
-        "A − B = 58,48 €"
-       ],
-       "ergebnis": "58,48 EUR"
-      }
+    ]
+   },
+   "E34": {
+    "blind": "Einzelkaufmann haftet persönlich und unbeschränkt mit Geschäfts- und Privatvermögen, weil das Unternehmen keine eigene Rechtspersönlichkeit hat; Inhaber selbst ist Schuldner; e.K. ist nur Kennzeichnung, keine Haftungsbeschränkung.",
+    "zweifel": "Frage sagt 'haftet' ohne 'wie' (unbeschränkt) – 'warum ... haftet'.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": "Er haftet unbeschränkt und persönlich, weil das Einzelunternehmen keine juristische Person ist und Inhaber und Unternehmen rechtlich identisch sind. Betroffen sind das gesamte Geschäfts- und Privatvermögen."
+     },
+     {
+      "art": "richtig",
+      "a": "Die Firma ist nur sein Name im Geschäft, er selbst schuldet alles. Deshalb können Gläubiger auch an sein eigenes Geld, sein Auto und sein Haus, nicht nur an das, was zum Betrieb gehört."
+     },
+     {
+      "art": "richtig",
+      "a": "keine eigene Rechtspersönlichkeit; volle persönliche Haftung; Betriebs- und Privatvermögen; e.K. keine Haftungsbeschränkung"
+     },
+     {
+      "art": "halb",
+      "a": "Ein Einzelkaufmann haftet unbeschränkt mit seinem gesamten Vermögen."
+     },
+     {
+      "art": "falsch",
+      "a": "Als e.K. haftet er nur beschränkt mit dem Geschäftsvermögen, das Privatvermögen ist durch die Eintragung im Handelsregister geschützt."
+     },
+     {
+      "art": "falsch",
+      "a": "Er haftet mit seiner Stammeinlage von 25.000 Euro, da er eine juristische Person ist."
+     },
+     {
+      "art": "falsch",
+      "a": "Die Firma Max Mustermann e.K. hat eine eigene Rechtspersönlichkeit und haftet selbst unbeschränkt; das Privatvermögen des Inhabers bleibt unberührt, nur das Geschäftsvermögen ist betroffen."
      }
-    },
-    {
-     "art": "falsch",
-     "a": {
-      "werte": {
-       "zeilen": [
-        "A: 6000*0,86+150 = 5310",
-        "B: 5800*0,89+90 = 5252",
-        "Differenz 58"
-       ],
-       "ergebnis": "58,00"
-      }
+    ]
+   },
+   "E35": {
+    "blind": "Richtig: Buchführung mit Bilanzierung; kaufmännische Organisation. Falsch: HR-Eintragung als Voraussetzung; 10 Mitarbeiter.",
+    "zweifel": "§ 1 Abs. 2 HGB stellt auf Erforderlichkeit nach Art oder Umfang ab, nicht auf tatsächliche Einrichtung.",
+    "antworten": []
+   },
+   "E36": {
+    "blind": "§14: berufliche Handlungsfähigkeit planmäßig vermitteln, selbst ausbilden oder Ausbilder beauftragen, Ausbildungsmittel kostenlos, zum Berufsschulbesuch und Führen des Ausbildungsnachweises anhalten und diesen durchsehen, charakterlich fördern, nicht gefährden, nur ausbildungsbezogene Aufgaben; §15 Freistellung für Berufsschule/Prüfungen; §16 Zeugnis; §17 angemessene Vergütung. Jeweils Sinn: Ausbildungsziel, Schutz, Existenzsicherung, Bewerbung.",
+    "zweifel": "'Nenne mindestens vier und erkläre, warum wichtig' - Umfang der Begründung unklar (pro Pflicht?).",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": "1. Ausbildungspflicht: die berufliche Handlungsfähigkeit planmäßig vermitteln, damit das Ausbildungsziel erreicht wird. 2. Ausbildungsmittel kostenlos stellen, damit keine finanzielle Hürde entsteht. 3. Freistellung für Berufsschule und Prüfungen, damit Theorie gelernt und die Prüfung abgelegt werden kann. 4. Angemessene Vergütung zahlen, als Lebensunterhalt und Anerkennung."
+     },
+     {
+      "art": "richtig",
+      "a": "Der Betrieb muss dem Azubi alles beibringen, was er für den Beruf braucht, sonst schafft er die Prüfung nicht. Er muss ihm Werkzeug und Bücher gratis geben, weil er wenig Geld hat. Am Ende muss er ein Zeugnis ausstellen, damit man sich woanders bewerben kann. Und er darf ihm nur Aufgaben geben, die zur Ausbildung passen und nicht zu schwer für den Körper sind, sonst lernt er nichts oder wird krank."
+     },
+     {
+      "art": "richtig",
+      "a": "Zeugnis (Nachweis für Bewerbungen); Fürsorge: charakterlich fördern, keine Gefährdung (Schutz Jugendlicher); ausbildungsfremde Tätigkeiten verboten (Lernzeit); Ausbildungsnachweis durchsehen (Kontrolle Lernfortschritt); Vergütung (Lebensunterhalt)"
+     },
+     {
+      "art": "halb",
+      "a": "Ausbildungsmittel kostenlos stellen, Freistellung zur Berufsschule, Vergütung zahlen, Zeugnis ausstellen."
+     },
+     {
+      "art": "falsch",
+      "a": "Der Auszubildende muss Weisungen befolgen, den Ausbildungsnachweis führen, die Berufsschule besuchen und über Betriebsgeheimnisse schweigen. Das ist wichtig, damit der Betrieb geschützt ist."
+     },
+     {
+      "art": "falsch",
+      "a": "Der Ausbildende muss den Azubi nach der Prüfung übernehmen, die Ausbildungsmittel in Rechnung stellen, ihn nach der Berufsschule die Zeit nacharbeiten lassen und ein Zeugnis nur auf Antrag der Eltern ausstellen. Das sichert die Fachkräfte."
+     },
+     {
+      "art": "falsch",
+      "a": "Die Vergütung ist freiwillig, die Freistellung für die Berufsschule kann der Betrieb ablehnen, Ausbildungsmittel zahlt der Azubi selbst und ein Zeugnis ist nicht nötig, weil die Kammer eines ausstellt."
      }
-    },
-    {
-     "art": "falsch",
-     "a": {
-      "werte": {
-       "zeilen": [
-        "A: 5280+150=5430; 5430*0,98=5321,40",
-        "B: 5336+90=5426; 5426*0,97=5263,22",
-        "5321,40-5263,22=58,18"
-       ],
-       "ergebnis": "58,18 €"
-      }
+    ]
+   },
+   "E37": {
+    "blind": "Wertschöpfungskette: Abfolge der Tätigkeiten (primär und unterstützend, Porter), in denen aus Vorleistungen ein höherwertiges Produkt entsteht. Kriterien: Kosten, Know-how/Kernkompetenz (auch Qualität, Kapazität, Datenschutz, Abhängigkeit).",
+    "zweifel": "Zwei nicht eng zusammenhängende Teilfragen.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": "Die Wertschöpfungskette ist nach Porter die Abfolge aller primären und unterstützenden Aktivitäten, die ein Produkt oder eine Leistung durchläuft und die jeweils Wert hinzufügen. Kriterien: Kosten im Vergleich (Make-or-Buy) und ob die Leistung zur Kernkompetenz gehört."
+     },
+     {
+      "art": "richtig",
+      "a": "Das sind alle Schritte hintereinander vom Einkauf bis zum Kunden, bei denen das Ding jedes Mal mehr wert wird. Ob man es selber macht: Haben unsere Leute das Wissen dafür, und haben sie überhaupt Zeit dazu?"
+     },
+     {
+      "art": "richtig",
+      "a": "Wertschöpfungskette: Stufen vom Rohstoff bis zum Endkunden, Mehrwert je Stufe. Kriterien: Datenschutz/Sicherheit; Abhängigkeit vom Dienstleister"
+     },
+     {
+      "art": "halb",
+      "a": "Wertschöpfungskette: Abfolge von Tätigkeiten, die den Wert eines Produkts schrittweise erhöhen."
+     },
+     {
+      "art": "falsch",
+      "a": "Die Wertschöpfungskette ist die Liste aller Kosten eines IT-Systems über die Nutzungsdauer (TCO). Kriterien: Farbe der Geräte und Sympathie zum Anbieter."
+     },
+     {
+      "art": "falsch",
+      "a": "Die Wertschöpfungskette ist die Hierarchie im Organigramm von der Leitung bis zum Azubi. Kriterien: Kosten und Know-how sind egal, man kauft immer ein."
+     },
+     {
+      "art": "falsch",
+      "a": "Wertschöpfungskette nach Porter: Aktivitäten, die Wert vernichten. Kriterium Kernkompetenz: Kernkompetenzen immer fremd vergeben; Kriterium Kosten: immer die teurere Lösung wählen."
      }
-    }
-   ]
-  },
-  "E14": {
-   "blind": "OSS Vorteile: keine Lizenzkosten, Quellcode anpassbar, kein Vendor-Lock-in. Nachteile: Support/Gewährleistung nicht garantiert, Know-how/Einarbeitung, Anpassungsaufwand. Proprietär Vorteile: Herstellersupport mit SLA, ausgereifte Funktionen, Partnernetz. Nachteile: hohe Lizenzkosten, Vendor-Lock-in, kein Quellcode.",
-   "zweifel": "Odoo gibt es auch als proprietäre Enterprise-Edition. 8 Felder ohne Vorgabe der Reihenfolge ist ggf. unklar.",
-   "antworten": [
-    {
-     "art": "richtig",
-     "a": [
-      "Open Source: keine Lizenzkosten",
-      "Open Source: Quellcode einsehbar und frei anpassbar",
-      "Open Source: kein garantierter Herstellersupport",
-      "Open Source: internes Know-how für Betrieb und Anpassung nötig",
-      "Proprietär: Herstellersupport mit vertraglich zugesicherten SLAs",
-      "Proprietär: ausgereifter, getesteter Funktionsumfang mit Branchenlösungen",
-      "Proprietär: hohe Lizenz- und Wartungskosten",
-      "Proprietär: Vendor-Lock-in"
-     ]
-    },
-    {
-     "art": "richtig",
-     "a": [
-      "Man muss für die Nutzung nichts an einen Hersteller bezahlen.",
-      "Man ist nicht an eine Firma gebunden und kann den Dienstleister wechseln.",
-      "Wenn etwas nicht geht, gibt es niemanden, der verpflichtet ist zu helfen.",
-      "Die eigenen Leute müssen sich viel selbst beibringen.",
-      "Es gibt eine feste Hotline, die bei Problemen helfen muss.",
-      "Viele Berater kennen das Programm und es läuft in vielen großen Firmen stabil.",
-      "Es ist sehr teuer in der Anschaffung.",
-      "Man kommt schwer wieder weg und kann den Programmtext nicht ändern."
-     ]
-    },
-    {
-     "art": "richtig",
-     "a": [
-      "Unabhängigkeit vom Anbieter",
-      "große Community",
-      "Haftung/Gewährleistung eingeschränkt",
-      "Migrationsaufwand, weniger Fachkräfte",
-      "regelmäßige Updates vom Hersteller",
-      "Schulungsangebote und Zertifizierungen",
-      "Closed Source, keine eigenen Anpassungen",
-      "Abhängigkeit von Preiserhöhungen"
-     ]
-    },
-    {
-     "art": "halb",
-     "a": [
-      "keine Lizenzkosten",
-      "anpassbarer Quellcode",
-      "kein garantierter Support",
-      "Einarbeitungsaufwand",
-      "",
-      "",
-      "",
-      ""
-     ]
-    },
-    {
-     "art": "falsch",
-     "a": [
-      "Open Source: professioneller Herstellersupport mit SLA garantiert",
-      "Open Source: Quellcode geheim und dadurch sicher",
-      "Open Source: sehr hohe Lizenzkosten",
-      "Open Source: Vendor-Lock-in",
-      "Proprietär: keine Lizenzkosten",
-      "Proprietär: Quellcode frei änderbar",
-      "Proprietär: kein Support",
-      "Proprietär: von Hobbyentwicklern gepflegt"
-     ]
-    },
-    {
-     "art": "falsch",
-     "a": [
-      "Open Source ist immer komplett kostenlos, auch Betrieb und Schulung",
-      "Open Source darf man nicht kommerziell nutzen",
-      "Open Source ist grundsätzlich unsicher",
-      "Open Source hat nie Updates",
-      "SAP ist Freeware",
-      "SAP kann man beliebig weiterverkaufen und kopieren",
-      "SAP braucht keine Schulung",
-      "SAP läuft nur auf Linux"
-     ]
-    },
-    {
-     "art": "falsch",
-     "a": [
-      "Lizenzkosten fallen bei Open Source hoch an",
-      "Vendor-Lock-in ist bei Open Source besonders stark",
-      "Support ist bei Open Source gesetzlich vorgeschrieben",
-      "Quellcode ist bei Open Source nicht einsehbar",
-      "Lizenzkosten fallen bei SAP keine an",
-      "Vendor-Lock-in gibt es bei SAP nicht",
-      "Support gibt es bei SAP nicht",
-      "Quellcode von SAP darf jeder ändern und verteilen"
-     ]
-    }
-   ]
-  },
-  "E15": {
-   "blind": "Mietvertrag (§ 535 BGB): Überlassung der VMs (Rechenkapazität) zum Gebrauch auf Zeit gegen monatliches Entgelt; Anbieter muss gebrauchstauglichen Zustand (Verfügbarkeit) erhalten. Kein Werkvertrag (kein einmaliger Erfolg), Cloud/ASP laut BGH überwiegend Mietrecht; gemischter Vertrag möglich.",
-   "zweifel": "Bei Managed Services auch Dienst-/typengemischter Vertrag vertretbar; Verfügbarkeitszusage kann zu Werkvertrag verleiten.",
-   "antworten": [
-    {
-     "art": "richtig",
-     "a": "Es handelt sich um einen Mietvertrag nach § 535 BGB. Der Anbieter überlässt die virtuellen Maschinen für die Vertragsdauer zum Gebrauch und muss sie in vertragsgemäßem Zustand erhalten (99,5 % Verfügbarkeit). Die GmbH zahlt dafür die Miete von 2.000 EUR monatlich."
-    },
-    {
-     "art": "richtig",
-     "a": "Das ist wie bei einer Wohnung: Die Firma darf die Rechner eine Zeit lang benutzen und bezahlt jeden Monat dafür, sie gehören ihr aber nicht. Der Anbieter muss dafür sorgen, dass sie laufen. Also Miete."
-    },
-    {
-     "art": "richtig",
-     "a": "Mietvertrag; Gebrauchsüberlassung auf Zeit; monatliches Entgelt; Instandhaltungspflicht Vermieter; kein Eigentumsübergang"
-    },
-    {
-     "art": "halb",
-     "a": "Mietvertrag, weil monatlich bezahlt wird."
-    },
-    {
-     "art": "falsch",
-     "a": "Werkvertrag, weil der Anbieter mit 99,5 % Verfügbarkeit einen Erfolg schuldet und die VMs konfiguriert abliefern muss."
-    },
-    {
-     "art": "falsch",
-     "a": "Kaufvertrag, weil die GmbH die virtuellen Maschinen gegen Geld erhält und damit Eigentümerin wird."
-    },
-    {
-     "art": "falsch",
-     "a": "Leihvertrag nach § 598 BGB: Gebrauchsüberlassung auf Zeit gegen monatliches Entgelt, der Verleiher erhält die Sache instand."
-    }
-   ]
-  },
-  "E16": {
-   "blind": "Option 1: float/double.",
-   "zweifel": "Für Geld wäre decimal besser, hier Temperatur, also eindeutig. Die falschen Optionen nennen ihre Ungeeignetheit selbst in der Begründung (integer 'nur ganze Zahlen'), verrät die Lösung. String-Option 'speichert auch jeden Messwert als Text' ist wahr, aber nicht zum Rechnen.",
-   "antworten": []
-  },
-  "E17": {
-   "blind": "Duplex ja, Gigabit Ethernet ja, Volumen 6000 > empfohlene 4000 nein: Modell nicht geeignet. 40 ppm irrelevant.",
-   "zweifel": "'4 Punkte' bei drei Anforderungen: vierter Punkt wohl Entscheidung. 6000 Seiten beidseitig: Seiten klar.",
-   "antworten": [
-    {
-     "art": "richtig",
-     "a": "Netzwerkanschluss: erfüllt, Gigabit Ethernet vorhanden. Beidseitiger Druck: erfüllt, automatischer Duplexdruck. Druckvolumen: nicht erfüllt, empfohlen sind 750 bis 4.000 Seiten, benötigt werden 6.000. Entscheidung: Das Modell ist nicht geeignet."
-    },
-    {
-     "art": "richtig",
-     "a": "Kabel ans Netz geht, weil er so einen Anschluss hat. Vorne und hinten bedrucken macht er von allein. Aber er ist nur für höchstens 4000 Blätter im Monat gedacht und die brauchen 6000, das ist zu viel. Also lieber nicht kaufen."
-    },
-    {
-     "art": "richtig",
-     "a": "LAN ja (Gigabit Ethernet); Duplex ja (automatisch); Volumen nein (6000 > 4000); ungeeignet"
-    },
-    {
-     "art": "halb",
-     "a": "Das Modell ist ungeeignet, weil es 6000 Seiten nicht schafft."
-    },
-    {
-     "art": "falsch",
-     "a": "Netzwerkkabel: nicht erfüllt, da das WLAN-Modul separat verkauft wird. Duplex erfüllt. Volumen erfüllt, da 40 ppm reichen. Daher ungeeignet nur wegen des Netzwerks."
-    },
-    {
-     "art": "falsch",
-     "a": "Alle drei Anforderungen sind erfüllt: Gigabit Ethernet, automatischer Duplexdruck und 40 ppm schaffen 6000 Seiten locker. Das Modell ist geeignet."
-    },
-    {
-     "art": "falsch",
-     "a": "Gigabit Ethernet ist vorhanden, Duplex muss manuell erfolgen, das empfohlene Druckvolumen von 4000 Seiten ist eine Mindestangabe, also ist das Modell geeignet."
-    }
-   ]
-  },
-  "E18": {
-   "blind": "Auszubildender: 0,1(Berufsschulpflicht/Besuche),2,3,4. Betrieb: 5,6 (Fachgerechte Ausbildung durchführen; Lernplan befolgen - Betrieb),7,8,9.",
-   "zweifel": "Links 6 'Lernplan befolgen' klingt auch nach Azubi. 'Besuche dokumentieren' unklar, keine gesetzliche Pflicht. 'Für die Berufsschule bezahlt freistellen (Zeiten anrechnen)' Betrieb. Prüfungsfreistellung § 15 BBiG ok. Rechte vs. Pflichten: Frage 'Ordnen Sie Rechte und Pflichten' mehrdeutig: die Pflicht des Betriebs ist Recht des Azubi (Vergütung zahlen als Recht des Azubi).",
-   "antworten": []
-  },
-  "E19": {
-   "blind": "Zinsen 1.500 €, Restwert 2.500 €, Kauf 12.500+1.500+3.000-2.500 = 14.500 €, Leasing 36*420 = 15.120 €, Mehrkosten 620 €.",
-   "zweifel": "Zinsen auf Restwert/Liquidität nicht betrachtet; Angaben ausreichend.",
-   "antworten": [
-    {
-     "art": "richtig",
-     "a": {
-      "werte": {
-       "zeilen": [
-        "12.500 € · 0,04 = 500 € pro Jahr",
-        "500 € · 3 = 1.500 €",
-        "12.500 € · 0,2 = 2.500 €",
-        "12.500 + 1.500 + 3 · 1.000 - 2.500 = 14.500 €",
-        "420 · 12 = 5.040 € pro Jahr",
-        "5.040 · 3 = 15.120 €",
-        "15.120 - 14.500 = 620 €"
-       ],
-       "ergebnis": "620 €",
-       "zins": "1.500",
-       "rest": "2.500",
-       "kauf": "14.500",
-       "leas": "15.120"
-      }
+    ]
+   },
+   "E38": {
+    "blind": "Unzulässig: § 14 Abs. 3 BBiG, nur dem Ausbildungszweck dienende Aufgaben; gelegentlich vertretbar, regelmäßig nicht. Ansprechpartner: Ausbilder, JAV/Betriebsrat, IHK-Ausbildungsberater, ggf. Berufsschule, Gewerkschaft, Schlichtungsausschuss/Arbeitsgericht.",
+    "zweifel": "Keine wesentlichen.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": "Das ist nicht zulässig, denn nach § 14 Abs. 3 BBiG dürfen Auszubildenden nur Aufgaben übertragen werden, die dem Ausbildungszweck dienen. Sie kann sich an den Ausbildungsberater der IHK oder an die JAV wenden."
+     },
+     {
+      "art": "richtig",
+      "a": "Der Betrieb darf das nicht ständig verlangen, weil sie dabei nichts für ihren Beruf lernt. Sie kann erst mit dem Chef reden, sonst zum Betriebsrat oder zur Handelskammer gehen."
+     },
+     {
+      "art": "richtig",
+      "a": "unzulässig, ausbildungsfremd, § 14 BBiG; Betriebsrat, IHK, Gewerkschaft"
+     },
+     {
+      "art": "halb",
+      "a": "Das ist verboten, weil die Tätigkeit nicht dem Ausbildungszweck dient."
+     },
+     {
+      "art": "falsch",
+      "a": "Das ist erlaubt, weil Auszubildende alle Weisungen befolgen müssen. Bei Fragen kann sie sich an die IHK wenden."
+     },
+     {
+      "art": "falsch",
+      "a": "Das ist zulässig nach § 14 BBiG, solange sie dafür bezahlt wird. Der Betriebsrat hat damit nichts zu tun."
+     },
+     {
+      "art": "falsch",
+      "a": "Nach dem Berufsbildungsgesetz dienen Botengänge immer dem Ausbildungszweck; die IHK und der Betriebsrat sind nicht zuständig, nur die Polizei."
      }
-    },
-    {
-     "art": "richtig",
-     "a": {
-      "werte": {
-       "zeilen": [
-        "Wertverlust: 12500 * 80 % = 10000",
-        "Zinsen: 3*500 = 1500",
-        "Betrieb: 3000",
-        "Kauf: 10000+1500+3000 = 14500",
-        "Leasing: 36*420 = 15120",
-        "Differenz: 620"
-       ],
-       "ergebnis": "620",
-       "zins": "1500",
-       "rest": "2500",
-       "kauf": "14500",
-       "leas": "15120"
-      }
+    ]
+   },
+   "E39": {
+    "blind": "A liegt mit 950 € im Budget, erfüllt aber Anforderungen nicht ausreichend (16 GB RAM, 4 GB VRAM, SATA-SSD, 6 Kerne). B erfüllt alle, überschreitet Budget um 250 €. Entscheidung B mit Budgeterhöhung beantragen (oder neues Angebot im Budget); Begründung: CAD/3D braucht RAM, VRAM, NVMe.",
+    "zweifel": "Kein System erfüllt Anforderungen und Budget; Mindestanforderungen sind nicht quantifiziert.",
+    "antworten": [
+     {
+      "art": "richtig",
+      "a": "System A: hält mit 950 Euro das Budget ein, ist aber mit 16 GB RAM, 4 GB VRAM und SATA-SSD für große CAD-Modelle und flüssige 3D-Darstellung zu schwach. System B: erfüllt mit 12 Kernen, 32 GB DDR5, NVMe und 12 GB VRAM alle Anforderungen, überschreitet das Budget aber um 250 Euro. Entscheidung: System B. Begründung: Nur B erfüllt die Mindestanforderungen; die Mehrkosten sollten beim Vorgesetzten beantragt werden."
+     },
+     {
+      "art": "richtig",
+      "a": "Der erste Rechner ist billig genug, aber er würde bei den großen Zeichnungen ins Stocken geraten, weil zu wenig Speicher und eine schwache Grafikkarte drin sind. Der zweite schafft alles locker, kostet aber 250 Euro mehr als erlaubt. Ich würde den zweiten kaufen und die Chefin um das zusätzliche Geld bitten, weil sonst der Konstrukteur ständig warten muss."
+     },
+     {
+      "art": "richtig",
+      "a": "A: im Budget, Anforderungen nicht erfüllt (RAM, VRAM zu klein). B: Anforderungen erfüllt, 250 € über Budget. Entscheidung: keines so kaufen, neues Angebot mit 32 GB RAM und 8-12 GB VRAM bis 1.600 € einholen. Grund: Mindestanforderungen und Budget beide verbindlich."
+     },
+     {
+      "art": "halb",
+      "a": "Ich nehme System B, weil es schneller ist."
+     },
+     {
+      "art": "falsch",
+      "a": "System A erfüllt alle Anforderungen und liegt im Budget. System B ist überdimensioniert und erfüllt die Anforderungen nicht. Entscheidung: A."
+     },
+     {
+      "art": "falsch",
+      "a": "System A hat 12 Kerne, 32 GB RAM und 12 GB VRAM und ist damit sehr gut, aber mit 1.850 Euro über Budget. System B hat nur 4 GB VRAM, liegt aber im Budget. Entscheidung: B."
+     },
+     {
+      "art": "falsch",
+      "a": "Beide Systeme liegen im Budget von 1.600 Euro. Da das Netzteil von A weniger Watt hat, verbraucht es weniger Strom und ist deshalb für CAD besser geeignet."
      }
-    },
-    {
-     "art": "richtig",
-     "a": {
-      "werte": {
-       "zeilen": [
-        "Restwert = 12500/5 = 2500",
-        "Zins = 12500*4*3/100 = 1500",
-        "Ausgaben Kauf = 12500+1500+3000 = 17000",
-        "17000-2500 = 14500",
-        "Leasing = 420*36 = 15120",
-        "15120-14500=620"
-       ],
-       "ergebnis": "620,00 €",
-       "zins": "1500 €",
-       "rest": "2500 €",
-       "kauf": "14500 €",
-       "leas": "15120 €"
-      }
-     }
-    },
-    {
-     "art": "falsch",
-     "a": {
-      "werte": {
-       "zeilen": [
-        "12500+1500+3000 = 17000",
-        "420*36 = 15120",
-        "17000-15120 = 1880"
-       ],
-       "ergebnis": "1880 €",
-       "zins": "1500",
-       "rest": "2500",
-       "kauf": "17000",
-       "leas": "15120"
-      }
-     }
-    },
-    {
-     "art": "falsch",
-     "a": {
-      "werte": {
-       "zeilen": [
-        "12500*0,04 = 500",
-        "12500+500+1000-2500 = 11500",
-        "420*12 = 5040"
-       ],
-       "ergebnis": "-6460 €",
-       "zins": "500",
-       "rest": "2500",
-       "kauf": "11500",
-       "leas": "5040"
-      }
-     }
-    }
-   ]
-  },
-  "E20": {
-   "blind": "Antrag (§ 145 BGB): an bestimmte Person gerichtet, alle wesentlichen Vertragsbestandteile (Ware/Leistung, Menge, Preis), mit Rechtsbindungswillen (keine Freizeichnungsklausel, keine invitatio ad offerendum), zugegangen, kein rechtzeitiger Widerruf. Annahmefrist (§ 148, sonst §§ 146, 147): Anbieter ist gebunden, braucht Planungssicherheit (Lager, Preise, Kapazität); Schwebezustand begrenzen.",
-   "zweifel": "'warum Annahmefristen notwendig sind': rechtlich nicht notwendig, das Gesetz regelt die Annahmefrist auch ohne ausdrückliche Frist (§ 147).",
-   "antworten": [
-    {
-     "art": "richtig",
-     "a": "Ein Angebot ist ein Antrag nach § 145 BGB, wenn es an eine bestimmte Person gerichtet ist, die essentialia negotii (Gegenstand, Menge, Preis) enthält und mit Rechtsbindungswillen abgegeben wird, also ohne Freizeichnungsklausel, und dem Empfänger zugeht. Annahmefristen (§ 148 BGB) sind nötig, weil der Antragende gebunden ist und nicht unbegrenzt an Preis und Ware gebunden sein soll; sie schaffen Planungssicherheit."
-    },
-    {
-     "art": "richtig",
-     "a": "Es muss klar an jemanden persönlich gehen, so vollständig sein, dass der andere nur noch Ja sagen braucht, und ernst gemeint sein, also nicht mit 'ohne Gewähr'. Eine Frist braucht man, damit der Verkäufer nicht ewig warten und die Ware freihalten muss und sich Preise inzwischen nicht ändern."
-    },
-    {
-     "art": "richtig",
-     "a": "an bestimmte Person; bestimmt/vollständig (Ja genügt); Bindungswille, nicht freibleibend; Zugang. Frist: Bindung begrenzen, Kalkulation, Lagerbestand, Rechtssicherheit"
-    },
-    {
-     "art": "halb",
-     "a": "Ein Angebot ist ein Antrag, wenn es an eine bestimmte Person gerichtet ist und Preis und Ware enthält, so dass der Kunde nur noch zustimmen muss."
-    },
-    {
-     "art": "falsch",
-     "a": "Ein Angebot gilt als Antrag, wenn es sich an die Allgemeinheit richtet, etwa als Zeitungsanzeige oder Schaufensterauslage. Annahmefristen sind notwendig, damit der Kunde möglichst lange Zeit hat und der Anbieter jederzeit zurücktreten kann."
-    },
-    {
-     "art": "falsch",
-     "a": "Voraussetzung ist der Vermerk 'freibleibend' oder 'unverbindlich', erst dann ist der Anbieter gebunden. Die Annahmefrist ist nötig, weil der Kunde sonst automatisch durch Schweigen annimmt."
-    },
-    {
-     "art": "falsch",
-     "a": "Ein Antrag nach § 145 BGB liegt erst vor, wenn der Empfänger ihn angenommen hat und der Vertrag damit geschlossen ist. Annahmefristen sind notwendig, um die Gewährleistung zu verkürzen und dem Käufer die Planungssicherheit zu nehmen."
-    }
-   ]
-  },
-  "E21": {
-   "blind": "ISMS: Gesamtheit aus Richtlinien, Verfahren, Zuständigkeiten und Maßnahmen, mit denen die Leitung Informationssicherheit dauerhaft plant, umsetzt, prüft und verbessert (ISO 27001, BSI 200-1, PDCA).",
-   "zweifel": "Keine.",
-   "antworten": [
-    {
-     "art": "richtig",
-     "a": "Ein ISMS ist die Aufstellung von Verfahren und Regeln innerhalb einer Organisation, die dazu dienen, die Informationssicherheit dauerhaft zu definieren, zu steuern, zu kontrollieren, aufrechtzuerhalten und fortlaufend zu verbessern, z. B. nach ISO/IEC 27001 im PDCA-Zyklus."
-    },
-    {
-     "art": "richtig",
-     "a": "Das ist so etwas wie ein festes System in der Firma, wie man auf Daten aufpasst: Wer ist zuständig, welche Regeln gelten, und man schaut immer wieder nach, ob es noch klappt, und macht es besser. Die Chefs stehen dafür gerade."
-    },
-    {
-     "art": "richtig",
-     "a": "Managementsystem; Richtlinien und Verantwortlichkeiten; Vertraulichkeit, Integrität, Verfügbarkeit schützen; PDCA; ISO 27001 / BSI-Grundschutz; Leitung verantwortlich"
-    },
-    {
-     "art": "halb",
-     "a": "Ein System zur IT-Sicherheit."
-    },
-    {
-     "art": "falsch",
-     "a": "Ein ISMS ist eine Software, die Viren erkennt und die Firewall ersetzt, sodass keine weiteren organisatorischen Maßnahmen nötig sind."
-    },
-    {
-     "art": "falsch",
-     "a": "Ein ISMS wird einmalig eingeführt und zertifiziert; danach ist die Informationssicherheit dauerhaft gewährleistet und muss nicht mehr überprüft werden."
-    },
-    {
-     "art": "falsch",
-     "a": "Das ISMS ist ein Gesetz nach DSGVO, das im PDCA-Zyklus ausschließlich personenbezogene Daten schützt und vom Administrator allein verantwortet wird."
-    }
-   ]
-  },
-  "E22": {
-   "blind": "Abgrenzungskriterien (Nicht-Ziele, Ausschlusskriterien); Muss-Kriterien.",
-   "zweifel": "Abgrenzungskriterien sind eher Pflichtenheft-Gliederung (Balzert); 'Ausschlusskriterien' wird oft für K.-o.-/Muss-Kriterien verwendet.",
-   "antworten": [
-    {
-     "art": "richtig",
-     "a": [
-      "Nicht-Ziele",
-      "Muss-Anforderungen"
-     ]
-    },
-    {
-     "art": "richtig",
-     "a": [
-      "Abgrenzungskriterium",
-      "K.-o.-Kriterien"
-     ]
-    },
-    {
-     "art": "richtig",
-     "a": [
-      "Abgrenzung",
-      "Mussziele"
-     ]
-    },
-    {
-     "art": "falsch",
-     "a": [
-      "Kann-Kriterien",
-      "Soll-Kriterien"
-     ]
-    },
-    {
-     "art": "falsch",
-     "a": [
-      "Muss-Kriterien",
-      "Abgrenzungskriterien"
-     ]
-    }
-   ]
-  },
-  "E23": {
-   "blind": "Vertraulichkeit (Unbefugte können lesen); Verfügbarkeit nur, wenn keine weitere Kopie existiert. Maßnahmen: Verschlüsselung (BitLocker To Go), Richtlinie/Verbot privater oder aller USB-Sticks, Gerätekontrolle, Schulung, Cloud-/VPN-Zugriff statt Stick.",
-   "zweifel": "'um dies zu verhindern' unklar: Verlust oder Schutzzielverletzung; Verfügbarkeit hängt von Backup ab (nicht angegeben).",
-   "antworten": [
-    {
-     "art": "richtig",
-     "a": "Verletzt ist die Vertraulichkeit, weil Unbefugte die Daten lesen können. Maßnahmen: 1. Hardwareverschlüsselung des Sticks (z. B. BitLocker To Go). 2. Dienstanweisung, die den Transport personenbezogener Daten auf USB-Sticks verbietet."
-    },
-    {
-     "art": "richtig",
-     "a": "Geheimhaltung ist weg, denn der Finder kann alles lesen. Man sollte den Stick mit einem Passwort unlesbar machen und den Leuten beibringen, gar keine Kundendaten mehr auf solchen Sticks herumzutragen."
-    },
-    {
-     "art": "richtig",
-     "a": "Vertraulichkeit (ggf. Verfügbarkeit, falls keine Kopie). USB-Ports sperren; Mitarbeiterschulung"
-    },
-    {
-     "art": "halb",
-     "a": "Vertraulichkeit ist verletzt."
-    },
-    {
-     "art": "falsch",
-     "a": "Verletzt ist die Integrität. Maßnahmen: Prüfsummen und digitale Signaturen."
-    },
-    {
-     "art": "falsch",
-     "a": "Nur die Verfügbarkeit ist verletzt, die Vertraulichkeit nicht. Maßnahmen: regelmäßiges Backup und RAID."
-    },
-    {
-     "art": "falsch",
-     "a": "Die Vertraulichkeit ist nicht verletzt, weil nur Namen und Adressen auf dem Stick sind. Verschlüsselung und Schulung sind daher unnötig."
-    }
-   ]
-  },
-  "E24": {
-   "blind": "Richtig: 0,1,2,4 (Testfall-Nr, Datum/Tester, Soll/Ist, Testumgebung). Falsch: Kosten, Lizenzschlüssel.",
-   "zweifel": "keine; falsche Optionen offensichtlich absurd.",
-   "antworten": []
-  },
-  "E25": {
-   "blind": "Anfrage ist rechtlich unverbindlich (keine bindende Willenserklärung, sondern Aufforderung zur Angebotsabgabe); keine Pflicht zur Bestellung.",
-   "zweifel": "Keine.",
-   "antworten": [
-    {
-     "art": "richtig",
-     "a": "Die Anfrage ist rechtlich unverbindlich. Sie ist keine auf einen Vertragsschluss gerichtete Willenserklärung, sondern dient der Aufforderung zur Abgabe eines Angebots. Der Kunde ist nicht zur Bestellung verpflichtet."
-    },
-    {
-     "art": "richtig",
-     "a": "Der Kunde fragt nur mal nach, was es kostet und ob es geht. Daraus entsteht für ihn gar nichts, er muss nichts kaufen und kann auch woanders bestellen."
-    },
-    {
-     "art": "richtig",
-     "a": "Anfrage: unverbindlich; keine Rechtsfolge; nur Einholen von Informationen/Angeboten; keine Bestellpflicht"
-    },
-    {
-     "art": "halb",
-     "a": "Nein, er muss noch nicht bestellen."
-    },
-    {
-     "art": "falsch",
-     "a": "Die Anfrage ist ein verbindlicher Antrag nach § 145 BGB. Der Kunde ist damit zur Bestellung verpflichtet, wenn die Stahlhandel GmbH liefern kann."
-    },
-    {
-     "art": "falsch",
-     "a": "Die Anfrage ist unverbindlich für die Stahlhandel GmbH, aber der Kunde ist an seine Mengen und Liefertermine gebunden und muss bestellen."
-    },
-    {
-     "art": "falsch",
-     "a": "Eine Anfrage ist eine Willenserklärung und damit Teil des Kaufvertrags; sobald ein Angebot folgt, ist der Kaufvertrag zustande gekommen und der Kunde verpflichtet."
-    }
-   ]
-  },
-  "E26": {
-   "blind": "Option 1: DNS, Schicht 7, nslookup.",
-   "zweifel": "Keine wesentlichen.",
-   "antworten": []
-  },
-  "E27": {
-   "blind": "Anwendungsschicht; Vermittlungsschicht; Bitübertragungsschicht.",
-   "zweifel": "'arbeitet die Anwendungsschicht (Schicht 7) mit Anwendungsprotokollen' verrät Lücke 1 durch 'Anwendungsprotokolle'; Schichtnummern machen es trivial.",
-   "antworten": []
-  },
-  "E28": {
-   "blind": "6·15=90 GB; 200+90=290 GB; 4·290=1.160 GB = 1,16 TB.",
-   "zweifel": "'vier Wochen aufbewahrt': bei rollierender Aufbewahrung müsste man real kurzzeitig eine fünfte Kette vorhalten; als Prüfungsaufgabe aber 4 Wochen.",
-   "antworten": [
-    {
-     "art": "richtig",
-     "a": {
-      "werte": {
-       "zeilen": [
-        "4 · 200 GB = 800 GB",
-        "24 · 15 GB = 360 GB",
-        "800 GB + 360 GB = 1160 GB",
-        "1160 / 1000 = 1,16 TB"
-       ],
-       "ergebnis": "1,16 TB"
-      }
-     }
-    },
-    {
-     "art": "richtig",
-     "a": {
-      "werte": {
-       "zeilen": [
-        "6*15=90",
-        "200+90=290",
-        "290*4=1160",
-        "1160:1000=1,16"
-       ],
-       "ergebnis": "1,16"
-      }
-     }
-    },
-    {
-     "art": "richtig",
-     "a": {
-      "werte": {
-       "zeilen": [
-        "Inkrementell pro Woche: 90 GB",
-        "Woche: 0,29 TB",
-        "4 Wochen: 4 x 0,29 TB = 1,16 TB"
-       ],
-       "ergebnis": "1.16 TB"
-      }
-     }
-    },
-    {
-     "art": "falsch",
-     "a": {
-      "werte": {
-       "zeilen": [
-        "7 · 15 GB = 105 GB",
-        "200 + 105 = 305 GB",
-        "4 · 305 = 1220 GB"
-       ],
-       "ergebnis": "1,22 TB"
-      }
-     }
-    },
-    {
-     "art": "falsch",
-     "a": {
-      "werte": {
-       "zeilen": [
-        "6 · 15 = 90 GB",
-        "200 + 4 · 90 = 560 GB"
-       ],
-       "ergebnis": "0,56 TB"
-      }
-     }
-    }
-   ]
-  },
-  "E29": {
-   "blind": "Option 0: nur die Geräte der 2. Etage.",
-   "zweifel": "Annahme, dass unter dem Etagen-Switch 2 keine weiteren Etagen hängen; durch Frage gedeckt. Die Geräte der 2. Etage verlieren auch die interne Verbindung.",
-   "antworten": []
-  },
-  "E30": {
-   "blind": "Unverzüglich, spätestens innerhalb eines Monats (Verlängerung um zwei Monate möglich). Angaben: Verarbeitungszwecke, Datenkategorien, Empfänger, Speicherdauer, Betroffenenrechte, Beschwerderecht, Herkunft, automatisierte Entscheidung.",
-   "zweifel": "Keine wesentlichen.",
-   "antworten": [
-    {
-     "art": "richtig",
-     "a": [
-      "Innerhalb eines Monats nach Eingang",
-      "die Verarbeitungszwecke",
-      "die Empfänger der Daten"
-     ]
-    },
-    {
-     "art": "richtig",
-     "a": [
-      "spätestens nach vier Wochen bzw. einem Monat, so schnell wie möglich",
-      "wie lange die Daten aufgehoben werden",
-      "woher die Firma die Daten hat, wenn nicht vom Kunden selbst"
-     ]
-    },
-    {
-     "art": "richtig",
-     "a": [
-      "1 Monat (verlängerbar um 2)",
-      "Kategorien personenbezogener Daten",
-      "Beschwerderecht bei Aufsichtsbehörde"
-     ]
-    },
-    {
-     "art": "halb",
-     "a": [
-      "ein Monat",
-      "die gespeicherten Daten selbst bzw. eine Kopie",
-      ""
-     ]
-    },
-    {
-     "art": "falsch",
-     "a": [
-      "innerhalb von 72 Stunden",
-      "Name des Datenschutzbeauftragten der Aufsichtsbehörde",
-      "Passwörter aller Mitarbeiter"
-     ]
-    },
-    {
-     "art": "falsch",
-     "a": [
-      "innerhalb von 6 Monaten",
-      "den Quellcode der Software",
-      "die Daten anderer Kunden"
-     ]
-    },
-    {
-     "art": "falsch",
-     "a": [
-      "Der Verarbeitungszweck muss nicht genannt werden, Frist drei Monate",
-      "Empfänger dürfen nie genannt werden",
-      "Speicherdauer ist Betriebsgeheimnis"
-     ]
-    }
-   ]
-  },
-  "E31": {
-   "blind": "/26; 62 Hosts; .0/.63, .64/.127, .128/.191, .192/.255.",
-   "zweifel": "Erster Satz zum Maschinencontroller irrelevant/sprachlich schief; 50 Maschinen passen in 62.",
-   "antworten": [
-    {
-     "art": "richtig",
-     "a": "(1) Neues Präfix /26 (Subnetzmaske 255.255.255.192). (2) 62 nutzbare Hosts je Subnetz. (3) 192.168.100.0 mit Broadcast 192.168.100.63; 192.168.100.64 mit Broadcast 192.168.100.127; 192.168.100.128 mit Broadcast 192.168.100.191; 192.168.100.192 mit Broadcast 192.168.100.255."
-    },
-    {
-     "art": "richtig",
-     "a": "Man nimmt zwei Bit mehr, also Schrägstrich 26. In jedem Stück passen 62 Geräte. Die Stücke fangen bei .0, .64, .128 und .192 an und die Rundruf-Adressen sind .63, .127, .191 und .255."
-    },
-    {
-     "art": "richtig",
-     "a": "/26; 2^6-2=62; Maschinen .0-.63, Büro .64-.127, Drucker .128-.191, Reserve .192-.255"
-    },
-    {
-     "art": "halb",
-     "a": "Präfix /26, 62 Hosts pro Subnetz."
-    },
-    {
-     "art": "falsch",
-     "a": "/28, 14 Hosts, Netze .0, .16, .32, .48 mit Broadcast .15, .31, .47, .63"
-    },
-    {
-     "art": "falsch",
-     "a": "/26, 64 nutzbare Hosts. Netzadressen .63, .127, .191, .255, Broadcastadressen .0, .64, .128, .192."
-    },
-    {
-     "art": "falsch",
-     "a": "Präfix /22, 1022 Hosts pro Subnetz, Subnetze 192.168.100.0, 192.168.101.0, 192.168.102.0, 192.168.103.0 mit Broadcast jeweils .255."
-    }
-   ]
-  },
-  "E32": {
-   "blind": "Option 1: HIDS überwacht einzelnen Host, NIDS Netzsegment.",
-   "zweifel": "keine",
-   "antworten": []
-  },
-  "E33": {
-   "blind": "1) Zuständigkeiten/Organisationseinheiten klar zuschneiden (z. B. First-/Second-Level, Teams nach Kundengruppen) -> weniger Rückfragen und Übergaben. 2) Entscheidungsbefugnisse/Vollmachten an Mitarbeiter delegieren, Hierarchie abflachen -> kürzere Entscheidungswege.",
-   "zweifel": "'Hebel' und 'Wertschöpfung' sind vage.",
-   "antworten": [
-    {
-     "art": "richtig",
-     "a": [
-      "Entscheidungskompetenzen an die Supportmitarbeiter delegieren (z. B. Handlungsvollmacht für Kulanz bis 500 €), weil Genehmigungsschleifen entfallen und Aufträge schneller durchlaufen.",
-      "Teams nach Kundengruppen bilden (objektorientierte Gliederung), weil feste Ansprechpartner Übergaben und Schnittstellen verringern."
-     ]
-    },
-    {
-     "art": "richtig",
-     "a": [
-      "Eine Chefebene weniger, damit man nicht so lange warten muss, bis jemand Ja sagt.",
-      "Genau festlegen, wer für was zuständig ist, damit Anfragen nicht liegen bleiben oder hin und her geschoben werden."
-     ]
-    },
-    {
-     "art": "richtig",
-     "a": [
-      "First-/Second-Level-Support einrichten: Spezialisierung, schnellere Lösung einfacher Tickets",
-      "Stellenbeschreibungen mit klaren Verantwortlichkeiten und Stellvertretung: keine Liegezeiten"
-     ]
-    },
-    {
-     "art": "halb",
-     "a": [
-      "Flachere Hierarchie, weil Entscheidungswege kürzer werden und Aufträge schneller bearbeitet werden.",
-      "Schnellere Computer kaufen."
-     ]
-    },
-    {
-     "art": "falsch",
-     "a": [
-      "Zusätzliche Hierarchieebenen einführen, weil dadurch Entscheidungen schneller getroffen werden.",
-      "Alle Entscheidungen beim Geschäftsführer zentralisieren, weil so keine Wartezeiten entstehen."
-     ]
-    },
-    {
-     "art": "falsch",
-     "a": [
-      "Den Ticketprozess mit einem Ablaufdiagramm neu takten, weil die Reihenfolge der Schritte optimiert wird.",
-      "Neue Server beschaffen, weil die Software dann schneller läuft."
-     ]
-    },
-    {
-     "art": "falsch",
-     "a": [
-      "Delegation abschaffen und Vollmachten entziehen, damit die Verantwortung eindeutig ist und Durchlaufzeiten sinken.",
-      "Matrixorganisation einführen, weil jeder dann nur genau einen Vorgesetzten hat und Konflikte ausgeschlossen sind."
-     ]
-    }
-   ]
-  },
-  "E34": {
-   "blind": "Einzelkaufmann haftet persönlich und unbeschränkt mit Geschäfts- und Privatvermögen, weil das Unternehmen keine eigene Rechtspersönlichkeit hat; Inhaber selbst ist Schuldner; e.K. ist nur Kennzeichnung, keine Haftungsbeschränkung.",
-   "zweifel": "Frage sagt 'haftet' ohne 'wie' (unbeschränkt) – 'warum ... haftet'.",
-   "antworten": [
-    {
-     "art": "richtig",
-     "a": "Er haftet unbeschränkt und persönlich, weil das Einzelunternehmen keine juristische Person ist und Inhaber und Unternehmen rechtlich identisch sind. Betroffen sind das gesamte Geschäfts- und Privatvermögen."
-    },
-    {
-     "art": "richtig",
-     "a": "Die Firma ist nur sein Name im Geschäft, er selbst schuldet alles. Deshalb können Gläubiger auch an sein eigenes Geld, sein Auto und sein Haus, nicht nur an das, was zum Betrieb gehört."
-    },
-    {
-     "art": "richtig",
-     "a": "keine eigene Rechtspersönlichkeit; volle persönliche Haftung; Betriebs- und Privatvermögen; e.K. keine Haftungsbeschränkung"
-    },
-    {
-     "art": "halb",
-     "a": "Ein Einzelkaufmann haftet unbeschränkt mit seinem gesamten Vermögen."
-    },
-    {
-     "art": "falsch",
-     "a": "Als e.K. haftet er nur beschränkt mit dem Geschäftsvermögen, das Privatvermögen ist durch die Eintragung im Handelsregister geschützt."
-    },
-    {
-     "art": "falsch",
-     "a": "Er haftet mit seiner Stammeinlage von 25.000 Euro, da er eine juristische Person ist."
-    },
-    {
-     "art": "falsch",
-     "a": "Die Firma Max Mustermann e.K. hat eine eigene Rechtspersönlichkeit und haftet selbst unbeschränkt; das Privatvermögen des Inhabers bleibt unberührt, nur das Geschäftsvermögen ist betroffen."
-    }
-   ]
-  },
-  "E35": {
-   "blind": "Richtig: Buchführung mit Bilanzierung; kaufmännische Organisation. Falsch: HR-Eintragung als Voraussetzung; 10 Mitarbeiter.",
-   "zweifel": "§ 1 Abs. 2 HGB stellt auf Erforderlichkeit nach Art oder Umfang ab, nicht auf tatsächliche Einrichtung.",
-   "antworten": []
-  },
-  "E36": {
-   "blind": "§14: berufliche Handlungsfähigkeit planmäßig vermitteln, selbst ausbilden oder Ausbilder beauftragen, Ausbildungsmittel kostenlos, zum Berufsschulbesuch und Führen des Ausbildungsnachweises anhalten und diesen durchsehen, charakterlich fördern, nicht gefährden, nur ausbildungsbezogene Aufgaben; §15 Freistellung für Berufsschule/Prüfungen; §16 Zeugnis; §17 angemessene Vergütung. Jeweils Sinn: Ausbildungsziel, Schutz, Existenzsicherung, Bewerbung.",
-   "zweifel": "'Nenne mindestens vier und erkläre, warum wichtig' - Umfang der Begründung unklar (pro Pflicht?).",
-   "antworten": [
-    {
-     "art": "richtig",
-     "a": "1. Ausbildungspflicht: die berufliche Handlungsfähigkeit planmäßig vermitteln, damit das Ausbildungsziel erreicht wird. 2. Ausbildungsmittel kostenlos stellen, damit keine finanzielle Hürde entsteht. 3. Freistellung für Berufsschule und Prüfungen, damit Theorie gelernt und die Prüfung abgelegt werden kann. 4. Angemessene Vergütung zahlen, als Lebensunterhalt und Anerkennung."
-    },
-    {
-     "art": "richtig",
-     "a": "Der Betrieb muss dem Azubi alles beibringen, was er für den Beruf braucht, sonst schafft er die Prüfung nicht. Er muss ihm Werkzeug und Bücher gratis geben, weil er wenig Geld hat. Am Ende muss er ein Zeugnis ausstellen, damit man sich woanders bewerben kann. Und er darf ihm nur Aufgaben geben, die zur Ausbildung passen und nicht zu schwer für den Körper sind, sonst lernt er nichts oder wird krank."
-    },
-    {
-     "art": "richtig",
-     "a": "Zeugnis (Nachweis für Bewerbungen); Fürsorge: charakterlich fördern, keine Gefährdung (Schutz Jugendlicher); ausbildungsfremde Tätigkeiten verboten (Lernzeit); Ausbildungsnachweis durchsehen (Kontrolle Lernfortschritt); Vergütung (Lebensunterhalt)"
-    },
-    {
-     "art": "halb",
-     "a": "Ausbildungsmittel kostenlos stellen, Freistellung zur Berufsschule, Vergütung zahlen, Zeugnis ausstellen."
-    },
-    {
-     "art": "falsch",
-     "a": "Der Auszubildende muss Weisungen befolgen, den Ausbildungsnachweis führen, die Berufsschule besuchen und über Betriebsgeheimnisse schweigen. Das ist wichtig, damit der Betrieb geschützt ist."
-    },
-    {
-     "art": "falsch",
-     "a": "Der Ausbildende muss den Azubi nach der Prüfung übernehmen, die Ausbildungsmittel in Rechnung stellen, ihn nach der Berufsschule die Zeit nacharbeiten lassen und ein Zeugnis nur auf Antrag der Eltern ausstellen. Das sichert die Fachkräfte."
-    },
-    {
-     "art": "falsch",
-     "a": "Die Vergütung ist freiwillig, die Freistellung für die Berufsschule kann der Betrieb ablehnen, Ausbildungsmittel zahlt der Azubi selbst und ein Zeugnis ist nicht nötig, weil die Kammer eines ausstellt."
-    }
-   ]
-  },
-  "E37": {
-   "blind": "Wertschöpfungskette: Abfolge der Tätigkeiten (primär und unterstützend, Porter), in denen aus Vorleistungen ein höherwertiges Produkt entsteht. Kriterien: Kosten, Know-how/Kernkompetenz (auch Qualität, Kapazität, Datenschutz, Abhängigkeit).",
-   "zweifel": "Zwei nicht eng zusammenhängende Teilfragen.",
-   "antworten": [
-    {
-     "art": "richtig",
-     "a": "Die Wertschöpfungskette ist nach Porter die Abfolge aller primären und unterstützenden Aktivitäten, die ein Produkt oder eine Leistung durchläuft und die jeweils Wert hinzufügen. Kriterien: Kosten im Vergleich (Make-or-Buy) und ob die Leistung zur Kernkompetenz gehört."
-    },
-    {
-     "art": "richtig",
-     "a": "Das sind alle Schritte hintereinander vom Einkauf bis zum Kunden, bei denen das Ding jedes Mal mehr wert wird. Ob man es selber macht: Haben unsere Leute das Wissen dafür, und haben sie überhaupt Zeit dazu?"
-    },
-    {
-     "art": "richtig",
-     "a": "Wertschöpfungskette: Stufen vom Rohstoff bis zum Endkunden, Mehrwert je Stufe. Kriterien: Datenschutz/Sicherheit; Abhängigkeit vom Dienstleister"
-    },
-    {
-     "art": "halb",
-     "a": "Wertschöpfungskette: Abfolge von Tätigkeiten, die den Wert eines Produkts schrittweise erhöhen."
-    },
-    {
-     "art": "falsch",
-     "a": "Die Wertschöpfungskette ist die Liste aller Kosten eines IT-Systems über die Nutzungsdauer (TCO). Kriterien: Farbe der Geräte und Sympathie zum Anbieter."
-    },
-    {
-     "art": "falsch",
-     "a": "Die Wertschöpfungskette ist die Hierarchie im Organigramm von der Leitung bis zum Azubi. Kriterien: Kosten und Know-how sind egal, man kauft immer ein."
-    },
-    {
-     "art": "falsch",
-     "a": "Wertschöpfungskette nach Porter: Aktivitäten, die Wert vernichten. Kriterium Kernkompetenz: Kernkompetenzen immer fremd vergeben; Kriterium Kosten: immer die teurere Lösung wählen."
-    }
-   ]
-  },
-  "E38": {
-   "blind": "Unzulässig: § 14 Abs. 3 BBiG, nur dem Ausbildungszweck dienende Aufgaben; gelegentlich vertretbar, regelmäßig nicht. Ansprechpartner: Ausbilder, JAV/Betriebsrat, IHK-Ausbildungsberater, ggf. Berufsschule, Gewerkschaft, Schlichtungsausschuss/Arbeitsgericht.",
-   "zweifel": "Keine wesentlichen.",
-   "antworten": [
-    {
-     "art": "richtig",
-     "a": "Das ist nicht zulässig, denn nach § 14 Abs. 3 BBiG dürfen Auszubildenden nur Aufgaben übertragen werden, die dem Ausbildungszweck dienen. Sie kann sich an den Ausbildungsberater der IHK oder an die JAV wenden."
-    },
-    {
-     "art": "richtig",
-     "a": "Der Betrieb darf das nicht ständig verlangen, weil sie dabei nichts für ihren Beruf lernt. Sie kann erst mit dem Chef reden, sonst zum Betriebsrat oder zur Handelskammer gehen."
-    },
-    {
-     "art": "richtig",
-     "a": "unzulässig, ausbildungsfremd, § 14 BBiG; Betriebsrat, IHK, Gewerkschaft"
-    },
-    {
-     "art": "halb",
-     "a": "Das ist verboten, weil die Tätigkeit nicht dem Ausbildungszweck dient."
-    },
-    {
-     "art": "falsch",
-     "a": "Das ist erlaubt, weil Auszubildende alle Weisungen befolgen müssen. Bei Fragen kann sie sich an die IHK wenden."
-    },
-    {
-     "art": "falsch",
-     "a": "Das ist zulässig nach § 14 BBiG, solange sie dafür bezahlt wird. Der Betriebsrat hat damit nichts zu tun."
-    },
-    {
-     "art": "falsch",
-     "a": "Nach dem Berufsbildungsgesetz dienen Botengänge immer dem Ausbildungszweck; die IHK und der Betriebsrat sind nicht zuständig, nur die Polizei."
-    }
-   ]
-  },
-  "E39": {
-   "blind": "A liegt mit 950 € im Budget, erfüllt aber Anforderungen nicht ausreichend (16 GB RAM, 4 GB VRAM, SATA-SSD, 6 Kerne). B erfüllt alle, überschreitet Budget um 250 €. Entscheidung B mit Budgeterhöhung beantragen (oder neues Angebot im Budget); Begründung: CAD/3D braucht RAM, VRAM, NVMe.",
-   "zweifel": "Kein System erfüllt Anforderungen und Budget; Mindestanforderungen sind nicht quantifiziert.",
-   "antworten": [
-    {
-     "art": "richtig",
-     "a": "System A: hält mit 950 Euro das Budget ein, ist aber mit 16 GB RAM, 4 GB VRAM und SATA-SSD für große CAD-Modelle und flüssige 3D-Darstellung zu schwach. System B: erfüllt mit 12 Kernen, 32 GB DDR5, NVMe und 12 GB VRAM alle Anforderungen, überschreitet das Budget aber um 250 Euro. Entscheidung: System B. Begründung: Nur B erfüllt die Mindestanforderungen; die Mehrkosten sollten beim Vorgesetzten beantragt werden."
-    },
-    {
-     "art": "richtig",
-     "a": "Der erste Rechner ist billig genug, aber er würde bei den großen Zeichnungen ins Stocken geraten, weil zu wenig Speicher und eine schwache Grafikkarte drin sind. Der zweite schafft alles locker, kostet aber 250 Euro mehr als erlaubt. Ich würde den zweiten kaufen und die Chefin um das zusätzliche Geld bitten, weil sonst der Konstrukteur ständig warten muss."
-    },
-    {
-     "art": "richtig",
-     "a": "A: im Budget, Anforderungen nicht erfüllt (RAM, VRAM zu klein). B: Anforderungen erfüllt, 250 € über Budget. Entscheidung: keines so kaufen, neues Angebot mit 32 GB RAM und 8-12 GB VRAM bis 1.600 € einholen. Grund: Mindestanforderungen und Budget beide verbindlich."
-    },
-    {
-     "art": "halb",
-     "a": "Ich nehme System B, weil es schneller ist."
-    },
-    {
-     "art": "falsch",
-     "a": "System A erfüllt alle Anforderungen und liegt im Budget. System B ist überdimensioniert und erfüllt die Anforderungen nicht. Entscheidung: A."
-    },
-    {
-     "art": "falsch",
-     "a": "System A hat 12 Kerne, 32 GB RAM und 12 GB VRAM und ist damit sehr gut, aber mit 1.850 Euro über Budget. System B hat nur 4 GB VRAM, liegt aber im Budget. Entscheidung: B."
-    },
-    {
-     "art": "falsch",
-     "a": "Beide Systeme liegen im Budget von 1.600 Euro. Da das Netzteil von A weniger Watt hat, verbraucht es weniger Strom und ist deshalb für CAD besser geeignet."
-    }
-   ]
-  },
-  "E40": {
-   "blind": "Option 1.",
-   "zweifel": "§ 1 HGB: Handelsgewerbe ist jeder Gewerbebetrieb, es sei denn, er erfordert nach Art oder Umfang keinen kaufmännisch eingerichteten Geschäftsbetrieb. Option sagt 'Art und Umfang' (für die positive Formulierung richtig) und 'kaufmännischen Geschäftsbetrieb' (verkürzt 'in kaufmännischer Weise eingerichtet'). Option 1 ist auffällig die einzige mit dem Begriff Handelsgewerbe.",
-   "antworten": []
+    ]
+   },
+   "E40": {
+    "blind": "Option 1.",
+    "zweifel": "§ 1 HGB: Handelsgewerbe ist jeder Gewerbebetrieb, es sei denn, er erfordert nach Art oder Umfang keinen kaufmännisch eingerichteten Geschäftsbetrieb. Option sagt 'Art und Umfang' (für die positive Formulierung richtig) und 'kaufmännischen Geschäftsbetrieb' (verkürzt 'in kaufmännischer Weise eingerichtet'). Option 1 ist auffällig die einzige mit dem Begriff Handelsgewerbe.",
+    "antworten": []
+   }
   }
  }
 }
