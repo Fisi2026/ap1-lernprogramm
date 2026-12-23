@@ -34,7 +34,7 @@ CK1bb	Code	fertig	1	Kern, Rest: nur noch neutypen/ (27 Dateien) beurteilen; alle
 CK3	Code	fertig	1	28 Fragetypen: gemeinsamen Aufbau herausziehen (Abschnitt 11)	28 Fragetypen gelesen, drei gemeinsame Muster an je einer Stelle (Bestätigung, Lösungskasten, Stelle setzen); HTML aller Fragen gleich, doppelter Code 9 auf 7, blind dreimal klarer; check.sh voll grün
 CK2	Code	fertig	1	schirme, huelle, components, daten ebenso (Abschnitt 10, 11)	20 Schirm-Dateien gelesen, fünf Umbauten ohne Änderung an Verhalten und Aussehen (HTML gleich), blind viermal klarer; check.sh voll grün; Rest in CK2b
 CK2b	Code	fertig	1	schirme, Rest: alles ausser Simulation, Karteikarte, Ueben, Einstieg, Markiert, Fehlerdeck, Tagesserie, Klausurvorbereitung, Einzelfrage, Abkuerzungstraining, Gantt, Netzplan, RechenGenerator, Zufallskarte, Rundenlauf, useZiehung, useKartenbuchung, Kartenkopf, Kennung, bucheMitPunkt; dazu huelle, components, daten (funde/CK2.md, Abschnitt 10, 11)	Rest der Schirme, Hülle und Daten gelesen, fünf Umbauten ohne Änderung an Verhalten und Aussehen (182 Aufzeichnungen gleich), blind fünfmal klarer; 54 Zeilen weniger; check.sh voll grün
-TA1	Code	offen	0	Tests aufraeumen: doppelt oder ohne Beweiskraft (Abschnitt 11)	-
+TA1	Code	offen	1	Tests aufraeumen: doppelt oder ohne Beweiskraft (Abschnitt 11)	-
 RG1	Code	offen	0	Funde aus Audit und Kuerzung als feste Pruefregeln, Gegenprobe rot und gruen, Laufzeit messen	-
 K8	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben	-
 KX3	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben, BERICHT.md nachziehen	-
