@@ -4204,6 +4204,7 @@
     "erklaerungKurz": "DNS (Schicht 7) löst Namen auf, TLS (6) verschlüsselt, TCP (4) baut die Verbindung per Handshake auf, der Router (3) wertet die IP-Adresse aus, der Switch (2) die MAC-Adresse.",
     "erklaerungLang": "Eine einzige Webanfrage durchläuft mehrere Schichten.\n• Schicht 7: DNS übersetzt den Namen in eine IP-Adresse.\n• Schicht 6: TLS verschlüsselt die Nutzdaten von HTTPS.\n• Schicht 4: TCP baut die Verbindung mit SYN, SYN-ACK und ACK auf.\n• Schicht 3: Der Router entscheidet anhand der Ziel-IP-Adresse; Schicht 2: Der Switch anhand der Ziel-MAC-Adresse.\n• Typischer Fehler: DNS und ARP verwechseln. DNS findet zum Namen die IP-Adresse, ARP zur IP-Adresse die MAC-Adresse.\nMerke: Name → IP → Verbindung → Verschlüsselung – jede Schicht hat ihre Adresse.",
     "verweis": "Modul 03, Abschnitt 3.2 – Kapselung im OSI- und TCP/IP-Modell",
+    "tipp": "Frage bei jeder Lücke: Welche Aufgabe hat die genannte Schicht, und was wird dort gelesen oder verändert?",
     "wissenspunkt": {
       "id": "M03-protokollablauf",
       "naehe": "kern"
@@ -4274,6 +4275,7 @@
     "erklaerungKurz": "DHCP liefert die IP-Konfiguration, ARP die MAC-Adresse des Gateways (für alle Ziele in anderen Netzen), DNS die IP-Adresse des Servers; dann TCP-Handshake, TLS und die HTTP-Anfrage.",
     "erklaerungLang": "Jeder Schritt braucht das Ergebnis des vorigen.\n• DHCP: Ohne IP-Adresse, Maske, Gateway und DNS-Server kann der PC nichts senden.\n• ARP: Liegen DNS-Server und Webserver in anderen Netzen, braucht der PC zuerst die MAC-Adresse des Standardgateways.\n• DNS: Der Name wird in die IP-Adresse des Webservers aufgelöst.\n• TCP-Handshake (SYN, SYN-ACK, ACK), danach TLS (Schicht 6) und die HTTP-Anfrage (Schicht 7).\nMerke: Erst Adresse, dann Name, dann Verbindung, dann Verschlüsselung, dann Anwendung.",
     "verweis": "Modul 03, Abschnitt 3.2 – Netzwerkprotokolle und OSI-Modell",
+    "tipp": "Frage bei jedem Vorgang: Welche Angabe braucht er, und welcher andere Vorgang liefert sie?",
     "wissenspunkt": {
       "id": "M03-protokollablauf",
       "naehe": "kern"
@@ -4308,6 +4310,7 @@
     "erklaerungKurz": "4000 × 3000 × 3 Byte = 36.000.000 Byte = 36 MB (dezimal).",
     "erklaerungLang": "Speicherbedarf eines Fotos.\n• Schritt 1: Pixelanzahl = 4000 × 3000 = 12.000.000 Pixel.\n• Schritt 2: Bytes = 12.000.000 × 3 Byte/Pixel (24 Bit = 3 Byte) = 36.000.000 Byte.\n• Schritt 3: in MB = 36.000.000 ÷ 1.000.000 = 36 MB (dezimal).\n• Typischer Fehler: die Farbtiefe weglassen oder in Bit rechnen. 12 ist nur die Zahl der Megapixel, 288 sind Megabit (× 24 statt × 3).\nMerke: Zentral für die Speicherplanung.",
     "verweis": "Modul 03, Abschnitt 3.3, Datenmengen und Speicherberechnung",
+    "tipp": "Rechne erst die Zahl der Bildpunkte aus, dann die Byte dafür. Zuletzt wandelst du in die gefragte Einheit um.",
     "wissenspunkt": {
       "id": "M03-speicherbedarf",
       "naehe": "kern"
@@ -4344,6 +4347,7 @@
     "erklaerungKurz": "1,25 GB = 1.250 MB = 1.250 × 8 = 10.000 Mbit. Rate = 10.000 Mbit ÷ 100 s = 100 Mbit/s.",
     "erklaerungLang": "Übertragungsrate berechnen.\n• Datenmenge umrechnen: 1,25 GB × 1.000 = 1.250 MB.\n• In Megabit: 1.250 MB × 8 Bit/Byte = 10.000 Mbit.\n• Rate = Datenmenge ÷ Zeit = 10.000 Mbit ÷ 100 s = 100 Mbit/s.\nMerke: Häufiger Prüfungsfehler – die Byte-zu-Bit-Umrechnung (×8) vergessen; sonst käme man fälschlich auf 12,5 (das wären MB/s).",
     "verweis": "Modul 03, Abschnitt 3.3, Übertragungsraten und Rechenbeispiele",
+    "tipp": "Rate = Datenmenge ÷ Zeit. Bring vorher die Datenmenge in die Einheit, die in der Frage vor „pro Sekunde“ steht.",
     "wissenspunkt": {
       "id": "M03-uebertragung",
       "naehe": "kern"
@@ -4413,6 +4417,7 @@
     "erklaerungKurz": "Gesamtleistung: 250 + 350 + 100 = 700 W; mit 20 % Reserve: 700 × 1,2 = 840 W.",
     "erklaerungLang": "Netzteil-Dimensionierung.\n• Schritt 1: Summe der Komponenten = 250 W + 350 W + 100 W = 700 W.\n• Schritt 2: 20 % Sicherheitsreserve = 700 W × 1,2 = 840 W.\n• Die 20 %-Reserve ist Standard: Komponenten ziehen bei Lastspitzen kurz mehr, und das Netzteil soll nicht dauernd unter Volllast laufen.\nMerke: Ein 850-W- oder 900-W-Netzteil wäre die praktische Wahl.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Netzteile und Leistungsberechnung",
+    "tipp": "Addiere zuerst alle Verbraucher. Der Zuschlag wird dann auf diese Summe gerechnet.",
     "wissenspunkt": {
       "id": "M03-leistungsbewertung",
       "naehe": "kern"
@@ -4448,6 +4453,7 @@
     "erklaerungKurz": "Mit Hyperthreading werden aus 16 physischen Kernen 32 logische Threads (16 × 2).",
     "erklaerungLang": "Hyperthreading (Intel; bei AMD SMT = Simultaneous Multithreading) lässt jeden physischen Kern zwei Threads parallel bearbeiten.\n• 16 physische Kerne × 2 Threads = 32 Threads → das Betriebssystem sieht 32 logische Prozessoren.\n• Echte Rechenleistung bleibt an die 16 physischen Kerne gebunden, aber der Durchsatz steigt.\nMerke: Logische Prozessoren ≠ echte Kerne – Threads verbessern nur den Durchsatz.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3, CPU-Kenngrößen",
+    "tipp": "Überlege, was Hyperthreading mit jedem einzelnen Kern macht.",
     "wissenspunkt": {
       "id": "M03-pc-komponenten",
       "naehe": "kern"
@@ -4483,6 +4489,7 @@
     "erklaerungKurz": "Wenn RAM zu knapp ist, nutzt das Betriebssystem virtuellen Speicher (Paging/Swapping) auf der SSD; dies ist sehr langsam.",
     "erklaerungLang": "Reicht der physische RAM nicht, lagert das Betriebssystem seltener genutzte Speicherseiten auf Festplatte/SSD aus (Swapping/Paging).\n• Das sichert die Stabilität, ist aber extrem langsam: SSD ist 100−1.000× langsamer als RAM.\n• Das System wird träge, die Festplattenzugriffe nehmen zu.\n• Lösung: RAM-Upgrade oder ein Programm mit weniger Speicherbedarf.\nMerke: Im Beispiel sollte der Laptop 16 GB RAM haben.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Speicher und Performance",
+    "tipp": "Überlege, wie Speicher verwaltet wird, wenn Programme mehr davon anfordern, als eingebaut ist.",
     "wissenspunkt": {
       "id": "M03-pc-komponenten",
       "naehe": "kern"
@@ -4608,6 +4615,7 @@
     "erklaerungKurz": "Netzwerk-Medien unterscheiden sich in Reichweite, Datenrate, Störfestigkeit und Kosten.",
     "erklaerungLang": "Übertragungsmedien im Vergleich.\n• Cat 6-Kupfer: Standard fürs Büro-LAN bis 100 m.\n• Glasfaser Singlemode: lange Strecken und Rechenzentren; eine Faser, ein Lichtsignal → sehr hohe Bandbreite und Distanz.\n• Glasfaser Multimode: mehrere Lichtsignale gleichzeitig → kürzer, aber günstiger.\n• WLAN: flexibel, aber weniger zuverlässig und langsamer als Kabel.\nMerke: Im Gebäude Cat 6, für Verbindungen zwischen Standorten Glasfaser.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3 – Strukturierte Verkabelung, Kenngrößen und Leistungsdaten",
+    "tipp": "Trenne zuerst Kupfer, Glas und Funk. Vergleiche danach innerhalb einer Gruppe die Reichweite.",
     "wissenspunkt": {
       "id": "M03-medien-kabel",
       "naehe": "kern"
@@ -4651,6 +4659,7 @@
     "erklaerungKurz": "Cloud-Modelle unterscheiden sich darin, was der Anbieter und was der Kunde verwaltet.",
     "erklaerungLang": "Die Cloud-Modelle bilden eine Abstraktions-Pyramide – je höher, desto weniger Eigenverwaltung.\n• SaaS: nur die eigenen Daten verwalten, alles andere hostet und aktualisiert der Anbieter (höchste Abstraktion).\n• DaaS: der ganze Desktop plus Anwendungen, nur Netzwerk nötig.\n• PaaS: Datenbank, Runtime, Middleware vorbereitet – der Kunde bringt nur seinen Code ein.\n• IaaS: nur Server-VM, Storage, Netzwerk – der Kunde installiert Betriebssystem und Software.\nMerke: Von IaaS (viel selbst) bis SaaS (fast nichts selbst).",
     "verweis": "Modul 03, Abschnitt 3.1, Cloudlösungen",
+    "tipp": "Frage bei jeder Beschreibung: Was bekommt der Kunde fertig geliefert, und worum kümmert er sich noch selbst?",
     "wissenspunkt": {
       "id": "M03-cloud-modelle",
       "naehe": "kern"
@@ -4893,6 +4902,7 @@
     "erklaerungKurz": "Green IT bewertet Nachhaltigkeit über Energieeffizienz, Recyclingpotenzial und Langlebigkeit.",
     "erklaerungLang": "Green IT ist nicht nur Kosteneffizienz, sondern auch Corporate Social Responsibility (unternehmerische Verantwortung).\n• Vorteile: Stromkosten sparen, Image verbessern, Nachhaltigkeitspflichten erfüllen (EU Digital Product Passport, Compliance).\n• Maßnahmen: Shutdown statt Standby, Server-Virtualisierung (ein physischer Server ersetzt drei), Stromverbrauch je Abteilung überwachen.\nMerke: Green IT senkt Kosten UND stärkt das Image.",
     "verweis": "Modul 03, Abschnitt 3.3, Energieeffizienz und Gütesiegel",
+    "tipp": "Geh den Lebensweg eines Geräts durch, vom Einkauf bis zum Ende. Nenne je Kriterium eine Maßnahme und ihre Wirkung.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -4955,6 +4965,7 @@
     "erklaerungKurz": "TCO-Analyse berücksichtigt Anschaffung, Betrieb, Wartung und Support über die gesamte Laufzeit.",
     "erklaerungLang": "In einem Unternehmen genügt ein reiner Preisvergleich nicht.\n• Das teurere Notebook B mit 5 Jahren Vor-Ort-Service kann in der TCO günstiger sein: bei A sind Ausfall-, Reparatur- und Stillstandskosten höher.\n• Qualitative Faktoren: Hersteller-Zuverlässigkeit, Ersatzteil-Verfügbarkeit, Kompatibilität mit der bestehenden IT.\n• Quantitative Faktoren: Benchmark-Punkte, MTBF (mittlere Zeit zwischen Ausfällen), Garantie.\nMerke: Eine Nutzwertanalyse (NWA) gewichtet diese Faktoren rational.",
     "verweis": "Modul 03, Abschnitt 3.4, Angebotsvergleich und Nutzwertanalyse",
+    "tipp": "Überlege, welche Kosten und Folgen nach dem Kauf noch entstehen und worin sich die Angebote dabei unterscheiden.",
     "wissenspunkt": {
       "id": "M03-tco",
       "naehe": "kern"
@@ -4990,6 +5001,7 @@
     "erklaerungKurz": "VDI zentralisiert IT-Verwaltung und verbessert Sicherheit durch zentrale Datenspeicherung.",
     "erklaerungLang": "Virtual Desktop Infrastructure (VDI): Der Desktop läuft auf einem Server im Rechenzentrum; Mitarbeiter greifen über Thin Clients zu.\n• Vorteile: zentrale Sicherheitsrichtlinien, schnelle Updates für alle, Mobilität (Anmeldung von überall), einfachere Hardware.\n• Nachteile: hohe Infrastrukturkosten, Netzabhängigkeit, Latenz-Anforderungen.\nMerke: Ideal bei hohem Sicherheitsbedarf (Finanz, Medizin) oder mobilen Teams.",
     "verweis": "Modul 03, Abschnitt 3.1, IT-Systeme und Architektur",
+    "tipp": "Mach dir klar, wo der Desktop bei VDI tatsächlich läuft. Prüfe jede Aussage Teil für Teil daran.",
     "wissenspunkt": {
       "id": "M03-virtualisierung",
       "naehe": "kern"
@@ -5605,6 +5617,7 @@
     "erklaerungKurz": "Ergonomische und energieeffiziente Monitore reduzieren Gesundheitsrisiken und operative Kosten.",
     "erklaerungLang": "Bildschirmarbeitsplätze müssen ergonomisch sein (ArbSchG und Arbeitsstättenverordnung ArbStättV, Anhang Nr. 6) – und energieeffizient.\n• Schlechte Monitore verursachen Kopfschmerzen, Augenmüdigkeit, Nackenbeschwerden.\n• Gegenrechnung: 25 ineffiziente 50-W-Monitore ergeben 100 kWh je Gerät und Jahr, über 6 Jahre 15.000 kWh = 4.500 €. Gegenüber den 1.800 € der effizienten Auswahl sind das 2.700 € Mehrkosten.\n• Eine effiziente Auswahl (Blauer Engel) amortisiert sich über weniger Krankenstand und niedrigere Betriebskosten.\nMerke: Ergonomie und Energieeffizienz zahlen sich doppelt aus.",
     "verweis": "Modul 03, Abschnitt 3.1, 3.3 und 3.4, Ergonomie, Gütesiegel und Kostenbetrachtung",
+    "tipp": "Denke an einen ganzen Arbeitstag vor dem Bildschirm: Was belastet den Körper, was stört beim Lesen, was kostet der Betrieb?",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -5711,6 +5724,7 @@
     "erklaerungKurz": "250 W × 10 h × 220 Tage = 550 kWh/Jahr; 550 × 0,35 × 3 Jahre = 577,50 €.",
     "erklaerungLang": "Energiekosten eines PCs über drei Jahre.\n• Schritt 1: Jahresstunden = 10 h/Tag × 220 Tage = 2.200 Stunden.\n• Schritt 2: Energieaufnahme = 250 W × 2.200 h = 550.000 Wh = 550 kWh.\n• Schritt 3: Jahreskosten = 550 kWh × 0,35 €/kWh = 192,50 € pro Jahr.\n• Schritt 4: 3-Jahres-Kosten = 192,50 € × 3 = 577,50 €.\n• Ein effizienteres Modell (z. B. 175 W, 30 % weniger) spart etwa 173 € über 3 Jahre (30 % von 577,50 €); bei 50 PCs sind das 8.650 €.\n• Typischer Fehler: nach einem Jahr aufhören. 192,50 € sind die Kosten für ein Jahr, gefragt sind drei.\nMerke: Energieeffizienz ist ein echtes Wirtschaftlichkeitsargument.",
     "verweis": "Modul 03, Abschnitt 3.3 und 3.4, Energiekosten und TCO",
+    "tipp": "Energie = Leistung × Zeit, Kosten = Energie × Preis. Achte auf kW statt W und auf den gefragten Zeitraum.",
     "wissenspunkt": {
       "id": "M03-energiekosten",
       "naehe": "kern"
@@ -5768,6 +5782,7 @@
     "erklaerungKurz": "Kauf je Workstation 2.690 € (nach Restwert), Leasing 2.400 €: Leasing spart für 15 Geräte 4.350 €.",
     "erklaerungLang": "Der Restwert mindert beim Kauf die Gesamtkosten; Leasing hat keinen Restwert.\n• Restwert: 20 % von 1.800 € = 360 €\n• Kauf: 1.800 € + 250 € · 5 − 360 € = 2.690 €\n• Leasing: 40 € · 60 Monate = 2.400 €\n• Ersparnis: (2.690 € − 2.400 €) · 15 = 4.350 €\n• Typischer Fehler: Wer den Restwert vergisst, erhält 9.750 € statt 4.350 € Ersparnis.\nMerke: Beim Kauf: Anschaffung + Betrieb − Restwert; beim Leasing: Rate · Monate – und erst dann vergleichen.",
     "verweis": "Modul 03, Abschnitt 3.4 – Erwerbsmodelle im Vergleich",
+    "tipp": "Kauf: Anschaffung + Betrieb − Restwert. Leasing: Rate × Zahl der Monate. Erst je Gerät vergleichen, dann hochrechnen.",
     "wissenspunkt": {
       "id": "M03-kauf-leasing",
       "naehe": "kern"
@@ -6091,6 +6106,7 @@
     "erklaerungKurz": "2,4 GHz: hohe Reichweite, viele Störer (ISM-Band), niedrige Datenrate. 5 GHz: hohe Datenrate, weniger Störung, kleinere Reichweite, höhere Dämpfung.",
     "erklaerungLang": "Das ISM-Band (Industrial, Scientific, Medical) bei 2,4 GHz ist lizenzfrei und stark belegt.\n• Nutzer: WLAN (802.11b/g/n), Bluetooth, Zigbee, Mikrowellen, schnurlose Telefone, Babyphone → Kollisionen und Störungen.\n• 2,4 GHz durchdringt Wände gut (größere Reichweite).\n• 5 GHz: weniger überlastet, höhere Datenraten (802.11ac Wave 1 bis 1.300 Mbit/s, Wave 2 bis etwa 3,5 Gbit/s), viele Kanäle – aber stärker gedämpft, kürzere Reichweite (typisch 30–50 m statt 50–100 m).\nMerke: Wo viele Funknetze stören, 5 GHz nutzen; wo dicke Wände oder weite Wege das Signal schwächen, 2,4 GHz.",
     "verweis": "Modul 03, Abschnitt 3.3 – WLAN-Frequenzanforderungen",
+    "tipp": "Vergleiche die Bänder in drei Punkten: Wer funkt dort noch, wie weit reicht das Signal, wie gut kommt es durch Wände?",
     "wissenspunkt": {
       "id": "M03-wlan-baender",
       "naehe": "kern"
@@ -6134,6 +6150,7 @@
     "erklaerungKurz": "WLAN-Standards entwickeln sich: 802.11n (Dual-Band), 802.11ac (5 GHz exklusiv), 802.11ax/Wi-Fi 6 (2,4/5 GHz; 6 GHz als Wi-Fi 6E). Ethernet ist kein WLAN. Nachfolger: Wi-Fi 7 (802.11be).",
     "erklaerungLang": "Die Evolution der WLAN-Standards.\n• 802.11n (Wi-Fi 4, 2009): erstes MIMO (Multiple Input Multiple Output), 2,4 und 5 GHz, theoretisch bis 600 Mbit/s.\n• 802.11ac (Wi-Fi 5, 2013): nur 5 GHz, breite Kanäle (80, 160 MHz); Wave 1 bis 1.300 Mbit/s, Wave 2 bis etwa 3,5 Gbit/s.\n• 802.11ax (Wi-Fi 6, 2019): 2,4 und 5 GHz, OFDMA, bis 9.600 Mbit/s aggregiert; das 6-GHz-Band kam erst mit Wi-Fi 6E hinzu.\nMerke: Ethernet ist kabelgebunden und kein WLAN.",
     "verweis": "Modul 03, Abschnitt 3.3 – WLAN-Standards und deren Entwicklung",
+    "tipp": "Ordne die Standards nach ihrem Alter. Achte dann auf die genutzten Frequenzbänder und die höchste Datenrate.",
     "wissenspunkt": {
       "id": "M03-wlan-standards",
       "naehe": "kern"
@@ -6169,6 +6186,7 @@
     "erklaerungKurz": "FAT32 ist universell kompatibel (Windows, macOS, Linux, Autoradios), begrenzt auf 4 GB pro Datei. exFAT hebt diese Grenze auf, ist aber weniger weit verbreitet. Hier: FAT32 reicht, da alle Dateien < 4 GB.",
     "erklaerungLang": "Dateisystem-Kompatibilität im Überblick.\n• NTFS: Windows nativ, macOS nur lesend, Linux mit Treiber, Autoradios nicht kompatibel.\n• HFS+: macOS nativ, Windows braucht Zusatz-Software.\n• FAT32: uralt, aber universell kompatibel – Problem: max. Dateigröße 4 GB.\n• exFAT: moderne FAT32-Variante ohne die 4-GB-Grenze, aber nicht überall automatisch unterstützt.\nMerke: Für Killwangen ist FAT32 die sichere Wahl (USB-Stick), exFAT nur wenn das Autoradio es versteht.",
     "verweis": "Modul 03, Abschnitt 3.3 – Dateisysteme und Kompatibilität",
+    "tipp": "Prüfe jedes Dateisystem gegen alle drei Geräte. Das Gerät mit den geringsten Fähigkeiten entscheidet.",
     "wissenspunkt": {
       "id": "M03-dateisysteme",
       "naehe": "kern"
@@ -6316,6 +6334,7 @@
     "erklaerungKurz": "E-Mail + Office als gehosteter Service = SaaS. Kein Server-Aufwand, zentrale Verwaltung, Browser-Zugriff.",
     "erklaerungLang": "Cloud-Modelle am Beispiel Lengerich.\n• On-Premise: eigene Server, Exchange + Office selbst installieren und verwalten – teuer, IT-intensiv.\n• IaaS: virtuelle Server mieten (z. B. AWS), Serverkomponenten selbst installieren – weniger Hardware, aber noch Verwaltung.\n• SaaS: Microsoft 365 oder Google Workspace abonnieren – keine Installation, alles im Browser/Thin Client; der Anbieter kümmert sich um Patches, Verfügbarkeit, Sicherheit.\n• Nachteile: Abhängigkeit vom Anbieter und vom Internetzugang sowie laufende Kosten; außerdem ist der Datenschutz vertraglich zu regeln.\nMerke: Für einen Betrieb ohne eigene Serverlandschaft ist SaaS hier wirtschaftlich am sinnvollsten.",
     "verweis": "Modul 03, Abschnitt 3.1 – Cloudlösungen",
+    "tipp": "Überlege, was die Firma selbst noch installieren und pflegen will und was sie wirklich braucht.",
     "wissenspunkt": {
       "id": "M03-cloud-modelle",
       "naehe": "kern"
@@ -6351,6 +6370,7 @@
     "erklaerungKurz": "CRM (Customer Relationship Management) bündelt Kundenkontakte, Angebote und Vertriebschancen an einer Stelle, zum Beispiel Salesforce oder HubSpot.",
     "erklaerungLang": "Die Fachaufgabe entscheidet über die Softwarekategorie, nicht die eingesetzte Technik.\n• CRM (Customer Relationship Management): verwaltet Kundenbeziehungen – Kontakte, Angebote, Vertriebschancen, Kontakthistorie. Beispiele: Salesforce, HubSpot.\n• ERP wäre die Wahl, wenn Vertrieb, Produktion, Lager und Finanzen gemeinsam abgebildet werden sollen; hier geht es nur um den Vertrieb.\n• SCM wäre die Wahl bei Lieferanten, Beständen und Transportwegen.\n• Ein DBMS ist keine Branchensoftware, sondern der Speicherunterbau darunter.\nMerke: Wer die Kundenbeziehung führt, braucht ein CRM – die Datenbank allein löst die Fachaufgabe nicht.",
     "verweis": "Modul 03, Abschnitt 3.1 – Softwareprodukte: Branchensoftware ERP, SCM, CRM",
+    "tipp": "Suche im Text, um welche Daten es geht und welche Abteilung damit arbeitet. Frage dann, welche Software genau diese Aufgabe hat.",
     "wissenspunkt": {
       "id": "M03-softwarearten",
       "naehe": "kern"
@@ -6478,6 +6498,7 @@
     "erklaerungKurz": "Videokonferenzsysteme brauchen Bandbreite (≥ 2,5 Mbit/s für HD), niedrige Latenz (< 150 ms) und Ende-zu-Ende-Verschlüsselung.",
     "erklaerungLang": "Echtzeit-Audio und -Video stellen andere Anforderungen als der Dateiaustausch: Nicht die Datenmenge entscheidet, sondern ob sie rechtzeitig ankommt.\n• Bandbreite: mindestens 2,5 Mbit/s für eine HD-Übertragung – darunter regelt das System die Auflösung herunter.\n• Latenz: unter 150 Millisekunden, sonst reden die Teilnehmenden übereinander hinweg.\n• Ende-zu-Ende-Verschlüsselung: bei Mandantengesprächen keine Kür, sondern Voraussetzung für die Vertraulichkeit.\n• Journaling und USV sind sinnvolle Maßnahmen für Datensicherheit und Verfügbarkeit, aber keine Anforderung des Videokonferenzsystems.\nMerke: Bandbreite, Latenz, Verschlüsselung – bei Echtzeitdiensten zählt die Verzögerung genauso wie der Durchsatz.",
     "verweis": "Modul 03, Abschnitt 3.2 – Kommunikationssysteme: Videokonferenzsysteme",
+    "tipp": "Leite die Anforderungen aus dem Zweck ab: Bild und Ton in Echtzeit, dazu vertrauliche Inhalte.",
     "wissenspunkt": {
       "id": "M03-kommunikationssysteme",
       "naehe": "kern"
@@ -6513,6 +6534,7 @@
     "erklaerungKurz": "Bandbreite und Latenz sind zwei verschiedene Größen. 400 ms Laufzeit liegen weit über dem Richtwert von 150 ms – daran scheitert das Gespräch, nicht am Durchsatz.",
     "erklaerungLang": "Der Fall trennt zwei Größen, die in der Prüfung oft verwechselt werden: wie viel pro Sekunde ankommt und wie lange es unterwegs ist.\n• Bandbreite (hier 50 Mbit/s): die Datenmenge pro Zeit. Sie entscheidet über die Bildqualität – für HD genügen 2,5 Mbit/s.\n• Latenz (hier 400 ms): die Laufzeit eines Pakets. Sie entscheidet über das Gesprächsgefühl; der Richtwert liegt unter 150 ms.\n• Weil das Bild scharf ankommt, ist die Bandbreite nachweislich ausreichend – die Ursache muss in der Verzögerung liegen.\n• Typische Ursachen hoher Latenz: weite Wege, überlastete Zwischenstellen, ungünstige Funkstrecken.\nMerke: Viel Bandbreite bei hoher Latenz ergibt ein scharfes Bild in einem unbrauchbaren Gespräch.",
     "verweis": "Modul 03, Abschnitt 3.2 – Kommunikationssysteme: Videokonferenzsysteme",
+    "tipp": "Vergleiche jeden Messwert mit dem, was Videokonferenzen brauchen, und überlege, was die jeweilige Größe beschreibt.",
     "wissenspunkt": {
       "id": "M03-kommunikationssysteme",
       "naehe": "kern"
@@ -6588,6 +6610,7 @@
     "erklaerungKurz": "exFAT löst die Plattformfrage — Windows und macOS lesen und schreiben es — bringt aber weder Zugriffsrechte noch Journaling mit. Für vertrauliche Daten muss der Schutz von woanders kommen.",
     "erklaerungLang": "Die beiden Anforderungen ziehen in verschiedene Richtungen, und genau das ist zu erkennen.\n• Plattformübergreifend les- und schreibbar: exFAT erfüllt das, NTFS ist am Mac ohne Zusatzsoftware nur lesbar.\n• Zugriffsrechte und Journaling: exFAT hat beides nicht — es ist der Nachfolger von FAT32 und bewusst schlank.\n• Damit liegen die Personalakten unverschlüsselt und für jeden lesbar, der die Platte ansteckt.\n• Tragfähige Wege: die Akten in einen verschlüsselten Container legen, oder die ganze Platte verschlüsseln, oder Archiv und Austausch auf zwei Datenträger trennen und das Archiv verschlüsseln.\nMerke: Ein Dateisystem wird nach BEIDEN Anforderungen gewählt — was es nicht kann, muss eine andere Maßnahme tragen.",
     "verweis": "Modul 03, Abschnitt 3.3 – Dateisysteme und Software",
+    "tipp": "Im Text stecken zwei Anforderungen. Prüfe jede einzeln: Kann das Dateisystem sie von sich aus leisten?",
     "wissenspunkt": {
       "id": "M03-dateisysteme",
       "naehe": "kern"
@@ -7087,6 +7110,7 @@
     "erklaerungKurz": "Kreditkauf 14.500 €, Leasing 15.120 € – der Kauf ist um 620 € günstiger.",
     "erklaerungLang": "Beim Kreditkauf zählen Kaufpreis, Zinsen und Betrieb; der Restwert wird abgezogen.\n• Zinsen: 12.500 € · 4 % · 3 Jahre = 1.500 €\n• Restwert: 20 % von 12.500 € = 2.500 €\n• Kauf: 12.500 € + 1.500 € + 1.000 € · 3 − 2.500 € = 14.500 €\n• Leasing: 420 € · 36 Monate = 15.120 €\n• Differenz: 15.120 € − 14.500 € = 620 €\n• Typischer Fehler: Wer den Restwert vergisst, erhält für den Kauf 17.000 € und hält das Leasing für 1.880 € günstiger.\nMerke: Zinsen dazu, Restwert ab – erst dann gegen die Leasingkosten vergleichen.",
     "verweis": "Modul 03, Abschnitt 3.4 – Erwerbsmodelle im Vergleich",
+    "tipp": "Kauf: Preis + Zinsen + Betrieb − Restwert. Leasing: Rate × Monate. Die Zinsen fallen jedes Jahr auf die volle Kreditsumme an.",
     "wissenspunkt": {
       "id": "M03-kauf-leasing",
       "naehe": "kern"
@@ -7428,6 +7452,7 @@
     "erklaerungKurz": "Umstellung der Leistungsformel: I = P / U = 12 W / 5 V = 2,4 A.",
     "erklaerungLang": "USB-Netzteil: gleiche Leistung, niedrigere Spannung → höherer Strom.\n• Schritt 1: Leistung P = 12 W (soll gleich sein wie beim 24-V-Netzteil).\n• Schritt 2: USB-Spannung U = 5 V.\n• Schritt 3: I = P ÷ U = 12 W ÷ 5 V = 2,4 A.\n• Ein Standard-USB-Port (5 V/0,5 A) liefert das nicht – nötig ist ein Ladegerät oder USB-C-Anschluss, der bei 5 V mindestens 2,4 A liefert (USB-C kann bei 5 V bis zu 3 A liefern).\nMerke: Bei gleicher Leistung steigt der Strom, wenn die Spannung sinkt (Laptop-Netzteile nutzen dazu 19,5 V mit kleineren Strömen).",
     "verweis": "Modul 03, Abschnitt 3.3, Strom, Spannung und Leistung",
+    "tipp": "P = U × I nach dem Strom umstellen. Überlege, welche der beiden Spannungen künftig gilt.",
     "wissenspunkt": {
       "id": "M03-leistung-wirkungsgrad",
       "naehe": "kern"
@@ -7462,6 +7487,7 @@
     "erklaerungKurz": "1.000 W x 6 h x 240 Tage = 1.440.000 Wh = 1.440 kWh; 1.440 kWh x 0,32 €/kWh = 460,80 €.",
     "erklaerungLang": "Betriebskosten eines Hochleistungsgeräts.\n• Schritt 1: Jahresstunden = 6 h/Tag × 240 Tage = 1.440 Stunden.\n• Schritt 2: Energieaufnahme = 1.000 W × 1.440 h = 1.440.000 Wh = 1.440 kWh.\n• Schritt 3: Jahreskosten = 1.440 kWh × 0,32 €/kWh = 460,80 € pro Jahr.\n• Typischer Fehler: beim Verbrauch stehen bleiben. 1.440 sind die Kilowattstunden; die Kosten ergeben sich erst durch Malnehmen mit 0,32 €/kWh.\nMerke: Geräte wie Laserdrucker verursachen hohe Betriebskosten – Energiesparbetrieb und Sleep-Mode senken sie deutlich.",
     "verweis": "Modul 03, Abschnitt 3.3, Strom, Spannung, Leistung und Energiekosten",
+    "tipp": "Energie = Leistung × Zeit, Kosten = Energie × Preis. Wandle vorher Watt in Kilowatt um.",
     "wissenspunkt": {
       "id": "M03-energiekosten",
       "naehe": "kern"
@@ -7496,6 +7522,7 @@
     "erklaerungKurz": "Eingangsleistung P_in = P_out ÷ η = 500 W ÷ 0,90 = 555,56 W ≈ 556 W.",
     "erklaerungLang": "Eingangsleistung und Verlustwärme über den Wirkungsgrad.\n• Schritt 1: Nutzleistung P_out = 500 W.\n• Schritt 2: Wirkungsgrad η = 90 % = 0,90.\n• Schritt 3: P_in = P_out ÷ η = 500 W ÷ 0,90 = 555,56 W ≈ 556 W.\n• Schritt 4: Verlustwärme = 556 − 500 = 56 W.\n• Ein 80-PLUS-Gold-Netzteil erreicht bei Standardlast (z. B. 50 %) 90 % Wirkungsgrad.\n• Typischer Fehler: mit dem Wirkungsgrad malnehmen. 500 W × 0,90 = 450 W wäre weniger als die Ausgangsleistung, und das ist unmöglich.\nMerke: Je effizienter das Netzteil, desto weniger Abwärme, Kühllast und Stromkosten.",
     "verweis": "Modul 03, Abschnitt 3.3, Strom, Spannung, Leistung und Wirkungsgrad",
+    "tipp": "η = Ausgangsleistung ÷ Eingangsleistung. Stelle die Formel nach der gesuchten Größe um.",
     "wissenspunkt": {
       "id": "M03-leistung-wirkungsgrad",
       "naehe": "kern"
@@ -7530,6 +7557,7 @@
     "erklaerungKurz": "3 GB = 3 × 8.000 Megabit = 24.000 Megabit; 24.000 Mbit / 100 Mbit/s = 240 Sekunden.",
     "erklaerungLang": "Übertragungszeit von 3 GB über 100 Mbit/s.\n• Schritt 1: 3 GB × 1.000 MB/GB = 3.000 MB.\n• Schritt 2: 3.000 MB × 8 Bit/Byte = 24.000 Mbit.\n• Schritt 3: Zeit = 24.000 Mbit ÷ 100 Mbit/s = 240 Sekunden = 4 Minuten.\n• Bit (kleines b) und Byte (großes B) nicht verwechseln – sonst Faktor-8-Fehler.\nMerke: Praktisch etwas länger (ca. 250-260 s) durch den Overhead der Protokolle.",
     "verweis": "Modul 03, Abschnitt 3.3, Datenmengen und Übertragungsraten",
+    "tipp": "Zeit = Datenmenge ÷ Übertragungsrate. Achte auf großes B und kleines b und bring beide Größen in dieselbe Einheit.",
     "wissenspunkt": {
       "id": "M03-uebertragung",
       "naehe": "kern"
@@ -7565,6 +7593,7 @@
     "erklaerungKurz": "45 Tage × 8 GB pro Backup = 360 GB Gesamtspeicher.",
     "erklaerungLang": "Speicherbedarf einer Backup-Aufbewahrung.\n• Anzahl Backups = 45 (täglich eins über 45 Tage).\n• Speicher je Backup = 8 GB.\n• Gesamt = 45 × 8 GB = 360 GB.\n• In der Praxis begrenzt eine Retention-Policy den Bedarf (z. B. täglich die letzten 7 Tage, wöchentlich 8 Wochen, monatlich ein Jahr).\nMerke: Eine unkontrollierte 45-Tage-Aufbewahrung wird schnell teuer.",
     "verweis": "Modul 03, Abschnitt 3.3, Speicherplanung und Datenmengen",
+    "tipp": "Überlege, wie viele Sicherungen am letzten Tag vorhanden sind, wenn keine gelöscht wird.",
     "wissenspunkt": {
       "id": "M03-speicherbedarf",
       "naehe": "kern"
@@ -7633,6 +7662,7 @@
     "erklaerungKurz": "50 × 15 MB/Stunde = 750 MB/Stunde; 750 MB x 8 Bit/Byte = 6.000 Mbit; 6.000 Mbit / 3.600 Sekunden = 1,67 Mbit/s.",
     "erklaerungLang": "Bandbreitenbedarf eines Büros.\n• Schritt 1: Download pro Stunde = 50 Mitarbeiter × 15 MB = 750 MB/Stunde.\n• Schritt 2: in Megabit = 750 MB × 8 = 6.000 Mbit pro Stunde.\n• Schritt 3: pro Sekunde = 6.000 Mbit ÷ 3.600 s = 1,67 Mbit/s.\n• Unterschied beachten: Dateigröße (MB) vs. Bandbreite (Mbit/s).\n• Typischer Fehler: den Faktor 8 vergessen. 750 MB ÷ 3.600 s = 0,21 sind Megabyte je Sekunde, gefragt sind Megabit.\nMerke: Eine 50-100-Mbit/s-Leitung trägt 1,67 Mbit/s problemlos.",
     "verweis": "Modul 03, Abschnitt 3.3, Bandbreitenbedarf und Netzwerkplanung",
+    "tipp": "Rechne erst die Menge für das ganze Büro aus. Wandle dann zwei Einheiten um: Byte in Bit und Stunde in Sekunden.",
     "wissenspunkt": {
       "id": "M03-uebertragung",
       "naehe": "kern"
@@ -7719,6 +7749,7 @@
     "erklaerungKurz": "Cat 5e: 1 Gbit/s über 100 m. Cat 6: 1 Gbit/s über 100 m, 10 Gbit/s nur bis etwa 55 m. Cat 7: 10 Gbit/s über 100 m. Glasfaser: Licht statt Strom, viele Kilometer weit und störfest.",
     "erklaerungLang": "Kupfer- und Glasfaser-Kabel im Vergleich.\n• Cat 5e: der Standard für Gigabit-Ethernet (1000BASE-T) über 100 m; 100 Mbit/s war noch Cat 5.\n• Cat 6: moderner, 10 Gigabit (10GBase-T) über kürzere Distanzen; höhere Frequenz (250 MHz), weniger Übersprechen (Crosstalk).\n• Cat 7: durchgehend geschirmt, volle 100 Meter mit 10 Gbit/s.\n• Glasfaser: sehr lange Reichweite, extrem hohe Bandbreite, immun gegen Funkstörungen (RFI/EMI) – aber teurere Installation.\nMerke: Im Büro Cat 6 oder Cat 7, im Rechenzentrum und zwischen Gebäuden Glasfaser.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3 – Strukturierte Verkabelung, Kenngrößen und Leistungsdaten",
+    "tipp": "Trenne zuerst Kupfer und Licht. Vergleiche die Kupferkabel dann nach Datenrate und der Strecke, über die diese gilt.",
     "wissenspunkt": {
       "id": "M03-medien-kabel",
       "naehe": "kern"
@@ -8102,6 +8133,7 @@
     "erklaerungKurz": "Wertschöpfung = Leistung − Vorleistungen = 22.000 € − 15.000 € = 7.000 €.",
     "erklaerungLang": "Die Wertschöpfung ist der Wert, den das Unternehmen selbst schafft: Leistung minus zugekaufte Vorleistungen.\n• Vorleistungen: 12.000 € + 3.000 € = 15.000 €\n• Wertschöpfung: 22.000 € − 15.000 € = 7.000 €\n• Typischer Fehler: Wer nur die Hardware abzieht und die Lizenzen vergisst, erhält 10.000 € statt 7.000 €.\nMerke: Zugekaufte Hardware und Lizenzen sind Vorleistungen; eigene Löhne sind keine und werden aus der Wertschöpfung bezahlt.",
     "verweis": "Modul 03, Abschnitt 3.4 – Wertschöpfung",
+    "tipp": "Wertschöpfung = Verkaufswert − Vorleistungen. Vorleistungen sind alles, was der Betrieb von anderen zukauft.",
     "wissenspunkt": {
       "id": "M03-wertschoepfung",
       "naehe": "kern"
@@ -8138,6 +8170,7 @@
     "erklaerungKurz": "Layer 2: Ethernet, MAC, Switch. Layer 3: IP, Router. Layer 1: Kabel/Stecker. Layer 7: HTTP.",
     "erklaerungLang": "Das OSI-Modell hat 7 Schichten – welche Komponente auf welcher arbeitet.\n• Layer 1 (Bitübertragung): physische Medien, Kabel, Stecker.\n• Layer 2 (Sicherung): Ethernet, MAC-Adressen, Switches (lokal verbinden).\n• Layer 3 (Vermittlung): IP-Protokoll, IPv4/IPv6, Router (Netze verbinden).\n• Layer 7 (Anwendung): HTTP, SMTP, FTP.\nMerke: Zentral für Netzwerk-Troubleshooting und -Design.",
     "verweis": "Modul 03, Abschnitt 3.2 – OSI-Modell und Protokolle",
+    "tipp": "Schicht 2 arbeitet mit Frames im lokalen Netz, Schicht 3 mit Paketen zwischen Netzen. Womit geht jeder Eintrag um?",
     "distraktorErklaerungen": [
       "",
       "",
@@ -8639,6 +8672,7 @@
     "erklaerungKurz": "TCP gehört zur Schicht 4 (Transport), nicht zur Schicht 3 (Vermittlung). Schicht 3 befasst sich nur mit IP-Adressierung und Routing, nicht mit Transport-Protokollen.",
     "erklaerungLang": "Das OSI-Modell hat 7 Schichten – TCP gehört zu Schicht 4, nicht zu Schicht 3.\n• Schicht 3 (Network Layer): IP-Adressen, Routing, Protokolle wie IP und ICMP.\n• Schicht 4 (Transport Layer): Ende-zu-Ende-Verbindungen mit TCP und UDP über Portnummern.\n• Die korrekte Zeile lautet: „Schicht 3: IP, Router, ICMP“ (ohne TCP).\nMerke: TCP ist ein Transportprotokoll → Schicht 4.",
     "verweis": "Modul 03, Abschnitt 3.2: Das OSI-Modell und die Schichten 3 und 4",
+    "tipp": "Prüfe in jeder Zeile jeden Eintrag einzeln und frage dich, welche Aufgabe er hat. Ein einziger falscher genügt.",
     "wissenspunkt": {
       "id": "M03-osi-schichten",
       "naehe": "kern"
@@ -9083,6 +9117,7 @@
     "erklaerungKurz": "Stromkosten berechnen sich aus Leistung (in kW), Betriebsdauer und Strompreis. Jeder Schritt wird separat berechnet und multipliziert.",
     "erklaerungLang": "So rechnest du die Jahres-Stromkosten:\n• Schritt 1: {watt} W ÷ 1.000 = {s1|1} kW.\n• Schritt 2: {s1|1} kW × {stunden} h = {s2|1} kWh pro Tag.\n• Schritt 3: {s2|1} kWh × 365 = {s3} kWh pro Jahr.\n• Schritt 4: {s3} kWh × {preisCent/100|2} EUR = {s4|2} EUR pro Jahr.\n• Typischer Fehler: Wer die Watt nicht in Kilowatt umrechnet, erhält das Tausendfache: {s4*1000|2} EUR.\nMerke: Solche Kosten gehören in die Kalkulation – ggf. Energiesparmaßnahmen prüfen.",
     "verweis": "Modul 03, Abschnitt 3.3 Berechnungen: Energie",
+    "tipp": "Energie = Leistung × Zeit, Kosten = Energie × Preis. Der Preis gilt je kWh, also brauchst du die Leistung in kW.",
     "variablen": {
       "watt": {
         "min": 400,
@@ -9144,6 +9179,7 @@
     "erklaerungKurz": "Download-Zeit = Dateigröße (in Mbit) ÷ Bandbreite (in Mbit/s). Die Umrechnung zwischen Byte und Bit ist entscheidend: 1 Byte = 8 Bit.",
     "erklaerungLang": "So rechnest du die Übertragungszeit:\n• Schritt 1: {mb/1000|1} GB × 1.000 = {mb} MB.\n• Schritt 2: {mb} MB × 8 = {s2} Mbit.\n• Schritt 3: {s2} Mbit ÷ {bandbreite} Mbit/s = {s3} Sekunden.\n• Schritt 4: {s3} ÷ 60 ≈ {s4|2} Minuten.\n• Typischer Fehler: Wer den Faktor 8 zwischen Byte und Bit vergisst, erhält {mb/bandbreite/60|2} statt {s4|2} Minuten.\nMerke: Theoretische Mindestdauer ohne Overhead, Paketverluste oder Latenz – praktisch länger.",
     "verweis": "Modul 03, Abschnitt 3.3 – Berechnungen: Daten & Übertragung",
+    "tipp": "Zeit = Datenmenge ÷ Bandbreite. Die Datenmenge steht in Byte, die Bandbreite in Bit: Gleiche das zuerst an.",
     "variablen": {
       "mb": {
         "min": 500,
@@ -9195,6 +9231,7 @@
     "erklaerungKurz": "Speicherbedarf = tägliche Datenmenge × Redundanzfaktor × Aufbewahrungstage ÷ 1.000. MB und GB sind dezimale Präfixe; die binäre Umrechnung mit 1.024 gehört zu MiB und GiB.",
     "erklaerungLang": "So rechnest du den Speicherbedarf:\n• Schritt 1: {tagesMB} MB × {redundanz} = {s1} MB pro Tag (tägliche Menge × Zahl der Kopien).\n• Schritt 2: {s1} MB × {tage} Tage = {s2} MB.\n• Schritt 3: {s2} ÷ 1.000 ≈ {s3|2} GB.\n• MB und GB sind dezimale SI-Präfixe (Faktor 1.000). Der Faktor 1.024 gehört zu den binären Präfixen KiB, MiB und GiB – beide Reihen nicht mischen.\n• Typischer Fehler: Wer die Kopien vergisst, erhält {tagesMB*tage/1000|2} statt {s3|2} GB.\nMerke: Die Lösung muss oberhalb von {s3|2} GB liegen (mit Sicherheitspuffer).",
     "verweis": "Modul 03, Abschnitt 3.3 – Berechnungen: Daten & Übertragung",
+    "tipp": "Speicherbedarf = Tagesmenge × Kopien × Tage. Die Einheit wandelst du erst ganz am Schluss um.",
     "variablen": {
       "tagesMB": {
         "min": 50,
@@ -9251,6 +9288,7 @@
     "erklaerungKurz": "TCO = Anschaffung + Betriebskosten über die Nutzungsdauer + Entsorgung − Restwert (Entsorgungskosten sind hier nicht angegeben).",
     "erklaerungLang": "So rechnest du die TCO Schritt für Schritt:\n• Schritt 1: {jahreskosten} EUR × {jahre} Jahre = {s1} EUR Gesamtbetriebskosten.\n• Schritt 2: {anschaffung} EUR + {s1} EUR = {s2} EUR Summe aller Ausgaben.\n• Schritt 3: {s2} EUR − {restwert} EUR Restwert = {s3} EUR TCO ({s3/jahre|2} EUR pro Jahr im Schnitt).\n• Typischer Fehler: Wer den Restwert nicht abzieht, erhält {s2} statt {s3} EUR.\nMerke: So lassen sich Kauf, Leasing und Cloud objektiv vergleichen.",
     "verweis": "Modul 03, Abschnitt 3.4 – Wirtschaftlichkeit & TCO",
+    "tipp": "TCO = Anschaffung + alle laufenden Kosten − Restwert. Der Restwert fließt am Ende zurück.",
     "variablen": {
       "anschaffung": {
         "min": 40000,
@@ -9312,6 +9350,7 @@
     "erklaerungKurz": "Wirkungsgrad η = P_Ausgang / P_Eingang. Verlust = P_Eingang - P_Ausgang. Bei {wirkungsgrad} % Wirkungsgrad entstehen {s3} % Verluste als Wärme.",
     "erklaerungLang": "So rechnest du Verlustleistung und Wärme:\n• Schritt 1: {last} W × {wirkungsgrad/100|2} = {s1} W Ausgangsleistung (nutzbar für den Server).\n• Schritt 2: {last} W - {s1} W = {s2} W Verlustleistung (Wärme, muss gekühlt werden).\n• Schritt 3: {s2} W ÷ {last} W × 100 = {s3} % Verluste.\n• Zur Einordnung: 80-PLUS-Bronze liegt bei etwa 85 %, Gold bei etwa 90 %, Titanium bei etwa 94 %.\n• Typischer Fehler: Wer durch den Wirkungsgrad teilt, erhält {last*100/wirkungsgrad|2} W Ausgangsleistung. Das wäre mehr, als hineingeht.\nMerke: Die Wärmeverluste summieren sich: {s2} W × 24 h × 365 Tage = {s2*24*365/1000|1} kWh pro Jahr.",
     "verweis": "Modul 03, Abschnitt 3.3 Berechnungen: Energie",
+    "tipp": "Ausgang = Eingang × Wirkungsgrad. Was nicht am Ausgang ankommt, ist Verlust; sein Anteil bezieht sich auf den Eingang.",
     "variablen": {
       "last": {
         "min": 400,
