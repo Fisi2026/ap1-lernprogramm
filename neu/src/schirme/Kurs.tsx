@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { abschnitte } from "@/kern/kursmd";
 import { KursAbschnitte } from "./KursAbschnitte";
 import { KURS, modulText } from "./kursmodul";
+import { ZielFehlt } from "./Nichtgefunden";
 import { springeZu, useSprung } from "./useSprung";
 import { zurueck } from "@/huelle/useRoute";
 
@@ -65,9 +66,7 @@ export function Kurs({ ziel, geheZu }: { ziel: string | null; geheZu: GeheZu }) 
           {ziel !== null && <Button type="button" variant="outline" size="sm" onClick={() => geheZu("kurs")}>Alle Module</Button>}
         </div>
         {ziel !== null && !da && (
-          <p role="alert" className="rounded-lg border border-destructive/50 bg-destructive/10 px-3 py-2 text-sm text-foreground">
-            Abschnitt {ziel} gibt es nicht.
-          </p>
+          <ZielFehlt>Abschnitt {ziel} gibt es nicht.</ZielFehlt>
         )}
         {z && da
           ? <KursAbschnitte modul={z.modul} onSprung={springe} />

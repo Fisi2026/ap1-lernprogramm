@@ -2,11 +2,9 @@
    ⚠️ Liest den Kurs (0,5 MB) und wird darum nur ueber `huelle/faulschirme.ts` geladen.
    Abkuerzungen bleiben vor dem Tor draussen, mit demselben Hinweis wie im Glossar (AUFTRAG 22.12.2026). */
 import { useDeferredValue, useMemo, useState, type ReactNode } from "react";
-import { SearchIcon, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { FRAGEN, frageMitId } from "@/daten/laden";
 import type { StandHaken } from "@/huelle/useLernstand";
 import { abkuerzungen, abkuerzungenFrei, begriffe, torHinweis } from "@/kern/glossar";
@@ -21,6 +19,8 @@ import {
 import { imTeil, teilAus } from "@/kern/wichtigkeit";
 import { KURS } from "./kursmodul";
 import { KURZSEITEN } from "./kurzmodul";
+import { KeinTreffer } from "./Nichtgefunden";
+import { Suchfeld } from "./Suchfeld";
 import { letzterSuchtext, merkeSuchtext } from "./suchtext";
 
 const GRUPPEN: readonly { quelle: Quelle; name: string; zuerst: number }[] = [
@@ -144,12 +144,8 @@ export function Suche({ lernstand, geheZu }: { lernstand: StandHaken; geheZu: Ge
 
   return (
     <div className="grid min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-3 px-6 pt-3.5 pb-6" data-teil="suche">
-      <InputGroup className="h-9 bg-card">
-        <InputGroupAddon><SearchIcon aria-hidden="true" /></InputGroupAddon>
-        <InputGroupInput type="search" value={eingabe} aria-label="Überall suchen"
-                         onChange={(e) => { merkeSuchtext(e.target.value); setEingabe(e.target.value); }}
-                         placeholder="Begriff, Thema oder Fragennummer …" />
-      </InputGroup>
+      <Suchfeld wert={eingabe} setze={(t) => { merkeSuchtext(t); setEingabe(t); }}
+                name="Überall suchen" platzhalter="Begriff, Thema oder Fragennummer …" />
       <div className="grid min-h-0 auto-rows-max content-start gap-5 overflow-y-auto">
         <output className="block text-[0.8125rem] text-muted-foreground">
           {!aktiv ? "Sucht in Glossar, Kurs, Kurzseiten, Spickzettel, Fragen und deinen Notizen. Mehrere Wörter grenzen ein."
@@ -157,9 +153,7 @@ export function Suche({ lernstand, geheZu }: { lernstand: StandHaken; geheZu: Ge
         </output>
         {!frei && <p className="text-[0.8125rem] text-muted-foreground">{torHinweis(stand)}</p>}
         {aktiv && summe === 0 && (
-          <Card className="grid place-items-center px-8 py-10 text-center text-sm text-muted-foreground">
-            Dazu steht hier nichts. Weniger Wörter oder eine andere Schreibweise versuchen?
-          </Card>
+          <KeinTreffer>Dazu steht hier nichts. Weniger Wörter oder eine andere Schreibweise versuchen?</KeinTreffer>
         )}
         {/* `key`: bei neuem Suchtext beginnt jede Gruppe wieder kurz. */}
         {aktiv && treffer.map(({ g, liste }) => (

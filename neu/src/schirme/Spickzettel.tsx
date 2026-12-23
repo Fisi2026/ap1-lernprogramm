@@ -10,12 +10,11 @@
       Browser. ⛔ Damit haengt der Inhalt eines zugeklappten Abschnitts AUS dem DOM.
    ============================================================================ */
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Card } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { SearchIcon } from "lucide-react";
 import { sektionen, gefiltert, bloecke, type Block, type Teil } from "@/kern/spickzettel";
+import { KeinTreffer, ZielFehlt } from "./Nichtgefunden";
+import { Suchfeld } from "./Suchfeld";
 
 function Fliesstext({ teile }: { teile: Teil[] }) {
   return (
@@ -99,21 +98,6 @@ function Bloecke({ liste }: { liste: Block[] }) {
   );
 }
 
-function Suchfeld({ wert, setze }: { wert: string; setze: (wert: string) => void }) {
-  return (
-    <InputGroup className="h-9 bg-card">
-      <InputGroupAddon><SearchIcon aria-hidden="true" /></InputGroupAddon>
-      <InputGroupInput
-        type="search"
-        value={wert}
-        onChange={(e) => setze(e.target.value)}
-        aria-label="Im Spickzettel suchen"
-        placeholder="Suchen — Formel, Begriff, Modul …"
-      />
-    </InputGroup>
-  );
-}
-
 /** `ziel` (SN1, Adresse `#spickzettel=<Titel>`): dieser Abschnitt ist offen, im Bild und hat den Fokus. */
 export function Spickzettel({ ziel = null }: { ziel?: string | null }) {
   const alle = useMemo(() => sektionen(), []);
@@ -138,18 +122,14 @@ export function Spickzettel({ ziel = null }: { ziel?: string | null }) {
 
   return (
     <div className="grid min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-3 px-6 pt-3.5 pb-6">
-      <Suchfeld wert={suche} setze={sucheAendern} />
+      <Suchfeld wert={suche} setze={sucheAendern} name="Im Spickzettel suchen" platzhalter="Suchen — Formel, Begriff, Modul …" />
 
       <div className="min-h-0 overflow-y-auto">
         {ziel !== null && !zielDa && (
-          <p role="alert" className="mb-2.5 rounded-lg border border-destructive/50 bg-destructive/10 px-3 py-2 text-sm text-foreground">
-            Den Abschnitt „{ziel}“ gibt es nicht.
-          </p>
+          <ZielFehlt className="mb-2.5">Den Abschnitt „{ziel}“ gibt es nicht.</ZielFehlt>
         )}
         {treffer.length === 0 ? (
-          <Card className="grid place-items-center px-8 py-10 text-center text-sm text-muted-foreground">
-            Dazu steht nichts im Spickzettel.
-          </Card>
+          <KeinTreffer>Dazu steht nichts im Spickzettel.</KeinTreffer>
         ) : (
           <Accordion type="multiple" className="grid gap-2.5"
                      value={offen} onValueChange={setOffen}>

@@ -12,18 +12,17 @@
    ============================================================================ */
 import { FRAGEN } from "@/daten/laden";
 import { useMemo, useState } from "react";
-import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
-import { SearchIcon } from "lucide-react";
 import {
   begriffe, abkuerzungen, abkuerzungenFrei, torHinweis, passendeBegriffe, passendeAbk,
 } from "@/kern/glossar";
 import type { Lernstand } from "@/kern/stand";
 import type { StandHaken } from "@/huelle/useLernstand";
 import { Abkuerzungstraining } from "./Abkuerzungstraining";
+import { KeinTreffer } from "./Nichtgefunden";
+import { Suchfeld } from "./Suchfeld";
 
 type Reiter = "begriffe" | "abk" | "training";
 
@@ -71,19 +70,13 @@ export function Glossar({ lernstand }: { lernstand: StandHaken }) {
           stand={stand} offen={offen} begriffeZahl={BEGRIFFE.length} abkZahl={ABK.length}
           wechsle={wechsle}
         />
-        {/* Dasselbe Suchfeld wie im Spickzettel (P6: InputGroup mit Lupe). */}
-        {offen !== "training" && <InputGroup className="h-9 bg-card">
-          <InputGroupAddon><SearchIcon aria-hidden="true" /></InputGroupAddon>
-          <InputGroupInput
-            type="search"
-            value={suche}
-            onChange={(e) => sucheAendern(e.target.value)}
-            aria-label={offen === "begriffe" ? "Begriff suchen" : "Abkürzung suchen"}
-            placeholder={offen === "begriffe"
-              ? "Begriff oder Definition durchsuchen …"
-              : "Kürzel, Langform, Definition oder Kategorie durchsuchen …"}
-          />
-        </InputGroup>}
+        {offen !== "training" && (
+          <Suchfeld wert={suche} setze={sucheAendern}
+                    name={offen === "begriffe" ? "Begriff suchen" : "Abkürzung suchen"}
+                    platzhalter={offen === "begriffe"
+                      ? "Begriff oder Definition durchsuchen …"
+                      : "Kürzel, Langform, Definition oder Kategorie durchsuchen …"} />
+        )}
       </div>
 
       <div className="min-h-0 overflow-auto">
@@ -148,9 +141,7 @@ function Trefferliste({
   return (
     <>
       {trefferZahl === 0 ? (
-        <Card className="grid place-items-center px-8 py-10 text-center text-sm text-muted-foreground">
-          Dazu steht hier nichts. Andere Schreibweise versuchen?
-        </Card>
+        <KeinTreffer>Dazu steht hier nichts. Andere Schreibweise versuchen?</KeinTreffer>
       ) : offen === "begriffe" ? (
         /* Aufklappbar, und bei aktiver Suche offen — wie in der alten App.
            ⚠️ Anders als `<details>` haengt das Accordion den Inhalt AUS, solange

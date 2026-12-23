@@ -6,6 +6,7 @@ import { findeZiel, type Kurzseite } from "@/kern/kurzseiten";
 import { zurueck } from "@/huelle/useRoute";
 import { Kurstext } from "./Kurstext";
 import { KURZSEITEN } from "./kurzmodul";
+import { ZielFehlt } from "./Nichtgefunden";
 import { springeZu, useSprung } from "./useSprung";
 
 type GeheZu = (b: "kurz" | "kurs" | "start", frageId?: string | null, ziel?: string) => void;
@@ -70,9 +71,7 @@ export function Kurzseiten({ ziel, geheZu }: { ziel: string | null; geheZu: Gehe
           {ziel !== null && <Button type="button" variant="outline" size="sm" onClick={() => geheZu("kurz")}>Alle Kurzseiten</Button>}
         </div>
         {ziel !== null && !da && (
-          <p role="alert" className="rounded-lg border border-destructive/50 bg-destructive/10 px-3 py-2 text-sm text-foreground">
-            „{ziel}“ gibt es bei den Kurzseiten nicht.
-          </p>
+          <ZielFehlt>„{ziel}“ gibt es bei den Kurzseiten nicht.</ZielFehlt>
         )}
         {seite
           ? <Seite key={seite.id} s={seite} oeffne={oeffne} zumKurs={(a) => geheZu("kurs", null, a)} />
