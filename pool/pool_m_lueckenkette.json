@@ -121,7 +121,10 @@
           "Hash",
           "Hashwerte",
           "Hashes",
-          "gehashter Wert"
+          "gehashter Wert",
+          "Hash-Wert",
+          "gesalzener Hash",
+          "Passwort-Hash"
         ]
       },
       {
@@ -133,7 +136,9 @@
         ],
         "loesung": 0,
         "akzeptiert": [
-          "Salz"
+          "Salz",
+          "Salt-Wert",
+          "Saltwert"
         ]
       }
     ]

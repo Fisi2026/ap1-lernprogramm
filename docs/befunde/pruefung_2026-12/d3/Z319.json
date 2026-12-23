@@ -1,0 +1,1024 @@
+{
+ "M03-958": {
+  "blind": "1750000 Wh; 1750 kWh; 507,50 EUR",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "350 W * 5000 h = 1.750.000 Wh",
+       "1.750.000 Wh / 1000 = 1.750 kWh",
+       "1.750 kWh * 0,29 €/kWh = 507,50 €"
+      ],
+      "ergebnis": "507,50 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "0,35 kW * 5000 h = 1750 kWh",
+       "1750 kWh = 1750000 Wh",
+       "0,29 * 1750 = 507,5"
+      ],
+      "ergebnis": "507,5 EUR"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "350*5000=1750000 Wh = 1750 kWh, *0,29 = 507,50"
+      ],
+      "ergebnis": "507.50"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "350 W * 5000 h = 1750000 Wh",
+       "1750000 / 100 = 17500 kWh",
+       "17500 * 0,29 = 5075 €"
+      ],
+      "ergebnis": "5075 €"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "350 * 8760 = 3066000 Wh",
+       "3066 kWh",
+       "3066 * 0,29 = 889,14 €"
+      ],
+      "ergebnis": "889,14 €"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Rechenweg: Die falsche Antwort enthält richtige Zwischenwerte oder rechnet mit einem Folgefehler richtig weiter; dafür gibt es wie in der Prüfung Punkte, das Ergebnis selbst zählt nicht."
+ },
+ "M03-959": {
+  "blind": "38400000000 bit; 4800000000 Byte; 4,8 GB",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "16.000.000 bit/s * 2400 s = 38.400.000.000 bit",
+       "38.400.000.000 bit / 8 = 4.800.000.000 Byte",
+       "4.800.000.000 / 10^9 = 4,8 GB"
+      ],
+      "ergebnis": "4,8 GB"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "16 Mbit/s / 8 = 2 MB/s = 2.000.000 Byte/s",
+       "2.000.000 * 2400 = 4.800.000.000 Byte",
+       "4.800.000.000 * 8 = 38.400.000.000 bit",
+       "= 4,8 GB"
+      ],
+      "ergebnis": "4,8"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "16*10^6*2400 = 3,84*10^10 bit /8 = 4,8*10^9 Byte = 4,8 GB"
+      ],
+      "ergebnis": "4.8 GB"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "16 * 2400 = 38400 Mbit = 38.400.000.000 bit",
+       "38.400.000.000 / 1000000000 = 38,4 GB"
+      ],
+      "ergebnis": "38,4 GB"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "16*1024*1024*2400 = 40265318400 bit",
+       "/8 = 5033164800 Byte",
+       "/1024^3 = 4,69 GB"
+      ],
+      "ergebnis": "4,69 GB"
+     }
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Rechenweg: Die falsche Antwort enthält richtige Zwischenwerte oder rechnet mit einem Folgefehler richtig weiter; dafür gibt es wie in der Prüfung Punkte, das Ergebnis selbst zählt nicht. Die richtige Antwort mit Zehnerpotenzen in einer Zeile liest die App nicht („… /8 = 4,8*10^9“); bekannte Grenze."
+ },
+ "M03-978": {
+  "blind": "A 176, B 80, GA 18900, GB 18500, Vorteil 400 EUR",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "A: 55 W * 2000 h * 5 = 550 kWh * 0,32 = 176 €",
+       "B: 25 W * 2000 h * 5 = 250 kWh * 0,32 = 80 €",
+       "Gesamt A: 25 * (580 + 176) = 18.900 €",
+       "Gesamt B: 25 * (660 + 80) = 18.500 €",
+       "18.900 - 18.500 = 400 €"
+      ],
+      "ergebnis": "400 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "0,055*10000*0,32 = 176",
+       "0,025*10000*0,32 = 80",
+       "25*580 + 25*176 = 14500 + 4400 = 18900",
+       "25*660 + 25*80 = 16500 + 2000 = 18500",
+       "Vorteil 400"
+      ],
+      "ergebnis": "400"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "SA 176, SB 80; GA 756*25=18900; GB 740*25=18500; diff 400"
+      ],
+      "ergebnis": "400,00 EUR"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "A: 0,055*2000*0,32 = 35,20 €",
+       "B: 0,025*2000*0,32 = 16 €",
+       "GA = 25*(580+35,2) = 15380",
+       "GB = 25*(660+16) = 16900",
+       "16900-15380 = 1520"
+      ],
+      "ergebnis": "1520 €"
+     }
+    },
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "SA = 176, SB = 80",
+       "GA = 580*25 + 176 = 14676",
+       "GB = 660*25 + 80 = 16580",
+       "16580 - 14676 = 1904"
+      ],
+      "ergebnis": "1904 €"
+     }
+    },
+    "punkte": 0.6
+   }
+  ],
+  "grund": "Rechenweg: Die falsche Antwort enthält richtige Zwischenwerte oder rechnet mit einem Folgefehler richtig weiter; dafür gibt es wie in der Prüfung Punkte, das Ergebnis selbst zählt nicht."
+ },
+ "M03-979": {
+  "blind": "TCO A 1210, B 1050, Vorteil 160 EUR",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "TCO A = 550 + 6*110 = 1.210 €",
+       "TCO B = 780 + 6*45 = 1.050 €",
+       "1210 - 1050 = 160 €"
+      ],
+      "ergebnis": "160 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "110*6 = 660; 660+550 = 1210",
+       "45*6 = 270; 270+780 = 1050",
+       "Vorteil = 160"
+      ],
+      "ergebnis": "160"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "A 1210, B 1050, B um 160 günstiger"
+      ],
+      "ergebnis": "160,00 EUR"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "A = 550+110 = 660",
+       "B = 780+45 = 825",
+       "825-660 = 165"
+      ],
+      "ergebnis": "165 €"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "A = (550+110)*6 = 3960",
+       "B = (780+45)*6 = 4950",
+       "4950-3960 = 990"
+      ],
+      "ergebnis": "990 €"
+     }
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": ""
+ },
+ "M03-983": {
+  "blind": "2600 W; 520 W; 18220,8 kWh; 5101,82 EUR; 1,2 Jahre",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "alt: 10*260 = 2600 W",
+       "neu: 4*130 = 520 W",
+       "(2600-520) W * 8760 h / 1000 = 18.220,8 kWh",
+       "18.220,8 * 0,28 = 5.101,82 €",
+       "6000 / 5101,82 = 1,2 Jahre"
+      ],
+      "ergebnis": "1,2 Jahre"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "2600 W, 520 W",
+       "alt 2,6*8760 = 22776 kWh, neu 0,52*8760 = 4555,2 kWh",
+       "22776-4555,2 = 18220,8 kWh",
+       "22776*0,28 - 4555,2*0,28 = 6377,28 - 1275,46 = 5101,82 €",
+       "6000/5101,82 = 1,18 = ca. 1,2"
+      ],
+      "ergebnis": "1,2"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "2600 W / 520 W; 18220,8 kWh; 5101,82 €; 1,2 a"
+      ],
+      "ergebnis": "1.2 a"
+     }
+    },
+    "punkte": 0.8
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "2600 W, 520 W",
+       "2600*8760/1000 = 22776 kWh",
+       "22776*0,28 = 6377,28 €",
+       "6000/6377,28 = 0,9"
+      ],
+      "ergebnis": "0,9 Jahre"
+     }
+    },
+    "punkte": 0.6
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "260 W, 130 W",
+       "130*8760/1000 = 1138,8 kWh",
+       "1138,8*0,28 = 318,86 €",
+       "6000/318,86 = 18,8"
+      ],
+      "ergebnis": "18,8 Jahre"
+     }
+    },
+    "punkte": 0.4
+   }
+  ],
+  "grund": "Rechenweg: Die falsche Antwort enthält richtige Zwischenwerte oder rechnet mit einem Folgefehler richtig weiter; dafür gibt es wie in der Prüfung Punkte, das Ergebnis selbst zählt nicht."
+ },
+ "M03-984": {
+  "blind": "1050 W; fehlen 50 W",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "1500 VA * 0,7 = 1050 W",
+       "1100 W - 1050 W = 50 W"
+      ],
+      "ergebnis": "50 W"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "P = S * cos phi = 1,5 kVA * 0,7 = 1,05 kW",
+       "1,1 kW - 1,05 kW = 0,05 kW = 50 W"
+      ],
+      "ergebnis": "0,05 kW"
+     }
+    },
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "1100 - 1500*0,7 = 1100-1050 = 50"
+      ],
+      "ergebnis": "50"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "1500 / 0,7 = 2142,86 W",
+       "2142,86 - 1100 = 1042,86 W"
+      ],
+      "ergebnis": "1042,86 W"
+     }
+    },
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Wirkleistung = 1500 W",
+       "1500 - 1100 = 400 W"
+      ],
+      "ergebnis": "400 W"
+     }
+    },
+    "punkte": 0
+   }
+  ],
+  "grund": "Das Feld verlangt W; „0,05 kW“ ist eine andere Einheit und zählt nicht. Der Lerner sieht die Einheit am Feld. Bekannte Grenze."
+ },
+ "M03-985": {
+  "blind": "610 W; 60 W; 732 W",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "380 + 230 = 610 W",
+       "610 - 550 = 60 W",
+       "610 * 1,2 = 732 W"
+      ],
+      "ergebnis": "732 W"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Gesamt 230+380 = 610",
+       "Fehlbetrag 60",
+       "20 % von 610 = 122; 610+122 = 732"
+      ],
+      "ergebnis": "732"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "610 W, 60 W zu wenig, x1,2 = 732 W"
+      ],
+      "ergebnis": "0,732 kW"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "380+230 = 610",
+       "610-550 = 60",
+       "610/0,8 = 762,5"
+      ],
+      "ergebnis": "762,5 W"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "380+230 = 610",
+       "610-550 = 60",
+       "550*1,2 = 660"
+      ],
+      "ergebnis": "660 W"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Rechenweg: Die falsche Antwort enthält richtige Zwischenwerte oder rechnet mit einem Folgefehler richtig weiter; dafür gibt es wie in der Prüfung Punkte, das Ergebnis selbst zählt nicht. „0,732 kW“: Das Feld verlangt W, bekannte Grenze."
+ },
+ "M03-986": {
+  "blind": "390 W; 507 W; 43 W",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "105+200+45+12+8+20 = 390 W",
+       "390 * 1,3 = 507 W",
+       "550 - 507 = 43 W"
+      ],
+      "ergebnis": "43 W"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Summe: 200+105+45+20+12+8 = 390",
+       "30 % = 117; 390+117 = 507",
+       "Rest 550-507 = 43"
+      ],
+      "ergebnis": "43"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "390 W; 507 W; Rest 43 W"
+      ],
+      "ergebnis": "0,043 kW"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Summe 390 W",
+       "390/0,7 = 557,14 W",
+       "550-557,14 = -7,14 W"
+      ],
+      "ergebnis": "-7,14 W"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Summe 390",
+       "550-390 = 160",
+       "160*1,3 = 208"
+      ],
+      "ergebnis": "208 W"
+     }
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Rechenweg: Die falsche Antwort enthält richtige Zwischenwerte oder rechnet mit einem Folgefehler richtig weiter; dafür gibt es wie in der Prüfung Punkte, das Ergebnis selbst zählt nicht. „0,043 kW“: Das Feld verlangt W, bekannte Grenze."
+ },
+ "M03-987": {
+  "blind": "571 W; 713,75 W",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "150+320+55+3*7+25 = 571 W",
+       "571 * 1,25 = 713,75 W"
+      ],
+      "ergebnis": "713,75 W"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Summe = 320+150+55+25+21 = 571",
+       "25 % = 142,75; 571+142,75 = 713,75"
+      ],
+      "ergebnis": "713,75"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "571 x 1,25 = 713,75"
+      ],
+      "ergebnis": "713.75 W"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "150+320+55+7+25 = 557",
+       "557*1,25 = 696,25"
+      ],
+      "ergebnis": "696,25 W"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "571 W",
+       "571/0,75 = 761,33"
+      ],
+      "ergebnis": "761,33 W"
+     }
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Rechenweg: Die falsche Antwort enthält richtige Zwischenwerte oder rechnet mit einem Folgefehler richtig weiter; dafür gibt es wie in der Prüfung Punkte, das Ergebnis selbst zählt nicht."
+ },
+ "M06-943": {
+  "blind": "Zwei-/Multi-Faktor; Hash(wert); Salt",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Zwei-Faktor",
+     "Hash",
+     "Salt"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Multi-Faktor",
+     "Hashwert",
+     "Salz"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "2-Faktor",
+     "gesalzener Hash",
+     "Salt-Wert"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Single-Sign-On",
+     "Chiffrat",
+     "Token"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Ein-Faktor",
+     "Verschlüsselung",
+     "Schlüssel"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M07-314": {
+  "blind": "30000 EUR; 75 %",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "34.000 - 6.000 + 2.000 = 30.000 €",
+       "30.000 / 40.000 * 100 = 75 %"
+      ],
+      "ergebnis": "75 %"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "34000+2000 = 36000; 36000-6000 = 30000",
+       "30000/40000 = 0,75 = 75 %"
+      ],
+      "ergebnis": "75"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Ist 30 T€, 30/40 = 75 %"
+      ],
+      "ergebnis": "0,75 = 75 Prozent"
+     }
+    },
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "34000+6000+2000 = 42000",
+       "42000/40000 = 105 %"
+      ],
+      "ergebnis": "105 %"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "34000-6000+2000 = 30000",
+       "40000/30000 = 133,33 %"
+      ],
+      "ergebnis": "133,33 %"
+     }
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Rechenweg: Die falsche Antwort enthält richtige Zwischenwerte oder rechnet mit einem Folgefehler richtig weiter; dafür gibt es wie in der Prüfung Punkte, das Ergebnis selbst zählt nicht. „0,75 = 75 Prozent“ sind zwei Zahlen im Ergebnisfeld und „30 T€“ ist nicht lesbar; bekannte Grenze."
+ },
+ "M07-984": {
+  "blind": "8760 h; 26,28 h; 1576,8 min",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "365*24 = 8760 h",
+       "8760 * 0,003 = 26,28 h",
+       "26,28 * 60 = 1576,8 min"
+      ],
+      "ergebnis": "1576,8 min"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "8760 h",
+       "100 - 99,7 = 0,3 %",
+       "8760*0,3/100 = 26,28 h",
+       "= 1.576,8 Minuten"
+      ],
+      "ergebnis": "1.576,8"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "8760 h; 26,28 h; 1576,8 min"
+      ],
+      "ergebnis": "1576.8"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "8760 h",
+       "8760*0,03 = 262,8 h",
+       "262,8*60 = 15768 min"
+      ],
+      "ergebnis": "15768 min"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "8760 h",
+       "8760*0,997 = 8733,72 h",
+       "*60 = 524023,2 min"
+      ],
+      "ergebnis": "524023,2 min"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Rechenweg: Die falsche Antwort enthält richtige Zwischenwerte oder rechnet mit einem Folgefehler richtig weiter; dafür gibt es wie in der Prüfung Punkte, das Ergebnis selbst zählt nicht."
+ },
+ "M07-985": {
+  "blind": "4500 EUR; 110 %",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "49.500 - 45.000 = 4.500 €",
+       "49.500 / 45.000 * 100 = 110 %"
+      ],
+      "ergebnis": "110 %"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Abweichung +4500 €",
+       "4500/45000 = 10 %; 100 % + 10 % = 110 %"
+      ],
+      "ergebnis": "110"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "4500 €; 49500/45000 = 1,1"
+      ],
+      "ergebnis": "1,1 = 110 %"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "49500-45000 = 4500",
+       "45000/49500 = 90,91 %"
+      ],
+      "ergebnis": "90,91 %"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "49500-45000 = 4500",
+       "4500/45000 = 10 %"
+      ],
+      "ergebnis": "10 %"
+     }
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": "„1,1 = 110 %“ sind zwei Zahlen im Ergebnisfeld; bekannte Grenze. „110 %“ allein zählt."
+ },
+ "M07-986": {
+  "blind": "8760 h; 8,76 h",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "365 * 24 = 8760 h",
+       "8760 * 0,1 % = 8,76 h"
+      ],
+      "ergebnis": "8,76 h"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "8760 h",
+       "8760 * 0,999 = 8751,24 h",
+       "8760 - 8751,24 = 8,76 h"
+      ],
+      "ergebnis": "8,76 Stunden"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "8760 h, 0,001*8760 = 8,76"
+      ],
+      "ergebnis": "8.76"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "8760 h",
+       "8760*0,01 = 87,6 h"
+      ],
+      "ergebnis": "87,6 h"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "365*8 = 2920 h",
+       "2920*0,001 = 2,92 h"
+      ],
+      "ergebnis": "2,92 h"
+     }
+    },
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Rechenweg: Die falsche Antwort enthält richtige Zwischenwerte oder rechnet mit einem Folgefehler richtig weiter; dafür gibt es wie in der Prüfung Punkte, das Ergebnis selbst zählt nicht."
+ }
+}

@@ -2423,21 +2423,27 @@
         "akzeptiert": [
           "ping 127.0.0.1",
           "ping localhost",
-          "ping ::1"
+          "ping ::1",
+          "ping -4 127.0.0.1",
+          "Test-Connection 127.0.0.1",
+          "Test-Connection localhost"
         ]
       },
       {
         "prompt": "Prüfe, ob das Standardgateway 192.168.10.1 erreichbar ist.",
         "akzeptiert": [
           "ping 192.168.10.1",
-          "ping -t 192.168.10.1"
+          "ping -t 192.168.10.1",
+          "ping -4 192.168.10.1",
+          "Test-Connection 192.168.10.1"
         ]
       },
       {
         "prompt": "Prüfe, ob die Namensauflösung für www.example.com funktioniert.",
         "akzeptiert": [
           "nslookup www.example.com",
-          "ping www.example.com"
+          "ping www.example.com",
+          "Resolve-DnsName www.example.com"
         ]
       },
       {
@@ -2445,7 +2451,8 @@
         "akzeptiert": [
           "tracert 8.8.8.8",
           "tracert -d 8.8.8.8",
-          "pathping 8.8.8.8"
+          "pathping 8.8.8.8",
+          "Test-NetConnection 8.8.8.8 -TraceRoute"
         ]
       }
     ],
@@ -2482,19 +2489,30 @@
       {
         "prompt": "Gib die aktuelle, unbrauchbare Adresskonfiguration frei.",
         "akzeptiert": [
-          "ipconfig /release"
+          "ipconfig /release",
+          "ipconfig /release *",
+          "ipconfig /release \"Ethernet\"",
+          "ipconfig /release Ethernet",
+          "ipconfig /release \"WLAN\"",
+          "ipconfig /release WLAN"
         ]
       },
       {
         "prompt": "Fordere eine neue Adresse vom DHCP-Server an.",
         "akzeptiert": [
-          "ipconfig /renew"
+          "ipconfig /renew",
+          "ipconfig /renew *",
+          "ipconfig /renew \"Ethernet\"",
+          "ipconfig /renew Ethernet",
+          "ipconfig /renew \"WLAN\"",
+          "ipconfig /renew WLAN"
         ]
       },
       {
         "prompt": "Leere anschließend den lokalen DNS-Zwischenspeicher, damit alte Einträge des früheren Standorts verschwinden.",
         "akzeptiert": [
-          "ipconfig /flushdns"
+          "ipconfig /flushdns",
+          "Clear-DnsClientCache"
         ]
       }
     ],
@@ -6803,7 +6821,8 @@
       {
         "prompt": "Lege den Kurznamen ll an, der ls -l ausführt.",
         "akzeptiert": [
-          "alias ll='ls -l'"
+          "alias ll='ls -l'",
+          "alias 'll=ls -l'"
         ]
       },
       {
@@ -12262,13 +12281,17 @@
       {
         "prompt": "Zeige unter Windows die Route (alle Zwischenstationen) zu 8.8.8.8 an.",
         "akzeptiert": [
-          "tracert 8.8.8.8"
+          "tracert 8.8.8.8",
+          "tracert -d 8.8.8.8",
+          "pathping 8.8.8.8"
         ]
       },
       {
         "prompt": "Zeige die ARP-Tabelle (IP-zu-MAC-Zuordnung) an.",
         "akzeptiert": [
-          "arp -a"
+          "arp -a",
+          "arp -g",
+          "arp -a -v"
         ]
       },
       {
@@ -12305,7 +12328,9 @@
         "prompt": "Zeige die Routingtabelle des Windows-Rechners an.",
         "akzeptiert": [
           "route print",
-          "netstat -r"
+          "netstat -r",
+          "netstat -rn",
+          "Get-NetRoute"
         ]
       },
       {
@@ -12319,7 +12344,8 @@
       {
         "prompt": "Leere den DNS-Cache des Windows-Rechners.",
         "akzeptiert": [
-          "ipconfig /flushdns"
+          "ipconfig /flushdns",
+          "Clear-DnsClientCache"
         ]
       }
     ],
@@ -12355,7 +12381,18 @@
           "ip addr show",
           "ip address show",
           "ip a show",
-          "ip a s"
+          "ip a s",
+          "ip a l",
+          "ip a ls",
+          "ip addr ls",
+          "ip addr list",
+          "ip address list",
+          "ip addr s",
+          "ip -br a",
+          "ip -br addr",
+          "ip -br address",
+          "ip -br addr show",
+          "ip -c a"
         ]
       },
       {
@@ -12372,7 +12409,15 @@
           "ip route",
           "ip route show",
           "ip route list",
-          "ip r s"
+          "ip r s",
+          "ip r l",
+          "ip r ls",
+          "ip r list",
+          "ip r show",
+          "ip ro",
+          "ip route ls",
+          "ip -4 r",
+          "ip -4 route"
         ]
       }
     ],
@@ -12491,13 +12536,19 @@
       {
         "prompt": "Zeige die MAC-Adresse(n) des Windows-Rechners mit dem dafür vorgesehenen Direktbefehl.",
         "akzeptiert": [
-          "getmac"
+          "getmac",
+          "getmac /fo list",
+          "getmac /fo table",
+          "getmac /fo csv",
+          "getmac /v /fo list"
         ]
       },
       {
         "prompt": "Liste alle laufenden Prozesse/Tasks in der Windows-Konsole auf.",
         "akzeptiert": [
-          "tasklist"
+          "tasklist",
+          "tasklist /v",
+          "tasklist /svc"
         ]
       },
       {
@@ -15549,7 +15600,9 @@
       {
         "prompt": "Verfolge den Weg der Datenpakete zum Ziel www.example.de über alle Zwischenstationen (Windows).",
         "akzeptiert": [
-          "tracert www.example.de"
+          "tracert www.example.de",
+          "tracert -d www.example.de",
+          "pathping www.example.de"
         ]
       }
     ],
@@ -15580,7 +15633,9 @@
         "prompt": "Löse den Hostnamen www.example.de über den konfigurierten DNS-Server in eine IP-Adresse auf (Windows).",
         "akzeptiert": [
           "nslookup www.example.de",
-          "nslookup www.example.de."
+          "nslookup www.example.de.",
+          "nslookup -type=a www.example.de",
+          "Resolve-DnsName www.example.de"
         ]
       },
       {
@@ -15594,7 +15649,9 @@
       {
         "prompt": "Zeige die lokale ARP-Tabelle mit den zugeordneten MAC-Adressen an (Windows).",
         "akzeptiert": [
-          "arp -a"
+          "arp -a",
+          "arp -g",
+          "arp -a -v"
         ]
       }
     ],
@@ -15625,7 +15682,9 @@
         "prompt": "Zeige die vollständige lokale Routingtabelle des Windows-Rechners an.",
         "akzeptiert": [
           "route print",
-          "netstat -r"
+          "netstat -r",
+          "netstat -rn",
+          "Get-NetRoute"
         ]
       },
       {
@@ -15633,7 +15692,12 @@
         "akzeptiert": [
           "getmac",
           "getmac /v",
-          "ipconfig /all"
+          "ipconfig /all",
+          "getmac /fo list",
+          "getmac /fo table",
+          "getmac /fo csv",
+          "getmac /v /fo list",
+          "Get-NetAdapter"
         ]
       },
       {
@@ -15670,7 +15734,9 @@
       {
         "prompt": "Liste alle aktuell laufenden Prozesse mit ihrer Prozess-ID (PID) auf (Windows).",
         "akzeptiert": [
-          "tasklist"
+          "tasklist",
+          "tasklist /v",
+          "tasklist /svc"
         ]
       },
       {
@@ -15721,7 +15787,11 @@
         "akzeptiert": [
           "chkdsk c: /f",
           "chkdsk c: /f /r",
-          "chkdsk c: /r"
+          "chkdsk c: /r",
+          "chkdsk c: /x",
+          "chkdsk c: /f /x",
+          "chkdsk c: /r /x",
+          "chkdsk c: /f /r /x"
         ]
       },
       {
@@ -15764,7 +15834,18 @@
           "ip addr show",
           "ip address show",
           "ip a show",
-          "ip a s"
+          "ip a s",
+          "ip a l",
+          "ip a ls",
+          "ip addr ls",
+          "ip addr list",
+          "ip address list",
+          "ip addr s",
+          "ip -br a",
+          "ip -br addr",
+          "ip -br address",
+          "ip -br addr show",
+          "ip -c a"
         ]
       },
       {
@@ -15774,7 +15855,15 @@
           "ip route",
           "ip route show",
           "ip route list",
-          "ip r s"
+          "ip r s",
+          "ip r l",
+          "ip r ls",
+          "ip r list",
+          "ip r show",
+          "ip ro",
+          "ip route ls",
+          "ip -4 r",
+          "ip -4 route"
         ]
       },
       {
@@ -15824,13 +15913,22 @@
         "prompt": "Verfolge den Weg der Pakete zu www.example.de über alle Zwischenstationen (Linux).",
         "akzeptiert": [
           "traceroute www.example.de",
-          "tracepath www.example.de"
+          "tracepath www.example.de",
+          "traceroute -n www.example.de",
+          "tracepath -n www.example.de",
+          "mtr www.example.de"
         ]
       },
       {
         "prompt": "Frage den DNS-Eintrag von www.example.de gezielt mit dig ab (Linux).",
         "akzeptiert": [
-          "dig www.example.de"
+          "dig www.example.de",
+          "dig www.example.de A",
+          "dig A www.example.de",
+          "dig www.example.de IN A",
+          "dig -t A www.example.de",
+          "dig www.example.de +short",
+          "dig +short www.example.de"
         ]
       }
     ],
@@ -15865,7 +15963,9 @@
           "nmcli dev status",
           "nmcli d",
           "nmcli device",
-          "nmcli dev"
+          "nmcli dev",
+          "nmcli d st",
+          "nmcli device st"
         ]
       },
       {
@@ -15875,7 +15975,11 @@
           "nmcli con show",
           "nmcli c",
           "nmcli connection",
-          "nmcli con"
+          "nmcli con",
+          "nmcli c s",
+          "nmcli connection s",
+          "nmcli conn show",
+          "nmcli conn"
         ]
       },
       {
@@ -15883,7 +15987,9 @@
         "akzeptiert": [
           "nmcli device show eth0",
           "nmcli dev show eth0",
-          "nmcli d show eth0"
+          "nmcli d show eth0",
+          "nmcli d sh eth0",
+          "nmcli -p device show eth0"
         ]
       }
     ],
@@ -15914,7 +16020,10 @@
       {
         "prompt": "Zeige das aktuelle Arbeitsverzeichnis an (Linux).",
         "akzeptiert": [
-          "pwd"
+          "pwd",
+          "pwd -P",
+          "pwd -L",
+          "echo $PWD"
         ]
       },
       {
@@ -15929,7 +16038,11 @@
           "ls -l",
           "ls -la",
           "ls -lh",
-          "ls -lah"
+          "ls -lah",
+          "ls -l .",
+          "ls -la .",
+          "ls -lh .",
+          "ls -lah ."
         ]
       }
     ],
@@ -15959,13 +16072,18 @@
       {
         "prompt": "Setze die Rechte der Datei backup.sh auf rwx für den Eigentümer, r-x für die Gruppe und keine Rechte für andere (Linux, oktal).",
         "akzeptiert": [
-          "chmod 750 backup.sh"
+          "chmod 750 backup.sh",
+          "chmod 750 ./backup.sh",
+          "chmod -v 750 backup.sh"
         ]
       },
       {
         "prompt": "Ändere Eigentümer und Gruppe der Datei backup.sh auf svc-user bzw. svc-group (Linux).",
         "akzeptiert": [
-          "chown svc-user:svc-group backup.sh"
+          "chown svc-user:svc-group backup.sh",
+          "chown svc-user:svc-group ./backup.sh",
+          "chown -v svc-user:svc-group backup.sh",
+          "chown svc-user.svc-group backup.sh"
         ]
       },
       {
@@ -15973,7 +16091,11 @@
         "akzeptiert": [
           "cp -r /daten /daten_sicherung",
           "cp -R /daten /daten_sicherung",
-          "cp -a /daten /daten_sicherung"
+          "cp -a /daten /daten_sicherung",
+          "cp --recursive /daten /daten_sicherung",
+          "cp -rp /daten /daten_sicherung",
+          "cp -rv /daten /daten_sicherung",
+          "cp -av /daten /daten_sicherung"
         ]
       }
     ],
@@ -16056,7 +16178,8 @@
         "akzeptiert": [
           "cat /etc/hosts",
           "less /etc/hosts",
-          "more /etc/hosts"
+          "more /etc/hosts",
+          "cat -n /etc/hosts"
         ]
       },
       {
@@ -16065,14 +16188,18 @@
           "find /var/log -name \"*.log\"",
           "find /var/log -name '*.log'",
           "find /var/log -type f -name \"*.log\"",
-          "find /var/log -name \"*.log\" -type f"
+          "find /var/log -name \"*.log\" -type f",
+          "find /var/log -name \\*.log"
         ]
       },
       {
         "prompt": "Lösche das Verzeichnis /tmp/altdaten rekursiv inklusive aller enthaltenen Dateien (Linux).",
         "akzeptiert": [
           "rm -r /tmp/altdaten",
-          "rm -rf /tmp/altdaten"
+          "rm -rf /tmp/altdaten",
+          "rm --recursive /tmp/altdaten",
+          "rm -rv /tmp/altdaten",
+          "rm -rfv /tmp/altdaten"
         ]
       }
     ],
@@ -16104,7 +16231,12 @@
         "akzeptiert": [
           "ps aux",
           "ps -aux",
-          "ps -ef"
+          "ps -ef",
+          "ps axu",
+          "ps auxw",
+          "ps auxww",
+          "ps auxf",
+          "ps -elf"
         ]
       },
       {
@@ -16112,14 +16244,19 @@
         "akzeptiert": [
           "kill -9 4532",
           "kill -kill 4532",
-          "kill -sigkill 4532"
+          "kill -sigkill 4532",
+          "kill -s kill 4532",
+          "kill -s sigkill 4532",
+          "kill -s 9 4532"
         ]
       },
       {
         "prompt": "Prüfe den aktuellen Status des SSH-Dienstes (Linux, systemd).",
         "akzeptiert": [
           "systemctl status sshd",
-          "systemctl status ssh"
+          "systemctl status ssh",
+          "systemctl status sshd -l",
+          "systemctl status ssh -l"
         ]
       }
     ],

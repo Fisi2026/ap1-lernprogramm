@@ -222,7 +222,9 @@
         [
           "Standardgateway",
           "Gateway",
-          "Default-Gateway"
+          "Default-Gateway",
+          "erst Switch",
+          "zuerst Switch"
         ],
         [
           "Gateway-MAC",
@@ -251,7 +253,11 @@
           "Routing Tabelle",
           "schaut Tabelle",
           "Tabelle VLAN 30",
-          "Netz angeschlossen"
+          "Netz angeschlossen",
+          "leitet Server-Netz",
+          "schickt Server-Netz",
+          "weiter Server-Netz",
+          "leitet Netz des Servers"
         ],
         [
           "Ziel-IP",

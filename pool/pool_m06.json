@@ -4295,7 +4295,9 @@
       [
         "240",
         "240 EUR",
-        "240,00"
+        "240,00",
+        "240 €",
+        "240,-"
       ]
     ],
     "erklaerungKurz": "RAID 5: (n − 1) × 4 ≥ 12 → n = 4. RAID 10: n × 4 ÷ 2 ≥ 12 → n = 6. Differenz 2 Platten × 120 EUR = 240 EUR Mehrkosten.",
@@ -8251,7 +8253,8 @@
     "frage": "Nach einer Verletzung des Schutzes personenbezogener Daten ist die Aufsichtsbehörde unverzüglich, möglichst binnen ___ Stunden zu benachrichtigen; die Rechtsgrundlage dafür ist Art. ___ DSGVO. Die Frist beginnt mit dem ___ der Verletzung, nicht mit dem Zeitpunkt des Vorfalls selbst.",
     "luecken": [
       [
-        "72"
+        "72",
+        "zweiundsiebzig"
       ],
       [
         "33"
@@ -8260,7 +8263,12 @@
         "Bekanntwerden",
         "bekanntwerden",
         "Bekanntwerdens",
-        "Kenntnisnahme"
+        "Kenntnisnahme",
+        "Kenntniserlangung",
+        "Kenntniserlangen",
+        "Kenntnis",
+        "Entdeckung",
+        "Entdecken"
       ]
     ],
     "erklaerungKurz": "Meldung an die Aufsichtsbehörde unverzüglich, möglichst binnen 72 Stunden nach Bekanntwerden, Art. 33 DSGVO.",

@@ -1,0 +1,872 @@
+{
+ "M07-987": {
+  "blind": "Strafe 2400 €, Deckel 3500 €, fällig 2400 €",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "6 Wochen * 400 € = 2.400 €",
+       "5 % von 70.000 € = 3.500 €",
+       "2.400 € < 3.500 €"
+      ],
+      "ergebnis": "2.400 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Obergrenze: 70000 x 0,05 = 3500 EUR",
+       "Strafe: 400 x 6 = 2400 EUR",
+       "Obergrenze nicht erreicht"
+      ],
+      "ergebnis": "2400 EUR"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "min(6*400=2400; 70000/20=3500)"
+      ],
+      "ergebnis": "2400,00 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "6 * 400 = 2400",
+       "5 % von 70000 = 3500",
+       "fällig ist der höhere Betrag"
+      ],
+      "ergebnis": "3500 €"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "10 Wochen * 400 = 4000",
+       "5 % von 70000 = 3500",
+       "gedeckelt"
+      ],
+      "ergebnis": "3500 €"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Rechenweg: Die falsche Antwort enthält richtige Zwischenwerte oder rechnet mit einem Folgefehler richtig weiter; dafür gibt es wie in der Prüfung Punkte, das Ergebnis selbst zählt nicht."
+ },
+ "M07-988": {
+  "blind": "Strafe 3360 €, Deckel 3000 €, fällig 3000 €",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "0,4 % von 60.000 € = 240 € je Werktag",
+       "240 € * 14 = 3.360 €",
+       "5 % von 60.000 € = 3.000 €",
+       "3.360 € > 3.000 €, also gedeckelt"
+      ],
+      "ergebnis": "3.000 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Deckel = 60000*0,05 = 3000",
+       "Satz gesamt = 14*0,4 % = 5,6 %",
+       "Strafe = 60000*0,056 = 3360"
+      ],
+      "ergebnis": "3000 EUR"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "min(14*0,004*60000=3360; 0,05*60000=3000)"
+      ],
+      "ergebnis": "3 T€"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "240 * 14 = 3360",
+       "5 % = 3000",
+       "fällig ist die berechnete Strafe"
+      ],
+      "ergebnis": "3360 €"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "0,04 % von 60000 = 24",
+       "24 * 14 = 336",
+       "Deckel 3000"
+      ],
+      "ergebnis": "336 €"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Rechenweg: Die falsche Antwort enthält richtige Zwischenwerte oder rechnet mit einem Folgefehler richtig weiter; dafür gibt es wie in der Prüfung Punkte, das Ergebnis selbst zählt nicht. „3 T€“ ist keine Schreibweise für das €-Feld; bekannte Grenze."
+ },
+ "M07-989": {
+  "blind": "43200 min, 21,6 min",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30 * 24 * 60 = 43.200 min",
+       "0,05 % von 43.200 = 21,6 min"
+      ],
+      "ergebnis": "21,6 min"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30 Tage = 720 h = 43200 min",
+       "99,95 % = 43178,4 min",
+       "43200 - 43178,4 = 21,6 min"
+      ],
+      "ergebnis": "21 min 36 s"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "43200*(1-0,9995)=21,6"
+      ],
+      "ergebnis": "21.6 Minuten"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30*24*60 = 43200",
+       "43200 * 0,005 = 216"
+      ],
+      "ergebnis": "216 min"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30*24 = 720",
+       "720 * 0,05 % = 0,36"
+      ],
+      "ergebnis": "0,36 min"
+     }
+    },
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Rechenweg: Die falsche Antwort enthält richtige Zwischenwerte oder rechnet mit einem Folgefehler richtig weiter; dafür gibt es wie in der Prüfung Punkte, das Ergebnis selbst zählt nicht. „21 min 36 s“ ist richtig, das Feld verlangt aber eine Zahl in Minuten; bekannte Grenze."
+ },
+ "M07-990": {
+  "blind": "720 h, 1,44 h, 86,4 min",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30 * 24 = 720 h",
+       "0,2 % von 720 h = 1,44 h",
+       "1,44 h * 60 = 86,4 min"
+      ],
+      "ergebnis": "86,4 min"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Monat: 720 Stunden = 43200 Minuten",
+       "43200 * 0,002 = 86,4 Minuten",
+       "86,4 / 60 = 1,44 Stunden"
+      ],
+      "ergebnis": "86.4 Minuten"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "720h; *0,002=1,44h=86,4min"
+      ],
+      "ergebnis": "1 h 26 min 24 s"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30*24=720 h",
+       "720*0,02=14,4 h",
+       "14,4*60=864 min"
+      ],
+      "ergebnis": "864 min"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "720 h",
+       "720*0,002=1,44 h",
+       "1 h 44 min = 104 min"
+      ],
+      "ergebnis": "104 min"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Rechenweg: Die falsche Antwort enthält richtige Zwischenwerte oder rechnet mit einem Folgefehler richtig weiter; dafür gibt es wie in der Prüfung Punkte, das Ergebnis selbst zählt nicht. „1 h 26 min 24 s“ ist richtig, das Feld verlangt aber eine Zahl in Minuten; bekannte Grenze."
+ },
+ "M07-997": {
+  "blind": "720 h, 3,6 h, 216 min, 84 min Überschreitung",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30 * 24 = 720 h",
+       "0,5 % von 720 = 3,6 h",
+       "3,6 * 60 = 216 min",
+       "5 h = 300 min; 300 - 216 = 84 min"
+      ],
+      "ergebnis": "84 min"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Ist: 5*60 = 300 min",
+       "Monat: 720 h",
+       "erlaubt: 720*0,005 = 3,6 h = 216 min",
+       "5 h - 3,6 h = 1,4 h = 84 min"
+      ],
+      "ergebnis": "1 h 24 min"
+     }
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "720h*0,5%=3,6h=216min; 300-216=84"
+      ],
+      "ergebnis": "84 Minuten"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "720 h",
+       "0,5 % = 3,6 h",
+       "3 h 6 min = 186 min",
+       "300 - 186 = 114"
+      ],
+      "ergebnis": "114 min"
+     }
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "720 h",
+       "720*0,05=36 h",
+       "36*60=2160 min",
+       "nicht überschritten"
+      ],
+      "ergebnis": "0 min"
+     }
+    },
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Rechenweg: Die falsche Antwort enthält richtige Zwischenwerte oder rechnet mit einem Folgefehler richtig weiter; dafür gibt es wie in der Prüfung Punkte, das Ergebnis selbst zählt nicht."
+ },
+ "M07-998": {
+  "blind": "24 h, 1440 € netto, 1713,60 € brutto",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "3 * 8 = 24 h",
+       "24 * 60 € = 1.440 € netto",
+       "1.440 € * 1,19 = 1.713,60 € brutto"
+      ],
+      "ergebnis": "1.713,60 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "8 h * 60 = 480 € pro Tag",
+       "3 Tage = 24 h, 1440 € netto",
+       "USt 19 % = 273,60 €",
+       "Brutto 1440 + 273,60 = 1713,60"
+      ],
+      "ergebnis": "1713,6 EUR"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "3*8=24; 24*60=1440; *1,19=1713,6"
+      ],
+      "ergebnis": "1713.60"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "3*8 = 24 h",
+       "24*60 = 1440",
+       "1440/1,19 = 1210,08"
+      ],
+      "ergebnis": "1210,08 €"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "8 h * 60 = 480",
+       "480*1,19 = 571,20"
+      ],
+      "ergebnis": "571,20 €"
+     }
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Rechenweg: Die falsche Antwort enthält richtige Zwischenwerte oder rechnet mit einem Folgefehler richtig weiter; dafür gibt es wie in der Prüfung Punkte, das Ergebnis selbst zählt nicht."
+ },
+ "M03-779": {
+  "blind": "Jeden Access-Switch redundant an beide Core-Switches; zweiter Core gleichwertig (Stack/MLAG); automatisches Failover per LACP/RSTP und VRRP/HSRP für das Gateway",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Jeder der vier Access-Switches erhält je einen Uplink zu Core 1 und Core 2 über getrennte Kabelwege. Beide Core-Switches sind gleich konfiguriert (VLANs, Routing) und haben redundante Netzteile. Die Umschaltung erfolgt automatisch: RSTP blockiert redundante Pfade und aktiviert sie bei Ausfall, VRRP stellt das virtuelle Standardgateway auf dem verbleibenden Core bereit.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Man zieht von jedem kleinen Switch ein Kabel zu beiden großen Switches. Die zwei großen können jeweils alles allein übernehmen. Wenn einer ausfällt, schaltet das Netz von selbst auf den anderen um, zum Beispiel mit Spanning Tree und einer gemeinsamen virtuellen Gateway-Adresse, ohne dass jemand umstecken muss.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "- Access-Switches dual an beide Cores (getrennte Kabelwege)\n- 2 Cores redundant, je 2 Netzteile, gleiche Config, MLAG\n- automatisches Failover: LACP / RSTP + HSRP/VRRP",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Jeden Access-Switch per Kabel mit beiden Core-Switches verbinden und beide Core-Switches gleich ausstatten.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Jede Abteilung bekommt einen zweiten Access-Switch, der an denselben Core-Switch angeschlossen wird. Fällt der Core aus, übernimmt der zweite Access-Switch automatisch dessen Aufgaben.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Man legt einen Ersatz-Switch ins Lager. Bei einem Ausfall baut der Admin ihn ein und steckt die Kabel von Hand um.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Man richtet VLANs und Spanning Tree ein. Spanning Tree bündelt alle Leitungen und verdoppelt die Bandbreite, VLANs übernehmen beim Ausfall des Core-Switches automatisch das Routing, deshalb reicht eine Verbindung je Access-Switch.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Falsche Antworten nennen das Umschalten bzw. das Übernehmen richtig und nur die Verkabelung falsch; Reihenfolge und Bezug kennt die App nicht. Vorher bekam eine davon volle Punkte. Bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M03-842": {
+  "blind": "Client ARPt Gateway, Frame an MAC der VLAN-10-SVI, IP Quelle/Ziel bleiben, L3-Switch routet nach VLAN 30, neuer Frame mit Switch-MAC als Quelle und Server-MAC als Ziel",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Der Client erkennt per Subnetzmaske, dass das Ziel in einem anderen Netz liegt, ermittelt per ARP die MAC-Adresse seines Standardgateways (SVI VLAN 10) und sendet den Frame dorthin. Quell- und Ziel-IP sind Client und Server. Der Layer-3-Switch routet anhand der Ziel-IP ins direkt angeschlossene Netz 192.168.30.0/24, dekrementiert die TTL und kapselt neu: Quell-MAC ist die SVI VLAN 30, Ziel-MAC die des Servers (per ARP). Die IP-Adressen bleiben unverändert.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Der PC merkt, dass der Server nicht in seinem Netz ist, und schickt das Paket erst an den Switch, also an dessen Hardwareadresse. Der Switch schaut auf die IP des Servers, leitet es ins Server-Netz weiter und setzt dabei neue MAC-Adressen drauf: seine eigene als Absender und die des Servers als Empfänger. Die IP-Adressen von PC und Server bleiben die ganze Zeit gleich.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "- Ziel fremdes Subnetz -> an Gateway 192.168.10.x, Ziel-MAC = Switch (ARP)\n- IP: Quelle Client, Ziel Server, unverändert\n- L3-Switch routet VLAN10 -> VLAN30\n- neue MACs: Quelle Switch, Ziel Server",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Der Client schickt das Paket an sein Standardgateway, der Layer-3-Switch routet es von VLAN 10 nach VLAN 30 zum Server.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Die MAC-Adressen von Client und Server bleiben auf dem ganzen Weg gleich, während der Layer-3-Switch beim Routing die Quell- und Ziel-IP-Adresse austauscht.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Der Client fragt per ARP direkt nach der MAC-Adresse des Servers und sendet den Frame an diese. Da beide am selben Switch hängen, ist kein Routing nötig.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Der Layer-3-Switch führt NAT durch und routet anhand der MAC-Adresse in der Routingtabelle; die IP-Adresse wird per ARP bei jedem Hop neu vergeben.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Vertauschte Adressen: „bleibt gleich“ und „ändert sich“ stehen bei beiden Adressarten; die App kennt den Bezug nicht. Bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M04-052": {
+  "blind": "ping 127.0.0.1; ping 192.168.10.1; nslookup www.example.com; tracert 8.8.8.8",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "ping localhost",
+     "ping -n 10 192.168.10.1",
+     "nslookup www.example.com",
+     "tracert -d 8.8.8.8"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ping -4 127.0.0.1",
+     "ping 192.168.10.1 -t",
+     "Resolve-DnsName www.example.com",
+     "pathping 8.8.8.8"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ping ::1",
+     "Test-Connection 192.168.10.1",
+     "nslookup www.example.com 8.8.8.8",
+     "Test-NetConnection 8.8.8.8 -TraceRoute"
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ping 192.168.10.1",
+     "ipconfig 192.168.10.1",
+     "ipconfig /displaydns",
+     "traceroute 8.8.8.8"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ipconfig /all",
+     "arp -a 192.168.10.1",
+     "ping 8.8.8.8",
+     "route print 8.8.8.8"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "„nslookup … 8.8.8.8“ fragt einen anderen DNS-Server und prüft die eigene Namensauflösung nicht; Subagent irrte."
+ },
+ "M04-053": {
+  "blind": "ipconfig /all; ipconfig /release; ipconfig /renew; ipconfig /flushdns",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "ipconfig -all",
+     "ipconfig -release",
+     "ipconfig -renew",
+     "ipconfig -flushdns"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "IPCONFIG /ALL",
+     "ipconfig /release *",
+     "ipconfig /renew *",
+     "Clear-DnsClientCache"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ipconfig.exe /all",
+     "ipconfig /release \"Ethernet\"",
+     "ipconfig /renew \"Ethernet\"",
+     "ipconfig.exe /flushdns"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ipconfig",
+     "ipconfig /renew",
+     "ipconfig /release",
+     "ipconfig /displaydns"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ifconfig -a",
+     "ipconfig /delete",
+     "ipconfig /new",
+     "ipconfig /registerdns"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M04-058": {
+  "blind": "4, /28, 240, 14, 96",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "4",
+     "28",
+     "240",
+     "14",
+     "96"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "vier",
+     "28",
+     "240",
+     "vierzehn",
+     "96"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "4 Bits",
+     "28",
+     ".240",
+     "14",
+     "96"
+    ],
+    "punkte": 0.8
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "4",
+     "28",
+     "240",
+     "16",
+     "112"
+    ],
+    "punkte": 0.6
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "3",
+     "27",
+     "224",
+     "30",
+     "192"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "Drei von fünf Lücken sind dort richtig gefüllt, 0,6 ist richtig."
+ },
+ "M06-045": {
+  "blind": "16 TB, 2 Platten",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "16",
+     "2"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "16,0",
+     "zwei"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "16",
+     "2 beliebige"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "20",
+     "1"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "12",
+     "3"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "„2 beliebige“ ist eine Erläuterung statt der Zahl; „2“ und „zwei“ zählen."
+ },
+ "M06-092": {
+  "blind": "4, 6, 2, 240",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "4",
+     "6",
+     "2",
+     "240"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "vier",
+     "sechs",
+     "zwei",
+     "240,00"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "4",
+     "6",
+     "2",
+     "240,-"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "3",
+     "6",
+     "3",
+     "360"
+    ],
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "4",
+     "8",
+     "4",
+     "480"
+    ],
+    "punkte": 0.25
+   }
+  ],
+  "grund": ""
+ },
+ "M06-313": {
+  "blind": "72, 33, Bekanntwerden",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "72",
+     "33",
+     "Bekanntwerden"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "72",
+     "33",
+     "Kenntniserlangen"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "zweiundsiebzig",
+     "33",
+     "Bekanntwerden"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "24",
+     "33",
+     "Eintritt"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "72",
+     "34",
+     "Auftreten"
+    ],
+    "punkte": 0.33
+   }
+  ],
+  "grund": ""
+ }
+}

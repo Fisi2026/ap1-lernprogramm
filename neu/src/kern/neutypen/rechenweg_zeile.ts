@@ -156,6 +156,27 @@ function umgerechnet(links: string, rechts: string): boolean {
   return a !== undefined && b !== undefined && !gleicheEinheit(a, b) && !(euro(a) && euro(b));
 }
 
+/** Z319: Umrechnen in der Zeile ist kein Rechenfehler: „1.750.000 Wh = 1.750 kWh · 0,29“, „55 W · 2.000 h · 5 = 550 kWh“ (der Vorsatz k, M, G, T muss den Unterschied genau erklaeren), „30 % = 117“ benennt einen Anteil. Der Lerner bestaetigt die Zeile dann selbst. */
+const MENGE_VORNE = new RegExp(`^\\d[\\d.]*(?:,\\d+)?\\s*(${EINHEIT})(?![${BUCHSTABE}/])`);
+const HINTER_ZAHL = new RegExp(`\\d\\s*(${EINHEIT})`, "g");
+/** Vorsatz und Grundeinheit: „kWh“ = 1000er-Stufe 1 von „wh“; „B“ (Byte) und „b“ (Bit) bleiben verschieden; `null` = keine solche Einheit. */
+function vorsatz(e: string): { stufe: number; basis: string } | null {
+  const m = /^([kKMGT]?)(wh?|bits?|bytes?|va|v|a|hz|b|g)$/i.exec(e);
+  if (!m) return null;
+  const roh = m[2]!, basis = roh === "B" || /^byte/i.test(roh) ? "byte" : /^b/i.test(roh) ? "bit" : roh.toLowerCase();
+  return { stufe: ["", "k", "m", "g", "t"].indexOf(m[1]!.toLowerCase()), basis };
+}
+function benanntOderUmgerechnet(linksText: string, rechtsText: string, links: number, erste: number): boolean {
+  const l = linksText.trim(), einheit = MENGE_VORNE.exec(rechtsText.trim())?.[1];
+  if (/^\d+(?:,\d+)?\s*%$/.test(l)) return erste > 1;
+  if (einheit === undefined) return false;
+  const ziel = vorsatz(einheit), quellen = [...l.matchAll(HINTER_ZAHL)].map((m) => vorsatz(m[1]!)).filter((v) => v !== null);
+  /* Beide Seiten in derselben Grundeinheit („W“ mal Stunden wird „Wh“): die Stufen muessen den Unterschied genau erklaeren. */
+  if (ziel && quellen.length > 0) return quellen.length === 1 && ziel.basis.startsWith(quellen[0]!.basis) &&
+    Math.abs(links * 1000 ** (quellen[0]!.stufe - ziel.stufe) - erste) <= 0.0005 * Math.abs(erste);
+  return umgerechnet(l, `1 ${einheit}`);
+}
+
 /** CR2: „2 / 98 = 2,04 %“ – das Prozentzeichen hinter der rechten Zahl (`rest`) steht fuer die Division durch 100. */
 function alsProzent(links: number | null, rechts: number | null, rest: string): number | null {
   if (links === null || rechts === null || !/^\s*%/.test(rest)) return links;
@@ -179,7 +200,9 @@ function paareAus(liste: readonly string[][], namen: ReadonlyMap<string, number>
       const m = k + 2 === t.length ? ZAHL.exec(t[k + 1]!) : null;
       const rechts = k + 2 === t.length ? (m ? zahl(m[0]) : null) : fortlaufend(termWert(t[k]!, namen), termWert(t[k + 1]!, namen), t[k + 1]!);
       const links = alsProzent(termWert(t[k]!, namen), rechts, m ? t[k + 1]!.slice(m.index + m[0].length) : "");
-      paare.push({ links: links !== rechts && umgerechnet(t[k]!, t[k + 1]!) ? null : links, rechts: rechts !== null && Number.isFinite(rechts) ? rechts : null, text: t[k]!, ...(m && /,\d$/.test(m[0]) && Math.abs(rechts ?? 0) >= 100 ? { rundung: 0.05 } : {}) });
+      const erste = ZAHL.exec(t[k + 1]!);
+      const nurUmgerechnet = links !== null && links !== rechts && (umgerechnet(t[k]!, t[k + 1]!) || (erste?.index === 0 && benanntOderUmgerechnet(t[k]!, t[k + 1]!, links, zahl(erste[0]))));
+      paare.push({ links: nurUmgerechnet ? null : links, rechts: rechts !== null && Number.isFinite(rechts) ? rechts : null, text: t[k]!, ...(m && /,\d$/.test(m[0]) && Math.abs(rechts ?? 0) >= 100 ? { rundung: 0.05 } : {}) });
     }
   }
   return paare;

@@ -142,3 +142,5 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - erledigt: Z307 (`d3/Z307_blind.json` gelöscht).
 - **Zweistufige Frage: Schritt 2 verrät Schritt 1** (Z059: M07-405; ebenso M03-628, M04-594, M04-924): Beide Schritte sind zugleich zu sehen. Schritt 2 ohne das Ergebnis von Schritt 1 formulieren. Suchweg: bei `szenario2` nur `schritt2.frage` lesen.
 - **Etikett oder Verb im Fragetext nennt die Lösung** (Z065: M01-118 „Organisatorisch: …“, M01-108 „wird akzeptiert“): Lösungswort mit gleichem Wortstamm im Fragetext und in den Beispielen suchen. Poolweit noch nicht nachgesucht.
+- **Begriff aus zwei Wörtern, die beide in der Frage stehen** (Z321: M03-779 „an beide“, „zweiter Core-Switch“): Der abgeschriebene Fragetext bekommt Punkte. Erst die Gruppe streichen, die nichts Neues verlangt; die andere enger zu fassen kostete richtige Antworten.
+- **`d3/blind.py` lässt Felder weg** (Z071): Bei `reihenfolge`, `matrix`, `kreuztabelle`, `szenario2` und `fehlersuche` fehlen Schritte, Elemente oder Zeilen in der Blind-Datei; von Hand ergänzen, `reihenfolge` vorher mischen.

@@ -1922,13 +1922,23 @@
       {
         "prompt": "Gib die aktuelle DHCP-Lease des Rechners frei.",
         "akzeptiert": [
-          "ipconfig /release"
+          "ipconfig /release",
+          "ipconfig /release *",
+          "ipconfig /release \"Ethernet\"",
+          "ipconfig /release Ethernet",
+          "ipconfig /release \"WLAN\"",
+          "ipconfig /release WLAN"
         ]
       },
       {
         "prompt": "Fordere beim DHCP-Server eine neue Adresse an.",
         "akzeptiert": [
-          "ipconfig /renew"
+          "ipconfig /renew",
+          "ipconfig /renew *",
+          "ipconfig /renew \"Ethernet\"",
+          "ipconfig /renew Ethernet",
+          "ipconfig /renew \"WLAN\"",
+          "ipconfig /renew WLAN"
         ]
       },
       {
