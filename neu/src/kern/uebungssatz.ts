@@ -11,7 +11,7 @@ import type { Frage, SimKarte } from "@/daten/typen";
 import type { Fall } from "@/daten/faelle";
 import type { Lauf } from "./simablauf";
 import { instanziiere } from "./instanz";
-import { fallFuerSim } from "./pruefung.ts";
+import { fallFuerSim, type SimFrage } from "./pruefung.ts";
 import { AP1_AUFGABEN, AP1_MINUTEN, istSimKarte } from "./simulation";
 import { istObjekt, istText, istZahl, listeAus } from "./pruefe.ts";
 
@@ -39,12 +39,12 @@ export const leseSaetze = (roh: readonly unknown[]): Uebungssatz[] =>
 export const UEBUNGSSAETZE: Uebungssatz[] = leseSaetze(Object.values(dateien).map((d) => d.default));
 
 /** Die Teilaufgabe hinter `FALL-11a` – so, wie die Simulation sie auch sonst stellt. */
-function fallTeil(id: string, faelle: readonly Fall[]): SimKarte | undefined {
+function fallTeil(id: string, faelle: readonly Fall[]): SimFrage | undefined {
   const m = /^(FALL-\d+)([a-z])$/.exec(id);
   const fall = m && faelle.find((f) => f.id === m[1]);
   if (!fall) return undefined;
   const kennung = `${fall.id}-t${m[2]!.charCodeAt(0) - 97}`;
-  return fallFuerSim([fall], {})?.teile.find((t) => t.id === kennung) as SimKarte | undefined;
+  return fallFuerSim([fall], {})?.teile.find((t) => t.id === kennung);
 }
 
 /** Die Teilaufgaben eines Falls neu durchzaehlen: Fehlt im Satz eine, stuende sonst „d)“ gleich nach „b)“. */

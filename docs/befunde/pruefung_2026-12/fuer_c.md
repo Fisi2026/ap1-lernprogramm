@@ -79,3 +79,4 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - KS5 (für A5): Nach „Alle Kurzseiten“ und „Alle Module“ (Kurs) liegt der Fokus auf der ganzen Seite statt auf der Übersicht.
 - erledigt (PA1): Die Sätze PS1 bis PS3 sind in der Simulation startbar, Teilaufgaben neu gezählt, Test aus den Regeln von `pruef_saetze.mjs`.
 - PA1 (für KX2): 20 neue Tests in `neu/`, gemessen 4292 bestanden und 2 übersprungen; Sollwert der Testzahl nachziehen, `v2/` bauen. Ein Schnappschuss (sim) ist erneuert.
+- erledigt (KX2): alle Zeilen „für KX2“ (Testzahl 4293, Schnappschüsse, Bau), X17 (`freitext.ts` mit `finally`), Qualitätsgrenzen nachgezogen. Offen bleibt `offline.js` mit „Jetzt abgeben“ (für KX7, braucht Edge oder Chrome).

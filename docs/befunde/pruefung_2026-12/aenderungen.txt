@@ -3337,3 +3337,5 @@ zeit	paket	id	art	feld	vorher	nachher	grund	beleg
 2026-12-23T02:19Z	TI6	M03-533	tipp	tipp	-	Speicherbedarf = Tagesmenge × Kopien × Tage. Die Einheit wandelst du erst ganz am Schluss um.	Frage ab Stufe 3 hatte keinen Tipp	TI-Regeln Abschnitt 8; funde/TI6.md
 2026-12-23T02:19Z	TI6	M03-541	tipp	tipp	-	TCO = Anschaffung + alle laufenden Kosten − Restwert. Der Restwert fließt am Ende zurück.	Frage ab Stufe 3 hatte keinen Tipp	TI-Regeln Abschnitt 8; funde/TI6.md
 2026-12-23T02:19Z	TI6	M03-544	tipp	tipp	-	Ausgang = Eingang × Wirkungsgrad. Was nicht am Ausgang ankommt, ist Verlust; sein Anteil bezieht sich auf den Eingang.	Frage ab Stufe 3 hatte keinen Tipp	TI-Regeln Abschnitt 8; funde/TI6.md
+2026-12-23 02:23	KX2	freitext.ts	app	Verneinung	Schalter blieb nach einem Fehler aus	Schalter wird immer zurückgestellt	Sonst zählt „keine Verschlüsselung“ als richtig	freitext.schalter.test.ts, vorher rot
+2026-12-23 02:23	KX2	4f_umbau.sh	regel	Testzahl	mindestens 2409	mindestens 4293	Fehlende Testdateien fallen sonst nicht auf	check.sh, 4293 grün

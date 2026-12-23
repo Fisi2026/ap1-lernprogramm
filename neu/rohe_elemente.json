@@ -45,6 +45,18 @@
    "seit": "A67 (BUILD_LOG 397)"
   },
   {
+   "datei": "neu/src/kern/kurzseiten.ts",
+   "element": "details",
+   "grund": "Text fuer den Kurs-Leser: aufklapper() schreibt <details>/<summary> als Markdown in eine Zeichenkette, gezeichnet wird es erst von schirme/Kurstext.tsx (Aufklapper). Kein JSX.",
+   "seit": "KS5 (grosse Pruefung 23.12.2026)"
+  },
+  {
+   "datei": "neu/src/kern/kurzseiten.ts",
+   "element": "summary",
+   "grund": "Wie details: Zeichenkette fuer den Kurs-Leser, kein JSX.",
+   "seit": "KS5 (grosse Pruefung 23.12.2026)"
+  },
+  {
    "datei": "neu/src/kern/kursmd.ts",
    "element": "summary",
    "grund": "Parser fuer den Kurs-Markdown: <summary> steht nur in regulaeren Ausdruecken und Kommentaren, kein JSX.",

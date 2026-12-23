@@ -68,10 +68,16 @@ function tippbar(v: string, tol: Toleranz): boolean {
     die Vertraulichkeit ist egal" galt als richtig. Bewusst nur das EINE Wort davor. */
 const VERNEINUNG: Record<string, 1> = { kein:1, keine:1, keinen:1, keinem:1, keiner:1, keines:1, nicht:1, ohne:1 };
 
-/** Schalter: aus waehrend der Kuer-Begriffe (siehe gradeTeilpunkte) und im Gleichheitstest gegen das Original.
-    @public – nur gradeTeilpunkte und freitext.gleichheit.test.ts rufen ihn (knip). */
+/** Schalter: aus in ohneVerneinung (Kuer-Begriffe, siehe gradeTeilpunkte) und im Gleichheitstest gegen das Original.
+    @public – nur ohneVerneinung und freitext.gleichheit.test.ts rufen ihn (knip). */
 let verneinungAn = true;
 export function schalteVerneinung(an: boolean): boolean { const vorher = verneinungAn; verneinungAn = an; return vorher; }
+
+/** Fuehrt `f` ohne Verneinungsregel aus; der Schalter steht danach auch bei einem Fehler wieder wie vorher. */
+function ohneVerneinung<T>(f: () => T): T {
+  const vorher = schalteVerneinung(false);
+  try { return f(); } finally { schalteVerneinung(vorher); }
+}
 
 /** idx = Stelle des ersten Zeichens des Treffers in `text` (der mit einem Leerzeichen beginnt). */
 function unverneint(text: string, idx: number): boolean {
@@ -246,10 +252,7 @@ export interface Schluesselbegriffe {
    wird dann ohne Verneinungsregel gelesen. Je ALTERNATIVE entschieden (M08-325: „§ 1 HGB“ steht unverneint in der
    Musterloesung, „Istkaufmann“ nur verneint). Alles andere bleibt FT V1 („Keine Verschluesselung …“ zaehlt nicht). */
 function trefferOhneVerneinung(text: string, x: string, tol: Toleranz): boolean {
-  const v = schalteVerneinung(false);
-  const hit = begriffTreffer(text, x, tol);
-  schalteVerneinung(v);
-  return hit;
+  return ohneVerneinung(() => begriffTreffer(text, x, tol));
 }
 function pflichtPruefer(antTextNorm: string, muster: string, tol: Toleranz): (b: Begriff) => boolean {
   return (b) => {
@@ -290,11 +293,10 @@ export function gradeTeilpunkte(
     if (pflichtTreffer(b)) { pTreffer++; gefunden.push(begriffLabel(b)); }
     else fehlendPflicht.push(begriffLabel(b));
   }
-  const vorher = schalteVerneinung(false);
-  for (const b of kuer) {
-    if (begriffErfuellt(antTextNorm, b, tol)) { kTreffer++; gefunden.push(begriffLabel(b)); }
+  for (const b of ohneVerneinung(() => kuer.filter((k) => begriffErfuellt(antTextNorm, k, tol)))) {
+    kTreffer++;
+    gefunden.push(begriffLabel(b));
   }
-  schalteVerneinung(vorher);
 
   const gesamtGewicht = 2 * pflicht.length + 1 * kuer.length;
   const trefferGewicht = 2 * pTreffer + 1 * kTreffer;
