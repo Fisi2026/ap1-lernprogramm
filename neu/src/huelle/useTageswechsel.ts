@@ -5,15 +5,19 @@ import { useEffect, useState } from "react";
 
 const tagVon = (d: Date): string => d.toDateString();
 
-export function useTageswechsel(): string {
-  const [tag, setTag] = useState(() => tagVon(new Date()));
+/** Der Zeitpunkt beim Oeffnen, am neuen Tag erneuert. EA1: Einstellungen und Statistik zeigten nach Mitternacht andere Tage als der Kopf. */
+export function useJetzt(): number {
+  const [jetzt, setJetzt] = useState(Date.now);
+  const tag = tagVon(new Date(jetzt));
   useEffect(() => {
-    const pruefe = () => setTag(tagVon(new Date()));
+    const pruefe = () => setJetzt((alt) => (tagVon(new Date(alt)) === tagVon(new Date()) ? alt : Date.now()));
     const morgen = new Date(tag);
     morgen.setDate(morgen.getDate() + 1);
     const uhr = window.setTimeout(pruefe, Math.max(0, morgen.getTime() - Date.now()) + 1000);
     document.addEventListener("visibilitychange", pruefe);
     return () => { window.clearTimeout(uhr); document.removeEventListener("visibilitychange", pruefe); };
   }, [tag]);
-  return tag;
+  return jetzt;
 }
+
+export const useTageswechsel = (): string => tagVon(new Date(useJetzt()));

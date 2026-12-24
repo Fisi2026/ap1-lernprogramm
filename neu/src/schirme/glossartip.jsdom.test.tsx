@@ -33,7 +33,7 @@ function stelleFrage(f: Frage, extra: Record<string, unknown> = {}) {
   }));
 }
 
-beforeEach(() => { localStorage.clear(); cleanup(); history.replaceState(null, "", "#ueben"); });
+beforeEach(() => { localStorage.clear(); sessionStorage.clear(); cleanup(); history.replaceState(null, "", "#ueben"); });
 
 describe("Begriffs-Tooltips im Fragetext", () => {
   it("der Bestand liefert die Testfälle", () => {

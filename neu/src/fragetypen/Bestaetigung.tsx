@@ -3,7 +3,8 @@
    Z400 (23.12.2026, Nutzer: „eine falsche Antwort darf nicht als richtig zählen“): kein Knopf mehr, der alle Vorschlaege auf einmal
    uebernimmt. Jeder Vorschlag braucht eine eigene Entscheidung, vorher laesst sich nicht abschliessen.
    ⛔ Gebucht wird hier nichts; `fertig` meldet nur, dass der Lerner durch ist (2.7). */
-import { useId } from "react";
+import { useId, useRef } from "react";
+import { flushSync } from "react-dom";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
@@ -16,7 +17,7 @@ import type { EingabeProps } from "./vertrag";
 /** Was zu einem Element angezeigt wird. */
 export interface ElementText { name: string; loesung: string }
 
-export function Bestaetigung({ urteile, texte, maximum, antwort, aufAntwort, aufgegeben = false, nurAnzeige = false, hoechstens }: {
+export function Bestaetigung({ urteile, texte, maximum, antwort, aufAntwort, aufgegeben = false, nurAnzeige = false, hoechstens, zeilenFrei = false }: {
   urteile: readonly ElementUrteil[];
   /** Name und Musterloesung je Element-`id`. */
   texte: ReadonlyMap<string, ElementText>;
@@ -28,7 +29,10 @@ export function Bestaetigung({ urteile, texte, maximum, antwort, aufAntwort, auf
   nurAnzeige?: boolean;
   /** Punkteliste: so viele Elemente zaehlen hoechstens. */
   hoechstens?: number;
+  /** Der Lerner nennt einige von mehreren moeglichen Zeilen (M06-997). */
+  zeilenFrei?: boolean;
 }) {
+  const abschnitt = useRef<HTMLElement>(null);
   const { bestaetigt, fertig } = antwort;
   const unfertig = !aufgegeben && !fertig && brauchtBestaetigung(urteile);
   const offen = unfertig && !nurAnzeige;
@@ -38,9 +42,9 @@ export function Bestaetigung({ urteile, texte, maximum, antwort, aufAntwort, auf
 
   const punkte = erreicht(urteile, bestaetigt, maximum, hoechstens);
   /* FB1: „Nennen Sie zwei“ ist mit zwei Treffern voll – weitere Loesungen sind dann nicht falsch, sondern auch moeglich. */
-  const voll = hoechstens !== undefined && punkte >= maximum - 1e-9;
+  const voll = (hoechstens !== undefined || zeilenFrei) && punkte >= maximum - 1e-9;
   return (
-    <section aria-label="Bewertung" data-teil="bewertung" tabIndex={-1} className="flex flex-col gap-3 rounded-md border border-input px-4 py-3 text-[0.8125rem]">
+    <section ref={abschnitt} aria-label="Bewertung" data-teil="bewertung" tabIndex={-1} className="flex flex-col gap-3 rounded-md border border-input px-4 py-3 text-[0.8125rem]">
       <output className="block font-medium">
         {aufgegeben ? "Aufgegeben – zählt als nicht gelöst."
                     : `${punkteText(punkte)} von ${punkteText(maximum)} Punkten`}
@@ -60,7 +64,10 @@ export function Bestaetigung({ urteile, texte, maximum, antwort, aufAntwort, auf
         ))}
       </ul>
       {offen && (
-        <Abschluss urteile={urteile} bestaetigt={bestaetigt} nichts={nichts} abschliessen={() => aufAntwort({ ...antwort, fertig: true })} />
+        <Abschluss urteile={urteile} bestaetigt={bestaetigt} nichts={nichts} abschliessen={() => {
+          aufAntwort({ ...antwort, fertig: true });
+          abschnitt.current?.focus({ preventScroll: true });   // EA1: der Knopf verschwindet, sonst fiele der Fokus auf die Seite
+        }} />
       )}
     </section>
   );
@@ -74,10 +81,11 @@ function Abschluss({ urteile, bestaetigt, nichts, abschliessen }: {
   const offen = urteile.filter((u) => !u.sicher && u.vorschlag && !Object.hasOwn(bestaetigt, u.id)).length;
   /* Erst nach einer Entscheidung – sonst waere ein Fehlklick eine Null-Punkte-Antwort. */
   const entschieden = offen === 0 && Object.keys(bestaetigt).length > 0;
+  const knopf = useRef<HTMLButtonElement>(null);
   return (
     <div className="flex flex-wrap items-center gap-2">
-      {!entschieden && <Button type="button" variant="secondary" onClick={nichts}>{text}</Button>}
-      <Button type="button" disabled={!entschieden} onClick={abschliessen}>Bewertung abschließen</Button>
+      {!entschieden && <Button type="button" variant="secondary" onClick={() => { flushSync(nichts); knopf.current?.focus(); }}>{text}</Button>}
+      <Button ref={knopf} type="button" disabled={!entschieden} onClick={abschliessen}>Bewertung abschließen</Button>
       {!entschieden && (
         <p className="basis-full text-muted-foreground">
           {offen > 0
@@ -113,7 +121,7 @@ export function NeuBestaetigung({ frage, antwort, aufAntwort, aufgegeben, nurAnz
   Pick<EingabeProps, "antwort" | "aufAntwort" | "aufgegeben" | "nurAnzeige"> & { frage: NeuFrage; texte: ReadonlyMap<string, ElementText> }) {
   return (
     <Bestaetigung urteile={neuUrteile(frage, antwort)} texte={texte} maximum={neuMaximum(frage)} antwort={leseAntwort(antwort)}
-                  aufAntwort={aufAntwort} aufgegeben={aufgegeben === true} nurAnzeige={nurAnzeige === true} />
+                  aufAntwort={aufAntwort} aufgegeben={aufgegeben === true} nurAnzeige={nurAnzeige === true} zeilenFrei={(frage as { zeilenFrei?: unknown }).zeilenFrei === true} />
   );
 }
 

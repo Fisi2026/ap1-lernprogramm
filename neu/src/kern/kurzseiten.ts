@@ -64,7 +64,8 @@ function bereiteVor(zeilen: readonly string[]): string {
       const v = trenneVerweis(h[2]!);
       raus.push(h[1]! + v.titel);
       if (v.zeile) raus.push("", v.zeile);
-    } else raus.push(inFragen ? aufklapper(z) : z.replace(/^(\s*[-*] )\[ \] /, "$1☐ ")
+    } else if (z.startsWith(">")) raus.push(z + "  ");   // EA1: je Zeile eine Formel, sonst liefen sie in einem Satz zusammen
+    else raus.push(inFragen ? aufklapper(z) : z.replace(/^(\s*[-*] )\[ \] /, "$1☐ ")
       .replace(/\[([^\]]+)\]\(https:\/\/(?:www\.)?([^/)]+)[^)]*\)/g, "$1 ($2)"));
   }
   return raus.join("\n").trim();

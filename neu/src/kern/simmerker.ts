@@ -61,5 +61,12 @@ export function liesAuswertung(quelle: object, stand: Pick<Lernstand, "simHistor
   return l && eintrag && eintrag.zeitSek === l.auswertung.zeitSek && eintrag.prozent === l.auswertung.erg.prozent ? l : null;
 }
 
-/** Wie viele Fragen des Laufs eine Antwort haben. */
-export const beantwortet = (lauf: Lauf): number => lauf.fragen.filter((_f, i) => lauf.antworten[i] != null).length;
+/** FB1: Steht irgendwo etwas? Fuer „nicht beantwortet“ in der Auswertung zaehlt auch eine halb ausgefuellte Aufgabe als Antwort. */
+export function hatEtwasEingetragen(antwort: unknown): boolean {
+  if (typeof antwort === "string") return antwort.trim() !== "";
+  if (typeof antwort === "object" && antwort !== null) return Object.values(antwort).some(hatEtwasEingetragen);
+  return antwort !== undefined && antwort !== null;
+}
+
+/** Wie viele Fragen des Laufs eine Antwort haben. EA1: Ein wieder geleertes Feld zaehlt nicht, wie in der Auswertung. */
+export const beantwortet = (lauf: Lauf): number => lauf.fragen.filter((_f, i) => hatEtwasEingetragen(lauf.antworten[i])).length;

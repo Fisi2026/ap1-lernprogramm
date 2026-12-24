@@ -52,7 +52,7 @@ async function geheZu(nutzer: ReturnType<typeof userEvent.setup>, name: string) 
 }
 const richtigeOption = (f: typeof A) => (f.optionen as string[])[f.loesungIndex as number];
 
-beforeEach(() => { localStorage.clear(); cleanup(); history.replaceState(null, "", "#ueben"); });
+beforeEach(() => { localStorage.clear(); sessionStorage.clear(); cleanup(); history.replaceState(null, "", "#ueben"); });
 
 describe("Abruf-Übung (abrufAn) — an der Karte", () => {
   it("an: mc zeigt zuerst nur die Frage, der Knopf deckt die Optionen auf", async () => {

@@ -15,7 +15,7 @@ function haken(rolle: string, lauf: Lauf | null) {
   const quelle = { fremderLauf: vi.fn(async () => lauf), hierWeiter: vi.fn(async () => undefined) };
   return { h: { rolle, quelle } as unknown as StandHaken, quelle };
 }
-beforeEach(() => { localStorage.clear(); cleanup(); history.replaceState(null, "", "#ueben"); });
+beforeEach(() => { localStorage.clear(); sessionStorage.clear(); cleanup(); history.replaceState(null, "", "#ueben"); });
 afterEach(() => { Reflect.deleteProperty(navigator, "locks"); });
 
 describe("Der Zuschauer-Hinweis", () => {

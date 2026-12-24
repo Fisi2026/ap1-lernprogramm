@@ -65,7 +65,7 @@ const NIE = /^(?:nichts?|kein(?:e[nmrs]?)?|eine[nmrs]?|ohne)$/;
    Nur diese belegten Paare sperren: eine allgemein engere Stammregel kostete 14 von 672 richtigen Antworten Punkte (gemessen, Z480). */
 const ANDERES: ReadonlyArray<readonly [begriff: RegExp, wort: RegExp]> = [
   [/^router[ns]?$/, /^rout(?!er)/], [/^routen?$/, /^router/], [/^server[ns]?$/, /^servic/], [/^(?:http|smtp|imap|ldap)s$/, /^(?:http|smtp|imap|ldap)$/],
-  [/^symmetrisch/, /^asymmetrisch/], [/^synchron/, /^asynchron/],
+  [/^symmetrisch/, /^asymmetrisch/], [/^asymmetrisch/, /^symmetrisch/], [/^synchron/, /^asynchron/],
   [/^falsch(?:e[nmrs]?)?$/, /^falschlieferung/],   // Z490: das Wort aus der Frage ist keine Antwort
   [/^rechten?$/, /^rech(?!t)/], [/^rechner[ns]?$/, /^rech(?!ner)/],
 ];
@@ -110,7 +110,7 @@ const VERNEINUNGEN = ["nicht", "kein", "keine", "keinen", "keinem", "keiner", "k
 /** Echte Woerter, die einer Verneinung nur aehneln (und die Verneinungen selbst, die kennt `freitext.ts`). */
 const KEINE_VERNEINUNG = new Set([...VERNEINUNGEN, ...("nichts sicht licht dicht gicht richt nacht recht nicht ein eine einen einem einer eines klein kleine kleinen kleinem kleiner kleines " +
   "fein feine feinen feinem feiner feines rein reine reinen reinem reiner reines dein deine deinen deinem deiner deines sein seine seinen seinem seiner seines " +
-  "mein meine meinen meinem meiner meines wein beine beinen steine keim keime keimen keile keilen lohne wohne ohren hohe bohne bohrne kenne kennen keins leinen peinen").split(" ")]);
+  "mein meine meinen meinem meiner meines wein beine beinen steine keim keime keimen keile keilen lohne wohne ohren hohe bohne bohrne kenne kennen keins leinen peinen kern kerne kernen kerns").split(" ")]);
 export const istVerneinungstippfehler = (wort: string): boolean =>
   !KEINE_VERNEINUNG.has(wort) && VERNEINUNGEN.some((v) => istDreher(v, wort) || fehltEiner(wort, v) || fehltEiner(v, wort) || einFalscher(v, wort));
 
@@ -118,7 +118,8 @@ export const istVerneinungstippfehler = (wort: string): boolean =>
 export function lueckeMitTippfehler(soll: string, ist: string): boolean {
   const woerter = (t: string): string[] => t.replace(/[^a-z0-9]+/g, " ").trim().split(" ");
   const s = woerter(soll), i = woerter(ist);
-  return s.length === i.length && !/[0-9]/.test(soll + ist) && s.every((w, k) => w === i[k] || istTippfehler(w, i[k] ?? ""));
+  /* EA1: Aus „*“ wird nichts – dann gaelte jedes Feld ohne Buchstaben als richtig, auch das leere. */
+  return s[0] !== "" && s.length === i.length && !/[0-9]/.test(soll + ist) && s.every((w, k) => w === i[k] || istTippfehler(w, i[k] ?? ""));
 }
 /** „die Artvollmacht“ = „Artvollmacht“ (Z421). */
 export const ohneArtikel = (t: string): string => t.replace(/^(?:der|die|das|den|dem|ein|eine|einen|einem|einer) (?=\S)/, "");

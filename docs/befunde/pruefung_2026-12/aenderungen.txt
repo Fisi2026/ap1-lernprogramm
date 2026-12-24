@@ -5558,3 +5558,18 @@ zeit	paket	id	art	feld	vorher	nachher	grund	beleg
 2026-12-24T09:12Z	EF1	ef1.pool.test.ts	regel	Hotspot	nur validate_pool.js prüfte auf genau eine richtige Zone	zusätzlicher Test am Bestand	eingepflanzter Fehler C15 blieb unentdeckt	gemessen und gegengeprüft (Sonnet), funde/EF1.md
 2026-12-24T09:55Z	EF1	useRoute.jsdom.test.tsx	regel	Zurück	kein Test für von Hand geänderte Adresse	Test ergänzt	eingepflanzter Fehler C10 blieb überall unentdeckt	mit Fehler rot, ohne grün, funde/EF1.md
 2026-12-24T09:55Z	EF1	g2.simulation.test.ts	regel	mitBestaetigt	kein Test, dass die Selbstbewertung erhalten bleibt	Test ergänzt	eingepflanzter Fehler C05 blieb automatisch unentdeckt	mit Fehler rot, ohne grün, funde/EF1.md
+2026-12-24T09:15Z	EA1	M01-903	text	frage	nenne die neue Projektdauer.	nenne die neue Projektdauer (Dauer in Tagen).	„11 Tage“ galt als sicher falsch	nachgestellt, funde/EA1.md
+2026-12-24T09:15Z	EA1	Simulation.tsx	app	Uhr	Takt begann bei jeder Eingabe neu	Takt hängt nur am Beginn	Uhr stand beim Tippen, Abgabe blieb aus	nachgestellt, funde/EA1.md
+2026-12-24T09:15Z	EA1	Simulation.tsx, Abgabe.tsx	app	Start	Start verwarf die angefangene Prüfung sofort	Rückfrage	Verlust ohne Rückfrage	nachgestellt, funde/EA1.md
+2026-12-24T09:15Z	EA1	simmerker.ts	app	beantwortet	geleertes Feld zählte als Antwort	zählt nicht	falsche Zahl beim Abgeben	nachgestellt, funde/EA1.md
+2026-12-24T09:15Z	EA1	KannIchSchon.tsx	app	Knopf	Schutz vor Doppelklick nur bei Pool-Karten	auch bei Zufallsaufgaben	ungesehene Rechenart ausgeblendet	nachgestellt, funde/EA1.md
+2026-12-24T09:15Z	EA1	bewertung.ts	app	schrittZahl	21,6 Stunden = 21,6 Minuten; 8.760 Stunden pro Jahr = 8,76	falsches Zeitmaß abgelehnt, Zusatz gelesen	Falsches zählte, Richtiges nicht	nachgestellt, funde/EA1.md
+2026-12-24T09:15Z	EA1	tippfehler.ts	app	Verneinung, Gegenteil, leeres Feld	Kerne = keine	eigenes Wort; symmetrisch in beide Richtungen; leere Lösung nie gleich	richtige Antwort verlor Punkte	nachgestellt, funde/EA1.md
+2026-12-24T09:15Z	EA1	tipverrat.ts	app	Wahr/Falsch	Tooltip beantwortete Aussagen	keine Tooltips bei Wahr/Falsch	Lösung verraten	nachgestellt, funde/EA1.md
+2026-12-24T09:15Z	EA1	kursmd.ts, kurzseiten.ts, suche.ts	app	Lehrtext	Formeln in einer Zeile, Sternchen, zerfallener Codeblock, <em> in der Suche	je Formel eine Zeile, Kursiv mit Fett, eigener Block	schlecht lesbar	nachgestellt, funde/EA1.md
+2026-12-24T09:15Z	EA1	lernplan.ts	app	tageSeitSimulation	leer abgegebene Simulation zählte	zählt nicht	Plan schlug 14 Tage keine vor	nachgestellt, funde/EA1.md
+2026-12-24T09:15Z	EA1	Fehlerdeck.tsx	app	Hinweis	nur „eben erst dran“	nennt auch geschafft und „Kann ich schon“	falscher Grund	nachgestellt, funde/EA1.md
+2026-12-24T09:15Z	EA1	useTageswechsel.ts, Einstellungen.tsx, Statistik.tsx	app	Tag	alter Tag nach Mitternacht	neu gerechnet	Widerspruch zum Kopf	nachgestellt, funde/EA1.md
+2026-12-24T09:15Z	EA1	Bestaetigung.tsx	app	freie Zeilen, Fokus	„nicht richtig“ trotz voller Punkte (Frage mit freien Zeilen), Fokus weg	„auch möglich“, Fokus bleibt	irreführend, Tastatur	nachgestellt, funde/EA1.md
+2026-12-24T09:15Z	EA1	Netzplan.tsx, UntereLeiste.tsx	app	Fokus	fiel auf die Seite	Ergebnis bzw. „Mehr“	Tastatur, Vorlesen	nachgestellt, funde/EA1.md
+2026-12-24T09:15Z	EA1	ea1.test.ts, ea1.jsdom.test.tsx	regel	Tests	-	28 Tests	Belege zu EA1	nachgestellt, funde/EA1.md

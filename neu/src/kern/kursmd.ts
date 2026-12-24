@@ -39,8 +39,8 @@ export type KBlock =
 /* ---- Inline --------------------------------------------------------------- */
 
 /* Code-Spans zuerst (darin steht `<br>` o. ae. als Text), dann Link, <br>, <strong>, <em>, zuletzt **fett** – das darf Code und
-   Links enthalten (CR2, 23.12.2026: „**`/64` ist …**“ zeigte Sternchen). */
-const INLINE = /(`[^`]+`)|\[([^\]]+)\]\(([^)\s]*)\)|<br\s*\/?>|<strong>(.*?)<\/strong>|<em>(.*?)<\/em>|\*\*((?:[^*`]|`[^`]+`|\*[^*]+\*)+)\*\*/g;
+   Links enthalten (CR2, 23.12.2026: „**`/64` ist …**“ zeigte Sternchen). Davor *kursiv mit **Fett** darin* (EA1: Merksatz in 3.2). */
+const INLINE = /(`[^`]+`)|\[([^\]]+)\]\(([^)\s]*)\)|<br\s*\/?>|<strong>(.*?)<\/strong>|<em>(.*?)<\/em>|(?<![\w*])\*(?![\s).])((?:[^*`]*\*\*[^*`]+\*\*)+[^*`]*)(?<!\s)\*(?![\w*])|\*\*((?:[^*`]|`[^`]+`|\*[^*]+\*)+)\*\*/g;
 
 /** Aus dem Anker `#31-marktgaengig` den Abschnitt "3.1"; sonst null. */
 export function ankerAbschnitt(href: string): string | null {
@@ -62,7 +62,8 @@ export function fliess(zeile: string): Fliess[] {
       else raus.push({ art: "text", text: m[2] });
     } else if (m[4] !== undefined) raus.push({ art: "fett", text: m[4] });
     else if (m[5] !== undefined) raus.push({ art: "kursiv", text: m[5] });
-    else if (m[6] !== undefined) raus.push(...fliess(m[6]).map((t): Fliess => (t.art === "link" || t.art === "umbruch" ? t : { art: "fett", text: t.text })));
+    else if (m[6] !== undefined) raus.push(...fliess(m[6]).map((t): Fliess => (t.art === "text" ? { art: "kursiv", text: t.text } : t)));
+    else if (m[7] !== undefined) raus.push(...fliess(m[7]).map((t): Fliess => (t.art === "link" || t.art === "umbruch" ? t : { art: "fett", text: t.text })));
     else raus.push({ art: "umbruch" });
   }
   if (pos < zeile.length) raus.push(...teile(zeile.slice(pos)));
@@ -179,6 +180,7 @@ function leseListe(zeilen: readonly string[], start0: number): Lauf {
   let i = start0;
   while (i < zeilen.length) {
     const x = zeilen[i]!;
+    if (/^\s*```/.test(x)) break;             // EA1: Codeblock unter einem Punkt, ebenso ein eigener Block
     if (/^\s*<\/?details/.test(x)) break; // <details> unter einem Punkt: eigener Block
     if (/^\s*$/.test(x)) {
       if (!leerzeileHaeltListe(zeilen[i + 1], muster, punkte.length > 0)) break;

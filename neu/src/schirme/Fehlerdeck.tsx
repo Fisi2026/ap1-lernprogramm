@@ -88,8 +88,8 @@ const UEBER_UEBEN = `bei bis zu ${DECK_SCHWELLE} fälligen Karten jede fünfte F
 
 function wartenText(n: number): string {
   return n === 1
-    ? "Eine fällige Karte dieses Themas wartet noch: Die Fragen dazu waren eben erst dran."
-    : `${n} fällige Karten dieses Themas warten noch: Die Fragen dazu waren eben erst dran.`;
+    ? "Eine fällige Karte dieses Themas wartet noch: Die anderen Fragen dazu waren eben erst dran, sind schon geschafft oder stehen auf „Kann ich schon“."
+    : `${n} fällige Karten dieses Themas warten noch: Die anderen Fragen dazu waren eben erst dran, sind schon geschafft oder stehen auf „Kann ich schon“.`;
 }
 
 function LeeresDeck({ nachpruefung }: { nachpruefung: ReturnType<typeof deckStand>["nachpruefung"] }) {
@@ -139,7 +139,7 @@ function NachThema({ themen, starte }: { themen: DeckThema[]; starte: (t: DeckTh
                 </span>
                 {ohne === t.key && (
                   <output className="text-[0.8125rem]">
-                    Gerade nicht möglich: Die Fragen dazu waren eben erst dran. Übe erst etwas anderes.
+                    Gerade nicht möglich: Die anderen Fragen dazu waren eben erst dran, sind schon geschafft oder stehen auf „Kann ich schon“. Übe erst etwas anderes.
                   </output>
                 )}
               </ItemContent>

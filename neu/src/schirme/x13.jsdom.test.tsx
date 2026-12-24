@@ -11,7 +11,7 @@ import { bieteDateiAn } from "@/lib/download";
 import { punkteText } from "@/lib/punktetext";
 import { Simulation } from "./Simulation";
 
-afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); localStorage.clear(); });
+afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); localStorage.clear(); sessionStorage.clear(); });
 
 describe("Datei speichern", () => {
   it("gibt die Adresse erst nach einer Minute frei, der Link verschwindet sofort", () => {

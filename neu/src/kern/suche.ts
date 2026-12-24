@@ -94,7 +94,7 @@ function zeileKlar(z: string): string {
   if (/^\s*(-{3,}|\|[\s|:-]+\||<\/?details[^>]*>)\s*$/.test(z)) return "";
   return z
     .replace(/<br\s*\/?>/g, " ")
-    .replace(/<\/?(details|summary|strong)[^>]*>/g, "")
+    .replace(/<\/?(details|summary|strong|em)[^>]*>/g, "")
     .replace(/\s*\{#[^}]*\}\s*$/, "")
     .replace(/\[([^\]]+)\]\([^)\s]*\)/g, "$1")
     .replace(/^\s*(#{1,6}|>|[-*]|\d+\.)\s+/, "")

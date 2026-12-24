@@ -46,12 +46,11 @@ import {
   simSchritt, simStart, startAnzahl, bereiteLauf, restZeit, werteAus, mitSelbst, mitBestaetigt, type Lauf, type Auswertung, type SimAktion, type SimZustand,
 } from "@/kern/simablauf";
 import { satzLauf, startbareSaetze, type Satzpruefung } from "@/kern/uebungssatz";
-import { Abgabe } from "./Abgabe";
+import { Abgabe, NeuStartFrage } from "./Abgabe";
 import { uhrzeit } from "./uhrzeit";
 import { punkteText } from "@/lib/punktetext";
 import { neuerMischer, type Mischer } from "@/kern/anzeige";
-import { hatEtwasEingetragen } from "@/fragetypen/vertrag";
-import { beantwortet, liesAuswertung, liesLauf, merkeAuswertung, merkeLauf, vergissLauf } from "@/kern/simmerker";
+import { beantwortet, hatEtwasEingetragen, liesAuswertung, liesLauf, merkeAuswertung, merkeLauf, vergissLauf } from "@/kern/simmerker";
 import { MischKontext } from "@/fragetypen/mischung";
 
 const ortVon = (a: Auswertung) => (a.platz === undefined ? undefined : { platz: a.platz, zeitSek: a.zeitSek });
@@ -64,18 +63,20 @@ function useLaufmeldung(quelle: StandHaken["quelle"], laeuft: boolean) {
   }, [quelle, laeuft]);
 }
 
-/** Die Uhr. ⚠️ Haengt NUR am Lauf, nicht an der Restzeit – sonst baute sich der Intervall jede Sekunde neu auf. */
+/** Die Uhr. ⚠️ Haengt NUR am Beginn des Laufs. EA1: Am ganzen Lauf haengend begann der Takt bei jedem Tastendruck neu; wer ohne
+    Pause tippte, sah die Zeit stehen und schrieb nach ihrem Ende weiter. */
 function useUhr(lauf: Lauf | null, schritt: Dispatch<SimAktion>, abgeben: () => void) {
-  const abgabeDerUhr = useEffectEvent(abgeben);
+  const takt = useEffectEvent(() => {
+    const jetzt = Date.now();
+    schritt({ art: "tick", jetzt });
+    if (lauf && restZeit(lauf, jetzt) <= 0) abgeben();
+  });
+  const beginn = lauf?.startTs;
   useEffect(() => {
-    if (!lauf) return undefined;
-    const t = setInterval(() => {
-      const jetzt = Date.now();
-      schritt({ art: "tick", jetzt });
-      if (restZeit(lauf, jetzt) <= 0) abgabeDerUhr();
-    }, 1000);
+    if (beginn === undefined) return undefined;
+    const t = setInterval(() => takt(), 1000);
     return () => clearInterval(t);
-  }, [lauf, schritt]);
+  }, [beginn]);
 }
 
 /** BR7: Neuladen oder ein anderer Bereich warf die Pruefung ohne Rueckfrage weg. Hier haengt die Kopie (`simmerker.ts`) am Lauf. */
@@ -119,6 +120,7 @@ export function Simulation({ lernstand, pool }: {
      (`key: lauf.idx`), die Reihenfolge der Optionen muss aber bleiben, auch in der Auswertung. */
   const [mischer, setzeMischer] = useState(() => neuerMischer());
   const { angefangen, setzeFort, vergiss } = useAngefangen(lauf, schritt);
+  const [wartenderStart, setzeStart] = useState<(() => void) | null>(null);
   const letzte = useLetzteAuswertung(lernstand, ablauf, mischer);
 
   /* Die Abgabe ist eine gewoehnliche Funktion fuer den Knopf; die Uhr ruft sie ueber ein Effekt-Ereignis
@@ -166,6 +168,9 @@ export function Simulation({ lernstand, pool }: {
     schritt({ art: "bestaetigt", i, antwort });
   }
 
+  /* EA1: Ein Start ueberschreibt die angefangene Pruefung endgueltig – vorher nachfragen. */
+  const frage = (start: () => void) => { if (angefangen && liesLauf(Date.now())) setzeStart(() => start); else start(); };
+
   if (fertig) {
     return (
       <MischKontext.Provider value={mischer}>
@@ -189,13 +194,16 @@ export function Simulation({ lernstand, pool }: {
     );
   }
   return (
+    <>
     <Startschirm
       stand={stand} anzahl={anzahl} setAnzahl={(n) => schritt({ art: "anzahl", anzahl: n })}
-      vorschau={vorschau} aufStart={starte} pool={pool ?? FRAGEN} aufSatz={starteSatz}
+      vorschau={vorschau} aufStart={() => frage(starte)} pool={pool ?? FRAGEN} aufSatz={(s) => frage(() => starteSatz(s))}
       angefangen={angefangen} aufWeiter={setzeFort} aufVerwerfen={() => { vergissLauf(); vergiss(); }}
       letzte={letzte?.auswertung ?? null}
       aufLetzte={() => { if (letzte) { setzeMischer(letzte.mischer); schritt({ art: "abgegeben", auswertung: letzte.auswertung }); } }}
     />
+    {wartenderStart && <NeuStartFrage aufNein={() => setzeStart(null)} aufJa={() => { setzeStart(null); wartenderStart(); }} />}
+    </>
   );
 }
 

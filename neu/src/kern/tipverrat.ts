@@ -32,6 +32,8 @@ function listen(f: Record<string, unknown>): { ja: string[]; nein: string[] }[] 
 }
 
 export function verraetLoesung(f: Frage, erklaerung: string): boolean {
+  /* EA1: Bei Wahr/Falsch steht die Loesung in den Aussagen selbst; „Referenzmodell mit 7 Schichten“ beantwortete eine davon (M03-930). */
+  if (Array.isArray((f as Record<string, unknown>).aussagen)) return true;
   const def = woerter(erklaerung), klein = ` ${erklaerung.toLowerCase().replace(/[^a-zäöüß0-9]+/g, " ")} `;
   const frage = woerter(f.frage);
   return listen({ ...f }).some(({ ja, nein }) => {

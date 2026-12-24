@@ -7964,7 +7964,7 @@
     "gebiet": "A5",
     "typ": "netzplan",
     "schwierigkeit": 4,
-    "frage": "In einem Kassenprojekt verzögert sich die Lieferung: Vorgang C dauert 6 statt 3 Tage. Die neue Dauer ist schon eingetragen, vorher war das Projekt mit 10 Tagen geplant (Projektbeginn zum Zeitpunkt 0). Berechne FAZ, FEZ und Gesamtpuffer, kreuze den neuen kritischen Pfad an und nenne die neue Projektdauer.",
+    "frage": "In einem Kassenprojekt verzögert sich die Lieferung: Vorgang C dauert 6 statt 3 Tage. Die neue Dauer ist schon eingetragen, vorher war das Projekt mit 10 Tagen geplant (Projektbeginn zum Zeitpunkt 0). Berechne FAZ, FEZ und Gesamtpuffer, kreuze den neuen kritischen Pfad an und nenne die neue Projektdauer (Dauer in Tagen).",
     "vorgaenge": [
       {
         "id": "A",

@@ -8,12 +8,12 @@
       haette dort fuenf `if`s hinterlassen, die nur fuer sie gelten.
       Den Aufbau teilt sie nur mit dem Rechen-Generator (`Rechenkarte`, CK2). */
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import type { MerkHaken } from "./Melden";
 import { alleRichtig } from "@/kern/generator";
 import type { Zufallsaufgabe } from "@/kern/generator";
 import { RechnerKlappe } from "./Rechner";
+import { KannIchSchon } from "./KannIchSchon";
 import { Kartenkopf } from "./Kartenkopf";
 import { Rechenkarte } from "./Rechenkarte";
 import { istText, listeVon } from "@/kern/pruefe";
@@ -51,10 +51,8 @@ export function Zufallskarte({
          ist der Loesungsweg die Erklaerung, und der steht rechts. */
       hinweis="Diese Aufgabe wird bei jedem Ziehen neu gewürfelt — sie kommt so kein zweites Mal, und sie landet nie im Fehler-Deck."
       nebenPruefen={kannIchSchon && (
-        <Button variant="outline" onClick={kannIchSchon}
-                title="Zählt als richtig; diese Art Rechenaufgabe kommt nicht mehr – zurückholen unter „Markierte Fragen“">
-          Kann ich schon
-        </Button>
+        <KannIchSchon onClick={kannIchSchon}
+                      title="Zählt als richtig; diese Art Rechenaufgabe kommt nicht mehr – zurückholen unter „Markierte Fragen“" />
       )}
       unten={<RechnerKlappe merk={merk} />}
     />

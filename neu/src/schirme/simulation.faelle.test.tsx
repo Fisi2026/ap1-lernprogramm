@@ -30,7 +30,7 @@ async function starte(n: ReturnType<typeof nutzer>, anzahl = "12") {
   await n.click(screen.getByRole("button", { name: "Prüfung starten" }));
 }
 
-beforeEach(() => { localStorage.clear(); legeStand(); });
+beforeEach(() => { localStorage.clear(); sessionStorage.clear(); legeStand(); });
 afterEach(() => { vi.useRealTimers(); cleanup(); });
 
 describe("Startschirm", () => {

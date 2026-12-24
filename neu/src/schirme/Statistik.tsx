@@ -8,7 +8,8 @@
    ⛔ KEINE ZAHL OHNE GRUNDLAGE. Ein Gebiet ohne beantwortete Frage taucht in
       `bereitschaft` gar nicht auf; es steht dann als "noch nichts" da und
       bekommt KEINEN Balken auf 0 %. Ein Balken auf 0 saehe aus wie ein Ergebnis. */
-import { useMemo, useState } from "react";
+import { useJetzt } from "@/huelle/useTageswechsel";
+import { useMemo } from "react";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -46,7 +47,7 @@ export function Statistik({ stand, fragen = KEINE }: { stand: Lernstand; fragen?
   const k = kennzahlen(stand, undefined, nachId ? (id) => nachId.get(id) : null);
   /* LP2: ohne Pool kein Themengewicht, dann fehlen Schaetzung, Staerken und Wochenverlauf, bis er da ist. */
   const themen = useMemo(() => (fragen.length ? planThemen(stand, fragen) : null), [stand, fragen]);
-  const [jetzt] = useState(Date.now);   // Zeitpunkt beim Oeffnen (Date.now() im Rendern ist unrein – oxlint react/purity, wie Einstellungen)
+  const jetzt = useJetzt();   // Zeitpunkt beim Oeffnen (Date.now() im Rendern ist unrein – oxlint react/purity, wie Einstellungen)
   const nachCode = new Map([
     ...jeTeil.ap1.gebiete.filter((g) => teilDesGebiets(g.code) === "ap1"),
     ...jeTeil.ap2.gebiete.filter((g) => teilDesGebiets(g.code) === "ap2"),

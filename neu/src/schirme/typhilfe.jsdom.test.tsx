@@ -33,7 +33,7 @@ function oeffne(id: string) {
   render(<App />);
 }
 
-beforeEach(() => { localStorage.clear(); cleanup(); history.replaceState(null, "", "#ueben"); });
+beforeEach(() => { localStorage.clear(); sessionStorage.clear(); cleanup(); history.replaceState(null, "", "#ueben"); });
 
 describe("Die Hilfe erscheint je Typ", () => {
   it("hotspot und zuordnung zeigen ihren Text, mc keinen", () => {

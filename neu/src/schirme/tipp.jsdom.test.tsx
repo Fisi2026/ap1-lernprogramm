@@ -17,7 +17,7 @@ const ohne = { ...FRAGEN.find((f) => f.typ === "mc")!, tipp: undefined } as unkn
 const MC = { ...ohne, tipp: TEXT } as Frage;
 const knopf = (name = "Tipp zeigen") => screen.queryByRole("button", { name });
 
-afterEach(() => { cleanup(); localStorage.clear(); });
+afterEach(() => { cleanup(); localStorage.clear(); sessionStorage.clear(); });
 
 describe("Tipp auf der Karte", () => {
   it("ohne Tipp gibt es keinen Knopf, auch nicht bei leerem Text", () => {

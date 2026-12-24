@@ -56,3 +56,9 @@ export function zahlFuerSoll(s: unknown, soll: number): number {
   if (m && Math.abs(soll) < 1) return zahlAusText(m[1]) / 100;
   return zahlAusText(s);
 }
+
+/** Zeiteinheiten mit ihren Schreibweisen; auch das Zahlfeld der neuen Typen liest sie (`neutypen/zahlfeld.ts`). */
+export const ZEITEN: ReadonlyArray<readonly string[]> = [
+  ["s", "sek", "sec", "sekunde", "sekunden"], ["min", "minute", "minuten"], ["h", "std", "stunde", "stunden"], ["d", "tag", "tage", "tagen"],
+  ["woche", "wochen"], ["mon", "monat", "monate", "monaten"], ["jahr", "jahre", "jahren"],
+];

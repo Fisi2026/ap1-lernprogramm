@@ -10,6 +10,7 @@
    ⚠️ Geschrieben wird über `aendere`, nie direkt in den Speicher.
    N38 Q2 (30.09.2026): je Abschnitt eine Unterkomponente; der Zustand (Entwürfe, Datei-Import)
       liegt in dem Abschnitt, in dem er wirkt. Markup unverändert (Schnappschuss). */
+import { useJetzt } from "@/huelle/useTageswechsel";
 import { useId, useState, type ChangeEvent, type ReactNode } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -90,7 +91,7 @@ function useZahlEntwurf(ausStand: string, uebernimm: (eingabe: string) => void) 
 function AbschnittPruefung({ lernstand: { stand, aendere } }: { lernstand: StandHaken }) {
   const datum = stand.pruefungsdatum || "";
   /* N32: die Uhr einmal beim Oeffnen lesen, nicht bei jedem Zeichnen (oxlint purity). */
-  const [jetzt] = useState(Date.now);
+  const jetzt = useJetzt();
   const tage = tageBis(datum, jetzt);
   const dauer = useZahlEntwurf(String(stand.simDauerMin || 0), (v) => {
     if (v.trim() !== "") {

@@ -37,7 +37,7 @@ vi.mock("@/kern/simulation", async (original) => {
 
 describe("Prüfungssimulation", () => {
   it("zeigt bei einer Rechenfrage KEINE Rechner-Klappe - auf keiner Seite", async () => {
-    localStorage.clear(); cleanup(); history.replaceState(null, "", "#ueben");
+    localStorage.clear(); sessionStorage.clear(); cleanup(); history.replaceState(null, "", "#ueben");
     const nutzer = userEvent.setup({ delay: null });
     render(<App />);
     await nutzer.click(screen.getByRole("button", { name: "Prüfungssimulation" }));

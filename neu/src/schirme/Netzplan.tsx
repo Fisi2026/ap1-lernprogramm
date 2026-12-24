@@ -10,7 +10,7 @@
    ⚠️ Der kritische Weg wird ERST NACH DEM PRUEFEN hervorgehoben: vorher waere er
       die halbe Loesung (GP = 0).
    ============================================================================ */
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -48,6 +48,7 @@ export function Netzplan({ lernstand }: { lernstand: StandHaken }) {
   const [eingaben, setEingaben] = useState<Eingaben>({});
   const [geprueft, setGeprueft] = useState(false);
 
+  const seite = useRef<HTMLDivElement>(null);
   const daten = aufgabe.daten;
   const ergebnis = pruefe(daten, eingaben);
 
@@ -59,10 +60,11 @@ export function Netzplan({ lernstand }: { lernstand: StandHaken }) {
     setAufgabe(neueAufgabe());
     setEingaben({});
     setGeprueft(false);
+    seite.current?.focus();   // der Knopf verschwindet; die neue Aufgabe beginnt oben (wie Gantt)
   }
 
   return (
-    <div className="min-h-0 overflow-auto px-6 pt-4 pb-6">
+    <div ref={seite} tabIndex={-1} className="min-h-0 overflow-auto px-6 pt-4 pb-6 outline-none">
       <div className="flex flex-col gap-4">
         <Szenariokarte szenario={aufgabe.szenario} lesehilfe="FAZ | Dauer | FEZ oben · SAZ | GP | SEZ unten · Zählung ab 0" />
 
@@ -190,6 +192,9 @@ function Knoten({
   );
 }
 
+/* EA1, wie Gantt (CR3): Der Pruefknopf verschwindet, der Fokus geht auf das Ergebnis. */
+const fokussiere = (e: HTMLElement | null) => { e?.focus({ preventScroll: true }); };
+
 /** Nach dem Pruefen: Ergebnis, Loesungsweg und die naechste Aufgabe. */
 function Auswertung({
   aufgabe, ergebnis, aufNeu,
@@ -201,7 +206,7 @@ function Auswertung({
   const daten = aufgabe.daten;
   return (
     <>
-      <Card className={cn("px-5 py-4",
+      <Card ref={fokussiere} tabIndex={-1} className={cn("px-5 py-4 outline-none",
         ergebnis.quote >= BESTEHENSGRENZE ? "border-chart-1/40" : "border-destructive/50")}>
         <b className="text-[0.9375rem]">
           {ergebnis.richtig} von {ergebnis.gesamt} Feldern richtig ({ergebnis.quote} %).

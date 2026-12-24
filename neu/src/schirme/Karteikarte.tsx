@@ -25,6 +25,7 @@ import { Merkmalzeile } from "./Merkmalzeile";
 import { useKartenbuchung } from "./useKartenbuchung";
 import type { MerkHaken } from "./Melden";
 import { Kartenkopf } from "./Kartenkopf";
+import { KannIchSchon } from "./KannIchSchon";
 import { Star } from "lucide-react";
 import { istSchmal } from "@/huelle/useSchmal";
 import { istMarkiert, schalteMarkierung } from "@/kern/markiert";
@@ -250,18 +251,6 @@ function Stern({ id, merk }: { id: string; merk: MerkHaken }) {
             title="Zum gezielten Wiederholen markieren">
       <Star className={cn("size-4", an && "fill-current text-foreground")}
             strokeWidth={1.75} aria-hidden />
-    </Button>
-  );
-}
-
-/** „Kann ich schon“ vor der Antwort (25.11.2026). */
-function KannIchSchon({ onClick }: { onClick: () => void }) {
-  return (
-    <Button variant="outline"
-            /* CR3: Der zweite Klick eines Doppelklicks traf schon die naechste, ungesehene Karte. */
-            onClick={(e) => { if (e.detail < 2) onClick(); }}
-            title="Zählt als richtig und kommt beim Üben nicht mehr – zurückholen unter „Markierte Fragen“">
-      Kann ich schon
     </Button>
   );
 }

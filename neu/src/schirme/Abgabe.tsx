@@ -37,3 +37,23 @@ export function Abgabe({ lauf, aufAbgabe }: { lauf: Lauf; aufAbgabe: () => void 
     </Dialog>
   );
 }
+
+/** EA1: „Prüfung starten“, während noch eine angefangene Prüfung wartet. */
+export function NeuStartFrage({ aufJa, aufNein }: { aufJa: () => void; aufNein: () => void }) {
+  const [vorher] = useState(() => document.activeElement);   // ohne DialogTrigger fiele der Fokus auf die Seite
+  return (
+    <Dialog open onOpenChange={(o) => { if (!o) aufNein(); }}>
+      <DialogContent showCloseButton={false}
+                     onCloseAutoFocus={(e) => { e.preventDefault(); if (vorher instanceof HTMLElement) vorher.focus(); }}>
+        <DialogHeader>
+          <DialogTitle>Neue Prüfung starten?</DialogTitle>
+          <DialogDescription>Deine angefangene Prüfung wird dann verworfen. Das lässt sich nicht rückgängig machen.</DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <Button variant="outline" onClick={aufNein}>Abbrechen</Button>
+          <Button onClick={aufJa}>Neue Prüfung starten</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}

@@ -19,7 +19,7 @@ import { istEndlich } from "./pruefe.ts";
 import { lueckeMitTippfehler, ohneArtikel, schreibregel } from "./tippfehler.ts";
 import { ohneUmlaute } from "./umlaute.ts";
 import { TYP_DATEN, type TypDaten } from "./tabellen/fragetypen.ts";
-import { toleranzFuer, zahlAusText, zahlFuerSoll } from "./zahlen.ts";
+import { toleranzFuer, zahlAusText, zahlFuerSoll, ZEITEN } from "./zahlen.ts";
 import { istAdressform, istIp } from "./zahlform.ts";
 
 /** Die Felder, die die Bewerter lesen – je Typ ein Teil davon. */
@@ -321,16 +321,21 @@ const MASSE: ReadonlySet<string> = new Set(["kbit", "mbit", "gbit", "bit/s", "kb
   "mw", "kg", "ct", "cent", "mio", "mrd"]);
 /** Keine Masse, sondern Zaehlwoerter: „254 Hosts“ im Adressen-Schritt bleibt richtig. */
 const ZAEHLWORT: ReadonlySet<string> = new Set(["host", "platte"]);
+const zeitart = (wort: string): number => ZEITEN.findIndex((g) => g.includes(wort));
 /** Steht hinter der Zahl eine andere Masseinheit als die des Schritts? Ohne Einheit am Schritt nie („25 %“ fuer 0,25). */
 function andereEinheit(t: string, einheit: string): boolean {
   /* „Mb“ mit kleinem b ist Megabit, „MB“ Megabyte; „800 Mbit“ im Mbit/s-Schritt ist nur das vergessene „/s“. */
   const wort = /[0-9]\s*([a-zäöüß€%][a-zäöüß/]*)\.?\s*$/i.exec(t)?.[1]?.replace(/^([KMG])b(?=\/s$|$)/, "$1bit").toLowerCase();
   if (wort === undefined || einheit === "" || wort === einheit || (/bit$/.test(wort) && `${wort}/s` === einheit)) return false;
+  /* EA1: „21,6 Stunden“ im Minuten-Schritt zaehlte voll. */
+  if (zeitart(wort) >= 0 && zeitart(einheit) >= 0) return zeitart(wort) !== zeitart(einheit);
   const ist = EINHEITEN[wort];
   return ist === undefined ? MASSE.has(wort) : !ZAEHLWORT.has(ist) && ist !== EINHEITEN[einheit];
 }
 /* CR2 (23.12.2026): „1.500 €/Monat“ und „1.500 € netto“ – der Zusatz hinter dem Euro sagt nichts ueber den Betrag. */
-const EURO_ZUSATZ = /(?<=[0-9])\s*(€|eur|euro)\s*(?:(?:\/|pro\b|je\b|im\b)\s*[a-zäöüß]+|netto|brutto)\.?\s*$/i;
+const EURO_ZUSATZ = /(?<=[0-9])\s*(€|eur|euro)\s*(?:(?:\/|pro\b|je\b|im\b)\s*[a-zäöüß]+|netto|brutto|jährlich|monatlich)\.?\s*$/i;
+/* EA1: ebenso „8.760 Stunden pro Jahr“ und „43.200 Minuten im Monat“ – galten als 8,76 und 43,2. */
+const ZEIT_ZUSATZ = /(?<=[0-9]\s*[a-zäöüß]+)\s*(?:pro|je|im)\s+(?:tag|woche|monat|jahr)\.?\s*$/i;
 /** Z400: „13 nicht“ ist keine 13 – das Wort hinter der Zahl fiel sonst wie eine Einheit weg. */
 const VERNEINT = /\b(?:nicht|nie|niemals|kein\p{L}*|falsch)\s*[.!]?\s*$/iu;
 /** Die Zahl, die in einem Rechenschritt gemeint ist – NaN, wenn keine. BR4 (22.12.2026): „1.000 W“ galt als 1, weil `zahlAusText`
@@ -338,7 +343,8 @@ const VERNEINT = /\b(?:nicht|nie|niemals|kein\p{L}*|falsch)\s*[.!]?\s*$/iu;
     Einheit („5 GB“ im MB-Schritt) macht den Wert falsch wie in `zahlTrifft` und im Rechenweg. */
 export function schrittZahl(eingabe: unknown, soll: number, einheit: unknown): number {
   if (typeof eingabe !== "string") return zahlFuerSoll(eingabe, soll);
-  const t = normVorzeichen(ohneGleich(eingabe)).replace(EURO_ZUSATZ, " $1");
+  const ohneEuro = normVorzeichen(ohneGleich(eingabe)).replace(EURO_ZUSATZ, " $1");
+  const t = String(einheit ?? "").includes("/") ? ohneEuro : ohneEuro.replace(ZEIT_ZUSATZ, "");
   if (VERNEINT.test(t)) return NaN;
   if (istAdressform(t) || andereEinheit(t, String(einheit ?? "").toLowerCase())) return NaN;   /* A140: „10.0.0.0“ ist keine 10000 */
   /* Zugprobe P3 (10.12.2026): ein Schritt mit Einheit „%“ fragt den Prozentsatz selbst (M07-536 s2, M07-543 s2: 0,05 %) –

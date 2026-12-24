@@ -157,7 +157,8 @@ const NEU_OHNE_TERMIN = 6;
 const SIM_ABSTAND = { aufbau: 14, endspurt: 4 } as const;
 
 function tageSeitSimulation(stand: Lernstand, jetzt: number): number | null {
-  const tage = stand.simHistorie.map((e) => simAlter(e.datum, jetzt)).filter((t): t is number => t !== null);
+  /* EA1: leer abgegeben zaehlt nicht als Simulation, wie in `geschaetztePunkte`. */
+  const tage = stand.simHistorie.filter((e) => e.prozent > 0).map((e) => simAlter(e.datum, jetzt)).filter((t): t is number => t !== null);
   return tage.length ? Math.min(...tage) : null;
 }
 /** Alter in Tagen; `null`, wenn das Datum fehlt, unlesbar ist oder in der Zukunft liegt. */

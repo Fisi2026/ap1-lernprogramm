@@ -96,7 +96,7 @@ function variantenFuer(f: Frage): unknown[] {
 
 it("die Exportmenge ist genau die gepruefte Liste", () => {
   expect(Object.keys(bewertung).sort()).toEqual([...FUNKTIONEN, "BEWERTER", "TYP", "istAutomatischBewertbar", ...NEU_A130, ...NEU_ZUGPROBE, ...NEU_BR4].sort());
-  expect(Object.keys(zahlen).sort()).toEqual([...ZAHLEN, "zahlFuerSoll"].sort());
+  expect(Object.keys(zahlen).sort()).toEqual([...ZAHLEN, "zahlFuerSoll", "ZEITEN"].sort());   // ZEITEN: EA1, bewusst neu
 });
 
 /* N34 T6b (27.09.2026): `istAutomatischBewertbar` zog aus `kern/logik.ts` hierher. L kennt sie nicht –

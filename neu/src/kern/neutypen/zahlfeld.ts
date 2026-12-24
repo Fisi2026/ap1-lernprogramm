@@ -5,7 +5,7 @@
    ============================================================================ */
 import { normVorzeichen, ohneGleich, zahlMitEinheit } from "../bewertung.ts";
 import { istDreher } from "../tippfehler.ts";
-import { zahlAusText } from "../zahlen.ts";
+import { zahlAusText, ZEITEN } from "../zahlen.ts";
 
 const glatt = (s: string): string => s.replace(/ /g, " ").replace(/\s+/g, " ").trim();
 const ohnePunkt = (s: string): string => s.replace(/\.$/, "");
@@ -13,8 +13,7 @@ const ohnePunkt = (s: string): string => s.replace(/\.$/, "");
 /* Schreibweisen DERSELBEN Einheit, die `EINHEITEN` nicht kennt: ein Zahlfeld ist sicher, der Lerner koennte sich
    „12 Stunden“ im Std.-Feld also nicht selbst gutschreiben (pruefer 16.12.2026). */
 const GLEICHE: ReadonlyArray<readonly string[]> = [
-  ["s", "sek", "sec", "sekunde", "sekunden"], ["min", "minute", "minuten"], ["h", "std", "stunde", "stunden"], ["d", "tag", "tage", "tagen"],
-  ["woche", "wochen"], ["mon", "monat", "monate", "monaten"], ["jahr", "jahre", "jahren"], ["stk", "stück"],
+  ...ZEITEN, ["stk", "stück"],
   ["%", "prozent"], ["pkt", "punkt", "punkte", "punkten"],
   ["he", "höheneinheit", "höheneinheiten"],
 ];

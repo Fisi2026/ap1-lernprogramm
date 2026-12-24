@@ -26,7 +26,7 @@ const pool = (): Frage[] => mod.flatMap((m, a) => Array.from({ length: 4 }, (_, 
   zeilen: [[{ fest: "RAID 1" }, { id: "t", art: "text", punkte: 2, begriffe: [["Spiegelung"]], muster: "Spiegelung" }]],
 }))));
 
-beforeEach(() => { localStorage.clear(); localStorage.setItem(LS_SCHLUESSEL, JSON.stringify(leererStand())); });
+beforeEach(() => { localStorage.clear(); sessionStorage.clear(); localStorage.setItem(LS_SCHLUESSEL, JSON.stringify(leererStand())); });
 afterEach(() => { cleanup(); });
 
 describe("Simulation: Bestaetigung neuer Typen nach der Abgabe", () => {
