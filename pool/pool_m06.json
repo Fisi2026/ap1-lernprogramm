@@ -9601,7 +9601,7 @@
       "Eine solche allgemeine Größengrenze gibt es nicht; das Problem ist die ständige Erreichbarkeit."
     ],
     "erklaerungKurz": "Was im Netz erreichbar ist, kann Ransomware verschlüsseln – auch das eingebundene NAS. Nötig ist mindestens eine Kopie, die physisch vom Netz getrennt ist.",
-    "erklaerungLang": "Das NAS sichert die Verfügbarkeit im Alltag, schützt aber nicht vor jedem Schaden.\n• Ransomware verschlüsselt alle Laufwerke, die der befallene Rechner erreicht – ein dauerhaft eingebundenes NAS gehört dazu.\n• Deshalb braucht das Konzept eine Offline-Kopie (Air-Gap): ausgeworfenes Band, abgestecktes Laufwerk oder unveränderbarer Cloud-Speicher.\n• Die 3-2-1-Regel verlangt zudem eine Kopie an einem anderen Ort.\n• Und erst ein regelmäßiger Restore-Test zeigt, dass die Sicherung wirklich zurückkommt.\nMerke: Ein Backup, das die Schadsoftware erreicht, ist im Ernstfall keins.",
+    "erklaerungLang": "Das NAS sichert die Verfügbarkeit im Alltag, schützt aber nicht vor jedem Schaden.\n• Ransomware verschlüsselt alle Laufwerke, die der befallene Rechner erreicht – ein dauerhaft eingebundenes NAS gehört dazu.\n• Deshalb braucht das Konzept eine Offline-Kopie (Air-Gap): ausgeworfenes Band oder abgestecktes Laufwerk. Ergänzend hilft unveränderbarer Speicher, der Überschreiben sperrt.\n• Die 3-2-1-Regel verlangt zudem eine Kopie an einem anderen Ort.\n• Und erst ein regelmäßiger Restore-Test zeigt, dass die Sicherung wirklich zurückkommt.\nMerke: Ein Backup, das die Schadsoftware erreicht, ist im Ernstfall keins.",
     "verweis": "Modul 06, Abschnitt 6.4 – Datensicherung und Backup-Verfahren",
     "tipp": "Überlege, worauf die Schadsoftware von einem befallenen Rechner aus zugreifen kann. Was macht das „dauerhaft“ in der Frage aus?"
   },
@@ -9669,7 +9669,7 @@
     ],
     "elemente": [
       {
-        "text": "Der Speicher-Cluster der Patientenakten hat laut Hersteller eine erwartete Ausfallzeit von einer Stunde in zehn Jahren; fällt er aus, können 14 Stationen keine Befunde und keine Allergiehinweise mehr abrufen.",
+        "text": "Beim Speicher-Cluster der Patientenakten ist laut Hersteller etwa einmal in zehn Jahren mit einem Ausfall von einer Stunde zu rechnen; dann können 14 Stationen keine Befunde und keine Allergiehinweise mehr abrufen.",
         "quadrant": 0
       },
       {
@@ -9685,8 +9685,8 @@
         "quadrant": 3
       }
     ],
-    "erklaerungKurz": "Eine Stunde Ausfall in zehn Jahren ist selten, 14 Stationen ohne Allergiehinweise ist ein sehr hoher Schaden. 25 Phishing-Mails pro Woche sind häufig, 1.900 Gehaltsdatensätze ein hoher Schaden.",
-    "erklaerungLang": "Die Risikomatrix bewertet jedes Szenario nach Eintrittswahrscheinlichkeit und Schadenshöhe getrennt.\n• Aus beiden zusammen folgt die Behandlung: sofort behandeln, vermindern, vermeiden oder übertragen, akzeptieren.\n• Die Häufigkeit ergibt sich hier aus den Angaben: eine Stunde in zehn Jahren, 25 Mails pro Woche, zweimal im Jahr, 40 Meldungen täglich.\n• Die Schadenshöhe ergibt sich aus dem, was betroffen ist: Befunde und Allergiehinweise auf 14 Stationen berühren unmittelbar die Patientensicherheit, 1.900 Gehaltsdatensätze sind vertrauliche personenbezogene Daten, ein Wegeplan im Foyer und Messspitzen sind unkritisch.\n• Deshalb gehört der Speicher-Cluster trotz seltener Ausfälle in das obere Feld: Sein Ausfall träfe unmittelbar die Patientensicherheit.\nMerke: Häufigkeit allein sagt nichts über das Risiko – das Monitoring-Tool meldet am öftesten und ist am unwichtigsten.",
+    "erklaerungKurz": "Ein Ausfall in zehn Jahren ist selten, 14 Stationen ohne Allergiehinweise ist ein sehr hoher Schaden. 25 Phishing-Mails pro Woche sind häufig, 1.900 Gehaltsdatensätze ein hoher Schaden.",
+    "erklaerungLang": "Die Risikomatrix bewertet jedes Szenario nach Eintrittswahrscheinlichkeit und Schadenshöhe getrennt.\n• Aus beiden zusammen folgt die Behandlung: sofort behandeln, vermindern, vermeiden oder übertragen, akzeptieren.\n• Die Häufigkeit ergibt sich hier aus den Angaben: ein Ausfall in zehn Jahren, 25 Mails pro Woche, zweimal im Jahr, 40 Meldungen täglich.\n• Die Schadenshöhe ergibt sich aus dem, was betroffen ist: Befunde und Allergiehinweise auf 14 Stationen berühren unmittelbar die Patientensicherheit, 1.900 Gehaltsdatensätze sind vertrauliche personenbezogene Daten, ein Wegeplan im Foyer und Messspitzen sind unkritisch.\n• Deshalb gehört der Speicher-Cluster trotz seltener Ausfälle in das obere Feld: Sein Ausfall träfe unmittelbar die Patientensicherheit.\nMerke: Häufigkeit allein sagt nichts über das Risiko – das Monitoring-Tool meldet am öftesten und richtet trotzdem kaum Schaden an.",
     "verweis": "Modul 06, Abschnitt 6.3 – Risikoanalyse und Risikomatrix",
     "tipp": "Suche in jedem Text zwei Angaben: eine Häufigkeit und eine Folge. Bewerte beide getrennt und lies erst dann das Feld ab."
   },
@@ -9767,11 +9767,11 @@
     ],
     "elemente": [
       {
-        "text": "Innerhalb von 30 Minuten melden 47 Beschäftigte dieselbe Massen-Mail mit Rechtschreibfehlern und einer Absenderdomain, die einen Buchstaben vom Original abweicht; niemand hat den Link angeklickt, aber im Sekretariat häufen sich die Rückfragen.",
+        "text": "Innerhalb von 30 Minuten melden 47 Beschäftigte dieselbe Massen-Mail mit Rechtschreibfehlern und einer Absenderdomain, die einen Buchstaben vom Original abweicht; niemand hat den Link angeklickt und er ist inzwischen gesperrt, aber im Sekretariat häufen sich die Rückfragen.",
         "quadrant": 0
       },
       {
-        "text": "Der Geschäftsführer hat auf einen Link in einer persönlich formulierten Mail geklickt und seine Zugangsdaten für das Firmenkonto auf der Zielseite eingegeben; das war vor 20 Minuten.",
+        "text": "Der Geschäftsführer hat auf einen Link in einer persönlich formulierten Mail geklickt und seine Zugangsdaten für sein Benutzerkonto auf der Zielseite eingegeben; das war vor 20 Minuten.",
         "quadrant": 1
       },
       {
@@ -9784,7 +9784,7 @@
       }
     ],
     "erklaerungKurz": "Dringlichkeit kommt vom Zeitdruck (vor 20 Minuten eingegeben / 47 Meldungen in 30 Minuten), das Risiko vom möglichen Schaden. Der geklickte Link ist beides - sofort eskalieren.",
-    "erklaerungLang": "Bei Sicherheitsvorfällen wird die Reaktion nach zwei Größen priorisiert: möglicher Schaden und nötige Geschwindigkeit.\n• Der Geschäftsführer hat vor 20 Minuten Zugangsdaten für das Firmenkonto auf einer gefälschten Seite eingegeben – hohes Risiko und höchste Eile, weil jede Minute zählt: Zugang sperren, Passwort zurücksetzen, Bank informieren.\n• Die Massen-Mail ist leicht als Fälschung erkennbar und niemand hat geklickt, das Risiko ist also gering; dringend ist sie trotzdem, weil 47 Meldungen in 30 Minuten den Betrieb binden – eine kurze Rundmail schafft sofort Ruhe.\n• Die BSI-Warnung beschreibt ein reales, hohes Risiko, aber es ist noch keine Mail eingegangen; sie wird beobachtet und in die Filterregeln aufgenommen, ohne den laufenden Vorfall zu verdrängen (BSI = Bundesamt für Sicherheit in der Informationstechnik).\n• Die Werbe-Mail im Spam-Ordner erfordert gar nichts.\nMerke: Viele gleichzeitige Meldungen erzeugen Dringlichkeit, sagen aber nichts über das Risiko - und eine ernste Warnung ohne eigenen Vorfall ist umgekehrt riskant, aber nicht eilig.",
+    "erklaerungLang": "Bei Sicherheitsvorfällen wird die Reaktion nach zwei Größen priorisiert: möglicher Schaden und nötige Geschwindigkeit.\n• Der Geschäftsführer hat vor 20 Minuten Zugangsdaten für sein Benutzerkonto auf einer gefälschten Seite eingegeben – hohes Risiko und höchste Eile, weil jede Minute zählt: Zugang sperren, Passwort zurücksetzen, offene Sitzungen beenden.\n• Die Massen-Mail ist leicht als Fälschung erkennbar, niemand hat geklickt und der Link ist gesperrt, das Risiko ist also gering; dringend ist sie trotzdem, weil 47 Meldungen in 30 Minuten den Betrieb binden – eine kurze Rundmail schafft sofort Ruhe.\n• Die BSI-Warnung beschreibt ein reales, hohes Risiko, aber es ist noch keine Mail eingegangen; sie wird beobachtet und in die Filterregeln aufgenommen, ohne den laufenden Vorfall zu verdrängen (BSI = Bundesamt für Sicherheit in der Informationstechnik).\n• Die Werbe-Mail im Spam-Ordner erfordert gar nichts.\nMerke: Viele gleichzeitige Meldungen erzeugen Dringlichkeit, sagen aber nichts über das Risiko - und eine ernste Warnung ohne eigenen Vorfall ist umgekehrt riskant, aber nicht eilig.",
     "verweis": "Modul 06, Abschnitt 6.1 – IT-Sicherheit – Social Engineering und Phishing-Erkennung",
     "tipp": "Stelle zwei getrennte Fragen: Muss jetzt sofort jemand handeln? Und wie groß wäre der Schaden, wenn es schiefgeht?"
   },

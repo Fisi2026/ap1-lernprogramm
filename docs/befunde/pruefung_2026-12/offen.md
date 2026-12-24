@@ -238,3 +238,4 @@
 - Z484: Sechs Fragen (M01-955, M03-934, M04-922, M05-952, M06-943, M07-932) sind zum Eintippen gedacht, die App zeigt aber eine Auswahl. Empfehlung: so lassen, denn die Auswahl funktioniert und die Lösungen stimmen.
 - Z484, bekannte Grenze (keine Entscheidung nötig): Eine falsche Einheit in einer Rechenzeile („12.000 kWh“ statt Wh) erkennt die App nicht, gemessen bei M03-914, M03-921, M03-924 und M03-929.
 - Z487, bekannte Grenzen (keine Entscheidung nötig): M04-939 und M04-990 geben je einer fast richtigen, aber falschen Antwort volle Punkte als Vorschlag; der Lerner bestätigt den unsicheren Punkt selbst neben der Musterlösung.
+- Z438: M07-043 sagt nicht mehr „ohne Auftragstext gibt es keinen Mangel“. Was ohne Vereinbarung gilt (§ 633 Abs. 2 BGB, https://www.gesetze-im-internet.de/bgb/__633.html), ist angenommen und steht darum nicht in der Frage; ergänzen, wenn jemand den Gesetzestext gelesen hat.

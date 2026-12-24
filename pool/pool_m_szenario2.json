@@ -108,7 +108,7 @@
     "schwierigkeit": 2,
     "frage": "Eine Mitarbeiterin bei Schwalmtaler Buchhaltungsbüro erhält eine E-Mail: „Ihr Konto wird in 24 Stunden gesperrt. Klicken Sie hier und bestätigen Sie Ihr Passwort.“ Der Absender wirkt wie die interne IT, die Adresse endet aber auf @schwalmtaler-support.net.",
     "erklaerungKurz": "Nicht auf den Link klicken, keine Zugangsdaten eingeben, die E-Mail an die IT melden. Phishing erkennt man an gefälschter Absenderdomain, Zeitdruck/Drohung und der Aufforderung zur Passworteingabe – Logo und fehlerfreie Sprache sind kein Echtheitsbeweis.",
-    "erklaerungLang": "Social-Engineering-Angriffe erzeugen Druck („Konto wird gesperrt“) und leiten auf gefälschte Seiten. Merkmale: abweichende Absenderdomain, generische Anrede, Aufforderung zur Eingabe von Zugangsdaten, verdächtige Links. Passwörter werden niemals per E-Mail abgefragt oder verschickt. Richtige Reaktion: melden und löschen.",
+    "erklaerungLang": "Social-Engineering-Angriffe erzeugen Druck („Konto wird gesperrt“) und leiten auf gefälschte Seiten. Merkmale: abweichende Absenderdomain, generische Anrede, Aufforderung zur Eingabe von Zugangsdaten, verdächtige Links. Eine persönliche Anrede und der angezeigte Name beweisen nichts, beides lässt sich leicht fälschen. Passwörter werden niemals per E-Mail abgefragt oder verschickt. Richtige Reaktion: melden und löschen.",
     "verweis": "Modul 06, Abschnitt 6.1 — Social Engineering und Phishing-Angriffe",
     "schritt1": {
       "frage": "Wie reagiert sie richtig?",
@@ -120,11 +120,11 @@
       "loesungIndex": 0
     },
     "schritt2": {
-      "frage": "Woran erkennt man solche Phishing-Mails am zuverlässigsten?",
+      "frage": "Woran prüft man am zuverlässigsten, ob eine solche E-Mail echt ist?",
       "optionen": [
-        "An gefälschter Absenderdomain, Drohkulisse und Aufforderung zur Passworteingabe",
-        "An der Anrede – steht dort der volle Name, ist die Mail echt",
-        "Am Absendernamen im Anzeigefeld – steht dort die IT-Abteilung, ist die Mail echt"
+        "An der genauen Absenderadresse und daran, ob die Mail Druck macht und das Passwort verlangt",
+        "An der Anrede und daran, ob der volle Name der Empfängerin vollständig und richtig geschrieben ist",
+        "Am angezeigten Absendernamen und daran, ob dort die eigene IT-Abteilung steht"
       ],
       "loesungIndex": 0
     },
@@ -155,12 +155,12 @@
     "erklaerungKurz": "Den Vorfall sofort intern melden und dokumentieren. Besteht ein Risiko für die Betroffenen, ist die Datenpanne nach Art. 33 DSGVO ohne unangemessene Verzögerung, möglichst binnen 72 Stunden, der Aufsichtsbehörde zu melden.",
     "erklaerungLang": "Der Verlust personenbezogener Daten auf einem unverschlüsselten Gerät ist eine Verletzung des Schutzes personenbezogener Daten. Ablauf: intern melden und dokumentieren, Risiko bewerten, bei Risiko Meldung an die Aufsichtsbehörde nach Art. 33 DSGVO (unverzüglich, möglichst binnen 72 Stunden). Bei hohem Risiko sind zusätzlich die Betroffenen zu benachrichtigen (Art. 34). Verschweigen oder Abwarten verschärft den Verstoß. Verschlüsselung hätte das Risiko deutlich reduziert.",
     "verweis": "Modul 06, Abschnitt 6.1 – Datenschutzvorfall, Meldepflicht (Art. 33, 34 DSGVO)",
-    "tipp": "Schritt 1: Wer im Betrieb muss es wissen? Schritt 2: Erinnere dich, was Art. 33 DSGVO zum Zeitpunkt der Meldung sagt.",
+    "tipp": "Schritt 1: Was hängt davon ab, wie schnell der Betrieb reagiert? Schritt 2: Erinnere dich, was Art. 33 DSGVO zum Zeitpunkt der Meldung sagt.",
     "schritt1": {
       "frage": "Was ist unmittelbar zu tun?",
       "optionen": [
         "Den Vorfall an den Datenschutzbeauftragten/Vorgesetzten melden und dokumentieren",
-        "Abwarten, ob überhaupt jemand die Daten missbraucht",
+        "Erst ein Ersatzgerät beschaffen und den Verlust in der nächsten Teambesprechung ansprechen",
         "Zunächst abwarten, bis die Polizei den Täter ermittelt hat, und erst dann intern berichten"
       ],
       "loesungIndex": 0
@@ -170,13 +170,13 @@
       "optionen": [
         "Ohne unangemessene Verzögerung, möglichst binnen 72 Stunden",
         "Innerhalb von 30 Tagen",
-        "Es besteht keinerlei Meldepflicht"
+        "Sobald die polizeilichen Ermittlungen abgeschlossen sind"
       ],
       "loesungIndex": 0
     },
     "feedback1": [
       "Richtig: Vorfall sofort melden und dokumentieren, damit fristgerecht reagiert werden kann.",
-      "Abwarten verstößt gegen die Meldepflichten und vergrößert den Schaden.",
+      "Falsch: Der Verlust gehört sofort gemeldet. Jeder Aufschub kostet Zeit für die Meldung an die Aufsichtsbehörde.",
       "Falsch: Datenpannen sind unverzüglich intern zu melden, nicht erst nach Ermittlung."
     ]
   },

@@ -420,7 +420,7 @@
       "",
       "",
       "",
-      "Das verstößt gegen die 3-2-1-Regel und erhöht die Verfügbarkeit nicht.",
+      "Das verstößt gegen die 3-2-1-Regel: Fällt der Server aus, sind Original und Kopie zugleich weg.",
       "Ein RAID überbrückt den Ausfall einer Platte, schützt aber nicht vor Löschen oder Verschlüsseln der Daten."
     ],
     "erklaerungKurz": "3-2-1-Regel, Restore-Tests, Redundanz/USV und eine Offline-Kopie erhöhen die Verfügbarkeit. Kopien nur auf demselben Server fallen mit ihm aus.",
@@ -447,7 +447,7 @@
     "schwierigkeit": 3,
     "frage": "Warum gehört zu einem Backup-Konzept zwingend das regelmäßige Prüfen der Rücksicherung (Restore-Test)?",
     "optionen": [
-      "Nur ein erfolgreich getesteter Restore beweist, dass die Sicherung im Ernstfall vollständig und unverfälscht, also integer, verfügbar ist.",
+      "Weil erst ein erfolgreicher Restore-Test zeigt, dass sich die gesicherten Daten vollständig und unverfälscht zurückholen lassen.",
       "Weil Restore-Tests die Vertraulichkeit der Produktivdaten nachweislich erhöhen, solange sie in einem vom Betrieb abgetrennten Testnetz laufen.",
       "Weil eine Sicherung, die nie zurückgespielt wurde, vom Sicherungssystem automatisch verworfen wird.",
       "Weil erst der Restore-Test die Sicherung verschlüsselt und damit vor Ransomware schützt."
@@ -481,7 +481,7 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "Schauenburger Kundenservice verarbeitet personenbezogene Kundendaten. Welche Kopplung von Rechtsgrundlage (DSGVO) und technisch-organisatorischer Maßnahme (TOM) ist korrekt?",
+    "frage": "Schauenburger Kundenservice verarbeitet personenbezogene Kundendaten. Welche Aussage zu technischen und organisatorischen Maßnahmen (TOM) nach der DSGVO ist korrekt?",
     "optionen": [
       "Art. 32 DSGVO verlangt geeignete TOM wie Verschlüsselung, Zugriffskontrolle oder Pseudonymisierung passend zum Risiko der Verarbeitung.",
       "Die DSGVO benennt ein Antivirenprodukt (samt Hersteller), das für die Verarbeitung verbindlich einzusetzen ist.",
@@ -496,7 +496,7 @@
       "Auch mit Einwilligung (Art. 6) bleibt die Pflicht zur Sicherheit der Verarbeitung (Art. 32) bestehen."
     ],
     "erklaerungKurz": "Art. 32 DSGVO (Sicherheit der Verarbeitung) fordert risikoangemessene TOM wie Verschlüsselung, Zugriffskontrolle und Pseudonymisierung.",
-    "erklaerungLang": "Diese Aufgabe koppelt die Rechtsgrundlage mit den passenden Schutzmaßnahmen. Art. 32 DSGVO („Sicherheit der Verarbeitung“) verpflichtet Verantwortliche zu geeigneten technischen und organisatorischen Maßnahmen, die dem Risiko angemessen sind – genannt werden u. a. Verschlüsselung, Pseudonymisierung, Sicherstellung von Vertraulichkeit/Integrität/Verfügbarkeit und Belastbarkeit. Die Norm ist technikneutral (kein bestimmtes Produkt). TOM sind verpflichtend, und auch eine Einwilligung nach Art. 6 entbindet nicht von der Pflicht zur Sicherheit der Verarbeitung nach Art. 32.",
+    "erklaerungLang": "Art. 32 DSGVO („Sicherheit der Verarbeitung“) verpflichtet Verantwortliche zu geeigneten technischen und organisatorischen Maßnahmen, die dem Risiko angemessen sind – genannt werden u. a. Verschlüsselung, Pseudonymisierung, Sicherstellung von Vertraulichkeit/Integrität/Verfügbarkeit und Belastbarkeit. Die Norm ist technikneutral (kein bestimmtes Produkt). TOM sind verpflichtend, und auch eine Einwilligung nach Art. 6 entbindet nicht von der Pflicht zur Sicherheit der Verarbeitung nach Art. 32.",
     "verweis": "Modul 06, Abschnitt 6.1 – DSGVO (Art. 32) gekoppelt mit TOM/Rechtsgrundlagen"
   },
   {
@@ -540,7 +540,7 @@
       "Das widerspricht der Speicherbegrenzung (Art. 5 Abs. 1 Buchst. e DSGVO) und schützt die Daten nicht."
     ],
     "erklaerungKurz": "Verschlüsselung, Zugriffskontrolle, Pseudonymisierung und Zugriffs-Protokollierung sind klassische TOM. Kundendaten an alle Mitarbeiter weiterzugeben verletzt das Need-to-know-Prinzip.",
-    "erklaerungLang": "Art. 32 DSGVO nennt beispielhaft geeignete TOM: Verschlüsselung schützt Daten at rest und in transit. Rollenbasierte Zugriffskontrolle (Need-to-know) begrenzt den Kreis der Zugriffsberechtigten. Pseudonymisierung senkt das Risiko bei einem Datenabfluss. Protokollierung sichert Nachvollziehbarkeit/Rechenschaft (Art. 5 Abs. 2). Die Weitergabe aller Kundendaten an alle Mitarbeiter verletzt Vertraulichkeit und Zweckbindung und ist keine Schutzmaßnahme, sondern ein Verstoß. Dasselbe gilt für die unbefristete Speicherung.",
+    "erklaerungLang": "Alle vier Maßnahmen sind geeignete TOM im Sinne des Art. 32 DSGVO: Verschlüsselung schützt Daten bei der Speicherung und der Übertragung. Rollenbasierte Zugriffskontrolle (Need-to-know) begrenzt den Kreis der Zugriffsberechtigten. Pseudonymisierung senkt das Risiko bei einem Datenabfluss. Protokollierung sichert Nachvollziehbarkeit/Rechenschaft (Art. 5 Abs. 2). Die Weitergabe aller Kundendaten an alle Mitarbeiter verletzt Vertraulichkeit und Zweckbindung und ist keine Schutzmaßnahme, sondern ein Verstoß. Dasselbe gilt für die unbefristete Speicherung.",
     "verweis": "Modul 06, Abschnitt 6.1 – TOM nach Art. 32 DSGVO"
   },
   {

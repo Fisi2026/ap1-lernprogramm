@@ -2548,3 +2548,41 @@ M04-978	berichtigt	Z487: 6 gleichwertige Schreibweise(n) ergänzt, etwa „taskl
 M04-985	berichtigt	Z487: 8 gleichwertige Schreibweise(n) ergänzt, etwa „mkdir --parents /home/user/projekt“; ähnliche falsche Befehle zählen weiter nicht.
 M04-986	berichtigt	Z487: 1 gleichwertige Schreibweise(n) ergänzt, etwa „rm --recursive --force /tmp/altdaten“; ähnliche falsche Befehle zählen weiter nicht.
 M04-987	berichtigt	Z487: 2 gleichwertige Schreibweise(n) ergänzt, etwa „systemctl status sshd --no-pager“; ähnliche falsche Befehle zählen weiter nicht.
+M06-747	berichtigt	Z438: Unveränderbarer Cloud-Speicher galt als Offline-Kopie; er bleibt am Netz und steht jetzt als Ergänzung da.
+M06-750	bestaetigt	Z438: Drei Ereignisse passen je zu einem Schutzziel; Wiederherstellung vor Analyse und blindes Vertrauen ins Backup sind klar falsch.
+M06-752	bestaetigt	Z438: Unsichere Werkseinstellung trifft Security by Default; „am deutlichsten“ grenzt Security by Design ab.
+M06-770	bestaetigt	Z438: Ein Backup dient der Wiederherstellung, also der Verfügbarkeit; beide Vertraulichkeits-Antworten scheitern fachlich.
+M06-771	berichtigt	Z438: Vier Maßnahmen richtig; der zu absolute Satz zur Kopie auf demselben Server nennt jetzt den Ausfall des Servers.
+M06-772	berichtigt	Z438: Nur die Lösung begann ohne „Weil“; alle vier Antworten sind jetzt gleich gebaut.
+M06-773	berichtigt	Z438: Art. 32 war als Rechtsgrundlage bezeichnet; die Frage spricht jetzt von Maßnahmen nach der DSGVO.
+M06-774	berichtigt	Z438: Vier geeignete Maßnahmen; die Erklärung gab sie unbelegt als Beispiele aus Art. 32 aus.
+M06-940	berichtigt	Z438: Vier Aussagen eindeutig; Marktortprinzip in Kurzerklärung und Merksatz war zu weit bzw. falsch gefasst.
+M06-944	berichtigt	Z438: Schritt 2 nannte die Mail schon Phishing und nur die Lösung war anders gebaut; Frage und Antworten neu.
+M06-945	berichtigt	Z438: „Keinerlei Meldepflicht“ schied bei einer Fristfrage von selbst aus, der Tipp nannte Schritt 1; beides ersetzt.
+M06-950	berichtigt	Z438: Ausfalldauer stand als Häufigkeit da und „am unwichtigsten“ widersprach der Matrix; Felder bleiben gleich.
+M06-951	bestaetigt	Z438: HSM-Schlüssel, Datenbank, Übungsserver und Wiki haben je eine klare Häufigkeit und Folge.
+M06-952	berichtigt	Z438: Massen-Mail war ohne gesperrten Link auch als hohes Risiko vertretbar, „Firmenkonto“ war mehrdeutig.
+M06-960	bestaetigt	Z438: Melden, Eindämmen, Beseitigen, Wiederherstellen, Nachbereiten folgt zwingend aufeinander.
+M06-970	bestaetigt	Z438: Telnet überträgt Zugangsdaten im Klartext, die anderen vier Punkte sind anerkannte Härtung.
+M06-971	bestaetigt	Z438: ANY nach ANY erlauben hebelt die Verweigerungsregel dahinter aus; Regeln 1, 2 und 4 sind sauber.
+M06-972	bestaetigt	Z438: „Jeder – Vollzugriff“ ist zu weit; die Erklärung sagt zutreffend, dass NTFS-Rechte die Wirkung begrenzen.
+M06-973	berichtigt	Z438: Vier Festlegungen richtig; Hashwerte werden nicht zurückgerechnet, sondern durch Ausprobieren angegriffen.
+M07-002	bestaetigt	Z438: Beratung nach Stunden ohne zugesagten Erfolg ist ein Dienstvertrag; kein Kennzahlenbezug für ein SLA.
+M07-005	berichtigt	Z438: Die drei Wirkungen der Abnahme gelten so beim Werkvertrag; die Vertragsart steht jetzt in der Frage.
+M07-006	berichtigt	Z438: Verfügbarkeit und Lösungszeit eindeutig; MTTR ist der gemessene Durchschnitt, nicht die Zusage.
+M07-015	berichtigt	Z438: Dienstvertrag wegen „best-effort“; ein Werkvertrag setzt kein schon abgenommenes Produkt voraus.
+M07-017	berichtigt	Z438: Komplementär stimmt; das Beispiel für konkurrierende Ziele zeigte keine Konkurrenz.
+M07-018	berichtigt	Z438: Organigramm ist entbehrlich; Vertragsstrafen waren fälschlich als notwendig aufgeführt.
+M07-023	bestaetigt	Z438: Mangel, Termin, Annahme und Zahlung trennen die vier Störungen, der Widerruf bleibt übrig.
+M07-024	berichtigt	Z438: Nacherfüllung zuerst; beim Rücktritt fehlte der erfolglose Fristablauf.
+M07-028	bestaetigt	Z438: Datum, Geräteliste und offene Punkte gehören hinein; Kalkulation, Klartext-Kennwörter und Personenurteile nicht.
+M07-032	berichtigt	Z438: Ohne Zeitgrenze war auch die Schulung aller in Kleingruppen vertretbar; vier Schulungstage ergänzt.
+M07-033	berichtigt	Z438: Drei Aussagen richtig; „führt nichts vorbei“ widersprach der eigenen Fehlererklärung.
+M07-034	bestaetigt	Z438: Nur die selbstständige Arbeit im Alltag misst Können; Anwesenheit, Zufriedenheit und Stoffplan tun es nicht.
+M07-035	bestaetigt	Z438: Vermerk im Protokoll und getrennter sicherer Weg; E-Mail und Einbehalten sind klar falsch.
+M07-036	bestaetigt	Z438: Jede Reaktion setzt an der Ursache ihrer Situation an, der Abbruch bleibt als überzählige Antwort übrig.
+M07-038	berichtigt	Z438: Dass die Einweisung erbracht war, stand nur in der richtigen Antwort und jetzt im Sachverhalt.
+M07-042	bestaetigt	Z438: Information, Beteiligung und Schulung vor dem Start; die drei anderen Maßnahmen schaden der Einführung.
+M07-043	berichtigt	Z438: Vier Befunde eindeutig; der pauschale Schluss „ohne Auftragstext kein Mangel“ ist gestrichen.
+M07-046	bestaetigt	Z438: Lange unkündbare Grundmietzeit und Instandhaltung beim Nehmer belegen Finanzierungsleasing samt Sachgefahr.
+M07-050	berichtigt	Z438: „Erfüllt“ widersprach einem Fall, die fiktive Abnahme war ohne Fertigstellung und Namen nicht eindeutig.

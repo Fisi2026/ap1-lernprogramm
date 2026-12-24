@@ -172,7 +172,7 @@
     "gebiet": "A4",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Welche rechtliche Wirkung hat die Unterzeichnung eines Abnahmeprotokolls?",
+    "frage": "Welche rechtliche Wirkung hat die Unterzeichnung eines Abnahmeprotokolls beim Werkvertrag?",
     "optionen": [
       "Gefahrenübergang, Beginn der Verjährungsfrist für Mängelansprüche, Fälligkeit der Rechnung",
       "Nur Dokumentation der Leistung; die Verjährungsfrist für Mängelansprüche läuft nicht an",
@@ -230,7 +230,7 @@
       }
     ],
     "erklaerungKurz": "SLAs sind Verträge mit messbaren Zielen. Verfügbarkeit von 99,9 % ist Standard für kritische Services. Die Lösungszeit legt fest, bis wann ein Problem behoben sein muss, z. B. 4 Stunden bei Standard-Tickets.",
-    "erklaerungLang": "Ein SLA legt messbare Kennzahlen fest: Verfügbarkeit, Reaktionszeit und Lösungszeit (SLA = Service Level Agreement, Dienstgütevereinbarung).\n• Service Level Agreements sind Serviceverträge mit definierten, überprüfbaren Kennzahlen.\n• Eine Verfügbarkeit von 99,9 % bedeutet, dass ein System maximal 43 Minuten pro Monat ausfallen darf.\n• Die Reaktionszeit ist die Zeit bis zur ersten Antwort auf ein Ticket – oft 1 Stunde für kritische Issues.\n• Die Lösungszeit (MTTR – Mean Time to Resolution) ist die Zeit bis zur Problem-Behebung, z. B. 4 Stunden bei Standard-Tickets; den konkreten Wert legt der Vertrag fest.\n• Typischer Fehler: Reaktionszeit und Lösungszeit gleichsetzen. Spätestens nach der Reaktionszeit kümmert sich jemand, spätestens nach der Lösungszeit läuft es wieder.\nMerke: Ein SLA macht Servicequalität messbar – sonst bleibt sie Verhandlungssache.",
+    "erklaerungLang": "Ein SLA legt messbare Kennzahlen fest: Verfügbarkeit, Reaktionszeit und Lösungszeit (SLA = Service Level Agreement, Dienstgütevereinbarung).\n• Service Level Agreements sind Serviceverträge mit definierten, überprüfbaren Kennzahlen.\n• Eine Verfügbarkeit von 99,9 % bedeutet, dass ein System maximal 43 Minuten pro Monat ausfallen darf.\n• Die Reaktionszeit ist die Zeit bis zur ersten Antwort auf ein Ticket – oft 1 Stunde für kritische Issues.\n• Die Lösungszeit ist die zugesagte Zeit bis zur Problem-Behebung, z. B. 4 Stunden bei Standard-Tickets; den konkreten Wert legt der Vertrag fest. Die MTTR (Mean Time to Resolution) ist dagegen der gemessene Durchschnitt.\n• Typischer Fehler: Reaktionszeit und Lösungszeit gleichsetzen. Spätestens nach der Reaktionszeit kümmert sich jemand, spätestens nach der Lösungszeit läuft es wieder.\nMerke: Ein SLA macht Servicequalität messbar – sonst bleibt sie Verhandlungssache.",
     "verweis": "Modul 07, Abschnitt 7.1 – Servicevertrag mit SLA"
   },
   {
@@ -1015,7 +1015,7 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Ein Werkvertrag würde ein fertig funktionierendes, abgenommenes Produkt voraussetzen.",
+      "Beim Werkvertrag wäre ein Erfolg geschuldet, hier eine funktionierende App. Genau der ist nicht zugesagt.",
       "Ein Kaufvertrag beträfe eine fertige Ware — hier wird aber eine Entwicklungsleistung nach Stunden erbracht.",
       "Ein Lizenzvertrag würde Nutzungsrechte einräumen, nicht die Programmierung schulden."
     ],
@@ -1304,7 +1304,7 @@
       "Eine Abhängigkeit besteht nicht – beide Ziele können parallel verfolgt werden."
     ],
     "erklaerungKurz": "Energie-Reduktion und Kostensenkung sind komplementär – weniger Energieverbrauch reduziert auch Energiekosten. Beide Ziele unterstützen sich.",
-    "erklaerungLang": "Energie-Reduktion und Kostensenkung sind hier klar komplementär – sie unterstützen sich.\n• Zielbeziehungen im Nachhaltigkeits-Management zeigen, wie unterschiedliche Unternehmensziele interagieren.\n• Komplementäre Ziele unterstützen sich: Cloud-Migration (ökonomisch = Kosteneffizienz) und Reduktion des eigenen Rechenzentrums (ökologisch = weniger Energie) gehen Hand in Hand.\n• Konkurrierende Ziele behindern sich: Maximale IT-Sicherheit ist teuer (Auditierungen, spezielle Software), senkt aber nicht unmittelbar Kosten (IT = Informationstechnik).\n• Neutrale Ziele haben keine Beziehung zueinander.\nMerke: Erst prüfen, ob zwei Ziele sich stützen, behindern oder gar nichts miteinander zu tun haben.",
+    "erklaerungLang": "Energie-Reduktion und Kostensenkung sind hier klar komplementär – sie unterstützen sich.\n• Zielbeziehungen im Nachhaltigkeits-Management zeigen, wie unterschiedliche Unternehmensziele interagieren.\n• Komplementäre Ziele unterstützen sich: Cloud-Migration (ökonomisch = Kosteneffizienz) und Reduktion des eigenen Rechenzentrums (ökologisch = weniger Energie) gehen Hand in Hand.\n• Konkurrierende Ziele behindern sich: Maximale IT-Sicherheit kostet viel (Auditierungen, spezielle Software) und erschwert damit das Ziel, Kosten zu senken (IT = Informationstechnik).\n• Neutrale Ziele haben keine Beziehung zueinander.\nMerke: Erst prüfen, ob zwei Ziele sich stützen, behindern oder gar nichts miteinander zu tun haben.",
     "verweis": "Modul 07, Abschnitt 7.2 – Zielbeziehungen",
     "tipp": "Stelle dir vor, das eine Ziel wird erreicht. Rückt das andere dadurch näher, in die Ferne oder bleibt es, wo es ist?"
   },
@@ -1339,8 +1339,8 @@
       "Termine klären, wann die Leistung erbracht werden muss – notwendig für Verzugsfeststellung.",
       "Entgelt und Zahlungsbedingungen sind die Grundlage der Gegenleistung – ein Kernbestandteil jedes Vertrags."
     ],
-    "erklaerungKurz": "Vertragsbestandteile sind: Leistungsbeschreibung, Termine, Entgelt, Sanktionen. Ein Organigramm des Auftragnehmers ist nicht erforderlich – für die Rechtssicherheit genügen benannte Ansprechpartner.",
-    "erklaerungLang": "Nicht notwendig ist ein vollständiges Organigramm des Auftragnehmers.\n• Leistungsbeschreibung: genaue Definition von Scope, Qualität und technischen Anforderungen.\n• Termine: Fixtermine oder Lieferfristen.\n• Entgelt: Pauschalpreis oder Stundensatz.\n• Sanktionen: Konventionalstrafen bei Verzug.\n• Diese Kernbestandteile schaffen Rechtssicherheit und reduzieren Streitpotenzial.\nMerke: Es genügt, Ansprechpartner und Unterschriftsberechtigte beider Seiten zu benennen – die interne Organisation des Auftragnehmers ist kein Vertragsinhalt.",
+    "erklaerungKurz": "In den Vertrag gehören Leistungsbeschreibung, Termine und Entgelt, sinnvoll sind auch Sanktionen. Ein Organigramm des Auftragnehmers ist nicht erforderlich – für die Rechtssicherheit genügen benannte Ansprechpartner.",
+    "erklaerungLang": "Nicht notwendig ist ein vollständiges Organigramm des Auftragnehmers.\n• Leistungsbeschreibung: genaue Definition von Scope, Qualität und technischen Anforderungen.\n• Termine: Fixtermine oder Lieferfristen.\n• Entgelt: Pauschalpreis oder Stundensatz.\n• Sanktionen: sinnvoll, aber nicht zwingend, z. B. eine Vertragsstrafe bei Verzug.\n• Diese Bestandteile schaffen Rechtssicherheit und reduzieren Streitpotenzial.\nMerke: Es genügt, Ansprechpartner und Unterschriftsberechtigte beider Seiten zu benennen – die interne Organisation des Auftragnehmers ist kein Vertragsinhalt.",
     "verweis": "Modul 07, Abschnitt 7.1 – Vertragsbestandteile",
     "tipp": "Prüfe bei jedem Punkt: Worüber könnten die Partner später streiten, wenn er im Vertrag fehlt?"
   },
@@ -1562,7 +1562,7 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Der Rücktritt kommt erst in Betracht, wenn die Nacherfüllung fehlgeschlagen ist oder verweigert wird.",
+      "Der Rücktritt kommt in der Regel erst in Betracht, wenn eine Frist zur Nacherfüllung erfolglos abgelaufen ist, sie fehlschlägt oder verweigert wird.",
       "Schadensersatz setzt in der Regel eine erfolglose Fristsetzung voraus und richtet sich nach dem tatsächlichen Schaden.",
       "Minderung kommt erst nach erfolgloser Nacherfüllung in Betracht, zunächst steht die Nacherfüllung zu."
     ],
@@ -1842,7 +1842,7 @@
     "gebiet": "A4",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Ein Systemhaus führt bei einem Kunden mit 120 Beschäftigten an fünf Standorten eine neue Warenwirtschaft ein. Alle Anwender sollen geschult werden. Welches Vorgehen ist hier fachlich angemessen?",
+    "frage": "Ein Systemhaus führt bei einem Kunden mit 120 Beschäftigten an fünf Standorten eine neue Warenwirtschaft ein. Alle Anwender sollen geschult werden, im Auftrag sind dafür aber nur vier Schulungstage vorgesehen. Welches Vorgehen ist hier fachlich angemessen?",
     "optionen": [
       "Je Standort werden Multiplikatoren geschult, die anschließend ihre Kollegen vor Ort einweisen",
       "Alle 120 Anwender werden nacheinander in Kleingruppen vom Systemhaus persönlich geschult",
@@ -1852,12 +1852,12 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Bei 120 Personen an fünf Standorten sprengt das Zeit und Budget – und der Kunde zahlt für Fahrten statt für Wissen.",
+      "Für 120 Personen an fünf Standorten reichen vier Schulungstage nicht – und der Kunde zahlt für Fahrten statt für Wissen.",
       "Dokumentation allein ersetzt keine Einweisung. Wer nicht weiß, dass er etwas nicht kann, fragt auch nicht nach.",
       "Die Geschäftsführung kennt die täglichen Arbeitsabläufe der Sachbearbeitung meist am wenigsten – sie ist die falsche Multiplikatorin."
     ],
     "erklaerungKurz": "Bei großen, verteilten Gruppen ist das Multiplikatorprinzip angemessen: Je Standort werden Schlüsselpersonen geschult, die ihre Kollegen vor Ort einweisen.",
-    "erklaerungLang": "Ab einer bestimmten Größe ist die direkte Schulung aller Anwender weder bezahlbar noch nötig.\n• Multiplikatoren sind Kollegen aus dem Fachbereich – sie kennen die Arbeitsabläufe und sind vor Ort ansprechbar.\n• Sie werden gründlicher geschult als nötig, weil sie ihr Wissen weitergeben müssen.\n• Der Preis des Verfahrens ist ein Informationsverlust auf dem Weg – dagegen helfen gute Unterlagen und eine erreichbare Rückfragemöglichkeit beim Systemhaus.\n• Ausgewählt wird nach Fachkenntnis und Ansehen in der Abteilung, nicht nach Hierarchie.\nMerke: Multiplikatoren lohnen sich bei vielen Anwendern – bei acht Personen wären sie ein Umweg.",
+    "erklaerungLang": "Ab einer bestimmten Größe ist die direkte Schulung aller Anwender weder bezahlbar noch nötig.\n• Multiplikatoren sind Kollegen aus dem Fachbereich – sie kennen die Arbeitsabläufe und sind vor Ort ansprechbar.\n• Sie werden gründlicher geschult als die übrigen Anwender, weil sie ihr Wissen weitergeben müssen.\n• Der Preis des Verfahrens ist ein Informationsverlust auf dem Weg – dagegen helfen gute Unterlagen und eine erreichbare Rückfragemöglichkeit beim Systemhaus.\n• Ausgewählt wird nach Fachkenntnis und Ansehen in der Abteilung, nicht nach Hierarchie.\nMerke: Multiplikatoren lohnen sich bei vielen Anwendern – bei acht Personen wären sie ein Umweg.",
     "verweis": "Modul 07, Abschnitt 7.6 – Multiplikatorprinzip",
     "tipp": "Vergleiche die Wege bei 120 Personen an fünf Orten nach Aufwand, Übungsmöglichkeit und Wirkung im Alltag."
   },
@@ -1901,7 +1901,7 @@
       "Eine heimliche Aufzeichnung ist unzulässig. Die Teilnehmer müssen vorher informiert sein und zustimmen."
     ],
     "erklaerungKurz": "Fernwartung braucht Zustimmung und Verschlüsselung, kleinere Gruppen und aktive Teilnehmer. Sie ersetzt nicht jeden Vor-Ort-Termin, Echtdaten gehören nicht in die Übung, und heimliche Aufzeichnungen sind unzulässig.",
-    "erklaerungLang": "Eine Einweisung aus der Ferne spart Fahrtzeit, verlangt aber mehr Sorgfalt.\n• Die Zustimmung zur Bildschirmübertragung und eine verschlüsselte Verbindung sind Pflicht („Der Kunde muss der Bildschirmübertragung vorher …“) – auf dem Bildschirm können fremde Daten sichtbar werden.\n• Kleinere Gruppen sind nötig („Die Gruppe sollte kleiner sein als …“): Ratlose Gesichter sieht man über eine Freigabe kaum, und wer nicht mitkommt, meldet sich seltener als im Raum.\n• Die Teilnehmer sollten selbst steuern („Die Teilnehmer sollten selbst die Steuerung …“) – sonst wird aus der Einweisung eine Vorführung.\n• Warum „Eine Fernwartungssitzung ersetzt jede Einweisung vor …“ nicht stimmt: Bei Hardware, Peripherie oder Arbeitsplatzergonomie führt an einem Termin vor Ort nichts vorbei.\n• Warum „Personenbezogene Echtdaten sind ideal geeignet, weil …“ nicht stimmt: Für Übungen werden Testdaten verwendet; personenbezogene Echtdaten gehören wegen Zweckbindung und Datenminimierung (Art. 5 DSGVO) nicht in eine Übung.\n• Warum „Eine Aufzeichnung der Sitzung darf ohne …“ nicht stimmt: Eine Aufzeichnung ohne Wissen der Teilnehmer ist unzulässig – sie bedarf der Information und der Zustimmung.\nMerke: Fernwartung verschiebt den Ort, nicht die Sorgfaltspflichten.",
+    "erklaerungLang": "Eine Einweisung aus der Ferne spart Fahrtzeit, verlangt aber mehr Sorgfalt.\n• Die Zustimmung zur Bildschirmübertragung und eine verschlüsselte Verbindung sind Pflicht („Der Kunde muss der Bildschirmübertragung vorher …“) – auf dem Bildschirm können fremde Daten sichtbar werden.\n• Kleinere Gruppen sind nötig („Die Gruppe sollte kleiner sein als …“): Ratlose Gesichter sieht man über eine Freigabe kaum, und wer nicht mitkommt, meldet sich seltener als im Raum.\n• Die Teilnehmer sollten selbst steuern („Die Teilnehmer sollten selbst die Steuerung …“) – sonst wird aus der Einweisung eine Vorführung.\n• Warum „Eine Fernwartungssitzung ersetzt jede Einweisung vor …“ nicht stimmt: Bei Hardware, Peripherie oder Arbeitsplatzergonomie ist ein Termin vor Ort oft nicht zu ersetzen.\n• Warum „Personenbezogene Echtdaten sind ideal geeignet, weil …“ nicht stimmt: Für Übungen werden Testdaten verwendet; personenbezogene Echtdaten gehören wegen Zweckbindung und Datenminimierung (Art. 5 DSGVO) nicht in eine Übung.\n• Warum „Eine Aufzeichnung der Sitzung darf ohne …“ nicht stimmt: Eine Aufzeichnung ohne Wissen der Teilnehmer ist unzulässig – sie bedarf der Information und der Zustimmung.\nMerke: Fernwartung verschiebt den Ort, nicht die Sorgfaltspflichten.",
     "verweis": "Modul 07, Abschnitt 7.6 – Einweisung per Fernwartung",
     "tipp": "Überlege, was am Bildschirm anders ist als im Raum: Was siehst du von den Teilnehmern nicht, und welche Rechte haben sie?"
   },
@@ -2073,7 +2073,7 @@
     "gebiet": "A4",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Drei Monate nach der Übergabe ruft der Kunde an: Eine neu eingestellte Mitarbeiterin kenne das System nicht und brauche eine Einweisung. Wie ist das vertraglich einzuordnen?",
+    "frage": "Bei einem Projekt wurde die vereinbarte Einweisung aller damaligen Anwender durchgeführt und nicht beanstandet. Drei Monate nach der Übergabe ruft der Kunde an: Eine neu eingestellte Mitarbeiterin kenne das System nicht und brauche eine Einweisung. Wie ist das vertraglich einzuordnen?",
     "optionen": [
       "Es ist eine neue, zu beauftragende Leistung – die Einweisung aus dem Projekt war erbracht",
       "Es fällt unter die Gewährleistung, weil das System ohne Einweisung nicht nutzbar ist",
@@ -2288,7 +2288,7 @@
       "Die Geräte wurden zwei Wochen nach dem vereinbarten Termin geliefert"
     ],
     "erklaerungKurz": "Schlechtleistung = richtige Sache, zu schlechte Qualität. Falschlieferung = etwas anderes als vereinbart. Minderlieferung = zu wenig. Was nie beauftragt war, ist kein Mangel, sondern eine neue Leistung.",
-    "erklaerungLang": "Bei der Abnahme entscheidet sich, was Mangel ist und was Zusatzauftrag – und damit, wer zahlt.\n• Schlechtleistung: Geliefert wurde das Vereinbarte, aber die zugesagte Eigenschaft fehlt. Der Anspruch richtet sich auf Nachbesserung.\n• Falschlieferung (aliud): Geliefert wurde etwas anderes als vereinbart. Auch ein technisch gleichwertiges Gerät eines anderen Herstellers ist ein aliud, wenn der Auftrag den Hersteller benennt.\n• Minderlieferung: Die Menge stimmt nicht. Der Rest bleibt geschuldet, die Abnahme kann unter Vorbehalt erfolgen.\n• Der Änderungswunsch ist die Abgrenzung, die in der Praxis am meisten Streit macht: Was nie beauftragt war, kann auch nicht mangelhaft sein. Er gehört in ein Angebot, nicht ins Mängelprotokoll.\nMerke: Erst gegen den Auftrag halten, dann einordnen – ohne Auftragstext gibt es keinen Mangel.",
+    "erklaerungLang": "Bei der Abnahme entscheidet sich, was Mangel ist und was Zusatzauftrag – und damit, wer zahlt.\n• Schlechtleistung: Geliefert wurde das Vereinbarte, aber die zugesagte Eigenschaft fehlt. Der Anspruch richtet sich auf Nacherfüllung, also Nachbesserung oder Ersatz.\n• Falschlieferung (aliud): Geliefert wurde etwas anderes als vereinbart. Auch ein technisch gleichwertiges Gerät eines anderen Herstellers ist ein aliud, wenn der Auftrag den Hersteller benennt.\n• Minderlieferung: Die Menge stimmt nicht. Der Rest bleibt geschuldet, die Abnahme kann unter Vorbehalt erfolgen.\n• Der Änderungswunsch ist die Abgrenzung, die in der Praxis am meisten Streit macht: Was nie beauftragt war, kann auch nicht mangelhaft sein. Er gehört in ein Angebot, nicht ins Mängelprotokoll.\nMerke: Erst gegen den Auftrag halten, dann einordnen.",
     "verweis": "Modul 07, Abschnitt 7.6 – Mängel und Mängelarten",
     "tipp": "Vergleiche jeden Befund mit dem Auftrag: Stimmt die Sache selbst, stimmt die Menge, stimmt die Güte, und war es überhaupt bestellt?"
   },
@@ -2775,7 +2775,7 @@
     "gebiet": "A4",
     "typ": "zuordnung",
     "schwierigkeit": 4,
-    "frage": "Ein Werkvertrag über eine Netzwerkinstallation ist erfüllt. Ordnen Sie jeder Fallgestaltung die zutreffende Rechtsfolge zu.",
+    "frage": "Ein Unternehmen hat per Werkvertrag eine Netzwerkinstallation bestellt. Ordnen Sie jeder Fallgestaltung die zutreffende Rechtsfolge zu.",
     "paare": [
       [
         "Der Auftraggeber unterschreibt das Protokoll und vermerkt darin einen fehlenden Kabelkanal",
@@ -2786,8 +2786,8 @@
         "Stillschweigende Abnahme, Verjährungsfrist für Mängelansprüche läuft, für damals bekannte Mängel entfällt die Nacherfüllung"
       ],
       [
-        "Der Auftragnehmer setzt eine Frist zur Abnahme, der Auftraggeber lässt sie kommentarlos verstreichen",
-        "Abnahme gilt als erfolgt, die Vergütung wird fällig, ohne dass eine Erklärung abgegeben wurde"
+        "Der Auftragnehmer setzt nach Fertigstellung eine angemessene Frist zur Abnahme, der Auftraggeber lässt sie kommentarlos verstreichen",
+        "Fiktive Abnahme: Sie gilt als erfolgt, die Vergütung wird fällig, ohne dass eine Erklärung abgegeben wurde"
       ],
       [
         "Die Hälfte der Anschlussdosen liefert kein Signal, der Auftraggeber verweigert die Unterschrift",
@@ -2802,7 +2802,7 @@
       "Abnahme unwirksam, weil sie nicht notariell beurkundet wurde"
     ],
     "erklaerungKurz": "Abnahme unter Vorbehalt erhält Ansprüche, Nutzung ohne Rüge wirkt als stillschweigende Abnahme, Fristablauf als fiktive Abnahme. Bei wesentlichen Mängeln darf die Abnahme verweigert werden.",
-    "erklaerungLang": "Die Aufgabe verlangt, fünf Sachverhalte auseinanderzuhalten, die alle „irgendwie Abnahme“ sind.\n• Der Vorbehalt im Protokoll ist der Normalfall bei unwesentlichen Mängeln: Abnahme wirksam, Anspruch bleibt.\n• Die stillschweigende Abnahme entsteht aus dem Verhalten – wer acht Wochen produktiv nutzt und schweigt, billigt.\n• Die fiktive Abnahme knüpft an eine Fristsetzung des Auftragnehmers an; Schweigen wirkt hier wie Zustimmung.\n• Verweigert werden darf die Abnahme nur bei WESENTLICHEN Mängeln – die Hälfte ohne Signal ist ein solcher.\n• Beim verdeckten Mangel bleibt der Anspruch, aber die Beweislast kehrt sich mit der Abnahme um.\nMerke: Nicht die Unterschrift entscheidet über die Abnahme, sondern das Verhalten und die Wesentlichkeit des Mangels.",
+    "erklaerungLang": "Die Aufgabe verlangt, fünf Sachverhalte auseinanderzuhalten, die alle „irgendwie Abnahme“ sind.\n• Der Vorbehalt im Protokoll ist der Normalfall bei unwesentlichen Mängeln: Abnahme wirksam, Anspruch bleibt.\n• Die stillschweigende Abnahme entsteht aus dem Verhalten – wer acht Wochen produktiv nutzt und schweigt, billigt.\n• Die fiktive Abnahme knüpft an eine Fristsetzung des Auftragnehmers an; Schweigen wirkt hier wie Zustimmung.\n• Verweigert werden darf die Abnahme nur bei WESENTLICHEN Mängeln – die Hälfte ohne Signal ist ein solcher.\n• Beim verdeckten Mangel bleibt der Anspruch, aber die Beweislast kehrt sich mit der Abnahme um.\nMerke: Abnahme braucht nicht immer eine Unterschrift: Auch Verhalten oder Fristablauf können sie bewirken.",
     "verweis": "Modul 07, Abschnitt 7.6 – Abnahmeformen und Rechtsfolgen (§§ 640, 641 BGB)",
     "tipp": "Frage je Fall: Hat der Auftraggeber etwas erklärt, geschwiegen oder abgelehnt? Und wusste er vom Mangel oder konnte er ihn nicht sehen?"
   },
