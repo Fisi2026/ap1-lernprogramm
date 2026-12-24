@@ -3002,3 +3002,23 @@ M05-114	berichtigt	Z418: Vier Kostenarten stimmen; Fehlerkosten sind schwer, nic
 M06-045	berichtigt	Z418: (6 − 2) · 4 = 16 TB und zwei Platten nachgerechnet; Reserve beim Rebuild gilt nur nach einem Ausfall; „max. 2“ ergänzt.
 M06-092	berichtigt	Z418: 4 und 6 Platten, 2 mehr, 240 EUR nachgerechnet; „4 Stück“ galt als falsch.
 M06-312	bestaetigt	Z418: Art. 32 mit technischen und organisatorischen Maßnahmen blind gleich zugeordnet.
+M06-313	berichtigt	Z419: 72 Stunden, Art. 33 und Bekanntwerden blind gleich; „33 Abs. 1“ und „Feststellen“ zählen jetzt.
+M06-552	bestaetigt	Z419: 18, 15, 12 und 9 TB blind gleich gerechnet, Zahlwörter bleiben außen vor.
+M06-943	bestaetigt	Z419: Zwei-Faktor, Hash und Salt blind gleich; Pepper und Verschlüsselung bleiben falsch.
+M06-989	berichtigt	Z419: 2.000 + 2.400 MB = 4,4 GB blind gleich; die Frage nennt jetzt die bepunkteten Zwischenwerte.
+M06-990	bestaetigt	Z419: 15, 30, 45, 60 und 150 GB blind gleich; mit Vollsicherung 330 GB gibt es keine vollen Punkte.
+M06-994	berichtigt	Z419: 90, 290, 1.160 GB und 1,16 TB blind gleich; die Frage nennt jetzt die bepunkteten Zwischenwerte.
+M06-997	berichtigt	Z419: Drei Sicherungsarten blind richtig zugeordnet; „Gesamt-“, „Zuwachs-“ und „Differenzsicherung“ zählen jetzt.
+M06-998	berichtigt	Z419: Vertraulichkeit und Verfügbarkeit blind gleich; „Zugriff nur für Berechtigte“ und „Batteriepuffer“ zählen jetzt.
+M06-999	berichtigt	Z419: 6 TB und 4 TB blind gleich; „P+Q“ zählt jetzt, Parität auf eigener Platte bleibt bekannte Grenze.
+M07-010	bestaetigt	Z419: 4.320 € und 120 % blind gleich; Plan durch Ist (83,33 %) fällt durch.
+M07-314	bestaetigt	Z419: 30.000 € und 75 % blind gleich; vertauschte Vorzeichen (95 %) bekommen nur Folgepunkte.
+M07-984	bestaetigt	Z419: 26,28 h und 1.576,8 min blind gleich; 26 h 28 min als Lesefehler zählt nicht voll.
+M07-985	bestaetigt	Z419: 4.500 € und 110 % blind gleich; „T€“ und „v.H.“ liest nur der App-Code nicht.
+M07-986	bestaetigt	Z419: 8,76 h blind gleich; Faktor 0,01 (87,6 h) bekommt nur die Jahresstunden.
+M07-987	bestaetigt	Z419: 2.400 € unter 3.500 € blind gleich; wer die Obergrenze einsetzt, bekommt keine vollen Punkte.
+M07-988	bestaetigt	Z419: 3.360 € auf 3.000 € gedeckelt, blind gleich; ohne Deckelung fehlt der Ergebnispunkt.
+M07-989	bestaetigt	Z419: 43.200 min und 21,6 min blind gleich; 31 Tage oder Faktor 0,005 fallen im Ergebnis durch.
+M07-990	bestaetigt	Z419: 720 h, 1,44 h und 86,4 min blind gleich; 104 min als Lesefehler fällt durch.
+M07-997	bestaetigt	Z419: 216 min erlaubt, 84 min darüber, blind gleich; 5 h als 500 min fällt durch.
+M07-998	bestaetigt	Z419: 24 h, 1.440 € und 1.713,60 € blind gleich; nur die Umsatzsteuer als Ergebnis zählt nicht voll.

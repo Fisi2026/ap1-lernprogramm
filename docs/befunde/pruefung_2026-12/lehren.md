@@ -197,3 +197,5 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Diagramm: Name aus dem Fragetext fehlt in der Liste** (Z451: M04-871 „Medien zurückgeben“): Bei jedem Diagramm die Wörter der Frage in Einzahl und Mehrzahl durch `DIAGRAMM.bewerte` schicken. Poolweit noch nicht nachgesucht.
 - **„immer“ und „erst wenn“ bei Mängelrechten** (Z455: M07-231): Nacherfüllung geht grundsätzlich vor, § 323 Abs. 2 und § 636 BGB kennen Ausnahmen. Rücktritt nur bei erheblichem Mangel. Poolweit noch nicht nachgesucht.
 - **Schalter des anderen Betriebssystems** (Z418: M04-975 `ping -c 4` unter Windows): Bei jeder Windows-Aufgabe den Linux-Schalter und umgekehrt mitmessen. Poolweit noch nicht nachgesucht.
+- erledigt (Z419): M06-989 und M06-994 nennen jetzt die bepunkteten Zwischenwerte.
+- **Zusammengesetzte Zeit als Ergebnis** (Z419: M07-986, M07-989, M07-990, M07-997): „21 min 36 s“ statt „21,6 min“ liest das Ergebnisfeld nicht. Steht in `fuer_c.md`; bei Zeitrechnungen immer mitmessen.

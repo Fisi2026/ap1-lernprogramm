@@ -8326,10 +8326,16 @@
     "luecken": [
       [
         "72",
-        "zweiundsiebzig"
+        "zweiundsiebzig",
+        "72 Stunden",
+        "72 h"
       ],
       [
-        "33"
+        "33",
+        "33 Abs. 1",
+        "33 Absatz 1",
+        "33 (1)",
+        "dreiunddreißig"
       ],
       [
         "Bekanntwerden",
@@ -8340,7 +8346,11 @@
         "Kenntniserlangen",
         "Kenntnis",
         "Entdeckung",
-        "Entdecken"
+        "Entdecken",
+        "Feststellen",
+        "Feststellung",
+        "Bemerken",
+        "Erkennen"
       ]
     ],
     "erklaerungKurz": "Meldung an die Aufsichtsbehörde unverzüglich, möglichst binnen 72 Stunden nach Bekanntwerden, Art. 33 DSGVO.",
@@ -9888,7 +9898,7 @@
     "gebiet": "A3",
     "typ": "rechenweg",
     "schwierigkeit": 3,
-    "frage": "Jeden Sonntag läuft ein Vollbackup von 200 GB, von Montag bis Samstag täglich ein inkrementelles Backup von je 15 GB. Alle Sicherungen werden vier Wochen aufbewahrt. Berechne den Speicherbedarf in TB (1 TB = 1.000 GB).",
+    "frage": "Jeden Sonntag läuft ein Vollbackup von 200 GB, von Montag bis Samstag täglich ein inkrementelles Backup von je 15 GB. Alle Sicherungen werden vier Wochen aufbewahrt. Berechne in GB den Bedarf der inkrementellen Backups je Woche, aller Backups je Woche und für vier Wochen und gib den gesamten Speicherbedarf in TB an (1 TB = 1.000 GB).",
     "einheit": "TB",
     "zwischen": [
       {
@@ -10344,7 +10354,8 @@
               "vollständige Sicherung",
               "volle Sicherung",
               "Full Backup",
-              "komplette Sicherung"
+              "komplette Sicherung",
+              "Gesamtsicherung"
             ]
           ],
           "muster": "Vollsicherung"
@@ -10369,7 +10380,8 @@
           "begriffe": [
             [
               "inkrementell",
-              "incremental"
+              "incremental",
+              "Zuwachssicherung"
             ]
           ],
           "muster": "inkrementelle Sicherung"
@@ -10395,7 +10407,8 @@
             [
               "differenziell",
               "differentielle",
-              "differential"
+              "differential",
+              "Differenzsicherung"
             ]
           ],
           "muster": "differenzielle Sicherung"
@@ -10484,7 +10497,11 @@
               "Rechtekonzept",
               "Rechtevergabe",
               "Zugriffe beschränken",
-              "Zwei-Faktor-Authentisierung"
+              "Zwei-Faktor-Authentisierung",
+              "nur Berechtigte",
+              "nur für Berechtigte",
+              "Passwort setzen",
+              "Passwort vergeben"
             ]
           ],
           "muster": "Verschlüsselung der Daten"
@@ -10516,7 +10533,9 @@
               "Stromgenerator",
               "Dieselgenerator",
               "Dieselaggregat",
-              "Ersatzstrom"
+              "Ersatzstrom",
+              "unabhängige Stromversorgung",
+              "Batteriepuffer"
             ]
           ],
           "muster": "USV einsetzen"
@@ -10624,7 +10643,8 @@
               "2x",
               "2 fache",
               "dual",
-              "zweimal"
+              "zweimal",
+              "P+Q"
             ],
             "Parität"
           ],
@@ -10726,7 +10746,7 @@
     "gebiet": "A3",
     "typ": "rechenweg",
     "schwierigkeit": 3,
-    "frage": "Die Kuhlmann Modevertrieb GmbH sichert jeden Sonntag vollständig (500 MB) und von Montag bis Freitag differenziell (je 120 MB). Alle Sicherungen werden 28 Tage aufbewahrt. Berechne den Speicherbedarf in GB (1 GB = 1.000 MB).",
+    "frage": "Die Kuhlmann Modevertrieb GmbH sichert jeden Sonntag vollständig (500 MB) und von Montag bis Freitag differenziell (je 120 MB). Alle Sicherungen werden 28 Tage aufbewahrt. Berechne den Speicher der Vollsicherungen in MB, die Anzahl und den Speicher der differenziellen Sicherungen in MB und den gesamten Speicherbedarf in GB (1 GB = 1.000 MB).",
     "einheit": "GB",
     "zwischen": [
       {

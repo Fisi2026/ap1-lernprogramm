@@ -256,3 +256,4 @@
 - Z418, M05-114: „Bewertungskosten“ für Prüfkosten gilt weiter als falsch, kein Beleg im Suchergebnis (https://www.haufe.de/id/beitrag/qualitaetskosten-HI571728.html). Empfehlung: aufnehmen, wenn eine Quelle das Wort nennt.
 - Z418, M04-975 und M04-978: PowerShell-Befehle bleiben falsch, weil der Fragetext die Eingabeaufforderung verlangt; andere Windows-Fragen nehmen sie an. Empfehlung: so lassen.
 - Z418, bekannte Grenze M04-989: SQL mit Tabellenkürzel oder `LIKE` erkennt die App nicht von selbst, der Lerner bestätigt neben der Musterlösung.
+- Z419, bekannte Grenze M06-999: „Parität auf einer eigenen Platte“ (das wäre RAID 4) zählt bei RAID 5 und 6 voll. „Parität“ allein ist auf die Frage nach dem Prinzip richtig, darum nicht enger gefasst. Empfehlung: so lassen.
