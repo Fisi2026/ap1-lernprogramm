@@ -3168,3 +3168,42 @@ M07-051	bestaetigt	Z489: gemessen: Tippfehler 0,67 und 0,83, umständlich 0,67, 
 M07-104	bestaetigt	Z489: gemessen: Tippfehler 1 und 1, umständlich 0,67, fast richtig 0,67 und 0,67. Wörter um die Zahl im Ergebnisfeld („also 480 € muss man blechen“) liest die App nicht; steht in fuer_c.md.
 M07-112	berichtigt	Z489: „die Neuerung im Umfeld weitertragen“ galt nicht als Weitergabe; ergänzt. gemessen: Tippfehler 1 und 1, umständlich 1, fast richtig 0,67 und 0.
 M07-113	berichtigt	Z489: „was es monatlich kostet“ galt nicht als Preis; ergänzt. gemessen: Tippfehler 1 und 0,8, umständlich 1, fast richtig 0 und 0,4.
+M03-507	bestaetigt	Z427: 680 W, 816 W, 1.166 VA und 1.834 VA frei; auch mit den größten Werten (2.563 VA) reicht die USV mit 3.000 VA.
+M03-601	bestaetigt	Z427: Ressourcen, Plattform und fertige Anwendung sind IaaS, PaaS und SaaS; jede andere Reihenfolge vertauscht mindestens zwei Dienste.
+M03-602	berichtigt	Z427: „hohe Performance“ stand bei Typ 1 und passte auch zur Zeile „Performance-Vorteil“.
+M03-604	berichtigt	Z427: Die Antwort mit vertauschtem CapEx und OpEx widersprach zusätzlich dem Fragetext und fiel ohne Fachwissen weg.
+M03-607	bestaetigt	Z427: NTFS mit Rechten, ext4 als Linux-Standard und die Grenze von FAT32 stimmen; Journaling haben auch ext4 und XFS.
+M03-611	bestaetigt	Z427: Nicht nur Farbe, Alt-Texte mit Screenreader und Tastaturbedienung passen je zu genau einer Einschränkung.
+M03-613	bestaetigt	Z427: n, ac und ax gehören zu Wi-Fi 4, 5 und 6; 802.11g wäre die Generation davor.
+M03-621	berichtigt	Z427: Alle falschen Antworten nannten System Y; eine nennt jetzt System X mit einer falschen Begründung zum Netzteil.
+M03-622	berichtigt	Z427: Die Anforderungen fehlten im Fragetext, „erfüllt die technischen Anforderungen“ war nicht prüfbar.
+M03-624	bestaetigt	Z427: Viele gleichzeitige Zugriffe der virtuellen Maschinen nutzen die Warteschlangen von NVMe; Büro, Spiel und Archiv warten kaum auf den Datenträger.
+M03-625	berichtigt	Z427: Blind fehlte die NVMe-SSD, weil „beheben“ Ursache oder Folge meinen konnte; die Frage nennt jetzt den Maßstab.
+M03-627	berichtigt	Z427: Schritt 2 verriet mit „gibt nur 1.600 Euro frei“ die Empfehlung aus Schritt 1.
+M03-628	berichtigt	Z427: Schritt 2 nannte die 650 W, nach denen Schritt 1 fragt.
+M03-629	bestaetigt	Z427: 551 W × 1,25 = 688,75 W; auch mit 25 % freier Nennleistung (735 W) bleibt es bei 750 W.
+M03-630	berichtigt	Z427: „Threads“ im Fragetext verriet „Multithreading“; „System B“ gehörte zu einer anderen Frage.
+M03-701	berichtigt	Z427: „Steckplatz“ stand in Frage und Bild nur am Ziel; Bild angesehen, die Zone passt.
+M03-702	bestaetigt	Z427: Alle fünf Leitungen im Bild enden am Switch; ohne Server reden die PCs weiter miteinander.
+M03-703	bestaetigt	Z427: TCP, UDP und Ports liegen auf Schicht 4; die Zone deckt im Bild genau diese Zeile.
+M03-704	bestaetigt	Z427: Nur der Laserdrucker heizt eine Fixiereinheit; Server, Switch und NAS gehören an die USV.
+M03-705	bestaetigt	Z427: Quadrat, vier lange Streifen, breiter Steckplatz und kleine Buchsen sind im Bild klar zu unterscheiden.
+M03-706	bestaetigt	Z427: Mittelknoten, gemeinsame Leitung und Kreis zeigen Stern, Bus und Ring; Baum und Mesh kommen im Bild nicht vor.
+M03-707	bestaetigt	Z427: Die vier Nummern zeigen auf Blicklinie, Ellenbogen, Oberkante und Knie; 20–30 cm wären zu nah.
+M03-709	bestaetigt	Z427: 8 × 10^12 ÷ 2^40 = 7,28 TiB, das ist weniger als 7,4 TiB Archiv; 7,5 TiB reichen.
+M03-715	bestaetigt	Z427: 4.800 ÷ 0,25 = 19.200; bei genau dieser Zahl kosten beide gleich viel, darum „mehr als“.
+M03-717	bestaetigt	Z427: 900.000 − 540.000 = 360.000 EUR; die Summe 1.440.000 EUR ist der typische Vorzeichenfehler.
+M03-721	bestaetigt	Z427: 10^12 ÷ 2^30 = 931,3 GiB; der MBR mit 512 Byte erklärt keine 7 %.
+M03-722	bestaetigt	Z427: 1.024 und 1.000 Byte, Gibi für 2^30 und Tebi für 2^40; keine Lücke ist vertauschbar.
+M03-723	berichtigt	Z427: 465,66 GiB wären gerundet 466, angeboten ist 465; die Frage sagt jetzt „abgerundet“.
+M03-725	bestaetigt	Z427: 2^30 Bit, 10^9 Bit/s, 59,6 GiB und 8 Mbit nachgerechnet; KiB ist größer als kB.
+M03-726	bestaetigt	Z427: Für 1 TB 931,3 GiB; der genannte Fehler ergibt 1.000 und ist klar verschieden.
+M03-727	bestaetigt	Z427: 100 MB × 8 = 800 Mbit; mit dem falschen Teilen kämen 12,5 heraus.
+M03-742	bestaetigt	Z427: Eingekaufter Support ist Vorleistung, der eigene Anteil sinkt; über die Qualität sagt das nichts.
+M03-744	bestaetigt	Z427: Große 3D-Modelle brauchen Grafikkarte, RAM und SSD; HDD, Mini-Gehäuse und 100 Mbit/s bremsen.
+M03-745	bestaetigt	Z427: Cat 6a, PoE und Switch auf Schicht 2 stimmen; ein Repeater verstärkt nur, intern reicht eine private Adresse.
+M03-746	berichtigt	Z427: Ein USB-Hub bindet weder Monitor noch LAN an, und ohne Notebook ist die Docking-Station kein Standard.
+M03-747	bestaetigt	Z427: Das Aggregat braucht Anlaufzeit, 1 HE sind 44,45 mm, die Dauerwärme führt nur die Klimaanlage ab.
+M03-760	bestaetigt	Z427: 100 W × 2.000 h = 200 kWh, bei 0,25 EUR sind das 50,00 EUR; ohne ÷ 1.000 das Tausendfache.
+M03-761	bestaetigt	Z427: 4 Mbit/s × 600 s ÷ 8 = 0,30 GB; dezimale Rechnung und Rundung stehen in der Aufgabe.
+M03-770	bestaetigt	Z427: Strom und Garantie kosten über die Jahre Geld, das erfasst nur die TCO; einzeln betrachtet fehlt immer eine Kostenart.

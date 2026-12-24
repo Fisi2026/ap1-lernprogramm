@@ -209,3 +209,5 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Umgangssprachliches Verb neben einem Alltagswort** (Z489: „abraucht“ neben „braucht“): Neue Begriffe immer mit `verwechslung.pool.test.ts` prüfen.
 - **„RAID0“ ohne Leerzeichen als Begriff** (Z489: M06-545): Die Tippfehler-Toleranz setzt es mit „RAID10“ gleich. Kürzel mit Ziffer nie ohne Leerzeichen eintragen.
 - **Sperre im Rechenweg bei leerem Ergebnisfeld** (Z489): Jede Änderung an `rechenweg.ts` auch mit leerem und mit unlesbarem Ergebnis messen, nicht nur mit falschem.
+- **„Maßnahme behebt einen Engpass“ ohne Maßstab** (Z427: M03-625): Ist eine Last die Folge einer anderen, bleibt offen, ob beide zählen. In der Frage sagen, woran gemessen wird.
+- **Fragetext verweist auf „System A“ oder „System B“ einer anderen Frage** (Z427: M03-630): Jede Frage steht für sich. Poolweit noch nicht nachgesucht.

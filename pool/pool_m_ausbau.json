@@ -92,9 +92,9 @@
     "gebiet": "A2",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "Ein neuer Facharbeitsplatz bei Melsunger Facharztzentrum wird ausgestattet. Welche Komponente gehört zu einer modernen Arbeitsplatz-Ausstattung standardmäßig dazu?",
+    "frage": "Im Melsunger Facharztzentrum wird ein neuer Arbeitsplatz mit Notebook ausgestattet. Welche Komponente gehört zu einer modernen Arbeitsplatz-Ausstattung standardmäßig dazu?",
     "optionen": [
-      "Eine Docking-Station oder ein USB-Hub zur Verbindung von externen Geräten (Monitor, Drucker, Netzwerk)",
+      "Eine Docking-Station zum Anschluss von externen Geräten und Netzwerk (Monitor, Tastatur, Drucker, LAN)",
       "Ein eigener lokaler Dateiserver im Schrank neben dem jeweiligen Arbeitsplatz",
       "Ein dedizierter Internetrouter unter dem Schreibtisch jedes einzelnen Arbeitsplatzes",
       "Eine eigene USV (unterbrechungsfreie Stromversorgung) für jeden einzelnen Arbeitsplatzrechner im Büro und im Lager"
@@ -106,8 +106,8 @@
       "Ein Router unter dem Schreibtisch ist nicht notwendig; zentrale Netzwerk-Infrastruktur ist Standard.",
       "USV ist nur für kritische Systeme (Server, Switche) sinnvoll, nicht für jeden Arbeitsplatz."
     ],
-    "erklaerungKurz": "Docking-Stationen verbinden Laptops oder Thin Clients mit Peripherie (Monitor, Tastatur, Drucker, Netzwerk) und sind in modernen Büros Standard.",
-    "erklaerungLang": "Bei der Ausstattung von Facharbeitsplätzen ist die Docking-Station eine Standardkomponente. Sie ermöglicht es, einen Laptop oder Thin Client schnell an mehrere Peripheriegeräte anzuschließen: externen Monitor (HDMI/DisplayPort), Tastatur, Maus, Drucker, und vor allem auch Netzwerkanbindung (RJ45). Dies verbessert Ergonomie und Produktivität. Dateiserver lokal zu installieren ist unwirtschaftlich und nicht skalierbar. Router gehören zur zentralen Infrastruktur. Eine USV ist eine Schutzmaßnahme für kritische Serversysteme, nicht für einzelne Arbeitsplätze.",
+    "erklaerungKurz": "Docking-Stationen verbinden Notebooks mit Peripherie (Monitor, Tastatur, Drucker, Netzwerk) und sind in modernen Büros Standard.",
+    "erklaerungLang": "Bei Arbeitsplätzen mit Notebook ist die Docking-Station eine Standardkomponente. Sie ermöglicht es, ein Notebook schnell an mehrere Peripheriegeräte anzuschließen: externen Monitor (HDMI/DisplayPort), Tastatur, Maus, Drucker, und vor allem auch Netzwerkanbindung (RJ45). Dies verbessert Ergonomie und Produktivität. Dateiserver lokal zu installieren ist unwirtschaftlich und nicht skalierbar. Router gehören zur zentralen Infrastruktur. Eine USV ist eine Schutzmaßnahme für kritische Serversysteme, nicht für einzelne Arbeitsplätze.",
     "verweis": "Modul 03, Abschnitt 3.1 Netzwerk- und Arbeitsplatz-Ausstattung",
     "wissenspunkt": {
       "id": "M03-arbeitsplatz-ausstattung",

@@ -1904,14 +1904,14 @@
     "optionen": [
       "System X, weil RAM, VRAM und NVMe-SSD die CAD-Anforderungen decken und es im Budget bleibt",
       "System Y, weil die doppelte Kernzahl jede CAD-Anwendung am stärksten beschleunigt und es billiger ist",
-      "System Y, weil eine größere SSD für CAD wichtiger ist als Arbeitsspeicher und Grafikspeicher",
+      "System X, weil das Netzteil mit 650 W die 3D-Darstellung schneller berechnet als eines mit 500 W",
       "System Y, weil 16 Kerne und die größere SSD bei mehreren Anwendungen mehr bringen als VRAM"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
       "Falsch: Mehr Kerne helfen nur, wenn die Arbeit parallel läuft. Mit 16 GB RAM und 4 GB VRAM bleiben Speicher und Grafik der Engpass.",
-      "Falsch: Die Kapazität der SSD entscheidet nicht über flüssige 3D-Darstellung; 16 GB RAM und 4 GB VRAM sind für große Baugruppen zu knapp.",
+      "Falsch: Ein Netzteil liefert nur den Strom und rechnet nichts. Für System X sprechen RAM, Grafikspeicher und NVMe-SSD.",
       "Bei großen 3D-Baugruppen begrenzen RAM und VRAM; 16 GB RAM und 4 GB VRAM reichen hier nicht."
     ],
     "erklaerungKurz": "System X erfüllt die Engpass-Komponenten für CAD (32 GB RAM, 12 GB VRAM, NVMe) und bleibt mit 1.540 Euro im Budget; System Y hat zwar mehr Kerne, aber zu wenig RAM und VRAM.",
@@ -1936,7 +1936,7 @@
     "id": "M03-622",
     "typ": "mtf",
     "schwierigkeit": 3,
-    "frage": "CAD-Arbeitsplatz mit Budget 1.600 Euro. System A: 6 Kerne / 12 Threads, 16 GB RAM, 1-TB-SSD mit rund 550 MB/s, 4 GB Grafikspeicher, 400 W, 950 Euro. System B: 12 Kerne / 24 Threads, 32 GB RAM, 1-TB-NVMe-SSD, 12 GB Grafikspeicher, 750 W, 1.850 Euro. Bewerte die Aussagen jeweils als wahr oder falsch.",
+    "frage": "CAD-Arbeitsplatz mit Budget 1.600 Euro (große CAD-Modelle, mehrere Anwendungen gleichzeitig, zwei hochauflösende Monitore). System A: 6 Kerne / 12 Threads, 16 GB RAM, 1-TB-SSD mit rund 550 MB/s, 4 GB Grafikspeicher, 400 W, 950 Euro. System B: 12 Kerne / 24 Threads, 32 GB RAM, 1-TB-NVMe-SSD, 12 GB Grafikspeicher, 750 W, 1.850 Euro. Bewerte die Aussagen jeweils als wahr oder falsch.",
     "aussagen": [
       {
         "text": "System A liegt im Budget, deckt aber die Anforderung „große CAD-Modelle und mehrere Anwendungen gleichzeitig“ mit 16 GB RAM nur unzureichend ab.",
@@ -2061,7 +2061,7 @@
     "id": "M03-625",
     "typ": "mehrfach",
     "schwierigkeit": 3,
-    "frage": "Bei der Hollmann Gerätebau GmbH wird ein CAD-Arbeitsplatz der Entwicklung (16 Kerne, 16 GB RAM, SSD mit rund 550 MB/s, Grafikkarte mit 4 GB Grafikspeicher) sehr langsam, sobald drei Baugruppen gleichzeitig geöffnet sind. Der Task-Manager zeigt: CPU 35 %, Arbeitsspeicher 97 %, Datenträger 100 %, GPU-Speicher 3,9 von 4 GB. Welche Maßnahmen beheben einen Engpass? (Mehrere Antworten richtig)",
+    "frage": "Bei der Hollmann Gerätebau GmbH wird ein CAD-Arbeitsplatz der Entwicklung (16 Kerne, 16 GB RAM, SSD mit rund 550 MB/s, Grafikkarte mit 4 GB Grafikspeicher) sehr langsam, sobald drei Baugruppen gleichzeitig geöffnet sind. Der Task-Manager zeigt: CPU 35 %, Arbeitsspeicher 97 %, Datenträger 100 %, GPU-Speicher 3,9 von 4 GB. Welche Maßnahmen entlasten eine Komponente, die laut Messwerten an ihrer Grenze läuft, ohne einen anderen Engpass zu verschärfen? (Mehrere Antworten richtig)",
     "optionen": [
       "Arbeitsspeicher auf 32 GB oder mehr erweitern, damit nicht mehr ausgelagert wird",
       "Grafikkarte mit mehr Grafikspeicher einsetzen, weil der vorhandene voll ist",
@@ -2141,7 +2141,7 @@
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
     "verweis": "Modul 03, Abschnitt 3.3 – Hardwareplanung: SATA vs. NVMe, Engpässe, Netzteil",
-    "tipp": "Vergleiche jedes Angebot Punkt für Punkt mit dem Bedarf im Text. Überlege im zweiten Schritt, welche Lücke mit dem Geld zuerst zu schließen ist.",
+    "tipp": "Vergleiche jedes Angebot Punkt für Punkt mit dem Bedarf im Text. Überlege im zweiten Schritt, welche Lücke zuerst zu schließen ist.",
     "id": "M03-627",
     "typ": "szenario2",
     "schwierigkeit": 3,
@@ -2156,7 +2156,7 @@
       "loesungIndex": 0
     },
     "schritt2": {
-      "frage": "Die IT-Leitung gibt nur 1.600 Euro frei; Angebot 1 soll aufgerüstet werden. Welche Aufrüstung hat Vorrang?",
+      "frage": "Angenommen, ein Rechner wie Angebot 1 ist schon im Haus und soll für diesen Bedarf aufgerüstet werden. Welche Aufrüstung hat Vorrang?",
       "optionen": [
         "Arbeitsspeicher auf 32 GB und eine Grafikkarte mit mehr VRAM – samt passend größerem Netzteil",
         "Nur eine CPU mit mehr Kernen, weil sie die Engpässe bei Arbeitsspeicher und Grafik vollständig ausgleicht",
@@ -2169,8 +2169,8 @@
       "Ein System im Budget, das die Anforderungen verfehlt, ist eine Fehlinvestition.",
       "Eine SSD ersetzt weder Arbeitsspeicher noch Grafikspeicher – Angebot 1 erfüllt die CAD-Anforderungen nicht."
     ],
-    "erklaerungKurz": "Angebot 1 verfehlt die CAD-Anforderungen (RAM, VRAM, SATA), Angebot 2 liegt 250 Euro über dem Budget. Ohne Freigabe wird Angebot 1 gezielt bei RAM und VRAM aufgerüstet – mit Blick auf das Netzteil.",
-    "erklaerungLang": "Erst Anforderungen, dann Budget.\n• Angebot 1 ist bei Arbeitsspeicher, Grafikspeicher und Datenträger zu schwach; Angebot 2 erfüllt alles, kostet aber 250 Euro mehr – das wird begründet zur Freigabe vorgelegt.\n• Bleibt es bei 1.600 Euro, wird Angebot 1 dort aufgerüstet, wo die Engpässe liegen: RAM auf 32 GB und eine Grafikkarte mit mehr VRAM; die stärkere Grafikkarte verlangt ein größeres Netzteil.\n• Mehr Kerne oder nur eine schnellere SSD beheben diese beiden Engpässe nicht.\nMerke: Aufrüsten dort, wo der Engpass liegt – und das Netzteil mitdenken.",
+    "erklaerungKurz": "Angebot 1 verfehlt die CAD-Anforderungen (RAM, VRAM, SATA), Angebot 2 liegt 250 Euro über dem Budget. Ein Rechner wie Angebot 1 wird gezielt bei RAM und VRAM aufgerüstet – mit Blick auf das Netzteil.",
+    "erklaerungLang": "Erst Anforderungen, dann Budget.\n• Angebot 1 ist bei Arbeitsspeicher, Grafikspeicher und Datenträger zu schwach; Angebot 2 erfüllt alles, kostet aber 250 Euro mehr – das wird begründet zur Freigabe vorgelegt.\n• Ein Rechner wie Angebot 1 wird dort aufgerüstet, wo die Engpässe liegen: RAM auf 32 GB und eine Grafikkarte mit mehr VRAM; die stärkere Grafikkarte verlangt ein größeres Netzteil.\n• Mehr Kerne oder nur eine schnellere SSD beheben diese beiden Engpässe nicht.\nMerke: Aufrüsten dort, wo der Engpass liegt – und das Netzteil mitdenken.",
     "wissenspunkt": {
       "id": "M03-leistungsbewertung",
       "naehe": "kern"
@@ -2203,10 +2203,10 @@
       "loesungIndex": 0
     },
     "schritt2": {
-      "frage": "Zur Wahl stehen zwei 650-W-Netzteile: 80 PLUS Bronze und 80 PLUS Gold. Was sagt das Siegel aus?",
+      "frage": "Zur Wahl stehen zwei Netzteile gleicher Nennleistung: 80 PLUS Bronze und 80 PLUS Gold. Was sagt das Siegel aus?",
       "optionen": [
         "Gold hat den höheren Wirkungsgrad, also weniger Abwärme und geringere Stromkosten bei gleicher Leistung",
-        "Gold liefert mehr Ausgangsleistung als Bronze, obwohl beide Netzteile mit jeweils 650 W angegeben werden",
+        "Gold liefert unter Last mehr Ausgangsleistung als Bronze, auch wenn auf beiden Typenschildern derselbe Wert steht",
         "Gold steht für eine längere Herstellergarantie und eine höhere Lebensdauer der Bauteile"
       ],
       "loesungIndex": 0
@@ -2274,7 +2274,7 @@
     "id": "M03-630",
     "typ": "dropdown",
     "schwierigkeit": 2,
-    "frage": "System B hat eine CPU mit 12 Kernen und 24 Threads. Die doppelte Zahl an Threads entsteht durch ___. Sie hilft vor allem, wenn ___.",
+    "frage": "Ein Rechner hat eine CPU mit 12 Kernen, das Betriebssystem zeigt aber 24 logische Prozessoren an. Die doppelte Zahl entsteht durch ___. Das hilft vor allem, wenn ___.",
     "luecken": [
       {
         "optionen": [

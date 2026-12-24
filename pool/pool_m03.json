@@ -9649,7 +9649,7 @@
     "paare": [
       [
         "Hypervisor Typ 1 (Bare Metal)",
-        "Läuft direkt auf Hardware, hohe Performance, z. B. VMware ESXi, Hyper-V, KVM"
+        "Läuft direkt auf der Hardware, z. B. VMware ESXi, Hyper-V, KVM"
       ],
       [
         "Hypervisor Typ 2 (Hosted)",
@@ -9884,18 +9884,18 @@
     "gebiet": "A2",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Ein Unternehmen mit sensiblen Finanzdaten muss wählen: (1) Public Cloud (AWS, Azure) – niedrige Kosten, aber Daten auf gemeinsamen Servern von Fremdfirmen; (2) Private Cloud – hohe Sicherheit, nur eigene Infrastruktur, aber hohe Investitions- und Betriebskosten; (3) Hybrid Cloud – sensible Daten im eigenen Rechenzentrum, weniger kritische Workloads in Public Cloud. Welches Kostenmodell und Sicherheitsansatz charakterisiert Hybrid Cloud korrekt?",
+    "frage": "Ein Unternehmen mit sensiblen Finanzdaten muss wählen: (1) Public Cloud (AWS, Azure) – niedrige Kosten, aber Daten auf gemeinsamen Servern von Fremdfirmen; (2) Private Cloud – hohe Sicherheit, nur eigene Infrastruktur, aber hohe Investitions- und Betriebskosten; (3) Hybrid Cloud – sensible Daten im eigenen Rechenzentrum, weniger kritische Workloads in Public Cloud. Welches Kostenmodell und welcher Sicherheitsansatz kennzeichnen die Hybrid Cloud?",
     "optionen": [
       "Hohe anfängliche Kapitalausgaben (CapEx) bei gleichzeitig vollständiger Abhängigkeit von der Public Cloud.",
       "Gemischte Kosten (CapEx für Private + OpEx für Public) + Segmentierter Datenschutz (kritische Daten lokal, Rest outsourced).",
-      "Gemischte Kosten (OpEx für Private + CapEx für Public) + Segmentierter Datenschutz (kritische Daten in der Public Cloud, Rest lokal)",
+      "Gemischte Kosten (OpEx für Private + CapEx für Public) + Segmentierter Datenschutz (kritische Daten lokal, alles Übrige beim Anbieter)",
       "Überwiegend OpEx und hohe Flexibilität, wobei auch die sensiblen Finanzdaten vollständig vom Public-Cloud-Anbieter verwaltet werden"
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
       "Die Hybrid Cloud senkt den CapEx-Anteil, statt ihn zu erhöhen; und ein Public-Cloud-Anteil bedeutet keine vollständige Abhängigkeit.",
       "",
-      "Die Kostenarten sind vertauscht (Private = CapEx, Public = OpEx) und die sensiblen Daten gehören lokal gehalten.",
+      "Die Kostenarten sind vertauscht: Die eigene Infrastruktur verlangt Investitionen (CapEx), die Public Cloud laufende Zahlungen (OpEx).",
       "Bei Hybrid Cloud bleiben die sensiblen Daten im eigenen Rechenzentrum und es fallen auch CapEx an."
     ],
     "erklaerungKurz": "Hybrid Cloud: Daten lokal (sicher) + unkritische Services in Public Cloud (kostengünstig), gemischte Finanzierung.",
@@ -11035,7 +11035,7 @@
     "gebiet": "A2",
     "typ": "hotspot",
     "schwierigkeit": 2,
-    "frage": "Bei der Bierbaum Ingenieurbüro GmbH soll ein Arbeitsplatz-PC mit zusätzlichem Arbeitsspeicher aufgerüstet werden. Klicke auf dem Mainboard-Schema den Steckplatz an, in den die Speicherriegel eingesetzt werden.",
+    "frage": "Bei der Bierbaum Ingenieurbüro GmbH soll ein Arbeitsplatz-PC mit zusätzlichem Arbeitsspeicher aufgerüstet werden. Klicke auf dem Mainboard-Schema die Stelle an, an der die Speicherriegel eingesetzt werden.",
     "svg": "<svg viewBox='0 0 420 250' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='12'><rect x='10' y='10' width='400' height='230' rx='6' fill='#fff' stroke='#2A2F39' stroke-width='2'/><rect x='40' y='40' width='90' height='90' fill='#fff' stroke='#2A2F39' stroke-width='2'/><text x='85' y='90' text-anchor='middle'>CPU-Sockel</text><rect x='165' y='35' width='10' height='100' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><rect x='183' y='35' width='10' height='100' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><rect x='201' y='35' width='10' height='100' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><rect x='219' y='35' width='10' height='100' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='197' y='158' text-anchor='middle'>DIMM-Steckplätze</text><rect x='60' y='180' width='150' height='18' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='135' y='216' text-anchor='middle'>PCIe x16</text><rect x='300' y='178' width='80' height='22' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='340' y='218' text-anchor='middle'>SATA-Ports</text><rect x='330' y='40' width='40' height='70' fill='#fff' stroke='#2A2F39' stroke-width='1.5'/><text x='350' y='128' text-anchor='middle'>ATX</text></svg>",
     "zonen": [
       {
@@ -11961,7 +11961,7 @@
     "typ": "dropdown",
     "schwierigkeit": 3,
     "rechner": true,
-    "frage": "Eine Festplatte wird vom Hersteller mit 500 GB beworben (dezimal gerechnet). Das Betriebssystem rechnet binär und zeigt daher ca. ___ GiB an. Der „fehlende“ Speicherplatz ist ___.",
+    "frage": "Eine Festplatte wird vom Hersteller mit 500 GB beworben (dezimal gerechnet). Das Betriebssystem rechnet binär und zeigt daher, auf ganze GiB abgerundet, ___ GiB an. Die Differenz zur Herstellerangabe ist ___.",
     "luecken": [
       {
         "optionen": [
@@ -11982,7 +11982,7 @@
         "loesung": 2
       }
     ],
-    "erklaerungKurz": "500 GB = 500 × 10^9 Byte. Geteilt durch 2^30 Byte/GiB ergibt das ca. 465,7 GiB. 488 entstünde, wenn man nur einmal durch 1.024 teilt; richtig ist ÷ 2^30 = 1.073.741.824. Es fehlt kein Speicher – nur die Umrechnungsbasis unterscheidet sich.",
+    "erklaerungKurz": "500 GB = 500 × 10^9 Byte. Geteilt durch 2^30 Byte/GiB ergibt das 465,66 GiB, abgerundet 465 GiB. 488 entstünde, wenn man die 500 nur einmal statt dreimal durch 1,024 teilt; richtig ist Byte ÷ 2^30 = 1.073.741.824. Es fehlt kein Speicher – nur die Umrechnungsbasis unterscheidet sich.",
     "erklaerungLang": "Umrechnung Byte → GiB und die Abweichung zu GB.\n• 500.000.000.000 Byte ÷ 1.073.741.824 Byte/GiB ≈ 465,66 GiB.\n• Faustregel: pro Präfixstufe wächst die Abweichung um ca. 2,4 % – bei GB/GiB rund 6,9 %, bei TB/TiB rund 9,1 %.\nMerke: Der Hersteller handelt korrekt – SI-Präfixe werden normgerecht dezimal verwendet.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3, Speichermedien und Kenngrößen",
     "tipp": "Rechne die Angabe in Byte um und teile dreimal durch 1024. Vergleiche danach die Byte-Zahl vor und nach der Umrechnung.",
