@@ -7848,7 +7848,7 @@
     "gebiet": "A1",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "Welches der folgenden Dokumente ist Vertragsbestandteil und wird vom Auftragnehmer verbindlich umgesetzt?",
+    "frage": "Welches der folgenden Dokumente wird mit der Freigabe durch den Auftraggeber Vertragsbestandteil und dann vom Auftragnehmer verbindlich umgesetzt?",
     "optionen": [
       "Das Pflichtenheft",
       "Das Lastenheft",
@@ -7858,12 +7858,12 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Das Lastenheft ist eine Orientierungsvorgabe des Auftraggebers, nicht verbindlich.",
+      "Das Lastenheft beschreibt die Anforderungen des Auftraggebers. Verbindlich umgesetzt wird das freigegebene Pflichtenheft.",
       "Eine Projektübersicht ist kein formales Dokument wie Lastenheft oder Pflichtenheft.",
       "Eine Marktstudie ist irrelevant für Lastenheft oder Pflichtenheft."
     ],
-    "erklaerungKurz": "Das Pflichtenheft ist ein verbindliches Dokument, das vom Auftragnehmer erstellt wird und Vertragsbestandteil ist. Das Lastenheft hingegen ist eine Anforderungsvorgabe des Auftraggebers und nicht verbindlich.",
-    "erklaerungLang": "Vertragsbestandteil ist das Pflichtenheft; es wird vom Auftragnehmer verbindlich umgesetzt.\n• Lastenheft: vom Auftraggeber (Kunde) erstellt, dokumentiert SEINE Wünsche und Anforderungen – WAS soll gelöst werden.\n• Es ist informativ, aber nicht verbindlich.\n• Pflichtenheft: vom Auftragnehmer (IT-Dienstleister) auf Basis des Lastenhefts erstellt und beschreibt detailliert und technisch, WIE die Lösung implementiert wird.\n• Weicht das Pflichtenheft vom Lastenheft ab, muss das dokumentiert und ggf. verhandelt werden.\nMerke: Das Pflichtenheft ist Vertragsbestandteil und verbindlich, das Lastenheft nicht.",
+    "erklaerungKurz": "Das Pflichtenheft erstellt der Auftragnehmer; mit der Freigabe durch den Auftraggeber wird es verbindlicher Vertragsbestandteil. Das Lastenheft ist die Anforderungsvorgabe des Auftraggebers.",
+    "erklaerungLang": "Mit der Freigabe wird das Pflichtenheft Vertragsbestandteil; es wird vom Auftragnehmer verbindlich umgesetzt.\n• Lastenheft: vom Auftraggeber (Kunde) erstellt, dokumentiert SEINE Wünsche und Anforderungen – WAS soll gelöst werden.\n• Es beschreibt die Forderungen des Auftraggebers und ist die Grundlage für Angebot und Pflichtenheft.\n• Pflichtenheft: vom Auftragnehmer (IT-Dienstleister) auf Basis des Lastenhefts erstellt und beschreibt detailliert und technisch, WIE die Lösung implementiert wird.\n• Weicht das Pflichtenheft vom Lastenheft ab, muss das dokumentiert und ggf. verhandelt werden.\nMerke: Das Lastenheft sagt, was gewünscht ist; das freigegebene Pflichtenheft sagt verbindlich, wie es umgesetzt wird.",
     "verweis": "Modul 04, Abschnitt 4.1: Lastenheft und Pflichtenheft",
     "wissenspunkt": {
       "id": "M04-lasten-pflichtenheft",
@@ -9290,12 +9290,12 @@
     "gebiet": "A3",
     "typ": "reihenfolge",
     "schwierigkeit": 2,
-    "frage": "Bringe die vier Phasen des DHCP-DORA-Prozesses in die richtige Reihenfolge:",
+    "frage": "Ein Client bezieht per DHCP eine IPv4-Adresse. Bringe die vier Schritte in die richtige Reihenfolge:",
     "schritte": [
       "Discover: Client sendet Broadcast-Anfrage (an 255.255.255.255) – wer ist der DHCP-Server?",
       "Offer: DHCP-Server antwortet mit IP-Vorschlag, Gateway, DNS und Lease-Zeit",
       "Request: Client sendet REQUEST-Paket zur Annahme der Konfiguration",
-      "Acknowledge: Server bestätigt ACKNOWLEDGE und sperrt IP für die Lease-Dauer"
+      "Acknowledge: Server bestätigt und reserviert die Adresse für die Lease-Dauer"
     ],
     "erklaerungKurz": "DHCP-DORA (Discover–Offer–Request–Acknowledge) ist ein vierschrittiger Prozess der automatischen IP-Vergabe im Netzwerk.",
     "erklaerungLang": "Der DHCP-Ablauf Discover–Offer–Request–Acknowledge läuft in fester Reihenfolge ab.\n• Discover: Der Client sendet einen Broadcast-Request ins Segment – ohne IP-Adresse kann er nicht unicasten.\n• Offer: Der Server empfängt das und antwortet mit einem Angebot.\n• Request: Der Client kann mehrere Angebote erhalten, wählt eins (meist das erste) und sendet einen Request.\n• Acknowledge: Der Server bestätigt und reserviert die IP; die Lease-Zeit (z. B. 24 Stunden oder 1 Woche) bestimmt, wann der Client erneuern muss.\nMerke: Reihenfolge Discover → Offer → Request → Acknowledge; erst danach hat der Client eine gültige IP.",
@@ -9763,7 +9763,7 @@
     "gebiet": "A3",
     "typ": "fehlersuche",
     "schwierigkeit": 2,
-    "frage": "Das Pseudocode-Snippet soll das dritte Element (Index 2) eines Arrays auslesen und ausgeben. Klicke die fehlerhafte Zeile an.",
+    "frage": "Das Pseudocode-Snippet soll das dritte Element eines Arrays auslesen und ausgeben; der Index beginnt bei 0. Klicke die fehlerhafte Zeile an.",
     "zeilen": [
       "zahlen = [10, 20, 30, 40, 50]",
       "index = 3",
@@ -11776,7 +11776,10 @@
           "name": [
             "Medium zurückgeben",
             "Rückgabe",
-            "Medium zurückbringen"
+            "Medium zurückbringen",
+            "Medien zurückgeben",
+            "Buch zurückgeben",
+            "Medienrückgabe"
           ],
           "punkte": 0.5
         },
@@ -11786,7 +11789,11 @@
           "name": [
             "Ausweis prüfen",
             "Leserausweis prüfen",
-            "Ausweisprüfung"
+            "Ausweisprüfung",
+            "Leserausweis überprüfen",
+            "Ausweis überprüfen",
+            "Leserausweis kontrollieren",
+            "Ausweis kontrollieren"
           ],
           "punkte": 0.5
         },
@@ -11805,7 +11812,9 @@
           "art": "anwendungsfall",
           "name": [
             "Gebühren verwalten",
-            "Gebührenverwaltung"
+            "Gebührenverwaltung",
+            "Gebühr verwalten",
+            "Verwaltung der Gebühren"
           ],
           "punkte": 0.5
         }
@@ -14912,7 +14921,7 @@
     "gebiet": "A3",
     "typ": "baukasten",
     "schwierigkeit": 2,
-    "frage": "Vervollständige die Funktion maximum, die das Maximum zweier Zahlen a und b als Rückgabewert liefert.",
+    "frage": "Vervollständige das Unterprogramm maximum, das das Maximum zweier Zahlen a und b als Rückgabewert liefert.",
     "geruest": [
       "[1] maximum(a, b)",
       "    WENN a > b DANN",
@@ -14920,7 +14929,7 @@
       "    SONST",
       "        RÜCKGABE b",
       "    ENDE WENN",
-      "ENDE FUNKTION"
+      "ENDE"
     ],
     "ziele": [
       {
@@ -14940,7 +14949,7 @@
       "Eingabe:"
     ],
     "erklaerungKurz": "FUNKTION...RÜCKGABE liefert im Gegensatz zur PROZEDUR immer einen Wert an den Aufrufer zurück.",
-    "erklaerungLang": "Weil der Baustein einen Wert zurückgeben soll (erkennbar an ENDE FUNKTION und der zweiten RÜCKGABE b), muss er mit FUNKTION eingeleitet werden.\n• Eine PROZEDUR liefert keinen Rückgabewert und wäre hier falsch.\n• Im WENN-Zweig wird konsequent ebenfalls RÜCKGABE a verwendet, damit in jedem Fall genau ein Wert zurückgegeben wird.\nMerke: Gibt ein Baustein einen Wert zurück (RÜCKGABE), ist es eine FUNKTION, keine PROZEDUR.",
+    "erklaerungLang": "Weil der Baustein einen Wert zurückgeben soll (so steht es in der Aufgabe, und im SONST-Zweig steht RÜCKGABE b), muss er mit FUNKTION eingeleitet werden.\n• Eine PROZEDUR liefert keinen Rückgabewert und wäre hier falsch.\n• Im WENN-Zweig wird konsequent ebenfalls RÜCKGABE a verwendet, damit in jedem Fall genau ein Wert zurückgegeben wird.\nMerke: Gibt ein Baustein einen Wert zurück (RÜCKGABE), ist es eine FUNKTION, keine PROZEDUR.",
     "verweis": "Modul 04, Abschnitt 4.6 – Funktionen und Prozeduren",
     "wissenspunkt": {
       "id": "M04-unterprogramme",
@@ -14960,11 +14969,11 @@
     "gebiet": "A3",
     "typ": "baukasten",
     "schwierigkeit": 2,
-    "frage": "Vervollständige die Prozedur begruessung, die für einen übergebenen Namen einen Gruß auf dem Bildschirm ausgibt, aber keinen Wert zurückliefert.",
+    "frage": "Vervollständige das Unterprogramm begruessung, das für einen übergebenen Namen einen Gruß auf dem Bildschirm ausgibt, aber keinen Wert zurückliefert.",
     "geruest": [
       "[1] begruessung(name)",
       "    [2]: \"Hallo \" + name",
-      "ENDE PROZEDUR"
+      "ENDE"
     ],
     "ziele": [
       {
@@ -14984,7 +14993,7 @@
       "Eingabe"
     ],
     "erklaerungKurz": "Eine PROZEDUR führt eine Aktion aus (hier: Ausgabe), liefert aber – anders als eine FUNKTION – keinen Rückgabewert.",
-    "erklaerungLang": "Weil der Baustein nur eine Ausgabe erzeugen, aber keinen Wert an den Aufrufer zurückgeben soll (der Block endet mit ENDE PROZEDUR statt ENDE FUNKTION), wird er mit PROZEDUR eingeleitet.\n• Der Rumpf verwendet folglich Ausgabe, um den Begrüßungstext auf dem Bildschirm anzuzeigen.\n• RÜCKGABE wäre hier falsch, da Prozeduren keinen Wert zurückgeben.\nMerke: Kein Rückgabewert = PROZEDUR (mit Ausgabe); ein Rückgabewert = FUNKTION (mit RÜCKGABE).",
+    "erklaerungLang": "Weil der Baustein nur eine Ausgabe erzeugen, aber keinen Wert an den Aufrufer zurückgeben soll, wird er mit PROZEDUR eingeleitet.\n• Der Rumpf verwendet folglich Ausgabe, um den Begrüßungstext auf dem Bildschirm anzuzeigen.\n• RÜCKGABE wäre hier falsch, da Prozeduren keinen Wert zurückgeben.\nMerke: Kein Rückgabewert = PROZEDUR (mit Ausgabe); ein Rückgabewert = FUNKTION (mit RÜCKGABE).",
     "verweis": "Modul 04, Abschnitt 4.6 – Funktionen und Prozeduren",
     "wissenspunkt": {
       "id": "M04-unterprogramme",

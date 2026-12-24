@@ -3478,7 +3478,7 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Gewährleistung ist oft 2 Jahre (bei Werkverträgen), Garantie kann kürzer oder länger sein – aber die zeitliche Unterscheidung ist nicht das Kernprinzip.",
+      "Gewährleistung ist zeitlich begrenzt, in der Regel auf 2 Jahre, Garantie kann kürzer oder länger sein – aber die zeitliche Unterscheidung ist nicht das Kernprinzip.",
       "Gewährleistung gibt es bei Kaufverträgen, Werkverträgen und Mietverträgen – nicht nur Werkverträgen.",
       "Sie sind NICHT identisch. Gewährleistung ist gesetzlich und gilt automatisch; Garantie ist eine freiwillige Zusage des Herstellers."
     ],
@@ -3639,7 +3639,7 @@
     "schwierigkeit": 1,
     "frage": "Was kennzeichnet eine Stabsstelle in der Organisationsstruktur?",
     "optionen": [
-      "Sie berät die Geschäftsführung, hat aber KEINE Weisungsbefugnis gegenüber Mitarbeitern",
+      "Sie berät die Geschäftsführung, hat aber keine Weisungsbefugnis gegenüber Mitarbeitern",
       "Sie führt zugeordnete Mitarbeiter fachlich und disziplinarisch mit Weisungsrecht",
       "Sie ist für das operative Tagesgeschäft einer eigenen Abteilung verantwortlich",
       "Sie ist eine Abteilung mit voller Linienverantwortung gegenüber nachgeordneten Stellen"
@@ -5511,7 +5511,7 @@
     "gebiet": "A4",
     "typ": "mtf",
     "schwierigkeit": 2,
-    "frage": "Bewerten Sie die folgenden Aussagen zur Abnahme nach § 640 BGB als wahr oder falsch.",
+    "frage": "Bewerten Sie die folgenden Aussagen zur Abnahme beim Werkvertrag (§§ 640 ff. BGB) als wahr oder falsch.",
     "aussagen": [
       {
         "text": "Eine Abnahme kann auch stillschweigend erfolgen, indem der Auftraggeber die Leistung produktiv nutzt, ohne Mängel zu rügen.",
@@ -5535,7 +5535,7 @@
       }
     ],
     "erklaerungKurz": "Die Abnahme wirkt auch ohne Unterschrift: Gefahrenübergang, Beginn der Gewährleistung und Fälligkeit der Vergütung treten ein. Ein bekannter Mangel muss vorbehalten werden.",
-    "erklaerungLang": "Die beiden falschen Aussagen treffen die zwei üblichen Irrtümer zu diesem Abschnitt.\n• Die Unterschrift ist nicht die Abnahme, sondern ihr Beweis. § 640 BGB kennt daneben die konkludente Abnahme (schlüssiges Verhalten) und die fiktive Abnahme nach Fristablauf.\n• Die Vergütung wird nicht mit der Lieferung fällig, sondern mit der Abnahme – vorher darf der Auftraggeber die Zahlung verweigern.\n• Die drei richtigen Aussagen nennen die stillschweigende Abnahme, den Gefahrenübergang und den Vorbehalt bei bekanntem Mangel; mit der Abnahme beginnen außerdem die Verjährungsfrist für Mängel und die Fälligkeit der Vergütung.\n• Der Vorbehalt ist die Ausnahme, die man kennen muss: Wer trotz bekanntem Mangel abnimmt und nichts vermerkt, verliert für diesen Mangel Nacherfüllung, Minderung und Rücktritt.\nMerke: Nicht die Unterschrift entscheidet über die Abnahme, sondern das Verhalten – die Unterschrift entscheidet über den Beweis.",
+    "erklaerungLang": "Die beiden falschen Aussagen treffen die zwei üblichen Irrtümer zu diesem Abschnitt.\n• Die Unterschrift ist nicht die Abnahme, sondern ihr Beweis. Daneben gibt es die konkludente Abnahme (schlüssiges Verhalten) und nach § 640 Abs. 2 BGB die fiktive Abnahme nach Fristablauf.\n• Die Vergütung wird nicht mit der Lieferung fällig, sondern mit der Abnahme – vorher darf der Auftraggeber die Zahlung verweigern.\n• Die drei richtigen Aussagen nennen die stillschweigende Abnahme, den Gefahrenübergang und den Vorbehalt bei bekanntem Mangel; mit der Abnahme beginnen außerdem die Verjährungsfrist für Mängel und die Fälligkeit der Vergütung.\n• Der Vorbehalt ist die Ausnahme, die man kennen muss: Wer trotz bekanntem Mangel abnimmt und nichts vermerkt, verliert für diesen Mangel Nacherfüllung, Minderung und Rücktritt.\nMerke: Nicht die Unterschrift entscheidet über die Abnahme, sondern das Verhalten – die Unterschrift entscheidet über den Beweis.",
     "verweis": "Modul 07, Abschnitt 7.6 – Formen der Abnahme und ihre Rechtsfolgen"
   },
   {
@@ -6109,12 +6109,12 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Der Rücktritt ist erst möglich, wenn eine Frist zur Nacherfüllung fruchtlos verstrichen ist. Wer sofort zurücktritt, überspringt die Nacherfüllung.",
-      "Auch die Minderung setzt voraus, dass die Nacherfüllung innerhalb einer angemessenen Frist erfolglos geblieben ist.",
-      "Schadensersatz kommt ebenfalls erst nach erfolglosem Fristablauf in Betracht; zuerst bekommt der Auftragnehmer die Chance zur Nacherfüllung."
+      "Der Rücktritt setzt in der Regel voraus, dass eine Frist zur Nacherfüllung fruchtlos verstrichen ist. Wer hier sofort zurücktritt, überspringt die Nacherfüllung.",
+      "Auch die Minderung setzt in der Regel voraus, dass die Nacherfüllung innerhalb einer angemessenen Frist erfolglos geblieben ist.",
+      "Schadensersatz statt der Leistung kommt in der Regel ebenfalls erst nach erfolglosem Fristablauf in Betracht; zuerst bekommt der Auftragnehmer die Chance zur Nacherfüllung."
     ],
-    "erklaerungKurz": "Bei einem Mangel kommt immer zuerst die Nacherfüllung (Nachbesserung oder Ersatzlieferung) mit angemessener Frist; Rücktritt, Minderung und Schadensersatz erst nach erfolglosem Fristablauf.",
-    "erklaerungLang": "Zuerst verlangt der Auftraggeber Nacherfüllung und setzt dafür eine angemessene Frist.\n• Nacherfüllung heißt Nachbesserung (Reparatur) oder Ersatzlieferung (hier: ein funktionierender Switch).\n• Im Abnahmeprotokoll werden der Mangel und die Frist zur Nachbesserung festgehalten.\n• Erst wenn die Frist fruchtlos verstrichen ist, kommen Rücktritt, Minderung oder Schadensersatz in Frage.\nMerke: Die Rangfolge ist nicht wählbar – Nacherfüllung kommt immer zuerst.",
+    "erklaerungKurz": "Bei einem Mangel kommt grundsätzlich zuerst die Nacherfüllung (Nachbesserung oder Ersatzlieferung) mit angemessener Frist; Rücktritt, Minderung und Schadensersatz in der Regel erst nach erfolglosem Fristablauf.",
+    "erklaerungLang": "Zuerst verlangt der Auftraggeber Nacherfüllung und setzt dafür eine angemessene Frist.\n• Nacherfüllung heißt Nachbesserung (Reparatur) oder Ersatzlieferung (hier: ein funktionierender Switch).\n• Im Abnahmeprotokoll werden der Mangel und die Frist zur Nachbesserung festgehalten.\n• In der Regel kommen Rücktritt, Minderung oder Schadensersatz erst in Frage, wenn die Frist fruchtlos verstrichen ist.\nMerke: Nacherfüllung kommt grundsätzlich zuerst – ohne Frist geht es nur in Ausnahmen, etwa wenn der Auftragnehmer sie ernsthaft und endgültig verweigert.",
     "verweis": "Modul 07, Abschnitt 7.1 – Gewährleistung, Garantie und die Mängelrüge (Rangfolge der Mängelrechte)"
   },
   {
@@ -6134,7 +6134,7 @@
     "gebiet": "A4",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "Im Abnahmeprotokoll ist ein Mangel vermerkt und dem Auftragnehmer eine Frist von zwei Wochen zur Nachbesserung gesetzt. Die Frist verstreicht, ohne dass der Mangel behoben wird. Was kann der Auftraggeber jetzt tun?",
+    "frage": "Im Abnahmeprotokoll eines Werkvertrags ist ein erheblicher Mangel vermerkt und dem Auftragnehmer eine Frist von zwei Wochen zur Nachbesserung gesetzt. Die Frist verstreicht, ohne dass der Mangel behoben wird. Was kann der Auftraggeber jetzt tun?",
     "optionen": [
       "Vom Vertrag zurücktreten, die Vergütung mindern oder Schadensersatz verlangen",
       "Nur erneut Nacherfüllung verlangen, weil nach der Abnahme kein Rücktritt mehr geht",
@@ -6520,7 +6520,7 @@
     "gebiet": "A5",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "Ein Systemhaus übernimmt für einen Kunden die Ticketbearbeitung nach Stundensatz; ein bestimmtes Ergebnis ist nicht vereinbart. Welches Merkmal kennzeichnet den dafür passenden Dienstvertrag gegenüber einem Werkvertrag?",
+    "frage": "Ein Systemhaus übernimmt für einen Kunden die Ticketbearbeitung nach Stundensatz. Welches Merkmal kennzeichnet den dafür passenden Dienstvertrag gegenüber einem Werkvertrag?",
     "optionen": [
       "Geschuldet ist das Tätigwerden, nicht ein bestimmter Erfolg",
       "Der Dienstleister haftet für einen abnahmefähigen Erfolg am Ende",
@@ -6535,7 +6535,7 @@
       "Die zeitweise Gebrauchsüberlassung einer Sache gegen Entgelt kennzeichnet den Mietvertrag."
     ],
     "erklaerungKurz": "Dienstvertrag = Tätigkeit/Bemühen geschuldet; Werkvertrag = Erfolg geschuldet.",
-    "erklaerungLang": "Ticketbearbeitung nach Stundensatz ohne vereinbartes Ergebnis ist ein Dienstvertrag.\n• Dienstvertrag: geschuldet ist das Tätigwerden; der Dienstleister haftet nicht für einen Erfolg.\n• Werkvertrag: geschuldet ist ein Erfolg, meist mit Abnahme.\n• Kauf- und Mietvertrag: Übereignung bzw. zeitweise Nutzung einer Sache.\nMerke: Bemühen = Dienstvertrag, Ergebnis = Werkvertrag.",
+    "erklaerungLang": "Die laufende Ticketbearbeitung ist in der Regel ein Dienstvertrag: Geschuldet ist das Bearbeiten, nicht ein bestimmter Erfolg. Die Abrechnung nach Stunden passt dazu, entscheidet aber allein nicht.\n• Dienstvertrag: geschuldet ist das Tätigwerden; der Dienstleister haftet nicht für einen Erfolg.\n• Werkvertrag: geschuldet ist ein Erfolg, meist mit Abnahme.\n• Kauf- und Mietvertrag: Übereignung bzw. zeitweise Nutzung einer Sache.\nMerke: Bemühen = Dienstvertrag, Ergebnis = Werkvertrag.",
     "verweis": "Modul 07, Abschnitt 7.1 – Werkvertrag vs. Dienstvertrag"
   },
   {
@@ -8058,7 +8058,7 @@
     "gebiet": "A5",
     "typ": "kreuztabelle",
     "schwierigkeit": 2,
-    "frage": "Kreuzen Sie an, welche Befugnis die jeweilige Vollmachtsart ohne besondere Ermächtigung umfasst.",
+    "frage": "Kreuzen Sie für ein IT-Systemhaus an, was auf die jeweilige Vollmachtsart ohne besondere Ermächtigung zutrifft.",
     "zeilen": [
       "Gewöhnliche Geschäfte des Handelsgewerbes vornehmen",
       "Auch außergewöhnliche Geschäfte des Handelsgewerbes vornehmen",
@@ -8093,7 +8093,7 @@
       ]
     ],
     "erklaerungKurz": "Die Handlungsvollmacht deckt nur gewöhnliche Geschäfte, die Prokura auch außergewöhnliche. Grundstücke veräußern oder belasten darf keine von beiden ohne besondere Befugnis – erwerben darf es nur der Prokurist.",
-    "erklaerungLang": "Die Tabelle enthält die zwei Zeilen, an denen sich in Prüfungen die Punkte entscheiden.\n• Zeile 3 und 4 sind NICHT dasselbe: § 49 Abs. 2 HGB nimmt von der Prokura nur die Veräußerung und Belastung von Grundstücken aus. Der ERWERB bleibt gedeckt.\n• Für die Handlungsvollmacht gilt § 54 Abs. 2 HGB mit derselben Wortwahl – zusätzlich braucht sie für Wechselverbindlichkeiten, Darlehensaufnahme und Prozessführung eine besondere Befugnis.\n• Der Grundstückserwerb ist bei der Handlungsvollmacht trotzdem nicht gedeckt, aber aus einem anderen Grund: § 54 Abs. 1 HGB beschränkt sie auf Geschäfte, die der Betrieb GEWÖHNLICH mit sich bringt – ein Grundstückskauf gehört bei einem IT-Betrieb nicht dazu.\n• Die Eintragung: Nur die Prokura ist eintragungsfähig, und die Eintragung wirkt deklaratorisch. Die Handlungsvollmacht steht nie im Register.\nMerke: Kaufen darf der Prokurist, verkaufen nur mit besonderer Befugnis – und der Handlungsbevollmächtigte weder noch.",
+    "erklaerungLang": "Die Tabelle enthält die zwei Zeilen, an denen sich in Prüfungen die Punkte entscheiden.\n• Zeile 3 und 4 sind NICHT dasselbe: § 49 Abs. 2 HGB nimmt von der Prokura nur die Veräußerung und Belastung von Grundstücken aus. Der ERWERB bleibt gedeckt.\n• Für die Handlungsvollmacht gilt § 54 Abs. 2 HGB mit derselben Wortwahl – zusätzlich braucht sie für Wechselverbindlichkeiten, Darlehensaufnahme und Prozessführung eine besondere Befugnis.\n• Der Grundstückserwerb ist bei der Handlungsvollmacht trotzdem nicht gedeckt, aber aus einem anderen Grund: § 54 Abs. 1 HGB beschränkt sie auf Geschäfte, die der Betrieb GEWÖHNLICH mit sich bringt – ein Grundstückskauf gehört bei einem IT-Systemhaus nicht dazu.\n• Die Eintragung: Nur die Prokura wird eingetragen; das ist Pflicht (§ 53 Abs. 1 HGB), und die Eintragung wirkt deklaratorisch. Die Handlungsvollmacht steht nie im Register.\nMerke: Kaufen darf der Prokurist ohne Weiteres, der Handlungsbevollmächtigte nicht; verkaufen oder belasten dürfen beide nur mit besonderer Befugnis.",
     "verweis": "Modul 07, Abschnitt 7.4 – Handlungsvollmacht und Prokura"
   },
   {

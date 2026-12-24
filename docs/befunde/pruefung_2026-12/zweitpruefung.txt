@@ -2904,3 +2904,43 @@ M02-213	bestaetigt	Z447: Bezugspreis ist messbar, Support-Qualität nicht; nur d
 M02-307	bestaetigt	Z447: Viele Anbieter, wenige Käufer: Angebotsüberhang, also Käufermarkt mit Verhandlungsspielraum.
 M02-311	berichtigt	Z447: Titelfolie und Agenda stimmen; die Höchstdauer war ohne Vorgabe nicht herleitbar, jetzt aus 30 Minuten und halber Fragezeit.
 M02-703	bestaetigt	Z447: Kriterien, Gewichte, Punkte, Produkt, Summe: Die Gewichtung steht vor der Bewertung.
+M04-301	berichtigt	Z451: Pflichtenheft stimmt; ohne die Freigabe war auch das Lastenheft vertretbar, Frage und Erklärungen angepasst.
+M04-306	bestaetigt	Z451: 1:n heißt ein Datensatz zu mehreren; die beiden anderen Zahlenverhältnisse beschreiben 1:1 und m:n.
+M04-317	bestaetigt	Z451: MAC-Adresse bringt der Client mit; NTP (Option 42) und Lease-Zeit kann der Server liefern.
+M04-437	berichtigt	Z451: Reihenfolge stimmt; „DORA“ in der Frage nannte die Anfangsbuchstaben, der letzte Schritt war unverständlich.
+M04-501	bestaetigt	Z451: Zuweisung statt Vergleich in Zeile 1, die anderen beiden Zeilen sind gültiges C.
+M04-502	bestaetigt	Z451: Mit „i < 10“ endet die Ausgabe bei 9, Fehler ist die Bedingung in Zeile 2.
+M04-512	berichtigt	Z451: Fehlerzeile stimmt; die Frage nannte mit „Index 2“ den richtigen Wert dieser Zeile.
+M04-513	bestaetigt	Z451: ifconfig fehlt unter Windows, die drei anderen Befehle gibt es in der CMD.
+M04-563	bestaetigt	Z451: Klassenname, Attribute, Methoden von oben nach unten; „Objekt“ bleibt als Ablenker übrig.
+M04-569	bestaetigt	Z451: UDP 67 beim Server und 68 beim Client; 546 und 547 gehören zu DHCPv6 und laufen ebenfalls über UDP.
+M04-571	bestaetigt	Z451: Optionen 3, 6, 15 und 51 stimmen, 8 · 3600 = 28800 Sekunden.
+M04-572	bestaetigt	Z451: 07:00 plus 7 Stunden ergibt 14:00 für T2; 11:00 ist T1 und nur an den eigenen Server gerichtet.
+M04-576	bestaetigt	Z451: Nur die Reservierung bindet an die MAC-Adresse; ein Ausschluss nähme die Adresse gerade aus der Vergabe.
+M04-581	bestaetigt	Z451: Server und Gateway statisch mit je eigener Begründung, Drucker reserviert, Büro-PC dynamisch.
+M04-584	bestaetigt	Z451: Lange Lease überbrückt Ausfälle und verzögert Änderungen; Verkehr und freie Adressen nehmen ab, nicht zu.
+M04-589	bestaetigt	Z451: 08:00 bis 16:00 sind 8 Stunden, die Hälfte ist 12:00; 15:00 wäre schon T2.
+M04-702	bestaetigt	Z451: Booten, partitionieren, installieren, Treiber, Anwendungen, Test: Jeder Schritt braucht den vorigen.
+M04-734	bestaetigt	Z451: Fünf Beispiele eindeutig zugeordnet; dass die Norm seit 2020 andere Namen nutzt, steht als Frage in offen.md.
+M04-871	berichtigt	Z451: Modell stimmt; „Medien zurückgeben“ aus dem Fragetext und „Ausweis kontrollieren“ zählten nicht.
+M04-903	bestaetigt	Z451: Wiederholte Addition von 2 ergibt 2, 4, 6.
+M04-904	bestaetigt	Z451: 32 Bit in vier Oktetten; 48 Bit ist die MAC-Adresse, 128 Bit IPv6.
+M04-905	bestaetigt	Z451: Nur 192.168.10.5 liegt in einem Bereich nach RFC 1918; 203.0.113.0/24 ist für Dokumentation reserviert.
+M04-920	berichtigt	Z451: Urteile stimmen; „immer befristet“ war falsch, denn RFC 2131 erlaubt eine unbegrenzte Lease.
+M04-921	bestaetigt	Z451: GPL und Apache sind freie Lizenzen, Windows und Photoshop proprietär; je Zeile genau ein Kreuz.
+M04-923	bestaetigt	Z451: Erst reproduzieren, dann leere Mengen abfangen; das Feld entfernen oder Fehler verschlucken löst nichts.
+M04-925	bestaetigt	Z451: 128 Bit in acht Hexadezimalgruppen; 64 Bit ist nur der Anteil der Interface-ID.
+M04-927	bestaetigt	Z451: 128 Bit und höchstens einmal „::“; im Beispiel 2001:db8::1 fehlen fünf Nullgruppen, das stimmt.
+M04-940	bestaetigt	Z451: Zwischensummen 1, 3, 6, 10, 15, die Ausgabe steht in der Schleife.
+M04-942	bestaetigt	Z451: Countdown von 5 bis 1, neuer Wert je Zeile um 1 kleiner, die Prüfung bei 0 beendet die Schleife.
+M04-949	bestaetigt	Z451: Zweierpotenzen 2 bis 64 in sechs Durchläufen.
+M04-954	bestaetigt	Z451: H, A, L, L, O mit Zähler 1 bis 5; der Index ab 1 steht in der Frage.
+M04-956	bestaetigt	Z451: Quadrate 1, 4, 9, 16 und Summen 1, 5, 14, 30.
+M04-957	bestaetigt	Z451: Leser 1 zu n Ausleihen, beide Nummern als Primärschlüssel, alles steht im Text.
+M04-961	bestaetigt	Z451: SOLANGE und Hochzählen; der Blindlöser fand keine zweite Kombination, die passt.
+M04-962	bestaetigt	Z451: WIEDERHOLE und BIS; mit SOLANGE am Ende liefe die Schleife gerade bei richtiger Eingabe weiter.
+M04-963	bestaetigt	Z451: WENN und SONST; SONST WENN bräuchte eine eigene Bedingung.
+M04-966	berichtigt	Z451: FUNKTION und RÜCKGABE stimmen; „ENDE FUNKTION“ und die Frage nannten die erste Lücke.
+M04-967	berichtigt	Z451: PROZEDUR und Ausgabe stimmen; „ENDE PROZEDUR“ und die Frage nannten die erste Lücke.
+M04-968	bestaetigt	Z451: summe und zahlen[i]; zahlen[i-1] griffe bei i = 0 vor das Feld.
+M04-969	bestaetigt	Z451: Zähler plus 1 und Ausgabe; „anzahl = i + 1“ nennt nur die Stelle des letzten Treffers.
