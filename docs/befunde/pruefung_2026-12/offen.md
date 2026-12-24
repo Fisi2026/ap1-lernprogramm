@@ -269,3 +269,4 @@
 - **M06-120, RSA-2048 (Z436):** Die Langerklärung nennt „RSA-2048“ sicher; das BSI empfiehlt wohl mindestens 3000 Bit. Nur Adresse gefunden (https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf), Wortlaut nicht gelesen. Empfehlung: dort nur „RSA“ schreiben.
 - **M06-mfa, Hash als Einwegfunktion (Z436):** In `pool_m_lueckenkette.json` steht „Ein Hash ist eine Einwegfunktion“. Gemeint ist die Hashfunktion, wie in M06-111 berichtigt. Empfehlung: dort ebenso ändern.
 - **M06-201, Rangaussage (Z436):** „Phishing ist der häufigste Angriffsvektor“ steht ohne Quelle. Empfehlung: „sehr häufig“ schreiben oder Quelle nachtragen.
+- Nachtrag zu Z436 (Hashwert und Hashfunktion): Es gibt eine dritte Stelle, eine Fehlererklärung in M06-verschluesselung („Hash ist eine Einwegfunktion, keine Verschlüsselung“). Beim Ändern von M06-mfa mitnehmen.
