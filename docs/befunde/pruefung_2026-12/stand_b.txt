@@ -122,6 +122,6 @@ Z491	Sprache	fertig	1	Tippfehler und holprige Saetze in Antworten (Abschnitt 14)
 EA2	Endpruefung	fertig	1	Frischer Pruefer 1, Teil 2: Sicherheit, Server, Werkzeuge (Abschnitt 11)	Keine ausnutzbare Lücke (1.561 Serveranfragen, 735 Tests grün); 4 App-Funde für KE2 in fuer_c.md; 6 Werkzeugmängel behoben, wichtigster: verweis_setzen.py änderte bei 31 von 32 Fragen einer Datei die falsche Frage (Bestand unbeschädigt)
 EA4	Endpruefung	fertig	1	Frischer Pruefer 3: Bedienung (Abschnitt 11)	2 frische Prüfer: 23 Funde zur Bedienung (11 Fehler, 12 störend), 12 davon selbst nachgestellt, keiner mit Verlust von Lernstand; nichts geändert, alle in fuer_c.md für KE2
 EP2	Endpruefung	fertig	1	Alles durchspielen am Handy (390 px), ebenso (Abschnitt 11)	Am Handy alles durchgespielt: 1.509 Fragen richtig und 1.616 falsch über die Oberfläche beantwortet, keine falsche Bewertung; Update von main und offline ok; 1 Fehler (Generator abgeschnitten), 3 störende Punkte für KE2
-CG3	Werkzeugtest	offen	0	Fragen 6 bis 10: je 3 Laeufe mit und 3 ohne CodeGraph (30 Laeufe, Abschnitt 12)	-
+CG3	Werkzeugtest	offen	1	Fragen 6 bis 10: je 3 Laeufe mit und 3 ohne CodeGraph (30 Laeufe, Abschnitt 12)	-
 CG6	Werkzeugtest	offen	0	Fragen 21 bis 25: je 3 Laeufe mit und 3 ohne CodeGraph (30 Laeufe, Abschnitt 12)	-
 CG9	Werkzeugtest	offen	0	Aufgaben 4 bis 6: ebenso (18 Laeufe, Abschnitt 12)	-
