@@ -718,18 +718,18 @@
     "gebiet": "B2",
     "typ": "szenario2",
     "schwierigkeit": 3,
-    "frage": "Bei der Hollmann Gerätebau GmbH öffnet ein Entwicklungsrechner (VLAN 10, 192.168.10.57, Gateway 192.168.10.1) eine Zeichnung auf dem Netzwerkspeicher NAS1 (VLAN 30, 192.168.30.20). Die Gateways aller VLANs sind SVIs auf dem Core-Switch (Layer 3).",
+    "frage": "Bei der Hollmann Gerätebau GmbH öffnet ein Entwicklungsrechner (VLAN 10, 192.168.10.57, Gateway 192.168.10.1) eine Zeichnung auf dem NAS (VLAN 30, 192.168.30.20). Die Gateways aller VLANs sind SVIs auf dem Core-Switch (Layer 3).",
     "schritt1": {
-      "frage": "An welche Ziel-MAC-Adresse schickt der PC den Frame mit seiner Anfrage an NAS1?",
+      "frage": "An welche Ziel-MAC-Adresse schickt der PC den Frame mit seiner Anfrage an das NAS?",
       "optionen": [
         "An die MAC-Adresse der SVI für VLAN 10 auf dem Core-Switch",
-        "An die MAC-Adresse von NAS1, weil NAS1 das eigentliche Ziel ist",
+        "An die MAC-Adresse des NAS, weil es das eigentliche Ziel ist",
         "An die Broadcast-MAC; der Core-Switch leitet den Frame dann weiter"
       ],
       "loesungIndex": 0
     },
     "schritt2": {
-      "frage": "Was ändert der Core-Switch, wenn er das Paket in VLAN 30 an NAS1 weiterleitet?",
+      "frage": "Was ändert der Core-Switch, wenn er das Paket in VLAN 30 an das NAS weiterleitet?",
       "optionen": [
         "Er setzt neue Quell- und Ziel-MAC-Adressen; die IP-Adressen bleiben gleich",
         "Er ersetzt die Quell-IP-Adresse des PCs durch seine eigene Adresse 192.168.30.1",
@@ -738,12 +738,12 @@
       "loesungIndex": 0
     },
     "feedback1": [
-      "Richtig: NAS1 liegt in einem anderen Netz. Der PC schickt den Frame deshalb an sein Standardgateway – die SVI für VLAN 10 – und ermittelt dessen MAC-Adresse per ARP.",
+      "Richtig: Das NAS liegt in einem anderen Netz. Der PC schickt den Frame deshalb an sein Standardgateway – die SVI für VLAN 10 – und ermittelt dessen MAC-Adresse per ARP.",
       "Falsch: Die MAC-Adresse eines Geräts in einem anderen Netz kann der PC per ARP gar nicht erfragen; ARP-Broadcasts bleiben im eigenen VLAN.",
       "Falsch: Ein Broadcast bleibt in der eigenen Broadcastdomäne. Nutzdaten schickt der PC gezielt an die MAC-Adresse des Gateways."
     ],
-    "erklaerungKurz": "Erster Abschnitt: Ziel-MAC = SVI VLAN 10, Ziel-IP = NAS1. Der Core routet und baut einen neuen Frame mit eigener Quell-MAC und NAS1-MAC; die IP-Adressen bleiben.",
-    "erklaerungLang": "Beim Weg zwischen VLANs gelten MAC-Adressen nur je Abschnitt, IP-Adressen Ende zu Ende.\n• Abschnitt 1 (VLAN 10): Quell-MAC = PC, Ziel-MAC = SVI VLAN 10; Quell-IP 192.168.10.57, Ziel-IP 192.168.30.20.\n• Der Core-Switch liest die Ziel-IP-Adresse und routet laut Routingtabelle in das direkt angeschlossene Netz 192.168.30.0/24.\n• Abschnitt 2 (VLAN 30): Quell-MAC = SVI VLAN 30, Ziel-MAC = NAS1 (per ARP); die IP-Adressen sind unverändert.\n• Eine Adressübersetzung (NAT) findet intern nicht statt.\nMerke: Router und Layer-3-Switch tauschen die MAC-Adressen, nicht die IP-Adressen.",
+    "erklaerungKurz": "Erster Abschnitt: Ziel-MAC = SVI VLAN 10, Ziel-IP = NAS. Der Core routet und baut einen neuen Frame mit eigener Quell-MAC und NAS-MAC; die IP-Adressen bleiben.",
+    "erklaerungLang": "Beim Weg zwischen VLANs gelten MAC-Adressen nur je Abschnitt, IP-Adressen Ende zu Ende.\n• Abschnitt 1 (VLAN 10): Quell-MAC = PC, Ziel-MAC = SVI VLAN 10; Quell-IP 192.168.10.57, Ziel-IP 192.168.30.20.\n• Der Core-Switch liest die Ziel-IP-Adresse und routet laut Routingtabelle in das direkt angeschlossene Netz 192.168.30.0/24.\n• Abschnitt 2 (VLAN 30): Quell-MAC = SVI VLAN 30, Ziel-MAC = NAS (per ARP); die IP-Adressen sind unverändert.\n• Eine Adressübersetzung (NAT) findet intern nicht statt.\nMerke: Router und Layer-3-Switch tauschen die MAC-Adressen, nicht die IP-Adressen.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
     "tipp": "Prüfe zuerst, ob PC und NAS im selben Netz liegen. Überlege dann, wie weit eine MAC-Adresse gilt und wie weit eine IP-Adresse.",
     "wissenspunkt": {

@@ -3226,7 +3226,7 @@ M03-844	bestaetigt	Z428: VLAN 20 und VLAN 40 sind getrennte Netze, der Layer-2-S
 M03-846	bestaetigt	Z428: Reihenfolge blind gleich gelöst: Netz prüfen, ARP zum Gateway, Frame, Routing, ARP zum Ziel, neuer Frame.
 M03-847	bestaetigt	Z428: Gateway, SVI und Trunk erklären das Fehlerbild; 100 Mbit/s bremst nur, DNS spielt beim ping auf eine IP keine Rolle.
 M03-848	berichtigt	Z428: Alle fünf Paare lösten sich über gleiche Wörter links und rechts.
-M03-849	berichtigt	Z428: Der erste Frame ist bei leerem ARP-Cache ein Broadcast; gefragt ist jetzt der Frame mit der Anfrage an NAS1.
+M03-849	berichtigt	Z428: Der erste Frame ist bei leerem ARP-Cache ein Broadcast; gefragt ist jetzt der Frame mit der Anfrage an das NAS.
 M03-850	bestaetigt	Z428: Im eigenen VLAN geht es, das Gateway schweigt, und VLAN 40 fehlt in der Liste 10, 20, 30, 99.
 M03-851	bestaetigt	Z428: Bild gerendert: Am Trunk der Fertigung steht 20, 99, die Ports liegen in VLAN 40.
 M03-852	bestaetigt	Z428: Beim Router-on-a-Stick läuft jedes Paket zweimal über eine Leitung, die SVI routet im Switch.
