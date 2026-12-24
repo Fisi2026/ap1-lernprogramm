@@ -1,10 +1,10 @@
 {
  "hinweis": "Texte und Zuordnung für freigabe_bau.py. Nach X19: 'x19' füllen, Ampel anpassen, neu bauen. 'zeilen' = Zeilennummern in offen.md.",
- "x19": "",
+ "x19": "grün am 24.12.2026, 5039 Tests. Stand für den Livegang: Commit 12599240. Spätere Commits gehören nicht dazu.",
  "ampel": {
   "gesamt": [
    "gelb",
-   "Höchstens Gelb, solange der letzte Prüflauf aussteht."
+   "Der letzte Prüflauf ist grün. Gelb bleibt es, weil in einigen Bereichen noch bekannte Grenzen offen sind; keine davon ist Rot."
   ],
   "bereiche": [
    [
@@ -39,9 +39,9 @@
    ],
    [
     "Code und Tests",
-    "gelb",
-    "Voller Prüflauf mit 5039 Tests grün, Rauchtest und Barrierefreiheit im echten Browser grün. Es fehlt nur noch der letzte Lauf (X19). Der Mutationstest läuft erst nach dem Livegang.",
-    "KE2, LG1"
+    "gruen",
+    "Letzter voller Prüflauf mit 5039 Tests grün, dazu Rauchtest und Barrierefreiheit im echten Browser und die Sicherheitsregeln ohne Fund. Nicht gemessen: der Mutationstest (läuft erst nach dem Livegang) und Node 24 wie auf GitHub (hier lief Node 22).",
+    "X19, KE2, LG1"
    ],
    [
     "Sicherheit",
@@ -56,12 +56,12 @@
     "LG1, livegang.md"
    ]
   ],
-  "empfehlung": "Live gehen, sobald der letzte Prüflauf (X19) grün ist. Die offenen Punkte unten verhindern den Livegang nicht. Vorher brauchst du nur Entscheid 1, 2 und 14, alles andere kann danach kommen."
+  "empfehlung": "Live gehen: Der letzte Prüflauf (X19) ist grün. Die offenen Punkte unten verhindern den Livegang nicht. Vorher brauchst du nur Entscheid 1, 2 und 14, alles andere kann danach kommen."
  },
  "themen": [
   {
    "titel": "Soll die neue Fassung live gehen, und als Version 2.15.0?",
-   "empfehlung": "Ja, sobald der letzte Prüflauf grün ist, an einem Tag mit Zeit zum Nachsehen und nicht in den zwei Wochen vor der Prüfung.",
+   "empfehlung": "Ja, der letzte Prüflauf ist grün. Am besten an einem Tag mit Zeit zum Nachsehen und nicht in den zwei Wochen vor der Prüfung.",
    "grund": "Die lokale Probe war grün. Es geht in drei Schritten; Fragen, Kurs und App kommen zusammen im dritten und lassen sich auch nur zusammen zurücknehmen.",
    "ohne": "Die heutige Fassung bleibt live.",
    "zeilen": "290-291"

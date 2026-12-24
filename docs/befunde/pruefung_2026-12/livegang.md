@@ -3,10 +3,10 @@
 **Kurz:** Die Probe ist grün. Der Zweig lässt sich ohne Konflikt auf `main` bringen, der volle Prüflauf auf dem zusammengeführten Stand ist grün, und kein Lernstand ging verloren, weder beim Umstieg noch beim Rückweg.
 **Nicht hier entschieden:** ob, wann und unter welcher Versionsnummer der Zweig live geht. Das entscheidet der Nutzer.
 
-**Kennung für den Livegang:** *trägt X19 hier ein* (Commit mit dem letzten grünen Prüflauf). Unten steht dafür `<X19>`. Spätere Commits gehören nicht dazu.
+**Kennung für den Livegang:** `1259924032c888b4c3a04f7db9f5fc7bd46406ba` (kurz 12599240, letzter grüner Prüflauf X19 vom 24.12.2026, `funde/X19.md`). Unten steht dafür `<X19>`. Spätere Commits gehören nicht dazu.
 
 ## 1. Was die Probe gemessen hat
-Stand: Zweig 01ca11d2, `main` 4207bb04. Der letzte Prüflauf X19 kommt noch.
+Stand: Zweig 01ca11d2, `main` 4207bb04. Seitdem kamen bis `<X19>` nur Berichte dazu, und `main` steht unverändert (X19 gemessen). Der letzte Prüflauf X19 ist grün.
 
 | Punkt | Ergebnis | Messung |
 |---|---|---|
@@ -66,7 +66,7 @@ Gewünscht waren kleine Schritte mit eigenem Rückweg. Gemessen wurde, ob sich I
    - `curl -s "https://ap1-lernprogramm.fisi2026lernapp.workers.dev/app-sw.js?v=$(date +%s)" | grep -o 'var CACHE = "[^"]*"'`: erwartet `ap1-app-2.14.39-f31bc37f`
 
 ## 4. Schritte
-**Ausgangslage:** `<X19>` außerhalb des Repos notieren (die Fassung dieser Datei auf `main` kann noch den Platzhalter tragen). Dann:
+**Ausgangslage:** `<X19>` außerhalb des Repos notieren (die Fassung dieser Datei im Commit `<X19>` selbst trägt noch den Platzhalter). Dann:
 ```
 git fetch origin && git checkout main && bash tools/gitc.sh nachziehen
 git status --porcelain          # muss leer sein
