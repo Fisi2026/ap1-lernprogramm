@@ -562,7 +562,7 @@
     "schwierigkeit": 3,
     "frage": "Habichtswalder Betriebsservice beauftragt einen IT-Dienstleister mit dem laufenden Betrieb und Support der Server (mit vereinbarten Reaktionszeiten). Welche Vertragsart passt, und welches SLA-Element gehört typischerweise dazu?",
     "optionen": [
-      "Dienstvertrag, weil das Tätigwerden und kein Erfolg geschuldet ist; im SLA werden Reaktions- und Verfügbarkeitszeiten wie 99,5 % vereinbart.",
+      "Dienstvertrag, weil das Tätigwerden und kein Erfolg geschuldet ist; im SLA werden Reaktionszeiten und eine Verfügbarkeit wie 99,5 % vereinbart.",
       "Werkvertrag, weil beim laufenden Support ein einmaliger, abnahmefähiger Erfolg geschuldet ist, den der Kunde am Ende der Laufzeit förmlich abnimmt.",
       "Kaufvertrag, weil im Rahmen des Supports auch Software (z. B. Updates) genutzt und dem Kunden dauerhaft überlassen wird.",
       "Es braucht keinen gesonderten Vertrag; SLAs gelten für IT-Leistungen automatisch kraft Gesetzes."

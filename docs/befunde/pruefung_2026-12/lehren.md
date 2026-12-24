@@ -230,3 +230,5 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Fall nennt nicht, dass keine förmliche Abnahme vereinbart ist** (Z439: M07-201, M07-305): Dann ist „nur die Unterschrift zählt“ vertretbar. Bei jeder Frage zur stillschweigenden Abnahme Nutzungsdauer, fehlende Rüge und Form nennen. Poolweit noch nicht nachgesucht.
 - **Vorbehalt fehlt, „alle Mängelrechte weg“** (Z439: M07-107, M07-220): Nach § 640 Abs. 3 BGB entfallen Nacherfüllung, Selbstvornahme, Minderung und Rücktritt, Schadensersatz bleibt. Poolweit noch nicht nachgesucht.
 - **Satzbau lässt nur ein Wort in die Lücke** (Z439: M07-304 „vom Vertrag ___“): Jede Antwort einmal in den Satz einsetzen. Poolweit noch nicht nachgesucht.
+- **Abweichung ohne Vorzeichenregel** (Z440: M07-921, M07-922): Steht in einer Rechentabelle nur „Abweichung“, ist Soll minus Ist vertretbar und wird abgelehnt. „Ist − Soll“ in die Zeile schreiben. Poolweit noch nicht nachgesucht.
+- **Zwei Schritte, die in einem Schreiben geschehen** (Z440: M07-702): Bei Reihenfolgen jedes Nachbarpaar fragen, ob es auch gleichzeitig oder umgekehrt geht. Poolweit noch nicht nachgesucht.
