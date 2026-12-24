@@ -1247,7 +1247,7 @@
       "Ein PC ist ein Client-Gerät ohne Internet-Gateway-Funktion."
     ],
     "erklaerungKurz": "Der Router ist das Gateway zwischen dem lokalen LAN und dem Internet. Er verbindet zwei Netzwerkdomänen und leitet Pakete weiter.",
-    "erklaerungLang": "Ein Router arbeitet auf Schicht 3 (Vermittlung) des OSI-Modells.\n• Er hat mindestens eine LAN-Schnittstelle (zum Switch) und eine WAN-Schnittstelle (zum Internet).\n• Er vergibt IP-Adressen (DHCP), übersetzt private in öffentliche IPs (NAT) und filtert Pakete (Firewall).\nMerke: Router = Schicht 3, mit DHCP, NAT und Firewall-Funktion.",
+    "erklaerungLang": "Ein Router arbeitet auf Schicht 3 (Vermittlung) des OSI-Modells.\n• Er hat mindestens eine LAN-Schnittstelle (zum Switch) und eine WAN-Schnittstelle (zum Internet).\n• Router für Büro und Zuhause übernehmen oft zusätzlich DHCP (IP-Adressen vergeben), NAT (private in öffentliche IPs übersetzen) und Firewall.\nMerke: Router = Schicht 3, verbindet verschiedene Netze.",
     "verweis": "Modul 03, Abschnitt 3.1, Netzwerkkomponenten (Gateway/Router)",
     "wissenspunkt": {
       "id": "M03-kopplungselemente",
@@ -1836,7 +1836,7 @@
       "verbindet zwei Standorte in verschiedenen Städten über Providerleitungen"
     ],
     "erklaerungKurz": "Primär = Gelände (zwischen Gebäuden), Sekundär = Gebäude (Steigbereich zu den Etagen), Tertiär = Etage (bis zur Dose).",
-    "erklaerungLang": "Die strukturierte Verkabelung ordnet ein Gebäudenetz hierarchisch – als Baum.\n• Primär (Campus): zwischen Gebäuden, meist Lichtwellenleiter.\n• Sekundär (Steigbereich): Hauptverteiler zu Etagenverteilern, oft LWL.\n• Tertiär (Horizontal): Etagenverteiler zur Anschlussdose, meist Kupfer (Twisted Pair).\nMerke: Gelände – Gebäude – Etage.",
+    "erklaerungLang": "Die strukturierte Verkabelung ordnet ein Gebäudenetz hierarchisch – als Baum.\n• Primär (Campus): zwischen Gebäuden, meist Lichtwellenleiter.\n• Sekundär (Steigbereich): Gebäudeverteiler zu Etagenverteilern, oft LWL.\n• Tertiär (Horizontal): Etagenverteiler zur Anschlussdose, meist Kupfer (Twisted Pair).\nMerke: Gelände – Gebäude – Etage.",
     "verweis": "Modul 03, Abschnitt 3.1 – Strukturierte Verkabelung",
     "tipp": "Skizziere ein Firmengelände mit allen Kabelwegen und überlege, was primär, sekundär und tertiär über die Reihenfolge sagen.",
     "wissenspunkt": {
@@ -2053,7 +2053,7 @@
     "paare": [
       [
         "Patchkabel eines Arbeitsplatzes defekt",
-        "Nur dieser Arbeitsplatz ist offline"
+        "Genau ein PC ist offline, alle anderen arbeiten weiter"
       ],
       [
         "Zentraler Switch ohne Strom",
@@ -2061,15 +2061,15 @@
       ],
       [
         "Router zum Internet ausgefallen",
-        "Das LAN arbeitet intern weiter, Internet fehlt"
+        "Intern läuft alles weiter, nur der Weg nach außen fehlt"
       ],
       [
         "Netzwerkkarte eines Druckers defekt",
-        "Nur der Drucker ist nicht erreichbar"
+        "Alle PCs arbeiten weiter, nur ein Ausgabegerät fehlt"
       ]
     ],
     "extra": [
-      "Alle Geräte hinter dem defekten Kabelabschnitt sind offline"
+      "Alle Arbeitsplätze einer Reihe sind offline, die übrigen laufen weiter"
     ],
     "erklaerungKurz": "Im Stern bleiben Fehler an Endgeräten und Kabeln lokal. Der zentrale Switch legt alles lahm; der Router trennt nur die Verbindung nach außen.",
     "erklaerungLang": "Wer das Ausfallverhalten kennt, findet Fehler schneller.\n• Endgerät oder Kabel: nur dieses Gerät betroffen.\n• Zentraler Switch: das ganze LAN steht.\n• Router: intern geht alles, nur der Weg ins Internet fehlt.\nMerke: Was zentral sitzt, fällt für alle aus.",
@@ -2207,7 +2207,7 @@
     "id": "M03-045",
     "typ": "dropdown",
     "schwierigkeit": 3,
-    "frage": "Ein Hub bildet für alle Ports ___. Ein Switch gibt jedem Port ___, leitet Broadcasts aber an alle Ports weiter. Erst ein ___ trennt Broadcastdomänen.",
+    "frage": "Ein Hub bildet für alle Ports ___. Ein Switch in Werkseinstellung gibt jedem Port ___, leitet Broadcasts aber an alle Ports weiter. Erst ein ___ trennt dann Broadcastdomänen.",
     "luecken": [
       {
         "text": "Hub bildet für alle Ports …",
@@ -2241,8 +2241,8 @@
         "loesung": 0
       }
     ],
-    "erklaerungKurz": "Hub: eine Kollisionsdomäne für alle. Switch: eine Kollisionsdomäne je Port, aber eine Broadcastdomäne. Router: trennt Broadcastdomänen.",
-    "erklaerungLang": "Kollisions- und Broadcastdomänen je Gerät.\n• Hub: alle Ports teilen sich eine Kollisionsdomäne.\n• Switch: jeder Port ist eine eigene Kollisionsdomäne; Broadcasts gehen an alle Ports.\n• Router: Broadcasts werden nicht in andere Netze weitergeleitet.\nMerke: Switch trennt Kollisionen, Router trennt Broadcasts.",
+    "erklaerungKurz": "Hub: eine Kollisionsdomäne für alle. Switch ohne VLANs: eine Kollisionsdomäne je Port, aber eine Broadcastdomäne. Router: trennt Broadcastdomänen.",
+    "erklaerungLang": "Kollisions- und Broadcastdomänen je Gerät.\n• Hub: alle Ports teilen sich eine Kollisionsdomäne.\n• Switch: jeder Port ist eine eigene Kollisionsdomäne; ohne VLANs gehen Broadcasts an alle Ports.\n• Router: Broadcasts werden nicht in andere Netze weitergeleitet.\nMerke: Switch trennt Kollisionen, Router trennt Broadcasts.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
     "tipp": "Frage bei jedem Gerät zweimal: Wer bekommt einen Broadcast mit? Und wer kann mit wem beim Senden zusammenstoßen?",
     "gebiet": "A2",
@@ -2354,7 +2354,7 @@
       "",
       "VLANs trennen den Switch logisch in eigene Broadcastdomänen; der gemeinsame Switch verbindet sie nicht.",
       "Ein weiterer Switch ändert nichts an der VLAN-Trennung, solange niemand zwischen den VLANs routet.",
-      "Ein Hub hebt die Trennung nicht sauber auf und gehört nicht in ein modernes Netz."
+      "Ein Hub arbeitet nur auf Schicht 1 und kann nicht zwischen zwei Netzen routen."
     ],
     "erklaerungKurz": "Jedes VLAN ist eine eigene Broadcastdomäne. Verbindung zwischen VLANs gibt es nur über Routing – Router oder Layer-3-Switch.",
     "erklaerungLang": "VLANs teilen einen physischen Switch logisch auf.\n• Jedes VLAN ist ein eigenes Netz mit eigener Broadcastdomäne.\n• Zwischen VLANs vermittelt nur ein Router oder ein Layer-3-Switch.\n• So lassen sich Abteilungen trennen und gezielt verbinden.\nMerke: Ein VLAN ist ein Netz – zwischen Netzen wird geroutet.",
@@ -3291,7 +3291,7 @@
     "id": "M03-068",
     "typ": "mc",
     "schwierigkeit": 4,
-    "frage": "Die Hamelner Verpackungs GmbH verbindet zwei Switches mit einem Kabel. An Switch 1 hängen Rechner in VLAN 10 (Virtual Local Area Network) und in VLAN 20, an Switch 2 der Server des VLAN 20. Der Port von Switch 1 zum Kabel ist als Access-Port in VLAN 10 eingerichtet. Die Rechner in VLAN 20 erreichen den Server an Switch 2 nicht. Was ist die Ursache und die passende Abhilfe?",
+    "frage": "Die Hamelner Verpackungs GmbH verbindet zwei Switches mit einem Kabel. An Switch 1 hängen Rechner in VLAN 10 (Virtual Local Area Network) und in VLAN 20, an Switch 2 weitere Rechner des VLAN 10 und der Server des VLAN 20. Der Port von Switch 1 zum Kabel ist als Access-Port in VLAN 10 eingerichtet. Die Rechner in VLAN 20 erreichen den Server an Switch 2 nicht. Was ist die Ursache und die passende Abhilfe?",
     "optionen": [
       "Ein Access-Port gehört zu genau einem VLAN und überträgt nur dessen Frames; beide Enden des Kabels müssen als Trunk-Port mit VLAN-Tag für VLAN 10 und 20 eingerichtet werden.",
       "Der Server liegt in einem anderen IP-Netz (Internet Protocol); auf Switch 1 muss für VLAN 20 ein zusätzliches Standardgateway eingetragen werden, damit der Router den Server erreicht.",
@@ -3331,14 +3331,14 @@
     "optionen": [
       "172.16.5.200 an 10.0.0.4, weil der /25-Eintrag diese Adresse enthält; 172.16.5.50 an 10.0.0.3, weil sie nicht im /25-Netz, aber im /24-Netz liegt.",
       "Beide an 10.0.0.3, weil 172.16.5.0/24 beide Adressen enthält und der Router den Eintrag mit dem passenden Netzteil nimmt, ohne weitere zu prüfen.",
-      "Beide Pakete an 10.0.0.4, weil der /25-Eintrag die längste Maske der Tabelle hat und deshalb für jede dieser Adressen gewinnt.",
+      "172.16.5.200 an 10.0.0.4, weil der /25-Eintrag diese Adresse enthält; 172.16.5.50 an 10.0.0.1, weil außerhalb des /25-Netzes die Standardroute gilt.",
       "Beide Pakete an 10.0.0.2, weil 172.16.0.0/16 beide Adressen enthält und dieser Eintrag in der Tabelle zuerst steht."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
       "Für .200 passen mehrere Einträge; der Router nimmt den spezifischsten, und das ist der /25-Eintrag.",
-      "Der /25-Eintrag deckt nur 172.16.5.128 bis 172.16.5.255 ab; .50 liegt außerhalb.",
+      "Für .50 passt noch der Eintrag 172.16.5.0/24; die Standardroute greift nur, wenn kein anderer Eintrag passt.",
       "Nicht die Reihenfolge, sondern das längste passende Präfix entscheidet."
     ],
     "erklaerungKurz": "Für jede Adresse gilt der spezifischste passende Eintrag: .200 liegt im /25-Netz, .50 nur im /24-Netz.",
@@ -3529,7 +3529,7 @@
       "Die Entsorgung gehört zur TCO, auch wenn sie bei beiden gleich hoch ist."
     ],
     "erklaerungKurz": "TCO = Anschaffung + Betriebskosten × Jahre + Entsorgung − Restwert: A 1.292,92 EUR, B 1.198,04 EUR – B ist günstiger.",
-    "erklaerungLang": "Die TCO rechnet alle Kosten über die Nutzungsdauer zusammen.\n• Strom je Jahr: A 120 W × 8 h × 220 Tage = 211,2 kWh × 0,32 = 67,58 EUR; B 65 W → 114,4 kWh = 36,61 EUR.\n• A: 780 + (67,58 + 30) × 5 + 25 − 0 = 1.292,92 EUR; B: 940 + (36,61 + 30) × 5 + 25 − 100 = 1.198,04 EUR.\n• Ohne Entsorgung und Restwert läge A scheinbar vorn (1.267,92 gegenüber 1.273,04 EUR).\nMerke: Der Kaufpreis ist nicht der Preis – über die ganze Nutzung entscheidet die TCO.",
+    "erklaerungLang": "Die TCO rechnet alle Kosten über die Nutzungsdauer zusammen.\n• Strom in 5 Jahren: A 0,12 kW × 8 h × 220 Tage × 5 = 1.056 kWh × 0,32 = 337,92 EUR; B 0,065 kW → 572 kWh = 183,04 EUR.\n• A: 780 + 337,92 + 5 × 30 + 25 − 0 = 1.292,92 EUR; B: 940 + 183,04 + 5 × 30 + 25 − 100 = 1.198,04 EUR.\n• Ohne Entsorgung und Restwert läge A scheinbar vorn (1.267,92 gegenüber 1.273,04 EUR).\nMerke: Der Kaufpreis ist nicht der Preis – über die ganze Nutzung entscheidet die TCO.",
     "verweis": "Modul 03, Abschnitt 3.4 – Total Cost of Ownership (TCO)",
     "tipp": "TCO = Anschaffung + Betriebskosten × Jahre + Entsorgung − Restwert. Für den Strom: Watt in Kilowatt umrechnen, mal Stunden, mal Preis.",
     "gebiet": "A2",
@@ -3632,7 +3632,7 @@
     "schwierigkeit": 4,
     "frage": "Die Bad Oeynhausener Reisebüro GmbH richtet drei Arbeitsbereiche ein. Am Empfang ist wenig Platz, am Tresen soll möglichst wenig Kabel liegen. In der Konstruktion läuft 3D-Konstruktionssoftware mit hohem Leistungsbedarf; der Rechner soll sich nachrüsten lassen. Im Schulungsraum mit 16 Plätzen laufen alle Anwendungen zentral auf einem Terminalserver, auf den Geräten sollen keine Daten liegen. Welche Zuordnungen sind sinnvoll? (Mehrere Antworten richtig)",
     "optionen": [
-      "Empfang: All-in-One-Rechner, weil Rechner und Bildschirm in einem Gehäuse Platz sparen und nur Strom- und Netzwerkkabel nötig sind.",
+      "Empfang: All-in-One-Rechner, weil Rechner und Bildschirm in einem Gehäuse Platz sparen und weniger Kabel auf dem Tresen liegen.",
       "Konstruktion: Desktop-Rechner, weil er sich gut aufrüsten und reparieren lässt und viel Leistung am Arbeitsplatz bietet.",
       "Schulungsraum: Thin Client, weil er nur das Bild anzeigt, zentral verwaltet wird und keine Daten auf dem Gerät hält.",
       "Konstruktion: All-in-One-Rechner, weil er Platz spart und sich bei steigendem Leistungsbedarf genauso leicht nachrüsten lässt wie ein Desktop-Rechner.",
@@ -3869,7 +3869,7 @@
       "Fällt das Patchkabel eines einzelnen Arbeitsplatzes aus, ist nur dieser eine Arbeitsplatz betroffen.",
       "Fällt der Etagen-Switch der 2. Etage aus, fällt das gesamte Gebäudenetz aus, weil alle Etagen über diesen Switch laufen.",
       "Fällt der Kern-Switch aus, schalten die Etagen-Switches automatisch auf einen Ersatzweg untereinander um.",
-      "Ein zweiter Kern-Switch mit redundanten Leitungen zu den Etagen-Switches würde den Single Point of Failure an der Wurzel beseitigen."
+      "Ein zweiter Kern-Switch mit eigenen Leitungen zu den Etagen-Switches und zum Server würde den Single Point of Failure an der Wurzel beseitigen."
     ],
     "loesungIndizes": [
       0,
@@ -3886,7 +3886,7 @@
       ""
     ],
     "erklaerungKurz": "Im Baum wirkt ein Ausfall nur auf den Ast darunter: Endgerät → ein Gerät, Etagen-Switch → eine Etage, Kern-Switch → das ganze Netz. Ohne zweite Verkabelung gibt es keinen Ersatzweg.",
-    "erklaerungLang": "Die Wirkung eines Ausfalls hängt von der Ebene im Baum ab.\n• Patchkabel oder Endgerät: nur dieses Gerät.\n• Etagen-Switch: die 24 Arbeitsplätze dieser Etage; die anderen Etagen bleiben mit dem Kern-Switch und dem Server verbunden.\n• Kern-Switch (Wurzel): kein Weg zum Server, kein Weg zwischen den Etagen.\n• Ohne zweite Verkabelung gibt es keinen automatischen Ersatzweg.\n• Gegenmittel: zweiter Kern-Switch und redundante Uplinks.\nMerke: Je höher im Baum, desto größer der Schaden.",
+    "erklaerungLang": "Die Wirkung eines Ausfalls hängt von der Ebene im Baum ab.\n• Patchkabel oder Endgerät: nur dieses Gerät.\n• Etagen-Switch: die 24 Arbeitsplätze dieser Etage; die anderen Etagen bleiben mit dem Kern-Switch und dem Server verbunden.\n• Kern-Switch (Wurzel): kein Weg zum Server, kein Weg zwischen den Etagen.\n• Ohne zweite Verkabelung gibt es keinen automatischen Ersatzweg.\n• Gegenmittel: zweiter Kern-Switch mit eigenen Leitungen zu Etagen-Switches und Server.\nMerke: Je höher im Baum, desto größer der Schaden.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerktopologien vertieft (AP2)",
     "tipp": "Zeichne den Baum, streiche je Aussage das genannte Teil und prüfe, welche Wege übrig bleiben.",
     "wissenspunkt": {
@@ -3907,7 +3907,7 @@
     "gebiet": "B2",
     "typ": "mc",
     "schwierigkeit": 4,
-    "frage": "In der Werkstatt der Rieger Metallbau GmbH hängen 12 Rechner sternförmig an einem Hub. Das Netz ist langsam, Kollisionen häufen sich. Der Hub soll gegen einen 16-Port-Switch getauscht werden, die Verkabelung bleibt unverändert. Welche Aussage zur Topologie vor und nach dem Austausch trifft zu?",
+    "frage": "In der Werkstatt der Rieger Metallbau GmbH hängen 12 Rechner an einem Hub. Das Netz ist langsam, Kollisionen häufen sich. Der Hub soll gegen einen 16-Port-Switch getauscht werden. Welche Aussage zur Topologie vor und nach dem Austausch trifft zu?",
     "optionen": [
       "Vorher war das Netz physisch ein Bus, weil der Hub alle Rechner an eine gemeinsame Leitung hängt. Nach dem Austausch ist es ein Stern, weil jeder Rechner nun ein eigenes Kabel zum Switch bekommt und die Kollisionen damit enden.",
       "Der Austausch ändert die physische Topologie von Stern zu Mesh, weil der Switch jeden Rechner mit jedem anderen direkt verbindet und dadurch mehrere Wege zwischen den Rechnern entstehen, die bei Störungen ausweichen können.",
@@ -3988,7 +3988,7 @@
     "typ": "mc",
     "schwierigkeit": 4,
     "rechner": true,
-    "frage": "In der Kanzlei Hartmann arbeiten 30 Mitarbeiter in einem Stern-Netz mit einem zentralen Switch im Verteilerschrank. Fällt er aus, steht das Netz rund 3 Stunden; das ist im letzten Jahr zweimal durch Stromausfälle im Schrank passiert. Eine Mitarbeiterstunde kostet 45 EUR. Vorgeschlagen sind ein zweiter Switch (600 EUR) und eine USV für den Schrank (450 EUR), beides einmalig. Wie ist zu entscheiden?",
+    "frage": "In der Kanzlei Hartmann arbeiten 30 Mitarbeiter in einem Stern-Netz mit einem zentralen Switch im Verteilerschrank. Fällt er aus, steht das Netz rund 3 Stunden; das ist im letzten Jahr zweimal durch kurze Stromausfälle im Schrank passiert. Eine Mitarbeiterstunde kostet 45 EUR. Vorgeschlagen sind ein zweiter Switch (600 EUR) und eine USV für den Schrank (450 EUR), beides einmalig. Wie ist zu entscheiden?",
     "optionen": [
       "Der Ausfallschaden beträgt nur 135 EUR je Ausfall (3 Stunden × 45 EUR), die Investition von 1.050 EUR lohnt sich deshalb nicht; der Switch bleibt, wie er ist, und das Risiko wird akzeptiert, bis ein Gerät endgültig defekt ist.",
       "Ein zweiter Router für 500 EUR genügt, weil der Router das LAN mit dem Internet verbindet und deshalb auch den Ausfall des zentralen Switches im LAN abfängt, ohne dass etwas anderes nötig wäre; eine USV braucht es dann auch nicht.",
@@ -4024,7 +4024,7 @@
     "gebiet": "B2",
     "typ": "mc",
     "schwierigkeit": 4,
-    "frage": "Vier Gebäude der Kaminski Recycling GmbH (A, B, C, D) sind per Glasfaser im Ring A–B–C–D–A verbunden; die Daten laufen nur in eine Richtung von Station zu Station. Ein Bagger durchtrennt die Leitung zwischen B und C. Kein Gebäude darf vom Netz getrennt werden. Was gilt?",
+    "frage": "Vier Gebäude der Kaminski Recycling GmbH (A, B, C, D) sind per Glasfaser im Ring A–B–C–D–A verbunden; die Daten laufen nur in dieser Richtung von Station zu Station. Ein Bagger durchtrennt die Leitung zwischen B und C. Kein Gebäude darf vom Netz getrennt werden. Was gilt?",
     "optionen": [
       "Im Ring sucht jede Station selbstständig einen anderen Weg, weil dort wie im Mesh mehrere Wege bestehen; ein Doppelring ist deshalb nicht nötig, und das Netz arbeitet nach dem Kabelbruch ohne jede Unterbrechung und ohne weitere Maßnahmen unverändert weiter.",
       "Ein Bus entlang der vier Gebäude wäre die bessere Wahl, weil bei einem Kabelbruch nur das betroffene Segment ausfällt und alle übrigen Gebäude weiter miteinander verbunden bleiben; ein Doppelring wäre überflüssig.",
@@ -4065,7 +4065,7 @@
       "Auf Schicht 1 (Bitübertragung), weil die Seite nicht lädt und ein Kabel- oder Steckerproblem die Verbindung stören kann und oft erst im Betrieb auffällt.",
       "Auf Schicht 3 (Vermittlung), weil die IP-Adresse des Servers nicht richtig geroutet wird und deshalb keine Verbindung zum Webserver entsteht.",
       "Auf Schicht 4 (Transport), weil die Schichten 1 bis 3 durch LED, Konfiguration und ping belegt sind und nur der TCP-Port 443 nicht erreichbar ist.",
-      "Auf Schicht 6 (Darstellung), weil ein ungültiges Zertifikat die Verschlüsselung stört, obwohl die TCP-Verbindung zum Server schon steht."
+      "Auf Schicht 6 (Darstellung), weil bei HTTPS ein ungültiges Zertifikat die Verschlüsselung stört und die Seite deshalb nicht geladen wird."
     ],
     "loesungIndex": 2,
     "distraktorErklaerungen": [

@@ -203,3 +203,6 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Falsche Antwort mit „wenn“** (Z423: M02-030): „170 EUR Vorsprung, wenn man … addiert“ ist als Bedingung wahr. Als Behauptung mit „weil“ schreiben. Poolweit noch nicht nachgesucht.
 - **Nur die richtige Antwort zeigt den Rechenweg in Stufen, die falsche nennt ihren Fehler in Klammern** (Z424: M02-770): Bei Rechenfragen mit Auswahl alle Antworten gleich bauen, Ergebnis zuerst. Poolweit noch nicht nachgesucht.
 - **„Welcher …?“ ohne „der genannten“** (Z424: M03-013): Bei Höchstwerten und Neuestem prüfen, ob außerhalb der Auswahl etwas Besseres existiert. Poolweit noch nicht nachgesucht.
+- **Gleiches Wort links und rechts in der Zuordnung** (Z425: M03-041 „Drucker“, „Internet“, „Arbeitsplatz“): Die Zeile löst sich ohne Fachwissen. Rechts die Wirkung mit anderen Wörtern beschreiben. Siehe auch Z426 (111 Stellen, nicht einzeln gelesen).
+- **Fragetext nennt, was gefragt ist** (Z425: M03-084 „sternförmig“): Bei Fragen „vorher und nachher“ jedes Lösungswort im Fragetext suchen. Poolweit noch nicht nachgesucht.
+- **Rechenweg mit gerundeten Zwischenwerten ergibt nicht die genannte Summe** (Z425: M03-074): Jede Zeile der Erklärung so nachrechnen, wie sie dasteht. Poolweit noch nicht nachgesucht.

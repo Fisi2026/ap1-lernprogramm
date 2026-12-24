@@ -3102,3 +3102,41 @@ M03-006	bestaetigt	Z424: 20.000 Mbit durch 100 Mbit/s sind 200 s; auch mit 1.024
 M03-007	bestaetigt	Z424: 0,2 kW mal 1.000 h mal 0,30 EUR sind 60 EUR; die anderen Werte sind Kommafehler oder die kWh-Zahl.
 M03-013	berichtigt	Z424: Ohne „der genannten“ wäre Wi-Fi 7 richtig, das nicht zur Auswahl steht; Einschränkung ergänzt.
 M03-014	bestaetigt	Z424: Snapshots und Apple-Geräte treffen nur auf APFS zu; NTFS kann Schattenkopien, gehört aber zu Windows.
+M03-016	bestaetigt	Z425: 150 W × 4.000 h sind 600 kWh; 540 und 666,67 rechnen den Wirkungsgrad ein zweites Mal hinein.
+M03-017	bestaetigt	Z425: DNS 7, TCP 4, IP 3, Switch 2, Kabel 1; für Schicht 5 und 6 steht links nichts.
+M03-019	berichtigt	Z425: Router ist richtig; Langerklärung und Merksatz machten DHCP, NAT und Firewall zum Kennzeichen jedes Routers.
+M03-020	bestaetigt	Z425: Nur die BITV regelt barrierefreie IT; der Satz zu den WCAG steht als Punkt in offen.md.
+M03-033	bestaetigt	Z425: 5 × 4 ÷ 2 sind 10 Leitungen; 20 zählt doppelt, 5 wäre der Ring.
+M03-034	bestaetigt	Z425: Am Etagen-Switch hängt nur die 2. Etage; der Kern-Switch und die anderen Äste laufen weiter.
+M03-035	berichtigt	Z425: Zuordnung stimmt; die Langerklärung nannte den Gebäudeverteiler „Hauptverteiler“.
+M03-038	bestaetigt	Z425: Kabel sternförmig, Signal an alle wie beim Bus; je Lücke passt nur ein Wort.
+M03-041	berichtigt	Z425: Lösungswörter standen links und rechts, und der Ablenker passte auch zum Patchkabel; Texte neu gefasst.
+M03-044	bestaetigt	Z425: 192.168.20.5 liegt mit /24 außerhalb; Frame zum Gateway, Ziel-IP bleibt.
+M03-045	berichtigt	Z425: Mit VLANs trennt auch ein Layer-2-Switch Broadcastdomänen; Frage nennt jetzt die Werkseinstellung.
+M03-046	bestaetigt	Z425: /16 schlägt /8 für 10.20.30.40; die Reihenfolge der Tabelle zählt nicht.
+M03-048	berichtigt	Z425: Zwischen VLANs braucht es Routing; die Fehlererklärung zum Hub nannte keinen Grund, jetzt Schicht 1.
+M03-052	bestaetigt	Z425: Nur am Switch laufen beide Abteilungen zusammen, die Firewall sieht den Verkehr nicht.
+M03-057	bestaetigt	Z425: Bei PAT unterscheidet die Portnummer die 25 PCs; MAC-Adressen verlassen das eigene Netz nicht.
+M03-059	bestaetigt	Z425: Drei Aussagen folgen aus Investition ÷ Rückfluss; Gesamtgewinn und TCO sind andere Größen.
+M03-060	bestaetigt	Z425: 10.0.5.8 ist fremd, also ARP nach 192.168.10.1; DNS liefert keine MAC-Adressen.
+M03-061	bestaetigt	Z425: Von außen fehlt der Eintrag in der PAT-Tabelle; nur die Weiterleitung von Port 443 behebt das.
+M03-063	bestaetigt	Z425: 802.1Q-Tag gehört auf den Trunk, Access-Ports senden ungetaggt; die drei anderen vertauschen das.
+M03-067	bestaetigt	Z425: Drei VLANs, drei Broadcastdomänen; Kollisionsdomänen gehören zum Port, nicht zum VLAN.
+M03-068	berichtigt	Z425: Ohne Rechner des VLAN 10 an Switch 2 hätte ein Access-Port in VLAN 20 genügt; Angabe ergänzt.
+M03-069	berichtigt	Z425: Nur die Lösung nannte zwei Ziele; eine falsche Antwort teilt jetzt ebenfalls auf (.50 zur Standardroute).
+M03-070	bestaetigt	Z425: PC und Drucker liegen in .128/25, das Gateway .1 in .0/25; Drucker geht, Internet nicht.
+M03-071	bestaetigt	Z425: Ein reiner Layer-2-Switch routet nicht; Firewall-Regel und Gateway-Eintrag ersetzen kein Schicht-3-Gerät.
+M03-072	bestaetigt	Z425: Tabelle Schritt für Schritt geführt: Port 1, Port 3, dann Fluten auf 1, 2 und 3.
+M03-073	bestaetigt	Z425: ARP gilt dem Gateway, MAC-R steht im Frame, die Ziel-IP bleibt 192.168.20.5.
+M03-074	berichtigt	Z425: Summen 1.292,92 und 1.198,04 EUR stimmen; der Rechenweg mit gerundeten Jahreswerten ergab sie nicht.
+M03-075	bestaetigt	Z425: 36.000 ÷ 18.000 sind 2 Jahre; 20,6 Monate vergisst die Mehrkosten.
+M03-076	bestaetigt	Z425: 14.400, 15.840 und 17.280 EUR nachgerechnet; die anderen lassen Strom, Betrieb oder Restwert weg.
+M03-077	berichtigt	Z425: „nur Strom- und Netzwerkkabel“ stimmte nur mit Funktastatur; jetzt „weniger Kabel auf dem Tresen“.
+M03-078	bestaetigt	Z425: 529,4 W gegen 500 W sind 77,29 EUR im Jahr, also 14 Monate; 18, 16 und 7 sind Rechenfehler.
+M03-082	bestaetigt	Z425: 8 × 7 ÷ 2 sind 28 Leitungen für 42.000 EUR; 56 zählt doppelt, 7 wäre ein Stern.
+M03-083	berichtigt	Z425: Der zweite Kern-Switch half dem Server ohne eigene Leitung nicht; Antwort ergänzt.
+M03-084	berichtigt	Z425: „sternförmig“ und „Verkabelung bleibt unverändert“ gaben die physische Topologie vor; gestrichen.
+M03-085	bestaetigt	Z425: Primär zwischen Gebäuden, sekundär im Steigbereich, tertiär bis zur Dose; das Patchpanel ist passiv.
+M03-086	berichtigt	Z425: 4.050 EUR je Ausfall stimmen; die Stromausfälle heißen jetzt „kurz“, sonst wäre die USV nicht belegt.
+M03-087	berichtigt	Z425: Die Laufrichtung fehlte; andersherum träfe der Tipp nicht zu. Der Doppelring bleibt richtig.
+M03-088	berichtigt	Z425: Die Antwort zu Schicht 6 widersprach dem Fragetext selbst; der Nachsatz ist ersetzt.
