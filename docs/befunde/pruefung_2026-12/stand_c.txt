@@ -91,5 +91,5 @@ X19	Kontrolle	fertig	1	voller check.sh samt Bau v2/, Rot beheben, Ampel und BERI
 CG1	Werkzeugtest	fertig	1	Vorbereitung: Aufbau, Index messen, 30 Fragen und 6 Aufgaben mit belegter Loesung festlegen (Abschnitt 12)	Aufbau steht, Index in 45 s (69 MB, 964 Dateien, keine Shell); veraltet nach Zweigwechsel ohne Warnung; 30 Fragen und 6 Aufgaben mit geprüfter Lösung festgelegt
 CG4	Werkzeugtest	fertig	1	Fragen 11 bis 15: je 3 Laeufe mit und 3 ohne CodeGraph (30 Laeufe, Abschnitt 12)	30 Läufe gemessen: mit CodeGraph im Median -11,7 / -9,6 / -5,4 / +1,3 % Tokens (Fragen 11 bis 14), Gegenprobe +0,4 %; Richtigkeit beurteilt CG11
 CG7	Werkzeugtest	fertig	1	Fragen 26 bis 30: je 3 Laeufe mit und 3 ohne CodeGraph (30 Laeufe, Abschnitt 12)	30 Läufe gemessen: mit CodeGraph im Median +8,1 / -13,7 / -4,3 / -3,2 % Tokens (Fragen 26 bis 29), Gegenprobe +15,2 %; Richtigkeit beurteilt CG11
-CG10	Werkzeugtest	offen	1	Gegenprobe mit Opus: 5 Code-Fragen, je 2 Laeufe mit und 2 ohne (20 Laeufe, Abschnitt 12)	-
+CG10	Werkzeugtest	fertig	1	Gegenprobe mit Opus: 5 Code-Fragen, je 2 Laeufe mit und 2 ohne (20 Laeufe, Abschnitt 12)	20 Laeufe mit Opus gemessen, Median +2,4 % Tokens mit CodeGraph, sparsamer bei 1 von 5 Fragen, 0 Abbrueche
 CG11	Werkzeugtest	offen	0	Auswertung: blind beurteilen, rechnen, Empfehlung in funde/CG11.md (Abschnitt 12)	-
