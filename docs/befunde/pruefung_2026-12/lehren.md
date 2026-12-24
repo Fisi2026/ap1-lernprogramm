@@ -211,3 +211,6 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Sperre im Rechenweg bei leerem Ergebnisfeld** (Z489): Jede Änderung an `rechenweg.ts` auch mit leerem und mit unlesbarem Ergebnis messen, nicht nur mit falschem.
 - **„Maßnahme behebt einen Engpass“ ohne Maßstab** (Z427: M03-625): Ist eine Last die Folge einer anderen, bleibt offen, ob beide zählen. In der Frage sagen, woran gemessen wird.
 - **Fragetext verweist auf „System A“ oder „System B“ einer anderen Frage** (Z427: M03-630): Jede Frage steht für sich. Poolweit noch nicht nachgesucht.
+- **Zwei Antworten sind genaue Gegenteile** (Z428: M03-907 zum Netzteil): Bei `mehrfach` verrät das Paar, dass eine von beiden stimmt. Poolweit noch nicht nachgesucht.
+- **Dauer im Szenario öffnet eine zweite Ursache** (Z428: M03-793, 20 Minuten Ausfall bei 15 Minuten Akku): Jede Zahl im Fall darauf prüfen, ob sie eine andere Maßnahme begründet. Poolweit noch nicht nachgesucht.
+- **„der erste Frame“ ist oft ein ARP-Broadcast** (Z428: M03-849): Den Frame nach seinem Inhalt benennen. Poolweit noch nicht nachgesucht.

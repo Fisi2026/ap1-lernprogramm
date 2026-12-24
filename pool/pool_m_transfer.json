@@ -165,15 +165,15 @@
     "rechner": true,
     "frage": "PC A kostet 500 € Anschaffung und 90 €/Jahr Energie; PC B kostet 700 € Anschaffung und 25 €/Jahr Energie. Nutzungsdauer 5 Jahre, sonstige Kosten gleich. Welche TCO-Aussage stimmt?",
     "optionen": [
-      "TCO_A = 500 + 5·90 = 950 €, TCO_B = 700 + 5·25 = 825 €; über 5 Jahre ist B trotz höherem Kaufpreis um 125 € günstiger.",
-      "TCO_A = 950 €, TCO_B = 825 €, aber A ist günstiger, weil sein Anschaffungspreis der niedrigere von beiden Angeboten ist.",
-      "A ist in jedem Fall günstiger, weil für die Beschaffungsentscheidung allein der Anschaffungspreis zählt.",
-      "TCO_A = 590 €, TCO_B = 725 €; damit ist A über die fünf Jahre günstiger."
+      "PC A kostet insgesamt 950 €, PC B 825 €; über 5 Jahre ist B um 125 € günstiger.",
+      "PC A kostet insgesamt 450 €, PC B 125 €; über 5 Jahre ist B um 325 € günstiger.",
+      "PC A kostet insgesamt 500 €, PC B 700 €; über 5 Jahre ist A um 200 € günstiger.",
+      "PC A kostet insgesamt 590 €, PC B 725 €; über 5 Jahre ist A um 135 € günstiger."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Beim TCO-Vergleich entscheidet die Gesamtsumme über die Nutzungsdauer: 825 € < 950 €, also B.",
+      "Das sind nur die Energiekosten über 5 Jahre; die Anschaffung von 500 € bzw. 700 € fehlt.",
       "Der Anschaffungspreis ist nur ein Teil der TCO; die Betriebskosten kehren das Bild hier um.",
       "Die Energie über 5 Jahre ist 5×Jahreswert (450 € bzw. 125 €), nicht der Einjahreswert."
     ],

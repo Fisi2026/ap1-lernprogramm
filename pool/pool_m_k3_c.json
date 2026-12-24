@@ -674,23 +674,23 @@
     "paare": [
       [
         "Falsches Standardgateway am PC",
-        "Mit ipconfig /all die Gateway-Adresse ablesen und mit der SVI-Adresse vergleichen"
+        "Mit ipconfig /all die IP-Einstellungen ablesen und mit dem Netzplan vergleichen"
       ],
       [
         "SVI auf dem Layer-3-Switch abgeschaltet",
-        "Schnittstellenstatus der VLAN-Schnittstellen am Layer-3-Switch anzeigen"
+        "Am Core-Switch den Status der virtuellen Schnittstellen anzeigen (up oder down)"
       ],
       [
         "VLAN auf dem Uplink nicht erlaubt",
-        "Trunk-Übersicht mit den erlaubten VLANs am Uplink-Port lesen"
+        "Am Trunk-Port nachsehen, welche Tags übertragen werden"
       ],
       [
         "Zugriffsregel sperrt den Verkehr",
-        "Regelwerk (ACL) zwischen den VLANs und dessen Trefferzähler lesen"
+        "Die ACL und ihren Trefferzähler lesen"
       ],
       [
         "Unklar, an welcher Station der Weg endet",
-        "Mit tracert die Stationen bis zum Ziel verfolgen"
+        "Mit tracert alle erreichten Router bis zum Ziel auflisten"
       ]
     ],
     "extra": [
@@ -718,9 +718,9 @@
     "gebiet": "B2",
     "typ": "szenario2",
     "schwierigkeit": 3,
-    "frage": "Bei der Hollmann Gerätebau GmbH öffnet ein Entwicklungsrechner (VLAN 10, 192.168.10.57, Gateway 192.168.10.1) eine Zeichnung auf dem NAS (VLAN 30, 192.168.30.20). Die Gateways aller VLANs sind SVIs auf dem Core-Switch (Layer 3).",
+    "frage": "Bei der Hollmann Gerätebau GmbH öffnet ein Entwicklungsrechner (VLAN 10, 192.168.10.57, Gateway 192.168.10.1) eine Zeichnung auf dem Netzwerkspeicher NAS1 (VLAN 30, 192.168.30.20). Die Gateways aller VLANs sind SVIs auf dem Core-Switch (Layer 3).",
     "schritt1": {
-      "frage": "An welche Ziel-MAC-Adresse schickt der PC den ersten Frame?",
+      "frage": "An welche Ziel-MAC-Adresse schickt der PC den Frame mit seiner Anfrage an NAS1?",
       "optionen": [
         "An die MAC-Adresse der SVI für VLAN 10 auf dem Core-Switch",
         "An die MAC-Adresse von NAS1, weil NAS1 das eigentliche Ziel ist",
@@ -733,7 +733,7 @@
       "optionen": [
         "Er setzt neue Quell- und Ziel-MAC-Adressen; die IP-Adressen bleiben gleich",
         "Er ersetzt die Quell-IP-Adresse des PCs durch seine eigene Adresse 192.168.30.1",
-        "Nichts am Frame – er tauscht nur das VLAN-Tag von 10 auf 30 und gibt ihn weiter"
+        "Er tauscht nur das VLAN-Tag von 10 auf 30, MAC- und IP-Adressen bleiben gleich"
       ],
       "loesungIndex": 0
     },
@@ -920,13 +920,13 @@
     "gebiet": "A3",
     "typ": "kreuztabelle",
     "schwierigkeit": 3,
-    "frage": "Auf welcher OSI-Schicht arbeitet das jeweilige Gerät bzw. Protokoll? Kreuze an (ein Gerät kann mehrere Schichten haben).",
+    "frage": "Auf welcher OSI-Schicht arbeitet das jeweilige Gerät bzw. Protokoll? Kreuze nur an, wo es seine Hauptaufgabe erfüllt; wer zwei Aufgaben verbindet, bekommt zwei Kreuze.",
     "zeilen": [
       "Hub",
       "Switch",
       "Router",
       "Layer-3-Switch",
-      "ARP (Address Resolution Protocol)",
+      "ARP (zählt zu der Schicht, deren Adresse es ermittelt)",
       "Repeater",
       "DHCP (Dynamic Host Configuration Protocol)"
     ],

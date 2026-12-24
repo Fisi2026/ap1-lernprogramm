@@ -259,7 +259,7 @@ function laengsteQuote(pool) {
    tools/item_flaws.js maß 30 von 36 Schritten (schritt1/schritt2) als Treffer, Zufall 11,9. Der Wächter 1
    prüft nur typ mc. RATSCHE: SZENARIO2_LAENGSTE_MAX steht auf dem Istwert und darf nur SINKEN.
    Gleiche Regel wie Wächter 1 (Gleichstand zählt, Mindestlänge MIN_OPTIONSLAENGE, alle gleich lang = nicht gemessen). */
-const SZENARIO2_LAENGSTE_MAX = 25;   /* 24.11.2026 N3: 30 -> 26 (Ablenker in szenario2-Schritten ersetzt, BUILD_LOG 259) */
+const SZENARIO2_LAENGSTE_MAX = 24;   /* 24.11.2026 N3: 30 -> 26 (Ablenker in szenario2-Schritten ersetzt, BUILD_LOG 259) */
 function szenario2Laengste(pool) {
   let gesamt = 0;
   const auffaellig = [];

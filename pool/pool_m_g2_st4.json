@@ -17,7 +17,7 @@
       "Dedizierte Grafikkarte mit eigenem Grafikspeicher einsetzen, weil die integrierte Grafikeinheit sich den Arbeitsspeicher mit der CPU teilt und für große 3D-Modelle zu wenig Grafikleistung bietet",
       "Arbeitsspeicher auf mindestens 32 GB erweitern, weil große Baugruppen sonst auf den Massenspeicher ausgelagert werden und die Auslagerung das System spürbar ausbremst",
       "SATA-SSD durch eine NVMe-SSD ersetzen, weil SATA III bei etwa 600 MB/s begrenzt ist und NVMe über PCIe deutlich höhere Übertragungsraten erreicht",
-      "Das vorhandene Netzteil unverändert übernehmen, weil eine dedizierte Grafikkarte die Leistungsaufnahme des Systems nicht verändert",
+      "Den Arbeitsspeicher als ein einzelnes Modul einbauen, weil die CPU ein Modul schneller anspricht als zwei gleiche Module im Dual-Channel-Betrieb",
       "Ein Netzteil mit ausreichender Leistungsreserve einplanen, weil eine dedizierte Grafikkarte die Leistungsaufnahme des Systems deutlich erhöht",
       "Den Prozessor im UEFI übertakten, weil die integrierte Grafikeinheit dadurch eigenen Grafikspeicher erhält"
     ],
@@ -31,7 +31,7 @@
       "",
       "",
       "",
-      "Falsch: Eine dedizierte Grafikkarte hat eine eigene, oft erhebliche Leistungsaufnahme und benötigt in der Regel zusätzliche Stromanschlüsse – das Netzteil muss dafür ausgelegt sein.",
+      "Umgekehrt: Zwei gleiche Module im Dual-Channel-Betrieb verdoppeln die Speicherbandbreite gegenüber einem einzelnen Modul.",
       "",
       "Übertakten ändert nichts daran, dass die integrierte Grafik den Arbeitsspeicher mitbenutzt; eigenen Grafikspeicher hat nur eine dedizierte Karte."
     ],

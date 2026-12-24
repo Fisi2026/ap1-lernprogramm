@@ -345,12 +345,12 @@
     "gebiet": "A2",
     "typ": "mc",
     "schwierigkeit": 1,
-    "frage": "Welche Neuerung bringt Wi-Fi 7 (IEEE 802.11be) gegenüber Wi-Fi 6 und Wi-Fi 6E?",
+    "frage": "Welche Neuerung bringt Wi-Fi 7 (IEEE 802.11be), die es bei Wi-Fi 6 und Wi-Fi 6E noch nicht gab?",
     "optionen": [
-      "Multi-Link Operation, mit der ein Gerät mehrere Frequenzbänder gleichzeitig für dieselbe Verbindung nutzt",
-      "Die erstmalige Nutzung des 5-GHz-Bandes für WLAN-Verbindungen",
-      "Die erstmalige Einführung von MU-MIMO für mehrere Endgeräte gleichzeitig",
-      "Die erstmalige Nutzung des 6-GHz-Bandes für WLAN-Verbindungen, wodurch deutlich mehr breite Kanäle zur Verfügung stehen"
+      "Multi-Link Operation: Eine Verbindung nutzt mehrere Frequenzbänder gleichzeitig",
+      "5-GHz-Band: Es kommen Kanäle zum bisher allein genutzten 2,4-GHz-Band hinzu",
+      "MU-MIMO: Der Access Point sendet an mehrere Endgeräte gleichzeitig",
+      "6-GHz-Band: Es kommen breite Kanäle zu den Bändern mit 2,4 und 5 GHz hinzu"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [

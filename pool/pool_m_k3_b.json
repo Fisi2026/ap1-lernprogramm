@@ -990,7 +990,7 @@
     "gebiet": "A2",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "Bei der Hollmann Gerätebau GmbH sind die beiden Core-Switches im Serverraum über zwei Leitungen verbunden, und jeder Access-Switch hat zu jedem Core-Switch eine Leitung. Beide Core-Switches hängen an der einzigen USV des Serverraums. Welche Komponente ist in diesem Aufbau der Single Point of Failure?",
+    "frage": "Bei der Hollmann Gerätebau GmbH sind die beiden Core-Switches im Serverraum über zwei Leitungen verbunden, und jeder Access-Switch hat zu jedem Core-Switch eine Leitung. Im Serverraum steht eine USV, die beide Core-Switches versorgt. Welche Komponente ist in diesem Aufbau der Single Point of Failure?",
     "optionen": [
       "Die zentrale USV, weil ihr Ausfall beide Core-Switches zugleich abschaltet",
       "Jeder einzelne Core-Switch, weil an ihm alle Access-Switches gemeinsam hängen",
@@ -1172,7 +1172,7 @@
       ],
       [
         "Notstromaggregat",
-        "Generator, der nach einer Anlaufzeit auch stundenlange Ausfälle überbrückt"
+        "Überbrückt auch stundenlange Ausfälle, liefert aber erst nach einer Anlaufzeit Strom"
       ]
     ],
     "extra": [
@@ -1200,9 +1200,9 @@
     "gebiet": "B2",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Bei der Hollmann Gerätebau GmbH fällt während einer Wartung Core-Switch 1 aus. Jeder Access-Switch hat je eine Leitung zu beiden Core-Switches, und auf allen Switches läuft das Spanning Tree Protocol. Was sorgt dafür, dass die Abteilungen ohne Eingriff weiterarbeiten können?",
+    "frage": "Bei der Hollmann Gerätebau GmbH fällt während einer Wartung Core-Switch 1 aus. Jeder Access-Switch hat je eine Leitung zu beiden Core-Switches, und auf allen Switches läuft das Spanning Tree Protocol; im Normalbetrieb geht der Verkehr über Core-Switch 1. Was sorgt dafür, dass die Abteilungen ohne Eingriff weiterarbeiten können?",
     "optionen": [
-      "Spanning Tree gibt den bisher blockierten Uplink zum Core-Switch 2 automatisch frei",
+      "Der bisher blockierte Uplink jedes Access-Switches zu Core-Switch 2 wird automatisch freigegeben",
       "Die Access-Switches bauen über ihre zwei Uplinks gezielt eine Schleife zum Ersatzweg auf",
       "Die Access-Switches lernen die MAC-Adressen über VRRP neu und schalten so auf Core-Switch 2 um",
       "Die USV überbrückt den Ausfall, bis Core-Switch 1 nach der Wartung wieder läuft"
@@ -1326,7 +1326,7 @@
       ],
       [
         "Redundante Netzteile",
-        "versorgen ein Gerät weiter, wenn ein Netzteil oder Stromkreis ausfällt"
+        "hält ein Gerät in Betrieb, obwohl einer seiner Stromkreise ausfällt"
       ]
     ],
     "extra": [
@@ -1425,7 +1425,7 @@
     "gebiet": "A2",
     "typ": "szenario2",
     "schwierigkeit": 3,
-    "frage": "Bei der Hollmann Gerätebau GmbH fällt der Strom für 20 Minuten aus. Nach etwa 15 Minuten ist der Akku der einzigen USV leer: Beide Core-Switches gehen gleichzeitig aus, obwohl sie redundant über zwei Leitungen verbunden sind.",
+    "frage": "Bei der Hollmann Gerätebau GmbH fällt im Serverraum die USV durch einen Defekt aus. Beide Core-Switches gehen gleichzeitig aus, obwohl sie redundant über zwei Leitungen verbunden sind.",
     "schritt1": {
       "frage": "Warum hat die Redundanz der Core-Switches den Ausfall nicht verhindert?",
       "optionen": [
@@ -1445,12 +1445,12 @@
       "loesungIndex": 0
     },
     "feedback1": [
-      "Richtig: Beide redundanten Switches hängen an derselben Quelle. Ist sie leer, fallen beide zugleich aus.",
+      "Richtig: Beide redundanten Switches hängen an derselben Quelle. Fällt sie aus, sind beide zugleich ohne Strom.",
       "Falsch: Die Leitungen waren gar nicht das Problem – beide Switches hatten keinen Strom mehr.",
       "Falsch: Selbst mit eigener USV der Access-Switches wären die Core-Switches ausgefallen."
     ],
     "erklaerungKurz": "Die gemeinsame USV ist der Single Point of Failure. Abhilfe: zweite USV, jeder Core-Switch mit je einem Netzteil an jeder USV.",
-    "erklaerungLang": "Redundanz scheitert, wenn eine gemeinsame Abhängigkeit alle Kopien zugleich trifft.\n• Ursache: Beide Core-Switches hängen an derselben USV – ein Single Point of Failure.\n• Die zwei Leitungen schützen nur vor dem Ausfall einer Leitung, nicht vor Stromausfall.\n• Abhilfe: zweite USV und A/B-Einspeisung über die zwei Netzteile jedes Core-Switches.\n• Ergänzend: Shutdown-Software, damit die Server vor Akku-Ende sauber herunterfahren.\nMerke: Erst die gemeinsame Abhängigkeit finden, dann sie verdoppeln.",
+    "erklaerungLang": "Redundanz scheitert, wenn eine gemeinsame Abhängigkeit alle Kopien zugleich trifft.\n• Ursache: Beide Core-Switches hängen an derselben USV – ein Single Point of Failure.\n• Die zwei Leitungen schützen nur vor dem Ausfall einer Leitung, nicht vor dem Ausfall der USV.\n• Abhilfe: zweite USV und A/B-Einspeisung über die zwei Netzteile jedes Core-Switches.\n• Server herunterfahren schützt Daten bei langem Stromausfall, ändert aber nichts an der gemeinsamen USV.\nMerke: Erst die gemeinsame Abhängigkeit finden, dann sie verdoppeln.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
     "tipp": "Zeichne auf, woher der Strom für jeden Core-Switch kommt. Prüfe dann bei jeder Maßnahme, ob sie genau daran etwas ändert.",
     "wissenspunkt": {
@@ -1471,7 +1471,7 @@
     "gebiet": "B2",
     "typ": "szenario2",
     "schwierigkeit": 3,
-    "frage": "Die IT der Hollmann Gerätebau GmbH schließt den Access-Switch der Fertigung zusätzlich an Core-Switch 2 an. Auf allen Switches ist das Spanning Tree Protocol versehentlich abgeschaltet. Minuten später ist das ganze Netz durch Dauerlast lahmgelegt.",
+    "frage": "Die IT der Hollmann Gerätebau GmbH schließt den Access-Switch der Fertigung, der bisher nur an Core-Switch 1 hängt, zusätzlich an Core-Switch 2 an. Die beiden Core-Switches sind miteinander verbunden. Die Konfiguration der Switches prüft sie vorher nicht. Minuten später ist das ganze Netz durch Dauerlast lahmgelegt.",
     "schritt1": {
       "frage": "Was ist passiert?",
       "optionen": [
@@ -1493,9 +1493,9 @@
     "feedback1": [
       "Richtig: Zwei Wege zwischen denselben Switches ergeben ohne Spanning Tree eine Schleife – Broadcast-Sturm.",
       "Falsch: Jeder Uplink hat seinen eigenen Port; Bandbreite wird nicht geteilt.",
-      "Falsch: Die MAC-Tabelle lässt sich nicht abschalten; sie flattert nur durch die Schleife."
+      "Falsch: Die MAC-Tabelle ist weiter aktiv; ihre Einträge springen durch die Schleife ständig zwischen den Ports."
     ],
-    "erklaerungKurz": "Der zweite Uplink hat eine Schleife gebildet, Broadcasts kreisen (Broadcast-Sturm). Spanning Tree einschalten: Ein Uplink wird blockiert und erst bei Ausfall frei.",
+    "erklaerungKurz": "Der zweite Uplink hat ohne aktives Spanning Tree eine Schleife gebildet, Broadcasts kreisen (Broadcast-Sturm). Spanning Tree einschalten: Ein Uplink wird blockiert und erst bei Ausfall frei.",
     "erklaerungLang": "Ein zweiter Uplink ohne Spanning Tree ist eine Schleife.\n• Access – Core 1 – Core 2 – Access: Broadcasts laufen im Kreis und vervielfachen sich.\n• MAC-Tabellen flattern, die Last steigt bis zum Stillstand.\n• Spanning Tree blockiert einen der beiden Uplinks logisch und gibt ihn frei, wenn der andere ausfällt.\nMerke: Redundanter Uplink nur mit Spanning Tree.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
     "tipp": "Zeichne die Verbindungen zwischen den Switches vor und nach dem Umbau. Welchen Weg kann ein Rundruf an alle jetzt nehmen?",

@@ -3207,3 +3207,41 @@ M03-747	bestaetigt	Z427: Das Aggregat braucht Anlaufzeit, 1 HE sind 44,45 mm, di
 M03-760	bestaetigt	Z427: 100 W × 2.000 h = 200 kWh, bei 0,25 EUR sind das 50,00 EUR; ohne ÷ 1.000 das Tausendfache.
 M03-761	bestaetigt	Z427: 4 Mbit/s × 600 s ÷ 8 = 0,30 GB; dezimale Rechnung und Rundung stehen in der Aufgabe.
 M03-770	bestaetigt	Z427: Strom und Garantie kosten über die Jahre Geld, das erfasst nur die TCO; einzeln betrachtet fehlt immer eine Kostenart.
+M03-771	berichtigt	Z428: Drei Antworten waren ohne Rechnen auszuschließen; jetzt steht hinter jeder ein typischer Rechenfehler (nur Energie, nur Kaufpreis, nur ein Jahr).
+M03-772	bestaetigt	Z428: Anschaffung, Energie, Wartung und Entsorgung zahlt der Betreiber für das Gerät; Herstellerwerbung und Gehalt hängen nicht am PC.
+M03-773	bestaetigt	Z428: Zugriff per IP klappt, also bleibt nur die Namensauflösung; nslookup fragt den DNS-Server direkt.
+M03-774	bestaetigt	Z428: 169.254.0.0/16 vergibt sich der Client selbst, wenn kein DHCP-Server antwortet; ipconfig /renew stellt die Anfrage neu.
+M03-775	bestaetigt	Z428: ping, nslookup, tracert und ipconfig sind richtig beschrieben; MAC-Adressen löst ARP auf, Laufzeiten zeigt ipconfig nicht.
+M03-782	berichtigt	Z428: „einzigen USV“ im Fragetext nannte den Single Point of Failure schon.
+M03-784	bestaetigt	Z428: Shutdown-Software, passende Überbrückungszeit und zweite USV helfen; ein Aggregat läuft erst an und mehr Last verkürzt die Zeit.
+M03-785	bestaetigt	Z428: Nachgerechnet: 2000 VA · 0,8 = 1600 W, das liegt unter 1950 W; nötig wären rund 2438 VA.
+M03-786	berichtigt	Z428: „Generator“ war nur ein anderes Wort für Notstromaggregat.
+M03-787	berichtigt	Z428: Es fehlte, dass der Verkehr vorher über Core-Switch 1 läuft; „Spanning Tree“ stand nur in Frage und richtiger Antwort.
+M03-788	bestaetigt	Z428: Nur je ein Netzteil an zwei USVs übersteht den Ausfall einer USV; in Reihe bleibt die hintere der Schwachpunkt.
+M03-790	berichtigt	Z428: Mehrzahl und das Wort Netzteil verrieten die Zeile zu den redundanten Netzteilen.
+M03-791	bestaetigt	Z428: VRRP lässt Core-Switch 2 die Adresse 192.168.10.1 übernehmen; Spanning Tree kennt keine IP-Adressen.
+M03-793	berichtigt	Z428: Bei 20 Minuten Stromausfall und 15 Minuten Akku war auch Last abwerfen vertretbar; jetzt fällt die USV durch einen Defekt aus.
+M03-794	berichtigt	Z428: Die Frage nannte das abgeschaltete Spanning Tree und verschwieg die Leitung zwischen den Core-Switches.
+M03-844	bestaetigt	Z428: VLAN 20 und VLAN 40 sind getrennte Netze, der Layer-2-Switch kann nicht zwischen ihnen vermitteln.
+M03-846	bestaetigt	Z428: Reihenfolge blind gleich gelöst: Netz prüfen, ARP zum Gateway, Frame, Routing, ARP zum Ziel, neuer Frame.
+M03-847	bestaetigt	Z428: Gateway, SVI und Trunk erklären das Fehlerbild; 100 Mbit/s bremst nur, DNS spielt beim ping auf eine IP keine Rolle.
+M03-848	berichtigt	Z428: Alle fünf Paare lösten sich über gleiche Wörter links und rechts.
+M03-849	berichtigt	Z428: Der erste Frame ist bei leerem ARP-Cache ein Broadcast; gefragt ist jetzt der Frame mit der Anfrage an NAS1.
+M03-850	bestaetigt	Z428: Im eigenen VLAN geht es, das Gateway schweigt, und VLAN 40 fehlt in der Liste 10, 20, 30, 99.
+M03-851	bestaetigt	Z428: Bild gerendert: Am Trunk der Fertigung steht 20, 99, die Ports liegen in VLAN 40.
+M03-852	bestaetigt	Z428: Beim Router-on-a-Stick läuft jedes Paket zweimal über eine Leitung, die SVI routet im Switch.
+M03-853	bestaetigt	Z428: Frames des nativen VLANs laufen ohne Tag; Tag 1 und Tag 0 sind falsch.
+M03-854	berichtigt	Z428: ARP ließ sich auch Schicht 3 zuordnen; der Maßstab steht jetzt in Frage und Zeile.
+M03-856	bestaetigt	Z428: Ohne NAT bleiben beide IP-Adressen gleich, jeder der zwei Router setzt neue MAC-Adressen.
+M03-901	bestaetigt	Z428: Drei Aussagen zu SaaS, IaaS und PaaS stimmen; die Verantwortung für Daten und Rechte bleibt beim Kunden.
+M03-902	bestaetigt	Z428: Hardware immer, Betriebssystem und Laufzeit ab PaaS, Anwendung erst bei SaaS beim Anbieter.
+M03-903	bestaetigt	Z428: Für Notebooks sind bei USB4 nur 20 Gbit/s Pflicht, Kabel und Dock mit 40 Gbit/s ändern daran nichts.
+M03-904	bestaetigt	Z428: 80 Gbit/s, Boost bis 120 Gbit/s, Mindestvorgaben und gemeinsame Technik mit USB4 Version 2.0 stimmen; Stecker ist USB-C, Laden geht.
+M03-905	berichtigt	Z428: Nur die drei falschen Antworten begannen mit „Die erstmalige“.
+M03-906	bestaetigt	Z428: 320 MHz, 4096-QAM, drei Bänder und MLO gehören zu 802.11be; 640 MHz und 60 GHz nicht.
+M03-907	berichtigt	Z428: Zwei Antworten zum Netzteil waren genaue Gegenteile; eine ist jetzt der Irrtum zum Einzelmodul.
+M03-908	bestaetigt	Z428: Rechenweg frei: Leistungsdifferenz, 8.760 Stunden, Strompreis, Investition geteilt durch Ersparnis; der typische Fehler ergibt einen anderen Wert.
+M03-910	berichtigt	Z428: Die falschen Maßstäbe begannen mit „Allein“, nur der richtige zählte alles auf.
+M03-933	berichtigt	Z428: Offen war, ob beim Router auch die Schichten darunter anzukreuzen sind.
+M03-940	bestaetigt	Z428: Nachgerechnet: 1.500, 900, 8.400 und 2.800 EUR; mit nur einem Jahr laufender Kosten kämen 6.800 EUR heraus.
+M03-941	bestaetigt	Z428: Nachgerechnet: Miete 1.800 im Jahr und 7.200 über vier Jahre, Kauf 5.600 EUR.
