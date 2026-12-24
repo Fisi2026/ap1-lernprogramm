@@ -8241,7 +8241,7 @@
       ],
       [
         "Spear-Phishing",
-        "Gezielt personalisierte Phishing-Mail mit Namen und Abteilung"
+        "Auf eine einzelne Person zugeschnittene Betrugsmail mit Namen und Abteilung"
       ],
       [
         "Pretexting",
@@ -8260,7 +8260,7 @@
       "Angreifer folgt einer berechtigten Person durch die Tür"
     ],
     "erklaerungKurz": "Social-Engineering-Angriffe: Phishing (Masse), Spear-Phishing (gezielt), Pretexting (Vorwand), Baiting (Köder), CEO-Fraud (Chef-Imitation).",
-    "erklaerungLang": "Social Engineering ist die Manipulation von Menschen, um Sicherheitsmaßnahmen zu umgehen.\n• Phishing und Spear-Phishing: E-Mail-basiert.\n• Pretexting: falscher Kontext, oft am Telefon.\n• Baiting: nutzt die Neugier aus.\n• CEO-Fraud: gibt sich als Chef aus und drängt Mitarbeitende zu Zahlungen (CEO = Chief Executive Officer).\n• Alle basieren auf Vertrauen und Dringlichkeit.\nMerke: Gegenmaßnahmen sind Awareness-Schulungen, E-Mail-Filter, 2FA und Verifizierungsprozeduren (2FA = Zwei-Faktor-Authentifizierung).",
+    "erklaerungLang": "Social Engineering ist die Manipulation von Menschen, um Sicherheitsmaßnahmen zu umgehen.\n• Phishing und Spear-Phishing: E-Mail-basiert.\n• Pretexting: falscher Kontext, oft am Telefon.\n• Baiting: nutzt die Neugier aus.\n• CEO-Fraud: gibt sich als Chef aus und drängt Mitarbeitende zu Zahlungen (CEO = Chief Executive Officer).\n• Alle nutzen Menschen aus, etwa über Vertrauen, Neugier oder Zeitdruck.\nMerke: Gegenmaßnahmen sind Awareness-Schulungen, E-Mail-Filter, 2FA und Verifizierungsprozeduren (2FA = Zwei-Faktor-Authentifizierung).",
     "verweis": "Modul 06, Abschnitt 6.1 Social Engineering und dessen Techniken",
     "frage": "Ordnen Sie jeden Social-Engineering-Angriff seiner Charakteristik zu."
   },
@@ -8463,7 +8463,7 @@
     "frage": "Welche der folgenden Maßnahmen sind Beispiele für technische oder organisatorische Maßnahmen (TOM) nach Art. 32 DSGVO? (Mehrere Antworten richtig)",
     "optionen": [
       "Verschlüsselung von Daten bei der Speicherung und bei der Übertragung",
-      "Regelmäßige Schulung von Mitarbeitern zum Datenschutz und Sicherheit",
+      "Regelmäßige Schulung von Mitarbeitern zu Datenschutz und Sicherheit",
       "Implementierung von Backup- und Disaster-Recovery-Verfahren",
       "Abschluss einer Cyberversicherung gegen die finanziellen Folgen eines Datenlecks",
       "Zugriffsschutz durch Authentifizierung und Autorisierung",
@@ -8555,7 +8555,7 @@
     "gebiet": "A3",
     "typ": "dropdown",
     "schwierigkeit": 2,
-    "frage": "Ein ___ ist eine vollständige Kopie aller Daten zu einem Zeitpunkt. Ein ___ kopiert alle seit der letzten VOLLsicherung geänderten Daten (wächst täglich an). Ein ___ kopiert nur die Änderungen seit der letzten Sicherung (egal ob Voll- oder inkrementelle Sicherung).",
+    "frage": "Ein ___ ist eine vollständige Kopie aller Daten zu einem Zeitpunkt. Ein ___ kopiert alle seit der letzten VOLLsicherung geänderten Daten (wächst täglich an). Ein ___ kopiert nur die Änderungen seit der letzten Sicherung (egal welcher Art).",
     "luecken": [
       {
         "optionen": [
@@ -8668,7 +8668,7 @@
     "gebiet": "A3",
     "typ": "fehlersuche",
     "schwierigkeit": 3,
-    "frage": "Ein Systemadministrator konfiguriert sichere Kommunikation auf einem Webserver. Die folgenden Einstellungen werden vorgenommen. Klicke die fehlerhafte Zeile an.",
+    "frage": "Ein Systemadministrator konfiguriert sichere Kommunikation auf einem öffentlich erreichbaren Webserver. Die folgenden Einstellungen werden vorgenommen. Klicke die fehlerhafte Zeile an.",
     "zeilen": [
       "SSL/TLS-Version: TLS 1.2 oder höher",
       "Verschlüsselungsalgorithmus: AES-256-GCM",
@@ -8677,7 +8677,7 @@
     ],
     "fehlerZeile": 3,
     "erklaerungKurz": "In der Produktivumgebung darf NICHT mit einem selbstsignierten Zertifikat gearbeitet werden: Browser stufen es als nicht vertrauenswürdig ein, weil keine Zertifizierungsstelle die Identität bestätigt. Selbstsignierte Zertifikate sind nur für Test- und Entwicklungsumgebungen geeignet.",
-    "erklaerungLang": "Fehlerhaft ist das selbstsignierte Zertifikat – im Produktivbetrieb muss eine Zertifizierungsstelle signieren.\n• Selbstsignierte Zertifikate werden von einer nicht-vertrauenswürdigen Stelle signiert und führen zu Sicherheitswarnungen im Browser.\n• Für eine Produktivumgebung ist ein von einer Zertifizierungsstelle signiertes Zertifikat erforderlich, z.B. von DigiCert, Let's Encrypt oder Sectigo (CA = Certificate Authority, Zertifizierungsstelle).\n• Selbstsignierte Zertifikate sind nur für Tests, Entwicklung oder interne Labore akzeptabel.\n• Die korrekte Zeile lautet: „Zertifikat: Von vertrauenswürdiger Zertifizierungsstelle (CA) signiertes Zertifikat“.\nMerke: Das ist ein kritischer Sicherheitsaspekt – eine Browser-Warnung kostet sofort Vertrauen.",
+    "erklaerungLang": "Fehlerhaft ist das selbstsignierte Zertifikat – im Produktivbetrieb muss eine Zertifizierungsstelle signieren.\n• Selbstsignierte Zertifikate sind nur mit dem eigenen Schlüssel signiert, keine Zertifizierungsstelle bestätigt die Identität. Sie führen zu Sicherheitswarnungen im Browser.\n• Für eine Produktivumgebung ist ein von einer Zertifizierungsstelle signiertes Zertifikat erforderlich, z.B. von DigiCert, Let's Encrypt oder Sectigo (CA = Certificate Authority, Zertifizierungsstelle).\n• Selbstsignierte Zertifikate sind nur für Tests, Entwicklung oder interne Labore akzeptabel.\n• Die korrekte Zeile lautet: „Zertifikat: Von vertrauenswürdiger Zertifizierungsstelle (CA) signiertes Zertifikat“.\nMerke: Das ist ein kritischer Sicherheitsaspekt – eine Browser-Warnung kostet sofort Vertrauen.",
     "verweis": "Modul 06, Abschnitt 6.4: Verschlüsselung, TLS/SSL und digitale Zertifikate",
     "tipp": "Prüfe jede Zeile einzeln: Wäre diese Einstellung auf einem Server im echten Betrieb mit fremden Besuchern vertretbar?"
   },
@@ -8987,7 +8987,7 @@
       4
     ],
     "erklaerungKurz": "Symmetrisch = ein gemeinsamer Schlüssel, schnell (AES); asymmetrisch = Schlüsselpaar, verschlüsselt wird mit dem öffentlichen Schlüssel des Empfängers; hybride Verfahren kombinieren beides. RSA ist asymmetrisch, private Schlüssel werden nie versendet.",
-    "erklaerungLang": "Symmetrisch ist schnell, asymmetrisch löst den Schlüsselaustausch, hybrid verbindet beides.\n• Symmetrische Verfahren (z. B. AES) nutzen für Ver- und Entschlüsselung denselben Schlüssel und sind sehr schnell – das Problem ist der sichere Schlüsselaustausch (AES = Advanced Encryption Standard).\n• Asymmetrische Verfahren (z. B. RSA) lösen dieses Problem mit einem Schlüsselpaar: Der öffentliche Schlüssel des Empfängers verschlüsselt, nur sein privater Schlüssel entschlüsselt (RSA = Rivest-Shamir-Adleman). Sie sind aber rechenintensiv.\n• Hybride Verfahren (z. B. bei TLS/HTTPS) kombinieren beides: Der symmetrische Sitzungsschlüssel wird asymmetrisch ausgetauscht, die Nutzdaten werden symmetrisch verschlüsselt.\nMerke: Private Schlüssel verlassen niemals das System ihres Besitzers.",
+    "erklaerungLang": "Symmetrisch ist schnell, asymmetrisch löst den Schlüsselaustausch, hybrid verbindet beides.\n• Symmetrische Verfahren (z. B. AES) nutzen für Ver- und Entschlüsselung denselben Schlüssel und sind sehr schnell – das Problem ist der sichere Schlüsselaustausch (AES = Advanced Encryption Standard).\n• Asymmetrische Verfahren (z. B. RSA) lösen dieses Problem mit einem Schlüsselpaar: Der öffentliche Schlüssel des Empfängers verschlüsselt, nur sein privater Schlüssel entschlüsselt (RSA = Rivest-Shamir-Adleman). Sie sind aber rechenintensiv.\n• Hybride Verfahren (z. B. bei TLS/HTTPS) kombinieren beides: Der symmetrische Sitzungsschlüssel wird mit asymmetrischen Verfahren vereinbart, die Nutzdaten werden symmetrisch verschlüsselt.\nMerke: Private Schlüssel verlassen niemals das System ihres Besitzers.",
     "verweis": "Modul 06, Abschnitt 6.4 – Symmetrische, asymmetrische und hybride Verschlüsselung",
     "tipp": "Überlege jeweils, wer welchen Schlüssel besitzt, was man damit öffnen kann und wie aufwendig das Rechnen ist.",
     "distraktorErklaerungen": [

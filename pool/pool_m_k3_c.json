@@ -1299,7 +1299,7 @@
       "loesungIndex": 0
     },
     "schritt2": {
-      "frage": "Die IT will solche Angriffe künftig automatisch stoppen. Welche Ergänzung leistet das?",
+      "frage": "Mit welchem Aufbau lassen sich Angriffe auf den Webserver automatisch abwehren, bevor sie ihn erreichen?",
       "optionen": [
         "Ein IPS inline zwischen Firewall und DMZ, das erkannte Angriffe sofort verwirft",
         "Ein zweites IDS an einem weiteren Spiegelport, das auch das LAN mitüberwacht",
@@ -1345,11 +1345,11 @@
       "loesungIndex": 0
     },
     "schritt2": {
-      "frage": "Was leistet der VPN-Tunnel für die Daten unterwegs?",
+      "frage": "Was leistet die passende Lösung für die Daten unterwegs?",
       "optionen": [
-        "Er verschlüsselt sie und prüft die Gegenstelle, sodass Dritte nichts mitlesen oder verändern",
-        "Er beschleunigt die Übertragung, weil der Tunnel einen eigenen, deutlich kürzeren Weg durchs Netz nimmt",
-        "Er schützt das NAS vor Schadsoftware, weil im Tunnel jede Datei auf Viren geprüft wird"
+        "Sie verschlüsselt die Daten und prüft die Gegenstelle, sodass Dritte nichts mitlesen oder unbemerkt verändern",
+        "Sie beschleunigt die Übertragung, weil die Daten damit einen eigenen, deutlich kürzeren Weg durchs Netz nehmen",
+        "Sie schützt das NAS vor Schadsoftware, weil unterwegs jede Datei auf Viren geprüft wird"
       ],
       "loesungIndex": 0
     },
@@ -1543,7 +1543,7 @@
     "schwierigkeit": 3,
     "frage": "Warum arbeitet TLS bei HTTPS mit einem hybriden Verfahren statt nur mit asymmetrischer Verschlüsselung?",
     "optionen": [
-      "Asymmetrische Verfahren sind zu langsam für große Datenmengen; sie sichern nur den Schlüsselaustausch, die Daten verschlüsselt AES",
+      "Asymmetrische Verfahren sind zu langsam für große Datenmengen; sie sichern den Schlüsselaustausch, die Daten verschlüsselt AES",
       "Asymmetrische Verfahren sind unsicher, darum wird der Schlüsselaustausch symmetrisch und die eigentlichen Daten asymmetrisch verschlüsselt",
       "Hybride Verfahren brauchen kein Zertifikat, weil der symmetrische Sitzungsschlüssel den Server bereits eindeutig ausweist",
       "Der Browser kennt den privaten Schlüssel des Servers nicht und muss deshalb jede Nachricht zusätzlich symmetrisch verschlüsseln"

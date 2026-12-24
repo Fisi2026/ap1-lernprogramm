@@ -3477,3 +3477,42 @@ M06-234	bestaetigt	Z436: Nur das ausgeworfene Band ist für die Schadsoftware ni
 M06-301	berichtigt	Z436: Falsche Aussage zum Master-Passwort eindeutig; „merkt sich“ und „online“ passten nicht zu Antwort 2 und zu KeePass.
 M06-302	bestaetigt	Z436: Mindestens zwei Faktoren, dritter Faktor Biometrie; Standort und Verhalten zählen nicht zu den drei klassischen.
 M06-303	berichtigt	Z436: Alle vier Paare gleich gelöst; „SMS“ stand links und rechts, jetzt beschreibt die Zeile die Schwäche ohne dieses Wort.
+M06-304	bestaetigt	Z437: TLS 1.3 vereinbart per ECDHE, RSA-Transport ist gestrichen; PSK-Wiederaufnahme ist ein Sonderfall ohne Einfluss auf die Auswahl.
+M06-311	berichtigt	Z437: Fünf Zuordnungen gleich gelöst; „Phishing“ stand links und rechts, dazu passte „Dringlichkeit“ nicht zu Baiting.
+M06-401	bestaetigt	Z437: Drei Buchstaben, drei Ziele; Authentizität, Skalierbarkeit und Compliance gehören nicht zur Triade.
+M06-402	bestaetigt	Z437: „Klassisch“ schließt den manchmal genannten vierten Faktor Standort aus.
+M06-403	berichtigt	Z437: Vier Maßnahmen stimmen; Grammatik der Schulungs-Antwort behoben, Wortwahl zu Art. 32 steht in offen.md.
+M06-461	bestaetigt	Z437: Rechenaufwand scheidet aus, weil der Satz „schnell“ sagt; bleibt der Schlüsselaustausch.
+M06-462	berichtigt	Z437: Lücke 3 war ablesbar, weil „inkrementelle“ in der Klammer dahinter stand.
+M06-501	bestaetigt	Z437: Klartext-Speicherung ist die einzige Zeile gegen gängige Vorgaben; Wechsel nur bei Verdacht entspricht dem BSI-Stand im Kurs.
+M06-502	bestaetigt	Z437: SSH für alle ist der Fehler; Port 80 offen ist vertretbar und in der Erklärung begründet.
+M06-503	berichtigt	Z437: „Öffentlich erreichbar“ fehlte, intern wäre das Zertifikat vertretbar; falscher Satz über die Signatur ersetzt.
+M06-542	bestaetigt	Z437: Mit 450 MB, 130 MB und 21 Tagen nachgerechnet: 1350, 15, 1950 und 3,3 GB.
+M06-549	bestaetigt	Z437: Ausfall um 21 Uhr ergibt 23 Stunden Verlust; Restore-Dauer gehört zum RTO.
+M06-550	bestaetigt	Z437: Takt, getrennte Kopie und geprobte Rücksicherung zusammen; die Frage nennt Bausteine, keinen Einzelersatz.
+M06-553	bestaetigt	Z437: Spiegelkopie gegen XOR über alle Platten; die vierte Antwort beschreibt gerade RAID 5.
+M06-554	bestaetigt	Z437: Plattenpaare durchgezählt: 2 von 3 tödlich bei 0+1, 1 von 3 bei 10; „tödlich“ ist salopp, aber verständlich.
+M06-555	bestaetigt	Z437: Halbe Kapazität, umgekehrter Aufbau, bessere Ausfallchance bei 10; Parität hat keines der beiden.
+M06-556	berichtigt	Z437: Schritt 2 sagte „ohne Redundanz“ und nannte damit die Antwort auf Schritt 1.
+M06-557	berichtigt	Z437: Der Fall nannte „über das Netz … auch den Sicherungsordner“ und damit die Ursache aus Schritt 1.
+M06-559	bestaetigt	Z437: Snapshot auf demselben NAS überlebt dessen Defekt nicht; mehrere Stände sind kein zweites Medium.
+M06-622	bestaetigt	Z437: Nur VLAN plus Regelwerk trennt intern; Internet-Firewall sieht diesen Verkehr nicht.
+M06-623	berichtigt	Z437: Schritt 2 sagte „künftig automatisch stoppen“ und schloss so in Schritt 1 das Verwerfen aus; ganz ohne Hinweis geht es nicht.
+M06-624	berichtigt	Z437: „VPN-Tunnel“ in Schritt 2 verriet Schritt 1; Antwort sagt jetzt „unbemerkt verändern“.
+M06-626	bestaetigt	Z437: Alle sechs Zeilen gleich angekreuzt; TLS auf Schicht 6 ist die in der Erklärung genannte Prüfungssicht, 4 oder 7 wären fachlich diskutierbar.
+M06-627	bestaetigt	Z437: Vier Verbindungen gegen die vier Regeln durchgespielt, nur Port 445 aus der Verwaltung kommt durch.
+M06-628	berichtigt	Z437: „Nur den Schlüsselaustausch“ widersprach der eigenen Erklärung, die auch die Echtheit des Servers nennt.
+M06-630	bestaetigt	Z437: Schadcode und Seitenkategorien verlangen Einblick in HTTP, den bietet nur das Gateway auf Schicht 7.
+M06-701	bestaetigt	Z437: Sohn ist die Tagessicherung; das Bild zeigt alle drei Generationen anklickbar.
+M06-702	bestaetigt	Z437: Sechs Elemente gleich eingeordnet; Zurückspielen und Aktivieren sind die Reaktionen.
+M06-703	bestaetigt	Z437: Öffentlicher Schlüssel des Empfängers, Geheimtext, privater Schlüssel; Senderschlüssel bleibt übrig.
+M06-704	bestaetigt	Z437: Gleiche Reihenfolge blind gefunden; Behörde vor Betroffenen ist üblicher Ablauf, keine gesetzliche Folge.
+M06-705	bestaetigt	Z437: Hashen, signieren, übertragen, entschlüsseln, vergleichen; jeder Schritt braucht den davor.
+M06-706	berichtigt	Z437: Vier Aussagen stimmen; „ausgetauscht“ bei TLS widersprach M06-304, jetzt „vereinbart“.
+M06-733	bestaetigt	Z437: Entwicklung gegen Auslieferungszustand trennt alle sechs Zeilen eindeutig.
+M06-736	bestaetigt	Z437: Netz trennen und melden; Zahlen, Abwarten und Einspielen auf dem befallenen Gerät scheiden aus.
+M06-738	bestaetigt	Z437: Eingabeprüfung allein reicht gegen Injection nicht, ist aber als Maßnahme by Design richtig.
+M06-739	bestaetigt	Z437: Fristbeginn „nach Bekanntwerden“ steht in der Erklärung; die 72 Stunden bleiben nach Nutzer-Entscheid wie sie sind.
+M06-740	bestaetigt	Z437: Isolation zuerst; Neustart löscht flüchtige Spuren, Scan am Netz ist zu langsam.
+M06-744	bestaetigt	Z437: Bewusstsein stärken nur Schulung, Simulation und Meldeweg; Mailserver und Firewall wirken ohne die Menschen.
+M06-745	bestaetigt	Z437: Auswerten, schulen, nachmessen; Bloßstellen und Sperren lösen die Ursache nicht.

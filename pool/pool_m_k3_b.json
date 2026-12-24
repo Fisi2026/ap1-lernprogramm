@@ -2722,7 +2722,7 @@
       "loesungIndex": 0
     },
     "schritt2": {
-      "frage": "Was hätte die Zeit ohne Redundanz am wirksamsten verkürzt?",
+      "frage": "Was hätte die Zeit im Zustand „degraded“ am wirksamsten verkürzt?",
       "optionen": [
         "Eine Hot Spare, auf die der Controller den Rebuild sofort startet",
         "Eine fünfte Platte, die als zusätzliche Datenplatte in den RAID-5-Verbund aufgenommen ist",
@@ -2736,7 +2736,7 @@
       "Falsch: Zwei Ausfälle verkraftet erst RAID 6."
     ],
     "erklaerungKurz": "Degraded heißt: alles lesbar, aber ohne Redundanz bis Dienstag. Eine Hot Spare hätte den Rebuild sofort automatisch gestartet und die ungeschützte Zeit auf die Rebuild-Dauer verkürzt.",
-    "erklaerungLang": "Im Zustand degraded läuft RAID 5 ohne Netz.\n• Die fehlenden Daten werden laufend aus Parität und übrigen Platten berechnet – nichts ist verloren.\n• Ein zweiter Ausfall vor Ende des Rebuilds kostet alle Daten.\n• Hot Spare: steht bereit, der Rebuild beginnt ohne Warten auf Lieferung oder Personal.\n• Bis dahin: aktuelles Backup sicherstellen, Last gering halten.\nMerke: Hot Spare verkürzt die Zeit ohne Redundanz.",
+    "erklaerungLang": "Im Zustand degraded läuft RAID 5 ohne Reserve.\n• Die fehlenden Daten werden laufend aus Parität und übrigen Platten berechnet – nichts ist verloren.\n• Ein zweiter Ausfall vor Ende des Rebuilds kostet alle Daten.\n• Hot Spare: steht bereit, der Rebuild beginnt ohne Warten auf Lieferung oder Personal.\n• Bis dahin: aktuelles Backup sicherstellen, Last gering halten.\nMerke: Hot Spare verkürzt die Zeit ohne Redundanz.",
     "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
     "tipp": "Schritt 1: Wie viele Ausfälle verkraftet RAID 5? Schritt 2: Was genau dauert hier bis Dienstag, und wie ließe sich das umgehen?"
   },
@@ -2757,7 +2757,7 @@
     "gebiet": "A3",
     "typ": "szenario2",
     "schwierigkeit": 3,
-    "frage": "Bei der Hollmann Gerätebau GmbH verschlüsselt eine Ransomware über das Netz alle Freigaben – auch den Sicherungsordner auf dem NAS, in den die nächtliche Sicherung schreibt. Eine weitere Kopie gibt es nicht.",
+    "frage": "Bei der Hollmann Gerätebau GmbH verschlüsselt eine Ransomware alle Freigaben auf dem NAS. Danach ist auch die nächtliche Sicherung unbrauchbar, die in einer Freigabe desselben NAS liegt. Eine weitere Kopie gibt es nicht.",
     "schritt1": {
       "frage": "Warum hat die Sicherung nicht geschützt?",
       "optionen": [

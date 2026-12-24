@@ -270,3 +270,4 @@
 - **M06-mfa, Hash als Einwegfunktion (Z436):** In `pool_m_lueckenkette.json` steht „Ein Hash ist eine Einwegfunktion“. Gemeint ist die Hashfunktion, wie in M06-111 berichtigt. Empfehlung: dort ebenso ändern.
 - **M06-201, Rangaussage (Z436):** „Phishing ist der häufigste Angriffsvektor“ steht ohne Quelle. Empfehlung: „sehr häufig“ schreiben oder Quelle nachtragen.
 - Nachtrag zu Z436 (Hashwert und Hashfunktion): Es gibt eine dritte Stelle, eine Fehlererklärung in M06-verschluesselung („Hash ist eine Einwegfunktion, keine Verschlüsselung“). Beim Ändern von M06-mfa mitnehmen.
+- **M06-403, Wortwahl zu Art. 32 DSGVO (Z437):** Die Langerklärung setzt „angemessenen“ Maßnahmen in Anführungszeichen. Nach Fachwissen spricht das Gesetz von geeigneten Maßnahmen und einem angemessenen Schutzniveau. Nur Adresse gefunden (https://lxgesetze.de/dsgvo/32), Wortlaut nicht gelesen, darum nicht geändert. Empfehlung: „geeigneten“ schreiben, Kurs 06 Zeile 41 mitziehen.
