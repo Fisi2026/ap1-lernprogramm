@@ -24,7 +24,7 @@ export function Diagramm(props: EingabeProps<"diagramm">) {
   return (
     <div className="flex min-w-0 flex-col gap-4">
       <DiagrammZeilen palette={palette} vorgabe={vorgabe} eigen={eigen} gesperrt={gesperrt}
-                      aufModell={(m) => aufAntwort(istLeer(m, palette.knoten.keys().next().value) ? undefined : { werte: m })} />
+                      aufModell={(m) => aufAntwort(istLeer(m, palette.knoten.keys().next().value, palette.kanten.keys().next().value) ? undefined : { werte: m })} />
       <DiagrammZeichnung palette={palette} modell={ganz(eigen)} fest={fest} titel={gesperrt ? "Dein Diagramm" : "Zeichnung"} />
       {gesperrt && (
         <>

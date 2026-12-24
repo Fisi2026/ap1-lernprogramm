@@ -10,7 +10,7 @@
 import { istObjekt, istZahl } from "../pruefe.ts";
 import {
   elemente, fehlerDerVorgaenge, felderVon, folgeDauer, folgePfad, folgewerte, fragtDauer, fragtPfad, gleich, gleicheMenge,
-  istNetzFeld, dauerEinheit, lerner, soll, urteilMitFolge, vorgaenge, zahlText, type NetzElement, type Soll,
+  istNetzFeld, dauerEinheit, lerner, soll, ueberallGleich, urteilMitFolge, vorgaenge, zahlText, type NetzElement, type Soll,
 } from "./netzplan_rechnen.ts";
 import { istHalbePunkte } from "./punkteliste.ts";
 import type { ElementUrteil, Need, NeuFrage, NeuTyp } from "./vertrag.ts";
@@ -23,20 +23,21 @@ function maximum(frage: NeuFrage): number {
 function urteil(frage: NeuFrage, s: Soll, werte: unknown, e: NetzElement): Pick<ElementUrteil, "vorschlag" | "grund"> {
   const l = lerner(werte, dauerEinheit(frage));
   const { vorgang, feld } = e;
+  const geraten = ueberallGleich(frage, s, l);
   if (vorgang !== undefined && feld !== undefined) {
     const ist = l.feld(vorgang, feld);
     const recht = s.knoten.get(vorgang)?.[feld];
     if (ist === null || recht === undefined) return { vorschlag: false };
-    return urteilMitFolge(gleich(ist, recht), () => folgewerte(frage, s, l, vorgang, feld).some((x) => gleich(ist, x)));
+    return urteilMitFolge(gleich(ist, recht), () => !geraten && folgewerte(frage, s, l, vorgang, feld).some((x) => gleich(ist, x)));
   }
   if (e.id === "kritischerPfad") {
     const { pfad } = l;
     if (pfad === null) return { vorschlag: false };
-    return urteilMitFolge(gleicheMenge(pfad, s.kritisch), () => gleicheMenge(pfad, folgePfad(frage, s, l)));
+    return urteilMitFolge(gleicheMenge(pfad, s.kritisch), () => !geraten && gleicheMenge(pfad, folgePfad(frage, s, l)));
   }
   const { dauer } = l;
   if (dauer === null) return { vorschlag: false };
-  return urteilMitFolge(gleich(dauer, s.projektdauer), () => gleich(dauer, folgeDauer(frage, s, l)));
+  return urteilMitFolge(gleich(dauer, s.projektdauer), () => !geraten && gleich(dauer, folgeDauer(frage, s, l)));
 }
 
 interface Muster { felder: Record<string, Record<string, string>>; kritischerPfad?: string[]; projektdauer?: string }

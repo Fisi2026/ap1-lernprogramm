@@ -42,6 +42,9 @@ export interface BewertbareFrage {
   schritt1?: { loesungIndex?: unknown };
   schritt2?: { loesungIndex?: unknown };
   loesung?: unknown[][];
+  /** KE2: nur `gradeKalkulation` liest sie, um die gefragte Einheit zu finden. */
+  kopf?: unknown;
+  frage?: unknown;
 }
 export type Bewerter = (frage: BewertbareFrage, antwort: unknown) => boolean;
 
@@ -416,13 +419,33 @@ export function gradeKonsole(frage: BewertbareFrage, eingaben: unknown): boolean
 }
 export function gradeKalkulation(frage: BewertbareFrage, eingaben: unknown): boolean { // {"r,c": wert} nur für Lösungszellen
   if (!eingaben) return false;
-  return frage.zeilen!.every((row, r) => Array.isArray(row) && row.every((cell, c) => {
-    const loesung = feld(cell).loesung;
-    if (!Array.isArray(loesung)) return true;             // feste Zelle
-    const l = loesung.map(String);
-    const eingabe = feld(eingaben)[r + "," + c];
-    return gradeLuecke(l, eingabe) || zahlZelleTrifft(l, eingabe);
-  }));
+  return frage.zeilen!.every((row, r) => Array.isArray(row) && row.every((_zelle, c) => kalkulationsZelle(frage, r, c, feld(eingaben)[r + "," + c])));
+}
+/** Stimmt diese eine Zelle? Feste Zellen gelten als richtig. Auch fuer die Markierung je Feld in `fragetypen/Rechnen.tsx`. */
+export function kalkulationsZelle(frage: BewertbareFrage, r: number, c: number, eingabe: unknown): boolean {
+  const row = frage.zeilen![r];
+  const loesung = Array.isArray(row) ? feld(row[c]).loesung : undefined;
+  if (!Array.isArray(row) || !Array.isArray(loesung)) return true;
+  const l = loesung.map(String);
+  const ist = ohneEinheitDerZeile(eingabe, frage, row, c);
+  return gradeLuecke(l, ist) || zahlZelleTrifft(l, ist);
+}
+/** Die Einheit, die eine Beschriftung verlangt: „in Stunden“ geht vor „(kWh)“. „pro Jahr“, „4 Jahre“ und „(Mbit ÷ Mbit/s)“ nennen keine. */
+function verlangteEinheit(text: unknown): string | undefined {
+  const t = String(text ?? "").toLowerCase();
+  return [...t.matchAll(/(?<!\p{L})in\s+([\p{L}/]+)/gu), ...t.matchAll(/\(([\p{L}/]+)\)/gu)].map((m) => m[1]!)
+    .find((w) => MASSE.has(w) || EINHEITEN[w] !== undefined || zeitart(w) >= 0);
+}
+/** KE2 (EP1-3, Z429): Die Einheit, die der Zeilenname oder der Spaltenkopf verlangt, darf hinter der Zahl stehen. Netzplan-Tabellen nennen
+    keine: dort zaehlt „Tage“, wenn die Frage keine andere Zeit nennt. Jede andere Einheit bleibt falsch. */
+function ohneEinheitDerZeile(eingabe: unknown, frage: BewertbareFrage, row: readonly unknown[], c: number): unknown {
+  const m = /^(\s*[-−–]?[0-9][0-9.,]*)\s*([\p{L}/]+)\.?\s*$/u.exec(String(eingabe ?? ""));
+  if (!m) return eingabe;
+  const wort = m[2]!.toLowerCase(), kopf: unknown = Array.isArray(frage.kopf) ? frage.kopf[c] : "";
+  const soll = verlangteEinheit(feld(row[0]).v) ?? verlangteEinheit(kopf);
+  if (soll !== undefined) return wort === soll || (zeitart(wort) >= 0 && zeitart(wort) === zeitart(soll)) ? m[1] : eingabe;
+  const andereZeit = String(frage.frage ?? "").toLowerCase().split(/[^\p{L}]+/u).some((w) => zeitart(w) >= 0 && zeitart(w) !== zeitart("tag"));
+  return /^(?:FAZ|FEZ|SAZ|SEZ|GP|FP)$/.test(String(kopf)) && zeitart(wort) === zeitart("tag") && !andereZeit ? m[1] : eingabe;
 }
 /* N48 P3 (Nutzer-Entscheid 11.10.2026, BUILD_LOG 136): ZAHLENZELLEN WIE DER RECHENASSISTENT.
    Gemessen: die Textpruefung lehnte „300 €" in 21 Kalkulationen ab (82 von 82 Proben) und

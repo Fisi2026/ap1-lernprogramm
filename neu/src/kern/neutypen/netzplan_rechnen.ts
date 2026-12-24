@@ -9,7 +9,7 @@ import { netzplanBerechne, type NetzplanKnoten } from "../terminplan.ts";
 import { mitKomma } from "../zahlform.ts";
 import { jsonKopie } from "../kopie.ts";
 import { istGefuellt, istObjekt, istText, istZahl, texteAus } from "../pruefe.ts";
-import { saubereZahl } from "./zahlfeld.ts";
+import { zeitpunkt } from "./zahlfeld.ts";
 import type { ElementUrteil, NeuFrage } from "./vertrag.ts";
 
 /** Die sechs Felder eines Vorgangskastens, in der Reihenfolge der Bewertung. */
@@ -90,9 +90,9 @@ export const fragtDauer = (frage: NeuFrage): boolean => istObjekt(frage.abfrage)
 /** Die Eingabe als Zahl – `null`, wenn leer oder keine saubere Zahl. */
 function zahlAus(x: unknown, einheit = ""): number | null {
   if (istZahl(x)) return Number.isFinite(x) ? x : null;
-  return istGefuellt(x) ? saubereZahl(x, einheit) : null;
+  return istGefuellt(x) ? zeitpunkt(x, einheit) : null;
 }
-/** „(Dauer in Tagen)“ im Fragetext: Die Projektdauer darf diese Einheit tragen, eine andere bleibt falsch. */
+/** „(Dauer in Tagen)“ im Fragetext: Projektdauer und Knotenfelder duerfen diese Einheit tragen, eine andere bleibt falsch. */
 export const dauerEinheit = (frage: NeuFrage): string => /Dauer in (Stunden|Tagen|Wochen)/.exec(String(frage.frage ?? ""))?.[1] ?? "";
 
 /** Die Eingaben des Lerners: `werte = { felder: { [id]: { [feld]: Text|Zahl } }, kritischerPfad: id[], projektdauer }`. */
@@ -104,7 +104,7 @@ export function lerner(werte: unknown, einheit = ""): Lerner {
   return {
     feld: (id, f) => {
       const k = Object.hasOwn(felder, id) ? felder[id] : undefined;
-      return istObjekt(k) && Object.hasOwn(k, f) ? zahlAus(k[f]) : null;
+      return istObjekt(k) && Object.hasOwn(k, f) ? zahlAus(k[f], einheit) : null;
     },
     pfad: pfad.length > 0 ? pfad : null,
     dauer: zahlAus(w.projektdauer, einheit),
@@ -120,6 +120,16 @@ function wirksam(frage: NeuFrage, s: Soll, l: Lerner): (id: string, f: NetzFeld)
     const eigen = a.has(f) ? l.feld(id, f) : null;
     return eigen ?? s.knoten.get(id)?.[f] ?? Number.NaN;
   };
+}
+
+/** KE2 (EP1-4): Steht fast ueberall derselbe Wert, ist nichts gerechnet – ueberall „0“ brachte bei M01-904 7 von 11 Punkten, weil sich aus
+    Nullen wieder Nullen „ergeben“. Dann gibt es keine Folgefehler. „Fast“: mehr als 60 % der Felder und deutlich oefter als in der Loesung. */
+export function ueberallGleich(frage: NeuFrage, s: Soll, l: Lerner): boolean {
+  const paare = vorgaenge(frage).flatMap((v) => felderVon(frage, v.id).map((f) => ({ ist: l.feld(v.id, f), recht: s.knoten.get(v.id)?.[f] })))
+    .filter((p) => p.ist !== null);
+  const wieOft = (w: number | null) => paare.filter((p) => p.ist === w).length;
+  return paare.length >= 3 && paare.some(({ ist }) => wieOft(ist) === paare.length ||
+    (wieOft(ist) > 0.6 * paare.length && wieOft(ist) > 1.5 * paare.filter((p) => p.recht === ist).length));
 }
 
 /** Bezug fuer das Ende (SEZ ohne Nachfolger): das groesste wirksame FEZ – wie auf Papier. Die eingetragene Projektdauer

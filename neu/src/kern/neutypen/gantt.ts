@@ -10,7 +10,7 @@ import { ganttBerechne } from "../terminplan.ts";
 import { istGanz, istGefuellt, istObjekt, istText, istZahl, texteAus } from "../pruefe.ts";
 import { fehlerDerVorgaenge, urteilMitFolge, vorgaenge, type Vorgang } from "./netzplan_rechnen.ts";
 import { istHalbePunkte } from "./punkteliste.ts";
-import { saubereZahl } from "./zahlfeld.ts";
+import { zeitpunkt } from "./zahlfeld.ts";
 import type { ElementUrteil, Need, NeuFrage, NeuTyp } from "./vertrag.ts";
 
 export interface Tage { start: number; ende: number }
@@ -71,7 +71,7 @@ export function lerner(frage: NeuFrage, werte: unknown): Lerner {
     const z = Object.hasOwn(zeiten, id) ? zeiten[id] : undefined;
     const x = istObjekt(z) && Object.hasOwn(z, feld) ? z[feld] : undefined;
     if (istZahl(x)) return Number.isFinite(x) ? x : null;
-    return istGefuellt(x) ? saubereZahl(x, einheit) : null;
+    return istGefuellt(x) ? zeitpunkt(x, einheit) : null;
   };
   return {
     start: (id) => tag(id, "start"),

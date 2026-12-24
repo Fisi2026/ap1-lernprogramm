@@ -51,6 +51,16 @@ function schonDa(datei, namen) {
     .then(function (treffer) { return treffer.find(Boolean); });
 }
 
+/* KE2 (EA2): Kommt waehrend einer Auslieferung noch die alte Startseite, nennt sie ein Programm, das diese Fassung nicht hat – die App bliebe
+   dauerhaft auf „wird geladen“. Dann scheitert die Installation, die bisherige Fassung bleibt aktiv, der Browser versucht es spaeter wieder. */
+function passtHuelle(cache) {
+  return cache.match("./").then(function (antwort) { return antwort ? antwort.text() : ""; }).then(function (html) {
+    var programm = /assets\/index-[^"']+\.js/.exec(html);
+    if (!programm || DATEIEN.indexOf(programm[0]) >= 0) return undefined;
+    return cache.delete("./").then(function () { throw new Error("Startseite einer anderen Fassung"); });
+  });
+}
+
 self.addEventListener("install", function (e) {
   e.waitUntil(Promise.all([caches.keys(), caches.open(CACHE)]).then(function (l) {
     var namen = l[0].filter(function (k) { return k.indexOf(VORSATZ) === 0; });
@@ -59,7 +69,7 @@ self.addEventListener("install", function (e) {
       return schonDa(datei, namen).then(function (treffer) {
         return treffer ? cache.put(datei, treffer) : hole(cache, datei, 1);
       });
-    }));
+    })).then(function () { return passtHuelle(cache); });
   }));
 });
 

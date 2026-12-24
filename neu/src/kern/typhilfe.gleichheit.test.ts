@@ -33,8 +33,10 @@ function alteHilfe(): Record<string, string> {
 }
 /** A4 (23.12.2026, Große Prüfung): diese vier beschrieben Ziehen und Anklicken; der Neubau hat Auswahlfelder. */
 const NEU_GEFASST = ["zuordnung", "matrix", "beschriftung", "baukasten"];
+/** EP1-18 (24.12.2026): alt „Kommazahlen mit Komma oder Punkt“ widersprach „Nachkommastellen mit Komma schreiben“ an den Feldern (M03-532). */
+const NUR_KOMMA = ["rechenassistent", "kalkulation"];
 const ALT_ROH = alteHilfe();
-const ALT = { ...ALT_ROH, ...Object.fromEntries(NEU_GEFASST.map((t) => [t, TYP_HILFE[t] ?? ""])) };
+const ALT = { ...ALT_ROH, ...Object.fromEntries([...NEU_GEFASST, ...NUR_KOMMA].map((t) => [t, TYP_HILFE[t] ?? ""])) };
 
 describe("Die alte Hilfe ist wirklich gelesen", () => {
   it("zehn Texte, darunter hotspot", () => {
@@ -58,6 +60,12 @@ describe("Texte zeichengleich", () => {
       expect(ALT_ROH[t], t).toMatch(/anklicken|Klicke/);
       expect(TYP_HILFE[t], t).toMatch(/Wähle .* aus der Liste/);
       expect(TYP_HILFE[t], t).not.toMatch(/[Zz]iehe|klick/i);
+    }
+  });
+  it("bewusste Abweichung: rechenassistent und kalkulation verlangen das Komma (EP1-18)", () => {
+    for (const t of NUR_KOMMA) {
+      expect(ALT_ROH[t], t).toContain("mit Komma oder Punkt");
+      expect(TYP_HILFE[t], t).toContain("Nachkommastellen mit Komma schreiben");
     }
   });
   it("jeder neue Typ hat einen eigenen Satz (G0, nicht aus der alten App)", () => {

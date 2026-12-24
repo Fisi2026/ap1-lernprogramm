@@ -5207,11 +5207,15 @@
     "luecken": [
       [
         "5",
-        "fünf"
+        "fünf",
+        "5 Tage",
+        "5 Tagen"
       ],
       [
         "22",
-        "zweiundzwanzig"
+        "zweiundzwanzig",
+        "Tag 22",
+        "22. Tag"
       ]
     ],
     "erklaerungKurz": "Zweig A endet nach Tag 8, Zweig B erst nach Tag 13 - Zweig A hat also 5 Tage Puffer. Weil die Client-Verteilung auf den LÄNGEREN Zweig wartet, verschiebt eine Verzögerung der Lizenzprüfung um zwei Tage das Projektende von Tag 20 auf Tag 22.",

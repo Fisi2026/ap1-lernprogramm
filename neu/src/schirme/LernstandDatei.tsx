@@ -9,6 +9,7 @@ import type { StandHaken } from "@/huelle/useLernstand";
 import { alsDatei, ausDatei, dateiname, DATEI_GRENZE, rohAlsDatei, type Import } from "@/kern/lernstanddatei";
 import { loescheSicherung, sichere, sichererSpeicher, type Sicherung } from "@/kern/stand";
 import { bieteDateiAn } from "@/lib/download";
+import { fokussiere } from "./useFokus";
 
 type Bereit = Extract<Import, { ok: true }>;
 type Meldung = { art: "fehler" | "ok"; text: string };
@@ -55,8 +56,6 @@ function Rueckmeldung({ meldung }: { meldung: Meldung | null }) {
 }
 
 /** Tastatur und Vorlesen: eine Rueckfrage bekommt beim Erscheinen den Fokus … */
-const fokussiere = (e: HTMLElement | null) => { e?.focus(); };
-
 function Rueckfrage({ frage, ja, bestaetige, abbrechen, children }: {
   frage: string; ja: string; bestaetige: () => void; abbrechen: () => void; children: ReactNode;
 }) {
@@ -165,7 +164,8 @@ export function Sicherungsliste({ lernstand, liste, neuLesen }: {
   }
   function loesche(s: Sicherung) {
     setLoeschen(null);
-    setMeldung(loescheSicherung(s) ? null : { art: "fehler", text: "Löschen nicht möglich." });
+    /* EP1-26: Die Meldung haelt das Feld auch nach der letzten Sicherung da – sonst faellt der Fokus auf die Seite. */
+    setMeldung(loescheSicherung(s) ? { art: "ok", text: "Sicherung gelöscht." } : { art: "fehler", text: "Löschen nicht möglich." });
     neuLesen();
   }
 

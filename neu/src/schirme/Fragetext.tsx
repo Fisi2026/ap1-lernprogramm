@@ -9,7 +9,7 @@
    ⛔ In der Simulation gibt es keine Tooltips (alte App: `opts.simulation`), und
       ohne die Einstellung `glossarTip` auch nicht. Beides entscheidet der Aufrufer
       über `tooltips`. */
-import { useState } from "react";
+import { useState, type Ref } from "react";
 import { Popover } from "radix-ui";
 import { cn } from "cn";
 import type { Frage } from "@/daten/typen";
@@ -17,16 +17,18 @@ import { tipTreffer, tipTeile } from "@/kern/glossartip";
 import type { Treffer } from "@/kern/glossartip";
 
 export function Fragetext({
-  frage, tooltips, className,
+  frage, tooltips, className, fokusRef,
 }: {
   frage: Frage;
   tooltips: boolean;
   className?: string;
+  /** EA4-19: die Karte setzt den Fokus auf die neue Frage. */
+  fokusRef?: Ref<HTMLParagraphElement>;
 }) {
   const text = typeof frage.frage === "string" ? frage.frage : "";
   const teile = tipTeile(text, tipTreffer(frage, tooltips));
   return (
-    <p className={cn("whitespace-pre-wrap", className)} data-teil="fragetext">
+    <p ref={fokusRef} tabIndex={-1} className={cn("scroll-mt-4 wrap-break-word whitespace-pre-wrap", className)} data-teil="fragetext">
       {teile.map((t, i) => (t.treffer
         // oxlint-disable-next-line react/no-array-index-key -- Textteile der Frage, fest
         ? <Begriff key={i} text={t.text} treffer={t.treffer} />

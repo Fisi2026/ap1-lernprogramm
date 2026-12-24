@@ -55,7 +55,7 @@ function a4Schwach() {
   legeStand({ statistik: st });
 }
 
-beforeEach(() => { localStorage.clear(); cleanup(); history.replaceState(null, "", "#ueben");  /* N22: ohne Adresse öffnet die App die Startseite */ });
+beforeEach(() => { localStorage.clear(); sessionStorage.clear(); /* EP1-13: die offene Serie */ cleanup(); history.replaceState(null, "", "#ueben");  /* N22: ohne Adresse öffnet die App die Startseite */ });
 
 describe("Tagesserie durch die App", () => {
   it("fünf Karten aus A4, weiter erst nach der Antwort, gebucht, serieDone gesetzt", async () => {

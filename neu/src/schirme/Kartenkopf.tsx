@@ -12,7 +12,8 @@ export function Kartenkopf({ kennung, thema, schwierigkeit, nummer, children }: 
   kennung: string;
   thema: string | undefined;
   schwierigkeit: number;
-  nummer: number;
+  /** Fehlt bei der Zufallsaufgabe: Sie steht nicht im Verlauf, gezeigt wurde dort der Ziehungszaehler (EA4-7). */
+  nummer?: number;
   children?: ReactNode;
 }) {
   return (
@@ -21,7 +22,7 @@ export function Kartenkopf({ kennung, thema, schwierigkeit, nummer, children }: 
         <span className="flex-none font-mono text-foreground">{kennung}</span>
         <span className="truncate">{thema}</span>
       </div>
-      <div className="flex flex-none items-center gap-3">
+      <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
         <span>Stufe</span>
         {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- vier gezeichnete Punkte als Kinder; <img> darf keine Kinder haben */}
         <span role="img" className="inline-flex items-center gap-[3px]"
@@ -31,7 +32,7 @@ export function Kartenkopf({ kennung, thema, schwierigkeit, nummer, children }: 
                s <= schwierigkeit ? "bg-chart-1" : "ring-1 ring-input")} />
           ))}
         </span>
-        <span className="tabular-nums">Karte {nummer}</span>
+        {nummer !== undefined && <span className="tabular-nums">Karte {nummer}</span>}
         {children}
       </div>
     </div>

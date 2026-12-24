@@ -2463,6 +2463,7 @@
           "ping localhost",
           "ping ::1",
           "ping -4 127.0.0.1",
+          "ping -n 4 127.0.0.1",
           "Test-Connection 127.0.0.1",
           "Test-Connection localhost",
           "ping -t 127.0.0.1",
@@ -2486,6 +2487,7 @@
           "ping 192.168.10.1",
           "ping -t 192.168.10.1",
           "ping -4 192.168.10.1",
+          "ping -n 4 192.168.10.1",
           "Test-Connection 192.168.10.1",
           "Test-Connection -ComputerName 192.168.10.1",
           "Test-Connection -TargetName 192.168.10.1",
@@ -2505,7 +2507,8 @@
           "Resolve-DnsName -Name www.example.com -Type A",
           "nslookup www.example.com.",
           "nslookup -type=A www.example.com",
-          "ping -4 www.example.com"
+          "ping -4 www.example.com",
+          "ping -n 4 www.example.com"
         ]
       },
       {
@@ -12511,6 +12514,7 @@
         "akzeptiert": [
           "ping 8.8.8.8",
           "ping -4 8.8.8.8",
+          "ping -n 4 8.8.8.8",
           "ping -t 8.8.8.8",
           "Test-Connection 8.8.8.8",
           "Test-NetConnection 8.8.8.8"

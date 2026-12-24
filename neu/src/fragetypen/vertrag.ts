@@ -36,17 +36,24 @@ export interface EingabeProps<T extends Fragetyp = Fragetyp> {
 
 export type Eingabe<T extends Fragetyp = Fragetyp> = ComponentType<EingabeProps<T>>;
 
+/** Steht irgendwo etwas? Dieselbe Regel wie `hatEtwasEingetragen` (`kern/simmerker.ts`, ke2.jsdom.test.tsx vergleicht) – von dort
+    geholt, zoege sie den Fragenpool in die Trainings (`ohnepool.test.ts`). */
+function stehtEtwas(x: unknown): boolean {
+  if (typeof x === "string") return x.trim() !== "";
+  if (typeof x === "object" && x !== null) return Object.values(x).some(stehtEtwas);
+  return x !== undefined && x !== null;
+}
+
 /** Wird eine Antwort als "abgegeben" gewertet? Ein leeres Feld ist keine Antwort.
     ⚠️ Bewusst ohne den Fragetyp: die Frage "ist ueberhaupt etwas eingetragen" laesst
        sich an der Antwort selbst beantworten. Ein Parameter, den niemand liest, ist
        eine Einladung, spaeter doch typabhaengig zu urteilen — und das gehoert nach
-       `kern/bewertung.ts`, nicht hierher. */
+       `kern/bewertung.ts`, nicht hierher.
+    EP1-15: wieder geleerte Felder und reine Leerzeichen sind leer. Eine Liste braucht jede Stelle; Objekte und Tabellen
+    (`trace`) duerfen halb voll sein. */
 export function hatGeantwortet(antwort: unknown): boolean {
-  if (antwort === undefined || antwort === null) return false;
-  if (Array.isArray(antwort)) {
-    return antwort.length > 0 && antwort.every((x) => x !== null && x !== undefined && x !== "");
+  if (Array.isArray(antwort) && !antwort.some((x) => Array.isArray(x))) {
+    return antwort.length > 0 && antwort.every((x) => stehtEtwas(x));
   }
-  if (typeof antwort === "object") return Object.keys(antwort).length > 0;
-  if (typeof antwort === "string") return antwort.trim() !== "";
-  return true;
+  return stehtEtwas(antwort);
 }

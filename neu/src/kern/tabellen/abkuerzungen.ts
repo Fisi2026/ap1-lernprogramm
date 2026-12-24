@@ -151,7 +151,7 @@ export const ABKUERZUNGEN: Array<{ kurz: string; lang: string; def: string; kat:
   { kurz:"KMU", lang:"Kleine und mittlere Unternehmen", def:"Größenklasse nach Beschäftigten und Umsatz; Bezugsgröße vieler Förderungen.", kat:"Wirtschaft/Recht" },
   { kurz:"AVE", lang:"Allgemeinverbindlicherklärung", def:"Erstreckt einen Tarifvertrag auch auf nicht tarifgebundene Betriebe und Beschäftigte (§ 5 TVG).", kat:"Wirtschaft/Recht" },
   { kurz:"AP", lang:"Access Point · Abschlussprüfung", def:"Im Netzwerk: WLAN-Zugangspunkt, der Funkclients ans kabelgebundene LAN anbindet. In der Ausbildung: Abschlussprüfung (AP1, AP2).", kat:"Netzwerk" },
-  { kurz:"AWS", lang:"Amazon Web Services", def:"Cloud-Plattform von Amazon; mietet u. a. Server, Speicher und Netzwerk als Dienst.", kat:"Software" },
+  { kurz:"AWS", lang:"Amazon Web Services", def:"Cloud-Plattform von Amazon; vermietet u. a. Server, Speicher und Netzwerk als Dienst.", kat:"Software" },
   /* Große Prüfung, Paket AB1 (22.12.2026): Abkürzungen aus Pool und Kurs, die im Lexikon fehlten. */
   { kurz:"AD", lang:"Active Directory", def:"Verzeichnisdienst von Microsoft; verwaltet Benutzer, Rechner und Rechte in einer Domäne.", kat:"Netzwerk" },
   { kurz:"AG", lang:"Aktiengesellschaft", def:"Kapitalgesellschaft mit mindestens 50.000 € Grundkapital, das in Aktien aufgeteilt ist.", kat:"Wirtschaft/Recht" },

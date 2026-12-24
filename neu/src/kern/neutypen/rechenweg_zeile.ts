@@ -6,7 +6,7 @@
    ⛔ Importe relativ mit Endung `.ts` (E49). `rechne` bleibt unveraendert (Gleichheitsbeweis `rechner.gleichheit.test.ts`).
    ============================================================================ */
 import { rechne } from "../rechner.ts";
-import { zahlAusText } from "../zahlen.ts";
+import { toleranzFuer, zahlAusText } from "../zahlen.ts";
 import { gleicheEinheit } from "./zahlfeld.ts";
 
 /** Eine Gleichung „links = rechts“ der Zeile; `null` = dieser Teil ist nicht auswertbar.
@@ -186,6 +186,9 @@ function benanntOderUmgerechnet(linksText: string, rechtsText: string, links: nu
   if (einheit === undefined) return false;
   const ziel = vorsatz(einheit), quellen = [...l.matchAll(HINTER_ZAHL)].map((m) => vorsatz(m[1]!)).filter((v) => v !== null);
   /* Beide Seiten in derselben Grundeinheit („W“ mal Stunden wird „Wh“): die Stufen muessen den Unterschied genau erklaeren. */
+  /* KE2 (EV1, EP2-2): Bei gleicher Einheit ist es eine Rechnung („600 W / 0,92 = 652,17 W“); nur ein groeber gerundetes Ergebnis („= 652 W“)
+     bestaetigt der Lerner weiter selbst. */
+  if (ziel && quellen.length === 1 && quellen[0]!.basis === ziel.basis && quellen[0]!.stufe === ziel.stufe && Math.abs(links - erste) <= toleranzFuer() + 1e-9) return false;
   if (ziel && quellen.length > 0) return quellen.length === 1 && ziel.basis.startsWith(quellen[0]!.basis) &&
     Math.abs(links * 1000 ** (quellen[0]!.stufe - ziel.stufe) - erste) <= 0.0005 * Math.abs(erste);
   return umgerechnet(l, `1 ${einheit}`);

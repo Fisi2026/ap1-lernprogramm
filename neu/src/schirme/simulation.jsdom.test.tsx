@@ -37,7 +37,8 @@ async function starte(nutzer: ReturnType<typeof userEvent.setup>) {
   await nutzer.type(feld, "12");
   await nutzer.click(screen.getByRole("button", { name: "Prüfung starten" }));
 }
-const navKnoepfe = () => screen.getAllByRole("button", { name: /^Frage \d+$/ });
+/* EF1 (24.12.2026): der Name nennt jetzt auch den Zustand („Frage 3, beantwortet“). */
+const navKnoepfe = () => screen.getAllByRole("button", { name: /^Frage \d+(,|$)/ });
 
 describe("Der Startbildschirm", () => {
   it("zeigt die vier Aufgaben mit Punkten, die sich auf 100 summieren", async () => {
@@ -332,6 +333,8 @@ describe("Neuladen und Bereichswechsel (BR7)", () => {
   it("Verwerfen räumt sie weg und schreibt nichts in den Verlauf", async () => {
     const nutzer = await unterbrochen();
     await nutzer.click(screen.getByRole("button", { name: "Verwerfen" }));
+    /* EA4-12 (24.12.2026): „Verwerfen“ fragt jetzt nach. */
+    await nutzer.click(screen.getByRole("button", { name: "Prüfung verwerfen" }));
     expect(screen.queryByRole("button", { name: "Weitermachen" })).toBeNull();
     expect(sessionStorage.length).toBe(0);
     expect((gespeichert()?.simHistorie as unknown[] | undefined) ?? []).toHaveLength(0);

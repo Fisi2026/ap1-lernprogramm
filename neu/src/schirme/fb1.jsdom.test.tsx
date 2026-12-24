@@ -154,7 +154,7 @@ describe("Prüfungssimulation", () => {
     const { rerender } = render(<Buehne zeig />);
     await n.click(knopf("Prüfung starten"));
     await n.click(knopf("Später prüfen"));
-    const erste = knopf("Frage 1");
+    const erste = knopf("Frage 1, später prüfen");   // EF1: der Zustand steht im Namen
     expect(erste.title).toBe("Später prüfen");
     expect(erste.querySelector("svg")).toBeTruthy();
     await n.click(knopf("Abgeben")); await n.click(knopf("Jetzt abgeben"));

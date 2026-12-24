@@ -15,7 +15,7 @@ const HERKUNFT = "https://ap1.example"
 
 /* NP1: der Cache heisst nach Version UND Stempel der Dateiliste */
 const CACHE_T = cacheName("9.9.9", stempelFuer(["index.html", "assets/index-A.js", "assets/pooldaten-B.js", "sw.js"]))
-function sandbox(keys: string[] = [], vorhanden: Record<string, string[]> = {}, netz: (d: string) => Promise<void> = async () => undefined) {
+function sandbox(keys: string[] = [], vorhanden: Record<string, string[]> = {}, netz: (d: string) => Promise<void> = async () => undefined, start = "assets/index-A.js") {
   const h: Record<string, (e: unknown) => void> = {}
   const self = {
     location: { origin: HERKUNFT },
@@ -23,7 +23,8 @@ function sandbox(keys: string[] = [], vorhanden: Record<string, string[]> = {}, 
     skipWaiting: vi.fn(),
     clients: { claim: vi.fn(async () => undefined), matchAll: vi.fn(async () => [{}]) },
   }
-  const cache = { add: vi.fn(netz), put: vi.fn(async () => undefined) }
+  const cache = { add: vi.fn(netz), put: vi.fn(async () => undefined),
+    match: vi.fn(async () => new Response(`<script type="module" src="/${start}"></script>`)), delete: vi.fn(async () => true) }
   const caches = {
     open: vi.fn(async () => cache),
     keys: vi.fn(async () => keys),
@@ -54,6 +55,11 @@ describe("Bau-Plugin", () => {
     expect(cacheName("2.0.0", a)).toBe("ap1-app-2.0.0-" + a)
     expect(swQuelltext('var CACHE = "__CACHE__"; var D = __DATEIEN__;', "2.0.0", ["assets/a-1.js"])).toContain(`"ap1-app-2.0.0-${stempelFuer(["assets/a-1.js"])}"`)
     for (const alt of ["ap1-v", "ap1v2-"]) expect(cacheName("2.0.0").indexOf(alt)).toBe(-1)
+  })
+  it("KE2 (EA2): andere Startseite oder andere Koepfe ergeben einen anderen Stempel, gleiche Inhalte denselben", () => {
+    const d = ["index.html", "assets/a-1.js"]
+    expect(stempelFuer(d, ["A", "K"])).toBe(stempelFuer(d, ["A", "K"]))
+    expect(new Set([stempelFuer(d, ["A", "K"]), stempelFuer(d, ["B", "K"]), stempelFuer(d, ["A", "L"])]).size).toBe(3)
   })
   it("Vorab-Liste: Huelle zuerst, ohne Service Worker, Regeln und Sourcemaps", () => {
     expect(vorabListe(["sw.js", "v2/sw.js", "app-sw.js", "_redirects", "b.js", "a.js.map", "a.js"]))
@@ -146,6 +152,13 @@ describe("Die Vorlage im Betrieb", () => {
     s.h.install!(e); await warte(e)
     expect(s.cache.put.mock.calls).toEqual([["assets/pooldaten-B.js", "ALT:assets/pooldaten-B.js"]])
     expect(s.cache.add.mock.calls.map((a) => a[0]).sort()).toEqual(["./", "assets/index-A.js", "index.html"])
+  })
+  it("KE2 (EA2): Nennt die geholte Startseite ein fremdes Programm, scheitert die Installation und die Startseite fliegt aus dem Cache", async () => {
+    const s = sandbox([], {}, undefined, "assets/index-ALT.js")
+    const e = { waitUntil: vi.fn() }
+    s.h.install!(e)
+    await expect(warte(e)).rejects.toThrow(/anderen Fassung/)
+    expect(s.cache.delete).toHaveBeenCalledWith("./")
   })
   it("umgeschaltet wird nur auf SKIP_WAITING", () => {
     const s = sandbox()

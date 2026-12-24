@@ -156,6 +156,16 @@ function maximum(frage: NeuFrage): number {
 type LernerZeile = Readonly<Record<string, unknown>>;
 const wertIn = (zeile: LernerZeile, spalte: number): unknown => (Object.hasOwn(zeile, String(spalte)) ? zeile[String(spalte)] : undefined);
 
+/** KE2 (EP1-5): Die uebrigen Spalten beschreiben die Nennung in der ersten Textspalte. Erkennt die App den Namen nicht, sind sie nicht
+    richtig, sondern offen; ohne Namen zaehlen sie nicht (M06-997 gab 2 von 4 Punkten ohne eine einzige Sicherungsart). */
+function namensUrteil(sz: Zelle[], zeile: LernerZeile): "erkannt" | "offen" | "leer" {
+  const name = felderVon(sz).find((f) => f.zelle.art === "text");
+  if (!name) return "erkannt";
+  const wert = wertIn(zeile, name.spalte);
+  if (istLeer(name.zelle, wert)) return "leer";
+  return urteil(name.zelle, wert).vorschlag ? "erkannt" : "offen";
+}
+
 function bewerteFrei(frage: NeuFrage, werte: Readonly<Record<string, unknown>>): ElementUrteil[] {
   const soll = sollZeilen(frage);
   /* Nur so viele Zeilen, wie die Frage verlangt, und nur nicht leere: eine sechste Zeile angelt nicht nach Punkten. */
@@ -164,14 +174,17 @@ function bewerteFrei(frage: NeuFrage, werte: Readonly<Record<string, unknown>>):
     const zeile: LernerZeile = istObjekt(z) ? z : {};
     return felderVon(soll[0] ?? []).some((f) => !istLeer(f.zelle, wertIn(zeile, f.spalte))) ? [{ nr, zeile }] : [];
   });
-  const treffer = lerner.map(({ zeile }) => soll.map((sz) =>
+  /* Ein nicht erkannter Name entscheidet nur zwischen sonst gleichen Zuordnungen: die Zeile soll dort landen, wo die uebrigen Spalten passen. */
+  const GEWICHT = { erkannt: 1, offen: 0.001, leer: 0 };
+  const treffer = lerner.map(({ zeile }) => soll.map((sz) => GEWICHT[namensUrteil(sz, zeile)] *
     felderVon(sz).reduce((n, f) => n + (urteil(f.zelle, wertIn(zeile, f.spalte)).vorschlag ? f.punkte : 0), 0)));
   const ziel = zuordnung(treffer, soll.length, nachStaerke(frage));
   const vonSoll = new Map(ziel.flatMap((s, l) => (s >= 0 ? [[s, lerner[l]!] as const] : [])));
   return soll.flatMap((sz, s) => felderVon(sz).map(({ id, punkte, zelle, spalte }) => {
     const l = vonSoll.get(s);
     if (!l) return { id, punkte, vorschlag: false, sicher: true };
-    const { vorschlag, sicher } = urteil(zelle, wertIn(l.zeile, spalte));
+    const u = urteil(zelle, wertIn(l.zeile, spalte)), name = namensUrteil(sz, l.zeile);
+    const { vorschlag, sicher } = u.vorschlag && name !== "erkannt" ? { vorschlag: false, sicher: name === "leer" } : u;
     return { id, punkte, vorschlag, sicher, grund: "zu deiner Zeile " + (l.nr + 1) };
   }));
 }

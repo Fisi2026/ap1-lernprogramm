@@ -1,3 +1,4 @@
+button "Zum Inhalt springen"
 navigation "Bereiche"
   button "Startseite"
   button "Üben"
@@ -49,4 +50,4 @@ main
   textbox "SAZ für Vorgang F"
   textbox "GP für Vorgang F"
   textbox "SEZ für Vorgang F"
-  button "Netzplan prüfen"
+  button "Netzplan prüfen" [gesperrt]

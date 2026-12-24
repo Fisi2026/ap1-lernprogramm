@@ -56,6 +56,16 @@ export function saubereZahl(eingabe: unknown, einheit = ""): number | null {
   return z.einheit === zahlMitEinheit("1 " + soll)?.einheit ? z.wert : null;   // „5 Euro“ im €-Feld
 }
 
+/** KE2 (EP1-2): Zeitpunkt oder Dauer in der Einheit der Aufgabe: „Tag 4“, „am 4. Tag“, „2 Tage“. Eine andere Einheit („4 Stunden“) bleibt `null`. */
+export function zeitpunkt(eingabe: unknown, einheit: string): number | null {
+  const direkt = saubereZahl(eingabe, einheit);
+  if (direkt !== null || einheit === "") return direkt;
+  const t = glatt(String(eingabe ?? "")).replace(/^(?:am|an|in|nach)\s+/i, "");
+  const vorn = /^(\p{L}+)\s*(\d+(?:,\d+)?)\.?$/u.exec(t), geordnet = /^(\d+)\.\s*(\p{L}+)$/u.exec(t);
+  const wort = vorn?.[1] ?? geordnet?.[2], zahl = vorn?.[2] ?? geordnet?.[1];
+  return wort !== undefined && zahl !== undefined && gleicheEinheit(wort, einheit) ? saubereZahl(zahl) : null;
+}
+
 /* Worte und Zeichen, die das Ergebnis umkehren, einschraenken oder einen zweiten Wert bzw. eine andere Einheit nennen. */
 const VERDREHT = /[!<>≤≥≠≈]|(?:^|[^\p{L}])(?:nicht|nie|ohne|kein\p{L}*|falsch|minus|statt|anstatt|oder|und|bzw|bis|weniger|mehr|mindestens|höchstens|maximal|minimal|unter|über|pro|je|mal|cent|ct|tausend|tsd|mio|mrd|million\p{L}*|milliard\p{L}*)(?![\p{L}])/iu;
 /** KZ3: uebliche Schreibweisen eines Betrags oder Anteils: „1.530,- €“, „14 T€“, „120 v. H.“. */

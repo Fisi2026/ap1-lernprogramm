@@ -25,6 +25,9 @@ export interface MerkHaken {
   aendere: StandHaken["aendere"];
 }
 
+/** EF1: so viel nimmt der Server an (`GRENZEN.text` in `server/regeln.ts`); Laengeres wies er ab. */
+const MELDUNG_LAENGE = 1000;
+
 const VERSAND_TEXT = {
   gesendet: "an den Betreiber übermittelt",
   wartet: "wartet auf Verbindung – wird automatisch nachgeschickt",
@@ -114,7 +117,7 @@ export function Melden({ id, merk, ablage = browserAblage(), sende = netz }: {
       <CollapsibleContent className="mt-2 flex flex-col gap-2">
         {vorhanden && <MeldeStatus vorhanden={vorhanden} versand={versand} />}
         <GrundWahl grund={grund} setGrund={setGrund} />
-        <Textarea aria-label="Details zur Meldung" placeholder="Details (optional) …" value={text}
+        <Textarea aria-label="Details zur Meldung" placeholder="Details (optional) …" maxLength={MELDUNG_LAENGE} value={text}
                   onChange={(e) => setText(e.target.value)} className="min-h-12" />
         <div className="flex gap-2">
           <Button size="sm" onClick={melde}>

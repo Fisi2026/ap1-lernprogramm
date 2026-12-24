@@ -12,6 +12,8 @@
       und die beiden liefen auseinander. */
 import { Suspense, useCallback, useEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { Button } from "@/components/ui/button";
+import { cn } from "cn";
 import { Schiene } from "@/huelle/Schiene";
 import { UntereLeiste } from "@/huelle/UntereLeiste";
 import { useSchmal } from "@/huelle/useSchmal";
@@ -25,7 +27,7 @@ import { Speicherwarnung } from "@/huelle/Speicherwarnung";
 import { Ueben } from "@/schirme/Ueben";
 import { Statistik } from "@/schirme/Statistik";
 import { Markiert } from "@/schirme/Markiert";
-import { browserAblage, netz, sendeAusstehende } from "@/kern/meldeversand";
+import { browserAblage, netz, schlange, sendeAusstehende } from "@/kern/meldeversand";
 import { Tagesserie } from "@/schirme/Tagesserie";
 /* N38 P3: diese erst beim Betreten (`huelle/faulschirme.ts`). */
 import { Einstellungen, Meldungsliste, Spickzettel, RechenGenerator, Glossar, Gantt, Netzplan, Simulation, Kurs, Kurzseiten, Fehlerdeck, Suche } from "@/huelle/faulschirme";
@@ -122,8 +124,13 @@ export const OHNE_POOL: ReadonlySet<Bereich> = new Set<Bereich>(["stat", "gen", 
 /* N20b: liegengebliebene Meldungen beim Start und bei wiederhergestellter
    Verbindung nachschicken. ⚠️ Fehler bleiben still – die Meldung wartet weiter. */
 function useMeldeNachschub() {
+  /* EP1-14: Danach neu zeichnen – die offene Karte zeigte sonst weiter „wartet auf Verbindung“. */
+  const [, zeichneNeu] = useState(0);
   useEffect(() => {
-    const nach = () => { void sendeAusstehende(browserAblage(), netz, __APP_VERSION__).catch(() => 0); };
+    const nach = () => {
+      if (schlange(browserAblage()).length === 0) return;
+      void sendeAusstehende(browserAblage(), netz, __APP_VERSION__).catch(() => 0).finally(() => zeichneNeu((n) => n + 1));
+    };
     nach();
     window.addEventListener("online", nach);
     return () => window.removeEventListener("online", nach);
@@ -132,7 +139,7 @@ function useMeldeNachschub() {
 
 /* N46-18 (WCAG 2.4.2): der Tab-Titel nennt den Bereich.
    N46-19 (WCAG 2.4.3): beim Bereichswechsel geht der Fokus auf die h1 – nicht beim ersten Laden. */
-function useTitelUndFokus(bereich: Bereich, titel: string, ohneFokus: boolean) {
+function useTitelUndFokus(bereich: string, titel: string, ohneFokus: boolean) {
   const titelRef = useRef<HTMLHeadingElement>(null);
   const vorher = useRef({ bereich, ohneFokus });
   useEffect(() => { document.title = `${titel} – AP1-Lernprogramm`; }, [titel]);
@@ -153,7 +160,7 @@ function messwerteAus(k: ReturnType<typeof kennzahlen>): Messwert[] {
     ...(k.quote === null
       ? []
       : [{ wert: `${k.quote} %`, bezeichnung: `Trefferquote (${k.beantwortet})` }]),
-    ...(k.tageBisPruefung === null
+    ...(k.tageBisPruefung === null || k.tageBisPruefung < 0   // EA4-8: „-4 Tage bis zur Prüfung“ nach dem Termin
       ? []
       : [{ wert: String(k.tageBisPruefung), bezeichnung: "Tage bis zur Prüfung" }]),
   ];
@@ -179,10 +186,23 @@ function useUebenLauf(
   return { uebenLaeuft, geheZu, starteUeben, zumEinstieg };
 }
 
+/* EA4-1: Reicht die Hoehe nicht (`niedrig`, index.css), rollt `main` als Ganzes und jeder Schirm bekommt seine volle Hoehe. */
 const RAHMEN = {
   schmal: "grid h-dvh grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)_auto] overflow-hidden",
   breit: "grid h-dvh grid-cols-[3.5rem_minmax(0,1fr)] overflow-hidden",
 };
+const BEHAELTER = "[container:app/size]";
+const HAUPT = "grid min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)] niedrig:grid-rows-[auto_minmax(min-content,1fr)] niedrig:overflow-y-auto";
+
+/** EA4-20: Mit der Schiene stehen 16 Knoepfe vor dem Inhalt. Ein Knopf statt eines Links: die Adresse (`#…`) waehlt den Bereich. */
+function Sprungknopf({ springe }: { springe: () => void }) {
+  return (
+    <Button type="button" onClick={springe}
+            className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:h-8 focus:px-2.5">
+      Zum Inhalt springen
+    </Button>
+  );
+}
 
 /** Was ueber allen Bereichen liegen kann. */
 function Hinweise({ lernstand }: { lernstand: ReturnType<typeof useLernstand> }) {
@@ -216,17 +236,19 @@ export default function App() {
   const k = kennzahlen(lernstand.stand, undefined, poolDa ? frageMitId : null);
 
   const kopf = TITEL[bereich] ?? { titel: bereich, untertitel: "" };
-  const titelRef = useTitelUndFokus(bereich, kopf.titel, !!route.ziel);
+  /* EA4-19: „Start“ und „Auswahl ändern“ bleiben im Bereich Üben, der gedrückte Knopf ist danach weg. */
+  const titelRef = useTitelUndFokus(bereich === "ueben" && uebenLaeuft ? "ueben-laeuft" : bereich, kopf.titel, !!route.ziel);
   /* A68: unter 768 px die untere Leiste statt der Schiene (Nutzer-Entscheid 18.12.2026). */
   const schmal = useSchmal();
 
   return (
     <TooltipProvider delayDuration={300}>
       {/* N31/E27: ein Zuschauer-Tab zeigt nur an - alles darunter ist dann `inert`. */}
-      <div className={schmal ? RAHMEN.schmal : RAHMEN.breit}
+      <div className={cn(BEHAELTER, schmal ? RAHMEN.schmal : RAHMEN.breit)}
            inert={lernstand.rolle === "zuschauer"}>
+        {!schmal && <Sprungknopf springe={() => titelRef.current?.focus()} />}
         {!schmal && <Schiene aktiv={bereich} aufBereich={geheZu} />}
-        <main className="grid min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)]">
+        <main className={HAUPT}>
           {/* ⛔ N25b: Kopf und Warnung sind EIN Grid-Item – ein drittes Kind in `main` fiele in eine implizite Zeile. */}
           <div className="min-w-0">
             <Kopf

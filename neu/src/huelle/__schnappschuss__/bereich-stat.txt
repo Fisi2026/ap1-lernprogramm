@@ -1,3 +1,4 @@
+button "Zum Inhalt springen"
 navigation "Bereiche"
   button "Startseite"
   button "Üben"
@@ -41,11 +42,11 @@ main
     heading "Je Prüfungsgebiet" [Ebene 2]
     region "Tabelle je Prüfungsgebiet"
       table
-        row "Code Gebiet Bereitschaft Quote · Antworten"
+        row "Code Gebiet Bereitschaft Wert · Antworten"
           columnheader "Code"
           columnheader "Gebiet"
           columnheader "Bereitschaft"
-          columnheader "Quote · Antworten"
+          columnheader "Wert · Antworten"
         row "A1 Bedarfe noch nichts geübt —"
           cell "A1"
           cell "Bedarfe"

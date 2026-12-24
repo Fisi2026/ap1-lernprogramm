@@ -10,6 +10,7 @@ import { neuerVersuch } from "@/kern/instanz";
 import type { RundenKarte } from "@/kern/uebungsrunde";
 import { bucheMitPunkt } from "./bucheMitPunkt";
 import { Karteikarte } from "./Karteikarte";
+import { fokusAufTitel, fokussiere } from "./useFokus";
 
 export function Rundenlauf({ lernstand, karten, name, weiterText, fertigText, hinweis, ausDeck = false, merkeGezeigt = false, beenden }: {
   lernstand: StandHaken;
@@ -29,20 +30,22 @@ export function Rundenlauf({ lernstand, karten, name, weiterText, fertigText, hi
   const [lauf, setLauf] = useState({ pos: 0, beantwortet: false, richtig: 0 });
   const [versuch] = useState(neuerVersuch);
   const karte = karten[lauf.pos];
+  /* EA4-10: Die Knöpfe der Runde verschwinden mit ihr. */
+  const zurUebersicht = () => { beenden(); fokusAufTitel(); };
   if (karte === undefined) {
     return (
       <div className="grid place-items-center p-10 text-center">
         <div className="flex flex-col items-center gap-3">
-          <output className="text-[0.9375rem]">{fertigText(lauf.richtig, karten.length)}</output>
-          <Button variant="secondary" onClick={beenden}>Zur Übersicht</Button>
+          <output ref={fokussiere} tabIndex={-1} className="text-[0.9375rem]">{fertigText(lauf.richtig, karten.length)}</output>
+          <Button variant="secondary" onClick={zurUebersicht}>Zur Übersicht</Button>
         </div>
       </div>
     );
   }
   const weiter = () => setLauf((l) => ({ ...l, pos: l.pos + 1, beantwortet: false }));
   return (
-    <div className="grid min-h-0 grid-rows-[minmax(0,1fr)_auto] gap-3 px-6 pt-4 pb-6">
-      <Karteikarte key={`${karte.id}-${lauf.pos}`} frage={frageMitId(karte.id)!} nummer={lauf.pos + 1} versuch={versuch}
+    <div className="grid min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)_auto] gap-3 px-6 pt-4 pb-6">
+      <Karteikarte key={`${karte.id}-${lauf.pos}`} frage={frageMitId(karte.id)!} nummer={lauf.pos + 1} versuch={versuch} fokus
                    herkunft={ausDeck || karte.fuer ? "fehlerdeck" : undefined}
                    buche={bucheMitPunkt(lernstand.buche, karte.fuer)} merk={lernstand} abruf={lernstand.stand.abrufAn}
                    aufErgebnis={(_f, korrekt) => {
@@ -53,7 +56,7 @@ export function Rundenlauf({ lernstand, karten, name, weiterText, fertigText, hi
       <div className="flex flex-wrap items-center justify-between gap-3 text-[0.8125rem] text-muted-foreground">
         <span className="tabular-nums">{name} {lauf.pos + 1} von {karten.length}</span>
         <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" onClick={beenden}>Runde beenden</Button>
+          <Button variant="secondary" onClick={zurUebersicht}>Runde beenden</Button>
           <Button disabled={!lauf.beantwortet} onClick={weiter}>{weiterText}</Button>
         </div>
         {hinweis && <p className="w-full">{hinweis}</p>}

@@ -247,6 +247,10 @@ function bewerte(frage: NeuFrage, werte: unknown): ElementUrteil[] {
   const uErg = ergId === undefined ? undefined : u.get(ergId);
   if (uErg?.vorschlag && zusatz && ergId !== undefined)
     u.set(ergId, { ...uErg, sicher: false, grund: `${uErg.grund ? uErg.grund + " " : ""}${zusatz} kann die App nicht lesen – prüfe sie selbst.` });
+  /* KE2 (EA4-15): Das richtige Ergebnis steht im Weg, das Feld dafuer ist leer – die Punkte bleiben, der Grund steht dabei. */
+  const soll = ergebnis(frage);
+  if (soll && w.ergebnis.trim() === "" && uErg?.vorschlag !== true && zeilen.some((z) => z.wert !== null && nah(z.wert, soll.wert, soll.tol)))
+    u.set(soll.id, { vorschlag: false, sicher: true, grund: "Das Ergebnisfeld ist leer. Trage dein Ergebnis dort ein." });
   merkeAnderenSchritt(frage, u, zeilen, beste?.benutzt, erg);
   return alle(frage).map((s) => {
     const x = u.get(s.id) ?? { vorschlag: false, sicher: true };

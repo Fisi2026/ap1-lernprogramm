@@ -10,13 +10,16 @@
    ⚠️ Zwoelf namenlose Eingabefelder in einer Tabelle waren der schwerste der acht
       Befunde vom 27.07. Der Name jeder Zelle ist deshalb Spaltenkopf + Zeile —
       genau die zwei Angaben, die ein Sehender ablesen kann. */
+import { useId } from "react";
 import { cn } from "cn";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { FieldDescription } from "@/components/ui/field";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { FalschMarke } from "./FalschMarke";
 import { Loesungskasten } from "./Loesungskasten";
 import type { EingabeProps } from "./vertrag";
+import { gradeTrace } from "@/kern/bewertung";
 import { istText, istWahrheit, listeAus, listeVon } from "@/kern/pruefe";
 
 /* N25 P3: Table + Input (trace), Table + Checkbox (kreuztabelle). Die Namen
@@ -39,6 +42,9 @@ export function Trace({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"tr
   const code = Array.isArray(frage.code) ? frage.code : [];
 
   const stand: string[][] = listeVon(antwort, listeAus(istText)) ?? zeilen.map((r) => r.map(() => ""));
+  const basis = useId();
+  /* EA4-17: je Zelle dieselbe Regel wie die Bewertung. */
+  const falsch = (r: number, c: number) => gesperrt && !gradeTrace({ zeilen: [[zeilen[r]?.[c]]] }, [[stand[r]?.[c]]]);
 
   function setze(r: number, c: number, wert: string) {
     aufAntwort(
@@ -89,8 +95,10 @@ export function Trace({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"tr
                       value={stand[r]?.[c] ?? ""}
                       onChange={(e) => setze(r, c, e.target.value)}
                       aria-label={`${spalten[c] ?? `Spalte ${c + 1}`}, Zelle ${r + 1}`}
-                      className={ZELLE}
+                      aria-describedby={falsch(r, c) ? `${basis}-${r}-${c}` : undefined}
+                      className={cn(ZELLE, falsch(r, c) && "border-destructive")}
                     />
+                    {falsch(r, c) && <FalschMarke id={`${basis}-${r}-${c}`} className="block px-2" />}
                   </TableCell>
                 ))}
               </TableRow>
@@ -116,6 +124,7 @@ export function Kreuztabelle({ frage, antwort, aufAntwort, gesperrt }: EingabePr
   const loesung = Array.isArray(frage.loesung) ? frage.loesung : [];
 
   const stand: boolean[][] = listeVon(antwort, listeAus(istWahrheit)) ?? zeilen.map(() => spalten.map(() => false));
+  const basis = useId();
 
   function kippe(r: number, c: number) {
     aufAntwort(
@@ -150,24 +159,28 @@ export function Kreuztabelle({ frage, antwort, aufAntwort, gesperrt }: EingabePr
                 </TableHead>
                 {spalten.map((s, c) => {
                   const an = stand[r]?.[c] === true;
-                  const richtig = loesung[r]?.[c] === true;
+                  const falsch = gesperrt && an !== (loesung[r]?.[c] === true);
                   return (
                     // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
                     <TableCell key={c} className="p-1 text-center max-lg:p-0.5">
-                      <Checkbox
-                        checked={an}
-                        aria-label={`${z} — ${s}`}
-                        disabled={gesperrt}
-                        onCheckedChange={() => kippe(r, c)}
-                        className={cn(
-                          /* N48 P4 (11.10.2026): 24 px statt 20 – WCAG 2.2 SC 2.5.8; neben „Frage melden“
-                             verfehlten 20-px-Zellen die Abstands-Ausnahme (4 Fragen, n48p4.js). */
-                          "size-6",
-                          /* Nach dem Pruefen zeigt die Zelle, wo sie falsch steht —
-                             nicht, was richtig gewesen waere. Das steht darunter. */
-                          gesperrt && an !== richtig && "border-destructive data-checked:border-destructive data-checked:bg-destructive",
-                        )}
-                      />
+                      <div className="relative w-fit">
+                        <Checkbox
+                          checked={an}
+                          aria-label={`${z} — ${s}`}
+                          aria-describedby={falsch ? `${basis}-${r}-${c}` : undefined}
+                          disabled={gesperrt}
+                          onCheckedChange={() => kippe(r, c)}
+                          className={cn(
+                            /* N48 P4 (11.10.2026): 24 px statt 20 – WCAG 2.2 SC 2.5.8; neben „Frage melden“
+                               verfehlten 20-px-Zellen die Abstands-Ausnahme (4 Fragen, n48p4.js). */
+                            "size-6",
+                            /* Nach dem Pruefen zeigt die Zelle, wo sie falsch steht —
+                               nicht, was richtig gewesen waere. Das steht darunter. */
+                            falsch && "border-destructive data-checked:border-destructive data-checked:bg-destructive",
+                          )}
+                        />
+                        {falsch && <FalschMarke id={`${basis}-${r}-${c}`} kurz className="absolute top-1 left-full pl-0.5" />}
+                      </div>
                     </TableCell>
                   );
                 })}

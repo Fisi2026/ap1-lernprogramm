@@ -11,6 +11,7 @@ import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import type { MerkHaken } from "./Melden";
 import { alleRichtig } from "@/kern/generator";
+import type { ZufallEingabe } from "@/kern/uebenablauf";
 import type { Zufallsaufgabe } from "@/kern/generator";
 import { RechnerKlappe } from "./Rechner";
 import { KannIchSchon } from "./KannIchSchon";
@@ -19,10 +20,13 @@ import { Rechenkarte } from "./Rechenkarte";
 import { istText, listeVon } from "@/kern/pruefe";
 
 export function Zufallskarte({
-  aufgabe, nummer, buche, merk, kannIchSchon,
+  aufgabe, buche, merk, kannIchSchon, vorher, aufEingabe, fokus,
 }: {
   aufgabe: Zufallsaufgabe;
-  nummer: number;
+  /** EA4-6: die Eingabe von vor dem Blaettern, und wohin jede Aenderung gemeldet wird. */
+  vorher?: ZufallEingabe | undefined;
+  aufEingabe?: ((e: ZufallEingabe) => void) | undefined;
+  fokus?: boolean | undefined;
   buche?: ((richtig: boolean) => void) | undefined;
   /** N26 T4: fuer die Klappe des Rechners (`panelOffen.rechner`). */
   merk?: MerkHaken | undefined;
@@ -31,18 +35,20 @@ export function Zufallskarte({
       reichen es durch; fehlt es, gibt es keinen Knopf. */
   kannIchSchon?: (() => void) | undefined;
 }) {
-  const [antwort, setAntwort] = useState<unknown>(undefined);
-  const [geprueft, setGeprueft] = useState(false);
+  const [antwort, setAntwort] = useState<unknown>(vorher?.antwort);
+  const [geprueft, setGeprueft] = useState(vorher?.geprueft ?? false);
 
   function pruefe() {
     setGeprueft(true);
+    aufEingabe?.({ antwort, geprueft: true });
     buche?.(alleRichtig(aufgabe, listeVon(antwort, istText) ?? []));
   }
 
   return (
     <Rechenkarte
-      aufgabe={aufgabe} antwort={antwort} aufAntwort={setAntwort} geprueft={geprueft} pruefe={pruefe}
-      kopf={<Kartenkopf kennung={aufgabe.id} thema={aufgabe.thema} schwierigkeit={aufgabe.schwierigkeit} nummer={nummer} />}
+      aufgabe={aufgabe} antwort={antwort} aufAntwort={(a) => { setAntwort(a); aufEingabe?.({ antwort: a, geprueft }); }}
+      geprueft={geprueft} pruefe={pruefe} fokus={fokus}
+      kopf={<Kartenkopf kennung={aufgabe.id} thema={aufgabe.thema} schwierigkeit={aufgabe.schwierigkeit} />}
       marken={<>
         <Badge className="font-normal">Zufallsaufgabe</Badge>
         <Badge variant="secondary" className="font-normal">{aufgabe.modul}</Badge>

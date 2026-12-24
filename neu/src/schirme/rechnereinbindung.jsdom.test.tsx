@@ -62,7 +62,7 @@ describe("Die Klappe steht bei den Rechen-Typen - und nur dort", () => {
   it("Zufallsaufgabe beim Ueben: Klappe da", () => {
     const stand = leererStand() as Lernstand;
     const aufgabe = aufgabeDerArt(stand, arten(stand)[0]!)!;
-    render(<Zufallskarte aufgabe={aufgabe} nummer={1} />);
+    render(<Zufallskarte aufgabe={aufgabe} />);
     expect(klappe()).toBeTruthy();
   });
   it("Rechen-Generator-Schirm: KEINE Klappe (alt dort auch nicht)", async () => {

@@ -16,6 +16,7 @@ import { bucheMitPunkt } from "./bucheMitPunkt";
 import type { StandHaken } from "@/huelle/useLernstand";
 import { markiereSerieErledigt, serieHeuteErledigt } from "@/kern/tagesserie";
 import { Karteikarte } from "./Karteikarte";
+import { fokussiere } from "./useFokus";
 import { neuerLauf, type SerienLauf } from "./serienlauf";
 import { gebietName as gebietNameVon } from "@/kern/lernen";
 
@@ -37,6 +38,9 @@ export function Tagesserie({
      wieder offen und zaehlte doppelt („6 von 5 richtig“). */
   const [schon] = useState(() => (lauf.beantwortet ? { ids: lauf.ids, pos: lauf.pos } : null));
   const gebucht = schon !== null && schon.ids === lauf.ids && schon.pos === lauf.pos;
+  /* EA4-19: Fokus auf die Frage, sobald eine andere als beim Betreten dasteht. */
+  const [anfang] = useState(lauf);
+  const fokus = anfang.ids !== lauf.ids || anfang.pos !== lauf.pos;
   const gebietName = gebietNameVon(lauf.gebiet);
   const n = lauf.ids.length;
 
@@ -61,10 +65,10 @@ export function Tagesserie({
   }
 
   return (
-    <div className="grid min-h-0 grid-rows-[auto_minmax(0,1fr)_auto] gap-3 px-6 pt-4 pb-6">
+    <div className="grid min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto] gap-3 px-6 pt-4 pb-6">
       <SerieKopf gebietName={gebietName} heuteSchon={heuteSchon} />
       <Karteikarte key={`${id}-${lauf.pos}`} frage={frageMitId(id!)!} /* die Serie zieht nur aus FRAGEN */ nummer={lauf.pos + 1}
-                   versuch={lauf.versuch}
+                   versuch={lauf.versuch} fokus={fokus}
                    herkunft={gebucht ? "verlauf" : undefined} antwortAusVerlauf={lauf.antwort}
                    schonGeprueft={lauf.geprueft} aufGeprueft={() => setzeLauf((l) => (l ? { ...l, geprueft: true } : l))}
                    aufAntwortGemerkt={(antwort) => setzeLauf((l) => (l ? { ...l, antwort } : l))}
@@ -74,7 +78,7 @@ export function Tagesserie({
                    aufErgebnis={(_f, korrekt) => setzeLauf((l) => (l
                      ? { ...l, beantwortet: true, richtig: l.richtig + (korrekt ? 1 : 0) }
                      : l))} />
-      <div className="flex items-center justify-between gap-3 text-[0.8125rem] text-muted-foreground">
+      <div className="flex flex-wrap items-center justify-between gap-3 text-[0.8125rem] text-muted-foreground">
         <span className="tabular-nums">Frage {lauf.pos + 1} von {n} · bisher {lauf.richtig} richtig</span>
         <Button disabled={!lauf.beantwortet} onClick={weiter}>
           {letzte ? "Serie abschließen" : "Nächste Frage"}
@@ -120,16 +124,16 @@ function SerieErgebnis({ gebietName, richtig, n, nochmal, zumUeben }: {
   return (
     <div className="grid content-start gap-5 p-6">
       <Card className="gap-3 p-5" data-teil="serie-ergebnis">
-        <h2 className="text-[0.9375rem] font-semibold">Serie abgeschlossen</h2>
+        <h2 ref={fokussiere} tabIndex={-1} className="text-[0.9375rem] font-semibold">Serie abgeschlossen</h2>
         <p className="text-[1.05rem]">
           <b className="tabular-nums">{richtig} von {n}</b> richtig im Gebiet {gebietName}.
         </p>
         <p className="text-[0.8125rem] text-muted-foreground">
-          {richtig >= 4
+          {richtig >= Math.min(4, n)   /* EF1: ein Gebiet mit drei Fragen – „3 von 3“ hieß „Dranbleiben“ */
             ? "Stark – dieses Gebiet holt auf."
             : "Dranbleiben – genau dafür ist die Serie da."}
         </p>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button onClick={nochmal}>Noch eine Serie</Button>
           <Button variant="secondary" onClick={zumUeben}>Zum Üben</Button>
         </div>

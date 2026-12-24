@@ -10,6 +10,7 @@
       aus app_ui.js und verlangt Zeichengleichheit.
       A4 (23.12.2026): vier Texte weichen ab (zuordnung, matrix, beschriftung, baukasten). Sie
       beschrieben Ziehen und Anklicken, der Neubau hat dort seit N25 Auswahlfelder.
+      EP1-18 (24.12.2026): rechenassistent und kalkulation nennen nur noch das Komma – „2.220“ ist ein Tausenderpunkt.
    ⚠️ Nicht in der Simulation (dort gibt es keine Karteikarte). In der Abruf-
       Übung bleibt sie sichtbar – sie verrät keine Lösung (app_loeser.js R6);
       die zehn Typen sind ohnehin keine Auswahl-Typen.
@@ -27,8 +28,8 @@ export const TYP_HILFE: Readonly<Record<string, string>> = {
   baukasten: "Wähle für jede Lücke den passenden Baustein aus der Liste.",
   trace: "Trage die Werte Schritt für Schritt in die Tabelle ein (Schreibtischtest).",
   konsole: "Gib den passenden Befehl bzw. die fehlenden Teile ein.",
-  rechenassistent: "Trage Zwischen- und Endergebnisse in die Felder ein. Kommazahlen mit Komma oder Punkt.",
-  kalkulation: "Fülle die Kalkulations-Felder aus – Kommazahlen mit Komma oder Punkt.",
+  rechenassistent: "Trage Zwischen- und Endergebnisse in die Felder ein. Nachkommastellen mit Komma schreiben, zum Beispiel 2,22.",
+  kalkulation: "Fülle die Kalkulations-Felder aus. Nachkommastellen mit Komma schreiben, zum Beispiel 2,22.",
   /* G0 (16.12.2026, PLAN_IHK_TYPEN 5): die neuen Typen – nicht aus der alten App. */
   felder: "Fülle die leeren Felder der Tabelle aus. Textantworten bestätigst du nach dem Prüfen selbst.",
   rechenweg: "Schreibe deinen Rechenweg Zeile für Zeile auf, wie auf dem Papier. Die Reihenfolge der Zwischenschritte ist frei.",

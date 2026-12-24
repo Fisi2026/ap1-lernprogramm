@@ -75,6 +75,7 @@ it("useJetzt erneuert sich nach Mitternacht, nicht vorher", () => {
 
 it("Netzplan: nach dem Prüfen steht der Fokus auf dem Ergebnis", () => {
   render(<Netzplan lernstand={{ stand: leererStand(), aendere: () => {} } as unknown as StandHaken} />);
+  fireEvent.change(screen.getAllByRole("textbox")[0]!, { target: { value: "x" } });   // EA4-13: leer ist der Knopf gesperrt
   fireEvent.click(knopf("Netzplan prüfen"));
   expect(document.activeElement?.textContent).toMatch(/Feldern richtig/);
   fireEvent.click(knopf(/Neue Aufgabe/));

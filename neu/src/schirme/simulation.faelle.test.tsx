@@ -21,7 +21,8 @@ const legeStand = (extra: Record<string, unknown> = {}) =>
 const nutzer = (zeit = false) =>
   userEvent.setup(zeit ? { delay: null, advanceTimers: vi.advanceTimersByTime } : { delay: null });
 const hat = (e: Element, k: string) => e.classList.contains(k);
-const nav = () => screen.getAllByRole("button", { name: /^Frage \d+$/ });
+/* EF1 (24.12.2026): der Name nennt jetzt auch den Zustand („Frage 3, beantwortet“). */
+const nav = () => screen.getAllByRole("button", { name: /^Frage \d+(,|$)/ });
 const frageZeile = () => screen.getByText(/^Frage \d+ \/ \d+$/).textContent;
 async function starte(n: ReturnType<typeof nutzer>, anzahl = "12") {
   const feld = screen.getByLabelText("Fragen insgesamt");
@@ -152,6 +153,7 @@ describe("Lauf", () => {
     await starte(n);
     await screen.findByLabelText("Restzeit");
     await vi.advanceTimersByTimeAsync(59000);
+    await new Promise((r) => { setTimeout(r, 0); });   // React zeichnet den letzten Takt erst im naechsten Durchgang (setTimeout ist echt)
     expect(screen.getByLabelText("Restzeit").textContent).toBe("0:01");
     expect(screen.queryByText("Ergebnis je Aufgabe")).toBeNull();
     await vi.advanceTimersByTimeAsync(1000);

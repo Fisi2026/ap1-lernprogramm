@@ -4,7 +4,7 @@
    N38 Q2 (30.09.2026): der ABLAUF (wann gebucht wird, genau einmal) steht als reiner Reducer in
    `kern/kartenablauf.ts` (DOM-frei getestet); die Teile der Karte sind Unterkomponenten. Die
    Gruende der Regeln stehen dort, die Fehler, die sie beheben, hier am Zeichnen. */
-import { createElement, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createElement, useEffect, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -24,6 +24,7 @@ import { Tipp } from "./Tipp";
 import { Merkmalzeile } from "./Merkmalzeile";
 import { useKartenbuchung } from "./useKartenbuchung";
 import type { MerkHaken } from "./Melden";
+import { useFrageFokus, useUrteilFokus } from "./useFokus";
 import { Kartenkopf } from "./Kartenkopf";
 import { KannIchSchon } from "./KannIchSchon";
 import { Star } from "lucide-react";
@@ -74,6 +75,10 @@ interface KarteProps {
   /** „Kann ich schon“ (25.11.2026, kern/gekonnt.ts): zur naechsten Frage. ⛔ Nur die Uebungswege
       reichen es durch, die Einzelfrage nicht. Fehlt es, gibt es keinen der beiden Knoepfe. */
   ueberspringen?: (() => void) | undefined;
+  /** EA4-19: ein Klick hat diese Karte geholt – ihre Frage nimmt den Fokus. */
+  fokus?: boolean | undefined;
+  /** EA4-4: Karte aus dem Verlauf mit einer Eingabe, die nie gebucht wurde. */
+  zaehltNicht?: boolean | undefined;
 }
 
 /** ⚠️ Ausdruecklich exportiert, damit `ueben.jsdom.test.tsx` eine EINZELNE Karte
@@ -83,7 +88,7 @@ interface KarteProps {
 export function Karteikarte({
   frage: roh, nummer, herkunft, hinweis, buche, antwortAusVerlauf, aufAntwortGemerkt, aufErgebnis, merk, abruf = false,
   aufGeprueft, schonGeprueft,
-  ueberspringen, versuch,
+  ueberspringen, versuch, fokus = false, zaehltNicht = false,
 }: KarteProps) {
   /* ⛔⛔ EINE KARTE AUS DEM VERLAUF IST BEREITS BEANTWORTET, UND SIE MUSS AUCH SO
      AUSSEHEN. Gefunden am 14.09.2026 vom Schirm-Test: sie wurde als frische Karte
@@ -124,11 +129,12 @@ export function Karteikarte({
   /* HA1: einmal je Karte bestimmt. Beim Drehen des Handys wanderte der Fuss sonst an eine andere Stelle im Baum und verlor
      den angefangenen Meldetext und den Fokus (Gegenpruefung 23.12.2026). */
   const [fussUnten] = useState(istSchmal);
+  const frageRef = useFrageFokus(fokus);
   const fuss = <Kartenfuss frage={frage} poolId={roh.id} merk={merk} geprueft={geprueft} aufklappen={aufklappen} />;
   const [fussFrage, fussAntwort] = fussUnten ? [null, fuss] : [fuss, null];
 
   return (
-    <Card className="grid min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-0 overflow-hidden py-0">
+    <Card className="grid min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)] gap-0 overflow-hidden py-0">
       <Kartenkopf kennung={frage.id} thema={frage.thema} schwierigkeit={frage.schwierigkeit} nummer={nummer}>
         {merk && <Stern id={roh.id} merk={merk} />}
       </Kartenkopf>
@@ -138,7 +144,7 @@ export function Karteikarte({
         <Fragenseite frage={frage} herkunft={herkunft} hinweis={hinweis} merk={merk}
                      bildtext={bildtext}
                      breit={breit}
-                     fuss={fussFrage} />
+                     fuss={fussFrage} fokusRef={frageRef} />
 
         <div className={cn("flex flex-col gap-4 p-6", breit && "max-lg:px-4", !breit && "md:min-h-0 md:overflow-auto")}>
           <TypHilfeFalls frage={frage} merk={merk} />
@@ -146,7 +152,7 @@ export function Karteikarte({
           <Antwortbereich frage={frage} poolId={roh.id} zustand={zustand} verdeckt={verdeckt} bildtext={bildtext}
                           ausVerlauf={ausVerlauf} antwortAusVerlauf={antwortAusVerlauf} automatisch={automatisch}
                           richtig={richtig} merk={merk} tu={tu}
-                          kannIchSchon={kannIchSchon} />
+                          kannIchSchon={kannIchSchon} zaehltNicht={zaehltNicht} />
           {fussAntwort}
         </div>
       </div>
@@ -161,10 +167,11 @@ function merkeAufgeben(frage: Frage, antwort: unknown, aufAntwortGemerkt: ((antw
 }
 
 /** Klappt die Erklaerung nach dem Pruefen auf? G1: neue Typen haben kein `grade()` – dort, sobald falsch oder nur teilweise
-    gebucht ist (2.7); alte Typen, wenn die Maschine „falsch“ sagt. */
+    gebucht ist (2.7), ebenso bei offenen Fragen (EP1-19); alte Typen, wenn die Maschine „falsch“ sagt. */
 function sollAufklappen(frage: Frage, { antwort, aufgegeben }: ReturnType<typeof kartenStart>, maschineFalsch: boolean): boolean {
-  if (!BESTAETIGUNG.has(frage.typ)) return maschineFalsch;
-  const buchung = beurteilerFuer(frage)(antwort, aufgegeben);
+  if (!URTEIL_IN_EINGABE.has(frage.typ)) return maschineFalsch;
+  /* Bei offenen Fragen urteilt auch nach „Aufgeben“ der Mensch (`zuBuchen`). */
+  const buchung = beurteilerFuer(frage)(antwort, aufgegeben && BESTAETIGUNG.has(frage.typ));
   return buchung !== null && !buchung.korrekt;
 }
 
@@ -188,22 +195,26 @@ interface AntwortProps {
   tu: (a: KartenAktion) => void;
   /** Nur gesetzt, wenn die Karte ueberspringbar ist. */
   kannIchSchon?: (() => void) | undefined;
+  zaehltNicht: boolean;
 }
 
 /** Die rechte Seite: Abruf-Uebung, Eingabe mit Pruefen bzw. Urteil, oder „noch nicht gebaut“. */
 function Antwortbereich(props: AntwortProps & { verdeckt: boolean }) {
   const { frage, zustand: { antwort, geprueft }, verdeckt, bildtext, merk, tu, kannIchSchon } = props;
   const Eingabe = eingabeFuer(frage);
+  const kasten = useUrteilFokus(geprueft, verdeckt);
   if (!Eingabe) return <OhneEingabe typ={frage.typ} />;
   if (verdeckt) return <Abruf aufdecken={() => tu({ art: "aufdecken" })} kannIchSchon={kannIchSchon} />;
   return (
     <>
+      <div ref={kasten} tabIndex={-1} data-teil="antwort" className="flex min-w-0 flex-col gap-4">
       {/* N32: createElement, weil `Eingabe` aus dem Register kommt (stabil je Typ) -
           als JSX-Variable hielt oxlint sie fuer eine im Zeichnen gebaute Komponente. */}
       {createElement(Eingabe, { frage, antwort, gesperrt: geprueft, aufgegeben: props.zustand.aufgegeben,
                                 nurAnzeige: props.ausVerlauf || (props.zustand.gebucht && istOffen(frage) && !bestaetigbar(frage)),
                                 aufAntwort: (a: unknown) => tu({ art: "antwort", antwort: a }), bildtext })}
       {geprueft ? <NachDemPruefen {...props} /> : <Pruefleiste {...props} />}
+      </div>
       {/* N26 T4: der Rechner unter den Eingabefeldern bei den Rechen-Typen; K3-E65 / P7 (Meldung 15):
           auch bei jeder anderen Frage mit `rechner: true` (z. B. RAID-Kapazitaet als Lueckentext). */}
       {(RECHNER_TYPEN.has(wirkTyp(frage)) || frage.rechner === true) && <RechnerKlappe merk={merk} />}
@@ -212,10 +223,10 @@ function Antwortbereich(props: AntwortProps & { verdeckt: boolean }) {
 }
 
 /** Typen mit eigenem Urteil zeigen es in ihrer Eingabe — die Karte setzt dort nichts darueber. */
-function NachDemPruefen({ frage, poolId, zustand, ausVerlauf, antwortAusVerlauf, automatisch, richtig, merk, kannIchSchon }: AntwortProps) {
+function NachDemPruefen({ frage, poolId, zustand, ausVerlauf, antwortAusVerlauf, automatisch, richtig, merk, kannIchSchon, zaehltNicht }: AntwortProps) {
   /* G1: nach „Aufgeben“ ohne Eingabe merkt der Verlauf `{ aufgegeben: true }` – das ist weiter „nichts eingetragen“. */
   const leer = antwortAusVerlauf === undefined || (zustand.aufgegeben && leseAntwort(antwortAusVerlauf).werte === undefined);
-  if (ausVerlauf) return <VerlaufHinweis leer={leer} />;
+  if (ausVerlauf) return <VerlaufHinweis leer={leer} zaehltNicht={zaehltNicht} />;
   return (
     <>
       {URTEIL_IN_EINGABE.has(frage.typ) ? null : <Urteilszeile automatisch={automatisch} richtig={richtig} />}
@@ -269,27 +280,28 @@ function NichtMehrZeigen({ id, merk }: { id: string; merk: MerkHaken }) {
 }
 
 /** Die linke Seite: Merkmale, Fragetext, Bild und (breit) der Kartenfuss. */
-function Fragenseite({ frage, herkunft, hinweis, merk, bildtext, fuss, breit = false }: {
+function Fragenseite({ frage, herkunft, hinweis, merk, bildtext, fuss, fokusRef, breit = false }: {
   frage: Frage;
   herkunft?: Herkunft | "verlauf" | undefined;
   hinweis?: HerkunftHinweis | undefined;
   merk?: MerkHaken | undefined;
   bildtext: string;
   fuss: ReactNode;
+  fokusRef: Ref<HTMLParagraphElement>;
   /** Meldung 23: volle Kartenbreite - dann bleibt die Fragenseite oben (Rand unten), wie unter md. */
   breit?: boolean;
 }) {
   return (
     <div className={breit
-      ? "grid grid-rows-[auto_auto_auto_auto] border-b p-6"
-      : "grid md:min-h-0 grid-rows-[auto_auto_auto_auto] border-b p-6 md:grid-rows-[auto_auto_minmax(min-content,1fr)_auto] md:overflow-auto md:border-r md:border-b-0"}>
+      ? "grid grid-cols-1 grid-rows-[auto_auto_auto_auto] border-b p-6"
+      : "grid grid-cols-1 md:min-h-0 grid-rows-[auto_auto_auto_auto] border-b p-6 md:grid-rows-[auto_auto_minmax(min-content,1fr)_auto] md:overflow-auto md:border-r md:border-b-0"}>
       <Merkmalzeile frage={frage} herkunft={herkunft} hinweis={hinweis} />
       {FRAGETEXT_IST_EINGABE.has(wirkTyp(frage)) ? (
-        <p className="max-w-[62ch] text-[0.8125rem] text-muted-foreground">
+        <p ref={fokusRef} tabIndex={-1} className="scroll-mt-4 max-w-[62ch] text-[0.8125rem] text-muted-foreground">
           Der Fragetext steht im Antwortfeld — die Lücken sind Teil des Satzes.
         </p>
       ) : (
-        <Fragetext frage={frage} tooltips={!!merk?.stand.glossarTip}
+        <Fragetext frage={frage} tooltips={!!merk?.stand.glossarTip} fokusRef={fokusRef}
                    className="max-w-[62ch] text-[1.0625rem] leading-relaxed" />
       )}
       {/* ⛔ Das Bild gehoert zur Frage. Siehe Bildflaeche.tsx zum Grund
@@ -365,11 +377,13 @@ function Abruf({ aufdecken, kannIchSchon }: { aufdecken: () => void; kannIchScho
   );
 }
 
-function VerlaufHinweis({ leer }: { leer: boolean }) {
+function VerlaufHinweis({ leer, zaehltNicht }: { leer: boolean; zaehltNicht: boolean }) {
   return (
     <div className="rounded-md border border-dashed px-4 py-3 text-[0.8125rem] text-muted-foreground">
       {leer
         ? "Diese Frage hast du schon gesehen, aber nichts eingetragen."
+        : zaehltNicht
+        ? "Diese Antwort zählt nicht: Du hast sie nicht geprüft oder nicht zu Ende bewertet. Oben steht, was du eingetragen hattest."
         : "Diese Frage hast du schon beantwortet — oben steht, was du eingetragen hattest."}
     </div>
   );
@@ -410,7 +424,7 @@ function Urteilszeile({ automatisch, richtig }: { automatisch: boolean; richtig:
   /* N25 P4: shadcn `Alert` – das Urteil ist die EINE Stelle der Karte mit
      role="alert" (Nutzer-Entscheid 21.09.2026): es wird nach dem Pruefen vorgelesen. */
   return (
-    <Alert ref={zeile} variant={richtig ? "default" : "destructive"}
+    <Alert ref={zeile} tabIndex={-1} data-teil="urteil" variant={richtig ? "default" : "destructive"}
            className={cn("px-4 py-3", richtig ? "border-chart-1/40" : "border-destructive/50")}>
       <AlertTitle className="text-[0.9375rem]">{richtig ? "Richtig." : "Nicht richtig."}</AlertTitle>
     </Alert>

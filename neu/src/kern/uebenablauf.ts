@@ -33,7 +33,12 @@ export interface VerlaufEintrag {
   geprueft?: boolean;
   /** CR3: die Nummer der Ziehung (`neuerVersuch`) – legt die Zahlen einer veraenderlichen Frage fest. */
   versuch?: number;
+  /** EA4-4: gebucht. Fehlt es an einer Karte aus dem Verlauf mit Eingabe, zaehlt die Antwort nicht – die Karte sagt es. */
+  bewertet?: boolean;
 }
+
+/** Die Eingabe an der Zufallsaufgabe. */
+export interface ZufallEingabe { antwort: unknown; geprueft: boolean }
 
 export interface UebenZustand {
   /** Die gezogenen Pool-Fragen mit der gegebenen Antwort (nie eine Zufallsaufgabe). */
@@ -45,6 +50,10 @@ export interface UebenZustand {
   leer: boolean;
   /** Die gezeigte Zufallsaufgabe – sie steht in keinem Bestand und nicht im Verlauf. */
   zufall: Zufallsaufgabe | null;
+  /** EA4-6: „Zurueck“ von einer Zufallsaufgabe legt sie hier ab, „Zur aktuellen“ holt sie wieder. Vorher war sie weg. */
+  geparkt?: Zufallsaufgabe | null;
+  /** Was an der Zufallsaufgabe eingetragen ist (auch an der abgelegten). */
+  zufallEingabe?: ZufallEingabe | undefined;
   /** Ob die oberste Karteikarte noch "live" ist (eine Zufallsaufgabe setzt es zurueck). */
   poolLive: boolean;
   /** CR3: die live-Karte ist gebucht. Wer dann zurueckblaettert, findet sie danach als Karte aus dem Verlauf – sonst zaehlte
@@ -82,6 +91,7 @@ export type UebenAktion =
   | { art: "zurueck" }
   | { art: "zurAktuellen" }
   | { art: "antwortGemerkt"; antwort: unknown }
+  | { art: "zufallGemerkt"; eingabe: ZufallEingabe }
   | { art: "angebot"; frage: Frage; ids: string[] }
   | { art: "serieStarten"; ids: string[] };
 
@@ -93,6 +103,8 @@ function nachZiehung(z: UebenZustand, a: Extract<UebenAktion, { art: "gezogen" }
     serie: a.serieVerbraucht ? z.serie.slice(1) : z.serie,
     angebot: null,
     beantwortet: false,
+    geparkt: null,
+    zufallEingabe: undefined,
     hinweis: a.ergebnis.art === "pool" ? a.ergebnis.hinweis : undefined,
   };
   const e = a.ergebnis;
@@ -127,14 +139,16 @@ export function uebenSchritt(z: UebenZustand, a: UebenAktion): UebenZustand {
       return { ...UEBEN_START, herkunft: z.herkunft };
     case "zurueck":
       if (z.leer) return { ...z, leer: false };   // zur letzten echten Frage, wie nach einer Zufallsaufgabe
-      return z.zufall ? { ...z, zufall: null }
+      return z.zufall ? { ...z, zufall: null, geparkt: z.zufall }
         : { ...z, idx: Math.max(0, z.idx - 1), poolLive: z.poolLive && !z.beantwortet };
     case "beantwortet":
-      return { ...z, beantwortet: true };
+      return { ...z, beantwortet: true, verlauf: z.verlauf.map((e, i) => (i === z.idx ? { ...e, bewertet: true } : e)) };
     case "zurAktuellen":
-      return { ...z, idx: z.verlauf.length - 1 };
+      return { ...z, idx: z.verlauf.length - 1, zufall: z.geparkt ?? z.zufall, geparkt: null };
     case "antwortGemerkt":
       return { ...z, verlauf: z.verlauf.map((e, i) => (i === z.idx ? { ...e, antwort: a.antwort } : e)) };
+    case "zufallGemerkt":
+      return { ...z, zufallEingabe: a.eingabe };
     case "geprueft":
       return { ...z, verlauf: z.verlauf.map((e, i) => (i === z.idx ? { ...e, geprueft: true } : e)) };
     case "angebot":
@@ -163,14 +177,28 @@ export function wartetAufBewertung(z: UebenZustand): boolean {
   return istLive(z) && !z.beantwortet && !z.leer && aktuellerEintrag(z)?.geprueft === true;
 }
 
+/** Steht irgendwo etwas? Auch eine halb ausgefuellte Aufgabe zaehlt als Antwort, wieder geleerte Felder nicht (FB1). */
+export function hatEtwasEingetragen(antwort: unknown): boolean {
+  if (typeof antwort === "string") return antwort.trim() !== "";
+  if (typeof antwort === "object" && antwort !== null) return Object.values(antwort).some(hatEtwasEingetragen);
+  return antwort !== undefined && antwort !== null;
+}
+
+/** EA4-4: eingetragen, aber nicht geprueft – „Naechste Frage“ wuerfe die Eingabe weg. */
+export function wartetAufPruefung(z: UebenZustand): boolean {
+  if (z.zufall) return !z.zufallEingabe?.geprueft && hatEtwasEingetragen(z.zufallEingabe?.antwort);
+  const e = aktuellerEintrag(z);
+  return istLive(z) && !z.beantwortet && !z.leer && !e?.geprueft && hatEtwasEingetragen(e?.antwort);
+}
+
 /** "Zurueck" ist frei – bei einer Zufallsaufgabe nur, wenn es eine echte Frage davor gibt (N20a). */
 export function kannZurueck(z: UebenZustand): boolean {
   return z.zufall || z.leer ? z.verlauf.length > 0 : z.idx > 0;
 }
 
-/** Steht man AM ENDE (dann "Naechste Frage", sonst "Zur aktuellen")? Bei einer Zufallsaufgabe immer. */
+/** Steht man AM ENDE (dann "Naechste Frage", sonst "Zur aktuellen")? Bei einer Zufallsaufgabe immer, vor einer abgelegten nie. */
 export function amEnde(z: UebenZustand): boolean {
-  return !!z.zufall || z.leer || z.idx === z.verlauf.length - 1;
+  return !!z.zufall || z.leer || (z.idx === z.verlauf.length - 1 && !z.geparkt);
 }
 
 /** #60: ein Serien-Angebot nur nach einer FALSCHEN Antwort, und nur, wenn weder eine Serie

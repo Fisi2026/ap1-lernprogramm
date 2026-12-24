@@ -46,7 +46,7 @@ const NICHT_MIT_SUDO: ReadonlySet<string> = new Set([
 export function befehlSchluessel(s: unknown, mitAnzahl = false): string {
   const roh = grosseSchalter(nbtstatSchalter(String(s ?? ""))).trim().toLowerCase().replace(/\s+/g, " ").replace(/'/g, '"')
     .replace(/((?:[0-9]+\.){3}[0-9]+) ?\/ ?([0-9]+)(?= |$)/g, "$1/$2");   /* Netzmaske: `192.168.1.5 / 24` = `192.168.1.5/24` */
-  return roh.split("|").map((teil) => {
+  return ohneUnnoetigeZeichen(roh).split("|").map((teil) => {
     const [kopf, ...t] = trenneSchalter(ohneSudo(teil.trim())).split(" ").filter(Boolean);
     if (kopf === undefined) return "";
     const befehl = kopf.replace(/\.exe$/, "");
@@ -64,6 +64,9 @@ export function befehlSchluessel(s: unknown, mitAnzahl = false): string {
     return [befehl, ...schalter.sort(), ...rest].join(" ");
   }).join("|");
 }
+/** KE2 (DL1): Anfuehrungszeichen um ein einfaches Argument aendern in der Shell nichts (`mv "bericht.txt" "/home/user/"`); um Platzhalter,
+    Variablen und Texte mit Leerzeichen bleiben sie stehen. */
+const ohneUnnoetigeZeichen = (s: string): string => s.replace(/(^| )"([\p{L}0-9._/:-]+)"(?= |$|\|)/gu, "$1$2");
 /** `sudo rm …` = `rm …`; `sudo` allein oder mit eigenen Schaltern (`sudo -u gast …`) bleibt stehen. */
 function ohneSudo(teil: string): string {
   const befehl = /^sudo ([a-z][a-z0-9]*)/.exec(teil)?.[1];

@@ -80,7 +80,7 @@ describe("Prüfungssimulation am Handy", () => {
     await userEvent.click(await screen.findByRole("button", { name: "Prüfung starten" }));
   }
 
-  it("schmal: Übersicht zu, zeigt den Stand; ein Sprung klappt zu, rollt nach oben und lässt den Fokus am Schalter", async () => {
+  it("schmal: Übersicht zu, zeigt den Stand; ein Sprung klappt zu, rollt nach oben und setzt den Fokus auf die Frage", async () => {
     await starte(true);
     expect(screen.queryByRole("button", { name: "Frage 2" })).toBeNull();
     const schalter = screen.getByRole("button", { name: /Alle Fragen/ });
@@ -94,7 +94,8 @@ describe("Prüfungssimulation am Handy", () => {
     expect(screen.getByText(/^Frage 7 \/ \d+$/)).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Frage 2" })).toBeNull();
     expect(rolle.scrollTop).toBe(0);
-    expect(document.activeElement).toBe(schalter);
+    /* EA4-19 (24.12.2026): beim Fragewechsel geht der Fokus auf die neue Frage, vorher blieb er am Schalter. */
+    expect(document.activeElement?.getAttribute("aria-label")).toMatch(/^Frage 7 von \d+$/);
   });
 
   it("breit: Übersicht offen wie bisher, Blättern rollt nicht", async () => {

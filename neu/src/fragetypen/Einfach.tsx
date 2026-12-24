@@ -56,6 +56,7 @@ export function Mtf({ frage, antwort, aufAntwort, gesperrt, teilpunkte }: Eingab
   const aussagen = (Array.isArray(frage.aussagen) ? frage.aussagen : []) as Array<{ text: string; wahr?: boolean }>;
   const stand: Array<boolean | null> = listeVon(antwort, oderNull(istWahrheit)) ?? aussagen.map(() => null);
 
+  const basis = useId();
   function setze(i: number, wert: boolean) {
     aufAntwort(aussagen.map((_, k) => (k === i ? wert : (stand[k] ?? null))));
   }
@@ -72,11 +73,11 @@ export function Mtf({ frage, antwort, aufAntwort, gesperrt, teilpunkte }: Eingab
              className={cn("flex flex-wrap items-start gap-x-3 gap-y-2 rounded-lg border px-4 py-3",
                            gesperrt && stand[i] !== a.wahr && "border-destructive")}>
           {/* N25b: Text mindestens 12rem, sonst rutschen die Knoepfe in die naechste Zeile. */}
-          <span className="min-w-0 grow basis-48 text-[0.9375rem] leading-snug">{a.text}</span>
+          <span id={`${basis}-${i}`} className="min-w-0 grow basis-48 text-[0.9375rem] leading-snug">{a.text}</span>
           {/* Ein zweiter Klick auf die gewählte Seite liefert "" – das heißt hier
               NICHT „zurück auf offen“: die Wahl bleibt stehen, wie vor P3. */}
           <ToggleGroup type="single" variant="outline" size="sm" disabled={gesperrt}
-                       aria-label={`Aussage ${k + 1}`} className="flex-none"
+                       aria-label={`Aussage ${k + 1}`} aria-describedby={`${basis}-${i}`} className="flex-none"
                        value={stand[i] === true ? "wahr" : stand[i] === false ? "falsch" : ""}
                        onValueChange={(w) => { if (w) setze(i, w === "wahr"); }}>
             {(["wahr", "falsch"] as const).map((w) => (

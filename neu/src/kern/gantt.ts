@@ -15,6 +15,7 @@ import { genGantt } from "./generatoren.ts";
 import type { Lernstand } from "./stand";
 import { jsonKopie } from "./kopie.ts";
 import { zaehleAntwort, zaehleHeute } from "./zaehlen.ts";
+import { ohneTage } from "./zahlen.ts";
 
 export interface GanttVorgang {
   id: string;
@@ -53,11 +54,10 @@ export type Feld = "start" | "ende";
 /** Die Eingaben, nach Vorgangskennung und Feld. */
 export type Eingaben = Record<string, { start?: string; ende?: string }>;
 
-/* ⛔ DIESELBE NORMALISIERUNG WIE IN DER ALTEN APP, Zeichen fuer Zeichen:
-   trimmen und das ERSTE Komma zu einem Punkt. Nicht mehr — "3 Tage" bleibt
-   falsch, und das soll es auch. */
+/* Wie in der alten App: trimmen und das ERSTE Komma zu einem Punkt. Bewusste Abweichung seit KE2 (24.12.2026, EP1-2):
+   „Tag 4“ und „3 Tage“ sind richtige Antworten und zaehlen wie die Zahl. */
 export function normZahl(s: string | undefined): string {
-  return (s ?? "").trim().replace(",", ".");
+  return ohneTage((s ?? "").trim()).replace(",", ".");
 }
 
 export function istRichtig(v: GanttVorgang, feld: Feld, eingabe: string | undefined): boolean {

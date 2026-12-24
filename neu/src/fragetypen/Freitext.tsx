@@ -14,6 +14,8 @@
 import { Button } from "@/components/ui/button";
 import { cn } from "cn";
 import { einschaetzen } from "@/kern/freitext";
+import { kbloecke } from "@/kern/kursmd";
+import { Texttabelle } from "@/schirme/Fliesstext";
 import type { Stufe, AutoBefund, TeilpunkteBefund } from "@/kern/freitext";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
@@ -255,15 +257,31 @@ function Einschaetzung({ befund }: { befund: AutoBefund | TeilpunkteBefund }) {
   );
 }
 
+/** EA4-18: Zeilen mit `|` am Anfang bilden eine Tabelle (Schreibtischtest M04-012, M04-106); alles andere bleibt Text, wie es dasteht. */
+const TABELLE = /((?:^[ \t]*\|.*(?:\n|$)){2,})/m;
+
+function Musterteil({ text }: { text: string }) {
+  const block = TABELLE.test(text) ? kbloecke(text)[0] : undefined;
+  if (block?.art === "tabelle") return <Texttabelle kopf={block.kopf} zeilen={block.zeilen} />;
+  return <p className="text-[0.9375rem] leading-relaxed whitespace-pre-wrap">{text.trim()}</p>;
+}
+
 function Musterloesung({ text }: { text: string }) {
   return (
     <div className="rounded-md border border-input px-4 py-3">
       <b className="mb-1.5 block text-xs font-medium tracking-wider text-muted-foreground uppercase">
         Musterlösung
       </b>
-      <p className="text-[0.9375rem] leading-relaxed whitespace-pre-wrap">
-        {text}
-      </p>
+      {TABELLE.test(text) ? (
+        /* Schmalere Spalten als im Kurs: die Karte ist nur halb so breit, sonst rollte die Spalte „Ausgabe“ am PC aus dem Bild. */
+        <div className="flex flex-col gap-2 [&_td]:px-1.5 [&_th]:min-w-0! [&_th]:px-1.5">
+          {text.split(TABELLE).filter((t) => t.trim() !== "").map((t) => <Musterteil key={t} text={t} />)}
+        </div>
+      ) : (
+        <p className="text-[0.9375rem] leading-relaxed whitespace-pre-wrap">
+          {text}
+        </p>
+      )}
     </div>
   );
 }

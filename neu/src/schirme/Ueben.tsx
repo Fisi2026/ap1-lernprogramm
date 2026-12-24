@@ -12,13 +12,15 @@ import { istFehlerKarte } from "@/kern/fehlerdeck";
 import { uebenUndAuswahl, leerWegenTeil } from "@/kern/auswahl";
 import { zufallsaufgabe, verbucheZufall, ueberspringeZufall, type Zufallsaufgabe } from "@/kern/generator";
 import {
-  zieheFuerUeben, aktuellerEintrag, istLive, kannZurueck, wartetAufBewertung, amEnde, type UebenAktion, type UebenZustand,
+  zieheFuerUeben, aktuellerEintrag, hatEtwasEingetragen, istLive, kannZurueck, wartetAufBewertung, wartetAufPruefung, amEnde, type UebenAktion, type UebenZustand,
 } from "@/kern/uebenablauf";
 import { serienKandidaten, starteSerie } from "@/kern/serie";
 import { aehnlicheAufgabe } from "@/kern/uebungsrunde";
 import { nachDemZiehen } from "@/kern/ziehen";
 import { Karteikarte } from "./Karteikarte";
 import { Zufallskarte } from "./Zufallskarte";
+import { einmal } from "./einmal";
+import { fokussiere } from "./useFokus";
 import { useZiehung, type Ziehlage } from "./useZiehung";
 
 /* Der Karteikasten — und seit dem 14.09.2026 ZIEHT er, statt zu blaettern.
@@ -66,7 +68,7 @@ export function Ueben({ lernstand, aendereAuswahl }: { lernstand: StandHaken; ae
 
   return (
     /* ⛔ N25b: Ueben liefert GENAU EIN Grid-Item an `main` (Kopfzeile auto, Karte 1fr). */
-    <div className="grid min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-0">
+    <div className="grid min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)] gap-0">
       <div>
         <div className="flex flex-wrap items-center gap-3 px-6 pt-4 text-[0.8125rem] text-muted-foreground">
           <Button type="button" size="sm" variant="outline" onClick={aendereAuswahl}>Auswahl ändern</Button>
@@ -74,7 +76,7 @@ export function Ueben({ lernstand, aendereAuswahl }: { lernstand: StandHaken; ae
         </div>
       </div>
 
-      <div className="grid min-h-0 grid-rows-[minmax(0,1fr)_auto_auto] px-6 pt-3.5 pb-6 text-base">
+      <div className="grid min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)_auto_auto] px-6 pt-3.5 pb-6 text-base">
         <UebenKarte ablauf={ablauf} schritt={schritt} lernstand={lernstand}
                     aufErgebnis={(f, korrekt) => { aufErgebnis(f, korrekt); aehnlich.merke(); }}
                     naechste={zieheNaechste} leerText={leerHinweis} />
@@ -148,10 +150,12 @@ export function UebenKarte({ ablauf, schritt, lernstand, aufErgebnis, naechste, 
   const roh = eintrag ? frageMitId(eintrag.id) : undefined;
   /* ⛔ Nur die NEUESTE Karte ist "live" und wird gebucht. */
   const live = istLive(ablauf);
+  const fokus = useGewechselt(zufall ? zufall.id : eintrag && !leer ? `${idx}:${eintrag.id}` : null);
   return (
     zufall ? (
       <UebenZufall key={zufall.id + "-" + stand.uebenZaehler} aufgabe={zufall} lernstand={lernstand}
-                   naechste={naechste} />
+                   naechste={naechste} fokus={fokus} vorher={ablauf.zufallEingabe}
+                   aufEingabe={(eingabe) => schritt({ art: "zufallGemerkt", eingabe })} />
     ) : roh && eintrag && !leer ? (
       <Karteikarte
         key={`${eintrag.id}-${idx}`}
@@ -173,6 +177,8 @@ export function UebenKarte({ ablauf, schritt, lernstand, aufErgebnis, naechste, 
           : undefined}
         aufErgebnis={live ? aufErgebnis : undefined}
         ueberspringen={live ? naechste : undefined}
+        fokus={fokus}
+        zaehltNicht={!eintrag.bewertet && hatEtwasEingetragen(eintrag.antwort)}
       />
     ) : (
       <Card className="grid place-items-center px-8 text-center text-sm text-muted-foreground">
@@ -184,8 +190,15 @@ export function UebenKarte({ ablauf, schritt, lernstand, aufErgebnis, naechste, 
   );
 }
 
+/** EA4-19: Steht hier schon eine andere Karte als die erste? Die erste laesst den Fokus, wo er ist (N46-19: nicht beim Laden). */
+function useGewechselt(stelle: string | null): boolean {
+  const [lage, setLage] = useState({ stelle, wechsel: false });
+  if (stelle !== null && lage.stelle !== stelle) setLage({ stelle, wechsel: lage.stelle !== null });
+  return lage.wechsel;
+}
+
 /** Der Zufalls-Zweig der Karte: bucht die gewuerfelte Aufgabe bzw. ueberspringt ihre Art. */
-function UebenZufall({ aufgabe, lernstand, naechste }: {
+function UebenZufall({ aufgabe, lernstand, naechste, fokus, vorher, aufEingabe }: Pick<Parameters<typeof Zufallskarte>[0], "fokus" | "vorher" | "aufEingabe"> & {
   aufgabe: Zufallsaufgabe;
   lernstand: StandHaken;
   naechste: (() => void) | undefined;
@@ -193,7 +206,7 @@ function UebenZufall({ aufgabe, lernstand, naechste }: {
   return (
     <Zufallskarte
       aufgabe={aufgabe}
-      nummer={lernstand.stand.uebenZaehler}
+      fokus={fokus} vorher={vorher} aufEingabe={aufEingabe}
       merk={lernstand}
       buche={(richtig) => {
         /* ⛔ ZWEIMAL buchen, genau wie die alte App: die eigene
@@ -266,8 +279,8 @@ export function Unterleiste(p: { ablauf: UebenZustand; stand: Lernstand; schritt
   );
 }
 
-function zurBewertung() {
-  const el = document.querySelector<HTMLElement>('[data-teil="bewertung"]');
+function springeZuTeil(teil: "bewertung" | "antwort") {
+  const el = document.querySelector<HTMLElement>(`[data-teil="${teil}"]`);
   el?.scrollIntoView?.({ block: "start" });
   el?.focus({ preventScroll: true });
 }
@@ -284,19 +297,26 @@ export function Fussleiste({ ablauf, stand, schritt, naechste }: {
   /* FB1: Eine geschriebene Antwort zaehlt erst nach der Bewertung. Wer vorher weiterklickt, wird einmal gefragt – vorher ging sie
      still verloren. Gemerkt ist die Stelle im Verlauf, damit die naechste Karte wieder fragt. */
   const [gefragt, setGefragt] = useState("");
-  const wartet = wartetAufBewertung(ablauf);
-  const stelle = `${ablauf.idx}:${aktuellerEintrag(ablauf)?.id ?? ""}`;
+  /* EA4-4: ebenso eine eingetragene, aber nicht geprüfte Antwort. */
+  const ungeprueft = wartetAufPruefung(ablauf);
+  const wartet = ungeprueft || wartetAufBewertung(ablauf);
+  const stelle = `${ungeprueft ? "P" : "B"}:${ablauf.zufall?.id ?? `${ablauf.idx}:${aktuellerEintrag(ablauf)?.id ?? ""}`}`;
+  /* Erledigt (geprüft, geleert, weiter): Die Rückfrage darf nicht beim nächsten Tippen von selbst wiederkommen und den Fokus ziehen. */
+  if (gefragt !== "" && !(wartet && gefragt === stelle)) setGefragt("");
   if (wartet && gefragt === stelle) {
     return (
-      <div role="alert" className="flex flex-wrap items-center gap-2 pt-3.5 text-[0.8125rem]">
-        <span className="min-w-0 grow basis-60">Diese Antwort ist noch nicht bewertet und zählt so nicht.</span>
-        <Button size="sm" onClick={() => { setGefragt(""); zurBewertung(); }}>Zur Bewertung</Button>
-        <Button size="sm" variant="outline" onClick={() => { setGefragt(""); naechste(); }}>Trotzdem weiter</Button>
+      <div role="alert" className="flex flex-wrap items-center justify-end gap-2 pt-3.5 text-[0.8125rem]">
+        <span className="min-w-0 grow basis-60">Diese Antwort ist noch nicht {ungeprueft ? "geprüft" : "bewertet"} und zählt so nicht.</span>
+        {/* EA4-5: Rechts, wo eben „Nächste Frage“ stand, steht der ungefährliche Weg und hat den Fokus. */}
+        <Button size="sm" variant="outline" onClick={einmal(() => { setGefragt(""); naechste(); })}>Trotzdem weiter</Button>
+        <Button ref={fokussiere} size="sm" onClick={() => { setGefragt(""); springeZuTeil(ungeprueft ? "antwort" : "bewertung"); }}>
+          {ungeprueft ? "Zur Antwort" : "Zur Bewertung"}
+        </Button>
       </div>
     );
   }
   return (
-    <div className="flex items-center justify-between gap-4 pt-3.5 text-[0.8125rem] text-muted-foreground">
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-3.5 text-[0.8125rem] text-muted-foreground">
       {/* ⛔⛔ GEFUNDEN AM 17.09.2026 IM RAUCHTEST (N20a): war die ERSTE Karte einer
           Sitzung eine Zufallsaufgabe, gab es noch keine echte Frage im Verlauf –
           „Zurück“ war trotzdem frei, nahm die Aufgabe weg und liess „Wird gezogen …“
@@ -307,7 +327,8 @@ export function Fussleiste({ ablauf, stand, schritt, naechste }: {
       </Button>
       <div className="flex items-center gap-3">
         <span className="tabular-nums">
-          {stand.uebenZaehler} geübt
+          {/* EA4-7: Der Zähler steigt beim Ziehen, nicht beim Beantworten – „geübt“ stimmte nicht. */}
+          {stand.uebenZaehler} gezogen
           {imDeck > 0 && (
             <> · {imDeck} im Fehler-Deck</>
           )}
@@ -321,7 +342,7 @@ export function Fussleiste({ ablauf, stand, schritt, naechste }: {
           ►► Maszgeblich ist, ob man AM ENDE steht — und das ist man bei einer
              Zufallsaufgabe immer. */}
       {amEnde(ablauf) ? (
-        <Button size="sm" onClick={wartet ? () => setGefragt(stelle) : naechste}>Nächste Frage →</Button>
+        <Button size="sm" onClick={einmal(wartet ? () => setGefragt(stelle) : naechste)}>Nächste Frage →</Button>
       ) : (
         <Button variant="outline" size="sm"
                 onClick={() => schritt({ art: "zurAktuellen" })}>

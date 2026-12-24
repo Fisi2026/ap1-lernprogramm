@@ -65,7 +65,7 @@ export function RechenGenerator({ lernstand, zurAuswahl, zuEinstellungen }: {
           ein Vorleseprogramm sagen, welcher Knopf eine AUFGABENART ist. */}
       <fieldset aria-label="Aufgabenarten" className="min-w-0 flex flex-wrap items-center gap-2">
         {moeglich.map((a) => (
-          <Button key={a} variant="outline" size="sm" onClick={() => stelle(a)}>
+          <Button key={a} variant="outline" size="sm" className="h-auto min-h-7 max-w-full whitespace-normal" onClick={() => stelle(a)}>
             {artName(a)}
           </Button>
         ))}

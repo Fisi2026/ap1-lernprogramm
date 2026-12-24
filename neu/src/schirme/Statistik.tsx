@@ -104,7 +104,8 @@ function Gebietstabelle({ nachCode }: { nachCode: Map<string, Bereitschaft["gebi
           <TableHead className={cn(KOPF, "w-12")}>Code</TableHead>
           <TableHead className={cn(KOPF, "w-[14rem]")}>Gebiet</TableHead>
           <TableHead className={KOPF}>Bereitschaft</TableHead>
-          <TableHead className={cn(KOPF, "w-36 text-right")}>Quote · Antworten</TableHead>
+          {/* EP1-12: hier steht die Bereitschaft (mit Abdeckung), nicht der Anteil richtiger Antworten – „Quote“ war falsch. */}
+          <TableHead className={cn(KOPF, "w-36 text-right")}>Wert · Antworten</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>

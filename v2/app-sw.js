@@ -18,47 +18,46 @@
    * `activate` raeumt NUR eigene alte Caches (`ap1-app-*`). */
 "use strict";
 
-var CACHE = "ap1-app-2.14.39-bd7bb845";
+var CACHE = "ap1-app-2.14.39-30354c63";
 var VORSATZ = "ap1-app-";
 var DATEIEN = [
   "./",
   "apple-touch-icon-180.png",
-  "assets/Bestaetigung-CEoZHRW2.js",
-  "assets/Code-SZQ11sLb.js",
-  "assets/Diagramm-D_ITT4Xe.js",
-  "assets/Einstellungen-C5woY7ml.js",
-  "assets/Fehlerdeck-DQNrQzAr.js",
-  "assets/Felder-DsRo5hv2.js",
-  "assets/Feldzeilen-BaSUEfje.js",
-  "assets/Fliesstext-X34EGMp0.js",
-  "assets/Gantt-CHWJTTSl.js",
-  "assets/GanttEingabe-Co96gS4l.js",
-  "assets/Glossar-COjrWr2l.js",
-  "assets/Kurs-ByOqVsRH.js",
-  "assets/KursAbschnitte-pFjFAPj9.js",
-  "assets/Kurstext-D-LKRWV4.js",
-  "assets/Kurzseiten-WbGs-DKd.js",
-  "assets/Meldungsliste-DQQT35GG.js",
-  "assets/Netzplan-Bo7c94mS.js",
-  "assets/NetzplanEingabe-DsF5UBKS.js",
-  "assets/Nichtgefunden-naOjllHt.js",
-  "assets/RechenGenerator-C_DcBzaw.js",
-  "assets/Rechenweg-BOLj3M9-.js",
-  "assets/Simulation-CfmlyDfG.js",
-  "assets/Spickzettel-CcDp9r9x.js",
-  "assets/Struktogramm-OiGy6K_m.js",
-  "assets/Suche-BePwIVE0.js",
-  "assets/Suchfeld-BYxZ9Nhx.js",
-  "assets/Szenariokarte-Cn6-6NH9.js",
-  "assets/accordion-BNOTiz0J.js",
-  "assets/alle-5mEBvZMM.js",
+  "assets/Bestaetigung-CfVwWlqu.js",
+  "assets/Code-ChLjKOR-.js",
+  "assets/Diagramm-CjeG74Fj.js",
+  "assets/Einstellungen-BWWL0nwX.js",
+  "assets/Fehlerdeck-W7w2eGBf.js",
+  "assets/Felder-DO-iRILC.js",
+  "assets/Feldzeilen-D8HoZ8CA.js",
+  "assets/Gantt-DHGeSa1i.js",
+  "assets/GanttEingabe-0QAJZvY6.js",
+  "assets/Glossar-BTJvwdI5.js",
+  "assets/Kurs-CqNq4COW.js",
+  "assets/KursAbschnitte-ZX6aIOa9.js",
+  "assets/Kurstext-C4dBA_aU.js",
+  "assets/Kurzseiten-BO9v79VE.js",
+  "assets/Meldungsliste-CYJqcvBW.js",
+  "assets/Netzplan-CEzyZQeH.js",
+  "assets/NetzplanEingabe-D2KrcLYU.js",
+  "assets/Nichtgefunden-Dob430-i.js",
+  "assets/RechenGenerator-DSh-hXNT.js",
+  "assets/Rechenweg-EAFsR53B.js",
+  "assets/Simulation-Cg37BuaY.js",
+  "assets/Spickzettel-B7W-SRo4.js",
+  "assets/Struktogramm-D0ewFhip.js",
+  "assets/Suche-BWyRPI_e.js",
+  "assets/Suchfeld-CVgqq3Ue.js",
+  "assets/Szenariokarte-H0URAZak.js",
+  "assets/accordion-BPVTIt4H.js",
+  "assets/alle-DHEaeR41.js",
   "assets/auswahl-B4dYerfK.js",
-  "assets/bewertung-BAD63tCT.js",
+  "assets/bewertung-C2fTo3dw.js",
   "assets/button-Dq86JQpB.js",
   "assets/chevron-down-DFf-FVZm.js",
   "assets/createLucideIcon-wLZPd4j5.js",
   "assets/da-PI1FKJey.js",
-  "assets/diagramm_vergleich-Dz3CHwB6.js",
+  "assets/diagramm_vergleich-5kxqFA_w.js",
   "assets/dist-0RVAmEW6.js",
   "assets/dist-B-f0NzQj.js",
   "assets/dist-BiMdh5Np.js",
@@ -66,35 +65,38 @@ var DATEIEN = [
   "assets/dist-DMagjxlY.js",
   "assets/dist-TcL4x5o7.js",
   "assets/dist-qi0nJi8p.js",
+  "assets/fehlerdeck-CB-BayzI.js",
   "assets/fragetypen-Dx5wxV68.js",
-  "assets/freitext-fSKS2T-w.js",
-  "assets/gantt-DKvSf3U_.js",
+  "assets/freitext-Bc2p0qod.js",
+  "assets/gantt-DxexF3z5.js",
   "assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2",
   "assets/geist-latin-wght-normal-BgDaEnEv.woff2",
   "assets/generatoren-BmotIbNn.js",
-  "assets/glossar-AGyYTNOl.js",
-  "assets/index-CEl6QFHV.js",
-  "assets/index-CPLjU3dQ.css",
+  "assets/glossar-Bht72ETC.js",
+  "assets/index-COSTgu6g.js",
+  "assets/index-DwhuHQKA.css",
   "assets/input-RhcZL2S3.js",
   "assets/jsx-runtime-BxN1YdH5.js",
-  "assets/kurs-SR-wuQR_.js",
-  "assets/kursmd-HRTIX8uk.js",
-  "assets/kurzmodul-qrCh1a6C.js",
+  "assets/kurs-Bt0TiIML.js",
+  "assets/kursmd-DxYP8mqd.js",
+  "assets/kurzmodul-BZha3SQ4.js",
   "assets/label-CCA3Y9Ks.js",
-  "assets/netzplan-JQU6fHc4.js",
-  "assets/netzplan_rechnen-Dt8rBpIy.js",
-  "assets/pooldaten-BPL0y6W9.js",
+  "assets/netzplan-9tS0Jqdy.js",
+  "assets/netzplan_rechnen-Cu9jtbsm.js",
+  "assets/pooldaten-DXxk6Sqt.js",
   "assets/pruefe-c1InX6M5.js",
   "assets/register-BLHOlIqX.js",
   "assets/rolldown-runtime-XKyaHtl9.js",
   "assets/separator-i7pBxayv.js",
-  "assets/struktogramm-Bv9P6VWe.js",
+  "assets/struktogramm-mJAycId2.js",
   "assets/suchform-Bmmt0von.js",
+  "assets/table-CSO7kWuR.js",
   "assets/terminplan-C2RGXZli.js",
   "assets/textarea-Cn_Z9IX1.js",
   "assets/umlaute-CFlVgY9I.js",
   "assets/useRollbar-DNZG3o1D.js",
   "assets/useSprung-C4bKtMjP.js",
+  "assets/zahlen-BWrg6eTp.js",
   "assets/zahlform-ib_2C0dS.js",
   "assets/zufall-DZIFgkG8.js",
   "icon-192.png",
@@ -132,6 +134,16 @@ function schonDa(datei, namen) {
     .then(function (treffer) { return treffer.find(Boolean); });
 }
 
+/* KE2 (EA2): Kommt waehrend einer Auslieferung noch die alte Startseite, nennt sie ein Programm, das diese Fassung nicht hat – die App bliebe
+   dauerhaft auf „wird geladen“. Dann scheitert die Installation, die bisherige Fassung bleibt aktiv, der Browser versucht es spaeter wieder. */
+function passtHuelle(cache) {
+  return cache.match("./").then(function (antwort) { return antwort ? antwort.text() : ""; }).then(function (html) {
+    var programm = /assets\/index-[^"']+\.js/.exec(html);
+    if (!programm || DATEIEN.indexOf(programm[0]) >= 0) return undefined;
+    return cache.delete("./").then(function () { throw new Error("Startseite einer anderen Fassung"); });
+  });
+}
+
 self.addEventListener("install", function (e) {
   e.waitUntil(Promise.all([caches.keys(), caches.open(CACHE)]).then(function (l) {
     var namen = l[0].filter(function (k) { return k.indexOf(VORSATZ) === 0; });
@@ -140,7 +152,7 @@ self.addEventListener("install", function (e) {
       return schonDa(datei, namen).then(function (treffer) {
         return treffer ? cache.put(datei, treffer) : hole(cache, datei, 1);
       });
-    }));
+    })).then(function () { return passtHuelle(cache); });
   }));
 });
 

@@ -109,8 +109,9 @@ finally:
     schreibe(URFASSUNG)
 
 print("\nNULLPROBE NACHHER")
-print("  " + ("gruen - Datei wiederhergestellt." if "SELBSTTEST GRUEN" in selbsttest()
+nachher = "SELBSTTEST GRUEN" in selbsttest()
+print("  " + ("gruen - Datei wiederhergestellt." if nachher
               else "ROT - ACHTUNG, Datei NICHT sauber wiederhergestellt!"))
 schlecht = [n for n, e in ergebnis if not e.startswith("ROT")]
 print("\nURTEIL: " + str(len(ergebnis) - len(schlecht)) + " von " + str(len(S)) + " Sabotagen bemerkt.")
-sys.exit(1 if schlecht else 0)
+sys.exit(1 if schlecht or not nachher else 0)

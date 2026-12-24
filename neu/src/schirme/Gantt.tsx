@@ -22,6 +22,7 @@ import {
 } from "@/kern/gantt";
 import type { GanttAufgabe, Eingaben, Feld } from "@/kern/gantt";
 import type { StandHaken } from "@/huelle/useLernstand";
+import { hatGeantwortet } from "@/fragetypen/vertrag";
 import { Szenariokarte } from "./Szenariokarte";
 
 /* N25 P6b: das Feld ist shadcn `Input`; hier steht nur, was davon abweicht (schmal,
@@ -77,7 +78,8 @@ export function Gantt({ lernstand }: { lernstand: StandHaken }) {
 
         {!geprueft ? (
           <div>
-            <Button onClick={aufPruefen}>Planung prüfen</Button>
+            {/* EA4-13: leer geprueft zaehlte fuers Tagesziel – gesperrt wie in Ueben. */}
+            <Button disabled={!hatGeantwortet(eingaben)} onClick={aufPruefen}>Planung prüfen</Button>
           </div>
         ) : (
           <Auswertung aufgabe={aufgabe} ergebnis={ergebnis} aufNeu={aufNeu} />

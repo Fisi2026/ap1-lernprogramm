@@ -13,14 +13,16 @@
       Deshalb steht unter dem Feld keine Schreibweisen-Vorschrift.
    ⚠️ `gradeKalkulation` ueberspringt feste Zellen (die mit `v`). Nur Zellen mit
       `loesung` werden geprueft — und nur die bekommen hier ein Feld. */
-import type { ChangeEvent } from "react";
+import { useId, type ChangeEvent } from "react";
 import { cn } from "cn";
 import { Input } from "@/components/ui/input";
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@/components/ui/input-group";
 import { Field, FieldDescription } from "@/components/ui/field";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { FalschMarke } from "./FalschMarke";
 import { Loesungskasten } from "./Loesungskasten";
 import type { EingabeProps } from "./vertrag";
+import { kalkulationsZelle } from "@/kern/bewertung";
 import { istObjekt, istText, istZahl, listeAus, listeVon, optional, tabelleVon } from "@/kern/pruefe";
 
 /* N25 P3: Field + Input bzw. InputGroup mit der Einheit als Addon (rechenassistent),
@@ -136,7 +138,7 @@ interface Zelle {
 const istZelle = (x: unknown): x is Zelle =>
   istObjekt(x) && optional(istText)(x.v) && optional(listeAus(istText))(x.loesung);
 
-/** Der Schluessel, den gradeKalkulation liest: "zeile,spalte". */
+/** Der Schluessel, den kalkulationsZelle liest: "zeile,spalte". */
 function zellenSchluessel(r: number, c: number): string {
   return r + "," + c;
 }
@@ -145,6 +147,12 @@ export function Kalkulation({ frage, antwort, aufAntwort, gesperrt }: EingabePro
   const kopf = listeVon(frage.kopf, istText) ?? [];
   const zeilen = listeVon(frage.zeilen, listeAus(istZelle)) ?? [];
   const stand = tabelleVon(antwort, istText);
+  const basis = useId();
+  /* EA4-17: je Zelle dieselbe Regel wie die Bewertung. */
+  const falsch = (r: number, c: number) =>
+    gesperrt && !kalkulationsZelle({ kopf, zeilen, frage: frage.frage }, r, c, stand[zellenSchluessel(r, c)]);
+  /* EP1-25: viele Spalten (Netzplan-Tabelle M01-503) → schmalere Felder, sonst rollt die Tabelle auch am PC. */
+  const breite = kopf.length > 5 ? "min-w-14" : "min-w-[5.5rem]";
 
   function setze(r: number, c: number, wert: string) {
     aufAntwort({ ...stand, [zellenSchluessel(r, c)]: wert });
@@ -180,13 +188,15 @@ export function Kalkulation({ frage, antwort, aufAntwort, gesperrt }: EingabePro
                         value={stand[zellenSchluessel(r, c)] ?? ""}
                         onChange={(e) => setze(r, c, e.target.value)}
                         aria-label={`${kopf[c] ?? `Spalte ${c + 1}`}, Zelle ${r + 1}`}
-                        className={FELD}
+                        aria-describedby={falsch(r, c) ? `${basis}-${r}-${c}` : undefined}
+                        className={cn(FELD, breite, falsch(r, c) && "border-destructive")}
                       />
                     ) : (
-                      <span className="block px-2 font-mono text-[0.8125rem] text-muted-foreground">
+                      <span className="block px-2 font-mono text-[0.8125rem] whitespace-normal text-muted-foreground">
                         {zelle.v}
                       </span>
                     )}
+                    {Array.isArray(zelle.loesung) && falsch(r, c) && <FalschMarke id={`${basis}-${r}-${c}`} className="block px-2" />}
                   </TableCell>
                 ))}
               </TableRow>

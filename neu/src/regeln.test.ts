@@ -61,6 +61,7 @@ const REGELN: Regel[] = [
       "kern/meldeschluessel.ts": "löscht einen Alt-Eintrag, in try",
       "kern/simmerker.ts": "sessionStorage, in try",
       "huelle/Bereichsgrenze.tsx": "sessionStorage, in try",
+      "schirme/serienlauf.ts": "sessionStorage, in try (EP1-13)",
     },
     finde: treffer(/\b(?:local|session)Storage\b/g),
     rot: ['localStorage.getItem("x")', "const s = window.sessionStorage;"],

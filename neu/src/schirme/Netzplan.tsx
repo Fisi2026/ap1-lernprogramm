@@ -22,6 +22,7 @@ import {
 } from "@/kern/netzplan";
 import type { NetzplanAufgabe, NetzplanVorgang, Eingaben, Feld } from "@/kern/netzplan";
 import type { StandHaken } from "@/huelle/useLernstand";
+import { hatGeantwortet } from "@/fragetypen/vertrag";
 import { Szenariokarte } from "./Szenariokarte";
 import { useRollbar } from "@/lib/useRollbar";
 
@@ -72,7 +73,8 @@ export function Netzplan({ lernstand }: { lernstand: StandHaken }) {
 
         {!geprueft ? (
           <div>
-            <Button onClick={() => {
+            {/* EA4-13: leer geprueft zaehlte fuers Tagesziel – gesperrt wie in Ueben. */}
+            <Button disabled={!hatGeantwortet(eingaben)} onClick={() => {
               setGeprueft(true);
               lernstand.aendere((s) => verbucheNetzplan(s, ergebnis.quote));
             }}>

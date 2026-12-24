@@ -51,14 +51,15 @@ describe("Serienzeile", () => {
 describe("Fussleiste", () => {
   const stand = (extra: Partial<Lernstand> = {}) => ({ ...leererStand(), ...extra }) as Lernstand;
 
-  it("zaehlt Geuebtes; das Fehler-Deck nur, wenn es nicht leer ist", () => {
+  /* EA4-7 (24.12.2026): „gezogen“ statt „geübt“ – der Zaehler steigt beim Ziehen. */
+  it("zaehlt Gezogenes; das Fehler-Deck nur, wenn es nicht leer ist", () => {
     const { rerender } = render(<Fussleiste ablauf={zustand({})} stand={stand({ uebenZaehler: 7 })} schritt={() => {}} naechste={() => {}} />);
-    expect(screen.getByText("7 geübt")).toBeTruthy();
+    expect(screen.getByText("7 gezogen")).toBeTruthy();
     expect(screen.queryByText(/im Fehler-Deck/)).toBeNull();
     rerender(<Fussleiste ablauf={zustand({})}
       stand={stand({ uebenZaehler: 7, fehlerDeck: { a: { streak: 0, due: 0 }, b: { streak: 0, due: 0 } } })}
       schritt={() => {}} naechste={() => {}} />);
-    expect(screen.getByText(/7 geübt\s*·\s*2 im Fehler-Deck/)).toBeTruthy();
+    expect(screen.getByText(/7 gezogen\s*·\s*2 im Fehler-Deck/)).toBeTruthy();
   });
 
   it("am Ende: 'Nächste Frage' ruft naechste; 'Zurück' nur, wenn es etwas davor gibt", async () => {

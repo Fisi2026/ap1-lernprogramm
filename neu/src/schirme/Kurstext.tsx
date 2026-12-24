@@ -21,7 +21,8 @@ interface Props {
 type Art<A extends KBlock["art"]> = Extract<KBlock, { art: A }>;
 
 function Ueberschrift({ b, onSprung }: { b: Art<"ueberschrift">; onSprung: Sprung }) {
-  const H = b.ebene <= 2 ? "h3" : b.ebene === 3 ? "h4" : "h5";
+  /* EP1-23: Die Seite traegt die h1, der Abschnitt die h2 – mit h4 fuer `###` fehlte dazwischen eine Stufe. */
+  const H = b.ebene <= 2 ? "h2" : b.ebene === 3 ? "h3" : "h4";
   return (
     <H id={b.id ?? undefined} tabIndex={b.id ? -1 : undefined} className="pt-1 font-semibold text-foreground">
       <Fliesstext teile={b.teile} onSprung={onSprung} />

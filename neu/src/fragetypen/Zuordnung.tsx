@@ -4,9 +4,10 @@
    die Liste der Kategorien, nicht die der Aussagen — und Mehrfachnennung ist
    ausdruecklich erlaubt.
    N25 P3: die Auswahl ist shadcns NativeSelect (Grund wie in Dropdown.tsx). */
-import { useMemo } from "react";
+import { useId, useMemo } from "react";
 import { cn } from "cn";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
+import { FalschMarke } from "./FalschMarke";
 import type { EingabeProps } from "./vertrag";
 import { istText, istZahl, listeVon, tabelleVon } from "@/kern/pruefe";
 import { inReihenfolge } from "@/kern/anzeige";
@@ -50,6 +51,9 @@ export function Zuordnung({ frage, antwort, aufAntwort, gesperrt }: EingabeProps
   const anzeigeFuer = (zeile: number) =>
     inReihenfolge(kategorien, mischer.reihenfolge(frage.id + ":kategorien:" + zeile, kategorien.length));
 
+  const basis = useId();
+  /* EA4-17: nach dem Text der Kategorie verglichen, wie `gradeZuordnung`. */
+  const falsch = (i: number) => gesperrt && paare[stand[i] ?? -1]?.[1] !== paare[i]?.[1];
   const raster = wahlRaster(kategorien.map((k) => k.text));
 
   return (
@@ -57,13 +61,14 @@ export function Zuordnung({ frage, antwort, aufAntwort, gesperrt }: EingabeProps
       {paare.map(([links], i) => (
         // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
         <div key={i} className={raster}>
-          <span className="text-[0.9375rem] leading-snug">{links}</span>
+          <span id={`${basis}-${i}`} className="text-[0.9375rem] leading-snug">{links}</span>
           <NativeSelect
             aria-label={`Zuordnung ${i + 1}`}
+            aria-describedby={cn(`${basis}-${i}`, falsch(i) && `${basis}-${i}-falsch`)}   /* EA4-21: der Name ist Vertrag */
             disabled={gesperrt}
             value={stand[i] ?? ""}
             onChange={(e) => aufAntwort(mitStelle(stand, i, e.target.value === "" ? undefined : Number(e.target.value)))}
-            className={cn("w-full", stand[i] == null && "text-muted-foreground")}
+            className={cn("w-full", stand[i] == null && "text-muted-foreground", falsch(i) && "[&>select]:border-destructive")}
           >
             <NativeSelectOption value="">— zuordnen —</NativeSelectOption>
             {anzeigeFuer(i).map(({ wert: k }) => (
@@ -71,6 +76,7 @@ export function Zuordnung({ frage, antwort, aufAntwort, gesperrt }: EingabeProps
             ))}
           </NativeSelect>
           <VolleWahl text={kategorien.find((k) => k.index === stand[i])?.text} />
+          {falsch(i) && <FalschMarke id={`${basis}-${i}-falsch`} className="px-2.5 sm:col-start-[-2]" />}
         </div>
       ))}
       {/* N47 B: nach dem Pruefen die richtige Zuordnung je Aussage. */}

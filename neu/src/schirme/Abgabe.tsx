@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { beantwortet } from "@/kern/simmerker";
 import type { Lauf } from "@/kern/simablauf";
+import { fokusAufTitel } from "./useFokus";
 
 function abgabeText(lauf: Lauf): string {
   const n = lauf.fragen.length;
@@ -38,20 +39,27 @@ export function Abgabe({ lauf, aufAbgabe }: { lauf: Lauf; aufAbgabe: () => void 
   );
 }
 
-/** EA1: „Prüfung starten“, während noch eine angefangene Prüfung wartet. */
-export function NeuStartFrage({ aufJa, aufNein }: { aufJa: () => void; aufNein: () => void }) {
-  const [vorher] = useState(() => document.activeElement);   // ohne DialogTrigger fiele der Fokus auf die Seite
+const VERWERFEN = {
+  /** EA1: „Prüfung starten“, während noch eine angefangene Prüfung wartet. */
+  start: { titel: "Neue Prüfung starten?", text: "Deine angefangene Prüfung wird dann verworfen.", ja: "Neue Prüfung starten" },
+  /** EA4-12: „Verwerfen“ an der angefangenen Prüfung. */
+  weg: { titel: "Prüfung verwerfen?", text: "Deine Antworten sind dann weg, gewertet wird nichts.", ja: "Prüfung verwerfen" },
+} as const;
+
+export function VerwerfenFrage({ art, aufJa, aufNein }: { art: keyof typeof VERWERFEN; aufJa: () => void; aufNein: () => void }) {
+  const t = VERWERFEN[art];
+  const [vorher] = useState(() => document.activeElement);   // ohne DialogTrigger fiele der Fokus auf die Seite; nach „Verwerfen“ ist der Knopf weg
   return (
     <Dialog open onOpenChange={(o) => { if (!o) aufNein(); }}>
       <DialogContent showCloseButton={false}
-                     onCloseAutoFocus={(e) => { e.preventDefault(); if (vorher instanceof HTMLElement) vorher.focus(); }}>
+                     onCloseAutoFocus={(e) => { e.preventDefault(); if (vorher instanceof HTMLElement && vorher !== document.body && vorher.isConnected) vorher.focus(); else if (document.activeElement === document.body) fokusAufTitel(); }}>
         <DialogHeader>
-          <DialogTitle>Neue Prüfung starten?</DialogTitle>
-          <DialogDescription>Deine angefangene Prüfung wird dann verworfen. Das lässt sich nicht rückgängig machen.</DialogDescription>
+          <DialogTitle>{t.titel}</DialogTitle>
+          <DialogDescription>{t.text} Das lässt sich nicht rückgängig machen.</DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <Button variant="outline" onClick={aufNein}>Abbrechen</Button>
-          <Button onClick={aufJa}>Neue Prüfung starten</Button>
+          <Button onClick={aufJa}>{t.ja}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

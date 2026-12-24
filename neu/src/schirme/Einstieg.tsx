@@ -13,6 +13,7 @@ import { FRAGEN, frageMitId, nachPunkt } from "@/daten/laden";
 import { GEBIETE } from "@/daten/typen";
 import type { StandHaken } from "@/huelle/useLernstand";
 import { useSchmal } from "@/huelle/useSchmal";
+import { useTageswechsel } from "@/huelle/useTageswechsel";
 import { uebenBestand, uebenUndAuswahl } from "@/kern/auswahl";
 import { istGekonnt } from "@/kern/gekonnt";
 import { alsNaechstes, naechstesTeile } from "@/kern/startseite";
@@ -52,6 +53,10 @@ export function Einstieg({ lernstand, starte, zurSimulation, jetzt = Date.now }:
   const [runde, setRunde] = useState<Runde | null>(null);
   /* Zeitpunkt des letzten Betretens oder Rundenendes (Date.now() im Rendern ist unrein – oxlint react/purity). */
   const [planZeit, setPlanZeit] = useState(jetzt);
+  /* EP1-21: Auch ohne Verlassen des Tabs – nach Mitternacht zeigte der Kopf den neuen Tag, die Karten den alten. */
+  const tag = useTageswechsel();
+  const [planTag, setPlanTag] = useState(tag);
+  if (planTag !== tag) { setPlanTag(tag); setPlanZeit(jetzt()); }
   /* Die App bleibt am Handy ueber Nacht offen: beim Zurueckkommen gilt der neue Tag. */
   useEffect(() => {
     const neu = () => { if (document.visibilityState === "visible") setPlanZeit(jetzt()); };

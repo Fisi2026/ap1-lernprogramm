@@ -76,7 +76,7 @@ describe("Der Statistik-Schirm", () => {
     expect(screen.getAllByText("noch nichts geübt").length).toBeGreaterThan(4);
     /* N25 P6b: die Gebietsliste ist eine Tabelle mit Kopf – Kopfzeile plus 8 Gebiete (ohne M09). */
     expect(screen.getAllByRole("columnheader").map((h) => h.textContent))
-      .toEqual(["Code", "Gebiet", "Bereitschaft", "Quote · Antworten"]);
+      .toEqual(["Code", "Gebiet", "Bereitschaft", "Wert · Antworten"]);   // EP1-12: die Zahl ist die Bereitschaft, keine Quote
     expect(within(screen.getByRole("table")).getAllByRole("row")).toHaveLength(9);
     expect(screen.getByText("noch keine Quote")).toBeTruthy();
   });

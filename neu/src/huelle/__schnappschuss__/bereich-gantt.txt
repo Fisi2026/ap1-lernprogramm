@@ -1,3 +1,4 @@
+button "Zum Inhalt springen"
 navigation "Bereiche"
   button "Startseite"
   button "Üben"
@@ -66,4 +67,4 @@ main
         textbox "Start-Tag E"
       cell
         textbox "End-Tag E"
-  button "Planung prüfen"
+  button "Planung prüfen" [gesperrt]

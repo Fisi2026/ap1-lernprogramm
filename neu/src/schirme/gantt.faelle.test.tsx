@@ -40,7 +40,12 @@ async function fuelle(n: ReturnType<typeof nutzer>, ausser: string[] = []) {
     if (!ausser.includes("e" + v.id)) await n.type(feld("End-Tag", v.id), String(v.ende));
   }
 }
-const pruefen = (n: ReturnType<typeof nutzer>) => n.click(screen.getByRole("button", { name: "Planung prüfen" }));
+/* EA4-13 (24.12.2026): leer ist der Knopf gesperrt – ein falscher Wert im ersten Feld oeffnet ihn, die Trefferzahl bleibt gleich. */
+async function pruefen(n: ReturnType<typeof nutzer>) {
+  const knopf = screen.getByRole<HTMLButtonElement>("button", { name: "Planung prüfen" });
+  if (knopf.disabled) await n.type(feld("Start-Tag", "A"), "x");
+  await n.click(knopf);
+}
 
 beforeEach(() => { localStorage.clear(); hier.aufgaben = [aufgabe("Erste"), aufgabe("Zweite")]; });
 afterEach(cleanup);
