@@ -124,4 +124,4 @@ EA4	Endpruefung	fertig	1	Frischer Pruefer 3: Bedienung (Abschnitt 11)	2 frische 
 EP2	Endpruefung	fertig	1	Alles durchspielen am Handy (390 px), ebenso (Abschnitt 11)	Am Handy alles durchgespielt: 1.509 Fragen richtig und 1.616 falsch über die Oberfläche beantwortet, keine falsche Bewertung; Update von main und offline ok; 1 Fehler (Generator abgeschnitten), 3 störende Punkte für KE2
 CG3	Werkzeugtest	fertig	1	Fragen 6 bis 10: je 3 Laeufe mit und 3 ohne CodeGraph (30 Laeufe, Abschnitt 12)	30 Läufe gemessen, kein Abbruch; CodeGraph sparsamer bei 1 von 4 Code-Fragen (Unterschied je Frage +22,0, +0,3, +23,5, -13,9 %), Gegenprobe -5,6 %
 CG6	Werkzeugtest	fertig	1	Fragen 21 bis 25: je 3 Laeufe mit und 3 ohne CodeGraph (30 Laeufe, Abschnitt 12)	30 Läufe gemessen, kein Abbruch; CodeGraph sparsamer bei 2 von 4 Code-Fragen (Unterschied je Frage +16,8, -3,2, +3,6, -13,8 %), Gegenprobe +2,3 %
-CG9	Werkzeugtest	offen	0	Aufgaben 4 bis 6: ebenso (18 Laeufe, Abschnitt 12)	-
+CG9	Werkzeugtest	offen	1	Aufgaben 4 bis 6: ebenso (18 Laeufe, Abschnitt 12)	-
