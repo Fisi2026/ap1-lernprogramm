@@ -4587,7 +4587,7 @@
       "Anwendungen beeinflussen sich gegenseitig auf demselben Server."
     ],
     "erklaerungKurz": "Viele normale Anwendungen auf einem Server = Kumulationseffekt: Gesamtschutzbedarf kann höher sein als einzeln. Begründung: Ausfall des Servers = Ausfall vieler Services.",
-    "erklaerungLang": "Viele Anwendungen mit normalem Schutzbedarf summieren sich – der Gesamtschutzbedarf steigt auf Hoch.\n• Maximumprinzip: Hat eine Anwendung sehr hohen Bedarf, bestimmt diese den Schutzbedarf des Systems.\n• Kumulationseffekt: Viele normale Anwendungen auf einem System summieren sich auf. Fallen 30 Office-Anwendungen aus, ist das Geschäft lahmgelegt – deshalb wird der Gesamtschutzbedarf auf Hoch hochgestuft.\n• Verteilungseffekt: Redundante Systeme senken das Risiko.\nMerke: Das Vererbungsprinzip nach BSI IT-Grundschutz ist essentiell für die Planung (BSI = Bundesamt für Sicherheit in der Informationstechnik).",
+    "erklaerungLang": "Viele Anwendungen mit normalem Schutzbedarf können sich summieren – der Gesamtschutzbedarf kann dann auf Hoch steigen.\n• Maximumprinzip: Hat eine Anwendung sehr hohen Bedarf, bestimmt diese den Schutzbedarf des Systems.\n• Kumulationseffekt: Viele normale Anwendungen auf einem System summieren sich auf. Fallen 30 Office-Anwendungen aus, ist das Geschäft lahmgelegt – deshalb kann der Gesamtschutzbedarf auf Hoch steigen.\n• Verteilungseffekt: Redundante Systeme senken das Risiko.\nMerke: Das Vererbungsprinzip nach BSI IT-Grundschutz ist essentiell für die Planung (BSI = Bundesamt für Sicherheit in der Informationstechnik).",
     "verweis": "Modul 06, Abschnitt 6.2 Vererbungsprinzipien Schutzbedarf"
   },
   {
@@ -4621,7 +4621,7 @@
       "Dringende Mails sind ein klassisches Social-Engineering-Merkmal.",
       "IT und Geschäftsführer sollten informiert werden, um andere Mitarbeiter zu warnen."
     ],
-    "erklaerungKurz": "CEO-Fraud/Phishing-E-Mail: Verifizierung über bekanntem Kanal + IT-Benachrichtigung ist die sichere Reaktion.",
+    "erklaerungKurz": "CEO-Fraud/Phishing-E-Mail: Verifizierung über einen bekannten Kanal + IT-Benachrichtigung ist die sichere Reaktion.",
     "erklaerungLang": "Bei einer angeblichen Chef-Mail gilt: nichts anklicken, den Absender über einen bekannten Kanal verifizieren.\n• Phishing-E-Mails ahmen vertrauenswürdige Personen nach – CEO, Finanzamt, Bank – und erzeugen Druck durch Dringlichkeit (CEO = Chief Executive Officer, oberste Geschäftsführung).\n• Nicht auf Links klicken.\n• Den Absender über einen bekannten Kanal verifizieren, also telefonisch oder persönlich.\n• Das IT-Team informieren (IT = Informationstechnik).\n• Gegebenenfalls alle Mitarbeiter warnen.\nMerke: Ein gutes Awareness-Training schult Mitarbeiter darin, solche Mails zu erkennen.",
     "verweis": "Modul 06, Abschnitt 6.1 – Social Engineering: der Angriff auf den Menschen",
     "tipp": "Prüfe jede Reaktion doppelt: Was passiert, wenn die Mail echt ist, und was, wenn sie eine Fälschung ist?"
@@ -4985,7 +4985,7 @@
     "gebiet": "A3",
     "typ": "dropdown",
     "schwierigkeit": 2,
-    "frage": "Ein Hashwert ist eine Einwegfunktion. Wenn dieselbe Datei zweimal mit SHA-256 gehasht wird, entsteht der ___ Hash. Wenn die Datei um ein Byte verändert wird, entsteht ein ___ anderer Hash.",
+    "frage": "Eine Hashfunktion ist eine Einwegfunktion. Wenn dieselbe Datei zweimal mit SHA-256 gehasht wird, entsteht der ___ Hash. Wenn die Datei um ein Byte verändert wird, entsteht ein ___ anderer Hash.",
     "luecken": [
       {
         "optionen": [
@@ -5006,7 +5006,7 @@
         "loesung": 3
       }
     ],
-    "erklaerungKurz": "Hashwerte sind deterministisch (gleiche Eingabe = gleicher Hash) und sehr sensibel gegenüber Änderungen (eine Bit-Änderung = anderer Hash).",
+    "erklaerungKurz": "Hashfunktionen sind deterministisch (gleiche Eingabe = gleicher Hash) und sehr sensibel gegenüber Änderungen (eine Bit-Änderung = anderer Hash).",
     "erklaerungLang": "Ein Hashwert wird mit einer Einwegfunktion berechnet, z. B. SHA-256 (SHA = Secure Hash Algorithm).\n• Deterministisch: Die gleiche Eingabe erzeugt immer den gleichen Hashwert – das ermöglicht die Integritätsprüfung.\n• Sensibel: Auch die kleinste Änderung der Eingabe (ein Bit) erzeugt einen völlig anderen Hash (Lawineneffekt).\n• Einweg: Aus dem Hash kann die Eingabe nicht rekonstruiert werden.\n• Das ist ideal für die Integritätsprüfung. Passwörter speichert man dagegen mit Salt und einem bewusst langsamen Verfahren wie bcrypt oder Argon2; SHA-256 allein genügt nicht.\nMerke: Hashwerte sind keine Verschlüsselung, sondern Fingerabdrücke.",
     "verweis": "Modul 06, Abschnitt 6.4 Hashwerte und Integritätsprüfung"
   },
@@ -5850,7 +5850,7 @@
       "Angreifer gibt sich am Telefon als IT-Support aus und erfragt das Passwort"
     ],
     "erklaerungKurz": "Unterscheidung von Social-Engineering-Angriffsarten: Phishing ist massenhaft; Spear-Phishing gezielt; CEO-Fraud geschäftlich; Shoulder-Surfing/Tailgating sind physisch.",
-    "erklaerungLang": "Social-Engineering-Angriffe zählen zu den Top-3-Sicherheitsrisiken, weil sie Psychologie statt Technik nutzen.\n• Phishing ist der häufigste Angriffsvektor – Massen-E-Mails mit falschen Absendern oder gefälschten Webseiten. Der Angreifer hofft, dass eine kleine Quote anbeißt.\n• Spear-Phishing ist persönlicher: Der Angreifer recherchiert das Opfer (Name, Rolle, Projekte) und baut eine besonders glaubwürdige E-Mail („Lieber Max, bitte prüfe diesen Kundenvertrag für das Projekt XYZ“).\n• CEO-Fraud ist ein Spezialfall von Spear-Phishing: Der Angreifer gibt sich als Chef aus und fordert dringend Geld oder Daten (CEO = Chief Executive Officer). Das ist oft erfolgreich, weil Mitarbeiter die Dringlichkeit nicht hinterfragen.\n• Shoulder Surfing und Tailgating sind physische Low-Tech-Angriffe, aber effektiv: Jemand sitzt neben dir im Café und liest mit, welche PIN du eingibst, oder folgt dir in eine gesicherte Zone (PIN = Personal Identification Number).\nMerke: Abwehr sind Awareness-Training, Multi-Faktor-Authentifizierung und physische Kontrollen.",
+    "erklaerungLang": "Social-Engineering-Angriffe sind gefährlich, weil sie Psychologie statt Technik nutzen.\n• Phishing ist der häufigste Angriffsvektor – Massen-E-Mails mit falschen Absendern oder gefälschten Webseiten. Der Angreifer hofft, dass eine kleine Quote anbeißt.\n• Spear-Phishing ist persönlicher: Der Angreifer recherchiert das Opfer (Name, Rolle, Projekte) und baut eine besonders glaubwürdige E-Mail („Lieber Max, bitte prüfe diesen Kundenvertrag für das Projekt XYZ“).\n• CEO-Fraud ist ein Spezialfall von Spear-Phishing: Der Angreifer gibt sich als Chef aus und fordert dringend Geld oder Daten (CEO = Chief Executive Officer). Das ist oft erfolgreich, weil Mitarbeiter die Dringlichkeit nicht hinterfragen.\n• Shoulder Surfing und Tailgating sind physische Low-Tech-Angriffe, aber effektiv: Jemand sitzt neben dir im Café und liest mit, welche PIN du eingibst, oder folgt dir in eine gesicherte Zone (PIN = Personal Identification Number).\nMerke: Abwehr sind Awareness-Training, Multi-Faktor-Authentifizierung und physische Kontrollen.",
     "verweis": "Modul 06, Abschnitt 6.1 — Social Engineering und Phishing-Angriffe"
   },
   {
@@ -7071,7 +7071,7 @@
     "schwierigkeit": 2,
     "frage": "Die Lemgoer Steuerberatung GmbH will ihre Pflichten aus Art. 32 DSGVO erfüllen und sammelt technische und organisatorische Maßnahmen (TOM). Welche der folgenden ist eine organisatorische Maßnahme?",
     "optionen": [
-      "Eine verbindliche Passwortrichtlinie, die allen Beschäftigten jährlich geschult wird",
+      "Eine verbindliche Passwortrichtlinie, in der alle Beschäftigten jährlich geschult werden",
       "Die Verschlüsselung aller Notebook-Festplatten mit einem aktuellen, sicheren Verfahren",
       "Eine zentral verwaltete Personal Firewall auf jedem einzelnen Arbeitsplatzrechner der Kanzlei",
       "Eine tägliche Sicherung der Mandantendaten auf ein Bandlaufwerk im klimatisierten Serverraum"
@@ -7319,7 +7319,7 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Ein Mitarbeiter der Buchholzer Kreditbank AG merkt sich Passwörter nach modernen Best-Practices mit Hilfe eines Passwort-Managers (z. B. 1Password, Bitwarden, KeePass). Welcher Vorteil ist NICHT korrekt?",
+    "frage": "Ein Mitarbeiter der Buchholzer Kreditbank AG verwaltet seine Passwörter nach modernen Best Practices mit einem Passwort-Manager (z. B. 1Password, Bitwarden, KeePass). Welcher Vorteil ist NICHT korrekt?",
     "optionen": [
       "Der Passwort-Manager speichert das Master-Passwort in Cloud-Systemen, sodass es nie verloren geht",
       "Komplexe, zufällige Passwörter können generiert werden, müssen vom Nutzer aber nicht memoriert werden",
@@ -7334,7 +7334,7 @@
       "Das ist ein echter Vorteil: Weil jeder Dienst ein eigenes Passwort bekommt, öffnet ein Leak nicht gleich alle übrigen Konten."
     ],
     "erklaerungKurz": "Passwort-Manager speichern das Master-Passwort NICHT – weder in der Cloud noch lokal. Sie legen nur den damit verschlüsselten Tresor ab; das Master-Passwort bleibt Geheimnis des Nutzers.",
-    "erklaerungLang": "Die Aussage ist falsch: Der Passwort-Manager legt nur ein verschlüsseltes Abbild ab – das Master-Passwort selbst wird nicht gespeichert.\n• Passwort-Manager sind nach modernen Standards empfohlen, auch vom BSI, da sie sichere Passwörter generieren und speichern (BSI = Bundesamt für Sicherheit in der Informationstechnik).\n• Wichtig ist aber: Das Master-Passwort wird nicht einfach in Cloud-Systemen gespeichert.\n• Stattdessen verschlüsselt der Manager alle Daten mit dem Master-Passwort und speichert nur das verschlüsselte Abbild online.\n• Das Master-Passwort selbst bleibt allein im Kopf des Nutzers.\n• Ohne Master-Passwort können die Cloud-Daten nicht entschlüsselt werden.\nMerke: Ein starkes Master-Passwort, am besten eine Passphrase, ist daher zentral.",
+    "erklaerungLang": "Die Aussage ist falsch: Der Passwort-Manager legt nur ein verschlüsseltes Abbild ab – das Master-Passwort selbst wird nicht gespeichert.\n• Passwort-Manager sind nach modernen Standards empfohlen, auch vom BSI, da sie sichere Passwörter generieren und speichern (BSI = Bundesamt für Sicherheit in der Informationstechnik).\n• Wichtig ist aber: Das Master-Passwort selbst wird nicht in Cloud-Systemen gespeichert.\n• Stattdessen verschlüsselt der Manager alle Daten mit dem Master-Passwort und speichert nur das verschlüsselte Abbild, je nach Produkt online oder auf dem eigenen Gerät.\n• Das Master-Passwort selbst bleibt allein im Kopf des Nutzers.\n• Ohne Master-Passwort können die gespeicherten Daten nicht entschlüsselt werden.\nMerke: Ein starkes Master-Passwort, am besten eine Passphrase, ist daher zentral.",
     "verweis": "Modul 06, Abschnitt 6.1 – IT-Sicherheitsrichtlinien – Passwort-Policy",
     "tipp": "Gesucht ist die falsche Aussage. Gehe die Arbeit eines Passwort-Managers vom Öffnen des Tresors bis zur Anmeldung durch."
   },
@@ -7412,13 +7412,13 @@
       ],
       [
         "SMS-Code oder Authenticator-App",
-        "Faktor Besitz (Telefon); praktisch für 2FA, aber nicht perfekt sicher (SMS: SIM-Swap)"
+        "Faktor Besitz (Telefon); praktisch für 2FA, per Mobilfunk verschickte Codes sind aber durch SIM-Swap angreifbar"
       ]
     ],
     "extra": [
       "Faktor Ort; Anmeldung nur aus dem Firmennetz"
     ],
-    "erklaerungKurz": "Authentifizierungsmittel haben unterschiedliche Stärken und Schwächen: Passwort bequem aber anfällig, Biometrie stark aber nicht reversibel, Token physisch aber verlierbar, SMS-Code praktisch, aber mit SIM-Swap-Risiko.",
+    "erklaerungKurz": "Authentifizierungsmittel haben unterschiedliche Stärken und Schwächen: Passwort bequem aber anfällig, Biometrie stark, aber nicht austauschbar, Token physisch aber verlierbar, SMS-Code praktisch, aber mit SIM-Swap-Risiko.",
     "erklaerungLang": "Bei der Wahl der Authentifizierungsmittel muss man Sicherheit und Usability (Bedienbarkeit) abwägen.\n• Passwörter sind weit verbreitet, aber anfällig für Phishing, Wörterbuchattacken und Brute-Force.\n• Biometrische Verfahren (Fingerabdruck) sind sehr sicher, können aber nicht wie ein Passwort zurückgesetzt werden – ein einmal kompromittiertes Merkmal bleibt es lebenslang.\n• Smartcards und Hardware-Token (z. B. YubiKey) sind sehr sicher und aus der Ferne kaum angreifbar, sind aber physisch verlierbar.\n• SMS und Authenticator-Apps sind praktisch für 2FA, aber SMS ist anfällig für SIM-Swap-Attacken (SMS = Short Message Service; SIM = Subscriber Identity Module).\nMerke: Best Practice ist eine Kombination: starkes Passwort + Biometrie oder Hardware-Token für höchste Sicherheit.",
     "verweis": "Modul 06, Abschnitt 6.4 Authentifizierungsmittel und deren Eigenschaften",
     "tipp": "Frage bei jedem Mittel: Weiß ich es, habe ich es oder bin ich es? Die Schwäche hilft bei der Unterscheidung der ähnlichen Fälle.",

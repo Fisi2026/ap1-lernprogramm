@@ -3438,3 +3438,42 @@ M06-084	bestaetigt	Z435: Zeitpunkt 02:15 gegen das Wartungsfenster 02:00 bis 03:
 M06-085	berichtigt	Z435: Ein Portscan von außen käme nie bis zum IDS in der DMZ, er geht jetzt von einem übernommenen Server dort aus.
 M06-086	bestaetigt	Z435: Die drei Anforderungen (Port-Unabhängigkeit, IPS, ausgelasteter Anschluss) je einer richtigen Aussage zugeordnet und die übrigen angegriffen.
 M06-087	bestaetigt	Z435: 150/200 = 75 % nachgerechnet, Zuordnung False Positive/False Negative und die Maßnahme gegen Fehlalarme geprüft.
+M06-088	bestaetigt	Z436: (n − 2) × 4 ≥ 10 ergibt fünf Platten; RAID 10 übersteht nicht jedes Paar von Ausfällen, die Hot Spare bringt keine Kapazität.
+M06-089	bestaetigt	Z436: 24 TB netto aus vier Platten nachgerechnet; der Rebuild kommt aus der Parität, nicht aus dem Backup.
+M06-090	bestaetigt	Z436: Alle fünf Kapazitäten nachgerechnet, auch 4 TB bei der kleinsten Platte mit 2 TB; 8 TB passt zu keiner Zeile.
+M06-091	bestaetigt	Z436: Platte 1 und 2 sind bei Server B dasselbe Spiegelpaar, nur die doppelte Parität von Server C reicht.
+M06-093	bestaetigt	Z436: Der Einwand „erst sichern, dann tauschen“ ändert nichts: Beide Maßnahmen sind sinnvoll, eine Reihenfolge wird nicht verlangt.
+M06-103	bestaetigt	Z436: Reines Lesen verändert nichts und sperrt nichts, es bleibt nur die Vertraulichkeit.
+M06-105	berichtigt	Z436: Lösung Kumulationseffekt stimmt; die Langerklärung machte aus „kann steigen“ ein sicheres Hochstufen.
+M06-106	berichtigt	Z436: Rückfrage über einen bekannten Weg ist die einzige sichere Reaktion; falscher Fall in der Kurzerklärung berichtigt.
+M06-108	bestaetigt	Z436: IP-Adresse, Kennzeichen und Namensadresse führen zu einer Person; das Wort „anonymisierte“ ist der geprüfte Begriff, kein Verrat.
+M06-109	bestaetigt	Z436: Art. 28 verlangt den Vertrag; Datenschutzerklärung, NDA und SLA ersetzen ihn nicht.
+M06-110	bestaetigt	Z436: 72 Stunden nach Art. 33; Beginn und Ausnahme stehen in der Langerklärung und ändern die Lücke nicht.
+M06-111	berichtigt	Z436: Lücken „gleiche“ und „völlig“ stimmen; der Fragetext nannte den Hashwert statt der Hashfunktion eine Einwegfunktion.
+M06-112	bestaetigt	Z436: Signiert wird mit dem privaten Schlüssel des Absenders, geprüft mit dem öffentlichen; die übrigen Schlüssel scheiden aus.
+M06-116	bestaetigt	Z436: Sperren als Grundeinstellung ist klar von Sperrliste, IPS und ausgeschalteter Firewall getrennt.
+M06-118	bestaetigt	Z436: Mo, Di, Mi, Do, Fr in dieser Folge; Voll plus letzte Sicherung gilt nur beim differenziellen Verfahren.
+M06-120	bestaetigt	Z436: Bild gerendert: Daten mit AES, AES-Schlüssel mit RSA, also Hybrid; Schlüssellänge RSA-2048 steht in offen.md.
+M06-200	bestaetigt	Z436: Vier Objektarten richtig; Betriebszugehörigkeit und Händler sind keine Zielobjekte.
+M06-201	berichtigt	Z436: Alle fünf Angriffsarten eindeutig, der Telefonanruf bleibt übrig; unbelegte Rangliste „Top-3“ gestrichen.
+M06-203	bestaetigt	Z436: Risikobezug steht so in Art. 32 Abs. 1; jede der drei anderen Begründungen ist für sich falsch.
+M06-205	bestaetigt	Z436: Wiederverwendung ist die Ursache; Länge oder täglicher Wechsel desselben Kennworts helfen nach dem Leck nicht.
+M06-206	bestaetigt	Z436: Die Leitung überträgt nur; Anwendung, IT-System und Raum bezeichnen andere Objekte.
+M06-208	bestaetigt	Z436: Öffnungsklauseln füllt das BDSG; Ersatz, Vorrang und Trennung nach Behörden sind falsch.
+M06-209	bestaetigt	Z436: Schutzgüter richtig zugeordnet, die vertauschte Fassung und beide Aussagen zur Pflicht sind widerlegt.
+M06-214	bestaetigt	Z436: Standort Rechner, Merkmal Programme, ausgehende Regel: jede Lücke hat nur eine passende Auswahl.
+M06-218	bestaetigt	Z436: Alle drei Lücken gleich gelöst; ob „unabhängig von“ bei der Basis-Absicherung vertretbar ist, steht in offen.md.
+M06-220	bestaetigt	Z436: Leeres Kästchen, Zweck mit Widerruf und Nachweis sind nötig; Vorankreuzen und Kopplung an die Bestellung sind unwirksam.
+M06-221	bestaetigt	Z436: Art. 7 Abs. 1 und 3: jederzeit, nur für die Zukunft, Nachweis beim Verantwortlichen.
+M06-225	bestaetigt	Z436: Der Auftraggeber bleibt Verantwortlicher, auch wenn der Dienstleister die Lohndaten rechnet.
+M06-227	bestaetigt	Z436: Offen lesbare Diagnosen bedeuten hohes Risiko, Art. 34 gilt neben der Meldung an die Behörde.
+M06-228	berichtigt	Z436: Nur Richtlinie und Schulung wirken organisatorisch; der Satz „die allen geschult wird“ war falsches Deutsch.
+M06-229	bestaetigt	Z436: 25 ständig befasste Personen liegen über der Schwelle 20 aus § 38 BDSG; 250 gehört zu Art. 30 Abs. 5.
+M06-230	bestaetigt	Z436: Trennen ohne Ausschalten hält den Arbeitsspeicher; Neuaufsetzen und Stromstecker vernichten Spuren.
+M06-231	bestaetigt	Z436: Web und Mail müssen von außen erreichbar sein, der Dateiserver der Buchhaltung nicht.
+M06-232	bestaetigt	Z436: Paket von 10.1.20.5 an Port 25 durchgespielt: Regel 1 trifft zuerst, Regel 2 bleibt ohne Wirkung.
+M06-233	bestaetigt	Z436: Verbindungen gegen Dateien: zwei Aufgaben; keine der drei anderen Aussagen hält einem USB-Stick mit Schadcode stand.
+M06-234	bestaetigt	Z436: Nur das ausgeworfene Band ist für die Schadsoftware nicht erreichbar; zweites NAS und Snapshot sind es.
+M06-301	berichtigt	Z436: Falsche Aussage zum Master-Passwort eindeutig; „merkt sich“ und „online“ passten nicht zu Antwort 2 und zu KeePass.
+M06-302	bestaetigt	Z436: Mindestens zwei Faktoren, dritter Faktor Biometrie; Standort und Verhalten zählen nicht zu den drei klassischen.
+M06-303	berichtigt	Z436: Alle vier Paare gleich gelöst; „SMS“ stand links und rechts, jetzt beschreibt die Zeile die Schwäche ohne dieses Wort.

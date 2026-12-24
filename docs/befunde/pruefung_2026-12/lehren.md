@@ -223,3 +223,5 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Mehrzahl aus dem Fragetext fehlt im Diagramm** (Z433: M04-958 „Räume“, M04-959 „Touren“): Zweiter Fall nach M04-871. Poolweit noch nicht nachgesucht.
 - **Schlusszeile eines Gerüsts nennt den gesuchten Baustein** (Z433: M04-937 „ENDE FUNKTION“): Bei jedem Baukasten die festen Zeilen auf Lösungswörter prüfen. In den 12 Baukästen dieses Pakets sonst nicht, poolweit noch nicht nachgesucht.
 - **Sensor sieht den Angriff im Fall gar nicht** (Z435: M06-085, Portscan von außen bei IDS hinter der Firewall): Bei jedem Fall mit IDS, Firewall und DMZ den Weg des Pakets bis zum Sensor verfolgen. Die übrigen IDS-Fragen dieses Pakets sind so geprüft.
+- **Hashwert und Hashfunktion verwechselt** (Z436: M06-111; M06-mfa in `offen.md`): Einweg und deterministisch ist die Funktion, der Wert ist ihr Ergebnis. Gesucht in Pool, Kurs und `kurz/` nach „Hash(wert) ist eine Einweg…“: nur diese zwei; andere Wortlaute nicht gesucht.
+- **Langerklärung macht aus „kann“ ein „wird“** (Z436: M06-105): Bei jeder Lösung mit „kann“ die Lang- gegen die Kurzerklärung halten. Poolweit noch nicht nachgesucht.
