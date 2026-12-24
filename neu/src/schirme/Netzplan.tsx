@@ -14,8 +14,6 @@ import { useMemo, useRef, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { ChevronRight } from "lucide-react";
 import { cn } from "cn";
 import {
   neueAufgabe, pruefe, istRichtig, verbucheNetzplan, anordnung, kanten, BESTEHENSGRENZE,
@@ -24,6 +22,7 @@ import type { NetzplanAufgabe, NetzplanVorgang, Eingaben, Feld } from "@/kern/ne
 import type { StandHaken } from "@/huelle/useLernstand";
 import { hatGeantwortet } from "@/fragetypen/vertrag";
 import { Szenariokarte } from "./Szenariokarte";
+import { Loesungsweg, Trainingsergebnis } from "./Trainingsergebnis";
 import { useRollbar } from "@/lib/useRollbar";
 
 /* Masze des Knotens und der Luecken — hier, weil die Pfeile damit rechnen. */
@@ -194,9 +193,6 @@ function Knoten({
   );
 }
 
-/* EA1, wie Gantt (CR3): Der Pruefknopf verschwindet, der Fokus geht auf das Ergebnis. */
-const fokussiere = (e: HTMLElement | null) => { e?.focus({ preventScroll: true }); };
-
 /** Nach dem Pruefen: Ergebnis, Loesungsweg und die naechste Aufgabe. */
 function Auswertung({
   aufgabe, ergebnis, aufNeu,
@@ -208,11 +204,7 @@ function Auswertung({
   const daten = aufgabe.daten;
   return (
     <>
-      <Card ref={fokussiere} tabIndex={-1} className={cn("px-5 py-4 outline-none",
-        ergebnis.quote >= BESTEHENSGRENZE ? "border-chart-1/40" : "border-destructive/50")}>
-        <b className="text-[0.9375rem]">
-          {ergebnis.richtig} von {ergebnis.gesamt} Feldern richtig ({ergebnis.quote} %).
-        </b>
+      <Trainingsergebnis ergebnis={ergebnis} bestanden={ergebnis.quote >= BESTEHENSGRENZE}>
         <p className="mt-2 max-w-[80ch] text-[0.8125rem] leading-relaxed text-muted-foreground">
           Kritischer Pfad: <b className="text-foreground">{daten.kritisch.join(" → ")}</b>.
           Dort ist GP = 0 — jede Verzögerung verlängert das Projekt direkt. Die Projektdauer
@@ -220,19 +212,10 @@ function Auswertung({
           Vorgänge mit GP &gt; 0 dürfen sich um ihren Puffer verschieben, ohne das Projektende
           zu gefährden.
         </p>
-      </Card>
+      </Trainingsergebnis>
 
       {/* N25 P6b: `<details open>` → `Collapsible defaultOpen` – offen wie vorher. */}
-      <Collapsible defaultOpen className="group/weg rounded-lg border px-5 py-4" data-teil="loesungsweg">
-        <CollapsibleTrigger className="inline-flex cursor-pointer items-center gap-1 rounded-sm text-[0.9375rem] font-medium focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none">
-          <ChevronRight className="size-4 transition-transform group-data-[state=open]/weg:rotate-90" aria-hidden />
-          Kompletter Lösungsweg
-        </CollapsibleTrigger>
-        <CollapsibleContent className="mt-2 flex flex-col gap-0.5 font-mono text-[0.8125rem] leading-relaxed text-muted-foreground">
-          {/* oxlint-disable-next-line react/no-array-index-key -- Loesungsweg, feste Zeilen */}
-          {aufgabe.weg.map((z, i) => <span key={i}>{z}</span>)}
-        </CollapsibleContent>
-      </Collapsible>
+      <Loesungsweg zeilen={aufgabe.weg} offen abstand="gap-0.5" />
 
       <div>
         <Button onClick={aufNeu}>Neue Aufgabe →</Button>

@@ -169,13 +169,25 @@ function leerzeileHaeltListe(n: string | undefined, muster: RegExp, hatPunkte: b
   return n !== undefined && (muster.test(n) || (/^\s+\S/.test(n) && hatPunkte));
 }
 
+interface Listenpunkt { ebene: number; nummer: number | null; zeilen: string[] }
+
+/** Der Punkt, den eine Listenzeile eroeffnet; `wurzel` ist der Einzug der ersten Zeile. */
+function neuerPunkt(x: string, wurzel: number): Listenpunkt {
+  const nummer = /^\s*(\d+)\./.exec(x)?.[1];
+  return {
+    ebene: Math.max(0, Math.round((einzug(x) - wurzel) / 2)),
+    nummer: nummer === undefined ? null : Number(nummer),
+    zeilen: [x.replace(/^\s*(?:[-*]|\d+\.)\s+/, "")],
+  };
+}
+
 function leseListe(zeilen: readonly string[], start0: number): Lauf {
   const z = zeilen[start0]!;
   const istPunkt = PUNKT.test(z);
   if (!istPunkt && !NUMMER.test(z)) return null;
   const muster = istPunkt ? PUNKT : NUMMER;
   const wurzel = einzug(z);
-  const punkte: { ebene: number; nummer: number | null; zeilen: string[] }[] = [];   // erst sammeln: Fett darf ueber die Zeile gehen (CR2)
+  const punkte: Listenpunkt[] = [];   // erst sammeln: Fett darf ueber die Zeile gehen (CR2)
   const start = istPunkt ? 1 : Number(/^\s*(\d+)\./.exec(z)![1]);
   let i = start0;
   while (i < zeilen.length) {
@@ -187,9 +199,7 @@ function leseListe(zeilen: readonly string[], start0: number): Lauf {
       i++; continue;
     }
     if (PUNKT.test(x) || NUMMER.test(x)) {
-      const e = Math.max(0, Math.round((einzug(x) - wurzel) / 2));
-      const nummer = /^\s*(\d+)\./.exec(x)?.[1];
-      punkte.push({ ebene: e, nummer: nummer === undefined ? null : Number(nummer), zeilen: [x.replace(/^\s*(?:[-*]|\d+\.)\s+/, "")] });
+      punkte.push(neuerPunkt(x, wurzel));
       i++; continue;
     }
     // eingerueckte Fortsetzungszeile gehoert zum letzten Punkt

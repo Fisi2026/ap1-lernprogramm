@@ -230,27 +230,39 @@ function merkeAnderenSchritt(frage: NeuFrage, u: Map<string, Urteil>, zeilen: re
     grund: `Zeile ${String(weitere.nr)} ist ein anderer, in sich richtiger Rechenschritt – hake an, wenn er diesen Schritt ersetzt.` });
 }
 
-function bewerte(frage: NeuFrage, werte: unknown): ElementUrteil[] {
-  const ergId = ergebnis(frage)?.id;
-  const w = leseWerte(werte);
-  const zeilen = liesZeilen(w.zeilen.slice(0, 40));
+/** Das Ergebnisfeld als Zahl. `zusatz` benennt, was daneben steht und die App nicht lesen kann (sonst leer). */
+function leseErgebnis(frage: NeuFrage, text: string): { erg: number | null; zusatz: string } {
   /* BR8: „0,4 Punkte (B gewinnt)“ – die Erlaeuterung in Klammern kann richtig oder falsch sein, der Lerner bestaetigt. */
-  const ohneKlammer = betragLesbar(w.ergebnis).replace(/\s*\([^()]*\)\s*$/, "");
+  const ohneKlammer = betragLesbar(text).replace(/\s*\([^()]*\)\s*$/, "");
   const lies = (t: string): number | null => (t.trim() === "" ? null : saubereZahl(t, einheit(frage)));
   const glatt = lies(ohneKlammer);
   /* KZ1: „GP = 4 Tage“, „620 € teurer“ – ebenso nur zum Bestaetigen. */
   const erg = glatt ?? lies(ohneWorte(ohneKlammer)) ?? lies(einzigeZahl(ohneWorte(ohneKlammer), einheit(frage)));
-  const zusatz = /\([^()]*\)\s*$/.test(w.ergebnis) ? "Die Erläuterung in Klammern" : glatt === null ? "Die Worte neben der Zahl" : "";
-  const beste = besterWeg(frage, zeilen, erg, ergId);
+  const zusatz = /\([^()]*\)\s*$/.test(text) ? "Die Erläuterung in Klammern" : glatt === null ? "Die Worte neben der Zahl" : "";
+  return { erg, zusatz };
+}
+
+/** Das Urteil zum Ergebnisfeld ergaenzen: unlesbarer Zusatz oder leeres Feld. */
+function merkeErgebnisfeld(soll: Schritt, u: Map<string, Urteil>, zeilen: readonly Zeile[], text: string, zusatz: string): void {
+  const x = u.get(soll.id);
+  if (x?.vorschlag) {
+    if (zusatz) u.set(soll.id, { ...x, sicher: false, grund: `${x.grund ? x.grund + " " : ""}${zusatz} kann die App nicht lesen – prüfe sie selbst.` });
+    return;
+  }
+  /* KE2 (EA4-15): Das richtige Ergebnis steht im Weg, das Feld dafuer ist leer – die Punkte bleiben, der Grund steht dabei. */
+  if (text.trim() === "" && zeilen.some((z) => z.wert !== null && nah(z.wert, soll.wert, soll.tol)))
+    u.set(soll.id, { vorschlag: false, sicher: true, grund: "Das Ergebnisfeld ist leer. Trage dein Ergebnis dort ein." });
+}
+
+function bewerte(frage: NeuFrage, werte: unknown): ElementUrteil[] {
+  const soll = ergebnis(frage);
+  const w = leseWerte(werte);
+  const zeilen = liesZeilen(w.zeilen.slice(0, 40));
+  const { erg, zusatz } = leseErgebnis(frage, w.ergebnis);
+  const beste = besterWeg(frage, zeilen, erg, soll?.id);
   const u = beste?.urteile ?? new Map<string, Urteil>();
   schlageGenannteVor(frage, u, zeilen, gesperrte(frage, erg, beste));
-  const uErg = ergId === undefined ? undefined : u.get(ergId);
-  if (uErg?.vorschlag && zusatz && ergId !== undefined)
-    u.set(ergId, { ...uErg, sicher: false, grund: `${uErg.grund ? uErg.grund + " " : ""}${zusatz} kann die App nicht lesen – prüfe sie selbst.` });
-  /* KE2 (EA4-15): Das richtige Ergebnis steht im Weg, das Feld dafuer ist leer – die Punkte bleiben, der Grund steht dabei. */
-  const soll = ergebnis(frage);
-  if (soll && w.ergebnis.trim() === "" && uErg?.vorschlag !== true && zeilen.some((z) => z.wert !== null && nah(z.wert, soll.wert, soll.tol)))
-    u.set(soll.id, { vorschlag: false, sicher: true, grund: "Das Ergebnisfeld ist leer. Trage dein Ergebnis dort ein." });
+  if (soll) merkeErgebnisfeld(soll, u, zeilen, w.ergebnis, zusatz);
   merkeAnderenSchritt(frage, u, zeilen, beste?.benutzt, erg);
   return alle(frage).map((s) => {
     const x = u.get(s.id) ?? { vorschlag: false, sicher: true };

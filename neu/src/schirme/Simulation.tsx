@@ -106,6 +106,28 @@ function useLetzteAuswertung({ quelle, stand }: StandHaken, { lauf, fertig }: Si
   return lauf || fertig ? null : liesAuswertung(quelle, stand);
 }
 
+/** Was nach der Abgabe noch gebucht wird: Selbstbewertung und Bestaetigung. */
+function nachAbgabe(lernstand: StandHaken, fertig: Auswertung | null, schritt: Dispatch<SimAktion>) {
+  /* V4: die Selbstbewertung einer offenen Aufgabe NACH der Abgabe – Punkte, Note und Historie ziehen mit. */
+  function bewerteSelbst(i: number, wert: SelbstWert) {
+    if (!fertig) return;
+    const neu = mitSelbst(fertig, i, wert);
+    const vorher = fertig.selbst[i];
+    lernstand.aendere((s) => verbucheSelbstbewertung(s, fertig.fragen[i]!, vorher, wert, neu.erg, Date.now(), ortVon(fertig)));
+    schritt({ art: "selbst", i, wert });
+  }
+
+  /* G2: Bestaetigung NACH der Abgabe (neue Typen, Punkteliste) – gebucht wird einmal, beim Abschluss. */
+  function bestaetige(i: number, antwort: unknown) {
+    const neu = fertig && mitBestaetigt(fertig, i, antwort);
+    if (!neu || neu === fertig) return;
+    if (!offenNeu(neu.fragen[i]!, neu.antworten[i])) lernstand.aendere((s) => verbucheBestaetigung(s, neu.fragen[i]!, fertig.antworten[i], neu.antworten[i], neu.teil[i] ?? 0, neu.erg, Date.now(), ortVon(fertig)));
+    schritt({ art: "bestaetigt", i, antwort });
+  }
+
+  return { bewerteSelbst, bestaetige };
+}
+
 export function Simulation({ lernstand, pool }: {
   lernstand: StandHaken;
   /** ⚠️ Nur fuer Tests: ein gebauter Bestand. Ohne ihn zieht die Pruefung aus
@@ -160,22 +182,7 @@ export function Simulation({ lernstand, pool }: {
   }
   useUhr(lauf, schritt, () => abgeben(true));
 
-  /* V4: die Selbstbewertung einer offenen Aufgabe NACH der Abgabe – Punkte, Note und Historie ziehen mit. */
-  function bewerteSelbst(i: number, wert: SelbstWert) {
-    if (!fertig) return;
-    const neu = mitSelbst(fertig, i, wert);
-    const vorher = fertig.selbst[i];
-    lernstand.aendere((s) => verbucheSelbstbewertung(s, fertig.fragen[i]!, vorher, wert, neu.erg, Date.now(), ortVon(fertig)));
-    schritt({ art: "selbst", i, wert });
-  }
-
-  /* G2: Bestaetigung NACH der Abgabe (neue Typen, Punkteliste) – gebucht wird einmal, beim Abschluss. */
-  function bestaetige(i: number, antwort: unknown) {
-    const neu = fertig && mitBestaetigt(fertig, i, antwort);
-    if (!neu || neu === fertig) return;
-    if (!offenNeu(neu.fragen[i]!, neu.antworten[i])) lernstand.aendere((s) => verbucheBestaetigung(s, neu.fragen[i]!, fertig.antworten[i], neu.antworten[i], neu.teil[i] ?? 0, neu.erg, Date.now(), ortVon(fertig)));
-    schritt({ art: "bestaetigt", i, antwort });
-  }
+  const { bewerteSelbst, bestaetige } = nachAbgabe(lernstand, fertig, schritt);
 
   /* EA1: Ein Start ueberschreibt die angefangene Pruefung endgueltig – vorher nachfragen. */
   const frage = (start: () => void) => { if (angefangen && liesLauf(Date.now())) setzeRueckfrage({ art: "start", tu: start }); else start(); };
@@ -646,18 +653,7 @@ function Auswertungsschirm({ a, zeitUm, ariaAltTexte, aufNeu, aufSelbst, aufBest
         {/* EA4-10: der Knopf „Jetzt abgeben“ ist weg, der Fokus geht aufs Ergebnis. */}
         <section ref={fokussiere} tabIndex={-1} aria-label="Ergebnis" className="flex flex-col gap-3">
         {zeitUm && <output className="text-[0.9375rem] font-medium">Die Zeit ist um. Deine Prüfung wurde automatisch abgegeben.</output>}
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-          <Kennzahl gross={punkteText(a.erg.punkte) + " / " + punkteText(a.erg.gesamt)} klein={offen ? "Punkte (vorläufig)" : "Punkte"} />
-          <Kennzahl gross={punkteText(a.erg.prozent) + " %"} klein="Ergebnis" />
-          {/* Zugprobe P3-Rest2 (10.12.2026): solange Selbstbewertungen fehlen, zaehlen offene Aufgaben 0 – Note und
-              „bestanden“ koennen noch kippen (gemessen 11 von 300 Laeufen bei 70 % richtig). Also auch hier „vorläufig“. */}
-          <Kennzahl gross={"Note " + a.erg.note.note} klein={offen ? a.erg.note.text + " (vorläufig)" : a.erg.note.text} />
-          <Kennzahl
-            gross={a.erg.note.bestanden ? "Bestanden" : "Nicht bestanden"}
-            klein={offen ? "bestanden ab 50 % (vorläufig)" : "bestanden ab 50 %"}
-            gut={a.erg.note.bestanden}
-          />
-        </div>
+        <Kennzahlen erg={a.erg} vorlaeufig={offen > 0} />
         </section>
 
         <Card className="gap-1 px-5 py-4 text-[0.8125rem] text-muted-foreground">
@@ -691,6 +687,23 @@ function Auswertungsschirm({ a, zeitUm, ariaAltTexte, aufNeu, aufSelbst, aufBest
           <Button onClick={aufNeu}>Zurück zum Start</Button>
         </div>
       </div>
+    </div>
+  );
+}
+
+function Kennzahlen({ erg, vorlaeufig }: { erg: Auswertung["erg"]; vorlaeufig: boolean }) {
+  return (
+    <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      <Kennzahl gross={punkteText(erg.punkte) + " / " + punkteText(erg.gesamt)} klein={vorlaeufig ? "Punkte (vorläufig)" : "Punkte"} />
+      <Kennzahl gross={punkteText(erg.prozent) + " %"} klein="Ergebnis" />
+      {/* Zugprobe P3-Rest2 (10.12.2026): solange Selbstbewertungen fehlen, zaehlen offene Aufgaben 0 – Note und
+          „bestanden“ koennen noch kippen (gemessen 11 von 300 Laeufen bei 70 % richtig). Also auch hier „vorläufig“. */}
+      <Kennzahl gross={"Note " + erg.note.note} klein={vorlaeufig ? erg.note.text + " (vorläufig)" : erg.note.text} />
+      <Kennzahl
+        gross={erg.note.bestanden ? "Bestanden" : "Nicht bestanden"}
+        klein={vorlaeufig ? "bestanden ab 50 % (vorläufig)" : "bestanden ab 50 %"}
+        gut={erg.note.bestanden}
+      />
     </div>
   );
 }

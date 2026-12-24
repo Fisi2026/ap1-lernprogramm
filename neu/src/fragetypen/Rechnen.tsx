@@ -18,9 +18,9 @@ import { cn } from "cn";
 import { Input } from "@/components/ui/input";
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@/components/ui/input-group";
 import { Field, FieldDescription } from "@/components/ui/field";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { FalschMarke } from "./FalschMarke";
+import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
 import { Loesungskasten } from "./Loesungskasten";
+import { Kopfzeile, Zellenfeld } from "./Tabellenteile";
 import type { EingabeProps } from "./vertrag";
 import { kalkulationsZelle } from "@/kern/bewertung";
 import { istObjekt, istText, istZahl, listeAus, listeVon, optional, tabelleVon } from "@/kern/pruefe";
@@ -163,14 +163,7 @@ export function Kalkulation({ frage, antwort, aufAntwort, gesperrt }: EingabePro
       <FieldDescription>Füll die leeren Zellen aus. Die vorgegebenen Werte bleiben stehen.</FieldDescription>
 
       <Table>
-        <TableHeader>
-          <TableRow>
-            {kopf.map((h, i) => (
-              // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
-              <TableHead key={i} scope="col" className={KOPF}>{h}</TableHead>
-            ))}
-          </TableRow>
-        </TableHeader>
+        <Kopfzeile spalten={kopf} klasse={KOPF} />
         <TableBody>
             {zeilen.map((row, r) => (
               // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
@@ -179,24 +172,15 @@ export function Kalkulation({ frage, antwort, aufAntwort, gesperrt }: EingabePro
                   // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
                   <TableCell key={c} className="p-1">
                     {Array.isArray(zelle.loesung) ? (
-                      <Input
-                        type="text"
-                        inputMode="decimal"
-                        autoComplete="off"
-                        spellCheck={false}
-                        disabled={gesperrt}
-                        value={stand[zellenSchluessel(r, c)] ?? ""}
-                        onChange={(e) => setze(r, c, e.target.value)}
-                        aria-label={`${kopf[c] ?? `Spalte ${c + 1}`}, Zelle ${r + 1}`}
-                        aria-describedby={falsch(r, c) ? `${basis}-${r}-${c}` : undefined}
-                        className={cn(FELD, breite, falsch(r, c) && "border-destructive")}
-                      />
+                      <Zellenfeld name={`${kopf[c] ?? `Spalte ${c + 1}`}, Zelle ${r + 1}`} inputMode="decimal"
+                                  markeId={`${basis}-${r}-${c}`} falsch={falsch(r, c)} gesperrt={gesperrt}
+                                  wert={stand[zellenSchluessel(r, c)] ?? ""} setze={(wert) => setze(r, c, wert)}
+                                  klasse={cn(FELD, breite)} />
                     ) : (
                       <span className="block px-2 font-mono text-[0.8125rem] whitespace-normal text-muted-foreground">
                         {zelle.v}
                       </span>
                     )}
-                    {Array.isArray(zelle.loesung) && falsch(r, c) && <FalschMarke id={`${basis}-${r}-${c}`} className="block px-2" />}
                   </TableCell>
                 ))}
               </TableRow>

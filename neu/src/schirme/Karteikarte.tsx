@@ -116,13 +116,9 @@ export function Karteikarte({
     schalte(a);
   };
 
-  const automatisch = istAutomatischBewertbar(kartenBewerterTyp(frage));
+  const { automatisch, richtig, aufklappen } = urteilZu(frage, zustand);
   const verdeckt = !ausVerlauf && !aufgedeckt && abrufGilt(frage, abruf);
   const bildtext = bildBeschriftung(frage, !!merk?.stand.ariaAltTexte);
-  const urteil = geprueft && automatisch ? bewerte(frage, antwort) : null;
-  /* `grade` liefert seit N34 T2 nur bool oder null (kein Teilpunkte-Objekt) – T6b, 27.09.2026. */
-  const richtig = urteil === true;
-  const aufklappen = geprueft && sollAufklappen(frage, zustand, automatisch && !richtig);
   /* Meldung 23 (A117): breite Tabellen ueber die volle Kartenbreite - Frage oben, Eingabe darunter,
      beides rollt gemeinsam (wie die schmale Ansicht unter md). */
   const breit = VOLLE_BREITE.has(wirkTyp(frage));
@@ -164,6 +160,15 @@ export function Karteikarte({
     Verlauf wieder Haekchen und „6 von 6“, obwohl falsch gebucht ist. */
 function merkeAufgeben(frage: Frage, antwort: unknown, aufAntwortGemerkt: ((antwort: unknown) => void) | undefined) {
   if (BESTAETIGUNG.has(frage.typ)) aufAntwortGemerkt?.(mitAufgegeben(antwort));
+}
+
+/** Was die Karte nach dem Pruefen weiss: urteilt die Maschine, ist es richtig, klappt die Erklaerung auf? */
+function urteilZu(frage: Frage, zustand: ReturnType<typeof kartenStart>) {
+  const { antwort, geprueft } = zustand;
+  const automatisch = istAutomatischBewertbar(kartenBewerterTyp(frage));
+  /* `grade` liefert seit N34 T2 nur bool oder null (kein Teilpunkte-Objekt) – T6b, 27.09.2026. */
+  const richtig = geprueft && automatisch && bewerte(frage, antwort) === true;
+  return { automatisch, richtig, aufklappen: geprueft && sollAufklappen(frage, zustand, automatisch && !richtig) };
 }
 
 /** Klappt die Erklaerung nach dem Pruefen auf? G1: neue Typen haben kein `grade()` – dort, sobald falsch oder nur teilweise

@@ -12,12 +12,12 @@
       genau die zwei Angaben, die ein Sehender ablesen kann. */
 import { useId } from "react";
 import { cn } from "cn";
-import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { FieldDescription } from "@/components/ui/field";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { FalschMarke } from "./FalschMarke";
 import { Loesungskasten } from "./Loesungskasten";
+import { Kopfzeile, Zellenfeld } from "./Tabellenteile";
 import type { EingabeProps } from "./vertrag";
 import { gradeTrace } from "@/kern/bewertung";
 import { istText, istWahrheit, listeAus, listeVon } from "@/kern/pruefe";
@@ -72,14 +72,7 @@ export function Trace({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"tr
       )}
 
       <Table>
-        <TableHeader>
-          <TableRow>
-            {spalten.map((s, i) => (
-              // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
-              <TableHead key={i} scope="col" className={KOPF}>{s}</TableHead>
-            ))}
-          </TableRow>
-        </TableHeader>
+        <Kopfzeile spalten={spalten} klasse={KOPF} />
         <TableBody>
             {zeilen.map((row, r) => (
               // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
@@ -87,18 +80,9 @@ export function Trace({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"tr
                 {row.map((_, c) => (
                   // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
                   <TableCell key={c} className="p-1">
-                    <Input
-                      type="text"
-                      autoComplete="off"
-                      spellCheck={false}
-                      disabled={gesperrt}
-                      value={stand[r]?.[c] ?? ""}
-                      onChange={(e) => setze(r, c, e.target.value)}
-                      aria-label={`${spalten[c] ?? `Spalte ${c + 1}`}, Zelle ${r + 1}`}
-                      aria-describedby={falsch(r, c) ? `${basis}-${r}-${c}` : undefined}
-                      className={cn(ZELLE, falsch(r, c) && "border-destructive")}
-                    />
-                    {falsch(r, c) && <FalschMarke id={`${basis}-${r}-${c}`} className="block px-2" />}
+                    <Zellenfeld name={`${spalten[c] ?? `Spalte ${c + 1}`}, Zelle ${r + 1}`}
+                                markeId={`${basis}-${r}-${c}`} falsch={falsch(r, c)} gesperrt={gesperrt}
+                                wert={stand[r]?.[c] ?? ""} setze={(wert) => setze(r, c, wert)} klasse={ZELLE} />
                   </TableCell>
                 ))}
               </TableRow>

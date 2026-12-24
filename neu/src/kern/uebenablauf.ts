@@ -129,6 +129,13 @@ function nachZiehung(z: UebenZustand, a: Extract<UebenAktion, { art: "gezogen" }
   };
 }
 
+/** „Zurueck“ (Teil von `uebenSchritt`): erst weg von „leer“ und Zufallsaufgabe, sonst eine Karte im Verlauf zurueck. */
+function einsZurueck(z: UebenZustand): UebenZustand {
+  if (z.leer) return { ...z, leer: false };   // zur letzten echten Frage, wie nach einer Zufallsaufgabe
+  if (z.zufall) return { ...z, zufall: null, geparkt: z.zufall };
+  return { ...z, idx: Math.max(0, z.idx - 1), poolLive: z.poolLive && !z.beantwortet };
+}
+
 export function uebenSchritt(z: UebenZustand, a: UebenAktion): UebenZustand {
   switch (a.art) {
     case "gezogen":
@@ -138,9 +145,7 @@ export function uebenSchritt(z: UebenZustand, a: UebenAktion): UebenZustand {
          (wie vorher): sie wird erst mit der naechsten Ziehung wieder gezeigt. */
       return { ...UEBEN_START, herkunft: z.herkunft };
     case "zurueck":
-      if (z.leer) return { ...z, leer: false };   // zur letzten echten Frage, wie nach einer Zufallsaufgabe
-      return z.zufall ? { ...z, zufall: null, geparkt: z.zufall }
-        : { ...z, idx: Math.max(0, z.idx - 1), poolLive: z.poolLive && !z.beantwortet };
+      return einsZurueck(z);
     case "beantwortet":
       return { ...z, beantwortet: true, verlauf: z.verlauf.map((e, i) => (i === z.idx ? { ...e, bewertet: true } : e)) };
     case "zurAktuellen":

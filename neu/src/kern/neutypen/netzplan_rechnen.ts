@@ -123,13 +123,13 @@ function wirksam(frage: NeuFrage, s: Soll, l: Lerner): (id: string, f: NetzFeld)
 }
 
 /** KE2 (EP1-4): Steht fast ueberall derselbe Wert, ist nichts gerechnet – ueberall „0“ brachte bei M01-904 7 von 11 Punkten, weil sich aus
-    Nullen wieder Nullen „ergeben“. Dann gibt es keine Folgefehler. „Fast“: mehr als 60 % der Felder und deutlich oefter als in der Loesung. */
+    Nullen wieder Nullen „ergeben“. Dann gibt es keine Folgefehler. „Fast“: mehr als drei Viertel von mindestens sechs Feldern und deutlich oefter als in der Loesung. */
 export function ueberallGleich(frage: NeuFrage, s: Soll, l: Lerner): boolean {
   const paare = vorgaenge(frage).flatMap((v) => felderVon(frage, v.id).map((f) => ({ ist: l.feld(v.id, f), recht: s.knoten.get(v.id)?.[f] })))
     .filter((p) => p.ist !== null);
   const wieOft = (w: number | null) => paare.filter((p) => p.ist === w).length;
   return paare.length >= 3 && paare.some(({ ist }) => wieOft(ist) === paare.length ||
-    (wieOft(ist) > 0.6 * paare.length && wieOft(ist) > 1.5 * paare.filter((p) => p.recht === ist).length));
+    (paare.length >= 6 && wieOft(ist) > 0.75 * paare.length && wieOft(ist) > 1.5 * paare.filter((p) => p.recht === ist).length));
 }
 
 /** Bezug fuer das Ende (SEZ ohne Nachfolger): das groesste wirksame FEZ – wie auf Papier. Die eingetragene Projektdauer

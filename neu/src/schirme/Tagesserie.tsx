@@ -78,12 +78,18 @@ export function Tagesserie({
                    aufErgebnis={(_f, korrekt) => setzeLauf((l) => (l
                      ? { ...l, beantwortet: true, richtig: l.richtig + (korrekt ? 1 : 0) }
                      : l))} />
-      <div className="flex flex-wrap items-center justify-between gap-3 text-[0.8125rem] text-muted-foreground">
-        <span className="tabular-nums">Frage {lauf.pos + 1} von {n} · bisher {lauf.richtig} richtig</span>
-        <Button disabled={!lauf.beantwortet} onClick={weiter}>
-          {letzte ? "Serie abschließen" : "Nächste Frage"}
-        </Button>
-      </div>
+      <SerieFuss lauf={lauf} letzte={letzte} weiter={weiter} />
+    </div>
+  );
+}
+
+function SerieFuss({ lauf, letzte, weiter }: { lauf: SerienLauf; letzte: boolean; weiter: () => void }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3 text-[0.8125rem] text-muted-foreground">
+      <span className="tabular-nums">Frage {lauf.pos + 1} von {lauf.ids.length} · bisher {lauf.richtig} richtig</span>
+      <Button disabled={!lauf.beantwortet} onClick={weiter}>
+        {letzte ? "Serie abschließen" : "Nächste Frage"}
+      </Button>
     </div>
   );
 }

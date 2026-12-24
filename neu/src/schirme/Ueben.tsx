@@ -13,6 +13,7 @@ import { uebenUndAuswahl, leerWegenTeil } from "@/kern/auswahl";
 import { zufallsaufgabe, verbucheZufall, ueberspringeZufall, type Zufallsaufgabe } from "@/kern/generator";
 import {
   zieheFuerUeben, aktuellerEintrag, hatEtwasEingetragen, istLive, kannZurueck, wartetAufBewertung, wartetAufPruefung, amEnde, type UebenAktion, type UebenZustand,
+  type VerlaufEintrag,
 } from "@/kern/uebenablauf";
 import { serienKandidaten, starteSerie } from "@/kern/serie";
 import { aehnlicheAufgabe } from "@/kern/uebungsrunde";
@@ -144,49 +145,60 @@ export function UebenKarte({ ablauf, schritt, lernstand, aufErgebnis, naechste, 
   /** Eigener Text, wenn nichts zu ziehen ist (Klausurvorbereitung: alles übersprungen; Üben: der Teil-Hinweis). */
   leerText?: ReactNode | undefined;
 }) {
-  const { stand } = lernstand;
-  const { idx, herkunft, leer, zufall } = ablauf;
+  const { idx, leer, zufall } = ablauf;
   const eintrag = aktuellerEintrag(ablauf);
   const roh = eintrag ? frageMitId(eintrag.id) : undefined;
-  /* ⛔ Nur die NEUESTE Karte ist "live" und wird gebucht. */
-  const live = istLive(ablauf);
   const fokus = useGewechselt(zufall ? zufall.id : eintrag && !leer ? `${idx}:${eintrag.id}` : null);
-  return (
-    zufall ? (
-      <UebenZufall key={zufall.id + "-" + stand.uebenZaehler} aufgabe={zufall} lernstand={lernstand}
+  if (zufall) {
+    return (
+      <UebenZufall key={zufall.id + "-" + lernstand.stand.uebenZaehler} aufgabe={zufall} lernstand={lernstand}
                    naechste={naechste} fokus={fokus} vorher={ablauf.zufallEingabe}
                    aufEingabe={(eingabe) => schritt({ art: "zufallGemerkt", eingabe })} />
-    ) : roh && eintrag && !leer ? (
-      <Karteikarte
-        key={`${eintrag.id}-${idx}`}
-        frage={roh}
-        nummer={idx + 1}
-        herkunft={live ? herkunft : "verlauf"}
-        hinweis={live ? ablauf.hinweis : undefined}
-        /* E3 (PLAN_E3 §5): ein Gegenstueck bucht auf seine Deck-Karte (`fuer`). */
-        buche={live ? bucheMitPunkt(lernstand.buche, eintrag.fuer) : undefined}
-        merk={lernstand}
-        abruf={stand.abrufAn}
-        /* CR3: auch an der live-Karte – wer zurueckblaettert und wiederkommt, findet seine Eingabe vor. */
-        antwortAusVerlauf={eintrag.antwort}
-        versuch={eintrag.versuch}
-        schonGeprueft={eintrag.geprueft}
-        aufGeprueft={live ? () => schritt({ art: "geprueft" }) : undefined}
-        aufAntwortGemerkt={live
-          ? (a) => schritt({ art: "antwortGemerkt", antwort: a })
-          : undefined}
-        aufErgebnis={live ? aufErgebnis : undefined}
-        ueberspringen={live ? naechste : undefined}
-        fokus={fokus}
-        zaehltNicht={!eintrag.bewertet && hatEtwasEingetragen(eintrag.antwort)}
-      />
-    ) : (
-      <Card className="grid place-items-center px-8 text-center text-sm text-muted-foreground">
-        {leer
-          ? (leerText ?? "Zu dieser Auswahl gibt es keine Frage. Ändere die Auswahl.")
-          : "Wird gezogen …"}
-      </Card>
-    )
+    );
+  }
+  if (roh && eintrag && !leer) {
+    return (
+      <UebenFrage key={`${eintrag.id}-${idx}`} frage={roh} eintrag={eintrag} ablauf={ablauf} schritt={schritt}
+                  lernstand={lernstand} aufErgebnis={aufErgebnis} naechste={naechste} fokus={fokus} />
+    );
+  }
+  return (
+    <Card className="grid place-items-center px-8 text-center text-sm text-muted-foreground">
+      {leer
+        ? (leerText ?? "Zu dieser Auswahl gibt es keine Frage. Ändere die Auswahl.")
+        : "Wird gezogen …"}
+    </Card>
+  );
+}
+
+/** Der Fragen-Zweig der Karte: eine Pool-Frage, live oder aus dem Verlauf. */
+function UebenFrage({ frage, eintrag, ablauf, schritt, lernstand, aufErgebnis, naechste, fokus }:
+  Omit<Parameters<typeof UebenKarte>[0], "leerText"> & { frage: Frage; eintrag: VerlaufEintrag; fokus: boolean }) {
+  /* ⛔ Nur die NEUESTE Karte ist "live" und wird gebucht. */
+  const live = istLive(ablauf);
+  return (
+    <Karteikarte
+      frage={frage}
+      nummer={ablauf.idx + 1}
+      herkunft={live ? ablauf.herkunft : "verlauf"}
+      hinweis={live ? ablauf.hinweis : undefined}
+      /* E3 (PLAN_E3 §5): ein Gegenstueck bucht auf seine Deck-Karte (`fuer`). */
+      buche={live ? bucheMitPunkt(lernstand.buche, eintrag.fuer) : undefined}
+      merk={lernstand}
+      abruf={lernstand.stand.abrufAn}
+      /* CR3: auch an der live-Karte – wer zurueckblaettert und wiederkommt, findet seine Eingabe vor. */
+      antwortAusVerlauf={eintrag.antwort}
+      versuch={eintrag.versuch}
+      schonGeprueft={eintrag.geprueft}
+      aufGeprueft={live ? () => schritt({ art: "geprueft" }) : undefined}
+      aufAntwortGemerkt={live
+        ? (a) => schritt({ art: "antwortGemerkt", antwort: a })
+        : undefined}
+      aufErgebnis={live ? aufErgebnis : undefined}
+      ueberspringen={live ? naechste : undefined}
+      fokus={fokus}
+      zaehltNicht={!eintrag.bewertet && hatEtwasEingetragen(eintrag.antwort)}
+    />
   );
 }
 
@@ -285,6 +297,20 @@ function springeZuTeil(teil: "bewertung" | "antwort") {
   el?.focus({ preventScroll: true });
 }
 
+/** FB1: Eine geschriebene Antwort zaehlt erst nach der Bewertung. Wer vorher weiterklickt, wird einmal gefragt – vorher ging sie
+    still verloren. Gemerkt ist die Stelle im Verlauf, damit die naechste Karte wieder fragt. */
+function useRueckfrage(ablauf: UebenZustand) {
+  const [gefragt, setGefragt] = useState("");
+  /* EA4-4: ebenso eine eingetragene, aber nicht geprüfte Antwort. */
+  const ungeprueft = wartetAufPruefung(ablauf);
+  const wartet = ungeprueft || wartetAufBewertung(ablauf);
+  const stelle = `${ungeprueft ? "P" : "B"}:${ablauf.zufall?.id ?? `${ablauf.idx}:${aktuellerEintrag(ablauf)?.id ?? ""}`}`;
+  const offen = wartet && gefragt === stelle;
+  /* Erledigt (geprüft, geleert, weiter): Die Rückfrage darf nicht beim nächsten Tippen von selbst wiederkommen und den Fokus ziehen. */
+  if (gefragt !== "" && !offen) setGefragt("");
+  return { ungeprueft, wartet, offen, frage: () => setGefragt(stelle), schliesse: () => setGefragt("") };
+}
+
 /** Zurueck, Zaehler und der Weg vorwaerts. */
 export function Fussleiste({ ablauf, stand, schritt, naechste }: {
   ablauf: UebenZustand;
@@ -294,22 +320,14 @@ export function Fussleiste({ ablauf, stand, schritt, naechste }: {
 }) {
   /* A130 (E096 F2): nur Fehler-Karten zaehlen, Nachpruefungen nicht. */
   const imDeck = Object.values(stand.fehlerDeck).filter((e) => istFehlerKarte(e)).length;
-  /* FB1: Eine geschriebene Antwort zaehlt erst nach der Bewertung. Wer vorher weiterklickt, wird einmal gefragt – vorher ging sie
-     still verloren. Gemerkt ist die Stelle im Verlauf, damit die naechste Karte wieder fragt. */
-  const [gefragt, setGefragt] = useState("");
-  /* EA4-4: ebenso eine eingetragene, aber nicht geprüfte Antwort. */
-  const ungeprueft = wartetAufPruefung(ablauf);
-  const wartet = ungeprueft || wartetAufBewertung(ablauf);
-  const stelle = `${ungeprueft ? "P" : "B"}:${ablauf.zufall?.id ?? `${ablauf.idx}:${aktuellerEintrag(ablauf)?.id ?? ""}`}`;
-  /* Erledigt (geprüft, geleert, weiter): Die Rückfrage darf nicht beim nächsten Tippen von selbst wiederkommen und den Fokus ziehen. */
-  if (gefragt !== "" && !(wartet && gefragt === stelle)) setGefragt("");
-  if (wartet && gefragt === stelle) {
+  const { ungeprueft, wartet, offen, frage, schliesse } = useRueckfrage(ablauf);
+  if (offen) {
     return (
       <div role="alert" className="flex flex-wrap items-center justify-end gap-2 pt-3.5 text-[0.8125rem]">
         <span className="min-w-0 grow basis-60">Diese Antwort ist noch nicht {ungeprueft ? "geprüft" : "bewertet"} und zählt so nicht.</span>
         {/* EA4-5: Rechts, wo eben „Nächste Frage“ stand, steht der ungefährliche Weg und hat den Fokus. */}
-        <Button size="sm" variant="outline" onClick={einmal(() => { setGefragt(""); naechste(); })}>Trotzdem weiter</Button>
-        <Button ref={fokussiere} size="sm" onClick={() => { setGefragt(""); springeZuTeil(ungeprueft ? "antwort" : "bewertung"); }}>
+        <Button size="sm" variant="outline" onClick={einmal(() => { schliesse(); naechste(); })}>Trotzdem weiter</Button>
+        <Button ref={fokussiere} size="sm" onClick={() => { schliesse(); springeZuTeil(ungeprueft ? "antwort" : "bewertung"); }}>
           {ungeprueft ? "Zur Antwort" : "Zur Bewertung"}
         </Button>
       </div>
@@ -342,7 +360,7 @@ export function Fussleiste({ ablauf, stand, schritt, naechste }: {
           ►► Maszgeblich ist, ob man AM ENDE steht — und das ist man bei einer
              Zufallsaufgabe immer. */}
       {amEnde(ablauf) ? (
-        <Button size="sm" onClick={einmal(wartet ? () => setGefragt(stelle) : naechste)}>Nächste Frage →</Button>
+        <Button size="sm" onClick={einmal(wartet ? frage : naechste)}>Nächste Frage →</Button>
       ) : (
         <Button variant="outline" size="sm"
                 onClick={() => schritt({ art: "zurAktuellen" })}>
