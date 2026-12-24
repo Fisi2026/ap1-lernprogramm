@@ -179,3 +179,4 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Begründung stützt sich auf Zeit oder Budget, die Frage nennt keines** (Z438: M07-032): Jede Fehlererklärung auf Angaben prüfen, die im Fragetext fehlen. Poolweit noch nicht nachgesucht.
 - **Begriff steckt im Fachwort der Frage** (Z490: M07-215 „falsche Ware“ trifft „Falschlieferung … Ware“): Jeden Begriff mit einem falschen Satz messen, der das Fachwort aus der Frage enthält. Poolweit noch nicht nachgesucht.
 - **Umgangssprache als Begriff** (Z490: „SLA reißt“, „jeden Monat Kohle“): Ohne Handelnden trifft sie auch den umgekehrten Fall („kostet uns jeden Monat Kohle“). Nicht eintragen.
+- **Zusammengesetzter Begriff aus zwei häufigen Wörtern** (Z483: „Workstation-Karte“ trifft „Die Grafikkarte der Workstation ist in Ordnung“): Die App sucht beide Teile getrennt, auch in längeren Wörtern. Nicht eintragen, wenn beide Teile auch in einem falschen Satz zum Thema stehen.

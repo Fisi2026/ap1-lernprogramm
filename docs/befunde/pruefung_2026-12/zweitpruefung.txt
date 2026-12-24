@@ -2614,3 +2614,31 @@ M07-985	bestaetigt	Z490: Das Ergebnisfeld nimmt nur die Zahl mit Einheit, nicht 
 M07-986	bestaetigt	Z490: Das Ergebnisfeld nimmt nur die Zahl mit Einheit, nicht mehrere Werte oder Wörter darum; die Rechenzeilen zählen (App-Code, bekannt aus Z481, fuer_c.md).
 M07-987	bestaetigt	Z490: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
 M07-988	bestaetigt	Z490: Das Ergebnisfeld nimmt nur die Zahl mit Einheit, nicht mehrere Werte oder Wörter darum; die Rechenzeilen zählen (App-Code, bekannt aus Z481, fuer_c.md).
+M03-116	bestaetigt	Z483: Tippfehler kosten nichts; der Punkt für das Tempo fehlt nur, wenn die Antwort dazu nichts sagt.
+M03-117	bestaetigt	Z483: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M03-120	bestaetigt	Z483: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M03-226	bestaetigt	Z483: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M03-311	bestaetigt	Z483: Ganze Sätze in den Lücken zählen nicht; verlangt ist je Lücke ein Begriff.
+M03-317	bestaetigt	Z483: App-Fehler: Mit dem vertauschten Wert 7.000 € rechnet die App einen Folgefehler und schlägt für denselben Schritt zusätzlich 15.000 € als richtig vor (fuer_c.md, wie Z484).
+M03-603	bestaetigt	Z483: Grenze: Container und VM vertauscht, aber Fachwort „Kernel“ und die zweite Nennung passen.
+M03-608	bestaetigt	Z483: Grenze: vertauschte Seiten, bekannt aus Z309 und Z402.
+M03-612	bestaetigt	Z483: Grenze: Maßnahme in die falsche Richtung (höhere Auflösung, schnellerer Zeiger, enge Tasten) nennt die richtigen Hilfsmittel.
+M03-616	berichtigt	Z483: „stören die sich“ zählt jetzt für die Kanalplanung.
+M03-617	bestaetigt	Z483: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M03-618	bestaetigt	Z483: Grenze: SATA und NVMe vertauscht oder falsch verknüpft, bekannt aus Z309 und Z402.
+M03-619	berichtigt	Z483: „Graka“ zählt jetzt; „Workstation-Karte rein“ bleibt ohne Punkt, weil der Begriff auch „Die Grafikkarte der Workstation ist in Ordnung“ träfe (Gegenprüfung).
+M03-620	bestaetigt	Z483: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M03-743	bestaetigt	Z483: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M03-750	bestaetigt	Z483: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M03-776	bestaetigt	Z483: Tippfehler kosten nichts; „Redundanz wirkt nur, wenn …“ bekommt den ersten Punkt nicht, weil die App „nur“ überliest.
+M03-777	bestaetigt	Z483: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M03-778	bestaetigt	Z483: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M03-779	bestaetigt	Z483: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M03-780	bestaetigt	Z483: Grenze: „eine zweite Verbindung einrichten“ trifft „zweite Stromversorgung installieren“, weil „Stromversorgung“ im Satz davor steht. Ohne den Begriff verlöre eine richtige Antwort.
+M03-781	bestaetigt	Z483: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M03-783	bestaetigt	Z483: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M03-840	berichtigt	Z483: „MACs“ und „extra Netze“ zählen jetzt, die umständliche Antwort bekommt volle Punkte.
+M03-841	bestaetigt	Z483: Grenze: Access und Trunk vertauscht, bekannt aus Z303 und Z408.
+M03-842	bestaetigt	Z483: Tippfehler kosten nichts; „ändert sich nicht“ statt „bleibt gleich“ wird nicht erkannt und lässt sich nicht gefahrlos eintragen.
+M03-843	bestaetigt	Z483: „Standardgatway“ kostet einen Teil: In zusammengesetzten Wörtern gleicht die App keinen Tippfehler aus. Punkteliste mit drei Nennungen steht als Vorschlag in offen.md (Z303).
+M03-911	bestaetigt	Z483: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
