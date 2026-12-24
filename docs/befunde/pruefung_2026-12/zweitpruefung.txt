@@ -2754,3 +2754,31 @@ M04-805	bestaetigt	Z486: „Max“ und „max“ gelten als zwei Variablen; umge
 M04-806	bestaetigt	Z486: Umgebauter Code (andere Variablen) wird nicht erkannt; die App zeigt das als unsicher, der Lerner prüft selbst.
 M04-807	bestaetigt	Z486: Umgebauter Code mit zusätzlicher Variable wird nicht erkannt; die App zeigt das als unsicher, der Lerner prüft selbst.
 M04-808	bestaetigt	Z486: Zähler im falschen Block bzw. „> 0“ statt „>= 0“: Die Zeilen werden erkannt, aber als unsicher mit Hinweis „prüfe den Ablauf“ gezeigt (KX7). Umgebauter Code wird nicht erkannt.
+M07-989	bestaetigt	Z491: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M07-990	bestaetigt	Z491: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M07-997	bestaetigt	Z491: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M07-998	bestaetigt	Z491: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M08-011	bestaetigt	Z491: Grenze: bekannte Art, vertauschte oder verdrehte Aussage mit allen Fachwörtern. „vom Arbeitgeber ernannt“ widerspricht der Wahl, wird aber nicht gelesen.
+M08-012	bestaetigt	Z491: Grenze: bekannte Art, vertauschte oder verdrehte Aussage mit allen Fachwörtern. Theorie und Praxis sind vertauscht.
+M08-014	bestaetigt	Z491: Tippfehler im Wort „nich“ hebt die Verneinung „nicht zulässig“ auf; Verneinungen bleiben streng. „geht so nicht“ verworfen, traf auch „ablehnen geht so nicht“.
+M08-110	bestaetigt	Z491: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M08-111	bestaetigt	Z491: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M08-112	bestaetigt	Z491: Grenze: bekannte Art, vertauschte oder verdrehte Aussage mit allen Fachwörtern. Das Günstigkeitsprinzip wird ins Gegenteil verkehrt.
+M08-309	bestaetigt	Z491: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M08-311	bestaetigt	Z491: Grenze: bekannte Art, vertauschte oder verdrehte Aussage mit allen Fachwörtern. Komplementär und Kommanditist vertauscht, dazu falsche Aussage zur Geschäftsführung.
+M08-312	bestaetigt	Z491: Grenze: Die verlangte praktische Folge für den Gründer steht nicht in der Bewertung, fehlt sie, gibt es trotzdem „richtig“.
+M08-323	berichtigt	Z491: „Musskaufmann“, der alte Name des Istkaufmanns, zählt jetzt; „Sollkaufmann“ und „Kannkaufmann“ in dieser Lücke nicht.
+M08-325	bestaetigt	Z491: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M08-328	bestaetigt	Z491: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M08-336	berichtigt	Z491: „macht sich ein falsches Bild“ zählt jetzt als Irreführung.
+M08-338	bestaetigt	Z491: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M08-339	berichtigt	Z491: „keine eigene Person“ zählt jetzt wie „keine eigene Rechtspersönlichkeit“. „rechtlich das gleiche“ verworfen, traf „das gleiche wie eine GmbH“.
+M08-345	bestaetigt	Z491: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M08-351	bestaetigt	Z491: „Aufgabensythnese“ enthält mehr als einen Buchstabendreher. Zusätze wie „halt“ und „dann“ gehören nicht in die Lücke.
+M08-353	bestaetigt	Z491: Grenze: bekannte Art, vertauschte oder verdrehte Aussage mit allen Fachwörtern. Aufgabenanalyse und Aufgabensynthese vertauscht.
+M08-364	berichtigt	Z491: Die Bewertung verlangte den Zweck der Anfrage, die Frage nannte ihn nicht. Fragetext ergänzt, „nur mal fragen“ zählt.
+M08-365	bestaetigt	Z491: „Inhalt klar genug“ zählt nicht. Verworfen, weil „klar genug“ auch einen Satz über die Frist als richtig gelten ließ.
+M08-604	bestaetigt	Z491: Grenze: „ordentlich mit vier Wochen Frist“ ist nach der Probezeit falsch, wird aber nicht gelesen; Abmahnung, Schriftform und Klage stimmen.
+M08-606	bestaetigt	Z491: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M08-610	uneinig	Z491: Eine richtige Antwort mit vier Pflichten aus § 14 BBiG bekommt „unvollständig“, siehe offen.md; Berichtigung versucht und zurückgenommen.
+M08-614	berichtigt	Z491: „frei von staatlichen Vorgaben“ zählt jetzt wie „ohne staatliche Einmischung“.

@@ -2387,7 +2387,9 @@
           "selbstständig vereinbaren",
           "unabhängig auszuhandeln",
           "Politik hält sich heraus",
-          "ohne Vorgaben"
+          "ohne Vorgaben",
+          "frei von staatlichen Vorgaben",
+          "frei von staatlicher Einmischung"
         ],
         [
           "Arbeitskampf",
@@ -3557,7 +3559,9 @@
    "luecken": [
     [
      "Istkaufmann",
-     "Ist-Kaufmann"
+     "Ist-Kaufmann",
+     "Musskaufmann",
+     "Muss-Kaufmann"
     ],
     [
      "Kannkaufmann",
@@ -4162,7 +4166,8 @@
          "Verwechslung",
          "wäre falsch",
          "wahr sein",
-         "nicht wahr"
+         "nicht wahr",
+         "falsches Bild"
        ],
        [
          "Rechtsformzusatz",
@@ -4407,7 +4412,8 @@
          "Person dahinter",
          "eine einzelne Person",
          "nur sein Name",
-         "keine Gesellschaft dahinter"
+         "keine Gesellschaft dahinter",
+         "keine eigene Person"
        ],
        [
          "Geschäftsvermögen",
@@ -5184,7 +5190,7 @@
    "gebiet": "B3",
    "typ": "freitext",
    "schwierigkeit": 3,
-   "frage": "Ein Kunde schickt der Stahlhandel Werratal GmbH eine Anfrage nach Stahlträgern mit gewünschten Mengen und Lieferterminen. Erkläre die rechtliche Wirkung dieser Anfrage. Ist der Kunde damit bereits zur Bestellung verpflichtet?",
+   "frage": "Ein Kunde schickt der Stahlhandel Werratal GmbH eine Anfrage nach Stahlträgern mit gewünschten Mengen und Lieferterminen. Erkläre die rechtliche Wirkung dieser Anfrage und wozu sie dient. Ist der Kunde damit bereits zur Bestellung verpflichtet?",
    "musterloesung": "Die Anfrage ist rechtlich unverbindlich und begründet keinerlei Verpflichtung zum Kauf. Sie bekundet lediglich ein Kaufinteresse des Kunden und dient dazu, von der Stahlhandel Werratal GmbH ein Angebot mit Preisen und Konditionen zu erhalten. Weder der Kunde noch die Stahlhandel Werratal GmbH gehen durch die Anfrage einen rechtlich bindenden Vertrag ein; ein Vertrag kommt erst durch Angebot und Annahme zustande. Der Kunde ist also nicht verpflichtet, nach Erhalt eines Angebots tatsächlich zu bestellen.",
    "erklaerungKurz": "Die Anfrage ist rechtlich unverbindlich und bekundet nur ein Kaufinteresse; ein bindender Vertrag entsteht erst durch Angebot und Annahme.",
    "erklaerungLang": "Die Anfrage eines Kunden hat keine rechtliche Bindungswirkung. Sie ist lediglich die Kundgabe eines Kaufinteresses und die Bitte um ein Angebot mit Informationen zu Preisen, Mengen und Lieferbedingungen. Ein Vertrag im rechtlichen Sinn entsteht erst, wenn auf ein Angebot (Antrag) eine Annahme erfolgt. Da bei einer bloßen Anfrage noch kein Angebot vorliegt, ist weder der Kunde noch der Anbieter zu irgendetwas verpflichtet.",
@@ -5276,7 +5282,8 @@
       "Bitte um ein Angebot",
       "bittet um ein Angebot",
       "Information über Preise",
-      "Informationen über Preise"
+      "Informationen über Preise",
+      "nur mal fragen"
      ],
      [
       "Offerte",

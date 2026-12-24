@@ -368,7 +368,8 @@
     "a": "Die JAV ist der Betriebsrat für Azubis: Sie ist vom Betriebsrat unabhängig, verhandelt selbst mit dem Arbeitgeber und schließt eigene Betriebsvereinbarungen ab.",
     "punkte": 0.5
    }
-  ]
+  ],
+  "grund": "Grenze: bekannte Art, vertauschte oder verdrehte Aussage mit allen Fachwörtern. „vom Arbeitgeber ernannt“ widerspricht der Wahl, wird aber nicht gelesen."
  },
  "M08-012": {
   "blind": "Berufsausbildung an zwei Lernorten: Betrieb (Praxis) und Berufsschule (Theorie), geregelt durch BBiG/Ausbildungsordnung bzw. Schulrecht der Länder.",
@@ -403,7 +404,8 @@
     "a": "Beim dualen System wird im Betrieb die Theorie vermittelt und in der Berufsschule die praktische Arbeit geübt.",
     "punkte": 1
    }
-  ]
+  ],
+  "grund": "Grenze: bekannte Art, vertauschte oder verdrehte Aussage mit allen Fachwörtern. Theorie und Praxis sind vertauscht."
  },
  "M08-014": {
   "blind": "Ausbildungsfremde Tätigkeiten sind nach § 14 BBiG unzulässig (nur dem Ausbildungszweck dienende Aufgaben); sie kann sich an Ausbilder, Betriebsrat/JAV, IHK (Ausbildungsberater) wenden.",
@@ -438,7 +440,8 @@
     "a": "Das ist nach § 14 BBiG nicht erlaubt, weil ausbildungsfremde Tätigkeiten verboten sind. Sie sollte die Arbeit deshalb einfach verweigern und kündigen.",
     "punkte": 0.5
    }
-  ]
+  ],
+  "grund": "Tippfehler im Wort „nich“ hebt die Verneinung „nicht zulässig“ auf; Verneinungen bleiben streng. „geht so nicht“ verworfen, traf auch „ablehnen geht so nicht“."
  },
  "M08-110": {
   "blind": "Kein gesetzlicher Anspruch auf 2 Lerntage: § 15 BBiG stellt nur für die Prüfungsteilnahme und den Arbeitstag unmittelbar vor der schriftlichen Abschlussprüfung frei (§ 10 JArbSchG für Jugendliche ebenso). Daher zulässig, sofern nicht Tarif-/Vertragsregelung; Freistellung am unmittelbar vorangehenden Arbeitstag muss gewährt werden.",
@@ -543,7 +546,8 @@
     "a": "Nach dem Günstigkeitsprinzip geht der Tarifvertrag immer dem Arbeitsvertrag vor, auch wenn im Arbeitsvertrag etwas Besseres für den Arbeitnehmer steht.",
     "punkte": 1
    }
-  ]
+  ],
+  "grund": "Grenze: bekannte Art, vertauschte oder verdrehte Aussage mit allen Fachwörtern. Das Günstigkeitsprinzip wird ins Gegenteil verkehrt."
  },
  "M08-309": {
   "blind": "Kapitalerhöhung gegen Einlagen: Hauptversammlung beschließt (3/4-Mehrheit), junge Aktien mit Bezugsrecht der Altaktionäre, Erlös ist Eigenkapital. Vorteil: keine Zinsen und keine Tilgung.",
@@ -613,7 +617,8 @@
     "a": "Der Komplementär haftet unbeschränkt und der Kommanditist nur mit seiner Einlage. In der Geschäftsführung sind aber beide gleichberechtigt und entscheiden gemeinsam mit gleichem Stimmrecht.",
     "punkte": 1
    }
-  ]
+  ],
+  "grund": "Grenze: bekannte Art, vertauschte oder verdrehte Aussage mit allen Fachwörtern. Komplementär und Kommanditist vertauscht, dazu falsche Aussage zur Geschäftsführung."
  },
  "M08-312": {
   "blind": "Einzelunternehmen: unbeschränkte Haftung, kein Mindestkapital, i.d.R. keine Offenlegung. GmbH: Haftung auf Gesellschaftsvermögen, 25.000 EUR Stammkapital, Offenlegung Jahresabschluss und Handelsregister.",
@@ -648,7 +653,8 @@
     "a": "Einzelunternehmen: unbeschränkte Haftung, kein Mindestkapital, keine Offenlegung. GmbH: beschränkte Haftung, 25.000 € Stammkapital, Offenlegungspflicht.",
     "punkte": 1
    }
-  ]
+  ],
+  "grund": "Grenze: Die verlangte praktische Folge für den Gründer steht nicht in der Bewertung, fehlt sie, gibt es trotzdem „richtig“."
  },
  "M08-323": {
   "blind": "Istkaufmann, Kannkaufmann, Formkaufmann.",
@@ -691,7 +697,7 @@
      "Kann Kaufmann",
      "Kaufmann kraft Rechtsform"
     ],
-    "punkte": 0.33
+    "punkte": 0.67
    },
    {
     "art": "aehnlich",
@@ -711,7 +717,8 @@
     ],
     "punkte": 0.67
    }
-  ]
+  ],
+  "grund": "„Kan-Kaufmann“ verliert den Punkt, weil „Kan“ zu kurz für die Tippfehler-Toleranz ist. „Kaufmann kraft Rechtsform“ wiederholt nur den Fragetext."
  },
  "M08-325": {
   "blind": "Kein Kaufmann: Gewerbe ja, aber kein in kaufmännischer Weise eingerichteter Geschäftsbetrieb erforderlich (Kleingewerbe), nicht eingetragen. Durch freiwillige Eintragung ins Handelsregister Kannkaufmann (§ 2 HGB).",
@@ -798,8 +805,8 @@
     "art": "tippfehler",
     "sauber": "Der Zusatz in der Firma muss die tatsächliche Rechtsform angeben. Eine AG hat mindestens 50.000 € Grundkapital, Vorstand und Aufsichtsrat; die GmbH hat das nicht. Wer „AG“ liest, würde sich also ein falsches Bild machen. Das verstößt gegen § 18 Abs. 2 HGB.",
     "a": "Der Zusatz in der Firma muss die tatsächliche Rechtsform angeben. Eine AG hat mindestens 50000 € Grundkapital, Vorstand und Aufsichtrat; die GmbH hat das nicht. Wer „AG“ list, würde sich also ein falsches Bild machen. Das verstöst gegen § 18 Abs. 2 HGB.",
-    "punkte": 0.5,
-    "punkteSauber": 0.5
+    "punkte": 1,
+    "punkteSauber": 1
    },
    {
     "art": "holprig",
@@ -874,7 +881,7 @@
    {
     "art": "holprig",
     "a": "Weil e.K. halt keine eigene Person ist, Firma ist nur der Name. Chef und Laden sind rechtlich das gleiche. Heißt: Schulden vom Geschäft = seine Schulden. Betroffen alles, Betriebsvermögen und Privatvermögen, unbeschränkt. Das e.K. schützt da null.",
-    "punkte": 0.5
+    "punkte": 1
    },
    {
     "art": "aehnlich",
@@ -977,7 +984,8 @@
     ],
     "punkte": 0
    }
-  ]
+  ],
+  "grund": "„Aufgabensythnese“ enthält mehr als einen Buchstabendreher. Zusätze wie „halt“ und „dann“ gehören nicht in die Lücke."
  },
  "M08-353": {
   "blind": "Die Analyse zerlegt die Gesamtaufgabe in Teil- und Elementaraufgaben, die Synthese fasst diese zu Stellen und Abteilungen zusammen.",
@@ -1012,7 +1020,8 @@
     "a": "Die Aufgabenanalyse untersucht bei der Sandersleber Werkstofftechnik GmbH, in welcher zeitlichen und räumlichen Reihenfolge die Arbeitsschritte ablaufen. Die Aufgabensynthese legt danach den gesamten Arbeitsprozess mit Durchlaufzeiten fest.",
     "punkte": 0
    }
-  ]
+  ],
+  "grund": "Grenze: bekannte Art, vertauschte oder verdrehte Aussage mit allen Fachwörtern. Aufgabenanalyse und Aufgabensynthese vertauscht."
  },
  "M08-364": {
   "blind": "Eine Anfrage ist rechtlich unverbindlich; sie ist keine Willenserklärung zum Vertragsschluss, der Kunde muss nicht bestellen.",
@@ -1035,7 +1044,7 @@
    {
     "art": "holprig",
     "a": "Anfrage = nur mal fragen, unverbindlich halt. Rechtlich passiert da nix, keine Bindung, ist auch kein Antrag. Kunde muss also nicht ordern, selbst mit Mengen und Terminen drin. Er kann auch bei anderen anfragen und dann gar nix kaufen.",
-    "punkte": 0
+    "punkte": 0.5
    },
    {
     "art": "aehnlich",
@@ -1047,7 +1056,8 @@
     "a": "Die Anfrage ist unverbindlich, solange keine Mengen genannt werden. Da der Kunde hier konkrete Mengen und Termine angibt, wird sie zu einer verbindlichen Anfrage, die ihn zumindest zur Abnahme verpflichtet, wenn der Preis marktüblich ist.",
     "punkte": 0.5
    }
-  ]
+  ],
+  "grund": "Die umständliche Antwort sagt nicht, dass der Kunde ein Angebot haben will. Die Frage verlangt den Zweck jetzt ausdrücklich."
  },
  "M08-365": {
   "blind": "Ein Angebot ist Antrag, wenn es an eine bestimmte Person gerichtet, inhaltlich bestimmt und mit Bindungswillen abgegeben ist und zugeht; Fristen begrenzen die Bindung und schaffen Planungssicherheit.",
@@ -1082,7 +1092,8 @@
     "a": "Ein Angebot gilt als Antrag, wenn es an eine bestimmte Person gerichtet und inhaltlich bestimmt ist. Annahmefristen sind nötig, weil der Kunde sonst nach Ablauf der Frist zur Annahme verpflichtet wäre und zu wenig Zeit zum Überlegen hätte.",
     "punkte": 0
    }
-  ]
+  ],
+  "grund": "„Inhalt klar genug“ zählt nicht. Verworfen, weil „klar genug“ auch einen Satz über die Frist als richtig gelten ließ."
  },
  "M08-604": {
   "blind": "Nach der Probezeit ist nur fristlose Kündigung aus wichtigem Grund (§ 22 BBiG) möglich, in der Regel erst nach Abmahnung und kurz vor Ende meist unverhältnismäßig; schriftlich mit Gründen, binnen 2 Wochen, Betriebsrat anhören; Azubi kann Schlichtungsausschuss/Arbeitsgericht anrufen.",
@@ -1117,7 +1128,8 @@
     "a": "Ja, dreimal unentschuldigtes Fehlen ist ein wichtiger Grund, der Betrieb darf sofort fristlos kündigen, eine Abmahnung ist in der Ausbildung nicht nötig. Die Kündigung kann mündlich im Gespräch erfolgen. Der Azubi hat nur das Recht auf ein Zeugnis.",
     "punkte": 0.5
    }
-  ]
+  ],
+  "grund": "Grenze: „ordentlich mit vier Wochen Frist“ ist nach der Probezeit falsch, wird aber nicht gelesen; Abmahnung, Schriftform und Klage stimmen."
  },
  "M08-606": {
   "blind": "Unzulässig: Vorübergehende Verlängerung der Arbeitszeit und Pausenlage sind nach § 87 Abs. 1 Nr. 2 und 3 BetrVG mitbestimmungspflichtig; ohne Zustimmung unwirksam, BR kann Unterlassung verlangen, Einigungsstelle entscheidet.",
@@ -1204,8 +1216,8 @@
     "art": "tippfehler",
     "sauber": "Die Tarifautonomie ist das Recht der Tarifvertragsparteien, Tarifverträge frei von staatlichen Vorgaben abzuschließen. Die Friedenspflicht verbietet Arbeitskämpfe, solange der Tarifvertrag gilt. Beides gehört zusammen, weil die Freiheit zur eigenen Regelung auch die Pflicht mit sich bringt, das Vereinbarte einzuhalten; erst nach Ablauf darf wieder gestreikt werden.",
     "a": "Die Tarifautonomie ist das Recht der Tarifvertragsparteien, Tarifverträge frei von staatlichen Vorgaben abzuschliessen. Die Friedenpflicht verbietet Arbeitskämpfe solange der Tarifvertrag gilt. Beides gehört zusamen, weil die Freiheit zur eigenen Regelung auch die Pflicht mit sich bringt, das Vereinbahrte einzuhalten; erst nach Ablauf darf wieder gestreickt werden.",
-    "punkte": 0.5,
-    "punkteSauber": 0.5
+    "punkte": 1,
+    "punkteSauber": 1
    },
    {
     "art": "holprig",
