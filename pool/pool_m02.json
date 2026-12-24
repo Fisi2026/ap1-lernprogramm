@@ -4311,7 +4311,7 @@
     "gebiet": "A4",
     "typ": "dropdown",
     "schwierigkeit": 2,
-    "frage": "Eine professionelle IT-Präsentation für die Geschäftsführung beginnt mit einer ___ (mit Thema, Datum, Ansprechpartner), gefolgt von einer ___ (Übersicht der Themen). Dies ermöglicht dem Publikum, sich schnell zu orientieren. Jede Folie sollte kurz und prägnant sein, die Gesamtdauer nicht mehr als ___ Minuten.",
+    "frage": "Eine professionelle IT-Präsentation für die Geschäftsführung beginnt mit einer ___ (mit Thema, Datum, Ansprechpartner), gefolgt von einer ___ (Übersicht der Themen). Dies ermöglicht dem Publikum, sich schnell zu orientieren. Jede Folie sollte kurz und prägnant sein. Stehen 30 Minuten zur Verfügung und soll die Hälfte davon für Fragen bleiben, dauert der Vortrag höchstens ___ Minuten.",
     "luecken": [
       {
         "optionen": [
@@ -4341,8 +4341,8 @@
         "loesung": 1
       }
     ],
-    "erklaerungKurz": "Präsentationsaufbau: Titelfolie → Agenda → Inhalt. Wichtig: kurz, fokussiert, höchstens 15 Minuten für Führungskräfte.",
-    "erklaerungLang": "Aufbau einer effektiven IT-Präsentation.\n• Titelfolie: Thema, Presenter/Ansprechpartner, Datum, Firmenname/-logo.\n• Agenda: Gliederung und Zeitbudget je Abschnitt – zur Orientierung der Zuhörer.\n• Inhaltsfolien: max. 5–7 Zeilen je Folie, Fokus auf die Kernbotschaft, visuelle Hilfsmittel statt viel Text.\n• Timebox: für die Geschäftsführung höchstens 15 Minuten, danach Zeit für Fragen – Respekt vor knapper Zeit.\n• Zielgruppe: Geschäftsführung braucht Nutzen/Kosten/ROI/Risiken/Zeit; das IT-Team technische Details/Integration/Architektur; Endnutzer Schulung/Support/Bedienbarkeit.\nMerke: Struktur plus Zielgruppenorientierung machen die Präsentation wirksam.",
+    "erklaerungKurz": "Präsentationsaufbau: Titelfolie → Agenda → Inhalt. Wichtig: kurz und fokussiert, hier höchstens 30 : 2 = 15 Minuten.",
+    "erklaerungLang": "Aufbau einer effektiven IT-Präsentation.\n• Titelfolie: Thema, Presenter/Ansprechpartner, Datum, Firmenname/-logo.\n• Agenda: Gliederung und Zeitbudget je Abschnitt – zur Orientierung der Zuhörer.\n• Inhaltsfolien: max. 5–7 Zeilen je Folie, Fokus auf die Kernbotschaft, visuelle Hilfsmittel statt viel Text.\n• Timebox: Die Hälfte von 30 Minuten bleibt für Fragen, also höchstens 15 Minuten Vortrag – Respekt vor knapper Zeit.\n• Zielgruppe: Geschäftsführung braucht Nutzen/Kosten/ROI/Risiken/Zeit; das IT-Team technische Details/Integration/Architektur; Endnutzer Schulung/Support/Bedienbarkeit.\nMerke: Struktur plus Zielgruppenorientierung machen die Präsentation wirksam.",
     "verweis": "Modul 02, Abschnitt 2.4 Informationen aufbereiten und präsentieren sowie Quellen auswerten können",
     "wissenspunkt": {
       "id": "M02-praesentation",

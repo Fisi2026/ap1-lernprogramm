@@ -1,0 +1,316 @@
+{
+ "M01-208": {
+  "blind": "Option 0: konkrete Beobachtung als Ich-Botschaft mit klarem Wunsch. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Sie beschreibt ein beobachtetes, zählbares Verhalten aus eigener Wahrnehmung und äußert einen konkreten Wunsch.",
+   "Falsch: Sie bewertet die Person als unhöflich, verallgemeinert mit 'nie' und beruft sich auf ein angebliches Allgemeinwissen.",
+   "Falsch: Sie versteckt sich hinter 'allen im Team', bleibt unkonkret und droht mit Folgen statt eine Beobachtung zu schildern.",
+   "Falsch: Sie greift die Persönlichkeit an und stellt die Teamzugehörigkeit infrage, ohne ein änderbares Verhalten zu nennen."
+  ]
+ },
+ "M01-209": {
+  "blind": "Jahresgespräch -> Zeitnah rückmelden; 'Du bist chaotisch' -> Verhalten beschreiben, nicht Person bewerten; sofortiges Rechtfertigen -> Als Nehmer zuhören, nicht rechtfertigen; Kritik vor dem Team -> unter vier Augen äußern.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-211": {
+  "blind": "Fehler im Ticket dokumentieren -> Ursache analysieren (RCA) -> Behebung planen und in Testumgebung prüfen -> im Produktivsystem umsetzen -> Wirkung prüfen und Lösung samt Ursache im Ticket festhalten.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-213": {
+  "blind": "Lücke 1: nur das Symptom, nicht die Ursache; Lücke 2: eine Analyse der Fehlerursache (RCA); Lücke 3: im Ticket und in der Wissensdatenbank.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-214": {
+  "blind": "Bestandteile -> Objektorientierte Gliederung; Tätigkeiten -> Funktionsorientierte Gliederung; zeitlicher Ablauf -> Phasenorientierte Gliederung; unterste Einheit -> Arbeitspaket (Meilenstein und Teilprojekt bleiben übrig).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-432": {
+  "blind": "Level 1 -> Level 2 -> Level 3 -> Rückmeldung an den Benutzer (Lösung dokumentieren und kommunizieren).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-510": {
+  "blind": "Zone 'Raute Umzug abgeschlossen' (Index 3).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-512": {
+  "blind": "Vorgang B beginnt in Woche 2 und dauert 4 Wochen (x=190 bis 550 bei 90 je Woche; W2 bis W5).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-515": {
+  "blind": "Option 3: Der Netzplan weist Abhängigkeiten, Puffer und kritischen Pfad rechnerisch aus. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Vorwärts- und Rückwärtsrechnung liefern Pufferzeiten und kritischen Pfad entlang der ausgewiesenen Abhängigkeiten.",
+   "Falsch: Die maßstabsgetreue Balkendarstellung auf einer Zeitachse ist das Merkmal des Gantt-Diagramms, nicht des Netzplans.",
+   "Falsch: Der Netzplan ist aufwendiger zu pflegen und für Laien schwerer lesbar als das Gantt-Diagramm, also gerade umgekehrt.",
+   "Falsch: Kosten und Ressourcen gehören nicht zum Kern der Netzplantechnik und lassen sich in Gantt-Werkzeugen ebenso zuordnen."
+  ]
+ },
+ "M01-561": {
+  "blind": "1=FAZ, 2=Dauer, 3=FEZ, 4=SAZ, 5=GP, 6=SEZ.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-701": {
+  "blind": "Zone 0: 3rd-Level-Support (Hersteller / Entwicklung), denn nur der Hersteller kann einen Programmfehler in gekaufter Standardsoftware beheben.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-704": {
+  "blind": "Oben links (Quick Win): Updates per Gruppenrichtlinie (Element 4). Oben rechts (Strategisch): neues ERP-System (Element 3). Unten links (Lückenfüller): E-Mail-Signatur (Element 1; halbe Stunde, nur 50 Euro Unterschied). Unten rechts (Vermeiden): eigene Textverarbeitung (Element 2). (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-706": {
+  "blind": "Richtig: Optionen 2, 3, 4. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, Stakeholder sind alle vom Projekt Betroffenen; die Lagermitarbeiter arbeiten später mit dem System, auch ohne Projektrolle.",
+   "Richtig, in der Einfluss-Interesse-Matrix gilt für das Feld hoch/hoch die enge Einbindung mit regelmäßiger Information.",
+   "Richtig, die übliche Bewertung kombiniert Eintrittswahrscheinlichkeit und Schadensausmaß zum Risikowert bzw. zur Risikomatrix.",
+   "Falsch, denn ein seltenes Risiko kann sehr hohen Schaden verursachen und muss deshalb weiter beobachtet werden.",
+   "Falsch, denn auch Externe wie Lieferanten, Kunden, Spediteure oder Behörden haben Interessen am Projekt oder beeinflussen es.",
+   "Falsch, weil Risikomanagement fortlaufend ist: Risiken kommen hinzu, entfallen oder werden im Projektverlauf neu bewertet."
+  ]
+ },
+ "M01-707": {
+  "blind": "Richtig: Optionen 0, 1, 3. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, Auseinandersetzungen über Rollen und Vorgehen kennzeichnen die Storming-Phase, die auf das Forming folgt.",
+   "Richtig, moderierte Klärung hilft dem Team in die nächste Phase, während unterdrückte Konflikte weiterschwelen.",
+   "Richtig, auf Storming folgt nach Tuckman das Norming, in dem Regeln, Rollen und Arbeitsweise vereinbart werden.",
+   "Falsch, Streit über Zuständigkeiten nach zwei Wochen ist typisch für die Teamentwicklung und kein Beleg für eine Fehlbesetzung.",
+   "Falsch, das Modell sieht die Klärung der Konflikte als Voraussetzung für Leistung vor, nicht das Überspringen der Phase.",
+   "Falsch, Retrospektiven wirken gerade während des Projekts, weil Verbesserungen dann noch umgesetzt werden können."
+  ]
+ },
+ "M01-731": {
+  "blind": "Option 3: Standardanfragen rund um die Uhr automatisch beantworten und den First-Level-Support entlasten. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, wiederkehrende Fragen wie Passwort oder Sendungsstatus lassen sich jederzeit automatisiert beantworten und entlasten das Personal.",
+   "Falsch, der Third-Level behebt tiefe Produktfehler beim Hersteller oder Spezialisten, was ein Chatbot im First-Level nicht leisten kann.",
+   "Falsch, Sprachmodelle können fehlerhafte oder erfundene Antworten erzeugen, daher bleiben Kontrolle und Eskalation an Menschen nötig.",
+   "Falsch, SLAs regeln Reaktions- und Lösungszeiten sowie Verfügbarkeit; eine schnelle Erstantwort löst die Störung noch nicht."
+  ]
+ },
+ "M01-776": {
+  "blind": "Option 0: Der POST prüft grundlegende Hardware (CPU, RAM, Grafik) vor dem Booten. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, die Firmware testet beim Einschalten die zentralen Komponenten und meldet Fehler etwa per Piepcode oder LED, bevor gebootet wird.",
+   "Falsch, Dateisystemprüfungen übernimmt das Betriebssystem, etwa mit chkdsk, und nicht der Selbsttest vor dem Bootvorgang.",
+   "Falsch, der Domänencontroller wird erst vom gestarteten Betriebssystem kontaktiert; der POST kennt keine Domäne.",
+   "Falsch, die Aktivierung der Lizenz erfolgt durch das Betriebssystem und gehört nicht zum Hardware-Selbsttest der Firmware."
+  ]
+ },
+ "M01-781": {
+  "blind": "1. Fehlerbild, Zeitpunkt, letzte Änderungen aufnehmen; 2. reproduzieren und eingrenzen; 3. Ursache gezielt prüfen; 4. Ursache beheben; 5. Funktion mit Nutzer testen; 6. dokumentieren und Ticket schließen.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-782": {
+  "blind": "Störung aufnehmen: 1st Level; Passwort und Druckertreiber: 1st Level; RAM per Speichertest finden und tauschen: 2nd Level; Bluescreen per Speicherabbild: 2nd Level; Firmware-Fehler mit Hersteller-Patch: 3rd Level.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-785": {
+  "blind": "Richtig: Optionen 2, 3, 4. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, das Trennen vom Netz schützt vor Stromschlag und verhindert, dass Standby-Spannung am Mainboard Bauteile beschädigt.",
+   "Richtig, das Armband schafft einen Potenzialausgleich zwischen Person und Gehäusemasse und leitet Ladungen kontrolliert ab.",
+   "Richtig, so werden Kontakte und Chips nicht berührt, und der ESD-Beutel schirmt das Modul bei der Lagerung ab.",
+   "Falsch, Waschen und kräftiges Reiben mit einem Tuch leitet keine Ladung gezielt ab, Reibung kann sogar neue elektrostatische Aufladung erzeugen.",
+   "Falsch, der Sprühstoß aus der Dose kann Ladung oder Kondensat auf die Bauteile bringen und ist keine Schutzmaßnahme für neue Module."
+  ]
+ },
+ "M01-786": {
+  "blind": "Option 3: Garantie ist freiwillige Herstellerzusage, die gesetzliche Gewährleistung gegen den Verkäufer besteht unabhängig davon. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, die Garantie richtet sich nach den Herstellerbedingungen, während die Mängelhaftung des Verkäufers gesetzlich daneben besteht.",
+   "Falsch, nach § 443 BGB treten Garantierechte zusätzlich neben die gesetzlichen Mängelrechte und ersetzen diese nicht.",
+   "Falsch, die Begriffe sind vertauscht: die Gewährleistung folgt aus dem BGB, die Garantie ist die freiwillige Zusage.",
+   "Falsch, ein Direktkauf ist keine allgemeine Voraussetzung; Herstellergarantien gelten nach ihren Bedingungen meist auch bei Kauf über Händler."
+  ]
+ },
+ "M01-970": {
+  "blind": "Zone FEZ (oben rechts): frühester Endzeitpunkt = FAZ + Dauer.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-017": {
+  "blind": "Option 0: Offene Frage. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Falsch, weil sich die mit \"Welche\" eingeleitete Frage nicht sinnvoll mit ja oder nein beantworten lässt.",
+   "Richtig, denn die W-Frage gibt keine Antworten vor und lässt den Kunden frei über Anwendungen und Anforderungen berichten.",
+   "Falsch, weil keine abgestufte Zustimmungs- oder Bewertungsskala von 1 bis 5 angeboten wird.",
+   "Falsch, weil dem Kunden keine festen Antwortmöglichkeiten zum Ankreuzen vorgelegt werden."
+  ]
+ },
+ "M02-019": {
+  "blind": "Option 1: Das tatsächliche Kundenproblem ermitteln, bevor eine Lösung vorgeschlagen wird. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn erst wenn Problem und Anforderungen des Kunden bekannt sind, lässt sich eine passende Lösung ableiten.",
+   "Falsch, weil die eigene Gewinnspanne ein Vertriebsinteresse ist und nichts über den Bedarf des Kunden aussagt.",
+   "Falsch, weil eine Geräteliste mit Datenblättern zur Angebotsauswahl gehört und den Bedarf des Kunden nicht ermittelt.",
+   "Falsch, weil der Abschluss eine spätere Gesprächsphase ist, die auf der geklärten Bedarfslage und einem Angebot aufbaut."
+  ]
+ },
+ "M02-020": {
+  "blind": "Primärforschung -> neu erhobene Daten (rechts 1); Sekundärforschung -> vorhandene Daten (0); Quantitativ -> viele Teilnehmer, geschlossene Fragen, Zahlen (3); Qualitativ -> wenige, ausführlich, Beweggründe (4). Übrig: Kostenaufschlag (2).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-021": {
+  "blind": "Option 2: Bei Zahlung binnen 10 Tagen 2 % Abzug, sonst voller Betrag bis Tag 30. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn der Nachlass gilt nur innerhalb der Skontofrist, danach ist bis zum Zahlungsziel der volle Betrag geschuldet.",
+   "Falsch, weil die Skontofrist 10 und nicht 30 Tage beträgt und der Abzug direkt bei der Zahlung vorgenommen wird.",
+   "Falsch, weil bei Zahlung zwischen Tag 10 und Tag 30 kein Aufschlag anfällt, sondern lediglich der Abzug entfällt.",
+   "Falsch, weil Skonto ein Preisnachlass für frühe Zahlung ist und weder ein Rückgaberecht noch eine Bearbeitungsgebühr regelt."
+  ]
+ },
+ "M02-022": {
+  "blind": "Listeneinkaufspreis -> Preisliste ohne Abzug (rechts 5); Zieleinkaufspreis -> nach Rabatt, vor Skonto (2); Bareinkaufspreis -> nach Rabatt und Skonto (3); Bezugspreis -> Bareinkaufspreis plus Bezugskosten (0).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-023": {
+  "blind": "release notes -> Versionshinweise (rechts 4); known issue -> bekannter, noch nicht behobener Fehler (6); end of life -> Ende des Produktlebenszyklus (1); default setting -> Voreinstellung (5); mandatory field -> Pflichtfeld (2).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-024": {
+  "blind": "Option 2: Update zeitnah einspielen, da kritische Sicherheitslücke. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn \"critical vulnerability\" bezeichnet eine kritische Schwachstelle, und die Installation wird dringend empfohlen.",
+   "Falsch, weil ein Abwarten bis zum Gerätetausch die kritische Lücke unter Umständen jahrelang offen ließe.",
+   "Falsch, weil \"recommended\" empfohlen bedeutet und der Hersteller zur Installation rät, statt davon abzuraten.",
+   "Falsch, weil die Dringlichkeit aus der geschlossenen Sicherheitslücke folgt und neue Funktionen dafür keine Rolle spielen."
+  ]
+ },
+ "M02-025": {
+  "blind": "Option 3: Sachinhalt, Selbstoffenbarung, Beziehung, Appell. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn das Vier-Seiten-Modell unterscheidet genau Sachinhalt, Selbstoffenbarung (Selbstkundgabe), Beziehung und Appell.",
+   "Falsch, denn Sender, Empfänger, Kanal und Rückmeldung sind die Elemente des Sender-Empfänger-Modells.",
+   "Falsch, denn Absicht, Aussage, Wirkung und Missverständnis sind keine der von Schulz von Thun benannten Nachrichtenseiten.",
+   "Falsch, denn diese Schritte beschreiben Phasen eines Verkaufs- oder Beratungsgesprächs und keine Seiten einer Nachricht."
+  ]
+ },
+ "M02-026": {
+  "blind": "Option 2: Nachricht wird vom Sender kodiert, über einen Kanal übertragen und vom Empfänger dekodiert. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn Kodierung, Übertragung über einen Kanal und Dekodierung sind der Kern des Modells, sofern Verschlüsseln als Kodieren verstanden wird.",
+   "Falsch, weil auch bei störungsfreiem Kanal Missverständnisse entstehen, wenn Sender und Empfänger unterschiedlich kodieren und dekodieren.",
+   "Falsch, weil der Empfänger dem Sender im Modell nicht allein den Übertragungskanal vorschreibt; dies ist kein Bestandteil des Modells.",
+   "Falsch, weil ein Rollenwechsel durch Rückmeldung möglich ist, das Modell aber keine feste Reihenfolge nach jeder Nachricht vorschreibt."
+  ]
+ },
+ "M02-027": {
+  "blind": "Option 3: Fremde Inhalte sind urheberrechtlich geschützt (Zitatrecht verlangt Quellenangabe), und Aussagen werden nachprüfbar. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, weil das Urheberrecht beim Zitieren die Quellenangabe verlangt und das Publikum die Aussagen so überprüfen kann.",
+   "Falsch, weil eine Quellenangabe nur die Herkunft offenlegt und den Vortragenden nicht von der Verantwortung für Fehler befreit.",
+   "Falsch, weil kein Gesetz Zuhörer verpflichtet, die in einem Vortrag genannten Quellen nachzulesen.",
+   "Falsch, weil die Pflicht zur Quellenangabe auch für Fachbücher und andere gedruckte Werke gilt, nicht nur für Internetquellen."
+  ]
+ },
+ "M02-031": {
+  "blind": "Option 3: Rückmeldung (Feedback) prüft, ob die Nachricht richtig decodiert wurde. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, weil die Wiederholung in eigenen Worten dem Sender zeigt, wie der Empfänger die Nachricht verstanden hat.",
+   "Falsch, weil Codierung das Verschlüsseln durch den Sender beim Erklären ist, nicht die erbetene Wiederholung durch den Kunden.",
+   "Falsch, weil der Kanal Telefon bereits gewählt ist und die Bitte um Wiederholung nichts über den Übertragungsweg prüft.",
+   "Falsch, weil im Sachverhalt keine Leitungsstörung genannt wird und eine Wiederholung keine technische Störung beseitigt."
+  ]
+ },
+ "M02-119": {
+  "blind": "Option 2: Blinder Fleck (anderen bekannt, ihm selbst nicht). (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, weil alle Anwesenden das Klicken wahrnehmen, der Techniker selbst aber bis zum Hinweis nicht.",
+   "Falsch, weil das geheime Feld Wissen ist, das er bewusst für sich behält, während die anderen es nicht kennen.",
+   "Falsch, weil im öffentlichen Feld auch der Techniker selbst von dem Klicken wissen müsste, was er nicht tut.",
+   "Falsch, weil das unbekannte Feld Verhalten meint, das auch die anderen nicht kennen, hier bemerken es aber alle."
+  ]
+ },
+ "M02-208": {
+  "blind": "Beschäftigtenzahl 20-100 -> Demografisch; Umkreis 50 km -> Geografisch; Technik früh ausprobieren -> Psychografisch; Wartungsvertrag zweimal verlängert -> Verhaltensbezogen.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-209": {
+  "blind": "Option 3: Handwerksbetriebe 10-50 Beschäftigte, 40 km, ohne eigene IT-Abteilung. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, weil Branche, Größe, Region und Bedarf klar eingegrenzt sind und zu Kapazität und Angebot passen.",
+   "Falsch, weil diese Festlegung nichts eingrenzt und die Werbung dadurch große Streuverluste hätte.",
+   "Falsch, weil vier Techniker bundesweit keine Großkunden mit bestehendem Wartungsanbieter vor Ort bedienen können.",
+   "Falsch, weil das Angebot sich an Betriebe mit Wartungsverträgen richtet und gelegentliche Heim-PC-Reparaturen dazu nicht passen."
+  ]
+ },
+ "M02-213": {
+  "blind": "Lücke 1: der Bezugspreis nach Skonto; Lücke 2: die Qualität des Supports; Lücke 3: eine Nutzwertanalyse.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-307": {
+  "blind": "Option 1: Käufermarkt, Angebot übersteigt Nachfrage, Käufer haben Verhandlungsmacht. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Falsch, weil ein Verkäufermarkt Nachfrageüberhang voraussetzt, hier stehen aber wenige Käufer vielen Anbietern gegenüber.",
+   "Richtig, weil bei Angebotsüberhang die Anbieter um wenige Käufer konkurrieren und diese Preise und Konditionen verhandeln können.",
+   "Falsch, weil ein Gleichgewicht gleiche Angebots- und Nachfragemenge verlangt, was bei vielen Anbietern und wenigen Käufern nicht vorliegt.",
+   "Falsch, weil monopolistische Konkurrenz eine Marktform mit differenzierten Produkten ist und der Sachverhalt dazu nichts sagt."
+  ]
+ },
+ "M02-311": {
+  "blind": "Lücke 1: Titelfolie; Lücke 2: Agenda; Lücke 3: 15 (angenommene Konvention).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-703": {
+  "blind": "Kriterien festlegen (2) -> gewichten (0) -> Alternativen bepunkten (4) -> Punkte mal Gewichtung (3) -> summieren und höchsten Nutzwert wählen (1). Indizes: 2,0,4,3,1.",
+  "stimmt": true,
+  "grund": ""
+ }
+}
