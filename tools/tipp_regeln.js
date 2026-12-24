@@ -74,7 +74,7 @@ function eingaben(f) {
   for (const s of f.schritte || []) if (s && typeof s === "object" && s.loesung) a.push(...[s.loesung].flat());
   for (const w of [f.ergebnis, ...(f.zwischen || [])]) if (w && typeof w.wert === "number") a.push(w.wert);
   return a.filter((x) => typeof x === "string" || typeof x === "number")
-    .flatMap((x) => (typeof x === "number" ? [String(x), String(x).replace(".", ","), x.toLocaleString("de-DE")] : [x]));
+    .flatMap((x) => (typeof x === "number" ? [String(x), String(x).replace(".", ","), x.toLocaleString("de-DE"), x.toFixed(2).replace(".", ","), x.toLocaleString("de-DE", { minimumFractionDigits: 2 })] : [x]));
 }
 /** Paare, deren Zuordnung die Aufgabe ist. @param {Frage} f @returns {[string,string][]} */
 const paare = (f) => (f.typ === "zuordnung" ? (f.paare || []).filter(Array.isArray).map((/** @type {any[]} */ p) => [String(p[0]), String(p[1])]) : []);
@@ -96,7 +96,7 @@ function fehler(f) {
     const verrat = [...woerter(t)].filter(([k]) => nurJa.has(k) && !bekannt.has(k)).map(([, w]) => w);
     if (verrat.length) aus.push("tipp: nur in der richtigen Antwort steht „" + verrat.join("“, „") + "“");
   }
-  const getippt = eingaben(f).find((x) => (/^\d/.test(x) ? x.length > 1 : x.length > 2) && drin(t, x) && !drin(sichtbar, x));
+  const getippt = eingaben(f).find((x) => (/^\d/.test(x) || /^[A-ZÄÖÜ]{2}$/.test(x) ? x.length > 1 : x.length > 2) && drin(t, x) && !drin(sichtbar, x));
   if (getippt) aus.push("tipp nennt die Lösung „" + getippt + "“");
   const paar = paare(f).find(([l, r]) => drin(t, l) && drin(t, r));
   if (paar) aus.push("tipp nennt das Paar „" + paar.join("“ und „") + "“");
@@ -130,6 +130,8 @@ function probe() {
     ["Lücke frei", { typ: "lueckentext", frage: "Die ___ steht vorn.", luecken: [["Agenda", "Gliederung"]], tipp: "Denke an die Gliederung." }, true],
     ["Befehl", { typ: "konsole", frage: "Prüfe die Verbindung.", aufgaben: [{ akzeptiert: ["ping 10.0.0.1"] }], tipp: "Nimm ping 10.0.0.1 dafür." }, true],
     ["Ergebnis", { typ: "rechenweg", frage: "Wie viel?", zwischen: [{ wert: 9600 }], ergebnis: { wert: 8.33 }, tipp: "Es kommt 8,33 heraus." }, true],
+    ["Ergebnis als Geldbetrag", { typ: "rechenweg", frage: "Wie viel?", ergebnis: { wert: 8.3 }, tipp: "Es kommt 8,30 € heraus." }, true],
+    ["Kürzel mit zwei Buchstaben", { typ: "lueckentext", frage: "Das Protokoll ___ vermittelt.", luecken: [["IP"]], tipp: "Gesucht ist IP." }, true],
     ["Zwischenwert mit Punkt", { typ: "rechenweg", frage: "Wie viel?", zwischen: [{ wert: 9600 }], ergebnis: { wert: 8.33 }, tipp: "Zuerst 9.600 bilden." }, true],
     ["Formel", { typ: "rechenweg", frage: "Wie viel?", zwischen: [{ wert: 9600 }], ergebnis: { wert: 8.33 }, tipp: "Abweichung geteilt durch Vorkalkulation, mal 100." }, false],
     ["Tabellenzelle", { typ: "kalkulation", frage: "Fülle aus.", zeilen: [[{ v: "A" }, { loesung: ["357,00"] }]], tipp: "Unten steht 357,00." }, true],

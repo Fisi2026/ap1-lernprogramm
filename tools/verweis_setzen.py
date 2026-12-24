@@ -4,7 +4,7 @@
 WARUM ES DAS GIBT (24.08.2026): Das Rezept aus START_PROMPT Abschnitt 3 („Block von
 "id" bis zur naechsten ID abgrenzen, alten Wert suchen, auf GENAU EINE Fundstelle
 pruefen, ersetzen, json.loads als Syntaxprobe VOR dem Schreiben") wurde bis heute bei
-jedem Verweis-Griff von Hand nachgebaut. Genau davor warnt TASKLIST Sparregel 6.
+jedem Verweis-Griff von Hand nachgebaut (die Grenze „naechste ID" ist seit 24.12.2026 durch Objektgrenzen ersetzt). Genau davor warnt TASKLIST Sparregel 6.
 NIE ueber json.load/json.dump - das formatiert die Pool-Datei um (27.07.: 37.000
 Diff-Zeilen fuer 18 Wortkorrekturen).
 
@@ -13,6 +13,7 @@ Aufruf im Training-Ordner:
   python3 tools/verweis_setzen.py --setze M04-051 "Modul 04, Abschnitt 4.6 - Kontrollstrukturen"
   python3 tools/verweis_setzen.py --batch datei.json      (Objekt: {"M04-051": "neuer Text", ...})
   python3 tools/verweis_setzen.py --batch datei.json --trocken   (nur anzeigen, nichts schreiben)
+  python3 tools/verweis_setzen.py --probe                        (7 Faelle mit bekannter Antwort)
 
 Sicherungen: vor dem ersten Schreiben wird pool/ nach <Temp>/verweis_backup_<zeit>/ kopiert (tempfile.gettempdir()).
 """
@@ -24,6 +25,8 @@ import sys
 import tempfile
 import time
 
+from frage_loeschen import elemente
+
 BASIS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POOL = os.path.join(BASIS, "pool")
 
@@ -31,26 +34,26 @@ def dateien():
     return sorted(os.path.join(POOL, f) for f in os.listdir(POOL) if f.endswith(".json"))
 
 def finde(fid):
-    """Liefert (pfad, text, start, ende) des Frage-Blocks - oder wirft."""
-    marke = f'"id": "{fid}"'
+    """Liefert (pfad, text, start, ende) des Frage-Objekts - oder wirft.
+    Objektgrenzen statt „bis zur naechsten ID": Steht `verweis` VOR `id` (pool_m_k3_d.json), lag im alten Block der
+    Verweis der FOLGEFRAGE und wurde ueberschrieben (EA2, 24.12.2026)."""
     treffer = []
     for p in dateien():
         with open(p, encoding="utf-8", newline="") as fh:
             s = fh.read()
-        n = s.count(marke)
-        if n > 1:
-            raise SystemExit(f"ABBRUCH: {fid!s} steht {n:d}x in {os.path.basename(p)!s}")
-        if n == 1:
-            treffer.append((p, s, s.index(marke)))
-    if not treffer:
-        raise SystemExit(f"ABBRUCH: {fid} in keiner Pool-Datei gefunden")
-    if len(treffer) > 1:
-        raise SystemExit(f"ABBRUCH: {fid} steht in mehreren Dateien")
-    p, s, start = treffer[0]
-    # Blockende = naechste ID (Pflicht laut Rezept), sonst Dateiende
-    m = re.search(r'"id":\s*"M\d\d-\d\d\d"', s[start + len(marke):])
-    ende = start + len(marke) + m.start() if m else len(s)
-    return p, s, start, ende
+        if s.lstrip().startswith("["):
+            treffer += [(p, s, a, b) for a, b, o in elemente(s) if isinstance(o, dict) and o.get("id") == fid]
+    if len(treffer) != 1:
+        raise SystemExit(f"ABBRUCH: {fid} steht {len(treffer)}x im Pool (erwartet 1)")
+    return treffer[0]
+
+def nur_verweis_neu(alt_text, neu_text, fid, neu):
+    """Gegenprobe: ausser `verweis` der Ziel-ID ist nichts anders."""
+    soll = json.loads(alt_text)
+    for o in soll:
+        if isinstance(o, dict) and o.get("id") == fid:
+            o["verweis"] = neu
+    return json.loads(neu_text) == soll
 
 FELD = re.compile(r'("verweis":\s*)"((?:[^"\\]|\\.)*)"')
 # Sicherung des Pools hoechstens einmal je Lauf (war ein veraenderlicher Standardwert, ruff B006).
@@ -81,7 +84,8 @@ def setze(fid, neu, trocken=False, gesichert=_GESICHERT):
     if trocken:
         return True
     neu_s = s[:a] + neu_block + s[b:]
-    json.loads(neu_s)                      # Syntaxprobe VOR dem Schreiben - keine Formalitaet
+    if not nur_verweis_neu(s, neu_s, fid, neu):      # parst zugleich: Syntaxprobe VOR dem Schreiben
+        raise SystemExit(f"ABBRUCH: {fid}: Gegenprobe, es haette sich mehr als sein verweis geaendert")
     if not gesichert[0]:
         ziel = os.path.join(tempfile.gettempdir(), "verweis_backup_{!s}".format(time.strftime("%Y%m%d_%H%M%S")))
         shutil.copytree(POOL, ziel)
@@ -91,24 +95,65 @@ def setze(fid, neu, trocken=False, gesichert=_GESICHERT):
         fh.write(neu_s)
     return True
 
-def main():
-    a = sys.argv[1:]
-    if not a:
-        raise SystemExit(__doc__)
+def lies_argumente(a):
+    """(befehl, werte, trocken); None bei unbekanntem Schalter oder falscher Anzahl, statt still zu schreiben."""
     trocken = "--trocken" in a
     a = [x for x in a if x != "--trocken"]
-    if a[0] == "--zeige":
-        p, v = lies(a[1])
-        print(f"{a[1]!s}  ({os.path.basename(p)!s})\n  {v!s}")
-    elif a[0] == "--setze":
-        setze(a[1], a[2], trocken)
-    elif a[0] == "--batch":
-        with open(a[1], encoding="utf-8") as fh:
+    anzahl = {"--zeige": 1, "--setze": 2, "--batch": 1, "--probe": 0}
+    if not a or anzahl.get(a[0]) != len(a) - 1 or any(x.startswith("--") for x in a[1:]):
+        return None
+    return a[0], a[1:], trocken
+
+def probe():
+    """Faelle mit bekannter Antwort, in einem Wegwerf-Pool."""
+    global POOL
+    voll = '[\n  {"verweis": "A alt", "id": "M01-001"},\n  {"verweis": "B alt", "id": "M01-002", "x": "\\"id\\": \\"M01-001\\""}\n]\n'
+    echt, gut = POOL, []
+    with tempfile.TemporaryDirectory() as ort:
+        POOL = ort
+        datei = os.path.join(ort, "pool_x.json")
+        with open(datei, "w", encoding="utf-8", newline="") as fh:
+            fh.write(voll)
+        gut.append(("liest den eigenen Verweis (verweis vor id)", lies("M01-001")[1] == "A alt"))
+        setze("M01-001", "A neu", True, [True])
+        with open(datei, encoding="utf-8", newline="") as fh:
+            gut.append(("--trocken schreibt nicht", fh.read() == voll))
+        setze("M01-001", "A neu", False, [True])
+        with open(datei, encoding="utf-8", newline="") as fh:
+            gut.append(("aendert nur die Zielfrage", fh.read() == voll.replace("A alt", "A neu")))
+        try:
+            finde("M01-009")
+            gut.append(("unbekannte ID bricht ab", False))
+        except SystemExit:
+            gut.append(("unbekannte ID bricht ab", True))
+    POOL = echt
+    gut.append(("Gegenprobe erkennt die falsche Frage", not nur_verweis_neu(voll, voll.replace("B alt", "A neu"), "M01-001", "A neu")))
+    gut.append(("--troken bricht ab", lies_argumente(["--setze", "M01-001", "x", "--troken"]) is None))
+    gut.append(("--trocken wird erkannt", lies_argumente(["--setze", "M01-001", "x", "--trocken"]) == ("--setze", ["M01-001", "x"], True)))
+    for name, ok in gut:
+        print(f"  {'ok ' if ok else 'ROT'} {name}")
+    print(f"[verweis_setzen --probe] {sum(ok for _, ok in gut)}/{len(gut)}")
+    return all(ok for _, ok in gut)
+
+def main():
+    gelesen = lies_argumente(sys.argv[1:])
+    if gelesen is None:
+        raise SystemExit(__doc__)
+    befehl, werte, trocken = gelesen
+    if befehl == "--probe":
+        raise SystemExit(0 if probe() else 1)
+    if befehl == "--zeige":
+        p, v = lies(werte[0])
+        print(f"{werte[0]!s}  ({os.path.basename(p)!s})\n  {v!s}")
+    elif befehl == "--setze":
+        setze(werte[0], werte[1], trocken)
+    else:
+        with open(werte[0], encoding="utf-8") as fh:
             auftrag = json.load(fh)
+        for fid in auftrag:
+            lies(fid)                      # erst alle IDs pruefen, dann schreiben: kein halb erledigter Batch
         n = sum(1 for fid, neu in sorted(auftrag.items()) if setze(fid, neu, trocken))
         print("{!s}: {:d} von {:d} geaendert".format("TROCKENLAUF" if trocken else "GESCHRIEBEN", n, len(auftrag)))
-    else:
-        raise SystemExit(__doc__)
 
 if __name__ == "__main__":
     main()

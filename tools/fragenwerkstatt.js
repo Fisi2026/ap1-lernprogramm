@@ -240,8 +240,8 @@ const REGELN = [
   /* ---- nur fuer neue Fragen ---- */
   { id: "N01", art: "F", nurNeu: true, titel: "ap1 mindestens 1 und Katalogstelle im Grund", pruefe: (f) => (f.szenarioTeil ? "" : !f.wichtigkeit || !(f.wichtigkeit.ap1 >= 1) ? "wichtigkeit.ap1 fehlt oder ist 0" : /^ZPA 2024: T\d-\d\d/.test(f.wichtigkeit.grund || "") ? "" : "grund ohne Katalogstelle „ZPA 2024: T1-…“"),
     ja: { wichtigkeit: { ap1: 0, ap2: 1, grund: "ZPA 2024: T1-01.01 x" } }, nein: { wichtigkeit: { ap1: 2, ap2: 1, grund: "ZPA 2024: T1-01.01 x" } } },
-  { id: "N02", art: "F", nurNeu: true, titel: "Stoff, der nicht zur AP1 gehört", pruefe: RE(NICHT_AP1, (f) => werte([f.frage, f.thema, f.paare, f.aussagen, f.musterloesung, listen(f).map((l) => l.richtig.map((i) => l.opt[i]))])),
-    ja: { frage: "Welches RAID-Level …" }, nein: { frage: "Welche Subnetzmaske …" } },
+  { id: "N02", art: "F", nurNeu: true, titel: "Stoff, der nicht zur AP1 gehört", pruefe: (f) => (f.modul === "M08" ? "ganz M08 ist nicht AP1" : stelle(NICHT_AP1, werte([f.frage, f.thema, f.paare, f.aussagen, f.musterloesung, f.spalten, f.aufgaben, f.schritt1?.frage, f.schritt2?.frage, listen(f).map((l) => l.richtig.map((i) => l.opt[i]))]))),
+    ja: { typ: "szenario2", schritt1: { frage: "Welches RAID-Level …" } }, nein: { frage: "Welche Subnetzmaske …" } },
   { id: "N03", art: "F", nurNeu: true, titel: "falsche Antwort ohne Erklärung", pruefe: (f) => (["mc", "mehrfach"].includes(typVon(f)) && !f.distraktorErklaerungen ? "distraktorErklaerungen fehlt" : ""),
     ja: { typ: "mc", optionen: ["a", "b"], loesungIndex: 0 }, nein: { typ: "mc", optionen: ["a", "b"], loesungIndex: 0, distraktorErklaerungen: ["", "x"] } },
   { id: "N04", art: "F", nurNeu: true, titel: "Freitext ohne Punkteliste", pruefe: (f) => (["freitext", "erklaeren"].includes(f.typ) && !f.punkteliste ? "punkteliste fehlt" : ""),
@@ -320,7 +320,7 @@ function kopie() {
     fs.cpSync(path.join(WURZEL, n.name), path.join(ziel, n.name), { recursive: true });
   }
   fs.cpSync(path.join(WURZEL, "neu"), path.join(ziel, "neu"), { recursive: true, filter: (q) => !/[\\/](node_modules|dist|coverage)$/.test(q) });
-  for (const n of ["node_modules", ".tooling", "neu/node_modules"]) if (fs.existsSync(path.join(WURZEL, n))) fs.symlinkSync(path.join(WURZEL, n), path.join(ziel, n));
+  for (const n of ["node_modules", ".tooling", "neu/node_modules"]) if (fs.existsSync(path.join(WURZEL, n))) fs.symlinkSync(path.join(WURZEL, n), path.join(ziel, n), "junction");
   return ziel;
 }
 /** @param {string} ort @returns {Map<string, any[]>} */
@@ -349,8 +349,9 @@ function eintragen(ort, batch) {
 async function einzeln(ort, fragen, ersetzt) {
   if (!fragen.length) return 0;
   const leer = path.join(ort, "ohne"); fs.mkdirSync(leer);
-  for (const n of ["tools", "neu", "node_modules", ".tooling", "laengen_ausnahmen.json"]) if (fs.existsSync(path.join(ort, n))) fs.symlinkSync(path.join(ort, n), path.join(leer, n));
-  fs.unlinkSync(path.join(leer, "tools")); fs.cpSync(path.join(ort, "tools"), path.join(leer, "tools"), { recursive: true });   // echte Kopie: die Werkzeuge suchen den Pool neben sich
+  for (const n of ["neu", "node_modules", ".tooling"]) if (fs.existsSync(path.join(ort, n))) fs.symlinkSync(path.join(ort, n), path.join(leer, n), "junction");
+  if (fs.existsSync(path.join(ort, "laengen_ausnahmen.json"))) fs.copyFileSync(path.join(ort, "laengen_ausnahmen.json"), path.join(leer, "laengen_ausnahmen.json"));
+  fs.cpSync(path.join(ort, "tools"), path.join(leer, "tools"), { recursive: true });   // echte Kopie: die Werkzeuge suchen den Pool neben sich
   fs.cpSync(path.join(ort, "pool"), path.join(leer, "pool"), { recursive: true });
   const weg = new Set(fragen.map((f) => f.id)), dateien = poolDateien(ort), wo = new Map();
   for (const [n, l] of dateien) { l.forEach((f) => { if (weg.has(f.id)) wo.set(f.id, n); }); fs.writeFileSync(path.join(leer, "pool", n), JSON.stringify(l.filter((f) => !weg.has(f.id)), null, 2)); }
@@ -402,7 +403,9 @@ async function main(a) {
   const teil = a.includes("--teil") ? a[a.indexOf("--teil") + 1] || "AP1" : "AP1";
   const { laden } = require("./pool_laden.js");
   if (a.includes("--regeln")) {
-    const w = a[a.indexOf("--regeln") + 1], nur = w && /^W/.test(w) ? w.split(",") : null, es = einheiten(laden());
+    const w = a[a.indexOf("--regeln") + 1], nur = w ? w.split(",") : null, fremd = (nur || []).filter((x) => !REGELN.some((r) => r.id === x && !r.nurNeu));
+    if (fremd.length) { console.error("Unbekannte Regel: " + fremd.join(", ") + " (--regeln W01,W05 oder ohne Angabe alle)"); return 2; }
+    const es = einheiten(laden());
     for (const r of REGELN) {
       if (r.nurNeu || (nur && !nur.includes(r.id))) continue;
       const t = es.map((e) => ({ id: e.id, t: r.pruefe(e.f) })).filter((x) => x.t);
@@ -417,6 +420,7 @@ async function main(a) {
   /** @type {Set<string>} */ const neueIds = new Set();
   const unklar = a.filter((x, i) => !ids.includes(x) && !["--schnell", "--batch", "--teil"].includes(x) && !["--batch", "--teil"].includes(a[i - 1] || ""));
   if (unklar.length) { console.error("Nicht verstanden: " + unklar.join(" ") + " (IDs wie M01-003 oder FALL-01c)"); return 2; }
+  if (datei && ids.length) { console.error("--batch prüft die ganze Datei, IDs dazu weglassen: " + ids.join(" ")); return 2; }
   if (!datei && !ids.length) { console.error("Aufruf: siehe Kopf der Datei (IDs, --batch <datei>, --regeln, --probe)"); return 2; }
   try {
     if (datei) {

@@ -15,6 +15,16 @@ const TIPP = require("./tipp_regeln.js");
 let fehler = 0;
 const melde = (/** @type {any} */ id, /** @type {any} */ t) => { console.log("FEHLER " + id + ": " + t); fehler++; };
 
+/* EA2 (24.12.2026): eine leere Fehlererklaerung gehoert genau zur richtigen Antwort. Steht sie woanders, ist die Loesung
+   verschoben. Bis dahin prueften das nur neue Einzelfragen (validate_batch.js), Teilaufgaben von Faellen gar nicht. */
+const auswahlPruefen = (/** @type {any} */ id, /** @type {any} */ f) => [f, f.schritt1, f.schritt2].forEach(s => {
+  if (!s || !Array.isArray(s.optionen)) return;
+  const o = s.optionen.map((/** @type {any} */ x) => String(x).trim()), richtig = s.loesungIndizes || [s.loesungIndex], e = s.distraktorErklaerungen;
+  if (new Set(o).size < o.length) melde(id, "doppelte Antwort in der Auswahl");
+  if (e && (e.length !== o.length || e.some((/** @type {any} */ x, /** @type {number} */ i) => !String(x || "").trim() !== richtig.includes(i))))
+    melde(id, "distraktorErklaerungen passen nicht zur Lösung (leer genau bei der richtigen Antwort)");
+});
+
 // 1) Schema/Grade-Struktur je Typ (Quelle der Wahrheit)
 const v = L.validateFragen(F);
 v.fehler.forEach(/** @param {any} e */ e => melde(e.id, e.meldung));
@@ -41,6 +51,7 @@ F.forEach(/** @param {any} f */ f => {
   else if (f.gebiet !== erwGebiet) melde(f.id, "gebiet '" + f.gebiet + "' != Soll '" + erwGebiet + "'");
   if (!["AP1", "AP2"].includes(f.pruefungsteil)) melde(f.id, "pruefungsteil fehlt/ungültig");
   TIPP.fehler(f).forEach(t => melde(f.id, t));
+  auswahlPruefen(f.id, f);
   if (!(f.schwierigkeit >= 1 && f.schwierigkeit <= 4)) melde(f.id, "schwierigkeit nicht 1–4");
   if (f.typ === "hotspot") {
     const r = (f.zonen || []).filter(/** @param {any} z */ z => z.richtig === true).length;
@@ -82,6 +93,7 @@ FA.forEach(/** @param {any} fa */ fa => {
   taGesamt += proben.length;
   L.validateFragen(proben).fehler.forEach(/** @param {any} e */ e => melde(e.id, "Teilaufgabe: " + e.meldung));
   proben.forEach(/** @param {any} ta */ ta => {
+    auswahlPruefen(ta.id, ta);
     if (ta.tipp !== undefined) melde(ta.id, "Teilaufgabe: tipp nicht erlaubt (Fälle laufen nur in der Simulation)");
     if (ta.typ === "hotspot") {
       const r = (ta.zonen || []).filter(/** @param {any} z */ z => z.richtig === true).length;
