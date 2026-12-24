@@ -2,7 +2,7 @@
 """lauf.py - Ablauf der grossen Pruefung (AUFTRAG.md): drei Spuren, Sperren, Kontenwechsel, naechstes Paket.
 
 Spur A (stand.txt, sperre.json): Fragen. Spur B (stand_b.txt, sperre_b.json): Lehrtext, Recherche, Tipps.
-Spur C (stand_c.txt, sperre_c.json): App, Code, alle Kontrollen. web.de arbeitet zuerst in A, dann C, dann B; gmail zuerst in C, dann B.
+Spur C (stand_c.txt, sperre_c.json): App, Code, alle Kontrollen. gmail arbeitet zuerst in C, dann B, dann A; web.de ist pausiert (PAUSE).
 Haben die eigenen Spuren nichts Freies oder ist eine fremde seit 2 h still, hilft ein Konto dort aus.
 
   python3 lauf.py start <web.de|gmail>   rc 0 = dieser Lauf arbeitet · rc 3 = nichts tun, Sitzung sofort beenden
@@ -29,7 +29,8 @@ MERKER = os.path.join(tempfile.gettempdir(), "pruefung_spur")   # welche Spur di
 SPUREN = "ABC"
 SPERRE = {"A": "sperre.json", "B": "sperre_b.json", "C": "sperre_c.json"}
 STAND = {"A": "stand.txt", "B": "stand_b.txt", "C": "stand_c.txt"}
-EIGEN = {"web.de": "ACB", "gmail": "CB"}   # eigene Spuren je Konto, die erste freie zuerst (C ist der Engpass, 22.12.2026)
+EIGEN = {"web.de": "ACB", "gmail": "CBA"}   # eigene Spuren je Konto, die erste freie zuerst (C ist der Engpass, 22.12.2026)
+PAUSE = ("web.de",)   # Nutzer 24.12.2026: Limit von web.de, der Rest laeuft nur auf gmail; leeren = web.de arbeitet wieder mit
 ENDE = "2026-12-27T06:00:00+00:00"   # Wochenlimit web.de setzt dann zurueck
 ZWEIT = "2026-12-25T00:00:00+00:00"  # ab hier nur noch Zweitpruefung und Schluss
 SPAET = "2026-12-27T00:00:00+00:00"  # ab hier nur noch LG1, FS1, X19, danach CG
@@ -318,7 +319,7 @@ def probe():
         ("web.de", sp({}, {}, {}), w("ABC"), "A"), ("gmail", sp({}, {}, {}), w("ABC"), "C"), ("gmail", sp(an, aus, an), w("ABC"), "B"), ("gmail", sp(aus, aus, aus), w("AB"), "B"),
         ("web.de", sp(an, an, aus), w("ABC"), "C"), ("web.de", sp(an, aus, an), w("ABC"), "B"), ("web.de", sp(aus, aus, an), w("BC"), "B"), ("web.de", sp(an, an, an), w("ABC"), None), ("web.de", sp(an, tot, an), w("ABC"), "B"),
         ("web.de", sp(s(1.5, True), an, an), w("ABC"), "A"), ("web.de", sp(aus, aus, aus), w("BC"), "C"), ("web.de", sp(aus, aus, aus), w("B"), "B"),
-        ("gmail", sp(aus, aus, aus), w("AC"), "C"), ("gmail", sp(aus, aus, an), w("A"), "A"), ("gmail", sp(an, aus, aus), w("AC"), "C"), ("gmail", sp(an, an, aus), w("ABC"), "C"), ("gmail", sp(an, an, an), w("ABC"), None), ("gmail", sp(aus, an, an), w("ABC"), None),
+        ("gmail", sp(aus, aus, aus), w("AC"), "C"), ("gmail", sp(aus, aus, an), w("A"), "A"), ("gmail", sp(an, aus, aus), w("AC"), "C"), ("gmail", sp(an, an, aus), w("ABC"), "C"), ("gmail", sp(an, an, an), w("ABC"), None), ("gmail", sp(aus, an, an), w("ABC"), "A"),
         ("gmail", sp(tot, an, an), w("ABC"), "A"), ("web.de", sp({}, {}, {}), w(""), None),
     ]
     falsch = [f for f in faelle if spur_fuer(f[0], f[1], f[2], j) != f[3]]
@@ -384,6 +385,8 @@ def main(a):
             grund = "alles fertig (Datei SCHLUSS)"
         elif jetzt >= zeit(ENDE):
             grund = "Pruefzeitraum vorbei"
+        elif a[1] in PAUSE:
+            grund = f"Konto {a[1]} ist pausiert, der Rest laeuft ueber das andere Konto (Nutzer 24.12.2026)"
         else:
             spur = spur_fuer(a[1], sperren, arbeit(jetzt, a[1]), jetzt)
             grund = "alle Spuren sind besetzt oder haben gerade nichts Freies"

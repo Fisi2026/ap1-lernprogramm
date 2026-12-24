@@ -15,6 +15,7 @@ Unklares kommt nach `offen.md`, dann weiter.
 - Opus prüft und schreibt, Sonnet prüft jeden Fund und jede Änderung gegen.
 - Das Wochenlimit beider Konten darf ganz verbraucht werden, und es soll so schnell wie möglich fertig werden, ohne Abstriche an der Qualität (22.12.2026).
   Darum arbeiten drei Spuren gleichzeitig (Abschnitt 2); fällt ein Konto aus, übernimmt das andere (regelt `lauf.py`).
+- **Der Rest läuft nur auf gmail** (24.12.2026, web.de am Limit): gmail arbeitet in allen drei Spuren, `lauf.py start web.de` gibt 3 zurück (`PAUSE` in `lauf.py`).
 - Eine Handy-Nachricht am Tag. Sind alle Pakete fertig: Zweitprüfung und Schluss (Abschnitt 6).
 
 ## 2. Ablauf eines Laufs
@@ -22,9 +23,9 @@ Unklares kommt nach `offen.md`, dann weiter.
 **Drei Spuren** laufen gleichzeitig, jede mit eigener Liste und Sperre:
 | Spur | Dateien | Inhalt | zuerst |
 |---|---|---|---|
-| A | `stand.txt`, `sperre.json` | Fragen, Rechenwege, neue Fragen, ein Teil der Tipps, Tests und Vergleich (CR1, GV1, X06) | web.de |
-| B | `stand_b.txt`, `sperre_b.json` | Lehrtext, Recherche, Stichprobe, Listen, Tipps, Werkzeuge (WK1) | gmail oder web.de, wenn C besetzt ist |
-| C | `stand_c.txt`, `sperre_c.json` | Bewertung, App, Code, Sicherheit, alle Kontrollen | gmail, sonst web.de |
+| A | `stand.txt`, `sperre.json` | Fragen, Rechenwege, neue Fragen, ein Teil der Tipps, Tests und Vergleich (CR1, GV1, X06) | gmail, wenn C und B besetzt sind oder nichts Freies haben |
+| B | `stand_b.txt`, `sperre_b.json` | Lehrtext, Recherche, Stichprobe, Listen, Tipps, Werkzeuge (WK1) | gmail, wenn C besetzt ist oder nichts Freies hat |
+| C | `stand_c.txt`, `sperre_c.json` | Bewertung, App, Code, Sicherheit, alle Kontrollen | gmail |
 
 `lauf.py start` weist die Spur zu, alle weiteren Befehle kennen sie. Wo unten „`stand.txt`“ steht, ist die Datei der eigenen Spur gemeint; Stand- und Sperrdateien der
 anderen Spuren nie von Hand ändern. Abhängigkeiten kennt `lauf.py` (`BRAUCHT`), darum kann es Pakete überspringen. Steht eine Voraussetzung auf `klemmt`, ihr Ergebnis nicht annehmen: im eigenen Paket kurz selbst messen, sonst
