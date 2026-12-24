@@ -2806,3 +2806,23 @@ M08-339	berichtigt	Z413: Natürliche Person haftet mit Geschäfts- und Privatver
 M08-364	berichtigt	Z413: Anfrage bindet niemanden; der Fachausdruck „Aufforderung zur Abgabe eines Angebots“ zählt jetzt.
 M08-365	bestaetigt	Z413: Bestimmte Person, Zugang, vollständig und verbindlich, dazu die Frist gegen endlose Bindung; der Zeitungsprospekt bekommt nur die Hälfte.
 M08-610	berichtigt	Z413: Pflichten nach §§ 14 bis 17 BBiG stimmen; eine richtige Antwort verlor „Werkzeug“, weil der Satz davor mit „nicht“ endete, im Bewerter behoben.
+M03-995	bestaetigt	Z417: Kauf 20.700 €, Miete 25.200 €, Unterschied 4.500 € nachgerechnet; Wartung nur für ein Jahr ergibt 9.900 € wie in der Erklärung.
+M03-996	bestaetigt	Z417: 72.000.000 Byte sind 68,66 MiB; der genannte Fehler mit einmal 1.000 ergibt 70,31.
+M03-997	bestaetigt	Z417: 8.760 h, 1.051,2 kWh und 336,38 € nachgerechnet; ohne Umrechnung in kW kommt 336.384 € heraus.
+M03-998	bestaetigt	Z417: 360.000 Mbit, 3.600 s, 60 min; Umrechnungen stehen in der Frage, daher eindeutig.
+M04-030	bestaetigt	Z417: Abgrenzungs- und Musskriterien stimmen; „Ausschlusskriterien“ bleibt draußen, weil es auch K.-o.-Kriterien heißt.
+M04-052	berichtigt	Z417: Vier Diagnosebefehle stimmen; die Erklärung sagte zu viel über den Ping zum Gateway, zwei Sätze berichtigt.
+M04-053	berichtigt	Z417: ipconfig /all, /release, /renew, /flushdns stimmen; „| more“ zählt jetzt wie bei M04-590.
+M04-058	berichtigt	Z417: 4 Bit, /28, 240, 14 Hosts und .96 nachgerechnet; „.96“, „vier Bits“ und die ganze Maske zählen jetzt.
+M04-121	berichtigt	Z417: Netz- und Hostanteil, CIDR und 10.0.0.0 stimmen; Netzpräfix, Rechneranteil und Schrägstrich ergänzt.
+M04-231	berichtigt	Z417: alias und unalias in der Bash ausgeführt; Schreibweise mit Backslash und Hochkommas ergänzt.
+M04-590	bestaetigt	Z417: Freigeben, neu anfordern, anzeigen: drei eindeutige ipconfig-Schalter, auch mit Bindestrich erkannt.
+M04-805	berichtigt	Z417: Startwert w[0] und Vergleich größer stimmen; „max := w[0]“ zählt jetzt.
+M04-806	bestaetigt	Z417: Grenze >= 500 und Faktor 0,1 stimmen; Probe mit 600 € ergibt 540 €.
+M04-807	berichtigt	Z417: and statt or und der Zähler je Durchlauf stimmen; „3 > versuche“ und := ergänzt.
+M04-808	berichtigt	Z417: Zählen im if und Teilen durch anzahl stimmen, Probe ergibt 21; „anzahl := anzahl + 1“ ergänzt.
+M04-809	berichtigt	Z417: Startwert -1 und Grenze i < n stimmen; „n > i“ und „position := -1“ ergänzt.
+M04-912	berichtigt	Z417: Die ARP-Teilaufgabe nennt kein Betriebssystem, ip neigh und arp -n zählen jetzt; dazu weitere Formen von tracert und ipconfig /renew.
+M04-913	berichtigt	Z417: route print, netstat -an und flushdns stimmen; „route print -4“ zeigt die IPv4-Routingtabelle und zählt jetzt.
+M04-914	berichtigt	Z417: ip a, ping -c 4 und ip r stimmen; Farb- und Kurzausgabe von ip und ping -4 ergänzt.
+M04-917	berichtigt	Z417: getmac, tasklist und systeminfo stimmen; Get-Process und Get-ComputerInfo zählen jetzt.

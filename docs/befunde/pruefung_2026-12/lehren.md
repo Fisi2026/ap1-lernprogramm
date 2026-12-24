@@ -189,3 +189,5 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - erledigt (Z409): M04-322 fragt jetzt auch nach Hostname und Dienst.
 - **Kurzes Synonym trifft über den Wortanfang ein Alltagswort** (Z409: „Berechtigungen“ hat das Synonym „rechte“, das traf „Rechner“ und „Rechnung“): Behoben. Unsinnige Antworten mit Alltagswörtern des Themas mitmessen. Andere kurze Synonyme noch nicht nachgesucht.
 - **„nicht“ am Satzende verneinte das nächste Wort** (Z413: M08-610): Behoben für „nicht“ mit Satzzeichen. „nie“, „keine“ und Zahlen nach Klammern gelten weiter wie vorher.
+- **Teilaufgabe ohne Betriebssystem** (Z417: M04-912 „Zeige die ARP-Tabelle“): Nennen die Nachbarteile „unter Windows“, dieser aber nicht, ist auch der Linux-Befehl richtig. Poolweit noch nicht nachgesucht.
+- **Gleiche Teilaufgabe, verschiedene Listen** (Z417: M04-912 gegen M04-052 und M04-590): Vor dem Ergänzen die angenommenen Befehle derselben Aufgabe in anderen Fragen vergleichen. Noch offen: M04-978 nimmt `Get-Process` und `Get-ComputerInfo` nicht an, M04-976 kein `Get-NetNeighbor` (beide in Z418).

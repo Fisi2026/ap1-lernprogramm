@@ -250,3 +250,5 @@
 - Z409, bekannte Grenzen (keine Entscheidung nötig), falsche Antwort bekommt volle Punkte vorgeschlagen: M04-303 (Seiten vertauscht), M04-322 (Reihenfolge oder Zweck der Befehle vertauscht).
 - Z409: M05-005 hat jetzt einen Kernpunkt für Ausstattung und Ergonomie; das ersetzt die Empfehlung „so lassen“ aus Z304. Verlangt bleiben 5 Nennungen.
 - Z413, bekannte Grenzen (keine Entscheidung nötig), falsche Antwort bekommt volle Punkte vorgeschlagen: M08-112, M08-311, M08-312 (Seiten vertauscht), M08-309 („Eigenkapitalquote sinkt“).
+- Z417, bekannte Grenzen (keine Entscheidung nötig), falsche Antwort bekommt volle Punkte vorgeschlagen, die App zeigt sie als unsicher: M04-807 (zusätzliche Zeile setzt den Zähler zurück), M04-808 (Zähler außerhalb des if oder Startwert 1), M04-809 (Start mit i = 1).
+- Z417: M04-913 nimmt jetzt `route print -4` und `route -4 print` an; die Schreibweise ist angenommen (Hilfetext von `route`), keine Fundstelle gelesen. Empfehlung: so lassen.

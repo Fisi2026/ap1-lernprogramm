@@ -2528,7 +2528,7 @@
       }
     ],
     "erklaerungKurz": "Von innen nach außen: erst Loopback, dann Gateway, dann Namensauflösung, dann der Weg ins Internet. Jeder Schritt grenzt den Fehler weiter ein.",
-    "erklaerungLang": "Die Reihenfolge ist der eigentliche Inhalt der Aufgabe – sie halbiert bei jedem Schritt den Suchraum.\n• Der Loopback prüft den eigenen Netzwerk-Stack. Schlägt er fehl, liegt der Fehler im Rechner selbst und kein weiterer Test hilft.\n• Das Gateway prüft die Verbindung im lokalen Netz. Antwortet es, sind Kabel, Switch und IP-Konfiguration in Ordnung.\n• Die Namensauflösung ist die häufigste Ursache für „Internet geht nicht“, obwohl alles erreichbar ist: Antwortet der DNS-Server nicht, scheitert der Browser, während ein Ping auf eine IP-Adresse durchgeht.\n• Der Weg der Pakete zeigt, an welcher Station es abbricht – nur sinnvoll, wenn die drei Schritte davor sauber waren.\nMerke: Erst innen, dann außen. Wer mit dem letzten Schritt anfängt, misst ein Ergebnis ohne zu wissen, was es bedeutet.",
+    "erklaerungLang": "Die Reihenfolge ist der eigentliche Inhalt der Aufgabe – jeder Schritt grenzt die Fehlerstelle weiter ein.\n• Der Loopback prüft den eigenen Netzwerk-Stack. Schlägt er fehl, liegt der Fehler im Rechner selbst und kein weiterer Test hilft.\n• Das Gateway prüft die Verbindung im lokalen Netz. Antwortet es, funktionieren Kabel, Switch und eigene IP-Adresse. Ob Gateway und DNS-Server richtig eingetragen sind, zeigt der Test nicht.\n• Die Namensauflösung ist die häufigste Ursache für „Internet geht nicht“, obwohl alles erreichbar ist: Antwortet der DNS-Server nicht, scheitert der Browser, während ein Ping auf eine IP-Adresse durchgeht.\n• Der Weg der Pakete zeigt, an welcher Station es abbricht – nur sinnvoll, wenn die drei Schritte davor sauber waren.\nMerke: Erst innen, dann außen. Wer mit dem letzten Schritt anfängt, misst ein Ergebnis ohne zu wissen, was es bedeutet.",
     "verweis": "Modul 04, Abschnitt 4.5 – Systematische Netzwerk-Fehlersuche",
     "tipp": "Überlege je Schritt, was du wissen willst: Antwortet ein Ziel, wird ein Name aufgelöst, oder welchen Weg nehmen die Pakete?",
     "wissenspunkt": {
@@ -2554,7 +2554,8 @@
       {
         "prompt": "Zeige die vollständige IP-Konfiguration inklusive DHCP-Server und Lease-Zeiten an.",
         "akzeptiert": [
-          "ipconfig /all"
+          "ipconfig /all",
+          "ipconfig /all | more"
         ]
       },
       {
@@ -2810,7 +2811,9 @@
     "luecken": [
       [
         "4",
-        "vier"
+        "vier",
+        "vier Bits",
+        "vier Bit"
       ],
       [
         "28",
@@ -2818,14 +2821,17 @@
       ],
       [
         "240",
-        ".240"
+        ".240",
+        "255.255.255.240"
       ],
       [
         "14",
         "vierzehn"
       ],
       [
-        "96"
+        "96",
+        ".96",
+        "192.168.100.96"
       ]
     ],
     "erklaerungKurz": "12 Subnetze → 2^4 = 16 ≥ 12 → 4 Bits → /28, Maske .240, 2^4 − 2 = 14 Hosts (genug für 9 Geräte). Das 7. Subnetz beginnt bei 6 × 16 = .96.",
@@ -4698,7 +4704,9 @@
         "Netz-Anteil",
         "Netz-ID",
         "Netzwerk-ID",
-        "Netz-ID (Netzanteil)"
+        "Netz-ID (Netzanteil)",
+        "Netzpräfix",
+        "Netzwerkpräfix"
       ],
       [
         "Hostanteil",
@@ -4708,7 +4716,8 @@
         "Host-ID",
         "Hostteil",
         "Host-Teil",
-        "Geräteteil"
+        "Geräteteil",
+        "Rechneranteil"
       ],
       [
         "CIDR",
@@ -4716,7 +4725,10 @@
         "Präfix",
         "Präfixnotation",
         "Präfix-Notation",
-        "Slash"
+        "Slash",
+        "Schrägstrich",
+        "CIDR-Notation",
+        "CIDR-Schreibweise"
       ],
       [
         "10.0.0.0",
@@ -6973,7 +6985,8 @@
         "prompt": "Lege den Kurznamen ll an, der ls -l ausführt.",
         "akzeptiert": [
           "alias ll='ls -l'",
-          "alias 'll=ls -l'"
+          "alias 'll=ls -l'",
+          "alias ll=ls\\ -l"
         ]
       },
       {
@@ -6986,7 +6999,8 @@
       {
         "prompt": "Entferne den Kurznamen ll wieder.",
         "akzeptiert": [
-          "unalias ll"
+          "unalias ll",
+          "unalias 'll'"
         ]
       }
     ],
@@ -11394,7 +11408,8 @@
         "id": "c1",
         "soll": [
           "max = w[0]",
-          "max = w[n - 1]"
+          "max = w[n - 1]",
+          "max := w[0]"
         ],
         "punkte": 2
       },
@@ -11558,7 +11573,9 @@
           "while (not ok and versuche <= 2)",
           "while versuche < 3 && ok == false",
           "while versuche < 3 && !ok",
-          "while ok == false && versuche < 3"
+          "while ok == false && versuche < 3",
+          "while 3 > versuche and ok == false",
+          "while ok == false and 3 > versuche"
         ],
         "punkte": 2
       },
@@ -11568,7 +11585,8 @@
           "versuche = versuche + 1",
           "versuche = 1 + versuche",
           "versuche += 1",
-          "versuche++"
+          "versuche++",
+          "versuche := versuche + 1"
         ],
         "punkte": 2
       }
@@ -11606,7 +11624,8 @@
           "anzahl = anzahl + 1",
           "anzahl = 1 + anzahl",
           "anzahl += 1",
-          "anzahl++"
+          "anzahl++",
+          "anzahl := anzahl + 1"
         ],
         "punkte": 2
       },
@@ -11650,7 +11669,8 @@
       {
         "id": "c1",
         "soll": [
-          "position = -1"
+          "position = -1",
+          "position := -1"
         ],
         "punkte": 1
       },
@@ -11683,7 +11703,9 @@
           "while (position = -1) and (i <= n - 1)",
           "while (position = -1 and i <= n - 1)",
           "while i < n && position == -1",
-          "while position == -1 && i < n"
+          "while position == -1 && i < n",
+          "while position == -1 and n > i",
+          "while n > i and position == -1"
         ],
         "punkte": 2
       }
@@ -12515,7 +12537,14 @@
         "akzeptiert": [
           "tracert 8.8.8.8",
           "tracert -d 8.8.8.8",
-          "pathping 8.8.8.8"
+          "pathping 8.8.8.8",
+          "tracert -4 8.8.8.8",
+          "tracert -h 30 8.8.8.8",
+          "tracert -d -h 30 8.8.8.8",
+          "pathping -n 8.8.8.8",
+          "Test-NetConnection 8.8.8.8 -TraceRoute",
+          "Test-NetConnection -ComputerName 8.8.8.8 -TraceRoute",
+          "tnc 8.8.8.8 -TraceRoute"
         ]
       },
       {
@@ -12523,13 +12552,25 @@
         "akzeptiert": [
           "arp -a",
           "arp -g",
-          "arp -a -v"
+          "arp -a -v",
+          "arp -n",
+          "ip neigh",
+          "ip neighbour",
+          "ip neighbor",
+          "ip neigh show",
+          "ip n",
+          "Get-NetNeighbor"
         ]
       },
       {
         "prompt": "Fordere unter Windows eine neue IP-Adresse vom DHCP-Server an (erst freigeben ist nicht nötig – nur neu anfordern).",
         "akzeptiert": [
-          "ipconfig /renew"
+          "ipconfig /renew",
+          "ipconfig /renew *",
+          "ipconfig /renew \"Ethernet\"",
+          "ipconfig /renew Ethernet",
+          "ipconfig /renew \"WLAN\"",
+          "ipconfig /renew WLAN"
         ]
       }
     ],
@@ -12562,7 +12603,9 @@
           "route print",
           "netstat -r",
           "netstat -rn",
-          "Get-NetRoute"
+          "Get-NetRoute",
+          "route print -4",
+          "route -4 print"
         ]
       },
       {
@@ -12624,7 +12667,12 @@
           "ip -br addr",
           "ip -br address",
           "ip -br addr show",
-          "ip -c a"
+          "ip -c a",
+          "ip -c addr",
+          "ip -brief a",
+          "ip -brief addr",
+          "ip -brief address",
+          "ip a sh"
         ]
       },
       {
@@ -12632,7 +12680,8 @@
         "akzeptiert": [
           "ping -c 4 8.8.8.8",
           "ping -c4 8.8.8.8",
-          "ping -n -c 4 8.8.8.8"
+          "ping -n -c 4 8.8.8.8",
+          "ping -4 -c 4 8.8.8.8"
         ]
       },
       {
@@ -12652,7 +12701,9 @@
           "ip -4 r",
           "ip -4 route",
           "ip -4 route show",
-          "ip -4 route list"
+          "ip -4 route list",
+          "ip -c r",
+          "ip -c route"
         ]
       }
     ],
@@ -12795,7 +12846,9 @@
           "getmac /fo table",
           "getmac /fo csv",
           "getmac /v /fo list",
-          "getmac /v"
+          "getmac /v",
+          "getmac /v /fo csv",
+          "getmac /v /fo table"
         ]
       },
       {
@@ -12806,7 +12859,8 @@
           "tasklist /svc",
           "tasklist /fo table",
           "tasklist /fo list",
-          "tasklist /fo csv"
+          "tasklist /fo csv",
+          "Get-Process"
         ]
       },
       {
@@ -12815,7 +12869,8 @@
           "systeminfo",
           "systeminfo /fo list",
           "systeminfo /fo table",
-          "systeminfo /fo csv"
+          "systeminfo /fo csv",
+          "Get-ComputerInfo"
         ]
       }
     ],
