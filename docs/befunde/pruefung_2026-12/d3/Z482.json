@@ -1,0 +1,1757 @@
+{
+ "M02-101": {
+  "blind": "Gesamtlistenpreis 1.800,00 €, Zieleinkaufspreis 1.530,00 €, Bareinkaufspreis 1.484,10 €, Bezugspreis 1.529,10 €.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Gesamtlistenpreis: 10 x 180 € = 1.800,00 €",
+      "Zieleinkaufspreis: 1.800,00 € - 15 % Rabatt (270,00 €) = 1.530,00 €",
+      "Bareinkaufspreis: 1.530,00 € - 3 % Skonto (45,90 €) = 1.484,10 €",
+      "Bezugspreis: 1.484,10 € + 45,00 € Lieferkosten = 1.529,10 €"
+     ],
+     "ergebnis": "1.529,10 €"
+    },
+    "a": {
+     "zeilen": [
+      "Gesammtlistenpreis: 10 x 180 € = 1.800,00 €",
+      "Zieleinkaufpreis: 1.800,00 € - 15 % Rabat (270,00 €) = 1.530,00 €",
+      "Bareinkaufsprei: 1.530,00 € - 3 % Skonot (45,90 €) = 1.484,10 €",
+      "bezugspreis: 1.484,10 € + 45,00 € Liefekosten = 1.529,10 €"
+     ],
+     "ergebnis": "1.529,10 €"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "LP gesamt = 180 * 10 = 1800 EUR",
+      "ZEP = 1800 * 0,85 = 1530 EUR",
+      "BEP = 1530 * 0,97 = 1484,10 EUR",
+      "BP = 1484,10 + 45 = 1529,10 EUR"
+     ],
+     "ergebnis": "Bezugspreis 1529,10 EUR"
+    },
+    "a": {
+     "zeilen": [
+      "LP gesmt = 180 * 10 = 1800 Eur",
+      "ZEP = 1800 * 0,85 = 1530 Eur",
+      "BEP = 1530 * 0,97 = 1484,10 Eur",
+      "BP = 1484,10 +45 = 1529,10 Eur"
+     ],
+     "ergebnis": "Bezugpsreis 1529,10 Euro"
+    },
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "also 10 Stück mal 180 sind 1800 € Liste",
+      "dann Rabatt weg, 15 Prozent sind 270, bleibt 1530 € (Ziel)",
+      "Skonto nochmal 3 % von den 1530, das sind 45,90, also bar 1484,10 €",
+      "Lieferung 45 € drauf -> 1529,10 € Bezug"
+     ],
+     "ergebnis": "1529,10 €"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Gesamtlistenpreis: 10 x 180 € = 1.800 €",
+      "Zieleinkaufspreis: 1.800 € - 15 % = 1.530 €",
+      "Bareinkaufspreis: 1.530 € - 3 % von 1.800 € (54 €) = 1.476 €",
+      "Bezugspreis: 1.476 € + 45 € = 1.521 €"
+     ],
+     "ergebnis": "1.521,00 €"
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Gesamtlistenpreis: 10 x 180 € = 1.800 €",
+      "Zieleinkaufspreis: 1.800 € - 15 % = 1.530 €",
+      "Bareinkaufspreis: (1.530 € + 45 €) - 3 % Skonto = 1.527,75 €",
+      "Bezugspreis: 1.527,75 €"
+     ],
+     "ergebnis": "1.527,75 €"
+    },
+    "punkte": 0.5
+   }
+  ]
+ },
+ "M02-114": {
+  "blind": "Ein Anbieter verkauft seine Produkte parallel über mehrere Vertriebskanäle (z. B. Ladengeschäft, Onlineshop, Telefon, Außendienst), um mehr Kunden zu erreichen.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Beim Multi-Channel-Vertrieb verkauft ein Unternehmen seine Produkte gleichzeitig über mehrere Vertriebskanäle, zum Beispiel Ladengeschäft, Onlineshop und Außendienst, um mehr Kunden zu erreichen.",
+    "a": "Beim Multi-Chanel-Vertrieb verkauft ein Unternemen seine Produkte gleichzeitg über mehrere Vertriebskanäle, zum beispiel Ladengeschäft, Onlinshop und Außendienst, um mehr Kunden zu erreichen.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Mehrkanalvertrieb bedeutet, dass ein Anbieter verschiedene Absatzwege parallel nutzt (z. B. Filiale, Webshop, Telefon), sodass der Kunde wählen kann, wo er kauft.",
+    "a": "Mehrkanalvetrieb bedeutet, das ein Anbieter verschidene Absatzwege paralel nutzt (z.B. Filliale, Webshop, Telefon) sodass der Kunde wählen kann wo er kauft",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Also man vertickt das Zeug halt nicht nur auf einem Weg. Laden, Online-Shop, Hotline, Vertreter, alles parallel am laufen. Kunde sucht sich Channel aus. Mehr Reichweite so.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Beim Multi-Channel-Vertrieb werden alle Kanäle vollständig miteinander verknüpft, sodass der Kunde während eines Kaufs nahtlos zwischen Online und Filiale wechselt. Ohne diese Verzahnung ist es kein Multi-Channel.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "Multi-Channel-Vertrieb heißt, dass ein Unternehmen viele verschiedene Produkte über einen Kanal, z. B. den Onlineshop, an mehrere Kundengruppen verkauft.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: bekannt aus Z302. Die Bewertung liest nicht, worauf sich „verschiedene“ bezieht; der Satz nennt „verschiedene Produkte über einen Kanal“ und enthält alle Fachwörter."
+ },
+ "M02-115": {
+  "blind": "Offene Fragen (W-Fragen) zu Nutzern, Druckvolumen und Anforderungen.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Wer soll den Drucker nutzen und von welchen Arbeitsplätzen aus?",
+     "Wie viele Seiten drucken Sie durchschnittlich pro Monat?",
+     "Welche Funktionen und Anforderungen muss der Drucker erfüllen, zum Beispiel beim Schutz vertraulicher Mandantendaten?"
+    ],
+    "a": [
+     "Wer soll den Druker nutzen und von welchen Arbeitsplätzen aus",
+     "Wie viele Seiten druken Sie durschnittlich pro Monat?",
+     "Welche Funktionen und Anfoderungen muss der Drucker erfüllen, zum beispiel beim Schutz vertraulicher Mandantendatn?"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Wie viele Personen arbeiten mit dem Gerät und wie sind diese im Büro verteilt?",
+     "Wie sieht Ihr Druckaufkommen an einem typischen Tag aus?",
+     "Was ist Ihnen beim neuen Drucker besonders wichtig?"
+    ],
+    "a": [
+     "Wie viele Personen arbeiten mit dem Gerät und wie sind diese im Büro vereilt?",
+     "Wie siet Ihr Druckaufkomen an einem typischen Tag aus",
+     "Was ist ihnen beim neuen Drucker besonders wichig?"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Und wer hängt da so alles dran, also wer druckt damit?",
+     "Volumen mäßig, was geht da so raus im Monat?",
+     "Was muss das Teil können, so Features wie Scan, Duplex und so?"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Nutzen mehrere Mitarbeiter den Drucker?",
+     "Drucken Sie mehr als 1000 Seiten im Monat?",
+     "Brauchen Sie Farbdruck und Scanfunktion?"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Wer wird den Drucker hauptsächlich nutzen?",
+     "Sie wollen doch sicher einen Laserdrucker, oder?",
+     "Reicht Ihnen unser Standardmodell?"
+    ],
+    "punkte": 0.33
+   }
+  ]
+ },
+ "M02-202": {
+  "blind": "Direktvertrieb ist der Verkauf vom Hersteller direkt an den Endkunden ohne Zwischenhändler; Beispiel Hersteller-Onlineshop, Vorteil höhere Marge/Kundenkontakt, Nachteil hoher Aufwand.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Beim Direktvertrieb verkauft der Hersteller ohne Zwischenhändler direkt an den Endkunden. Beispiel: eigener Onlineshop eines PC-Herstellers. Vorteil: höhere Marge, weil keine Handelsspanne anfällt. Nachteil: hoher eigener Aufwand für Vertrieb und Logistik.",
+    "a": "Beim Direktvertieb verkauft der Hersteller ohne Zwischenhändler direkt an den Endkunden. Beispiel: eigner Onlineshop eines PC-Herstellers. Vorteil: höhere Marge weil keine Handelspanne anfällt. Nachteil: hoher eigener Aufwand für Vertireb und Logistik.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Direktvertrieb bedeutet Absatz ohne Handelsstufen, der Anbieter liefert selbst an den Verbraucher bzw. Nutzer. Beispiel: Außendienst eines Softwareherstellers. Vorteil: direkter Kundenkontakt und Feedback. Nachteil: begrenzte Reichweite und hohe Personalkosten.",
+    "a": "direktvertrieb bedeutet Absatz ohne Handelstufen, der Anbieter liefert selbst an den Verbraucher bzw Nutzer. Beispiel: Aussendienst eines Softwarherstellers. Vorteil: direkter Kundenkontakt und Feedbak. Nachteil: begrentze Reichweite und hohe Personalkosten.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Hersteller verkauft selber an Kunde, kein Händler dazwischen. So wie Dell mit seinem Online-Shop. Pro: Marge bleibt komplett bei denen und man hat den Kunden direkt an der Strippe. Contra: muss alles selbst stemmen, Versand, Support, teuer halt.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Beim Direktvertrieb verkauft der Hersteller über Großhändler und Fachhändler an den Endkunden. Beispiel: Drucker aus dem Elektronikmarkt. Vorteil: große Reichweite. Nachteil: geringere Marge.",
+    "punkte": 0.4
+   },
+   {
+    "art": "aehnlich",
+    "a": "Beim Direktvertrieb verkauft der Hersteller ohne Zwischenhändler direkt an den Kunden. Beispiel: Hersteller-Onlineshop. Vorteil: sehr große Reichweite ohne eigenen Aufwand, da der Handel die Logistik übernimmt. Nachteil: kaum Kontakt zum Kunden.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: Vorteil und Nachteil vertauscht („große Reichweite“, „kaum Kontakt“). Die Bewertung kennt die Seite nicht; die Begriffe zu streichen kostete richtige Antworten."
+ },
+ "M02-205": {
+  "blind": "Nur wenn der Bedarf vollständig erfasst ist, passt die Lösung; Fehler verursachen später teure Nacharbeit und Unzufriedenheit. Themen: Funktionen, Ist-Zustand, Budget/Termine.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Die Bedarfserhebung ist die Grundlage für Angebot und Umsetzung. Werden Anforderungen falsch oder unvollständig erfasst, entstehen später teure Nacharbeiten, Verzögerungen und unzufriedene Kunden, wodurch die Wertschöpfung sinkt. Themen: 1. gewünschte Funktionen der Lösung, 2. Ist-Zustand wie vorhandene Hardware, Software und Netzwerk, 3. Rahmenvorgaben wie Budget und Termin.",
+    "a": "Die Bedarfserhbung ist die Grundlage für Angebot und Umsetzung. Werden Anforderungen falsch oder unvollständg erfasst, entsthen später teure Nacharbeiten, Verzögerungen und unzufridene Kunden, wodurch die Wertschöpfung sinkt. Themen: 1. gewünschte Funktionen der Lösung, 2. Ist-Zustand wie vorhandene Hardware, Software und Netzwek, 3. Rahmenvorgaben wie Budget und Termin",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Nur wer den Bedarf genau kennt, kann eine passende Lösung anbieten, die dem Kunden echten Nutzen bringt und ohne kostspielige Korrekturen umgesetzt wird. Fragen zu: Was soll das System leisten (z. B. zentrale Datensicherung)? Wie sieht die aktuelle IT-Umgebung aus? Welches Budget und welche Frist gibt es?",
+    "a": "Nur wer den Bedarf genau kent, kann eine passende Lösung anbieten die dem Kunden echten Nutzen bringt und one kostspielige Korekturen umgesetzt wird. Fragen zu: Was soll das Sytem leisten (z.B. zentrale Datensicherung)? Wie sieht die aktuele IT-Umgebung aus? Welches Budget und welche Frist gibt es?",
+    "punkte": 0.83,
+    "punkteSauber": 0.83
+   },
+   {
+    "art": "holprig",
+    "a": "Wenn man am Anfang schlampt, baut man am Kunden vorbei. Dann Rework, Kosten hoch, Marge weg, Kunde sauer. Also sauber nachfragen. Themen: was soll das Ding können (Features), was ist schon da (Ist-Stand, alte Server usw.), und die Constraints: Budget, Deadline.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Eine sorgfältige Bedarfserhebung ist wichtig, damit man dem Kunden möglichst viele Produkte verkaufen kann und so der Umsatz steigt. Themen: Funktionen der Lösung, private Interessen des Einkäufers und die Marktpreise der Konkurrenz.",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ohne Bedarfserhebung passt die Lösung nicht, und Nacharbeit kostet Geld, was die Wertschöpfung mindert. Themen: gewünschte Funktionen, Budget und Liefertermin.",
+    "punkte": 0.67
+   }
+  ]
+ },
+ "M02-207": {
+  "blind": "Agenda, Lösungsvorschlag, Varianten, nächsten Schritte.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Agenda",
+     "Lösungsvorschlag",
+     "Lösungsvarianten",
+     "nächsten Schritte"
+    ],
+    "a": [
+     "Agneda",
+     "Lösungsvorschlg",
+     "Lösungsvariaten",
+     "nächsten Schrite"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Gliederung",
+     "Lösungsansatz",
+     "Angebotsvarianten",
+     "Handlungsaufforderungen"
+    ],
+    "a": [
+     "Gliedrung",
+     "Lösungsansaz",
+     "Angebotsvarianen",
+     "Handlungsauforderungen"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Agenda (also der Ablaufplan)",
+     "Lösungs-Vorschlag von uns",
+     "Optionen",
+     "next Steps"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Zusammenfassung",
+     "Lösungsvorschlag",
+     "Varianten",
+     "nächsten Schritte"
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Agenda",
+     "Preis",
+     "Referenzen",
+     "Kontaktdaten"
+    ],
+    "punkte": 0.25
+   }
+  ],
+  "grund": "Der Prüfling setzt Zusätze in die Lücken („Agenda (also der Ablaufplan)“, „von uns“). „Agenda“ und „Lösungsvorschlag“ allein zählen."
+ },
+ "M02-305": {
+  "blind": "Teilnutzwert = Gewichtung mal Punktwert je Kriterium und Alternative; Gesamtnutzwert = Summe aller Teilnutzwerte einer Alternative. Die Gewichtung bildet die Bedeutung der Kriterien ab und beeinflusst die Rangfolge.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Der Teilnutzwert ist das Produkt aus Gewichtung und Punktbewertung eines Kriteriums für eine Alternative. Der Gesamtnutzwert ist die Summe aller Teilnutzwerte einer Alternative. Die Gewichtung ist wichtig, weil sie die Bedeutung der Kriterien ausdrückt und damit die Rangfolge der Alternativen entscheidend beeinflusst.",
+    "a": "Der Teilnutzwert ist das Produkt aus Gewichtung und Punktbewertug eines Kriteriums für eine Altenative. Der Gesamtnuztwert ist die summe aller Teilnutzwerte einer Alternative. Die Gewichtung ist wichtig weil sie die Bedeutung der Kriterien ausdrükt und damit die Rangfolge der Alternativen entscheidend beeinflust.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Teilnutzwert: Punkte mal Gewicht, je Kriterium einzeln. Gesamtnutzwert: alle Teilnutzwerte einer Variante addiert, damit vergleicht man die Varianten. Ohne passende Gewichte würde Unwichtiges genauso zählen wie Wichtiges und es könnte die falsche Variante gewinnen.",
+    "a": "Teilnuzwert: Punkte mal Gewicht, je Kriterium einzeln. Gesamtnutzwert: alle Teilnutzwerte einer Variante adiert, damit vergleicht man die Varianten. Ohne passende Gewichte würde unwichtiges genauso zählen wie Wichtiges und es könnte die falshce Variante gewinnen",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Also Teilnutzwert ist so pro Kriterium, Score mal Gewichtung. Gesamt dann alles zusammengezählt pro Anbieter, höchster gewinnt. Gewichtung halt mega wichtig, weil z.B. Preis mehr zählt wie Farbe, sonst Ergebnis Quatsch.",
+    "punkte": 0.8
+   },
+   {
+    "art": "aehnlich",
+    "a": "Der Teilnutzwert ist die Punktzahl, die eine Alternative bei einem Kriterium bekommt. Der Gesamtnutzwert ist die Summe dieser Punkte. Die Gewichtung ist wichtig, damit alle Kriterien gleich stark zählen.",
+    "punkte": 0.6
+   },
+   {
+    "art": "aehnlich",
+    "a": "Der Teilnutzwert ist Gewichtung plus Punkte eines Kriteriums, der Gesamtnutzwert ist der Durchschnitt aller Alternativen. Die Gewichtung ist wichtig, weil sie zeigt, was am meisten kostet.",
+    "punkte": 0.6
+   }
+  ]
+ },
+ "M02-314": {
+  "blind": "Distributor = Großhändler zwischen Herstellern und Wiederverkäufern (Lager, Logistik, Finanzierung); Systemintegrator fügt Komponenten zu Gesamtlösungen für Endkunden zusammen (Beratung, Installation, Support).",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Ein IT-Distributor ist ein Großhändler, der Produkte vieler Hersteller einkauft, lagert und an Händler und Systemhäuser weiterverkauft, aber nicht an Endkunden. Ein IT-Systemintegrator verbindet Hard- und Software zu einer passenden Gesamtlösung für den Endkunden und übernimmt Beratung, Installation und Support.",
+    "a": "Ein IT-Distributer ist ein Großhändler, der Produkte vieler Hersteller einkauft, lagert und an Händler und Systemhäuser weiterverkauft, aber nicht an Endkunden. Ein IT-Systemintegartor verbindet Hard- und Software zu einer passenden Gesamtlösung für den Endkuden und übernimmt Beratung, Instalation und Support.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Der Distributor bildet die Zwischenstufe zwischen Hersteller und Wiederverkäufer und kümmert sich um Lagerhaltung, Logistik und Finanzierung. Der Systemintegrator steht am Ende der Kette beim Kunden: Er plant die IT-Lösung, integriert die Komponenten in die bestehende Umgebung und betreut sie.",
+    "a": "Der Distributor bildet die Zwischenstuffe zwischen Hersteller und Widerverkäufer und kümmert sich um Lagerhaltung, Logistk und Finanzierung. Der Systemintegrator steht am ende der Kette beim Kunden: er plant die IT-Lösung, integriert die Komponeten in die bestehende Umgebung und betreut sie",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Distri = Großhändler, holt palettenweise vom Hersteller, Lager, liefert an Systemhäuser, mit Endkunde nix zu tun. Systemintegrator dann der, wo beim Kunden alles zusammenbaut: Beratung, Setup, Server + Netzwerk + Software als eine Lösung, Support auch.",
+    "punkte": 0.8
+   },
+   {
+    "art": "aehnlich",
+    "a": "Der IT-Distributor berät den Endkunden, installiert die Systeme und integriert sie in dessen Umgebung. Der IT-Systemintegrator ist der Großhändler, der die Hardware vom Hersteller bezieht, lagert und an den Distributor liefert.",
+    "punkte": 0.6
+   },
+   {
+    "art": "aehnlich",
+    "a": "Beide verkaufen IT-Produkte an Endkunden. Der Distributor hat dabei das größere Lager und günstigere Preise, der Systemintegrator ist ein kleinerer Händler mit persönlicher Beratung beim Verkauf.",
+    "punkte": 0.6
+   }
+  ]
+ },
+ "M02-750": {
+  "blind": "Sach: Software läuft nicht, Ausfall; Selbstkundgabe: Stress; Beziehung: IT ist unzuverlässig; Appell: schnell beheben. Techniker hört mit dem Beziehungsohr, dekodiert also anders als gemeint; Reaktion mit Paraphrase, Gefühl spiegeln, Nachfrage, nächstem Schritt.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Vier-Ohren-Modell: Sachinhalt: Die Software funktioniert nicht und die Maschine steht. Selbstoffenbarung: Ich bin gestresst und unter Zeitdruck. Beziehung: Ich halte euch IT-Leute für unzuverlässig. Appell: Behebt die Störung schnell und dauerhaft. Der Techniker hört mit dem Beziehungsohr und fühlt sich angegriffen. Sender-Empfänger-Modell: Der Kunde ist Sender, der Techniker Empfänger; er dekodiert die Nachricht anders, als sie gemeint war, nämlich als persönlichen Vorwurf statt als Bitte um Hilfe. Deeskalierende Reaktion: \"Ich verstehe, dass Sie verärgert sind, weil die Maschine wieder steht. Habe ich richtig verstanden, dass der Fehler schon öfter aufgetreten ist? Ich prüfe jetzt als Erstes die Protokolle der Steuerungssoftware und gebe Ihnen in 30 Minuten Bescheid.\"",
+    "a": "Vier-Ohren-Modell: Sachinhalt: Die Software funktioniert nicht und die Maschine steht. Selbstoffenbahrung: Ich bin gestresst und unter Zeitdruck. Beziehung: Ich halte euch IT-Leute für unzuverlässg. Appell: Behebt die Störung schnell und dauerhaft. Der Techniker hört mit dem Beziehungsohr und fühlt sich angegriffen. Sender-Empfänger-Modell: Der Kunde ist Sender, der Techniker Empfänger; er dekodirt die Nachricht anders, als sie gemeint war, nämlich als persönlichen Vorwurf statt als Bitte um Hilfe. Deeskalierende Reaktion: \"Ich verstehe, dass Sie verärgert sind, weil die Maschine wieder steht. Habe ich richtig verstanden, dass der Fehler schon öfter aufgetreten ist? Ich prüfe jetzt als Erstes die Protokole der Steuerungssoftware und gebe Ihnen in 30 Minuten Bescheid.\"",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Sachebene: Es liegt wieder eine Störung vor, die Ausfallzeit an der Maschine verursacht. Selbstkundgabe: Ich bin frustriert und mache mir Sorgen um meine Produktion. Beziehungsebene: Ihr als IT bekommt das nicht in den Griff. Appellebene: Helfen Sie mir sofort! Der Techniker reagiert auf dem Beziehungsohr. Im Sender-Empfänger-Modell liegt die Störung beim Dekodieren: Der Empfänger entschlüsselt die Botschaft als Angriff, obwohl der Sender vor allem seinen Ärger über den Ausfall ausdrücken will. Aktives Zuhören: \"Sie sind verärgert, weil Ihnen schon wieder Produktionszeit verloren geht, das kann ich gut nachvollziehen. Was genau ist passiert, bevor die Software ausgefallen ist? Ich analysiere jetzt sofort den Fehler und sage Ihnen anschließend, wie wir weiter vorgehen.\"",
+    "a": "Sachebene: Es liegt wieder eine Störung vor, die Ausfalzeit an der Maschine verursacht. Selbstkundgabe: Ich bin frustiert und mache mir Sorgen um meine Produktion. Beziehungsebene: Ihr als IT bekommt das nicht in den Griff. Appellebene: Helfen Sie mir sofort! Der Techniker reagiert auf dem Beziehungsohr. Im Sender-Empfänger-Modell liegt die Störung beim Dekodieren: Der Empfänger entschlüselt die Botschaft als Angriff, obwohl der Sender vor allem seinen Ärger über den Ausfall ausdrücken will. Aktives Zuhören: \"Sie sind verärgert, weil Ihnen schon wieder Produktionszeit verloren geht, das kann ich gut nachvolziehen. Was genau ist passiert, bevor die Software ausgefallen ist? Ich analysiere jetzt sofort den Fehler und sage Ihnen anschließend, wie wir weiter vorgehen.\"",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "4 Ohren: Sache = läuft nix, Maschine down. Selbstoffenbarung = Kunde total gestresst. Beziehung = ihr ITler kriegt's nicht hin. Appell = macht endlich, fix das! Techniker hört voll aufm Beziehungsohr, nimmts persönlich. Sender-Empfänger: Kunde sendet, Techniker decodet falsch, also kommt was anderes an als gemeint. Besser so: \"Okay, ich hör, Sie sind echt angefressen, weil die Maschine schon wieder steht, versteh ich. Seit wann genau ist das? Ich check jetzt gleich die Logs und meld mich in ner halben Stunde bei Ihnen.\"",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Vier-Ohren-Modell: Sachinhalt: Die IT ist unfähig. Selbstoffenbarung: Meine Mitarbeiter bedienen die Software falsch. Beziehung: Die Maschine steht. Appell: Kündigen Sie den Vertrag. Der Techniker hört mit dem Sachohr. Sender-Empfänger: Der Techniker ist der Sender des Missverständnisses, der Kunde dekodiert falsch. Reaktion: \"Bleiben Sie ruhig, ich schaue mir das an.\"",
+    "punkte": 0.88
+   },
+   {
+    "art": "aehnlich",
+    "a": "Vier-Ohren-Modell: Sachinhalt: Die Software funktioniert nicht und die Maschine steht. Selbstoffenbarung: Ich bin gestresst und unter Zeitdruck. Beziehung: Ich halte euch IT-Leute für unzuverlässig. Appell: Behebt die Störung schnell und dauerhaft. Der Techniker hört mit dem Beziehungsohr und fühlt sich angegriffen. Deeskalierende Reaktion: \"Es tut mir leid, aber wie gesagt liegt es wahrscheinlich an der Bedienung. Ich kann Ihren Mitarbeitern gern eine Schulung anbieten, dann passiert das nicht mehr.\"",
+    "punkte": 0.88
+   }
+  ]
+ },
+ "M02-901": {
+  "blind": "Akku innerhalb von 30 Tagen ersetzen; Tausch im Betrieb möglich (Geräte am Netz versorgt); nicht in den Hausmüll; nach Tausch mindestens 8 h laden vor Selbsttest.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "1. Blinkt die Akkuanzeige rot, muss der Akku innerhalb von 30 Tagen ersetzt werden. 2. Der Akku kann im laufenden Betrieb getauscht werden, die angeschlossenen Geräte werden weiter über das Stromnetz versorgt. 3. Gebrauchte Akkus dürfen nicht in den Hausmüll. 4. Nach dem Tausch muss der Akku mindestens 8 Stunden laden, bevor ein Selbsttest durchgeführt wird.",
+    "a": "1. Blinkt die Akkuanzege rot, muss der Akku innerhalb von 30 Tagen ersetzt werden. 2. Der Akku kann im laufenden Betrieb getauscht werden, die angeschlosenen Geräte werden weiter über das Stromnetz versorgt. 3. Gebrauchhte Akkus dürfen nicht in den Hausmüll. 4. Nach dem Tausch muss der Akku mindestens 8 Stunden laden, bevor ein Selbstest durchgeführt wird.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Bei rot blinkender Batterieanzeige ist der Akku binnen 30 Tagen zu wechseln. Der Wechsel geht, während die USV läuft, die Geräte bekommen dabei Netzstrom. Alte Akkus nicht über den Hausmüll entsorgen. Den neuen Akku erst mindestens 8 Stunden aufladen und dann den Selbsttest starten.",
+    "a": "Bei rot blinkender Batterianzeige ist der Akku binnen 30 Tagen zu wechseln. Der Wechsel geht, wärend die USV läuft, die Geräte bekommen dabei Netzstrom. Alte Akkus nicht über den Hausmüll entsrogen. Den neuen Akku erst mindestens 8 Stunden aufladen und dann den selbsttest starten.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Wenn rot blinkt: neuen Akku rein, hat man 30 Tage Zeit. Geht hot-swap, USV muss nicht aus, Geräte laufen über Netz weiter. Alten Akku nicht in normalen Müll kloppen. Neuen erst min. 8 h laden, dann erst Self-Test.",
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": "1. Blinkt die Anzeige rot, muss der Akku nach 30 Tagen ersetzt werden. 2. Der Akku kann im Betrieb getauscht werden, die Geräte werden dabei vom Akku versorgt. 3. Nicht in den Hausmüll werfen. 4. Nach dem Tausch höchstens 8 Stunden laden und dann den Selbsttest machen.",
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": "1. Bei rot blinkender Anzeige den Akku innerhalb von 30 Tagen ersetzen. 2. Vor dem Tausch die USV und alle Geräte ausschalten. 3. Alte Akkus nicht in den Hausmüll. 4. Nach dem Tausch 8 Stunden laden.",
+    "punkte": 0.5
+   }
+  ]
+ },
+ "M02-902": {
+  "blind": "Seitenvolumen: 6.000 > 750-4.000, nicht erfüllt; Duplex: automatisch, erfüllt; Netzwerkkabel: Gigabit Ethernet, erfüllt (WLAN nicht nötig). Gesamt: nicht geeignet.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Das Modell ist nicht geeignet. Das Druckvolumen von 6.000 Seiten liegt über den empfohlenen 750 bis 4.000 Seiten pro Monat. Beidseitiger Druck ist durch den automatischen Duplexdruck erfüllt. Der Anschluss per Netzwerkkabel ist mit Gigabit Ethernet möglich.",
+    "a": "Das Modell ist nicht geignet. Das Druckvolumen von 6.000 Seiten liegt über den empfolenen 750 bis 4.000 Seiten pro Monat. Beidseitiger Druck ist durch den automatischen Duplexdruk erfüllt. Der Anschluss per Netzwerkabel ist mit Gigabit Ethernet möglich.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Duplex: erfüllt (Automatic duplex printing). LAN: erfüllt (Gigabit Ethernet, das Funkmodul braucht man nicht). Monatsvolumen: nicht erfüllt, da maximal 4.000 Seiten empfohlen sind, gebraucht werden 6.000. Ergebnis: ungeeignet.",
+    "a": "duplex: erfült (Automatic duplex printing). LAN: erfüllt (Gigabit Ethernet, das Funkmodul braucht man nicht). Monatsvolumen: nich erfüllt, da maximal 4.000 Seiten empfolen sind gebraucht werden 6.000. Ergebnis: ungeeignet",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Also beidseitig kann er von selber, passt. Kabel geht auch, hat ja Gigabit LAN, das WLAN Modul extra ist egal weil wir eh Kabel wollen. Aber Volume: nur bis 4000 pro Monat recommended, wir ballern 6000 raus, das zu viel. Also nope, nicht nehmen.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Das Modell ist geeignet. Mit 40 Seiten pro Minute schafft er die 6.000 Seiten im Monat locker, Duplexdruck ist automatisch und per Gigabit Ethernet kann man ihn ins Netzwerk einbinden.",
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": "Nicht geeignet, weil man für das Netzwerk ein Wireless-Modul separat kaufen muss und das nicht dabei ist. Duplex ist vorhanden und die 4.000 Seiten reichen für das Büro aus.",
+    "punkte": 0.5
+   }
+  ]
+ },
+ "M02-982": {
+  "blind": "Ziel 2.040,00 €, Bar 1.978,80 €, Bezugspreis 2.058,80 €.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Zieleinkaufspreis: 2400 € - 15 % = 2040,00 €",
+      "Bareinkaufspreis: 2040 € - 3 % = 1978,80 €",
+      "Bezugspreis: 1978,80 € + 80 € = 2058,80 €"
+     ],
+     "ergebnis": "2.058,80 €"
+    },
+    "a": {
+     "zeilen": [
+      "Zieleinkaufpreis: 2400 € - 15 % = 2040,00 €",
+      "Bareinkaufspreiss: 2040 € - 3 % = 1978,80 €",
+      "Bezugsprei: 1978,80 € + 80 € = 2058,80 €"
+     ],
+     "ergebnis": "2.058,80 €"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Rabatt: 2400 * 0,15 = 360, Zieleinkaufspreis = 2040",
+      "Skonto: 2040 * 0,03 = 61,20, Bareinkaufspreis = 1978,80",
+      "plus Bezugskosten 80, Bezugspreis = 2058,80"
+     ],
+     "ergebnis": "2058,80 Euro"
+    },
+    "a": {
+     "zeilen": [
+      "Rabbat: 2400 * 0,15 = 360, Zieleinkaufsprais = 2040",
+      "Skonto: 2040 * 0,03 = 61,20, bareinkaufspreis = 1978,80",
+      "plus Bezugskosen 80, Bezugspreis = 2058,80"
+     ],
+     "ergebnis": "2058,80 Euro"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "also erst 15% weg von 2400 macht 2040 (Ziel)",
+      "dann noch Skonto 3% abziehen, 1978,8 Bar",
+      "die 80 Fracht obendrauf -> 2058,8 Bezug"
+     ],
+     "ergebnis": "2058,8€"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "ZEK: 2400 * 0,85 = 2040",
+      "BEK: (2040 + 80) * 0,97 = 2056,40",
+      "Bezugspreis: 2056,40"
+     ],
+     "ergebnis": "2.056,40 €"
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "ZEK: 2400 * 0,82 = 1968 (15 % + 3 % zusammen)",
+      "BEK: 1968",
+      "Bezugspreis: 1968 + 80 = 2048"
+     ],
+     "ergebnis": "2.048,00 €"
+    },
+    "punkte": 0.33
+   }
+  ]
+ },
+ "M02-983": {
+  "blind": "Ziel 11.000 €, Bar 10.780 €, Bezugspreis 11.020 €.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Zieleinkaufspreis: 12500 - 12 % (1500) = 11000 €",
+      "Bareinkaufspreis: 11000 - 2 % (220) = 10780 €",
+      "Bezugspreis: 10780 + 240 = 11020 €"
+     ],
+     "ergebnis": "11.020,00 €"
+    },
+    "a": {
+     "zeilen": [
+      "Zieleinkaufsprei: 12500 - 12 % (1500) = 11000 €",
+      "Bareinkaufpsreis: 11000 - 2 % (220) = 10780 €",
+      "Bezugspries: 10780 + 240 = 11020 €"
+     ],
+     "ergebnis": "11.020,00 €"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "ZEK = 12.500 * 0,88 = 11.000,00 EUR",
+      "BEK = 11.000 * 0,98 = 10.780,00 EUR",
+      "BZP = 10.780 + 240 Bezugskosten = 11.020,00 EUR"
+     ],
+     "ergebnis": "11.020 EUR"
+    },
+    "a": {
+     "zeilen": [
+      "ZEK = 12.500 * 0,88 = 11.000,00 EUR",
+      "BEK = 11.000 * 0,98 = 10.780,00 EuR",
+      "bzp = 10.780 + 240 Bezugskotsen = 11.020,00 EUR"
+     ],
+     "ergebnis": "11.020 EUR"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "Listenpreis mal 0,88 gibt 11000, das ist Zielpreis",
+      "Skonto sind 220 weg, also bar 10780",
+      "Fracht 240 drauf = 11020 Bezugspreis"
+     ],
+     "ergebnis": "11020 €"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "12500 * 0,88 = 11000",
+      "Skonto vom Listenpreis: 11000 - 250 = 10750",
+      "10750 + 240 = 10990"
+     ],
+     "ergebnis": "10.990,00 €"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Zieleinkaufspreis: 11000 €",
+      "Bareinkaufspreis: 11000 + 240 = 11240 €",
+      "Bezugspreis: 11240 * 0,98 = 11015,20 €"
+     ],
+     "ergebnis": "11.015,20 €"
+    },
+    "punkte": 0.33
+   }
+  ]
+ },
+ "M02-984": {
+  "blind": "A: Bar 5.174,40 €, Bezug 5.324,40 €; B: Bar 5.175,92 €, Bezug 5.265,92 €; Unterschied A−B 58,48 €.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "A: 6000 * 0,88 = 5280; Bareinkaufspreis 5280 * 0,98 = 5174,40 €",
+      "B: 5800 * 0,92 = 5336; Bareinkaufspreis 5336 * 0,97 = 5175,92 €",
+      "Bezugspreis A: 5174,40 + 150 = 5324,40 €",
+      "Bezugspreis B: 5175,92 + 90 = 5265,92 €",
+      "Unterschied A - B: 58,48 €"
+     ],
+     "ergebnis": "58,48 €"
+    },
+    "a": {
+     "zeilen": [
+      "A: 6000 * 0,88 = 5280; Bareinkaufsprei 5280 * 0,98 = 5174,40 €",
+      "B: 5800 * 0,92 = 5336; bareinkaufspreis 5336 * 0,97 = 5175,92 €",
+      "Bezugspreis A: 5174,40 + 150 = 5324,40 €",
+      "Bezugsprais B: 5175,92 + 90 = 5265,92 €",
+      "Untershied A - B: 58,48 €"
+     ],
+     "ergebnis": "58,48 €"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Angebot A: Ziel 5.280,00, Bar 5.174,40, Bezug 5.324,40",
+      "Angebot B: Ziel 5.336,00, Bar 5.175,92, Bezug 5.265,92",
+      "Differenz: 5.324,40 - 5.265,92 = 58,48, B ist günstiger"
+     ],
+     "ergebnis": "58,48 Euro"
+    },
+    "a": {
+     "zeilen": [
+      "Angebot A: Ziel 5.280,00, Bar 5.174,40, Bezug 5.324,40",
+      "Angbot B: Ziel 5.336,00, Bar 5.175,92, Bezug 5.265,92",
+      "Differnz: 5.324,40 - 5.265,92 = 58,48, B ist günstger"
+     ],
+     "ergebnis": "58,48 Euro"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "bei A kommt nach Rabatt und Skonto 5174,4 raus, mit Fracht dann 5324,4",
+      "bei B Bar 5175,92 und mit den 90 Versand 5265,92",
+      "A minus B sind 58,48, also B nehmen"
+     ],
+     "ergebnis": "58,48€"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Bar A: 5174,40; Bar B: 5175,92",
+      "Unterschied: 5175,92 - 5174,40 = 1,52",
+      "A ist günstiger"
+     ],
+     "ergebnis": "1,52 €"
+    },
+    "punkte": 0.4
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "A: 6000 * 0,86 = 5160 bar, + 150 = 5310",
+      "B: 5800 * 0,89 = 5162 bar, + 90 = 5252",
+      "Unterschied: 5310 - 5252 = 58"
+     ],
+     "ergebnis": "58,00 €"
+    },
+    "punkte": 0.2
+   }
+  ]
+ },
+ "M02-985": {
+  "blind": "A = 6,85 Punkte, B = 7,60 Punkte; B gewinnt mit 0,75 Punkten Vorsprung.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "A: 8*0,30 + 6*0,45 + 7*0,25 = 2,4 + 2,7 + 1,75 = 6,85",
+      "B: 6*0,30 + 9*0,45 + 7*0,25 = 1,8 + 4,05 + 1,75 = 7,60",
+      "Vorsprung B: 7,60 - 6,85 = 0,75"
+     ],
+     "ergebnis": "0,75 Punkte"
+    },
+    "a": {
+     "zeilen": [
+      "A: 8*0,30 + 6*0,45 + 7*0,25 = 2,4 + 2,7 + 1,75 = 6,85",
+      "B: 6*0,30 + 9*0,45 + 7*0,25 = 1,8 + 4,05 + 1,75 = 7,60",
+      "Vorsrpung B: 7,60 - 6,85 = 0,75"
+     ],
+     "ergebnis": "0,75 Pnukte"
+    },
+    "punkte": 0.8,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Nutzwert Dienstleister A = 6,85 Punkte",
+      "Nutzwert Dienstleister B = 7,6 Punkte",
+      "Gewinner ist B mit 0,75 Punkten Vorsprung"
+     ],
+     "ergebnis": "0,75"
+    },
+    "a": {
+     "zeilen": [
+      "Nutzwert Dinestleister A = 6,85 Punkte",
+      "Nutzwert dienstleister B = 7,6 Punkte",
+      "Gewiner ist B mit 0,75 Punkten Vorsprug"
+     ],
+     "ergebnis": "0,75"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "A so 2,4 plus 2,7 plus 1,75 gleich 6,85",
+      "B so 1,8 plus 4,05 plus 1,75 gleich 7,6",
+      "B winnt, ist um 0,75 besser"
+     ],
+     "ergebnis": "0,75 Punkte vorne B"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "A: (8 + 6 + 7) / 3 = 7,00",
+      "B: (6 + 9 + 7) / 3 = 7,33",
+      "Vorsprung B: 0,33"
+     ],
+     "ergebnis": "0,33 Punkte"
+    },
+    "punkte": 0.2
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "A: 8*0,45 + 6*0,30 + 7*0,25 = 7,15",
+      "B: 6*0,45 + 9*0,30 + 7*0,25 = 7,15",
+      "kein Gewinner"
+     ],
+     "ergebnis": "0 Punkte"
+    },
+    "punkte": 0.2
+   }
+  ],
+  "grund": "Verschriebene Einheit „Pnukte“ im Ergebnisfeld gilt als falsch. App-Code, bekannt aus Z481 (fuer_c.md)."
+ },
+ "M02-986": {
+  "blind": "30 Tage; 2/98 = 2,04 %; effektiver Jahreszins 2/98*360/30 = 24,49 %.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Kreditzeitraum: 40 - 10 = 30 Tage",
+      "Zinssatz: 2 / 98 * 100 = 2,04 %",
+      "Effektiver Jahreszins: 2 / 98 * 360 / 30 * 100 = 24,49 %"
+     ],
+     "ergebnis": "24,49 %"
+    },
+    "a": {
+     "zeilen": [
+      "Kreditzeitruam: 40 - 10 = 30 Tage",
+      "Zinsatz: 2 / 98 * 100 = 2,04 %",
+      "Effektiver Jahreszinss: 2 / 98 * 360 / 30 * 100 = 24,49 %"
+     ],
+     "ergebnis": "24,49 %"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Kreditzeitraum = 30 Tage länger",
+      "Skonto 2 auf Zahlbetrag 98 ergibt 2,04 Prozent für 30 Tage",
+      "aufs Jahr: 2,0408 * 12 = 24,49 Prozent"
+     ],
+     "ergebnis": "24,49 Prozent"
+    },
+    "a": {
+     "zeilen": [
+      "Kreditzeitraum = 30 Tage laenger",
+      "Skonto 2 auf Zahlbetrg 98 ergibt 2,04 Prozent für 30 Tage",
+      "aufs Jahr: 2,0408 * 12 = 24,49 Porzent"
+     ],
+     "ergebnis": "24,49 Prozent"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "man hat 30 Tage mehr Zeit (40 minus 10)",
+      "2 durch 98 sind 2,04% was man quasi Zins zahlt",
+      "360 durch 30 ist 12, mal den ungerundeten Wert = 24,49%"
+     ],
+     "ergebnis": "ca 24,49%"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Kreditzeitraum: 30 Tage",
+      "Zinssatz: 2 %",
+      "Jahreszins: 2 * 360 / 30 = 24,00 %"
+     ],
+     "ergebnis": "24,00 %"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Kreditzeitraum: 40 Tage",
+      "Zinssatz: 2 / 98 = 2,04 %",
+      "Jahreszins: 2,04 * 360 / 40 = 18,37 %"
+     ],
+     "ergebnis": "18,37 %"
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "„ca“ vor der Zahl im Ergebnisfeld gilt als falsch. App-Code, bekannt aus Z481 (fuer_c.md)."
+ },
+ "M02-987": {
+  "blind": "Ziel 6.800 €, Bar 6.664 €, Bezugspreis 6.864 €.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Zieleinkaufspreis: 8000 * 0,85 = 6800 €",
+      "Bareinkaufspreis: 6800 * 0,98 = 6664 €",
+      "Bezugspreis: 6664 + 200 = 6864 €"
+     ],
+     "ergebnis": "6.864,00 €"
+    },
+    "a": {
+     "zeilen": [
+      "Zieleinkaufspries: 8000 * 0,85 = 6800 €",
+      "Bareinkaufspreis: 6800 * 0,98 = 6664 €",
+      "Bezugspreiß: 6664 + 200 = 6864 €"
+     ],
+     "ergebnis": "6.864,00 €"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Listenpreis 8.000 - Mengenrabatt 1.200 = Zieleinkaufspreis 6.800",
+      "- Skonto 136 = Bareinkaufspreis 6.664",
+      "+ Lieferkosten 200 = Bezugspreis 6.864"
+     ],
+     "ergebnis": "6.864 EUR"
+    },
+    "a": {
+     "zeilen": [
+      "Listenpries 8.000 - Mengenrabat 1.200 = Zieleinkaufspreis 6.800",
+      "- Skonto 136 = Bareinkaufspreis 6.664",
+      "+ Lieferkostn 200 = Bezugspreis 6.864"
+     ],
+     "ergebnis": "6.864 EUR"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "Rabatt abziehen: 6800 ist Ziel EK",
+      "Skonto weil wird ja genutzt: 6664 Bar EK",
+      "Lieferung 200 dazu und fertig 6864"
+     ],
+     "ergebnis": "6864€"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "ZEK: 8000 * 0,85 = 6800",
+      "BEK: 6800 + 200 = 7000",
+      "Bezugspreis: 7000 * 0,98 = 6860"
+     ],
+     "ergebnis": "6.860,00 €"
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Zieleinkaufspreis: 8000 - 15 % = 6800",
+      "Bareinkaufspreis: 6800 - 2 % = 6664",
+      "Bezugspreis: 6664"
+     ],
+     "ergebnis": "6.664,00 €"
+    },
+    "punkte": 0.67
+   }
+  ]
+ },
+ "M02-988": {
+  "blind": "X: Bar 3.175,20 €, Bezug 3.265,20 €; Y: Bar 3.215,55 €, Bezug 3.275,55 €; Unterschied Y−X 10,35 €.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "X: 30 * 120 = 3600; -10 % = 3240; -2 % = 3175,20 € bar",
+      "Y: 30 * 130 = 3900; -15 % = 3315; -3 % = 3215,55 € bar",
+      "Bezugspreis X: 3175,20 + 90 = 3265,20 €",
+      "Bezugspreis Y: 3215,55 + 60 = 3275,55 €",
+      "Unterschied Y - X: 10,35 €"
+     ],
+     "ergebnis": "10,35 €"
+    },
+    "a": {
+     "zeilen": [
+      "X: 30 * 120 = 3600; -10 % = 3240; -2 % = 3175,20 € bar",
+      "Y: 30 * 130 = 3900; -15 % = 3315; -3 % = 3215,55 € Bar",
+      "Bezugsprei X: 3175,20 + 90 = 3265,20 €",
+      "Bezugspreis Y: 3215,55 + 60 = 3275,55 €",
+      "Unterscheid Y - X: 10,35 €"
+     ],
+     "ergebnis": "10,35 €"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Lieferant X: BEK 3.175,20 / Bezugspreis 3.265,20",
+      "Lieferant Y: BEK 3.215,55 / Bezugspreis 3.275,55",
+      "X ist um 10,35 Euro billiger"
+     ],
+     "ergebnis": "10,35 Euro"
+    },
+    "a": {
+     "zeilen": [
+      "Liferant X: BEK 3.175,20 / Bezugspreis 3.265,20",
+      "Lieferant Y: BEK 3.215,55 / Bezugsprais 3.275,55",
+      "X ist um 10,35 Euro biliger"
+     ],
+     "ergebnis": "10,35 Euro"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "30 Stück bei X macht 3600, Rabatt und Skonto runter 3175,2, Fracht drauf 3265,2",
+      "bei Y 3900, dann 3215,55 bar und mit 60 Fracht 3275,55",
+      "Y ist teurer um 10,35"
+     ],
+     "ergebnis": "10,35€"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "X: 120 * 0,9 * 0,98 = 105,84 + 90 = 195,84",
+      "Y: 130 * 0,85 * 0,97 = 107,19 + 60 = 167,19",
+      "Unterschied: 167,19 - 195,84 = -28,65"
+     ],
+     "ergebnis": "-28,65 €"
+    },
+    "punkte": 0.2
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "X bar: 3175,20; Y bar: 3215,55",
+      "Unterschied Y - X: 40,35 €",
+      "X ist günstiger"
+     ],
+     "ergebnis": "40,35 €"
+    },
+    "punkte": 0.4
+   }
+  ]
+ },
+ "M02-989": {
+  "blind": "Ziel 3.220 €, Bar 3.123,40 €, Bezugspreis 3.193,40 €.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Zieleinkaufspreis: 3500 - 8 % = 3220,00 €",
+      "Bareinkaufspreis: 3220 - 3 % = 3123,40 €",
+      "Bezugspreis: 3123,40 + 70 = 3193,40 €"
+     ],
+     "ergebnis": "3.193,40 €"
+    },
+    "a": {
+     "zeilen": [
+      "Zieleinkaufsperis: 3500 - 8 % = 3220,00 €",
+      "Bareinkaufspreis: 3220 - 3 % = 3123,40 €",
+      "Bezugpreis: 3123,40 + 70 = 3193,40 €"
+     ],
+     "ergebnis": "3.193,40 €"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Mengenrabatt 280 €, ergibt ZEK 3.220 €",
+      "Skonto 96,60 €, ergibt BEK 3.123,40 €",
+      "Lieferkosten 70 €, ergibt Bezugspreis 3.193,40 €"
+     ],
+     "ergebnis": "3.193,40 EUR"
+    },
+    "a": {
+     "zeilen": [
+      "Mengenrabat 280 €, ergibt ZEK 3.220 €",
+      "Skonto 96,60 €, ergbit BEK 3.123,40 €",
+      "Lieferkotsen 70 €, ergibt Bezugspreis 3.193,40 €"
+     ],
+     "ergebnis": "3.193,40 EUR"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "3500 mal 0,92 = 3220 das Ziel",
+      "mal 0,97 = 3123,4 bar",
+      "und noch die 70 Versand = 3193,4"
+     ],
+     "ergebnis": "3193,40 €"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "3500 * 0,92 = 3220",
+      "3220 * 0,97 = 3123,40",
+      "3123,40 - 70 = 3053,40"
+     ],
+     "ergebnis": "3.053,40 €"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "ZEK: 3500 * 0,97 = 3395",
+      "BEK: 3395 - 280 = 3115",
+      "Bezugspreis: 3115 + 70 = 3185"
+     ],
+     "ergebnis": "3.185,00 €"
+    },
+    "punkte": 0.33
+   }
+  ]
+ },
+ "M02-990": {
+  "blind": "Laser A 0,4*7+0,6*8 = 7,6 (kaufen); Tinte B 0,4*9+0,6*5 = 6,6 (nicht kaufen).",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "na": "7,6",
+     "ea": 0,
+     "nb": "6,6",
+     "eb": 1
+    },
+    "a": {
+     "na": "7.6",
+     "ea": 0,
+     "nb": "6.6",
+     "eb": 1
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "na": "7,60",
+     "ea": 0,
+     "nb": "6,60",
+     "eb": 1
+    },
+    "a": {
+     "na": "7,60 ",
+     "ea": 0,
+     "nb": "6,6 Punkte",
+     "eb": 1
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "na": "7,6 Punkte",
+     "ea": 0,
+     "nb": "so 6,6",
+     "eb": 1
+    },
+    "punkte": 0.6
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "na": "7,5",
+     "ea": 0,
+     "nb": "7,0",
+     "eb": 1
+    },
+    "punkte": 0.2
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "na": "7,4",
+     "ea": 1,
+     "nb": "7,4",
+     "eb": 0
+    },
+    "punkte": 0
+   }
+  ],
+  "grund": "„so 6,6“ im Zahlenfeld gilt als falsch; „6,6“ und „7,6 Punkte“ zählen. App-Code, ergänzt zu Z481 (fuer_c.md)."
+ },
+ "M02-997": {
+  "blind": "Preis 2,8, Leistung 3,15, Service 1,5 Punkte; Gesamtnutzwert 7,45 Punkte.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Teilnutzwert Preis: 0,40 * 7 = 2,8 Punkte",
+      "Teilnutzwert Leistung: 0,35 * 9 = 3,15 Punkte",
+      "Teilnutzwert Service: 0,25 * 6 = 1,5 Punkte",
+      "Gesamtnutzwert: 2,8 + 3,15 + 1,5 = 7,45 Punkte"
+     ],
+     "ergebnis": "7,45 Punkte"
+    },
+    "a": {
+     "zeilen": [
+      "Teilnuzwert Preis: 0,40 * 7 = 2,8 Punkte",
+      "Teilnutzwert Leistnug: 0,35 * 9 = 3,15 Punkte",
+      "teilnutzwert Servise: 0,25 * 6 = 1,5 Punkte",
+      "Gesamtnutzwret: 2,8 + 3,15 + 1,5 = 7,45 Punkte"
+     ],
+     "ergebnis": "7,45 Punkte"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Preis 40% von 7 = 2,80",
+      "Leistung 35% von 9 = 3,15",
+      "Service 25% von 6 = 1,50",
+      "Summe Nutzwert = 7,45"
+     ],
+     "ergebnis": "7,45"
+    },
+    "a": {
+     "zeilen": [
+      "Preiss 40 % von 7 = 2,80",
+      "Leistugn 35 % von 9 = 3,15",
+      "Servic 25 % von 6 = 1,50",
+      "Sume Nutzwert = 7,45"
+     ],
+     "ergebnis": "7,45"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "also Preis sind 7 mal 0,4 macht 2,8",
+      "Leistung dann 9 mal 0,35, kommt 3,15 raus",
+      "beim Service 6 mal 0,25 = 1,5",
+      "alles zusammen addiert halt 7,45"
+     ],
+     "ergebnis": "Gesamt 7,45 Pkt"
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Preis: 0,40 * 7 = 2,8",
+      "Leistung: 0,35 * 9 = 3,15",
+      "Service: 0,25 * 6 = 1,5",
+      "Gesamtnutzwert: (2,8 + 3,15 + 1,5) / 3 = 2,48"
+     ],
+     "ergebnis": "2,48 Punkte"
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Preis: 0,35 * 7 = 2,45",
+      "Leistung: 0,40 * 9 = 3,6",
+      "Service: 0,25 * 6 = 1,5",
+      "Gesamt: 2,45 + 3,6 + 1,5 = 7,55"
+     ],
+     "ergebnis": "7,55 Punkte"
+    },
+    "punkte": 0.5
+   }
+  ]
+ },
+ "M02-998": {
+  "blind": "Nach Rabatt 1.800 €, Überweisungsbetrag nach Skonto 1.764 €.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Preis nach Rabatt: 2.000 € - 10 % (200 €) = 1.800 €",
+      "Skonto: 2 % von 1.800 € = 36 €",
+      "Überweisungsbetrag: 1.800 € - 36 € = 1.764 €"
+     ],
+     "ergebnis": "1.764 €"
+    },
+    "a": {
+     "zeilen": [
+      "Preis nahc Rabatt: 2.000 € - 10 % (200 €) = 1.800 €",
+      "Skotno: 2 % von 1.800 € = 36 €",
+      "Überweisungsbetarg: 1.800 € - 36 € = 1.764 €"
+     ],
+     "ergebnis": "1.764 €"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "2000 * 0,90 = 1800 Euro (nach Rabatt)",
+      "1800 * 0,98 = 1764 Euro (nach Skonto)"
+     ],
+     "ergebnis": "Rabattpreis 1800 Euro, Überweisung 1764 Euro"
+    },
+    "a": {
+     "zeilen": [
+      "2000 * 0,90 = 1800 Euro (nach Rabat)",
+      "1800 * 0,98 = 1764 Euro (nach Skontto)"
+     ],
+     "ergebnis": "Rabatpreis 1800 Euro, Ueberweisung 1764 Euro"
+    },
+    "punkte": 0.5,
+    "punkteSauber": 0.5
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "erstmal 10 Prozent weg von 2000, sind 200, bleibt 1800",
+      "dann noch Skonto 2 Prozent aber vom 1800er, also 36 weg"
+     ],
+     "ergebnis": "nach Rabatt 1800 € und überweisen tut man 1764 €"
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "10 % + 2 % = 12 % Nachlass",
+      "2.000 € * 0,88 = 1.760 €",
+      "nach Rabatt: 1.800 €"
+     ],
+     "ergebnis": "1.760 €"
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "2 % von 2.000 € = 40 €",
+      "nach Rabatt: 2.000 € - 200 € = 1.800 €",
+      "Überweisung: 1.800 € - 40 € = 1.760 €"
+     ],
+     "ergebnis": "1.760 €"
+    },
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Der Prüfling schreibt zwei Preise in das Ergebnisfeld, das den Überweisungsbetrag verlangt. App-Code, bekannt aus Z481 (fuer_c.md)."
+ },
+ "M03-009": {
+  "blind": "Kauf 2.300 € je Workstation, 23.000 € gesamt; Leasing 2.400 € je Workstation, 24.000 € gesamt; Leasing ist 1.000 € teurer.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Kauf je Workstation: 1.500 € + 4 * 200 € = 2.300 €",
+      "Kauf gesamt: 10 * 2.300 € = 23.000 €",
+      "Leasing je Workstation: 50 € * 12 * 4 = 2.400 €",
+      "Leasing gesamt: 10 * 2.400 € = 24.000 €",
+      "Mehrkosten Leasing: 24.000 € - 23.000 € = 1.000 €"
+     ],
+     "ergebnis": "1.000 €"
+    },
+    "a": {
+     "zeilen": [
+      "Kauf je Workstaton: 1.500 € + 4 * 200 € = 2.300 €",
+      "Kauf gesammt: 10 * 2.300 € = 23.000 €",
+      "Leasign je Workstation: 50 € * 12 * 4 = 2.400 €",
+      "leasing gesamt: 10 * 2.400 € = 24.000 €",
+      "Mehrkotsen Leasing: 24.000 € - 23.000 € = 1.000 €"
+     ],
+     "ergebnis": "1.000 €"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Kauf: (1500 + 800) = 2300 EUR pro PC, mal 10 = 23000 EUR",
+      "Leasing: 48 Monate * 50 = 2400 EUR pro PC, mal 10 = 24000 EUR",
+      "Differenz 24000 - 23000 = 1000 EUR"
+     ],
+     "ergebnis": "Leasing ist um 1000 EUR teurer"
+    },
+    "a": {
+     "zeilen": [
+      "Kauf: (1500 + 800) = 2300 EUR pro PC, mal 10 = 23000 EUR",
+      "Leasing: 48 Monte * 50 = 2400 EUR pro PC, mal 10 = 24000 EUR",
+      "Diferenz 24000 - 23000 = 1000 EUR"
+     ],
+     "ergebnis": "Leasin ist um 1000 EUR teuerer"
+    },
+    "punkte": 0.8,
+    "punkteSauber": 0.8
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "beim Kaufen pro Rechner 1500 plus 4 Jahre je 200, also 2300",
+      "mal die 10 Stück = 23000",
+      "Leasen: 50 im Monat sind 600 im Jahr, 4 Jahre = 2400 pro Stück",
+      "für alle 10 dann 24000",
+      "ist also 1000 mehr wie Kaufen"
+     ],
+     "ergebnis": "Leasing 1000 € teurer"
+    },
+    "punkte": 0.8
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Kauf je WS: 1.500 € + 200 € = 1.700 €, gesamt 17.000 €",
+      "Leasing je WS: 50 € * 48 = 2.400 €, gesamt 24.000 €",
+      "24.000 € - 17.000 € = 7.000 €"
+     ],
+     "ergebnis": "7.000 €"
+    },
+    "punkte": 0.4
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Kauf je WS: 1.500 € + 4 * 200 € = 2.300 €, gesamt 23.000 €",
+      "Leasing je WS: 50 € * 12 * 4 = 2.400 € + 800 € Betrieb = 3.200 €, gesamt 32.000 €",
+      "32.000 € - 23.000 € = 9.000 €"
+     ],
+     "ergebnis": "9.000 €"
+    },
+    "punkte": 0.6
+   }
+  ]
+ },
+ "M03-010": {
+  "blind": "Höhenverstell-/Neigbarkeit (Haltung), matte entspiegelte Oberfläche (keine Reflexionen, Augen schonen), ausreichende Größe und Auflösung (scharfe, gut lesbare Zeichen ohne Anstrengung).",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Höhenverstellbarkeit und Neigbarkeit: Der Monitor lässt sich an die Körpergröße anpassen, sodass Nacken und Schultern nicht verspannen.",
+     "Entspiegeltes, mattes Display: Es verhindert Reflexionen und Blendung, dadurch ermüden die Augen weniger schnell.",
+     "Ausreichende Größe und hohe Auflösung: Zeichen werden scharf und gut lesbar dargestellt, das entlastet die Augen und beugt einer vorgebeugten Haltung vor."
+    ],
+    "a": [
+     "Höhenverstelbarkeit und Neigbarkeit: Der Monitor lässt sich an die Körpergrösse anpassen, sodas Nacken und Schultern nicht verspanen.",
+     "Entpsiegeltes, mattes Display: Es verhindert Reflektionen und Blendung, dadurch ermüden die augen weniger schnell.",
+     "Ausreichende Größe und hohe Auflösnug: Zeichen werden scharf und gut lesbar dargestellt, das entlastet die Augen und beugt einer vorgebeugten Haltung vor"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Flimmerfreiheit: Ein flimmerfreies Bild verhindert Augenermüdung und Kopfschmerzen.",
+     "Einstellbare Helligkeit und Kontrast: Die Darstellung kann ans Umgebungslicht angepasst werden, dadurch werden die Augen geschont.",
+     "Dreh-, neig- und höhenverstellbarer Standfuß: Jeder Mitarbeiter kann eine gesunde Sitzhaltung einnehmen und Nackenschmerzen vermeiden."
+    ],
+    "a": [
+     "Flimerfreiheit: Ein flimmerfreies Bild verhindert Augenermüdnug und Kopfschmerzen.",
+     "Einstellbare Helligkeit und Kontrats: Die Darstellung kann ans Umgebungslicht angepaßt werden, dadurch werden die Augen geschont",
+     "Dreh-, neig- und höhenverstelbarer Standfus: Jeder Mitarbeiter kann eine gesunde Sitzhaltung einnehmen und Nakenschmerzen vermeiden."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Höhe einstellen können, weil sonst guckt man krumm und kriegt Nacken. Oberste Zeile so auf Augenhöhe oder bisschen drunter.",
+     "Matt statt Glossy. Spiegelt sonst voll bei Fenster und Lampen, Augen dann schnell müde.",
+     "Flicker-free, also kein Flimmern. Wichtig wegen Kopfweh und Augen bei 8 Stunden davor sitzen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Glänzendes Display: Durch die spiegelnde Oberfläche wirken die Farben kräftiger und die Augen müssen sich weniger anstrengen.",
+     "Höhenverstellbarkeit: Die Oberkante soll deutlich über Augenhöhe stehen, damit man nach oben schaut und der Nacken entlastet wird.",
+     "Niedrige Bildwiederholrate: Sie sorgt für ein ruhiges Bild ohne Flimmern und schont die Augen."
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Niedriger Stromverbrauch: Das spart der Krankenkasse Kosten.",
+     "Viele Anschlüsse wie HDMI und DisplayPort: Damit kann man alle Geräte anschließen.",
+     "Günstiger Preis: Bei 12 Arbeitsplätzen bleibt man so im Budget."
+    ],
+    "punkte": 0
+   }
+  ]
+ },
+ "M03-011": {
+  "blind": "Verhältnis von abgegebener Nutzleistung (bzw. Energie) zu zugeführter Leistung, η = Pab/Pzu, stets unter 100 %.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Der Wirkungsgrad η ist das Verhältnis von abgegebener (nutzbarer) Leistung zu zugeführter Leistung: η = P_ab / P_zu. Er ist immer kleiner als 1 bzw. unter 100 %, weil ein Teil als Verlust, meist Wärme, verloren geht.",
+    "a": "Der Wirkungsgard η ist das Verhältniss von abgegebener (nutzbarer) Leistung zu zugefürter Leistung: η = P_ab / P_zu. Er ist immer kleiner als 1 bzw. unter 100 %, weil ein Teil als Verlust, meist Wärme, verloren geht",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Der Wirkungsgrad gibt an, wie effizient ein Gerät Energie umwandelt, also welcher Anteil der aufgenommenen Energie als Nutzenergie wieder herauskommt. Beispiel: Ein Netzteil mit 90 % Wirkungsgrad nimmt für 450 W Ausgangsleistung 500 W auf.",
+    "a": "Der Wirkungsgrad gibt an, wie effizient ein Gerät Enegrie umwandelt, also welcher Anteil der aufgenomenen Energie als Nutzenergie wieder herauskommt. Beispiel: ein Netzteil mit 90 % Wirkungsgrad nimmt für 450 W Ausgangsleistnug 500 W auf.",
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "holprig",
+    "a": "Also eta sagt halt wie viel von dem Strom den man reinsteckt auch wirklich nutzbar rauskommt. Output durch Input, Rest geht als Wärme flöten. 100 % schafft man nie.",
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": "Der Wirkungsgrad η ist das Verhältnis von zugeführter Leistung zu abgegebener Leistung: η = P_zu / P_ab. Je höher der Wert über 100 % liegt, desto mehr Verluste hat das Gerät.",
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": "Der Wirkungsgrad ist die Leistung, die ein Gerät als Wärme verliert, also die Differenz zwischen zugeführter und abgegebener Leistung in Watt.",
+    "punkte": 0.75
+   }
+  ]
+ },
+ "M03-012": {
+  "blind": "Gesamtbetriebskosten: alle direkten und indirekten Kosten eines Systems über den gesamten Lebenszyklus (Anschaffung, Betrieb, Entsorgung).",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "TCO sind die Gesamtkosten einer Investition über die ganze Nutzungsdauer. Dazu gehören neben den Anschaffungskosten auch Betriebskosten wie Strom, Wartung, Support, Schulungen und Lizenzen sowie die Entsorgungskosten.",
+    "a": "TCO sind die Gesamtkotsen einer Investition über die ganze Nutzungsdauer. Dazu gehören neben den Anschafungskosten auch Betriebskosten wie Strom, Wartung, Suport, Schulungen und Lizensen sowie die Entsorgungskosten",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Total Cost of Ownership betrachtet alle direkten und indirekten Kosten eines IT-Systems von der Beschaffung über den Betrieb bis zur Außerbetriebnahme, um Angebote realistisch vergleichen zu können.",
+    "a": "Total Cost of Ownershp betrachtet alle direkten und indirekten Kosten eines IT-Systems von der Beschafung über den Betrieb bis zur Ausserbetriebnahme, um Angebote realistich vergleichen zu können.",
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "holprig",
+    "a": "TCO heißt halt was das Ding insgesamt kostet, nicht nur Kaufpreis. Also über die ganze Lebenszeit, Strom, Admin Arbeit, Updates, Ausfälle und am Ende wegschmeißen auch noch.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "TCO sind die gesamten Anschaffungskosten eines IT-Systems, also Kaufpreis der Hardware, Lieferung und Installation abzüglich Rabatt und Skonto.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "TCO ist die Zeit, nach der sich eine Investition durch die Einsparungen bezahlt gemacht hat, also wann die Gesamtkosten wieder reingeholt sind.",
+    "punkte": 0.25
+   }
+  ]
+ },
+ "M03-111": {
+  "blind": "Energieeffizienz (z. B. effiziente Hardware, Energiesparrichtlinien, Virtualisierung), Lebensdauer/Recycling der Hardware (länger nutzen, Refurbishing, fachgerechte Entsorgung), umweltfreundliche Beschaffung und Stromherkunft (Siegel, Ökostrom, effiziente Kühlung).",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Energieeffizienz der IT: Werden stromsparende Geräte eingesetzt und durch Servervirtualisierung weniger physische Server betrieben? Das senkt den Stromverbrauch und damit den CO2-Ausstoß.",
+     "Lebenszyklus der Hardware: Werden Geräte lange genutzt, repariert, weitergegeben (Refurbishing) und am Ende fachgerecht recycelt? So werden Rohstoffe geschont und Elektroschrott vermieden.",
+     "Nachhaltige Beschaffung: Wird beim Einkauf auf Umweltsiegel wie Blauer Engel oder TCO Certified geachtet? Diese garantieren geringen Verbrauch und umweltverträgliche Herstellung."
+    ],
+    "a": [
+     "Energieefizienz der IT: Werden stromsparende Geräte eingesetzt und durch Servervirtualisierung weniger physiche Server betrieben? Das senkt den Stromverbrauch und damit den CO2-Austoß.",
+     "Lebenszyklus der Hardwrae: Werden Geräte lange genutzt, repariert, weitergegeben (Refurbishing) und am Ende fachgerecht recyclet? So werden Rohstofe geschont und Elektroschrott vermieden",
+     "Nachhaltige Beschafung: Wird beim Einkauf auf Umweltsiegel wie Blauer Engel oder TCO Certified geachtet? Diese garantieren geringen Verbrauch und umweltverträgliche Herstelung."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Kühlung im Serverraum: Wird mit Kalt-/Warmgang-Trennung oder freier Kühlung gearbeitet? Dadurch wird viel Energie für die Klimatisierung gespart.",
+     "Stromherkunft: Bezieht das Unternehmen Ökostrom oder betreibt eigene Photovoltaik? Das reduziert den CO2-Fußabdruck der IT deutlich.",
+     "Energiemanagement an den Arbeitsplätzen: Gibt es Richtlinien, dass PCs und Monitore automatisch in den Energiesparmodus gehen und nachts ausgeschaltet werden? So wird unnötiger Verbrauch vermieden."
+    ],
+    "a": [
+     "Kühlung im Serverraum: Wird mit Kalt-/Warmgang-Trennung oder freier Külung gearbeitet? Dadurch wird viel Energie für die Klimatiesierung gespart.",
+     "Stromherkunft: Bezieht das Unternehmen Ökostrom oder betreibt eigene Fotovoltaik? Das reduziert den CO2-Fusabdruck der IT deutlich",
+     "Energiemanagment an den Arbeitsplätzen: Gibt es Richtlinien, das PCs und Monitore automatisch in den Energiesparmodus gehen und nachts ausgeschaltet werden? So wird unnötiger Verbrauch vermieden."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Server virtualisiert? Weil dann viele VMs auf paar Kisten statt jeder Dienst eigener Blech-Server, spart fett Strom.",
+     "Alte Hardware nicht gleich in die Tonne, sondern refurbishen oder spenden, und Rest zum zertifizierten Recycler. Weniger E-Waste halt.",
+     "Power Management per GPO, Rechner gehen nach Feierabend in Standby oder aus. Sonst laufen die die ganze Nacht für nix."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Häufiger Hardwaretausch: Werden alle Geräte jedes Jahr ersetzt? Neue Geräte sind immer sparsamer, dadurch ist das am umweltfreundlichsten.",
+     "Virtualisierung: Werden für jeden Dienst eigene physische Server angeschafft? Das verteilt die Last und spart so Strom.",
+     "Entsorgung: Werden alte Geräte einfach über den Restmüll entsorgt? Das geht schnell und spart Transportwege."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Energie: Das Unternehmen sollte Energie sparen.",
+     "Recycling: Das Unternehmen sollte auf die Umwelt achten.",
+     "Nachhaltigkeit: Das Unternehmen sollte nachhaltig sein und Green IT machen."
+    ],
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Grenze: bekannt aus Z302 und Z407. Verdrehte Aussage mit allen Fachwörtern."
+ },
+ "M03-115": {
+  "blind": "Eine Domäne ist ein zentral verwalteter Verbund von Benutzern und Computern; Konten liegen im Active Directory auf dem Domänencontroller, Konfiguration per Gruppenrichtlinien; Vorteil zentrale Verwaltung, Nachteil Aufwand/Kosten bzw. Abhängigkeit vom DC.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Eine Domäne ist eine zentral verwaltete Gruppe von Computern, Benutzern und Ressourcen in einem Windows-Netzwerk. Die Konten werden zentral im Active Directory auf dem Domänencontroller gespeichert, und der Administrator konfiguriert alle PCs einheitlich über Gruppenrichtlinien (GPO). Vorteil: zentrale Verwaltung, Benutzer können sich an jedem PC anmelden. Nachteil: Fällt der Domänencontroller aus und gibt es keinen zweiten, ist die Anmeldung gestört.",
+    "a": "Eine Domäne ist eine zentral verwaltete Grupe von Computern, Benutzern und Resourcen in einem Windows-Netzwerk. Die Konten werden zentral im Active Directroy auf dem Domänencontroler gespeichert, und der Administrator konfiguriert alle PCs einheitlich über Gruppenrichtlinien (GPO). Vorteil: zentrale Verwaltung, Benutzer können sich an jedem PC anmelden. Nachteil: Fällt der Domänencontroller aus und gibt es keinen zweiten, ist die Anmeldung gestört",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "In einer Windows-Domäne verwaltet ein Domänencontroller mit Active Directory alle Benutzer- und Computerkonten in seiner Datenbank. Einheitliche Einstellungen verteilt der Admin per Gruppenrichtlinien. Ein Vorteil ist die zentrale Administration mit Single Sign-on, ein Nachteil sind die höheren Kosten und der Aufwand für Serverhardware, Lizenzen und Fachwissen.",
+    "a": "In einer Windows-Domäne verwaltet ein Domaenencontroller mit Active Directory alle Benutzer- und Computerkonten in seiner Datenbank. Einheitliche Einstellungen verteilt der Admin per Gruppenrichtlienen. Ein Vorteil ist die zentrale Administraton mit Single Sign-on, ein Nachteil sind die höheren Kosten und der Aufwand für Serverhardware, Lizensen und Fachwissen.",
+    "punkte": 0.8,
+    "punkteSauber": 0.8
+   },
+   {
+    "art": "holprig",
+    "a": "Domäne ist so ein Verbund wo alles zentral läuft. Accounts liegen aufm DC im AD, nicht lokal auf den Kisten. Per GPO drückt der Admin die Settings auf alle PCs. Pro: ein Login überall. Contra: DC down, dann doof, und kostet Server.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Eine Domäne ist ein Netzwerk, in dem jeder PC seine Benutzerkonten lokal in der SAM-Datenbank speichert. Der Administrator konfiguriert alle PCs einheitlich über Gruppenrichtlinien. Vorteil: kein Server nötig. Nachteil: Konten müssen auf jedem PC einzeln gepflegt werden.",
+    "punkte": 0.6
+   },
+   {
+    "art": "aehnlich",
+    "a": "Eine Domäne ist der Internetname einer Firma, z. B. firma.de, der per DNS in eine IP-Adresse aufgelöst wird. Die Konten liegen beim Provider, und die PCs werden per DHCP einheitlich konfiguriert. Vorteil: gut merkbar. Nachteil: kostet jährlich Gebühren.",
+    "punkte": 0
+   }
+  ]
+ }
+}
