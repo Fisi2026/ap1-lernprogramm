@@ -232,3 +232,6 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Satzbau lässt nur ein Wort in die Lücke** (Z439: M07-304 „vom Vertrag ___“): Jede Antwort einmal in den Satz einsetzen. Poolweit noch nicht nachgesucht.
 - **Abweichung ohne Vorzeichenregel** (Z440: M07-921, M07-922): Steht in einer Rechentabelle nur „Abweichung“, ist Soll minus Ist vertretbar und wird abgelehnt. „Ist − Soll“ in die Zeile schreiben. Poolweit noch nicht nachgesucht.
 - **Zwei Schritte, die in einem Schreiben geschehen** (Z440: M07-702): Bei Reihenfolgen jedes Nachbarpaar fragen, ob es auch gleichzeitig oder umgekehrt geht. Poolweit noch nicht nachgesucht.
+- **Nur die richtige Antwort nennt Paragrafen** (Z441: M08-105): Paragraf in die Erklärung. Poolweit noch nicht nachgesucht.
+- **Rechtsform steckt im Merkmal** (Z441: M08-303, M08-306 „Kommanditist“ und „Kommanditgesellschaft“): dritter Fall von „gleiches Wort links und rechts“ (Z425, Z440), auch bei Zeilen und Spalten einer Kreuztabelle prüfen. Poolweit noch nicht nachgesucht.
+- **Zweistufige Frage, Nachtrag** (Z441: M08-308, M08-310): Auch die Antworten von Schritt 1 können Schritt 2 verraten; beide Schritte stehen zugleich auf dem Schirm.
