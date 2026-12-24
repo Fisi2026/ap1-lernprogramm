@@ -206,3 +206,6 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Gleiches Wort links und rechts in der Zuordnung** (Z425: M03-041 „Drucker“, „Internet“, „Arbeitsplatz“): Die Zeile löst sich ohne Fachwissen. Rechts die Wirkung mit anderen Wörtern beschreiben. Siehe auch Z426 (111 Stellen, nicht einzeln gelesen).
 - **Fragetext nennt, was gefragt ist** (Z425: M03-084 „sternförmig“): Bei Fragen „vorher und nachher“ jedes Lösungswort im Fragetext suchen. Poolweit noch nicht nachgesucht.
 - **Rechenweg mit gerundeten Zwischenwerten ergibt nicht die genannte Summe** (Z425: M03-074): Jede Zeile der Erklärung so nachrechnen, wie sie dasteht. Poolweit noch nicht nachgesucht.
+- **Umgangssprachliches Verb neben einem Alltagswort** (Z489: „abraucht“ neben „braucht“): Neue Begriffe immer mit `verwechslung.pool.test.ts` prüfen.
+- **„RAID0“ ohne Leerzeichen als Begriff** (Z489: M06-545): Die Tippfehler-Toleranz setzt es mit „RAID10“ gleich. Kürzel mit Ziffer nie ohne Leerzeichen eintragen.
+- **Sperre im Rechenweg bei leerem Ergebnisfeld** (Z489): Jede Änderung an `rechenweg.ts` auch mit leerem und mit unlesbarem Ergebnis messen, nicht nur mit falschem.

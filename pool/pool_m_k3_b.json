@@ -1845,7 +1845,9 @@
               "letzter Voll",
               "letzten Voll",
               "letzte Voll",
-              "letztem Vollbackup"
+              "letztem Vollbackup",
+              "letztem Full",
+              "letzten Full"
             ]
           ]
         },
@@ -2517,6 +2519,8 @@
         "2",
         "zwei",
         "2 Platten",
+        "2 Stück",
+        "zwei Stück",
         "2 Ausfälle",
         "zwei Ausfälle",
         "zwei Platten",
@@ -2552,19 +2556,23 @@
     "luecken": [
       [
         "18",
-        "18 TB"
+        "18 TB",
+        "achtzehn"
       ],
       [
         "15",
-        "15 TB"
+        "15 TB",
+        "fünfzehn"
       ],
       [
         "12",
-        "12 TB"
+        "12 TB",
+        "zwölf"
       ],
       [
         "9",
-        "9 TB"
+        "9 TB",
+        "neun"
       ]
     ],
     "erklaerungKurz": "RAID 0: 18 TB · RAID 5: 15 TB · RAID 6: 12 TB · RAID 10: 9 TB.",

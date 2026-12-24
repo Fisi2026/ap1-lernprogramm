@@ -1,0 +1,1573 @@
+{
+ "M06-543": {
+  "blind": "RPO ist der maximal tolerierbare Datenverlust (Zeitraum), RTO die maximal tolerierbare Zeit bis zur Wiederherstellung. 1 Stunde Datenverlust = RPO, 4 Stunden Verfügbarkeit = RTO.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Der RPO (Recovery Point Objective) gibt an, wie viel Datenverlust maximal tolerierbar ist, gemessen als Zeitraum zwischen der letzten Sicherung und dem Ausfall. Der RTO (Recovery Time Objective) gibt an, wie lange die Wiederherstellung eines Systems höchstens dauern darf. Die Vorgabe, höchstens die Daten der letzten Stunde zu verlieren, ist der RPO (1 Stunde); die Wiederverfügbarkeit innerhalb von vier Stunden ist der RTO (4 Stunden).",
+    "a": "Der RPO (Recovery Point Objectiv) gibt an, wie viel Datenverlsut maximal tolerierbar ist, gemessen als Zeitraum zwischen der letzten Sicherung und dem Ausfall. Der RTO (Recovery Time Objective) gibt an, wie lange die Widerherstellung eines Systems höchstens dauern darf. Die Vorgabe, höchstens die Daten der letzten Stunde zu verlieren, ist der RPO (1 Stunde); die Wiederverfügbarkeit innerhalb von vier Stunden ist der RTO (4 Stunden).",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "RPO steht für den Wiederherstellungspunkt: Er legt fest, wie alt der letzte brauchbare Datenstand höchstens sein darf, also wie viele Daten verloren gehen dürfen. RTO steht für die Wiederherstellungszeit: Er legt fest, bis wann nach einem Ausfall das System wieder laufen muss. Zuordnung: \"maximal eine Stunde Datenverlust\" gehört zum RPO, \"innerhalb von vier Stunden wieder verfügbar\" gehört zum RTO.",
+    "a": "RPO steht für den Wiederherstellungspunkt: Er legt fest, wie alt der letzte brauchbare Datenstand höchstens sein darf, also wie viele Daten verlohren gehen dürfen. RTO steht für die Wiederherstellungszeit: Er legt fest, bis wann nach einem Ausfal das System wieder laufen muss. Zuordnung: \"maximal eine stunde Datenverlust\" gehört zum RPO, \"innerhalb von vier Stunden wieder verfuegbar\" gehört zum RTO.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Also RPO, das ist halt wie viel Daten man maximal verlieren darf, so zeitlich gesehen. RTO dann: wie lange bis alles wieder läuft, Downtime-mäßig. Die eine Stunde Daten weg = RPO. Die vier Stunden bis wieder online = RTO.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "RPO ist die Zeit, die maximal vergehen darf, bis die Systeme nach einem Ausfall wieder laufen, und RTO ist der maximal erlaubte Datenverlust. Die eine Stunde Datenverlust ist daher RTO, die vier Stunden Wiederverfügbarkeit sind RPO.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "RPO beschreibt den Zeitpunkt, zu dem das System wiederhergestellt sein soll, RTO die Zeit, die das Backup dauert. Die Anforderung mit einer Stunde ist RPO, die mit vier Stunden RTO.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Bekannte Grenze (Z307, Z410): vertauschte oder verdrehte Aussage mit allen Fachwörtern. Jeder Punkt wird einzeln bestätigt (Z400)."
+ },
+ "M06-544": {
+  "blind": "Voll sichert alles, inkrementell die Änderungen seit der letzten Sicherung (egal welcher Art), differenziell die Änderungen seit der letzten Vollsicherung. Strategie: wöchentlich voll, täglich differenziell, mindestens stündlich inkrementell bzw. Transaktionslogs plus schnelle lokale Kopie für die 4 h; 3-2-1 und GFS ergänzend.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "a) Die Vollsicherung sichert jedes Mal alle Daten; sie braucht viel Zeit und Speicher, lässt sich aber am einfachsten zurückspielen. Die inkrementelle Sicherung sichert nur die Änderungen seit der letzten Sicherung, egal ob voll oder inkrementell; zur Wiederherstellung braucht man die Vollsicherung und alle Inkremente. Die differenzielle Sicherung sichert alle Änderungen seit der letzten Vollsicherung; man braucht nur Vollsicherung und letzte Differenz.\nb) Wöchentlich eine Vollsicherung, täglich eine differenzielle und stündlich eine inkrementelle Sicherung auf ein lokales NAS. So gehen höchstens die Daten einer Stunde verloren (RPO), und die kurze Kette auf lokalem Speicher erlaubt die Wiederherstellung innerhalb von vier Stunden (RTO), was regelmäßig getestet wird.\nZusatz: 3-2-1 bedeutet drei Kopien der Daten auf zwei verschiedenen Medien, davon eine außer Haus. Beim Großvater-Vater-Sohn-Prinzip werden Tages-, Wochen- und Monatssicherungen rotierend aufbewahrt; man kann lange zurückgehen und braucht trotzdem nur begrenzt viele Medien.",
+    "a": "a) Die Vollsicherung sichert jedes Mal alle Daten; sie braucht viel Zeit und Speicher, lässt sich aber am einfachsten zurückspielen. Die inkrementele Sicherung sichert nur die Änderungen seit der letzten Sicherung, egal ob voll oder inkrementell; zur Wiederherstellung braucht man die Vollsicherung und alle Inkremente. Die diferenzielle Sicherung sichert alle Änderungen seit der letzten Vollsicherung; man braucht nur Vollsicherung und letzte Differenz.\nb) Wöchentlich eine Vollsicherung, täglich eine differenzielle und stündlich eine inkrementelle Sicherung auf ein lokales NAS. So gehen höchstens die Daten einer Stunde verloren (RPO), und die kurze Kette auf lokalem Speicher erlaubt die Widerherstellung innerhalb von vier Stunden (RTO), was regelmässig getestet wird.\nZusatz: 3-2-1 bedeutet drei Kopien der Daten auf zwei verschiedenen Medien, davon eine ausser Haus. Beim Großvater-Vater-Sohn-Prinzip werden Tages-, Wochen- und Monatssicherungen rotierend aufbewahrt; man kann lange zurückgehen und braucht trotzdem nur begrentzt viele Medien.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "a) Voll: der komplette Datenbestand wird kopiert. Differenziell: alles, was sich seit dem letzten Vollbackup geändert hat, wächst also von Tag zu Tag. Inkrementell: nur das, was seit dem jeweils letzten Backup neu oder geändert ist, daher klein und schnell, aber beim Restore muss die ganze Kette eingespielt werden.\nb) Sonntags Vollbackup, jede Nacht ein differenzielles und tagsüber jede Stunde ein inkrementelles Backup, gespeichert auf einem schnellen Backupserver. Begründung: Der Datenverlust bleibt bei maximal einer Stunde, und der Restore ist mit wenigen Schritten in unter vier Stunden machbar.\nZusatz: Mindestens drei Datenkopien, zwei Medientypen, eine Kopie an einem externen Standort. GVS hat drei Generationen (täglich, wöchentlich, monatlich), dadurch hat man auch ältere Stände, z. B. wenn ein Fehler erst spät auffällt, und spart Medien durch Wiederverwendung.",
+    "a": "a) Voll: der komplette Datenbestand wird kopiert. Differenziell: alles, was sich seit dem letzten Vollbakcup geändert hat, wächst also von Tag zu Tag. Inkrementell: nur das, was seit dem jeweils letzten Backup neu oder geändert ist, daher klein und schnell, aber beim Restore muss die ganze Kete eingespielt werden.\nb) Sonntags Vollbackup, jede Nacht ein differenzielles und tagsüber jede Stunde ein inkrementelles Backup, gespeichert auf einem schnellen Backup Server. Begründung: Der Datenverlsut bleibt bei maximal einer Stunde, und der Restore ist mit wenigen Schritten in unter vier Stunden machbar.\nZusatz: Mindestens drei Datenkopien, zwei Medientypen, eine Kopie an einem externen Standort. GVS hat drei Generationen (täglich, wöchentlich, monatlich), dadurch hat man auch ältere Stände, z. B. wenn ein Fehler erst spät aufällt, und spart Medien durch Wiederverwendung.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "a) Full Backup = alles. Inkrementell = nur was neu seit letztem Backup, egal welches. Differenziell = alles neu seit letztem Full. Restore bei inkrementell: Full plus alle Inkremente, bei diff: Full plus das letzte Diff.\nb) Einmal die Woche Full, nachts Diff, jede Stunde Inkrement auf Platte im Haus. Weil dann max. 1 h Daten futsch und Restore geht fix, klappt in den 4 h.\nZusatz: 3 Kopien, 2 verschiedene Medien, 1 offsite. GVS: Sohn = daily, Vater = weekly, Opa = monthly, so kommt man auch an alte Stände ran und braucht nicht endlos Bänder.",
+    "punkte": 0.83
+   },
+   {
+    "art": "aehnlich",
+    "a": "a) Vollsicherung sichert alles. Die inkrementelle sichert alle Änderungen seit der letzten Vollsicherung, die differenzielle nur die Änderungen seit der letzten Sicherung.\nb) Wöchentlich voll und täglich inkrementell, weil das wenig Speicher braucht und die Anforderungen erfüllt.\nZusatz: 3-2-1: drei Kopien, zwei Medien, eine extern. GVS: drei Generationen, dadurch lange Aufbewahrung.",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": "a) Voll = alle Daten, inkrementell = Änderungen seit der letzten Sicherung, differenziell = Änderungen seit der letzten Vollsicherung.\nb) Jede Nacht eine Vollsicherung auf Band, damit man bei der Wiederherstellung nur ein Medium braucht; so sind RPO und RTO erfüllt.\nZusatz: 3-2-1 heißt drei Medien, zwei Standorte, eine Sicherung pro Tag. GVS bedeutet, dass die älteste Sicherung immer sofort überschrieben wird.",
+    "punkte": 0.58
+   }
+  ]
+ },
+ "M06-545": {
+  "blind": "RAID 0: 16 TB, RAID 1 (2 Platten): 4 TB, RAID 5: 12 TB, RAID 10: 8 TB.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "RAID 0: 16 TB",
+     "RAID 1: 4 TB",
+     "RAID 5: 12 TB",
+     "RAID 10: 8 TB"
+    ],
+    "a": [
+     "RAID0: 16 TB",
+     "Raid 1: 4 TB",
+     "RIAD 5: 12 TB",
+     "RAID 10: 8TB"
+    ],
+    "punkte": 0.5,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "RAID 0 mit 4 Platten: 16 TB nutzbar",
+     "RAID 1 mit 2 Platten: 4 TB nutzbar",
+     "RAID 5 mit 4 Platten: 12 TB nutzbar",
+     "RAID 10 mit 4 Platten: 8 TB nutzbar"
+    ],
+    "a": [
+     "RAID 0 mit 4 Platen: 16 TB nutzbar",
+     "RAID 1 mit 2 Platten: 4 TB nutzbahr",
+     "raid 5 mit 4 Platten: 12 TB nutzbar",
+     "RAID 10 mit 4 Plaatten: 8 TB nutzbar"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Bei RAID 0 kriegt man alles, also 16 TB",
+     "RAID 1, die zwei gespiegelt, nur 4 TB",
+     "RAID 5: eine Platte geht für Parity drauf, 12 TB",
+     "RAID 10, Hälfte weg, macht 8 TB"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "RAID 0: 16 TB",
+     "RAID 1: 8 TB",
+     "RAID 5: 12 TB",
+     "RAID 10: 8 TB"
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "RAID 0: 16 TB",
+     "RAID 1: 4 TB",
+     "RAID 5: 8 TB",
+     "RAID 10: 12 TB"
+    ],
+    "punkte": 0.5
+   }
+  ],
+  "grund": "„RAID0“ ohne Leerzeichen und der Dreher „RIAD“ werden nicht vorgeschlagen, der Lerner bestätigt selbst (Z305). „RAID0 16“ als Begriff ist gemessen und verworfen: Er ließ „RAID10: 16 TB“ für RAID 0 gelten."
+ },
+ "M06-546": {
+  "blind": "RAID 5 verträgt genau einen Ausfall, RAID 10 mindestens einen und bis zu zwei (je Spiegel einen). RAID 10 schreibt schneller (keine Parität) und baut schneller neu auf (nur Kopie vom Spiegelpartner).",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Ausfallsicherheit: RAID 5 verkraftet genau eine ausgefallene Platte; RAID 10 verkraftet eine sicher und eine zweite, wenn sie in der anderen Spiegelgruppe liegt. Schreibleistung: RAID 10 ist schneller, weil keine Parität berechnet werden muss; RAID 5 hat die Write Penalty. Wiederherstellung: RAID 10 ist schneller, da nur der Spiegelpartner kopiert wird, während RAID 5 aus allen übrigen Platten per Parität rekonstruieren muss.",
+    "a": "Ausfallsicherheit: RAID 5 verkraftet genau eine ausgefalene Platte; RAID 10 verkraftet eine sicher und eine zweite, wenn sie in der anderen Spiegelgrupe liegt. Schreibleistung: RAID 10 ist schneller, weil keine Paritaet berechnet werden muss; RAID 5 hat die Write Penality. Wiederherstellung: RAID 10 ist schneller, da nur der Spiegelpartner kopiert wird, während RAID 5 aus allen übrigen Platten per Parität rekonstruiren muss.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Bei der Sicherheit liegt RAID 10 vorn, denn je Spiegelpaar darf eine Platte ausfallen (also bis zu zwei), bei RAID 5 insgesamt nur eine. Beim Schreiben ist RAID 5 langsamer, weil zu jedem Schreibvorgang Paritätsdaten gelesen, berechnet und geschrieben werden müssen; RAID 10 schreibt nur doppelt. Der Rebuild dauert bei RAID 5 deutlich länger und belastet alle Platten, bei RAID 10 wird einfach die Partnerplatte gespiegelt.",
+    "a": "Bei der Sicherheit liegt RAID 10 vorn, denn je Spiegelpaar darf eine Platte ausfalen (also bis zu zwei), bei RAID 5 insgesamt nur eine. Beim Schreiben ist RAID 5 langsammer, weil zu jedem Schreibvorgang Paritätsdaten gelesen, berechnet und geschrieben werden müssen; RAID 10 schreibt nur doppelt. Der Rebiuld dauert bei RAID 5 deutlich länger und belastet alle Platten, bei RAID 10 wird einfach die Partner Platte gespiegelt.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "RAID 5 nur eine Platte darf sterben. RAID 10 eine auf jeden Fall, zwei wenn Glück, also nicht aus dem gleichen Mirror. Writes: 10er klar schneller, kein Parity-Gerechne. Rebuild: beim 10er nur vom Mirror rüberkopieren, fix. Beim 5er alles neu ausrechnen, dauert ewig.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ausfallsicherheit: RAID 10 verträgt immer zwei beliebige Plattenausfälle, RAID 5 nur einen. Schreibleistung: RAID 10 ist schneller, weil keine Parität berechnet wird. Wiederherstellung: RAID 10 ist schneller.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ausfallsicherheit: beide vertragen eine Platte sicher, RAID 10 ggf. zwei. Schreibleistung: RAID 5 ist schneller, weil es auf mehr Platten verteilt und nicht alles doppelt schreiben muss. Wiederherstellung: RAID 5 ist schneller, da die Parität die Daten direkt liefert.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Bekannte Grenze (Z305, Z411) bei vertauschten Aussagen. „kein Parity-Gerechne“ zählt nicht: „kein Parity“ als Begriff ließ „RAID 5 hat keine Parity und schreibt schneller“ gelten (Gegenprüfung)."
+ },
+ "M06-547": {
+  "blind": "Nein. RAID 10 stripet über Spiegelpaare, RAID 0+1 spiegelt zwei Stripesets. Bei 0+1 legt ein Ausfall das ganze Stripeset lahm, sodass ein zweiter Ausfall im anderen Set zum Datenverlust führt; RAID 10 übersteht mehr Zwei-Platten-Kombinationen und baut schneller neu auf.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Nein. RAID 10 bildet zuerst Spiegelpaare und verteilt die Daten dann per Striping darüber; RAID 0+1 bildet zuerst zwei Stripesets und spiegelt diese. Die Kapazität ist gleich, aber bei RAID 0+1 fällt durch eine defekte Platte das ganze Stripeset aus, und ein zweiter Ausfall im anderen Set zerstört die Daten. Bei RAID 10 ist nur der Ausfall beider Platten desselben Spiegels fatal, außerdem muss beim Rebuild nur eine Platte kopiert werden.",
+    "a": "Nein. RAID 10 bildet zuerst Spiegelpaare und verteilt die Daten dann per Stripping darüber; RAID 0+1 bildet zuerst zwei Stripesets und spiegelt diese. Die Kapazität ist gleich, aber bei RAID 0+1 fällt durch eine deffekte Platte das ganze Stripeset aus, und ein zweiter Ausfall im anderen Set zestört die Daten. Bei RAID 10 ist nur der Ausfall beider Platten desselben Spiegels fatal, ausserdem muss beim Rebuild nur eine Platte kopiert werden.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Nicht dasselbe, die Reihenfolge ist umgekehrt. 0+1 ist ein Spiegel aus zwei Stripe-Verbünden, 10 ist ein Stripe aus zwei Spiegeln. Bei vier Platten überlebt RAID 10 vier der sechs möglichen Doppelausfälle, RAID 0+1 nur zwei. Darum ist RAID 10 ausfallsicherer und in der Praxis vorzuziehen.",
+    "a": "Nicht dasselbe, die Reihenfolge ist umgekehrt. 0+1 ist ein Spiegel aus zwei Stripe-Verbünden, 10 ist ein Stripe aus zwei Spiegeln. Bei vier Platten überlebt RAID 10 vier der sechs möglichen Doppelausfäle, RAID 0+1 nur zwei. Darum ist RAID 10 ausfalsicherer und in der Praxis vorzuzihen.",
+    "punkte": 0.5,
+    "punkteSauber": 0.5
+   },
+   {
+    "art": "holprig",
+    "a": "Nee, ist nicht gleich. Bei 0+1 erst stripen dann spiegeln, bei 10 andersrum. Wenn bei 0+1 eine Platte abraucht, ist die ganze Stripe-Seite tot, dann noch eine auf der anderen Seite und alles weg. Bei 10 geht nur kaputt wenn beide aus einem Mirror sterben. Also 10 besser.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ja, beide sind im Prinzip das Gleiche, weil beide Striping und Mirroring kombinieren, die gleiche Kapazität von 8 TB liefern und immer zwei Platten ausfallen dürfen. Nur der Name ist anders.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Nein. RAID 10 spiegelt zwei Stripesets, RAID 0+1 stripet über zwei Spiegelpaare. Deshalb ist RAID 0+1 ausfallsicherer als RAID 10.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Bekannte Grenze (Z305, Z411): vertauschte Aussage mit allen Fachwörtern."
+ },
+ "M06-551": {
+  "blind": "12 TB, 8 TB, zwei Ausfälle.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "12",
+     "8",
+     "zwei"
+    ],
+    "a": [
+     "12 ",
+     "8",
+     "zwie"
+    ],
+    "punkte": 0.67,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "zwölf",
+     "acht",
+     "2"
+    ],
+    "a": [
+     "zwöf",
+     "ahct",
+     "2 "
+    ],
+    "punkte": 0.67,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "12 TB",
+     "so 8 TB",
+     "zwei Stück"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "12",
+     "8",
+     "einen"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "16",
+     "12",
+     "2"
+    ],
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Kurze Wörter („zwie“, „ahct“) bleiben streng, sonst träfe es andere Zahlwörter. „so 8 TB“ ist ein Zusatz in der Lücke. „zwei Stück“ ist ergänzt."
+ },
+ "M06-552": {
+  "blind": "RAID 0: 18 TB, RAID 5: 15 TB, RAID 6: 12 TB, RAID 10: 9 TB.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "18",
+     "15",
+     "12",
+     "9"
+    ],
+    "a": [
+     "18 ",
+     "15",
+     "1 2",
+     "9"
+    ],
+    "punkte": 0.75,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "achtzehn",
+     "fünfzehn",
+     "zwölf",
+     "neun"
+    ],
+    "a": [
+     "achzehn",
+     "fuenfzehn",
+     "zwöf",
+     "Neun"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "18 TB",
+     "15 Terra",
+     "12 TB halt",
+     "9"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "18",
+     "15",
+     "12",
+     "12"
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "18",
+     "12",
+     "9",
+     "9"
+    ],
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Leerzeichen mitten in der Zahl („1 2“) bleibt falsch, es könnte 1 und 2 heißen. „Terra“ und „halt“ sind Zusätze in der Lücke. Zahlwörter sind ergänzt."
+ },
+ "M06-620": {
+  "blind": "Firewall filtert Verkehr zwischen Netzen nach Regeln; VLAN trennt ein physisches Netz logisch in Segmente; VPN baut verschlüsselten Tunnel über unsichere Netze; IDS überwacht Verkehr, erkennt Angriffe und alarmiert, ohne zu blockieren.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Firewall: filtert den Datenverkehr zwischen Netzen anhand von Regeln und schützt z. B. das interne Netz vor unerlaubten Zugriffen aus dem Internet. VLAN: teilt ein physisches Netz in logisch getrennte Netze, damit etwa Abteilungen nicht ohne Weiteres auf die Daten anderer zugreifen können. VPN: baut einen verschlüsselten, authentifizierten Tunnel über ein unsicheres Netz auf, z. B. für das Homeoffice. IDS: überwacht Netzwerk oder Systeme, erkennt Angriffe anhand von Signaturen oder Anomalien und alarmiert den Administrator, blockiert aber nicht selbst.",
+    "a": "Firewall: filtert den Datenverkehr zwischen Netzen anhand von Regeln und schützt z. B. das interne Netz vor unerlaubten Zugriffen aus dem Internet. VLAN: teilt ein physisches Netz in logisch getrente Netze, damit etwa Abteilungen nicht ohne Weiteres auf die Daten anderer zugreifen können. VPN: baut einen verschlüsselten, authentifizierten Tunel über ein unsicheres Netz auf, z. B. für das Home Office. IDS: überwacht Netzwerk oder Systeme, erkennt Angriffe anhand von Signaturen oder Anomalien und alamiert den Administrator, blokiert aber nicht selbst.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Die Firewall kontrolliert an Netzübergängen, welche Pakete nach IP, Port und Protokoll durchgelassen oder verworfen werden. Ein VLAN segmentiert Switches logisch, sodass Broadcastdomänen getrennt sind und Abteilungen voneinander isoliert werden. Ein VPN verschlüsselt die Verbindung von Außenstellen oder mobilen Mitarbeitern ins Firmennetz. Ein Intrusion Detection System analysiert den Verkehr auf verdächtige Muster und meldet sie.",
+    "a": "Die Firewall kontroliert an Netzübergängen, welche Pakete nach IP, Port und Protokoll durchgelassen oder verworfen werden. Ein VLAN segmentiert Switche logisch, sodass Broadcastdomänen getrennt sind und Abteilungen voneinander isoliert werden. Ein VPN verschlüsselt die Verbindung von Aussenstellen oder mobilen Mitarbeitern ins Firmennetz. Ein Intrusion Detektion System analysiert den Verkehr auf verdächtige Muster und meldet sie.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Firewall: Türsteher, lässt nach Regeln Traffic rein oder nicht. VLAN: Netz virtuell aufteilen, Abteilungen sehen sich nicht mehr. VPN: verschlüsselter Tunnel durchs Internet, für Homeoffice und so. IDS: guckt den Traffic an, wenn was komisch ist -> Alarm, tut aber selbst nix dagegen.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Firewall: filtert Verkehr nach Regeln. VLAN: trennt Abteilungen logisch. VPN: verschlüsselter Tunnel über das Internet. IDS: erkennt Angriffe und blockiert sie automatisch, bevor sie das Ziel erreichen.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Firewall: scannt alle Dateien auf Viren und löscht sie. VLAN: verschlüsselt den Datenverkehr zwischen den Abteilungen. VPN: ein virtuelles lokales Netz, das Abteilungen trennt. IDS: meldet verdächtigen Verkehr.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Bekannte Grenze (Z405): „IDS erkennt Angriffe und blockiert sie“ enthält die richtige Aussage „erkennt“; der falsche Zusatz wird nicht gelesen."
+ },
+ "M06-734": {
+  "blind": "Security by Design: Sicherheit wird von Planung und Architektur an mitentwickelt (z. B. Rollenkonzept, Bedrohungsanalyse). Security by Default: Auslieferung mit den sichersten Voreinstellungen (z. B. neue Konten mit minimalen Rechten, MFA aktiv).",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Security by Design heißt, dass Sicherheit von Anfang an in Planung, Architektur und Entwicklung berücksichtigt und nicht nachträglich angeflanscht wird. Beispiel: Schon im Entwurf der Zeiterfassung werden ein Rollen- und Rechtekonzept und die verschlüsselte Übertragung der Buchungen festgelegt. Security by Default heißt, dass die Software ohne weiteres Zutun mit den sichersten Einstellungen ausgeliefert wird. Beispiel: Ein neues Benutzerkonto darf zunächst nur die eigenen Zeiten sehen, weitere Rechte müssen bewusst vergeben werden.",
+    "a": "Security by Design heißt, dass Sicherheit von anfang an in Planung, Architektur und Entwicklung berücksichtigt und nicht nachträglich angeflanscht wird. Beispiel: Schon im Entwurf der Zeiterfassung werden ein Rollen- und Rechtekonzpet und die verschlüsselte Übertragung der Buchungen festgelegt. Security by Defualt heißt, dass die Software ohne weiteres Zutun mit den sichersten Einstellungen ausgeliefert wird. Beispiel: Ein neues Benutzerkonto darf zunächst nur die eigenen Zeiten sehen, weitere Rechte müsen bewusst vergeben werden.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Bei Security by Design wird Sicherheit als Anforderung im ganzen Entwicklungsprozess mitgedacht, etwa indem das Team vor dem Programmieren eine Bedrohungsanalyse macht und jede Eingabe in den Buchungsmasken gegen SQL-Injection absichert. Security by Default bedeutet sichere Grundeinstellungen ab Werk, etwa dass die Zwei-Faktor-Anmeldung für Administratoren der Zeiterfassung bereits aktiviert ist und erst bewusst abgeschaltet werden müsste.",
+    "a": "Bei Security by Design wird Sicherheit als Anforderung im ganzen Entwicklungsprozess mitgedacht, etwa indem das Team vor dem Programieren eine Bedrohungsanalyse macht und jede Eingabe in den Buchungsmasken gegen SQL-Injektion absichert. Security by Default bedeutet sichere Grundeinstellungen ab Werk, etwa dass die Zwei-Faktor-Anmeldung für Administratoren der Zeiterfassung bereits aktiviert ist und erst bewust abgeschaltet werden müsste.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "By Design: Security gleich beim Bauen mit einplanen, nicht hinterher draufpappen. Bsp.: Passwörter von Anfang an nur gehasht speichern. By Default: Out of the box schon sicher eingestellt, User muss nix machen. Bsp.: neue Accounts haben nur Minimalrechte.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Security by Design bedeutet, dass die Software mit sicheren Voreinstellungen ausgeliefert wird, z. B. MFA ist aktiviert. Security by Default bedeutet, dass Sicherheit schon in der Planung berücksichtigt wird, z. B. durch eine Bedrohungsanalyse.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Security by Design heißt, dass nach Fertigstellung ein Penetrationstest gemacht und Lücken gepatcht werden, z. B. vor dem Go-Live der Zeiterfassung. Security by Default heißt, dass der Benutzer die Sicherheitsfunktionen selbst einschalten kann, z. B. MFA in den Einstellungen.",
+    "punkte": 0.25
+   }
+  ],
+  "grund": "Bekannte Grenze (Z305, Z411): beide Prinzipien vertauscht, alle Fachwörter genannt."
+ },
+ "M06-751": {
+  "blind": "Auftragsverarbeitung mit AVV nach Art. 28 DSGVO; Drittlandübermittlung (Art. 44 ff.), lösbar über Angemessenheitsbeschluss EU-US Data Privacy Framework (bei zertifiziertem Anbieter) oder Standardvertragsklauseln plus Transfer-Folgenabschätzung; Rechtsgrundlage Einwilligung oder berechtigtes Interesse (Art. 6 Abs. 1 a/f) mit Auskunft, Löschung, Widerspruch gegen Direktwerbung usw.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "(a) Es handelt sich um eine Auftragsverarbeitung, weil der Anbieter nur nach Weisung arbeitet; nötig ist ein Auftragsverarbeitungsvertrag nach Art. 28 DSGVO. (b) Die Daten werden in ein Drittland übermittelt, in dem US-Behörden Zugriff nehmen können. Zulässig ist das, wenn der Anbieter unter dem EU-US Data Privacy Framework zertifiziert ist (Angemessenheitsbeschluss) oder Standardvertragsklauseln mit zusätzlichen Schutzmaßnahmen wie Verschlüsselung vereinbart werden. (c) Infrage kommen die Einwilligung (Art. 6 Abs. 1 lit. a) oder das berechtigte Interesse (lit. f). Die Kunden haben Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch, insbesondere gegen Direktwerbung; eine Einwilligung können sie jederzeit widerrufen.",
+    "a": "(a) Es handelt sich um eine Auftragsverarbeitung, weil der Anbieter nur nach Weisung arbeitet; nötig ist ein Auftragsverarbeitungsvertrag nach Art. 28 DSGVO. (b) Die Daten werden in ein Drittland übermitelt, in dem US-Behörden Zugriff nehmen können. Zulässig ist das, wenn der Anbieter unter dem EU-US Data Privacy Framework zertifiziert ist (Angemesenheitsbeschluss) oder Standartvertragsklauseln mit zusätzlichen Schutzmaßnahmen wie Verschlüsselung vereinbart werden. (c) Infrage kommen die Einwiligung (Art. 6 Abs. 1 lit. a) oder das berechtigte Interesse (lit. f). Die Kunden haben Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch, insbesondere gegen Direktwerbung; eine Einwilligung können sie jederzeit wiederrufen.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "(a) Auftragsverarbeitung, die Alsfelder bleibt Verantwortliche, der Anbieter ist Auftragsverarbeiter; zwingend ist ein AV-Vertrag (Art. 28). (b) Übermittlung in ein Drittland nach Art. 44 ff.: Das EU-Datenschutzniveau muss sichergestellt sein, entweder durch Zertifizierung des Anbieters nach dem Data Privacy Framework oder durch die EU-Standardvertragsklauseln samt Prüfung der Risiken (TIA). (c) Möglich sind Einwilligung oder berechtigtes Interesse an Direktwerbung nach Art. 6. Betroffene dürfen Auskunft verlangen, Daten berichtigen oder löschen lassen und der Werbung jederzeit widersprechen.",
+    "a": "(a) Auftragsverarbeitung, die Alsfelder bleibt Verantwortliche, der Anbieter ist Auftragsverarbeiter; zwingend ist ein AV-Vertrag (Art. 28). (b) Übermittlung in ein Drittland nach Art. 44 ff.: Das EU-Datenschutznivau muss sichergestellt sein, entweder durch Zertifizirung des Anbieters nach dem Data Privacy Framework oder durch die EU-Standardvertragsklauseln samt Prüfung der Risiken (TIA). (c) Möglich sind Einwilligung oder berechtigtes Intresse an Direktwerbung nach Art. 6. Betroffene dürfen Auskunft verlangen, Daten berichtigen oder löschen lassen und der Werbung jederzeit wiedersprechen.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "(a) Ist Auftragsverarbeitung, braucht man nen AVV. (b) USA = Drittland, US-Behörden können evtl. mitlesen. Fix: Anbieter ist im Data Privacy Framework oder man macht Standardvertragsklauseln plus Verschlüsselung. (c) Consent (Opt-in) oder berechtigtes Interesse. Kunden können Auskunft, Löschen, Berichtigen und vor allem Widerspruch gegen Werbung, Einwilligung auch wieder zurückziehen.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "(a) Es ist eine gemeinsame Verantwortlichkeit, dafür braucht es einen Vertrag nach Art. 26 DSGVO. (b) Die USA sind ein Drittland; das löst man mit Standardvertragsklauseln. (c) Einwilligung oder berechtigtes Interesse; Kunden haben Auskunfts-, Löschungs- und Widerspruchsrecht.",
+    "punkte": 0.71
+   },
+   {
+    "art": "aehnlich",
+    "a": "(a) Auftragsverarbeitung mit AV-Vertrag. (b) Problem ist der Serverstandort in den USA; gelöst wird es durch das Privacy Shield, dem sich der Anbieter anschließt. (c) Die Verarbeitung ist zur Vertragserfüllung erlaubt, da die Kunden bestellt haben; sie können nur Auskunft verlangen.",
+    "punkte": 0.43
+   }
+  ]
+ },
+ "M06-943": {
+  "blind": "Multi-Faktor-Authentifizierung; Hashwert; Salt.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Multi-Faktor",
+     "Hashwert",
+     "Salt"
+    ],
+    "a": [
+     "Mulit-Faktor",
+     "Hashwret",
+     "Sallt"
+    ],
+    "punkte": 0.67,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Zwei-Faktor",
+     "Hash",
+     "Salz (Salt)"
+    ],
+    "a": [
+     "zwei Faktor",
+     "Hahs",
+     "Salz (Slat)"
+    ],
+    "punkte": 0.33,
+    "punkteSauber": 0.67
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "MFA halt",
+     "so ein gehashter Wert",
+     "Salt-Value"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Single-Sign-On",
+     "Hashwert",
+     "Salt"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Zwei-Faktor",
+     "verschlüsselter Text",
+     "Pepper"
+    ],
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Die App zeigt hier eine Auswahl, getippt wird nie (Z484). Kurze Fachwörter („Hahs“, „Sallt“) bleiben streng."
+ },
+ "M06-989": {
+  "blind": "Vollsicherungen 2.000 MB, 20 differenzielle mit 2.400 MB, zusammen 4,4 GB.",
+  "mangel": "Differenzielle Sicherungen mit konstant 120 MB je Tag sind fachlich unrealistisch (sie wachsen normalerweise bis zur nächsten Vollsicherung).",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Vollsicherungen in 28 Tagen: 4 · 500 MB = 2.000 MB",
+      "Anzahl differenzielle Sicherungen: 4 Wochen · 5 = 20 Stück",
+      "Speicher differenzielle Sicherungen: 20 · 120 MB = 2.400 MB",
+      "Gesamt: 2.000 MB + 2.400 MB = 4.400 MB = 4,4 GB"
+     ],
+     "ergebnis": "4,4 GB"
+    },
+    "a": {
+     "zeilen": [
+      "Volsicherungen in 28 Tagen: 4 · 500 MB = 2.000 MB",
+      "Anzhal differenzielle Sicherungen: 4 Wochen · 5 = 20 Stük",
+      "Speicher diferenzielle Sicherungen: 20 · 120 MB = 2.400 MB",
+      "Gesammt: 2.000 MB + 2.400 MB = 4.400 MB = 4,4 GB"
+     ],
+     "ergebnis": "4,4 GB"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "28 Tage entsprechen 28 : 7 = 4 Wochen",
+      "Speicher Voll: 500 MB · 4 = 2.000 MB",
+      "Anzahl Differenzsicherungen: 5 Tage · 4 = 20",
+      "Speicher differenziell: 120 MB · 20 = 2.400 MB",
+      "Gesamtspeicherbedarf: (2.000 + 2.400) MB : 1.000 = 4,4 GB"
+     ],
+     "ergebnis": "4,4 GB"
+    },
+    "a": {
+     "zeilen": [
+      "28 Tage entsprechen 28 : 7 = 4 wochen",
+      "Speicher Vol: 500 MB · 4 = 2.000 MB",
+      "Anzahl Differenzsicherugnen: 5 Tage · 4 = 20",
+      "Speicher diferentiell: 120 MB · 20 = 2.400 MB",
+      "Gesamtspeicherbedraf: (2.000 + 2.400) MB : 1.000 = 4,4 GB"
+     ],
+     "ergebnis": "4,4 GB"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "Also die Fulls, vier Stück weil vier Wochen: 4 · 500 MB = 2.000 MB",
+      "Diffs so Mo bis Fr, macht 5 · 4 = 20 Backups",
+      "Platz für die Diffs dann: 20 · 120 MB = 2.400 MB",
+      "Alles zusammengeschmissen: 2.000 MB + 2.400 MB = 4.400 MB"
+     ],
+     "ergebnis": "so 4,4 GB braucht man"
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Vollsicherungen: 4 · 500 MB = 2.000 MB",
+      "Anzahl differenzielle: 4 · 6 = 24",
+      "Speicher differenzielle: 24 · 120 MB = 2.880 MB",
+      "Gesamt: 4.880 MB"
+     ],
+     "ergebnis": "4,88 GB"
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Vollsicherungen: 4 · 500 MB = 2.000 MB",
+      "Anzahl differenzielle: 20",
+      "Speicher differenzielle wachsend: 4 · (120 + 240 + 360 + 480 + 600) MB = 7.200 MB",
+      "Gesamt: 9.200 MB"
+     ],
+     "ergebnis": "9,2 GB"
+    },
+    "punkte": 0.75
+   }
+  ]
+ },
+ "M06-990": {
+  "blind": "Di 15 GB, Mi 30 GB, Do 45 GB, Fr 60 GB, zusammen 150 GB.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Differenzielle Sicherung Dienstag: 15 GB",
+      "Mittwoch: 2 · 15 GB = 30 GB",
+      "Donnerstag: 3 · 15 GB = 45 GB",
+      "Freitag: 4 · 15 GB = 60 GB",
+      "Summe: 15 + 30 + 45 + 60 = 150 GB"
+     ],
+     "ergebnis": "150 GB"
+    },
+    "a": {
+     "zeilen": [
+      "Diferenzielle Sicherung Dienstag: 15 GB",
+      "Mitwoch: 2 · 15 GB = 30 GB",
+      "Donerstag: 3 · 15 GB = 45 GB",
+      "Frietag: 4 · 15 GB = 60 GB",
+      "Sume: 15 + 30 + 45 + 60 = 150 GB"
+     ],
+     "ergebnis": "150 GB"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Di (Änderungen seit Montag): 15 GB",
+      "Mi: 15 GB + 15 GB = 30 GB",
+      "Do: 30 GB + 15 GB = 45 GB",
+      "Fr: 45 GB + 15 GB = 60 GB",
+      "Speicherplatz für alle vier Sicherungen: 150 GB"
+     ],
+     "ergebnis": "150 GB"
+    },
+    "a": {
+     "zeilen": [
+      "Di (Aenderungen seit montag): 15 GB",
+      "Mi: 15 GB + 15 GB = 30 GB",
+      "Do: 30 GB + 15 GB = 45 GB",
+      "Fr: 45 GB + 15 GB = 60 GB",
+      "Speicherplaz für alle vir Sicherungen: 150 GB"
+     ],
+     "ergebnis": "150 GB"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "Dienstag nur das Neue vom Tag: 15 GB",
+      "Mittwoch kommt wieder was drauf: 30 GB",
+      "Donnerstag dann schon: 45 GB",
+      "Freitag am fettesten: 60 GB",
+      "Alles zusammen: 15 + 30 + 45 + 60 = 150 GB"
+     ],
+     "ergebnis": "insgesamt halt 150 GB"
+    },
+    "punkte": 0.8
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Dienstag: 15 GB",
+      "Mittwoch: 15 GB",
+      "Donnerstag: 15 GB",
+      "Freitag: 15 GB",
+      "Summe: 4 · 15 GB = 60 GB"
+     ],
+     "ergebnis": "60 GB"
+    },
+    "punkte": 0.4
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Dienstag: 180 + 15 = 195 GB",
+      "Mittwoch: 180 + 30 = 210 GB",
+      "Donnerstag: 180 + 45 = 225 GB",
+      "Freitag: 180 + 60 = 240 GB",
+      "Summe: 870 GB"
+     ],
+     "ergebnis": "870 GB"
+    },
+    "punkte": 0.2
+   }
+  ]
+ },
+ "M06-994": {
+  "blind": "Inkrementell 90 GB je Woche, 290 GB je Woche gesamt, 1.160 GB in vier Wochen, also 1,16 TB.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Inkrementelle je Woche: 6 · 15 GB = 90 GB",
+      "Bedarf je Woche: 200 GB + 90 GB = 290 GB",
+      "Bedarf vier Wochen: 4 · 290 GB = 1.160 GB",
+      "Speicherbedarf: 1.160 GB : 1.000 = 1,16 TB"
+     ],
+     "ergebnis": "1,16 TB"
+    },
+    "a": {
+     "zeilen": [
+      "Inkrementele je Woche: 6 · 15 GB = 90 GB",
+      "Bedraf je Woche: 200 GB + 90 GB = 290 GB",
+      "Bedarf vir Wochen: 4 · 290 GB = 1.160 GB",
+      "Speicherbedaf: 1.160 GB : 1.000 = 1,16 TB"
+     ],
+     "ergebnis": "1,16 TB"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Inkrementelle Backups pro Woche (Mo bis Sa): 15 GB · 6 = 90 GB",
+      "Alle Backups pro Woche: 90 GB + 200 GB Vollbackup = 290 GB",
+      "Für vier Wochen: 290 GB · 4 = 1.160 GB",
+      "Gesamter Speicherbedarf: 1,16 TB"
+     ],
+     "ergebnis": "1,16 TB"
+    },
+    "a": {
+     "zeilen": [
+      "Inkrementelle Backups pro woche (Mo bis Sa): 15 GB · 6 = 90 GB",
+      "Alle Backups pro Woche: 90 GB + 200 GB Volbackup = 290 GB",
+      "Fuer vier Wochen: 290 GB · 4 = 1.160 GB",
+      "Gesammter Speicherbedarf: 1,16 TB"
+     ],
+     "ergebnis": "1,16 TB"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "Die Inkrementals: sechs Tage mal 15, also 6 · 15 GB = 90 GB",
+      "Plus das Full vom Sonntag: 90 GB + 200 GB = 290 GB die Woche",
+      "Das Ganze viermal: 4 · 290 GB = 1.160 GB",
+      "In TB umgerechnet: 1.160 : 1.000 = 1,16 TB"
+     ],
+     "ergebnis": "macht dann 1,16 TB"
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Inkrementelle je Woche: 7 · 15 GB = 105 GB",
+      "Bedarf je Woche: 305 GB",
+      "Vier Wochen: 1.220 GB"
+     ],
+     "ergebnis": "1,22 TB"
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Inkrementelle je Woche: 15 + 30 + 45 + 60 + 75 + 90 = 315 GB",
+      "Bedarf je Woche: 515 GB",
+      "Vier Wochen: 2.060 GB"
+     ],
+     "ergebnis": "2,06 TB"
+    },
+    "punkte": 0.75
+   }
+  ]
+ },
+ "M06-995": {
+  "blind": "Die Daten werden gespiegelt, beim Ausfall einer Platte läuft der Betrieb ohne Datenverlust weiter; außerdem kann von beiden Platten parallel gelesen werden.",
+  "mangel": "Punktzahl wird nicht genannt, obwohl 'siehe Fragetext' angegeben ist.",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Fällt eine Festplatte aus, bleiben alle Daten auf der zweiten Platte erhalten und der Betrieb läuft weiter.",
+     "Beim Lesen können beide Platten gleichzeitig genutzt werden, wodurch die Lesegeschwindigkeit steigen kann."
+    ],
+    "a": [
+     "Fält eine Festplate aus, bleiben alle Daten auf der zweiten Platte erhalten und der Betreib läuft weiter.",
+     "Beim lesen können beide Platten gleichzeitig genutzt werden, wodurch die Lesegeschwindigkiet steigen kann."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Hohe Ausfallsicherheit, weil die Daten vollständig gespiegelt werden.",
+     "Einfache und schnelle Wiederherstellung, da nach dem Plattentausch nur kopiert werden muss und keine Paritätsberechnung nötig ist."
+    ],
+    "a": [
+     "Hohe Ausfalsicherheit, weil die Daten vollstaendig gespiegelt werden.",
+     "Einfache und schnelle Widerherstellung, da nach dem Plattentausch nur kopiert werden muss und keine Paritätsberechnug nötig ist."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Wenn eine Platte abraucht, egal, alles noch da auf der anderen, weil Mirroring.",
+     "Lesen geht fixer, weil zwei Platten, die liefern beide."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Die Kapazität beider Platten wird addiert, man hat also doppelt so viel Speicher.",
+     "Die Schreibgeschwindigkeit verdoppelt sich, weil auf beide Platten verteilt geschrieben wird."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "RAID 1 ersetzt die Datensicherung, weil gelöschte Dateien von der zweiten Platte geholt werden können.",
+     "Durch die Parität können die Daten nach einem Ausfall berechnet werden."
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "„abraucht“ ist Umgangssprache; als Begriff gälte „braucht“ als Schreibfehler davon (verwechslung.pool.test.ts rot). Verworfen."
+ },
+ "M06-996": {
+  "blind": "Damit bei Brand, Wasser, Diebstahl oder Ransomware am Standort nicht Original und Sicherung zugleich verloren gehen. Zu beachten: ausreichende Entfernung, Verschlüsselung, sicherer Transport und Zugriffsschutz, regelmäßiger Austausch und Rücksicherungstests, Datenschutz.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Eine Sicherung außer Haus schützt die Daten, falls am Standort durch Brand, Wasser oder Diebstahl Originale und lokale Backups gleichzeitig verloren gehen. Dabei sollten die Medien verschlüsselt, sicher transportiert, zugriffsgeschützt und in ausreichender Entfernung aufbewahrt sowie regelmäßig aktualisiert und getestet werden.",
+    "a": "Eine Sicherung ausser Haus schützt die Daten, falls am Standort durch Brand, Waser oder Diebstahl Originale und lokale Backups gleichzeitig verlorengehen. Dabei sollten die Medien verschlüßelt, sicher transportiert, zugriffsgeschützt und in ausreichender Entfernung aufbewahrt sowie regelmäßig aktualisiert und getestet werden.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Wird die Datensicherung an einem anderen Ort gelagert, bleibt sie bei einer Katastrophe im Gebäude erhalten. Zu beachten sind Verschlüsselung, ein sicherer Lagerort mit Zugangskontrolle, genügend Abstand zum Standort, die Einhaltung des Datenschutzes und regelmäßige Rücksicherungstests.",
+    "a": "Wird die Datensicherung an einem anderen Ort gelagert, bleibt sie bei einer Katasrophe im Gebäude erhalten. Zu beachten sind Verschlüsselung, ein sicherer Lagerort mit Zugangskontrole, genügend abstand zum Standort, die Einhaltung des Datenschutzes und regelmässige Rück Sicherungstests.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Weil wenn die Bude abfackelt oder einer einbricht, sonst alles weg, auch das Backup. Also woanders hin, weit genug weg, verschlüsselt, nicht jeder ran dürfen, und ab und zu Restore testen ob's noch geht.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Außer Haus lagern schützt vor versehentlichem Löschen und Festplattendefekten. Wichtig ist, dass die Sicherung im Nachbarraum liegt, damit man schnell rankommt.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Damit die Sicherung schneller zurückgespielt werden kann. Man muss beachten, dass sie dauerhaft online mit dem Server verbunden bleibt.",
+    "punkte": 0
+   }
+  ]
+ },
+ "M06-997": {
+  "blind": "Vollsicherung: alle Dateien; inkrementelle Sicherung: Änderungen seit der letzten Sicherung (differenziell: seit der letzten Vollsicherung).",
+  "mangel": "Die Frage verlangt zwei Sicherungsarten, die Tabelle hat aber drei Zeilen (v, i, d).",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      {
+       "0": "Vollsicherung",
+       "1": 0
+      },
+      {
+       "0": "inkrementelle Sicherung",
+       "1": 1
+      }
+     ]
+    },
+    "a": {
+     "zeilen": [
+      {
+       "0": "Volsicherung",
+       "1": 0
+      },
+      {
+       "0": "inkrementele Sicherung",
+       "1": 1
+      }
+     ]
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      {
+       "0": "differenzielle Sicherung",
+       "1": 2
+      },
+      {
+       "0": "Vollbackup",
+       "1": 0
+      }
+     ]
+    },
+    "a": {
+     "zeilen": [
+      {
+       "0": "diferenzielle sicherung",
+       "1": 2
+      },
+      {
+       "0": "Vollbakcup",
+       "1": 0
+      }
+     ]
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      {
+       "0": "Full Backup halt",
+       "1": 0
+      },
+      {
+       "0": "so ein Diff-Backup",
+       "1": 2
+      }
+     ]
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      {
+       "0": "inkrementelle Sicherung",
+       "1": 2
+      },
+      {
+       "0": "differenzielle Sicherung",
+       "1": 1
+      }
+     ]
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      {
+       "0": "Spiegelung (RAID 1)",
+       "1": 0
+      },
+      {
+       "0": "Snapshot-Sicherung",
+       "1": 2
+      }
+     ]
+    },
+    "punkte": 0.5
+   }
+  ]
+ },
+ "M06-998": {
+  "blind": "Vertraulichkeit, z. B. Verschlüsselung der Übertragung; Verfügbarkeit, z. B. USV.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "s1": 0,
+     "m1": "Verschlüsselung der Übertragung mit TLS",
+     "s2": 2,
+     "m2": "Unterbrechungsfreie Stromversorgung (USV) einsetzen"
+    },
+    "a": {
+     "s1": 0,
+     "m1": "Verschlüßelung der Übertragung mit TLS",
+     "s2": 2,
+     "m2": "Unterbrechnungsfreie Stromversorgug (USV) einsetzen"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "s1": 0,
+     "m1": "Daten nur über ein VPN übertragen",
+     "s2": 2,
+     "m2": "USV und redundante Netzteile verwenden"
+    },
+    "a": {
+     "s1": 0,
+     "m1": "Daten nur ueber ein VPN übertagen",
+     "s2": 2,
+     "m2": "USV und redundante netzteile verwnden"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "s1": 0,
+     "m1": "halt alles crypten, so Ende-zu-Ende",
+     "s2": 2,
+     "m2": "ne USV dranhängen, damit das Ding weiterläuft"
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "s1": 1,
+     "m1": "Hashwerte zur Prüfung der Daten bilden",
+     "s2": 2,
+     "m2": "Regelmäßiges Backup"
+    },
+    "punkte": 0.25
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "s1": 0,
+     "m1": "Daten mit einem Hash versehen",
+     "s2": 2,
+     "m2": "RAID 1 im Server einbauen"
+    },
+    "punkte": 0.5
+   }
+  ]
+ },
+ "M06-999": {
+  "blind": "RAID 5: 6 TB, eine Platte, verteilte einfache Parität; RAID 6: 4 TB, zwei Platten, verteilte doppelte Parität.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "k5": "6",
+     "a5": 1,
+     "p5": "Block-Striping mit über alle Platten verteilter Parität",
+     "k6": "4",
+     "a6": 2,
+     "p6": "Block-Striping mit doppelter, verteilter Parität"
+    },
+    "a": {
+     "k5": "6",
+     "a5": 1,
+     "p5": "Block-Stripping mit über alle Platten verteiter Parität",
+     "k6": "4",
+     "a6": 2,
+     "p6": "Block-Striping mit dopelter, verteilter Pariät"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "k5": "6 TB",
+     "a5": 1,
+     "p5": "Verteilte Paritätsinformationen, aus denen die Daten einer ausgefallenen Platte berechnet werden",
+     "k6": "4 TB",
+     "a6": 2,
+     "p6": "Zwei unabhängige Paritäten, verteilt auf alle Platten"
+    },
+    "a": {
+     "k5": "6 TB",
+     "a5": 1,
+     "p5": "Verteilte Paritaetsinformationen, aus denen die Daten einer ausgefalenen Platte berechnet werden",
+     "k6": "4 TB",
+     "a6": 2,
+     "p6": "Zwei unabhängige Pariäten, vertielt auf alle Platten"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "k5": "6 TB",
+     "a5": 1,
+     "p5": "so Parity überall verstreut, damit kann man das Fehlende zurückrechnen",
+     "k6": "4 TB",
+     "a6": 2,
+     "p6": "wie 5er nur Parity zweimal"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "k5": "8",
+     "a5": 1,
+     "p5": "Parität auf einer eigenen festen Platte",
+     "k6": "6",
+     "a6": 2,
+     "p6": "zwei feste Paritätsplatten"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "k5": "6",
+     "a5": 1,
+     "p5": "Spiegelung der Daten auf eine zweite Platte",
+     "k6": "4",
+     "a6": 2,
+     "p6": "doppelte Spiegelung der Daten"
+    },
+    "punkte": 0.67
+   }
+  ]
+ },
+ "M07-007": {
+  "blind": "Ein SLA ist eine vertragliche Vereinbarung zwischen Dienstleister und Kunde, die Leistungen und deren messbare Qualität (z. B. Verfügbarkeit, Reaktions- und Lösungszeit) sowie Folgen bei Nichteinhaltung festlegt.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Ein Service Level Agreement ist ein Vertrag zwischen Dienstleister und Kunde, der die zu erbringenden Leistungen und deren messbare Qualität festlegt, zum Beispiel Verfügbarkeit, Reaktionszeit und Lösungszeit, sowie die Folgen bei Nichteinhaltung.",
+    "a": "Ein Service Level Agrement ist ein Vertag zwischen Dienstleister und Kunde, der die zu erbringenden Leistungen und deren meßbare Qualität festlegt, zum Beispiel Verfügbarkeit, Reaktions Zeit und Lösungszeit, sowie die Folgen bei Nichteinhaltung.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Ein SLA ist eine verbindliche Vereinbarung über die Güte eines IT-Services. Darin stehen messbare Kennzahlen wie die garantierte Verfügbarkeit oder die maximale Reaktionszeit, die Zuständigkeiten und die Vertragsstrafen, falls der Anbieter diese Werte nicht einhält.",
+    "a": "Ein SLA ist eine verbindliche Vereinbahrung über die Güte eines IT-Services. Darin stehen messbare Kenzahlen wie die garantierte Verfügbarkeit oder die maximale Reaktionszeit, die Zuständigkeiten und die vertragsstrafen, falls der Anbieter diese Werte nicht einhällt.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "SLA, also so ein Vertrag Kunde und Provider. Da steht drin was geliefert wird und wie gut, Uptime, Response Time und so, und wenn die das reißen, gibt's Penalty.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein SLA ist eine interne Vereinbarung zwischen zwei Abteilungen des Dienstleisters, die den Kundenvertrag unterstützt.",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein SLA ist eine Lizenz, die dem Kunden erlaubt, eine Software zu nutzen, und regelt den Preis.",
+    "punkte": 0.33
+   }
+  ]
+ },
+ "M07-010": {
+  "blind": "Istkosten 48 h x 90 €/h = 4.320 €; Kostenerreichungsgrad 4.320 / 3.600 x 100 = 120 %.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Tatsächliche Kosten: 48 Stunden x 90 €/h = 4.320 €",
+      "Angebotssumme: 40 Stunden x 90 €/h = 3.600 €",
+      "Kostenerreichungsgrad: 4.320 € / 3.600 € x 100 = 120 Prozent"
+     ],
+     "ergebnis": "120 %"
+    },
+    "a": {
+     "zeilen": [
+      "Tatsächlche Kosten: 48 Studen x 90 €/h = 4.320 €",
+      "Angebotsume: 40 Stunden x 90 €/h = 3.600 €",
+      "Kostenereichungsgrad: 4.320 € / 3.600 € x 100 = 120 Prozent"
+     ],
+     "ergebnis": "120 %"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Istkosten der Nachkalkulation: 48 h x 90 €/h = 4.320 €",
+      "Grad der Kostenerreichung (Ist zu Angebot): 4.320 € / 3.600 € x 100 % = 120 %"
+     ],
+     "ergebnis": "120 %"
+    },
+    "a": {
+     "zeilen": [
+      "Istkosten der Nachkalkulaton: 48 h x 90 €/h = 4.320 €",
+      "grad der Kostenereichung (Ist zu Angbot): 4.320 € / 3.600 € x 100 % = 120 %"
+     ],
+     "ergebnis": "120 %"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "Also was das echt gekostet hat: 48 Stunden mal 90 €/h, macht 4.320 €",
+      "Dann das durch die 3.600 € vom Angebot teilen und mal 100: 4.320 € / 3.600 € x 100 = 120 %"
+     ],
+     "ergebnis": "sind dann 120 %, also 20 % drüber"
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Istkosten: 48 h x 90 €/h = 4.320 €",
+      "Kostenerreichungsgrad: 3.600 € / 4.320 € x 100 = 83,33 %"
+     ],
+     "ergebnis": "83,33 %"
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Istkosten: 48 h x 90 €/h = 4.320 €",
+      "Kostenerreichungsgrad: (4.320 € - 3.600 €) / 3.600 € x 100 = 20 %"
+     ],
+     "ergebnis": "20 %"
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Zwei Zahlen und Wörter im Ergebnisfeld („sind dann 120 %, also 20 % drüber“) liest die App nicht; steht in fuer_c.md."
+ },
+ "M07-011": {
+  "blind": "Bremser/Skeptiker (Widerstand aus Angst vor Überforderung); Gespräch, Information über Gründe und Nutzen, Schulung, Einbindung, Betreuung.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Ich würde den Mitarbeiter als Skeptiker bzw. Bremser einordnen, dessen Ablehnung aus Unsicherheit und Angst vor Überforderung entsteht. In einem persönlichen Gespräch höre ich mir seine Bedenken an und erkläre, warum die Migration nötig ist, zum Beispiel wegen des Support-Endes von Windows 10. Danach biete ich eine Schulung in kleinen Schritten, Zeit zum Üben, einen Ansprechpartner am Arbeitsplatz und die Einbindung in einen Pilottest an.",
+    "a": "Ich würde den Mitarbeiter als Skeptiker bzw. Bremser einordnen, dessen Ablehnung aus Unsicherheit und Angst vor Überfoderung entsteht. In einem persöhnlichen Gespräch höre ich mir seine Bedenken an und erkläre, warum die Migration nötig ist, zum Beispiel wegen des Suport-Endes von Windows 10. Danach biete ich eine Schulung in kleinen Schritten, Zeit zum üben, einen Ansprechpartner am Arbeitsplatz und die Einbindung in einen Pilottest an.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Es handelt sich um einen Bremser, also eine Person, die aus Sorge vor dem Neuen am Gewohnten festhält. Ich nehme seine Ängste ernst, informiere ihn früh über Nutzen und Ablauf der Umstellung und beziehe ihn aktiv ein. Außerdem erhält er eine auf ihn zugeschnittene Einweisung, eine Testumgebung und einen Kollegen als Multiplikator, der ihm hilft.",
+    "a": "Es handelt sich um einen Bremser, also eine Person, die aus Sorge vor dem Neuen am Gewohnten festhällt. Ich neme seine Ängste ernst, informire ihn früh über Nutzen und Ablauf der Umstellung und beziehe ihn aktiv ein. Ausserdem erhält er eine auf ihn zugeschnittene Einweisung, eine Testumgebung und einen Kollegen als Multiplikator, der ihm hilft.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Typ Bremser halt, der hat Schiss vor dem Neuen. Erstmal mit ihm reden, zuhören, nicht abbügeln. Dann erklären wieso Win11 kommen muss, Support von 10 ist ja durch. Und dann: Schulung Step by Step, üben lassen, Buddy an die Seite, ihn beim Testen mitmachen lassen damit er ownership kriegt.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Das ist ein typischer Promotor, der die Veränderung nur noch nicht kennt. Ich schicke ihm die Anleitung zu Windows 11 und übertrage ihm die Rolle des Multiplikators, dann erledigt sich die Ablehnung von selbst.",
+    "punkte": 0.4
+   },
+   {
+    "art": "aehnlich",
+    "a": "Er ist ein Verweigerer, der die Migration blockieren will. Ich weise ihn darauf hin, dass die Umstellung beschlossen ist, melde das Verhalten seinem Vorgesetzten und stelle seinen Rechner ohne weitere Diskussion um.",
+    "punkte": 0.2
+   }
+  ]
+ },
+ "M07-016": {
+  "blind": "Dokumentierte Erfahrungen aus dem Projekt (was lief gut/schlecht) für künftige Projekte; stärkt Vertrauen und Kundenbindung.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Lessons Learned ist die gemeinsame Auswertung am Ende eines Projekts: Man hält fest, was gut und was schlecht lief und was man beim nächsten Mal anders macht. Gegenüber dem Kunden zeigt das Professionalität und Lernbereitschaft, stärkt das Vertrauen und kann Folgeaufträge bringen.",
+    "a": "Lessons Learned ist die gemeinsame Auswertung am Ende eines Projeks: Man hält fest, was gut und was schlecht lief und was man beim nächsten mal anders macht. Gegenüber dem Kunden zeigt das Professionaliät und Lernbereitschaft, stärkt das Vertrauen und kann Folgeaufträge bringen.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Beim Projektabschluss werden unter Lessons Learned die Erfahrungen des Teams systematisch gesammelt und dokumentiert, damit künftige Projekte Fehler vermeiden und Bewährtes übernehmen. Wird der Kunde dabei einbezogen, fühlt er sich ernst genommen, die Zusammenarbeit verbessert sich und die Kundenbindung wächst.",
+    "a": "Beim Projektabschluss werden unter Lessons Learned die Erfahrungen des Teams systematisch gesamelt und dokumentirt, damit künftige Projekte Fehler vermeiden und Bewärtes übernehmen. Wird der Kunde dabei einbezogen, fühlt er sich ernst genommen, die Zusammen Arbeit verbessert sich und die Kundenbindung wächst.",
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "holprig",
+    "a": "So ein Rückblick nach dem Projekt. Was lief gut, was war Mist, alles aufschreiben fürs nächste Mal. Kunde merkt: die kümmern sich. Also mehr Trust, Beziehung besser, kommt eher wieder.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Lessons Learned ist die Schulung der Kundenmitarbeiter am Projektende, in der sie den Umgang mit dem neuen System lernen. Dadurch ist der Kunde zufriedener und hat weniger Supportfragen.",
+    "punkte": 0.25
+   },
+   {
+    "art": "aehnlich",
+    "a": "Lessons Learned ist das Abnahmeprotokoll, in dem festgehalten wird, welche Fehler der Auftragnehmer gemacht hat. Der Kunde kann damit Ansprüche belegen, wodurch die Beziehung rechtlich abgesichert ist.",
+    "punkte": 0
+   }
+  ]
+ },
+ "M07-044": {
+  "blind": "Selbstlern: Grundlagen/Standardabläufe per E-Learning; Präsenz: praktisches Üben, Sonderfälle, Fragen in gestaffelten Kleingruppen; Multiplikatoren vorab geschult, Ansprechpartner je Schicht/Standort.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Selbstlernphase: E-Learning mit Videos und Quiz zu Grundlagen, Oberfläche, Anmeldung und den Standardabläufen der Disposition, zeitlich flexibel zwischen den Schichten, mit Testsystem und Wissenstest. Präsenzphase: kleine Gruppen je Standort und Schicht, praktische Übungen an echten Dispositionsfällen, Sonderfälle und Fragen. Multiplikatoren werden vorab intensiv geschult, leiten die Übungen an, sind in jeder Schicht erste Ansprechpartner und geben Rückmeldungen an das Projektteam.",
+    "a": "Selbstlernphase: E-Learning mit Videos und Quiz zu Grundlagen, Oberfläche, Anmeldung und den Standartabläufen der Disposition, zeitlich flexibel zwischen den Schichten, mit Testsystem und Wissenstest. Präsenzphase: kleine Gruppen je Standort und Schicht, praktische übungen an echten Dispositionsfällen, Sonderfäle und Fragen. Multiplikatoren werden vorab intensiv geschult, leiten die Übungen an, sind in jeder Schicht erste Ansprechpatner und geben Rückmeldungen an das Projektteam.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Die Theorie wie Programmaufbau, Menüführung und einfache Buchungen erarbeiten die Beschäftigten selbst über eine Lernplattform mit kurzen Modulen. In gestaffelten Präsenzterminen an den fünf Standorten üben sie dann typische Tourenfälle, Störungen und Ausnahmen und klären offene Fragen. Die Multiplikatoren sind ausgewählte Mitarbeiter aus jeder Schicht, die zuerst geschult werden, ihr Wissen weitergeben, beim Start am Arbeitsplatz helfen und Probleme zurückmelden.",
+    "a": "Die Theorie wie Programmaufbau, Menüfürung und einfache Buchungen erarbeiten die Beschäftigten selbst über eine Lernplatform mit kurzen Modulen. In gestaffelten Präsenzterminen an den fünf Standorten üben sie dann typische Tourenfälle, Störungen und Ausnahmen und klären offene Fragen. Die Multiplikatoren sind ausgewälte Mitarbeiter aus jeder Schicht, die zuerst geschult werden, ihr Wissen weitergeben, beim Start am Arbeitsplatz helfen und Probleme zurück melden.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Selber lernen: Videos, kleine Module, Basics wie Login, Masken, normale Aufträge anlegen, wann man grad Zeit hat. Vor Ort dann hands-on in kleinen Gruppen, schichtweise: echte Fälle durchspielen, Spezialsachen, Fragen. Multiplikatoren = paar Leute pro Schicht und Standort, die kriegen's zuerst und helfen dann den anderen, Feedback nach oben.",
+    "punkte": 0.83
+   },
+   {
+    "art": "aehnlich",
+    "a": "Selbstlernphase: die praktischen Übungen mit echten Dispositionsfällen, da jeder sein Tempo braucht. Präsenzphase: Vortrag über die theoretischen Grundlagen und Menüs. Die Multiplikatoren verwalten die Lernplattform technisch und kontrollieren die Teilnahme.",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": "Alle Inhalte werden als Videos bereitgestellt, in der Präsenzphase kommen alle 300 Beschäftigten an einem Samstag zu einer gemeinsamen Fragerunde. Multiplikatoren sind externe Trainer, die diesen Termin moderieren.",
+    "punkte": 0.33
+   }
+  ]
+ },
+ "M07-051": {
+  "blind": "Ursachen analysieren, Vertrag und Schulungsnachweise prüfen, gezielte Nachschulung; weitere Schulung nur abgegolten, wenn vereinbart oder erste Schulung mangelhaft.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Allein aus Bedienfehlern folgt noch kein Mangel; nach drei Wochen sind Unsicherheiten üblich. Zuerst sollte das Systemhaus die Störungsmeldungen auswerten und mit dem Vertrag, dem Schulungsplan und den Teilnahmeprotokollen abgleichen, um zu klären, ob die vereinbarten Inhalte zielgruppengerecht vermittelt wurden. Dann vereinbart es eine gezielte Nachschulung samt Kurzanleitungen. War die Schulung vertragsgemäß, ist die weitere Schulung eine zusätzliche, zu vergütende Leistung; fehlten vereinbarte Inhalte, muss das Systemhaus kostenlos nachbessern.",
+    "a": "Allein aus Bedienfehlern folgt noch kein Mangel; nach drei Wochen sind Unsicherheiten üblich. Zuerst sollte das Systemhaus die Störungsmeldungen auswerten und mit dem Vertrag, dem Schulungsplan und den Teilnameprotokollen abgleichen, um zu klären, ob die vereinbarten Inhalte zielgruppen gerecht vermittelt wurden. Dann vereinbart es eine gezielte Nachschulung samt Kurzanleitungen. War die Schulung vertragsgemäs, ist die weitere Schulung eine zusätzliche, zu vergütende Leistung; fehlten vereinbarte Inhalte, muss das Systemhaus kostenlos nachbesern.",
+    "punkte": 0.67,
+    "punkteSauber": 0.67
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Das Systemhaus sollte den Vorwurf sachlich prüfen, statt ihn abzuwehren: Welche Fehler treten auf, was war vertraglich als Einweisung geschuldet und was wurde laut Protokoll durchgeführt? Anschließend wird gemeinsam mit der Geschäftsführung eine Aufbauschulung zu den Fehlerschwerpunkten mit Key-Usern und Spickzetteln geplant. Kostenlos ist diese nicht automatisch, sondern nur, wenn sie vertraglich enthalten ist oder die erste Schulung mangelhaft war; sonst wird sie angeboten und berechnet, eventuell aus Kulanz günstiger.",
+    "a": "Das Systemhaus sollte den Vorwurf sachlich prüfen, statt ihn abzuwehren: Welche Fehler treten auf, was war vertraglich als Einweisung geschuldet und was wurde laut Protokol durchgeführt? Anschliessend wird gemeinsam mit der Geschäftsfürung eine Aufbauschulung zu den Fehlerschwerpunkten mit Key-Usern und Spickzetteln geplant. Kostenlos ist diese nicht automatisch, sondern nur, wenn sie vertaglich enthalten ist oder die erste Schulung mangelhaft war; sonst wird sie angeboten und berechnet, eventuell aus Kullanz günstiger.",
+    "punkte": 0.83,
+    "punkteSauber": 0.83
+   },
+   {
+    "art": "holprig",
+    "a": "Bedienfehler heißt nicht gleich, dass wir schlecht geschult haben. Erst gucken: was für Fehler, was stand im Vertrag, was haben wir gemacht, Unterschriftenliste und so. Dann mit dem Chef reden, ohne Stress, Nachschulung anbieten genau zu den Problemen, Cheatsheets dazu. Und bezahlt ist die nicht automatisch, nur wenn's im Vertrag drin ist oder wir Mist gebaut haben, sonst Extra-Rechnung oder halt Kulanz.",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": "Da sich die Fehler häufen, ist die Schulung offensichtlich mangelhaft. Das Systemhaus muss im Rahmen der Gewährleistung kostenlos so lange nachschulen, bis keine Bedienfehler mehr auftreten; die weitere Schulung ist also mit dem ursprünglichen Preis abgegolten.",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": "Bedienfehler sind allein Sache des Kunden, da die Einweisung erfolgt ist und das System läuft. Das Systemhaus weist den Vorwurf zurück und muss nichts weiter unternehmen; jede Störungsmeldung wird künftig als Supportfall berechnet.",
+    "punkte": 0
+   }
+  ],
+  "grund": "„mit dem Chef reden“ ist mehrdeutig: Als Begriff zählte auch „mit meinem Chef sprechen“ (Gegenprüfung). Eine Ursache nennt die Antwort nicht."
+ },
+ "M07-104": {
+  "blind": "Strafe 8 x 0,3 % x 20.000 € = 480 €; Obergrenze 5 % = 1.000 €; fällig 480 €.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Strafe je Werktag: 20.000 € x 0,3 % = 60 €",
+      "Strafe nach 8 Werktagen Verzug: 60 € x 8 = 480 €",
+      "Obergrenze: 20.000 € x 5 % = 1.000 €",
+      "Fällige Konventionalstrafe: 480 € liegt unter 1.000 €, also 480 €"
+     ],
+     "ergebnis": "480 €"
+    },
+    "a": {
+     "zeilen": [
+      "Strafe je Werktg: 20.000 € x 0,3 % = 60 €",
+      "Strafe nach 8 Werktagen Verzuk: 60 € x 8 = 480 €",
+      "Obergrentze: 20.000 € x 5 % = 1.000 €",
+      "Fälige Konventionalstrafe: 480 € liegt unter 1.000 €, also 480 €"
+     ],
+     "ergebnis": "480 €"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Vertragsstrafe nach Verzug: 8 x 0,003 x 20.000 € = 480 €",
+      "Höchstbetrag: 0,05 x 20.000 € = 1.000 €",
+      "Zu zahlen ist der kleinere Wert: 480 €"
+     ],
+     "ergebnis": "480 €"
+    },
+    "a": {
+     "zeilen": [
+      "Vertragstrafe nach Verzug: 8 x 0,003 x 20.000 € = 480 €",
+      "Höchstbetag: 0,05 x 20.000 € = 1.000 €",
+      "zu zahlen ist der kleinre Wert: 480 €"
+     ],
+     "ergebnis": "480 €"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "Pro Tag 0,3 % von 20.000 €, sind 60 €, mal die 8 Tage macht 480 €",
+      "Deckel: 5 % von 20.000 € = 1.000 €",
+      "480 € ist drunter, Deckel greift also nicht"
+     ],
+     "ergebnis": "also 480 € muss man blechen"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Strafe nach Verzug: 20.000 € x 0,3 % x 8 = 480 €",
+      "Obergrenze: 20.000 € x 5 % = 1.000 €",
+      "Fällig ist die vereinbarte Höchststrafe: 1.000 €"
+     ],
+     "ergebnis": "1.000 €"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Strafe nach Verzug: 20.000 € x 3 % x 8 = 4.800 €",
+      "Obergrenze: 20.000 € x 5 % = 1.000 €",
+      "Fällig: gedeckelt auf 1.000 €"
+     ],
+     "ergebnis": "1.000 €"
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Wörter um die Zahl im Ergebnisfeld („also 480 € muss man blechen“) liest die App nicht; steht in fuer_c.md."
+ },
+ "M07-112": {
+  "blind": "Früh geschulte, akzeptierte Person aus dem betroffenen Fachbereich, die Wissen und Akzeptanz weitergibt und den Support entlastet.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Ein Multiplikator ist eine Person, die vorab intensiv geschult wird und ihr Wissen sowie eine positive Haltung zur Veränderung an die Kollegen weitergibt. Meist kommt sie aus der betroffenen Fachabteilung selbst. Sie baut Widerstände ab, ist Ansprechpartner vor Ort und spart Schulungskosten.",
+    "a": "Ein Multiplikator ist eine Person, die vorab intensiv geschult wird und ihr Wissen sowie eine positive Haltung zur Veränderung an die Kolegen weitergibt. Meist kommt sie aus der betrofenen Fachabteilung selbst. Sie baut Widerstände ab, ist Ansprechpartner vor Ort und spart Schulungskosten.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Multiplikatoren sind im Change Management Beschäftigte, die eine Neuerung früh kennenlernen und sie in ihrem Umfeld weitertragen. Üblicherweise stammen sie aus den Fachbereichen, die von der Änderung betroffen sind. Ihr Nutzen: Sie genießen Vertrauen bei den Kollegen, erhöhen die Akzeptanz und entlasten die IT beim Support.",
+    "a": "Multiplikatoren sind im Change Managment Beschäftigte, die eine Neuerung früh kennen lernen und sie in ihrem Umfeld weitertragen. üblicherweise stammen sie aus den Fachbereichen, die von der Änderung betroffen sind. Ihr Nutzen: Sie geniesen Vertrauen bei den Kollegen, erhöhen die Akzeptanz und entlasten die IT beim Suport.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Das ist einer, der's zuerst lernt und dann weiterträgt. Kommt normal aus der Fachabteilung, also ein Kollege von den Betroffenen. Bringt: Leute haben weniger Angst, fragen den statt IT-Hotline, Akzeptanz hoch.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein Multiplikator ist ein externer Berater, der die Belegschaft in großen Gruppen schult. Er kommt üblicherweise vom Softwarehersteller und bringt den Nutzen, dass die eigenen Mitarbeiter nicht belastet werden.",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein Multiplikator ist die Führungskraft aus der Geschäftsleitung, die die Veränderung anordnet und finanziert. Ihr Nutzen ist, dass Entscheidungen schnell durchgesetzt werden.",
+    "punkte": 0
+   }
+  ]
+ },
+ "M07-113": {
+  "blind": "Dauerschuldverhältnis zur laufenden Wartung; regelt Umfang, Reaktionszeiten, Vergütung, Laufzeit; Unterschied zum Einzelauftrag: fortlaufend statt einmalig.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Ein Wartungsvertrag ist ein auf Dauer angelegter Vertrag, in dem ein IT-Dienstleister Systeme gegen ein regelmäßiges Entgelt instand hält. Geregelt sind Leistungsumfang wie Updates und Fehlerbehebung, Reaktions- und Wiederherstellungszeiten, Erreichbarkeit, Vergütung, Laufzeit und Kündigung. Anders als ein Einzelauftrag, der mit der einen Leistung endet, ist er ein Dauerschuldverhältnis.",
+    "a": "Ein Wartungsvertrag ist ein auf Dauer angelegter Vertrag, in dem ein IT-Dienstleister Systeme gegen ein regelmäsiges Entgelt instandhält. Geregelt sind Leistungsumfang wie Updates und Fehlerbehebung, Reaktions- und Widerherstellungszeiten, Erreichbarkeit, Vergütung, Laufzeit und Kündigung. Anders als ein Einzelauftrag, der mit der einen Leistung endet, ist er ein Dauerschuldverhältniss.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Mit einem Wartungsvertrag vereinbaren Kunde und Dienstleister die laufende Pflege und Störungsbeseitigung für Hard- oder Software. Darin stehen üblicherweise die betreuten Systeme, die Wartungsintervalle, Reaktionszeiten, Kosten und die Vertragsdauer. Er gilt fortlaufend über einen längeren Zeitraum, während ein einzelner Auftrag nur einmalig bei Bedarf erteilt und abgerechnet wird.",
+    "a": "Mit einem Wartungsvertrag vereinbaren Kunde und Dienstleister die laufende Pflege und Störungsbeseitigung für Hard- oder Software. Darin stehen üblicherweise die betreuten Systeme, die Wartungsintervale, Reaktionszeiten, Kosten und die Vetragsdauer. Er gilt fort laufend über einen längeren Zeitraum, während ein einzelner Auftrag nur einmalig bei Bedarf erteilt und abgerechnet wird.",
+    "punkte": 0.8,
+    "punkteSauber": 0.8
+   },
+   {
+    "art": "holprig",
+    "a": "Vertrag wo der Dienstleister dauerhaft die IT in Schuss hält. Drin steht: was gemacht wird (Updates, Fixen), wie schnell die reagieren, was es monatlich kostet, wie lange er läuft. Unterschied zum Einzelauftrag: läuft halt weiter, nicht nur einmal bestellt und fertig.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein Wartungsvertrag ist die gesetzliche Gewährleistung des Verkäufers, nach der er zwei Jahre lang alle Defekte kostenlos beheben muss. Geregelt sind Fristen und Nacherfüllung; anders als ein Einzelauftrag kostet er nichts.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein Wartungsvertrag ist ein Werkvertrag, bei dem einmalig ein bestimmter Fehler repariert und nach Abnahme bezahlt wird. Geregelt sind Preis und Termin; vom Einzelauftrag unterscheidet er sich durch die Schriftform.",
+    "punkte": 0.4
+   }
+  ]
+ }
+}

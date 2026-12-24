@@ -110,10 +110,16 @@ function urteile(s: Schritt, wert: number | null, z: Zeile | null, ist: Record<s
   return { vorschlag: true, sicher: true, aus, ...(grund ? { grund } : {}) };
 }
 
-interface Wertung { urteile: Map<string, Urteil>; benutzt: Set<number>; summe: number; sicher: number; belegt: number }
+/** `verrechnet`: Schritte, mit deren falschem Wert ein als Folgefehler anerkannter Schritt weiterrechnet. */
+interface Wertung { urteile: Map<string, Urteil>; verrechnet: Set<string>; benutzt: Set<number>; summe: number; sicher: number; belegt: number }
 
 const besser = (a: Wertung, b: Wertung | null): boolean => !b || a.summe > b.summe + 1e-9 ||
   (nah(a.summe, b.summe, 0) && (a.sicher > b.sicher || (a.sicher === b.sicher && a.belegt > b.belegt)));
+/** Die Schritte mit falschem Wert (`quelle`), mit denen ein anerkannter Folgefehler weiterrechnet. */
+function falschVerrechnet(weg: readonly Schritt[], u: ReadonlyMap<string, Urteil>, quelle: ReadonlyMap<string, Zeile>): Set<string> {
+  const folgende = weg.filter((s) => { const x = u.get(s.id); return x?.vorschlag === true && (x.aus ?? []).length > 0; });
+  return new Set(folgende.flatMap((s) => (s.folge ? namen(s.folge) : [])).filter((id) => quelle.has(id)));
+}
 /** Die Wertung EINER Zuordnung: `wahl[i]` ist die Zeile zum Zwischenschritt `zw[i]`. */
 function wertungVon(weg: readonly Schritt[], zw: readonly Schritt[], wahl: ReadonlyArray<Zeile | null>, erg: number | null, ergId: string | undefined): Wertung {
   const ist = sollWerte(weg), quelle = new Map<string, Zeile>();
@@ -131,7 +137,7 @@ function wertungVon(weg: readonly Schritt[], zw: readonly Schritt[], wahl: Reado
   const benutzt = new Set<number>();
   zw.forEach((s, i) => { const z = wahl[i], x = u.get(s.id); if (z && (x?.vorschlag || x?.grund)) benutzt.add(z.nr); });
   for (const x of u.values()) for (const nr of x.aus ?? []) benutzt.add(nr);
-  return { urteile: u, benutzt, summe, sicher, belegt: wahl.filter((z) => z).length };
+  return { urteile: u, verrechnet: falschVerrechnet(weg, u, quelle), benutzt, summe, sicher, belegt: wahl.filter((z) => z).length };
 }
 
 /** Bewertet EINEN Weg: probiert jede Zuordnung von Zeilen zu Zwischenschritten, die beste zaehlt. */
@@ -197,9 +203,17 @@ function besterWeg(frage: NeuFrage, zeilen: readonly Zeile[], erg: number | null
   return beste;
 }
 
-/** BR8: offene Zwischenschritte, deren Wert irgendwo dasteht, werden zum Bestaetigen vorgeschlagen. */
-function schlageGenannteVor(frage: NeuFrage, u: Map<string, Urteil>, zeilen: readonly Zeile[]): void {
+/** Nur ein gelesenes, falsches Ergebnis belegt den falschen Weg; bei leerem Feld kann die Zuordnung um eine Zeile verrutscht sein. */
+function gesperrte(frage: NeuFrage, erg: number | null, beste: Wertung | null): ReadonlySet<string> {
+  const soll = ergebnis(frage);
+  return beste && soll && erg !== null && !nah(erg, soll.wert, soll.tol) ? beste.verrechnet : new Set();
+}
+
+/** BR8: offene Zwischenschritte, deren Wert irgendwo dasteht, werden zum Bestaetigen vorgeschlagen – nicht die in `gesperrt`
+    (Z489: Wer mit einem falschen Wert weiterrechnet, hat diesen Schritt falsch, auch wenn der richtige Wert irgendwo steht). */
+function schlageGenannteVor(frage: NeuFrage, u: Map<string, Urteil>, zeilen: readonly Zeile[], gesperrt: ReadonlySet<string>): void {
   for (const s of zwischen(frage)) {
+    if (gesperrt.has(s.id)) continue;
     const x = u.get(s.id);
     const z = x && !x.vorschlag && x.sicher && x.grund === undefined ? genannt(frage, s, zeilen) : undefined;
     if (z) u.set(s.id, { vorschlag: true, sicher: false, grund: `${zahlText(s.wert)} steht in Zeile ${String(z.nr)}, aber nicht als Ergebnis – prüfe, ob es dieser Schritt ist.` });
@@ -229,7 +243,7 @@ function bewerte(frage: NeuFrage, werte: unknown): ElementUrteil[] {
   const zusatz = ohneKlammer !== w.ergebnis ? "Die Erläuterung in Klammern" : glatt === null ? "Die Worte neben der Zahl" : "";
   const beste = besterWeg(frage, zeilen, erg, ergId);
   const u = beste?.urteile ?? new Map<string, Urteil>();
-  schlageGenannteVor(frage, u, zeilen);
+  schlageGenannteVor(frage, u, zeilen, gesperrte(frage, erg, beste));
   const uErg = ergId === undefined ? undefined : u.get(ergId);
   if (uErg?.vorschlag && zusatz && ergId !== undefined)
     u.set(ergId, { ...uErg, sicher: false, grund: `${uErg.grund ? uErg.grund + " " : ""}${zusatz} kann die App nicht lesen – prüfe sie selbst.` });

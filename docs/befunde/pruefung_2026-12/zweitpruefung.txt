@@ -3140,3 +3140,31 @@ M03-085	bestaetigt	Z425: Primär zwischen Gebäuden, sekundär im Steigbereich, 
 M03-086	berichtigt	Z425: 4.050 EUR je Ausfall stimmen; die Stromausfälle heißen jetzt „kurz“, sonst wäre die USV nicht belegt.
 M03-087	berichtigt	Z425: Die Laufrichtung fehlte; andersherum träfe der Tipp nicht zu. Der Doppelring bleibt richtig.
 M03-088	berichtigt	Z425: Die Antwort zu Schicht 6 widersprach dem Fragetext selbst; der Nachsatz ist ersetzt.
+M06-543	bestaetigt	Z489: gemessen: Tippfehler 1 und 1, umständlich 1, fast richtig 1 und 1. Bekannte Grenze (Z307, Z410): vertauschte oder verdrehte Aussage mit allen Fachwörtern. Jeder Punkt wird einzeln bestätigt (Z400).
+M06-544	berichtigt	Z489: „alles neu seit letztem Full“ galt nicht als differenziell; ergänzt. gemessen: Tippfehler 1 und 1, umständlich 0,83, fast richtig 0,67 und 0,58.
+M06-545	bestaetigt	Z489: gemessen: Tippfehler 0,5 und 1, umständlich 1, fast richtig 0,75 und 0,5. „RAID0“ ohne Leerzeichen und der Dreher „RIAD“ werden nicht vorgeschlagen, der Lerner bestätigt selbst (Z305). „RAID0 16“ als Begriff ist gemessen und verworfen: Er ließ „RAID10: 16 TB“ für RAID 0 gelten.
+M06-546	bestaetigt	Z489: gemessen: Tippfehler 1 und 1, umständlich 0,5, fast richtig 1 und 1. Bekannte Grenze (Z305, Z411) bei vertauschten Aussagen. „kein Parity-Gerechne“ zählt nicht: „kein Parity“ als Begriff ließ „RAID 5 hat keine Parity und schreibt schneller“ gelten (Gegenprüfung).
+M06-547	bestaetigt	Z489: gemessen: Tippfehler 1 und 0,5, umständlich 1, fast richtig 0 und 1. Bekannte Grenze (Z305, Z411): vertauschte Aussage mit allen Fachwörtern.
+M06-551	berichtigt	Z489: „zwei Stück“ galt als falsch; ergänzt. gemessen: Tippfehler 0,67 und 0,67, umständlich 0,67, fast richtig 0,67 und 0,33. Kurze Wörter („zwie“, „ahct“) bleiben streng, sonst träfe es andere Zahlwörter. „so 8 TB“ ist ein Zusatz in der Lücke. „zwei Stück“ ist ergänzt.
+M06-552	berichtigt	Z489: Zahlwörter galten als falsch, in M06-551 zählen sie; ergänzt. gemessen: Tippfehler 0,75 und 1, umständlich 0,5, fast richtig 0,75 und 0,5. Leerzeichen mitten in der Zahl („1 2“) bleibt falsch, es könnte 1 und 2 heißen. „Terra“ und „halt“ sind Zusätze in der Lücke. Zahlwörter sind ergänzt.
+M06-620	bestaetigt	Z489: gemessen: Tippfehler 1 und 1, umständlich 1, fast richtig 1 und 0,5. Bekannte Grenze (Z405): „IDS erkennt Angriffe und blockiert sie“ enthält die richtige Aussage „erkennt“; der falsche Zusatz wird nicht gelesen.
+M06-734	bestaetigt	Z489: gemessen: Tippfehler 1 und 1, umständlich 1, fast richtig 1 und 0,25. Bekannte Grenze (Z305, Z411): beide Prinzipien vertauscht, alle Fachwörter genannt.
+M06-751	bestaetigt	Z489: gemessen: Tippfehler 1 und 1, umständlich 1, fast richtig 0,71 und 0,43.
+M06-943	bestaetigt	Z489: gemessen: Tippfehler 0,67 und 0,33, umständlich 0, fast richtig 0,67 und 0,33. Die App zeigt hier eine Auswahl, getippt wird nie (Z484). Kurze Fachwörter („Hahs“, „Sallt“) bleiben streng.
+M06-989	bestaetigt	Z489: gemessen: Tippfehler 1 und 1, umständlich 0,75, fast richtig 0,75 und 0,75.
+M06-990	bestaetigt	Z489: gemessen: Tippfehler 1 und 1, umständlich 0,8, fast richtig 0,4 und 0,2.
+M06-994	bestaetigt	Z489: gemessen: Tippfehler 1 und 1, umständlich 0,75, fast richtig 0,75 und 0,75.
+M06-995	bestaetigt	Z489: gemessen: Tippfehler 1 und 1, umständlich 0,5, fast richtig 0 und 0. „abraucht“ ist Umgangssprache; als Begriff gälte „braucht“ als Schreibfehler davon (verwechslung.pool.test.ts rot). Verworfen.
+M06-996	bestaetigt	Z489: gemessen: Tippfehler 1 und 1, umständlich 1, fast richtig 0 und 0.
+M06-997	bestaetigt	Z489: gemessen: Tippfehler 1 und 1, umständlich 0,75, fast richtig 0,5 und 0,5.
+M06-998	bestaetigt	Z489: gemessen: Tippfehler 1 und 1, umständlich 0,75, fast richtig 0,25 und 0,5.
+M06-999	bestaetigt	Z489: gemessen: Tippfehler 1 und 1, umständlich 1, fast richtig 0,67 und 0,67.
+M07-007	bestaetigt	Z489: gemessen: Tippfehler 1 und 1, umständlich 1, fast richtig 0,33 und 0,33.
+M07-010	bestaetigt	Z489: gemessen: Tippfehler 1 und 1, umständlich 0,33, fast richtig 0,33 und 0,33. Zwei Zahlen und Wörter im Ergebnisfeld („sind dann 120 %, also 20 % drüber“) liest die App nicht; steht in fuer_c.md.
+M07-011	bestaetigt	Z489: gemessen: Tippfehler 1 und 1, umständlich 1, fast richtig 0,4 und 0,2.
+M07-016	bestaetigt	Z489: gemessen: Tippfehler 1 und 0,75, umständlich 1, fast richtig 0,25 und 0.
+M07-044	bestaetigt	Z489: gemessen: Tippfehler 1 und 1, umständlich 0,83, fast richtig 0,67 und 0,33.
+M07-051	bestaetigt	Z489: gemessen: Tippfehler 0,67 und 0,83, umständlich 0,67, fast richtig 0,33 und 0. „mit dem Chef reden“ ist mehrdeutig: Als Begriff zählte auch „mit meinem Chef sprechen“ (Gegenprüfung). Eine Ursache nennt die Antwort nicht.
+M07-104	bestaetigt	Z489: gemessen: Tippfehler 1 und 1, umständlich 0,67, fast richtig 0,67 und 0,67. Wörter um die Zahl im Ergebnisfeld („also 480 € muss man blechen“) liest die App nicht; steht in fuer_c.md.
+M07-112	berichtigt	Z489: „die Neuerung im Umfeld weitertragen“ galt nicht als Weitergabe; ergänzt. gemessen: Tippfehler 1 und 1, umständlich 1, fast richtig 0,67 und 0.
+M07-113	berichtigt	Z489: „was es monatlich kostet“ galt nicht als Preis; ergänzt. gemessen: Tippfehler 1 und 0,8, umständlich 1, fast richtig 0 und 0,4.
