@@ -296,8 +296,8 @@ nicht der Auftrag zum Wunschpreis angenommen und auf Nachträge gehofft.
 
 ⚠️ **Eine Abweichung ist erst dann ausgewertet, wenn die URSACHE benannt ist.** Die
 wiederkehrenden Ursachen bei IT-Projekten: **Datenqualität und Altlasten** (Bestandsdaten sind
-schlechter als angenommen, die Bereinigung dauert länger als geschätzt), **Kompatibilitäts-
-probleme**, die zusätzliche Tests erzwingen, und **zu optimistische Schätzungen** ohne Puffer für
+schlechter als angenommen, die Bereinigung dauert länger als geschätzt), **Kompatibilitätsprobleme**,
+die zusätzliche Tests erzwingen, und **zu optimistische Schätzungen** ohne Puffer für
 komplexe Daten. ►► In der Prüfung genügt die Zahl nicht — **Abweichung in Euro UND Prozent, dann
 zwei plausible Ursachen, dann die Lehre für die nächste Vorkalkulation.**
 

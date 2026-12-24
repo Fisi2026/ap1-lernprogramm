@@ -807,7 +807,7 @@ BGB) – siehe Merksätze am Ende des Abschnitts.
 1. **Gefahrenübergang:** Mit der Abnahme (auch ohne Unterschrift, § 644 BGB) gehen Risiken vom Auftragnehmer auf Auftraggeber über. **Vor** der Abnahme trägt der Auftragnehmer die Gefahr: Wird das Werk ohne Verschulden eines Beteiligten zerstört (z. B. Wasserschaden), muss er neu leisten und erhält dafür keine zusätzliche Vergütung. **Nach** der Abnahme trägt der Auftraggeber das Risiko – wird der Server danach z. B. durch Blitzschlag zerstört, trägt er den Schaden (außer es war Folge eines schon vorher bestehenden Mangels); er sollte das Werk jetzt selbst versichern.
 2. **Beginn Gewährleistungszeit:** Gewährleistung läuft ab Abnahme (z. B. 2 Jahre bei Werkvertrag).
 3. **Fälligkeit der Vergütung:** Mit der Abnahme wird die Vergütung fällig (§ 641 BGB), der Auftraggeber muss jetzt zahlen. Bei Mängeln darf er einen angemessenen Teil zurückhalten, in der Regel das Doppelte der Kosten für die Beseitigung (§ 641 Abs. 3 BGB). Vor der Abnahme kann der Auftraggeber die Schlusszahlung verweigern; Abschlagszahlungen (Teilzahlungen für schon erbrachte Leistungen) sind möglich (§ 632a BGB).
-4. **Beweismittel und Beweislast:** Im Streitfall ist das Protokoll Beweis für Leistungserbringung. Nach der Abnahme muss der Auftraggeber den Mangel beweisen (**Beweislastumkehr**; Beweislast für Mängel geht auf den Besteller über); vorher muss der Auftragnehmer die Mangelfreiheit belegen.
+4. **Beweismittel und Beweislast:** Im Streitfall ist das Protokoll Beweis für Leistungserbringung. Nach der Abnahme muss der Auftraggeber den Mangel beweisen (**Beweislastumkehr**; Beweislast für Mängel geht auf den Besteller über, außer bei Mängeln, die er sich vorbehalten hat); vorher muss der Auftragnehmer die Mangelfreiheit belegen.
 
 ### Mängel und Mängelarten
 
@@ -994,7 +994,7 @@ Minderlieferung. Quantitative Abweichung von der Vereinbarung.
 Nicht allein deshalb, weil er es möchte — aber die fehlende Unterschrift ist <strong>nicht</strong> das Ende der Sache. Drei Wege:
 <br>1. <strong>Nachbesserung</strong> des Bugs, danach erneute Abnahme.
 <br>2. <strong>Abnahme unter Vorbehalt</strong>: Unterschrift mit Vermerk "unter Vorbehalt der Nachbesserung bis TT.MM.JJJJ" — der Auftraggeber behält seine Mängelrechte (§ 640 Abs. 3 BGB).
-<br>3. Nimmt der Auftraggeber die Software trotz des Bugs <strong>produktiv in Betrieb</strong> und rügt nichts weiter, liegt eine <strong>konkludente Abnahme</strong> nach § 640 BGB vor — rechtlich genauso wirksam wie die unterschriebene. Und wenn der Auftragnehmer eine angemessene Frist setzt und der Auftraggeber die Abnahme nicht unter Angabe eines Mangels verweigert, greift die <strong>fiktive Abnahme</strong> (§ 640 Abs. 2 BGB).
+<br>3. <strong>Abnahme ohne Unterschrift</strong>: Produktive Nutzung kann eine <strong>konkludente Abnahme</strong> sein, rechtlich genauso wirksam wie die unterschriebene. Hier reicht die Nutzung allein in der Regel nicht, denn der Auftraggeber hat den Bug gerügt und die Abnahme verweigert. Wenn der Auftragnehmer eine angemessene Frist setzt und der Auftraggeber die Abnahme nicht unter Angabe eines Mangels verweigert, greift die <strong>fiktive Abnahme</strong> (§ 640 Abs. 2 BGB). Hier greift sie nicht, weil der Bug als Mangel benannt ist.
 <br>⚠️ Der Bug ist hier ein <strong>benannter</strong> Mangel — deshalb kann der Auftraggeber die Abnahme berechtigt verweigern, solange der Mangel wesentlich ist. Die Unterschrift bleibt für den Auftragnehmer das Ziel, weil sie <strong>beweisbar</strong> ist.
 </details>
 

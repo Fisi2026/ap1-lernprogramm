@@ -408,7 +408,7 @@ zwei Achsen: **Eintrittswahrscheinlichkeit** und **Schadenshöhe**.
 | | **geringer Schaden** | **hoher Schaden** |
 |---|---|---|
 | **hohe Wahrscheinlichkeit** | **vermindern** — Standardmaßnahmen, Routine | ⛔ **sofort behandeln** — höchste Priorität |
-| **geringe Wahrscheinlichkeit** | **akzeptieren** — bewusst tragen | **vermeiden oder übertragen** — Redundanz, Versicherung |
+| **geringe Wahrscheinlichkeit** | **akzeptieren** — bewusst tragen | **vermeiden oder übertragen** — riskante Lösung ersetzen, versichern |
 
 **Die vier Strategien:**
 
@@ -418,7 +418,9 @@ zwei Achsen: **Eintrittswahrscheinlichkeit** und **Schadenshöhe**.
 - **Akzeptieren** — bewusst tragen, dokumentiert und mit Restrisiko-Freigabe
 
 **Beispiel:** Ein zwölf Jahre alter Switch fällt selten aus, sein Ausfall wäre aber teuer →
-**geringe Wahrscheinlichkeit, hoher Schaden** → Ersatzgerät vorhalten oder versichern.
+**geringe Wahrscheinlichkeit, hoher Schaden** → versichern oder per Wartungsvertrag
+mit Austauschzusage abgeben (übertragen); rechtzeitiger Austausch oder ein Ersatzgerät senken zusätzlich
+Wahrscheinlichkeit bzw. Schaden (vermindern).
 Phishing dagegen passiert **häufig** und kann teuer werden → **sofort behandeln**: Schulung,
 Filter, Meldewege.
 
@@ -554,7 +556,8 @@ an einen anderen Ort**. Snapshots ergänzen Backups, sie ersetzen sie nicht.
 | **USB-Festplatte im Wechsel** | einfach offline zu lagern | abhängig vom manuellen Wechsel |
 
 **Eine Strategie für RPO 1 h / RTO 4 h:** wöchentlich Vollsicherung, täglich inkrementell oder differenziell,
-zusätzlich **stündliche Snapshots bzw. Inkremente**; Ziel ein schnell zurückspielbares NAS **plus** eine Offline- bzw.
+zusätzlich **stündliche Snapshots bzw. Inkremente** (Snapshots auch auf ein anderes System übertragen, sonst
+gehen sie bei einem Defekt mit verloren); Ziel ein schnell zurückspielbares NAS **plus** eine Offline- bzw.
 Offsite-Kopie (3-2-1); Rotation nach Großvater-Vater-Sohn; **Restore-Tests**, die die Wiederherstellungsdauer messen.
 
 ### RAID-Systeme (AP2)

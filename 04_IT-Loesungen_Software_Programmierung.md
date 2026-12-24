@@ -470,7 +470,7 @@ Betriebsart und Vertrag.
 
 Ein Entwickler wählt zwischen:
 - **Visual Studio Code (VS Code):** Schlanker, kostenfreier Editor, wird mit Erweiterungen fast zur IDE; Quellcode größtenteils offen, große Community
-- **JetBrains IntelliJ:** Mächtig, kommerzielle Lizenz, ausgezeichneter Debugger für Java
+- **JetBrains IntelliJ:** Mächtig, ausgezeichneter Debugger für Java; Grundfunktionen kostenlos, volle Ausstattung nur mit Abo
 
 ### Typische IHK-Aufgabenstellungen
 
@@ -495,7 +495,7 @@ Meist Standardsoftware, da ERP-Systeme komplexe, bewährte Prozesse implementier
 **Frage 2:** Nennen Sie zwei Vorteile von Open-Source-Software.
 <details>
 <summary>Lösung anzeigen</summary>
-Quellcode ist einsehbar (Transparenz, Sicherheit), keine Lizenzkosten, Community-Support, Flexibilität bei Anpassungen.
+Quellcode ist einsehbar (Transparenz, Sicherheit), meist keine Lizenzkosten, Community-Support, Flexibilität bei Anpassungen.
 </details>
 
 **Frage 3:** Was ist eine API und warum ist sie bei der Softwareauswahl wichtig?
@@ -751,7 +751,7 @@ Site-to-Site kein einziger Arbeitsplatz eine VPN-Software.
 | **Netzwerkrouten tracen** | `tracert 8.8.8.8` | `traceroute 8.8.8.8` |
 | **DNS-Abfrage** | `nslookup example.com` | `nslookup example.com` oder `dig` |
 | **DNS-Zwischenspeicher leeren** | `ipconfig /flushdns` | `resolvectl flush-caches` |
-| **Aktive Verbindungen und offene Ports** | `netstat -an` | `netstat -an` oder `ss -tuln` (mit `-p` zusätzlich der Prozess: `ss -tulpn`) |
+| **Aktive Verbindungen und offene Ports** | `netstat -an` | `netstat -an` oder `ss -tuna`; nur lauschende Ports: `ss -tuln` (mit `-p` zusätzlich der Prozess: `ss -tulpn`) |
 | **Routingtabelle anzeigen** | `route print` | `ip route` oder `route -n` |
 | **MAC-Adressen der Adapter** | `getmac` | `ip link` |
 | **NetBIOS-Namen eines Zielrechners** | `nbtstat -a name` | – (Windows-eigen) |
@@ -841,7 +841,8 @@ völlig zulässig und der Normalfall bei Anbieterwechseln.
 nicht", beweist ein einzelner erfolgreicher `ping` gar nichts — beobachtet werden muss **über die
 Zeit**, bis ein Muster sichtbar wird:
 - **Dauer-Ping mit Zeitstempel**: `ping -t <IP>` (Windows, dauerhaft) bzw. `ping <IP>` unter Linux,
-  über Stunden mitprotokolliert. Gesucht sind **Paketverluste und Ausreißer in der Antwortzeit**,
+  über Stunden mitprotokolliert. Die Uhrzeit gibt `ping` dabei nicht von selbst aus, sie wird zum Beispiel
+  per Skript mitgeschrieben. Gesucht sind **Paketverluste und Ausreißer in der Antwortzeit**,
   nicht der Durchschnitt.
 - **Logfiles und Auslastung** des betroffenen Servers zu genau diesen Zeitpunkten: Läuft ein
   Cronjob (zeitgesteuerter Auftrag unter Linux), ein Backup, ein Virenscan? Fallen die Aussetzer auf **Stoßzeiten**?
