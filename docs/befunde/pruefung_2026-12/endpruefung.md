@@ -11,20 +11,20 @@ Je Bereich: öffnen, neu laden, Zurück-Taste, Hauptaktion, leerer Zustand, Kons
 
 | Bereich | Zusätzlich prüfen | EP1 | EP2 |
 |---|---|---|---|
-| Startseite | Zahlen stimmen nach einer Antwort; nächster Schritt führt wirklich dorthin | | |
-| Üben | Filter einzeln und kombiniert, null Treffer, Tipp auf und zu, Frage überspringen | | |
-| Klausurvorbereitung | seit 28.11.2026 ausgeblendet: Sie darf nirgends auftauchen | | |
-| Tagesserie | Abbruch in der Mitte, Fortsetzen, Tageswechsel | | |
-| Fehler-Deck | falsche Antwort kommt hinein, richtige bringt sie weiter, leeres Deck | | |
-| Markierte Fragen | setzen, entfernen, nach Neuladen noch da | | |
-| Prüfungssimulation | Uhr 90 Minuten, Ablauf der Zeit, Abgabe mit Lücken, Rückfrage beim Verlassen, Neuladen mittendrin, keine Tipps, Note | | |
-| Übungsprüfungen (PA1) | jeder der drei Sätze startet, Summe 100, Ergebnis wie in der Simulation | | |
-| Rechen-Generator, Netzplan, Gantt | je drei Aufgaben mit richtiger und falscher Eingabe, eine von Hand nachgerechnet | | |
-| Glossar, Spickzettel, Kurs | Suche mit Umlaut und ohne Treffer, Sprung aus einer Erklärung landet an der richtigen Stelle, neue Kurzseiten | | |
-| Statistik | leer, vor und nach dem Tor, Summe gleich der Zahl der Antworten | | |
-| Einstellungen | Lernstand sichern, löschen, laden: vorher und nachher gleich; kaputte und fremde Datei wird abgelehnt, der alte Stand bleibt | | |
-| Melden | nur gegen die lokale Kopie: senden, ohne Netz senden, später nachholen | | |
-| Neu aus dieser Prüfung | jede Zeile mit Art `app` in `aenderungen.txt` einmal benutzen | | |
+| Startseite | Zahlen stimmen nach einer Antwort; nächster Schritt führt wirklich dorthin | Fehler: 21 | |
+| Üben | Filter einzeln und kombiniert, null Treffer, Tipp auf und zu, Frage überspringen | Fehler: 20 | |
+| Klausurvorbereitung | seit 28.11.2026 ausgeblendet: Sie darf nirgends auftauchen | ok, Texte nennen sie noch | |
+| Tagesserie | Abbruch in der Mitte, Fortsetzen, Tageswechsel | Fehler: 13 | |
+| Fehler-Deck | falsche Antwort kommt hinein, richtige bringt sie weiter, leeres Deck | ok | |
+| Markierte Fragen | setzen, entfernen, nach Neuladen noch da | ok | |
+| Prüfungssimulation | Uhr 90 Minuten, Ablauf der Zeit, Abgabe mit Lücken, Rückfrage beim Verlassen, Neuladen mittendrin, keine Tipps, Note | Fehler: 9, 10 | |
+| Übungsprüfungen (PA1) | jeder der drei Sätze startet, Summe 100, Ergebnis wie in der Simulation | ok | |
+| Rechen-Generator, Netzplan, Gantt | je drei Aufgaben mit richtiger und falscher Eingabe, eine von Hand nachgerechnet | Fehler: 1, 2 | |
+| Glossar, Spickzettel, Kurs | Suche mit Umlaut und ohne Treffer, Sprung aus einer Erklärung landet an der richtigen Stelle, neue Kurzseiten | Fehler: 23 | |
+| Statistik | leer, vor und nach dem Tor, Summe gleich der Zahl der Antworten | Fehler: 11, 12, 22 | |
+| Einstellungen | Lernstand sichern, löschen, laden: vorher und nachher gleich; kaputte und fremde Datei wird abgelehnt, der alte Stand bleibt | Fehler: 26 (klein) | |
+| Melden | nur gegen die lokale Kopie: senden, ohne Netz senden, später nachholen | Fehler: 14 | |
+| Neu aus dieser Prüfung | jede Zeile mit Art `app` in `aenderungen.txt` einmal benutzen | 199 ok, 4 Fehler, 31 nicht gemessen | |
 
 ## B. Jeder Fragetyp (EP1, EP2)
 Je Typ eine Frage mit **richtig**, **teilweise** (wo es Teilpunkte gibt), **falsch** und **leer**: Urteil, Punkte, Erklärung, richtige Lösung sichtbar, Weiter-Knopf. Beispiel-ID aus dem Pool.
@@ -32,34 +32,36 @@ Zusätzlich je Typ, der tippen lässt: Komma und Punkt, Tausenderpunkt, Einheit,
 
 | Typ | Fragen im Pool | Beispiel | EP1 | EP2 |
 |---|---|---|---|---|
-| baukasten | 26 | M01-505 | | |
-| beschriftung | 27 | M01-511 | | |
-| bild | 30 | M01-002 | | |
-| code | 3 | M04-988 | | |
-| diagramm | 6 | M04-871 | | |
-| dropdown | 126 | M01-003 | | |
-| erklaeren | 85 | M01-012 | | |
-| fehlersuche | 29 | M01-504 | | |
-| felder | 6 | M02-990 | | |
-| freitext | 62 | M01-007 | | |
-| gantt | 3 | M01-984 | | |
-| hotspot | 36 | M01-471 | | |
-| kalkulation | 23 | M01-503 | | |
-| konsole | 24 | M04-052 | | |
-| kreuztabelle | 17 | M06-052 | | |
-| lueckentext | 20 | M02-207 | | |
-| matrix | 25 | M01-051 | | |
-| mc | 561 | M01-001 | | |
-| mehrfach | 136 | M01-123 | | |
-| mtf | 18 | M07-217 | | |
-| netzplan | 3 | M01-987 | | |
-| rechenassistent | 27 | M01-500 | | |
-| rechenweg | 92 | M01-008 | | |
-| reihenfolge | 29 | M01-211 | | |
-| struktogramm | 3 | M04-973 | | |
-| szenario2 | 34 | M01-506 | | |
-| trace | 24 | M01-050 | | |
-| zuordnung | 144 | M01-005 | | |
+| baukasten | 26 | M01-505 | ok | |
+| beschriftung | 27 | M01-511 | ok | |
+| bild | 30 | M01-002 | Fehler: 3 | |
+| code | 3 | M04-988 | Fehler: 15 | |
+| diagramm | 6 | M04-871 | Fehler: 17, 24 | |
+| dropdown | 126 | M01-003 | ok | |
+| erklaeren | 85 | M01-012 | Fehler: 15 | |
+| fehlersuche | 29 | M01-504 | ok | |
+| felder | 6 | M02-990 | Fehler: 5, 16 | |
+| freitext | 62 | M01-007 | Fehler: 15 | |
+| gantt | 3 | M01-984 | Fehler: 2 | |
+| hotspot | 36 | M01-471 | ok | |
+| kalkulation | 23 | M01-503 | Fehler: 3, 15, 25 | |
+| konsole | 24 | M04-052 | Fehler: 6, 15 | |
+| kreuztabelle | 17 | M06-052 | ok | |
+| lueckentext | 20 | M02-207 | ok | |
+| matrix | 25 | M01-051 | ok | |
+| mc | 561 | M01-001 | ok | |
+| mehrfach | 136 | M01-123 | ok | |
+| mtf | 18 | M07-217 | ok | |
+| netzplan | 3 | M01-987 | Fehler: 2, 4, 8 | |
+| rechenassistent | 27 | M01-500 | ok | |
+| rechenweg | 92 | M01-008 | ok | |
+| reihenfolge | 29 | M01-211 | ok | |
+| struktogramm | 3 | M04-973 | ok | |
+| szenario2 | 34 | M01-506 | ok | |
+| trace | 24 | M01-050 | ok | |
+| zuordnung | 144 | M01-005 | ok | |
+
+Spalte EP1: Stand 29d66822, 24.12.2026; die Nummern stehen in `funde/EP1.md`.
 
 ## C. Bedienung und Zugang (EP1, EP2)
 | Nr. | Prüfpunkt | Beleg |
