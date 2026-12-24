@@ -1,0 +1,1227 @@
+{
+ "M07-989": {
+  "blind": "30*24*60 = 43.200 min; 0,05 % davon = 21,6 min.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Gesamtminuten: 30 Tage * 24 h * 60 min = 43.200 min",
+      "Erlaubter Ausfall: 43.200 min * 0,05 % = 21,6 min"
+     ],
+     "ergebnis": "21,6 min"
+    },
+    "a": {
+     "zeilen": [
+      "Gesammtminuten: 30 Tage * 24 h * 60 min = 43.200 min",
+      "Erlaubter Ausfal: 43.200 min * 0,05 % = 21,6 min"
+     ],
+     "ergebnis": "21,6 min"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Der Monat hat 30 x 24 x 60 = 43200 Minuten.",
+      "Nicht verfügbar sein darf der Dienst 100 % - 99,95 % = 0,05 %, also 43200 x 0,0005 = 21,6 Minuten."
+     ],
+     "ergebnis": "21,6 Minuten"
+    },
+    "a": {
+     "zeilen": [
+      "Der Monat hatt 30 x 24 x 60 = 43200 Minueten.",
+      "Nicht verfuegbar sein darf der Dienst 100 % - 99,95 % = 0,05 %, also 43200 x 0,0005 = 21,6 minuten"
+     ],
+     "ergebnis": "21,6 Minuten"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "also erstmal Monat in Minuten, 30 mal 24 mal 60 = 43200",
+      "Downtime halt der Rest von 99,95, sind 0,05 Prozent",
+      "43200 / 100 * 0,05 = 21,6 min max down"
+     ],
+     "ergebnis": "21,6 min"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "30 * 24 * 60 = 43200 min",
+      "43200 * 0,5 % = 216 min Ausfall erlaubt"
+     ],
+     "ergebnis": "216 min"
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "30 * 24 * 60 = 43200 min",
+      "43200 * 99,95 % = 43178,4 min erlaubte Ausfallzeit"
+     ],
+     "ergebnis": "43.178,4 min"
+    },
+    "punkte": 0.5
+   }
+  ]
+ },
+ "M07-990": {
+  "blind": "30*24 = 720 h; 0,2 % = 1,44 h = 86,4 min.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Gesamtstunden: 30 * 24 = 720 h",
+      "Ausfall in Stunden: 720 h * 0,2 % = 1,44 h",
+      "Ausfall in Minuten: 1,44 h * 60 = 86,4 min"
+     ],
+     "ergebnis": "86,4 min"
+    },
+    "a": {
+     "zeilen": [
+      "Gesamtstuden: 30 * 24 = 720 h",
+      "Ausfal in Stunden: 720 h * 0,2 % = 1,44 h",
+      "Ausfall in Minueten: 1,44 h * 60 = 86,4 min"
+     ],
+     "ergebnis": "86,4 min"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Der Monat umfasst 30 Tage x 24 Stunden = 720 Stunden.",
+      "Zulässige Ausfallzeit = 720 x (100 - 99,8) / 100 = 1,44 Stunden.",
+      "Umgerechnet sind das 1,44 x 60 = 86,4 Minuten."
+     ],
+     "ergebnis": "86,4 Minuten"
+    },
+    "a": {
+     "zeilen": [
+      "Der Monat umfast 30 Tage x 24 Stunden = 720 Stunden.",
+      "Zulaessige Ausfalzeit = 720 x (100 - 99,8) / 100 = 1,44 stunden",
+      "Umgerechnet sind dass 1,44 x 60 = 86,4 Minuten"
+     ],
+     "ergebnis": "86,4 Minuten"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "30 Tage mal 24 = 720 Stunden gesamt",
+      "down sein darf nur 0,2 %, also 720 * 0,002 = 1,44 std",
+      "und in min dann mal 60 = 86,4"
+     ],
+     "ergebnis": "86,4 min"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "30 * 24 = 720 h",
+      "720 * 0,2 % = 1,44 h",
+      "1,44 h = 1 h 44 min = 104 min"
+     ],
+     "ergebnis": "104 min"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "30 * 24 = 720 h",
+      "720 * 0,02 % = 0,144 h",
+      "0,144 * 60 = 8,64 min"
+     ],
+     "ergebnis": "8,64 min"
+    },
+    "punkte": 0.67
+   }
+  ]
+ },
+ "M07-997": {
+  "blind": "720 h; 0,5 % = 3,6 h = 216 min; 300 - 216 = 84 min Überschreitung.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Stunden im Monat: 30 * 24 = 720 h",
+      "Zulässiger Ausfall: 720 * 0,5 % = 3,6 h",
+      "3,6 h * 60 = 216 min",
+      "Tatsächlicher Ausfall: 5 h * 60 = 300 min",
+      "Überschreitung: 300 min - 216 min = 84 min"
+     ],
+     "ergebnis": "84 min"
+    },
+    "a": {
+     "zeilen": [
+      "Stunden im Monta: 30 * 24 = 720 h",
+      "Zulässiger Ausfal: 720 * 0,5 % = 3,6 h",
+      "3,6 h * 60 = 216 min",
+      "Tatsächlicher Ausfall: 5 h * 60 = 300 min",
+      "Überschreitng: 300 min - 216 min = 84 min"
+     ],
+     "ergebnis": "84 min"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Der Monat hat 720 Stunden (30 x 24).",
+      "Erlaubt sind 0,5 % davon, das sind 3,6 Stunden bzw. 216 Minuten.",
+      "Ausgefallen war der Dienst 300 Minuten, also wurde die Grenze um 300 - 216 = 84 Minuten überschritten."
+     ],
+     "ergebnis": "84 Minuten"
+    },
+    "a": {
+     "zeilen": [
+      "Der Monat hat 720 Studen (30 x 24).",
+      "Erlaubt sind 0,5 % davon, das sind 3,6 Stunden bzw 216 Minuten.",
+      "Ausgefalen war der Dienst 300 Minuten, also wurde die Grenze um 300 - 216 = 84 Minuten ueberschritten"
+     ],
+     "ergebnis": "84 Minuten"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "Monat = 30*24 = 720h",
+      "darf 0,5% weg sein = 3,6h = 216 min",
+      "war aber 5h down = 300 min",
+      "300-216 = 84 min drüber, SLA gerissen"
+     ],
+     "ergebnis": "84 min"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "30 * 24 = 720 h",
+      "720 * 0,5 % = 3,6 h = 3 h 60 min = 240 min",
+      "300 - 240 = 60 min"
+     ],
+     "ergebnis": "60 min"
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "30 * 24 = 720 h",
+      "720 * 0,5 % = 3,6 h = 216 min",
+      "Ausfall 5 h = 300 min, Überschreitung 300 min"
+     ],
+     "ergebnis": "300 min"
+    },
+    "punkte": 0.75
+   }
+  ]
+ },
+ "M07-998": {
+  "blind": "3*8 = 24 h; 24*60 = 1.440 € netto; *1,19 = 1.713,60 € brutto.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Stunden: 3 * 8 h = 24 h",
+      "Netto: 24 h * 60 € = 1.440 €",
+      "Brutto: 1.440 € * 1,19 = 1.713,60 €"
+     ],
+     "ergebnis": "1.713,60 €"
+    },
+    "a": {
+     "zeilen": [
+      "Stunnden: 3 * 8 h = 24 h",
+      "Neto: 24 h * 60 € = 1.440 €",
+      "Bruto: 1.440 € * 1,19 = 1.713,60 €"
+     ],
+     "ergebnis": "1.713,60 €"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Arbeitsstunden = 3 Tage x 8 Stunden = 24 Stunden",
+      "Nettobetrag = 24 x 60 = 1440 EUR",
+      "Umsatzsteuer = 1440 x 0,19 = 273,60 EUR",
+      "Bruttobetrag = 1440 + 273,60 = 1713,60 EUR"
+     ],
+     "ergebnis": "1713,60 EUR"
+    },
+    "a": {
+     "zeilen": [
+      "Arbeitstunden = 3 Tage x 8 Stunden = 24 Stunden",
+      "Nettobetarg = 24 x 60 = 1440 EUR",
+      "Umsatzsteur = 1440 x 0,19 = 273,60 EUR",
+      "Bruttobtrag = 1440 + 273,60 = 1713,60 EUR"
+     ],
+     "ergebnis": "1713,60 EUR"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "3 Tage a 8h macht 24h",
+      "mal 60 Euro = 1440 netto",
+      "plus die 19% Märchensteuer 273,60 drauf = 1713,60 brutto"
+     ],
+     "ergebnis": "1.713,60 €"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "3 * 8 = 24 h",
+      "24 * 60 = 1440 € netto",
+      "1440 / 0,81 = 1777,78 € brutto"
+     ],
+     "ergebnis": "1.777,78 €"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "8 h * 60 € = 480 € netto",
+      "480 * 1,19 = 571,20 € brutto"
+     ],
+     "ergebnis": "571,20 €"
+    },
+    "punkte": 0.33
+   }
+  ]
+ },
+ "M08-011": {
+  "blind": "Die JAV ist die gewählte Interessenvertretung der jugendlichen Arbeitnehmer und Auszubildenden im Betrieb; sie bringt deren Anliegen beim Betriebsrat ein.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Die JAV ist die gewählte Interessenvertretung der Jugendlichen und Auszubildenden in einem Betrieb mit Betriebsrat. Sie vertritt deren Anliegen gegenüber dem Betriebsrat, überwacht die Einhaltung der Schutzvorschriften und kann an Betriebsratssitzungen teilnehmen (§§ 60 ff. BetrVG).",
+    "a": "Die JAV ist die gewählte Intressenvertretung der Jugendlichen und Auszubildenen in einem Betrieb mit Betriebsrat. Sie vertrit deren Anliegen gegenüber dem Betriebsrat, überwacht die einhaltung der Schutzvorschriften und kann an Betriebsratsitzungen teilnehmen (§§ 60 ff. BetrVG).",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Jugend- und Auszubildendenvertretung: ein von den Azubis und jugendlichen Beschäftigten gewähltes Gremium, das sich über den Betriebsrat für ihre Belange einsetzt, z. B. bei Fragen der Ausbildung und Übernahme.",
+    "a": "Jugend- und Auszubildendenvertretung: ein von den Azubis und jugentlichen Beschäftigten gewältes Gremium, dass sich über den Betriebsrat für ihre Belange einsetzt, z.B. bei Fragen der Ausbildung und Übername.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Also JAV = so ne Art Vertretung für die jungen Leute und Azubis, die wird von denen gewählt. Wenn was nicht passt in Ausbildung, geht man da hin und die bringen das beim Betriebsrat vor, weil die selber nicht direkt mit Chef verhandeln, läuft alles über BR.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Die JAV ist eine vom Arbeitgeber ernannte Gruppe, die die Auszubildenden beaufsichtigt und ihre Interessen beim Chef vertritt.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Die JAV ist der Betriebsrat für Azubis: Sie ist vom Betriebsrat unabhängig, verhandelt selbst mit dem Arbeitgeber und schließt eigene Betriebsvereinbarungen ab.",
+    "punkte": 0.5
+   }
+  ]
+ },
+ "M08-012": {
+  "blind": "Berufsausbildung an zwei Lernorten: Betrieb (Praxis) und Berufsschule (Theorie), geregelt durch BBiG/Ausbildungsordnung bzw. Schulrecht der Länder.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Beim dualen System findet die Berufsausbildung an zwei Lernorten statt: Im Ausbildungsbetrieb werden die praktischen Fertigkeiten vermittelt, in der Berufsschule die theoretischen Kenntnisse und die Allgemeinbildung.",
+    "a": "Beim dualen Sytem findet die Berufsausbildung an zwei Lehrnorten statt: Im Ausbildungsbetrieb werden die praktischen Fertigkeiten vermitelt, in der Berufschule die theoretischen Kentnisse und die Allgemeinbildung.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Duales System heißt, dass Azubis parallel im Betrieb (Praxis, geregelt durch BBiG und Ausbildungsordnung) und in der Berufsschule (Theorie, Rahmenlehrplan der Länder) ausgebildet werden.",
+    "a": "Duales System heist, das Azubis paralel im Betrieb (Praxis, geregelt durch BBiG und Ausbildungsordnung) und in der Berufsschule (Theorie, Ramenlehrplan der Länder) ausgebildet werden.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Ausbildung halt zweigleisig: paar Tage in der Firma wo man praktisch arbeitet und learning by doing, und dann Berufsschule, teils auch Blockunterricht, da kommt die Theorie. Zwei Lernorte also.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Duales System bedeutet, dass man gleichzeitig eine Berufsausbildung macht und an einer Hochschule studiert und am Ende zwei Abschlüsse bekommt.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Beim dualen System wird im Betrieb die Theorie vermittelt und in der Berufsschule die praktische Arbeit geübt.",
+    "punkte": 1
+   }
+  ]
+ },
+ "M08-014": {
+  "blind": "Ausbildungsfremde Tätigkeiten sind nach § 14 BBiG unzulässig (nur dem Ausbildungszweck dienende Aufgaben); sie kann sich an Ausbilder, Betriebsrat/JAV, IHK (Ausbildungsberater) wenden.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Das ist nicht zulässig. Nach § 14 Abs. 3 BBiG dürfen Auszubildenden nur Aufgaben übertragen werden, die dem Ausbildungszweck dienen und ihren körperlichen Kräften angemessen sind. Regelmäßiges Ausliefern von Paketen gehört nicht zur Ausbildung zur Fachinformatikerin. Sie kann sich an den Ausbilder, den Betriebsrat bzw. die JAV und an die IHK (Ausbildungsberatung) wenden.",
+    "a": "Das ist nich zulässig. Nach § 14 Abs. 3 BBiG dürfen Auszubildenden nur Aufgaben übertragen werden, die dem Ausbildungzweck dienen und ihren körperlichen Kräften angemesen sind. Regelmäsiges Ausliefern von Paketen gehört nicht zur Ausbildung zur Fachinformatikerin. Sie kann sich an den Ausbilder, den Betriebsrat bzw die JAV und an die IHK (Ausbildungsberatung) wenden.",
+    "punkte": 0.5,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Rechtswidrig, denn laut Berufsbildungsgesetz sind ausbildungsfremde Tätigkeiten verboten; der Betrieb muss die Inhalte des Ausbildungsrahmenplans vermitteln. Ansprechpartner sind die Ausbildungsberater der IHK, der Betriebsrat, die JAV oder eine Gewerkschaft.",
+    "a": "Rechtswiedrig, denn laut Berufsbildungsgestz sind ausbildungsfremde Tätigkeiten verboten; der Betrieb mus die Inhalte des Ausbildungsramenplans vermitteln. Anspechpartner sind die Ausbildungsberater der IHK, der Betriebsrat, die JAV oder eine Gewerkschaft.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Geht so nicht. Pakete fahren = hat nix mit FI zu tun, BBiG § 14 sagt nur Sachen die der Ausbildung dienen. Ab und zu mal eins mitnehmen wär vielleicht was anderes, aber regelmäßig allein, no way. Hingehen kann sie: erstmal Ausbilder ansprechen, sonst JAV oder Betriebsrat, oder IHK, die haben Ausbildungsberater.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "Das ist zulässig, weil der Arbeitgeber ein Weisungsrecht hat und Auszubildende alle aufgetragenen Arbeiten ausführen müssen. Bei Problemen kann sie sich an die IHK oder den Betriebsrat wenden.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Das ist nach § 14 BBiG nicht erlaubt, weil ausbildungsfremde Tätigkeiten verboten sind. Sie sollte die Arbeit deshalb einfach verweigern und kündigen.",
+    "punkte": 0.5
+   }
+  ]
+ },
+ "M08-110": {
+  "blind": "Kein gesetzlicher Anspruch auf 2 Lerntage: § 15 BBiG stellt nur für die Prüfungsteilnahme und den Arbeitstag unmittelbar vor der schriftlichen Abschlussprüfung frei (§ 10 JArbSchG für Jugendliche ebenso). Daher zulässig, sofern nicht Tarif-/Vertragsregelung; Freistellung am unmittelbar vorangehenden Arbeitstag muss gewährt werden.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Ja, das ist zulässig. Nach § 15 Abs. 1 Nr. 5 BBiG muss der Betrieb nur an dem Arbeitstag freistellen, der der schriftlichen Abschlussprüfung unmittelbar vorangeht (bei Jugendlichen ebenso § 10 JArbSchG). Zwei Tage vorher besteht kein gesetzlicher Anspruch, außer ein Tarifvertrag oder der Ausbildungsvertrag sieht das vor.",
+    "a": "Ja, das ist zulässig. Nach § 15 Abs. 1 Nr. 5 BBiG muss der Betrib nur an dem Arbeitstag freistelen, der der schriftlichen Abschlussprüfung unmitelbar vorangeht (bei Jugendlichen ebenso § 10 JArbSchG). Zwei Tage vorher besteht kein gesetzlicher Anspruch, auser ein Tarifvertrag oder der Ausbildungsvetrag sieht das vor.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Zulässig. Das BBiG (§ 15) und für Minderjährige das JArbSchG (§ 10) gewähren lediglich für die Prüfung selbst und den direkt davor liegenden Arbeitstag eine bezahlte Freistellung, nicht für den Tag zwei Tage vorher.",
+    "a": "Zulässig. Das BBiG (§ 15) und für Minderjärige das JArbSchG (§ 10) gewären lediglich für die Prüfung selbst und den dirket davor liegenden Arbeitstag eine bezalte Freistellung, nicht für den Tag zwei Tage vorher.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Ja darf der Betrieb. Frei gibts laut § 15 BBiG nur für Prüfung und den einen Arbeitstag direkt davor, U18 auch § 10 JArbSchG. 2 Tage vorher ist halt kein Anspruch, da muss man Urlaub nehmen oder Chef nett fragen. Den Tag direkt davor muss er aber geben.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Nein, das ist nicht zulässig. Nach § 15 BBiG müssen Auszubildende vor der Abschlussprüfung mehrere Tage zum Lernen freigestellt werden.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ja, das ist zulässig, weil Auszubildende laut BBiG nur für den Prüfungstag selbst und den Berufsschulunterricht freigestellt werden müssen, für Lerntage davor gibt es nie einen Anspruch.",
+    "punkte": 0.5
+   }
+  ]
+ },
+ "M08-111": {
+  "blind": "Überstunden nur ausnahmsweise, freiwillig/vereinbart, dem Ausbildungszweck dienend und im Rahmen ArbZG (max. 8 bzw. 10 h/Tag); nach § 17 Abs. 7 BBiG besonders vergüten oder durch Freizeit ausgleichen; unter 18: JArbSchG max. 8 h/Tag, 40 h/Woche, Mehrarbeit nur in Notfällen (§ 21) mit Ausgleich binnen 3 Wochen.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Überstunden sind nur ausnahmsweise zulässig, wenn sie dem Ausbildungszweck dienen, der Azubi einverstanden ist bzw. es vereinbart wurde und die Grenzen des Arbeitszeitgesetzes (höchstens 10 Stunden am Tag, im Schnitt 8) eingehalten werden. Nach § 17 Abs. 7 BBiG sind sie besonders zu vergüten oder durch Freizeit auszugleichen. Unter 18 gilt das JArbSchG: maximal 8 Stunden täglich und 40 Stunden wöchentlich, Mehrarbeit nur in Notfällen nach § 21 mit Ausgleich innerhalb von drei Wochen.",
+    "a": "Überstunden sind nur ausnamsweise zulässig, wenn sie dem Ausbildungzweck dienen, der Azubi einverstanden ist bzw es vereinbart wurde und die Grenzen des Arbeitszeitgestzes (höchstens 10 Stunden am Tag, im Schnitt 8) eingehalten werden. Nach § 17 Abs. 7 BBiG sind sie besonders zu vergüten oder durch Freizeit auszugleichen. Unter 18 gillt das JArbSchG: maximal 8 Stunden täglich und 40 Stunden wöchentlich, Mehrarbeit nur in Notfälen nach § 21 mit Ausgleich inerhalb von drei Wochen.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Azubis müssen grundsätzlich keine Überstunden leisten; sie kommen nur freiwillig bzw. bei entsprechender Vereinbarung und mit Ausbildungsbezug in Betracht. Vergütet werden sie zusätzlich oder durch bezahlte Freizeit abgegolten (§ 17 BBiG). Jugendliche dürfen nicht mehr als 8 Stunden pro Tag und 40 pro Woche arbeiten, Ausnahme sind nur unaufschiebbare Notfälle, die innerhalb von 3 Wochen ausgeglichen werden.",
+    "a": "Azubis müsen grundsätzlich keine Überstunden leisten; sie komen nur freiwillig bzw. bei entsprechender Vereinbarung und mit Ausbildungsbezug in betracht. Vergütet werden sie zusätzlich oder durch bezalte Freizeit abgegolten (§ 17 BBiG). Jugendliche dürfen nicht mehr als 8 Stunden pro Tag und 40 pro Woche arbeiten, Ausnahme sind nur unaufschiebare Notfälle, die innerhalb von 3 Wochen ausgeglichen werden.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Also Überstunden für Azubis eher Ausnahme, muss man nicht, nur wenn abgemacht bzw. okay vom Azubi und muss was mit Ausbildung zu tun haben, ArbZG Limit 10h gilt. Dann extra Geld oder abfeiern (§17 BBiG). Unter 18: nix über 8h am Tag / 40 Woche, nur Notfall wenn keine Erwachsenen da, dann in 3 Wochen ausgleichen.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Überstunden sind zulässig, wann immer der Betrieb sie anordnet. Sie sind mit der normalen Ausbildungsvergütung abgegolten. Unter 18-Jährige dürfen maximal 10 Stunden am Tag arbeiten.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Überstunden sind bei Azubis grundsätzlich verboten, egal wie alt. Falls doch welche anfallen, verfallen sie ohne Ausgleich, bei unter 18-Jährigen gilt das JArbSchG mit 8 Stunden täglich.",
+    "punkte": 0
+   }
+  ]
+ },
+ "M08-112": {
+  "blind": "Bei Kollision von Tarifvertrag und Arbeitsvertrag gilt die für den Arbeitnehmer günstigere Regelung; Abweichung vom Tarifvertrag nur zugunsten des Arbeitnehmers (§ 4 Abs. 3 TVG).",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Das Günstigkeitsprinzip besagt, dass vom Tarifvertrag abweichende Regelungen, etwa im Arbeitsvertrag, nur dann gelten, wenn sie für den Arbeitnehmer günstiger sind (§ 4 Abs. 3 TVG), z. B. mehr Urlaub oder höherer Lohn.",
+    "a": "Das Günstigkeitsprinzp besagt, das vom Tarifvertrag abweichende Regelungen, etwa im Arbeitsvertrag, nur dann gelten, wenn sie für den Arbeitnehmer günstger sind (§ 4 Abs. 3 TVG), z.B. mehr Urlaub oder höherer lohn.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Widersprechen sich Tarifvertrag und Einzelvertrag, wird die für den Beschäftigten vorteilhaftere Regelung angewendet. Der Tarifvertrag ist damit ein Mindeststandard, der nach oben, aber nicht nach unten überschritten werden darf.",
+    "a": "Widersprechen sich Tarifvetrag und Einzelvertrag, wird die für den Beschäftigten vorteilhaftere Regelung angewendet. Der Tarifvertrag ist damit ein Mindestandard, der nach oben, aber nicht nach unten überschriten werden darf.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Heißt: wenn im Arbeitsvertrag was Besseres für den Arbeitnehmer steht als im Tarif, dann zählt das Bessere. Schlechter geht nicht, Tarif ist quasi die Untergrenze.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Günstigkeitsprinzip bedeutet, dass immer die für den Arbeitgeber kostengünstigste Regelung aus Tarifvertrag oder Arbeitsvertrag angewendet wird.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Nach dem Günstigkeitsprinzip geht der Tarifvertrag immer dem Arbeitsvertrag vor, auch wenn im Arbeitsvertrag etwas Besseres für den Arbeitnehmer steht.",
+    "punkte": 1
+   }
+  ]
+ },
+ "M08-309": {
+  "blind": "Kapitalerhöhung gegen Einlagen: Hauptversammlung beschließt (3/4-Mehrheit), junge Aktien mit Bezugsrecht der Altaktionäre, Erlös ist Eigenkapital. Vorteil: keine Zinsen und keine Tilgung.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Die AG führt eine Kapitalerhöhung gegen Einlagen durch. Die Hauptversammlung beschließt sie mit mindestens drei Vierteln des vertretenen Grundkapitals. Die neuen Aktien werden ausgegeben, wobei die Altaktionäre ein Bezugsrecht haben. Das Geld ist Eigenkapital. Vorteil gegenüber dem Kredit: Es fallen keine Zinsen und keine Tilgung an.",
+    "a": "Die AG führt eine Kapitalerhöhung gegen Einlagen durch. Die Hauptversamlung beschließt sie mit mindestens drei Vierteln des vertretenen Grundkapitals. Die neuen Aktien werden ausgegeben, wobei die Altaktionäre ein Bezugsrect haben. Das Geld ist Eigenkaptial. Vorteil gegenüber dem Kredit: Es fallen keine Zinsen und keine Tilgung an.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Es handelt sich um Beteiligungsfinanzierung: Die Aktiengesellschaft erhöht ihr Grundkapital, indem sie nach Beschluss der Hauptversammlung junge Aktien an Aktionäre und Anleger verkauft. Altaktionäre dürfen zuerst zeichnen. Anders als beim Bankkredit muss das Kapital nicht zurückgezahlt werden.",
+    "a": "Es handelt sich um Beteiligungsfinanzirung: Die Aktiengesellschaft erhöt ihr Grundkapital, indem sie nach Beschluss der Hauptversammlung junge Aktien an Aktionäre und Anleger verkauft. Altaktionäre dürfen zuerst zeichnen. Anders als beim bankkredit muss das Kapital nicht zurück gezahlt werden.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Also die AG macht ne Kapitalerhöhung. Erstmal Hauptversammlung, die muss das abnicken, Dreiviertelmehrheit. Dann junge Aktien raus, die alten Aktionäre haben Vorkaufsrecht, also Bezugsrecht, damit ihr Anteil nicht verwässert. Kohle kommt rein als Eigenkapital. Pro vs. Bank: nix zurückzahlen, keine Zinsen, keine Sicherheiten nötig.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Die AG gibt neue Aktien aus und nimmt damit Fremdkapital auf. Die Käufer der Aktien werden Gläubiger und erhalten feste Zinsen. Vorteil gegenüber dem Bankkredit ist, dass das Geld erst nach vielen Jahren zurückgezahlt werden muss.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Der Vorstand gibt einfach neue Aktien an der Börse aus, ein Beschluss der Aktionäre ist dafür nicht nötig. Das ist Innenfinanzierung. Vorteil: Die AG muss keine Dividende zahlen und die Aktionäre bekommen kein Mitspracherecht.",
+    "punkte": 0
+   }
+  ]
+ },
+ "M08-311": {
+  "blind": "Komplementär haftet unbeschränkt mit Privatvermögen und führt die Geschäfte; Kommanditist haftet nur bis zur Einlage, ist von der Geschäftsführung ausgeschlossen, hat Kontrollrecht.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Der Komplementär haftet unbeschränkt, auch mit seinem Privatvermögen. Der Kommanditist haftet nur bis zur Höhe seiner Einlage. Deshalb führt der Komplementär die Geschäfte, während der Kommanditist von der Geschäftsführung ausgeschlossen ist und nur Kontrollrechte hat.",
+    "a": "Der Komplementär haftet unbeschrenkt, auch mit seinem Privatvermögen. Der Komanditist haftet nur bis zur Höhe seiner Einlage. Deshalb führt der Komplementär die Geschäfte, wärend der Kommanditist von der Geschäftsfürung ausgeschlossen ist und nur Kontrollrechte hat.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Persönlich haftender Gesellschafter (Vollhafter) ist der Komplementär: Er steht mit dem gesamten Vermögen für die Schulden ein und leitet die KG. Der Kommanditist ist Teilhafter, sein Risiko ist auf die Einlage begrenzt. Er darf nicht mitentscheiden, kann aber den Jahresabschluss prüfen und bei außergewöhnlichen Geschäften widersprechen.",
+    "a": "Persönlich haftender Geselschafter (Vollhafter) ist der Komplementär: Er steht mit dem gesamten Vermögen für die Schulden ein und leitet die KG. Der Kommanditist ist Teilhafter, sein Risiko ist auf die einlage begrenzt. Er darf nicht mit entscheiden, kann aber den Jahresabschluss prüfen und bei aussergewöhnlichen Geschäften wiedersprechen.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Komplementär = Vollhafter, der haftet mit allem was er hat, auch privat. Dafür ist er der Chef, macht Geschäftsführung und Vertretung. Kommanditist eher so Geldgeber, haftet nur mit Einlage, Geschäftsführung nix, darf bloß in die Bücher gucken und bei ganz ungewöhnlichen Sachen Veto.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Der Komplementär haftet nur mit seiner Einlage, der Kommanditist haftet unbeschränkt mit dem Privatvermögen. Weil der Kommanditist das größere Risiko trägt, führt er die Geschäfte, und der Komplementär hat nur ein Kontrollrecht.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Der Komplementär haftet unbeschränkt und der Kommanditist nur mit seiner Einlage. In der Geschäftsführung sind aber beide gleichberechtigt und entscheiden gemeinsam mit gleichem Stimmrecht.",
+    "punkte": 1
+   }
+  ]
+ },
+ "M08-312": {
+  "blind": "Einzelunternehmen: unbeschränkte Haftung, kein Mindestkapital, i.d.R. keine Offenlegung. GmbH: Haftung auf Gesellschaftsvermögen, 25.000 EUR Stammkapital, Offenlegung Jahresabschluss und Handelsregister.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Haftung: Der Einzelunternehmer haftet unbeschränkt auch privat, bei der GmbH haftet nur das Gesellschaftsvermögen. Folge: Die GmbH schützt das Privatvermögen. Mindestkapital: Beim Einzelunternehmen keines, bei der GmbH 25.000 €. Folge: Der Gründer braucht für die GmbH mehr Geld. Publizität: Das Einzelunternehmen muss in der Regel nichts offenlegen, die GmbH muss ihren Jahresabschluss veröffentlichen. Folge: Bei der GmbH entstehen Aufwand und Einblick für die Konkurrenz.",
+    "a": "Haftung: Der Einzelunternemer haftet unbeschränkt auch privat, bei der GmbH haftet nur das Gesellschaftsvermögen. Folge: Die GmbH schützt das Privatvermögen. Mindestkapital: Beim Einzelunternehmen keines, bei der GmbH 25.000 €. Folge: Der Gründer braucht für die GmbH mehr Geld. Publizitet: Das Einzelunternehmen muss in der Regel nichts offen legen, die GmbH muss ihren Jahresabschlus veröffentlichen. Folge: Bei der GmbH entstehen Aufwand und Einblick für die Konkurenz.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Beim Einzelunternehmen haftet der Inhaber mit seinem gesamten Vermögen, er riskiert also sein Haus und Erspartes. Die GmbH haftet nur mit ihrem Vermögen, das private Risiko ist gering. Ein Mindestkapital gibt es nur bei der GmbH (25.000 Euro, zur Anmeldung mindestens 12.500 Euro), der Einzelunternehmer kann sofort ohne Kapital starten. Die GmbH muss ihren Jahresabschluss offenlegen, sodass Dritte ihre Zahlen sehen; der kleine Einzelunternehmer muss das nicht und behält seine Zahlen für sich.",
+    "a": "Beim Einzelunternehmen haftet der Inhaber mit seinem gesammten Vermögen, er riskiert also sein Haus und Erspartes. Die GmbH haftet nur mit ihrem Vermögen, das private Risiko ist gering. Ein Mindeskapital gibt es nur bei der GmbH (25000 Euro, zur Anmeldung mindestens 12500 Euro), der Einzelunternehmer kann sofort one Kapital starten. Die GmbH muss ihren Jahresabschluss offenlegen, so dass Dritte ihre Zahlen sehen; der kleine Einzelunternehmer muss das nicht und behält seine zahlen für sich.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Haftung: Einzel voll, privat auch alles weg wenns schiefgeht. GmbH nur Firmenvermögen, also Privatkram safe. Kapital: Einzel null, kann man direkt loslegen. GmbH 25k Stammkapital, muss man erstmal haben, sonst keine Gründung. Publizität: Einzel meistens nix veröffentlichen, bleibt privat. GmbH muss Jahresabschluss ins Unternehmensregister, kostet Arbeit und jeder kann reingucken.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Haftung: Einzelunternehmer haftet unbeschränkt, GmbH-Gesellschafter auch mit Privatvermögen. Mindestkapital: Einzelunternehmen keins, GmbH 50.000 €. Publizität: Beide müssen ihren Jahresabschluss veröffentlichen. Folge: Der Gründer hat bei beiden den gleichen Aufwand.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "Einzelunternehmen: unbeschränkte Haftung, kein Mindestkapital, keine Offenlegung. GmbH: beschränkte Haftung, 25.000 € Stammkapital, Offenlegungspflicht.",
+    "punkte": 1
+   }
+  ]
+ },
+ "M08-323": {
+  "blind": "Istkaufmann, Kannkaufmann, Formkaufmann.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Istkaufmann",
+     "Kannkaufmann",
+     "Formkaufmann"
+    ],
+    "a": [
+     "Istkaufman",
+     "Kannkaufmann",
+     "Formkaufmnan"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Ist-Kaufmann",
+     "Kann-Kaufmann",
+     "Form-Kaufmann"
+    ],
+    "a": [
+     "ist-Kaufmann",
+     "Kan-Kaufmann",
+     "Form-Kaufman"
+    ],
+    "punkte": 0.67,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Musskaufmann",
+     "Kann Kaufmann",
+     "Kaufmann kraft Rechtsform"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Kannkaufmann",
+     "Istkaufmann",
+     "Formkaufmann"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Istkaufmann",
+     "Kannkaufmann",
+     "Scheinkaufmann"
+    ],
+    "punkte": 0.67
+   }
+  ]
+ },
+ "M08-325": {
+  "blind": "Kein Kaufmann: Gewerbe ja, aber kein in kaufmännischer Weise eingerichteter Geschäftsbetrieb erforderlich (Kleingewerbe), nicht eingetragen. Durch freiwillige Eintragung ins Handelsregister Kannkaufmann (§ 2 HGB).",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Hoffmann betreibt zwar ein Gewerbe, sein Betrieb erfordert aber nach Art und Umfang keinen kaufmännisch eingerichteten Geschäftsbetrieb. Er ist Kleingewerbetreibender und kein Kaufmann. Er kann sich freiwillig ins Handelsregister eintragen lassen und wird dadurch als Kannkaufmann nach § 2 HGB Kaufmann.",
+    "a": "Hoffmann betreibt zwar ein Gewerbe, sein Betrieb erfodert aber nach Art und Umfang keinen kaufmänisch eingerichteten Geschäftsbetrieb. Er ist Kleingewerbtreibender und kein Kaufmann. Er kann sich freiwillig ins Handelsregister eintragen lasen und wird dadurch als Kannkaufmann nach § 2 HGB Kaufmann.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Ergebnis: Hoffmann ist kein Istkaufmann. Ein kleiner Ein-Mann-Betrieb ohne Lager, Mitarbeiter und Buchführung braucht keine kaufmännische Organisation, also liegt kein Handelsgewerbe nach § 1 Abs. 2 HGB vor. Er hat aber ein Wahlrecht: Meldet er seine Firma zum Handelsregister an, gilt sein Gewerbe mit der Eintragung als Handelsgewerbe (Kannkaufmann), die Eintragung wirkt konstitutiv.",
+    "a": "Ergebniss: Hoffmann ist kein Istkaufmann. Ein kleiner Ein-Mann-Betrieb one Lager, Mitarbeiter und Buchführung braucht keine kaufmännische Organisation, also liegt kein Handelsgewerbe nach § 1 Abs. 2 HGB vor. Er hat aber ein Wahlrecht: Meldet er seine Firma zum Handelsregister an, gilt sein Gewerbe mit der Eintragung als Handelsgewerbe (Kannkaufmann), die eintragung wirkt konstitutiv.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Nee, ist kein Kaufmann. Zwar Gewerbe, aber so mini, braucht keinen kaufmännischen Betrieb, also Kleingewerbe. Eingetragen auch nicht. Aber wenn er Bock hat: freiwillig ins Handelsregister eintragen, dann Kannkaufmann, und erst ab Eintrag. Dann gilt HGB für ihn voll.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Hoffmann ist Istkaufmann, weil er als Handwerker selbstständig ein Gewerbe betreibt und das schon seit Jahren. Jeder Gewerbetreibende ist automatisch Kaufmann, die Eintragung ins Handelsregister ist nur noch eine Formsache.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Hoffmann ist kein Kaufmann, weil Handwerker zu den freien Berufen gehören. Er kann deshalb auch durch eine Eintragung nicht Kaufmann werden, außer er gründet eine GmbH.",
+    "punkte": 0
+   }
+  ]
+ },
+ "M08-328": {
+  "blind": "Gewerbe liegt vor (selbstständig, planmäßig, dauerhaft, Gewinnerzielung, nach außen, kein freier Beruf); Umfang (8 MA, 600.000 EUR) erfordert kaufmännischen Betrieb, also Istkauffrau; Eintragung Pflicht, wirkt deklaratorisch.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "1. Gewerbe: Der Online-Shop ist eine selbstständige, auf Dauer angelegte, nach außen gerichtete Tätigkeit mit Gewinnerzielungsabsicht und kein freier Beruf. 2. Kaufmännischer Geschäftsbetrieb: Bei 8 Mitarbeitenden und 600.000 EUR Umsatz ist er nach Art und Umfang erforderlich. Frau Meyer ist also Istkauffrau. Die Handelsregistereintragung ist Pflicht, wirkt aber nur deklaratorisch.",
+    "a": "1. Gewerbe: Der Online-Shop ist eine selbstständige, auf Dauer angelegte, nach aussen gerichtete Tätigkeit mit Gewinerzielungsabsicht und kein freier Beruf. 2. Kaufmännischer Geschäftsbetrieb: Bei 8 Mitarbeitenden und 600.000 EUR Umsatz ist er nach Art und Umfang erfoderlich. Frau Meyer ist also Istkaufrau. Die Handelsregistereintragung ist Pflicht, wirkt aber nur deklaratorsich.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Erste Voraussetzung ist ein Gewerbe: erlaubt, selbstständig, planmäßig, mit Gewinnabsicht und am Markt. Das trifft auf den Verkauf von Softwarelizenzen zu. Zweite Voraussetzung ist ein Handelsgewerbe, also die Notwendigkeit einer kaufmännischen Organisation; Umsatz und Personalzahl sprechen klar dafür. Damit ist sie schon kraft Gesetzes Kauffrau, auch ohne Eintragung. Die Eintragung, zu der sie verpflichtet ist, bestätigt das nur.",
+    "a": "Erste Vorraussetzung ist ein Gewerbe: erlaubt, selbstständig, planmässig, mit Gewinnabsicht und am Markt. Das trift auf den Verkauf von Softwarelizenzen zu. Zweite Voraussetzung ist ein Handelsgewerbe, also die Notwendigkeit einer kaufmänischen Organisation; Umsatz und Personalzahl sprechen klar dafür. Damit ist sie schon kraft Gesetzes Kauffrau, auch one Eintragung. Die Eintragung, zu der sie verpflichtet ist, bestätigt das nur.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Erstens Gewerbe: ja klar, macht sie selbstständig, dauerhaft, will Geld verdienen, verkauft an Kunden, ist auch kein freier Beruf. Zweitens braucht man da kaufmännischen Betrieb? Bei 8 Leuten und 600k auf jeden Fall, ohne Buchhaltung geht das nicht. Also Istkauffrau. Handelsregister muss sie rein, aber Eintrag nur deklaratorisch, Kauffrau ist sie eh schon.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Frau Meyer betreibt ein Gewerbe und hat mit 8 Mitarbeitenden und 600.000 EUR Umsatz einen kaufmännisch eingerichteten Geschäftsbetrieb nötig. Sie wird aber erst mit der Eintragung ins Handelsregister Istkauffrau, die Eintragung wirkt also konstitutiv.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "Sie ist Istkauffrau, weil ihr Umsatz über 500.000 EUR liegt und sie mehr als 5 Mitarbeitende hat. Damit sind die gesetzlichen Grenzen aus § 1 HGB erfüllt. Die Eintragung ist freiwillig.",
+    "punkte": 0
+   }
+  ]
+ },
+ "M08-336": {
+  "blind": "Rechtsformzusatz AG wäre falsch und irreführend: Firmenwahrheit (§ 18 Abs. 2 HGB), GmbH muss den Zusatz GmbH führen (§ 4 GmbHG); Geschäftspartner würden über Rechtsform und Haftung/Kapital getäuscht.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Die Firma darf nicht irreführend sein (Grundsatz der Firmenwahrheit). Die Gesellschaft ist eine GmbH und muss diesen Rechtsformzusatz führen. Mit dem Zusatz AG würden Geschäftspartner über die Rechtsform und die Kapitalausstattung getäuscht.",
+    "a": "Die Firma darf nicht irefürend sein (Grundsatz der Firmenwarheit). Die Gesellschaft ist eine GmbH und muss diesen Rechtsformzusatz führen. Mit dem Zusatz AG würden Geschäftspartner über die Rechtsform und die Kapitalaustattung getäuscht.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Der Zusatz in der Firma muss die tatsächliche Rechtsform angeben. Eine AG hat mindestens 50.000 € Grundkapital, Vorstand und Aufsichtsrat; die GmbH hat das nicht. Wer „AG“ liest, würde sich also ein falsches Bild machen. Das verstößt gegen § 18 Abs. 2 HGB.",
+    "a": "Der Zusatz in der Firma muss die tatsächliche Rechtsform angeben. Eine AG hat mindestens 50000 € Grundkapital, Vorstand und Aufsichtrat; die GmbH hat das nicht. Wer „AG“ list, würde sich also ein falsches Bild machen. Das verstöst gegen § 18 Abs. 2 HGB.",
+    "punkte": 0.5,
+    "punkteSauber": 0.5
+   },
+   {
+    "art": "holprig",
+    "a": "Geht nicht weil Fake. Ist ne GmbH, also muss auch GmbH im Namen stehen. Wenn da AG steht denken die Kunden und Lieferanten, das ist eine Aktiengesellschaft mit mehr Kapital und so, das ist Täuschung. Firmenwahrheit, klingt cooler reicht halt nicht.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Das verstößt gegen den Grundsatz der Firmenbeständigkeit. Ein einmal eingetragener Name darf nicht mehr geändert werden, deshalb kann die GmbH nicht plötzlich anders auftreten.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Der Name darf nicht verwendet werden, weil der Grundsatz der Firmenausschließlichkeit verletzt ist: Die Zusätze Stahl und AG sind nur für große Unternehmen reserviert, die an der Börse notiert sind.",
+    "punkte": 0
+   }
+  ]
+ },
+ "M08-338": {
+  "blind": "„Billig“ ist eine werbliche, möglicherweise irreführende bzw. nicht kennzeichnungskräftige Angabe (§ 18 HGB), zudem fehlt der Rechtsformzusatz. Alternativen z.B. „Mustermann IT-Service e.K.“, „Mustermann Systemhaus GmbH“.",
+  "mangel": "Keine Rechtsform angegeben; ob „Billig“ allein zur Ablehnung führt, ist rechtlich strittig, der fehlende Rechtsformzusatz ist der sicherste Grund.",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "„Billig“ ist eine Werbeaussage über die Preise, die irreführend sein kann und damit gegen die Firmenwahrheit verstößt. Außerdem fehlt der Rechtsformzusatz. Alternativen: „Mustermann IT-Service e.K.“ oder „Mustermann Systemlösungen e.K.“.",
+    "a": "„Billig“ ist eine Werbeausage über die Preise, die irreführend sein kann und damit gegen die Firmenwarheit verstöst. Ausserdem fehlt der Rechtsformzusatz. Alternativen: „Mustermann IT-Service e.K.“ oder „Mustermann Systemlösungen e.K.“.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Das Registergericht könnte die Firma ablehnen, weil „Billig“ bei Kunden den Eindruck erweckt, die Leistungen seien immer besonders günstig, was nicht garantiert ist (Täuschungsgefahr nach § 18 Abs. 2 HGB). Zudem ist kein Zusatz wie e.K. enthalten. Möglich wären „Mustermann Computer e. Kfm.“ oder „MusterTech IT-Beratung e.K.“.",
+    "a": "Das Registergericht könnte die Firma ablenen, weil „Billig“ bei Kunden den Eindruck erweckt, die Leistungen seien immer besonders günstig, was nicht garantirt ist (Täuschungsgefar nach § 18 Abs. 2 HGB). Zudem ist kein Zusatz wie e.K. enthalten. Möglich wären „Mustermann Computer e. Kfm.“ oder „MusterTech IT-Beratung e.K.“.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Billig im Namen ist halt so Werbesprech, kann in die Irre führen wenns gar nicht billig ist, Gericht sagt dann nö. Und e.K. oder sowas fehlt auch. Besser: Mustermann IT e.K. oder IT-Service Mustermann e.K., fertig.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Die Firma wird abgelehnt, weil Personennamen in einer Firma nicht zusammen mit Sachbegriffen verwendet werden dürfen. Alternativen: „Billig-IT e.K.“ oder „Mustermann“.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "„Billig“ kann irreführend sein und verstößt gegen die Firmenwahrheit. Alternative: „Mustermann IT e.K.“.",
+    "punkte": 0.5
+   }
+  ]
+ },
+ "M08-339": {
+  "blind": "Der e.K. ist Einzelunternehmer ohne eigene juristische Person; er ist selbst Schuldner und haftet unbeschränkt mit Geschäfts- und Privatvermögen, der Zusatz beschränkt nichts.",
+  "mangel": "Frage unvollständig formuliert: „haftet“ ohne „unbeschränkt/persönlich“ und ohne Angabe, wofür.",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Die Firma ist nur der Name, unter dem der Kaufmann handelt. Das Einzelunternehmen ist keine eigene juristische Person, deshalb ist Max Mustermann selbst Schuldner. Er haftet unbeschränkt mit seinem Geschäftsvermögen und seinem gesamten Privatvermögen.",
+    "a": "Die Firma ist nur der Name, unter dem der Kaufman handelt. Das Einzelunternehmen ist keine eigene juristsche Person, deshalb ist Max Mustermann selbst Schuldner. Er haftet unbeschrenkt mit seinem Geschäftsvermögen und seinem gesammten Privatvermögen.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Beim eingetragenen Kaufmann gibt es keine Trennung zwischen Unternehmen und Inhaber. Verträge unter „Max Mustermann e.K.“ verpflichten ihn persönlich. Der Zusatz e.K. zeigt nur die Kaufmannseigenschaft an und begrenzt die Haftung nicht. Gläubiger können also auf das Betriebsvermögen und auf private Werte wie Konto, Auto oder Haus zugreifen.",
+    "a": "Beim eingetragenen Kaufmann gibt es keine Trennung zwischen Unternehmen und Inhaber. Verträge unter „Max Mustermann e.K.“ verpflichten in persönlich. Der Zusatz e.K. zeigt nur die Kaufmanseigenschaft an und begrenzt die Haftung nicht. Gläubiger können also auf das Betriebsvermögen und auf private Werte wie Konto, Auto oder Haus zu greifen.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Weil e.K. halt keine eigene Person ist, Firma ist nur der Name. Chef und Laden sind rechtlich das gleiche. Heißt: Schulden vom Geschäft = seine Schulden. Betroffen alles, Betriebsvermögen und Privatvermögen, unbeschränkt. Das e.K. schützt da null.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "Max Mustermann haftet, weil er im Handelsregister steht. Als e.K. haftet er aber nur mit dem Geschäftsvermögen, sein Privatvermögen ist durch die Eintragung geschützt.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Die Firma Max Mustermann e.K. ist eine juristische Person und haftet selbst mit ihrem Vermögen. Max Mustermann muss nur bis zur Höhe seiner Einlage mit Privatvermögen nachschießen.",
+    "punkte": 0
+   }
+  ]
+ },
+ "M08-345": {
+  "blind": "Kooperativer bzw. delegativer Führungsstil, da erfahrene, selbstständige Ingenieure: Verantwortung und Freiraum, Motivation, Kreativität, Nutzung des Fachwissens.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Ich empfehle den kooperativen Führungsstil. Die Ingenieure sind erfahren und sollen selbstständig entwickeln. Wenn sie in Entscheidungen einbezogen werden und eigene Verantwortung bekommen, nutzt der Leiter ihr Fachwissen, fördert Kreativität und steigert die Motivation.",
+    "a": "Ich empfele den koperativen Führungsstil. Die Ingeneure sind erfahren und sollen selbstständig entwickeln. Wenn sie in Entscheidungen einbezogen werden und eigene Verantwortung bekommen, nutzt der Leiter ihr Fachwissen, fördert Kreativitet und steigert die Motivation.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Passend ist ein delegativer Führungsstil: Der Abteilungsleiter gibt Ziele und Rahmen vor, die Umsetzung überlässt er dem Team. Begründung: Das Team hat hohe fachliche Reife, neue Bauteile erfordern Freiraum für Ideen, und ständige Vorgaben würden demotivieren. Der Leiter wird außerdem entlastet.",
+    "a": "Passend ist ein delegativer Führungstil: Der Abteilungsleiter gibt Ziele und Rahmen vor, die Umsetzung überlässt er dem team. Begründung: Das Team hat hohe fachliche Reife, neue Bauteile erfodern Freiraum für Ideen, und ständige Vorgaben würden demotiviren. Der Leiter wird ausserdem entlastet.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Kooperativ würd ich nehmen. Die Leute haben voll Ahnung, die muss man nicht micromanagen. Mitreden lassen, Aufgaben abgeben, Ziele zusammen festlegen. Dann mehr Motivation, mehr Ideen, bessere Bauteile, und Chef hat auch weniger zu tun.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ich empfehle den autoritären Führungsstil. Weil die Ingenieure sehr erfahren sind, brauchen sie klare Anweisungen vom Leiter, damit schnell entschieden wird und die Kreativität nicht zu Chaos führt.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ich empfehle den kooperativen Führungsstil, weil dabei der Abteilungsleiter alle Entscheidungen allein trifft und die Mitarbeiter diese nur umsetzen müssen.",
+    "punkte": 0
+   }
+  ]
+ },
+ "M08-351": {
+  "blind": "Aufgabenanalyse zerlegt die Gesamtaufgabe, Aufgabensynthese bündelt die Teilaufgaben zu Stellen und Abteilungen.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Aufgabenanalyse",
+     "Aufgabensynthese"
+    ],
+    "a": [
+     "Aufgabenanlyse",
+     "Aufgabensyntese"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Die Aufgabenanalyse",
+     "Die Aufgabensynthese"
+    ],
+    "a": [
+     "die aufgaben Analyse",
+     "Die Aufgabensythnese"
+    ],
+    "punkte": 0.5,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Aufgaben-Analyse halt",
+     "Aufgaben-Synthese dann"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Aufgabensynthese",
+     "Aufgabenanalyse"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Arbeitsanalyse",
+     "Arbeitssynthese"
+    ],
+    "punkte": 0
+   }
+  ]
+ },
+ "M08-353": {
+  "blind": "Die Analyse zerlegt die Gesamtaufgabe in Teil- und Elementaraufgaben, die Synthese fasst diese zu Stellen und Abteilungen zusammen.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Bei der Aufgabenanalyse wird die Gesamtaufgabe der Sandersleber Werkstofftechnik GmbH, zum Beispiel die Herstellung und der Verkauf von Werkstoffen, schrittweise in Teilaufgaben wie Einkauf, Produktion und Vertrieb und weiter in Elementaraufgaben wie das Schreiben eines Angebots zerlegt. Bei der Aufgabensynthese werden diese Elementaraufgaben sinnvoll zu Stellen zusammengefasst und die Stellen zu Abteilungen, etwa einer Einkaufsabteilung.",
+    "a": "Bei der Aufgabenanlyse wird die Gesamtaufgabe der Sandersleber Werkstofftechnik GmbH, zum Beispiel die Herstellung und der Verkauf von Werkstoffen, schritweise in Teilaufgaben wie Einkauf, Produktion und Vertrieb und weiter in Elementaraufgaben wie das Schreiben eines Angebots zerlegt. bei der Aufgabensyntese werden diese Elementaraufgaben sinvoll zu Stellen zusamengefasst und die Stellen zu Abteilungen, etwa einer Einkaufsabteilung.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Analyse heißt Zerlegen: Die Sandersleber Werkstofftechnik GmbH gliedert ihre Gesamtaufgabe Beschaffung in Teilaufgaben wie Angebote einholen und Angebote vergleichen, bis einzelne Elementaraufgaben übrig bleiben. Synthese heißt Zusammenfügen: Diese Aufgaben werden zu Stellen wie Einkaufssachbearbeiter gebündelt, mehrere Stellen bilden die Abteilung Einkauf.",
+    "a": "Analyse heist Zerlegen: Die Sandersleber Werkstofftechnik GmbH gliedert ihre Gesamtaufgabe Beschafung in Teilaufgaben wie Angebote einholen und Angebote vergleichen bis einzelne Elementaraufgaben übrig bleiben. Synthese heißt Zusammenfügen: Diese Aufgaben werden zu Stellen wie Einkaufssachbearbeiter gebündlet, mehrere Stellen bilden die Abteilung Einkuaf.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Also Analyse = auseinandernehmen. Sandersleber, großer Job 'Werkstoffe verkaufen', wird gesplittet in Teilaufgaben, dann immer kleiner bis Elementaraufgaben (z.B. Rechnung tippen). Synthese dann andersrum: die kleinen Tasks wieder zusammenpacken, gibt Stellen, und Stellen zusammen gleich Abteilung, z.B. Vertrieb.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Bei der Aufgabenanalyse fasst die Sandersleber Werkstofftechnik GmbH einzelne Tätigkeiten zu Stellen und Abteilungen zusammen. Bei der Aufgabensynthese zerlegt sie dann die Gesamtaufgabe in Teil- und Elementaraufgaben.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Die Aufgabenanalyse untersucht bei der Sandersleber Werkstofftechnik GmbH, in welcher zeitlichen und räumlichen Reihenfolge die Arbeitsschritte ablaufen. Die Aufgabensynthese legt danach den gesamten Arbeitsprozess mit Durchlaufzeiten fest.",
+    "punkte": 0
+   }
+  ]
+ },
+ "M08-364": {
+  "blind": "Eine Anfrage ist rechtlich unverbindlich; sie ist keine Willenserklärung zum Vertragsschluss, der Kunde muss nicht bestellen.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Die Anfrage ist rechtlich unverbindlich. Sie ist keine Willenserklärung, die auf den Abschluss eines Vertrags gerichtet ist, sondern nur die Bitte um ein Angebot. Der Kunde ist damit nicht zur Bestellung verpflichtet, auch wenn er Mengen und Liefertermine genannt hat.",
+    "a": "Die Anfrage ist rechtlich unverbindlcih. Sie ist keine Willenserklärung die auf den Abschlus eines Vertrags gerichtet ist, sondern nur die Bitte um ein Angbot. Der Kunde ist damit nicht zur Bestellung verpflichtet, auch wenn er Mengen und Liefertermine gennant hat.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Nein, der Kunde muss nicht bestellen. Mit der Anfrage informiert er sich lediglich über Preise und Konditionen; sie hat keine Bindungswirkung. Ein Vertrag kommt erst durch Antrag und Annahme zustande, etwa wenn die Stahlhandel Werratal GmbH anbietet und der Kunde annimmt.",
+    "a": "Nein, der Kunde mus nicht bestellen. Mit der Anfrage informirt er sich lediglich über Preise und Konditonen; sie hat keine Bindungswirkung. Ein Vertrag komt erst durch Antrag und Anahme zustande, etwa wenn die Stahlhandel Werratal GmbH anbietet und der Kunde annimt.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Anfrage = nur mal fragen, unverbindlich halt. Rechtlich passiert da nix, keine Bindung, ist auch kein Antrag. Kunde muss also nicht ordern, selbst mit Mengen und Terminen drin. Er kann auch bei anderen anfragen und dann gar nix kaufen.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Die Anfrage ist ein Antrag im Sinne des BGB. Weil Mengen und Liefertermine genannt sind, ist der Kunde daran gebunden und muss bestellen, sobald Werratal ein passendes Angebot abgibt.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Die Anfrage ist unverbindlich, solange keine Mengen genannt werden. Da der Kunde hier konkrete Mengen und Termine angibt, wird sie zu einer verbindlichen Anfrage, die ihn zumindest zur Abnahme verpflichtet, wenn der Preis marktüblich ist.",
+    "punkte": 0.5
+   }
+  ]
+ },
+ "M08-365": {
+  "blind": "Ein Angebot ist Antrag, wenn es an eine bestimmte Person gerichtet, inhaltlich bestimmt und mit Bindungswillen abgegeben ist und zugeht; Fristen begrenzen die Bindung und schaffen Planungssicherheit.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Ein Angebot gilt als Antrag, wenn es an eine bestimmte Person gerichtet ist, alle wesentlichen Vertragsbestandteile wie Ware, Menge und Preis so bestimmt enthält, dass ein einfaches Ja genügt, der Anbieter sich binden will (keine Freizeichnungsklausel) und es dem Empfänger zugeht. Annahmefristen sind notwendig, weil der Anbieter an seinen Antrag gebunden ist und wissen muss, wie lange er Ware und Preis bereithalten muss. So kann er sicher planen und ist vor Preisänderungen geschützt.",
+    "a": "Ein Angebot gilt als Antrag, wenn es an eine bestimte Person gerichtet ist, alle wesentlichen Vertragsbestandteile wie Ware, Menge und Preis so bestimmt enthält, das ein einfaches Ja genügt, der Anbieter sich binden will (keine Freizeichnungsklausel) und es dem Empfänger zugeht. Anahmefristen sind notwendig, weil der Anbieter an seinen Antrag gebunden ist und wissen muss, wie lange er Ware und Preis bereithalten mus. So kann er sicher planen und ist vor Preisänderugen geschützt.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Voraussetzungen: Das Angebot richtet sich an eine konkrete Person, ist inhaltlich hinreichend bestimmt, enthält einen Rechtsbindungswillen ohne Zusätze wie 'freibleibend' und ist zugegangen. Eine Annahmefrist braucht man, damit der Anbietende nicht unbegrenzt gebunden bleibt und beide Seiten Klarheit haben, bis wann der Vertrag zustande kommen kann.",
+    "a": "Voraussetzungen: Das Angebot richtet sich an eine konkrete Person, ist inhaltlich hinreichend bestimt, enthält einen Rechtsbindungswilen ohne Zusätze wie 'freibleibend' und ist zugegangen. Eine Annahmefrist braucht man damit der Anbietende nicht unbegrenzt gebunden bleibt und beide Seiten Klarheit haben, bis wan der Vertrag zustande komen kann.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Antrag ist es wenn: an wen Konkretes adressiert (nicht Schaufenster oder Flyer), Inhalt klar genug so dass Kunde nur noch 'ok' sagen muss, kein 'ohne Gewähr' oder so, und muss beim Empfänger ankommen. Frist braucht man, sonst hängt der Verkäufer ewig in der Bindung, Preise ändern sich, Lager blockiert, keine Planung.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein Angebot ist immer dann ein Antrag, wenn es öffentlich an die Allgemeinheit gerichtet ist, z.B. als Prospekt oder Schaufensterauslage, und einen Preis nennt. Annahmefristen sind notwendig, damit der Anbieter viele Kunden in kurzer Zeit erreicht.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein Angebot gilt als Antrag, wenn es an eine bestimmte Person gerichtet und inhaltlich bestimmt ist. Annahmefristen sind nötig, weil der Kunde sonst nach Ablauf der Frist zur Annahme verpflichtet wäre und zu wenig Zeit zum Überlegen hätte.",
+    "punkte": 0
+   }
+  ]
+ },
+ "M08-604": {
+  "blind": "Nach der Probezeit ist nur fristlose Kündigung aus wichtigem Grund (§ 22 BBiG) möglich, in der Regel erst nach Abmahnung und kurz vor Ende meist unverhältnismäßig; schriftlich mit Gründen, binnen 2 Wochen, Betriebsrat anhören; Azubi kann Schlichtungsausschuss/Arbeitsgericht anrufen.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Eine ordentliche Kündigung wegen Verhaltens ist nach der Probezeit nicht möglich, nur eine fristlose aus wichtigem Grund nach § 22 BBiG. So kurz vor der Prüfung sind die Anforderungen sehr hoch, deshalb reicht das Verhalten ohne vorherige Abmahnung in der Regel nicht aus. Schritte: Gespräch führen, schriftlich abmahnen, im Wiederholungsfall den Betriebsrat anhören (ggf. JAV beteiligen) und schriftlich mit Angabe der Gründe kündigen, innerhalb von zwei Wochen nach Kenntnis; bei Minderjährigen gegenüber den gesetzlichen Vertretern. Der Azubi kann eine Gegendarstellung abgeben, den Betriebsrat oder die JAV einschalten, den Schlichtungsausschuss der IHK anrufen oder vor dem Arbeitsgericht klagen und ggf. Schadenersatz verlangen.",
+    "a": "Eine ordentliche Kündigung wegen Verhaltens ist nach der Probezeit nicht möglich, nur eine fristlose aus wichtigem Grund nach § 22 BBiG. So kurz vor der Prüfung sind die Anforderugen sehr hoch, deshalb reicht das Verhalten ohne vorherige Abmanung in der Regel nicht aus. Schritte: Gespräch führen, schriftlich abmahnen, im Wiederholungsfall den Betriebsrat anhören (ggf. JAV beteiligen) und schriftlich mit Angabe der Gründe kündigen, inerhalb von zwei Wochen nach Kenntnis; bei Minderjährigen gegenüber den gesetzlichen Vertretern. Der Azubi kann eine Gegendarstelung abgeben, den Betriebsrat oder die JAV einschalten, den Schlichtungsauschuss der IHK anrufen oder vor dem Arbeitsgericht klagen und ggf. Schadenersatz verlangen.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Sofort kündigen darf der Betrieb in der Regel nicht. Nach der Probezeit geht nur die außerordentliche Kündigung aus wichtigem Grund, und drei Fehltage mit Widersprüchen müssen zuerst abgemahnt werden; im letzten halben Jahr ist eine Kündigung meist unverhältnismäßig. Erforderlich sind Abmahnung, bei erneutem Verstoß Anhörung des Betriebsrats und eine schriftliche, begründete Kündigung binnen zwei Wochen. Rechte des Azubis: Anhörung, Beschwerde beim Betriebsrat, Schlichtungsverfahren vor der Kammer, Kündigungsschutzklage.",
+    "a": "Sofort kündigen darf der Betrieb in der Regel nicht. Nach der Probezeit geht nur die auserordentliche Kündigung aus wichtigem Grund, und drei Fehltage mit Widersprüchen müssen zuerst abgemant werden; im letzten halben Jahr ist eine Kündigung meist unverhältnismäsig. Erforderlich sind Abmahnung, bei erneutem Verstos Anhörung des Betriebsrats und eine schriftliche, begründete Kündigung binnen zwei Wochen. Rechte des Azubis: Anhörung, Beschwerde beim Betriebsrat, Schlichtungsverfahren vor der Kamer, Kündigunsschutzklage.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Eher nein. Probezeit ist rum, also nur fristlos mit wichtigem Grund, und so kurz vorm Ende ist die Latte mega hoch. Erst Abmahnung (schriftlich am besten), wenn er dann weitermacht: Betriebsrat anhören, Kündigung auf Papier mit Grund, innerhalb 2 Wochen. Azubi darf sich äußern, zum BR oder JAV gehen, Schlichtungsausschuss IHK anrufen bzw. klagen vorm Arbeitsgericht.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ja, der Betrieb darf mit einer Frist von vier Wochen ordentlich verhaltensbedingt kündigen. Er muss den Azubi vorher einmal abmahnen und die Kündigung schriftlich aushändigen. Der Azubi kann innerhalb von drei Wochen Kündigungsschutzklage erheben.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ja, dreimal unentschuldigtes Fehlen ist ein wichtiger Grund, der Betrieb darf sofort fristlos kündigen, eine Abmahnung ist in der Ausbildung nicht nötig. Die Kündigung kann mündlich im Gespräch erfolgen. Der Azubi hat nur das Recht auf ein Zeugnis.",
+    "punkte": 0.5
+   }
+  ]
+ },
+ "M08-606": {
+  "blind": "Unzulässig: Vorübergehende Verlängerung der Arbeitszeit und Pausenlage sind nach § 87 Abs. 1 Nr. 2 und 3 BetrVG mitbestimmungspflichtig; ohne Zustimmung unwirksam, BR kann Unterlassung verlangen, Einigungsstelle entscheidet.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Nein, das ist nicht zulässig. Die vorübergehende Verlängerung der Arbeitszeit und die Änderung der Pausen unterliegen der zwingenden Mitbestimmung nach § 87 Abs. 1 Nr. 2 und 3 BetrVG. Der Betriebsrat muss vorher zustimmen, eine nachträgliche Information reicht nicht. Folgen: Die Maßnahme ist unwirksam, die Beschäftigten müssen ihr nicht folgen, der Betriebsrat kann Unterlassung beim Arbeitsgericht verlangen. Kommt keine Einigung zustande, entscheidet die Einigungsstelle.",
+    "a": "Nein, das ist nicht zuläsig. Die vorübergehende Verlängerung der Arbeitszeit und die Änderung der Pausen unterliegen der zwingenden Mitbestimung nach § 87 Abs. 1 Nr. 2 und 3 BetrVG. Der Betriebsrat mus vorher zustimmen, eine nachträgliche Information reicht nicht. Folgen: Die Masnahme ist unwirksam, die Beschäftigten müssen ihr nicht folgen, der Betriebsrat kann Unterlasung beim Arbeitsgericht verlangen. Kommt keine Einigung zustande, entscheidet die Einigunsstelle.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Unzulässig. Der Betriebsleiter hat das Mitbestimmungsrecht des Betriebsrats bei Lage der Arbeitszeit, Pausen und vorübergehender Verlängerung der Arbeitszeit (§ 87 BetrVG) verletzt. Ohne Zustimmung darf er die Änderung ab April nicht umsetzen; er muss mit dem Betriebsrat verhandeln, notfalls die Einigungsstelle anrufen. Andernfalls ist die Anordnung unwirksam, der Betriebsrat kann gerichtlich auf Unterlassung klagen und bei groben Verstößen droht ein Ordnungsgeld nach § 23 Abs. 3 BetrVG.",
+    "a": "Unzulässig. Der Betriebsleiter hat das Mitbestimungsrecht des Betriebsrats bei Lage der Arbeitszeit, Pausen und vorrübergehender Verlängerung der Arbeitszeit (§ 87 BetrVG) verletzt. Ohne Zustimung darf er die Änderung ab April nicht umsetzen; er muss mit dem Betriebsrat verhandlen, notfals die Einigungsstelle anrufen. Andernfalls ist die Anordnung unwirksam, der Betriebsrat kann gerichtlich auf Unterlassung klagen und bei groben Verstösen droht ein Ordnungsgeld nach § 23 Abs. 3 BetrVG.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Geht so nicht. BR hat bei Überstunden bzw. längerer Arbeitszeit und Pausen echtes Mitbestimmen (§87 BetrVG), also vorher fragen, nicht erst Betriebszeitung und dann Bescheid sagen. Folge: Ansage ist unwirksam, Leute müssen die 42h nicht machen, BR kann vors Arbeitsgericht auf Unterlassung. Wenn die sich nicht einig werden macht's die Einigungsstelle.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Das ist zulässig, weil der Betriebsrat bei der Arbeitszeit nur ein Informations- und Beratungsrecht hat. Da die Änderung auf drei Monate befristet ist, reicht die nachträgliche Information. Der Betriebsrat kann höchstens Widerspruch einlegen, die Änderung gilt trotzdem.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Nicht zulässig, weil die wöchentliche Arbeitszeit von 42 Stunden gegen das Arbeitszeitgesetz verstößt, das höchstens 40 Stunden erlaubt. Die Pausenkürzung ist ebenfalls verboten. Folge ist ein Bußgeld durch das Gewerbeaufsichtsamt; der Betriebsrat muss nur informiert werden.",
+    "punkte": 0
+   }
+  ]
+ },
+ "M08-610": {
+  "blind": "Ausbildungspflicht, kostenlose Ausbildungsmittel, Freistellung für Berufsschule und Prüfungen, Zeugnis, Vergütung (§ 17), charakterliche Förderung und Gefahrenschutz.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "1. Ausbildungspflicht: Der Betrieb muss die berufliche Handlungsfähigkeit planmäßig vermitteln, damit das Ausbildungsziel erreicht wird. 2. Ausbildungsmittel kostenlos stellen, damit der Azubi unabhängig vom Geldbeutel lernen kann. 3. Freistellung für Berufsschule und Prüfungen, weil sonst der theoretische Teil und der Abschluss gefährdet wären. 4. Angemessene Vergütung zahlen, damit der Azubi seinen Lebensunterhalt mitfinanzieren kann. 5. Am Ende ein Zeugnis ausstellen, das er für Bewerbungen braucht.",
+    "a": "1. Ausbildungspflicht: Der Betrieb mus die berufliche Handlungsfähigkeit planmäsig vermitteln, damit das Ausbildungsziel erreicht wird. 2. Ausbildungsmitel kostenlos stellen, damit der Azubi unabhängig vom Geldbeutel lernen kann. 3. Freistelung für Berufsschule und Prüfungen, weil sonst der theoretische Teil und der Abschlus gefährdet wären. 4. Angemesene Vergütung zahlen, damit der Azubi seinen Lebensunterhalt mitfinanzieren kann. 5. Am Ende ein Zeugnis ausstellen, das er für Bewerbungen braucht.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Der Ausbildende muss planmäßig ausbilden (wichtig für den Berufsabschluss), darf nur Aufgaben übertragen, die dem Ausbildungszweck dienen (Schutz vor Ausnutzung als billige Arbeitskraft), muss für charakterliche Förderung sorgen und Gefährdungen verhindern (Schutz junger Menschen) und muss zum Führen des Ausbildungsnachweises anhalten und ihn kontrollieren (Zulassungsvoraussetzung zur Prüfung).",
+    "a": "Der Ausbildende muss planmäßig ausbilden (wichtig für den Berufsabschlus), darf nur Aufgaben übertragen, die dem Ausbildungszwek dienen (Schutz vor Ausnutzung als billige Arbeitskraft), muss für charakterliche Förderung sorgen und Gefährdungen verhindern (Schutz junger Menschen) und muss zum füren des Ausbildungsnachweises anhalten und ihn kontrolieren (Zulassungsvoraussetzung zur Prüfung).",
+    "punkte": 0,
+    "punkteSauber": 0
+   },
+   {
+    "art": "holprig",
+    "a": "Betrieb muss: beibringen was man für den Beruf braucht (sonst keine Prüfung bestehen), Werkzeug und Material gratis geben (Azubi hat ja kaum Kohle), für Berufsschule freistellen (Theorie wichtig), Gehalt zahlen (leben muss man), Zeugnis am Ende (für neue Jobs).",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Der Azubi muss sorgfältig arbeiten, Weisungen befolgen, die Berufsschule besuchen und das Berichtsheft führen. Das ist wichtig, damit der Betrieb reibungslos läuft und das Ausbildungsziel erreicht wird.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Der Betrieb muss Vergütung zahlen und ein Zeugnis ausstellen. Außerdem muss er den Azubi nach der Ausbildung unbefristet übernehmen und die Fahrtkosten zur Berufsschule immer erstatten. Das gibt dem Azubi Sicherheit.",
+    "punkte": 0
+   }
+  ]
+ },
+ "M08-614": {
+  "blind": "Tarifautonomie: Recht der Tarifparteien, Tarifverträge ohne staatliche Einmischung auszuhandeln; Friedenspflicht: während der Laufzeit keine Arbeitskämpfe über geregelte Inhalte; sie sichert das Ergebnis der autonomen Verhandlung.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Tarifautonomie bedeutet, dass Gewerkschaften und Arbeitgeber bzw. Arbeitgeberverbände Löhne und Arbeitsbedingungen ohne Einmischung des Staates in Tarifverträgen aushandeln (Art. 9 Abs. 3 GG). Friedenspflicht bedeutet, dass während der Laufzeit eines Tarifvertrags keine Streiks oder Aussperrungen über die darin geregelten Punkte stattfinden dürfen. Zusammenhang: Die autonom ausgehandelten Verträge sind nur verlässlich, wenn die Parteien sich während der Laufzeit daran halten und nicht kämpfen.",
+    "a": "Tarifautonomie bedeutet, das Gewerkschaften und Arbeitgeber bzw. Arbeitgeberverbände Löhne und Arbeitsbedingugen ohne Einmischung des Staates in Tarifverträgen aushandeln (Art. 9 Abs. 3 GG). Friedenspflicht bedeutet, dass während der Laufzeit eines Tarifvertrags keine Streicks oder Aussperungen über die darin geregelten Punkte stattfinden dürfen. Zusamenhang: Die autonom ausgehandelten Verträge sind nur verlässlich, wenn die Parteien sich während der Laufzeit daran halten und nicht kämpfen.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Die Tarifautonomie ist das Recht der Tarifvertragsparteien, Tarifverträge frei von staatlichen Vorgaben abzuschließen. Die Friedenspflicht verbietet Arbeitskämpfe, solange der Tarifvertrag gilt. Beides gehört zusammen, weil die Freiheit zur eigenen Regelung auch die Pflicht mit sich bringt, das Vereinbarte einzuhalten; erst nach Ablauf darf wieder gestreikt werden.",
+    "a": "Die Tarifautonomie ist das Recht der Tarifvertragsparteien, Tarifverträge frei von staatlichen Vorgaben abzuschliessen. Die Friedenpflicht verbietet Arbeitskämpfe solange der Tarifvertrag gilt. Beides gehört zusamen, weil die Freiheit zur eigenen Regelung auch die Pflicht mit sich bringt, das Vereinbahrte einzuhalten; erst nach Ablauf darf wieder gestreickt werden.",
+    "punkte": 0.5,
+    "punkteSauber": 0.5
+   },
+   {
+    "art": "holprig",
+    "a": "Tarifautonomie = Gewerkschaft und Arbeitgeber machen Löhne und so unter sich aus, Staat hält sich raus. Friedenspflicht = solang der Vertrag läuft kein Streik und keine Aussperrung wegen den Sachen die drinstehen. Hängt zusammen weil: selber aushandeln bringt nur was wenn man sich dann auch dran hält und Ruhe ist.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Tarifautonomie bedeutet, dass der Staat die Löhne für alle Branchen verbindlich festlegt und die Tarifparteien sie nur umsetzen. Friedenspflicht heißt, dass deshalb nie gestreikt werden darf.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Tarifautonomie ist das Recht von Betriebsrat und Arbeitgeber, Löhne selbst auszuhandeln. Friedenspflicht bedeutet, dass nach Ablauf des Tarifvertrags nicht gestreikt werden darf, bis ein neuer abgeschlossen ist. Beides sorgt für Ruhe im Betrieb.",
+    "punkte": 0.5
+   }
+  ]
+ }
+}

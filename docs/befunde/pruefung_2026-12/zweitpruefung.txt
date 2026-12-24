@@ -2698,3 +2698,31 @@ M04-030	berichtigt	Z485: „Must-have-Kriterien“, „Must-haves“ und „KO-K
 M04-052	bestaetigt	Z485: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
 M04-053	bestaetigt	Z485: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
 M04-058	berichtigt	Z485: „.240“ mit Punkt zählt jetzt als letztes Oktett; .224 und .248 weiter nicht.
+M04-995	bestaetigt	Z488: Der Prüfling schreibt Wörter in die Felder („172.16.8.0 mit /22“, „53 (UDP/TCP)“). Die Adressfelder nehmen nur Adresse, Präfix und Portnummer; Leerzeichen kosten nichts.
+M05-001	bestaetigt	Z488: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M05-005	bestaetigt	Z488: Tippfehler kosten nichts. „Hardware vollständig laut Lieferschein“ und „ergonomisch eingerichtet“ stehen nicht in der Punkteliste, das kostet je einen von fünf Punkten.
+M05-109	bestaetigt	Z488: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M05-110	berichtigt	Z488: „deckt Abweichungen auf“ zählt jetzt als Nutzen. „Abweichungen“ allein verworfen, das gehört schon zur Definition.
+M05-113	bestaetigt	Z488: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M05-114	berichtigt	Z488: „Fehlerkosten intern“ und „Fehlerkosten extern“ zählen jetzt, dazu die gebeugte Form; vertauscht zählt weiter nicht.
+M05-306	berichtigt	Z488: Neuer Kernpunkt: häufige Fehler auswerten und künftig vermeiden. Die eigene Erklärung nennt diesen Grund, die Punkteliste kannte ihn nicht.
+M05-311	berichtigt	Z488: „während des Prozesses überwacht, kontrolliert oder verglichen“ zählt jetzt, bisher fehlten dafür 2 von 4 Punkten.
+M05-604	berichtigt	Z488: „gucken warum“ zählt als Ursachensuche. Vertauschte Schritte Check und Act bleiben eine Grenze.
+M05-952	bestaetigt	Z488: „Plna“ und „Chek“ sind zu kurz für die Tippfehler-Toleranz. Die App zeigt hier nur die Auswahl (Z484), getippt wird nicht.
+M06-007	bestaetigt	Z488: Grenze: bekannt (offen.md). Pseudonymisierung und Anonymisierung vertauscht, alle Fachwörter vorhanden.
+M06-016	bestaetigt	Z488: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M06-017	bestaetigt	Z488: Fünf Schreibfehler in einem Satz („Gruppenrichtline“, „speren“, „Datenschuz“) treffen beide Wörter einer Wortverbindung. Einzeln werden sie verziehen.
+M06-020	bestaetigt	Z488: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M06-028	bestaetigt	Z488: „4 ,0“ hat ein Leerzeichen mitten in der Zahl. Zahlen bleiben streng.
+M06-045	berichtigt	Z488: „sechzehn“ und „bis zu zwei“ zählen jetzt; „sechs“ und „bis zu drei“ nicht.
+M06-060	bestaetigt	Z488: „Intrusion Prevension Sytem“ hat zwei Fehler, verziehen wird einer. „IDS (Detection)“ setzt eine Erklärung in die Lücke, „IDS“ allein zählt.
+M06-092	bestaetigt	Z488: „vir“ und „zwie“ sind zu kurz für die Tippfehler-Toleranz. „4 Stück“ wiederholt nur, was hinter der Lücke steht.
+M06-107	bestaetigt	Z488: Grenze: Richtige Merkmale mit falscher oder ohne Erklärung bekommen volle Punkte, weil die Punkteliste nur die Merkmale kennt.
+M06-113	bestaetigt	Z488: Tippfehler kosten nichts. Das umständliche „signed“ zählt nicht, weil es auch „self-signed“ träfe.
+M06-114	berichtigt	Z488: „Security“ zählt jetzt als Informationssicherheit. „Prozesse Regeln“ verworfen, traf „Software, die Prozesse regelt“.
+M06-119	bestaetigt	Z488: Grenze: Vertauschte Begründungen und Stufen ohne Begründung bekommen volle Punkte (vertauscht bekannt aus Z310 und Z404).
+M06-202	bestaetigt	Z488: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M06-305	bestaetigt	Z488: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M06-308	bestaetigt	Z488: Grenze: bekannt (offen.md). Falsche Zuordnung T oder O wird nicht bewertet.
+M06-312	berichtigt	Z488: „zweiunddreißig“ als Wort zählt jetzt wie 32.
+M06-313	bestaetigt	Z488: „Mitkriegen“ ist kein Begriff aus dem Gesetz; „Kenntnis“, „Entdeckung“ und „Bekanntwerden“ zählen.

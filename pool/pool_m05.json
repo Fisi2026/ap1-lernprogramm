@@ -1668,7 +1668,9 @@
               "optimiert",
               "was schief läuft",
               "was falsch läuft",
-              "Risiken erkennen"
+              "Risiken erkennen",
+              "deckt Abweichungen auf",
+              "Abweichungen aufdecken"
             ]
           ]
         },
@@ -1912,13 +1914,17 @@
         "Interne Fehlerkosten",
         "interne Fehlerkosten (Nacharbeit)",
         "interne Fehlerfolgekosten",
-        "interne Fehlerbeseitigungskosten"
+        "interne Fehlerbeseitigungskosten",
+        "internen Fehlerkosten",
+        "Fehlerkosten intern"
       ],
       [
         "externe Fehlerkosten",
         "Externe Fehlerkosten",
         "externe Fehlerfolgekosten",
-        "externe Fehlerbeseitigungskosten"
+        "externe Fehlerbeseitigungskosten",
+        "externen Fehlerkosten",
+        "Fehlerkosten extern"
       ]
     ],
     "erklaerungKurz": "Vier Arten nach Zeitpunkt: Fehlerverhütung (vorher), Prüfkosten (währenddessen), interne (im Haus) und externe Fehlerkosten (beim Kunden).",
@@ -2526,6 +2532,23 @@
               "nichts übersehen"
             ]
           ]
+        },
+        {
+          "id": "p6",
+          "text": "Verbesserung: häufige Fehler auswerten und künftig vermeiden (KVP)",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Qualitätsverbesserung",
+              "kontinuierliche Verbesserung",
+              "KVP",
+              "häufige Fehler auswerten",
+              "wiederkehrende Fehler",
+              "künftig vermeiden",
+              "in Zukunft vermeiden",
+              "aus Fehlern lernen"
+            ]
+          ]
         }
       ]
     },
@@ -2736,7 +2759,11 @@
               "gesteuert",
               "Steuerung",
               "lenken",
-              "im Tagesgeschäft"
+              "im Tagesgeschäft",
+              "während des Prozesses überwacht",
+              "während des Prozesses kontrolliert",
+              "während des Prozesses verglichen",
+              "prozessbegleitend"
             ]
           ]
         },
@@ -3181,7 +3208,10 @@
               "geschaut wo",
               "gucken wo",
               "ermitteln",
-              "Analyse"
+              "Analyse",
+              "gucken warum",
+              "schauen warum",
+              "geschaut warum"
             ],
             [
               "Soll",
