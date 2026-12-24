@@ -196,3 +196,4 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Reihenfolge-Schritte tragen Nummer oder Anfangsbuchstaben der Lösung** (Z447: M01-432 „Level 1, 2, 3“; Z451: M04-437 „DORA“ in der Frage): Schritte und Frage ohne Nummer und Merkwort schreiben. Poolweit noch nicht nachgesucht.
 - **Diagramm: Name aus dem Fragetext fehlt in der Liste** (Z451: M04-871 „Medien zurückgeben“): Bei jedem Diagramm die Wörter der Frage in Einzahl und Mehrzahl durch `DIAGRAMM.bewerte` schicken. Poolweit noch nicht nachgesucht.
 - **„immer“ und „erst wenn“ bei Mängelrechten** (Z455: M07-231): Nacherfüllung geht grundsätzlich vor, § 323 Abs. 2 und § 636 BGB kennen Ausnahmen. Rücktritt nur bei erheblichem Mangel. Poolweit noch nicht nachgesucht.
+- **Schalter des anderen Betriebssystems** (Z418: M04-975 `ping -c 4` unter Windows): Bei jeder Windows-Aufgabe den Linux-Schalter und umgekehrt mitmessen. Poolweit noch nicht nachgesucht.

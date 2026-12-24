@@ -1939,7 +1939,9 @@
         "interne Fehlerfolgekosten",
         "interne Fehlerbeseitigungskosten",
         "internen Fehlerkosten",
-        "Fehlerkosten intern"
+        "Fehlerkosten intern",
+        "innerbetriebliche Fehlerkosten",
+        "interne Fehlerbehebungskosten"
       ],
       [
         "externe Fehlerkosten",
@@ -1947,11 +1949,13 @@
         "externe Fehlerfolgekosten",
         "externe Fehlerbeseitigungskosten",
         "externen Fehlerkosten",
-        "Fehlerkosten extern"
+        "Fehlerkosten extern",
+        "außerbetriebliche Fehlerkosten",
+        "externe Fehlerbehebungskosten"
       ]
     ],
     "erklaerungKurz": "Vier Arten nach Zeitpunkt: Fehlerverhütung (vorher), Prüfkosten (währenddessen), interne (im Haus) und externe Fehlerkosten (beim Kunden).",
-    "erklaerungLang": "Die Reihenfolge ist die eigentliche Aussage: sie zeigt, wie teuer ein Fehler wird, je später er auffällt.\n• Fehlerverhütung und Prüfung sind gewollte, planbare Ausgaben – die beiden Fehlerkostenarten sind Schäden und lassen sich nicht budgetieren.\n• Die Zehnerregel besagt, dass sich die Behebungskosten mit jeder Phase verzehnfachen, in der ein Fehler unentdeckt bleibt.\n• Externe Fehlerkosten enthalten mehr als die Reparatur: Gewährleistung, Kulanz, Vertragsstrafe und den Imageschaden, der sich schlecht beziffern lässt.\nMerke: Wer an der Prüfung spart, bezahlt die Ersparnis bei den externen Fehlerkosten zurück – mit Zinsen.",
+    "erklaerungLang": "Die Reihenfolge ist die eigentliche Aussage: sie zeigt, wie teuer ein Fehler wird, je später er auffällt.\n• Fehlerverhütung und Prüfung sind gewollte, planbare Ausgaben – die beiden Fehlerkostenarten sind Schäden und lassen sich nur schwer planen.\n• Die Zehnerregel besagt, dass sich die Behebungskosten mit jeder Phase verzehnfachen, in der ein Fehler unentdeckt bleibt.\n• Externe Fehlerkosten enthalten mehr als die Reparatur: Gewährleistung, Kulanz, Vertragsstrafe und den Imageschaden, der sich schlecht beziffern lässt.\nMerke: Wer an der Prüfung spart, bezahlt die Ersparnis bei den externen Fehlerkosten zurück – mit Zinsen.",
     "verweis": "Modul 05, Abschnitt 5.1 – Qualitätskosten",
     "tipp": "Ordne nach dem Zeitpunkt: vor dem Fehler, beim Prüfen, nach dem Fund. Beim letzten zählt, ob er vor oder nach der Übergabe auffällt."
   },

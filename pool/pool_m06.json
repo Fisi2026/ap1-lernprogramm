@@ -2488,11 +2488,17 @@
         "zwei",
         "Zwei",
         "bis zu zwei",
-        "bis zu 2"
+        "bis zu 2",
+        "max. 2",
+        "max. zwei",
+        "maximal 2",
+        "maximal zwei",
+        "2 beliebigen",
+        "zwei beliebigen"
       ]
     ],
     "erklaerungKurz": "RAID 6: (n − 2) × Kapazität = (6 − 2) × 4 TB = 16 TB. Die doppelte Parität erlaubt zwei gleichzeitige Plattenausfälle.",
-    "erklaerungLang": "RAID 6 opfert zwei Plattenkapazitäten für die doppelte Parität.\n• Nettokapazität: (n − 2) × Plattengröße = 4 × 4 TB = 16 TB.\n• Bis zu zwei Platten dürfen gleichzeitig ausfallen.\n• Vorteil gegenüber RAID 5: auch während eines Rebuilds bleibt noch eine Reserve.\nMerke: RAID 6 = n − 2, zwei Ausfälle.",
+    "erklaerungLang": "RAID 6 opfert zwei Plattenkapazitäten für die doppelte Parität.\n• Nettokapazität: (n − 2) × Plattengröße = 4 × 4 TB = 16 TB.\n• Bis zu zwei Platten dürfen gleichzeitig ausfallen.\n• Vorteil gegenüber RAID 5: nach einem Ausfall bleibt auch während des Rebuilds noch eine Reserve.\nMerke: RAID 6 = n − 2, zwei Ausfälle.",
     "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
     "tipp": "Nettokapazität = Datenplatten mal Plattengröße. Überlege, wie viel Platz RAID 6 im Vergleich zu RAID 5 für Parität braucht."
   },
@@ -4326,15 +4332,18 @@
     "luecken": [
       [
         "4",
-        "vier"
+        "vier",
+        "4 Stück"
       ],
       [
         "6",
-        "sechs"
+        "sechs",
+        "6 Stück"
       ],
       [
         "2",
-        "zwei"
+        "zwei",
+        "2 Stück"
       ],
       [
         "240",

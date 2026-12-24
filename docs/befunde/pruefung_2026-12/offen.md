@@ -252,3 +252,7 @@
 - Z413, bekannte Grenzen (keine Entscheidung nötig), falsche Antwort bekommt volle Punkte vorgeschlagen: M08-112, M08-311, M08-312 (Seiten vertauscht), M08-309 („Eigenkapitalquote sinkt“).
 - Z417, bekannte Grenzen (keine Entscheidung nötig), falsche Antwort bekommt volle Punkte vorgeschlagen, die App zeigt sie als unsicher: M04-807 (zusätzliche Zeile setzt den Zähler zurück), M04-808 (Zähler außerhalb des if oder Startwert 1), M04-809 (Start mit i = 1).
 - Z417: M04-913 nimmt jetzt `route print -4` und `route -4 print` an; die Schreibweise ist angenommen (Hilfetext von `route`), keine Fundstelle gelesen. Empfehlung: so lassen.
+- Z418, M04-982: Ob `nmcli d s` den Gerätestatus zeigt oder mehrdeutig ist, war nicht belegbar (Handbuch https://man.archlinux.org/man/nmcli.1.en nur als Suchtreffer gesehen). Gilt weiter als falsch.
+- Z418, M05-114: „Bewertungskosten“ für Prüfkosten gilt weiter als falsch, kein Beleg im Suchergebnis (https://www.haufe.de/id/beitrag/qualitaetskosten-HI571728.html). Empfehlung: aufnehmen, wenn eine Quelle das Wort nennt.
+- Z418, M04-975 und M04-978: PowerShell-Befehle bleiben falsch, weil der Fragetext die Eingabeaufforderung verlangt; andere Windows-Fragen nehmen sie an. Empfehlung: so lassen.
+- Z418, bekannte Grenze M04-989: SQL mit Tabellenkürzel oder `LIKE` erkennt die App nicht von selbst, der Lerner bestätigt neben der Musterlösung.

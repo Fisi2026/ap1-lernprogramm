@@ -2983,3 +2983,22 @@ M07-606	bestaetigt	Z455: Zukunftsbild, Zweck, Werte und messbare Vorgabe decken 
 M07-607	bestaetigt	Z455: Gewinn, Ressourcen und Menschen stehen in der Klammer der jeweiligen Säule.
 M07-700	bestaetigt	Z455: Billigung, Beginn der Verjährung und Protokoll stimmen; für sonstige Werke gilt § 199 BGB (Hinweis des Blindlösers), die Aussage bleibt als Regel richtig.
 M07-704	bestaetigt	Z455: Leitbild als Richtung, strategisch lang und operativ kurz, Ableitung von oben; Ziele ohne Maßstab sind nicht auswertbar.
+M04-975	bestaetigt	Z418: ipconfig /all, ping mit vier Anfragen und tracert blind genauso gewählt; ping -c 4 zählt fälschlich mit (fuer_c.md).
+M04-976	berichtigt	Z418: nslookup, netstat -an und arp -a stimmen; Get-NetNeighbor, netsh und Get-NetTCPConnection galten als falsch.
+M04-977	bestaetigt	Z418: route print, getmac und nbtstat -a mit Namen stimmen, der Unterschied zu -A wird gewertet.
+M04-978	berichtigt	Z418: tasklist, taskkill /f und systeminfo stimmen; taskkill mit /t und systeminfo | more ergänzt.
+M04-979	berichtigt	Z418: sfc, chkdsk /f und gpupdate /force stimmen; Repair-Volume mit OfflineScanAndFix ergänzt.
+M04-980	berichtigt	Z418: ip a, ip r und ping -c 4 stimmen; ping -4 -c 4 galt als falsch.
+M04-981	berichtigt	Z418: ss, traceroute und dig stimmen; Langformen von ss und mtr im Berichtsmodus ergänzt.
+M04-982	bestaetigt	Z418: Gerätestatus, Profile und Einzelansicht von eth0 mit nmcli blind gleich gelöst.
+M04-983	berichtigt	Z418: pwd, cd und ls -l stimmen; Pfad in Anführungszeichen, pushd und ls --format=long ergänzt.
+M04-984	berichtigt	Z418: 750, Eigentümer mit Gruppe und cp -r stimmen; chown mit nachfolgendem chgrp ergänzt.
+M04-985	berichtigt	Z418: mkdir -p, mv und grep stimmen; mv -i und --target-directory galten als falsch.
+M04-986	berichtigt	Z418: cat, find -name und rm -r stimmen; andere Reihenfolge mit maskiertem Stern ergänzt.
+M04-987	bestaetigt	Z418: ps aux, SIGKILL und systemctl status stimmen, ssh und sshd zählen beide.
+M04-989	bestaetigt	Z418: WHERE vor GROUP BY Standort mit COUNT blind genauso geschrieben.
+M04-990	berichtigt	Z418: i <= n und Zähler im Rumpf stimmen; „while not (i > n)“ galt als falsch.
+M05-114	berichtigt	Z418: Vier Kostenarten stimmen; Fehlerkosten sind schwer, nicht gar nicht planbar; weitere Benennungen ergänzt.
+M06-045	berichtigt	Z418: (6 − 2) · 4 = 16 TB und zwei Platten nachgerechnet; Reserve beim Rebuild gilt nur nach einem Ausfall; „max. 2“ ergänzt.
+M06-092	berichtigt	Z418: 4 und 6 Platten, 2 mehr, 240 EUR nachgerechnet; „4 Stück“ galt als falsch.
+M06-312	bestaetigt	Z418: Art. 32 mit technischen und organisatorischen Maßnahmen blind gleich zugeordnet.

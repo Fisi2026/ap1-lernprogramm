@@ -15960,7 +15960,8 @@
           "nslookup www.example.de",
           "nslookup www.example.de.",
           "nslookup -type=a www.example.de",
-          "Resolve-DnsName www.example.de"
+          "Resolve-DnsName www.example.de",
+          "Resolve-DnsName -Name www.example.de"
         ]
       },
       {
@@ -15968,7 +15969,8 @@
         "akzeptiert": [
           "netstat -an",
           "netstat -a -n",
-          "netstat -ano"
+          "netstat -ano",
+          "Get-NetTCPConnection"
         ]
       },
       {
@@ -15976,7 +15978,11 @@
         "akzeptiert": [
           "arp -a",
           "arp -g",
-          "arp -a -v"
+          "arp -a -v",
+          "Get-NetNeighbor",
+          "Get-NetNeighbor -AddressFamily IPv4",
+          "netsh interface ip show neighbors",
+          "netsh interface ipv4 show neighbors"
         ]
       }
     ],
@@ -16071,7 +16077,8 @@
         "prompt": "Beende den hängenden Prozess mit der PID 4532 zwangsweise (Windows).",
         "akzeptiert": [
           "taskkill /pid 4532 /f",
-          "taskkill /f /pid 4532"
+          "taskkill /f /pid 4532",
+          "taskkill /pid 4532 /f /t"
         ]
       },
       {
@@ -16080,7 +16087,8 @@
           "systeminfo",
           "systeminfo /fo list",
           "systeminfo /fo table",
-          "systeminfo /fo csv"
+          "systeminfo /fo csv",
+          "systeminfo | more"
         ]
       }
     ],
@@ -16122,7 +16130,8 @@
           "chkdsk c: /x",
           "chkdsk c: /f /x",
           "chkdsk c: /r /x",
-          "chkdsk c: /f /r /x"
+          "chkdsk c: /f /r /x",
+          "Repair-Volume -DriveLetter C -OfflineScanAndFix"
         ]
       },
       {
@@ -16204,7 +16213,8 @@
         "akzeptiert": [
           "ping -c 4 8.8.8.8",
           "ping -c4 8.8.8.8",
-          "ping -n -c 4 8.8.8.8"
+          "ping -n -c 4 8.8.8.8",
+          "ping -4 -c 4 8.8.8.8"
         ]
       }
     ],
@@ -16240,7 +16250,8 @@
           "ss -tulpn",
           "ss -tulnp",
           "ss -tunlp",
-          "ss -lntup"
+          "ss -lntup",
+          "ss --tcp --udp --listening --processes --numeric"
         ]
       },
       {
@@ -16250,7 +16261,9 @@
           "tracepath www.example.de",
           "traceroute -n www.example.de",
           "tracepath -n www.example.de",
-          "mtr www.example.de"
+          "mtr www.example.de",
+          "mtr -r www.example.de",
+          "mtr --report www.example.de"
         ]
       },
       {
@@ -16363,7 +16376,9 @@
       {
         "prompt": "Wechsle in das Verzeichnis /var/log (Linux).",
         "akzeptiert": [
-          "cd /var/log"
+          "cd /var/log",
+          "cd \"/var/log\"",
+          "pushd /var/log"
         ]
       },
       {
@@ -16376,7 +16391,8 @@
           "ls -l .",
           "ls -la .",
           "ls -lh .",
-          "ls -lah ."
+          "ls -lah .",
+          "ls --format=long"
         ]
       }
     ],
@@ -16418,7 +16434,9 @@
           "chown svc-user:svc-group backup.sh",
           "chown svc-user:svc-group ./backup.sh",
           "chown -v svc-user:svc-group backup.sh",
-          "chown svc-user.svc-group backup.sh"
+          "chown svc-user.svc-group backup.sh",
+          "chown -v svc-user:svc-group ./backup.sh",
+          "chown svc-user backup.sh && chgrp svc-group backup.sh"
         ]
       },
       {
@@ -16473,7 +16491,10 @@
           "mv ./bericht.txt /home/user/projekt/",
           "mv bericht.txt /home/user/projekt/bericht.txt",
           "mv ./bericht.txt /home/user/projekt/bericht.txt",
-          "mv -v bericht.txt /home/user/projekt/"
+          "mv -v bericht.txt /home/user/projekt/",
+          "mv --target-directory=/home/user/projekt bericht.txt",
+          "mv -i bericht.txt /home/user/projekt/",
+          "mv -i bericht.txt /home/user/projekt/bericht.txt"
         ]
       },
       {
@@ -16532,7 +16553,8 @@
           "find /var/log -name '*.log'",
           "find /var/log -type f -name \"*.log\"",
           "find /var/log -name \"*.log\" -type f",
-          "find /var/log -name \\*.log"
+          "find /var/log -name \\*.log",
+          "find /var/log -name \\*.log -type f"
         ]
       },
       {
@@ -16862,7 +16884,9 @@
           "while (i <= n)",
           "while n >= i",
           "while (n >= i)",
-          "while (i < n + 1)"
+          "while (i < n + 1)",
+          "while not (i > n)",
+          "while not i > n"
         ],
         "punkte": 1
       },
