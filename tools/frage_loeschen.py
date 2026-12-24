@@ -18,7 +18,7 @@ ZUSICHERUNGEN (alle VOR dem Schreiben, Abbruch ohne Teilaenderung):
    Teil der Runde (E083, regeln/pool.md „was haengt daran“). Danach: `node tools/melde_ids.js`, Suiten, check.sh.
 
 Aufruf:
-    python3 tools/frage_loeschen.py --probe                 # 7 Faelle mit bekannter Antwort (regeln/messen.md 11.10.)
+    python3 tools/frage_loeschen.py --probe                 # 10 Faelle mit bekannter Antwort (regeln/messen.md 11.10.)
     python3 tools/frage_loeschen.py M05-201 M05-202 [--trocken]
 """
 import json
@@ -148,21 +148,38 @@ def probe():
     abbruch = sum(1 for o in doppelt if o["id"] == "D") != 1
     ok += abbruch
     print(f"  {'ok ' if abbruch else 'ROT'} doppelte ID -> Abbruch")
-    gesamt = len(faelle) + 1
+    # EF1 (24.12.2026): ein falsch geschriebener Schalter lief still als echtes Loeschen durch
+    for name, args, soll in (("--trocken wird erkannt", ["M01-001", "--trocken"], (["M01-001"], True)),
+                             ("ohne Schalter wird geloescht", ["M01-001"], (["M01-001"], False)),
+                             ("unbekannter Schalter -> Abbruch", ["M01-001", "--troken"], None)):
+        try:
+            ist = lies_argumente(args)
+        except Abbruch:
+            ist = None
+        ok += ist == soll
+        print(f"  {'ok ' if ist == soll else 'ROT'} {name}")
+    gesamt = len(faelle) + 4
     print(f"[frage_loeschen --probe] {ok}/{gesamt}")
     return ok == gesamt
+
+
+def lies_argumente(args):
+    """(IDs, trocken); ein unbekannter Schalter bricht ab, statt still wirklich zu loeschen."""
+    fremd = [a for a in args if a.startswith("-") and a != "--trocken"]
+    if fremd:
+        raise Abbruch("unbekannter Schalter: " + " ".join(fremd))
+    return [a for a in args if a != "--trocken"], "--trocken" in args
 
 
 if __name__ == "__main__":
     args = sys.argv[1:]
     if args == ["--probe"]:
         sys.exit(0 if probe() else 1)
-    trocken = "--trocken" in args
-    ids = [a for a in args if not a.startswith("--")]
-    if not ids:
-        print(__doc__)
-        sys.exit(2)
     try:
+        ids, trocken = lies_argumente(args)
+        if not ids:
+            print(__doc__)
+            sys.exit(2)
         loeschen(ids, trocken=trocken)
     except Abbruch as e:
         print(f"[frage_loeschen] ABBRUCH – nichts geschrieben: {e}", file=sys.stderr)

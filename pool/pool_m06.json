@@ -3656,7 +3656,7 @@
     "schwierigkeit": 4,
     "id": "M06-075",
     "typ": "mc",
-    "frage": "Die Warendorfer Lederwaren GmbH betreibt eine Firewall als zustandslosen Paketfilter mit nur zwei Regeln: „LAN (Local Area Network) → Internet, TCP (Transmission Control Protocol) 443 erlauben“ und „alles andere verbieten“. Beschäftigte können keine Webseiten laden, weil die Antworten blockiert werden. Die Geschäftsführung verlangt, dass von außen kein neuer Verbindungsaufbau ins LAN möglich wird. Welche Änderung erfüllt beides?",
+    "frage": "Die Warendorfer Lederwaren GmbH betreibt eine Firewall als zustandslosen Paketfilter mit nur zwei Regeln: „LAN (Local Area Network) → Internet, TCP (Transmission Control Protocol) 443 erlauben“ und „alles andere verbieten“. Beschäftigte können keine Webseiten laden, weil die Antworten blockiert werden; die Namensauflösung läuft über die Firewall selbst und funktioniert. Die Geschäftsführung verlangt, dass von außen kein neuer Verbindungsaufbau ins LAN möglich wird. Welche Änderung erfüllt beides?",
     "optionen": [
       "Eine Regel „Internet → LAN, alle Ports erlauben“ ergänzen, damit sämtliche Antworten ankommen; die Standardregel „alles verbieten“ bleibt unverändert ganz am Ende des Regelwerks stehen.",
       "Auf Stateful Inspection umstellen, weil die Verbindungstabelle Antworten auf die von innen aufgebaute Verbindung automatisch durchlässt und unaufgeforderte Pakete von außen gesperrt bleiben.",
@@ -3670,7 +3670,7 @@
       "Ohne das Schlussverbot entscheidet die Voreinstellung: Entweder bleiben die Antworten gesperrt, oder alles ist erlaubt, auch jeder Zugriff von außen.",
       "Ein Application-Level-Gateway prüft bis Schicht 7 und baut eigene Verbindungen auf; es löst das Problem nicht über Schicht 3 und 4."
     ],
-    "erklaerungKurz": "Ein zustandsloser Paketfilter kennt keine Verbindung. Nur Stateful Inspection lässt Antworten auf erlaubte, von innen aufgebaute Verbindungen durch, ohne von außen etwas zu öffnen.",
+    "erklaerungKurz": "Ein zustandsloser Paketfilter kennt keine Verbindung. Stateful Inspection dagegen lässt Antworten auf erlaubte, von innen aufgebaute Verbindungen durch, ohne von außen etwas zu öffnen.",
     "erklaerungLang": "Ein zustandsloser Paketfilter bewertet jedes Paket einzeln.\n• Antworten bräuchten eine eigene Regel Internet → LAN; sie wäre auch für unaufgeforderten Verkehr von außen offen.\n• Stateful Inspection führt eine Verbindungstabelle und lässt Antworten auf von innen aufgebaute Verbindungen automatisch durch.\n• Unaufgeforderte Pakete von außen bleiben gesperrt.\nMerke: Stateful Inspection erlaubt die Antwort, nicht den Angriff von außen.",
     "verweis": "Modul 06, Abschnitt 6.4 – Netzwerk-Firewalls und DMZ (AP2)",
     "tipp": "Prüfe jede Änderung mit zwei Fragen: Kommen die Antworten an? Und könnte ein Fremder von außen selbst Kontakt ins LAN aufnehmen?"

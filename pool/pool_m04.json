@@ -7211,6 +7211,11 @@
               "kein Produkt",
               "kein Tool",
               "keine Software am Markt",
+              "keine geeignete",
+              "kein geeignetes",
+              "nichts Geeignetes",
+              "nichts existiert",
+              "existiert nichts",
               "keine Lösung am Markt",
               "nicht verarbeiten"
             ]
@@ -7272,6 +7277,10 @@
               "angewiesen",
               "gebunden",
               "kostet mehr",
+              "kostspielig",
+              "kostenintensiv",
+              "höherer Preis",
+              "hoher Preis",
               "höhere Kosten",
               "dauert lange",
               "lange Entwicklung",
@@ -10283,7 +10292,7 @@
     "schwierigkeit": 1,
     "frage": "Die ISO 9241-110 nennt Grundsätze der Dialoggestaltung für Software. Was bedeutet der Grundsatz \"Aufgabenangemessenheit\"?",
     "optionen": [
-      "Der Dialog unterstützt den Benutzer, seine Arbeitsaufgabe effizient und ohne unnötige Schritte zu erledigen",
+      "Der Dialog unterstützt den Benutzer, seine Arbeit effizient und ohne unnötige Schritte zu erledigen",
       "Der Dialog erklärt die einzelnen Bedienschritte durch ausführliche, mehrzeilige Hilfetexte am Bildschirmrand",
       "Der Dialog sieht auf allen Endgeräten exakt identisch aus, unabhängig von der Bildschirmgröße und der Auflösung",
       "Der Dialog verhindert von vornherein jede Fehleingabe, indem alle Eingabefelder bis zur Freigabe gesperrt bleiben"
