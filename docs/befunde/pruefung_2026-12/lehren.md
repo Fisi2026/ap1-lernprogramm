@@ -227,3 +227,6 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Langerklärung macht aus „kann“ ein „wird“** (Z436: M06-105): Bei jeder Lösung mit „kann“ die Lang- gegen die Kurzerklärung halten. Poolweit noch nicht nachgesucht.
 - **Zweistufige Frage, Nachtrag** (Z437: M06-556 „ohne Redundanz“, M06-623 „künftig automatisch stoppen“, M06-624 „VPN-Tunnel“): Drei von vier `szenario2` in diesem Paket verrieten in Schritt 2 die Lösung von Schritt 1. Auch die Antworten von Schritt 2 lesen. Poolweit noch nicht nachgesucht.
 - **Lösungswort in der Klammer hinter der Lücke** (Z437: M06-462): Bei Lückentexten jede Lösung im übrigen Satz suchen. Poolweit noch nicht nachgesucht.
+- **Fall nennt nicht, dass keine förmliche Abnahme vereinbart ist** (Z439: M07-201, M07-305): Dann ist „nur die Unterschrift zählt“ vertretbar. Bei jeder Frage zur stillschweigenden Abnahme Nutzungsdauer, fehlende Rüge und Form nennen. Poolweit noch nicht nachgesucht.
+- **Vorbehalt fehlt, „alle Mängelrechte weg“** (Z439: M07-107, M07-220): Nach § 640 Abs. 3 BGB entfallen Nacherfüllung, Selbstvornahme, Minderung und Rücktritt, Schadensersatz bleibt. Poolweit noch nicht nachgesucht.
+- **Satzbau lässt nur ein Wort in die Lücke** (Z439: M07-304 „vom Vertrag ___“): Jede Antwort einmal in den Satz einsetzen. Poolweit noch nicht nachgesucht.

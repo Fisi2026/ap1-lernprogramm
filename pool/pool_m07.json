@@ -3199,7 +3199,7 @@
       "Eine Abnahme des Ergebnisses ist vorgesehen",
       "Die Vergütung wird erst mit der Abnahme fällig",
       "Der Auftragnehmer schuldet nur das sorgfältige Tätigwerden",
-      "Es besteht eine Mängelhaftung für Sachmängel der gekauften Sache (§ 437 BGB)"
+      "Die Mängelrechte beziehen sich auf eine Sache, die übergeben und übereignet wird (§ 437 BGB)"
     ],
     "spalten": [
       "Werkvertrag",
@@ -3254,7 +3254,7 @@
     "gebiet": "A5",
     "typ": "szenario2",
     "schwierigkeit": 4,
-    "frage": "Ein Systemhaus hat 30 Arbeitsplatzrechner geliefert und aufgebaut. Bei der Abnahme fällt auf, dass 12 Geräte statt der vereinbarten 32 GB nur 16 GB Arbeitsspeicher haben. Der Auftraggeber möchte reagieren.",
+    "frage": "Ein Systemhaus hat 30 Arbeitsplatzrechner fristgerecht geliefert und aufgebaut. Bei der Abnahme fällt auf, dass 12 Geräte statt der vereinbarten 32 GB nur 16 GB Arbeitsspeicher haben. Der Auftraggeber möchte reagieren.",
     "schritt1": {
       "frage": "Welche Art der Vertragsstörung liegt hier vor?",
       "optionen": [
@@ -3279,7 +3279,7 @@
       "Falsch: Unmöglichkeit läge vor, wenn niemand die Leistung mehr erbringen könnte. Arbeitsspeicher lässt sich nachrüsten."
     ],
     "erklaerungKurz": "Es liegt eine Schlechtleistung vor. Vorrangiges Recht ist die Nacherfüllung: Der Auftragnehmer darf nachbessern oder ersetzen, bevor Rücktritt oder Minderung in Betracht kommen.",
-    "erklaerungLang": "Der Fall prüft die Reihenfolge der Rechte – nicht ihre Aufzählung.\n• Zuerst wird die Störung eingeordnet: geliefert, aber nicht wie vereinbart, also Schlechtleistung und nicht Verzug.\n• Das Gesetz gibt dem Auftragnehmer den ersten Zug: Nacherfüllung, also Nachbesserung oder Ersatzlieferung, innerhalb einer angemessenen Frist.\n• Erst wenn diese Frist erfolglos verstreicht, folgen Rücktritt, Minderung oder Schadensersatz.\n• Der Rücktritt vom GESAMTEN Vertrag wäre hier zudem unverhältnismäßig: 18 Geräte sind einwandfrei.\n• Praktisch wichtig: Der Mangel gehört ins Abnahmeprotokoll, sonst gilt er als bekannt und nicht gerügt.\nMerke: Erst einordnen, dann die Reihenfolge einhalten – wer sofort mindert, ist selbst im Unrecht.",
+    "erklaerungLang": "Der Fall prüft die Reihenfolge der Rechte – nicht ihre Aufzählung.\n• Zuerst wird die Störung eingeordnet: geliefert, aber nicht wie vereinbart, also Schlechtleistung und nicht Verzug.\n• Das Gesetz gibt dem Auftragnehmer den ersten Zug: Nacherfüllung, also Nachbesserung oder Ersatzlieferung, innerhalb einer angemessenen Frist.\n• Erst wenn diese Frist erfolglos verstreicht, folgen Rücktritt, Minderung oder Schadensersatz.\n• Der Rücktritt vom GESAMTEN Vertrag wäre hier zudem unverhältnismäßig: 18 Geräte sind einwandfrei.\n• Praktisch wichtig: Der bekannte Mangel gehört mit Vorbehalt ins Abnahmeprotokoll, sonst gehen Nacherfüllung, Minderung und Rücktritt dafür verloren.\nMerke: Erst einordnen, dann die Reihenfolge einhalten – wer sofort mindert, ist selbst im Unrecht.",
     "verweis": "Modul 07, Abschnitt 7.1 – Vertragsstörungen und Rangfolge der Rechte",
     "tipp": "Schritt 1: Kam nichts, kam es zu spät, oder stimmt etwas daran nicht? Schritt 2: Die Rechte bei Mängeln haben eine feste Reihenfolge."
   },
@@ -3550,22 +3550,22 @@
     "gebiet": "A4",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Ein bekannter Mangel wird bei der Abnahme entdeckt (z. B. Server 1 hat nur 16 GB RAM statt 32 GB). Der Auftraggeber unterzeichnet das Abnahmeprotokoll mit dem Vermerk „unter Vorbehalt dieser Nachbesserung“. Welche Aussage ist wahr?",
+    "frage": "Bei der Abnahme fällt ein Mangel auf: Server 1 hat nur 16 GB RAM statt 32 GB. Der Auftraggeber unterzeichnet das Abnahmeprotokoll mit dem Vermerk „unter Vorbehalt dieser Nachbesserung“. Welche Aussage ist wahr?",
     "optionen": [
       "Der Auftraggeber behält trotz Unterzeichnung alle Mängelrechte wie Nachbesserung, Minderung und Rücktritt",
-      "Mit der Unterzeichnung verfallen alle Mängelrechte – der Mangel gilt damit als vorbehaltlos akzeptiert.",
+      "Mit der Unterzeichnung verfallen alle Mängelrechte – der Mangel gilt damit als vorbehaltlos akzeptiert",
       "Der Auftraggeber kann nur noch Minderung verlangen (eine Nachbesserung ist ausgeschlossen)",
       "Der Vorbehalt ist rechtlich nicht bindend – der Mangel gilt trotz des Vermerks im Protokoll als akzeptiert"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Genau das ist die Funktion des Vorbehalts: Rechte BLEIBEN erhalten.",
+      "Gerade das verhindert der Vorbehalt: Die Mängelrechte bleiben erhalten.",
       "Mit Vorbehalt können ALLE Rechte geltend gemacht werden, einschließlich Nachbesserung.",
       "Ein Vorbehalt ist rechtlich bindend und schützt die Mängelrechte des Auftraggebers."
     ],
     "erklaerungKurz": "Die „Abnahme unter Vorbehalt“ erlaubt dem Auftraggeber, die Leistung anzunehmen, aber Mängelrechte zu behalten. Dies ist gesetzlich in § 640 Abs. 3 BGB geregelt.",
-    "erklaerungLang": "Wer bei der Abnahme einen Mangel kennt, muss sich seine Rechte ausdrücklich vorbehalten.\n• § 640 Abs. 3 BGB schützt den Auftraggeber: Nimmt er ein mangelhaftes Werk ab, obwohl er den Mangel kennt, bleiben ihm die Rechte auf Nacherfüllung, Selbstvornahme, Rücktritt und Minderung nur dann erhalten, wenn er sich diese Rechte bei der Abnahme vorbehält (BGB = Bürgerliches Gesetzbuch).\n• Mit dieser Vorbehalts-Erklärung verliert der Auftraggeber NICHT seine Rechte.\n• Praktisch: Abnahme unter Vorbehalt mit Frist zur Nachbesserung, z. B. „2 Wochen“, schriftlich festhalten.\n• Das ist fair, denn das Projekt kann voranschreiten, die Rechnung wird fällig und die Gewährleistung läuft an – ABER die Mängelrechte bleiben.\nMerke: Ohne Vorbehalt verliert man die Rechte für den bekannten Mangel.",
+    "erklaerungLang": "Wer bei der Abnahme einen Mangel kennt, muss sich seine Rechte ausdrücklich vorbehalten.\n• § 640 Abs. 3 BGB schützt den Auftraggeber: Nimmt er ein mangelhaftes Werk ab, obwohl er den Mangel kennt, bleiben ihm die Rechte auf Nacherfüllung, Selbstvornahme, Rücktritt und Minderung nur dann erhalten, wenn er sich diese Rechte bei der Abnahme vorbehält (BGB = Bürgerliches Gesetzbuch).\n• Mit dieser Vorbehalts-Erklärung verliert der Auftraggeber NICHT seine Rechte.\n• Praktisch: Abnahme unter Vorbehalt mit Frist zur Nachbesserung, z. B. „2 Wochen“, schriftlich festhalten.\n• Das ist fair, denn das Projekt kann voranschreiten, die Rechnung wird fällig und die Gewährleistung läuft an – ABER die Mängelrechte bleiben.\nMerke: Ohne Vorbehalt verliert man für den bekannten Mangel Nacherfüllung, Minderung und Rücktritt.",
     "verweis": "Modul 07, Abschnitt 7.6 – Abnahme und Vorbehalt (§ 640 BGB)",
     "tipp": "Überlege, wozu jemand einen solchen Vermerk ins Protokoll schreibt. Was würde ohne ihn bei einem bekannten Mangel gelten (§ 640 Abs. 3 BGB)?"
   },
@@ -3676,7 +3676,7 @@
     "paare": [
       [
         "Handlungsvollmacht",
-        "Berechtigung, einfache Geschäfte im Namen des Unternehmens zu tätigen (z. B. bis 5.000 EUR investieren)"
+        "Berechtigung zu gewöhnlichen Geschäften im Namen des Unternehmens; den Umfang legt das Unternehmen fest (z. B. bis 5.000 EUR)"
       ],
       [
         "Prokura",
@@ -3684,15 +3684,15 @@
       ],
       [
         "Einzelvollmacht",
-        "Vollmacht für ein einzelnes, genau bezeichnetes Geschäft (z. B. den Abschluss eines bestimmten Liefervertrags)"
+        "Berechtigung nur für ein genau bezeichnetes Geschäft (z. B. den Abschluss eines bestimmten Liefervertrags)"
       ]
     ],
     "extra": [
       "Vertretungsmacht der GmbH-Geschäftsführung, die sich unmittelbar aus dem Gesetz ergibt",
       "Befugnis, Grundstücke zu verkaufen und zu belasten, ohne besondere Ermächtigung"
     ],
-    "erklaerungKurz": "Handlungsvollmacht ist einfach und unbürokratisch; Prokura ist umfassend und gesetzlich geregelt; die Einzelvollmacht deckt nur ein einzelnes, genau bezeichnetes Geschäft.",
-    "erklaerungLang": "Vollmachten regeln, welche Geschäfte ein Mitarbeiter im Namen des Unternehmens tätigen darf.\n• Handlungsvollmacht umfasst gewöhnliche Geschäfte (§ 54 HGB), ihren Umfang legt das Unternehmen fest, z. B. darf die IT-Leitung bis 5.000 EUR ohne Freigabe der Geschäftsführung in Software investieren.\n• Prokura ist gesetzlich definiert in §§ 48 ff. HGB und muss ins Handelsregister eingetragen werden (HGB = Handelsgesetzbuch).\n• Sie berechtigt zu nahezu allen Geschäften des Unternehmens – nicht aber zum Verkauf des Unternehmens selbst oder zum Grundstücksverkauf; die brauchen eine spezielle Vollmacht.\n• Die betragliche Grenze legt das Unternehmen selbst fest – sie ergibt sich nicht aus dem Gesetz (IT = Informationstechnik).\nMerke: Handlungsvollmacht = gewöhnliche Geschäfte, beschränkbar; Prokura = fast alle Geschäfte, nach außen nicht beschränkbar, eingetragen.",
+    "erklaerungKurz": "Handlungsvollmacht deckt gewöhnliche Geschäfte; Prokura ist umfassend und gesetzlich geregelt; die Einzelvollmacht deckt nur ein einzelnes, genau bezeichnetes Geschäft.",
+    "erklaerungLang": "Vollmachten regeln, welche Geschäfte ein Mitarbeiter im Namen des Unternehmens tätigen darf.\n• Handlungsvollmacht umfasst gewöhnliche Geschäfte (§ 54 HGB), ihren Umfang legt das Unternehmen fest, z. B. darf die IT-Leitung bis 5.000 EUR ohne Freigabe der Geschäftsführung in Software investieren.\n• Prokura ist gesetzlich definiert in §§ 48 ff. HGB und muss ins Handelsregister eingetragen werden (HGB = Handelsgesetzbuch).\n• Sie berechtigt zu nahezu allen Geschäften des Unternehmens – nicht aber zum Verkauf des Unternehmens selbst. Grundstücke darf ein Prokurist nur mit besonderer Befugnis verkaufen oder belasten.\n• Die betragliche Grenze legt das Unternehmen selbst fest – sie ergibt sich nicht aus dem Gesetz (IT = Informationstechnik).\nMerke: Handlungsvollmacht = gewöhnliche Geschäfte, beschränkbar; Prokura = fast alle Geschäfte, nach außen nicht beschränkbar, eingetragen.",
     "verweis": "Modul 07, Abschnitt 7.4 – Handlungsvollmacht und Prokura"
   },
   {
@@ -3712,7 +3712,7 @@
     "gebiet": "A5",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Die Ostendorf Zulieferdienste GmbH setzt folgende Ziele: „Mehr Serverleistung für rechenintensive Anwendungen“ (ökonomisch) und „Reduzierung des Energieverbrauchs der IT-Infrastruktur um 20 %“ (ökologisch). Welche Zielbeziehung liegt vor?",
+    "frage": "Die Ostendorf Zulieferdienste GmbH setzt folgende Ziele: „Mehr Serverleistung für rechenintensive Anwendungen“ (ökonomisch) und „Reduzierung des Energieverbrauchs der IT-Infrastruktur um 20 %“ (ökologisch). Welche Zielbeziehung liegt hier typischerweise vor?",
     "optionen": [
       "Konkurrierende Ziele – sie behindern sich gegenseitig",
       "Komplementäre Ziele – sie unterstützen sich gegenseitig",
@@ -3722,7 +3722,7 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Diese Ziele sind NICHT komplementär. Mehr Leistung bedeutet typisch höherer Energieverbrauch.",
+      "Diese Ziele sind NICHT komplementär. Mehr Leistung bedeutet typischerweise höheren Energieverbrauch.",
       "Sie beeinflussen sich durchaus – mehr Leistung = mehr Energieverbrauch.",
       "Eine Reihenfolge-Abhängigkeit existiert nicht, aber die Ziele konkurrieren."
     ],
@@ -4333,7 +4333,7 @@
     "gebiet": "A5",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Die Brechtenbeck Netzwerkservice GmbH hat gerade ein modernes Netzwerk-Projekt abgeschlossen (Switch-Migration, VLAN-Segmentierung, redundante Strecken). Der Vertrieb will jetzt dem Kunden ein zusätzliches Angebot machen: „Sicherheits-Audit mit Penetrationtest und anschließend WAF-Implementierung“. Welche Strategie ist das?",
+    "frage": "Die Brechtenbeck Netzwerkservice GmbH hat gerade ein modernes Netzwerk-Projekt abgeschlossen (Switch-Migration, VLAN-Segmentierung, redundante Strecken). Der Vertrieb will jetzt dem Kunden ein zusätzliches Angebot machen: „Sicherheits-Audit mit Penetrationstest und anschließend WAF-Implementierung“. Welche Strategie ist das?",
     "optionen": [
       "Cross-Selling – ein neues, aber komplementäres Problem lösen",
       "Up-Selling – eine höhere Version des bestehenden Produkts anbieten",
@@ -4789,7 +4789,7 @@
     "gebiet": "A4",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Der Kunde der Weddingstedt Anlagenbau GmbH nutzt das neu entwickelte System sofort in der Produktion und arbeitet damit täglich, unterzeichnet aber das Abnahmeprotokoll nicht förmlich und sagt später „Das ist noch nicht abgenommen“. Welche Rechtsfolge hat die produktive Nutzung?",
+    "frage": "Der Kunde der Weddingstedt Anlagenbau GmbH nutzt das neu entwickelte System in der Produktion, arbeitet damit seit Wochen täglich und meldet keinen Mangel. Eine förmliche Abnahme schreibt der Vertrag nicht vor. Der Kunde unterzeichnet aber das Abnahmeprotokoll nicht förmlich und sagt später „Das ist noch nicht abgenommen“. Welche Rechtsfolge hat die produktive Nutzung?",
     "optionen": [
       "Die produktive Nutzung gilt als konkludente, also stillschweigende Abnahme. Der Kunde kann später nicht mehr einfach sagen „Das ist nicht abgenommen“. Mit dieser Abnahme beginnt die Gewährleistungsfrist.",
       "Die produktive Nutzung hat keine Rechtsfolge – rechtlich zählt allein die förmliche Unterschrift unter das Abnahmeprotokoll, und bis dahin bleibt die Leistung in jeder Hinsicht unabgenommen und der Vergütungsanspruch offen.",
@@ -4948,7 +4948,7 @@
     "gebiet": "A5",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Ein IT-Systemintegrator hat einem Kunden gerade ein Netzwerk-Projekt abgeschlossen. Der Vertrieb möchte jetzt zwei neue Geschäftschancen erschließen: (1) „Ein Upgrade zu neueren Switches mit höherer Bandbreite“ (2) „Eine Backup-Lösung für die Geschäftsdaten“. Welche Strategien sind das?",
+    "frage": "Ein IT-Systemintegrator hat bei einem Kunden gerade ein Netzwerk-Projekt abgeschlossen. Der Vertrieb möchte jetzt zwei neue Geschäftschancen erschließen: (1) „Ein Upgrade zu neueren Switches mit höherer Bandbreite“ (2) „Eine Backup-Lösung für die Geschäftsdaten“. Welche Strategien sind das?",
     "optionen": [
       "(1) ist Up-Selling (höherwertige Variante desselben Produkts), (2) ist Cross-Selling (komplementäres neues Produkt)",
       "(1) ist Cross-Selling (ergänzendes Produkt aus anderem Bereich), (2) ist Up-Selling (höherwertige Variante desselben Produkts)",
@@ -5136,8 +5136,8 @@
     "optionen": [
       "Er kann Nacherfüllung verlangen, also Nachbesserung oder Ersatzlieferung",
       "Er kann die Vergütung mindern, wenn die Nacherfüllung erfolglos bleibt",
-      "Er kann vom Vertrag zurücktreten, wenn der Mangel erheblich ist",
-      "Er darf die Rechnung eigenmächtig um den von ihm geschätzten Minderwert kürzen",
+      "Er kann nach erfolgloser Nacherfüllung vom Vertrag zurücktreten, wenn der Mangel erheblich ist",
+      "Er darf die Rechnung sofort um den von ihm geschätzten Minderwert kürzen",
       "Er kann ohne vorherige Fristsetzung Schadensersatz in Höhe des gesamten Auftragswerts verlangen"
     ],
     "loesungIndizes": [
@@ -5149,11 +5149,11 @@
       "",
       "",
       "",
-      "Eine eigenmächtige Kürzung ist keine Minderung, sondern Zahlungsverzug. Die Minderung setzt eine erfolglose Nacherfüllung voraus.",
+      "Sofort kürzen geht nicht: Die Minderung setzt grundsätzlich eine erfolglose Nacherfüllung voraus. Wer vorher kürzt, kann selbst in Zahlungsverzug geraten.",
       "Schadensersatz setzt Verschulden und Schaden voraus und ist nicht pauschal in Höhe des Auftragswerts."
     ],
-    "erklaerungKurz": "Nacherfüllung, Minderung und Rücktritt sind die Rechte des Auftraggebers – aber in dieser Reihenfolge und nie eigenmächtig.",
-    "erklaerungLang": "Die Rechte bauen aufeinander auf, sie stehen nicht nebeneinander zur freien Wahl.\n• Zuerst die Nacherfüllung: Der Auftragnehmer bekommt die Gelegenheit, den Mangel zu beheben.\n• Erst wenn sie erfolglos bleibt oder verweigert wird, kommen Minderung oder Rücktritt in Betracht.\n• Der Rücktritt setzt zusätzlich einen erheblichen Mangel voraus – bei einer Kleinigkeit bleibt es bei der Minderung.\n• Eigenmächtiges Kürzen der Rechnung bringt den Auftraggeber selbst in Zahlungsverzug.\nMerke: Erst Frist setzen, dann kürzen – nie umgekehrt.",
+    "erklaerungKurz": "Nacherfüllung, Minderung und Rücktritt sind die Rechte des Auftraggebers – aber die Nacherfüllung geht grundsätzlich vor.",
+    "erklaerungLang": "Die Nacherfüllung geht grundsätzlich vor; erst danach kann der Auftraggeber zwischen Minderung und Rücktritt wählen.\n• Zuerst die Nacherfüllung: Der Auftragnehmer bekommt die Gelegenheit, den Mangel zu beheben.\n• Erst wenn sie erfolglos bleibt oder verweigert wird, kommen Minderung oder Rücktritt in Betracht.\n• Der Rücktritt setzt zusätzlich einen erheblichen Mangel voraus – bei einer Kleinigkeit bleibt es bei der Minderung.\n• Wer die Rechnung sofort kürzt, kann selbst in Zahlungsverzug geraten.\nMerke: Erst Frist setzen, dann kürzen – nie umgekehrt.",
     "verweis": "Modul 07, Abschnitt 7.1 – Vertragsstörungen und Rechte"
   },
   {
@@ -5243,7 +5243,7 @@
     "gebiet": "A4",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Von den 100 bestellten Lizenzen wird bis zum Fälligkeitstag keine einzige bereitgestellt. Wie unterscheidet sich das von einer Minderlieferung?",
+    "frage": "Von den 100 bestellten Lizenzen wird bis zum Fälligkeitstag keine einzige bereitgestellt. Um welche Vertragsstörung handelt es sich?",
     "optionen": [
       "Es ist Nicht-Leistung, weil überhaupt nichts erbracht wurde",
       "Es ist Minderlieferung mit der Liefermenge null Stück",
@@ -5568,7 +5568,7 @@
         "wahr": true
       },
       {
-        "text": "Das Übergabeprotokoll ersetzt die Schulungsunterlage, weil beide dieselben Angaben enthalten.",
+        "text": "Das Übergabeprotokoll enthält dieselben Angaben wie die Schulungsunterlage und kann sie ersetzen.",
         "wahr": false
       },
       {
@@ -5576,7 +5576,7 @@
         "wahr": true
       },
       {
-        "text": "Eine Online-Schulung sollte größere Gruppen umfassen als eine Präsenzschulung, weil der Raum keine Grenze setzt.",
+        "text": "Bei einer Online-Schulung wählt man die Gruppen größer als bei einer Präsenzschulung.",
         "wahr": false
       }
     ],
@@ -5604,7 +5604,7 @@
     "schwierigkeit": 2,
     "frage": "Kreuze an, welche Aussagen auf die jeweilige Form der Abnahme zutreffen.",
     "zeilen": [
-      "Der Auftraggeber erklärt die Billigung ausdrücklich, in der Regel durch Unterschrift",
+      "Der Auftraggeber bestätigt selbst, dass er die Leistung billigt, in der Regel durch Unterschrift",
       "Sie entsteht durch schlüssiges Verhalten, etwa produktive Nutzung ohne Rüge",
       "Der Auftragnehmer setzt eine angemessene Frist, nach deren Ablauf das Werk als abgenommen gilt",
       "Sie ist im Streitfall am leichtesten zu beweisen",
@@ -5671,8 +5671,8 @@
       "Hinweis im Protokoll: Da der Mangel bekannt ist, bleiben die Mängelrechte auch ohne ausdrücklichen Vorbehalt bestehen"
     ],
     "fehlerZeile": 3,
-    "erklaerungKurz": "Nach § 640 Abs. 3 BGB verliert der Auftraggeber seine Mängelrechte für einen BEKANNTEN Mangel, wenn er sie sich bei der Abnahme nicht vorbehält.",
-    "erklaerungLang": "Die ersten drei Zeilen geben genau die Bestandteile wieder, die ein Abnahmeprotokoll braucht.\n• Datum, Uhrzeit, Beteiligte und Unterschriften machen die Übergabe nachweisbar.\n• Der Leistungsumfang muss konkret sein – „fünf Server mit Windows Server 2022, AD und DNS“ statt „IT-Anlage“.\n• Festgestellte Mängel gehören mit Nachbesserungsfrist ins Protokoll.\n• Die vierte Zeile dreht die Rechtslage um: Wer einen bekannten Mangel bei der Abnahme NICHT vorbehält, verliert für diesen Mangel Nacherfüllung, Minderung und Rücktritt. Richtig wäre der Zusatz „unter Vorbehalt der Nachbesserung bis TT.MM.JJJJ“.\nMerke: Bekannter Mangel ohne Vorbehalt heißt Mängelrechte weg – der Vorbehalt gehört ins Protokoll.",
+    "erklaerungKurz": "Nach § 640 Abs. 3 BGB verliert der Auftraggeber für einen BEKANNTEN Mangel Nacherfüllung, Minderung und Rücktritt, wenn er sie sich bei der Abnahme nicht vorbehält.",
+    "erklaerungLang": "Die ersten drei Zeilen geben genau die Bestandteile wieder, die ein Abnahmeprotokoll braucht.\n• Datum, Uhrzeit, Beteiligte und Unterschriften machen die Übergabe nachweisbar.\n• Der Leistungsumfang muss konkret sein – „fünf Server mit Windows Server 2022, AD und DNS“ statt „IT-Anlage“.\n• Festgestellte Mängel gehören mit Nachbesserungsfrist ins Protokoll.\n• Die vierte Zeile dreht die Rechtslage um: Wer einen bekannten Mangel bei der Abnahme NICHT vorbehält, verliert für diesen Mangel Nacherfüllung, Minderung und Rücktritt. Richtig wäre der Zusatz „unter Vorbehalt der Nachbesserung bis TT.MM.JJJJ“.\nMerke: Bekannter Mangel ohne Vorbehalt heißt Nacherfüllung, Minderung und Rücktritt weg – der Vorbehalt gehört ins Protokoll.",
     "verweis": "Modul 07, Abschnitt 7.6 – Abnahme unter Vorbehalt und Inhalt des Abnahmeprotokolls",
     "tipp": "Prüfe jede Zeile: Sind die Angaben vollständig, eindeutig und rechtlich haltbar? Miss sie an den Regeln zur Abnahme (§ 640 BGB)."
   },
@@ -5723,7 +5723,7 @@
     "gebiet": "A4",
     "typ": "szenario2",
     "schwierigkeit": 4,
-    "frage": "Die Bad Salzuflen Möbelhandel GmbH führt ein neues Ticketsystem ein. Zwei erfahrene Mitarbeiter des Supports lehnen die Umstellung offen ab: Sie hätten mit der bisherigen Tabellenlösung nie Probleme gehabt und sähen keinen Grund für die Änderung.",
+    "frage": "Die Bad Salzuflen Möbelhandel GmbH führt ein neues Ticketsystem ein. Zwei erfahrene Mitarbeiter des Supports erklären im Teamtreffen, dass sie weiter mit der bisherigen Tabellenlösung arbeiten werden: Damit hätten sie nie Probleme gehabt, und über das neue System wollten sie nicht reden.",
     "schritt1": {
       "frage": "Welchem Typ im Veränderungsprozess sind die beiden zunächst zuzuordnen?",
       "optionen": [
@@ -5736,7 +5736,7 @@
     "schritt2": {
       "frage": "Welche Maßnahme ist bei diesem Typ am ehesten angezeigt?",
       "optionen": [
-        "Das Einzelgespräch suchen, die Gründe der Ablehnung klären und Unterstützung anbieten",
+        "Das Einzelgespräch suchen, die Gründe klären und Unterstützung anbieten",
         "Die beiden aus dem Projekt herausnehmen und die Umstellung ohne sie durchziehen",
         "Eine allgemeine Informationsveranstaltung für die ganze Abteilung ansetzen"
       ],
@@ -5780,7 +5780,7 @@
       "loesungIndex": 0
     },
     "schritt2": {
-      "frage": "Welche Folge hätte es, den Mangel im Protokoll NICHT zu vermerken?",
+      "frage": "Angenommen, die Kanzlei unterschreibt ein Protokoll, in dem der fehlende Monitor nicht vorkommt. Welche Folge hätte das?",
       "optionen": [
         "Sie verliert für diesen Mangel Nacherfüllung, Minderung und Rücktritt",
         "Die Abnahme wäre insgesamt unwirksam, weil das Protokoll unvollständig ist",
@@ -6752,7 +6752,7 @@
     "gebiet": "A5",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "Der Kunde beauftragt die Sprockhövel Stanztechnik GmbH, 5 Client-PCs mit Windows 11 einzurichten. Tatsächlich werden 3 PCs mit Windows 11, 2 PCs mit Windows 10 Pro ausgeliefert (veraltete Lagerbestände). Was ist dies?",
+    "frage": "Die Sprockhövel Stanztechnik GmbH bestellt bei einem Händler 5 Lizenzen für Windows 11 Pro. Geliefert werden 3 Lizenzen für Windows 11 Pro und 2 Lizenzen für Windows 10 Pro aus alten Lagerbeständen. Welche Vertragsstörung liegt bei den 2 Lizenzen vor?",
     "optionen": [
       "Falschlieferung (aliud)",
       "Schlechtleistung (Mangel)",
@@ -6762,12 +6762,12 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Schlechtleistung wäre, wenn alle 5 PCs Windows 11 hätten, aber z. B. nur 8 GB statt 16 GB RAM.",
-      "Minderlieferung wäre, wenn insgesamt nur 3 statt 5 PCs geliefert würden (quantitativ).",
+      "Schlechtleistung wäre, wenn die richtigen Lizenzen kämen, sich aber z. B. nicht aktivieren ließen.",
+      "Minderlieferung wäre, wenn insgesamt nur 3 statt 5 Lizenzen geliefert würden (quantitativ).",
       "Den Fachbegriff gibt es nicht: Eine Garantie ist eine freiwillige Zusage. Hier weicht die gelieferte Ware vom Vertrag ab."
     ],
     "erklaerungKurz": "Es wurde etwas anderes geliefert als vereinbart (Windows 10 statt Windows 11). Das ist Falschlieferung oder „aliud“ (lat. „etwas anderes“).",
-    "erklaerungLang": "Hier liegt eine Falschlieferung (aliud) vor – geliefert wurde ein anderes Produkt als vereinbart.\n• Falschlieferung (aliud) bedeutet: Ein anderes Produkt bzw. eine andere Art wird geliefert als vereinbart.\n• Hier wurden 2 PCs mit einem anderen Betriebssystem ausgeliefert.\n• Es ist nicht nur mangelhaft in der Qualität, sondern grundsätzlich falsch (Windows 10 ≠ Windows 11).\n• Der Kunde verlangt zuerst Nacherfüllung – also die korrekte Windows-11-Einrichtung; erst nach erfolgloser Nachfrist kommen Rücktritt oder Minderung in Betracht.\nMerke: Die Rechtsfolgen sind dieselben wie bei der Schlechtleistung – die Nacherfüllung geht vor.",
+    "erklaerungLang": "Hier liegt eine Falschlieferung (aliud) vor – geliefert wurde ein anderes Produkt als vereinbart.\n• Falschlieferung (aliud) bedeutet: Ein anderes Produkt bzw. eine andere Art wird geliefert als vereinbart.\n• Hier sind 2 der 5 Lizenzen für ein anderes Betriebssystem.\n• Es ist nicht nur mangelhaft in der Qualität, sondern grundsätzlich falsch (Windows 10 ≠ Windows 11).\n• Der Kunde verlangt zuerst Nacherfüllung – also 2 Lizenzen für Windows 11 Pro; erst nach erfolgloser Nachfrist kommen Rücktritt oder Minderung in Betracht.\nMerke: Die Rechtsfolgen sind dieselben wie bei der Schlechtleistung – die Nacherfüllung geht vor.",
     "verweis": "Modul 07, Abschnitt 7.6 – Mängelarten: Falschlieferung (aliud)"
   },
   {
@@ -6787,7 +6787,7 @@
     "gebiet": "A5",
     "typ": "dropdown",
     "schwierigkeit": 3,
-    "frage": "Die Nussbaumer Systemintegration GmbH erstellt für einen Auftraggeber eine IT-Lösung (Werkvertrag). Bei der Übergabe prüft der Auftraggeber die Anlage und stellt mehrere Mängel fest. Nach schriftlicher Mängelrüge hat er das Recht auf ___. Bleibt das ohne Erfolg, kann er die Vergütung ___ (um den Minderwert) oder vom Vertrag ___ . Die Mängelgewährleistung beginnt mit ___ und dauert typisch ___ Jahre.",
+    "frage": "Die Nussbaumer Systemintegration GmbH erstellt für einen Auftraggeber eine IT-Lösung (Werkvertrag). Bei der Übergabe prüft der Auftraggeber die Anlage und stellt mehrere Mängel fest. Nach seiner Mängelrüge hat er zuerst das Recht auf ___. Bleibt das ohne Erfolg, kann er die Vergütung ___ oder sich durch ___ vom Vertrag lösen. Die Mängelgewährleistung beginnt mit ___ und dauert typisch ___ Jahre.",
     "luecken": [
       {
         "optionen": [
@@ -6809,10 +6809,10 @@
       },
       {
         "optionen": [
-          "kündigen",
-          "widerrufen",
-          "anfechten",
-          "zurücktreten"
+          "Kündigung",
+          "Widerruf",
+          "Anfechtung",
+          "Rücktritt"
         ],
         "loesung": 3
       },
@@ -6857,7 +6857,7 @@
     "gebiet": "A4",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Ein Netzwerk-Projekt der Bergkamen Förderanlagen GmbH ist technisch abgeschlossen. Der Auftraggeber testet die Switches selbstständig (ohne IT-Leiter des Auftragnehmers), findet alles OK und nutzt sie produktiv 3 Wochen lang problemlos. Ist dies eine stillschweigende („konkludente“) Abnahme?",
+    "frage": "Ein Netzwerk-Projekt der Bergkamen Förderanlagen GmbH ist technisch abgeschlossen. Der Auftraggeber testet die Switches selbstständig (ohne IT-Leiter des Auftragnehmers), findet alles OK und nutzt sie produktiv 3 Wochen lang problemlos. Eine förmliche Abnahme schreibt der Vertrag nicht vor. Ist dies eine stillschweigende („konkludente“) Abnahme?",
     "optionen": [
       "Ja – durch stillschweigende Akzeptanz und produktive Nutzung ist die Abnahme erfolgt",
       "Nein – rechtswirksam ist allein ein schriftliches Abnahmeprotokoll mit Unterschrift",
@@ -6913,7 +6913,7 @@
       ],
       [
         "Ein bei der Abnahme bekannter, nicht vorbehaltener Mangel",
-        "Nacherfüllung, Minderung und Rücktritt entfallen, wenn der Vorbehalt fehlt"
+        "Nacherfüllung, Minderung und Rücktritt entfallen dafür, Schadensersatz bleibt möglich"
       ]
     ],
     "extra": [
@@ -7210,7 +7210,7 @@
         "loesung": 0
       }
     ],
-    "erklaerungKurz": "Reaktionszeit = erste Kontaktaufnahme (z. B. 1 h bei kritischen Fällen). Lösungszeit = Problemlösung (z. B. 4 h bei Standard-Tickets). Die Werte legt der Vertrag fest; die Reaktion ist immer kürzer als die Lösung.",
+    "erklaerungKurz": "Reaktionszeit = erste Kontaktaufnahme (z. B. 1 h bei kritischen Fällen). Lösungszeit = Problemlösung (z. B. 4 h bei Standard-Tickets). Die Werte legt der Vertrag fest; die erste Rückmeldung kommt in der Regel vor der Lösung.",
     "erklaerungLang": "Die Reaktionszeit ist die Zeit bis zur ersten Kontaktaufnahme, die Lösungszeit die Zeit bis zur Behebung.\n• Beide KPIs sind zentral für IT-Service-Level-Agreements (KPI = Key Performance Indicator, Leistungskennzahl; IT = Informationstechnik).\n• Reaktionszeit (auch MTTA – Mean Time To Acknowledge): die Verpflichtung, dass der Support-Agent den Kunden kontaktiert – egal ob das Problem gelöst ist. Das schafft Sicherheit: „Es kümmert sich jemand um mein Problem“.\n• Beispiel: 1 Stunde für kritische Tickets; den genauen Wert legt der Vertrag fest.\n• Lösungszeit (MTTR – Mean Time to Resolution; dieselbe Abkürzung wird auch als Mean Time To Repair für die reine Instandsetzungszeit benutzt): die Zeit bis zur tatsächlichen Behebung oder bis zu einem akzeptablen Workaround.\n• Diese ist länger, z. B. 4 Stunden bei Standard-Tickets, da das Problem oft komplexer zu beheben ist.\n• Typischer Fehler: die Reaktionszeit für die Zeit bis zur Lösung halten. Eine schnelle Rückmeldung sagt noch nichts darüber, wann das Problem behoben ist.\nMerke: Reaktion heißt, jemand meldet sich; Lösung heißt, das Problem ist weg.",
     "verweis": "Modul 07, Abschnitt 7.1 – SLA-Metriken: Reaktionszeit vs. Lösungszeit"
   },
@@ -7652,14 +7652,14 @@
     "gebiet": "A5",
     "typ": "kreuztabelle",
     "schwierigkeit": 3,
-    "frage": "Kreuze an, welche Geschäfte die jeweilige Vollmacht abdeckt.",
+    "frage": "Kreuze an, welche Geschäfte die jeweilige Vollmacht ohne zusätzliche besondere Befugnis abdeckt. Eine Zeile kann auch leer bleiben.",
     "erklaerungKurz": "Handlungsvollmacht: nur gewöhnliche Geschäfte; Kredite u. Ä. erst mit besonderer Befugnis (§ 54 II). Prokura: auch außergewöhnliche Geschäfte inkl. Kredite; Grundstücke nur mit Sondervollmacht (§ 49 II); Grundlagengeschäfte nie.",
     "zeilen": [
       "Gewöhnliche, branchenübliche Geschäfte (z. B. Rohstoffeinkauf)",
       "Außergewöhnliche Geschäfte des Handelsgewerbes",
       "Kreditaufnahme (Darlehen)",
       "Grundstücke veräußern oder belasten",
-      "Die Firma veräußern / den Betrieb einstellen (Grundlagengeschäft)"
+      "Das Unternehmen veräußern / den Betrieb einstellen (Grundlagengeschäft)"
     ],
     "spalten": [
       "Generalhandlungsvollmacht (§ 54 HGB)",
@@ -7689,7 +7689,7 @@
     ],
     "verweis": "Modul 07, Abschnitt 7.4 – Handlungsvollmacht und Prokura",
     "tipp": "Lies § 54 Abs. 2 und § 49 HGB gedanklich nebeneinander. Je tiefer ein Geschäft in das Unternehmen eingreift, desto weniger ist erlaubt.",
-    "erklaerungLang": "Die Generalhandlungsvollmacht (§ 54 HGB) deckt nur die gewöhnlichen, branchenüblichen Geschäfte ab; für Kredite, Wechsel, Prozesse sowie das Veräußern oder Belasten von Grundstücken braucht der Handlungsbevollmächtigte eine besondere Befugnis (§ 54 II). Die Prokura (§§ 48–49 HGB) umfasst auch außergewöhnliche Geschäfte einschließlich Kreditaufnahme. Grundstücke veräußern oder belasten darf auch der Prokurist nur mit Sondervollmacht (§ 49 II); Grundlagengeschäfte wie die Veräußerung der Firma sind beiden Vollmachten entzogen."
+    "erklaerungLang": "Die Generalhandlungsvollmacht (§ 54 HGB) deckt nur die gewöhnlichen, branchenüblichen Geschäfte ab; für Kredite, Wechsel, Prozesse sowie das Veräußern oder Belasten von Grundstücken braucht der Handlungsbevollmächtigte eine besondere Befugnis (§ 54 II). Die Prokura (§§ 48–49 HGB) umfasst auch außergewöhnliche Geschäfte einschließlich Kreditaufnahme. Grundstücke veräußern oder belasten darf auch der Prokurist nur mit Sondervollmacht (§ 49 II); Grundlagengeschäfte wie die Veräußerung des Unternehmens sind beiden Vollmachten entzogen."
   },
   {
     "id": "M07-403",
