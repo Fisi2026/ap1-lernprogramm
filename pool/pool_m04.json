@@ -3597,7 +3597,7 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "In einem Use-Case-Diagramm eines Geldautomaten: Der Use-Case \"PIN prüfen\" ist mit include zum Use-Case \"Geld abheben\" verbunden. Der Use-Case \"Kontoauszug drucken\" ist mit extend verbunden. Welche Aussage ist korrekt?",
+    "frage": "In einem Use-Case-Diagramm eines Geldautomaten: Der Use-Case \"PIN prüfen\" ist mit include zum Use-Case \"Geld abheben\" verbunden. Der Use-Case \"Kontoauszug drucken\" ist mit extend ebenfalls mit \"Geld abheben\" verbunden. Welche Aussage ist korrekt?",
     "optionen": [
       "Bei jedem Geldabheben wird auch die PIN geprüft; der Kontoauszug kann zusätzlich gedruckt werden",
       "PIN prüfen ist optional, das Drucken des Kontoauszugs dagegen bei jedem Vorgang Pflicht",
