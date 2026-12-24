@@ -1,6 +1,6 @@
-# Zwischenbericht der großen Prüfung (Stand nach KZ3, 24.12.2026)
+# Zwischenbericht der großen Prüfung (Stand nach KE2, 24.12.2026)
 
-465 von 489 Paketen fertig. Offen sind die Endprüfung und danach der Werkzeugtest. Alles liegt nur auf dem Zweig `pruefung/2026-12`, nichts ist live. Der volle Prüflauf (`check.sh`) ist grün, `v2/` neu gebaut (`funde/KZ3.md`).
+475 von 489 Paketen fertig. Die Endprüfung ist eingearbeitet, offen sind Livegang-Probe, Freigabeseite, letzter Prüflauf und danach der Werkzeugtest. Alles liegt nur auf dem Zweig `pruefung/2026-12`, nichts ist live. Der volle Prüflauf (`check.sh`) ist grün mit 5039 Tests, `v2/` neu gebaut (`funde/KE2.md`).
 
 | Thema | Geprüft | Geändert |
 |---|---|---|
@@ -56,6 +56,7 @@ Eine Zeile je Änderung steht in `aenderungen.txt`, der Mangel je Frage in `fund
 - **Dritte Prüfung (Z301 bis Z322):** Alle blind gelösten Lösungen stimmten, darunter 60 von 60 zufälligen geschlossenen Fragen. Berichtigt wurde vor allem die Bewertung: Richtige Antworten in eigenen Worten bekamen zu wenig Punkte.
 - **Wie gut die Prüfer sind (Eichung Z300, Z320):** Beide Konten fanden im ersten Satz 14 von 20 versteckten Fehlern (nötig 16), nach geschärftem Auftrag im zweiten 12 von 14 (nötig 11). Einzelne Fehler können also noch im Pool stecken.
 - **Bedienung ohne Maus (KE1):** Nach „Alle Module“ ging die Stelle verloren, und der Schließknopf wurde englisch vorgelesen; beides behoben.
+- **Endprüfung (KE2):** Richtige Zeitangaben wie „Tag 4“ und „5 Tage“ galten als falsch, und „überall 0“ brachte im Netzplan Punkte. Beides behoben, dazu die meisten Bedienungsfunde. Rest: 200 % Schrift auf einigen Seiten (`fuer_c.md`).
 - **Vierte Runde und Kontrolle (Z400 bis Z491, KZ3):** Vorschläge werden einzeln bestätigt, kleine Tippfehler kosten weniger Punkte. Knapp falsche Zahlen, falsche Schalter und vertauschte Bedingungen zählen nicht mehr. Die Falsch-Probe über alle geschlossenen und getippten Typen findet nur zwei bekannte Rundungsfälle; bei offenen Antworten bleiben Grenzen (`offen.md`).
 - **Neu zum Lernen:** Tipp-Knopf, 80 Abkürzungen und 56 Fachbegriffe im Lexikon, Kurzseiten und Formelsammlung in der App.
 - **Neu in der App:** Tagesplan, Suche, eigene Notizen, Fehler-Deck nach Thema, Kurzübung, drei Übungsprüfungen in der Simulation, bessere Handy-Ansicht (`funde/UE2.md`, `LP2.md`, `SN1.md`, `HA1.md`, `KS5.md`, `PA1.md`).
