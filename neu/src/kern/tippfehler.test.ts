@@ -58,6 +58,12 @@ describe("offene Antworten", () => {
   it("das Fachwort selbst trifft weiter", () => {
     for (const [a, b] of [["http ok", "http"], ["Router tauschen", "Router"], ["zwei Servern", "Server"], ["symmetrische Verfahren", "symmetrisch"], ["HTTPS", "https"], ["die Rechte stimmen", "Berechtigungen"], ["zwei Rechnern", "Rechner"]] as const) expect(trifft(a, b), a).toBe(true);
   });
+  it("„nicht“ am Ende eines Satzes oder Teilsatzes verneint nicht das naechste Wort", () => {
+    for (const s of ["Sonst klappt es nicht. Werkzeug muss er bezahlen", "Allein geht es nicht, Werkzeug braucht man auch", "Geht das nicht? Werkzeug hilft"]) expect(trifft(s, "Werkzeug"), s).toBe(true);
+    for (const s of ["nicht Werkzeug", "nicht.Werkzeug", "Das ist kein Werkzeug", "Man braucht keine Werkzeuge. Hammer reicht"]) expect(trifft(s, "Werkzeug"), s).toBe(false);
+    schalteSchreibregel(false);
+    expect(trifft("Sonst klappt es nicht. Werkzeug muss er bezahlen", "Werkzeug")).toBe(false);
+  });
   it("eine verschriebene Verneinung bleibt eine Verneinung", () => {
     for (const n of ["nicht", "nciht", "nihct", "nich", "keine", "kiene", "keien", "ohne", "ohen", "nichr", "kene", "ohme"]) expect(trifft(`Die Daten sind ${n} Verschlüsselung`, "Verschlüsselung"), n).toBe(false);
     for (const w of ["nicht", "keine", "ohne", "sicht", "klein", "eine", "seine"]) expect(istVerneinungstippfehler(w), w).toBe(false);

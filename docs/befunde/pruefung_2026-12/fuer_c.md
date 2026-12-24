@@ -167,3 +167,4 @@ Eine Zeile je Punkt: Paket, Datei, was fehlt. Kontroll-Pakete arbeiten die Liste
 - Z482 (Ergebnis- und Zahlenfeld, zu Z481): weitere gemessene Fälle, die als falsch gelten: „0,75 Pnukte“ (M02-985), „ca 24,49%“ (M02-986), „Bezugspreis 1529,10 EUR“ (M02-101), „Leasing ist um 1000 EUR teurer“ (M03-009) und „so 6,6“ im Typ felder (M02-990). Gleiche Lösung wie bei Z481.
 - Z409: `tippfehler.ts` um das Paar Rechte und Rechner ergänzt, `v2/` nicht neu gebaut. KZ3 baut.
 - Z409, aus Z486: „keine Lizenskosten“ und „keine Lizens“ (M04-114) machen `verwechslung.pool.test.ts` rot (3 Paare: „Lizenzkosten“ gilt als Schreibfehler von „Lizenskosten“). Gleiche Bedeutung, kein falscher Treffer. Vorschlag: beide Einträge streichen und die Schreibweise mit s im Bewerter als Schreibfehler von „Lizenz“ behandeln, dann M04-114 neu messen.
+- Z413: `freitext.ts` (Trennmarke nach „nicht“ am Satzende) geändert, `v2/` nicht neu gebaut. KZ3 baut.

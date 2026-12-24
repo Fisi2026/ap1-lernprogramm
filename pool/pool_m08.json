@@ -3148,6 +3148,7 @@
        [
          "keine Zinsen",
          "ohne Zinsen",
+         "ohne Zins",
          "keine festen Zinsen",
          "keinen Zins",
          "keine Zins",
@@ -3634,9 +3635,9 @@
     "typ": "freitext",
     "schwierigkeit": 2,
     "frage": "Metallbau-Handwerker Hoffmann betreibt seit Jahren einen kleinen Ein-Mann-Betrieb ohne kaufmännische Buchführung, ohne Lager und ohne Mitarbeiter. Im Handelsregister steht er nicht. Prüfe, ob Hoffmann Kaufmann im Sinne des HGB ist, und begründe dein Ergebnis. Erläutere auch, ob und wie er Kaufmann werden könnte.",
-    "musterloesung": "Hoffmann ist grundsätzlich kein Istkaufmann nach § 1 HGB, weil sein Betrieb nach Art und Umfang keinen in kaufmännischer Weise eingerichteten Geschäftsbetrieb erfordert. Dass Lager und Mitarbeiter fehlen und er ohne kaufmännische Buchführung auskommt, spricht dafür, dass keine kaufmännische Einrichtung erforderlich ist; sein Betrieb ist deshalb ein Kleingewerbe. Er könnte sich jedoch freiwillig als Kannkaufmann nach § 2 HGB ins Handelsregister eintragen lassen; diese Eintragung wirkt konstitutiv, das heißt, er wird erst durch die Eintragung zum Kaufmann. Solange Hoffmann keine Eintragung vornimmt, bleibt er Nichtkaufmann und unterliegt nicht den Sonderregeln des HGB.",
+    "musterloesung": "Hoffmann ist grundsätzlich kein Istkaufmann nach § 1 HGB, weil sein Betrieb nach Art und Umfang keinen in kaufmännischer Weise eingerichteten Geschäftsbetrieb erfordert. Dass Lager und Mitarbeiter fehlen und er ohne kaufmännische Buchführung auskommt, spricht dafür, dass keine kaufmännische Einrichtung erforderlich ist; sein Betrieb ist deshalb ein Kleingewerbe. Er könnte sich jedoch freiwillig als Kannkaufmann nach § 2 HGB ins Handelsregister eintragen lassen; diese Eintragung wirkt konstitutiv, das heißt, er wird erst durch die Eintragung zum Kaufmann. Wächst der Betrieb so weit, dass er eine kaufmännische Einrichtung erfordert, wird Hoffmann auch ohne Eintragung Istkaufmann (§ 1 Abs. 2 HGB). Solange er sich weder eintragen lässt noch so weit wächst, bleibt er Nichtkaufmann und unterliegt nicht den Sonderregeln des HGB.",
     "erklaerungKurz": "Sein Betrieb erfordert keine kaufmännische Organisation: Hoffmann ist kein Istkaufmann, sondern Kleingewerbetreibender; erst eine freiwillige Eintragung als Kannkaufmann (§ 2 HGB) würde ihn zum Kaufmann machen.",
-    "erklaerungLang": "§ 1 HGB macht die Kaufmannseigenschaft eines Gewerbetreibenden davon abhängig, ob sein Betrieb nach Art und Umfang eine kaufmännische Einrichtung erfordert, etwa Buchführung, Lagerhaltung oder Personal. Fehlen diese Merkmale wie hier, spricht die Gesamtbetrachtung für ein Kleingewerbe; Hoffmann ist damit kein Istkaufmann. Nach § 2 HGB kann sich ein Kleingewerbetreibender aber freiwillig ins Handelsregister eintragen lassen und wird dadurch Kannkaufmann. Diese Eintragung wirkt konstitutiv, das heißt rechtsbegründend – ohne Eintragung bleibt Hoffmann Nichtkaufmann.",
+    "erklaerungLang": "§ 1 HGB macht die Kaufmannseigenschaft eines Gewerbetreibenden davon abhängig, ob sein Betrieb nach Art und Umfang eine kaufmännische Einrichtung erfordert, etwa Buchführung, Lagerhaltung oder Personal. Fehlen diese Merkmale wie hier, spricht die Gesamtbetrachtung für ein Kleingewerbe; Hoffmann ist damit kein Istkaufmann. Nach § 2 HGB kann sich ein Kleingewerbetreibender aber freiwillig ins Handelsregister eintragen lassen und wird dadurch Kannkaufmann. Diese Eintragung wirkt konstitutiv, das heißt rechtsbegründend. Ohne Eintragung bleibt Hoffmann Nichtkaufmann, solange sein Betrieb keine kaufmännische Einrichtung erfordert.",
     "verweis": "Modul 08, Abschnitt 8.7 – Der Kannkaufmann (HGB §§ 1–7)",
     "schluesselbegriffe": {
       "pflicht": [
@@ -3652,6 +3653,8 @@
           "kein Vollkaufmann",
           "keine Kaufmannseigenschaft",
           "Nichtkaufmann",
+          "erst ab dem Eintrag",
+          "erst ab der Eintragung",
           "kein Muss-Kaufmann",
           "kein Kaufmann laut",
           "kein Kaufmann im Sinne"
@@ -3809,7 +3812,8 @@
          "kein kleines",
          "keine Kleingewerbetreibende",
          "Umfang",
-         "Art und Umfang"
+         "Art und Umfang",
+         "eingerichteter Geschäftsbetrieb"
        ],
        [
          "ist Istkauffrau",
@@ -3842,7 +3846,9 @@
          "daher Istkauffrau",
          "deshalb Istkauffrau",
          "Ergebnis Istkauffrau",
-         "ja Istkauffrau"
+         "ja Istkauffrau",
+         "Frau Meyer Istkauffrau",
+         "Meyer ist Istkauffrau"
        ],
        [
          "deklaratorisch",
@@ -4298,7 +4304,9 @@
           "über die Preise",
           "über den Preis",
           "gar nicht günstiger",
-          "nicht günstiger"
+          "nicht günstiger",
+          "nicht nachprüfbar",
+          "nicht überprüfbar"
         ]
       ],
       "kuer": [
@@ -4430,7 +4438,8 @@
          "auch privat",
          "auch das private",
          "auch sein privates",
-         "gesamte Vermögen"
+         "gesamte Vermögen",
+         "Geschäft gehört"
        ]
      ],
      "kuer": [
@@ -5283,6 +5292,8 @@
       "bittet um ein Angebot",
       "Information über Preise",
       "Informationen über Preise",
+      "Aufforderung Angebot",
+      "zur Angebotsabgabe",
       "nur mal fragen"
      ],
      [

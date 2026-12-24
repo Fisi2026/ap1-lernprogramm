@@ -84,6 +84,12 @@ function ohneVerneinung<T>(f: () => T): T {
   try { return f(); } finally { schalteVerneinung(vorher); }
 }
 
+/** Der Text fuer den Vergleich, mit einer Trennmarke nach „nicht“ am Ende eines Satzes oder Teilsatzes: „Sonst klappt es nicht. Werkzeug
+    zahlt der Betrieb“ verneint das Werkzeug nicht (Z413). Nur „nicht“: in Stichworten wie „Zinsen: keine, Tilgung: keine“ gehoert „keine“ oft zum naechsten Wort. */
+function vergleichsText(s: string): string {
+  return " " + normFreitext(verneinungAn && schreibregel.an ? s.replace(/(\bnicht)[.,;!?]+(?=\s)/gi, "$1 xq") : s) + " ";
+}
+
 /** idx = Stelle des ersten Zeichens des Treffers in `text` (der mit einem Leerzeichen beginnt). */
 function unverneint(text: string, idx: number): boolean {
   if (!verneinungAn) return true;
@@ -322,7 +328,7 @@ export function gradeTeilpunkte(
   const sb = f.schluesselbegriffe ?? {};
   const pflicht = Array.isArray(sb.pflicht) ? sb.pflicht : [];
   const kuer = Array.isArray(sb.kuer) ? sb.kuer : [];
-  const antTextNorm = " " + normFreitext(antwort) + " ";
+  const antTextNorm = vergleichsText(String(antwort ?? ""));
   const tol = toleranzFreigabe(pflicht, kuer);
   /* A130 FT V1: die Verneinung gilt fuer PFLICHT-Begriffe. Kuer-Begriffe werden ohne sie gelesen: „ohne
      Kapitalbindung" ist dort oft die richtige Aussage (Musterloesungen M03-120, M07-302, M08-614 messen es). */
@@ -332,7 +338,7 @@ export function gradeTeilpunkte(
   const gefunden: string[] = [];
   const fehlendPflicht: string[] = [];
 
-  const pflichtTreffer = pflichtPruefer(antTextNorm, typeof f.musterloesung === "string" ? " " + normFreitext(f.musterloesung) + " " : "", tol);
+  const pflichtTreffer = pflichtPruefer(antTextNorm, typeof f.musterloesung === "string" ? vergleichsText(f.musterloesung) : "", tol);
   for (const b of pflicht) {
     if (pflichtTreffer(b)) { pTreffer++; gefunden.push(begriffLabel(b)); }
     else fehlendPflicht.push(begriffLabel(b));

@@ -188,3 +188,4 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **„Nennen Sie vier Pflichten“ mit vier festen Gruppen** (Z491: M08-610): Gibt es mehr richtige Nennungen als Gruppen, gilt eine richtige Antwort als unvollständig. Bei jeder Frage mit „mindestens n“ eine Antwort aus den seltener genannten Punkten messen. Poolweit noch nicht nachgesucht.
 - erledigt (Z409): M04-322 fragt jetzt auch nach Hostname und Dienst.
 - **Kurzes Synonym trifft über den Wortanfang ein Alltagswort** (Z409: „Berechtigungen“ hat das Synonym „rechte“, das traf „Rechner“ und „Rechnung“): Behoben. Unsinnige Antworten mit Alltagswörtern des Themas mitmessen. Andere kurze Synonyme noch nicht nachgesucht.
+- **„nicht“ am Satzende verneinte das nächste Wort** (Z413: M08-610): Behoben für „nicht“ mit Satzzeichen. „nie“, „keine“ und Zahlen nach Klammern gelten weiter wie vorher.

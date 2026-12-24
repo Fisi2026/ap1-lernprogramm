@@ -249,3 +249,4 @@
 - Z491, bekannte Grenze, vertauschte oder verdrehte Aussagen gelten als richtig: M08-011, M08-012, M08-112, M08-311, M08-353, M08-604. M08-312: Die verlangte praktische Folge wird nicht geprüft. Empfehlung: so lassen, auf der Freigabeseite nennen.
 - Z409, bekannte Grenzen (keine Entscheidung nötig), falsche Antwort bekommt volle Punkte vorgeschlagen: M04-303 (Seiten vertauscht), M04-322 (Reihenfolge oder Zweck der Befehle vertauscht).
 - Z409: M05-005 hat jetzt einen Kernpunkt für Ausstattung und Ergonomie; das ersetzt die Empfehlung „so lassen“ aus Z304. Verlangt bleiben 5 Nennungen.
+- Z413, bekannte Grenzen (keine Entscheidung nötig), falsche Antwort bekommt volle Punkte vorgeschlagen: M08-112, M08-311, M08-312 (Seiten vertauscht), M08-309 („Eigenkapitalquote sinkt“).
