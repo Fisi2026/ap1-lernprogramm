@@ -1325,7 +1325,7 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Die Hollmann Gerätebau GmbH setzt für VLAN 20 (Bereich 192.168.20.100–192.168.20.199) zwei DHCP-Server im Split-Scope 80/20 ein. Welche Aufteilung ist richtig?",
+    "frage": "Die Hollmann Gerätebau GmbH setzt für VLAN 20 (Bereich 192.168.20.100–192.168.20.199) zwei DHCP-Server im Split-Scope 80/20 ein; Server 1 ist der Hauptserver. Welche Aufteilung ist richtig?",
     "optionen": [
       "Server 1 vergibt .100–.179, Server 2 vergibt .180–.199",
       "Server 1 vergibt .100–.199, Server 2 ebenfalls .100–.199",
@@ -1340,7 +1340,7 @@
       "Die Adresse .180 läge in beiden Teilbereichen und könnte doppelt vergeben werden."
     ],
     "erklaerungKurz": "100 Adressen, 80 % = 80 Adressen (.100–.179) auf Server 1, 20 % = 20 Adressen (.180–.199) auf Server 2 – ohne Überschneidung.",
-    "erklaerungLang": "Beim Split-Scope legen beide Server denselben Bereich an und schließen jeweils den Teil des anderen aus.\n• Server 1: Ausschluss .180–.199, vergibt also .100–.179 (80 Adressen).\n• Server 2: Ausschluss .100–.179, vergibt also .180–.199 (20 Adressen).\n• Die Server gleichen sich nicht ab – deshalb dürfen sich die Teile nicht überschneiden.\n• Fällt Server 1 aus, reichen 20 Adressen nur für einen Teil der Clients.\nMerke: Split-Scope 80/20: getrennte Teilbereiche, keine Überschneidung, kein Abgleich.",
+    "erklaerungLang": "Beim Split-Scope legen beide Server denselben Bereich an und schließen jeweils den Teil des anderen aus.\n• Server 1: Ausschluss .180–.199, vergibt also .100–.179 (80 Adressen).\n• Server 2: Ausschluss .100–.179, vergibt also .180–.199 (20 Adressen).\n• Die Server gleichen sich nicht ab – deshalb dürfen sich die Teile nicht überschneiden.\n• Fällt Server 1 aus, können 20 Adressen zu wenig sein.\nMerke: Split-Scope 80/20: getrennte Teilbereiche, keine Überschneidung, kein Abgleich.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP im Betrieb (Relay, Bereich, Ausfallsicherheit)",
     "tipp": "Zähle erst alle Adressen, dabei zählt die erste mit. Prüfe dann jede Aufteilung auf das Verhältnis und auf doppelt vergebene Adressen.",
     "wissenspunkt": {
@@ -1440,7 +1440,7 @@
     "gebiet": "A3",
     "typ": "fehlersuche",
     "schwierigkeit": 3,
-    "frage": "Für das Fertigungs-VLAN 40 (192.168.40.0/24, Gateway auf dem Core-Switch 192.168.40.1) wurde ein DHCP-Bereich angelegt. Danach erreichen die Mess-Rechner zwar einander, aber keinen Server in VLAN 30. Klicke die fehlerhafte Zeile an.",
+    "frage": "Für das Fertigungs-VLAN 40 (192.168.40.0/24) wurde ein DHCP-Bereich angelegt. Danach erreichen die Mess-Rechner zwar einander, aber keinen Server in VLAN 30. Klicke die fehlerhafte Zeile an.",
     "zeilen": [
       "Bereich: 192.168.40.100 – 192.168.40.199",
       "Subnetzmaske: 255.255.255.0",
@@ -1449,7 +1449,7 @@
       "Lease-Zeit: 8 Stunden"
     ],
     "fehlerZeile": 2,
-    "erklaerungKurz": "Das Gateway muss im eigenen Netz liegen: für VLAN 40 ist es 192.168.40.1, nicht die Gateway-Adresse von VLAN 30.",
+    "erklaerungKurz": "Das Gateway muss im eigenen Netz liegen: für VLAN 40 also eine Adresse aus 192.168.40.0/24 (hier 192.168.40.1), nicht die Gateway-Adresse von VLAN 30.",
     "erklaerungLang": "Ein Client kann nur ein Gateway in seinem eigenen Netz direkt erreichen.\n• 192.168.30.1 liegt außerhalb von 192.168.40.0/24 – der Client kann es nicht per ARP auflösen.\n• Im selben VLAN klappt die Kommunikation, weil dafür kein Gateway nötig ist.\n• Der DNS-Server darf in einem anderen Netz liegen, er wird über das Gateway erreicht.\n• Richtig: Option 003 Router 192.168.40.1.\nMerke: Option 003 = Gateway im EIGENEN Netz des Bereichs.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP im Betrieb (Relay, Bereich, Ausfallsicherheit)",
     "tipp": "Was geht noch, was nicht mehr? Grenze ein, an welcher Stelle der Weg scheitert, und prüfe dann jede Zeile gegen das Netz von VLAN 40.",
@@ -1542,7 +1542,7 @@
     "gebiet": "A3",
     "typ": "reihenfolge",
     "schwierigkeit": 3,
-    "frage": "Bringen Sie die Stationen einer DHCP-Lease ohne erreichbaren Server in die richtige zeitliche Reihenfolge.",
+    "frage": "Ein Windows-Client erhält eine Adresse; kurz danach fällt der einzige DHCP-Server dauerhaft aus. Bringen Sie die Stationen der Lease in die richtige zeitliche Reihenfolge.",
     "schritte": [
       "Acknowledge: der Client erhält Adresse und Lease-Zeit",
       "Bei 50 % der Lease (T1): Request per Unicast an den eigenen Server",
@@ -1678,7 +1678,7 @@
     "schwierigkeit": 3,
     "frage": "Ein Notebook zeigt 169.254.40.9. Der Support führt „ipconfig /release“ und danach „ipconfig /renew“ aus; /renew meldet nach einiger Zeit einen Fehler, die Adresse bleibt 169.254.40.9. Welche Schlussfolgerung ist richtig?",
     "optionen": [
-      "Der Client erreicht keinen DHCP-Server – Kabel, Port, VLAN oder Relay prüfen",
+      "Der Client bekommt kein Angebot – Kabel, Port, VLAN, Relay und DHCP-Server prüfen",
       "Der DNS-Server ist ausgefallen – deshalb kann der Client keine Adresse beziehen",
       "Die Lease ist noch gültig – /renew darf vor Ablauf nichts ändern",
       "Die Subnetzmaske ist falsch – /renew scheitert, bis sie korrigiert ist"
@@ -1688,10 +1688,10 @@
       "",
       "DHCP funktioniert ohne DNS; eine Adresse würde der Client trotzdem erhalten.",
       "Mit 169.254.x.x gibt es keine gültige Lease; /renew fordert dann eine neue an.",
-      "169.254.x.x mit fehlschlagendem /renew zeigt: Der Client erreicht keinen DHCP-Server; an der Maske liegt das nicht."
+      "169.254.x.x mit fehlschlagendem /renew zeigt: Der Client bekommt kein Angebot von einem DHCP-Server; an der Maske liegt das nicht."
     ],
-    "erklaerungKurz": "Bleibt nach /renew 169.254.x.x, hat kein DHCP-Server geantwortet – Fehler auf dem Weg zum Server oder am Server.",
-    "erklaerungLang": "/release und /renew sind die Client-Werkzeuge der DHCP-Fehlersuche.\n• /release gibt die Lease frei (DHCP-Release).\n• /renew startet eine neue Anfrage; ohne Antwort folgt eine Fehlermeldung.\n• Prüfreihenfolge: Kabel und Link, Switchport und VLAN, Relay, DHCP-Server und freie Adressen im Bereich.\nMerke: /renew ohne Erfolg = kein DHCP-Server erreichbar.",
+    "erklaerungKurz": "Bleibt nach /renew 169.254.x.x, hat kein DHCP-Server eine Adresse angeboten – Fehler auf dem Weg zum Server oder am Server.",
+    "erklaerungLang": "/release und /renew sind die Client-Werkzeuge der DHCP-Fehlersuche.\n• /release gibt die Lease frei (DHCP-Release).\n• /renew startet eine neue Anfrage; ohne Antwort folgt eine Fehlermeldung.\n• Prüfreihenfolge: Kabel und Link, Switchport und VLAN, Relay, DHCP-Server und freie Adressen im Bereich.\nMerke: /renew ohne Erfolg = kein Angebot: Server nicht erreichbar oder Bereich erschöpft.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP im Betrieb – Fehlersuche am Client",
     "tipp": "Woher stammt eine Adresse, die mit 169.254 beginnt? Und was bedeutet es, wenn der neue Versuch daran nichts ändert?",
     "wissenspunkt": {
@@ -2023,7 +2023,7 @@
     "gebiet": "A3",
     "typ": "szenario2",
     "schwierigkeit": 3,
-    "frage": "Die Hollmann Gerätebau GmbH hat die Fertigung neu verkabelt. Seitdem melden alle Mess-Rechner in VLAN 40: kein Zugriff auf die Server. In der Verwaltung (VLAN 20) funktioniert alles. Du übernimmst das Ticket im 2nd Level.",
+    "frage": "Die Hollmann Gerätebau GmbH hat die Fertigung in das neue VLAN 40 mit eigener Schnittstelle auf dem Core-Switch verlegt. Seitdem melden alle Mess-Rechner in VLAN 40: kein Zugriff auf die Server. In der Verwaltung (VLAN 20) funktioniert alles. Du übernimmst das Ticket im 2nd Level.",
     "schritt1": {
       "frage": "Ein Mess-Rechner zeigt in ipconfig /all die Adresse 169.254.88.4. Was folgt daraus?",
       "optionen": [

@@ -3323,3 +3323,41 @@ M04-308	bestaetigt	Z431: Zwischentabelle mit zwei Fremdschlüsseln; ein Fremdsch
 M04-310	bestaetigt	Z431: Copyleft bei Weitergabe; Verkauf ohne Quellcode träfe auf MIT zu, nicht auf die GPL.
 M04-311	bestaetigt	Z431: Fünf Lizenzmodelle, jedes Merkmal passt genau einmal; Freeware ist kostenlos, aber nicht offen.
 M04-312	berichtigt	Z431: Erklärung sagte, nur geänderte Weitergabe löse Pflichten aus; auch die unveränderte verlangt den Quellcode.
+M04-313	bestaetigt	Z432: PSK mit gemeinsamem Schlüssel gegen Anmeldung je Nutzer über RADIUS; Tempo und Verschlüsselung unterscheiden beide nicht.
+M04-314	bestaetigt	Z432: Tunnel, Teil, Netzwerke: Jede andere Auswahl ergibt in ihrer Lücke einen falschen Satz.
+M04-315	bestaetigt	Z432: AES schützt die Daten, Diffie-Hellman vereinbart den Schlüssel; Base64 verschlüsselt nicht, bei Blowfish sind die Rollen vertauscht.
+M04-318	bestaetigt	Z432: Nach abgelaufener Lease 169.254.0.0/16, nur lokal nutzbar; die anderen Bereiche sind Loopback oder privat.
+M04-319	berichtigt	Z432: Zwei falsche Antworten nannten ihren Mangel selbst, nur die Lösung hatte Beispieladressen.
+M04-320	bestaetigt	Z432: Nur ipconfig und ifconfig zeigen die eigene Konfiguration, die anderen Routingtabelle, ARP-Tabelle oder Erreichbarkeit.
+M04-321	berichtigt	Z432: Drei zu pauschale Sätze zu ping, tracert und nslookup in der Langerklärung berichtigt.
+M04-401	bestaetigt	Z432: Die drei Bereiche der RFC 1918 mit ihren Masken nachgerechnet; der Zusatz Link-Local bleibt wegen der Längenregel.
+M04-402	bestaetigt	Z432: Adresse, Gateway, DNS und Lease-Dauer kommen vom DHCP-Server, Verschlüsselung und Firewall-Regeln nicht.
+M04-438	bestaetigt	Z432: Von der eigenen Konfiguration über Gateway und externe Adresse zur Namensauflösung, jeder Schritt setzt den vorigen voraus.
+M04-439	berichtigt	Z432: Treiber und Updates waren vertauschbar, jetzt steht der fehlende Netzwerk-Treiber im Fragetext.
+M04-461	bestaetigt	Z432: Lastenheft vom Auftraggeber, Pflichtenheft vom Auftragnehmer, Umsetzung verbindlich; keine zweite Belegung passt.
+M04-462	bestaetigt	Z432: Erstes Byte 10, 192 und 127 gegen die Klassenbereiche gehalten; 172 und 128 wären Klasse B, 224 Klasse D.
+M04-485	berichtigt	Z432: „Teilen sich dasselbe Objekt“ war vertretbar, weil ein Auto-Objekt auch ein Fahrzeug-Objekt ist.
+M04-486	berichtigt	Z432: Leserichtung ergänzt, sonst war N:1 ebenso richtig.
+M04-505	bestaetigt	Z432: 755 setzt das Ausführungsrecht, .htaccess ist eine Konfigurationsdatei; die beiden Zeilen mit 644 sind richtig.
+M04-507	bestaetigt	Z432: Die Ausgabe steht vor Startwert und Schleife; die übrigen Zeilen ergeben 55.
+M04-516	berichtigt	Z432: A und CNAME für www schließen sich aus; ohne Vorgabe war auch Zeile 2 als Fehler vertretbar.
+M04-573	bestaetigt	Z432: Zeitachse nachgerechnet: Lease von 11:00 bis 19:00, T1 um 15:30, Ausfall bis 17:00.
+M04-574	berichtigt	Z432: Server 1 als Hauptserver benannt, sonst war auch die umgekehrte Aufteilung 80/20.
+M04-575	bestaetigt	Z432: Zahl der aktiven Server und Abgleich trennen alle vier Verfahren, der überzählige Text passt zu keinem.
+M04-577	berichtigt	Z432: Das richtige Gateway stand im Fragetext, der Vergleich mit Zeile 3 genügte.
+M04-578	bestaetigt	Z432: Der angezeigte DHCP-Server 192.168.0.1 gehört nicht zur Firma; Relay, Ausfall und APIPA ergäben andere Adressen.
+M04-580	berichtigt	Z432: „Ohne erreichbaren Server“ widersprach dem Acknowledge, jetzt fällt der Server nach der Vergabe aus.
+M04-582	bestaetigt	Z432: Broadcast vom Client, Unicast zum Server, eigene Schnittstelle als giaddr; 192.168.30.10 ist der Server selbst.
+M04-583	berichtigt	Z432: „Erreicht keinen DHCP-Server“ war zu eng, auch ein erschöpfter Bereich endet bei 169.254.
+M04-586	bestaetigt	Z432: Router Advertisement plus selbst gebildete Interface-ID ist SLAAC; APIPA gehört zu IPv4.
+M04-591	bestaetigt	Z432: Nur der Core-Switch hat Schnittstellen in VLAN 10 und 40 und routet; Bild und Buchstaben passen.
+M04-592	berichtigt	Z432: Neue Verkabelung erklärte keinen fehlenden Relay, jetzt wurde VLAN 40 neu eingerichtet.
+M04-593	bestaetigt	Z432: Failover mit Lastenausgleich eindeutig; in Schritt 1 ist „neu gestartet“ ungenau, siehe offen.md.
+M04-703	bestaetigt	Z432: Alle sechs Aussagen einzeln geprüft: Freeware ist nicht quelloffen, § 29 UrhG schließt den Verkauf des Urheberrechts aus.
+M04-732	bestaetigt	Z432: „Fehler 37“ erklärt sich nicht selbst; die drei anderen Grundsätze betreffen Aufwand, Ablauf und Anpassung.
+M04-733	bestaetigt	Z432: Kontrast, Tastatur und Alternativtext helfen, reine Farbcodierung und feste Kleinschrift schaden.
+M04-751	berichtigt	Z432: i läuft von 0 bis 10, also elf Durchläufe; „Abbruchbedingung“ in der Erklärung war der falsche Begriff.
+M04-752	berichtigt	Z432: Alle drei falschen Antworten widersprachen mit ihrer Begründung dem Fragetext, jetzt entscheiden Raute und Multiplizität.
+M04-800	bestaetigt	Z432: Musterlösung mit 4,5 von 4,5 Punkten gemessen, Akteure und Linien folgen direkt aus dem Text.
+M04-801	bestaetigt	Z432: Musterlösung 6 von 6, verdrehter extend-Pfeil verliert gemessen einen Punkt.
+M04-872	bestaetigt	Z432: Neun Schreibweisen der Bedingungen gemessen, richtige zählen voll; vertauschte Bedingungen siehe fuer_c.md.
