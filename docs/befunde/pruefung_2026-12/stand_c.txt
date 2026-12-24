@@ -83,7 +83,7 @@ Z489	Sprache	fertig	2	Tippfehler und holprige Saetze in Antworten (Abschnitt 14)
 KZ3	Kontrolle	fertig	1	voller check.sh samt Bau v2/, Falsch-Probe, beide Testsaetze (Abschnitt 14)	check.sh voll grün mit 4912 Tests, v2/ gebaut; Falsch-Probe ohne neue Treffer (2 Ausnahmen), beide Testsätze unverändert; 18 Änderungen an Bewertern und Listen aus fuer_c.md, Rest für KE2
 EF1	Endpruefung	fertig	1	30 absichtliche Fehler in eine Wegwerf-Kopie, Trefferquote der Pruefungen messen (Abschnitt 11)	30 Fehler eingepflanzt, 28 gefunden: Fragen automatisch 3, Pruefer 14 von 15; Code automatisch 11, Pruefer 14 von 15; 4 Luecken mit Tests geschlossen, 5 Fragen berichtigt
 EA1	Endpruefung	fertig	1	Frischer Pruefer 1: ganzer geaenderter Code (Abschnitt 11)	4 frische Prüfer über 195 Dateien: 22 Funde, keiner schwer, keine Sicherheitslücke; 21 behoben, 28 neue Tests, 1 Entscheidung offen (Themen in der Simulation)
-EP1	Endpruefung	offen	0	Alles durchspielen am PC: jeder Bereich, jeder Fragetyp, jeder Knopf (Abschnitt 11)	-
+EP1	Endpruefung	offen	1	Alles durchspielen am PC: jeder Bereich, jeder Fragetyp, jeder Knopf (Abschnitt 11)	-
 KE2	Kontrolle	offen	0	Abschnitt 5 ganz: Funde der Endpruefung aus fuer_c.md einarbeiten, v2/ neu bauen, geaenderte Stellen erneut durchspielen	-
 LG1	Livegang	offen	0	Probe fuer den Livegang, Plan in Teilschritten, Rueckweg, Checkliste danach: livegang.md (Abschnitt 10, 11)	-
 FS1	Freigabe	offen	0	Freigabeseite freigabe.html mit vorher und nachher, oben Ampel je Bereich (Abschnitt 8, 11)	-
