@@ -44,7 +44,7 @@ const NICHT_MIT_SUDO: ReadonlySet<string> = new Set([
   "chkdsk", "getmac", "gpresult", "gpupdate", "ipconfig", "nbtstat", "pathping", "sfc", "systeminfo", "taskkill", "tasklist", "tracert",
 ]);
 export function befehlSchluessel(s: unknown, mitAnzahl = false): string {
-  const roh = nbtstatSchalter(String(s ?? "")).trim().toLowerCase().replace(/\s+/g, " ").replace(/'/g, '"')
+  const roh = grosseSchalter(nbtstatSchalter(String(s ?? ""))).trim().toLowerCase().replace(/\s+/g, " ").replace(/'/g, '"')
     .replace(/((?:[0-9]+\.){3}[0-9]+) ?\/ ?([0-9]+)(?= |$)/g, "$1/$2");   /* Netzmaske: `192.168.1.5 / 24` = `192.168.1.5/24` */
   return roh.split("|").map((teil) => {
     const [kopf, ...t] = trenneSchalter(ohneSudo(teil.trim())).split(" ").filter(Boolean);
@@ -73,6 +73,19 @@ function ohneSudo(teil: string): string {
 function nbtstatSchalter(s: string): string {
   return s.replace(/(^|\|)\s*nbtstat\b[^|]*/gi, (teil) => teil.replace(/(^\|?\s*\S*?|\s)([-/])([A-Z]+)(?=\s|$)/g, "$1$2gross-$3"));
 }
+/** KZ3 (Z418, Z487): Bei diesen Linux-Befehlen heisst ein grosser Schalter etwas anderes als der kleine (`grep -I` ist nicht `grep -i`,
+    `ls -L` nicht `ls -l`, `chmod -r` nimmt Leserechte); jeder grosse Buchstabe wird deshalb gekennzeichnet. Ausnahmen: `GLEICH_GROSS`. */
+const GROSS_ZAEHLT = /^(?:sudo\s+)?(cat|chgrp|chmod|chown|cp|df|du|grep|head|ls|mkdir|mv|ps|pwd|rm|ss|tail|tar|uname)$/i;
+/** `rm -R` = `rm -r`, `cp -R` = `cp -r`. */
+const GLEICH_GROSS: Readonly<Record<string, string>> = { rm: "R", cp: "R", grep: "R" };
+function grosseSchalter(s: string): string {
+  return s.split("|").map((teil) => {
+    const befehl = GROSS_ZAEHLT.exec(/^\s*(?:sudo\s+)?\S+/i.exec(teil)?.[0].trim() ?? "")?.[1]?.toLowerCase();
+    if (befehl === undefined || /^\s*[A-Z]{2,}(?![a-z])/.test(teil)) return teil;   // alles gross getippt: die Schreibung sagt nichts
+    return teil.replace(/(\s)-([A-Za-z]+)(?=\s|$)/g, (_g, vor: string, b: string) =>
+      vor + "-" + b.replace(/[A-Z]/g, (c) => (GLEICH_GROSS[befehl] === c ? c : `${c}^`)));
+  }).join("|");
+}
 /** Ohne Leerzeichen getippter Schalter, wie Windows ihn annimmt: `ipconfig/all`, `cd/`, `chkdsk c:/f/r` (nur chkdsk trennt
     auch dahinter, `taskkill /f/pid 1` lehnt Windows ab). Ein Pfad klebt nie (`cat/etc/hosts` sucht die Shell als Programm). */
 function trenneSchalter(teil: string): string {
@@ -84,6 +97,7 @@ function trenneSchalter(teil: string): string {
 /* A139 (15.12.2026, Nutzer-Entscheid „Beheben“): Schalter behalten den Schraegstrich – „ipconfig /all/“, „ls -l/“ sind falsch. */
 function ohneEndSchraegstrich(w: string, windows: boolean): string {
   if (w.startsWith("-") || (windows && w.startsWith("/"))) return w;
+  if (/\/?[^/]+\.(?:txt|log|conf|cfg|csv|sh|bak)\/+$/.test(w)) return w;   /* KZ3 (Z487): hinter einer Datei scheitert der Befehl */
   return w.length > 1 && /[^/]\/+$/.test(w) ? w.replace(/\/+$/, "") : w;
 }
 /** Anzahl-Schalter von `ping`: `-n4`/`-c4` oder `-n 4`/`/n 4`: null = keiner; sonst die Schalter (nur bei mitAnzahl,
@@ -94,14 +108,17 @@ function anzahlSchalter(w: string, naechstes: string, mitAnzahl: boolean): { sch
   if (/^[-/][nc]$/.test(w) && /^[0-9]+$/.test(naechstes)) return { schalter: mitAnzahl ? ["-" + w.slice(1) + ":" + naechstes] : [], woerter: 2 };
   return null;
 }
+/** KZ3 (Z487): Diese langen Schalter haben nie einen eigenen Wert und sind darum frei verschiebbar (`rm --force --recursive x`). */
+const LANG_OHNE_WERT: ReadonlySet<string> = new Set(["--all", "--force", "--human-readable", "--interactive", "--no-pager", "--parents", "--recursive", "--verbose"]);
+const langschalter = (w: string): string[] | null => (LANG_OHNE_WERT.has(w) ? [w] : null);
 /** Wort → Schalter, null = Argument. Zerlegt (`-al` = `-a -l`) wird nur ein `-`-Buendel eines Linux-Befehls und bei
     `netstat` (`-an` = `-a -n`, auch Windows); Wortschalter (`/all`, `-name`) bleiben ganz – vertauschte Buchstaben sind falsch. */
 function schalterAus(befehl: string, w: string): string[] | null {
   const windows = WINDOWS_BEFEHLE.has(befehl);
-  if (!(windows ? /^[-/][a-z?][a-z0-9-]*$/ : /^-[a-z?][a-z0-9-]*$/).test(w)) return null;
+  if (!(windows ? /^[-/][a-z?][a-z0-9-]*$/ : /^-[a-z?][a-z0-9^-]*$/).test(w)) return langschalter(w);
   const n = w.slice(1);
   const buendel = befehl === "netstat" || !(windows || WORT_BEFEHLE.has(befehl));
-  return buendel && /^[a-z]+$/.test(n) ? n.split("").map((c) => "-" + c) : ["-" + n];
+  return buendel && /^(?:[a-z]\^?)+$/.test(n) ? n.match(/[a-z]\^?/g)!.map((c) => "-" + c) : ["-" + n];
 }
 /** Argument je Befehl gleichgesetzt: `chmod 0755` = `755`, `sshd.service` = `sshd`, nmcli-Objekt Kurz = Lang. */
 function argumentNorm(befehl: string, w: string, erstes: boolean): string {

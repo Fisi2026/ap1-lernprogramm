@@ -14,18 +14,18 @@ import { toleranzFuer } from "../zahlen.ts";
 import { istHalbePunkte } from "./punkteliste.ts";
 import { lage, liesZeilen, zahlText, type Lage, type Zeile } from "./rechenweg_zeile.ts";
 import type { Need, ElementUrteil, NeuFrage, NeuTyp } from "./vertrag.ts";
-import { ohneWorte, saubereZahl } from "./zahlfeld.ts";
+import { betragLesbar, einzigeZahl, ohneWorte, saubereZahl } from "./zahlfeld.ts";
 
 interface Schritt { id: string; punkte: number; wert: number; tol: number; folge?: string; gleich?: string }
 const ID = /^[A-Za-z_][A-Za-z0-9_]*$/;
 /* Notbremse je Weg (Knoten der Suche); erreicht nur bei vielen Schritten, mit denen andere rechnen, UND vielen Zeilen. */
 const GRENZE = 50_000;
 
-/** Ohne eigene `toleranz`: 1 Cent, bei Werten mit zwei Nachkommastellen nur die Rundung (7,46 ist nicht 7,45; Z400). */
-const vorgabe = (wert: number): number => (Number.isInteger(Math.round(wert * 1e7) / 1e6) ? toleranzFuer() : toleranzFuer() / 2);
+/** Ohne eigene `toleranz` nur die Rundung auf zwei Stellen: 7,46 ist nicht 7,45 (Z400), 17,99 Tage sind nicht 18 (KZ3). */
+const VORGABE = toleranzFuer() / 2;
 function schritt(roh: unknown): Schritt | null {
   if (!istObjekt(roh) || !istText(roh.id) || !istZahl(roh.wert) || !istZahl(roh.punkte)) return null;
-  return { id: roh.id, punkte: roh.punkte, wert: roh.wert, tol: istZahl(roh.toleranz) ? roh.toleranz : vorgabe(roh.wert),
+  return { id: roh.id, punkte: roh.punkte, wert: roh.wert, tol: istZahl(roh.toleranz) ? roh.toleranz : VORGABE,
     ...(istText(roh.folge) ? { folge: roh.folge } : {}) };
 }
 const zwischen = (f: NeuFrage): Schritt[] => (Array.isArray(f.zwischen) ? f.zwischen.map(schritt).filter((s) => s !== null) : []);
@@ -235,12 +235,12 @@ function bewerte(frage: NeuFrage, werte: unknown): ElementUrteil[] {
   const w = leseWerte(werte);
   const zeilen = liesZeilen(w.zeilen.slice(0, 40));
   /* BR8: „0,4 Punkte (B gewinnt)“ – die Erlaeuterung in Klammern kann richtig oder falsch sein, der Lerner bestaetigt. */
-  const ohneKlammer = w.ergebnis.replace(/\s*\([^()]*\)\s*$/, "");
+  const ohneKlammer = betragLesbar(w.ergebnis).replace(/\s*\([^()]*\)\s*$/, "");
   const lies = (t: string): number | null => (t.trim() === "" ? null : saubereZahl(t, einheit(frage)));
   const glatt = lies(ohneKlammer);
   /* KZ1: „GP = 4 Tage“, „620 € teurer“ – ebenso nur zum Bestaetigen. */
-  const erg = glatt ?? lies(ohneWorte(ohneKlammer));
-  const zusatz = ohneKlammer !== w.ergebnis ? "Die Erläuterung in Klammern" : glatt === null ? "Die Worte neben der Zahl" : "";
+  const erg = glatt ?? lies(ohneWorte(ohneKlammer)) ?? lies(einzigeZahl(ohneWorte(ohneKlammer), einheit(frage)));
+  const zusatz = /\([^()]*\)\s*$/.test(w.ergebnis) ? "Die Erläuterung in Klammern" : glatt === null ? "Die Worte neben der Zahl" : "";
   const beste = besterWeg(frage, zeilen, erg, ergId);
   const u = beste?.urteile ?? new Map<string, Urteil>();
   schlageGenannteVor(frage, u, zeilen, gesperrte(frage, erg, beste));

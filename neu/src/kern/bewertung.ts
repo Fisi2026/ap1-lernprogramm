@@ -382,7 +382,14 @@ export function gradeTrace(frage: BewertbareFrage, eingaben: unknown): boolean {
       row.every((cell, c) => gradeLuecke([String(cell)], z[c]));
   });
 }
+/** KZ3 (Z418): `ping -c 4` scheitert unter Windows, `ping -n 4` meint unter Linux etwas anderes. Kennt die Loesung nur den einen Schalter, zaehlt der andere nicht. */
+function andererPing(a: { akzeptiert?: readonly unknown[] }, eingabe: unknown): boolean {
+  const art = (s: unknown): string => /^\s*(?:sudo\s+)?ping(?:\.exe)?\s(?:.*\s)?[-/]([nc])\s*\d+(?:\s|$)/i.exec(String(s ?? ""))?.[1]?.toLowerCase() ?? "";
+  const ist = art(eingabe), soll = new Set((a.akzeptiert ?? []).map(art).filter((x) => x !== ""));
+  return ist !== "" && soll.size > 0 && !soll.has(ist);
+}
 function konsoleZeile(a: { akzeptiert?: readonly unknown[] }, eingabe: unknown): boolean {
+  if (andererPing(a, eingabe)) return false;
   const k = befehlSchluessel(eingabe);
   const kA = befehlSchluessel(eingabe, true);
   return (a.akzeptiert ?? []).some((ok) => {

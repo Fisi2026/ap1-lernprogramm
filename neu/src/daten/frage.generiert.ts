@@ -407,6 +407,7 @@ format: ("ipv4" | "ipv6" | "cidr" | "mac" | "port")
  * @minItems 1
  */
 loesung: string[]
+genau?: boolean
 })[][]
 zeilenFrei?: boolean
 nennungen?: number

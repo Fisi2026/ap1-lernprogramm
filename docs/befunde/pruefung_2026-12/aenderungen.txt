@@ -5531,3 +5531,21 @@ zeit	paket	id	art	feld	vorher	nachher	grund	beleg
 2026-12-24T06:32Z	Z441	M08-700	text	optionen	Die Ausbildungsvergütung ist eine freiwillige Leistung des Betriebs	Die Probezeit darf im Vertrag frei auf bis zu sechs Monate festgelegt werden	War das genaue Gegenteil einer richtigen Antwort, das Paar verriet die Lösung	lehren.md (Z428)
 2026-12-24T06:32Z	Z441	M08-700	text	distraktorErklaerungen	Die Zahlung einer angemessenen Vergütung ist eine gesetzliche Pflicht des Ausbildungsbetriebs, keine freiwillige Leistung.	Die Probezeit muss mindestens einen Monat und darf höchstens vier Monate dauern (§ 20 BBiG).	Passt zur neuen Antwort	M08-105 (1–4 Monate), Kurs 08, 8.1
 2026-12-24T06:32Z	Z441	M08-700	text	erklaerungLang	Warum „Die Ausbildungsvergütung ist eine freiwillige Leistung …“ nicht stimmt: Die Vergütung ist damit gerade keine freiwillige Leistung.	Warum „Die Probezeit darf im Vertrag frei …“ nicht stimmt: Die Probezeit dauert mindestens einen Monat und höchstens vier Monate (§ 20 BBiG).	Passt zur neuen Antwort	M08-105 (1–4 Monate), Kurs 08, 8.1
+2026-12-24T07:36Z	KZ3	rechenweg	app	Ergebnisfeld	„Tag 18“, „Gesamtkosten 10.800 Euro“, „1.530,- €“, „14 T€“, „120 v. H.“ galten als falsch	zum Bestätigen vorgeschlagen oder gelesen	richtige Schreibweise verlor Punkte	gemessen, neu/src/kern/kz3.test.ts
+2026-12-24T07:36Z	KZ3	rechenweg	app	Standardtoleranz	0,01 bei glatten Werten	0,005	17,99 statt 18 zählte voll	gemessen, neu/src/kern/kz3.test.ts
+2026-12-24T07:36Z	KZ3	rechenweg	app	Rechenzeile	„= 2,04 Prozent“ nicht lesbar	wie „%“	richtige Zeile verlor Punkte	gemessen, neu/src/kern/kz3.test.ts
+2026-12-24T07:36Z	KZ3	konsole	app	Schalter	große und kleine Schalter gleich, ping -c auch bei Windows	bei 21 Linux-Befehlen getrennt, ping nur mit dem Schalter des verlangten Systems	ls -L, grep -I und ping -c 4 unter Windows zählten	gemessen, neu/src/kern/kz3.test.ts
+2026-12-24T07:36Z	KZ3	konsole	app	lange Schalter	nach Reihenfolge verglichen	8 Schalter ohne eigenen Wert sind frei verschiebbar	rm --force --recursive galt als falsch	gemessen, neu/src/kern/kz3.test.ts
+2026-12-24T07:36Z	KZ3	konsole	app	Schrägstrich	hinter einer Datei überlesen	hinter .txt, .log, .conf, .cfg, .csv, .sh, .bak ein Fehler	der Befehl scheitert in echt	gemessen, neu/src/kern/kz3.test.ts
+2026-12-24T07:36Z	KZ3	freitext	app	Malzeichen	× fiel weg	wird als „mal“ gelesen	„Punkte plus Gewichtung“ zählte (M02-305)	gemessen, neu/src/kern/kz3.test.ts
+2026-12-24T07:36Z	KZ3	freitext	app	Falschlieferung	traf den Begriff „falsche Ware“	trifft nicht mehr	das Wort aus der Frage brachte Punkte (M07-215)	gemessen, neu/src/kern/kz3.test.ts
+2026-12-24T07:36Z	KZ3	freitext	app	Lizens	eigene Einträge in M04-114	als Schreibfehler von Lizenz gelesen	machte verwechslung.pool.test.ts rot	gemessen, neu/src/kern/kz3.test.ts
+2026-12-24T07:36Z	KZ3	diagramm	app	Bedingung an der Kante	vertauschte Bedingung wurde vorgeschlagen	kein Vorschlag, mit Grund	M04-872: 9 von 9 Punkten für vertauschte Wege	gemessen, neu/src/kern/kz3.test.ts
+2026-12-24T07:36Z	KZ3	code	app	Pseudocode	:=, &&, ||, ! nicht erkannt	gleich =, and, or, not; := in Bedingungen nicht	übliche Schreibweise galt als unklar	gemessen, neu/src/kern/kz3.test.ts
+2026-12-24T07:36Z	KZ3	diagramm_paletten.test.ts	regel	Erwartungswert	vertauschte Bedingungen: Vorschlag	kein Vorschlag	folgt aus der neuen Regel	gemessen, neu/src/kern/kz3.test.ts
+2026-12-24T07:36Z	KZ3	M04-992	bewertung	zeilen: v6, mac	abgeschriebene Adresse zählte	genau: true	„gekürzt“ und „mit Doppelpunkten“ sind verlangt	gemessen, funde/KZ3.md
+2026-12-24T07:36Z	KZ3	M04-114	bewertung	punkteliste p1	„keine Lizenskosten“, „keine Lizens“	gestrichen, der Bewerter liest die Schreibweise selbst	doppelt und Test rot	gemessen, funde/KZ3.md
+2026-12-24T07:36Z	KZ3	M04-983	bewertung	aufgaben akzeptiert	ls -lA fehlte	dazu: ls -lA, ls -lAh	große Schalter zählen jetzt getrennt	gemessen, funde/KZ3.md
+2026-12-24T07:36Z	KZ3	M04-987	bewertung	aufgaben akzeptiert	ps -eF fehlte	dazu: ps -eF	große Schalter zählen jetzt getrennt	gemessen, funde/KZ3.md
+2026-12-24T07:36Z	KZ3	M06-045	bewertung	luecken[1]	„2 Platten“ fehlte	dazu: 2 Platten, zwei Platten	richtige Antwort galt als falsch	gemessen, funde/KZ3.md
+2026-12-24T07:36Z	KZ3	M06-092	bewertung	luecken[0..2]	„2 Platten“ fehlte	dazu: 4, 6 und 2 Platten	richtige Antwort galt seit Z418 als falsch	gemessen, funde/KZ3.md

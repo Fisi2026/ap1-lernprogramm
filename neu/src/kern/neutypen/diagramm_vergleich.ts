@@ -243,7 +243,7 @@ function vergleicheKanten(lage: Lage, soll: readonly SollKante[]): void {
     const gesucht = sollNach.get(g) ?? [];
     for (const [s, p] of paare(lage, gesucht, gegebenNach.get(g) ?? [], kanten)) {
       benutzt.add(p.kante);
-      if (gesucht.includes(s)) urteileKante(lage, s, p);
+      if (gesucht.includes(s)) urteileKante(lage, s, p, soll);
     }
   }
   lage.offen.push(...eigen.kanten.filter((k) => !benutzt.has(k)).flatMap((k) => kantenHinweis(lage, k)));
@@ -292,10 +292,17 @@ function paare(lage: Lage, gesucht: readonly SollKante[], vorgegeben: readonly S
   return paar;
 }
 
-function urteileKante(lage: Lage, s: SollKante, p: Paar): void {
+/** KZ3 (Z432): Der Name passt zu einer anderen Kante aus demselben Knoten („sonst“ am falschen Weg), oder nur das Vergleichszeichen ist verdreht. */
+function vertauscht(alle: readonly SollKante[], s: SollKante, name: string): boolean {
+  const ist = normName(name), zeichen = (t: string): string => /<=|>=|≤|≥|<|>/.exec(t)?.[0] ?? "", rest = (t: string): string => normName(t.replace(/<=|>=|≤|≥|<|>/g, " "));
+  return alle.some((k) => k !== s && k.von === s.von && k.namen.some((n) => normName(n) === ist)) ||
+    s.namen.some((n) => zeichen(name) !== "" && zeichen(n) !== "" && zeichen(n) !== zeichen(name) && rest(n) === rest(name));
+}
+function urteileKante(lage: Lage, s: SollKante, p: Paar, alle: readonly SollKante[]): void {
   const kantenUrteil = (): Urteil => {
     if (p.nameOk) return gefunden(p.eindeutig);
     if (!p.kante.name?.trim()) return { vorschlag: false, sicher: false, grund: "Der Name fehlt." };
+    if (vertauscht(alle, s, p.kante.name)) return { vorschlag: false, sicher: false, grund: `„${p.kante.name.trim()}“ gehört an eine andere Verbindung oder sagt das Gegenteil.` };
     return { vorschlag: true, sicher: false, grund: `Verbindung stimmt, dein Name weicht ab: „${p.kante.name.trim()}“.` };
   };
   if (!p.eindeutig) lage.ungeklaert = true;

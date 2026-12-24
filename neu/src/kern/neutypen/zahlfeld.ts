@@ -4,6 +4,8 @@
    `zahlMitEinheit`; die Einheit des Feldes darf dastehen oder fehlen, eine ANDERE ist falsch.
    ============================================================================ */
 import { normVorzeichen, ohneGleich, zahlMitEinheit } from "../bewertung.ts";
+import { istDreher } from "../tippfehler.ts";
+import { zahlAusText } from "../zahlen.ts";
 
 const glatt = (s: string): string => s.replace(/ /g, " ").replace(/\s+/g, " ").trim();
 const ohnePunkt = (s: string): string => s.replace(/\.$/, "");
@@ -57,6 +59,37 @@ export function saubereZahl(eingabe: unknown, einheit = ""): number | null {
 
 /* Worte und Zeichen, die das Ergebnis umkehren, einschraenken oder einen zweiten Wert bzw. eine andere Einheit nennen. */
 const VERDREHT = /[!<>≤≥≠≈]|(?:^|[^\p{L}])(?:nicht|nie|ohne|kein\p{L}*|falsch|minus|statt|anstatt|oder|und|bzw|bis|weniger|mehr|mindestens|höchstens|maximal|minimal|unter|über|pro|je|mal|cent|ct|tausend|tsd|mio|mrd|million\p{L}*|milliard\p{L}*)(?![\p{L}])/iu;
+/** KZ3: uebliche Schreibweisen eines Betrags oder Anteils: „1.530,- €“, „14 T€“, „120 v. H.“. */
+export function betragLesbar(eingabe: string): string {
+  return glatt(eingabe).replace(/(\d),(?:-{1,2}|–|—)(?!\d)/g, "$1").replace(/(\d)\s*v\.\s?H\.?(?!\p{L})/giu, "$1 %")
+    .replace(/(\d[\d.]*(?:,\d+)?)\s*T\s?(€|EUR|Euro)(?!\p{L})/gu, (ganz, z: string, e: string) => {
+      const wert = zahlAusText(z) * 1000;
+      return Number.isInteger(wert) ? `${String(wert)} ${e}` : ganz;
+    });
+}
+
+/* Vorn nur Worte in Schreibschrift: kein Zeichen, kein Kuerzel wie „CHF“ oder „mA“, nichts, was den Wert aendert (Gegenpruefung KZ3). */
+const VORSPANN = /^(?:(?:\p{L}\p{Ll}+\.?|€|EUR|~)[\s,]*)*$/u;
+const AENDERT = /(?:^|[^\p{L}])(?:von|dollar|franken|pfund|halb\p{L}*|hälfte|drittel|viertel|doppelt\p{L}*|abzüglich|abzgl|zuzüglich|zzgl|plus|\p{L}+(?:tausend|hundert))(?![\p{L}])/iu;
+const EURO = /^(?:€|eur|euro|euros)$/i;
+/** Einheit mit einem Buchstabendreher („Eruo“)? */
+const verschrieben = (w: string, soll: string): boolean => [...GLEICHE, ["euro"]].some((g) =>
+  (g.includes(soll.toLowerCase()) || (g[0] === "euro" && EURO.test(soll))) && g.some((e) => e.length > 3 && istDreher(e, w.toLowerCase())));
+/** KZ3 (Z414, Z481): Steht GENAU EINE Zahl im Feld („Tag 18“, „macht 3.360 € ohne Steuer“), wird sie zum Bestaetigen vorgeschlagen.
+    Nie bei `VERDREHT` (ausser „ohne“ hinter dem Betrag), einem Rechenzeichen, einer anderen Einheit oder einem Wort statt der Einheit hinter der Zahl. */
+export function einzigeZahl(eingabe: string, einheit: string): string {
+  const t = glatt(eingabe), soll = ohnePunkt(glatt(einheit));
+  const m = /^([^0-9]*?)([-−–]?\d[\d.]*(?:,\d+)?)([^0-9]*)$/.exec(t);
+  if (!m || !VORSPANN.test(m[1]!) || AENDERT.test(t) || VERDREHT.test(t.replace(/(€|eur|euro) ohne /i, "$1 ")) || /[+*·×/^:=]/.test(m[1]! + m[3]!)) return t;
+  const passt = (w: string): boolean => (EURO.test(w) && EURO.test(soll)) || (soll !== "" && (gleicheEinheit(ohnePunkt(w), soll) || verschrieben(w, soll)));
+  const worte = (x: string): string[] => x.split(/[\s,;.!?()]+/).filter((w) => w !== "");
+  const hinten = worte(m[3]!);
+  if ([...worte(m[1]!), ...hinten].some((w) => !passt(w) && (istEinheit(w) || EURO.test(w)))) return t;
+  if (hinten.length > 0 && hinten.findIndex(passt) !== 0) return t;   // hinter der Zahl zuerst die Einheit, „18 insgesamt“ bleibt offen
+  if (hinten.filter(passt).length > 1) return t;
+  return m[2]!.replace(/\.$/, "");
+}
+
 /** KZ1: Worte um das Ergebnis („GP = 4 Tage“, „620 € teurer“) fallen weg – nur ohne weitere Ziffer, hinten nur nach einer Einheit,
     nie bei `VERDREHT` oder einer Einheit im Vorspann. Den Rest der Worte kann die App nicht lesen: der Aufrufer laesst den Lerner bestaetigen. */
 export function ohneWorte(eingabe: string): string {

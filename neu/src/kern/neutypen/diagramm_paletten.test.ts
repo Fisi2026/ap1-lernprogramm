@@ -77,9 +77,9 @@ describe("diagramm_paletten: Aktivitaet (namenlose Knoten)", () => {
     expect(normName("[Betrag > 500 €]")).toBe("betraggt500");
     expect(normName("Betrag >= 1000")).toBe(normName("Betrag ≥ 1000"));
     expect(normName("Betrag ≤ 500")).not.toBe(normName("Betrag > 500"));
-    /* Vertauschte Waechter: beide Kanten stimmen, ihre Bedingungen nicht. */
+    /* Vertauschte Waechter: beide Kanten stimmen, ihre Bedingungen nicht – seit KZ3 kein Vorschlag mehr (Z432: 9 von 9 Punkten). */
     const vertauscht = UA_KANTEN.map((k, i) => (i === 1 ? f("q1", "q2", "Betrag <= 500 €") : i === 2 ? f("q1", "q3", "Betrag > 500 €") : k));
-    expect(kurz(UA ?? {}, UA_KNOTEN, vertauscht)).toMatchObject({ f2: "✓?", f3: "✓?" });
+    expect(kurz(UA ?? {}, UA_KNOTEN, vertauscht)).toMatchObject({ f2: "✗?", f3: "✗?" });
   });
   it("nacheinander statt parallel: Teilung und Synchronisation fehlen, Knoten mit anderen Nachbarn nur zu bestaetigen", () => {
     const knoten = UA_KNOTEN.filter((k) => k.id !== "q4" && k.id !== "q7");

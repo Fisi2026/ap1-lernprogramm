@@ -4028,9 +4028,7 @@
               "keine Gebühren",
               "kostet nix",
               "geringe Anschaffungskosten",
-              "niedrige Anschaffungskosten",
-              "keine Lizenskosten",
-              "keine Lizens"
+              "niedrige Anschaffungskosten"
             ]
           ]
         },
@@ -16552,6 +16550,8 @@
         "akzeptiert": [
           "ls -l",
           "ls -la",
+          "ls -lA",
+          "ls -lAh",
           "ls -lh",
           "ls -lah",
           "ls -l .",
@@ -16764,6 +16764,7 @@
           "ps aux",
           "ps -aux",
           "ps -ef",
+          "ps -eF",
           "ps axu",
           "ps auxw",
           "ps auxww",
@@ -17106,7 +17107,8 @@
           "format": "ipv6",
           "loesung": [
             "2001:db8::a1"
-          ]
+          ],
+          "genau": true
         },
         {
           "id": "m6",
@@ -17134,7 +17136,8 @@
           "format": "mac",
           "loesung": [
             "00:1b:44:11:3a:b7"
-          ]
+          ],
+          "genau": true
         },
         {
           "id": "mm",

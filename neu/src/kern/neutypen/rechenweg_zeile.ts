@@ -55,7 +55,7 @@ function ausgeschrieben(mantisse: string, hoch: string): string {
   return Number.isInteger(v) && v < 1e21 ? v.toFixed(0) : String(v).replace(".", ",");
 }
 function ohnePotenz(s: string): string {
-  return s.replace(new RegExp(`(?<=10)[${HOCH}]+`, "g"), (h) => "^" + [...h].map((c) => HOCH.indexOf(c)).join(""))
+  return s.replace(new RegExp(`(?<=10)[${HOCH}]+`, "g"), (h) => "^" + h.replace(/./g, (c) => String(HOCH.indexOf(c))))
     .replace(E_ZAHL, (_g, m: string, n: string) => ausgeschrieben(m, n))
     .replace(MAL_ZEHN_HOCH, (_g, vor: string, luecke: string, m: string | undefined, n: string) => vor + luecke + ausgeschrieben(m ?? "1", n));
 }
@@ -193,7 +193,7 @@ function benanntOderUmgerechnet(linksText: string, rechtsText: string, links: nu
 
 /** CR2: „2 / 98 = 2,04 %“ – das Prozentzeichen hinter der rechten Zahl (`rest`) steht fuer die Division durch 100. */
 function alsProzent(links: number | null, rechts: number | null, rest: string): number | null {
-  if (links === null || rechts === null || !/^\s*%/.test(rest)) return links;
+  if (links === null || rechts === null || !/^\s*(?:%|prozent)/i.test(rest)) return links;
   return Math.abs(links * 100 - rechts) <= 0.01 ? links * 100 : links;
 }
 

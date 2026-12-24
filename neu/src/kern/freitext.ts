@@ -46,8 +46,10 @@ const STOPWORTE: Record<string, 1> = {
 /** Normalisierung inkl. Umlaut-/ss-Varianten: "Verschlüsselung" und "Verschluesselung"
     werden identisch behandelt. ⚠️ NICHT L.normText — siehe Kopf dieser Datei.
     @public – genutzt von tools/mess_freitext.js und tools/trennschaerfe.js ueber tools/kern.js (knip sieht tools/ nicht, N44 C2). */
+/** KZ3 (Z401): „Punkte × Gewichtung“ als „mal“ lesen, sonst traefe der Begriff auch „Punkte plus Gewichtung“. */
+const malWort = (s: string): string => (schreibregel.an ? s.replace(/(\p{L})(?:\s*×\s*|\s[·*]\s)(?=\p{L})/gu, "$1 mal ").replace(/lizens/g, "lizenz") : s);   // „Lizenskosten“ (Z409)
 export function normFreitext(s: unknown): string {
-  return ohneUmlaute(String(s ?? "").toLowerCase())
+  return ohneUmlaute(malWort(String(s ?? "").toLowerCase()))
     .replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
 }
 

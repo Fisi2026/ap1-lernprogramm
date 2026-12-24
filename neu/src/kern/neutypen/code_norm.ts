@@ -20,11 +20,15 @@ const SCHLUESSELWOERTER: ReadonlySet<string> = new Set(("and begin bis class dan
   "if in falls new not null or print procedure repeat return solange sonst step then to true until var von wahr falsch " +
   "wenn while wiederhole").split(" "));
 
+/** KZ3 (Z417): dieselbe Zuweisung und dieselbe Verknuepfung. In einer Bedingung bleibt „:=“ stehen, dort waere es ein Fehler. */
+const GLEICHES: Readonly<Record<string, string>> = { "&&": "and", "||": "or", "!": "not" };
+const BEDINGUNG: ReadonlySet<string> = new Set(["if", "wenn", "while", "solange", "elseif", "elif", "bis", "until"]);
 /** Eine Codezeile in Vergleichsform; `;` am Ende zaehlt nicht. Leere Zeile → "". */
 export function codeZeile(zeile: string): string {
   const t = tokens(zeile);
   while (t.at(-1) === ";") t.pop();
-  return t.map((w) => (SCHLUESSELWOERTER.has(w.toLowerCase()) ? w.toLowerCase() : w)).join(" ");
+  const inBedingung = t.some((w) => BEDINGUNG.has(w.toLowerCase()));
+  return t.map((w) => (SCHLUESSELWOERTER.has(w.toLowerCase()) ? w.toLowerCase() : w === ":=" && !inBedingung ? "=" : GLEICHES[w] ?? w)).join(" ");
 }
 
 /* ---- SQL: je Klausel ------------------------------------------------------------------------------------------- */

@@ -41,6 +41,12 @@ const gleicheMenge = (a: number[], b: number[]): boolean => a.length === b.lengt
 const adressen = (z: Zelle): string[] =>
   (Array.isArray(z.loesung) ? z.loesung.flatMap((x) => normAdresse(z.format, x) ?? []) : []);
 
+/** KZ3 (Z420): `genau: true` – die Schreibweise selbst ist verlangt („mit Doppelpunkten“, „gekürzt“); nur Gross/Klein und Leerzeichen sind frei. */
+const genauSo = (z: Zelle, w: unknown): boolean => {
+  const form = (x: unknown): string => String(x).replace(/\s+/g, "").toLowerCase();
+  return Array.isArray(z.loesung) && z.loesung.some((x) => form(x) === form(w));
+};
+
 function trifftZahl(z: Zelle, wert: unknown): boolean {
   const ist = saubereZahl(wert, einheit(z));
   return ist !== null && zahlen(z).some((soll) => Math.abs(soll - ist) <= toleranz(z) + 1e-9);
@@ -99,9 +105,9 @@ const ARTEN: ReadonlyMap<unknown, Art> = new Map<unknown, Art>([
     leer: leererText,
     bewerte: (z, w) => {
       const ist = normAdresse(z.format, w);
-      return { vorschlag: ist !== null && adressen(z).includes(ist), sicher: true };
+      return { vorschlag: ist !== null && adressen(z).includes(ist) && (z.genau !== true || genauSo(z, w)), sicher: true };
     },
-    pruefe: (z) => istAdressformat(z.format) && Array.isArray(z.loesung) && z.loesung.length > 0 &&
+    pruefe: (z) => istAdressformat(z.format) && (z.genau === undefined || typeof z.genau === "boolean") && Array.isArray(z.loesung) && z.loesung.length > 0 &&
       z.loesung.every((x) => normAdresse(z.format, x) !== null),
     loesung: (z) => (Array.isArray(z.loesung) && istText(z.loesung[0]) ? z.loesung[0] : ""),
     falsch: () => "###falsch",
