@@ -1,0 +1,1360 @@
+{
+ "M04-106": {
+  "blind": "Ausgaben 7, 4, 1, dann 'Finaler Wert: 1'",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Die Ausgabe lautet nacheinander: 7, 4, 1 und zum Schluss \"Finaler Wert: 1\".",
+    "a": "Die ausgabe lautet nacheinadner: 7, 4, 1 und zum Schlus \"Finaler Wert: 1\".",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Schreibtischtest: Start x = 10. Durchlauf 1: 10 > 2, x = 7, Ausgabe 7. Durchlauf 2: 7 > 2, x = 4, Ausgabe 4. Durchlauf 3: 4 > 2, x = 1, Ausgabe 1. Danach ist 1 > 2 falsch, die Schleife endet und es wird \"Finaler Wert: 1\" ausgegeben.",
+    "a": "Schreibtischtest: Start x = 10. Durchlauf 1: 10 > 2, x = 7, Ausgabe 7. Duchlauf 2: 7 > 2, x = 4, Ausgabe 4. Durchlauf 3: 4 > 2, x = 1, Ausgabe 1. Danach ist 1 > 2 falsch die Schliefe endet und es wird \"Finaler Wert: 1\" ausgegeben.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Also x fängt bei 10 an, dann immer minus 3 solang größer 2. Kommt raus: erst 7, dann 4, dann 1. Bei 1 Schleife vorbei weil nicht mehr größer 2. Am Ende noch Print \"Finaler Wert: 1\".",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ausgabe: 7, 4 und dann \"Finaler Wert: 4\", weil die Schleife bei 4 abbricht.",
+    "warum": "4 ist größer als 2, es folgt noch ein Durchlauf mit x = 1; Ausgabe und Endwert falsch.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ausgabe: 10, 7, 4 und danach \"Finaler Wert: 1\", da x immer vor dem Verringern ausgegeben wird.",
+    "warum": "Die Verringerung steht vor der Ausgabe, richtig ist 7, 4, 1, Finaler Wert: 1.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Bekannte Grenze (offen.md, Z309): falsche Ausgabe mit denselben Zahlen; Vorschlag Lückentext liegt vor."
+ },
+ "M04-112": {
+  "blind": "Verschlüsselter Tunnel über ein öffentliches Netz, um entfernte Rechner/Standorte sicher an ein privates Netz anzubinden",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Ein VPN ist ein virtuelles privates Netzwerk, das über ein öffentliches Netz wie das Internet einen verschlüsselten Tunnel aufbaut. So können zum Beispiel Mitarbeiter im Homeoffice sicher auf das Firmennetz zugreifen, als wären sie vor Ort.",
+    "a": "Ein VPN ist ein virtuelels privates Netzwerk, das über ein öffentliches Netz wie das Internet einen verschlüsselten Tunel aufbaut. So können zum beispiel Mitarbeiter im Homeoffice sicher auf das Firmennetz zugreifen als wären sie vor Ort.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "VPN bedeutet, dass zwei Standorte oder ein einzelner Client über eine unsichere Infrastruktur logisch zu einem privaten Netz verbunden werden. Die Daten werden dabei gekapselt, verschlüsselt und die Gegenstellen authentifiziert, z. B. mit IPsec oder TLS.",
+    "a": "VPN bedeutet dass zwei Standorte oder ein einzelner Client über eine unsichere Infrastruktur logisch zu einem privaten Netz verbunden werden. Die Daten werden dabei gekapselt, verschlüselt und die Gegenstellen authentifizeirt, z. B. mit IPsec oder TLS.",
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "holprig",
+    "a": "VPN ist so ein Tunnel durchs Internet. Man connectet sich von remote, alles encrypted, und dann ist man quasi im Firmennetz drin, so wie wenn man im Büro hockt. Fremde können unterwegs nix mitlesen.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein VPN ist ein physisch getrenntes, eigenes Leitungsnetz, das ein Unternehmen verlegt, damit seine Daten nie über das Internet laufen.",
+    "warum": "VPN ist virtuell und nutzt gerade das öffentliche Netz; beschrieben ist ein physisches privates Netz.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein VPN unterteilt einen Switch logisch in mehrere getrennte Netze, damit Abteilungen sich gegenseitig nicht sehen.",
+    "warum": "Das ist ein VLAN, nicht ein VPN.",
+    "punkte": 0
+   }
+  ]
+ },
+ "M04-113": {
+  "blind": "Software, die Editor, Compiler/Interpreter, Debugger u. a. Werkzeuge in einer Oberfläche zur Softwareentwicklung bündelt",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Eine IDE ist eine Entwicklungsumgebung, die alle wichtigen Werkzeuge zum Programmieren in einer Oberfläche zusammenfasst, etwa Editor, Compiler oder Interpreter und Debugger. Beispiele sind Visual Studio oder Eclipse.",
+    "a": "Eine IDE ist eine Entwicklungsumgebung, die alle wichtigen Werzkeuge zum Programmieren in einer Oberfäche zusammenfasst, etwa Editor, Compiler oder Interpreter und Debuger. beispiele sind Visual Studio oder Eclipse.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Eine integrierte Entwicklungsumgebung ist eine Software, mit der man Quellcode schreiben, übersetzen, ausführen und testen kann. Sie bietet Hilfen wie Syntaxhervorhebung, Autovervollständigung und eine Versionsverwaltung.",
+    "a": "Eine integrierte Entwicklungsumgebung ist eine Software, mit der man Quelcode schreiben, übersetzen ausführen und testen kann. Sie bietet Hilfen wie Syntaxhervorhebung, Autovervollsätndigung und eine Versionsverwaltung.",
+    "punkte": 0.5,
+    "punkteSauber": 0.5
+   },
+   {
+    "art": "holprig",
+    "a": "IDE, das ist halt das Programm wo man codet. Editor mit drin, Compiler, Debugger, alles in einem Tool. Highlighting und Autocomplete auch, muss man nicht alles einzeln starten.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Eine IDE ist das Programm, das den Quellcode in Maschinencode übersetzt und dabei Syntaxfehler meldet.",
+    "warum": "Das beschreibt nur den Compiler; die IDE bündelt mehrere Entwicklungswerkzeuge.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "Eine IDE ist eine Programmbibliothek mit fertigen Funktionen, die man in den eigenen Code einbindet.",
+    "warum": "Das ist eine Bibliothek bzw. ein Framework, keine Entwicklungsumgebung.",
+    "punkte": 0.25
+   }
+  ]
+ },
+ "M04-114": {
+  "blind": "OSS: V keine Lizenzkosten, anpassbar; N kein garantierter Support, Know-how nötig. Proprietär: V Herstellersupport, ausgereift; N teuer, Vendor-Lock-in",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Open Source Vorteil: keine Lizenzkosten für die Nutzung der Software.",
+     "Open Source Vorteil: Der Quellcode ist offen und kann an die eigenen Prozesse angepasst werden.",
+     "Open Source Nachteil: Es gibt oft keinen garantierten Herstellersupport.",
+     "Open Source Nachteil: Für Anpassung und Betrieb braucht man eigenes Know-how oder einen Dienstleister.",
+     "Proprietär Vorteil: Der Hersteller bietet professionellen Support mit vertraglich zugesicherten Reaktionszeiten.",
+     "Proprietär Vorteil: Die Lösung ist ausgereift und enthält viele fertige Branchenfunktionen.",
+     "Proprietär Nachteil: hohe Lizenz- und Wartungskosten.",
+     "Proprietär Nachteil: starke Abhängigkeit vom Hersteller (Vendor-Lock-in)."
+    ],
+    "a": [
+     "Open Source Vorteil: keine Lizenskosten für die Nutzung der Software.",
+     "Open Source Vorteil: Der Qeullcode ist offen und kann an die eigenen Prozesse angepasst werden.",
+     "Open Source Nachteil: Es gibt oft keinen garantierten Herstellersupport.",
+     "Open Source Nachteil: Für Anpassung und Betrieb braucht man eigenes Know-how oder einen Dienstleister.",
+     "Proprietär Vorteil: Der Hersteller bietet profesionellen Support mit vertraglich zugesicherten Reaktionszeiten.",
+     "Proprietär Vorteil: Die Lösung ist ausgereift und enthält viele fertige Branchenfunktionen.",
+     "Proprietär Nachteil: hohe Lizenz- und Wartungskosten.",
+     "Proprietär Nachteil: starke Abhängigkeit vom hersteller (Vendor-Lock-in)."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Bei Odoo fallen in der freien Variante keine Gebühren pro Benutzer an, was bei 150 Mitarbeitern viel Geld spart.",
+     "Man ist unabhängig von einem einzelnen Anbieter und kann den Dienstleister wechseln.",
+     "Die Einführung und Pflege erfordern viel eigenes Fachwissen in der IT.",
+     "Updates können selbst vorgenommene Anpassungen beschädigen und müssen aufwendig getestet werden.",
+     "SAP hat viele zertifizierte Partner und eine umfangreiche Dokumentation.",
+     "Gesetzliche Änderungen werden vom Hersteller regelmäßig per Update eingepflegt.",
+     "Die Anschaffung und die laufenden Lizenzen sind für einen Mittelständler sehr teuer.",
+     "Der Quellcode ist nicht offen, Anpassungen sind nur in den Grenzen des Herstellers möglich."
+    ],
+    "a": [
+     "Bei Odoo fallen in der freien Variante keine Gebühren pro Benutzer an, was bei 150 Mitarbeitern viel Geld spart.",
+     "Man ist unabhänig von einem einzelnen Anbieter und kann den Dienstleister wechseln.",
+     "Die Einführung und Pflege erfordern viel eigenes Fachwissen in der IT.",
+     "Updates können selbst vorgenommene Anpasungen beschädigen und müssen aufwendig getestet werden.",
+     "SAP hat viele zertifizierte Partner und eine umfangreiche Dokumentation.",
+     "Gesetzliche Änderungen werden vom Hersteller regelmäsig per Update eingepflegt.",
+     "Die Anschaffung und die laufenden Lizenzen sind für einen Mittelständler sehr teuer.",
+     "Der Quellcode ist nicht offen Anpassungen sind nur in den Grenzen des Herstellers möglich."
+    ],
+    "punkte": 0.63,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "OS: kostet keine Lizenz, spart richtig Kohle.",
+     "OS: Code ist open, kann man selber customizen wie man will.",
+     "OS Contra: kein fester Support, nur Community und so, keiner muss helfen.",
+     "OS Contra: braucht Leute die sich auskennen, sonst läuft nix.",
+     "SAP Pro: Hotline und Support vom Hersteller, mit SLA.",
+     "SAP Pro: schon fertig und bewährt, viele Module out of the box.",
+     "SAP Contra: mega teuer, Lizenz plus Wartung.",
+     "SAP Contra: Vendor-Lock-in, kommst schwer wieder weg."
+    ],
+    "punkte": 0.88
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Open Source Vorteil: Es entstehen überhaupt keine Kosten, weder für Einführung noch für Betrieb.",
+     "Open Source Vorteil: Der Quellcode ist geheim und deshalb besonders sicher.",
+     "Open Source Nachteil: Der Code darf nicht verändert werden.",
+     "Open Source Nachteil: Die Software darf in Unternehmen nur privat genutzt werden.",
+     "Proprietär Vorteil: Der Quellcode kann frei angepasst werden.",
+     "Proprietär Vorteil: keine Abhängigkeit vom Hersteller.",
+     "Proprietär Nachteil: Es gibt keinen Support.",
+     "Proprietär Nachteil: Jeder kann die Schwachstellen im offenen Code sehen."
+    ],
+    "warum": "Eigenschaften beider Modelle sind vertauscht bzw. falsch; Open Source ist nicht kostenfrei im Betrieb.",
+    "punkte": 0.25
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Open Source Vorteil: Freeware, daher dauerhaft komplett kostenlos inklusive Support.",
+     "Open Source Vorteil: Der Hersteller haftet vertraglich für alle Fehler.",
+     "Open Source Nachteil: Vendor-Lock-in durch geschlossene Formate.",
+     "Open Source Nachteil: hohe Lizenzgebühren pro Benutzer.",
+     "Proprietär Vorteil: keine Lizenzkosten.",
+     "Proprietär Vorteil: Die Community kann den Quellcode frei weiterentwickeln.",
+     "Proprietär Nachteil: kein Ansprechpartner beim Hersteller.",
+     "Proprietär Nachteil: Man muss alle Funktionen selbst programmieren."
+    ],
+    "warum": "Open Source wird mit Freeware verwechselt, Vor- und Nachteile sind den Modellen falsch zugeordnet.",
+    "punkte": 0.63
+   }
+  ],
+  "grund": "Ein vergessenes Komma verbindet zwei Aussagen, dazu ein Treffer am falschen Kernpunkt; die übrigen Tippfehler kosten nichts mehr."
+ },
+ "M04-118": {
+  "blind": "/26 (255.255.255.192), 62 Hosts; .0/.63, .64/.127, .128/.191, .192/.255",
+  "mangel": "Satz 'Ein neuer Maschinencontroller wird mit IP-Adresse aus dem Netz ... verwaltet' ist holprig und für die Aufgabe ohne Belang",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Neues Präfix: /26 (255.255.255.192). Nutzbare Hosts pro Subnetz: 62. Subnetze mit Broadcast: Maschinenpark 192.168.100.0, Broadcast 192.168.100.63; Büro-PCs 192.168.100.64, Broadcast 192.168.100.127; Drucker 192.168.100.128, Broadcast 192.168.100.191; Reserve 192.168.100.192, Broadcast 192.168.100.255.",
+    "a": "Neues Präfx: /26 (255.255.255.192). nutzbare Hosts pro Subnetz: 62. Subnetze mit Broadcast: Maschinenpark 192.168.100.0, Broadcast 192.168.100.63; Büro-PCs 192.168.100.64, Broadcast 192.168.100.127; Drukcer 192.168.100.128, Broadcast 192.168.100.191; Reserv 192.168.100.192, Broadcast 192.168.100.255.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Für vier Subnetze werden 2 Bit vom Hostanteil geliehen, aus /24 wird also /26. Es bleiben 6 Hostbits, das sind 64 Adressen und 64 - 2 = 62 nutzbare Hosts. Netz 1: 192.168.100.0 bis Broadcast .63. Netz 2: .64 bis Broadcast .127. Netz 3: .128 bis Broadcast .191. Netz 4: .192 bis Broadcast .255.",
+    "a": "Für vier Subentze werden 2 Bit vom Hostanteil geliehen aus /24 wird also /26. Es bleiben 6 Hostbits, das sind 64 Adresen und 64 - 2 = 62 nutzbare Hosts. Netz 1: 192.168.100.0 bis Broadcast .63. Netz 2: .64 bis Broadcast .127. Netz 3: .128 bis Broadcast .191. Netz 4: .192 bis Broadcast .255.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "4 Netze heißt 2 Bits klauen, also /26. Pro Netz 64 IPs, minus Netz und Broadcast = 62 Hosts. Netze starten bei .0, .64, .128, .192 (alles 192.168.100.x). Broadcasts dann .63, .127, .191, .255. Passt, 50 Maschinen gehen rein.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Neues Präfix /26, pro Subnetz 64 nutzbare Hosts. Netze: 192.168.100.0, .64, .128, .192 mit Broadcast .63, .127, .191, .255.",
+    "warum": "Netz- und Broadcastadresse nicht abgezogen: nutzbar sind 62, nicht 64.",
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": "Neues Präfix /28, weil 4 zusätzliche Bits für 4 Netze gebraucht werden, 14 Hosts pro Netz. Netze .0, .16, .32, .48 mit Broadcast .15, .31, .47, .63.",
+    "warum": "4 Netze brauchen nur 2 Bit; Präfix, Hostzahl und alle Adressen falsch.",
+    "punkte": 0
+   }
+  ]
+ },
+ "M04-121": {
+  "blind": "Netzanteil, Hostanteil, CIDR, 10.0.0.0",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Netzanteil",
+     "Hostanteil",
+     "CIDR",
+     "10.0.0.0"
+    ],
+    "a": [
+     "Netzantiel",
+     "hostanteil",
+     "CIDR",
+     "10.0.0.0"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Netzwerkanteil",
+     "Geräteanteil",
+     "Präfix",
+     "10.0.0.0"
+    ],
+    "a": [
+     "Netzwerkantel",
+     "Gerätanteil",
+     "Präfx",
+     "10.0.0.0"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Netz-Teil (Network)",
+     "Host-Teil",
+     "Slash- bzw. CIDR",
+     "10.0.0.0 (das 10er Netz)"
+    ],
+    "punkte": 0.25
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Hostanteil",
+     "Netzanteil",
+     "CIDR",
+     "10.0.0.0"
+    ],
+    "warum": "Netz- und Hostanteil sind vertauscht.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Netzanteil",
+     "Hostanteil",
+     "CIDR",
+     "192.168.0.0"
+    ],
+    "warum": "192.168.0.0/16 ist nicht der größte private Bereich (nur ca. 65.000 Adressen).",
+    "punkte": 0.75
+   }
+  ],
+  "grund": "Der Prüfling schrieb zwei Begriffe und Zusätze in Klammern in eine Lücke; die Lücke erwartet einen Begriff."
+ },
+ "M04-206": {
+  "blind": "Mitarbeiter(PersNr, Name, Abteilung), Gerät(InvNr, Typ, Seriennr), 1:n, FK in Gerät",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "(1) Entitäten: Mitarbeiter und Gerät. (2) Mitarbeiter: MitarbeiterID (Primärschlüssel), Name, Abteilung. Gerät: GeräteID (Primärschlüssel), Bezeichnung, Seriennummer. (3) Kardinalität 1:n, weil ein Mitarbeiter mehrere Geräte nutzen kann, jedes Gerät aber genau einem Mitarbeiter gehört. Der Fremdschlüssel MitarbeiterID steht in der Tabelle Gerät.",
+    "a": "(1) Entitäten: Mitarbeiter und Gerät. (2) Mitarbeiter: MitarbeiterID (Primärschlüssel), Name, Abteliung. Gerät: GeräteID (Primärschlüssel), Bezeichnung, Serienummer. (3) Kardinalität 1:n, weil ein Mitarbeiter mehrere Geräte nutzen kann jedes Gerät aber genau einem Mitarbeiter gehört. Der Fremdschlüssel MitarbeiterID steht in der tabelle Gerät.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Die Entitäten sind Mitarbeiter (Personalnummer, Nachname, Vorname) und Gerät (Inventarnummer, Typ, Kaufdatum). Die Beziehung \"nutzt\" ist eine 1:n-Beziehung. Begründung: Von der Seite des Mitarbeiters aus sind viele Geräte möglich, von der Seite des Geräts aus gibt es immer genau einen Mitarbeiter.",
+    "a": "Die Entitäten sind Mitarbeiter (Personalnummer, Nachname, Vorname) und Gerät (Inventarnumer, Typ, Kaufdatum). Die Beziehnug \"nutzt\" ist eine 1:n-Beziehung. Begründnug: Von der Seite des Mitarbeiters aus sind viele Geräte möglich, von der Seite des Geräts aus gibt es immer genau einen Mitarbeiter.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Zwei Entities: Mitarbeiter und Gerät. Mitarbeiter hat ID, Name, Abteilung. Gerät hat ID, Typ, Seriennummer. Ist 1 zu n, weil einer kann mehrere Devices haben, aber jedes Device nur ein Besitzer. FK kommt beim Gerät rein.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Entitäten Mitarbeiter (ID, Name) und Gerät (ID, Typ). Kardinalität n:m, weil es viele Mitarbeiter und viele Geräte gibt; man braucht eine Zwischentabelle.",
+    "warum": "Ein Gerät gehört genau einem Mitarbeiter, also 1:n und keine Zwischentabelle.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "Entitäten Mitarbeiter (MitarbeiterID, Name, GeräteID) und Gerät (GeräteID, Typ). 1:n, der Fremdschlüssel GeräteID steht beim Mitarbeiter, weil er mehrere Geräte nutzt.",
+    "warum": "Fremdschlüssel auf der falschen Seite; so kann ein Mitarbeiter nur ein Gerät haben.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Bekannte Grenze (offen.md, Z310, Z403): Fremdschlüssel auf der falschen Seite."
+ },
+ "M04-212": {
+  "blind": "Beide Teil-Ganzes; Aggregation leere Raute, Teil unabhängig (Team-Spieler); Komposition volle Raute, existenzabhängig (Haus-Raum); Raute am Ganzen",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Beide sind Teil-Ganzes-Beziehungen zwischen Klassen. Bei der Aggregation kann das Teil auch ohne das Ganze existieren, bei der Komposition ist es existenzabhängig und wird mit dem Ganzen gelöscht. Gezeichnet wird eine Linie mit Raute am Ganzen: bei der Aggregation eine leere, bei der Komposition eine ausgefüllte Raute. Beispiel Aggregation: Mannschaft und Spieler. Beispiel Komposition: Haus und Raum.",
+    "a": "Beide sind Teil-Ganzes-Beziehugnen zwischen Klassen. Bei der Aggregation kann das Teil auch ohne das Ganze existieren, bei der Komposition ist es existensabhängig und wird mit dem Ganzen gelöscht. Gezeichnet wird eine Linie mit Raute am Ganzen: bei der Aggregation eine leere, bei der Komposition eine ausgefülte Raute. Beispiel Aggregation: mannschaft und Spieler. Beispiel Komposition: Haus und Raum.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Gemeinsam ist beiden, dass ein Ganzes aus Teilen besteht (Hat-ein-Beziehung). Die Aggregation ist die lose Form, ein Teil kann weiterleben oder zu einem anderen Ganzen gehören, z. B. ein Drucker in einer Abteilung; sie wird mit einer weißen Raute gezeichnet. Die Komposition ist die strenge Form: Das Teil gehört nur zu einem Ganzen und stirbt mit ihm, z. B. Rechnung und Rechnungsposition; sie hat eine schwarze Raute. Die Raute sitzt immer beim Ganzen.",
+    "a": "Gemeinsam ist beiden dass ein Ganzes aus Teilen besteht (Hat-ein-Beziehung). Die Aggregation ist die lose Form, ein Teil kann weiterlben oder zu einem anderen Ganzen gehören, z. B. ein Drucker in einer Abteilung; sie wird mit einer weißen Raute gezeichnet. Die Komposition ist die srtenge Form: Das Teil gehört nur zu einem Ganzen und stirbt mit ihm, z. B. Rechnung und Rechnungspositon; sie hat eine schwarze Raute. Die Raute sitzt immer beim Ganzen.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Beides so Ganzes-Teile-Dinger. Aggregation: Teil überlebt auch ohne, z. B. Team und Player, leere Raute. Komposition: Teil stirbt mit, z. B. Buch und Kapitel, Raute ist filled, also schwarz. Raute immer beim Ganzen dran.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Beide sind Teil-Ganzes-Beziehungen. Die Aggregation hat eine ausgefüllte Raute und die Teile sind existenzabhängig (Haus-Raum), die Komposition hat eine leere Raute und die Teile bleiben bestehen (Team-Spieler).",
+    "warum": "Aggregation und Komposition sind vertauscht.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Beide sind Vererbungsbeziehungen. Bei der Aggregation erbt das Teil lose, bei der Komposition fest. Die Raute steht beim Teil, leer bzw. gefüllt. Beispiele: Fahrzeug-Auto und Haus-Raum.",
+    "warum": "Es sind keine Vererbungen, und die Raute steht beim Ganzen.",
+    "punkte": 0.43
+   }
+  ],
+  "grund": "Bekannte Grenze (offen.md, Z010, Z403): Seiten vertauscht."
+ },
+ "M04-229": {
+  "blind": "Cloud: V kein Hardwareaufwand, N Daten beim Dritten; On-Prem: V Datenhoheit, N Kosten/Pflege; Empfehlung On-Prem",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Cloud-Abo: Vorteil ist, dass keine eigene Hardware nötig ist und der Dienst schnell startklar ist. Nachteil ist, dass die vertraulichen Kalkulationen an einen externen Anbieter übertragen werden. Eigener Betrieb: Vorteil ist, dass die Daten im Haus bleiben. Nachteil sind hohe Anschaffungskosten und eigener Administrationsaufwand. Ich empfehle die Lösung im eigenen Haus, weil die Kalkulationen vertraulich sind.",
+    "a": "Cloud-Abo: Vorteil ist, dass keine eigene Hardwrae nötig ist und der Dienst schnell startklar ist. Nachteil ist, dass die vertaulichen Kalkulationen an einen externen Anbieter übertragen werden. Eigener Betrieb: Vorteil ist, dass die Daten im Haus bleiben. Nachteil sind hohe Anschafungskosten und eigener Administrationsaufwand. Ich empfhele die Lösung im eigenen Haus, weil die Kalkulationen vertraulich sind.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Beim Cloud-Dienst sind die monatlichen Kosten gut planbar und der Anbieter kümmert sich um Updates, dafür ist man abhängig von ihm und von der Internetverbindung. Die lokale Lösung gibt volle Kontrolle über die Daten, braucht aber teure GPU-Server und Fachpersonal. Empfehlung: lokaler Betrieb, da Geschäftsgeheimnisse das Unternehmen nicht verlassen sollten.",
+    "a": "Beim Cloud-Dienst sind die monatlichen Kosten gut plannbar und der Anbieter kümmert sich um Updates dafür ist man abhängig von ihm und von der Internetverbindung. Die lokale Lösung gibt volle Kontrole über die Daten, braucht aber teure GPU-Server und Fachpersonal. Empfehlung: lokaler Betrieb, da geschäftsgeheimnisse das Unternehmen nicht verlassen sollten.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Cloud: Pro, sofort ready, keine Server kaufen. Contra, unsere geheimen Zahlen liegen dann beim Provider. Onprem: Pro, Daten bleiben bei uns. Contra, teuer Hardware und einer muss das managen. Ich würd onprem nehmen wegen die vertraulichen Kalkulationen.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Cloud: Vorteil, die Daten bleiben vollständig im eigenen Haus; Nachteil, hohe Investition. Eigenbetrieb: Vorteil, keine Wartung nötig; Nachteil, Daten liegen beim Anbieter. Empfehlung Cloud.",
+    "warum": "Die Eigenschaften beider Betriebsarten sind vertauscht.",
+    "punkte": 0.8
+   },
+   {
+    "art": "aehnlich",
+    "a": "Cloud: Vorteil, der Anbieter übernimmt die komplette DSGVO-Verantwortung; Nachteil, Abokosten. Eigenbetrieb: Vorteil, Datenschutz gilt intern nicht; Nachteil, Hardwarekosten. Empfehlung Cloud, weil man dann nichts mehr prüfen muss.",
+    "warum": "Das Unternehmen bleibt verantwortlich (Auftragsverarbeitung) und die DSGVO gilt auch intern.",
+    "punkte": 0.8
+   }
+  ]
+ },
+ "M04-231": {
+  "blind": "alias ll='ls -l' | alias | unalias ll",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "alias ll='ls -l'",
+     "alias",
+     "unalias ll"
+    ],
+    "a": [
+     "alias  ll='ls -l'",
+     "alias",
+     "unalias  ll"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "alias ll=\"ls -l\"",
+     "alias -p",
+     "unalias -- ll"
+    ],
+    "a": [
+     "alias ll=\"ls  -l\"",
+     "alias  -p",
+     "unalias --  ll"
+    ],
+    "punkte": 0.67,
+    "punkteSauber": 0.67
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "alias -- ll='command ls -l'",
+     "builtin alias -p",
+     "builtin unalias ll"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "alias ll = 'ls -l'",
+     "alias",
+     "unalias ll"
+    ],
+    "warum": "Leerzeichen um das Gleichheitszeichen: die Shell legt keinen Alias an.",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "alias 'ls -l'=ll",
+     "set",
+     "unset ll"
+    ],
+    "warum": "Zuordnung vertauscht; set zeigt Variablen und unset entfernt keinen Alias.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Seltene Umwege (command, builtin, alias --); solche Zusätze kann eine Liste nicht alle enthalten."
+ },
+ "M04-235": {
+  "blind": "Individualsoftware; eigenes Messverfahren, kein Marktprogramm (12 Monate reichen); Nachteil hohe Kosten.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Ich wähle Individualsoftware. Die Firma nutzt ein selbst entwickeltes Messverfahren, und kein Programm am Markt kann diese Messdaten auswerten. Außerdem stehen zwölf Monate zur Verfügung, was für eine Eigenentwicklung reicht. Ein Nachteil sind die hohen Entwicklungskosten.",
+    "a": "Ich wäle Individualsoftware. Die Firma nutzt ein selbst entwickeltes Messverfahren und kein Programm am Markt kann diese Messdaten auswerten. Außerdem stehen zwölf Monate zur Verfügung, was für eine Eigenentwicklung reicht. Ein Nachteil sind die hohen Entwiklungskosten.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Die Prüftechnik GmbH sollte die Software individuell entwickeln lassen. Begründung: Es gibt keine Standardsoftware, die die Messdaten verarbeiten kann, weil das Messverfahren eine Eigenentwicklung ist. Mit zwölf Monaten Vorlauf ist auch genug Zeit für die Programmierung und das Testen. Nachteilig ist, dass das Unternehmen vom Entwickler abhängig wird, zum Beispiel bei Updates und Fehlern.",
+    "a": "Die Prüftechnik GmbH solte die Software individuell entwickeln lassen. Begründung: Es gibt keine standardsoftware, die die Messdaten verarbeiten kann, weil das Messverfahren eine Eigenentwicklung ist. Mit zwölf Monaten Vorlauf ist auch genug Zeit für die Programmierung und das Testen. Nachteilig ist, dass das Untrenehmen vom Entwickler abhänig wird, zum Beispiel bei Updates und Fehlern.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Also ganz klar Individualsoftware. Weil: selber entwickeltes Messverfahren, da gibts nix von der Stange was die Daten auswerten kann. Und Zeit ist ja da, zwölf Monate, das passt zum selber bauen lassen. Nachteil halt: wird richtig teuer, man zahlt die ganze Development allein.",
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ich wähle Standardsoftware, weil für die Einführung nur zwölf Monate Zeit sind und kein Programm am Markt die Messdaten auswerten kann, sodass eine Standardlösung angepasst werden muss. Nachteil: Die Funktionen passen nicht vollständig.",
+    "warum": "Falsche Wahl: Kein Marktprogramm kann die Daten auswerten, also ist Individualsoftware nötig.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "Individualsoftware, weil das Messverfahren selbst entwickelt ist und kein Programm am Markt die Daten auswerten kann. Ein Nachteil ist, dass sie sofort verfügbar ist, aber nicht an die Prozesse angepasst werden kann.",
+    "warum": "Der genannte Nachteil ist falsch: Individualsoftware ist nicht sofort verfügbar und ist gerade auf die Prozesse zugeschnitten.",
+    "punkte": 0.75
+   }
+  ]
+ },
+ "M04-238": {
+  "blind": "Bedienbarkeit, Schnittstellen zur Lohnabrechnung, Support/Datenschutz.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Benutzerfreundlichkeit: Die Pflegekräfte müssen das Kommen und Gehen ohne lange Schulung mit wenigen Klicks erfassen können.",
+     "Schnittstellen: Die Zeiterfassung sollte die erfassten Stunden automatisch an die Lohnbuchhaltung übergeben können.",
+     "Datenschutz: Die Arbeitszeiten der Beschäftigten dürfen nur berechtigte Personen wie die Personalabteilung einsehen."
+    ],
+    "a": [
+     "Benutzerfreundlichkeit: Die Pflegekräfte müssen das Kommen und Gehen ohne lange Schuhlung mit wenigen Klicks erfassen können.",
+     "Schnittstellen: Die Zeiterfassung sollte die erfassten Stunden automatich an die Lohnbuchhaltung übergeben können.",
+     "Datenschtuz: Die Arbeitszeiten der Beschäftigten dürfen nur berechtigte Personen wie die personalabteilung einsehen."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Support: Der Hersteller sollte auch am Wochenende erreichbar sein, weil im Pflegeheim bei einem Ausfall der Stempeluhr sonst keine Schichtzeiten gebucht werden.",
+     "Skalierbarkeit: Wenn das Heim neue Mitarbeiter einstellt, muss die Zeiterfassung ohne Probleme um weitere Benutzer erweitert werden können.",
+     "Folgekosten: Neben dem Kaufpreis sind die jährlichen Wartungsgebühren für die Zeiterfassung zu vergleichen."
+    ],
+    "a": [
+     "Support: Der Herstellr sollte auch am Wochenende erreichbar sein weil im Pflegeheim bei einem Ausfall der Stempeluhr sonst keine Schichtzeiten gebucht werden.",
+     "Skalierbarkeit: Wenn das Heim neue Mitarbieter einstellt, muss die Zeiterfassung ohne Probleme um weitere Benutzer erweitert werden können.",
+     "Folgekosten: Neben dem Kaufpreis sind die jährlichhen Wartungsgebühren für die Zeiterfassung zu vergleichen."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Bedienung. So das auch die Leute in der Pflege, die nicht so IT-affin sind, schnell ein- und ausstempeln können.",
+     "Support, also wenn das Stempeln nicht geht, dass da jemand von der Firma schnell hilft, sonst fehlen die Zeiten.",
+     "Interface zur Lohnsoftware. Damit die Stunden direkt rübergehen und keiner die abtippen muss."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Verfügbarkeit: Die Zeiterfassung muss vor unbefugtem Zugriff geschützt sein, damit niemand die Stempelzeiten lesen kann.",
+     "Kompatibilität: Die Software soll auf den vorhandenen Rechnern des Pflegeheims laufen.",
+     "Support: Der Hersteller hilft bei Problemen mit dem Stempeln."
+    ],
+    "warum": "Verfügbarkeit wird mit Vertraulichkeit verwechselt.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Kaufpreis: Die günstigere Zeiterfassung belastet das Budget des Heims weniger.",
+     "Funktionsumfang: Das Programm sollte Schichten und Pausen erfassen können.",
+     "Benutzerfreundlichkeit: Die Pflegekräfte sollen leicht stempeln können."
+    ],
+    "warum": "Kaufpreis und Funktionen sind laut Frage gleich, zwei Nennungen zählen nicht.",
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Bekannte Grenze (offen.md, Z310, Z403): Kriterium richtig, Erläuterung verdreht."
+ },
+ "M04-303": {
+  "blind": "Lastenheft: Auftraggeber, Was/Wofür, vor Angebot. Pflichtenheft: Auftragnehmer, Wie/Womit, nach Lastenheft, Vertragsgrundlage.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Ersteller: Das Lastenheft schreibt der Auftraggeber, das Pflichtenheft der Auftragnehmer.",
+     "Inhalt: Das Lastenheft beschreibt, was die Software leisten soll und wofür, das Pflichtenheft beschreibt, wie und womit die Anforderungen umgesetzt werden.",
+     "Zeitpunkt: Das Lastenheft entsteht zuerst und dient als Grundlage für Angebote, das Pflichtenheft wird darauf aufbauend erstellt und vom Auftraggeber abgenommen."
+    ],
+    "a": [
+     "Ersteller: Das Lastenheft schreibt der Auftrageber, das Pflichtenheft der Auftragnehmer.",
+     "Inhalt: Das Lastenheft beschreibt was die Software leisten soll und wofür, das Pflichtenheft beschreibt, wie und womit die Anfroderungen umgesetzt werden.",
+     "Zeitpunkt: Das Lastenheft entsteht zuerst und dient als grundlage für Angebote, das Pflichtenheft wird darauf aufbauend erstellt und vom Auftraggeber abgenommen."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Das Lastenheft stammt von der Wolterding GmbH als Kunde, das Pflichtenheft vom Softwareanbieter als Dienstleister.",
+     "Im Lastenheft stehen die Anforderungen und Ziele eher allgemein, im Pflichtenheft steht die konkrete und detaillierte technische Lösung.",
+     "Zuerst kommt das Lastenheft für die Ausschreibung, danach das Pflichtenheft, das nach der Freigabe verbindliche Vertragsgrundlage wird."
+    ],
+    "a": [
+     "Das Lastenheft stammt von der Wolterding GmbH als Kunde, das Pflichtenheft vom Softwareanbeiter als Dienstleister.",
+     "Im Lastenheft stehen die Anforderungen und Ziele eher allgemein, im Pflichtenheft steht die konkrete und detailierte technische Lösung.",
+     "Zuerst kommt das Lastenheft für die Ausschreibng, danach das Pflichtenheft, das nach der Freigabe verbindlliche Vertragsgrundlage wird."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Wer: Lastenheft macht der Kunde, also die Gebäudereinigung selber. Pflichtenheft macht der Anbieter.",
+     "Was drin: Lastenheft so WAS wir haben wollen, Pflichtenheft dann WIE die das bauen.",
+     "Wann: erst Lasten, so als Wunschliste für Angebote. Dann Pflichten, detailliert, wird abgesegnet."
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Das Lastenheft schreibt der Auftragnehmer, das Pflichtenheft der Auftraggeber.",
+     "Das Lastenheft beschreibt, was umgesetzt werden soll, das Pflichtenheft, wie es umgesetzt wird.",
+     "Das Lastenheft entsteht vor dem Pflichtenheft."
+    ],
+    "warum": "Ersteller vertauscht.",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Das Lastenheft erstellt der Auftraggeber, das Pflichtenheft der Auftragnehmer.",
+     "Das Lastenheft beschreibt detailliert, wie und womit die Lösung technisch umgesetzt wird, das Pflichtenheft nur, was gewünscht ist.",
+     "Das Lastenheft wird zuerst erstellt."
+    ],
+    "warum": "Wie und Was vertauscht.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Holprig: „was wir haben wollen“ ist zu allgemein, als Begriff träfe es auch falsche Sätze (gemessen). Ähnlich: bekannte Grenze, Was und Wie vertauscht (offen.md, Z303)."
+ },
+ "M04-309": {
+  "blind": "n:m; Begründung beidseitig mehrere; Zwischentabelle mit beiden Primärschlüsseln als Fremdschlüssel, zusammengesetzter PK.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Die Kardinalität ist n:m, weil ein Mitarbeiter an mehreren Projekten arbeiten kann und an einem Projekt mehrere Mitarbeiter arbeiten können. In der relationalen Datenbank wird dafür eine Zwischentabelle angelegt. Sie enthält die Primärschlüssel von Mitarbeiter und Projekt als Fremdschlüssel, die zusammen den Primärschlüssel bilden.",
+    "a": "Die Kardinaliät ist n:m, weil ein Mitarbeiter an mehreren Porjekten arbeiten kann und an einem Projekt mehrere Mitarbeiter arbeiten können. In der relationalen Datenbank wird dafür eine Zwischentabele angelegt. Sie enthält die Primärschlüssel von Mitarbeiter und Projekt als fremdschlüssel, die zusammen den Primärschlüssel bilden.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Zwischen Mitarbeiter und Projekt besteht eine Viele-zu-viele-Beziehung (m:n). Begründung: Beide Seiten können mehrfach zugeordnet werden. Da sich das nicht direkt mit einem Fremdschlüssel abbilden lässt, löst man die Beziehung in zwei 1:n-Beziehungen über eine Verknüpfungstabelle auf, zum Beispiel Mitarbeit mit den Spalten MitarbeiterID und ProjektID.",
+    "a": "Zwischen Mitarbeiter und Projekt besteht eine Viele-zu-viele-Beziheung (m:n). Begründung: Beide Seiten können mehrfach zugeordnet werden. Da sich das nicht direkt mit einem Fremdschlüssel abbilden lässt löst man die Beziehung in zwei 1:n-Beziehungen über eine Verknüpfungstablle auf, zum Beispiel Mitarbeit mit den Spalten MitarbeiterID und ProjektID.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Ist n zu m. Ein Mitarbeiter halt mehrere Projekte, und ein Projekt auch mehrere Leute. In der DB geht das nicht direkt, also Zwischentable machen. Da kommen die zwei IDs rein, jeweils als Foreign Key, beide zusammen dann Primary Key. So hat man zweimal 1 zu n.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Die Kardinalität ist 1:n, weil ein Mitarbeiter an mehreren Projekten arbeiten kann. In der Datenbank bekommt die Tabelle Projekt den Primärschlüssel des Mitarbeiters als Fremdschlüssel.",
+    "warum": "Es ist n:m, nicht 1:n.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Die Beziehung ist n:m, da jeder Mitarbeiter mehrere Projekte haben kann und umgekehrt. Umgesetzt wird sie, indem die Tabelle Mitarbeiter einen Fremdschlüssel auf Projekt und die Tabelle Projekt einen Fremdschlüssel auf Mitarbeiter erhält.",
+    "warum": "Umsetzung falsch, es braucht eine Zwischentabelle.",
+    "punkte": 0.5
+   }
+  ]
+ },
+ "M04-316": {
+  "blind": "Never trust, always verify; jeder Zugriff wird authentifiziert/autorisiert, auch im WLAN und über VPN; minimale Rechte, Segmentierung.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Zero Trust bedeutet, dass keinem Gerät und keinem Benutzer automatisch vertraut wird, auch nicht im eigenen Netz. Jeder Zugriff wird geprüft. Im WLAN heißt das, dass die Anmeldung über 802.1X pro Benutzer oder Gerät erfolgt. Auch wer per VPN verbunden ist, bekommt nicht das ganze Netz, sondern nur die Anwendungen, die er braucht, nach Prüfung mit Mehrfaktor-Authentifizierung.",
+    "a": "Zero Trust bedeutet, dass keinem Gerät und keinem Benuzter automatsich vertraut wird, auch nicht im eigenen Netz. Jeder Zugriff wird geprüft. Im WLAN heißt das, dass die Anmeldung über 802.1X pro Benutzer oder Gerät erfolgt. Auch wer per VPN verbunden ist, bekommt nicht das ganze Netz sondern nur die anwendungen, die er braucht, nach Prüfung mit Mehrfaktor-Authentifizierung.",
+    "punkte": 0.83,
+    "punkteSauber": 0.83
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Beim Zero-Trust-Ansatz gilt der Grundsatz „Never trust, always verify“. Der Standort im Netzwerk ist kein Vertrauensbeweis: Ein Client im Firmen-WLAN oder im VPN-Tunnel muss sich und den Zustand seines Geräts genauso nachweisen wie einer von außen. Danach erhält er nur minimale Rechte (Least Privilege), und das Netz ist in kleine Segmente unterteilt, damit sich ein Angreifer nicht seitlich ausbreiten kann.",
+    "a": "Beim Zero-Trust-Ansatz gilt der Grunsatz „Never trust, always verify“. Der Standort im Netzwerk ist kein Vertrauensbewies: Ein Client im Firmen-WLAN oder im VPN-Tunnel muss sich und den Zustand seines Geräts genauso nachweisen wie einer von außen. Danach erhält er nur minimalle Rechte (Least Privilege), und das Netz ist in kleine Segmente unterteilt, damit sich ein angreifer nicht seitlich ausbreiten kann.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Zero Trust, das ist so: man traut erstmal keinem. Egal ob einer im WLAN hängt oder über VPN reinkommt, nur weil der drin ist darf der noch lange nix. Jedes Mal checken wer das ist und ob das Device sauber ist, am besten mit MFA. Und dann nur Zugriff auf genau das was er braucht, Netz schön in Segmente.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Zero Trust bedeutet, dass Geräte von außen zuerst per VPN authentifiziert werden müssen, während Geräte, die sich bereits im Firmen-WLAN befinden, als vertrauenswürdig gelten und ohne weitere Prüfung zugreifen dürfen.",
+    "warum": "Das ist das klassische Perimeter-Modell, das Gegenteil von Zero Trust.",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": "Zero Trust bedeutet, dass WLAN und VPN mit WPA3 bzw. IPsec verschlüsselt werden. Da die Verbindung dadurch vertrauenswürdig ist, erhält jeder verbundene Benutzer vollen Zugriff auf das Netzwerk.",
+    "warum": "Verschlüsselung ist nicht Zero Trust, voller Zugriff widerspricht Least Privilege.",
+    "punkte": 0.33
+   }
+  ]
+ },
+ "M04-322": {
+  "blind": "ipconfig /all, ping 127.0.0.1, ping eigene IP, ping Gateway, ping 192.168.20.50, tracert, nslookup, ggf. Port-Test.",
+  "mangel": "Betriebssystem nicht angegeben (Befehle für Windows oder Linux unklar)",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Zuerst prüfe ich mit ipconfig /all die eigene IP-Adresse, Subnetzmaske und das Gateway. Dann teste ich mit ping 127.0.0.1 den TCP/IP-Stack und mit ping auf die eigene Adresse die Netzwerkkarte. Danach pinge ich das Standardgateway und anschließend den Server mit ping 192.168.20.50. Schlägt das fehl, zeigt tracert 192.168.20.50, an welcher Stelle der Weg abbricht.",
+    "a": "Zuerst prüfe ich mit ipconfig /all die eigene IP-Adresse, Subnetzmakse und das Gateway. Dann teste ich mit ping 127.0.0.1 den TCP/IP-Stack und mit ping auf die eigene Adresse die Netzwerkkarte. danach pinge ich das Standardgateway und anschließnd den Server mit ping 192.168.20.50. Schlägt das fehl, zeigt tracert 192.168.20.50, an welcher Stele der Weg abbricht.",
+    "punkte": 0.67,
+    "punkteSauber": 0.67
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "1. ipconfig: Hat der PC eine gültige Adresse (keine 169.254.x.x)? 2. ping auf das Gateway: Funktioniert das lokale Netz? 3. ping 192.168.20.50: Antwortet der Server? 4. tracert 192.168.20.50: Wo gehen die Pakete verloren? 5. nslookup mit dem Servernamen, falls der Zugriff über den Namen erfolgt, um DNS-Fehler auszuschließen.",
+    "a": "1. ipconfig: Hat der PC eine gütlige Adresse (keine 169.254.x.x)? 2. ping auf das Gateway: Funktionirt das lokale Netz? 3. ping 192.168.20.50: Antwortet der Server? 4. tracert 192.168.20.50: Wo gehen die pakete verloren? 5. nslookup mit dem Servernamen, falls der Zugriff über den Namen erfolgt, um DNS-Fehler auszuschlißen.",
+    "punkte": 0.83,
+    "punkteSauber": 0.83
+   },
+   {
+    "art": "holprig",
+    "a": "Also erst mal ipconfig gucken ob überhaupt ne vernünftige IP da ist. Dann ping auf localhost, dann ping Gateway, so von nah nach fern halt. Dann den Server pingen, 192.168.20.50. Wenn nix kommt, tracert auf die IP, da sieht man wo's hängen bleibt. Zum Schluss evtl. nslookup falls Name Problem.",
+    "punkte": 0.83
+   },
+   {
+    "art": "aehnlich",
+    "a": "Zuerst tracert 192.168.20.50, dann ping auf den Server, danach ping auf das Gateway und zum Schluss mit nslookup die eigene IP-Adresse und Subnetzmaske anzeigen.",
+    "warum": "Reihenfolge nicht systematisch, nslookup zeigt keine IP-Konfiguration.",
+    "punkte": 0.83
+   },
+   {
+    "art": "aehnlich",
+    "a": "Zuerst ipconfig /renew, dann arp -a, um den Weg zum Server Hop für Hop zu sehen, dann netstat, um zu prüfen, ob der Server erreichbar ist, und am Ende ipconfig /flushdns, um die Route neu zu setzen.",
+    "warum": "Befehlsfunktionen falsch zugeordnet (arp, netstat, flushdns).",
+    "punkte": 0.33
+   }
+  ]
+ },
+ "M04-564": {
+  "blind": "Discover ist Broadcast; Router leiten Broadcasts nicht weiter; Helper wandelt in Unicast an Server; setzt giaddr 192.168.10.1, Server wählt Scope; Antwort über Relay.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Der Client sucht den DHCP-Server mit einem DHCP-Discover als Broadcast. Broadcasts werden vom Router bzw. Layer-3-Switch nicht in andere VLANs weitergeleitet, deshalb erreicht die Anfrage den Server in VLAN 30 nicht. Durch ip helper-address arbeitet der Core-Switch als DHCP-Relay-Agent und leitet die Anfrage als Unicast an 192.168.30.10 weiter. Dabei trägt er seine Adresse 192.168.10.1 ein, damit der Server eine Adresse aus dem passenden Bereich vergibt.",
+    "a": "Der Client sucht den DHCP-Server mit einem DHCP-Discover als Brodcast. Broadcasts werden vom Router bzw. Layer-3-Switch nicht in andere VLANs weitergeleitte, deshlab erreicht die Anfrage den Server in VLAN 30 nicht. Durch ip helper-address arbeitet der Core-Switch als DHCP-Relay-Agent und leitet die Anfrage als unicast an 192.168.30.10 weiter. Dabei trägt er seine Adresse 192.168.10.1 ein, damit der Server eine Adresse aus dem passenden Bereich vergibt.",
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Das DHCP-Discover ist ein Broadcast und bleibt in VLAN 10. Da der DHCP-Server in einem anderen Subnetz steht, hört er die Anfrage nie. Die Helper-Adresse sorgt dafür, dass der Switch die Broadcasts abfängt und gezielt an den Server weiterschickt. Über das Feld giaddr erkennt der Server das Herkunftsnetz, wählt den Scope 192.168.10.0/24 und schickt die Antwort über den Switch zurück an den Client.",
+    "a": "Das DHCP-Discover ist ein Broadcast und bleibt in VLAN 10. Da der DHCP-Server in einem anderen Subentz steht, hört er die Anfrage nie. Die Helper-Adresse sorgt dafür, dass der Switch die Broadcasts abfängtt und geziehlt an den Server weiterschickt. Über das Feld giaddr erkennt der Server das Herkunftsnetz wählt den Scope 192.168.10.0/24 und schickt die Antwort über den Switch zurück an den Client.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Problem ist der Broadcast. Der Client schreit sozusagen ins VLAN 10, aber der Core-Switch routet keine Broadcasts, also kommt beim Server im VLAN 30 nix an. Mit dem Helper macht der Switch den Relay: nimmt das Discover und schickt es als Unicast an die .10. Schreibt noch seine VLAN-10-IP 192.168.10.1 rein, so weiß der Server welchen Pool er nehmen muss.",
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": "Der Client schickt sein Discover als Unicast an den DHCP-Server, der Switch blockiert aber Unicasts zwischen VLANs. Mit ip helper-address wird die Anfrage in einen Broadcast umgewandelt und in VLAN 30 geflutet. Der Server erkennt am Gateway das Netz und vergibt eine Adresse.",
+    "warum": "Unicast und Broadcast vertauscht.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Broadcasts werden nicht über VLAN-Grenzen geroutet. Mit ip helper-address wird der Core-Switch selbst zum DHCP-Server für VLAN 10 und bezieht seinen Adresspool von 192.168.30.10. Er vergibt dann die Adressen an die Clients.",
+    "warum": "Der Switch wird nur Relay, nicht DHCP-Server.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Bekannte Grenze (offen.md, Z304): Unicast und Broadcast vertauscht."
+ },
+ "M04-565": {
+  "blind": "Bestehende Leases laufen weiter; Erneuerung bei 50% scheitert, nach max. 8h Ablauf, APIPA; neue Clients nichts; Failover bzw. Split-Scope ohne Überschneidung; zweite helper-address.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Direkt nach dem Ausfall arbeiten die Clients weiter, weil ihre Lease noch gültig ist.",
+     "Ab der halben Lease-Zeit versuchen sie zu verlängern, was scheitert, sodass sie nach spätestens 8 Stunden, also noch am Freitagabend, ihre Adresse verlieren und sich eine APIPA-Adresse geben.",
+     "Neu gestartete oder neue Geräte, etwa am Montagmorgen, bekommen keine Adresse und erreichen das Netz nicht.",
+     "Mit dem zweiten Server 192.168.30.11 richten wir DHCP-Failover ein, damit beide die Lease-Informationen abgleichen und keine Adresse doppelt vergeben wird.",
+     "Auf den VLAN-Schnittstellen des Core-Switches tragen wir zusätzlich ip helper-address 192.168.30.11 ein, damit die Anfragen auch den zweiten Server erreichen."
+    ],
+    "a": [
+     "Direkt nach dem Ausfall arbeiten die Clients weiter, weil ihre Lease noch gütlig ist.",
+     "Ab der halben Lease-Zeit versuchen sie zu verlängern, was scheitert, sodass sie nach spätestesn 8 Stunden, also noch am Freitagabend, ihre Adresse verlieren und sich eine APIPA-Adresse geben.",
+     "Neu gestartete oder neue Gräte, etwa am Montagmorgen, bekommen keine Adresse und erreichen das Netz nicht.",
+     "Mit dem zweiten Server 192.168.30.11 richten wir DHCP-Failvoer ein, damit beide die Lease-Informationen abgleichen und keine Adresse doppelt vergeben wird.",
+     "Auf den VLAN-Schnittstellen des Core-Switches tragen wir zusätzlcih ip helper-address 192.168.30.11 ein, damit die Anfragen auch den zweiten Server erreichen."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Bestehende Verbindungen bleiben zunächst erhalten, denn ein Client braucht den Server erst wieder zur Verlängerung.",
+     "Da die Lease nur 8 Stunden gilt, laufen über das Wochenende alle Leases ab, weil niemand sie erneuern kann.",
+     "Am Montag erhält kein Arbeitsplatz eine Adresse, da der einzige Server ein Single Point of Failure ist.",
+     "Als Abhilfe teilen wir den Adressbereich auf beide Server auf (Split-Scope), ohne Überschneidung, damit es keine IP-Konflikte gibt, wobei jeder Teil groß genug für alle Clients sein sollte.",
+     "Das DHCP-Relay muss beide Serveradressen kennen, weil sonst der Server 192.168.30.11 keine Anfragen aus den anderen VLANs bekommt."
+    ],
+    "a": [
+     "Bestehende Verbindugen bleiben zunächst erhalten, denn ein Client braucht den Server erst wieder zur Verlängerung.",
+     "Da die Lease nur 8 Stunden gilt, laufen über das wochenende alle Leases ab, weil niemand sie erneuern kann.",
+     "Am Montag erhält kein Arbeitsplatz eine Adresse, da der einzigge Server ein Single Point of Failure ist.",
+     "Als Abhilfe teilen wir den Adressbereich auf beide Server auf (Split-Scope), ohne Überschnediung, damit es keine IP-Konflikte gibt, wobei jeder Teil groß genug für alle Clients sein sollte.",
+     "Das DHCP-Relay muss beide Serveradressen kennen weil sonst der Server 192.168.30.11 keine Anfragen aus den anderen VLANs bekommt."
+    ],
+    "punkte": 0.8,
+    "punkteSauber": 0.8
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Erstmal passiert nix, die PCs haben ja noch ihre Lease.",
+     "Aber nach max. 8 Stunden ist Schluss, Renew klappt nicht, also IP weg und 169.254er Adresse. Spätestens Freitag nacht.",
+     "Montag dann: alle booten, keiner kriegt ne IP, weil Server down. Nichts geht.",
+     "Lösung: zweiten DHCP hinstellen mit Failover, die syncen sich die Leases, einer springt ein wenn der andere tot ist. Keine doppelten IPs.",
+     "Und am Core noch den zweiten Helper auf .11 setzen, sonst kommt da ja keine Anfrage an."
+    ],
+    "punkte": 0.8
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Beim Ausfall verlieren alle Clients sofort ihre IP-Adresse, weil sie dauerhaft mit dem Server verbunden sein müssen.",
+     "Neue Clients erhalten keine Adresse.",
+     "Die Lease-Zeit ist dabei egal, da sie nur die Reservierung im Server betrifft.",
+     "Der zweite Server bekommt denselben Adressbereich wie der erste, ohne Abgleich, damit beide alles vergeben können.",
+     "Am Switch wird die zweite Helper-Adresse eingetragen."
+    ],
+    "warum": "Sofortiger Verlust ist falsch, gleicher Bereich ohne Abgleich führt zu IP-Konflikten.",
+    "punkte": 0.6
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Die Clients behalten ihre Adresse dauerhaft, da eine einmal vergebene Adresse auch nach Ablauf der Lease gültig bleibt.",
+     "Nur neue Geräte bekommen keine Adresse.",
+     "Die Clients versuchen nach der halben Lease-Zeit zu verlängern.",
+     "Ein zweiter Server mit DHCP-Failover gleicht die Leases ab.",
+     "Der Switch braucht keine Änderung, weil die erste Helper-Adresse automatisch für alle Server im VLAN 30 gilt."
+    ],
+    "warum": "Leases laufen ab; ein Helper-Eintrag gilt nur für die angegebene Adresse.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Bekannte Grenze (offen.md, Z304): verdrehte Aussage mit allen Fachwörtern."
+ },
+ "M04-566": {
+  "blind": "Router hat eigenen DHCP-Server (Rogue), antwortet ggf. schneller; falsches Gateway, kein Zugriff; DHCP-Snooping: nur Uplink trusted.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Der private WLAN-Router hat einen eigenen DHCP-Server und verteilt Adressen im VLAN 20 (Rogue-DHCP). Die Clients nehmen das Angebot, das zuerst ankommt, deshalb erhalten manche eine falsche Adresse mit dem Gateway 192.168.0.1 und erreichen das Firmennetz nicht. Als Schutz aktiviert man am Switch DHCP-Snooping. Dabei wird nur der Port Richtung echtem DHCP-Server als trusted markiert, DHCP-Antworten an allen anderen Ports werden verworfen.",
+    "a": "Der private WLAN-Router hat einen eignen DHCP-Server und verteilt Adressen im VLAN 20 (Rogue-DHCP). Die Clients nehmen das Angbeot, das zuerst ankommt, deshalp erhalten manche eine falsche Adresse mit dem Gateway 192.168.0.1 und erreichen das Firmennetz nicht. Als Schutz aktiviert man am Switch DHCP-Snooping. Dabei wird nur der Port Richtung echtem DHCP-Server als trusted markiert, DHCP-Antworten an allen anderen Ports werden verworfenn.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Hier stört ein unautorisierter DHCP-Server: Der mitgebrachte Router beantwortet die Discover-Broadcasts der Arbeitsplätze ebenfalls. Je nachdem, wer schneller ist, bekommt ein PC die richtige oder die falsche Konfiguration mit falschem Gateway. Abhilfe schafft Port Security oder 802.1X, damit an der Netzwerkdose nur bekannte Geräte zugelassen sind und der fremde Router gar nicht erst ins Netz kommt.",
+    "a": "Hier stört ein unautorisirter DHCP-Server: Der mitgebrachte Router beantwortet die Discover-Broadcasts der arbeitsplätze ebenfalls. Je nachdem, wer schneler ist, bekommt ein PC die richtige oder die falsche Konfiguration mit falschem Gateway. Abhilfe schafft Port Security oder 802.1X, damit an der Netzwerkdose nur bekannte Geräte zugelasen sind und der fremde Router gar nicht erst ins Netz kommt.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Der Router vom Kollegen spielt selber DHCP. Wenn ein PC nach ner IP fragt, antworten dann zwei, und wer zuerst da ist gewinnt. Darum haben manche 192.168.0.x mit falschem Gateway und kommen nicht mehr ins Netz raus. Fix: DHCP Snooping auf dem Switch an, nur der Uplink ist trusted, alle User-Ports untrusted, da werden Offers gedroppt.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Der WLAN-Router ist ein Rogue-DHCP-Server und verteilt falsche Adressen. Als Schutz aktiviert man DHCP-Snooping und setzt alle Ports der Arbeitsplätze auf trusted, den Uplink zum DHCP-Server auf untrusted.",
+    "warum": "Trusted und untrusted vertauscht.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "Durch den WLAN-Router entsteht ein IP-Adresskonflikt, weil der echte DHCP-Server Adressen doppelt vergibt. Als Schutz richtet man am Switch eine ip helper-address ein, die die Antworten des Routers blockiert.",
+    "warum": "Ursache ist ein zweiter DHCP-Server; helper-address blockiert nichts.",
+    "punkte": 0.5
+   }
+  ]
+ },
+ "M04-567": {
+  "blind": "APIPA, kein DHCP-Server erreicht, nur lokales Netz; Kabel/VLAN/Relay prüfen; release gibt frei, renew fordert neu an; Ergebnis prüfen.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Die Adresse 169.254.71.12 ist eine APIPA-Adresse. Der Rechner hat keinen DHCP-Server erreicht und sich selbst eine Adresse gegeben. Ohne Gateway kann er nur mit Geräten im selben Segment kommunizieren, die auch eine solche Adresse haben. Nachdem Kabel, VLAN-Zuordnung und DHCP-Relay geprüft wurden, gibt man mit ipconfig /release die aktuelle Konfiguration frei und fordert mit ipconfig /renew eine neue an. Danach kontrolliert man, ob eine Adresse aus dem Netz von VLAN 40 angezeigt wird.",
+    "a": "Die Adresse 169.254.71.12 ist eine APIPA-Adresse. Der Rechner hat keinen DHCP-Server ereicht und sich selbst eine Adresse gegeben. Ohne Gateway kann er nur mit Geräten im selben segment kommunizieren, die auch eine solche Adresse haben. Nachdem Kabel, VLAN-Zuordung und DHCP-Relay geprüft wurden, gibt man mit ipconfig /release die aktuele Konfiguration frei und fordert mit ipconfig /renew eine neue an. Danach kontrolliert man, ob eine Adresse aus dem Netz von VLAN 40 angezeigt wird.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Der Mess-Rechner steht auf automatischem Bezug, hat aber keine Antwort vom DHCP-Server bekommen. Windows hat deshalb automatisch eine Link-Local-Adresse aus 169.254.0.0/16 vergeben, mit der weder andere Netze noch das Internet erreichbar sind. Am Client führt man zuerst ipconfig /release aus, um die Einstellung zu verwerfen, und anschließend ipconfig /renew, womit ein neues DHCP-Discover gesendet wird. Bleibt es bei 169.254, liegt der Fehler im Netz oder am Server.",
+    "a": "Der Mess-Rechner steht auf automatischen Bezug, hat aber keine Antwort vom DHCP-Server bekommen. Windows hat deshab automatisch eine Link-Local-Adresse aus 169.254.0.0/16 vergeben, mit der weder andere Netze noch das Internet erreichbar sind. Am Client führt man zuerst ipconfig /release aus, um die Einstellung zu verwerfen, und anschleißend ipconfig /renew, womit ein neues DHCP-Discover gesendet wird. Bleibt es bei 169.254, liegt der fehler im Netz oder am Server.",
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "holprig",
+    "a": "169.254 = APIPA, heißt der PC hat keinen DHCP gefunden und sich selbst was gegeben. Kein Gateway, also raus aus dem VLAN geht nix. Erstmal Kabel und Port checken. Dann in der cmd ipconfig /release, alte Adresse weg, dann ipconfig /renew, der fragt neu beim Server an. Wenn dann ne 192.168er IP mit Gateway kommt passts, sonst Switch oder Server anschauen.",
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": "169.254.71.12 ist eine vom DHCP-Server vergebene Reserveadresse, weil der reguläre Adresspool voll ist. Mit ipconfig /release und ipconfig /renew gibt man sie frei und fordert eine neue an, dann erhält der Rechner wieder eine normale Adresse.",
+    "warum": "APIPA wird vom Client selbst vergeben, nicht vom Server.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "Der Rechner hat eine APIPA-Adresse, weil kein DHCP-Server geantwortet hat. Mit ipconfig /release fordert man eine neue Adresse beim Server an und mit ipconfig /renew gibt man sie anschließend wieder frei.",
+    "warum": "release und renew vertauscht.",
+    "punkte": 0.5
+   }
+  ]
+ },
+ "M04-568": {
+  "blind": "Scope = verteilbarer Bereich .100-.199 mit Lease 8 h; Ausschluss = Adressen im Bereich, die nicht vergeben werden; Reservierung = feste IP per MAC für Drucker; Option = Zusatzparameter wie 003 Router 192.168.40.1.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Der Bereich (Scope) ist der Adresspool, den der DHCP-Server im VLAN 40 verteilen darf, hier 192.168.40.100 bis 192.168.40.199 mit einer Lease von 8 Stunden. Ein Ausschluss nimmt einzelne Adressen aus diesem Bereich heraus, die der Server nicht vergeben darf, zum Beispiel 192.168.40.150 bis 192.168.40.155 für fest konfigurierte Maschinensteuerungen. Mit einer Reservierung wird an die MAC-Adresse eines Netzwerkdruckers immer dieselbe IP gebunden, z. B. 192.168.40.110. Eine DHCP-Option ist eine zusätzliche Einstellung, die der Client mitbekommt, hier etwa Option 003 (Router) mit dem Gateway 192.168.40.1.",
+    "a": "Der Bereich (Scope) ist der Adresspol, den der DHCP-Server im VLAN 40 vertielen darf, hier 192.168.40.100 bis 192.168.40.199 mit einer Lease von 8 Stunden. Ein Ausschluss nimmt einzelne Adressen aus diesem Bereich heraus, die der Server nicht vergeben darf, zum beispiel 192.168.40.150 bis 192.168.40.155 für fest konfigurierte Maschinensteuerungen. Mit einer Reservierung wird an die MAC-Adresse eines Netzwerkdruckers immer dieselbe IP gebunden, z. B. 192.168.40.110. Eine DHCP-Option ist eine zusätliche Einstellung, die der Client mitbekommt, hier etwa Option 003 (Router) mit dem Gateway 192.168.40.1.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Scope: Das ist der Block von Adressen, aus dem die Clients im Fertigungsnetz automatisch bedient werden, also .100 bis .199, jeweils für 8 Stunden ausgeliehen. Ausschluss: Ein Teil davon, etwa .100 bis .104, wird gesperrt, weil dort schon Geräte mit statischer Adresse stehen, und der Server verteilt diese nicht. Reservierung: Jeder der zwei Drucker bekommt anhand seiner MAC-Adresse stets die gleiche Adresse, zum Beispiel .190 und .191, obwohl er weiterhin DHCP benutzt. DHCP-Optionen: Zusatzwerte neben der IP, zum Beispiel das Standardgateway 192.168.40.1 und der DNS-Server.",
+    "a": "Scope: Das ist der Block von Adressen, aus dem die Clients im Fertigunsnetz automatisch bedient werden, also .100 bis .199, jeweils für 8 Stunden ausgeliehen. Ausschluss: Ein Teil davon, etwa .100 bis .104, wird gesperrt, weil dort schon Geräte mit statsicher Adresse stehen, und der Server verteilt diese nicht. Reservierung: Jeder der zwei Drucker bekommt anhand seiner MAC-Adresse stets die gleiche Adresse, zum Beispiel .190 und .191, obwohl er weiterhinn DHCP benutzt. DHCP-Optionen: Zusatzwerte neben der IP, zum Beispiel das standardgateway 192.168.40.1 und der DNS-Server.",
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "holprig",
+    "a": "Also der Scope ist halt die Range die der Server rausgibt, bei uns .100 bis .199, und nach 8 Stunden läuft die Lease ab wenn nicht verlängert. Ausschluss = paar IPs aus der Range blocken, z.B. .120 weil da fix ne Kiste drauf sitzt, die gibt er dann nicht raus. Reservierung: Drucker-MAC im Server eintragen, dann kriegt der Printer jedes Mal same IP, beide Drucker so. Option ist das Extra-Zeug was der Client noch mitkriegt, Gateway 192.168.40.1 (Option 3) und DNS und so.",
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": "Der Scope ist der Bereich .100 bis .199, den der Server verteilt. Ein Ausschluss sperrt bestimmte Clients anhand ihrer MAC-Adresse, sodass sie keine Adresse bekommen, z. B. private Laptops. Eine Reservierung hält für einen Drucker immer dieselbe Adresse anhand der MAC fest. Eine DHCP-Option liefert zusätzlich das Gateway 192.168.40.1.",
+    "warum": "Ausschluss falsch: er betrifft IP-Adressen im Bereich, nicht Clients bzw. MAC-Adressen (das wäre ein MAC-Filter).",
+    "punkte": 0.25
+   },
+   {
+    "art": "aehnlich",
+    "a": "Scope ist das ganze VLAN 192.168.40.0/24, in dem DHCP aktiv ist. Ausschluss sind Adressen wie .100 bis .110, die der Server nicht vergibt. Reservierung heißt, man trägt die feste IP direkt am Drucker manuell ein, damit sie sich nie ändert. Option ist eine Zusatzinfo wie die Lease-Dauer von 8 Stunden oder das Gateway.",
+    "warum": "Reservierung falsch: sie wird am DHCP-Server über die MAC eingerichtet, nicht statisch am Gerät; auch der Scope ist nicht das ganze Subnetz.",
+    "punkte": 0.5
+   }
+  ]
+ },
+ "M04-590": {
+  "blind": "ipconfig /release; ipconfig /renew; ipconfig /all",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "ipconfig /release",
+     "ipconfig /renew",
+     "ipconfig /all"
+    ],
+    "a": [
+     "Ipconfig /release",
+     "ipconfig /Renew",
+     "ipconfig  /all"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "ipconfig.exe /release",
+     "ipconfig.exe /renew",
+     "ipconfig.exe /all"
+    ],
+    "a": [
+     "IPCONFIG.exe /RELEASE",
+     "ipconfig.exe  /renew",
+     "ipconfig.exe /All"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "ipconfig /release *",
+     "ipconfig /renew *",
+     "ipconfig /all | more"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "ipconfig /flushdns",
+     "ipconfig /registerdns",
+     "ipconfig /all"
+    ],
+    "warum": "flushdns leert nur den DNS-Cache und registerdns registriert beim DNS; die Lease wird weder freigegeben noch neu angefordert.",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "ipconfig /release",
+     "ipconfig /renew",
+     "ipconfig"
+    ],
+    "warum": "Ohne /all fehlen DHCP-Server und Lease-Zeiten.",
+    "punkte": 0.67
+   }
+  ]
+ },
+ "M04-735": {
+  "blind": "1 Ergonomie/Erwartungskonformität, Selbstbeschreibungsfähigkeit: Sternchen + Legende; 2 Barrierefreiheit: Text/Symbol zusätzlich; 3 Fehlertoleranz/Steuerbarkeit: Rückfrage; 4 CI: Firmenfarben und Logo.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "(1) Verletzt ist die Software-Ergonomie (Selbstbeschreibungsfähigkeit): Pflichtfelder mit einem Sternchen markieren und eine Legende dazu anzeigen.\n(2) Verletzt ist die Barrierefreiheit, weil die Information nur über Farbe vermittelt wird: neben dem Punkt den Text \"offen\" oder \"erledigt\" bzw. ein eindeutiges Symbol anzeigen.\n(3) Verletzt ist die Software-Ergonomie (Fehlertoleranz): vor dem Verwerfen eine Sicherheitsabfrage \"Eingaben wirklich verwerfen?\" einblenden.\n(4) Verletzt ist die Corporate Identity: die festgelegten Firmenfarben und das Logo der Kranenberg Hausverwaltung GmbH verwenden.",
+    "a": "(1) Verletzt ist die Software-Ergonomie (Selbstbeschreibungsfähigkeit): Pflichtfelder mit einem Sternchne markieren und eine Legende dazu anzeigen.\n(2) Verletzt ist die Barrierefreiheit, weil die Infomation nur über Farbe vermittelt wird: neben dem Punkt den Text \"offen\" oder \"erledigt\" bzw. ein eindeutiges Symbol anzeigen.\n(3) Verletzt ist die Software-Ergonomie (Fehlertoleranz): vor dem Verwerfen eine sicherheitsabfrage \"Eingaben wirklich verwerfen?\" einblenden.\n(4) Verletzt ist die Corporate Identity: die festgelgeten Firmenfarben und das Logo der Kranenberg Hausverwaltung GmbH verwenden.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Mangel 1 betrifft die Ergonomie, denn der Benutzer erkennt nicht, was er ausfüllen muss. Vorschlag: Pflichtfelder mit dem Wort \"Pflichtfeld\" beschriften. Mangel 2 betrifft die Barrierefreiheit, denn Menschen mit Rot-Grün-Schwäche können den Status nicht unterscheiden. Vorschlag: zusätzlich eine Beschriftung wie \"Offen\" neben den Punkt setzen. Mangel 3 betrifft die Software-Ergonomie (Steuerbarkeit und Robustheit gegen Fehler). Vorschlag: Bestätigungsdialog, bevor Daten gelöscht werden. Mangel 4 betrifft die Corporate Identity. Vorschlag: das Design nach dem Styleguide der Firma mit eigenem Logo und Hausfarben umsetzen.",
+    "a": "Mangel 1 betrifft die Ergonomie, denn der Benuzter erkennt nicht, was er ausfüllen muss. Vorschlag: Pflichtfelder mit dem Wort \"Pflichtfeld\" beschriften. Mangel 2 betrifft die Barierefreiheit, denn Menschen mit Rot-Grün-Schwäche können den Status nicht unterscheiden. Vorschlag: zusätzlich eine Beschriftung wie \"Offen\" neben den Punkt setzen. Mangel 3 betrifft die Software-Ergonomie (Steuerbarkeit und Robustheit gegen Fehler). Vorschlag: Bestätigungsdailog, bevor Daten gelöscht werden. Mangel 4 betrifft die Corporate Identity. Vorschlag: das Design nach dem Styleguide der Firma mit eigenem Logo und hausfarben umsetzen.",
+    "punkte": 0.88,
+    "punkteSauber": 0.88
+   },
+   {
+    "art": "holprig",
+    "a": "1: Ergonomie, weil man null checkt was Pflicht ist. Fix: Sternchen dran und unten \"* = Pflichtfeld\".\n2: Barrierefreiheit, Farbenblinde sehen da nix. Fix: Label dazu, \"offen\" / \"closed\", oder Icon.\n3: Ergonomie (Fehlertoleranz), ein Klick und alles weg, mega nervig. Fix: Popup \"Wirklich abbrechen?\" mit Ja/Nein.\n4: CI verletzt. Fix: richtiges Firmenlogo rein und die Colors aus dem Corporate Design nehmen.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "(1) Ergonomie: Pflichtfelder rot einfärben, sonst keine Kennzeichnung. (2) Barrierefreiheit: die Farben Rot und Grün kräftiger und den Punkt größer machen. (3) Ergonomie: Sicherheitsabfrage vor dem Abbrechen einbauen. (4) Corporate Identity: Firmenfarben und eigenes Logo verwenden.",
+    "warum": "Zu 1 und 2 wird die Information weiter nur über Farbe vermittelt; der Vorschlag behebt den Mangel nicht.",
+    "punkte": 0.63
+   },
+   {
+    "art": "aehnlich",
+    "a": "(1) Corporate Identity: Pflichtfelder mit Sternchen kennzeichnen. (2) Software-Ergonomie: Punkt durch Text ergänzen. (3) Barrierefreiheit: Rückfrage vor dem Verwerfen. (4) Software-Ergonomie: Firmenlogo und Firmenfarben verwenden.",
+    "warum": "Prinzipien bei 1, 3 und 4 falsch zugeordnet (4 ist Corporate Identity).",
+    "punkte": 0.75
+   }
+  ]
+ },
+ "M04-750": {
+  "blind": "Eingrenzen von unten nach oben: Umfang/Zeit erfassen, ipconfig /all, ping Loopback/Gateway/Server dauerhaft (ping -t) , arp -a (IP-Konflikt), nslookup, tracert/pathping, Test-NetConnection Port, netstat, Server-Logs/Auslastung.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Zuerst grenze ich ein, wer wann betroffen ist, und notiere Uhrzeiten, weil ein sporadischer Fehler sonst kaum zuzuordnen ist. Dann prüfe ich mit ipconfig /all auf einem betroffenen Client IP, Maske, Gateway und DNS; eine 169.254er Adresse oder ein falscher DNS-Server wäre sofort ein Befund. Danach folgt ein Dauerping (ping -t) parallel auf das Gateway und auf die IP des ERP-Servers: Gehen schon Pakete zum Gateway verloren, liegt es im lokalen LAN (Kabel, Switchport, WLAN); ist nur der Server betroffen, liegt es weiter hinten. Mit arp -a kontrolliere ich, ob sich die MAC zur Server-IP ändert, was auf einen IP-Adresskonflikt hinweist. Mit nslookup prüfe ich mehrfach den Servernamen; schwankende oder falsche Antworten zeigen ein DNS-Problem. Mit pathping bzw. tracert sehe ich, an welchem Hop Verlust oder hohe Latenz entsteht. Funktioniert der Ping, teste ich mit Test-NetConnection den Port der Anwendung, weil ICMP nichts über den Dienst aussagt. Zum Schluss kontrolliere ich am Server CPU, RAM, netstat und Ereignisprotokolle zu den notierten Zeiten. Die Reihenfolge geht vom Client und den unteren Schichten schrittweise zur Anwendung, so schließe ich Ursachen nacheinander aus.",
+    "a": "Zuerst grenze ich ein, wer wann betroffen ist, und notiere Uhrzeiten, weil ein sporadsicher Fehler sonst kaum zuzuordnen ist. Dann prüfe ich mit ipconfig /all auf einem betroffenen Client IP, Maske, Gateway und DNS; eine 169.254er Adresse oder ein falscher DNS-Server wäre sofort ein befund. Danach folgt ein Dauerping (ping -t) parallel auf das Gateway und auf die IP des ERP-Servers: Gehen schon Pakete zum Gateway verloren, liegt es im lokalen LAN (Kabel, Switchport, WLAN); ist nur der Server betroffen, liegt es weiter hinten. Mit arp -a kontrolliere ich, ob sich die MAC zur Server-IP ändert, was auf einen IP-Adresskonfikt hinweist. Mit nslookup prüfe ich mehrfach den Servernamen; schwankende oder falsche Antworten zeigen ein DNS-Problem. Mit pathping bzw. tracert sehe ich, an welchem Hop Verlust oder hohe Latenz entsteht. Funktioniert der Ping, teste ich mit Test-NetConnection den Port der Anwendung, weil ICMP nichts über den Dienst aussagt. Zum Schluss kontrolliere ich am Server CPU, RAM, netstat und Ereignisprotkolle zu den notierten Zeiten. Die Reihenfolge geht vom Client und den unteren Schichten schrittweise zur Anwendung, so schließe ich Ursachen nacheinander aus.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Strategie bottom-up mit Langzeitmessung: 1. Betroffene befragen und das Muster festhalten (Uhrzeit, Standort, Switch), um Gemeinsamkeiten zu finden. 2. ipconfig /all, um Konfigurationsfehler am Client auszuschließen. 3. ping auf 127.0.0.1, Gateway und Server, über längere Zeit mit Protokoll in eine Datei; Zeitüberschreitungen zeigen Paketverlust, stark schwankende Zeiten eine Überlastung. 4. tracert und pathping, um den fehlerhaften Abschnitt zu lokalisieren. 5. nslookup, denn bei falscher oder langsamer Namensauflösung wirkt der Server nur scheinbar weg. 6. arp -a, um doppelte IP-Adressen zu erkennen. 7. Am Switch Fehlerzähler und Duplexeinstellung, am Server Auslastung und Logs prüfen. Zuerst kommt das Einfache und Grundlegende, denn höhere Schichten können nur funktionieren, wenn die unteren stabil sind.",
+    "a": "Strategie bottom-up mit Langzeitmesung: 1. Betroffene befragen und das Muster festhalten (Uhrzeit, Standort, Switch), um Gemiensamkeiten zu finden. 2. ipconfig /all, um Konfigurationsfehler am Client auszuschließen. 3. ping auf 127.0.0.1, Gateway und Server, über längere Zeit mit Protokoll in eine Datei; Zeitüberschreitungen zeigen paketverlust, stark schwankende Zeiten eine Überlastung. 4. tracert und pathping, um den fehlerhaften Abschnitt zu lokalisieren. 5. nslookup, denn bei falscher oder langsamer Namensauflösung wirkt der Server nur scheinbrar weg. 6. arp -a, um doppelte IP-Adressen zu erkennen. 7. Am Switch Fehlerzähler und Duplexeinstellung, am Server Auslastung und Logs prüfen. Zuerst kommt das Einfache und Grundlegende, denn höhere Schichten können nur funktionieren, wenn die unteren stabil sind.",
+    "punkte": 0.9,
+    "punkteSauber": 0.9
+   },
+   {
+    "art": "holprig",
+    "a": "Weil das nur manchmal passiert, erstmal loggen, sonst sieht man eh nix. Ich frag die Leute wann genau und wer. Dann am Client ipconfig /all, checken ob IP, GW, DNS passen. Dann ping -t aufs Gateway und parallel aufn ERP-Server, laufen lassen. Droppt schon das Gateway = Problem lokal (Kabel, Port, WLAN). Gateway ok aber Server Timeouts = dahinter oder Server selber. Dann tracert bzw pathping, wo genau die Latenz hochgeht. nslookup ob der Name immer gleich aufgelöst wird, arp -a ob die MAC vom Server rumspringt (= IP doppelt). Wenn Ping fine aber ERP trotzdem lahm: Test-NetConnection auf den Port und am Server Load und Eventlog gucken. Order halt von unten nach oben, vom Netz zur App, damit man Stück für Stück ausschließt.",
+    "punkte": 0.8
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ich führe zuerst nslookup, dann einen einzelnen ping auf den ERP-Server und dann tracert aus. Antwortet der ping mit vier Paketen erfolgreich, ist das Netzwerk als Ursache ausgeschlossen und das Problem liegt sicher in der ERP-Software. Die Reihenfolge ist von der Anwendung zum Netz, weil die Anwendung am häufigsten Fehler hat.",
+    "warum": "Ein einzelner erfolgreicher Ping schließt bei sporadischen Fehlern das Netzwerk nicht aus; keine Langzeitbeobachtung.",
+    "punkte": 0.4
+   },
+   {
+    "art": "aehnlich",
+    "a": "Zuerst starte ich Server und Switch neu, um den Fehler zu beseitigen. Danach ipconfig /flushdns, ipconfig /release und /renew, anschließend ping und netstat. Zeigt tracert bei einem Zwischenhop Sternchen, ist genau dieser Router defekt, weil er keine Pakete weiterleitet.",
+    "warum": "Neustart vor der Diagnose vernichtet Spuren; Sternchen bei einem Hop bedeuten oft nur unterdrücktes ICMP, nicht einen Defekt.",
+    "punkte": 0.3
+   }
+  ]
+ },
+ "M04-805": {
+  "blind": "max = w[0]; if w[i] > max",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": "max = w[0]\nfor i = 0 to n - 1\n  if w[i] > max then\n    max = w[i]\n  end if\nend for\nprint max"
+    },
+    "a": {
+     "werte": "Max = w[0]\nfor i = 0 to n - 1\n  if w[i] > max then\n    max = w[i]\n  End if\nend for\nprint  max"
+    },
+    "punkte": 0.33,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": "max = w[0]\nfor i = 1 to n - 1\n  if w[i] > max then\n    max = w[i]\n  end if\nend for\nprint max"
+    },
+    "a": {
+     "werte": "max = w[0]\nFor i = 1 to n - 1\n  if w[i] > max Then\n    max  =  w[i]\n  end if\nend for\nprint max"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": "groesster = w[0]\nfor i = 0 to n - 1\n  aktuell = w[i]\n  if aktuell > groesster then\n    groesster = aktuell\n  end if\nend for\nprint groesster"
+    },
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": "max = 0\nfor i = 0 to n - 1\n  if w[i] > max then\n    max = w[i]\n  end if\nend for\nprint max"
+    },
+    "warum": "Bei nur negativen Werten wird 0 ausgegeben.",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": "max = w[0]\nfor i = 0 to n - 1\n  if w[i] < max then\n    max = w[i]\n  end if\nend for\nprint max"
+    },
+    "warum": "Liefert das Minimum, Vergleich nicht korrigiert.",
+    "punkte": 0.67
+   }
+  ],
+  "grund": "„Max“ und „max“ gelten als zwei Variablen; umgebauter Code wird nicht erkannt. Beides zeigt die App als unsicher, der Lerner prüft selbst."
+ },
+ "M04-806": {
+  "blind": "betrag >= 500; rabatt = betrag * 0.1",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": "rabatt = 0\nif betrag >= 500 then\n  rabatt = betrag * 0.1\nend if\nendbetrag = betrag - rabatt\nprint endbetrag"
+    },
+    "a": {
+     "werte": "rabatt = 0\nIf betrag >= 500 Then\n  rabatt = betrag * 0.1\nend if\nendbetrag = betrag - rabatt\nprint  endbetrag"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": "rabatt = 0\nif betrag >= 500 then\n  rabatt = betrag * 10 / 100\nend if\nendbetrag = betrag - rabatt\nprint endbetrag"
+    },
+    "a": {
+     "werte": "rabatt = 0\nif betrag >= 500 then\n  rabatt = betrag  *  10 / 100\nEnd If\nEndbetrag = betrag - rabatt\nprint endbetrag"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": "rabatt = 0\nprozent = 10\nif betrag > 500 or betrag == 500 then\n  rabatt = betrag / 100 * prozent\nend if\nendbetrag = betrag - rabatt\nprint endbetrag"
+    },
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": "rabatt = 0\nif betrag >= 500 then\n  rabatt = betrag * 0.9\nend if\nendbetrag = betrag - rabatt\nprint endbetrag"
+    },
+    "warum": "Zieht 90 % ab, Endbetrag nur 10 %.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": "rabatt = 0\nif betrag > 500 then\n  rabatt = betrag * 0.1\nend if\nendbetrag = betrag - rabatt\nprint endbetrag"
+    },
+    "warum": "Genau 500 € bekommt keinen Rabatt.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Umgebauter Code (andere Variablen) wird nicht erkannt; die App zeigt das als unsicher, der Lerner prüft selbst."
+ },
+ "M04-807": {
+  "blind": "and statt or; versuche = versuche + 1 ergänzen",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": "versuche = 0\nok = false\nwhile versuche < 3 and ok == false\n  read pin\n  versuche = versuche + 1\n  if pin == gespeichert then\n    ok = true\n  end if\nend while\nprint ok"
+    },
+    "a": {
+     "werte": "versuche = 0\nok = false\nWhile versuche < 3 and ok == false\n  Read pin\n  versuche = versuche + 1\n  if pin == gespeichert then\n    ok = true\n  end if\nend while\nprint  ok"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": "versuche = 0\nok = false\nwhile ok == false and versuche < 3\n  read pin\n  if pin == gespeichert then\n    ok = true\n  end if\n  versuche = versuche + 1\nend while\nprint ok"
+    },
+    "a": {
+     "werte": "versuche = 0\nok = False\nwhile ok == false and versuche < 3\n  read pin\n  if pin == gespeichert then\n    ok = true\n  End if\n  versuche = versuche  +  1\nend while\nprint ok"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": "zaehler = 0\nok = false\nfertig = false\nwhile fertig == false\n  read eingabe\n  zaehler = zaehler + 1\n  if eingabe == gespeichert then\n    ok = true\n  end if\n  if ok == true or zaehler >= 3 then\n    fertig = true\n  end if\nend while\nprint ok"
+    },
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": "versuche = 0\nok = false\nwhile versuche < 3 or ok == false\n  read pin\n  versuche = versuche + 1\n  if pin == gespeichert then\n    ok = true\n  end if\nend while\nprint ok"
+    },
+    "warum": "Mit or läuft die Schleife nach Erfolg weiter und bei falscher PIN endlos.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": "versuche = 0\nok = false\nwhile versuche < 3 and ok == false\n  read pin\n  if pin == gespeichert then\n    ok = true\n  else\n    ok = false\n  end if\nend while\nprint ok"
+    },
+    "warum": "Zähler wird nie erhöht, unbegrenzt viele Versuche.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Umgebauter Code mit zusätzlicher Variable wird nicht erkannt; die App zeigt das als unsicher, der Lerner prüft selbst."
+ },
+ "M04-808": {
+  "blind": "anzahl = anzahl + 1 im if; summe / anzahl",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": "summe = 0\nanzahl = 0\nfor i = 0 to n - 1\n  if m[i] >= 0 then\n    summe = summe + m[i]\n    anzahl = anzahl + 1\n  end if\nend for\nprint summe / anzahl"
+    },
+    "a": {
+     "werte": "summe = 0\nanzahl = 0\nFor i = 0 to n - 1\n  if m[i] >= 0 then\n    summe = summe + m[i]\n    anzahl = anzahl + 1\n  end if\nEnd For\nprint summe  /  anzahl"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": "summe = 0\nanzahl = 0\nfor i = 0 to n - 1\n  if m[i] >= 0 then\n    anzahl = anzahl + 1\n    summe = summe + m[i]\n  end if\nend for\nschnitt = summe / anzahl\nprint schnitt"
+    },
+    "a": {
+     "werte": "summe = 0\nanzahl = 0\nfor i = 0 to n - 1\n  If m[i] >= 0 Then\n    anzahl = anzahl + 1\n    summe = summe + m[i]\n  end if\nend for\nschnitt = summe / anzahl\nPrint schnitt"
+    },
+    "punkte": 0.67,
+    "punkteSauber": 0.67
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": "gesamt = 0\ngueltige = 0\nfor i = 0 to n - 1\n  wert = m[i]\n  if wert < 0 then\n  else\n    gesamt = gesamt + wert\n    gueltige = gueltige + 1\n  end if\nend for\nergebnis = gesamt / gueltige\nprint ergebnis"
+    },
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": "summe = 0\nanzahl = 0\nfor i = 0 to n - 1\n  if m[i] >= 0 then\n    summe = summe + m[i]\n  end if\n  anzahl = anzahl + 1\nend for\nprint summe / anzahl"
+    },
+    "warum": "Zählt auch Messfehler mit, entspricht wieder Teilen durch n.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": "summe = 0\nanzahl = 0\nfor i = 0 to n - 1\n  if m[i] > 0 then\n    summe = summe + m[i]\n    anzahl = anzahl + 1\n  end if\nend for\nprint summe / anzahl"
+    },
+    "warum": "Gültige Nullwerte werden nicht gezählt.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Zähler im falschen Block bzw. „> 0“ statt „>= 0“: Die Zeilen werden erkannt, aber als unsicher mit Hinweis „prüfe den Ablauf“ gezeigt (KX7). Umgebauter Code wird nicht erkannt."
+ }
+}

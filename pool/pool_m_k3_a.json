@@ -794,7 +794,8 @@
               "alte IP löschen",
               "meldet ab",
               "Lease abgeben",
-              "zurückgegeben"
+              "zurückgegeben",
+              "Einstellung verwerfen"
             ],
             [
               "erneut anfordern",
@@ -956,7 +957,8 @@
               "verleihen darf",
               "von wo bis wo",
               "darf verteilen",
-              "Adressbereich"
+              "Adressbereich",
+              "Range rausgibt"
             ]
           ]
         },
@@ -1959,7 +1961,8 @@
       {
         "prompt": "Zeige die vollständige Konfiguration mit DHCP-Server, Lease-Zeiten und DNS-Server an.",
         "akzeptiert": [
-          "ipconfig /all"
+          "ipconfig /all",
+          "ipconfig /all | more"
         ]
       }
     ],

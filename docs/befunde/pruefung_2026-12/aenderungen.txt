@@ -4903,3 +4903,13 @@ zeit	paket	id	art	feld	vorher	nachher	grund	beleg
 2026-12-24T00:32Z	Z488	M06-045	bewertung	luecken[0] und [1]	ohne „sechzehn“, „bis zu zwei“, „bis zu 2“	mit „sechzehn“, „bis zu zwei“, „bis zu 2“	Richtige Schreibweisen zählten nicht	mess_d3.js Z488, Gegenprüfung Sonnet bestätigt
 2026-12-24T00:32Z	Z488	M06-114	bewertung	punkteliste.p1.begriffe	ohne „Security“	mit „Security“	Englisches Wort für Sicherheit zählte nicht	mess_d3.js Z488, Gegenprüfung Sonnet bestätigt
 2026-12-24T00:32Z	Z488	M06-312	bewertung	luecken[0]	ohne „zweiunddreißig“	mit „zweiunddreißig“	Bei M06-313 zählt das Zahlwort, hier nicht	mess_d3.js Z488, Gegenprüfung Sonnet bestätigt
+2026-12-24T00:34Z	Z486	M04-112	bewertung	punkteliste.p1	ohne „encrypted“	mit „encrypted“	Denglisch für verschlüsselt, zählte nicht	mess_d3.js Z486, Gegenprüfung Sonnet bestätigt
+2026-12-24T00:34Z	Z486	M04-114	bewertung	punkteliste.p1	ohne „keine Lizenskosten“, „keine Lizens“	mit „keine Lizenskosten“, „keine Lizens“	Häufiger Schreibfehler kostete den Punkt	mess_d3.js Z486, Gegenprüfung Sonnet bestätigt
+2026-12-24T00:34Z	Z486	M04-114	bewertung	punkteliste.p2	ohne „unabhängig von einem Anbieter“	mit „unabhängig von einem Anbieter“	Richtige Aussage traf den falschen Kernpunkt	mess_d3.js Z486, Gegenprüfung Sonnet bestätigt
+2026-12-24T00:34Z	Z486	M04-114	bewertung	punkteliste.p3	ohne „keinen garantierten Herstellersupport“, „kein garantierter Herstellersupport“	mit „keinen garantierten Herstellersupport“, „kein garantierter Herstellersupport“	Richtige Aussage zählte nicht	mess_d3.js Z486, Gegenprüfung Sonnet bestätigt
+2026-12-24T00:34Z	Z486	M04-121	bewertung	luecken[2]	ohne „Slash“	mit „Slash“	„Slash-Notation“ ist ein üblicher Name, zählte nicht	mess_d3.js Z486, Gegenprüfung Sonnet bestätigt
+2026-12-24T00:34Z	Z486	M04-238	bewertung	punkteliste.p1	ohne „zur Lohnsoftware“	mit „zur Lohnsoftware“	Richtige Aussage zählte nicht	mess_d3.js Z486, Gegenprüfung Sonnet bestätigt
+2026-12-24T00:34Z	Z486	M04-303	bewertung	punkteliste.p3	ohne „abgesegnet“	mit „abgesegnet“	Alltagswort für unterschrieben, zählte nicht	mess_d3.js Z486, Gegenprüfung Sonnet bestätigt
+2026-12-24T00:34Z	Z486	M04-567	bewertung	punkteliste.p3	ohne „Einstellung verwerfen“	mit „Einstellung verwerfen“	Richtige Aussage zu /release zählte nicht	mess_d3.js Z486, Gegenprüfung Sonnet bestätigt
+2026-12-24T00:34Z	Z486	M04-568	bewertung	punkteliste.p1	ohne „Range rausgibt“	mit „Range rausgibt“	Übliches Wort für den Bereich, zählte nicht	mess_d3.js Z486, Gegenprüfung Sonnet bestätigt
+2026-12-24T00:34Z	Z486	M04-590	bewertung	aufgaben[2].akzeptiert	ohne „ipconfig /all | more“	mit „ipconfig /all | more“	Gültiger Befehl, zählte nicht	mess_d3.js Z486, Gegenprüfung Sonnet bestätigt

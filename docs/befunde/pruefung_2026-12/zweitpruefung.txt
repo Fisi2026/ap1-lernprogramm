@@ -2726,3 +2726,31 @@ M06-305	bestaetigt	Z488: Tippfehler kosten nichts, die umständliche Antwort zä
 M06-308	bestaetigt	Z488: Grenze: bekannt (offen.md). Falsche Zuordnung T oder O wird nicht bewertet.
 M06-312	berichtigt	Z488: „zweiunddreißig“ als Wort zählt jetzt wie 32.
 M06-313	bestaetigt	Z488: „Mitkriegen“ ist kein Begriff aus dem Gesetz; „Kenntnis“, „Entdeckung“ und „Bekanntwerden“ zählen.
+M04-106	bestaetigt	Z486: Bekannte Grenze (offen.md, Z309): falsche Ausgabe mit denselben Zahlen; Vorschlag Lückentext liegt vor.
+M04-112	berichtigt	Z486: „encrypted“ zählt jetzt als verschlüsselt; „nicht encrypted“ weiter nicht.
+M04-113	bestaetigt	Z486: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M04-114	berichtigt	Z486: „Lizenskosten“, „kein garantierter Herstellersupport“ und „unabhängig von einem Anbieter“ zählen jetzt beim richtigen Kernpunkt.
+M04-118	bestaetigt	Z486: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M04-121	berichtigt	Z486: „Slash“ zählt jetzt neben CIDR und Präfix; „Backslash“ weiter nicht.
+M04-206	bestaetigt	Z486: Bekannte Grenze (offen.md, Z310, Z403): Fremdschlüssel auf der falschen Seite.
+M04-212	bestaetigt	Z486: Bekannte Grenze (offen.md, Z010, Z403): Seiten vertauscht.
+M04-229	bestaetigt	Z486: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M04-231	bestaetigt	Z486: Seltene Umwege (command, builtin, alias --); solche Zusätze kann eine Liste nicht alle enthalten.
+M04-235	bestaetigt	Z486: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M04-238	berichtigt	Z486: „zur Lohnsoftware“ zählt jetzt als Schnittstelle.
+M04-303	berichtigt	Z486: „abgesegnet“ zählt jetzt als verbindlich; „nicht abgesegnet“ weiter nicht.
+M04-309	bestaetigt	Z486: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M04-316	bestaetigt	Z486: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M04-322	bestaetigt	Z486: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M04-564	bestaetigt	Z486: Bekannte Grenze (offen.md, Z304): Unicast und Broadcast vertauscht.
+M04-565	bestaetigt	Z486: Bekannte Grenze (offen.md, Z304): verdrehte Aussage mit allen Fachwörtern.
+M04-566	bestaetigt	Z486: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M04-567	berichtigt	Z486: „Einstellung verwerfen“ zählt jetzt für /release; „weder andere Netze“ nach Gegenprüfung nicht eingetragen.
+M04-568	berichtigt	Z486: „Range, die der Server rausgibt“ zählt jetzt als Bereich.
+M04-590	berichtigt	Z486: „ipconfig /all | more“ zählt jetzt bei der dritten Aufgabe, sonst nirgends.
+M04-735	bestaetigt	Z486: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M04-750	bestaetigt	Z486: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
+M04-805	bestaetigt	Z486: „Max“ und „max“ gelten als zwei Variablen; umgebauter Code wird nicht erkannt. Beides zeigt die App als unsicher, der Lerner prüft selbst.
+M04-806	bestaetigt	Z486: Umgebauter Code (andere Variablen) wird nicht erkannt; die App zeigt das als unsicher, der Lerner prüft selbst.
+M04-807	bestaetigt	Z486: Umgebauter Code mit zusätzlicher Variable wird nicht erkannt; die App zeigt das als unsicher, der Lerner prüft selbst.
+M04-808	bestaetigt	Z486: Zähler im falschen Block bzw. „> 0“ statt „>= 0“: Die Zeilen werden erkannt, aber als unsicher mit Hinweis „prüfe den Ablauf“ gezeigt (KX7). Umgebauter Code wird nicht erkannt.

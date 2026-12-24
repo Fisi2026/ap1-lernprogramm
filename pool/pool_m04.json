@@ -3675,7 +3675,8 @@
               "geschützt",
               "Verschluesselt",
               "chiffriert",
-              "kryptografisch"
+              "kryptografisch",
+              "encrypted"
             ]
           ]
         },
@@ -4021,7 +4022,9 @@
               "keine Gebühren",
               "kostet nix",
               "geringe Anschaffungskosten",
-              "niedrige Anschaffungskosten"
+              "niedrige Anschaffungskosten",
+              "keine Lizenskosten",
+              "keine Lizens"
             ]
           ]
         },
@@ -4071,7 +4074,8 @@
               "kein Vendor Lock-in",
               "keine Abhängigkeit",
               "unabhängig vom Anbieter",
-              "unabhängig vom Hersteller"
+              "unabhängig vom Hersteller",
+              "unabhängig von einem Anbieter"
             ]
           ]
         },
@@ -4125,7 +4129,9 @@
               "Gewährleistung eingeschränkt",
               "Haftung eingeschränkt",
               "eingeschränkte Gewährleistung",
-              "eingeschränkte Haftung"
+              "eingeschränkte Haftung",
+              "keinen garantierten Herstellersupport",
+              "kein garantierter Herstellersupport"
             ]
           ]
         },
@@ -4709,7 +4715,8 @@
         "cidr",
         "Präfix",
         "Präfixnotation",
-        "Präfix-Notation"
+        "Präfix-Notation",
+        "Slash"
       ],
       [
         "10.0.0.0",
@@ -7435,7 +7442,8 @@
               "kompatibel",
               "Kompatibilität",
               "Gehaltsabrechnung",
-              "Abrechnungssystem"
+              "Abrechnungssystem",
+              "zur Lohnsoftware"
             ]
           ]
         },
@@ -8030,7 +8038,8 @@
               "Antwort darauf",
               "Grundlage für das Pflichtenheft",
               "Teil des Vertrags",
-              "Teil Vertrag"
+              "Teil Vertrag",
+              "abgesegnet"
             ]
           ]
         }
