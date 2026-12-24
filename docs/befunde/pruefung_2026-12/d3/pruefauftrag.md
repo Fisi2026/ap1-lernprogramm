@@ -53,3 +53,4 @@ Deine Schlussnachricht: nur je Frage eine Zeile „E01 ja/nein – Mangel“.
 5. **Kein Fehler** sind die bekannten Grenzen jeder Stichwortbewertung: Eine absichtlich verdrehte, verneinte oder vertauschte Antwort mit allen Fachwörtern oder eine reine Stichwortliste bekommt Punkte. Das nur unter `weitere` nennen.
    Ein Fehler ist es dagegen, wenn ein einzelner Begriff so weit gefasst ist, dass ein gewöhnlicher Irrtum (falsche Zahl, falsche Frist) oder der abgeschriebene Fragetext volle Punkte bringt.
 6. Mehrere belegte Mängel: den wichtigsten nach `welcher`, alle anderen mit Beleg nach `weitere`.
+7. **Feld für Feld vergleichen (EF1, 24.12.2026):** Bei `kreuztabelle`, `matrix`, `mtf`, `mehrfach`, `trace` und `zuordnung` die hinterlegte Lösung zuerst als Klartext neben die eigene schreiben (Zeile: angekreuzte Spalten), dann erst `stimmt` setzen. In EF1 löste ein Prüfer eine Kreuztabelle richtig und bestätigte trotzdem eine falsche Lösung.

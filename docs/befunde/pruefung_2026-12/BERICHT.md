@@ -72,6 +72,9 @@ Alle Punkte mit Belegen stehen in `offen.md`. Die wichtigsten:
 - Beobachten: Die 20-Personen-Grenze für Datenschutzbeauftragte und die 72-Stunden-Meldefrist sollen sich ändern.
 - Ob der Zweig am Ende live geht.
 
+## Wie gut finden unsere Prüfungen Fehler? (EF1)
+30 absichtliche Fehler in einer Kopie: 28 gefunden. Bei Fragen fand die Automatik nur 3 von 15, frische Prüfer 14 von 15. Fachfehler findet also nur, wer die Frage selbst löst. Beim Code fand die Automatik 11 von 15, mit den ergänzten Tests alle 15. Einzelheiten: `funde/EF1.md`.
+
 ## Noch ungeprüft
 - Die Endprüfung mit frischen Prüfern, die Probe für den Livegang, die Freigabeseite und der letzte Prüflauf (X19).
 - Mutationstest: auf dem Zweig nicht gemessen, das macht erst der Nachtlauf nach dem Livegang.
