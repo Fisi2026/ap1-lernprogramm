@@ -257,3 +257,4 @@
 - Z418, M04-975 und M04-978: PowerShell-Befehle bleiben falsch, weil der Fragetext die Eingabeaufforderung verlangt; andere Windows-Fragen nehmen sie an. Empfehlung: so lassen.
 - Z418, bekannte Grenze M04-989: SQL mit Tabellenkürzel oder `LIKE` erkennt die App nicht von selbst, der Lerner bestätigt neben der Musterlösung.
 - Z419, bekannte Grenze M06-999: „Parität auf einer eigenen Platte“ (das wäre RAID 4) zählt bei RAID 5 und 6 voll. „Parität“ allein ist auf die Frage nach dem Prinzip richtig, darum nicht enger gefasst. Empfehlung: so lassen.
+- Z423, Kurs 02 Abschnitt 2.3 (Störquellen, organisatorisch): „zugesagte Frist wird nicht eingehalten“ steht dort weiter als Störung. In M02-018 wurde das Beispiel ersetzt, weil eine spätere Fristversäumnis die Nachricht selbst nicht stört. Empfehlung: im Kurs streichen, „falscher Adressat“ genügt.

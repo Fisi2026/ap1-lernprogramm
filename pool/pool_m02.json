@@ -1088,7 +1088,7 @@
     "optionen": [
       "Technisch — E-Mail landet im Spam-Ordner",
       "Semantisch — „Ticket“ ist dem Kunden unbekannt",
-      "Organisatorisch — die Frist wird gerissen",
+      "Organisatorisch — sie geht an den falschen Empfänger",
       "Technisch — Rauschen in der Telefonleitung",
       "Semantisch — der Tonfall der Stimme irritiert den Kunden"
     ],
@@ -1100,9 +1100,9 @@
       "Eine E-Mail überträgt keine Stimme; Tonfall als Störquelle gibt es nur im Gespräch."
     ],
     "erklaerungKurz": "Störungen werden üblicherweise in drei Gruppen eingeteilt: technisch (Verbindung), semantisch (Verständnis) und organisatorisch (Prozess). In dieser E-Mail sind alle drei möglich.",
-    "erklaerungLang": "Störquellen im Sender-Empfänger-Modell, in der üblichen Dreiteilung:\n• Technisch: die E-Mail kommt nicht an oder landet im Spam.\n• Semantisch: „Ticket #12345“ ist Jargon – nicht jeder Kunde kennt das System.\n• Organisatorisch: die Zusage „bis morgen 18 Uhr“ ist bei Überlastung evtl. nicht haltbar.\nMerke: Klarer schreiben – „Referenznummer“ statt „Ticket“ und realistische Fristen setzen.",
+    "erklaerungLang": "Störquellen im Sender-Empfänger-Modell, in der üblichen Dreiteilung:\n• Technisch: die E-Mail kommt nicht an oder landet im Spam.\n• Semantisch: „Ticket #12345“ ist Jargon – nicht jeder Kunde kennt das System.\n• Organisatorisch: die E-Mail geht an einen falschen Ansprechpartner, der sie nicht weitergibt.\nMerke: Klarer schreiben – „Ihre Anfrage“ statt „Ticket“ – und vor dem Senden den Empfänger prüfen.",
     "verweis": "Modul 02, Abschnitt 2.3 Zielgerichtete Methoden zur Kundenberatung kennen und beurteilen können",
-    "tipp": "Verfolge die Nachricht vom Schreiben bis zur zugesagten Lösung: Wo kann etwas schiefgehen? Prüfe dann jede Aussage am Fall.",
+    "tipp": "Verfolge die Nachricht vom Schreiben bis zum Verstehen: Wo kann etwas schiefgehen? Prüfe dann jede Aussage am Fall.",
     "wissenspunkt": {
       "id": "M02-sender-empfaenger",
       "naehe": "kern"
@@ -1483,7 +1483,7 @@
       ],
       [
         "Hoher Kontrast zwischen Text und Hintergrund",
-        "Beamer und Raumlicht schwächen Farben ab; schwacher Kontrast wird auf der Leinwand unlesbar"
+        "Beamer und Raumlicht schwächen Farben ab; feine Unterschiede sind auf der Leinwand nicht mehr zu erkennen"
       ],
       [
         "Ein Gedanke je Folie",
@@ -1495,7 +1495,7 @@
       "Ein einheitliches Layout lässt die Präsentation professionell und zusammenhängend wirken"
     ],
     "erklaerungKurz": "Folien unterstützen den Vortrag, sie ersetzen ihn nicht. Deshalb gilt: wenig Text, große Schrift, hoher Kontrast und ein Gedanke pro Folie.",
-    "erklaerungLang": "Die gängigen Gestaltungsregeln für Folien lassen sich alle aus einer einzigen Beobachtung ableiten: Zuhören und Lesen gehen nicht gleichzeitig.\n• Wenige Stichpunkte: Sobald ganze Sätze auf der Folie stehen, liest das Publikum und hört nicht mehr zu. Der Vortrag wird überflüssig.\n• Große Schrift: Als Faustregel gelten mindestens 24 Punkt für Fließtext. Was am eigenen Bildschirm gut aussieht, ist auf der Leinwand oft zu klein.\n• Hoher Kontrast: Dunkle Schrift auf hellem Grund oder umgekehrt. Beamerhelligkeit und Tageslicht schlucken feine Farbunterschiede.\n• Ein Gedanke je Folie: Lieber zwei Folien mit je einer Aussage als eine mit beiden.\n• Für Zahlen gilt: Ein Diagramm zeigt eine Entwicklung besser als eine Tabelle – die Tabelle gehört in den Anhang des Handouts.\nMerke: Die Folie ist die Stütze des Vortrags, nicht sein Manuskript.",
+    "erklaerungLang": "Die gängigen Gestaltungsregeln für Folien haben zwei Ziele: Die Folie muss gut lesbar sein und darf nicht vom Zuhören ablenken.\n• Wenige Stichpunkte: Sobald ganze Sätze auf der Folie stehen, liest das Publikum und hört nicht mehr zu. Der Vortrag wird überflüssig.\n• Große Schrift: Als Faustregel gelten mindestens 24 Punkt für Fließtext. Was am eigenen Bildschirm gut aussieht, ist auf der Leinwand oft zu klein.\n• Hoher Kontrast: Dunkle Schrift auf hellem Grund oder umgekehrt. Beamerhelligkeit und Tageslicht schlucken feine Farbunterschiede.\n• Ein Gedanke je Folie: Lieber zwei Folien mit je einer Aussage als eine mit beiden.\n• Für Zahlen gilt: Ein Diagramm zeigt eine Entwicklung besser als eine Tabelle – die Tabelle gehört in den Anhang des Handouts.\nMerke: Die Folie ist die Stütze des Vortrags, nicht sein Manuskript.",
     "wissenspunkt": {
       "id": "M02-praesentation",
       "naehe": "kern"
@@ -1554,7 +1554,7 @@
     "frage": "Die Hörstel Fliesenhandel GmbH benötigt 40 Monitore und vergleicht zwei Angebote. Lieferant X: Listeneinkaufspreis 200,00 EUR je Stück, 5 % Rabatt, 2 % Skonto, Fracht 120,00 EUR. Lieferant Y: Listeneinkaufspreis 215,00 EUR je Stück, 12 % Rabatt, 3 % Skonto, Fracht 80,00 EUR. Die Skontofrist wird bei beiden eingehalten. Welches Angebot hat den niedrigeren Bezugspreis, und um wie viel?",
     "optionen": [
       "Lieferant Y mit einem Bezugspreis von 7.420,96 EUR gegenüber 7.568,00 EUR bei X, also 147,04 EUR günstiger – obwohl Y den höheren Listenpreis hat; Rabatt, Skonto und Fracht kehren die Reihenfolge um.",
-      "Lieferant Y mit 170,00 EUR Vorsprung, wenn Rabatt und Skonto je Lieferant zu einem Prozentsatz addiert werden (X 7 %, Y 15 %) und dieser vom Listenpreis abgezogen wird, bevor die Fracht dazukommt.",
+      "Lieferant Y mit 170,00 EUR Vorsprung, weil Rabatt und Skonto je Lieferant zu einem Prozentsatz addiert werden (X 7 %, Y 15 %) und dieser vom Listenpreis abgezogen wird, bevor die Fracht dazukommt.",
       "Lieferant Y mit 107,04 EUR Vorsprung, gerechnet bis zum Bareinkaufspreis, weil die Fracht als Kostenart nicht zum Preisvergleich der beiden Angebote gehört und deshalb entfällt.",
       "Lieferant X mit 600,00 EUR Vorsprung, weil X den niedrigeren Listeneinkaufspreis hat und Rabatt und Skonto diesen Unterschied beim Vergleich der Angebote nicht umkehren können."
     ],
@@ -3042,7 +3042,7 @@
     "geruest": [
       "Sehr geehrte Damen und Herren,",
       "Einleitung – warum wir schreiben: [1]",
-      "Was wir benötigen (Menge und Qualität): [2]",
+      "Bedarf nach Menge und Qualität: [2]",
       "Welche Konditionen wir erfragen: [3]",
       "Zeitliche Vorgabe: [4]",
       "Mit freundlichen Grüßen – Bad Kissinger Kurverwaltung AöR"

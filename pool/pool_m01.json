@@ -7882,7 +7882,7 @@
     "gebiet": "A5",
     "typ": "netzplan",
     "schwierigkeit": 3,
-    "frage": "Eine Außenstelle bekommt einen Internetanschluss und neue Rechner (Dauer in Tagen). Drei Vorgänge können sofort beginnen. Berechne FAZ und FEZ, kreuze den kritischen Pfad an und nenne die Projektdauer.",
+    "frage": "Eine Außenstelle bekommt einen Internetanschluss und neue Rechner (Dauer in Tagen, Projektbeginn zum Zeitpunkt 0). Drei Vorgänge können sofort beginnen. Berechne FAZ und FEZ, kreuze den kritischen Pfad an und nenne die Projektdauer.",
     "vorgaenge": [
       {
         "id": "A",
@@ -7964,7 +7964,7 @@
     "gebiet": "A5",
     "typ": "netzplan",
     "schwierigkeit": 4,
-    "frage": "In einem Kassenprojekt verzögert sich die Lieferung: Vorgang C dauert 6 statt 3 Tage. Die neue Dauer ist schon eingetragen, vorher war das Projekt mit 10 Tagen geplant. Berechne FAZ, FEZ und Gesamtpuffer, kreuze den neuen kritischen Pfad an und nenne die neue Projektdauer.",
+    "frage": "In einem Kassenprojekt verzögert sich die Lieferung: Vorgang C dauert 6 statt 3 Tage. Die neue Dauer ist schon eingetragen, vorher war das Projekt mit 10 Tagen geplant (Projektbeginn zum Zeitpunkt 0). Berechne FAZ, FEZ und Gesamtpuffer, kreuze den neuen kritischen Pfad an und nenne die neue Projektdauer.",
     "vorgaenge": [
       {
         "id": "A",
@@ -8050,7 +8050,7 @@
     "gebiet": "A5",
     "typ": "netzplan",
     "schwierigkeit": 4,
-    "frage": "Ein Unternehmen zieht am Samstag auf einen neuen Mailserver um (Dauer in Stunden). Fülle alle Felder der Vorgangsknoten aus und kreuze den kritischen Pfad an.",
+    "frage": "Ein Unternehmen zieht am Samstag auf einen neuen Mailserver um (Dauer in Stunden, Beginn zum Zeitpunkt 0). Fülle alle Felder der Vorgangsknoten aus und kreuze den kritischen Pfad an.",
     "vorgaenge": [
       {
         "id": "A",
@@ -9109,7 +9109,7 @@
     "gebiet": "A5",
     "typ": "netzplan",
     "schwierigkeit": 3,
-    "frage": "Ein kleines Datensicherungs-Projekt besteht aus vier Vorgängen (Dauer in Stunden). Rechne vorwärts (FAZ, FEZ) und nenne die Projektdauer.",
+    "frage": "Ein kleines Datensicherungs-Projekt besteht aus vier Vorgängen (Dauer in Stunden, Projektbeginn zum Zeitpunkt 0). Rechne vorwärts (FAZ, FEZ) und nenne die Projektdauer.",
     "vorgaenge": [
       {
         "id": "A",

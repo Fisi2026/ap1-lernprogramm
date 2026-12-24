@@ -3022,3 +3022,44 @@ M07-989	bestaetigt	Z419: 43.200 min und 21,6 min blind gleich; 31 Tage oder Fakt
 M07-990	bestaetigt	Z419: 720 h, 1,44 h und 86,4 min blind gleich; 104 min als Lesefehler fällt durch.
 M07-997	bestaetigt	Z419: 216 min erlaubt, 84 min darüber, blind gleich; 5 h als 500 min fällt durch.
 M07-998	bestaetigt	Z419: 24 h, 1.440 € und 1.713,60 € blind gleich; nur die Umsatzsteuer als Ergebnis zählt nicht voll.
+M01-779	bestaetigt	Z423: Abschalten unter Last in staubiger Halle: Messen, Reinigen und Wärmeleitpaste passen, leiser Modus und offenes Gehäuse verschlimmern die Hitze.
+M01-788	bestaetigt	Z423: Sichern vor chkdsk und Tausch; 10 Monate liegen in der Gewährleistung, ein Schnellformat löscht Firmendaten nicht sicher.
+M01-904	berichtigt	Z423: A–B–E mit 10 Stunden nachgerechnet; der Startzeitpunkt 0 fehlte in der Frage und steht jetzt da.
+M01-905	bestaetigt	Z423: D wartet auf die Möbel (Ende Tag 6) und läuft Tag 7 bis 8, der Zählbeginn an Tag 1 steht in der Frage.
+M01-906	bestaetigt	Z423: Direkte Vorgänger aus dem Text abgeleitet, Schulung Tag 9 bis 10 nach dem Pilottest, nicht direkt nach dem Paket.
+M01-907	bestaetigt	Z423: Beide Wege enden an Tag 10, die Freigabe bleibt trotz 6 Tagen Lieferzeit an Tag 11.
+M01-908	bestaetigt	Z423: Einbau der Inhalte in Woche 11 bis 12 nach der Programmierung, der Textzweig hat 3 Wochen Luft.
+M01-909	bestaetigt	Z423: Rechte hängen nur am Serverstart, Übertragung an beidem; Funktionstest in Stunde 8 bis 9.
+M01-960	bestaetigt	Z423: Balken, Balkenlänge und Raute sind eindeutig; leicht, aber für Stufe 2 vertretbar, Puffer bleibt übrig.
+M01-987	berichtigt	Z423: D beginnt nach B bei 10, Dauer 12 Stunden; der Startzeitpunkt 0 ist jetzt genannt.
+M01-988	bestaetigt	Z423: Alle Zeiten sind vorgegeben, C hat 2 und D 3 Tage Gesamt- und freien Puffer.
+M01-989	bestaetigt	Z423: FAZ von A ist mit 0 gegeben, kritisch ist A–B–D–E mit 10 Tagen, C hat 2 Tage Puffer.
+M01-992	bestaetigt	Z423: Wege 12 und 9 Tage, also 3 Tage Puffer bei C; A und D liegen auf beiden Wegen.
+M02-003	bestaetigt	Z423: „Beliebig beantwortbar“ und „ja/nein“ legen offene und geschlossene Fragen fest, Alternativ- und Filterfragen passen nicht zur Klammer.
+M02-007	bestaetigt	Z423: 1.800, 1.764 und 1.814 EUR nachgerechnet; jede falsche Rechnung kommt auf einen anderen Betrag.
+M02-008	bestaetigt	Z423: Zahl der Anbieter trennt die drei Marktformen, Angebot gegen Nachfrage die beiden Marktlagen; das Nachfragemonopol bleibt übrig.
+M02-009	bestaetigt	Z423: Aktuelle Seite der Fachbehörde schlägt den älteren privaten Blog in allen drei Kriterien des Kurses.
+M02-013	bestaetigt	Z423: Punkte mal Gewichtung, danach summieren; „gemittelt“ ergäbe keine Gesamtpunktzahl.
+M02-014	bestaetigt	Z423: Verkauf über Distributoren ist indirekt, Kontrolle über den Kunden ist gerade dessen Nachteil.
+M02-018	berichtigt	Z423: Die versäumte Frist stört die Nachricht selbst nicht; ersetzt durch den falschen Ansprechpartner, Erklärung und Tipp angepasst.
+M02-028	berichtigt	Z423: „Kontrast“ stand auf beiden Seiten; außerdem war die Herleitung aller Regeln aus einer einzigen Beobachtung falsch.
+M02-029	bestaetigt	Z423: Neue Gewichtung ergibt C 7,40, B 7,25, A 7,05, vorher führte B mit 7,45; alle Teilwerte gerechnet.
+M02-030	berichtigt	Z423: Y 7.420,96 gegen X 7.568,00 EUR stimmt; die Antwort mit 170 EUR war als „wenn“-Satz wahr und heißt jetzt „weil“.
+M02-050	bestaetigt	Z423: 3 % von 2.000 EUR sind 60 EUR, die Folgezeilen rechnen mit dem falschen Betrag richtig weiter.
+M02-103	bestaetigt	Z423: Bei 0,1 Punkten Abstand zählt die Empfindlichkeit gegenüber den Gewichten; Vertagen oder Markenwahl klärt sie nicht.
+M02-104	bestaetigt	Z423: 6 mal 0,25 ist 1,5; 150 ist der typische Fehler ohne Umrechnung der Prozentzahl.
+M02-106	bestaetigt	Z423: Ticketdaten liegen aus dem Betrieb schon vor und werden neu ausgewertet, also sekundär.
+M02-108	bestaetigt	Z423: Der Berater fragt nach Häufigkeit und Systemen, er wiederholt nichts, fasst nichts zusammen und zeigt kein Mitgefühl.
+M02-110	bestaetigt	Z423: TCO könnte auch die Leitung betreffen, Konditionen und Lieferzeit gehören aber nur zum Einkauf; Werbung bleibt übrig.
+M02-112	bestaetigt	Z423: Jede Klammer beschreibt genau ein Kriterium, gleiche Anfangsbuchstaben der Auswahl helfen nicht beim Raten.
+M02-116	bestaetigt	Z423: Wenige Anbieter und teurer Wechsel schwächen den Kunden; „diktieren“ ist zugespitzt, die Erklärung nennt die Ausnahme Großkunden.
+M02-117	bestaetigt	Z423: Die Linie im Bild steigt durchgehend, das passt nur zur Knappheit auf der Angebotsseite.
+M02-118	bestaetigt	Z423: 3,2 und 7,4 nachgerechnet, 7,5 ist der ungewichtete Durchschnitt.
+M02-120	bestaetigt	Z423: Ihm war die Unsicherheit bekannt, dem Team nicht; durch Mitteilen schrumpft das geheime Feld und das öffentliche wächst.
+M02-201	bestaetigt	Z423: Webshop ohne, Systemhaus mit Leistungen vor Ort; die anderen Aussagen vertauschen oder verallgemeinern das.
+M02-204	berichtigt	Z423: Das Etikett „Was wir benötigen“ nannte den Baustein wörtlich; Bestellung und Mahnung bleiben eindeutig übrig.
+M02-212	bestaetigt	Z423: 800 EUR Unterschied sind messbar, Erfahrung mit Praxen nicht; beides gehört in die Bewertung.
+M02-301	bestaetigt	Z423: 4.400, 4.290 und 4.440 EUR nachgerechnet; 4.425 EUR entsteht, wenn das Skonto vom Listenpreis abgeht.
+M02-309	bestaetigt	Z423: Fakt, eigenes Gefühl, Vorwurf und Aufforderung sind je einmal deutlich im Vordergrund.
+M01-902	berichtigt	Z423: Startzeitpunkt 0 ergänzt wie bei M01-904, 14 Tage nachgerechnet und von einem zweiten Prüfer bestätigt.
+M01-903	berichtigt	Z423: Startzeitpunkt 0 ergänzt, 11 statt 10 Tage und je 1 Tag Puffer bei B und D bestätigt.
