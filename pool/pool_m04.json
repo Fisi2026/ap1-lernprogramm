@@ -1643,7 +1643,8 @@
         "Musskriterium",
         "Muss-Kriterien",
         "musskriterien",
-        "Mussanforderungen", "Mussanforderung", "Pflichtanforderungen", "Pflichtkriterien", "K.-o.-Kriterien"
+        "Mussanforderungen", "Mussanforderung", "Pflichtanforderungen", "Pflichtkriterien", "K.-o.-Kriterien", "KO-Kriterien",
+        "Must-have-Kriterien", "Must-have-Anforderungen", "Must-haves", "Must-have"
       ]
     ],
     "erklaerungKurz": "Abgrenzungskriterien legen fest, was nicht zum Auftrag gehört; Musskriterien sind die Pflichtanforderungen für die Abnahme.",
@@ -2816,7 +2817,8 @@
         "/28"
       ],
       [
-        "240"
+        "240",
+        ".240"
       ],
       [
         "14",

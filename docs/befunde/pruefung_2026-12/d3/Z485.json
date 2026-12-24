@@ -1,0 +1,2153 @@
+{
+ "M03-949": {
+  "blind": "640 MB = 640.000.000 Byte = 5.120.000.000 Bit = 5.120 Mbit.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Byte: 640 MB × 1.000.000 = 640.000.000 Byte",
+      "Bit: 640.000.000 Byte × 8 = 5.120.000.000 Bit",
+      "Mbit: 5.120.000.000 Bit / 1.000.000 = 5.120 Mbit"
+     ],
+     "ergebnis": "5.120 Mbit"
+    },
+    "a": {
+     "zeilen": [
+      "Byte: 640 MB × 1.000.000 = 640.000.000 Btye",
+      "Bit: 640.000.000 Byte × 8 = 5.120.000.000 Bti",
+      "Mbit: 5.120.000.000 Bit / 1.000.000 = 5.120 Mbit"
+     ],
+     "ergebnis": "5.120 Mbit"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "640 · 10^6 = 640000000 Byte",
+      "640000000 · 8 = 5120000000 Bit",
+      "5120000000 : 10^6 = 5120 Mbit"
+     ],
+     "ergebnis": "5120 Mbit"
+    },
+    "a": {
+     "zeilen": [
+      "640 · 10^6 = 640000000 Byet",
+      "640000000 · 8 = 5120000000 bit",
+      "5120000000 : 10^6 = 5120 MBit"
+     ],
+     "ergebnis": "5120 Mbit"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "also erst die MB in Byte, dezimal halt: 640 mal 1000 mal 1000 = 640000000 Byte",
+      "dann mal 8 weil 1 Byte 8 Bit = 5120000000 Bit",
+      "und wieder durch ne Million = 5120 Megabit"
+     ],
+     "ergebnis": "5.120 Mbit"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "640 MB × 1.048.576 = 671.088.640 Byte",
+      "671.088.640 × 8 = 5.368.709.120 Bit",
+      "5.368.709.120 / 1.000.000 = 5.368,71 Mbit"
+     ],
+     "ergebnis": "5.368,71 Mbit"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "640 × 1.000.000 = 640.000.000 Byte",
+      "640.000.000 / 8 = 80.000.000 Bit",
+      "80.000.000 / 1.000.000 = 80 Mbit"
+     ],
+     "ergebnis": "80 Mbit"
+    },
+    "punkte": 0.67
+   }
+  ]
+ },
+ "M03-954": {
+  "blind": "450.000.000 Byte = 3.600.000.000 Bit; bei 40 Mbit/s dauert das 90 s.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Byte: 450 × 1.000.000 = 450.000.000 Byte",
+      "Bit: 450.000.000 × 8 = 3.600.000.000 Bit",
+      "Zeit: 3.600.000.000 Bit / 40.000.000 Bit/s = 90 s"
+     ],
+     "ergebnis": "90 s"
+    },
+    "a": {
+     "zeilen": [
+      "Byet: 450 × 1.000.000 = 450.000.000 Byte",
+      "Bit: 450.000.000 × 8 = 3.600.000.000 Bti",
+      "Zet: 3.600.000.000 Bit / 40.000.000 Bit/s = 90 s"
+     ],
+     "ergebnis": "90 s"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "450 MB = 450000000 Byte",
+      "= 3600000000 Bit",
+      "Übertragungsdauer = 3600 Mbit : 40 Mbit/s = 90 Sekunden"
+     ],
+     "ergebnis": "90 s"
+    },
+    "a": {
+     "zeilen": [
+      "450 MB = 450000000 byte",
+      "= 3600000000 Bit",
+      "Uebertragunsdauer = 3600 Mbit : 40 Mbit/s = 90 Sekuden"
+     ],
+     "ergebnis": "90 s"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "450 MB sind halt 450000000 Byte",
+      "mal 8 gibts die Bits = 3600000000 Bit",
+      "Leitung schafft 40 Mio pro Sekunde also 3600000000 durch 40000000 = 90 sec"
+     ],
+     "ergebnis": "90 s"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "450 MB = 450.000.000 Byte",
+      "450.000.000 × 8 = 3.600.000.000 Bit",
+      "450 / 40 = 11,25 s"
+     ],
+     "ergebnis": "11,25 s"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "450 × 1.048.576 = 471.859.200 Byte",
+      "471.859.200 × 8 = 3.774.873.600 Bit",
+      "3.774.873.600 / 40.000.000 = 94,37 s"
+     ],
+     "ergebnis": "94,37 s"
+    },
+    "punkte": 0.67
+   }
+  ]
+ },
+ "M03-955": {
+  "blind": "1.080.000 Pixel × 16 = 17.280.000 Bit = 2.160.000 Byte = 2.160 KB.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Pixel: 1.200 × 900 = 1.080.000 Pixel",
+      "Bit: 1.080.000 × 16 = 17.280.000 Bit",
+      "Byte: 17.280.000 / 8 = 2.160.000 Byte",
+      "KB: 2.160.000 / 1.000 = 2.160 KB"
+     ],
+     "ergebnis": "2.160 KB"
+    },
+    "a": {
+     "zeilen": [
+      "Pixle: 1.200 × 900 = 1.080.000 Pixel",
+      "Bit: 1.080.000 × 16 = 17.280.000 Bti",
+      "Byet: 17.280.000 / 8 = 2.160.000 Byte",
+      "KB: 2.160.000 / 1.000 = 2.160 KB"
+     ],
+     "ergebnis": "2.160 KB"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Pixelzahl = 1200 · 900 = 1080000",
+      "Speicher in Bit = 1080000 · 16 = 17280000",
+      "in Byte = 17280000 : 8 = 2160000",
+      "in Kilobyte = 2160000 : 1000 = 2160"
+     ],
+     "ergebnis": "2160 KB"
+    },
+    "a": {
+     "zeilen": [
+      "Pixelzal = 1200 · 900 = 1080000",
+      "Speicehr in Bit = 1080000 · 16 = 17280000",
+      "in byte = 17280000 : 8 = 2160000",
+      "in Kilobite = 2160000 : 1000 = 2160"
+     ],
+     "ergebnis": "2160 KB"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "erstmal Pixel, breite mal höhe 1200x900 = 1080000",
+      "jeder Pixel hat 16 Bit, also mal 16 = 17280000 Bit",
+      "durch 8 = 2160000 Byte",
+      "und dezimal durch 1000 = 2160 KB, fertig"
+     ],
+     "ergebnis": "2.160 KB"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "1.200 × 900 = 1.080.000 Pixel",
+      "1.080.000 × 16 = 17.280.000 Bit",
+      "17.280.000 / 8 = 2.160.000 Byte",
+      "2.160.000 / 1.024 = 2.109,38 KB"
+     ],
+     "ergebnis": "2.109,38 KB"
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "1.200 × 900 = 1.080.000 Pixel",
+      "1.080.000 × 16 = 17.280.000 Bit",
+      "17.280.000 / 1.000 = 17.280 KB"
+     ],
+     "ergebnis": "17.280 KB"
+    },
+    "punkte": 0.5
+   }
+  ]
+ },
+ "M03-956": {
+  "blind": "900 W × 14 h = 12.600 Wh = 12,6 kWh; × 0,34 € = 4,28 € pro Tag.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Wh: 900 W × 14 h = 12.600 Wh",
+      "kWh: 12.600 / 1.000 = 12,6 kWh",
+      "Kosten: 12,6 kWh × 0,34 €/kWh = 4,28 € pro Tag"
+     ],
+     "ergebnis": "4,28 €"
+    },
+    "a": {
+     "zeilen": [
+      "Wh: 900 W × 14 h = 12.600 Wh",
+      "kWh: 12.600 / 1.000 = 12,6 kWh",
+      "Kotsen: 12,6 kWh × 0,34 €/kWh = 4,28 € pro Tga"
+     ],
+     "ergebnis": "4,28 €"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Verbrauch = 900 · 14 = 12600 Wh",
+      "= 12,6 kWh",
+      "tägliche Stromkosten = 12,6 · 0,34 = 4,284 ≈ 4,28 EUR"
+     ],
+     "ergebnis": "4,28 €"
+    },
+    "a": {
+     "zeilen": [
+      "Verbrauhc = 900 · 14 = 12600 Wh",
+      "= 12,6 kWh",
+      "taegliche Stromkostn = 12,6 · 0,34 = 4,284 ≈ 4,28 EUR"
+     ],
+     "ergebnis": "4,28 €"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "der Server zieht 900 Watt und das 14 Stunden = 12600 Wattstunden",
+      "durch 1000 sind das 12,6 kWh",
+      "mal die 34 cent = 4,284 also gerundet 4,28 Euro am Tag"
+     ],
+     "ergebnis": "4,28 €"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "900 W × 24 h = 21.600 Wh",
+      "21.600 / 1.000 = 21,6 kWh",
+      "21,6 × 0,34 = 7,34 €"
+     ],
+     "ergebnis": "7,34 €"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "900 × 14 = 12.600 Wh",
+      "12.600 / 100 = 126 kWh",
+      "126 × 0,34 = 42,84 €"
+     ],
+     "ergebnis": "42,84 €"
+    },
+    "punkte": 0.67
+   }
+  ]
+ },
+ "M03-957": {
+  "blind": "6 GiB = 6.144 MiB = 6.291.456 KiB = 6.442.450.944 Byte = 51.539.607.552 Bit.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "MiB: 6 × 1.024 = 6.144 MiB",
+      "KiB: 6.144 × 1.024 = 6.291.456 KiB",
+      "Byte: 6.291.456 × 1.024 = 6.442.450.944 Byte",
+      "Bit: 6.442.450.944 × 8 = 51.539.607.552 Bit"
+     ],
+     "ergebnis": "51.539.607.552 Bit"
+    },
+    "a": {
+     "zeilen": [
+      "MiB: 6 × 1.024 = 6.144 MiB",
+      "KiB: 6.144 × 1.024 = 6.291.456 KiB",
+      "Btye: 6.291.456 × 1.024 = 6.442.450.944 Byte",
+      "Bit: 6.442.450.944 × 8 = 51.539.607.552 Bti"
+     ],
+     "ergebnis": "51.539.607.552 Bit"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "6 GiB · 1024 = 6144 Mebibyte",
+      "6144 · 1024 = 6291456 Kibibyte",
+      "6291456 · 1024 = 6442450944 Byte",
+      "6442450944 · 8 = 51539607552 Bit"
+     ],
+     "ergebnis": "51539607552 Bit"
+    },
+    "a": {
+     "zeilen": [
+      "6 GiB · 1024 = 6144 Mebibyt",
+      "6144 · 1024 = 6291456 Kibibite",
+      "6291456 · 1024 = 6442450944 byte",
+      "6442450944 · 8 = 51539607552 Bit"
+     ],
+     "ergebnis": "51539607552 Bit"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "weil GiB ist binär, immer mal 1024: 6 mal 1024 = 6144 MiB",
+      "nochmal = 6291456 KiB",
+      "nochmal mal 1024 = 6442450944 Byte",
+      "und am Schluss mal 8 = 51539607552 Bit"
+     ],
+     "ergebnis": "51.539.607.552 Bit"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "6 × 1.000 = 6.000 MiB",
+      "6.000 × 1.000 = 6.000.000 KiB",
+      "6.000.000 × 1.000 = 6.000.000.000 Byte",
+      "6.000.000.000 × 8 = 48.000.000.000 Bit"
+     ],
+     "ergebnis": "48.000.000.000 Bit"
+    },
+    "punkte": 0.25
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "6 × 1.024 = 6.144 MiB",
+      "6.144 × 1.024 = 6.291.456 KiB",
+      "6.291.456 × 1.024 = 6.442.450.944 Byte",
+      "6.442.450.944 / 8 = 805.306.368 Bit"
+     ],
+     "ergebnis": "805.306.368 Bit"
+    },
+    "punkte": 0.75
+   }
+  ]
+ },
+ "M03-958": {
+  "blind": "350 W × 5.000 h = 1.750.000 Wh = 1.750 kWh; × 0,29 € = 507,50 €.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Wh: 350 W × 5.000 h = 1.750.000 Wh",
+      "kWh: 1.750.000 / 1.000 = 1.750 kWh",
+      "Kosten: 1.750 kWh × 0,29 €/kWh = 507,50 € im Jahr"
+     ],
+     "ergebnis": "507,50 €"
+    },
+    "a": {
+     "zeilen": [
+      "Wh: 350 W × 5.000 h = 1.750.000 Wh",
+      "kWh: 1.750.000 / 1.000 = 1.750 kWh",
+      "Kotsen: 1.750 kWh × 0,29 €/kWh = 507,50 € im Jahr"
+     ],
+     "ergebnis": "507,50 €"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Jahresverbrauch = 350 · 5000 = 1750000 Wh",
+      "= 1750 kWh",
+      "Energiekosten = 1750 · 0,29 = 507,5 EUR"
+     ],
+     "ergebnis": "507,50 €"
+    },
+    "a": {
+     "zeilen": [
+      "Jahresverbrauhc = 350 · 5000 = 1750000 Wh",
+      "= 1750 kWh",
+      "Energikosten = 1750 · 0,29 = 507,5 EUR"
+     ],
+     "ergebnis": "507,50 €"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "350 Watt mal die 5000 Stunden macht 1750000 Wh",
+      "sind dann 1750 kilowattstunden",
+      "mal 29 cent = 507 Euro 50 im Jahr"
+     ],
+     "ergebnis": "507,50 €"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "350 × 8.760 = 3.066.000 Wh",
+      "= 3.066 kWh",
+      "3.066 × 0,29 = 889,14 €"
+     ],
+     "ergebnis": "889,14 €"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "350 × 5.000 = 1.750.000 Wh",
+      "1.750.000 / 10.000 = 175 kWh",
+      "175 × 0,29 = 50,75 €"
+     ],
+     "ergebnis": "50,75 €"
+    },
+    "punkte": 0.67
+   }
+  ]
+ },
+ "M03-959": {
+  "blind": "16 Mbit/s × 2.400 s = 38.400.000.000 Bit = 4.800.000.000 Byte = 4,8 GB.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Bit: 16.000.000 Bit/s × 2.400 s = 38.400.000.000 Bit",
+      "Byte: 38.400.000.000 / 8 = 4.800.000.000 Byte",
+      "GB: 4.800.000.000 / 1.000.000.000 = 4,8 GB"
+     ],
+     "ergebnis": "4,8 GB"
+    },
+    "a": {
+     "zeilen": [
+      "Bit: 16.000.000 Bit/s × 2.400 s = 38.400.000.000 Bti",
+      "Byet: 38.400.000.000 / 8 = 4.800.000.000 Byte",
+      "GB: 4.800.000.000 / 1.000.000.000 = 4,8 GB"
+     ],
+     "ergebnis": "4,8 GB"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Datenmenge = 16 Mbit/s · 2400 s = 38400 Mbit = 38400000000 Bit",
+      "in Byte: 38400000000 : 8 = 4800000000",
+      "Dateigröße = 4800000000 : 10^9 = 4,80 GB"
+     ],
+     "ergebnis": "4,80 GB"
+    },
+    "a": {
+     "zeilen": [
+      "Datenmege = 16 Mbit/s · 2400 s = 38400 Mbit = 38400000000 Bit",
+      "in byte: 38400000000 : 8 = 4800000000",
+      "Dateigroesse = 4800000000 : 10^9 = 4,80 GB"
+     ],
+     "ergebnis": "4,80 GB"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "16 Mbit pro sekunde und 2400 sekunden lang = 38400000000 Bit",
+      "durch 8 damit es Bytes sind = 4800000000 Byte",
+      "durch ne Milliarde = 4,8 Gig"
+     ],
+     "ergebnis": "4,8 GB"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "16.000.000 × 2.400 = 38.400.000.000 Bit",
+      "38.400.000.000 / 1.000.000.000 = 38,4 GB"
+     ],
+     "ergebnis": "38,4 GB"
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "16.000.000 × 2.400 = 38.400.000.000 Bit",
+      "38.400.000.000 / 8 = 4.800.000.000 Byte",
+      "4.800.000.000 / 1.073.741.824 = 4,47 GB"
+     ],
+     "ergebnis": "4,47 GB"
+    },
+    "punkte": 0.67
+   }
+  ]
+ },
+ "M03-965": {
+  "blind": "Die Leistung sagt nur, dass die USV die Last tragen kann, nicht wie lange und wie. Weitere Kriterien: Überbrückungszeit, USV-Typ/Topologie, Shutdown-/Management-Schnittstelle (auch: Scheinleistung VA, Anschlüsse, Erweiterbarkeit, Bauform).",
+  "mangel": "Frage verlangt Begründung plus drei Kriterien, hat aber nur 3 Antwortfelder (Ort der Begründung unklar); punkte_gesamt verweist auf den Fragetext, der keine Punkte nennt. Die Kennung 'Aufgabe 1A ... 1A.3 c' ist unnötiger Kontext.",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Die Wattzahl sagt nichts darüber, wie lange die USV die Last im Akkubetrieb versorgen kann. Daher zuerst: benötigte Überbrückungszeit (Autonomiezeit), sodass die Server noch geordnet heruntergefahren werden können.",
+     "USV-Typ bzw. Topologie (Offline, Line-Interactive, Online/Doppelwandler), für Server am besten eine Online-USV.",
+     "Management und Schnittstellen: Netzwerkkarte oder USB mit Shutdown-Software für das automatische Herunterfahren der Server."
+    ],
+    "a": [
+     "Die Wattzahl sagt nichts darüber, wie lange die USV die Last im Akkubetreib versorgen kann. Daher zuerst: benötigte Überbrückungszeit (Autonomiezet), sodass die Server noch geordnet heruntergefahren werden können.",
+     "USV-Typ bzw. Topolgie (Offline, Line-Interactive, Online/Doppelwandler), für Server am besten eine Onlien-USV.",
+     "Managment und Schnittstellen: Netzwerkkarte oder USB mit Shutdown-Software für das automatische Herunterfaren der Server."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "1950 W reichen als Angabe nicht, weil eine USV auch zur Laufzeit, Technik und Anschlüssen passen muss. Kriterium 1: Scheinleistung in VA passend zum Leistungsfaktor.",
+     "Kriterium 2: Akkukapazität bzw. Laufzeit bei 1950 W, ggf. mit externen Batteriepacks erweiterbar.",
+     "Kriterium 3: Anzahl und Art der Ausgangssteckdosen und Bauform (19-Zoll für das Rack)."
+    ],
+    "a": [
+     "1950 W reichen als Angabe nich, weil eine USV auch zur Laufzeit, Technik und Anschlüsen passen muss. Kriterium 1: Scheinleistung in VA pasend zum Leistungsfaktor.",
+     "Kriterium 2: Akkukapazitaet bzw. Laufzeit bei 1950 W, ggf. mit externen Baterriepacks erweiterbar.",
+     "Kriterium 3: Anzahl und Art der Ausgangssteckdosen und Bauform (19 Zoll für das Rakc)."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Nur Watt reicht nicht, weil dann weiß man ja nicht wie lang der Akku durchhält wenn Strom weg. Also Überbrückungszeit, muss reichen zum sauber runterfahren.",
+     "Dann was für ne Art USV, so Online mit Doppelwandler oder nur Line-Interactive, wegen Umschaltzeit und Spannung.",
+     "Und halt Management, also dass die per Netzwerk oder USB den Servern Bescheid gibt für Auto-Shutdown."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Die 1950 W reichen nicht, weil noch mehr Reserve nötig ist. Kriterium: höhere Wattzahl.",
+     "Kriterium: Leistung mit 50 % Reserve statt 25 %.",
+     "Kriterium: Leistungsaufnahme der Core-Switches."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Die Leistung reicht nicht, weil die Überbrückungszeit in Watt angegeben werden muss. Kriterium: Überbrückungszeit.",
+     "Kriterium: Farbe und Hersteller der USV.",
+     ""
+    ],
+    "punkte": 0.33
+   }
+  ]
+ },
+ "M03-978": {
+  "blind": "Strom je Gerät: A 176 €, B 80 €. Gesamt: A 18.900 €, B 18.500 €; B ist um 400 € günstiger.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Strom A: 0,055 kW × 2.000 h × 5 × 0,32 € = 176 €",
+      "Strom B: 0,025 kW × 2.000 h × 5 × 0,32 € = 80 €",
+      "Gesamt A: (580 + 176) × 25 = 18.900 €",
+      "Gesamt B: (660 + 80) × 25 = 18.500 €",
+      "Vorteil B: 18.900 - 18.500 = 400 €"
+     ],
+     "ergebnis": "400 €"
+    },
+    "a": {
+     "zeilen": [
+      "Storm A: 0,055 kW × 2.000 h × 5 × 0,32 € = 176 €",
+      "Strom B: 0,025 kW × 2.000 h × 5 × 0,32 € = 80 €",
+      "Gesmat A: (580 + 176) × 25 = 18.900 €",
+      "Gesamt B: (660 + 80) × 25 = 18.500 €",
+      "Vortiel B: 18.900 - 18.500 = 400 €"
+     ],
+     "ergebnis": "400 €"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Verbrauch A je Gerät = 55 W · 10000 h = 550 kWh, Kosten = 176 EUR",
+      "Verbrauch B je Gerät = 25 W · 10000 h = 250 kWh, Kosten = 80 EUR",
+      "Angebot A = 25 · 580 + 25 · 176 = 14500 + 4400 = 18900 EUR",
+      "Angebot B = 25 · 660 + 25 · 80 = 16500 + 2000 = 18500 EUR",
+      "B ist 400 EUR günstiger"
+     ],
+     "ergebnis": "400 €"
+    },
+    "a": {
+     "zeilen": [
+      "Verbrauhc A je Gerät = 55 W · 10000 h = 550 kWh, Kosten = 176 EUR",
+      "Verbrauch B je Geraet = 25 W · 10000 h = 250 kWh, Kosten = 80 EUR",
+      "Angebot A = 25 · 580 + 25 · 176 = 14500 + 4400 = 18900 EUR",
+      "Angbot B = 25 · 660 + 25 · 80 = 16500 + 2000 = 18500 EUR",
+      "B ist 400 EUR günstger"
+     ],
+     "ergebnis": "400 €"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "A verbraucht in 5 Jahren 550 kWh mal 0,32 = 176 Euro pro Kiste",
+      "B nur 250 kWh = 80 Euro",
+      "mit Kaufpreis mal 25 Stück: A (580+176)*25 = 18900",
+      "B (660+80)*25 = 18500",
+      "also B spart 400 Euro, lohnt sich"
+     ],
+     "ergebnis": "400 €"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Strom A = 0,055 × 2.000 × 0,32 = 35,20 €",
+      "Strom B = 0,025 × 2.000 × 0,32 = 16 €",
+      "Gesamt A = (580 + 35,20) × 25 = 15.380 €",
+      "Gesamt B = (660 + 16) × 25 = 16.900 €",
+      "Vorteil = 16.900 - 15.380 = 1.520 €"
+     ],
+     "ergebnis": "1.520 €"
+    },
+    "punkte": 0.4
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Strom A = 176 €",
+      "Strom B = 80 €",
+      "Gesamt A = 580 × 25 + 176 = 14.676 €",
+      "Gesamt B = 660 × 25 + 80 = 16.580 €",
+      "Differenz = 1.904 €"
+     ],
+     "ergebnis": "1.904 €"
+    },
+    "punkte": 0.6
+   }
+  ]
+ },
+ "M03-979": {
+  "blind": "TCO A = 550 + 6 × 110 = 1.210 €; TCO B = 780 + 6 × 45 = 1.050 €; B ist 160 € günstiger.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "TCO A: 550 € + 6 × 110 € = 1.210 €",
+      "TCO B: 780 € + 6 × 45 € = 1.050 €",
+      "Vorteil B: 1.210 € - 1.050 € = 160 €"
+     ],
+     "ergebnis": "160 €"
+    },
+    "a": {
+     "zeilen": [
+      "TCO A: 550 € + 6 × 110 € = 1.210 €",
+      "TOC B: 780 € + 6 × 45 € = 1.050 €",
+      "Vortiel B: 1.210 € - 1.050 € = 160 €"
+     ],
+     "ergebnis": "160 €"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Energie A = 110 · 6 = 660, TCO A = 550 + 660 = 1210 EUR",
+      "Energie B = 45 · 6 = 270, TCO B = 780 + 270 = 1050 EUR",
+      "PC B ist um 160 EUR günstiger"
+     ],
+     "ergebnis": "160 €"
+    },
+    "a": {
+     "zeilen": [
+      "Energei A = 110 · 6 = 660, TCO A = 550 + 660 = 1210 EUR",
+      "Enrgie B = 45 · 6 = 270, TCO B = 780 + 270 = 1050 EUR",
+      "PC B ist um 160 EUR guenstiger"
+     ],
+     "ergebnis": "160 €"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "beim A kommt zum Kaufpreis noch 6 mal 110 Strom drauf, also 550+660 = 1210",
+      "beim B 780 + 6 mal 45 = 1050",
+      "unterm Strich ist der B 160 Euro billiger obwohl teurer im Einkauf"
+     ],
+     "ergebnis": "160 €"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "TCO A = 550 + 110 = 660 €",
+      "TCO B = 780 + 45 = 825 €",
+      "Vorteil = 825 - 660 = 165 €"
+     ],
+     "ergebnis": "165 €"
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "TCO A = 6 × 110 = 660 €",
+      "TCO B = 6 × 45 = 270 €",
+      "Vorteil B = 660 - 270 = 390 €"
+     ],
+     "ergebnis": "390 €"
+    },
+    "punkte": 0.33
+   }
+  ]
+ },
+ "M03-983": {
+  "blind": "Alt 2600 W, neu 520 W, Ersparnis 2080 W = 18.220,8 kWh = 5.101,82 € je Jahr, Amortisation 1,2 Jahre.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Leistung alt: 10 * 260 W = 2600 W",
+      "Leistung neu: 4 * 130 W = 520 W",
+      "Eingesparte Energie: (2600 - 520) W * 8760 h / 1000 = 18220,8 kWh",
+      "Ersparnis: 18220,8 kWh * 0,28 €/kWh = 5101,82 €",
+      "Amortisation: 6000 € / 5101,82 € = 1,2 Jahre"
+     ],
+     "ergebnis": "1,2 Jahre"
+    },
+    "a": {
+     "zeilen": [
+      "Leistng alt: 10 * 260 W = 2600 W",
+      "Leistung neu: 4 * 130 W = 520 W",
+      "eingespaarte Energie: (2600 - 520) W * 8760 h / 1000 = 18220,8 kWh",
+      "Erspanis: 18220,8 kWh * 0,28 €/kWh = 5101,82 €",
+      "Amortisaton: 6000 € / 5101,82 € = 1,2 Jahre"
+     ],
+     "ergebnis": "1,2 Jahre"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "P_alt = 260 W x 10 = 2.600 W",
+      "P_neu = 130 W x 4 = 520 W",
+      "ΔP = 2.600 W - 520 W = 2,08 kW",
+      "W = 2,08 kW x 8.760 h = 18.220,80 kWh",
+      "K = 18.220,80 kWh x 0,28 = 5.101,82 EUR",
+      "t = 6.000 EUR / 5.101,82 EUR = 1,2 a"
+     ],
+     "ergebnis": "1,2 Jahre"
+    },
+    "a": {
+     "zeilen": [
+      "P_alt = 260 W x 10 = 2.600 W",
+      "P_neu = 130 W x 4 = 520 W",
+      "delta P = 2.600 W - 520 W = 2,08 kW",
+      "W = 2,08 kW x 8.760 h = 18.220,80 kWh im jahr",
+      "K = 18.220,80 kWh x 0,28 = 5.101,82 Eur erspaart",
+      "t = 6.000 Eur / 5.101,82 Eur = 1,2 jare"
+     ],
+     "ergebnis": "1,2 Jahre"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "also alte Server zusammen 10 mal 260 = 2600 Watt",
+      "die neuen nur 4 x 130 = 520 Watt",
+      "Differenz 2600 - 520 = 2080 W, mal 8760 Stunden = 18220800 Wh, durch 1000 = 18220,8 kWh gesaved",
+      "mal 28 Cent: 18220,8 * 0,28 = 5101,82 Euro weniger pro Jahr",
+      "Payback dann 6000 / 5101,82 = ca. 1,2 Jahre"
+     ],
+     "ergebnis": "1,2 Jahre"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "alt: 10 * 260 W = 2600 W",
+      "neu: 4 * 130 W = 520 W",
+      "Energie: 2600 W * 8760 h / 1000 = 22776 kWh",
+      "Ersparnis: 22776 * 0,28 = 6377,28 €",
+      "Amortisation: 6000 / 6377,28 = 0,9 Jahre"
+     ],
+     "ergebnis": "0,9 Jahre"
+    },
+    "punkte": 0.8
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "alt: 10 * 260 W = 2600 W",
+      "neu: 4 * 130 W = 520 W",
+      "Energie: 2080 W * 8760 h / 1000 = 18220,8 kWh",
+      "Ersparnis: 18220,8 * 0,28 = 5101,82 €",
+      "Amortisation: 5101,82 / 6000 = 0,9 Jahre"
+     ],
+     "ergebnis": "0,9 Jahre"
+    },
+    "punkte": 0.8
+   }
+  ]
+ },
+ "M03-984": {
+  "blind": "Wirkleistung 1500 VA * 0,7 = 1050 W; es fehlen 50 W.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Wirkleistung: 1500 VA * 0,7 = 1050 W",
+      "Fehlende Wirkleistung: 1100 W - 1050 W = 50 W"
+     ],
+     "ergebnis": "50 W"
+    },
+    "a": {
+     "zeilen": [
+      "Wirkleisung: 1500 VA * 0,7 = 1050 W",
+      "fehlende Wirkleitung: 1100 W - 1050 W = 50 W"
+     ],
+     "ergebnis": "50 W"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "P = S x cos phi = 1.500 VA x 0,7 = 1.050 W",
+      "Die USV ist zu klein, es fehlen 1.100 W - 1.050 W = 50 W"
+     ],
+     "ergebnis": "50 W"
+    },
+    "a": {
+     "zeilen": [
+      "P = S x cos phi = 1.500 VA x 0,7 = 1.050 W",
+      "die UVS ist zu klien es felen 1.100 W - 1.050 W = 50 W"
+     ],
+     "ergebnis": "50 W"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "USV hat 1500 VA aber echt nutzbar nur mal Powerfactor 0,7 = 1050 Watt",
+      "Serverraum will 1100, also 1100 - 1050 = 50 Watt zu wenig"
+     ],
+     "ergebnis": "50 W"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Wirkleistung: 1500 VA / 0,7 = 2142,86 W",
+      "Differenz: 2142,86 W - 1100 W = 1042,86 W Reserve, nichts fehlt"
+     ],
+     "ergebnis": "0 W"
+    },
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Benötigt: 1100 W * 0,7 = 770 W",
+      "Wirkleistung USV = 1500 W",
+      "Fehlbetrag: 1500 - 770 = 730 W"
+     ],
+     "ergebnis": "730 W"
+    },
+    "punkte": 0
+   }
+  ]
+ },
+ "M03-985": {
+  "blind": "Gesamt 610 W, Fehlbetrag 60 W, mit 20 % Reserve 732 W.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Gesamtbedarf: 380 W + 230 W = 610 W",
+      "Fehlbetrag: 610 W - 550 W = 60 W",
+      "Nennleistung: 610 W * 1,2 = 732 W"
+     ],
+     "ergebnis": "732 W"
+    },
+    "a": {
+     "zeilen": [
+      "Gesammtbedarf: 380 W + 230 W = 610 W",
+      "Fehlbetrg: 610 W - 550 W = 60 W",
+      "Nenleistung: 610 W * 1,2 = 732 W"
+     ],
+     "ergebnis": "732 W"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "GPU 380 W + Rest 230 W = 610 W Gesamtbedarf",
+      "Dem Netzteil fehlen 610 - 550 = 60 W",
+      "20 % Reserve: 610 x 20 / 100 = 122 W",
+      "610 + 122 = 732 W"
+     ],
+     "ergebnis": "732 W"
+    },
+    "a": {
+     "zeilen": [
+      "GPU 380 W + Rest 230 W = 610 W gesamtbedraf",
+      "dem Netzteil felhen 610 - 550 = 60 W",
+      "20 % Resreve: 610 x 20 / 100 = 122 W",
+      "610 + 122 = 732 W"
+     ],
+     "ergebnis": "732 W"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "Graka plus der Rest halt 380+230 = 610 Watt",
+      "550er PSU reicht nicht, 610-550 = 60 Watt Minus",
+      "mit Puffer 20 % also 610 mal 1,2 = 732 Watt braucht das neue Netzteil"
+     ],
+     "ergebnis": "732 W"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Gesamt: 380 W + 230 W = 610 W",
+      "Fehlbetrag: 610 - 550 = 60 W",
+      "Nennleistung: 610 / 0,8 = 762,5 W"
+     ],
+     "ergebnis": "762,5 W"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Gesamt: 380 + 230 = 610 W",
+      "Fehlbetrag: 610 - 550 = 60 W",
+      "mit Reserve: 550 * 1,2 = 660 W"
+     ],
+     "ergebnis": "660 W"
+    },
+    "punkte": 0.67
+   }
+  ]
+ },
+ "M03-986": {
+  "blind": "Gesamt 390 W, mit 30 % Reserve 507 W, Restreserve 43 W.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Gesamtbedarf: 105 + 200 + 45 + 12 + 8 + 20 = 390 W",
+      "mit 30 % Reserve: 390 W * 1,3 = 507 W",
+      "Restreserve: 550 W - 507 W = 43 W"
+     ],
+     "ergebnis": "43 W"
+    },
+    "a": {
+     "zeilen": [
+      "Gesamtbedaf: 105 + 200 + 45 + 12 + 8 + 20 = 390 W",
+      "mit 30 % Reserv: 390 W * 1,3 = 507 W",
+      "Restresreve: 550 W - 507 W = 43 W"
+     ],
+     "ergebnis": "43 W"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "CPU+GPU+Mainboard+RAM+SSD+Lüfter = 390 W",
+      "30 % von 390 W = 117 W, 390 W + 117 W = 507 W",
+      "Das 550-W-Netzteil hat noch 550 - 507 = 43 W übrig"
+     ],
+     "ergebnis": "43 W"
+    },
+    "a": {
+     "zeilen": [
+      "CPU+GPU+Mainbord+RAM+SSD+Luefter = 390 W",
+      "30 % von 390 W = 117 W, 390 W + 117 W = 507 W",
+      "das 550-W-Netztiel hat noch 550 - 507 = 43 W ürbig"
+     ],
+     "ergebnis": "43 W"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "alles zusammen gezählt 105+200+45+12+8+20 = 390 Watt",
+      "dann 30 Prozent drauf, 390*1,3 = 507",
+      "bleibt beim 550er noch 550-507 = 43 Watt Luft"
+     ],
+     "ergebnis": "43 W"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Gesamt: 105+200+45+12+8+20 = 390 W",
+      "Reserve: 390 / 0,7 = 557,14 W",
+      "Rest: 550 - 557,14 = -7,14 W"
+     ],
+     "ergebnis": "-7,14 W"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Gesamt: 390 W",
+      "mit Reserve: 390 * 1,3 = 507 W",
+      "Restreserve: 550 - 390 = 160 W"
+     ],
+     "ergebnis": "160 W"
+    },
+    "punkte": 0.67
+   }
+  ]
+ },
+ "M03-987": {
+  "blind": "Summe 571 W, mit 25 % Reserve 713,75 W.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Summe: 150 + 320 + 55 + 3 * 7 + 25 = 571 W",
+      "Bedarf mit Reserve: 571 W * 1,25 = 713,75 W"
+     ],
+     "ergebnis": "713,75 W"
+    },
+    "a": {
+     "zeilen": [
+      "Sume: 150 + 320 + 55 + 3 * 7 + 25 = 571 W",
+      "Bedarf mit Reserev: 571 W * 1,25 = 713,75 W"
+     ],
+     "ergebnis": "713,75 W"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "SSDs: 3 x 7 W = 21 W",
+      "150 W + 320 W + 55 W + 21 W + 25 W = 571 W",
+      "25 % Reserve = 142,75 W",
+      "571 W + 142,75 W = 713,75 W"
+     ],
+     "ergebnis": "713,75 W"
+    },
+    "a": {
+     "zeilen": [
+      "SSD´s: 3 x 7 W = 21 W",
+      "150 W + 320 W + 55 W + 21 W + 25 W = 571 W",
+      "25 % Resrve = 142,75 W",
+      "571 W + 142,75 W = 713,75 W gesammt"
+     ],
+     "ergebnis": "713,75 W"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "CPU 150, Graka 320, Board mit RAM 55, die 3 SSD sind 21, Kühlung 25 = 571 Watt",
+      "und dann noch ein Viertel oben drauf: 571 + 571/4 = 713,75 Watt"
+     ],
+     "ergebnis": "713,75 W"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Summe: 150 + 320 + 55 + 7 + 25 = 557 W",
+      "Reserve: 557 * 1,25 = 696,25 W"
+     ],
+     "ergebnis": "696,25 W"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Summe: 150+320+55+21+25 = 571 W",
+      "mit Reserve: 571 / 0,75 = 761,33 W"
+     ],
+     "ergebnis": "761,33 W"
+    },
+    "punkte": 0.33
+   }
+  ]
+ },
+ "M03-994": {
+  "blind": "Belegt 2+2+4+3 = 11 HE, frei 31 HE.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Belegt: 2 + 2*1 + 4 + 3 = 11 HE",
+      "Frei: 42 - 11 = 31 HE"
+     ],
+     "ergebnis": "31 HE"
+    },
+    "a": {
+     "zeilen": [
+      "Belgt: 2 + 2*1 + 4 + 3 = 11 HE",
+      "frie: 42 - 11 = 31 HE"
+     ],
+     "ergebnis": "31 HE"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Patchpanel 2 HE + Switches 2 HE + Server 4 HE + USV 3 HE = 11 HE belegt",
+      "42 HE - 11 HE = 31 HE noch frei"
+     ],
+     "ergebnis": "31 HE"
+    },
+    "a": {
+     "zeilen": [
+      "Patchpanel 2 HE + Swiches 2 HE + Sever 4 HE + USV 3 HE = 11 HE belget",
+      "42 HE - 11 HE = 31 HE noch frei"
+     ],
+     "ergebnis": "31 HE"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "zusammen im Rack drin: 2 vom Patchfeld, 2x1 Switch, 4 Server, 3 USV, macht 2+2+4+3 = 11",
+      "also Platz übrig 42 minus 11 = 31 Einheiten"
+     ],
+     "ergebnis": "31 HE"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Belegt: 2 + 1 + 4 + 3 = 10 HE",
+      "Frei: 42 - 10 = 32 HE"
+     ],
+     "ergebnis": "32 HE"
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Belegt: 2 + 2 + 4 + 3 = 11 HE",
+      "Frei: 42 + 11 = 53 HE"
+     ],
+     "ergebnis": "53 HE"
+    },
+    "punkte": 0.5
+   }
+  ]
+ },
+ "M03-995": {
+  "blind": "Anschaffung 13.500 €, Wartung 7.200 €, Kauf 20.700 €, Miete 25.200 €, Ersparnis 4.500 €.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Anschaffung: 15 * 900 € = 13500 €",
+      "Wartung: 15 * 120 € * 4 = 7200 €",
+      "Kauf gesamt: 13500 + 7200 = 20700 €",
+      "Miete gesamt: 15 * 35 € * 48 = 25200 €",
+      "Ersparnis: 25200 - 20700 = 4500 €"
+     ],
+     "ergebnis": "4.500 €"
+    },
+    "a": {
+     "zeilen": [
+      "Anschafung: 15 * 900 € = 13500 €",
+      "Wartug: 15 * 120 € * 4 = 7200 €",
+      "Kauf gesammt: 13500 + 7200 = 20700 €",
+      "Miete gesamt: 15 * 35 € * 48 = 25200 €",
+      "Erspanis: 25200 - 20700 = 4500 €"
+     ],
+     "ergebnis": "4.500 €"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Anschaffungskosten = 900 x 15 = 13.500 EUR",
+      "Wartungskosten = 120 x 15 x 4 Jahre = 7.200 EUR",
+      "Kauf = 20.700 EUR",
+      "Miete = 35 x 12 x 4 x 15 = 25.200 EUR",
+      "Der Kauf ist um 25.200 - 20.700 = 4.500 EUR günstiger",
+      "Kontrolle: 13.500 + 7.200 = 20.700 EUR"
+     ],
+     "ergebnis": "4.500 €"
+    },
+    "a": {
+     "zeilen": [
+      "Anschaffungskosen = 900 x 15 = 13.500 Eur",
+      "Wartungskosten = 120 x 15 x 4 jahre = 7.200 Eur",
+      "Kauf = 20.700 Eur",
+      "Miete = 35 x 12 x 4 x 15 = 25.200 Eur",
+      "der Kauf ist um 25.200 - 20.700 = 4.500 Eur guenstiger",
+      "Kontrole: 13.500 + 7.200 = 20.700 Eur"
+     ],
+     "ergebnis": "4.500 €"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "Kaufen: erstmal 15 mal 900 = 13500 Anschaffung",
+      "Maintenance 15 x 120 = 1800 im Jahr, x4 = 7200",
+      "zusammen 13500+7200 = 20700",
+      "Mieten 15 x 35 = 525 pro Monat, mal 48 Monate = 25200",
+      "also Kaufen spart 25200-20700 = 4500 Euro"
+     ],
+     "ergebnis": "4.500 €"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Anschaffung: 15*900 = 13500 €",
+      "Wartung: 15*120 = 1800 €",
+      "Kauf: 13500+1800 = 15300 €",
+      "Miete: 15*35*48 = 25200 €",
+      "Ersparnis: 25200-15300 = 9900 €"
+     ],
+     "ergebnis": "9.900 €"
+    },
+    "punkte": 0.8
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Anschaffung: 13500 €",
+      "Wartung: 7200 €",
+      "Kauf: 20700 €",
+      "Miete: 15*35*12 = 6300 €",
+      "Differenz: 20700 - 6300 = 14400 €"
+     ],
+     "ergebnis": "14.400 €"
+    },
+    "punkte": 0.6
+   }
+  ]
+ },
+ "M03-996": {
+  "blind": "24.000.000 Bildpunkte, 72.000.000 Byte, 68,66 MiB.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Bildpunkte: 6000 * 4000 = 24000000",
+      "Dateigröße: 24000000 * 24 Bit / 8 = 72000000 Byte",
+      "in MiB: 72000000 / 1024 / 1024 = 68,66 MiB"
+     ],
+     "ergebnis": "68,66 MiB"
+    },
+    "a": {
+     "zeilen": [
+      "Bildpunke: 6000 * 4000 = 24000000",
+      "Dateigroeße: 24000000 * 24 Bit / 8 = 72000000 Byte",
+      "in MiB: 72000000 / 1024 / 1024 = 68,66 MiB"
+     ],
+     "ergebnis": "68,66 MiB"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Pixel = 6.000 x 4.000 = 24.000.000 px",
+      "24 Bit = 3 Byte je Pixel",
+      "24.000.000 x 3 Byte = 72.000.000 Byte",
+      "72.000.000 / 1.048.576 = 68,66 MiB"
+     ],
+     "ergebnis": "68,66 MiB"
+    },
+    "a": {
+     "zeilen": [
+      "Pixel = 6.000 x 4.000 = 24.000.000 px",
+      "24 Bit = 3 Btye je Pixle",
+      "24.000.000 x 3 Byte = 72.000.000 Byte",
+      "72.000.000 / 1.048.576 = 68,66 MiB gerundte"
+     ],
+     "ergebnis": "68,66 MiB"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "erstmal Pixel 6000 mal 4000 = 24000000 Stück",
+      "jedes 24 Bit also 3 Byte, macht 24000000*3 = 72000000 Byte",
+      "und das zweimal durch 1024 teilen = 68,66 MiB ungefähr"
+     ],
+     "ergebnis": "68,66 MiB"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Pixel: 6000*4000 = 24000000",
+      "Byte: 24000000*24/8 = 72000000",
+      "MiB: 72000000 / 1000000 = 72 MiB"
+     ],
+     "ergebnis": "72 MiB"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Pixel: 6000*4000 = 24000000",
+      "Byte: 24000000 * 24 = 576000000",
+      "MiB: 576000000 / 1048576 = 549,32 MiB"
+     ],
+     "ergebnis": "549,32 MiB"
+    },
+    "punkte": 0.67
+   }
+  ]
+ },
+ "M03-997": {
+  "blind": "8.760 h, 1.051,2 kWh, 336,38 € pro Jahr.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Betriebsstunden: 24 h * 365 = 8760 h",
+      "Energie: 120 W * 8760 h / 1000 = 1051,2 kWh",
+      "Kosten: 1051,2 kWh * 0,32 € = 336,38 €"
+     ],
+     "ergebnis": "336,38 €"
+    },
+    "a": {
+     "zeilen": [
+      "Betriebstunden: 24 h * 365 = 8760 h",
+      "Enrgie: 120 W * 8760 h / 1000 = 1051,2 kWh",
+      "Kosen: 1051,2 kWh * 0,32 € = 336,38 €"
+     ],
+     "ergebnis": "336,38 €"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "t = 365 x 24 = 8.760 h",
+      "W = 0,12 kW x 8.760 h = 1.051,20 kWh",
+      "Stromkosten = 1.051,20 kWh x 0,32 EUR/kWh = 336,38 EUR"
+     ],
+     "ergebnis": "336,38 €"
+    },
+    "a": {
+     "zeilen": [
+      "t = 365 x 24 = 8.760 h",
+      "W = 0,12 kW x 8.760 h = 1.051,20 kWh pro jahr",
+      "Stromkostn = 1.051,20 kWh x 0,32 EUR/kWh = 336,38 Eur"
+     ],
+     "ergebnis": "336,38 €"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "läuft ja durch, also 365 Tage mal 24 = 8760 Stunden",
+      "120 Watt sind 0,12 kW, mal die Stunden = 1051,2 kWh Verbrauch",
+      "mal 32 Cent kommt 336,38 Euro raus"
+     ],
+     "ergebnis": "336,38 €"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Stunden: 365*24 = 8760",
+      "Energie: 120 * 8760 = 1051200 kWh",
+      "Kosten: 1051200 * 0,32 = 336384 €"
+     ],
+     "ergebnis": "336.384 €"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "Stunden: 365 * 12 = 4380 h",
+      "Energie: 0,12 kW * 4380 = 525,6 kWh",
+      "Kosten: 525,6 * 0,32 = 168,19 €"
+     ],
+     "ergebnis": "168,19 €"
+    },
+    "punkte": 0.67
+   }
+  ]
+ },
+ "M03-998": {
+  "blind": "360.000 Mbit, 3.600 s, 60 min.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "Datenmenge: 45 * 1000 * 8 = 360000 Mbit",
+      "Dauer: 360000 Mbit / 100 Mbit/s = 3600 s",
+      "in Minuten: 3600 s / 60 = 60 min"
+     ],
+     "ergebnis": "60 min"
+    },
+    "a": {
+     "zeilen": [
+      "Datenmege: 45 * 1000 * 8 = 360000 Mbit",
+      "Daur: 360000 Mbit / 100 Mbit/s = 3600 s",
+      "in Minutn: 3600 s / 60 = 60 min"
+     ],
+     "ergebnis": "60 min"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "zeilen": [
+      "45 GByte = 45.000 MByte",
+      "45.000 MByte x 8 = 360.000 Mbit",
+      "t = 360.000 / 100 = 3.600 Sekunden",
+      "3.600 / 60 = 60 Minuten"
+     ],
+     "ergebnis": "60 min"
+    },
+    "a": {
+     "zeilen": [
+      "45 GByte = 45.000 MByte",
+      "45.000 MByte x 8 = 360.000 Mbit",
+      "t = 360.000 / 100 = 3.600 sekunden",
+      "3.600 / 60 = 60 Miunten also ne stunde"
+     ],
+     "ergebnis": "60 min"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "zeilen": [
+      "45 Giga sind 45000 MByte, mal 8 weil Bit = 360000 Mbit",
+      "Leitung schafft 100 pro Sekunde, also 360000/100 = 3600 Sekunden",
+      "sind dann 3600/60 = 60 Minuten, genau eine Stunde Upload"
+     ],
+     "ergebnis": "60 min"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "45 * 1000 = 45000 Mbit",
+      "45000 / 100 = 450 s",
+      "450 / 60 = 7,5 min"
+     ],
+     "ergebnis": "7,5 min"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "zeilen": [
+      "45 * 1024 * 8 = 368640 Mbit",
+      "368640 / 100 = 3686,4 s",
+      "3686,4 / 60 = 61,44 min"
+     ],
+     "ergebnis": "61,44 min"
+    },
+    "punkte": 0.67
+   }
+  ]
+ },
+ "M04-005": {
+  "blind": "Ein DHCP-Lease ist die zeitlich befristete Zuweisung einer IP-Adresse (samt Konfiguration) durch den DHCP-Server an einen Client; vor Ablauf muss sie verlängert werden, sonst wird die Adresse wieder frei.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Ein DHCP-Lease ist die zeitlich begrenzte Vergabe einer IP-Adresse durch den DHCP-Server an einen Client. Vor Ablauf der Lease-Dauer kann der Client sie verlängern, sonst wird die Adresse wieder frei.",
+    "a": "Ein DHCP-Lease ist die zeitlich begrentze Vergabe einer IP-Adrese durch den DHCP-Server an einen Client. Vor ablauf der Lease-Dauer kann der Client sie verlängern, sonst wird die Adresse wider frei.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Als Lease bezeichnet man die Leihe einer Netzwerkkonfiguration: Der Client bekommt IP-Adresse, Subnetzmaske und Gateway nur für eine festgelegte Zeit vom DHCP-Server.",
+    "a": "Als Lease bezeichent man die Leihe einer Netzwerkkonfigration: der Client bekommt IP-Adresse, Subnetzmaske und Gatway nur für eine festgelgte Zeit vom DHCP-Server.",
+    "punkte": 0.5,
+    "punkteSauber": 0.5
+   },
+   {
+    "art": "holprig",
+    "a": "Also Lease ist quasi so ne Miete. DHCP-Server gibt dem Client IP, aber nicht für immer, nur für bestimmte Zeit. Nach Hälfte der Zeit fragt Client nochmal ob er behalten darf (renew), und wenn Zeit rum und nix verlängert, dann IP wieder frei für andere.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein DHCP-Lease ist die dauerhafte Reservierung einer festen IP-Adresse für einen Client anhand seiner MAC-Adresse, die nie abläuft.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Die Lease ist die Zeit, die der DHCP-Server braucht, um nach dem DHCP-Discover eine IP-Adresse an den Client zu übertragen.",
+    "punkte": 0.5
+   }
+  ]
+ },
+ "M04-009": {
+  "blind": "Copyleft (z. B. GPL) ist ein Lizenzprinzip: Software darf genutzt, verändert und weitergegeben werden, aber abgeleitete Werke müssen bei Weitergabe unter derselben Lizenz inklusive Quellcode veröffentlicht werden.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Copyleft bedeutet, dass Software frei genutzt, verändert und weitergegeben werden darf, abgeleitete Werke bei der Weitergabe aber unter derselben Lizenz (GPL) mit offenem Quellcode stehen müssen.",
+    "a": "Copyleft bedeutet das Software frei genutzt, verändert und weitergeben werden darf, abgeleitete Werke bei der Weitergabe aber unter der selben Lizens (GPL) mit offenen Quellcode stehen müssen.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Die GPL ist eine Lizenz mit Copyleft-Prinzip: Wer den Code ändert und das Programm verbreitet, muss den Quellcode offenlegen und wieder unter der GPL lizenzieren.",
+    "a": "Die GPL ist eine Lizenz mit Copyleft-Prinzp: Wer den Code endert und das Programm verbreitet, muss den Qellcode offenlegen und wider unter der GPL lizensieren.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Copyleft heisst so: du darfst alles machen mit der Software, benutzen, ändern, weitergeben. Aber wenn du dein modified Zeug weitergibst, dann muss das auch wieder GPL sein und Source Code mit raus. Also nix closed source draus machen. Vererbt sich quasi.",
+    "punkte": 0.6
+   },
+   {
+    "art": "aehnlich",
+    "a": "Copyleft bedeutet, dass die Software gemeinfrei ist: Jeder darf sie ändern und auch als proprietäres Programm ohne Quellcode weiterverkaufen.",
+    "punkte": 0.2
+   },
+   {
+    "art": "aehnlich",
+    "a": "Copyleft (GPL) heißt, dass die Software kostenlos ist und nicht verkauft oder verändert werden darf, das Urheberrecht entfällt.",
+    "punkte": 0.2
+   }
+  ],
+  "grund": "„Source Code mit raus“ und „nix closed source draus machen“ sind Umgangssprache ohne ein Wort für Offenlegen. Als Begriff nicht eintragbar, „raus“ träfe zu viel."
+ },
+ "M04-012": {
+  "blind": "Ablauf: i=1 Summe 2, i=2 Summe 6, i=3 Summe 12. Ausgegeben wird als finale Summe 12.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Ablauftabelle (i | Rechnung | Summe | Ausgabe):\n1 | 0 + 1*2 | 2 | 1, 2\n2 | 2 + 2*2 | 6 | 2, 6\n3 | 6 + 3*2 | 12 | 3, 12\nFinale Summe: 12",
+    "a": "Ablauftablle (i | Rechnug | Summe | Ausgabe):\n1 | 0 + 1*2 | 2 | 1, 2\n2 | 2 + 2*2 | 6 | 2, 6\n3 | 6 + 3*2 | 12 | 3, 12\nFinale Sume: 12",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Start: Summe = 0. Durchlauf i=1: Summe = 2, Durchlauf i=2: Summe = 6, Durchlauf i=3: Summe = 12. Die Schleife endet, ausgegeben wird \"Finale Summe: 12\".",
+    "a": "Start: Summe = 0. Durchlaf i=1: Summe = 2, Durchlauf i=2: Sume = 6, Durchlauf i=3: Summe = 12. Die schleife endet, ausgegben wird \"Finale Summe: 12\".",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Tabelle so: am Anfang Summe 0. Bei i=1 kommt 2 drauf, macht 2. Bei i=2 kommt 4 drauf, also 6. Bei i=3 nochmal 6 drauf, ist dann 12. Schleife fertig weil n=3. Output am Ende: Finale Summe 12.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "i=1: Summe=2; i=2: Summe=4; i=3: Summe=6. Finale Summe: 6 (Summe = i * 2).",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "i=1: Summe=2; i=2: Summe=6. Die Schleife läuft bis kurz vor n, also finale Summe: 6.",
+    "punkte": 0.5
+   }
+  ]
+ },
+ "M04-015": {
+  "blind": "1. Physische Verbindung prüfen (Kabel, Link-LED, Switchport). 2. IP-Konfiguration mit ipconfig /all prüfen (APIPA, Gateway, DNS). 3. Erreichbarkeit per ping auf Gateway, externe IP und Namen testen.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Physische Verbindung prüfen: Sitzt das LAN-Kabel, leuchtet die Link-LED an Netzwerkkarte und Switch?",
+     "IP-Konfiguration mit ipconfig /all prüfen: gültige IP-Adresse (keine 169.254.x.x), Subnetzmaske, Gateway und DNS.",
+     "Erreichbarkeit mit ping testen: erst das Standardgateway, dann eine externe IP und einen Namen (DNS)."
+    ],
+    "a": [
+     "Physische Verbindung prüfen: Sitz das LAN-Kabel, leuchtet die Link-LED an Netzwerkarte und Switch?",
+     "IP-Konfigration mit ipconfig /all prüfen: gültige IP-Adrese (keine 169.254.x.x), Subnetzmaske, Gatway und DNS.",
+     "Erreichbarkeit mit ping testen: erst das Standartgateway, dann eine externe IP und einen namen (DNS)."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Kabel und Link-Lampen am PC und am Switch kontrollieren.",
+     "Mit ipconfig schauen, ob der Rechner per DHCP eine gültige Adresse bekommen hat.",
+     "Das Gateway anpingen, um zu sehen, ob die Verbindung ins Netz funktioniert."
+    ],
+    "a": [
+     "Kabel und Link-Lampen am PC und am Swich kontrolieren.",
+     "Mit ipconfig schauen ob der Rechner per DHCP eine gülige Adresse bekomen hat.",
+     "Das Gateway anpingen um zu sehen, ob die verbindung ins Netz funktionirt."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Erstmal gucken Kabel drin und ob Lämpchen blinkt an Dose/Switch.",
+     "Dann cmd auf, ipconfig, checken ob IP ok ist oder so ne 169er Adresse.",
+     "Dann Ping aufs Gateway und danach 8.8.8.8, wenn das geht aber Seite nicht dann DNS Problem."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Browser-Cache leeren und anderen Browser ausprobieren.",
+     "Druckertreiber neu installieren.",
+     "Betriebssystem neu aufsetzen, falls es immer noch nicht geht."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Ping auf eine externe Webseite ausführen.",
+     "DNS-Server auf dem PC umstellen und Firewall deaktivieren.",
+     "Zum Schluss nachsehen, ob das Netzwerkkabel eingesteckt ist."
+    ],
+    "punkte": 0.67
+   }
+  ]
+ },
+ "M04-030": {
+  "blind": "Abgrenzungskriterien (Nicht-Ziele); unverzichtbare Anforderungen heißen Muss-Kriterien.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Abgrenzungskriterien",
+     "Muss-Kriterien"
+    ],
+    "a": [
+     "Abgrenzungskriterin",
+     "Mus-Kriterien"
+    ],
+    "punkte": 0.5,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Ausschlusskriterien",
+     "Muss-Anforderungen"
+    ],
+    "a": [
+     "Ausschlußkriterien",
+     "muss Anforderungen"
+    ],
+    "punkte": 0.5,
+    "punkteSauber": 0.5
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Nicht-Kriterien (Abgrenzung)",
+     "Must-have Kriterien"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Kann-Kriterien",
+     "Muss-Kriterien"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Abgrenzungskriterien",
+     "Soll-Kriterien"
+    ],
+    "punkte": 0.5
+   }
+  ],
+  "grund": "„Mus-Kriterien“ ist zu kurz für die Tippfehler-Toleranz („Muskriterien“ zählt). „Ausschlusskriterien“ und „Nicht-Kriterien“ sind nicht der gefragte Begriff."
+ },
+ "M04-052": {
+  "blind": "ping 127.0.0.1; ping 192.168.10.1; nslookup www.example.com; tracert 8.8.8.8.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "ping 127.0.0.1",
+     "ping 192.168.10.1",
+     "nslookup www.example.com",
+     "tracert 8.8.8.8"
+    ],
+    "a": [
+     "PING  127.0.0.1",
+     "Ping 192.168.10.1",
+     "NSLOOKUP  www.example.com",
+     "Tracert  8.8.8.8"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "ping localhost",
+     "ping -n 4 192.168.10.1",
+     "nslookup www.example.com",
+     "tracert -d 8.8.8.8"
+    ],
+    "a": [
+     "Ping  LocalHost",
+     "PING -n 4  192.168.10.1",
+     "Nslookup www.example.com",
+     "TRACERT -d  8.8.8.8"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "ping -t 127.0.0.1",
+     "ping -n 10 192.168.10.1",
+     "Resolve-DnsName www.example.com",
+     "pathping 8.8.8.8"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "ipconfig 127.0.0.1",
+     "ping 192.168.10.1",
+     "nslookup www.example.com",
+     "tracert 8.8.8.8"
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "ping 127.0.0.1",
+     "ping 192.168.10.1",
+     "ipconfig /displaydns www.example.com",
+     "netstat 8.8.8.8"
+    ],
+    "punkte": 0.5
+   }
+  ]
+ },
+ "M04-053": {
+  "blind": "ipconfig /all; ipconfig /release; ipconfig /renew; ipconfig /flushdns.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "ipconfig /all",
+     "ipconfig /release",
+     "ipconfig /renew",
+     "ipconfig /flushdns"
+    ],
+    "a": [
+     "IPCONFIG  /all",
+     "Ipconfig /Release",
+     "ipconfig  /RENEW",
+     "ipconfig /FlushDNS"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "ipconfig -all",
+     "ipconfig -release",
+     "ipconfig -renew",
+     "ipconfig -flushdns"
+    ],
+    "a": [
+     "Ipconfig  -ALL",
+     "IPConfig -release",
+     "IPCONFIG -Renew",
+     "ipconfig  -FlushDns"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "ipconfig.exe /all",
+     "ipconfig /release *",
+     "ipconfig /renew *",
+     "Clear-DnsClientCache"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "ipconfig",
+     "ipconfig /release",
+     "ipconfig /renew",
+     "ipconfig /flushdns"
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "ipconfig /all",
+     "ipconfig /renew",
+     "ipconfig /release",
+     "ipconfig /displaydns"
+    ],
+    "punkte": 0.25
+   }
+  ]
+ },
+ "M04-058": {
+  "blind": "4 Bits geliehen (16 Subnetze), Präfix /28, Maske .240, 14 nutzbare Hosts, 7. Subnetz beginnt bei .96.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "4",
+     "28",
+     "240",
+     "14",
+     "96"
+    ],
+    "a": [
+     "4 ",
+     " 28",
+     "240 ",
+     "14",
+     " 96"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "vier",
+     "28",
+     ".240",
+     "14",
+     "96"
+    ],
+    "a": [
+     "vir",
+     "28",
+     ".240",
+     "14",
+     "96"
+    ],
+    "punkte": 0.8,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "4 Bit",
+     "/28",
+     "255.255.255.240",
+     "14 Stück",
+     "96"
+    ],
+    "punkte": 0.6
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "4",
+     "28",
+     "240",
+     "16",
+     "112"
+    ],
+    "punkte": 0.6
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "3",
+     "27",
+     "224",
+     "30",
+     "192"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "„vir“ ist für die Tippfehler-Toleranz zu kurz. „4 Bit“ und „14 Stück“ wiederholen das Wort, das schon hinter der Lücke steht."
+ }
+}
