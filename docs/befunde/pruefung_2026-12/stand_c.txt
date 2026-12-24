@@ -86,7 +86,7 @@ EA1	Endpruefung	fertig	1	Frischer Pruefer 1: ganzer geaenderter Code (Abschnitt 
 EP1	Endpruefung	fertig	1	Alles durchspielen am PC: jeder Bereich, jeder Fragetyp, jeder Knopf (Abschnitt 11)	Alles am PC durchgespielt: 28 Fragetypen, alle Bereiche, 4 Prüfungen, 167 weitere Fragen; 26 Funde (10 Fehler, 16 störend), 2 davon Abbruchgründe (Zeit mit Einheit zählt falsch), alle für KE2; nichts geändert
 KE2	Kontrolle	fertig	2	Abschnitt 5 ganz: Funde der Endpruefung aus fuer_c.md einarbeiten, v2/ neu bauen, geaenderte Stellen erneut durchspielen	check.sh mit CI=true grün mit 5039 Tests, v2/ gebaut, Rauchtest, axe, Semgrep grün; Funde aus EA2 bis EA4, EP1, EP2, EV1, DL1 behoben (beide Abbruchgründe), 6 Mängel der Gegenprüfung behoben; Rest in fuer_c.md, 1 Entscheid in offen.md
 LG1	Livegang	fertig	1	Probe fuer den Livegang, Plan in Teilschritten, Rueckweg, Checkliste danach: livegang.md (Abschnitt 10, 11)	Probe grün: main ohne Konflikt eingemischt, check.sh mit 5039 Tests grün, Lernstand in beide Richtungen gleich, Rückweg geprobt; Plan in 3 Schritten (livegang.md), Inhalt und App nicht trennbar, 2 Entscheide in offen.md
-FS1	Freigabe	offen	0	Freigabeseite freigabe.html mit vorher und nachher, oben Ampel je Bereich (Abschnitt 8, 11)	-
+FS1	Freigabe	offen	1	Freigabeseite freigabe.html mit vorher und nachher, oben Ampel je Bereich (Abschnitt 8, 11)	-
 X19	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben, Ampel und BERICHT.md abschliessen	-
 CG1	Werkzeugtest	offen	0	Vorbereitung: Aufbau, Index messen, 30 Fragen und 6 Aufgaben mit belegter Loesung festlegen (Abschnitt 12)	-
 CG4	Werkzeugtest	offen	0	Fragen 11 bis 15: je 3 Laeufe mit und 3 ohne CodeGraph (30 Laeufe, Abschnitt 12)	-
