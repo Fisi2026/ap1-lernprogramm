@@ -1,0 +1,21 @@
+diff --git a/tools/pool_laden.js b/tools/pool_laden.js
+index 067b0dfa..3b7bba96 100644
+--- a/tools/pool_laden.js
++++ b/tools/pool_laden.js
+@@ -124,11 +124,15 @@ if (require.main === module) {
+       console.log(`POOL ${fragen.length} ${faelle.length} ${ta}`);
+     } else if (art === "--json" && (arg === "fragen" || arg === "faelle")) {
+       process.stdout.write(JSON.stringify(arg === "fragen" ? fragen : faelle));
++    } else if (art === "--zaehle" && (arg === "typ" || arg === "modul")) {
++      /** @type {Record<string, number>} */ const z = {};
++      for (const f of fragen) z[f[arg]] = (z[f[arg]] ?? 0) + 1;
++      console.log(JSON.stringify(Object.fromEntries(Object.entries(z).sort(([x], [y]) => (x < y ? -1 : 1)))));
+     } else if (art === "--js" && arg) {
+       if (path.resolve(arg) === path.resolve(WURZEL)) throw new Error("--js nie in den Projektordner (E40)");
+       for (const [n, t] of Object.entries(alsJs(fragen, faelle))) fs.writeFileSync(path.join(arg, n), t, "utf8");
+     } else {
+-      console.error("Aufruf: node tools/pool_laden.js --pruefe | --json fragen|faelle | --js <ordner>");
++      console.error("Aufruf: node tools/pool_laden.js --pruefe | --json fragen|faelle | --zaehle typ|modul | --js <ordner>");
+       process.exit(2);
+     }
+   } catch (e) {

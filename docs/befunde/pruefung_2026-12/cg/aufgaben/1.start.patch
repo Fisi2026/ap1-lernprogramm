@@ -1,0 +1,14 @@
+diff --git a/neu/src/kern/deckpunkt.ts b/neu/src/kern/deckpunkt.ts
+index ff45d6c0..73f0c1a2 100644
+--- a/neu/src/kern/deckpunkt.ts
++++ b/neu/src/kern/deckpunkt.ts
+@@ -33,7 +33,8 @@ export function merkeSeit(e: DeckEintrag, now: number): number {
+ export function fdAustritt(d: Deck, id: string, now: number): Deck {
+   const e = d[id];
+   if (!e) return d;
+-  const frist = merkeSeit(e, now) + AUSTRITT_ABSTAND_TAGE * TAG_MS;
++  merkeSeit(e, now);
++  const frist = now + AUSTRITT_ABSTAND_TAGE * TAG_MS;
+   if (now >= frist) { delete d[id]; return d; }
+   d[id] = { streak: 0, due: frist, art: "pruefung", seit: e.seit! };
+   return d;

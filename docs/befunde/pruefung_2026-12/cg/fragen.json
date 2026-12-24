@@ -1,0 +1,556 @@
+{
+ "commit": "c727d7dda810ca5856cce9803662c164943c5c96",
+ "stand": "24.12.2026, vor dem ersten Lauf festgelegt; danach nicht mehr aendern",
+ "hinweis": "Dem Lauf wird nur das Feld frage gegeben.",
+ "fragen": [
+  {
+   "nr": 1,
+   "paket": "CG2",
+   "art": "wo",
+   "schwere": "leicht",
+   "teile": [
+    "server"
+   ],
+   "frage": "Der Server vergleicht den Zugangsschlüssel der geschützten Meldungsansicht so, dass die Antwortzeit nichts verrät. In welcher Datei und Funktion steht der Vergleich, und welche Funktion ruft ihn mit welchem Kopffeld der Anfrage auf?",
+   "loesung": "gleicherSchluessel() in neu/src/server/regeln.ts (Zeile 76): beide Werte mit SHA-256 hashen, alle Bytes ohne frühen Abbruch vergleichen. Aufgerufen von berechtigt() in neu/src/server/api.ts (Zeile 147) mit dem Bearer-Wert aus dem Kopf authorization.",
+   "kern": [
+    "regeln.ts, gleicherSchluessel",
+    "api.ts, berechtigt",
+    "Kopffeld authorization, Bearer"
+   ]
+  },
+  {
+   "nr": 2,
+   "paket": "CG2",
+   "art": "wer",
+   "schwere": "mittel",
+   "teile": [
+    "tsx"
+   ],
+   "frage": "Welche Komponenten in neu/src rufen bucheMitPunkt wirklich auf? Tests, Kommentare und reine Erwähnungen zählen nicht. Nenne Datei und das zweite Argument je Aufruf.",
+   "loesung": "Drei: neu/src/schirme/Rundenlauf.tsx:50 mit karte.fuer, neu/src/schirme/Tagesserie.tsx:75 ohne zweites Argument (nur solange nicht gebucht), neu/src/schirme/Ueben.tsx:186 mit eintrag.fuer (nur wenn live).",
+   "kern": [
+    "Rundenlauf.tsx mit karte.fuer",
+    "Tagesserie.tsx ohne zweites Argument",
+    "Ueben.tsx mit eintrag.fuer",
+    "keine weiteren Aufrufer genannt"
+   ],
+   "falle": "useKartenbuchung.ts, uebungsrunde.ts und verbuchen.ts erwähnen den Namen nur im Kommentar."
+  },
+  {
+   "nr": 3,
+   "paket": "CG2",
+   "art": "ablauf",
+   "schwere": "schwer",
+   "teile": [
+    "tsx",
+    "server"
+   ],
+   "frage": "Ein Lerner schickt zu einer Frage eine Meldung ab. Beschreibe den Weg vom Klick bis zur gespeicherten Zeile in der Datenbank: die wichtigsten Funktionen mit Dateien, in der richtigen Reihenfolge, und was ohne Netz passiert.",
+   "loesung": "neu/src/schirme/Melden.tsx useMeldung/melde(): setzeMeldung in den Lernstand, vormerken() in die Schlange (localStorage), sendeAusstehende() -> versende() in neu/src/kern/meldeversand.ts, POST /api/meldung. Server: neu/src/server/worker.ts fetch -> bearbeite() in neu/src/server/api.ts -> nimmMeldung -> nimmAn (schreibTor, leseJson, pruefeEingang aus regeln.ts, Mengengrenzen) -> INSERT in Tabelle meldungen, Antwort 201. Ohne Netz bleibt die Meldung in der Schlange und wird beim nächsten App-Start, beim Ereignis online oder bei der nächsten Meldung wieder versucht (App.tsx).",
+   "kern": [
+    "Melden.tsx melde: vormerken und sendeAusstehende",
+    "meldeversand.ts versende: POST /api/meldung",
+    "worker.ts zu bearbeite in api.ts",
+    "nimmMeldung/nimmAn mit pruefeEingang (regeln.ts)",
+    "INSERT in meldungen",
+    "ohne Netz bleibt sie in der Schlange, später neuer Versuch"
+   ]
+  },
+  {
+   "nr": 4,
+   "paket": "CG2",
+   "art": "bricht",
+   "schwere": "schwer",
+   "teile": [
+    "tools-js",
+    "tools-py"
+   ],
+   "frage": "Angenommen, laden() in tools/pool_laden.js und der Aufruf mit --json liefern keine Fragen mehr. Welche Python-Skripte unter tools/ (ohne tools/archiv) bekommen dann keinen Pool mehr, direkt oder über ein anderes Modul? Skripte, die pool/*.json selbst lesen, und bloße Hinweistexte zählen nicht.",
+   "loesung": "Über tools/poolzugang.py (ruft node tools/pool_laden.js --json): e3_gegenprobe.py, fakten_check.py, verweis_nachbar.py (dort nur ohne --datei). Direkt über node -e mit require: svg_bilder.py. Dazu poolzugang.py selbst. Grenzfall apply_batch.py: liest den Bestand selbst, nur die Zusatzprüfung über validate_batch.js bei neuen IHK-Typen verliert den Pool; nennen oder weglassen ist beides richtig. Nicht betroffen: wichtigkeit.py, lehrtext_pool.py, frage_loeschen.py und andere, die pool/*.json selbst lesen; ungepusht.py nennt nur den Pfad.",
+   "kern": [
+    "poolzugang.py als Zwischenstück",
+    "e3_gegenprobe.py",
+    "fakten_check.py",
+    "verweis_nachbar.py",
+    "svg_bilder.py direkt",
+    "kein falsches Skript (wichtigkeit, lehrtext_pool, frage_loeschen, ungepusht); apply_batch zählt nicht als Fehler"
+   ]
+  },
+  {
+   "nr": 5,
+   "paket": "CG2",
+   "art": "gegenprobe",
+   "schwere": "leicht",
+   "teile": [
+    "pool"
+   ],
+   "frage": "Wie viele Fragen vom Typ konsole stehen im Fragenpool unter pool/ (ohne Fälle), und auf welche Module verteilen sie sich?",
+   "loesung": "24 Fragen, alle im Modul M04.",
+   "kern": [
+    "24",
+    "alle M04"
+   ]
+  },
+  {
+   "nr": 6,
+   "paket": "CG3",
+   "art": "wo",
+   "schwere": "mittel",
+   "teile": [
+    "tsx"
+   ],
+   "frage": "Fehlt nach einem Release ein nachgeladener Programmteil, lädt sich die App einmal selbst neu. Wo wird das entschieden, wodurch lädt sie nicht endlos neu, und in welchen Fällen lädt sie nicht selbst neu?",
+   "loesung": "Bereichsgrenze.componentDidCatch in neu/src/huelle/Bereichsgrenze.tsx erkennt den Fall mit istLadefehler und fragt selbstNeuLaden() in neu/src/kern/ladefehler.ts. Gemerkt wird die App-Fassung im sessionStorage (ap1_ladefehler_neu_geladen); für dieselbe Fassung gibt es kein zweites Mal. Nicht selbst: wenn ein Durchgang läuft (Simulation, Tagesserie), wenn es für die Fassung schon geschah, oder wenn der Speicher fehlt oder gesperrt ist; dann erscheint der Hinweis mit Knopf.",
+   "kern": [
+    "Bereichsgrenze.tsx componentDidCatch",
+    "selbstNeuLaden in ladefehler.ts",
+    "Fassung im sessionStorage vermerkt",
+    "nicht bei laufendem Durchgang",
+    "nicht ohne nutzbaren Speicher"
+   ]
+  },
+  {
+   "nr": 7,
+   "paket": "CG3",
+   "art": "wer",
+   "schwere": "leicht",
+   "teile": [
+    "server"
+   ],
+   "frage": "Welche Funktionen rufen schwaerze() auf (ohne Tests)? Nenne je Aufruf Funktion und Datei.",
+   "loesung": "Drei: baueBericht() in neu/src/kern/fehlerbericht.ts, kuerzeStack() in neu/src/server/fehlerregeln.ts, pruefeFehler() in neu/src/server/fehlerregeln.ts.",
+   "kern": [
+    "baueBericht",
+    "kuerzeStack",
+    "pruefeFehler",
+    "keine weiteren genannt"
+   ],
+   "falle": "Die SQL-Migration 0002_fehler.sql erwähnt die Funktion nur im Kommentar."
+  },
+  {
+   "nr": 8,
+   "paket": "CG3",
+   "art": "ablauf",
+   "schwere": "mittel",
+   "teile": [
+    "tools-py",
+    "tools-js"
+   ],
+   "frage": "Was macht python3 tools/apply_batch.py mit --write von der Batch-Datei bis zur geschriebenen Pool-Datei? Nenne die Schritte in der Reihenfolge und sage, was beim ersten Verstoß passiert und wie die Datei geschrieben wird.",
+   "loesung": "main(): Längen-Ausnahmen und Zieldatei lesen, Bestandswissen aus allen pool/pool_*.json sammeln (IDs, Thema zu Gebiet, Feldnamen, Feldtypen, Längenränge). Je Batch lade_batch(): gerade statt deutsche Schlusszeichen und JSON prüfen; bei neuen IHK-Typen zusätzlich node tools/validate_batch.js. Dann je Frage die Prüfklassen (ID, Thema, Gebiet, Erklärung, Länge, Typ, Felder, Feldtyp, überlanger Distraktor), danach die Rangverteilung je Modul. Beim ersten Verstoß bricht fehler() mit Rückgabewert 1 ab, geschrieben wird nichts. Am Ende anhängen, nach ID sortieren, als JSON mit Einzug 2 und LF schreiben, Hinweis auf pool_laden.js --pruefe. Ohne --write nur Probelauf.",
+   "kern": [
+    "Bestand aus allen Pool-Dateien einlesen",
+    "lade_batch prüft Anführungszeichen und JSON",
+    "validate_batch.js bei neuen Typen",
+    "Prüfklassen je Frage, danach Rang-Fenster",
+    "erster Verstoß: Abbruch rc 1, nichts geschrieben",
+    "anhängen, nach ID sortieren, JSON schreiben"
+   ],
+   "opus": true
+  },
+  {
+   "nr": 9,
+   "paket": "CG3",
+   "art": "bricht",
+   "schwere": "leicht",
+   "teile": [
+    "tsx"
+   ],
+   "frage": "Die Komponente Karteikarte bekommt eine neue Pflicht-Eigenschaft. Welche Komponenten (ohne Tests) müssen angepasst werden, weil sie Karteikarte zeichnen?",
+   "loesung": "Vier: neu/src/schirme/Einzelfrage.tsx:48, neu/src/schirme/Rundenlauf.tsx:48, neu/src/schirme/Tagesserie.tsx:70, neu/src/schirme/Ueben.tsx:180.",
+   "kern": [
+    "Einzelfrage.tsx",
+    "Rundenlauf.tsx",
+    "Tagesserie.tsx",
+    "Ueben.tsx",
+    "keine falsche genannt (Rechenkarte, Szenariokarte, Zufallskarte sind eigene Karten)"
+   ]
+  },
+  {
+   "nr": 10,
+   "paket": "CG3",
+   "art": "gegenprobe",
+   "schwere": "leicht",
+   "teile": [
+    "regeln",
+    "shell"
+   ],
+   "frage": "Darf man den Mutationstest (Stryker) in diesem Projekt lokal starten? Nenne die Regel mit Fundstelle, was das zugehörige Skript bei einem lokalen Start tut, und wie es sich ausnahmsweise freischalten lässt.",
+   "loesung": "Nein: regeln/git.md (und CLAUDE.md), nie lokal und nicht je Paket, der Nachtlauf auf GitHub (mutation.yml) reicht, Schwelle 91 %. tools/stryker_lauf.sh sperrt mit Rückgabewert 5. Freischalten nur auf Zuruf des Nutzers mit STRYKER_LOKAL=1.",
+   "kern": [
+    "nein, Nachtlauf reicht",
+    "regeln/git.md oder CLAUDE.md",
+    "tools/stryker_lauf.sh sperrt mit rc 5",
+    "STRYKER_LOKAL=1 nur auf Zuruf"
+   ]
+  },
+  {
+   "nr": 11,
+   "paket": "CG4",
+   "art": "wo",
+   "schwere": "mittel",
+   "teile": [
+    "tools-js"
+   ],
+   "frage": "Wo wird maschinell geprüft, ob der Tipp einer Frage die Lösung verrät oder zu lang ist? Nenne Datei und Funktion, die Höchstlänge und die Werkzeuge, die diese Prüfung benutzen.",
+   "loesung": "Funktion fehler() in tools/tipp_regeln.js, höchstens 160 Zeichen (MAX). Benutzt von tools/validate_pool.js (TIPP.fehler je Frage) und tools/fragenwerkstatt.js (Regel W32); tools/build_schema.js übernimmt nur die Höchstlänge.",
+   "kern": [
+    "tools/tipp_regeln.js, fehler",
+    "160 Zeichen",
+    "validate_pool.js",
+    "fragenwerkstatt.js"
+   ],
+   "falle": "neu/src/kern/tipverrat.ts gehört zum Glossar-Tipp der App, nicht zu dieser Prüfung."
+  },
+  {
+   "nr": 12,
+   "paket": "CG4",
+   "art": "wer",
+   "schwere": "schwer",
+   "teile": [
+    "tsx"
+   ],
+   "frage": "Welche Funktionen in neu/src rufen die Funktion imTeil aus wichtigkeit.ts auf (ohne Tests)? Gleichnamige lokale Variablen zählen nicht. Nenne Datei und Funktion.",
+   "loesung": "neu/src/kern/auswahl.ts: uebenPasst und leerWegenTeil (zweimal); neu/src/kern/lernplan.ts: planThemen; neu/src/kern/markiert.ts: markierteIds; neu/src/kern/pruefung.ts: inSimulation; neu/src/kern/wichtigkeit.ts: teilGewicht; neu/src/schirme/Suche.tsx: Fragenmarken und teilZuerst.",
+   "kern": [
+    "auswahl.ts uebenPasst",
+    "auswahl.ts leerWegenTeil",
+    "lernplan.ts planThemen",
+    "markiert.ts markierteIds",
+    "pruefung.ts inSimulation",
+    "wichtigkeit.ts teilGewicht",
+    "Suche.tsx Fragenmarken und teilZuerst",
+    "einstieg.ts und uebungsrunde.ts nicht genannt"
+   ],
+   "falle": "einstieg.ts (ein Set) und uebungsrunde.ts (eine Pfeilfunktion über uebenPasst) haben nur eine lokale Variable dieses Namens.",
+   "opus": true
+  },
+  {
+   "nr": 13,
+   "paket": "CG4",
+   "art": "ablauf",
+   "schwere": "mittel",
+   "teile": [
+    "tsx"
+   ],
+   "frage": "Ein Lerner lädt in den Einstellungen einen Lernstand aus einer Datei. Beschreibe den Weg von der Dateiauswahl bis zum gespeicherten Stand mit Funktionen und Dateien, samt der Sicherung davor.",
+   "loesung": "neu/src/schirme/LernstandDatei.tsx: waehleDatei() prüft DATEI_GRENZE und liest den Text, ausDatei() in neu/src/kern/lernstanddatei.ts prüft Format und repariert, pruefe() legt das Ergebnis zur Rückfrage bereit. Nach dem Bestätigen ersetze() in useErsetzen: erst sichere() aus neu/src/kern/stand.ts für den bisherigen Stand (misslingt das, wird nichts ersetzt), dann lernstand.aendere(() => bereit.stand) über neu/src/huelle/useLernstand.ts zu aendere() in neu/src/kern/lernstandort.ts, das rev hochzählt und mit speichere() aus stand.ts in localStorage schreibt. Danach Rückmeldung nach Konflikt oder Speicherfehler.",
+   "kern": [
+    "waehleDatei mit Größengrenze",
+    "ausDatei in lernstanddatei.ts",
+    "Rückfrage vor dem Ersetzen",
+    "sichere() vorher, sonst Abbruch",
+    "aendere in lernstandort.ts",
+    "speichere() nach localStorage"
+   ]
+  },
+  {
+   "nr": 14,
+   "paket": "CG4",
+   "art": "bricht",
+   "schwere": "schwer",
+   "teile": [
+    "server"
+   ],
+   "frage": "In den Annahmeregeln des Servers wird GRENZEN.koerperBytes von 4096 auf 1024 gesenkt. Welche Wege der API sind betroffen, welche heute gültigen Anfragen scheitern dann mit welcher Antwort, und was macht die App mit einer davon betroffenen Meldung?",
+   "loesung": "leseJson() in neu/src/server/api.ts benutzt die Grenze für alle Wege mit Körper: POST /api/meldung und /api/fehler (beide über nimmAn) und POST /api/meldungen/<nr>/status. Zu groß werden Meldungen mit langem Text (bis 1000 Zeichen erlaubt) und Fehlerberichte mit Stack (bis 1500 Zeichen); die Statusänderung ist klein und geht weiter. Antwort 400 „ungültiger Inhalt“. neu/src/kern/meldeversand.ts wertet 400 als „abgewiesen“ und nimmt die Meldung aus der Schlange, sie wird also nicht erneut gesendet.",
+   "kern": [
+    "leseJson als gemeinsame Stelle",
+    "/api/meldung und /api/fehler",
+    "Statuswegen nutzt sie auch, bleibt aber klein",
+    "lange Meldetexte und Stacks scheitern",
+    "Antwort 400",
+    "meldeversand: abgewiesen, aus der Schlange, kein neuer Versuch"
+   ],
+   "opus": true
+  },
+  {
+   "nr": 15,
+   "paket": "CG4",
+   "art": "gegenprobe",
+   "schwere": "leicht",
+   "teile": [
+    "shell"
+   ],
+   "frage": "Was gibt tools/warte.sh zurück, wenn der überwachte Lauf nach der Wartezeit noch nicht fertig ist, wie lange darf man höchstens warten lassen, und was passiert bei einem höheren Wert?",
+   "loesung": "Rückgabewert 124 mit „läuft noch“ und den letzten 3 Zeilen. Höchstens 50 Sekunden (Vorgabe 45). Ein höherer Wert wird nicht gekappt, sondern mit Rückgabewert 2 abgelehnt.",
+   "kern": [
+    "124",
+    "50 Sekunden",
+    "Ablehnung mit rc 2, keine stille Kappung"
+   ]
+  },
+  {
+   "nr": 16,
+   "paket": "CG5",
+   "art": "wo",
+   "schwere": "leicht",
+   "teile": [
+    "kern"
+   ],
+   "frage": "Wo ist festgelegt, um wie viel ein gerundetes Rechenergebnis abweichen darf, wenn die Vorgabe eine Nachkommastelle verlangt, und wie groß ist die Abweichung dann und bei zwei Stellen?",
+   "loesung": "toleranzFuer() in neu/src/kern/zahlen.ts (Zeile 27): 0,05 bei einer Nachkommastelle, 0,01 bei zwei oder mehr (auch ohne Angabe und bei null Stellen 0,01).",
+   "kern": [
+    "zahlen.ts, toleranzFuer",
+    "0,05 bei einer Stelle",
+    "0,01 bei zwei Stellen"
+   ]
+  },
+  {
+   "nr": 17,
+   "paket": "CG5",
+   "art": "wer",
+   "schwere": "mittel",
+   "teile": [
+    "kern",
+    "tools-js"
+   ],
+   "frage": "Wer benutzt istWortsalat() außerhalb der Tests, in der App und in den Werkzeugen? Nenne je Aufruf Datei und Zweck.",
+   "loesung": "einschaetzen() in neu/src/kern/freitext.ts (Fachwörter ohne Aussage bekommen Stufe unklar statt eines Vorschlags), PUNKTELISTE in neu/src/kern/neutypen/punkteliste.ts (solche Texte treffen keinen Kernpunkt), tools/fragenwerkstatt.js Regel W30 (Musterlösung, die der App als Wortreihe gilt).",
+   "kern": [
+    "freitext.ts einschaetzen",
+    "punkteliste.ts",
+    "tools/fragenwerkstatt.js W30"
+   ]
+  },
+  {
+   "nr": 18,
+   "paket": "CG5",
+   "art": "ablauf",
+   "schwere": "schwer",
+   "teile": [
+    "tsx"
+   ],
+   "frage": "Beim Üben tippt ein Lerner in einer Konsolen-Frage einen Befehl und drückt auf Prüfen. Beschreibe den Weg bis zum gespeicherten Lernstand: wer das Urteil fällt, wer den Befehl vergleicht und wer bucht und speichert.",
+   "loesung": "neu/src/schirme/Karteikarte.tsx nutzt useKartenbuchung (neu/src/schirme/useKartenbuchung.ts), tu() ruft zuBuchen() in neu/src/kern/kartenablauf.ts, beurteilerFuer() ruft grade() -> gradeKonsole() -> konsoleZeile() in neu/src/kern/bewertung.ts, das mit befehlSchluessel() aus neu/src/kern/befehl.ts Eingabe und akzeptierte Befehle vergleicht; urteilAus() in neu/src/kern/verbuchen.ts macht daraus die Buchung. Dann buche(): in neu/src/schirme/Ueben.tsx über bucheMitPunkt, zu buche in neu/src/huelle/useLernstand.ts -> verbuche() in verbuchen.ts, über aendere() in neu/src/kern/lernstandort.ts und speichere() in neu/src/kern/stand.ts nach localStorage.",
+   "kern": [
+    "useKartenbuchung tu / zuBuchen",
+    "beurteilerFuer mit grade und urteilAus",
+    "gradeKonsole/konsoleZeile in bewertung.ts",
+    "befehlSchluessel in befehl.ts",
+    "bucheMitPunkt / useLernstand buche",
+    "verbuche in verbuchen.ts",
+    "aendere in lernstandort.ts und speichere in stand.ts"
+   ],
+   "opus": true
+  },
+  {
+   "nr": 19,
+   "paket": "CG5",
+   "art": "bricht",
+   "schwere": "mittel",
+   "teile": [
+    "tsx",
+    "tools-js"
+   ],
+   "frage": "Die Konstante LS_SCHLUESSEL in stand.ts soll in LERNSTAND_KEY umbenannt werden, der Wert bleibt. Welche Dateien außerhalb der Tests muss man mitändern, auch solche, die der Compiler nicht meldet?",
+   "loesung": "neu/src/kern/stand.ts selbst, neu/src/kern/lernstandort.ts (Import und zwei Stellen), neu/src/huelle/Wurzelgrenze.tsx. Nicht vom Compiler gemeldet: tools/sichtpruefung/schluessel.js sucht den Namen per Ausdruck im Quelltext von stand.ts und wirft sonst einen Fehler; daran hängen seite.js und die Sichtprüfungen (LIESMICH.md nennt den Namen).",
+   "kern": [
+    "lernstandort.ts",
+    "Wurzelgrenze.tsx",
+    "tools/sichtpruefung/schluessel.js liest den Namen per Ausdruck",
+    "Folge für seite.js bzw. Sichtprüfung"
+   ],
+   "falle": "SPERRE in lernstandort.ts hat denselben Wert, aber einen eigenen Namen."
+  },
+  {
+   "nr": 20,
+   "paket": "CG5",
+   "art": "gegenprobe",
+   "schwere": "mittel",
+   "teile": [
+    "regeln"
+   ],
+   "frage": "Welche Regel gilt für die Länge der richtigen Antwort bei mc-Poolfragen in den Modulen M01 bis M08? Nenne die Zahlen und die Datei, und sage, was bei Teilaufgaben von Fällen anders ist.",
+   "loesung": "regeln/pool.md Abschnitt 3: richtige Antwort auf jedem Längenrang 1 bis 4 in 10 bis 40 % der Fragen, auf Rang 1 höchstens 1,15 mal so lang wie die längste falsche. Bei Fall-Teilaufgaben muss eine falsche Antwort länger sein als die richtige (Gleichstand zählt als Verstoß), höchstens 1,15 mal.",
+   "kern": [
+    "regeln/pool.md",
+    "10 bis 40 % je Rang",
+    "höchstens 1,15 mal",
+    "Fälle: eine falsche Antwort ist länger"
+   ]
+  },
+  {
+   "nr": 21,
+   "paket": "CG6",
+   "art": "wo",
+   "schwere": "schwer",
+   "teile": [
+    "kern"
+   ],
+   "frage": "Eine Fehlerkarte hat ihr Ziel erreicht, liegt aber noch keine Woche im Fehlerdeck. Wo ist festgelegt, was dann mit ihr geschieht, was geschieht, und für welchen Bereich gilt die Frist nicht?",
+   "loesung": "fdAustritt() in neu/src/kern/deckpunkt.ts mit AUSTRITT_ABSTAND_TAGE = 7: Die Karte wird nicht gelöscht, sondern zur Nachprüfung (art pruefung), fällig 7 Tage nach dem Eintrag (seit). Ausgenommen ist die Klausurvorbereitung M09, geregelt bei den Aufrufern in neu/src/kern/verbuchen.ts (istUnterricht, ohneFrist).",
+   "kern": [
+    "deckpunkt.ts, fdAustritt",
+    "7 Tage ab seit",
+    "wird zur Nachprüfung statt gelöscht",
+    "M09 ausgenommen"
+   ],
+   "opus": true
+  },
+  {
+   "nr": 22,
+   "paket": "CG6",
+   "art": "wer",
+   "schwere": "leicht",
+   "teile": [
+    "tsx"
+   ],
+   "frage": "Welche Komponenten bieten dem Lerner über bieteDateiAn() eine Datei zum Herunterladen an, und was steckt jeweils in der Datei? Tests zählen nicht.",
+   "loesung": "neu/src/huelle/Wurzelgrenze.tsx (gespeicherter Lernstand nach einem Absturz), neu/src/schirme/Einstellungen.tsx zweimal (Meldungen als meldungen.json und meldungen.txt), neu/src/schirme/LernstandDatei.tsx zweimal (aktueller Lernstand, einzelne Sicherung).",
+   "kern": [
+    "Wurzelgrenze.tsx: Lernstand nach Absturz",
+    "Einstellungen.tsx: Meldungen als JSON und Text",
+    "LernstandDatei.tsx: Lernstand und Sicherung"
+   ]
+  },
+  {
+   "nr": 23,
+   "paket": "CG6",
+   "art": "ablauf",
+   "schwere": "mittel",
+   "teile": [
+    "tsx",
+    "server"
+   ],
+   "frage": "Ein Bereich der App stürzt beim Zeichnen ab. Beschreibe den Weg des Fehlerberichts bis in die Datenbank mit Funktionen und Dateien, und sage, was ohne Netz mit dem Bericht geschieht.",
+   "loesung": "Bereichsgrenze.componentDidCatch (neu/src/huelle/Bereichsgrenze.tsx; außerhalb eines Bereichs Wurzelgrenze.tsx) -> sendeFehlerbericht() und baueBericht() in neu/src/kern/fehlerbericht.ts (schwärzt und kürzt), POST /api/fehler -> worker.ts -> bearbeite() -> nimmFehler -> nimmAn in neu/src/server/api.ts, pruefeFehler() in neu/src/server/fehlerregeln.ts schwärzt noch einmal, INSERT in Tabelle fehler. Ohne Netz geht der Bericht verloren (keine Warteschlange), der Kasten sagt „konnte nicht gesendet werden“.",
+   "kern": [
+    "Bereichsgrenze componentDidCatch",
+    "sendeFehlerbericht/baueBericht mit Schwärzen",
+    "POST /api/fehler",
+    "nimmFehler/nimmAn und pruefeFehler",
+    "INSERT in fehler",
+    "ohne Netz verloren, keine Warteschlange"
+   ]
+  },
+  {
+   "nr": 24,
+   "paket": "CG6",
+   "art": "bricht",
+   "schwere": "schwer",
+   "teile": [
+    "kern"
+   ],
+   "frage": "toleranzFuer() soll ohne Angabe und ab zwei Nachkommastellen 0,001 statt 0,01 liefern. Bei welchen Fragetypen würden Eingaben strenger bewertet, über welche Funktionen, und welche Aufgaben bleiben unberührt?",
+   "loesung": "rechenassistent (gradeRechenassistent), kalkulation (kalkulationsZelle über zahlZelleTrifft, beide neu/src/kern/bewertung.ts), felder (toleranz() in neu/src/kern/neutypen/felder.ts, nur Zellen ohne eigene toleranz), rechenweg (VORGABE = die Hälfte davon, merkeAnderenSchritt und benanntOderUmgerechnet in neu/src/kern/neutypen/rechenweg.ts und rechenweg_zeile.ts). Unberührt: Zahlen mit eigener toleranz und Schritte mit einer Nachkommastelle (0,05) oder mit null Stellen (weiter 0,01); reine Textvergleiche ohnehin.",
+   "kern": [
+    "rechenassistent",
+    "kalkulation über zahlZelleTrifft",
+    "felder ohne eigene toleranz",
+    "rechenweg über VORGABE",
+    "unberührt: eigene toleranz",
+    "unberührt: eine Nachkommastelle (null Stellen auch, aber nicht verlangt)"
+   ]
+  },
+  {
+   "nr": 25,
+   "paket": "CG6",
+   "art": "gegenprobe",
+   "schwere": "leicht",
+   "teile": [
+    "pool"
+   ],
+   "frage": "Worum geht es im Fall FALL-07 des Fragenpools, wie viele Teilaufgaben hat er, und welche Fragetypen haben sie der Reihe nach?",
+   "loesung": "Wartungsvertrag für die Werkstatt-IT, Abnahme und Servicezusagen. Fünf Teilaufgaben: mc, mc, mtf, mehrfach, mc.",
+   "kern": [
+    "Wartungsvertrag, Abnahme und Servicezusagen",
+    "fünf Teilaufgaben",
+    "mc, mc, mtf, mehrfach, mc"
+   ]
+  },
+  {
+   "nr": 26,
+   "paket": "CG7",
+   "art": "wo",
+   "schwere": "leicht",
+   "teile": [
+    "tools-py"
+   ],
+   "frage": "Welches Skript löscht einzelne Fragen aus dem Pool, ohne die JSON-Datei neu zu formatieren, und welche Funktion schneidet die Frage aus dem Text?",
+   "loesung": "tools/frage_loeschen.py, Funktion schneide(text, ids), aufgerufen von loeschen(); elemente() findet die Grenzen der Einträge im Rohtext.",
+   "kern": [
+    "tools/frage_loeschen.py",
+    "schneide"
+   ]
+  },
+  {
+   "nr": 27,
+   "paket": "CG7",
+   "art": "wer",
+   "schwere": "mittel",
+   "teile": [
+    "tsx"
+   ],
+   "frage": "Welche Komponenten benutzen die Funktion fokussiere aus useFokus.ts? Eigene Funktionen gleichen Namens zählen nicht.",
+   "loesung": "Fünf Dateien in neu/src/schirme/: LernstandDatei.tsx (Rueckfrage), Rundenlauf.tsx, Simulation.tsx, Tagesserie.tsx, Ueben.tsx.",
+   "kern": [
+    "LernstandDatei.tsx",
+    "Rundenlauf.tsx",
+    "Simulation.tsx",
+    "Tagesserie.tsx",
+    "Ueben.tsx",
+    "Trainingsergebnis.tsx nicht genannt"
+   ],
+   "falle": "Trainingsergebnis.tsx definiert eine eigene Funktion fokussiere."
+  },
+  {
+   "nr": 28,
+   "paket": "CG7",
+   "art": "ablauf",
+   "schwere": "schwer",
+   "teile": [
+    "tsx",
+    "server"
+   ],
+   "frage": "Der Betreiber setzt in der Meldungsliste eine Meldung auf erledigt. Beschreibe den Weg vom Klick bis in die Datenbank und wie und wann die Zeile später von selbst gelöscht wird.",
+   "loesung": "neu/src/schirme/Meldungsliste.tsx setzeStatus -> sendeStatus: POST /api/meldungen/<nr>/status mit Bearer-Schlüssel. neu/src/server/worker.ts -> bearbeite() -> adminTor (Bremse, dann Schlüssel) -> setzeStatus() in neu/src/server/api.ts: UPDATE meldungen, status erledigt und Zeitpunkt in erledigt. Löschen: Cron in wrangler.jsonc täglich 3:23 Uhr UTC -> scheduled() in worker.ts -> raeumeAuf() in api.ts löscht erledigte Meldungen 365 Tage nach der Erledigung (AUFBEWAHRUNG.erledigtTage).",
+   "kern": [
+    "Meldungsliste.tsx sendeStatus: POST mit Schlüssel",
+    "bearbeite und adminTor",
+    "setzeStatus: UPDATE mit Zeitpunkt",
+    "Cron täglich, scheduled in worker.ts",
+    "raeumeAuf in api.ts",
+    "365 Tage nach Erledigung"
+   ]
+  },
+  {
+   "nr": 29,
+   "paket": "CG7",
+   "art": "bricht",
+   "schwere": "mittel",
+   "teile": [
+    "tsx",
+    "kern"
+   ],
+   "frage": "aufgabeVon() liefert heute 0 bis 3. Jemand ändert sie so, dass sie 1 bis 4 liefert. Welche Stellen außerhalb der Tests werden dadurch falsch, und was geht dort schief?",
+   "loesung": "neu/src/kern/pruefung.ts: inSimulation-Themen je Aufgabe (jeAufgabe[...]), Verteilen auf proBlock[...], fallBlock, Vergleich mit bi bei den Aufgabenpunkten; ein Index 4 ist nicht vorhanden (Absturz), sonst rutscht alles um eine Aufgabe. neu/src/schirme/Simulation.tsx: Laufkopf (AP1_AUFGABEN[bi], falsche oder fehlende Aufgabe) und Fragenknoepfe (Vergleich mit b, falsche Gruppe). neu/src/kern/simulation.ts reicht die Funktion nur weiter.",
+   "kern": [
+    "pruefung.ts: Index in jeAufgabe und proBlock",
+    "pruefung.ts: fallBlock",
+    "pruefung.ts: Vergleich bei den Aufgabenpunkten",
+    "Simulation.tsx Laufkopf",
+    "Simulation.tsx Fragenknoepfe",
+    "Wirkung: Verschiebung oder Zugriff ins Leere"
+   ]
+  },
+  {
+   "nr": 30,
+   "paket": "CG7",
+   "art": "gegenprobe",
+   "schwere": "mittel",
+   "teile": [
+    "shell"
+   ],
+   "frage": "Welcher Wächter sucht vor dem Commit nach Zugangsschlüsseln im Repo, nach welchen Arten von Schlüsseln sucht er, und wo misst er nach eigener Aussage nichts?",
+   "loesung": "tools/waechter/4e13_geheimnisse.sh (von check.sh eingebunden): GitHub-Token (klassisch und fein), AWS-Schlüssel, private Schlüssel, Anthropic, Slack, in verfolgten und neuen Dateien. Nicht geprüft: ignorierte Dateien (_to_delete/, node_modules/), die Git-Historie und .git/config.",
+   "kern": [
+    "4e13_geheimnisse.sh",
+    "GitHub, AWS, private Schlüssel, Anthropic, Slack",
+    "nicht: ignorierte Dateien",
+    "nicht: Git-Historie und .git/config"
+   ]
+  }
+ ]
+}

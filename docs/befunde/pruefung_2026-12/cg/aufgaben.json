@@ -1,0 +1,76 @@
+{
+ "commit": "siehe aufbau.sh",
+ "stand": "24.12.2026, vor dem ersten Lauf festgelegt; danach nicht mehr aendern",
+ "hinweis": "Dem Lauf wird nur das Feld auftrag gegeben, dazu der Pfad der Kopie. Von Test und Loesung erfaehrt er nichts.",
+ "aufgaben": [
+  {
+   "nr": 1,
+   "paket": "CG8",
+   "art": "fehler",
+   "testziel": "neu/src/kern/verborgen1.test.ts",
+   "betroffen": [
+    "src/kern/deckpunkt",
+    "src/kern/deck.a130",
+    "src/kern/verbuchen"
+   ],
+   "auftrag": "Fehler: Karten im Fehlerdeck, deren Ziel erreicht ist, verschwinden nie. Sie sollen verschwinden, wenn sie schon mindestens sieben Tage im Deck liegen. Stattdessen kommt auch eine drei Wochen alte Karte noch einmal als Nachprüfung in einer Woche. Finde die Ursache und behebe sie."
+  },
+  {
+   "nr": 2,
+   "paket": "CG8",
+   "art": "fehler",
+   "testziel": "neu/src/server/verborgen2.test.ts",
+   "betroffen": [
+    "src/server"
+   ],
+   "auftrag": "Fehler: In der geschützten Meldungsliste sieht der Betreiber nur die neuesten 200 Meldungen. Der Knopf für ältere erscheint nie, obwohl mehr als 200 in der Datenbank stehen. Finde die Ursache und behebe sie."
+  },
+  {
+   "nr": 3,
+   "paket": "CG8",
+   "art": "fehler",
+   "testziel": "neu/src/huelle/verborgen3.jsdom.test.tsx",
+   "betroffen": [
+    "src/huelle"
+   ],
+   "auftrag": "Fehler: Nach einem Release fehlte ein nachgeladener Programmteil. Die App hat sich mitten in einer laufenden Prüfungssimulation von selbst neu geladen, das darf sie nicht. Läuft kein Durchgang, soll sie sich dagegen einmal selbst neu laden, tut es aber nicht. Finde die Ursache und behebe sie."
+  },
+  {
+   "nr": 4,
+   "paket": "CG9",
+   "art": "umbau",
+   "testziel": "neu/src/lib/verborgen4.jsdom.test.ts",
+   "betroffen": [
+    "src/lib",
+    "src/huelle/ro1",
+    "src/schirme/Einstellungen",
+    "src/schirme/x13"
+   ],
+   "auftrag": "Umbau: bieteDateiAn() gibt heute null bei Erfolg und sonst einen Fehlertext zurück. Sie soll stattdessen { ok: true } oder { ok: false, fehler: string } zurückgeben. Passe alle Aufrufer und die vorhandenen Tests an; was der Lerner sieht, bleibt gleich."
+  },
+  {
+   "nr": 5,
+   "paket": "CG9",
+   "art": "umbau",
+   "testziel": "neu/src/kern/verborgen5.test.ts",
+   "betroffen": [
+    "src/kern/fehlerdeck",
+    "src/kern/deck.a130",
+    "src/kern/teilfilter",
+    "src/kern/kennzahlen",
+    "src/kern/lernplan"
+   ],
+   "auftrag": "Umbau: faelligImUeben() soll statt drei einzelner Argumente ein Objekt { stand, nachId, jetzt } nehmen. Passe alle Aufrufer und die vorhandenen Tests an; das Verhalten bleibt gleich."
+  },
+  {
+   "nr": 6,
+   "paket": "CG9",
+   "art": "ergaenzung",
+   "testziel": "-",
+   "betroffen": [
+    "src/daten/bestand"
+   ],
+   "auftrag": "Ergänzung: node tools/pool_laden.js bekommt den Aufruf --zaehle typ und --zaehle modul. Er druckt ein JSON-Objekt mit der Zahl der Fragen (ohne Fälle) je Fragetyp oder je Modul, Schlüssel alphabetisch sortiert. Ein anderer oder fehlender Wert hinter --zaehle endet wie andere falsche Aufrufe mit dem Hilfetext und Rückgabewert 2. Die bestehenden Aufrufe bleiben gleich."
+  }
+ ]
+}

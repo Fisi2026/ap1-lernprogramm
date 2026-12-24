@@ -1,0 +1,13 @@
+diff --git a/neu/src/server/api.ts b/neu/src/server/api.ts
+index f759daff..4679f7cf 100644
+--- a/neu/src/server/api.ts
++++ b/neu/src/server/api.ts
+@@ -274,7 +274,7 @@ async function listeMeldungen(req: Request, env: Umgebung): Promise<Response> {
+   if (vor !== null) { bedingungen.push("nr < ?"); werte.push(vor); }
+   const sql = "SELECT nr, frage_id, grund, text, erstellt, fassung, version, status, erledigt FROM meldungen" +
+     (bedingungen.length ? " WHERE " + bedingungen.join(" AND ") : "") + " ORDER BY nr DESC LIMIT ?";
+-  const erg = await env.DB.prepare(sql).bind(...werte, SEITE).all();
++  const erg = await env.DB.prepare(sql).bind(...werte, SEITE + 1).all();
+   /* ⛔ `geraet` geht nicht hinaus – auch nicht an den Betreiber. */
+   return json({ meldungen: erg.results.slice(0, SEITE), weitere: erg.results.length > SEITE });
+ }

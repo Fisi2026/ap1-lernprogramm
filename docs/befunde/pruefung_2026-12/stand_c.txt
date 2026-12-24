@@ -88,7 +88,7 @@ KE2	Kontrolle	fertig	2	Abschnitt 5 ganz: Funde der Endpruefung aus fuer_c.md ein
 LG1	Livegang	fertig	1	Probe fuer den Livegang, Plan in Teilschritten, Rueckweg, Checkliste danach: livegang.md (Abschnitt 10, 11)	Probe grün: main ohne Konflikt eingemischt, check.sh mit 5039 Tests grün, Lernstand in beide Richtungen gleich, Rückweg geprobt; Plan in 3 Schritten (livegang.md), Inhalt und App nicht trennbar, 2 Entscheide in offen.md
 FS1	Freigabe	fertig	1	Freigabeseite freigabe.html mit vorher und nachher, oben Ampel je Bereich (Abschnitt 8, 11)	freigabe.html gebaut: Ampel Gelb, 15 Entscheide aus 184 offenen Zeilen, 5620 Änderungen mit Filter, 14 Bilder; 15 Hinweise der Gegenprüfung eingearbeitet
 X19	Kontrolle	fertig	1	voller check.sh samt Bau v2/, Rot beheben, Ampel und BERICHT.md abschliessen	check.sh mit CI=true grün mit 5039 Tests, v2/ ohne Unterschied; Rauchtest, axe, Semgrep, Falsch-Probe und beide Testsätze ohne neuen Befund; nichts zu beheben; Stand für den Livegang 12599240, Ampel Gelb
-CG1	Werkzeugtest	offen	1	Vorbereitung: Aufbau, Index messen, 30 Fragen und 6 Aufgaben mit belegter Loesung festlegen (Abschnitt 12)	-
+CG1	Werkzeugtest	fertig	1	Vorbereitung: Aufbau, Index messen, 30 Fragen und 6 Aufgaben mit belegter Loesung festlegen (Abschnitt 12)	Aufbau steht, Index in 45 s (69 MB, 964 Dateien, keine Shell); veraltet nach Zweigwechsel ohne Warnung; 30 Fragen und 6 Aufgaben mit geprüfter Lösung festgelegt
 CG4	Werkzeugtest	offen	0	Fragen 11 bis 15: je 3 Laeufe mit und 3 ohne CodeGraph (30 Laeufe, Abschnitt 12)	-
 CG7	Werkzeugtest	offen	0	Fragen 26 bis 30: je 3 Laeufe mit und 3 ohne CodeGraph (30 Laeufe, Abschnitt 12)	-
 CG10	Werkzeugtest	offen	0	Gegenprobe mit Opus: 5 Code-Fragen, je 2 Laeufe mit und 2 ohne (20 Laeufe, Abschnitt 12)	-

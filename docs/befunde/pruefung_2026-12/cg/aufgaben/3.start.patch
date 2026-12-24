@@ -1,0 +1,13 @@
+diff --git a/neu/src/huelle/Bereichsgrenze.tsx b/neu/src/huelle/Bereichsgrenze.tsx
+index 18da066e..39ed537e 100644
+--- a/neu/src/huelle/Bereichsgrenze.tsx
++++ b/neu/src/huelle/Bereichsgrenze.tsx
+@@ -49,7 +49,7 @@ export class Bereichsgrenze extends Component<Props, Zustand> {
+        einmal selbst neu laden (nicht waehrend eines Durchgangs), sonst der Hinweis mit Knopf. */
+     if (istLadefehler(wurf)) {
+       this.setState({ ladefehler: true });
+-      if (selbstNeuLaden(sitzungsSpeicher(), __APP_VERSION__, this.props.laeuft ?? false)) this.laden();
++      if (selbstNeuLaden(sitzungsSpeicher(), __APP_VERSION__, !(this.props.laeuft ?? true))) this.laden();
+       return;
+     }
+     void sendeFehlerbericht(this.props.bereich, wurf, browserAblage(), netz, __APP_VERSION__)

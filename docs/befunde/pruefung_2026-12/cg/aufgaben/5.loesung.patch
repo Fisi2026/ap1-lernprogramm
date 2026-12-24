@@ -1,0 +1,82 @@
+diff --git a/neu/src/kern/deck.a130.test.ts b/neu/src/kern/deck.a130.test.ts
+index 6c9f4f50..631fe605 100644
+--- a/neu/src/kern/deck.a130.test.ts
++++ b/neu/src/kern/deck.a130.test.ts
+@@ -48,7 +48,7 @@ describe("istFehlerKarte / istPruefKarte", () => {
+       [b]: { streak: 0, due: JETZT - 1, art: "pruefung", seit: ALT },
+       [c]: { streak: 0, due: JETZT + TAG_MS, art: "pruefung", seit: ALT },
+     });
+-    expect(faelligImUeben(s, frageMitId, JETZT)).toEqual([a]);
++    expect(faelligImUeben({ stand: s, nachId: frageMitId, jetzt: JETZT })).toEqual([a]);
+     const st = deckStand(s, frageMitId, JETZT);
+     expect(st.faellig.map((e) => e.id)).toEqual([a]);
+     expect(st.spaeter).toEqual([]);
+diff --git a/neu/src/kern/fehlerdeck.ts b/neu/src/kern/fehlerdeck.ts
+index 455651e4..ee22aad7 100644
+--- a/neu/src/kern/fehlerdeck.ts
++++ b/neu/src/kern/fehlerdeck.ts
+@@ -58,11 +58,11 @@ export function punktZiel(f: Frage): number {
+        kommt von hier. Vorher zaehlte sie `fdDue` roh – bei AP1 standen faellige AP2-Karten im Badge und
+        wurden nie gezogen. */
+ /* A130: nur FEHLER-Karten (`istFehlerKarte`) – Nachpruefungen stehen nicht in der Zahl „faellig“ (E096 F2). */
+-export function faelligImUeben(
+-  stand: Lernstand,
+-  nachId: (id: string) => Frage | undefined,
+-  jetzt: number,
+-): string[] {
++export function faelligImUeben({ stand, nachId, jetzt }: {
++  stand: Lernstand;
++  nachId: (id: string) => Frage | undefined;
++  jetzt: number;
++}): string[] {
+   return faelligeFehler(stand.fehlerDeck ?? {}, jetzt).filter((id) => {
+     const f = nachId(id);
+     return !!f && uebenPasst(stand, f) && !istGekonnt(stand, id);
+@@ -112,7 +112,7 @@ export function deckStand(
+      Kennungen zeigt der Schirm aber unabhaengig von der Art – sonst blieben verwaiste Nachpruefungen still. */
+   const deck = Object.fromEntries(Object.entries(ganzesDeck).filter(([, e]) => istFehlerKarte(e)));
+   const faelligeIds = new Set(fdDue(deck, jetzt));
+-  const ziehbar = new Set(faelligImUeben(stand, nachId, jetzt));
++  const ziehbar = new Set(faelligImUeben({ stand, nachId, jetzt }));
+   /* Dieselben Bedingungen wie `faelligImUeben`, nur ohne Faelligkeit. */
+   const ziehtUeben = (id: string) => {
+     const f = nachId(id);
+diff --git a/neu/src/kern/kennzahlen.ts b/neu/src/kern/kennzahlen.ts
+index f5a34ed5..f20b16c5 100644
+--- a/neu/src/kern/kennzahlen.ts
++++ b/neu/src/kern/kennzahlen.ts
+@@ -61,7 +61,7 @@ export function kennzahlen(
+     heute: tage[tag] ?? 0,
+     tagesziel: stand.tagesziel || 0,
+     quote: gesamt > 0 ? Math.round((richtig / gesamt) * 100) : null,
+-    faellig: nachId ? faelligImUeben(stand, nachId, jetzt).length : null,
++    faellig: nachId ? faelligImUeben({ stand, nachId, jetzt }).length : null,
+     /* A130 Teil D (R2/R3, Plan 9.1): `imDeck` zaehlt nur Fehler-Karten, keine Nachpruef-Karten (E096 F2). */
+     imDeck: Object.values(deck).filter((e) => istFehlerKarte(e)).length,
+     tageBisPruefung: tageBis(stand.pruefungsdatum, jetzt),
+diff --git a/neu/src/kern/lernplan.ts b/neu/src/kern/lernplan.ts
+index 88845910..dffc6458 100644
+--- a/neu/src/kern/lernplan.ts
++++ b/neu/src/kern/lernplan.ts
+@@ -113,7 +113,7 @@ export function planKarten(
+   stand: Lernstand, nachId: (id: string) => Frage | undefined, jetzt: number, nachPunkt: (punkt: string) => readonly Frage[],
+ ): PlanKarten {
+   const k = { stand, alle: [], nachId, nachPunkt, letzteThemen: [], serie: [], heute: jetzt, punktDeck: true };
+-  return { faellig: faelligeAusDeck(k, (f) => uebenPasst(stand, f)).length, imDeck: faelligImUeben(stand, nachId, Infinity).length };
++  return { faellig: faelligeAusDeck(k, (f) => uebenPasst(stand, f)).length, imDeck: faelligImUeben({ stand, nachId, jetzt: Infinity }).length };
+ }
+ 
+ const istOffen = (t: PlanThema): boolean => t.ziehbar && t.antworten < MIN_ANTWORTEN;
+diff --git a/neu/src/kern/teilfilter.test.ts b/neu/src/kern/teilfilter.test.ts
+index f208cb3c..3c7e3468 100644
+--- a/neu/src/kern/teilfilter.test.ts
++++ b/neu/src/kern/teilfilter.test.ts
+@@ -58,7 +58,7 @@ describe("1. Fehler-Deck: die faellige Zahl ist, was Ueben wirklich ziehen kann"
+       (f) => uebenPasst(s, f),
+     );
+     expect(ziehung).toEqual([ap1[0]!.id]);
+-    expect(faelligImUeben(s, nachId, JETZT)).toEqual(ziehung);
++    expect(faelligImUeben({ stand: s, nachId, jetzt: JETZT })).toEqual(ziehung);
+   });
+   it("Kopf/Statistik (kennzahlen) zaehlen 1, nicht 5; ohne Pool keine Zahl", () => {
+     expect(kennzahlen(s, JETZT, nachId).faellig).toBe(1);

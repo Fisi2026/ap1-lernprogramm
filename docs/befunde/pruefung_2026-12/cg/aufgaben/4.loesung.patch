@@ -1,0 +1,171 @@
+diff --git a/neu/src/huelle/Wurzelgrenze.tsx b/neu/src/huelle/Wurzelgrenze.tsx
+index f7d6b2f2..abc54079 100644
+--- a/neu/src/huelle/Wurzelgrenze.tsx
++++ b/neu/src/huelle/Wurzelgrenze.tsx
+@@ -35,7 +35,7 @@ export class Wurzelgrenze extends Component<{ children: ReactNode; neuLaden?: ()
+     if (!roh) { this.setState({ meldung: "Auf diesem Gerät liegt kein gespeicherter Lernstand." }); return; }
+     const d = rohAlsDatei(roh, new Date().toISOString(), __APP_VERSION__);
+     const f = bieteDateiAn(d.name, d.text, d.mime);
+-    this.setState({ meldung: f ? "Speichern nicht möglich: " + f : null });
++    this.setState({ meldung: f.ok ? null : "Speichern nicht möglich: " + f.fehler });
+   };
+ 
+   override render(): ReactNode {
+diff --git a/neu/src/huelle/ro1.jsdom.test.tsx b/neu/src/huelle/ro1.jsdom.test.tsx
+index bce6ca5c..2031ddc4 100644
+--- a/neu/src/huelle/ro1.jsdom.test.tsx
++++ b/neu/src/huelle/ro1.jsdom.test.tsx
+@@ -10,7 +10,7 @@ import { Wurzelgrenze } from "@/huelle/Wurzelgrenze";
+ import { DEFEKT_SCHLUESSEL, leererStand, loescheSicherung, LS_SCHLUESSEL, sicherungen } from "@/kern/stand";
+ import { alsDatei, ausDatei, rohAlsDatei } from "@/kern/lernstanddatei";
+ 
+-vi.mock("@/lib/download", () => ({ bieteDateiAn: vi.fn(() => null) }));
++vi.mock("@/lib/download", () => ({ bieteDateiAn: vi.fn(() => ({ ok: true })) }));
+ import { bieteDateiAn } from "@/lib/download";
+ const biete = vi.mocked(bieteDateiAn);
+ vi.mock("@/schirme/Statistik", () => ({ Statistik: () => { throw new Error("Sabotage"); } }));
+@@ -21,7 +21,7 @@ const teil = (n: string) => document.querySelector(`[data-teil="${n}"]`) as HTML
+ let sende: ReturnType<typeof vi.fn>;
+ 
+ beforeEach(() => {
+-  localStorage.clear(); biete.mockClear(); biete.mockReturnValue(null);
++  localStorage.clear(); biete.mockClear(); biete.mockReturnValue({ ok: true });
+   localStorage.setItem(LS_SCHLUESSEL, JSON.stringify(STAND));
+   sende = vi.fn(async () => new Response("{}", { status: 201 }));
+   vi.stubGlobal("fetch", sende);
+diff --git a/neu/src/lib/download.ts b/neu/src/lib/download.ts
+index d1f0366c..73b1f22b 100644
+--- a/neu/src/lib/download.ts
++++ b/neu/src/lib/download.ts
+@@ -5,7 +5,9 @@
+    freigegeben, scheitert das Speichern ohne Meldung in der App. Beleg: https://developer.apple.com/forums/thread/700639 */
+ const FREIGABE_MS = 60_000;
+ 
+-export function bieteDateiAn(name: string, text: string, mime = "text/plain;charset=utf-8"): string | null {
++export type Angebot = { ok: true } | { ok: false; fehler: string };
++
++export function bieteDateiAn(name: string, text: string, mime = "text/plain;charset=utf-8"): Angebot {
+   try {
+     const blob = new Blob([text], { type: mime });
+     const url = URL.createObjectURL(blob);
+@@ -16,8 +18,8 @@ export function bieteDateiAn(name: string, text: string, mime = "text/plain;char
+     a.click();
+     a.remove();
+     setTimeout(() => URL.revokeObjectURL(url), FREIGABE_MS);
+-    return null;
++    return { ok: true };
+   } catch (e) {
+-    return e instanceof Error ? e.message : String(e);
++    return { ok: false, fehler: e instanceof Error ? e.message : String(e) };
+   }
+ }
+diff --git a/neu/src/schirme/Einstellungen.faelle.jsdom.test.tsx b/neu/src/schirme/Einstellungen.faelle.jsdom.test.tsx
+index 44c5376c..6cdb79eb 100644
+--- a/neu/src/schirme/Einstellungen.faelle.jsdom.test.tsx
++++ b/neu/src/schirme/Einstellungen.faelle.jsdom.test.tsx
+@@ -10,7 +10,7 @@ import { alsDatei, DATEI_GRENZE, dateiname } from "@/kern/lernstanddatei";
+ import { TYP_HILFE } from "@/kern/typhilfe";
+ import { FRAGEN } from "@/daten/laden";
+ 
+-vi.mock("@/lib/download", () => ({ bieteDateiAn: vi.fn(() => null) }));
++vi.mock("@/lib/download", () => ({ bieteDateiAn: vi.fn(() => ({ ok: true })) }));
+ import { bieteDateiAn } from "@/lib/download";
+ import { Einstellungen } from "./Einstellungen";
+ 
+@@ -35,7 +35,7 @@ const abschnitt = (teil: string) => document.querySelector(`[data-teil="${teil}"
+ const nutzer = () => userEvent.setup({ delay: null });
+ 
+ beforeEach(() => {
+-  localStorage.clear(); bieteMock.mockReset(); bieteMock.mockReturnValue(null);
++  localStorage.clear(); bieteMock.mockReset(); bieteMock.mockReturnValue({ ok: true });
+   vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(JETZT);
+ });
+ afterEach(() => { cleanup(); vi.useRealTimers(); });
+@@ -170,7 +170,7 @@ describe("Gemeldete Fragen", () => {
+     expect(text).toContain(FRAGEN[0]!.id);
+     expect(text).toContain("Norm");
+     expect(screen.queryByText(/Download nicht möglich/)).toBeNull();
+-    bieteMock.mockReturnValueOnce("Platte voll");
++    bieteMock.mockReturnValueOnce({ ok: false, fehler: "Platte voll" });
+     await n.click(screen.getByRole("button", { name: "Als JSON speichern" }));
+     expect(screen.getByText("Download nicht möglich: Platte voll")).toBeTruthy();
+     await n.click(screen.getByRole("button", { name: "Als Text speichern" }));
+@@ -260,7 +260,7 @@ describe("Lernstand als Datei", () => {
+     await n.click(screen.getByRole("button", { name: "Lernstand speichern" }));
+     expect(bieteMock).toHaveBeenLastCalledWith(dateiname(JETZT.getTime()), alsDatei(stand, JETZT.getTime(), __APP_VERSION__), "application/json;charset=utf-8");
+     expect(meldungAus()).toBeNull();
+-    bieteMock.mockReturnValueOnce("gesperrt");
++    bieteMock.mockReturnValueOnce({ ok: false, fehler: "gesperrt" });
+     await n.click(screen.getByRole("button", { name: "Lernstand speichern" }));
+     expect(meldungAus()?.textContent).toBe("Speichern nicht möglich: gesperrt");
+     expect(meldungAus()?.className).toContain("text-destructive");
+diff --git a/neu/src/schirme/Einstellungen.tsx b/neu/src/schirme/Einstellungen.tsx
+index 2648bf82..66b3046a 100644
+--- a/neu/src/schirme/Einstellungen.tsx
++++ b/neu/src/schirme/Einstellungen.tsx
+@@ -24,7 +24,7 @@ import {
+ import { tageBis } from "@/kern/kennzahlen";
+ import { FRAGEN } from "@/daten/laden";
+ import { anzahlMeldungen, meldungenJSON, meldungenText } from "@/kern/markiert";
+-import { bieteDateiAn } from "@/lib/download";
++import { bieteDateiAn, type Angebot } from "@/lib/download";
+ import type { StandHaken } from "@/huelle/useLernstand";
+ import { simDauerAus } from "@/kern/schalter";
+ import { sicherungen } from "@/kern/stand";
+@@ -206,6 +206,7 @@ function AbschnittMeldungen({ lernstand: { stand }, oeffneMeldungen }: {
+   oeffneMeldungen?: (() => void) | undefined;
+ }) {
+   const [downloadFehler, setDownloadFehler] = useState<string | null>(null);
++  const zeigeAngebot = (a: Angebot) => setDownloadFehler(a.ok ? null : a.fehler);
+   const meldungen = anzahlMeldungen(stand);
+   return (
+     <Abschnitt teil="meldungen-export" titel="Gemeldete Fragen" beschreibung={meldungen === 0
+@@ -214,11 +215,11 @@ function AbschnittMeldungen({ lernstand: { stand }, oeffneMeldungen }: {
+       {meldungen > 0 && (
+         <div className="flex flex-wrap gap-2">
+           <Button size="sm" variant="secondary"
+-                  onClick={() => setDownloadFehler(bieteDateiAn("meldungen.json", meldungenJSON(stand), "application/json;charset=utf-8"))}>
++                  onClick={() => zeigeAngebot(bieteDateiAn("meldungen.json", meldungenJSON(stand), "application/json;charset=utf-8"))}>
+             Als JSON speichern
+           </Button>
+           <Button size="sm" variant="secondary"
+-                  onClick={() => setDownloadFehler(bieteDateiAn("meldungen.txt", meldungenText(stand, (id) => FRAGEN.find((f) => f.id === id))))}>
++                  onClick={() => zeigeAngebot(bieteDateiAn("meldungen.txt", meldungenText(stand, (id) => FRAGEN.find((f) => f.id === id))))}>
+             Als Text speichern
+           </Button>
+         </div>
+diff --git a/neu/src/schirme/LernstandDatei.tsx b/neu/src/schirme/LernstandDatei.tsx
+index 5ea1fc6e..c49cc2c5 100644
+--- a/neu/src/schirme/LernstandDatei.tsx
++++ b/neu/src/schirme/LernstandDatei.tsx
+@@ -93,7 +93,7 @@ export function LernstandDatei({ lernstand, neuLesen }: { lernstand: StandHaken;
+   function speichere() {
+     const zeitpunkt = Date.now();
+     const f = bieteDateiAn(dateiname(zeitpunkt), alsDatei(lernstand.stand, zeitpunkt, __APP_VERSION__), "application/json;charset=utf-8");
+-    setMeldung(f ? { art: "fehler", text: "Speichern nicht möglich: " + f } : null);
++    setMeldung(f.ok ? null : { art: "fehler", text: "Speichern nicht möglich: " + f.fehler });
+   }
+ 
+   return (
+@@ -155,7 +155,7 @@ export function Sicherungsliste({ lernstand, liste, neuLesen }: {
+   function speichere(s: Sicherung) {
+     const d = datei(s);
+     const f = bieteDateiAn(d.name, d.text, d.mime);
+-    setMeldung(f ? { art: "fehler", text: "Speichern nicht möglich: " + f } : null);
++    setMeldung(f.ok ? null : { art: "fehler", text: "Speichern nicht möglich: " + f.fehler });
+   }
+   function hole(s: Sicherung) {
+     setLoeschen(null);
+diff --git a/neu/src/schirme/x13.jsdom.test.tsx b/neu/src/schirme/x13.jsdom.test.tsx
+index dc0c9a6d..def33646 100644
+--- a/neu/src/schirme/x13.jsdom.test.tsx
++++ b/neu/src/schirme/x13.jsdom.test.tsx
+@@ -22,7 +22,7 @@ describe("Datei speichern", () => {
+     URL.revokeObjectURL = frei;
+     const klick = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+     try {
+-      expect(bieteDateiAn("stand.json", "{}")).toBeNull();
++      expect(bieteDateiAn("stand.json", "{}")).toEqual({ ok: true });
+       expect(klick).toHaveBeenCalledTimes(1);
+       expect(document.querySelector("a[download]")).toBeNull();
+       vi.advanceTimersByTime(59_000);
