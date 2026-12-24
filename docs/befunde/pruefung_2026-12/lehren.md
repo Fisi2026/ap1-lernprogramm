@@ -214,3 +214,5 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Zwei Antworten sind genaue Gegenteile** (Z428: M03-907 zum Netzteil): Bei `mehrfach` verrät das Paar, dass eine von beiden stimmt. Poolweit noch nicht nachgesucht.
 - **Dauer im Szenario öffnet eine zweite Ursache** (Z428: M03-793, 20 Minuten Ausfall bei 15 Minuten Akku): Jede Zahl im Fall darauf prüfen, ob sie eine andere Maßnahme begründet. Poolweit noch nicht nachgesucht.
 - **„der erste Frame“ ist oft ein ARP-Broadcast** (Z428: M03-849): Den Frame nach seinem Inhalt benennen. Poolweit noch nicht nachgesucht.
+- **Einheit in der Zelle einer Rechentabelle** (Z429: M03-942 „288 kWh“): `kalkulation` nimmt „€“ an, „kWh“ nicht. Bis zur Klärung in `fuer_c.md` die Schreibweise mit Einheit in die Lösungsliste eintragen und messen. Poolweit noch nicht nachgesucht.
+- **„Unterscheiden Sie …“ oder „Was ist der Unterschied“ mit der Antwort „ist dasselbe“** (Z429: M04-007, M04-010, M04-020): Die Antwort scheidet durch die Frage aus. „Welche Aussage ist richtig?“ fragen. Poolweit noch nicht nachgesucht.

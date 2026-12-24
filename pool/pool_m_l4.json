@@ -271,7 +271,7 @@
     "gebiet": "A2",
     "typ": "hotspot",
     "schwierigkeit": 2,
-    "frage": "Zwei Gebäude auf dem Werksgelände der Rauschenberger Industriepark GmbH sollen über eine Strecke von 250 Metern verbunden werden. Welches Übertragungsmedium muss eingesetzt werden?",
+    "frage": "Zwei Gebäude auf dem Werksgelände der Rauschenberger Industriepark GmbH sollen über eine Strecke von 250 Metern nach den Regeln der strukturierten Verkabelung verbunden werden. Welches Übertragungsmedium muss eingesetzt werden?",
     "svg": "<svg viewBox='0 0 310 150' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='11'><text x='150' y='25' text-anchor='middle'>Strecke: 250 m zwischen zwei Gebäudeverteilern</text><rect x='10' y='60' width='65' height='50' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='42' y='90' text-anchor='middle'>Cat 6a UTP</text><rect x='85' y='60' width='65' height='50' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='117' y='90' text-anchor='middle'>Cat 5e UTP</text><rect x='160' y='60' width='65' height='50' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='192' y='90' text-anchor='middle'>Koaxial</text><rect x='235' y='60' width='65' height='50' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='267' y='90' text-anchor='middle'>LWL</text></svg>",
     "zonen": [
       {
@@ -308,7 +308,7 @@
       }
     ],
     "erklaerungKurz": "Twisted-Pair-Kupferkabel (Cat 5e/6a) sind auf max. 100 m Segmentlänge begrenzt, Koaxialkabel ist in der strukturierten Verkabelung nicht mehr vorgesehen. Bei 250 m ist ein Lichtwellenleiter (LWL) erforderlich.",
-    "erklaerungLang": "Twisted-Pair-Verkabelung (Cat 5e/6a) ist nach Norm auf eine maximale Segmentlänge von 100 m begrenzt (90 m festverlegt + 10 m Patchkabel), da die Signaldämpfung darüber zu hoch wird. Koaxialkabel ist in der modernen strukturierten Verkabelung nicht mehr vorgesehen. Für die geforderte Strecke von 250 m zwischen zwei Verteilern muss daher ein Lichtwellenleiter (LWL) eingesetzt werden, der je nach Fasertyp (Multimode/Singlemode) Reichweiten von mehreren hundert Metern bis zu vielen Kilometern erlaubt und zudem unempfindlich gegen elektromagnetische Störungen ist – auf einem Werksgelände mit Metallverarbeitung ein zusätzlicher Vorteil.",
+    "erklaerungLang": "Twisted-Pair-Verkabelung (Cat 5e/6a) ist nach Norm auf eine maximale Segmentlänge von 100 m begrenzt (90 m festverlegt + 10 m Patchkabel), da die Signaldämpfung darüber zu hoch wird. Koaxialkabel ist in der modernen strukturierten Verkabelung nicht mehr vorgesehen. Für die geforderte Strecke von 250 m zwischen zwei Verteilern muss daher ein Lichtwellenleiter (LWL) eingesetzt werden, der je nach Fasertyp (Multimode/Singlemode) Reichweiten von mehreren hundert Metern bis zu vielen Kilometern erlaubt und zudem unempfindlich gegen elektromagnetische Störungen ist – auf einem Werksgelände ein zusätzlicher Vorteil.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3 – Strukturierte Verkabelung, Übertragungsmedien und Reichweiten",
     "wissenspunkt": {
       "id": "M03-medien-kabel",
@@ -328,7 +328,7 @@
     "gebiet": "A2",
     "typ": "beschriftung",
     "schwierigkeit": 2,
-    "frage": "Im 19-Zoll-Serverschrank der Burgwalder Rechenzentrum GmbH sind vier Baugruppen von oben nach unten eingebaut. Benenne die Komponenten anhand ihrer typischen Einbauposition (schwere Geräte unten, Verkabelung oben).",
+    "frage": "Im 19-Zoll-Serverschrank der Burgwalder Rechenzentrum GmbH sind vier Baugruppen von oben nach unten eingebaut. Baugruppe 1 nimmt die fest verlegten Kabel aus den Etagen auf, 2 verbindet diese Anschlüsse zu einem lokalen Netz, 3 stellt den Nutzern Dienste bereit, 4 ist schwer und überbrückt einen Stromausfall. Benenne die Komponenten.",
     "svg": "<svg viewBox='0 0 200 350' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='12'><rect x='10' y='10' width='180' height='330' fill='none' stroke='#2A2F39' stroke-width='1.5' rx='4'/><rect x='20' y='20' width='160' height='60' fill='#fff' stroke='#2A2F39' stroke-width='2' rx='4'/><text x='100' y='55' text-anchor='middle' font-weight='bold' fill='#69707D'>1</text><rect x='20' y='90' width='160' height='60' fill='#fff' stroke='#2A2F39' stroke-width='2' rx='4'/><text x='100' y='125' text-anchor='middle' font-weight='bold' fill='#69707D'>2</text><rect x='20' y='160' width='160' height='100' fill='#fff' stroke='#2A2F39' stroke-width='2' rx='4'/><text x='100' y='215' text-anchor='middle' font-weight='bold' fill='#69707D'>3</text><rect x='20' y='270' width='160' height='60' fill='#fff' stroke='#2A2F39' stroke-width='2' rx='4'/><text x='100' y='305' text-anchor='middle' font-weight='bold' fill='#69707D'>4</text></svg>",
     "ziele": [
       {

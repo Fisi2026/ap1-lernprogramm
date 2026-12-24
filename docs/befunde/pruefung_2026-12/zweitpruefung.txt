@@ -3245,3 +3245,42 @@ M03-910	berichtigt	Z428: Die falschen Maßstäbe begannen mit „Allein“, nur 
 M03-933	berichtigt	Z428: Offen war, ob beim Router auch die Schichten darunter anzukreuzen sind.
 M03-940	bestaetigt	Z428: Nachgerechnet: 1.500, 900, 8.400 und 2.800 EUR; mit nur einem Jahr laufender Kosten kämen 6.800 EUR heraus.
 M03-941	bestaetigt	Z428: Nachgerechnet: Miete 1.800 im Jahr und 7.200 über vier Jahre, Kauf 5.600 EUR.
+M03-942	berichtigt	Z429: Eine Eingabe wie „288 kWh“ zählte als falsch, und die Monatszeile nannte keine Einheit.
+M03-943	berichtigt	Z429: „440 kWh“ zählte als falsch; Rechnung 2, 440 und 140,80 EUR stimmt, mit 365 Tagen kämen 233,60 heraus.
+M03-944	berichtigt	Z429: „104 kWh“ und „0,52 kWh“ zählten als falsch; 0,065 kW mal 8 h mal 200 Tage nachgerechnet.
+M03-950	bestaetigt	Z429: Mit 500 MB und 50 Mbit/s durchgerechnet: 80 s; Formeln und der genannte Fehler ohne Faktor 8 passen.
+M03-951	bestaetigt	Z429: Mit 800 mal 600 Pixel bei 24 Bit durchgerechnet: 1.440 KB; dezimale Umrechnung steht im Schritt.
+M03-952	bestaetigt	Z429: Grenzfall 1,085 EUR geprüft: Der Bewerter lässt einen Cent Spielraum, 1,08 und 1,09 zählen beide.
+M03-953	bestaetigt	Z429: 3 GiB ergeben 25.769.803.776 Bit; jeder Schritt nennt seinen Faktor 1.024 oder 8.
+M03-961	bestaetigt	Z429: Zentraler Switch, durchgehendes Kabel und zwei Nachbarn passen je nur zu Stern, Bus und Ring; Masche bleibt übrig.
+M03-962	bestaetigt	Z429: Rechnen, flüchtig speichern, dauerhaft speichern und 230 V wandeln gehören eindeutig zu vier Bauteilen.
+M03-963	bestaetigt	Z429: HTTP, IP und Ethernet liegen auf Schicht 7, 3 und 2; für TCP fehlt im Bild die Transportschicht.
+M03-964	bestaetigt	Z429: Hub, Switch und Router auf Schicht 1 bis 3; ein Proxy arbeitet auf Schicht 7 und ist nicht gezeigt.
+M03-970	bestaetigt	Z429: Router werten IP-Adressen aus, das ist Schicht 3; keine andere der sieben Zonen ist vertretbar.
+M03-980	bestaetigt	Z429: Gateway 192.168.20.1 liegt außerhalb von 192.168.10.0/24; der passende DNS-Server zeigt, dass die eigene Adresse stimmt.
+M03-981	berichtigt	Z429: Die richtige Maske stand ausgeschrieben in der Frage, Ziffern vergleichen genügte; jetzt steht dort nur /24.
+M03-982	bestaetigt	Z429: 192.168.40.255 ist im /24 die Broadcastadresse, kein Gerät kann sie tragen; die übrigen Werte passen.
+M03-992	berichtigt	Z429: Koaxialkabel schafft 250 m; erst die strukturierte Verkabelung, die jetzt genannt ist, schließt es aus.
+M03-993	berichtigt	Z429: Router statt Switch und Kabelkanal statt Patchpanel waren vertretbar; jetzt beschreibt die Frage jede Aufgabe.
+M04-001	bestaetigt	Z429: Auftraggeber und WAS gehören zusammen; Pflichtenheft, Termin und Personal beantworten andere Fragen.
+M04-002	berichtigt	Z429: Lösung /26 und 62 stimmt; der Merksatz halbierte die Hosts statt der Adressen.
+M04-003	bestaetigt	Z429: 135 liegt zwischen 128 und 191, also im dritten Block; die anderen drei Bereiche enthalten die Adresse nicht.
+M04-004	berichtigt	Z429: DORA in der Frage nannte den Anfangsbuchstaben von Discover, dem einzigen Wort mit D.
+M04-006	berichtigt	Z429: „datei“ stand links und rechts, und ifconfig zeigt weder Gateway noch DHCP.
+M04-007	berichtigt	Z429: Zwei Antworten widersprachen der Fragestellung, und nur die richtige war ohne Verb gebaut.
+M04-008	bestaetigt	Z429: Fünf Lizenzen, sechs Merkmale, Shareware bleibt übrig; der BGH-Hinweis zu OEM steht nach Nutzer-Entscheid in der Erklärung.
+M04-010	berichtigt	Z429: „Unterscheiden Sie“ schloss die Antwort „dasselbe Werkzeug“ ohne Fachwissen aus.
+M04-011	berichtigt	Z429: Nur die Lösung trug den Zusatz „(fußgesteuert)“, und switch ist gar keine Schleife.
+M04-013	bestaetigt	Z429: Akteure, Klassen, Ablauf und Datenbank sind klar getrennt; das Sequenzdiagramm bleibt als Beschreibung übrig.
+M04-014	berichtigt	Z429: Dass ein Produkt mehrfach bestellt wird, stand nicht da; davon hängt m:n ab.
+M04-016	berichtigt	Z429: Eine falsche Antwort widersprach dem Fragetext wörtlich; jetzt ist es der Fremdschlüssel an der falschen Stelle.
+M04-017	berichtigt	Z429: Lösung stimmt; die Fehlererklärung zählte Kosten zu den technischen Details.
+M04-018	berichtigt	Z429: Ein abgeschnittener Variablenname kann falsche Ergebnisse liefern, die Antwort war also vertretbar; jetzt Laufzeitfehler.
+M04-019	berichtigt	Z429: „Sie“ meinte zwei verschiedene, und der Satz zu proprietärer Software stimmte nicht.
+M04-020	berichtigt	Z429: Die Frage nach dem Unterschied schloss „bezeichnen dasselbe“ aus.
+M04-021	bestaetigt	Z429: Geheimer Code, offener Code, kostenlos, gerätegebunden und Stückzahl sind eindeutig; BGH-Hinweis steht nach Nutzer-Entscheid in der Erklärung.
+M04-023	bestaetigt	Z429: Akteure, Bausteine, Ablauf und Nachrichten passen je zu einem Diagramm; Datenbanktabellen gehören nicht zur UML.
+M04-025	bestaetigt	Z429: Austausch, Switch-Neustart und Neuinstallation greifen ein, bevor klar ist, was wen betrifft.
+M04-027	bestaetigt	Z429: Ist-Zustand, Anforderungen und Rahmen sind Sache des Kunden; Servermodelle, Stundensätze und Tabellen kommen vom Auftragnehmer.
+M04-031	berichtigt	Z429: Nur die Lösung endete nicht auf „können“ und fiel dadurch auf.
+M04-032	berichtigt	Z429: Der Satz konnte auch Kundenvorgabe sein, und zwei Antworten nannten das Lastenheft.

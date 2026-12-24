@@ -1,0 +1,289 @@
+{
+ "M03-942": {
+  "blind": "9.6 kWh/Tag, 288 kWh/Monat, 86.40 EUR/Monat",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-943": {
+  "blind": "2 kWh pro Tag, 440 kWh pro Jahr, 140,80 EUR.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-944": {
+  "blind": "0,52 kWh pro Tag, 104 kWh pro Jahr, 31,20 EUR.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-950": {
+  "blind": "Beispiel 500 MB bei 50 Mbit/s: 500000000 Byte, 4000000000 Bit, 80,00 s.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-951": {
+  "blind": "Beispiel 800 x 600 bei 24 Bit: 480000 Pixel, 11520000 Bit, 1440000 Byte, 1440 KB.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-952": {
+  "blind": "Beispiel 500 W, 7 h, 0,31 EUR/kWh: 3500 Wh, 3,5 kWh, 1,085 EUR, gerundet 1,09 EUR.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-953": {
+  "blind": "Beispiel 3 GiB: 3072 MiB, 3145728 KiB, 3221225472 Byte, 25769803776 Bit.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-961": {
+  "blind": "1 = Stern, 2 = Bus, 3 = Ring.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-962": {
+  "blind": "1 = CPU, 2 = RAM, 3 = SSD, 4 = Netzteil.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-963": {
+  "blind": "1 = HTTP, 2 = IP, 3 = Ethernet.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-964": {
+  "blind": "Schicht 1: Hub, Schicht 2: Switch, Schicht 3: Router (Proxy-Server bleibt übrig).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-970": {
+  "blind": "Vermittlungsschicht.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-980": {
+  "blind": "Standardgateway (192.168.20.1 liegt außerhalb von 192.168.10.0/24).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-981": {
+  "blind": "Die Subnetzmaske 255.255.0.0 ist falsch, richtig ist 255.255.255.0.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-982": {
+  "blind": "DNS-Server (192.168.40.255 ist im /24 die Broadcast-Adresse).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-992": {
+  "blind": "LWL",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-993": {
+  "blind": "1 Patchpanel, 2 Switch, 3 Server, 4 USV",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-001": {
+  "blind": "Der Auftraggeber (Kunde); beantwortet: WAS will der Auftraggeber?",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, nach DIN 69901-5 legt der Auftraggeber im Lastenheft die Gesamtheit seiner Forderungen fest (Was und wofür).",
+   "Falsch, das beschreibt das Pflichtenheft.",
+   "Falsch, ein Berater kann höchstens mitwirken, und der Fertigstellungstermin ist nicht die Hauptfrage des Lastenhefts.",
+   "Falsch, die Personalfrage gehört zur Projekt- bzw. Ressourcenplanung."
+  ]
+ },
+ "M04-002": {
+  "blind": "/26 und 62",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-003": {
+  "blind": "192.168.20.128/26",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, dieses Subnetz umfasst .128 bis .191 und damit .135.",
+   "Falsch, dieses Subnetz umfasst .64 bis .127.",
+   "Falsch, dieses Subnetz umfasst .192 bis .255.",
+   "Falsch, dieses Subnetz umfasst .0 bis .63."
+  ]
+ },
+ "M04-004": {
+  "blind": "Discover, Offer, Acknowledge",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-006": {
+  "blind": "ping-Erreichbarkeit, ipconfig-IP-Konfiguration, nslookup-DNS-Abfrage, tracert-Route, chmod-Zugriffsrechte, mkdir-Verzeichnis erstellen",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-007": {
+  "blind": "PSK mit einem gemeinsamen Passwort für kleine Netze, Enterprise mit Anmeldung je Nutzer für Unternehmen",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: PSK heißt ein Passwort für alle, Enterprise prüft jeden Nutzer einzeln über einen RADIUS-Server.",
+   "Falsch, die Einsatzgebiete sind vertauscht.",
+   "Falsch, PSK und 802.1X sind verschiedene Authentisierungsverfahren.",
+   "Falsch, WPA2-PSK mit starkem Passwort ist privat weiterhin zulässig."
+  ]
+ },
+ "M04-008": {
+  "blind": "EULA: Regelwerk Hersteller/Endnutzer; OEM: hardwaregebunden; GPL: Quellcode offen und Weitergabe geänderter Fassungen offen; Subskription: monatliche/jährliche Gebühr; Freeware: kostenlos ohne Quellcode-Offenlegung.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-010": {
+  "blind": "Compiler übersetzt Quellcode einmalig zu Maschinencode; Interpreter führt Quellcode zeilenweise aus",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, das ist die übliche Unterscheidung.",
+   "Falsch, die Rollen sind vertauscht.",
+   "Falsch, es sind verschiedene Ausführungsmodelle.",
+   "Falsch, auch Interpreter melden Fehler."
+  ]
+ },
+ "M04-011": {
+  "blind": "do-while-Schleife",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die Bedingung steht am Ende, der Block läuft also vor der ersten Prüfung.",
+   "Falsch: for prüft die Zählbedingung schon vor dem ersten Durchlauf.",
+   "Falsch: while steht am Kopf und überspringt den Block bei falscher Bedingung.",
+   "Falsch, bei leerer Sammlung kein Durchlauf."
+  ]
+ },
+ "M04-013": {
+  "blind": "Use-Case: Akteur nutzt Funktion; Klassendiagramm: Bausteine mit Attributen und Methoden; Aktivitätsdiagramm: Prozessablauf; ER-Modell: Daten der Datenbank und Verknüpfungen.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-014": {
+  "blind": "Kunde—Bestellung: 1:n; Bestellung—Produkt: m:n über die Zwischentabelle Auftragsposition",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Ein Kunde hat viele Bestellungen, Bestellung und Produkt verweisen in beide Richtungen auf viele.",
+   "Falsch, ein Produkt kommt in vielen Bestellungen vor.",
+   "Falsch, eine Bestellung gehört zu genau einem Kunden.",
+   "Falsch, die Angaben verlangen Mehrfachbeziehungen."
+  ]
+ },
+ "M04-016": {
+  "blind": "Weil die m:n-Beziehung zwischen Bestellung und Produkt eine Zwischentabelle benötigt, etwa eine Auftragsposition",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, m:n wird über eine Zwischentabelle aufgelöst.",
+   "Falsch, Kunde-Bestellung bleibt 1:n.",
+   "Falsch, ER-Modelle können beliebig viele Entitäten verbinden.",
+   "Falsch, damit wäre nur ein Produkt je Bestellung möglich."
+  ]
+ },
+ "M04-017": {
+  "blind": "Technische Details wie Installationsschritte, Systemkonfiguration, Netzwerk-IP-Bereich, Backup-Strategie, Termine, Kosten",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, das Pflichtenheft des Auftragnehmers beschreibt konkret, wie und womit die Anforderungen umgesetzt werden.",
+   "Falsch, das Pflichtenheft konkretisiert, wie die Anforderungen umgesetzt werden, statt sie nur umzuformulieren.",
+   "Falsch, das Pflichtenheft beschreibt die Umsetzung und ist keine bloße Kostenschätzung.",
+   "Falsch, Kundenwünsche gehören als Anforderungen ins Lastenheft."
+  ]
+ },
+ "M04-018": {
+  "blind": "Ein Programm läuft fehlerfrei, berechnet aber das falsche Ergebnis, etwa weil es multipliziert statt addiert",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, lauffähig aber falsches Ergebnis.",
+   "Falsch: Das fehlende Semikolon ist ein Syntaxfehler, das Programm startet gar nicht.",
+   "Falsch, Laufzeitfehler.",
+   "Falsch: Die offene Klammer verhindert schon das Übersetzen, also Syntaxfehler."
+  ]
+ },
+ "M04-019": {
+  "blind": "Die GmbH muss den Käufern den geänderten Quellcode ebenfalls unter der GPL zur Verfügung stellen",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, Copyleft bei Weitergabe.",
+   "Falsch, der Quellcode muss zugänglich sein.",
+   "Falsch, die GPL erlaubt Änderungen ausdrücklich.",
+   "Falsch, das Copyleft gilt für alle weitergegebenen Änderungen."
+  ]
+ },
+ "M04-020": {
+  "blind": "Prozedur: kein Rückgabewert (void); Funktion: gibt einen Wert zurück",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Der Rückgabewert trennt beide, void steht für keinen.",
+   "Falsch: Hier sind Prozedur und Funktion vertauscht.",
+   "Falsch, im Lehrbuchsinn unterscheiden sie sich im Rückgabewert.",
+   "Falsch, beide dürfen Parameter haben."
+  ]
+ },
+ "M04-021": {
+  "blind": "Proprietär: Quellcode geheim, nur Nutzungsrecht; Open Source: einsehbar, änderbar, weitergebbar; Freeware: kostenlos, Quellcode meist nicht offen; OEM: an ein Gerät gebunden; Volumenlizenz: vereinbarte Anzahl von Geräten.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-023": {
+  "blind": "Anwendungsfalldiagramm: Akteure und Funktionen; Klassendiagramm: Bausteine mit Attributen und Methoden; Aktivitätsdiagramm: Ablauf mit Verzweigungen und Parallelität; Sequenzdiagramm: zeitlicher Nachrichtenaustausch.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-025": {
+  "blind": "Mit dem Eingrenzen des Problems, also was genau nicht geht, seit wann und ob es andere Arbeitsplätze betrifft",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, eine strukturierte Fehlersuche beginnt damit, Symptom, Zeitpunkt und Umfang zu erfassen.",
+   "Falsch, ein Tausch ohne Diagnose ist unbegründet und die Netzwerkkarte nicht die typisch häufigste Ursache.",
+   "Falsch, ein Neustart des zentralen Switches stört alle Nutzer, bevor das Problem eingegrenzt ist.",
+   "Falsch, eine Neuinstallation ist ein drastischer letzter Schritt ohne Diagnose."
+  ]
+ },
+ "M04-027": {
+  "blind": "Beschreibung des Ist-Zustands und der Ziele des Vorhabens; Rahmenbedingungen wie Terminvorgaben und Budgetgrenzen; Muss- und Kannanforderungen an die künftige Lösung",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, Ist-Zustand und Ziele sind typische Inhalte des Lastenhefts.",
+   "Richtig, Muss- und Kannanforderungen sind der Kern des Lastenhefts.",
+   "Richtig, Termine und Budgetgrenzen sind Rahmenbedingungen des Auftraggebers.",
+   "Falsch, konkrete Servermodelle und Konfigurationen sind Teil der Lösung des Auftragnehmers.",
+   "Falsch, Kalkulation und Stundensätze gehören zum Angebot bzw. zur internen Rechnung des Auftragnehmers.",
+   "Falsch, das Feinkonzept der Tabellen beschreibt das Wie und gehört in Pflichtenheft bzw. Entwurf."
+  ]
+ },
+ "M04-031": {
+  "blind": "Das Portal muss Suchergebnisse in unter 2 Sekunden anzeigen können.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die Antwortzeit sagt, wie gut das Portal arbeitet, nicht was es tut.",
+   "Falsch: Hochladen und Einsehen sind Funktionen des Portals.",
+   "Falsch: PDF-Dateien erzeugen ist eine Funktion.",
+   "Falsch: Anlegen und Ändern von Daten ist eine Funktion."
+  ]
+ },
+ "M04-032": {
+  "blind": "Ins Pflichtenheft, weil er die technische Umsetzung beschreibt",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, es beschreibt das Wie.",
+   "Falsch, der Kunde hat diese Details nicht verlangt.",
+   "Falsch, der Projektauftrag enthält keine Umsetzungsdetails.",
+   "Falsch, das Abnahmeprotokoll hält das Abnahmeergebnis fest."
+  ]
+ }
+}

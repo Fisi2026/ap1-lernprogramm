@@ -69,7 +69,7 @@
       }
     ],
     "erklaerungKurz": "Ein /24-Netz mit 256 Adressen wird durch 4 geteilt: 256÷4 = 64 Adressen pro Subnetz. Das Präfix verschärft sich um 2 Bits (/24+2=/26). Nutzbar sind 64-2=62 Adressen (Netz und Broadcast).",
-    "erklaerungLang": "Ein /24-Netz wird in 4 Subnetze aufgeteilt, indem 2 zusätzliche Bits für die Subnetznummer verwendet werden – das ergibt ein /26.\n• Ein /24-Netz bietet insgesamt 256 Adressen (2^(32-24)=2^8).\n• Für 4 Subnetze braucht man 2 weitere Bits (2^2=4); das Präfix wird also /24+2=/26.\n• Pro Subnetz: 256÷4=64 Adressen; davon sind 2 nicht nutzbar (Netzadresse und Broadcast), also 64-2=62 brauchbare Host-Adressen.\n• Die vier Subnetze sind: .0/26 (.0–.63), .64/26 (.64–.127), .128/26 (.128–.191), .192/26 (.192–.255).\nMerke: Jedes zusätzliche Subnetz-Bit verdoppelt die Netzzahl und halbiert die Hosts pro Netz; 2 Adressen (Netz + Broadcast) sind nie nutzbar.",
+    "erklaerungLang": "Ein /24-Netz wird in 4 Subnetze aufgeteilt, indem 2 zusätzliche Bits für die Subnetznummer verwendet werden – das ergibt ein /26.\n• Ein /24-Netz bietet insgesamt 256 Adressen (2^(32-24)=2^8).\n• Für 4 Subnetze braucht man 2 weitere Bits (2^2=4); das Präfix wird also /24+2=/26.\n• Pro Subnetz: 256÷4=64 Adressen; davon sind 2 nicht nutzbar (Netzadresse und Broadcast), also 64-2=62 brauchbare Host-Adressen.\n• Die vier Subnetze sind: .0/26 (.0–.63), .64/26 (.64–.127), .128/26 (.128–.191), .192/26 (.192–.255).\nMerke: Jedes zusätzliche Subnetz-Bit verdoppelt die Netzzahl und halbiert die Adressen pro Netz; 2 davon (Netz + Broadcast) sind nicht für Hosts nutzbar.",
     "verweis": "Modul 04, Abschnitt 4.1 – Subnetting: ein Netz in mehrere Netze teilen",
     "tipp": "Wie viele Bits brauchst du, um vier Subnetze zu unterscheiden? Sie kommen zum Präfix dazu. Bei den Hosts fallen je Netz zwei Adressen weg.",
     "wissenspunkt": {
@@ -125,7 +125,7 @@
     "gebiet": "A3",
     "typ": "dropdown",
     "schwierigkeit": 1,
-    "frage": "Der DHCP-DORA-Ablauf besteht aus vier Schritten: 1. ___ — Client sendet Broadcast-Anfrage. 2. ___ — Server antwortet mit IP-Angebot. 3. Request — Client bestätigt. 4. ___ — Server bestätigt endgültig.",
+    "frage": "Bezieht ein Client zum ersten Mal eine IP-Adresse per DHCP, läuft das in vier Schritten ab: 1. ___ — Client sendet Broadcast-Anfrage. 2. ___ — Server antwortet mit IP-Angebot. 3. Request — Client bestätigt. 4. ___ — Server bestätigt endgültig.",
     "luecken": [
       {
         "optionen": [
@@ -365,11 +365,11 @@
         "Route zum Ziel nachverfolgen"
       ],
       [
-        "chmod 755 datei",
-        "Dateiberechtigungen ändern (Linux)"
+        "chmod 755 skript.sh",
+        "Zugriffsrechte ändern"
       ],
       [
-        "mkdir ordner",
+        "mkdir projekte",
         "Verzeichnis erstellen"
       ]
     ],
@@ -378,7 +378,7 @@
       "Dateien eines Verzeichnisses auflisten"
     ],
     "erklaerungKurz": "Konsolenbefehle sind für die Diagnose und Konfiguration von Netzwerken und Systemen essentiell. Ping prüft Erreichbarkeit, ipconfig/ifconfig zeigen die aktuelle IP-Konfiguration, nslookup löst Domänennamen in IPs auf, tracert/traceroute verfolgen den Netzwerkpfad, chmod setzt Berechtigungen, mkdir erstellt Ordner.",
-    "erklaerungLang": "Diese Konsolenbefehle gehören zum Standardwerkzeug jedes IT-Technikers – jeder hat eine feste Aufgabe.\n• ping: prüft die Erreichbarkeit über ICMP-Pakete (ICMP = Internet Control Message Protocol).\n• ipconfig / ifconfig: zeigen alle Netzwerkadapter (IP, Subnetzmaske, Gateway, DHCP-Bezug).\n• nslookup und dig: lösen DNS-Anfragen auf und helfen bei der Diagnose von DNS-Problemen (DNS = Domain Name System, Namensauflösung).\n• tracert / traceroute: zeigen alle Router (Hops) auf dem Weg zum Ziel.\n• chmod: ändert unter Linux die Dateiberechtigungen (read, write, execute für Owner, Group, Others).\n• mkdir: erstellt neue Verzeichnisse.\nMerke: ping/tracert testen Erreichbarkeit und Pfad, ipconfig/nslookup Konfiguration und Namensauflösung, chmod/mkdir arbeiten am Dateisystem.",
+    "erklaerungLang": "Diese Konsolenbefehle gehören zum Standardwerkzeug jedes IT-Technikers – jeder hat eine feste Aufgabe.\n• ping: prüft die Erreichbarkeit über ICMP-Pakete (ICMP = Internet Control Message Protocol).\n• ipconfig / ifconfig: zeigen je Netzwerkadapter IP-Adresse und Subnetzmaske. ipconfig nennt auch das Gateway, mit /all zusätzlich den DHCP-Bezug; ifconfig zeigt beides nicht.\n• nslookup und dig: lösen DNS-Anfragen auf und helfen bei der Diagnose von DNS-Problemen (DNS = Domain Name System, Namensauflösung).\n• tracert / traceroute: zeigen alle Router (Hops) auf dem Weg zum Ziel.\n• chmod: ändert unter Linux die Dateiberechtigungen (read, write, execute für Owner, Group, Others).\n• mkdir: erstellt neue Verzeichnisse.\nMerke: ping/tracert testen Erreichbarkeit und Pfad, ipconfig/nslookup Konfiguration und Namensauflösung, chmod/mkdir arbeiten am Dateisystem.",
     "verweis": "Modul 04, Abschnitt 4.5: Konsolenbefehle und Netzwerkdiagnose",
     "frage": "Ordnen Sie die Konsolenbefehle ihrem Zweck zu.",
     "wissenspunkt": {
@@ -399,9 +399,9 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Unterscheiden Sie WPA2 Pre-Shared Key (PSK) und WPA2-Enterprise (802.1X/RADIUS). Wann nutzen Sie welche Lösung?",
+    "frage": "Welche Aussage zu WPA2 Pre-Shared Key (PSK) und WPA2-Enterprise (802.1X/RADIUS) und ihrem Einsatz ist richtig?",
     "optionen": [
-      "PSK für kleine Netze/Homeoffice mit einem gemeinsamen Passwort; Enterprise für professionelle Umgebungen mit Benutzername/Passwort pro Nutzer",
+      "WPA2-PSK passt für kleine Netze und das Homeoffice mit einem gemeinsamen Passwort, WPA2-Enterprise für Unternehmen mit Anmeldung je Nutzer",
       "WPA2-Enterprise eignet sich für kleine Netze und das Homeoffice, WPA2-PSK dagegen für große Unternehmen mit vielen Standorten",
       "WPA2-PSK und WPA2-Enterprise bezeichnen dasselbe Verfahren; die Namen stammen lediglich aus verschiedenen Herstellerwelten",
       "WPA2-PSK ist grundsätzlich veraltet und darf in keinem Netz mehr eingesetzt werden, auch nicht im privaten Umfeld"
@@ -709,7 +709,7 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "Unterscheiden Sie Compiler und Interpreter. Welche Aussage ist richtig?",
+    "frage": "Welche Aussage über Compiler und Interpreter ist richtig?",
     "optionen": [
       "Compiler übersetzt Quellcode einmalig zu Maschinencode; Interpreter führt Quellcode zeilenweise aus",
       "Der Interpreter übersetzt den Quellcode einmalig in Maschinencode; der Compiler führt ihn danach zeilenweise aus",
@@ -746,20 +746,20 @@
     "schwierigkeit": 1,
     "frage": "Welche Schleife wird garantiert mindestens einmal durchlaufen, auch wenn die Bedingung zu Beginn falsch ist?",
     "optionen": [
-      "do-while (fußgesteuert)",
+      "do-while-Schleife",
       "for-Schleife",
       "while-Schleife",
-      "switch-Anweisung"
+      "foreach-Schleife"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
       "for prüft die Bedingung VOR der Ausführung (kopfgesteuert).",
       "while prüft die Bedingung VOR der Ausführung (kopfgesteuert).",
-      "switch ist keine Schleife, sondern eine Verzweigung."
+      "foreach läuft einmal je Element. Ist die Liste leer, läuft sie gar nicht."
     ],
     "erklaerungKurz": "Die do-while-Schleife ist fußgesteuert: der Block wird ausgeführt, DANN wird die Bedingung geprüft. for und while sind kopfgesteuert: Bedingung wird VOR dem Block geprüft.",
-    "erklaerungLang": "Es gibt drei Schleifentypen, die sich darin unterscheiden, wann die Bedingung geprüft wird.\n• for-Schleife: kopfgesteuert, z. B. for (i=0; i<10; i++) – die Bedingung wird vor jeder Ausführung geprüft.\n• while-Schleife: ebenfalls kopfgesteuert, while (bedingung) – Bedingung vor der Ausführung.\n• do-while-Schleife: fußgesteuert, do { } while (bedingung); – der Block läuft mindestens 1x, dann wird geprüft.\n• Fußgesteuert ist wichtig, wenn eine Aktion garantiert ausgeführt werden soll (z. B. eine Menüabfrage: erst einmal zeigen, dann fragen).\nMerke: Kopfgesteuert (for/while) prüft vor dem Durchlauf, fußgesteuert (do-while) mindestens 1x, dann Prüfung.",
+    "erklaerungLang": "Diese Schleifen unterscheiden sich darin, wann die Bedingung geprüft wird.\n• for-Schleife: kopfgesteuert, z. B. for (i=0; i<10; i++) – die Bedingung wird vor jeder Ausführung geprüft.\n• while-Schleife: ebenfalls kopfgesteuert, while (bedingung) – Bedingung vor der Ausführung.\n• do-while-Schleife: fußgesteuert, do { } while (bedingung); – der Block läuft mindestens 1x, dann wird geprüft.\n• Fußgesteuert ist wichtig, wenn eine Aktion garantiert ausgeführt werden soll (z. B. eine Menüabfrage: erst einmal zeigen, dann fragen).\nMerke: Kopfgesteuert (for/while) prüft vor dem Durchlauf, fußgesteuert (do-while) mindestens 1x, dann Prüfung.",
     "verweis": "Modul 04, Abschnitt 4.6: Kontrollstrukturen — Schleifen",
     "wissenspunkt": {
       "id": "M04-kontrollstrukturen",
@@ -899,7 +899,7 @@
     "gebiet": "B1",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Modellieren Sie einen Online-Shop: Ein Kunde kann mehrere Bestellungen aufgeben, eine Bestellung enthält mehrere Produkte. Welche Kardinalitäten sind korrekt?",
+    "frage": "Modellieren Sie einen Online-Shop: Ein Kunde kann mehrere Bestellungen aufgeben, eine Bestellung enthält mehrere Produkte, und dasselbe Produkt wird von vielen Kunden bestellt. Welche Kardinalitäten sind korrekt?",
     "optionen": [
       "Kunde—Bestellung: 1:n; Bestellung—Produkt: m:n über die Zwischentabelle Auftragsposition",
       "Kunde—Bestellung: m:n; Bestellung—Produkt: 1:n, weil ein Produkt nur in einer Bestellung vorkommt",
@@ -909,7 +909,7 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Das ist teilweise umgekehrt — m:n bei Kunde—Bestellung ist falsch (ein Kunde kann mehrere Bestellungen haben, aber jede Bestellung nur einem Kunden).",
+      "Das ist teilweise umgekehrt — m:n bei Kunde—Bestellung ist falsch (ein Kunde kann mehrere Bestellungen haben, aber jede Bestellung gehört nur einem Kunden). Und dasselbe Produkt kommt in vielen Bestellungen vor.",
       "Eine Bestellung gehört genau einem Kunden, Kunde—Bestellung ist 1:n.",
       "1:1 wäre viel zu restriktiv für einen realistischen Online-Shop."
     ],
@@ -1105,14 +1105,14 @@
       "Weil die m:n-Beziehung zwischen Bestellung und Produkt eine Zwischentabelle benötigt, etwa eine Auftragsposition",
       "Weil dafür die Beziehung zwischen Kunde und Bestellung von 1:n auf m:n geändert werden muss",
       "Weil ein ER-Modell nur zwei Entitäten verbinden kann und für Produkte ein zweites Modell nötig ist",
-      "Weil nur eine weitere 1:n-Beziehung fehlt, da jedes Produkt nur in einer einzigen Bestellung stehen kann"
+      "Weil eine weitere 1:n-Beziehung fehlt, bei der die ProduktID als Fremdschlüssel in der Tabelle Bestellung steht"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
       "Eine Bestellung gehört weiter genau einem Kunden. Diese 1:n-Beziehung stimmt; es fehlt die zum Produkt.",
       "Ein ER-Modell kann beliebig viele Entitäten enthalten; das Produkt kommt in dasselbe Modell.",
-      "Dasselbe Produkt kann in vielen Bestellungen stehen, und eine Bestellung kann viele Produkte enthalten – das ist m:n, nicht 1:n."
+      "Mit einer ProduktID in der Bestellung passt nur ein Produkt in jede Bestellung. Mehrere Produkte je Bestellung und mehrere Bestellungen je Produkt sind m:n, nicht 1:n."
     ],
     "erklaerungKurz": "Das Diagramm zeigt nur Kunde—Bestellung (1:n), aber nicht die komplexe Beziehung Bestellung—Produkt (m:n). Eine Bestellung mit mehreren Produkten erfordert eine Zwischentabelle wie Auftragsposition, um die m:n-Beziehung datenbankkonform zu speichern.",
     "erklaerungLang": "Ein 1:n zwischen Kunde und Bestellung reicht nicht aus, weil eine Bestellung mehrere Produkte enthalten kann und ein Produkt in mehreren Bestellungen vorkommt.\n• Das Diagramm zeigt 1:n zwischen Kunde und Bestellung – das ist vereinfacht.\n• Ein realistisches E-Commerce-Datenmodell braucht: Kunde (1:n) Bestellung und Bestellung (m:n) Produkt.\n• Die m:n-Beziehung wird durch die Zwischentabelle Auftragsposition aufgelöst: Auftragsposition(BestellID, ProduktID, Menge).\n• Daraus werden zwei 1:n-Beziehungen, und die m:n-Struktur ist in einem relationalen DB-System (DB = Datenbank) handhabbar.\nMerke: Die Kardinalitäten sind zentral für die Datenbankmodellierung.",
@@ -1147,7 +1147,7 @@
     "distraktorErklaerungen": [
       "",
       "Das Pflichtenheft ist VIEL detaillierter und technischer als das Lastenheft.",
-      "Kosten gehören ZU den technischen Implementierungsdetails des Pflichtenhefts.",
+      "Kosten allein reichen nicht: Das Pflichtenheft legt gerade die technische Umsetzung vor deren Beginn fest.",
       "Die Geschäftsführung macht das Lastenheft; das Pflichtenheft ist vom Dienstleister."
     ],
     "erklaerungKurz": "Das Pflichtenheft ist die LÖSUNGSSPEZIFIKATION des IT-Dienstleisters. Es enthält technische Architektur, Installationsschritte, Konfigurationsdetails, Netzwerk-Planung, Termine und Kosten — alles was der Dienstleister implementiert.",
@@ -1172,22 +1172,22 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 1,
-    "frage": "Welcher dieser Begriffe beschreibt einen LOGIKFEHLER (inhaltlichen Fehler)?",
+    "frage": "Welche dieser Situationen beschreibt einen LOGIKFEHLER (inhaltlichen Fehler)?",
     "optionen": [
       "Ein Programm läuft fehlerfrei, berechnet aber das falsche Ergebnis, etwa weil es multipliziert statt addiert",
       "Im Quelltext fehlt ein Semikolon am Ende einer Anweisung, daher lässt sich das Programm nicht übersetzen",
-      "Ein Variablenname ist zu lang (mehr als 32 Zeichen) und wird vom Compiler abgeschnitten",
+      "Das Programm startet, bricht aber ab, weil eine benötigte Datei auf dem Server fehlt",
       "Die Quelldatei konnte nicht geparst werden, weil eine Klammer nicht geschlossen wurde"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
       "Das ist ein formaler Fehler (Syntaxfehler) — der Compiler findet ihn.",
-      "Das ist eine Beschränkung des Übersetzers, kein Fehler im Programm – und schon gar kein Logikfehler.",
+      "Das ist ein Laufzeitfehler: Das Programm bricht ab, statt mit einem falschen Ergebnis weiterzulaufen.",
       "Das ist auch ein formaler Fehler."
     ],
     "erklaerungKurz": "Logikfehler sind inhaltliche Fehler: Das Programm läuft, zeigt aber falsche Ergebnisse. Formale Fehler sind Syntaxfehler, die Compiler/Interpreter sofort erkennen.",
-    "erklaerungLang": "Man unterscheidet zwei Fehlerklassen: formale Fehler und Logikfehler.\n• Formale Fehler (Syntaxfehler): falsche Grammatik im Code; Compiler/Interpreter erkennt sie sofort und startet das Programm gar nicht erst (fehlende Semikolons, falsche Klammern, unbekannte Variablen).\n• Logikfehler (semantische Fehler): Das Programm ist syntaktisch korrekt und läuft, liefert aber falsche Ergebnisse.\n• Beispiel Logikfehler: int summe = 0; for (...) { summe = i; } – richtig wäre summe += i. Solche Fehler sind schwerer zu finden und erfordern Schreibtischtest oder Debugging.\nMerke: Syntaxfehler = Programm startet nicht; Logikfehler = Programm läuft, rechnet aber falsch.",
+    "erklaerungLang": "Man unterscheidet formale Fehler, Laufzeitfehler und Logikfehler.\n• Formale Fehler (Syntaxfehler): falsche Grammatik im Code; Compiler/Interpreter erkennt sie sofort und startet das Programm gar nicht erst (fehlende Semikolons, falsche Klammern, unbekannte Variablen).\n• Laufzeitfehler: Das Programm startet, bricht aber unterwegs ab (z. B. Datei fehlt, Division durch 0).\n• Logikfehler (semantische Fehler): Das Programm ist syntaktisch korrekt und läuft, liefert aber falsche Ergebnisse.\n• Beispiel Logikfehler: int summe = 0; for (...) { summe = i; } – richtig wäre summe += i. Solche Fehler sind schwerer zu finden und erfordern Schreibtischtest oder Debugging.\nMerke: Syntaxfehler = Programm startet nicht; Logikfehler = Programm läuft, rechnet aber falsch.",
     "verweis": "Modul 04, Abschnitt 4.6: Debugging und Fehlerarten",
     "wissenspunkt": {
       "id": "M04-programmfehler",
@@ -1207,12 +1207,12 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Die Rickmers Agrarhandel GmbH nutzt eine quelloffene, GPL-lizenzierte ERP-Lösung. Sie möchte ein Modul anpassen und das angepasste Modul an Partnerbetriebe verkaufen. Welche Verpflichtung haben Sie durch die GPL-Lizenz?",
+    "frage": "Die Rickmers Agrarhandel GmbH nutzt eine quelloffene, GPL-lizenzierte ERP-Lösung. Sie möchte ein Modul anpassen und das angepasste Modul an Partnerbetriebe verkaufen. Was gilt dabei nach der GPL?",
     "optionen": [
-      "Sie müssen den Käufern den geänderten Quellcode ebenfalls unter der GPL zur Verfügung stellen",
-      "Sie dürfen das geänderte Modul verkaufen, ohne den Käufern den Quellcode zugänglich zu machen",
+      "Die GmbH muss den Käufern den geänderten Quellcode ebenfalls unter der GPL zur Verfügung stellen",
+      "Die GmbH darf das geänderte Modul verkaufen, ohne den Käufern den Quellcode zugänglich zu machen",
       "GPL-Software darf überhaupt nicht verändert werden; erlaubt ist ausschließlich die unveränderte Nutzung",
-      "Sie müssen nur Fehlerkorrekturen offenlegen, eigene Erweiterungen und Zusatzmodule dagegen nicht"
+      "Die GmbH muss nur Fehlerkorrekturen offenlegen, eigene Erweiterungen und Zusatzmodule dagegen nicht"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -1222,7 +1222,7 @@
       "Bei Weitergabe gelten die GPL-Pflichten für alle Änderungen, nicht nur für Fehlerkorrekturen."
     ],
     "erklaerungKurz": "Die GPL-Copyleft-Klausel verpflichtet: Wenn Sie GPL-Software modifizieren und das Produkt weitergeben, MÜSSEN Sie Änderungen und Quellcode offenlegen. Das sichert die Gemeinschaft.",
-    "erklaerungLang": "Die GPL ist eine Copyleft-Lizenz: Nutzen und Ändern sind frei, aber die Weitergabe verpflichtet zur Offenlegung (GPL = GNU General Public License).\n• Sie dürfen GPL-Software kostenlos nutzen, kopieren und ändern.\n• Geben Sie das modifizierte Produkt weiter (z. B. an Kunden), müssen Sie ihnen den veränderten Quellcode offenlegen.\n• Und Sie müssen unter der GPL bleiben.\n• Beispiel: Rickmers ändert ein ERP-Modul (ERP = Enterprise Resource Planning, Planung der Unternehmensressourcen) und verkauft es an Partnerbetriebe – damit müssen diese Änderungen offengelegt werden. Bliebe das Modul im eigenen Haus, entstünde keine Pflicht.\n• Bei proprietärer Software (Windows, SAP) ist das fundamental anders – dort bleiben Änderungen privat.\nMerke: Erst die Weitergabe löst die Pflichten aus – wer sie juristisch nicht einhält, riskiert Schadensersatzforderungen.",
+    "erklaerungLang": "Die GPL ist eine Copyleft-Lizenz: Nutzen und Ändern sind frei, aber die Weitergabe verpflichtet zur Offenlegung (GPL = GNU General Public License).\n• Sie dürfen GPL-Software kostenlos nutzen, kopieren und ändern.\n• Geben Sie das modifizierte Produkt weiter (z. B. an Kunden), müssen Sie ihnen den veränderten Quellcode offenlegen.\n• Und Sie müssen unter der GPL bleiben.\n• Beispiel: Rickmers ändert ein ERP-Modul (ERP = Enterprise Resource Planning, Planung der Unternehmensressourcen) und verkauft es an Partnerbetriebe – damit müssen diese Änderungen offengelegt werden. Bliebe das Modul im eigenen Haus, entstünde keine Pflicht.\n• Bei proprietärer Software (z. B. Windows) ist das anders: Dort bekommt der Kunde den Quellcode in der Regel nicht und darf ihn nicht ändern.\nMerke: Erst die Weitergabe löst die Pflichten aus – wer sie juristisch nicht einhält, riskiert Schadensersatzforderungen.",
     "verweis": "Modul 04, Abschnitt 4.4: GPL und Copyleft",
     "tipp": "Überlege, was die GPL bei Nutzung, Änderung und Weitergabe jeweils verlangt. Welche dieser drei Handlungen kommen hier vor?",
     "wissenspunkt": {
@@ -1243,7 +1243,7 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 1,
-    "frage": "Was ist der Unterschied zwischen einer PROZEDUR und einer FUNKTION?",
+    "frage": "Welche Aussage über PROZEDUR und FUNKTION ist richtig?",
     "optionen": [
       "Prozedur: kein Rückgabewert (void); Funktion: gibt einen Wert zurück",
       "Funktion: kein Rückgabewert (void); Prozedur: gibt einen Wert zurück",
@@ -1670,7 +1670,7 @@
     "schwierigkeit": 3,
     "frage": "Im Lastenheft der Möller Steuerberatung stehen mehrere Anforderungen an ein Mandantenportal. Welche davon ist eine nichtfunktionale Anforderung?",
     "optionen": [
-      "Suchergebnisse müssen in unter 2 Sekunden angezeigt werden.",
+      "Das Portal muss Suchergebnisse in unter 2 Sekunden anzeigen können.",
       "Mandanten müssen Belege und Verträge hochladen und einsehen können.",
       "Das Portal muss Rechnungen und Mahnungen als PDF erzeugen können.",
       "Mitarbeiter müssen Mandantendaten anlegen und ändern können."
@@ -1704,18 +1704,18 @@
     "gebiet": "A1",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "In einem Projektdokument steht: „Die 25 Arbeitsplätze erhalten ihre IPv4-Adressen per DHCP aus 192.168.10.0/24; der Dateiserver läuft als virtuelle Maschine unter Hyper-V.“ In welches Dokument gehört dieser Satz?",
+    "frage": "Der Kunde hat nur einen zentralen Dateiserver und automatische Adressvergabe verlangt. In einem Projektdokument steht nun: „Die 25 Arbeitsplätze erhalten ihre IPv4-Adressen per DHCP aus 192.168.10.0/24; der Dateiserver läuft als virtuelle Maschine unter Hyper-V.“ In welches Dokument gehört dieser Satz?",
     "optionen": [
       "Ins Pflichtenheft, weil er die technische Umsetzung beschreibt",
       "Ins Lastenheft, weil der Kunde damit seine Anforderungen nennt",
-      "Ins Lastenheft, weil der Kunde die Netzwerkvorgaben selbst festlegt",
+      "In den Projektauftrag, weil dort Ziel und Umfang des Projekts stehen",
       "Ins Abnahmeprotokoll, weil dort die Konfiguration bestätigt wird"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
       "Der Satz nennt keine Anforderung, sondern eine konkrete Lösung (Adressbereich, Virtualisierung) – das ist WIE, nicht WAS.",
-      "Konkrete Adressbereiche und Virtualisierung sind technische Umsetzung und gehören ins Pflichtenheft.",
+      "Der Projektauftrag nennt Ziel, Umfang und Rahmen des Projekts, aber keine Adressbereiche und keine Virtualisierung.",
       "Das Abnahmeprotokoll hält das Ergebnis der Abnahme fest, es plant keine Konfiguration."
     ],
     "erklaerungKurz": "Konkrete Adressbereiche, Dienste und Virtualisierung beschreiben das WIE der Umsetzung. Das ist Aufgabe des Pflichtenhefts, das der Auftragnehmer erstellt.",
