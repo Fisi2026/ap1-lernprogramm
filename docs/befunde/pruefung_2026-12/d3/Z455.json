@@ -1,0 +1,352 @@
+{
+ "M07-105": {
+  "blind": "0: Gewährleistung ist gesetzlich, Garantie eine freiwillige Zusatzzusage. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die Mängelhaftung folgt aus dem BGB (§§ 434, 437), die Garantie ist eine freiwillig übernommene Zusatzverpflichtung (§ 443 BGB).",
+   "Falsch: Gewährleistung verjährt, beim Kauf beweglicher Sachen regelmäßig nach zwei Jahren (§ 438), und Garantiedauern sind frei vereinbar.",
+   "Falsch: Mängelrechte bestehen auch beim Kaufvertrag (§ 437), nicht nur beim Werkvertrag, und eine Garantie muss eigens zugesagt werden.",
+   "Falsch: Die Garantie tritt neben die gesetzlichen Mängelrechte und hat eigene Bedingungen und Anspruchsgegner."
+  ]
+ },
+ "M07-106": {
+  "blind": "Gewährleistung = Gesetzlich (Kauf/Werkvertrag); Garantie = Freiwillig, Hersteller verpflichtet sich extra; SLA = Vertraglich, Kennzahlen (ggf. Pönalen); Konventionalstrafe = Vertraglich, Strafzahlung; Skonto = Vertraglich, Rabatt bei früher Zahlung. Die Kulanz-Option bleibt als Distraktor übrig.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-108": {
+  "blind": "einen; Verantwortlichkeit; Kommunikations- (lange Kommunikationswege).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-109": {
+  "blind": "2: Stabsstelle berät eine Instanz und hat keine Weisungsbefugnis gegenüber der Linie. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die Stabsstelle entlastet eine Leitungsstelle durch Beratung und Vorbereitung und darf der Linie keine Anweisungen geben.",
+   "Falsch: Fachliches und disziplinarisches Führen mit Weisungsrecht kennzeichnet eine Instanz, also eine Leitungsstelle.",
+   "Falsch: Das operative Tagesgeschäft einer Abteilung ist Linienaufgabe, der Stab unterstützt nur beratend und vorbereitend.",
+   "Falsch: Volle Linienverantwortung gegenüber nachgeordneten Stellen hat eine Linienabteilung, gerade nicht der Stab."
+  ]
+ },
+ "M07-116": {
+  "blind": "3: Werte, Grundsätze, Kundenversprechen, messbare Ziele (beste der Optionen). (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig als beste Wahl: Werte, Grundsätze und das Versprechen an Kunden bilden den Kern eines Leitbilds.",
+   "Falsch: Umsatzziele eines Geschäftsjahres und Quartalszahlen sind kurzfristige operative Planung und Berichtswesen, kein dauerhaftes Selbstverständnis.",
+   "Falsch: Stellenbeschreibungen und Gehaltsgruppen sind Instrumente der Personalorganisation einer Abteilung, nicht Inhalt eines Leitbilds.",
+   "Falsch: Das Organigramm mit Vertretungsregeln dokumentiert die Aufbauorganisation und sagt nichts über Werte oder Vision aus."
+  ]
+ },
+ "M07-117": {
+  "blind": "1: Einliniensystem, jede Stelle hat genau eine übergeordnete Stelle. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Von der Geschäftsführung über die Abteilungen bis zu den Teams läuft jeweils genau eine durchgezogene Weisungslinie.",
+   "Falsch: Eine Matrix bräuchte zwei sich kreuzende Weisungsdimensionen, etwa Funktionen und Projekte, die hier fehlen.",
+   "Falsch: Beim Mehrliniensystem hätte mindestens eine Stelle Weisungslinien von mehreren Vorgesetzten, im Bild führt zu jeder nur eine.",
+   "Falsch: Sparten gliedern nach Produkten, Regionen oder Kundengruppen, hier stehen mit IT, Vertrieb und Buchhaltung Funktionen."
+  ]
+ },
+ "M07-200": {
+  "blind": "Termin = Abschluss bis Ende Q1; Erfüllungsort = Einrichtung bei uns im Haus; Technische Voraussetzung = nur Windows 11 Enterprise und Cisco; Budget = 8.000 Euro pauschal. Frau Weber (Ansprechpartnerin) bleibt übrig.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-206": {
+  "blind": "Schlechtleistung = 95 % statt 99,5 % Verfügbarkeit; Falschlieferung = D-Link statt Cisco; Minderlieferung = 80 statt 100 Lizenzen; Nicht-Leistung = Server wird überhaupt nicht geliefert. Die verspätete Lieferung (Verzug) bleibt übrig.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-207": {
+  "blind": "2: Minderlieferung. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Statt der vereinbarten 100 Lizenzen wurden nur 80 geliefert, die geschuldete Menge ist also unterschritten.",
+   "Falsch: Geliefert wurde genau das bestellte Produkt Microsoft 365, also keine andere Sache als vereinbart.",
+   "Falsch als beste Antwort: Die 80 gelieferten Lizenzen sind einwandfrei, es fehlt an der Menge und nicht an der Qualität.",
+   "Falsch: Nichtleistung meint das Ausbleiben der Leistung, hier wurde aber der größere Teil tatsächlich erbracht."
+  ]
+ },
+ "M07-208": {
+  "blind": "1: Falschlieferung (nach § 434 Abs. 5 BGB dem Sachmangel gleichgestellt). (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Statt der vereinbarten Cisco-Switches wurde eine andere Sache geliefert, § 434 Abs. 5 BGB stellt das dem Sachmangel gleich.",
+   "Falsch: Es wurden genau zehn Geräte geliefert, die vereinbarte Stückzahl ist also erreicht.",
+   "Falsch als Einordnung: Die D-Link-Geräte sind laut Frage einwandfrei, das Problem ist die abweichende Sache und kein Qualitätsfehler.",
+   "Falsch: Gleichwertigkeit ersetzt die Vereinbarung nicht, ohne Zustimmung des Käufers ist die zugesagte Marke Cisco geschuldet."
+  ]
+ },
+ "M07-209": {
+  "blind": "Option 3: Schlechtleistung (95 % statt 99,5 % Verfügbarkeit). (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die Leistung wird erbracht, verfehlt aber dauerhaft die vereinbarte Beschaffenheit von 99,5 %.",
+   "Falsch: Verfügbarkeit ist ein Qualitätsmerkmal und keine Stückzahl oder Liefermenge, die unterschritten werden könnte.",
+   "Falsch: Geliefert wurde das bestellte Netzwerk und kein anderes Produkt, es fehlt nur die zugesagte Güte.",
+   "Falsch: Das Netzwerk ist installiert und in Betrieb, eine Terminüberschreitung mit noch ausstehender Leistung liegt nicht vor."
+  ]
+ },
+ "M07-211": {
+  "blind": "Option 0: Lieferverzug. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die vollständige und mangelfreie Leistung kommt nach dem vereinbarten Kalendertermin, was Verzug ohne Mahnung begründet (Vertretenmüssen unterstellt).",
+   "Falsch: Schlechtleistung meint mangelhafte Qualität, die Rechner sind jedoch ausdrücklich einwandfrei.",
+   "Falsch: Eine Minderlieferung betrifft eine zu geringe Menge, hier sind aber alle Rechner vollständig angekommen.",
+   "Falsch: Nicht-Leistung setzt voraus, dass gar nicht geleistet wird; die Rechner sind nach zwei Wochen eingetroffen."
+  ]
+ },
+ "M07-212": {
+  "blind": "Option 0: Zahlungsverzug des Auftraggebers. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Der Kunde leistet die fällige Entgeltforderung trotz Mahnung nicht und gerät damit nach § 286 BGB in Verzug.",
+   "Falsch: Die Leistung wurde abgenommen und es ist kein Mangel genannt, der Auftragnehmer hat also nicht schlecht geleistet.",
+   "Falsch: Die Werkleistung ist erbracht; das Ausbleiben des Geldes wird als Zahlungsverzug und nicht als Nicht-Leistung eingeordnet.",
+   "Falsch: Der Auftragnehmer hat bereits geliefert und die Abnahme erhalten, er ist mit nichts im Rückstand."
+  ]
+ },
+ "M07-214": {
+  "blind": "Lücke 1: Falschlieferung; Lücke 2: Minderlieferung.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-217": {
+  "blind": "1 wahr, 2 wahr (§ 644 Abs. 1 BGB), 3 falsch, 4 wahr (§ 640 Abs. 3 BGB; Schadensersatz bleibt), 5 falsch (§ 641 Abs. 1 BGB: fällig bei Abnahme).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-225": {
+  "blind": "Option 1: Angst vor Kompetenzverlust. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Sie ist bisher die gefragte Expertin und beklagt ausdrücklich, wieder Anfängerin wie alle anderen zu sein.",
+   "Falsch: Fehlendes Bedienwissen wäre durch Schulung behebbar, ihr Einwand richtet sich aber gegen den Verlust des Vorsprungs.",
+   "Falsch: Von einer früher gescheiterten Umstellung steht im Sachverhalt nichts, 18 Jahre Betreuung belegen das nicht.",
+   "Falsch: Sie äußert keine Sorge um ihre Stelle, sondern um ihren Status gegenüber den Kollegen."
+  ]
+ },
+ "M07-226": {
+  "blind": "Angst vor Kompetenzverlust -> Mentoring/Key-User; Wissenslücken -> Schulung/Anleitung/Ansprechpartner; Persönliche Historie -> Vertrauen durch offene Kommunikation und erste Erfolge; Gewohnheit -> Notwendigkeit und Verbesserung erklären. Gehalt bleibt übrig.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-228": {
+  "blind": "Option 0: konkreter Nutzen für die eigene Arbeit. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die Aussage zeigt positiv und konkret, welchen Vorteil das neue System den Angesprochenen im Alltag bringt.",
+   "Falsch: Der Verweis auf den Beschluss unterbindet Rückfragen und bindet die Beschäftigten nicht ein.",
+   "Falsch: Die Formulierung stellt nur die Belastung und das Durchhalten heraus und nennt keinerlei Nutzen.",
+   "Falsch: Die Drohung mit Problemen erzeugt Angst und verstärkt den Widerstand, statt zu motivieren."
+  ]
+ },
+ "M07-229": {
+  "blind": "Optionen 0, 2, 3. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Ein Beispiel aus der eigenen Arbeit macht die Chance der neuen Lagerverwaltung greifbar.",
+   "Richtig: Offen angesprochene Unsicherheiten schaffen Vertrauen und lassen sich gezielt ausräumen.",
+   "Richtig: Beteiligung als Partner erhöht Akzeptanz und Motivation stärker als bloße Information.",
+   "Falsch: Verschwiegene Risiken kommen später ans Licht und zerstören die Glaubwürdigkeit der Einführung.",
+   "Falsch: Vor allem Mängel des Altsystems aufzuzählen betont Defizite statt Chancen und kann dessen Nutzer kränken."
+  ]
+ },
+ "M07-231": {
+  "blind": "Option 1: Nacherfüllung mit angemessener Frist. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die Nacherfüllung hat Vorrang (§§ 437, 439 bzw. 634, 635 BGB), und die Frist öffnet die weiteren Rechte.",
+   "Falsch: Der Rücktritt braucht nach § 323 BGB in der Regel eine erfolglose Frist, ein einzelner defekter Switch rechtfertigt keine Ausnahme.",
+   "Falsch: Die Minderung steht statt des Rücktritts zu und verlangt deshalb grundsätzlich zuvor eine erfolglose Fristsetzung.",
+   "Falsch: Schadensersatz statt der Leistung setzt nach § 281 BGB grundsätzlich eine erfolglos abgelaufene Frist zur Nacherfüllung voraus."
+  ]
+ },
+ "M07-232": {
+  "blind": "Option 1: Nach erfolglosem Fristablauf Rücktritt oder Minderung, daneben ggf. Schadensersatz (§§ 634, 636, 323, 638, 280, 281 BGB); Vorbehalt im Protokoll wahrt die Rechte (§ 640 Abs. 3). (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn nach erfolgloser Nachbesserungsfrist eröffnet § 634 BGB Rücktritt, Minderung und Schadensersatz.",
+   "Die Abnahme schließt den Rücktritt nicht aus; nach fruchtloser Frist ist der Besteller nicht auf weitere Nacherfüllung beschränkt.",
+   "Der im Protokoll vorbehaltene Mangel bleibt nach § 640 Abs. 3 BGB rügbar, die Abnahme löscht die Mängelrechte also nicht.",
+   "Eine Vertragsstrafe setzt eine vertragliche Vereinbarung voraus (§ 339 BGB) und wäre zudem nicht das einzige Recht."
+  ]
+ },
+ "M07-234": {
+  "blind": "Option 1: Wunsch notieren und als gesonderte Leistung anbieten (Change Request/Angebot). (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, weil der Wunsch außerhalb des Auftrags liegt und so dokumentiert, kalkuliert und freigegeben werden kann.",
+   "Sofortiges Umsetzen ist unbezahlte Mehrleistung ohne Freigabe des Auftraggebers und stört den Schulungstermin.",
+   "Langes Ausdiskutieren bis zum Rückzug sprengt die Einweisung und verärgert den Kunden unnötig.",
+   "Ein neuer Wunsch ist keine Abweichung von der vereinbarten Beschaffenheit und damit kein Gewährleistungsfall."
+  ]
+ },
+ "M07-235": {
+  "blind": "Option 2: Werkvertrag (§ 631 BGB), geschuldet ist der Erfolg der Migration. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn die funktionierende Migration ist ein abnahmefähiger Erfolg im Sinne der §§ 631 und 640 BGB.",
+   "Beim Dienstvertrag wäre nur das Tätigsein geschuldet; Festpreis und Abnahme sprechen für einen geschuldeten Erfolg.",
+   "Ein Kaufvertrag zielt auf Übergabe und Übereignung einer Sache, die Migration liefert dem Kunden keine Ware.",
+   "Beim Mietvertrag wird eine Sache zeitweise zum Gebrauch überlassen, hier wird eine Arbeitsleistung mit Ergebnis erbracht."
+  ]
+ },
+ "M07-236": {
+  "blind": "Option 2: Wartungsvertrag (Servicevertrag mit SLA) für den laufenden Betrieb. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn Monatspauschale, Überwachung, Updates und Notfall-Support sind typische Inhalte eines Wartungsvertrags.",
+   "Angeboten wird keine Lösung für ein neues Problem, sondern die Betreuung des gerade modernisierten Netzes.",
+   "Das Netz wird nicht durch eine höherwertige Variante ersetzt, sondern nur weiter betreut, also kein Up-Selling.",
+   "Gewährleistung behebt Mängel ohne Zusatzentgelt und umfasst weder Rund-um-die-Uhr-Überwachung noch laufende Updates."
+  ]
+ },
+ "M07-238": {
+  "blind": "Option 1: Der Wartungsvertrag betreut das bestehende System laufend, Cross-Selling löst mit einem Zusatzprodukt ein weiteres Problem. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, weil Wartung den Betrieb des Vorhandenen dauerhaft sichert, ohne ein neues Produkt für ein anderes Problem zu liefern.",
+   "Wartung läuft unabhängig von der Gewährleistung und wird gesondert vergütet, meist als Pauschale.",
+   "Wartung ist ein Dauerschuldverhältnis und kein einmaliger Werkvertrag; die Zuordnung ist hier vertauscht.",
+   "Der Ersatz durch eine höherwertige Variante desselben Produkts beschreibt Up-Selling, nicht die Wartung."
+  ]
+ },
+ "M07-239": {
+  "blind": "Option 0: Wiederkehrende Einnahmen und Kundenbindung. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn die laufende Pauschale bringt planbaren Umsatz und der regelmäßige Kontakt erleichtert Folgeaufträge.",
+   "Die gesetzliche Verjährung der Mängelansprüche verlängert sich durch einen Wartungsvertrag nicht automatisch auf fünf Jahre.",
+   "Abnahme und Protokoll betreffen das Projektwerk und werden durch einen späteren Wartungsvertrag nicht ersetzt.",
+   "Ein zusätzlicher Vertrag ändert die Rechtsnatur des abgeschlossenen Werkvertrags nicht, erst recht nicht in einen Kauf."
+  ]
+ },
+ "M07-240": {
+  "blind": "Option 2: Reaktionszeit höchstens 1 Stunde bei kritischen Störungen. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn Zeitgrenze und Störungsklasse sind festgelegt und lassen sich anhand der Tickets prüfen.",
+   "Ein bloßes Bemühen um schnelle Lösungen nennt keinen Zielwert und ist daher nicht nachprüfbar.",
+   "Freundlichkeit und Kompetenz sind ohne definierte Metrik und Zielwert nicht objektiv messbar.",
+   "Der Name eines Projektleiters ist eine Stammdatenangabe und keine Leistungskennzahl."
+  ]
+ },
+ "M07-241": {
+  "blind": "Option 0: Vorab vereinbarte Gutschrift auf die Servicegebühr bei Unterschreiten der zugesagten Verfügbarkeit. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn Service-Credits sind vertraglich festgelegte Gutschriften, die bei 98,9 statt 99,5 Prozent greifen.",
+   "Ein gesetzlicher Anspruch auf Service-Credits besteht nicht, sie müssen im SLA vereinbart sein.",
+   "Bei Schlechtleistung erhält der Kunde einen Nachlass; ein Bonus an den Dienstleister wäre das Gegenteil.",
+   "Service-Credits sind eine Entschädigung zugunsten des Kunden und kein Kündigungsrecht des Dienstleisters."
+  ]
+ },
+ "M07-242": {
+  "blind": "Option 2: Up-Selling (höherwertige Variante desselben Produkttyps). (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, weil dem Kunden eine leistungsfähigere und teurere Variante der genutzten Firewall angeboten wird.",
+   "Cross-Selling wäre ein ergänzendes anderes Produkt, etwa ein Backup-System, nicht dieselbe Produktart in stärker.",
+   "Ein Wartungsvertrag betreut die vorhandene Firewall laufend und verkauft kein leistungsstärkeres Modell.",
+   "Nacherfüllung ist die Mängelbeseitigung oder Neuleistung nach Gewährleistungsrecht, hier liegt kein Mangel vor."
+  ]
+ },
+ "M07-243": {
+  "blind": "Option 1: Beim Dienstvertrag ist die Tätigkeit geschuldet, nicht der Erfolg (§ 611 BGB). (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn § 611 BGB verpflichtet zur Leistung der versprochenen Dienste ohne Erfolgsgarantie.",
+   "Das Einstehen für einen abnahmefähigen Erfolg ist gerade das Merkmal des Werkvertrags nach § 631 BGB.",
+   "Die dauerhafte Eigentumsübertragung an einer Sache kennzeichnet den Kaufvertrag nach § 433 BGB.",
+   "Die zeitweise entgeltliche Gebrauchsüberlassung einer Sache ist ein Mietvertrag nach § 535 BGB."
+  ]
+ },
+ "M07-312": {
+  "blind": "Einliniensystem -> genau eine vorgesetzte Stelle (rechts 1); Mehrliniensystem -> mehrere Fachvorgesetzte (2); Stablinie -> beratende Stäbe ohne Weisungsbefugnis (3); Matrix -> zwei Dimensionen, doppelte Unterstellung (5); Sparte -> Produktlinien/Geschäftsbereiche (0). Distraktor: rechts 4.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-407": {
+  "blind": "Gewöhnliche Geschäfte: Handlungsvollmacht und Prokura; außergewöhnliche: nur Prokura; Grundstück erwerben: nur Prokura; Grundstück veräußern/belasten: keine (§ 49 Abs. 2, § 54 Abs. 2 HGB); Handelsregistereintrag: nur Prokura (§ 53 HGB).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-412": {
+  "blind": "Genau eine vorgesetzte Stelle: Einlinie, Stablinie; Mehrfachunterstellung: Mehrlinie, Matrix; nur beratende Stellen: Stablinie; zwei Gliederungsdimensionen: Matrix; langer Dienstweg: Einlinie, Stablinie; Kompetenzkonflikte: Mehrlinie, Matrix.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-415": {
+  "blind": "1 wahr, 2 wahr, 3 falsch (Gantt gehört zur Ablauf-/Projektplanung), 4 wahr, 5 falsch (beide bedingen sich gegenseitig).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-416": {
+  "blind": "Stellenbildung -> Aufbauorganisation; Organigramm -> Aufbauorganisation; zeitliche Reihenfolge -> Ablauforganisation; kritischer Pfad und Puffer -> Ablauforganisation.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-606": {
+  "blind": "Vision -> Zukunftsbild (rechts 3); Mission -> Zweck und Geschäftsfeld (4); Leitbild -> Werte und Verhalten (2); Unternehmensziele -> messbare Vorgaben (0). Distraktor: Werbeslogan (1).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-607": {
+  "blind": "(1) ökonomische, (2) ökologische, (3) soziale Nachhaltigkeit.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-700": {
+  "blind": "Richtig: 0, 2, 3. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, die Abnahme ist die körperliche Entgegennahme samt Billigung der Leistung als im Wesentlichen vertragsgemäß.",
+   "Richtig, denn nach § 634a Abs. 2 BGB läuft bei Sach- und Planungsleistungen am Bau die Mängelverjährung ab der Abnahme.",
+   "Richtig, das Protokoll dokumentiert erkannte Mängel und sichert so den Vorbehalt der Rechte nach § 640 Abs. 3 BGB.",
+   "Falsch, weil der Auftragnehmer auch nach der Abnahme für Mängel im Rahmen der Gewährleistung (§ 634 BGB) einstehen muss.",
+   "Falsch, denn nach § 640 Abs. 1 BGB darf nur wegen wesentlicher Mängel verweigert werden, kleine Mängel hindern die Abnahme nicht.",
+   "Falsch, das Protokoll belegt nur den Abnahmezustand, während Leistung und Vergütung weiter im Werkvertrag geregelt sind."
+  ]
+ },
+ "M07-704": {
+  "blind": "Richtig: 2, 4, 5. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, ein Leitbild formuliert Werte und Grundsätze als gemeinsamen Orientierungsrahmen für das Handeln.",
+   "Richtig, strategische Ziele haben einen mehrjährigen Horizont, operative meist bis zu einem Jahr.",
+   "Richtig, in der Zielhierarchie werden operative Ziele aus den übergeordneten Zielen heruntergebrochen.",
+   "Falsch, das Leitbild gibt nur allgemeine Grundsätze vor und enthält keine abteilungsbezogenen, messbaren Vereinbarungen.",
+   "Falsch, weil ein Leitbild langfristige Orientierung geben soll und nicht an die jeweilige Auftragslage angepasst wird.",
+   "Falsch, denn ohne Termin und Messgröße lässt sich die Zielerreichung nicht überprüfen (SMART-Kriterien)."
+  ]
+ }
+}
