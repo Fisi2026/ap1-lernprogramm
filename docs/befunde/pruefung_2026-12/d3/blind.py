@@ -35,6 +35,11 @@ def blind(q):
     if t=='diagramm': b['palette']=q.get('palette')
     if t=='kreuztabelle': b['zeilen']=q['zeilen']; b['spalten']=q['spalten']
     if t=='kalkulation': b['zeilen']=[[c.get('v','?') for c in z] for z in q['zeilen']]
+    if t in('netzplan','gantt'):
+        ab=q.get('abfrage') or {}
+        b['vorgaenge']=[{k:v[k] for k in ('id','name','dauer','vorgaenger') if k in v and not (k=='vorgaenger' and ab.get('abhaengigkeiten'))} for v in q['vorgaenge']]
+        for k in('gegeben','abfrage','zeitachse'):
+            if k in q: b[k]=q[k]
     if (q.get('punkteliste')): b['punkte_gesamt']='siehe Fragetext'
     return b
 K=list(F); 

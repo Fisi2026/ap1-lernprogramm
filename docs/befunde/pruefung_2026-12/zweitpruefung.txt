@@ -2826,3 +2826,42 @@ M04-912	berichtigt	Z417: Die ARP-Teilaufgabe nennt kein Betriebssystem, ip neigh
 M04-913	berichtigt	Z417: route print, netstat -an und flushdns stimmen; „route print -4“ zeigt die IPv4-Routingtabelle und zählt jetzt.
 M04-914	berichtigt	Z417: ip a, ping -c 4 und ip r stimmen; Farb- und Kurzausgabe von ip und ping -4 ergänzt.
 M04-917	berichtigt	Z417: getmac, tasklist und systeminfo stimmen; Get-Process und Get-ComputerInfo zählen jetzt.
+M01-552	bestaetigt	Z443: Klimaausfall, Backup-Strategie, Toner und Newsletter liegen je in genau einem Eisenhower-Feld; 12.08. bis 30.11. sind gut dreieinhalb Monate.
+M01-553	bestaetigt	Z443: Zwei Brände seit 1998 gegen 14 Angriffsversuche im Quartal: Häufigkeit und Schaden trennen die vier Risiken klar.
+M01-601	bestaetigt	Z443: Regeln stehen, erste Konflikte sind gelöst: Norming; Storming scheidet wegen der gelösten Konflikte aus.
+M01-602	bestaetigt	Z443: Fünf Phasen und der Ablenker „Projektbudget“ einzeln zugeordnet, keine Beschreibung passt zu zwei Phasen.
+M01-700	bestaetigt	Z443: Sequenz, feste Anforderungen und Änderungsverfahren sind richtig; „nicht einbezogen“ scheitert an den Abnahmen je Phase.
+M01-702	bestaetigt	Z443: Genehmigter Urlaub ist praktisch sicher und trifft hart, also oben rechts; die Vertretung nennt die Erklärung als Vermindern.
+M01-703	bestaetigt	Z443: 14 Stationen und 900 Clients gegen Einzelpersonen, 10 und 60 Minuten gegen Wochen: alle vier Prioritäten eindeutig.
+M01-705	bestaetigt	Z443: Nachvollziehbarkeit, Priorität und Eskalation sind richtig; Eingangsreihenfolge und Löschen widersprechen dem Zweck des Ticketsystems.
+M01-732	bestaetigt	Z443: Fehlzuordnung neuer Störungsbilder ist das typische Risiko; ein gesetzliches Verbot der Priorisierung gibt es nicht.
+M01-735	bestaetigt	Z443: Wissensdatenbank, Datenqualität, Eskalation und Auftragsverarbeitung sind nötig, Forenbeiträge allein ersetzen eigene Daten nicht.
+M01-770	bestaetigt	Z443: Gesamtpuffer 0 auf dem kritischen Weg: Jede Verspätung der Serverlieferung verschiebt das Ende, die drei Gegenaussagen sind falsch.
+M01-771	bestaetigt	Z443: Nachgerechnet: 8 − 5 = 3 Tage Puffer, 4 Tage Verzögerung ergeben 1 Tag Verschiebung; FAZ und SAZ genügen.
+M01-772	bestaetigt	Z443: Kritischer Weg, großer Puffer und Einbindung einflussreicher Beteiligter stimmen; Risiken werden laufend gepflegt.
+M01-777	bestaetigt	Z443: Steigende neu zugewiesene Sektoren: erst sichern, dann tauschen; chkdsk /r belastet die SSD vor der Sicherung.
+M01-778	bestaetigt	Z443: Wechselnde Stop-Codes ohne Auslöser sprechen für den Arbeitsspeicher; Standardtreiber auf Dauer grenzt nichts ein.
+M01-780	bestaetigt	Z443: Fehler seit dem Treiber-Update: abgesicherter Modus und Rollback; der Treiber liegt nicht im UEFI.
+M01-783	bestaetigt	Z443: Reaktionszeit meint den Beginn, Lösungszeit das Wiederherstellen; Ersatzlösung und Vertragsende stehen nicht im SLA-Satz.
+M01-784	bestaetigt	Z443: Drei gleiche Netzwerkkarten: Ausfälle sind Incidents, die gemeinsame Ursache ist das Problem nach ITIL.
+M01-787	berichtigt	Z443: Lösung stimmt; Schritt 2 nannte Kabel und Monitor und verriet damit Schritt 1.
+M01-900	bestaetigt	Z443: Rückwärtsrechnung per Skript: B 4/7, C 2/7, A 0/2; bei A zählt der kleinere SAZ von C.
+M01-901	bestaetigt	Z443: Puffer per Skript: B hat Gesamtpuffer 3 und freien Puffer 0, C 3 und 3, E 4 und 4.
+M01-902	bestaetigt	Z443: Drei Startvorgänge bei 0, kritischer Weg A-D-E-F mit 14 Tagen nachgerechnet.
+M01-903	bestaetigt	Z443: Mit C = 6 Tagen ist A-C-E-F kritisch, 11 statt 10 Tage; B und D haben 1 Tag Puffer.
+M01-950	bestaetigt	Z443: Jahrhunderthochwasser, offene Sicherheitslücke, Etikettendrucker und Pausen-WLAN liegen in vier verschiedenen Feldern.
+M01-951	bestaetigt	Z443: Kundenabrechnung ist stark interessiert, die Auswahl ist aber schon entschieden, also geringer Einfluss; die übrigen drei sind klar.
+M01-952	bestaetigt	Z443: Migration mit sechs Monaten Vorlauf, laufender Serverausfall, alte Mails und Passwort-Routine eindeutig getrennt.
+M01-953	bestaetigt	Z443: Sechs Stunden gegen 4.800 Stornos und 14 Personenmonate gegen 9 Sendungen: Nutzen und Aufwand sind messbar angegeben.
+M01-954	berichtigt	Z443: Zuordnung stimmt; die Langerklärung vertauschte Termin (Daily) und Artefakt (Product Backlog).
+M01-956	berichtigt	Z443: Lösung stimmt; Schritt 2 nannte die Störung „Problem“, obwohl Schritt 1 genau das als falsch wertet, Erklärung an die Antworten angepasst.
+M01-984	bestaetigt	Z443: Balken per Skript: C 4–5, D 8–13, E 8–10, F 14–15, G 16–17; der Beginn am Folgetag ist vorgegeben.
+M01-985	bestaetigt	Z443: Vorgänger aus dem Text eindeutig, D wartet auf die Verkabelung bis Tag 7 und läuft 8–9, E Tag 10.
+M01-986	bestaetigt	Z443: Früheste Lage nachgerechnet: B 3–6, C 3–5, D 7–8, E 9.
+M01-990	bestaetigt	Z443: 7 − 5 = 2 Tage, Gegenprobe über SEZ 11 und FEZ 9; nur ein Feld trägt den Wert.
+M01-991	bestaetigt	Z443: 8 + 3 = 11; die Felder 14 und 17 sind die typischen Verwechslungen mit FEZ und SEZ.
+M02-001	berichtigt	Z443: Polypol stimmt; die Zahl der Nachfrager fehlte in der Frage, „3–5“ Anbieter beim Oligopol war keine feste Grenze.
+M02-002	berichtigt	Z443: Verkäufermarkt mit steigenden Preisen stimmt; der Zeitraum bis 2023 war falsch, Grafikkarten wurden schon 2022 billiger.
+M02-004	bestaetigt	Z443: Vier Seiten einer Nachricht nach Schulz von Thun, jede Beschreibung passt nur zu einer Ebene.
+M02-005	berichtigt	Z443: Semantische Störung stimmt; drei Sätze der Erklärungen passten nicht zum Telefonat.
+M02-107	berichtigt	Z443: Lange Entscheidungswege stimmen; „kann ungezwungen erfolgen“ war als falsche Antwort vertretbar.

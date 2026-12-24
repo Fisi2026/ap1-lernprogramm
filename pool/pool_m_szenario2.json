@@ -243,8 +243,8 @@
     "typ": "szenario2",
     "schwierigkeit": 2,
     "frage": "Im First-Level-Support von Frielendorfer Produktionsservice geht ein Ticket ein: „Der zentrale Produktionsserver ist komplett ausgefallen, die Fertigung steht still.“",
-    "erklaerungKurz": "Hohe Auswirkung und hohe Dringlichkeit ergeben höchste Priorität. Kann der First Level die Störung nicht lösen, wird sie dokumentiert an den Second Level eskaliert – nicht geschlossen oder liegen gelassen.",
-    "erklaerungLang": "Die Priorität ergibt sich aus Auswirkung × Dringlichkeit. Ein Produktionsstillstand betrifft das gesamte Unternehmen und duldet keinen Aufschub → höchste Priorität. Ein Ausfall ist eine Störung (Incident), kein geplanter Change. Der First-Level-Support nimmt auf und löst Standardfälle; komplexe/ungelöste Störungen werden mit vollständiger Dokumentation an den Second Level eskaliert.",
+    "erklaerungKurz": "Hohe Auswirkung und hohe Dringlichkeit ergeben höchste Priorität. Kann der First Level die Störung nicht lösen, wird sie dokumentiert an den Second Level eskaliert – ohne eine Stufe zu überspringen.",
+    "erklaerungLang": "Die Priorität ergibt sich aus Auswirkung × Dringlichkeit. Ein Produktionsstillstand betrifft das gesamte Unternehmen und duldet keinen Aufschub → höchste Priorität. Ein Ausfall ist eine Störung (Incident); als Problem untersucht man die Ursache dahinter. Der First-Level-Support nimmt auf und löst Standardfälle; komplexe/ungelöste Störungen werden mit vollständiger Dokumentation an den Second Level eskaliert.",
     "verweis": "Modul 01, Abschnitt 1.3 – Support-Levels und Eskalationskriterien",
     "schritt1": {
       "frage": "Wie priorisierst bzw. kategorisierst du das Ticket?",
@@ -256,7 +256,7 @@
       "loesungIndex": 0
     },
     "schritt2": {
-      "frage": "Du kannst das Problem im First Level nicht lösen. Was ist der richtige nächste Schritt?",
+      "frage": "Du kannst den Ausfall im First Level nicht beheben. Was ist der richtige nächste Schritt?",
       "optionen": [
         "An den Second-Level-Support eskalieren und den Vorgang im Ticket dokumentieren",
         "Das Ticket direkt an den Hersteller (Third-Level-Support) übergeben, den Second Level überspringen",

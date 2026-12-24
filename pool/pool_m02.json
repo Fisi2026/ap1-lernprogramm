@@ -12,7 +12,7 @@
     "gebiet": "A1",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "Ein Systemintegrator konkurriert mit 150 anderen regionalen IT-Dienstleistern um Aufträge. Welche Marktform liegt vor?",
+    "frage": "Ein Systemintegrator konkurriert mit 150 anderen regionalen IT-Dienstleistern um die Aufträge vieler kleiner Unternehmen. Welche Marktform liegt vor?",
     "optionen": [
       "Monopol",
       "Oligopol",
@@ -22,7 +22,7 @@
     "loesungIndex": 2,
     "distraktorErklaerungen": [
       "Monopol wäre nur ein Anbieter — hier sind 151 Anbieter am Markt.",
-      "Oligopol bedeutet wenige Anbieter (3–5) — hier sind es zu viele.",
+      "Oligopol bedeutet wenige Anbieter — hier sind es 151.",
       "",
       "Ein Käufermonopol (Nachfragemonopol) setzt einen einzigen Nachfrager voraus – hier stehen vielen Anbietern auch viele Nachfrager gegenüber."
     ],
@@ -47,7 +47,7 @@
     "gebiet": "A1",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "In den Jahren 2021–2023 war die Nachfrage nach Grafikkarten und Servern sehr hoch, das Angebot knapp. Welche Marktseite dominiert, und was ist die Folge für Preise?",
+    "frage": "Im Jahr 2021 war die Nachfrage nach Grafikkarten und Servern sehr hoch, das Angebot knapp. Welche Marktseite dominiert, und was ist die Folge für Preise?",
     "optionen": [
       "Käufermarkt — Preise gehen zurück",
       "Verkäufermarkt — die Preise sinken",
@@ -62,7 +62,7 @@
       "Preise steigen, wenn das Angebot knapp ist — nicht stabil."
     ],
     "erklaerungKurz": "Verkäufermarkt entsteht, wenn Nachfrage > Angebot. Der Anbieter hat die Macht und kann Preise erhöhen.",
-    "erklaerungLang": "Bei knappem Angebot und hoher Nachfrage herrscht der Verkäufermarkt (Seller's Market).\n• Der Anbieter kann höhere Preise verlangen, weil die Käufer zum Zug kommen wollen.\n• Beispiel Chipkrise 2021–2023: Server und GPUs waren extrem knapp, die Preise stiegen deutlich.\nMerke: Wer die knappe Seite stellt, hat die Preismacht.",
+    "erklaerungLang": "Bei knappem Angebot und hoher Nachfrage herrscht der Verkäufermarkt (Seller's Market).\n• Der Anbieter kann höhere Preise verlangen, weil die Käufer zum Zug kommen wollen.\n• Beispiel Chipkrise 2021: Server und GPUs waren extrem knapp, die Preise stiegen deutlich.\nMerke: Wer die knappe Seite stellt, hat die Preismacht.",
     "verweis": "Modul 02, Abschnitt 2.1 Marktsituationen bewerten können",
     "tipp": "Wer hat bei knapper Ware die Macht: derjenige, der sie hat, oder derjenige, der sie sucht? Was macht er mit dem Preis?",
     "wissenspunkt": {
@@ -176,13 +176,13 @@
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
-      "Telefonverbindung ist laut Szenario nicht erwähnt — Problem ist der Sprachinhalt.",
+      "Von einer schlechten Verbindung steht nichts im Szenario — das Problem ist die Bedeutung der Wörter.",
       "",
       "Es geht nicht darum, wer angerufen wird, sondern um das Verständnis von Begriffen.",
-      "Lampenfieber ist in dieser Einteilung nicht vorgesehen – und im Szenario redet der Sender flüssig, nur der Empfänger versteht die Begriffe nicht."
+      "Lampenfieber ist in dieser Einteilung nicht vorgesehen – und im Szenario deutet nichts darauf hin; der Empfänger versteht die Begriffe nicht."
     ],
     "erklaerungKurz": "Semantische Störungen entstehen, wenn Sender und Empfänger unterschiedliche Bedeutungen von Wörtern haben. Fachbegriffe ohne Erklärung führen zu Missverständnissen.",
-    "erklaerungLang": "In der Beratungspraxis werden Störungen im Sender-Empfänger-Modell üblicherweise in drei Gruppen eingeteilt: technisch (schlechte Verbindung), semantisch (unklare Wortbedeutung) und organisatorisch (falsche Adressaten).\n• Hier ist die semantische Störung zentral: Fachbegriffe wie VLAN (virtuelles lokales Netzwerk) und QoS (Quality of Service) kennt der Kunde nicht.\n• Das „Ja, ja“ ist ein falsches Signal – der Kunde nickt höflich, ohne zu verstehen.\nMerke: In der IT-Beratung Fachbegriffe erklären oder in einfache Sprache übersetzen.",
+    "erklaerungLang": "In der Beratungspraxis werden Störungen im Sender-Empfänger-Modell üblicherweise in drei Gruppen eingeteilt: technisch (schlechte Verbindung), semantisch (unklare Wortbedeutung) und organisatorisch (falsche Adressaten).\n• Hier ist die semantische Störung zentral: Fachbegriffe wie VLAN (virtuelles lokales Netzwerk) und QoS (Quality of Service) kennt der Kunde nicht.\n• Das „Ja, ja“ ist ein falsches Signal – der Kunde stimmt höflich zu, ohne zu verstehen.\nMerke: In der IT-Beratung Fachbegriffe erklären oder in einfache Sprache übersetzen.",
     "verweis": "Modul 02, Abschnitt 2.3 Zielgerichtete Methoden zur Kundenberatung kennen und beurteilen können",
     "tipp": "Verfolge die Nachricht vom Sender zum Empfänger: An welcher Stelle geht sie verloren, und was löst das aus?",
     "wissenspunkt": {
@@ -1854,7 +1854,7 @@
     "optionen": [
       "B2B-Kunden kaufen überwiegend aus emotionalen Gründen (der Preis ist dabei nebensächlich)",
       "B2B-Entscheidungsprozesse sind langwieriger und mehrere Entscheidungsträger sind beteiligt, etwa Einkauf, IT-Leitung und Geschäftsführung",
-      "B2B-Kommunikation kann im ungezwungenen Ton erfolgen wie in sozialen Medien, weil sich die Beteiligten ohnehin persönlich kennen",
+      "B2B-Kommunikation erfolgt in der Regel im ungezwungenen Ton wie in sozialen Medien, weil sich die Beteiligten ohnehin persönlich kennen",
       "B2B-Zielgruppen existieren hauptsächlich online und telefonisch; ein persönlicher Kontakt ist im Geschäftskundenbereich unüblich geworden"
     ],
     "loesungIndex": 1,

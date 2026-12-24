@@ -54,7 +54,7 @@ Wenige Anbieter gegen viele Nachfrager sind das Oligopol (siehe oben). Das Monop
 - **Käufermarkt (Buyer's market):** Angebot > Nachfrage → Käufer verhandelt Preise nach unten; typisch in Rezessionen
   - IT-Beispiel: Nach Platzen der Dotcom-Blase (2000–2002), Preise für Hardware sanken
 - **Verkäufermarkt (Seller's market):** Nachfrage > Angebot → Anbieter kann höhere Preise verlangen
-  - IT-Beispiel: Chipkrise 2021–2023, Grafikkarten und Server waren knapp, Preise stiegen stark
+  - IT-Beispiel: Chipkrise 2021, Grafikkarten und Server waren knapp, Preise stiegen stark
 
 ### Zielgruppendefinition und -abgrenzung
 
