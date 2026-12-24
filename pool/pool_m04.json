@@ -12131,7 +12131,8 @@
           "art": "klasse",
           "name": [
             "PKW",
-            "Pkw"
+            "Pkw",
+            "PKWs"
           ],
           "punkte": 0.5,
           "attribute": [
@@ -12139,7 +12140,9 @@
               "name": [
                 "Sitzplätze",
                 "AnzahlSitzplätze",
-                "Sitzplatzanzahl"
+                "Sitzplatzanzahl",
+                "AnzahlDerSitzplätze",
+                "AnzahlSitze"
               ]
             }
           ]
@@ -13025,7 +13028,7 @@
       "WENN"
     ],
     "erklaerungKurz": "Die kopfgesteuerte Schleife beginnt mit SOLANGE <Bedingung> und wird mit ENDE SOLANGE abgeschlossen. Der Zähler i wird im Rumpf selbst erhöht.",
-    "erklaerungLang": "Die kopfgesteuerte (while-)Schleife prüft die Bedingung VOR jedem Durchlauf.\n• 'SOLANGE i <= 5' führt den Rumpf nur aus, solange die Bedingung wahr ist.\n• Da es keinen automatischen Zähler wie bei der FÜR-Schleife gibt, muss i im Rumpf mit 'i = i + 1' erhöht werden – sonst entsteht eine Endlosschleife.\n• Abgeschlossen wird der Block mit 'ENDE SOLANGE'.\nMerke: while prüft zuerst und braucht ein eigenes Hochzählen (i = i + 1), sonst läuft sie endlos.",
+    "erklaerungLang": "Die kopfgesteuerte (while-)Schleife prüft die Bedingung VOR jedem Durchlauf.\n• 'SOLANGE i <= 5' führt den Rumpf nur aus, solange die Bedingung wahr ist.\n• Da es keinen automatischen Zähler wie bei der FÜR-Schleife gibt, muss i im Rumpf mit 'i = i + 1' erhöht werden – sonst entsteht eine Endlosschleife.\n• Abgeschlossen wird der Block mit 'ENDE SOLANGE'.\nMerke: while prüft zuerst. Im Rumpf muss sich etwas ändern, das die Bedingung irgendwann falsch macht (hier i = i + 1), sonst läuft sie endlos.",
     "verweis": "Modul 04, Abschnitt 4.6 – Kontrollstrukturen (kopfgesteuerte Schleife)",
     "wissenspunkt": {
       "id": "M04-kontrollstrukturen",
@@ -13163,7 +13166,7 @@
       "ENDE"
     ],
     "erklaerungKurz": "Die fußgesteuerte Schleife WIEDERHOLE … BIS prüft die Bedingung erst am Ende, läuft also mindestens einmal.",
-    "erklaerungLang": "Die fußgesteuerte Schleife 'WIEDERHOLE … BIS <Bedingung>' (do-while / repeat-until) prüft die Abbruchbedingung erst am Ende.\n• Der Rumpf wird zuerst ausgeführt, dann wird die Bedingung geprüft.\n• Dadurch läuft die Schleife garantiert mindestens einmal – ideal für Eingaben, die mindestens einmal abgefragt werden müssen.\n• Hier wird so lange ein Passwort verlangt, BIS die Eingabe 'geheim' lautet.\nMerke: Fußgesteuert = mindestens ein Durchlauf, weil die Prüfung erst am Ende steht.",
+    "erklaerungLang": "Die fußgesteuerte Schleife 'WIEDERHOLE … BIS <Bedingung>' (repeat-until) prüft die Abbruchbedingung erst am Ende.\n• Der Rumpf wird zuerst ausgeführt, dann wird die Bedingung geprüft.\n• Dadurch läuft die Schleife garantiert mindestens einmal – ideal für Eingaben, die mindestens einmal abgefragt werden müssen.\n• Hier wird so lange ein Passwort verlangt, BIS die Eingabe 'geheim' lautet.\n• Auch do-while prüft am Ende, wiederholt aber, solange die Bedingung wahr ist.\nMerke: Fußgesteuert = mindestens ein Durchlauf, weil die Prüfung erst am Ende steht.",
     "verweis": "Modul 04, Abschnitt 4.6 – Kontrollstrukturen (fußgesteuerte Schleife)",
     "tipp": "Das Passwort muss einmal eingegeben sein, bevor man es prüfen kann. Überlege, wo deshalb die Bedingung steht und wann Schluss ist.",
     "wissenspunkt": {
@@ -13184,12 +13187,12 @@
     "gebiet": "A3",
     "typ": "baukasten",
     "schwierigkeit": 2,
-    "frage": "Vervollständige die Funktion, die die Fläche eines Rechtecks berechnet und den Wert zurückgibt. Setze die passenden Bausteine in die Stellen 1 und 2 ein.",
+    "frage": "Vervollständige das Unterprogramm, das die Fläche eines Rechtecks berechnet und den Wert zurückgibt. Setze die passenden Bausteine in die Stellen 1 und 2 ein.",
     "geruest": [
       "[1] flaeche(a, b)",
       "    ergebnis = a * b",
       "    [2] ergebnis",
-      "ENDE FUNKTION"
+      "ENDE"
     ],
     "ziele": [
       {
@@ -13206,10 +13209,10 @@
       "RÜCKGABE",
       "PROZEDUR",
       "AUFRUF",
-      "ENDE FUNKTION"
+      "AUSGABE"
     ],
     "erklaerungKurz": "Eine Funktion wird mit FUNKTION name(parameter) deklariert und liefert mit RÜCKGABE (return) einen Wert zurück.",
-    "erklaerungLang": "Eine Funktion kapselt eine Teilaufgabe und liefert ein Ergebnis zurück.\n• 'FUNKTION flaeche(a, b)' deklariert die Funktion mit den Parametern a und b.\n• Im Rumpf wird das Ergebnis berechnet und mit 'RÜCKGABE ergebnis' (return) an die aufrufende Stelle zurückgegeben.\n• Unterschied zur PROZEDUR: Eine Prozedur führt nur Anweisungen aus und gibt keinen Wert zurück, eine Funktion schon.\nMerke: Funktion = mit Rückgabewert (RÜCKGABE/return), Prozedur = ohne Rückgabewert.",
+    "erklaerungLang": "Eine Funktion kapselt eine Teilaufgabe und liefert ein Ergebnis zurück.\n• 'FUNKTION flaeche(a, b)' deklariert die Funktion mit den Parametern a und b.\n• Im Rumpf wird das Ergebnis berechnet und mit 'RÜCKGABE ergebnis' (return) an die aufrufende Stelle zurückgegeben.\n• Unterschied zur PROZEDUR: Eine Prozedur führt nur Anweisungen aus und gibt keinen Wert zurück, eine Funktion schon.\n• AUSGABE würde den Wert nur anzeigen, das aufrufende Programm könnte nicht damit weiterrechnen.\nMerke: Funktion = mit Rückgabewert (RÜCKGABE/return), Prozedur = ohne Rückgabewert.",
     "verweis": "Modul 04, Abschnitt 4.6 – Unterprogramme (Funktion, Rückgabewert)",
     "wissenspunkt": {
       "id": "M04-unterprogramme",
@@ -13452,7 +13455,7 @@
       ]
     ],
     "erklaerungKurz": "Die WIEDERHOLE-BIS-Schleife verdoppelt zahl in jedem Durchlauf, bis der Wert größer als 20 ist.",
-    "erklaerungLang": "In dieser fußgesteuerten Schleife wird der Rumpf mindestens einmal ausgeführt, bevor die Abbruchbedingung geprüft wird.\n• zahl startet bei 1, wird ausgegeben und danach verdoppelt: 1→2, 2→4, 4→8, 8→16, 16→32.\n• Erst wenn zahl = 32 erreicht ist, wird die Bedingung zahl > 20 wahr und die Schleife bricht ab.\nMerke: Fußgesteuert prüft erst am Ende – deshalb wird auch der Wert 32 noch erzeugt, obwohl die Grenze bei 20 liegt.",
+    "erklaerungLang": "In dieser fußgesteuerten Schleife wird der Rumpf mindestens einmal ausgeführt, bevor die Abbruchbedingung geprüft wird.\n• zahl startet bei 1, wird ausgegeben und danach verdoppelt: 1→2, 2→4, 4→8, 8→16, 16→32.\n• Erst wenn zahl = 32 erreicht ist, wird die Bedingung zahl > 20 wahr und die Schleife bricht ab.\nMerke: Geprüft wird erst nach dem Verdoppeln. Darum entsteht noch der Wert 32, ausgegeben wird er aber nicht mehr.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest: WIEDERHOLE-BIS-Schleife",
     "tipp": "Halte die Reihenfolge ein: erst ausgeben, dann verdoppeln, dann prüfen. Die Bedingung am Ende sagt, wann aufgehört wird.",
     "wissenspunkt": {
@@ -13908,7 +13911,7 @@
         "13"
       ]
     ],
-    "erklaerungKurz": "Die Fibonacci-Folge wird durch fortlaufendes Vertauschen und Addieren der Variablen a und b erzeugt.",
+    "erklaerungKurz": "In jedem Durchlauf übernimmt a den Wert von b, und b wird zur Summe aus dem alten a und dem alten b.",
     "erklaerungLang": "Die Schleife erzeugt die Fibonacci-Folge, bei der jeder Wert die Summe der beiden vorherigen ist.\n• Vor jeder Änderung wird der aktuelle Wert von a ausgegeben.\n• Danach wird a der bisherige Wert von b zugewiesen, und b erhält die Summe aus dem alten a (temp) und dem alten b.\n• So entsteht die Folge 0, 1, 1, 2, 3, 5.\nMerke: In der Fibonacci-Folge gilt: neuer Wert = Summe der beiden Vorgänger.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest: Fibonacci-Folge",
     "tipp": "Achte auf die Reihenfolge: Ausgegeben wird a vor der Änderung. Die Hilfsvariable merkt sich das alte a für die Summe.",
@@ -14177,7 +14180,7 @@
     "gebiet": "A3",
     "typ": "trace",
     "schwierigkeit": 3,
-    "frage": "Aufgabenstellung: Führe den Schreibtischtest mit verschachtelter WENN-Anweisung innerhalb der Schleife durch.",
+    "frage": "Aufgabenstellung: Führe den Schreibtischtest mit verschachtelter WENN-Anweisung innerhalb der Schleife durch. Trage beide Reste in jeder Zeile ein, auch wenn der Code den Rest bei 4 dort nicht prüft.",
     "code": [
       "Eingabe: n = 6",
       "FÜR i = 1 BIS n:",
@@ -14236,7 +14239,7 @@
     "erklaerungKurz": "Die verschachtelte WENN-Anweisung unterscheidet zwischen ungeraden Zahlen, durch 4 teilbaren Zahlen und übrigen geraden Zahlen.",
     "erklaerungLang": "Die verschachtelte Prüfung teilt die Zahlen mit MOD in drei Fälle ein: ungerade, gerade und durch 4 teilbar.\n• Zuerst wird geprüft, ob i gerade ist (i MOD 2 = 0). Ist das nicht der Fall, wird 'ungerade' ausgegeben (i = 1, 3, 5).\n• Ist i gerade, wird zusätzlich geprüft, ob i durch 4 teilbar ist (i MOD 4 = 0).\n• Trifft das zu, wird 'durch 4 teilbar' ausgegeben (i = 4); sonst 'gerade' (i = 2, 6).\nMerke: MOD 2 unterscheidet gerade/ungerade, MOD 4 prüft die Teilbarkeit durch 4.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest: Verschachtelte Bedingungen",
-    "tipp": "Prüfe von außen nach innen: erst den Rest bei 2, und nur wenn er 0 ist, den Rest bei 4.",
+    "tipp": "Prüfe von außen nach innen: Den Rest bei 4 fragt der Code nur ab, wenn der Rest bei 2 gleich 0 ist. Ausrechnen sollst du ihn trotzdem immer.",
     "wissenspunkt": {
       "id": "M04-schreibtischtest",
       "naehe": "kern"
@@ -14464,7 +14467,8 @@
             {
               "name": [
                 "TrainerNr",
-                "TrainerID"
+                "TrainerID",
+                "Trainernummer"
               ],
               "schluessel": true,
               "punkte": 0.5
@@ -14476,7 +14480,8 @@
           "art": "entitaet",
           "name": [
             "Raum",
-            "Kursraum"
+            "Kursraum",
+            "Räume"
           ],
           "punkte": 1
         }
@@ -14568,7 +14573,8 @@
           "id": "tour",
           "art": "entitaet",
           "name": [
-            "Tour"
+            "Tour",
+            "Touren"
           ],
           "punkte": 1,
           "attribute": [
@@ -15450,6 +15456,166 @@
     },
     "erklaerungKurz": "Wird zuerst die höhere Schwelle geprüft, reicht eine Kette. Wird zuerst >= 100 geprüft, muss >= 500 darin verschachtelt sein oder als eigene Prüfung danach folgen.",
     "alternativ": [
+      {
+        "art": "folge",
+        "kinder": [
+          {
+            "art": "anweisung",
+            "text": "Eingabe betrag",
+            "id": "b1",
+            "punkte": 0.5
+          },
+          {
+            "art": "wenn",
+            "bed": "betrag >= 100",
+            "ja": [
+              {
+                "art": "anweisung",
+                "text": "rabatt := 5",
+                "id": "b5",
+                "punkte": 1
+              },
+              {
+                "art": "wenn",
+                "bed": "betrag >= 500",
+                "ja": [
+                  {
+                    "art": "anweisung",
+                    "text": "rabatt := 10",
+                    "id": "b3",
+                    "punkte": 1
+                  }
+                ],
+                "nein": [],
+                "id": "b2",
+                "punkte": 1
+              }
+            ],
+            "nein": [
+              {
+                "art": "anweisung",
+                "text": "rabatt := 0",
+                "id": "b6",
+                "punkte": 1
+              }
+            ],
+            "id": "b4",
+            "punkte": 1
+          },
+          {
+            "art": "anweisung",
+            "text": "Ausgabe betrag * (100 - rabatt) / 100",
+            "id": "b7",
+            "punkte": 0.5
+          }
+        ]
+      },
+      {
+        "art": "folge",
+        "kinder": [
+          {
+            "art": "anweisung",
+            "text": "Eingabe betrag",
+            "id": "b1",
+            "punkte": 0.5
+          },
+          {
+            "art": "anweisung",
+            "text": "rabatt := 0",
+            "id": "b6",
+            "punkte": 1
+          },
+          {
+            "art": "wenn",
+            "bed": "betrag >= 100",
+            "ja": [
+              {
+                "art": "anweisung",
+                "text": "rabatt := 5",
+                "id": "b5",
+                "punkte": 1
+              },
+              {
+                "art": "wenn",
+                "bed": "betrag >= 500",
+                "ja": [
+                  {
+                    "art": "anweisung",
+                    "text": "rabatt := 10",
+                    "id": "b3",
+                    "punkte": 1
+                  }
+                ],
+                "nein": [],
+                "id": "b2",
+                "punkte": 1
+              }
+            ],
+            "nein": [],
+            "id": "b4",
+            "punkte": 1
+          },
+          {
+            "art": "anweisung",
+            "text": "Ausgabe betrag * (100 - rabatt) / 100",
+            "id": "b7",
+            "punkte": 0.5
+          }
+        ]
+      },
+      {
+        "art": "folge",
+        "kinder": [
+          {
+            "art": "anweisung",
+            "text": "rabatt := 0",
+            "id": "b6",
+            "punkte": 1
+          },
+          {
+            "art": "anweisung",
+            "text": "Eingabe betrag",
+            "id": "b1",
+            "punkte": 0.5
+          },
+          {
+            "art": "wenn",
+            "bed": "betrag >= 100",
+            "ja": [
+              {
+                "art": "anweisung",
+                "text": "rabatt := 5",
+                "id": "b5",
+                "punkte": 1
+              },
+              {
+                "art": "wenn",
+                "bed": "betrag >= 500",
+                "ja": [
+                  {
+                    "art": "anweisung",
+                    "text": "rabatt := 10",
+                    "id": "b3",
+                    "punkte": 1
+                  }
+                ],
+                "nein": [],
+                "id": "b2",
+                "punkte": 1
+              }
+            ],
+            "nein": [],
+            "id": "b4",
+            "punkte": 1
+          },
+          {
+            "art": "anweisung",
+            "text": "Ausgabe betrag * (100 - rabatt) / 100",
+            "id": "b7",
+            "punkte": 0.5
+          }
+        ]
+      },
       {
         "art": "folge",
         "kinder": [

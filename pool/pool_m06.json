@@ -2732,7 +2732,7 @@
       }
     ],
     "erklaerungKurz": "Die Matrix trennt nach Wahrscheinlichkeit und Schadenshöhe: der zwölf Jahre alte Switch ist selten und teuer (vermeiden oder übertragen), Phishing ist häufig und teuer (sofort behandeln), die 400-Euro-Kaffeemaschine selten und billig (akzeptieren), vergessene Kennwörter häufig und billig (vermindern).",
-    "erklaerungLang": "Die Einordnung verlangt zwei Urteile je Fall, nicht eines – deshalb ist die Aufgabe Stufe 4.\n• Backup im selben Raum und alter Switch: Der Schaden wäre existenziell, der Eintritt aber unwahrscheinlich. Solche Risiken werden vermieden (Backup außer Haus lagern, Ersatzgerät vorhalten) oder übertragen, etwa auf eine Versicherung – „ist noch nie passiert“ ist keine Maßnahme.\n• Phishing ohne Schulung und offene Fernwartungszugänge mit geteiltem Kennwort: beides passiert regelmäßig und kann teuer werden. Das gehört sofort behandelt.\n• Die zerstörte Kaffeemaschine ist der Lehrbuchfall für Akzeptanz: geringer Schaden, geringe Wahrscheinlichkeit.\n• Vergessene Kennwörter sind häufig, aber billig – hier lohnt keine große Maßnahme; man vermindert den Aufwand mit Standardmitteln (Selbstbedienungs-Reset).\nMerke: Nicht die Schadenshöhe allein entscheidet und auch nicht die Häufigkeit allein – erst beide zusammen ergeben die Maßnahme.",
+    "erklaerungLang": "Die Einordnung verlangt zwei Urteile je Fall, nicht eines – deshalb ist die Aufgabe Stufe 4.\n• Backup im selben Raum und alter Switch: Der Schaden wäre existenziell, der Eintritt aber unwahrscheinlich. Solche Risiken werden vermieden oder übertragen, etwa auf eine Versicherung; ein Backup außer Haus und ein Ersatzgerät begrenzen zusätzlich den Schaden – „ist noch nie passiert“ ist keine Maßnahme.\n• Phishing ohne Schulung und offene Fernwartungszugänge mit geteiltem Kennwort: Phishing-Mails kommen wöchentlich, die offenen Zugänge kann jeder mit dem alten Kennwort nutzen. Beides kann teuer werden. Das gehört sofort behandelt.\n• Die zerstörte Kaffeemaschine ist der Lehrbuchfall für Akzeptanz: geringer Schaden, geringe Wahrscheinlichkeit.\n• Vergessene Kennwörter sind häufig, aber billig – hier lohnt keine große Maßnahme; man vermindert den Aufwand mit Standardmitteln (Selbstbedienungs-Reset).\nMerke: Nicht die Schadenshöhe allein entscheidet und auch nicht die Häufigkeit allein – erst beide zusammen ergeben die Maßnahme.",
     "verweis": "Modul 06, Abschnitt 6.3 – Risikoanalyse und Risikomatrix",
     "tipp": "Stelle je Fall zwei getrennte Fragen: Wie oft kommt es vor, und wie teuer wird es? Erst beide Antworten zusammen ergeben das Feld."
   },
@@ -3663,9 +3663,9 @@
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
-      "Damit wäre das LAN für jeden Verbindungsaufbau aus dem Internet offen; die Standardregel steht dahinter und wird nie mehr erreicht.",
+      "Damit wäre das LAN für jeden Verbindungsaufbau aus dem Internet offen; die Standardregel steht dahinter und wird für diesen Verkehr nicht mehr erreicht.",
       "",
-      "Ohne das Schlussverbot wäre alles erlaubt, auch jeder Zugriff von außen; die Antworten wären nur ein Nebeneffekt.",
+      "Ohne das Schlussverbot entscheidet die Voreinstellung: Entweder bleiben die Antworten gesperrt, oder alles ist erlaubt, auch jeder Zugriff von außen.",
       "Ein Application-Level-Gateway prüft bis Schicht 7 und baut eigene Verbindungen auf; es löst das Problem nicht über Schicht 3 und 4."
     ],
     "erklaerungKurz": "Ein zustandsloser Paketfilter kennt keine Verbindung. Nur Stateful Inspection lässt Antworten auf erlaubte, von innen aufgebaute Verbindungen durch, ohne von außen etwas zu öffnen.",
@@ -3776,7 +3776,7 @@
       "Eine eingehende Regel für „ShareIt“ mit der Aktion Blockieren anlegen, weil eingehende Regeln auch den Verkehr nach außen sperren.",
       "Die Regeln zentral per Gruppenrichtlinie verteilen, damit Benutzer sie nicht abschalten oder aufweichen können.",
       "Port 443 ausgehend für alle Programme sperren, weil „ShareIt“ nur über diesen Port ins Internet kommt.",
-      "Im öffentlichen Netzwerkprofil gelten die strengsten Regeln; die Notebooks sind im Café dadurch zusätzlich geschützt.",
+      "Die Blockierregel auch für das öffentliche Netzwerkprofil aktivieren, damit sie im Café-WLAN gilt.",
       "Auf die Personal Firewall verzichten, weil die Netzwerk-Firewall am Router Programme erkennt und einzeln sperrt."
     ],
     "loesungIndizes": [
@@ -3792,8 +3792,8 @@
       "",
       "Der Router steht im Betrieb und schützt im Café nicht. Welches Programm sendet, sieht zuverlässig nur die Personal Firewall auf dem Notebook."
     ],
-    "erklaerungKurz": "Richtig sind die ausgehende Blockierregel für das Programm, die zentrale Verteilung per Gruppenrichtlinie und das strenge öffentliche Netzwerkprofil für Cafés.",
-    "erklaerungLang": "Die Personal Firewall kennt Programme und lässt sich zentral steuern.\n• Programm sperren: eine ausgehende Regel mit dem Programmpfad und der Aktion Blockieren; der Browser bleibt unberührt.\n• Zentral: Die IT setzt die Regeln per Gruppenrichtlinie, damit Benutzer sie nicht abschalten oder aufweichen.\n• Im öffentlichen Netzwerkprofil (Café-WLAN) gelten die strengsten Regeln.\nMerke: Programm sperren = ausgehende Regel mit Blockieren; die Netzwerk-Firewall kennt keine Programme.",
+    "erklaerungKurz": "Richtig sind die ausgehende Blockierregel für das Programm, die zentrale Verteilung per Gruppenrichtlinie und die Geltung der Regel auch im öffentlichen Netzwerkprofil für Cafés.",
+    "erklaerungLang": "Die Personal Firewall kennt Programme und lässt sich zentral steuern.\n• Programm sperren: eine ausgehende Regel mit dem Programmpfad und der Aktion Blockieren; der Browser bleibt unberührt.\n• Zentral: Die IT setzt die Regeln per Gruppenrichtlinie, damit Benutzer sie nicht abschalten oder aufweichen.\n• Im Café-WLAN gilt das öffentliche Netzwerkprofil. Es sperrt vor allem Verbindungen von außen, darum muss die ausgehende Regel auch dort aktiv sein.\nMerke: Programm sperren = ausgehende Regel mit Blockieren; die Netzwerk-Firewall kennt keine Programme.",
     "verweis": "Modul 06, Abschnitt 6.4 – Personal Firewall konfigurieren",
     "tipp": "Achte auf die Richtung der Verbindung und darauf, wer die Regel ändern kann. Prüfe auch, ob andere Programme mitbetroffen wären."
   },
@@ -3829,7 +3829,7 @@
       "Jan ist im Gebäude berechtigt; nicht der Zutritt ist die Ursache, sondern die Berechtigung auf dem Ordner."
     ],
     "erklaerungKurz": "Jan darf sich anmelden (Zugang), aber der Ordner ist falsch berechtigt (Zugriff). Die Ursache liegt in den Berechtigungen, nicht in Login oder Gebäudezutritt.",
-    "erklaerungLang": "Zugang und Zugriff sind zwei verschiedene Kontrollen.\n• Zugang (Access Control): Wer kommt an das System? Der Login ist hier in Ordnung, ebenso der Zutritt zum Gebäude mit der Ausweiskarte.\n• Zugriff (Authorization): Wer darf welche Daten nutzen? Der Ordner „Gehälter“ ist für Jan zu offen.\n• Die Ursache behebt, wer die Berechtigungen (ACL, Rollen) nach dem Prinzip der minimalen Rechte anpasst.\nMerke: Zugang ist das Türschloss zum System, Zugriff der Schlüssel zum einzelnen Aktenschrank.",
+    "erklaerungLang": "Zugang und Zugriff sind zwei verschiedene Kontrollen.\n• Zugang (Authentifizierung): Wer kommt an das System? Der Login ist hier in Ordnung, ebenso der Zutritt zum Gebäude mit der Ausweiskarte.\n• Zugriff (Authorization): Wer darf welche Daten nutzen? Der Ordner „Gehälter“ ist für Jan zu offen.\n• Die Ursache behebt, wer die Berechtigungen (ACL, Rollen) nach dem Prinzip der minimalen Rechte anpasst.\nMerke: Zugang ist das Türschloss zum System, Zugriff der Schlüssel zum einzelnen Aktenschrank.",
     "verweis": "Modul 06, Abschnitt 6.4 – Zugangs- vs. Zugriffskontrolle",
     "tipp": "Verfolge Jans Weg: Gebäude, Anmeldung, Ordner. An welcher Stelle durfte er etwas, das er nicht dürfen sollte?"
   },
@@ -3887,7 +3887,7 @@
     "schwierigkeit": 4,
     "frage": "Die Hellweger Elektrotechnik GmbH betreibt ein netzwerkbasiertes IDS (Intrusion Detection System) am Spiegelport vor der Firewall, auf der Seite zum Internet. Es meldet täglich 1.200 Alarme; 1.140 davon betreffen Verkehr, den die Firewall ohnehin abweist. Die IT prüft jeden Alarm etwa 2 Minuten lang. Auch Angriffe über den erlaubten Port 443 sollen erkannt werden. Welche Aussage zur Platzierung des Sensors ist richtig?",
     "optionen": [
-      "Hinter der Firewall blieben nur die Alarme zu Verkehr, den die Firewall durchgelassen hat, also 60 Alarme mit rund 2 Stunden Prüfaufwand statt 40 Stunden – und Angriffe über Port 443 blieben sichtbar.",
+      "Hinter der Firewall blieben nur die Alarme zu Verkehr, den die Firewall durchgelassen hat, also 60 Alarme mit rund 2 Stunden Prüfaufwand statt 40 Stunden – und den erlaubten Verkehr über Port 443 sähe der Sensor weiterhin.",
       "Hinter der Firewall bliebe die Zahl auf 60 Alarme mit rund 2 Stunden Prüfaufwand, doch Angriffe über Port 443 wären dort nicht mehr erkennbar, weil die Firewall bereits alle Angriffe abgewiesen hat.",
       "Der Platz vor der Firewall ist richtig, weil das IDS dort die meisten Alarme meldet; der Prüfaufwand von rund 40 Stunden täglich belegt, dass die Angriffserkennung besonders gründlich arbeitet.",
       "Hinter der Firewall sänke der Prüfaufwand auf rund 12 Minuten täglich für die 6 durchgelassenen Alarme, und Angriffe über Port 443 blieben für das IDS weiterhin vollständig sichtbar."
@@ -4037,11 +4037,11 @@
     "id": "M06-085",
     "typ": "mehrfach",
     "schwierigkeit": 4,
-    "frage": "Die Warsteiner Tiefbau GmbH schützt ihr Netz mit einer Firewall (Port 443 zum Webserver erlaubt), einem netzwerkbasierten IDS (Intrusion Detection System) in der DMZ (Demilitarisierte Zone) und Virenscannern auf den Büro-PCs. An einem Tag geschieht Folgendes: Ein Angreifer sucht von einer Adresse aus viele verschiedene Ports ab, ein weiterer Angriff läuft über Port 443 gegen den Webserver, und ein Mitarbeiter öffnet einen Anhang mit Schadsoftware. Welche Aussagen treffen zu? (Mehrere Antworten richtig)",
+    "frage": "Die Warsteiner Tiefbau GmbH schützt ihr Netz mit einer Firewall (Port 443 zum Webserver erlaubt), einem netzwerkbasierten IDS (Intrusion Detection System) in der DMZ (Demilitarisierte Zone) und Virenscannern auf den Büro-PCs. An einem Tag geschieht Folgendes: Ein Angreifer sucht von einem übernommenen Server in der DMZ aus viele verschiedene Ports der Nachbarserver ab, ein weiterer Angriff läuft über Port 443 gegen den Webserver, und ein Mitarbeiter öffnet einen Anhang mit Schadsoftware. Welche Aussagen treffen zu? (Mehrere Antworten richtig)",
     "optionen": [
       "Das IDS meldet die Suche über viele Ports als Portscan, blockiert sie aber nicht selbst",
       "Der Angriff über Port 443 passiert die Firewall, weil die Verbindung erlaubt ist; das IDS kann ihn melden",
-      "Die Schadsoftware im Anhang findet der Virenscanner in der Datei auf dem Rechner",
+      "Für die Schadsoftware im Anhang ist der Virenscanner zuständig, er prüft Dateien auf dem Rechner",
       "Das IDS blockiert den Portscan und die Verbindung über Port 443 selbstständig, sobald es sie erkennt",
       "Mit dem IDS in der DMZ ist die Firewall überflüssig, weil es jeden Verkehr nach Regeln zulässt oder sperrt",
       "Der Virenscanner verhindert den Portscan, weil er den Netzverkehr zum Webserver überwacht"

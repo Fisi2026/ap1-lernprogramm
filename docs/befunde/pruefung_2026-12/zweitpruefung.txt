@@ -3361,3 +3361,42 @@ M04-752	berichtigt	Z432: Alle drei falschen Antworten widersprachen mit ihrer Be
 M04-800	bestaetigt	Z432: Musterlösung mit 4,5 von 4,5 Punkten gemessen, Akteure und Linien folgen direkt aus dem Text.
 M04-801	bestaetigt	Z432: Musterlösung 6 von 6, verdrehter extend-Pfeil verliert gemessen einen Punkt.
 M04-872	bestaetigt	Z432: Neun Schreibweisen der Bedingungen gemessen, richtige zählen voll; vertauschte Bedingungen siehe fuer_c.md.
+M04-873	berichtigt	Z433: Schreibweisen PKWs, AnzahlSitze und AnzahlDerSitzplätze gemessen, sie kosteten Punkte und zählen jetzt voll.
+M04-901	bestaetigt	Z433: Schleife mit n=4 nachgerechnet: 1, 3, 6, 10, Ausgabe jeweils gleich der Summe.
+M04-902	bestaetigt	Z433: Von x=10 aus 7, 4, 1 nachgerechnet; bei 1 > 2 endet die Schleife nach genau drei Zeilen.
+M04-907	bestaetigt	Z433: 5 x 2 x 80 = 800 EUR nachgerechnet; die 400-EUR-Variante und die Ablehnung sind nicht vertretbar.
+M04-924	berichtigt	Z433: Schritt 1 nannte „IP-Konfiguration“ und damit fast den Befehl ipconfig, die Frage umschreibt es jetzt.
+M04-926	berichtigt	Z433: Der Nachsatz zu ff02::1 behauptete, nicht alle Geräte zu belasten; alle vier richtigen Aussagen halten.
+M04-928	berichtigt	Z433: Fehlererklärung 4 bestritt eine Anforderung, die laut Frage im Lastenheft steht; der Weg über die Änderung hält.
+M04-931	bestaetigt	Z433: Alle Bausteine durchprobiert: nur FÜR mit summe = summe + i liefert 55; SOLANGE passt syntaktisch nicht zu 'i = 1 BIS 10'.
+M04-932	bestaetigt	Z433: WENN, SONST, ENDE WENN ist die einzige Belegung; DANN steht bereits in Zeile 1 und SOLANGE ergäbe keine Verzweigung.
+M04-933	berichtigt	Z433: Merksatz verlangte allgemein ein Hochzählen, M04-902 zählt aber herunter; Bausteine eindeutig.
+M04-934	bestaetigt	Z433: FÜR und ENDE FÜR sind gesetzt durch 'SCHRITT -1' und den Zählbereich; SOLANGE und WIEDERHOLE passen syntaktisch nicht zu 'i = 10 BIS 1'.
+M04-935	bestaetigt	Z433: WENN oder SONST an Stelle 1 ergeben mit nur einem ENDE WENN keine gültige Struktur; SONST WENN und SONST sind eindeutig.
+M04-936	berichtigt	Z433: do-while war mit BIS gleichgesetzt, obwohl die Bedingung umgekehrt ist; WIEDERHOLE und BIS bleiben eindeutig.
+M04-937	berichtigt	Z433: FUNKTION stand in Frage, Schlusszeile und einem weiteren Baustein; jetzt entscheidet nur der Rückgabewert.
+M04-941	bestaetigt	Z433: 5! Zeile für Zeile nachgerechnet (1, 2, 6, 24, 120); Ausgabe liegt in der Schleife und stimmt je Zeile mit produkt überein.
+M04-943	berichtigt	Z433: Merksatz gab der Fußsteuerung die Schuld an der 32, SOLANGE zahl <= 20 erzeugt sie nachgerechnet ebenso.
+M04-944	bestaetigt	Z433: Minimumsuche über i=2..5 nachgerechnet (3, 3, 2, 2); die Einrückung legt die Ausgabe in jeden Durchlauf, die Erklärung passt zu jedem Vergleich.
+M04-945	bestaetigt	Z433: Maximumsuche über i=2..5 nachgerechnet (8, 8, 10, 10); Startwert, Indexbasis und Ausgabestelle sind angegeben.
+M04-946	bestaetigt	Z433: Sechs Durchläufe mit MOD 2 nachgerechnet (Zähler 0,1,1,2,2,3); Ausgabe steht außerhalb der Bedingung, also in jeder Zeile.
+M04-947	bestaetigt	Z433: 173 mit MOD 10 und DIV 10 nachgerechnet (3/17, 7/1, 1/0); die Spalte zahl zeigt den Wert nach der Division, was der Codereihenfolge entspricht.
+M04-948	bestaetigt	Z433: Subtraktionsschleife mit 24 und 18 nachgerechnet (6/18, 6/12, 6/6); Ausgabeform und Schleifenende passen.
+M04-950	berichtigt	Z433: Kurzerklärung sprach vom Vertauschen, der Code schiebt nur weiter und addiert; sechs Zeilen nachgerechnet.
+M04-951	bestaetigt	Z433: Ziffern 6, 5, 4 mit Summen 6, 11, 15 und Restzahlen 45, 4, 0 nachgerechnet; alle Erklärungssätze passen zum Code.
+M04-952	bestaetigt	Z433: Summen 10, 30, 60, 100 und Mittelwerte 10, 15, 20, 25 nachgerechnet; Index ab 1 ist angegeben.
+M04-953	bestaetigt	Z433: Drei Vergleiche nachgerechnet (Tausch, kein Tausch, Tausch), Endliste 2,5,1,8; Eingabeformat steht im Fragetext.
+M04-955	berichtigt	Z433: Bei ungeradem i prüft der Code den Rest bei 4 nie, die Frage sagt jetzt, dass er trotzdem einzutragen ist.
+M04-958	berichtigt	Z433: „Räume“ bekam gemessen 0,64 und „Trainernummer“ 0,93, beide zählen jetzt voll.
+M04-959	berichtigt	Z433: „Touren“ aus dem Fragetext bekam gemessen 0,21 und zählt jetzt voll; Min-Max je Seite stimmt.
+M04-960	bestaetigt	Z433: Alle fünf Bausteine an beiden Stellen probiert; nur FÜR und die Multiplikation ergeben n!.
+M04-964	bestaetigt	Z433: Alle Bausteine an beiden Stellen probiert; nur SONST WENN und SONST ergeben mit dem einen ENDE WENN eine gültige Kette.
+M04-965	bestaetigt	Z433: Verschachtelung nachgespielt (100 Ausgaben); SOLANGE mit 'j = 1 BIS 10' und die Ausgaben i + j bzw. j ergeben keine Einmaleins-Tabelle.
+M04-970	bestaetigt	Z433: Maximumsuche über Index 1 bis 9 durchdacht; 'werte[i] = maximum' und 'maximum = i' liefern kein richtiges Maximum, die Minimum-Aussage in der Erklärung stimmt.
+M04-972	bestaetigt	Z433: Abbruchlogik geprüft: nur BIS passt zur vorgegebenen Gültigkeitsbedingung, SOLANGE würde sie umkehren; die Lücke 1 ist deren Negation.
+M04-974	berichtigt	Z433: Erst 5 %, darin mit 10 % überschreiben bekam 0,83; drei Fassungen ergänzt und bei 99, 100, 499, 500 € nachgerechnet.
+M04-993	bestaetigt	Z433: Schleife nachgerechnet (BIS 4 ergibt 10, BIS 5 ergibt 15); keine andere sinnvolle Einzelzeilen-Korrektur gefunden.
+M04-994	bestaetigt	Z433: Beide gleichlautenden Zuweisungen und die Bedingung einzeln angegriffen; nur die Änderung im DANN-Zweig liefert 15.
+M04-997	bestaetigt	Z433: Alle vier ipconfig-Schalter gegen die zwei Aufgaben geprüft; nur /displaydns zeigt lediglich an, Zonenkoordinaten passen zum SVG.
+M04-998	bestaetigt	Z433: Ping-Ziele je Schritt verglichen: Schritt 4 wiederholt die Gateway-Adresse aus Schritt 3, die Schritte 1 bis 3 passen.
+M04-999	bestaetigt	Z433: Netzzugehörigkeit aller Adressen mit /24 geprüft: nur das Gateway 192.168.30.254 liegt außerhalb des Verwaltungsnetzes.

@@ -630,7 +630,7 @@ eine **USV**, nicht das RAID.
 | Kontrollart | Frage | Beispiel | Maßnahme |
 |---|---|---|---|
 | **Zutritt** (physisch) | Wer kommt in Gebäude und Räume? | Eingang, Serverraum | Ausweiskarte, Schlüssel, Pförtner |
-| **Zugang** (Access Control) | Wer kommt an das System? | Login am PC | Passwort, PIN, Biometrie, 2FA |
+| **Zugang** (Authentication) | Wer kommt an das System? | Login am PC | Passwort, PIN, Biometrie, 2FA |
 | **Zugriff** (Authorization) | Wer darf welche Daten nutzen? | Dateiberechtigungen, DB-Rollen | ACL (Access Control List: Liste am Ordner, wer was darf), RBAC (Role-Based Access Control: Rechte hängen an Rollen wie „Buchhaltung“, Personen bekommen nur die Rolle) |
 
 **Merksatz:** Zutritt ist die Tür zum Gebäude, Zugang die Anmeldung am System, Zugriff der Schlüssel zum einzelnen Aktenschrank (den Daten)!

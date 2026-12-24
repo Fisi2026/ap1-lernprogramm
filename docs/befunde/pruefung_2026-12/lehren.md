@@ -220,3 +220,5 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **GPL: „nur wer ändert und verteilt“** (Z431: M04-312): Auch unveränderte Weitergabe verlangt den Quellcode (Kurs 04, 4.4). Poolweit gesucht („geändert weitergibt“, „geänderten Version“): sonst nur M04-Sätze ohne „nur“, die stimmen.
 - **Fehlersuche mit zwei Zeilen, die sich gegenseitig ausschließen** (Z432: M04-516): Beide sind als Fehler vertretbar, solange der Fragetext nicht sagt, was gewollt ist. Poolweit noch nicht nachgesucht.
 - **Zusatz in einer falschen Antwort ist manchmal Absicht** (Z432: M04-401 „Link-Local“): Er hält sie länger als die richtigen; ohne ihn wird `suite.sh didaktik` rot. Vor dem Streichen Längen messen.
+- **Mehrzahl aus dem Fragetext fehlt im Diagramm** (Z433: M04-958 „Räume“, M04-959 „Touren“): Zweiter Fall nach M04-871. Poolweit noch nicht nachgesucht.
+- **Schlusszeile eines Gerüsts nennt den gesuchten Baustein** (Z433: M04-937 „ENDE FUNKTION“): Bei jedem Baukasten die festen Zeilen auf Lösungswörter prüfen. In den 12 Baukästen dieses Pakets sonst nicht, poolweit noch nicht nachgesucht.
