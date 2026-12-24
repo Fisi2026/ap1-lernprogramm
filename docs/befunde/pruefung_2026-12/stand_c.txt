@@ -84,7 +84,7 @@ KZ3	Kontrolle	fertig	1	voller check.sh samt Bau v2/, Falsch-Probe, beide Testsae
 EF1	Endpruefung	fertig	1	30 absichtliche Fehler in eine Wegwerf-Kopie, Trefferquote der Pruefungen messen (Abschnitt 11)	30 Fehler eingepflanzt, 28 gefunden: Fragen automatisch 3, Pruefer 14 von 15; Code automatisch 11, Pruefer 14 von 15; 4 Luecken mit Tests geschlossen, 5 Fragen berichtigt
 EA1	Endpruefung	fertig	1	Frischer Pruefer 1: ganzer geaenderter Code (Abschnitt 11)	4 frische Prüfer über 195 Dateien: 22 Funde, keiner schwer, keine Sicherheitslücke; 21 behoben, 28 neue Tests, 1 Entscheidung offen (Themen in der Simulation)
 EP1	Endpruefung	fertig	1	Alles durchspielen am PC: jeder Bereich, jeder Fragetyp, jeder Knopf (Abschnitt 11)	Alles am PC durchgespielt: 28 Fragetypen, alle Bereiche, 4 Prüfungen, 167 weitere Fragen; 26 Funde (10 Fehler, 16 störend), 2 davon Abbruchgründe (Zeit mit Einheit zählt falsch), alle für KE2; nichts geändert
-KE2	Kontrolle	offen	1	Abschnitt 5 ganz: Funde der Endpruefung aus fuer_c.md einarbeiten, v2/ neu bauen, geaenderte Stellen erneut durchspielen	-
+KE2	Kontrolle	offen	2	Abschnitt 5 ganz: Funde der Endpruefung aus fuer_c.md einarbeiten, v2/ neu bauen, geaenderte Stellen erneut durchspielen	-
 LG1	Livegang	offen	0	Probe fuer den Livegang, Plan in Teilschritten, Rueckweg, Checkliste danach: livegang.md (Abschnitt 10, 11)	-
 FS1	Freigabe	offen	0	Freigabeseite freigabe.html mit vorher und nachher, oben Ampel je Bereich (Abschnitt 8, 11)	-
 X19	Kontrolle	offen	0	voller check.sh samt Bau v2/, Rot beheben, Ampel und BERICHT.md abschliessen	-
