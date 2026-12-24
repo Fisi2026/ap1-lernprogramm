@@ -201,3 +201,5 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Zusammengesetzte Zeit als Ergebnis** (Z419: M07-986, M07-989, M07-990, M07-997): „21 min 36 s“ statt „21,6 min“ liest das Ergebnisfeld nicht. Steht in `fuer_c.md`; bei Zeitrechnungen immer mitmessen.
 - **Netzplan ohne Startpunkt, Nachtrag** (Z423: M01-902, M01-903, M01-904, M01-987): Die Suche in Z422 hatte den Typ `netzplan` nicht erfasst. Jetzt alle 8 Fragen dieses Typs gelesen und die vier ohne Startwert ergänzt.
 - **Falsche Antwort mit „wenn“** (Z423: M02-030): „170 EUR Vorsprung, wenn man … addiert“ ist als Bedingung wahr. Als Behauptung mit „weil“ schreiben. Poolweit noch nicht nachgesucht.
+- **Nur die richtige Antwort zeigt den Rechenweg in Stufen, die falsche nennt ihren Fehler in Klammern** (Z424: M02-770): Bei Rechenfragen mit Auswahl alle Antworten gleich bauen, Ergebnis zuerst. Poolweit noch nicht nachgesucht.
+- **„Welcher …?“ ohne „der genannten“** (Z424: M03-013): Bei Höchstwerten und Neuestem prüfen, ob außerhalb der Auswahl etwas Besseres existiert. Poolweit noch nicht nachgesucht.

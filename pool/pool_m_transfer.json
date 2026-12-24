@@ -676,17 +676,17 @@
     "rechner": true,
     "frage": "Ein Lieferant nennt für Material einen Listenpreis von 1.000 EUR. Zierenberger Materialhandel erhält 10 % Rabatt und nutzt 2 % Skonto; hinzu kommen 50 EUR Bezugskosten (Fracht). Wie hoch ist der Bezugspreis (Einstandspreis)?",
     "optionen": [
-      "Zieleinkaufspreis 900 EUR (−10 %), abzüglich 2 % Skonto = 882 EUR, plus 50 EUR Bezugskosten = 932 EUR.",
-      "1.000 EUR − 10 % − 2 % + 50 EUR = 930 EUR (Rabatt und Skonto beide vom Listenpreis).",
-      "1.000 EUR + 10 % + 2 % + 50 EUR = 1.170 EUR.",
-      "Der Bezugspreis ist der Listenpreis 1.000 EUR; Rabatte werden erst in der Nachkalkulation berücksichtigt."
+      "932 EUR: 1.000 EUR − 100 EUR Rabatt − 18 EUR Skonto + 50 EUR Bezugskosten",
+      "930 EUR: 1.000 EUR − 100 EUR Rabatt − 20 EUR Skonto + 50 EUR Bezugskosten",
+      "1.170 EUR: 1.000 EUR + 100 EUR Rabatt + 20 EUR Skonto + 50 EUR Bezugskosten",
+      "1.000 EUR: Rabatt, Skonto und Bezugskosten zählen erst in der Nachkalkulation"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
       "Skonto wird vom bereits rabattierten Zieleinkaufspreis (900 EUR) berechnet, nicht vom vollen Listenpreis.",
       "Rabatt und Skonto werden abgezogen, nicht addiert.",
-      "Rabatte und Skonti gehören in die Bezugskalkulation, nicht erst in die Nachkalkulation."
+      "Rabatt, Skonto und Bezugskosten gehören in die Bezugskalkulation, nicht erst in die Nachkalkulation."
     ],
     "erklaerungKurz": "1.000 EUR − 10 % = 900 EUR; 900 EUR − 2 % = 882 EUR; + 50 EUR Bezugskosten = 932 EUR Bezugspreis.",
     "erklaerungLang": "Rechenweg der Bezugskalkulation (Reihenfolge beachten): Listeneinkaufspreis 1.000 EUR, minus 10 % Rabatt = 900 EUR Zieleinkaufspreis; davon 2 % Skonto (18 EUR) abziehen = 882 EUR Bareinkaufspreis; plus 50 EUR Bezugskosten (Fracht/Verpackung) = 932 EUR Bezugspreis (Einstandspreis). Wichtig ist die Reihenfolge: erst Rabatt, dann Skonto – Skonto wird nie vom vollen Listenpreis gerechnet. Diese Aufgabe bereitet die spätere Soll-Ist-/Nachkalkulation vor, in der der kalkulierte Bezugspreis (Soll) mit den tatsächlichen Kosten (Ist) verglichen wird.",
@@ -710,7 +710,7 @@
     "gebiet": "A2",
     "typ": "mehrfach",
     "schwierigkeit": 3,
-    "frage": "Welche Aussagen zur Kopplung von Bezugskalkulation und Soll-Ist-/Nachkalkulation sind korrekt? (Mehrere Antworten richtig)",
+    "frage": "Welche Aussagen zur Bezugskalkulation und zur Nachkalkulation (Soll-Ist-Vergleich) sind korrekt? (Mehrere Antworten richtig)",
     "optionen": [
       "Der kalkulierte Bezugspreis (Soll) wird später mit den tatsächlichen Beschaffungskosten (Ist) verglichen.",
       "Eine Abweichung mit Ist < Soll bedeutet, dass die Beschaffung günstiger war als geplant.",

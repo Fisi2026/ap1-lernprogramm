@@ -117,7 +117,7 @@
     "gebiet": "A2",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Ein Unternehmen wählt zwischen zwei Festplatten: Festplatte A hat 10.000 U/min und eine Zugriffszeit von 3 ms; Festplatte B ist eine SSD mit 100.000 IOPS. Welche Aussage ist richtig?",
+    "frage": "Ein Unternehmen wählt zwischen zwei Festplatten: Festplatte A hat 10.000 U/min und eine Zugriffszeit von 7 ms; Festplatte B ist eine SSD mit 100.000 IOPS. Welche Aussage ist richtig?",
     "optionen": [
       "Festplatte A (HDD) ist schneller, da 10.000 U/min höher ist.",
       "Festplatte B ist schneller, weil eine SSD mit höherer Drehzahl arbeitet als die HDD.",
@@ -132,7 +132,7 @@
       "Der Unterschied zwischen HDD und SSD ist extrem messbar und praktisch bedeutsam."
     ],
     "erklaerungKurz": "SSDs arbeiten ohne bewegliche Teile und erzielen daher deutlich kürzere Zugriffszeiten und höhere IOPS (Ein-/Ausgabeoperationen pro Sekunde) als HDDs.",
-    "erklaerungLang": "SSDs (Solid State Drives) haben keine rotierenden Platten und keinen Schreib-/Lesekopf.\n• Zugriffszeiten im Mikrosekundenbereich; HDDs brauchen allein fürs Positionieren des Kopfes mehrere Millisekunden.\n• IOPS (Input/Output Operations Per Second) = Ein-/Ausgabeoperationen pro Sekunde: 100.000 IOPS einer SSD gegen wenige Hundert einer HDD.\nMerke: U/min und Zugriffszeit sind HDD-Kenngrößen, IOPS zeigt die SSD-Stärke.",
+    "erklaerungLang": "SSDs (Solid State Drives) haben keine rotierenden Platten und keinen Schreib-/Lesekopf.\n• Zugriffszeiten im Mikrosekundenbereich; HDDs brauchen allein fürs Positionieren des Kopfes mehrere Millisekunden.\n• IOPS (Input/Output Operations Per Second) = Ein-/Ausgabeoperationen pro Sekunde: 100.000 IOPS einer SSD gegen wenige Hundert einer HDD.\nMerke: U/min gibt es nur bei HDDs; Zugriffszeit und IOPS gelten für beide und zeigen die Stärke der SSD.",
     "verweis": "Modul 03, Abschnitt 3.1, Hardwareprodukte (Datenspeicher)",
     "tipp": "Überlege, wie jede der beiden Festplatten auf ihre Daten zugreift und was die Angaben U/min und IOPS jeweils messen.",
     "wissenspunkt": {
@@ -1006,7 +1006,7 @@
     "gebiet": "A2",
     "typ": "mc",
     "schwierigkeit": 1,
-    "frage": "Welcher WLAN-Standard bietet die höchste theoretische Datenrate?",
+    "frage": "Welcher der genannten WLAN-Standards bietet die höchste theoretische Datenrate?",
     "optionen": [
       "IEEE 802.11n",
       "IEEE 802.11ac",

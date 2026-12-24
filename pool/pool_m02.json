@@ -4401,7 +4401,7 @@
     "paare": [
       [
         "Direkter Vertrieb",
-        "Hersteller vermarktet und verkauft direkt an Endkunden; hohe Margen, volle Kontrolle, aber hohe Kosten"
+        "Hersteller verkauft mit eigenem Personal an Endkunden; hohe Margen, volle Kontrolle, aber hohe Kosten"
       ],
       [
         "Distributor",
@@ -4413,11 +4413,11 @@
       ],
       [
         "Indirekter Vertrieb",
-        "Hersteller nutzt Distributoren, Reseller, Systemhäuser als Zwischenhändler"
+        "Hersteller erreicht Endkunden nur über Zwischenhändler, die einen Teil der Marge behalten"
       ],
       [
         "Multi-Channel-Vertrieb",
-        "Kombination mehrerer Kanäle (direkt, Online, Distributoren, Marktplätze) zur maximalen Abdeckung"
+        "Verkauf zugleich über Außendienst, Webshop, Großhandel und Marktplätze zur maximalen Abdeckung"
       ]
     ],
     "extra": [
@@ -5701,7 +5701,7 @@
     "schwierigkeit": 4,
     "frage": "Auf dem Dateiserver der Gersfelder Steuerkanzlei PartG erscheint nachts diese Meldung: \"Warning: Disk space low (< 5% free). Backup failed.\" Der Azubi bestellt daraufhin eine größere Festplatte und hakt das Ticket ab. Wie ist sein Vorgehen zu beurteilen?",
     "optionen": [
-      "Er hat die Ursache behandelt, aber die Folge übersehen: Solange das Backup fehlgeschlagen ist, gibt es von dieser Nacht keine Sicherung. Der Ausfall muss gemeldet und der Lauf nachgeholt werden.",
+      "Er geht zwar die Ursache an, übersieht aber die Folge: Solange das Backup fehlgeschlagen ist, gibt es von dieser Nacht keine Sicherung. Der Ausfall muss gemeldet und der Lauf nachgeholt werden.",
       "Sein Vorgehen ist vollständig: Mit mehr Speicherplatz entfällt die Warnung, und der nächste turnusmäßige Lauf sichert die Daten ohnehin wieder mit. Ein gesondertes Nachholen ist deshalb entbehrlich.",
       "Sein Vorgehen ist falsch, weil \"Warning\" in englischen Meldungen die niedrigste Stufe bezeichnet: Eine Meldung dieser Stufe ist rein informativ und rechtfertigt weder eine Bestellung noch ein Ticket.",
       "Sein Vorgehen ist richtig, weil die zweite Zeile lediglich die erste wiederholt: \"Backup failed\" ist die englische Standardform für eine Platzwarnung und meldet keinen eigenständigen Vorfall."
@@ -5714,7 +5714,7 @@
       "Falsch: Es sind zwei Aussagen. Die erste nennt die Ursache, die zweite die eingetretene Folge."
     ],
     "erklaerungKurz": "Die Meldung enthält zwei Aussagen: knapper Speicherplatz (Ursache) und fehlgeschlagenes Backup (Folge). Wer nur die Platte tauscht, behebt die Ursache und lässt die Sicherungslücke stehen.",
-    "erklaerungLang": "Englische Meldungen bündeln oft Ursache und Folge in zwei knappen Sätzen — beide sind zu lesen.\n• \"Disk space low (< 5% free)\" nennt die Ursache: weniger als fünf Prozent freier Speicher.\n• \"Backup failed\" nennt die Folge: Der Sicherungslauf ist abgebrochen. Von dieser Nacht existiert keine Sicherung.\n• Die größere Platte beseitigt die Ursache für die Zukunft. Die entstandene Lücke schließt sie nicht.\n• Richtig ist beides: Platz schaffen ODER erweitern, den Lauf nachholen und den Ausfall dokumentieren.\nMerke: Zwei Sätze, zwei Sachverhalte — wer nur den ersten behandelt, hat die Hälfte des Tickets erledigt.",
+    "erklaerungLang": "Englische Meldungen bündeln oft Ursache und Folge in zwei knappen Sätzen — beide sind zu lesen.\n• \"Disk space low (< 5% free)\" nennt die Ursache: weniger als fünf Prozent freier Speicher.\n• \"Backup failed\" nennt die Folge: Der Sicherungslauf ist abgebrochen. Von dieser Nacht existiert keine Sicherung.\n• Die größere Platte beseitigt die Ursache für die Zukunft. Die entstandene Lücke schließt sie nicht.\n• Richtig ist beides: mehr Platz schaffen und dazu den Lauf nachholen und den Ausfall melden.\nMerke: Zwei Sätze, zwei Sachverhalte — wer nur den ersten behandelt, hat die Hälfte des Tickets erledigt.",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
     "tipp": "Übersetze beide Sätze der Meldung getrennt. Halte dann dagegen, was der Azubi getan hat.",
     "wissenspunkt": {
