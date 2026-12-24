@@ -3284,3 +3284,42 @@ M04-025	bestaetigt	Z429: Austausch, Switch-Neustart und Neuinstallation greifen 
 M04-027	bestaetigt	Z429: Ist-Zustand, Anforderungen und Rahmen sind Sache des Kunden; Servermodelle, Stundensätze und Tabellen kommen vom Auftragnehmer.
 M04-031	berichtigt	Z429: Nur die Lösung endete nicht auf „können“ und fiel dadurch auf.
 M04-032	berichtigt	Z429: Der Satz konnte auch Kundenvorgabe sein, und zwei Antworten nannten das Lastenheft.
+M04-120	berichtigt	Z431: Lizenz endet mit der Laufzeit, nicht mit der Kündigung; Satz zum Anpassen von LibreOffice eingeschränkt.
+M04-122	berichtigt	Z431: „was“ und „wie“ standen im Fragetext, jetzt wird nur der Ablauf zwischen Kunde und Dienstleister beschrieben.
+M04-123	bestaetigt	Z431: Interne Anpassung ohne Pflicht, Weitergabe an den Kunden mit Quellcode; die drei falschen Antworten widersprechen der GPL.
+M04-124	berichtigt	Z431: 2^3 = 8, also /19 nachgerechnet; zwei Antworten widersprachen dem Fragetext und zeigen jetzt echte Rechenirrtümer.
+M04-125	bestaetigt	Z431: Maske .192 lässt 6 Hostbits, 62 nutzbare Adressen für 70 Geräte; auch das falsch begründete Nein scheidet klar aus.
+M04-126	bestaetigt	Z431: Verkauf ist nach GPL erlaubt, Quellcode bleibt Pflicht; Verzicht des Käufers und Zurückhalten sind nicht vorgesehen.
+M04-127	berichtigt	Z431: Antworten erklärten sich selbst, jetzt nur noch die vier Namen; Fragetext ohne den Wortlaut der Lösung.
+M04-129	bestaetigt	Z431: 21,75 braucht eine Gleitkommazahl; der Hinweis auf decimal bei Geld in der Erklärung stimmt.
+M04-134	bestaetigt	Z431: SLAAC: Präfix vom Router, Interface-ID vom Client; DHCPv6 mit Broadcast gibt es nicht.
+M04-201	berichtigt	Z431: Lastenheft als Vertragsanlage war vertretbar, gefragt ist jetzt nach der freigegebenen Beschreibung der Lösung.
+M04-202	berichtigt	Z431: „Ersteller: Auftragnehmer“ im Satz verriet die zweite Lücke.
+M04-203	berichtigt	Z431: Alle vier Antworten nennen jetzt Problem und Befehl; ping 8.8.8.8 widerlegt IP-Adresse und Gateway.
+M04-204	berichtigt	Z431: ifconfig zeigt weder Gateway noch DHCP-Status; rechte Seite ohne die Wörter der linken neu gefasst.
+M04-205	bestaetigt	Z431: Eindeutig und nicht leer; fortlaufende Nummer und ein einziges Feld sind keine Pflicht.
+M04-207	bestaetigt	Z431: Adresse, Maske, Gateway und DNS; MAC-Adresse und Passwort kommen nie vom DHCP-Server.
+M04-208	bestaetigt	Z431: Der Spieler überlebt sein Team, also leere Raute beim Ganzen; Dreieck und gestrichelte Linie bedeuten anderes.
+M04-209	bestaetigt	Z431: {abstract} verhindert Objekte; die Antwort mit einem Objekt je Lauf beschreibt das Singleton.
+M04-210	bestaetigt	Z431: Reihenfolge Sichtbarkeit, Name, Typ stimmt; {static, final} folgt dem Katalog und bleibt.
+M04-211	berichtigt	Z431: Der Name der Schnittstelle stand in spitzen Klammern, die einen Stereotyp kennzeichnen.
+M04-214	berichtigt	Z431: Python übersetzt in Bytecode, darum nennt die falsche Antwort jetzt ausdrücklich Maschinencode.
+M04-215	berichtigt	Z431: „für Windows-Automatisierung“ verriet PowerShell; Nachinstallieren von Bash ist jetzt ausgeschlossen.
+M04-218	bestaetigt	Z431: Drei Objektdateien ohne Linker ergeben kein Programm; erneutes Übersetzen ändert daran nichts.
+M04-219	berichtigt	Z431: Fehlererklärung „an eine Sprache gebunden“ war zu pauschal, .NET kennt mehrere Sprachen.
+M04-220	bestaetigt	Z431: numpy ist eine Bibliothek, Django ein Framework, das Zusammenfügen heißt Binden; je Lücke nur ein passendes Wort.
+M04-221	berichtigt	Z431: Falsche Antworten erfanden Logo, Ausdruck und Speicherung; jetzt nur Grundsätze und genug Angaben im Text.
+M04-223	bestaetigt	Z431: Klasse und Objekt, das WAS und die Wiederverwendung treffen zu; C, Pascal und Bash stehen für prozedural.
+M04-232	bestaetigt	Z431: alias, doskey und ~/.bashrc; die übrigen Befehle setzen Rechte, legen Ordner an oder zeigen Prozesse.
+M04-239	berichtigt	Z431: „Programm ist zweitrangig“ widerlegte sich selbst; die neue Linux-Antwort scheitert erst am Schneideprogramm.
+M04-240	bestaetigt	Z431: Xcode nur unter macOS, Domäne nur mit Pro, Scanner vieler Hersteller mit Android; iOS bleibt übrig.
+M04-241	berichtigt	Z431: Office-Dateien vor dem Umstieg zu prüfen ist sinnvoll, die falsche Antwort war vertretbar und ist ersetzt.
+M04-300	berichtigt	Z431: Dass Request und Acknowledge fehlen, steht jetzt im Fragetext statt nur in der Lösung.
+M04-302	bestaetigt	Z431: Vier Lücken zu Ersteller und Leitfrage; „technische Umsetzung“ ist die einzige passende Ergänzung.
+M04-304	berichtigt	Z431: „Vertragsbestandteil“ passte auch zum Lastenheft; neu ist die Freigabe durch den Kunden.
+M04-305	berichtigt	Z431: „ohne Rücksprache“ und „mündlich“ verrieten die falschen Antworten; Bardenhagen ist der Kunde, nicht der Verfasser.
+M04-307	berichtigt	Z431: Der Fremdschlüssel steht in der eigenen Tabelle und verweist auf die andere; der Satz sagte es anders.
+M04-308	bestaetigt	Z431: Zwischentabelle mit zwei Fremdschlüsseln; ein Fremdschlüssel allein ergibt höchstens 1:n.
+M04-310	bestaetigt	Z431: Copyleft bei Weitergabe; Verkauf ohne Quellcode träfe auf MIT zu, nicht auf die GPL.
+M04-311	bestaetigt	Z431: Fünf Lizenzmodelle, jedes Merkmal passt genau einmal; Freeware ist kostenlos, aber nicht offen.
+M04-312	berichtigt	Z431: Erklärung sagte, nur geänderte Weitergabe löse Pflichten aus; auch die unveränderte verlangt den Quellcode.

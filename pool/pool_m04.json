@@ -4659,7 +4659,7 @@
     "schwierigkeit": 3,
     "frage": "Die Sassenhagen Planungsbüro GmbH nutzt eine proprietäre Diagramm-Software (MS Visio) für Ablauf- und Netzpläne, lizenziert über Microsoft 365 Enterprise. Nun erwägt die Geschäftsführung eine Migration zu LibreOffice Draw (Open Source). Welche RECHTLICHEN Aspekte sind zu beachten?",
     "optionen": [
-      "Microsoft 365-Lizenzen sind an Nutzer gebunden und enden mit der Kündigung. LibreOffice Draw ist kostenfrei und unter MPL 2.0 und LGPLv3 quelloffen; wer die Software nur einsetzt und nicht weitergibt, muss nichts offenlegen. Rechtlich unproblematisch.",
+      "Microsoft 365-Lizenzen sind an Nutzer gebunden und enden nach der Kündigung mit der Laufzeit. LibreOffice Draw ist kostenfrei und unter MPL 2.0 und LGPLv3 quelloffen; wer die Software nur einsetzt und nicht weitergibt, muss nichts offenlegen. Rechtlich unproblematisch.",
       "Microsoft 365 kann nicht gekündigt werden, weil die Lizenzen beim Kauf dauerhaft erworben werden und lebenslang gelten. Ein Wechsel auf ein anderes Produkt wäre erst nach dem Ablauf der offiziellen Supportphase möglich, also frühestens in mehreren Jahren.",
       "LibreOffice Draw ist nicht lizenzfrei: Für den gewerblichen Einsatz ist ein kostenpflichtiges Abonnement je Arbeitsplatz erforderlich, das jährlich verlängert werden muss.",
       "Die Migration ist rechtlich verboten, weil in Microsoft-365-Verträgen ein Wechsel zu konkurrierenden Produkten während der Laufzeit ausgeschlossen wird."
@@ -4671,8 +4671,8 @@
       "LibreOffice ist vollständig kostenlos und Open Source.",
       "Die Migration ist rechtlich zulässig; Kompatibilität ist die praktische Herausforderung."
     ],
-    "erklaerungKurz": "Microsoft 365-Lizenzen laufen monatlich oder jährlich und enden mit der Kündigung. LibreOffice steht unter MPL 2.0 / LGPLv3: Eine Offenlegungspflicht entsteht erst beim Weitergeben veränderter Software – reines Nutzen im Betrieb löst sie nicht aus. Rechtlich unproblematisch.",
-    "erklaerungLang": "Bei der Migration sind drei Dinge zu klären: die Kündbarkeit des Abos, die Open-Source-Lizenz und die Dateikompatibilität.\n• EULA/Lizenzaspekt: Microsoft 365 Enterprise ist eine Subskription (Abo-Lizenz). Sie endet mit dem Ablauf der vereinbarten Laufzeit – bei einem Jahresvertrag zum Laufzeitende, bei monatlicher Laufzeit zum Monatsende. Der Wechsel ist zulässig, die vereinbarte Kündigungsfrist ist aber einzuhalten (EULA = End User License Agreement, Endnutzer-Lizenzvertrag). Ein Abo ist etwas anderes als Pay-per-Use: Beim Abo steht der Betrag je Zeitraum fest, bei Pay-per-Use richtet er sich nach der tatsächlichen Nutzung, etwa nach Rechenzeit oder Zahl der Transaktionen.\n• LibreOffice-Lizenz: MPL 2.0 (Mozilla Public License) / LGPLv3 (Lesser General Public License) – der Quellcode ist offen, die Lizenzen sind aber weniger restriktiv als die GPL (GNU General Public License). Sassenhagen darf LibreOffice frei nutzen und sogar anpassen, ohne Änderungen zu veröffentlichen.\n• Datenaspekt: Die vorhandenen Visio-Zeichnungen müssen konvertiert werden (*.vsdx bzw. *.vsd zu *.odg) und nach der Umwandlung geprüft werden.\n• LibreOffice Draw bietet einen Visio-Importfilter, aber keine 100% Kompatibilität – Tests sind erforderlich.\nMerke: Rechtlich ist die Migration unproblematisch, praktisch braucht es Konvertierung und Schulung.",
+    "erklaerungKurz": "Microsoft 365-Lizenzen laufen monatlich oder jährlich und enden nach der Kündigung mit der Laufzeit. LibreOffice steht unter MPL 2.0 / LGPLv3: Eine Offenlegungspflicht entsteht erst beim Weitergeben veränderter Software – reines Nutzen im Betrieb löst sie nicht aus. Rechtlich unproblematisch.",
+    "erklaerungLang": "Bei der Migration sind drei Dinge zu klären: die Kündbarkeit des Abos, die Open-Source-Lizenz und die Dateikompatibilität.\n• EULA/Lizenzaspekt: Microsoft 365 Enterprise ist eine Subskription (Abo-Lizenz). Sie endet mit dem Ablauf der vereinbarten Laufzeit – bei einem Jahresvertrag zum Laufzeitende, bei monatlicher Laufzeit zum Monatsende. Der Wechsel ist zulässig, die vereinbarte Kündigungsfrist ist aber einzuhalten (EULA = End User License Agreement, Endnutzer-Lizenzvertrag). Ein Abo ist etwas anderes als Pay-per-Use: Beim Abo steht der Betrag je Zeitraum fest, bei Pay-per-Use richtet er sich nach der tatsächlichen Nutzung, etwa nach Rechenzeit oder Zahl der Transaktionen.\n• LibreOffice-Lizenz: MPL 2.0 (Mozilla Public License) / LGPLv3 (Lesser General Public License) – der Quellcode ist offen, die Lizenzen sind aber weniger restriktiv als die GPL (GNU General Public License). Sassenhagen darf LibreOffice frei nutzen und sogar anpassen, ohne Änderungen zu veröffentlichen, solange die angepasste Fassung im eigenen Betrieb bleibt.\n• Datenaspekt: Die vorhandenen Visio-Zeichnungen müssen konvertiert werden (*.vsdx bzw. *.vsd zu *.odg) und nach der Umwandlung geprüft werden.\n• LibreOffice Draw bietet einen Visio-Importfilter, aber keine 100% Kompatibilität – Tests sind erforderlich.\nMerke: Rechtlich ist die Migration unproblematisch, praktisch braucht es Konvertierung und Schulung.",
     "verweis": "Modul 04, Abschnitt 4.4: Lizenzmodelle und EULA",
     "tipp": "Trenne zwei Fragen: Welcher Art ist die bisherige Lizenz und wie lange gilt sie? Und wann stellt eine freie Lizenz Bedingungen an dich?",
     "wissenspunkt": {
@@ -4756,7 +4756,7 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Die Brinkmann Elektrotechnik GmbH möchte ihre Lagerverwaltung ablösen. Die Geschäftsführung hat beschrieben, was das neue System leisten soll; ein IT-Dienstleister soll nun festlegen, wie es umgesetzt wird. Welche Aussage zu Lastenheft und Pflichtenheft trifft zu?",
+    "frage": "Die Brinkmann Elektrotechnik GmbH möchte ihre Lagerverwaltung ablösen. Die Geschäftsführung schickt ein Dokument mit ihren Wünschen an mehrere IT-Dienstleister. Der beauftragte Dienstleister legt später ein eigenes Dokument vor, das der Kunde freigibt. Welche Aussage zu Lastenheft und Pflichtenheft trifft zu?",
     "optionen": [
       "Das Lastenheft nennt, was gefordert ist; das Pflichtenheft des Dienstleisters beschreibt, wie umgesetzt wird, und ist Vertragsbestandteil",
       "Das Pflichtenheft erstellt der Auftraggeber und legt fest, was er braucht; das Lastenheft schreibt der Dienstleister als Lösungsvorschlag",
@@ -4831,15 +4831,15 @@
     "frage": "Die Tiedemann Druckerei GmbH teilt das Netz 172.20.0.0/16 in 8 gleich große Abteilungsnetze. Ein Azubi rechnet: „8 Subnetze, also /16 + 8 = /24.“ Wo liegt der Fehler?",
     "optionen": [
       "Es werden nicht 8, sondern 3 Bits geliehen (2^3 = 8); richtig ist daher /16 + 3 = /19.",
-      "Es genügen 2 geliehene Bits, weil 4 Subnetze reichen (2^2 = 4); richtig wäre daher ein /18.",
-      "Die Rechnung stimmt; falsch ist nur die Hostzahl, denn ein /24 bietet 254 Adressen je Netz.",
+      "Die 8 muss abgezogen werden, weil das Präfix beim Teilen kleiner wird; richtig ist /16 − 8 = /8.",
+      "Nur der Rechenweg ist falsch, das /24 stimmt: Zwischen /16 und /24 liegen 8 Bits, also 8 Netze.",
       "Es werden 4 Bits geliehen, erstes und letztes Subnetz sind nicht nutzbar; richtig wäre daher /20."
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Mit 2 Bits entstehen nur 4 Subnetze (2^2); für 8 Subnetze sind 3 Bits nötig.",
-      "Ein /24 würde 2^8 = 256 Subnetze erzeugen, nicht 8; der Ansatz selbst ist falsch, nicht nur die Hostzahl.",
+      "Beim Teilen wird das Präfix größer, nicht kleiner; ein /8 wäre ein viel größeres Netz als das /16.",
+      "8 geliehene Bits ergeben 2^8 = 256 Subnetze, nicht 8; auch das Ergebnis /24 ist also falsch.",
       "Auch das erste und letzte Subnetz sind nutzbar; für 8 Subnetze genügen 3 Bits, mit 4 Bits entstünden 16."
     ],
     "erklaerungKurz": "Das Präfix steigt um die Zahl der geliehenen Bits, nicht um die der Subnetze: 2^3 = 8, also /16 + 3 = /19.",
@@ -4935,12 +4935,12 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 1,
-    "frage": "Auf einem Rechner laufen mehrere Programme gleichzeitig. Welche der vier klassischen Hauptaufgaben eines Betriebssystems legt fest, welcher Prozess welchen Bereich des Arbeitsspeichers (RAM, Random Access Memory) bekommt?",
+    "frage": "Auf einem Rechner laufen mehrere Programme gleichzeitig. Jedes bekommt im RAM (Random Access Memory) seinen eigenen Bereich und kann nicht in den eines anderen schreiben. Welche der vier klassischen Hauptaufgaben eines Betriebssystems sorgt dafür?",
     "optionen": [
-      "Die Speicherverwaltung teilt jedem Prozess einen eigenen Bereich des Arbeitsspeichers (RAM) zu",
-      "Die Prozessverwaltung entscheidet, welcher Prozess wann den Prozessor nutzen und dabei rechnen darf",
-      "Die Geräteverwaltung bindet Peripherie wie Drucker, USB-Geräte und Grafik über Treiber an das System an",
-      "Die Dateiverwaltung ordnet Ordner, Dateien und Zugriffsrechte auf der Festplatte"
+      "Die Speicherverwaltung",
+      "Die Prozessverwaltung",
+      "Die Geräteverwaltung",
+      "Die Dateiverwaltung"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -5259,7 +5259,7 @@
     "gebiet": "A1",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "Welches Dokument ist Vertragsbestandteil zwischen Auftraggeber und Auftragnehmer, und wer erstellt es?",
+    "frage": "Welches Dokument beschreibt die vereinbarte Lösung und wird mit der Freigabe durch den Kunden verbindlicher Vertragsbestandteil, und wer erstellt es?",
     "optionen": [
       "Das Lastenheft — erstellt vom Auftraggeber (Kunde). Es enthält die Anforderungen und dient als Grundlage für die Angebote der einzelnen Anbieter.",
       "Das Pflichtenheft — erstellt vom Auftragnehmer (Dienstleister, Entwickler). Es ist bindend und Basis für Kostenschätzung und Projektplan.",
@@ -5271,7 +5271,7 @@
       "Das Lastenheft ist Basis für das Angebot, aber nicht automatisch Vertragsbestandteil (kann sich ändern).",
       "",
       "Sie sind nicht gleichwertig — das Pflichtenheft ist die verbindliche Beschreibung der Lösung.",
-      "Schriftlichkeit ist in Projekten kritisch; mündliche Absprachen führen zu Konflikten."
+      "Schriftlichkeit ist in Projekten entscheidend; mündliche Absprachen führen zu Konflikten."
     ],
     "erklaerungKurz": "Pflichtenheft ist der Vertragsbestandteil und wird vom Auftragnehmer auf Basis des Lastenhefts erstellt.",
     "erklaerungLang": "Vertragsbestandteil ist das Pflichtenheft – erstellt vom Auftragnehmer, unterschrieben vom Auftraggeber.\n• Zuerst schreibt die Geschäftsführung des Kunden das Lastenheft (WAS): ‚Wir brauchen ein ERP-System für Lagerverwaltung, Auftragsmanagement und Finanzbuchhaltung.‘ (ERP = Enterprise Resource Planning, Planung der Unternehmensressourcen)\n• Dann liest ein IT-Dienstleister das Lastenheft und antwortet mit dem Pflichtenheft (WIE): ‚Wir implementieren SAP S/4HANA mit den genannten Modulen. Infrastruktur: Cloudgehostet bei AWS. Zeitrahmen: 6 Monate. Kosten: 75.000 EUR.‘ (AWS = Amazon Web Services, ein Cloud-Anbieter)\n• Der Kunde unterschreibt das Pflichtenheft – erst dadurch wird es Vertragsbestandteil.\n• Weicht die Implementierung vom Pflichtenheft ab, führt das zu Nachbesserungen oder Schadensersatz.\nMerke: Das Lastenheft bleibt Referenzdokument, ist aber nicht direkt bindend – bindend ist das Pflichtenheft.",
@@ -5294,7 +5294,7 @@
     "gebiet": "A1",
     "typ": "dropdown",
     "schwierigkeit": 1,
-    "frage": "Das ___ beschreibt WAS gefordert ist (Ersteller: ___ ), das ___ beschreibt WIE umgesetzt wird (Ersteller: Auftragnehmer).",
+    "frage": "Das ___ beschreibt, WAS gefordert ist, und wird vom ___ erstellt. Das ___ beschreibt, WIE es umgesetzt wird.",
     "luecken": [
       {
         "optionen": [
@@ -5324,8 +5324,8 @@
         "loesung": 1
       }
     ],
-    "erklaerungKurz": "Lastenheft (WAS) von Kunde, Pflichtenheft (WIE) von Dienstleister.",
-    "erklaerungLang": "Das Lastenheft beschreibt in Kundensprache das WAS, das Pflichtenheft in Fachsprache das WIE.\n• Lastenheft (Auftraggeber): beschreibt Probleme, Ziele, Anforderungen, Budget und Zeithorizont – kundenfreundlich, nicht technisch.\n• Beispiel Lastenheft: ‚Der Maschinenpark soll online überwacht werden, damit der Schichtleiter jederzeit Status und Fehler sieht.‘\n• Pflichtenheft (Auftragnehmer): die technische Konkretisierung.\n• Beispiel Pflichtenheft: ‚Wir installieren einen MQTT-Broker auf einem Server, Sensoren an jede Maschine, Dashboard in HTML5, Anbindung an bestehende ERP.‘ (MQTT = Message Queuing Telemetry Transport, ein sparsames Protokoll für Sensordaten; HTML = Hypertext Markup Language, Sprache für Webseiten; ERP = Enterprise Resource Planning)\nMerke: Das Pflichtenheft zeigt, dass der Auftragnehmer das Lastenheft verstanden und eine Lösung erarbeitet hat.",
+    "erklaerungKurz": "Lastenheft (WAS) vom Kunden, Pflichtenheft (WIE) vom Dienstleister.",
+    "erklaerungLang": "Das Lastenheft beschreibt in Kundensprache das WAS, das Pflichtenheft in Fachsprache das WIE.\n• Lastenheft (Auftraggeber): beschreibt Probleme, Ziele, Anforderungen, Budget und Zeithorizont – kundenfreundlich, nicht technisch.\n• Beispiel Lastenheft: ‚Der Maschinenpark soll online überwacht werden, damit der Schichtleiter jederzeit Status und Fehler sieht.‘\n• Pflichtenheft (Auftragnehmer): die technische Konkretisierung.\n• Beispiel Pflichtenheft: ‚Wir installieren einen MQTT-Broker auf einem Server, Sensoren an jede Maschine, Dashboard in HTML5, Anbindung an das bestehende ERP-System.‘ (MQTT = Message Queuing Telemetry Transport, ein sparsames Protokoll für Sensordaten; HTML = Hypertext Markup Language, Sprache für Webseiten; ERP = Enterprise Resource Planning)\nMerke: Das Pflichtenheft zeigt, dass der Auftragnehmer das Lastenheft verstanden und eine Lösung erarbeitet hat.",
     "verweis": "Modul 04, Abschnitt 4.1 – Dokumenten-Rollen",
     "wissenspunkt": {
       "id": "M04-lasten-pflichtenheft",
@@ -5349,15 +5349,15 @@
     "optionen": [
       "DNS-Auflösungsproblem. Nächster Befehl: nslookup www.seite.de oder dig www.seite.de",
       "Eine Firewall blockiert die Webseite. Nächster Befehl: tracert www.seite.de",
-      "Der Mitarbeiter hat die Adresse der Webseite schlicht falsch eingetippt",
-      "Es handelt sich um ein lokales Problem des PCs (kein Netzwerkproblem)"
+      "Der PC hat keine gültige IP-Adresse. Nächster Befehl: ipconfig /renew",
+      "Das Standardgateway antwortet nicht. Nächster Befehl: arp -a"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
       "tracert www.seite.de braucht selbst die Namensauflösung und scheitert genauso. Eine Firewall erklärt nicht, dass der Name nicht gefunden wird.",
-      "Auch der ping des Helpdesks findet den Host nicht. Ein Tippfehler im Browser erklärt das nicht.",
-      "ping 8.8.8.8 antwortet: Netzwerkkarte, IP-Adresse und Gateway des PCs arbeiten. Es fehlt nur die Namensauflösung."
+      "ping 8.8.8.8 bekommt Antwort aus dem Internet. Ohne gültige IP-Adresse ginge das nicht.",
+      "Der Weg zu 8.8.8.8 führt über das Gateway. Weil ping 8.8.8.8 klappt, leitet es Pakete weiter."
     ],
     "erklaerungKurz": "ping 8.8.8.8 geht (Internet-Zugang OK) → ping www.seite.de findet den Host nicht: Der Name wird nicht aufgelöst. Das ist ein DNS-Problem. nslookup www.seite.de zeigt, ob der DNS-Server die Domain auflösen kann.",
     "erklaerungLang": "Bei „Webseite nicht erreichbar“ arbeitet man ein Diagnose-Flussdiagramm in fester Reihenfolge ab: erst Netzwerk, dann DNS, dann Zielserver.\n• ping 8.8.8.8 (Google DNS): Klappt es, ist die Internet-Anbindung grundsätzlich in Ordnung.\n• ping www.seite.de: Schlägt das fehl, ist entweder DNS schuld (Name nicht auflösbar) oder die Ziel-IP antwortet nicht.\n• nslookup www.seite.de: zeigt, ob DNS die Domain in eine IP übersetzt (z. B. 203.0.113.50). Schlägt nslookup fehl, ist der DNS-Server nicht erreichbar oder kennt die Domain nicht.\n• nslookup OK, aber ping weiterhin fehlgeschlagen: Dann antwortet die Ziel-IP nicht (Firewall der Zielseite oder Server down).\nMerke: Reihenfolge ist entscheidend – erst Netzwerk (ping), dann DNS (nslookup), dann Zielserver.",
@@ -5385,34 +5385,34 @@
     "paare": [
       [
         "ipconfig (Windows) oder ifconfig (Linux/macOS)",
-        "Zeigt die eigene IP-Adresse, Subnetzmaske, Gateway, DHCP-Status"
+        "Zeigt die eigene IP-Adresse und Subnetzmaske"
       ],
       [
         "ping 127.0.0.1",
-        "Prüft den eigenen TCP/IP-Stack (Loopback)"
+        "Prüft den eigenen TCP/IP-Stack, ohne das Netz zu benutzen"
       ],
       [
         "ping <Gateway-IP>",
-        "Prüft, ob das Standardgateway (Router) erreichbar ist — Zugang zum LAN"
+        "Prüft, ob der Router im eigenen Netz antwortet"
       ],
       [
         "ping 8.8.8.8",
-        "Prüft, ob Internet-Zugang funktioniert (Google Public DNS)"
+        "Prüft den Weg ins Internet, ohne einen Namen aufzulösen"
       ],
       [
         "nslookup <Domain>",
-        "Prüft DNS-Namensauflösung (Domain → IP-Adresse)"
+        "Prüft, ob sich aus einem Namen die IP-Adresse ermitteln lässt"
       ],
       [
         "tracert <Domain> (Windows) oder traceroute (Linux/macOS)",
-        "Zeigt den Weg (Hops/Router) von der Quelle zum Ziel"
+        "Zeigt die einzelnen Router auf dem Weg zum Ziel"
       ]
     ],
     "extra": [
       "Zeigt die ARP-Tabelle (IP → MAC) des eigenen Rechners"
     ],
     "erklaerungKurz": "Diagnose-Kommandos strukturiert: Eigene Config → lokales Gateway → Internet → DNS → Route.",
-    "erklaerungLang": "Netzwerk-Troubleshooting folgt einer festen Hierarchie – von der eigenen Konfiguration nach außen.\n• ipconfig: Bin ich selbst korrekt konfiguriert?\n• ping 127.0.0.1: Funktioniert der eigene TCP/IP-Stack?\n• ping Gateway: Erreiche ich das LAN?\n• ping 8.8.8.8: Funktioniert das Internet?\n• nslookup: Kann der DNS-Server auflösen?\n• tracert: Wo genau stockt der Weg?\n• Diese Abfolge geht systematisch von Schicht 1 bis zur Namensauflösung (Schichten nach dem OSI-Modell; OSI = Open Systems Interconnection).\nMerke: Systematisch von innen nach außen prüfen spart Zeit gegenüber wildem Ausprobieren.",
+    "erklaerungLang": "Netzwerk-Troubleshooting folgt einer festen Hierarchie – von der eigenen Konfiguration nach außen.\n• ipconfig: Bin ich selbst korrekt konfiguriert?\n• ping 127.0.0.1: Funktioniert der eigene TCP/IP-Stack?\n• ping Gateway: Erreiche ich das LAN?\n• ping 8.8.8.8: Funktioniert das Internet?\n• nslookup: Kann der DNS-Server auflösen?\n• tracert: Wo genau stockt der Weg?\n• Diese Abfolge geht vom eigenen Rechner über das lokale Netz bis ins Internet.\nMerke: Systematisch von innen nach außen prüfen spart Zeit gegenüber wildem Ausprobieren.",
     "verweis": "Modul 04, Abschnitt 4.5 – Netzwerk-Troubleshooting-Kommandos",
     "tipp": "Überlege bei jedem Befehl, wie weit er reicht: nur im eigenen Rechner, bis zum Router oder darüber hinaus. Eine Aufgabe bleibt übrig.",
     "wissenspunkt": {
@@ -5700,7 +5700,7 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Eine Klasse Rechnung erfüllt die Schnittstelle <<Druckbar>>. Wie wird diese Implementierung im UML-Klassendiagramm von einer Vererbung unterschieden?",
+    "frage": "Eine Klasse Rechnung erfüllt die Schnittstelle Druckbar. Wie wird diese Implementierung im UML-Klassendiagramm von einer Vererbung unterschieden?",
     "optionen": [
       "Gestrichelte Linie statt durchgezogener, Pfeilspitze bleibt leer",
       "Durchgezogene Linie statt gestrichelter, Pfeilspitze wird gefüllt",
@@ -5715,7 +5715,7 @@
       "Die Pfeilrichtung ist bei beiden gleich: Sie zeigt von der erfüllenden Klasse zur Oberklasse bzw. zur Schnittstelle. Unterschieden wird über die Linienart."
     ],
     "erklaerungKurz": "Implementierung einer Schnittstelle: gestrichelte Linie mit leerer Pfeilspitze. Vererbung: durchgezogene Linie mit leerer Pfeilspitze.",
-    "erklaerungLang": "Beide Beziehungen zeigen von unten nach oben und tragen dieselbe leere Pfeilspitze; unterschieden werden sie allein an der Linienart.\n• Vererbung (Generalisierung): durchgezogene Linie, leere Pfeilspitze – Auto ist eine Art Fahrzeug.\n• Implementierung einer Schnittstelle: gestrichelte Linie, leere Pfeilspitze – Rechnung erfüllt <<Druckbar>>.\n• Die Schnittstelle trägt über ihrem Namen den Stereotyp <<interface>> und schreibt nur Methodenköpfe vor.\n• Eine Klasse hat in vielen Sprachen genau eine Oberklasse, kann aber mehrere Schnittstellen erfüllen.\nMerke: Durchgezogen heißt ist-eine-Art, gestrichelt heißt erfüllt-den-Vertrag.",
+    "erklaerungLang": "Beide Beziehungen zeigen von unten nach oben und tragen dieselbe leere Pfeilspitze; unterschieden werden sie allein an der Linienart.\n• Vererbung (Generalisierung): durchgezogene Linie, leere Pfeilspitze – Auto ist eine Art Fahrzeug.\n• Implementierung einer Schnittstelle: gestrichelte Linie, leere Pfeilspitze – Rechnung erfüllt Druckbar.\n• Die Schnittstelle trägt über ihrem Namen den Stereotyp <<interface>> und schreibt nur Methodenköpfe vor.\n• Eine Klasse hat in vielen Sprachen genau eine Oberklasse, kann aber mehrere Schnittstellen erfüllen.\nMerke: Durchgezogen heißt ist-eine-Art, gestrichelt heißt erfüllt-den-Vertrag.",
     "verweis": "Modul 04, Abschnitt 4.7: UML-Klassendiagramm, Schnittstelle und Vererbung",
     "tipp": "Zeichne dir beide Beziehungen auf. Prüfe zwei Merkmale einzeln: die Art der Linie und das Aussehen der Spitze.",
     "wissenspunkt": {
@@ -6059,19 +6059,19 @@
     "frage": "Worin unterscheidet sich eine Skriptsprache wie Python von einer kompilierten Sprache wie C++?",
     "optionen": [
       "Das Skript wird zur Laufzeit Zeile für Zeile ausgeführt",
-      "Das Skript wird vor der Ausführung einmalig übersetzt",
+      "Das Skript wird vorab einmalig in Maschinencode übersetzt",
       "Das Skript kennt weder Schleifen noch Verzweigungen",
       "Das Skript läuft ausschließlich auf einem System"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Die einmalige Übersetzung vor der Ausführung ist gerade das Kennzeichen der kompilierten Sprache. Sie erzeugt eine ausführbare Datei.",
+      "Die einmalige Übersetzung in Maschinencode vor der Ausführung ist gerade das Kennzeichen der kompilierten Sprache. Sie erzeugt eine ausführbare Datei.",
       "Skriptsprachen kennen dieselben Kontrollstrukturen wie kompilierte Sprachen – Schleifen, Verzweigungen, Funktionen.",
       "Das Gegenteil trifft zu: Weil kein plattformabhängiges Kompilat entsteht, läuft dasselbe Skript auf mehreren Systemen."
     ],
     "erklaerungKurz": "Skriptsprachen werden interpretiert, also zur Laufzeit zeilenweise ausgeführt. Kompilierte Sprachen werden vorher einmal in Maschinencode übersetzt.",
-    "erklaerungLang": "Der Unterschied liegt im Zeitpunkt der Übersetzung, nicht im Sprachumfang.\n• Kompilierte Sprache (C, C++, Rust): Der Compiler übersetzt den Quellcode einmalig in Maschinencode. Das Ergebnis läuft schnell, ist aber an Betriebssystem und Prozessor gebunden.\n• Skriptsprache (Python, Bash, PowerShell, JavaScript): Ein Interpreter liest den Quellcode zur Laufzeit und führt ihn zeilenweise aus. Das ist langsamer, dafür läuft dasselbe Skript überall, wo der Interpreter vorhanden ist.\n• Praktische Folge: Fehler zeigen sich beim Skript erst beim Ausführen der betreffenden Zeile, beim Compiler dagegen schon beim Übersetzen.\nMerke: Compiler übersetzt einmal vorher, Interpreter liest jedes Mal mit.",
+    "erklaerungLang": "Der Unterschied liegt im Zeitpunkt der Übersetzung, nicht im Sprachumfang.\n• Kompilierte Sprache (C, C++, Rust): Der Compiler übersetzt den Quellcode einmalig in Maschinencode. Das Ergebnis läuft schnell, ist aber an Betriebssystem und Prozessor gebunden.\n• Skriptsprache (Python, Bash, PowerShell, JavaScript): Ein Interpreter liest den Quellcode zur Laufzeit und führt ihn zeilenweise aus. Das ist langsamer, dafür läuft dasselbe Skript überall, wo der Interpreter vorhanden ist.\n• Praktische Folge: Viele Fehler, etwa ein falsch geschriebener Funktionsname, zeigen sich beim Skript erst beim Ausführen der betreffenden Zeile, beim Compiler dagegen schon beim Übersetzen.\nMerke: Compiler übersetzt einmal vorher, Interpreter liest jedes Mal mit.",
     "verweis": "Modul 04, Abschnitt 4.6: Skriptsprachen sowie Compiler und Interpreter",
     "tipp": "Überlege, wer den Quellcode in Maschinenbefehle umsetzt und zu welchem Zeitpunkt das jeweils geschieht.",
     "wissenspunkt": {
@@ -6092,12 +6092,12 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Die Ellwanger Möbelwerke GmbH betreibt 40 Windows-Arbeitsplätze. Ein Skript soll jede Nacht auf allen Rechnern die Benutzerprofile prüfen und temporäre Dateien löschen. Welche Sprache ist dafür einschlägig?",
+    "frage": "Die Ellwanger Möbelwerke GmbH betreibt 40 Windows-Arbeitsplätze. Ein Skript soll jede Nacht auf allen Rechnern die Benutzerprofile prüfen und temporäre Dateien löschen. Zusätzliche Software soll dafür nicht installiert werden. Was passt am besten?",
     "optionen": [
-      "PowerShell, die Skriptsprache für Windows-Automatisierung",
-      "Bash, die Skriptsprache für Linux- und Unix-Systeme",
-      "C++, eine kompilierte Sprache für systemnahe Programme",
-      "SQL, die Abfragesprache für relationale Datenbanken"
+      "Ein Skript in PowerShell",
+      "Ein Skript in Bash",
+      "Ein Programm in C++",
+      "Eine Abfrage in SQL"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -6270,7 +6270,7 @@
       "",
       "Fertige Funktionen bringen beide mit. Der Unterschied liegt darin, wer den Ablauf bestimmt.",
       "Beides ist unabhängig vom Einsatzort, der Unterschied ist die Steuerung des Programmablaufs.",
-      "Frameworks sind an eine Sprache gebunden; der Unterschied liegt in der Kontrolle über den Ablauf."
+      "Auch Frameworks sind meist an eine Sprache oder Plattform gebunden; der Unterschied liegt in der Kontrolle über den Ablauf."
     ],
     "erklaerungKurz": "Die Bibliothek ist eine Sammlung vordefinierter Funktionen, die der eigene Code aufruft. Das Framework ist ein Rahmen, der den Aufbau vorgibt und den eigenen Code aufruft.",
     "erklaerungLang": "Der Unterschied liegt in der Richtung des Aufrufs – daran erkennt man beide sicher.\n• Bibliothek: eine Sammlung vordefinierter Funktionen, zum Beispiel math.h in C oder numpy in Python. Der eigene Code entscheidet, wann er sie aufruft.\n• Framework: ein strukturierter Rahmen für eine Anwendung, zum Beispiel Spring in Java, Django in Python oder Angular in TypeScript. Es gibt Aufbau und Ablauf vor und ruft den eigenen Code an den dafür vorgesehenen Stellen auf.\n• Praktische Folge: Eine Bibliothek lässt sich leicht austauschen, ein Framework prägt die ganze Anwendung.\n• Beide sparen Arbeit, weil man Bewährtes nicht neu schreibt.\nMerke: Die Bibliothek rufst du auf, das Framework ruft dich auf.",
@@ -6345,22 +6345,22 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Die Nordwalde Pflegedienst gGmbH lässt eine Eingabemaske für die Tourenplanung entwerfen. Der erste Entwurf zeigt 28 Eingabefelder in vier Spalten ohne sichtbare Gliederung. Welches Entwurfsprinzip ist verletzt?",
+    "frage": "Die Nordwalde Pflegedienst gGmbH lässt eine Eingabemaske für die Tourenplanung entwerfen. Der erste Entwurf zeigt 28 Eingabefelder in vier Spalten ohne sichtbare Gliederung. Die Pflegekräfte brauchen alle Felder und können Schrift und Kontrast gut erkennen, verlieren aber den Überblick. Welcher Grundsatz ist vor allem verletzt?",
     "optionen": [
-      "Die Software-Ergonomie: die Maske ist überladen und nicht intuitiv",
-      "Die Corporate Identity: Farben und Logo des Trägers fehlen bisher",
-      "Die Barrierefreiheit: die Schrift ist für den Ausdruck viel zu klein",
-      "Die Datensparsamkeit: es werden zu viele Angaben gespeichert"
+      "Die Software-Ergonomie",
+      "Die Corporate Identity",
+      "Die Barrierefreiheit",
+      "Die Datensparsamkeit"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
       "Die Corporate Identity betrifft Farben, Logo und Schriftzüge. Über sie sagt die beschriebene Maske nichts aus.",
-      "Barrierefreiheit meint große Schriften, hohen Kontrast und Tastaturzugriff am Bildschirm – nicht den Ausdruck.",
-      "Datensparsamkeit ist ein Grundsatz des Datenschutzes. Beanstandet ist hier die Darstellung, nicht der Umfang."
+      "Barrierefreiheit meint vor allem große Schriften, hohen Kontrast und Tastaturzugriff. Schrift und Kontrast sind hier gut erkennbar.",
+      "Datensparsamkeit ist ein Grundsatz des Datenschutzes. Hier werden alle Felder gebraucht; gestört ist die Darstellung."
     ],
     "erklaerungKurz": "Software-Ergonomie heißt: einfach, intuitiv, nicht überladen. 28 ungegliederte Felder verletzen genau das.",
-    "erklaerungLang": "Beim Entwurf von Bildschirmausgabemasken nennt der Prüfungskatalog drei Prinzipien, und sie betreffen verschiedene Dinge.\n• Software-Ergonomie: einfach, intuitiv, keine Überladung. Viele Felder werden gruppiert, beschriftet und bei Bedarf auf mehrere Schritte verteilt.\n• Corporate Identity: Farben, Logos und Schriftzüge des Unternehmens – die Maske soll erkennbar zum Träger gehören.\n• Barrierefreiheit: große Schriften, hoher Kontrast, Bedienbarkeit über die Tastatur.\n• Im geschilderten Entwurf ist nur das erste Prinzip erkennbar verletzt; über die beiden anderen sagt die Beschreibung nichts.\nMerke: Ergonomie betrifft die Bedienbarkeit, Corporate Identity das Aussehen, Barrierefreiheit den Zugang.",
+    "erklaerungLang": "Beim Entwurf von Bildschirmausgabemasken nennt der Prüfungskatalog drei Prinzipien, und sie betreffen verschiedene Dinge.\n• Software-Ergonomie: einfach, intuitiv, keine Überladung. Viele Felder werden gruppiert, beschriftet und bei Bedarf auf mehrere Schritte verteilt.\n• Corporate Identity: Farben, Logos und Schriftzüge des Unternehmens – die Maske soll erkennbar zum Träger gehören.\n• Barrierefreiheit: große Schriften, hoher Kontrast, Bedienbarkeit über die Tastatur.\n• Im geschilderten Entwurf ist das erste Prinzip verletzt: Der Überblick fehlt. Schrift und Kontrast sind in Ordnung, über Farben und Logo sagt die Beschreibung nichts.\nMerke: Ergonomie betrifft die Bedienbarkeit, Corporate Identity das Aussehen, Barrierefreiheit den Zugang.",
     "verweis": "Modul 04, Abschnitt 4.7: Bildschirmausgabemasken und Entwurfsprinzipien",
     "tipp": "Beschreibe zuerst in eigenen Worten, was am Entwurf stört. Prüfe dann bei jedem Prinzip der Auswahl, was es erreichen soll.",
     "wissenspunkt": {
@@ -7694,14 +7694,14 @@
       "macOS, weil sich damit das Programm und die vorhandenen PCs nutzen lassen",
       "Linux, weil Programme für Windows dort unverändert laufen können",
       "Windows, weil Programm, vorhandene PCs und Verwaltung dazu passen",
-      "Linux, weil die Lizenzkosten entfallen und das Programm zweitrangig ist"
+      "Linux, weil Lizenzkosten entfallen und die PCs weiter nutzbar sind"
     ],
     "loesungIndex": 2,
     "distraktorErklaerungen": [
       "Das Programm liefe unter macOS, aber Apple erlaubt macOS nur auf eigenen Geräten; die zehn PCs müssten ersetzt werden.",
       "Windows-Programme laufen unter Linux nicht ohne Weiteres; Hilfsprogramme wie Wine helfen nur teilweise, und der Hersteller unterstützt es nicht.",
       "",
-      "Fehlende Lizenzkosten helfen nicht, wenn das benötigte Programm nicht läuft."
+      "Beides stimmt, hilft aber nicht: Das Schneideprogramm gibt es für Linux nicht."
     ],
     "erklaerungKurz": "Windows: Das Schneideprogramm läuft dort, und die vorhandenen PCs samt zentraler Verwaltung bleiben nutzbar.",
     "erklaerungLang": "Ein Betriebssystem wird nach dem Bedarf gewählt, nicht nach dem Preis allein.\n• Programme: Das Schneideprogramm verlangt Windows oder macOS, Linux wird vom Hersteller nicht unterstützt.\n• Geräte: macOS ist nur für Apple-Rechner vorgesehen, die zehn PCs müssten ersetzt werden.\n• Verwaltung: Die Gruppenrichtlinien sind für Windows eingerichtet und bleiben nutzbar.\nMerke: Zuerst fragen, welche Programme laufen müssen, danach Geräte, Verwaltung und Kosten prüfen.",
@@ -7775,7 +7775,7 @@
       "Ob es für die vorhandenen Drucker und Scanner Linux-Treiber gibt",
       "Ob die Internetadresse des Betriebs beim Wechsel neu beantragt werden muss",
       "Wie viel Aufwand Umstellung, Schulung und Betreuung verursachen",
-      "Ob Office-Dateien unter Linux gespeichert werden können"
+      "Ob Linux auf PCs mit einer Windows-Lizenz erlaubt ist"
     ],
     "loesungIndizes": [
       0,
@@ -7788,7 +7788,7 @@
       "",
       "Eine Internetadresse (Domain) hängt nicht am Betriebssystem der Büro-PCs.",
       "",
-      "Office-Dateien lassen sich unter Linux speichern und zum Beispiel mit LibreOffice bearbeiten; zu prüfen wäre höchstens die genaue Darstellung."
+      "Eine Windows-Lizenz schränkt nicht ein, welches andere Betriebssystem auf dem PC installiert wird."
     ],
     "erklaerungKurz": "Vor dem Wechsel zählen Fachprogramme, Treiber für die vorhandenen Geräte und der Aufwand für Schulung und Betreuung.",
     "erklaerungLang": "Gesparte Lizenzkosten sind nur ein Teil der Rechnung.\n• Programme: Läuft die Fachsoftware nicht unter Linux, braucht der Betrieb einen Ersatz.\n• Geräte: Drucker und Scanner benötigen passende Treiber.\n• Menschen: Umstellung, Schulung und Betreuung kosten Zeit und Geld.\n• Eine Pflicht, eigene Unterlagen oder Programme offenzulegen, entsteht durch die bloße Nutzung nicht.\nMerke: Bei einem Wechsel des Betriebssystems die Folgekosten gegen die gesparten Lizenzen rechnen.",
@@ -7812,7 +7812,7 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 4,
-    "frage": "Ein Notebook der Weilburger Ingenieurtechnik GmbH kommt nicht ins Netz. Im Mitschnitt sieht der Azubi ein DHCP-Discover und ein DHCP-Offer des Servers und schließt daraus: Der Server hat die Adresse vergeben, der Fehler muss woanders liegen. Wie ist dieser Schluss zu beurteilen?",
+    "frage": "Ein Notebook der Weilburger Ingenieurtechnik GmbH kommt nicht ins Netz. Im vollständigen Mitschnitt stehen nur ein DHCP-Discover und ein DHCP-Offer des Servers. Der Azubi schließt daraus: Der Server hat die Adresse vergeben, der Fehler muss woanders liegen. Wie ist dieser Schluss zu beurteilen?",
     "optionen": [
       "Er greift zu früh: Ein Offer ist ein Angebot, keine Zuweisung. Verbindlich wird die Adresse erst mit Request und Acknowledge — dass diese beiden fehlen, ist das Auffälligste am Mitschnitt.",
       "Er ist zutreffend, weil der Server mit dem Offer bereits verbindlich zuteilt: Die beiden folgenden Schritte sind reine Bestätigungsmeldungen und entfallen bei erneuerten Adressen regelmäßig.",
@@ -8118,7 +8118,7 @@
         "Lastenheft"
       ],
       [
-        "Vertragsbestandteil und verbindlich",
+        "Wird mit der Freigabe durch den Kunden verbindlich",
         "Pflichtenheft"
       ],
       [
@@ -8153,21 +8153,21 @@
     "gebiet": "A1",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Im Pflichtenheft der Bardenhagen Sicherheitsdienst GmbH wird eine Anforderung aus dem Lastenheft nicht umgesetzt. Wie sollte der IT-Dienstleister vorgehen?",
+    "frage": "Im Pflichtenheft für die Bardenhagen Sicherheitsdienst GmbH wird eine Anforderung aus dem Lastenheft nicht umgesetzt. Wie sollte der IT-Dienstleister vorgehen?",
     "optionen": [
       "Die Abweichung dokumentieren, Bardenhagen informieren und die Genehmigung einholen",
-      "Die Anforderung ohne Rücksprache übergehen, weil das Pflichtenheft verbindlich ist",
-      "Das Lastenheft nachträglich so anpassen, dass es zur gewählten Lösung passt",
-      "Mit dem Projektmanager von Bardenhagen eine mündliche Vereinbarung darüber treffen"
+      "Die Anforderung im Pflichtenheft weglassen, weil nach der Freigabe nur noch dieses gilt",
+      "Das Lastenheft selbst überarbeiten, damit beide Dokumente wieder übereinstimmen",
+      "Die Abweichung mit dem Projektleiter von Bardenhagen am Telefon klären und weiterarbeiten"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Das ist falsch: Abweichungen vom Lastenheft müssen dokumentiert und genehmigt sein, sonst gibt es Streitigkeiten.",
-      "Das Lastenheft kann nicht nachträglich vom IT-Dienstleister geändert werden; das wäre Eigenständigkeit ohne Rücksicht auf Kundenwünsche.",
+      "Ohne Hinweis bemerkt der Kunde die Lücke erst bei der Abnahme. Abweichungen vom Lastenheft müssen dokumentiert und genehmigt sein.",
+      "Das Lastenheft gehört dem Auftraggeber. Der Dienstleister darf dessen Anforderungen nicht selbst ändern.",
       "Mündliche Absprachen sind schwer nachzuweisen; Abweichungen gehören schriftlich ins Pflichtenheft."
     ],
-    "erklaerungKurz": "Abweichungen zwischen Lastenheft und Pflichtenheft müssen dokumentiert, mit dem Auftraggeber geklärt und genehmigt sein (Change-Management). Dies ist best practice und schützt beide Seiten.",
+    "erklaerungKurz": "Abweichungen zwischen Lastenheft und Pflichtenheft müssen dokumentiert, mit dem Auftraggeber geklärt und genehmigt sein (Change-Management). Das ist gute Praxis und schützt beide Seiten.",
     "erklaerungLang": "Ist eine Anforderung nicht umsetzbar, gilt: dokumentieren, mitteilen, Alternative anbieten, Genehmigung einholen.\n• Ausgangslage: Der IT-Dienstleister erstellt das Pflichtenheft und bemerkt, dass eine Anforderung aus dem Lastenheft technisch nicht oder nur mit großem Aufwand umsetzbar ist.\n• Die Abweichung im Pflichtenheft dokumentieren.\n• Bardenhagen mitteilen – mit Begründung.\n• Eine Alternative anbieten oder die Mehrkosten angeben.\n• Die Genehmigung des Auftraggebers einholen.\nMerke: Das ist Change-Management (Änderungsmanagement) und schützt beide Parteien vor späteren Konflikten – die Dokumentation ist dabei das Wichtigste.",
     "verweis": "Modul 04, Abschnitt 4.1: Change-Management und Vertragsmanagement",
     "tipp": "Überlege, welche Rollen Auftraggeber und Dienstleister haben und welche Folgen eine Lücke im Pflichtenheft später bei der Abnahme haben kann.",
@@ -8224,7 +8224,7 @@
     "gebiet": "B1",
     "typ": "dropdown",
     "schwierigkeit": 1,
-    "frage": "Im ER-Modell ist der ___ der eindeutige Schlüssel einer Tabelle. Ein ___ ist ein Schlüssel einer anderen Tabelle und stellt die Beziehung her. Die Beziehung Kunde–Bestellung ist ___ .",
+    "frage": "Im ER-Modell ist der ___ der eindeutige Schlüssel einer Tabelle. Ein ___ verweist auf den Schlüssel einer anderen Tabelle und stellt so die Beziehung her. Die Beziehung Kunde–Bestellung ist ___ .",
     "luecken": [
       {
         "optionen": [
@@ -8488,12 +8488,12 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Offenlegen muss nur, wer GPL-Software geändert weitergibt – nicht, wer Open Source bloß im Betrieb einsetzt.",
+      "Die GPL verlangt den Quellcode erst bei der Weitergabe an andere – nicht von dem, der Open Source bloß im Betrieb einsetzt.",
       "Linux ist lizenzkostenfrei, unabhängig von der Zahl der Systeme; kostenpflichtig ist nur optionaler Support (z. B. Red Hat, SUSE).",
       "Open-Source-Lizenzen erlauben die Nutzung ohne Anmeldung."
     ],
-    "erklaerungKurz": "Linux ist Open Source und kostenlos. GPL-Lizenzen sind Copyleft: Nur wenn Hohenlimburg Linux modifiziert und verteilt, muss es Änderungen offenlegen. Reine Nutzung ist unproblematisch.",
-    "erklaerungLang": "Linux intern zu nutzen ist kostenlos und lizenzrechtlich unkritisch – das Copyleft greift erst beim Verteilen einer geänderten Version.\n• Download und Installation auf den 50 Workstations sind erlaubt und kostenlos.\n• Es fallen keine Lizenzgebühren an.\n• Das GPL-Copyleft greift nur, wenn Hohenlimburg Linux ändert UND die geänderte Version verteilt (GPL = GNU General Public License). Reine interne Nutzung ist unkritisch.\n• Professionelle Unterstützung ist optional, aber verfügbar (Red Hat, Canonical).\n• Sicherheitsupdates sind ständig verfügbar.\nMerke: Hier liegt eine häufige Missverständnis-Quelle – viele Unternehmen fürchten GPL-Probleme, die gar nicht zutreffen, solange sie nicht geändert weitergeben.",
+    "erklaerungKurz": "Linux ist Open Source und kostenlos. GPL-Lizenzen sind Copyleft: Erst wenn Hohenlimburg Linux an andere weitergibt, muss es den Quellcode samt eigenen Änderungen mitgeben. Reine Nutzung ist unproblematisch.",
+    "erklaerungLang": "Linux intern zu nutzen ist kostenlos und lizenzrechtlich unkritisch – das Copyleft greift erst bei der Weitergabe an andere.\n• Download und Installation auf den 50 Workstations sind erlaubt und kostenlos.\n• Es fallen keine Lizenzgebühren an.\n• Das GPL-Copyleft greift erst, wenn Hohenlimburg Linux an andere weitergibt (GPL = GNU General Public License); eigene Änderungen gehören dann zum Quellcode dazu. Reine interne Nutzung ist unkritisch.\n• Professionelle Unterstützung ist optional, aber verfügbar (Red Hat, Canonical).\n• Sicherheitsupdates sind ständig verfügbar.\nMerke: Hier liegt eine häufige Missverständnis-Quelle – viele Unternehmen fürchten GPL-Probleme, die gar nicht zutreffen, solange sie nichts weitergeben.",
     "verweis": "Modul 04, Abschnitt 4.4 – Praktische Bedeutung von Open-Source-Lizenzen für Unternehmen",
     "tipp": "Unterscheide Nutzen, Ändern und Weitergeben. Bei welcher dieser Handlungen stellen freie Lizenzen Bedingungen?",
     "wissenspunkt": {
