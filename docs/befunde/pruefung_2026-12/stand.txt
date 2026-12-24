@@ -266,5 +266,5 @@ EA3	Endpruefung	fertig	1	Frischer Pruefer 2: Fachinhalt, Kurs, Pruefungssaetze (
 DL1	Dritter Blick	fertig	1	Dritter Blick: jede Frage mit Art loesung in aenderungen.txt blind loesen lassen (Abschnitt 8)	44 Fragen blind gelöst (33 mit geänderter Lösung), alle wie hinterlegt; 5.032 frühere Antworten neu gemessen; 3 Fragen geändert (M04-111, M03-116, M06-045), 1 App-Punkt in fuer_c.md
 EV1	Endpruefung	fertig	1	Alt gegen neu: main und Zweig lokal nebeneinander, jede Abweichung gewollt? (Abschnitt 11)	Alt gegen neu: 1406 Abweichungen im Bestand, 1 ohne Eintrag (M06-113, nachgetragen); 1 Bewerterfehler (M03-917, M03-925) nach fuer_c.md; Lernstand in beide Richtungen ohne Verlust
 CG2	Werkzeugtest	fertig	1	Fragen 1 bis 5: je 3 Laeufe mit und 3 ohne CodeGraph (30 Laeufe, Abschnitt 12)	30 Läufe gemessen, kein Abbruch; mit CodeGraph im Median +22,4 / -4,3 / +15,7 / -3,3 % Tokens (Fragen 1 bis 4), Gegenprobe -2,8 %; bei Frage 4 und 5 rief kein Lauf CodeGraph auf
-CG5	Werkzeugtest	offen	0	Fragen 16 bis 20: je 3 Laeufe mit und 3 ohne CodeGraph (30 Laeufe, Abschnitt 12)	-
+CG5	Werkzeugtest	offen	1	Fragen 16 bis 20: je 3 Laeufe mit und 3 ohne CodeGraph (30 Laeufe, Abschnitt 12)	-
 CG8	Werkzeugtest	offen	0	Aufgaben 1 bis 3: echte Codeaenderung, je 3 Laeufe mit und 3 ohne (18 Laeufe, Abschnitt 12)	-
