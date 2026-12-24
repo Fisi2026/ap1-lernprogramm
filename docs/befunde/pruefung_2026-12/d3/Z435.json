@@ -1,0 +1,398 @@
+{
+ "M06-033": {
+  "blind": "Die Daten sind noch vollständig da; fällt vor Abschluss des Rebuilds eine zweite Platte aus, sind sie verloren.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die Parität ersetzt die eine fehlende Platte, ein weiterer Ausfall vor Ende des Rebuilds ist aber nicht mehr abgedeckt.",
+   "Falsch: Die Inhalte der ausgefallenen Platte lassen sich aus den drei übrigen berechnen.",
+   "Falsch: Das Abschalten der defekten Platte bringt keine neue Redundanz, dafür braucht es den Rebuild auf Ersatz.",
+   "Falsch: RAID 5 führt nur eine Parität und verkraftet deshalb nur einen Ausfall."
+  ]
+ },
+ "M06-034": {
+  "blind": "Für RAID 10 spricht, dass beim Schreiben keine Parität berechnet werden muss und der Neuaufbau nach einem Ausfall schneller ist.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Spiegeln vermeidet die Paritätsberechnung, und beim Neuaufbau wird nur die Partnerplatte kopiert.",
+   "Falsch: Bei vier Platten liefert RAID 10 zwei Plattenkapazitäten, RAID 5 dagegen drei.",
+   "Falsch: Fallen beide Platten desselben Spiegelpaares aus, sind die Daten verloren.",
+   "Falsch: RAID 10 beginnt bei vier Platten, RAID 5 schon bei drei."
+  ]
+ },
+ "M06-038": {
+  "blind": "Das HIDS überwacht einen einzelnen Rechner, das NIDS den Verkehr eines Netzsegments.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die Unterscheidung richtet sich nach dem Beobachtungsort, also einzelner Host gegenüber Netzsegment.",
+   "Falsch: Signatur- und Anomalieerkennung kommen bei beiden Bauformen vor.",
+   "Falsch: Aktives Blockieren kennzeichnet ein IPS und hat mit Host oder Netz nichts zu tun.",
+   "Falsch: Ein HIDS ist Software auf dem Rechner, während ein NIDS als Gerät oder als Software betrieben werden kann."
+  ]
+ },
+ "M06-039": {
+  "blind": "Signaturbasiert: Vergleich mit Mustern bekannter Angriffe; regelmäßige Updates der Musterdatenbank. Anomaliebasiert: erkennt unbekannte Angriffe; lernt zuerst das Normalverhalten; mehr Fehlalarme bei ungewöhnlichem harmlosem Verkehr.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-040": {
+  "blind": "Das IPS prüft auch den Inhalt erlaubter Verbindungen und kann darin Angriffe erkennen und blockieren.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Ein IPS untersucht den Inhalt zugelassener Verbindungen und kann Angriffe darin stoppen, bei HTTPS nach Entschlüsselung.",
+   "Falsch: Ohne Freigabe von Port 443 wäre der Webserver nicht erreichbar, und ein IPS ersetzt keine Regeln.",
+   "Falsch: Die Verschlüsselung zum Webserver übernimmt TLS, nicht die Angriffsabwehr.",
+   "Falsch: Das Sperren privater Webseiten ist Sache eines Web- oder URL-Filters."
+  ]
+ },
+ "M06-042": {
+  "blind": "An einen Spiegelport des Switches, der eine Kopie des Verkehrs erhält.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Am Spiegelport arbeitet das IDS passiv auf einer Kopie und liegt nicht im Datenpfad.",
+   "Falsch: Inline würde jedes Paket durch das Gerät laufen, was bremst und bei einem Ausfall unterbricht.",
+   "Falsch: Als Standardgateway wäre das IDS Teil des Weges und ein zusätzlicher Ausfallpunkt.",
+   "Falsch: In der DMZ kommt nur ein Teil des Verkehrs vorbei, nicht alles zwischen LAN und Firewall."
+  ]
+ },
+ "M06-043": {
+  "blind": "Richtig: Signaturen eines IDS müssen regelmäßig aktualisiert werden; ein IPS kann Verbindungen selbstständig unterbrechen; ein IDS ergänzt die Firewall, ersetzt sie aber nicht.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Ein IPS greift selbst ein und kann verdächtige Verbindungen abbrechen.",
+   "Richtig: Ein IDS liefert eine zusätzliche Erkennungsschicht, die Filterregeln der Firewall bleiben nötig.",
+   "Richtig: Ohne aktuelle Signaturen erkennt ein signaturbasiertes IDS neuere Angriffsmuster nicht.",
+   "Falsch: Das Verwerfen von Paketen ist Prävention und damit Aufgabe eines IPS.",
+   "Falsch: Die Verschlüsselung zwischen Standorten leistet ein VPN.",
+   "Falsch: Ein IDS meldet nur und beseitigt keine Schadsoftware auf den Clients."
+  ]
+ },
+ "M06-046": {
+  "blind": "2 TB, die kleinere Platte bestimmt die Kapazität.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die Spiegelung reicht nur so weit wie die kleinere Platte mit 2 TB.",
+   "Falsch: Für 4 TB fehlt auf der 2-TB-Platte der Platz für die Kopie.",
+   "Falsch: 6 TB addiert beide Platten und lässt die Spiegelung außer Acht.",
+   "Falsch: 3 TB ist nur der Durchschnitt und hat bei RAID 1 keine Bedeutung."
+  ]
+ },
+ "M06-048": {
+  "blind": "Die Nettokapazität sinkt von 75 % auf 50 %, dafür sind zwei Ausfälle verkraftbar.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die zweite Parität kostet eine weitere Platte und erlaubt dafür zwei Ausfälle.",
+   "Falsch: Die Kapazität sinkt, und verkraftbar sind insgesamt zwei Ausfälle, nicht zwei zusätzliche.",
+   "Falsch: Doppelte Parität belegt mehr Platz, daher kann die Nettokapazität nicht steigen.",
+   "Falsch: Die Mindestzahl für RAID 6 ist vier Platten."
+  ]
+ },
+ "M06-050": {
+  "blind": "Alarm prüfen; betroffenes System eingrenzen; Ursache und Ausmaß analysieren und Spuren sichern; Schwachstelle beheben und System bereinigen; dokumentieren und IDS-Regeln anpassen.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-051": {
+  "blind": "Backup im selben Raum: Vermeiden oder übertragen (selten, aber teuer). Phishing ohne Schulung und ohne Vier-Augen-Prinzip: Sofort behandeln. Kaffeemaschine: Akzeptieren. Vergessene Kennwörter: Vermindern (häufig, aber billig). Alter Switch ohne Ersatz: Vermeiden oder übertragen (selten, aber teuer). Offene Fernwartung mit altem gemeinsamem Kennwort: Sofort behandeln.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-052": {
+  "blind": "Vollständiger Bestand: Vollsicherung. Änderungen seit letzter Vollsicherung: Differenziell. Änderungen seit letzter Sicherung beliebiger Art: Inkrementell. Nur ein Satz zur Rücksicherung: Vollsicherung. Voll plus genau ein Satz: Differenziell. Meister Speicher je Lauf: Vollsicherung.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-053": {
+  "blind": "Schritt 1: meldepflichtige Verletzung des Schutzes personenbezogener Daten, Meldung unverzüglich, möglichst binnen 72 Stunden. Schritt 2: vollständige Festplattenverschlüsselung, weil Daten für Unbefugte unzugänglich sind.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-054": {
+  "blind": "Sie erkennt Anwendungen und bringt oft ein integriertes IPS mit.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn Anwendungserkennung und häufig eingebaute Angriffsabwehr gehen über das Filtern nach Kopfdaten hinaus.",
+   "Falsch, weil das Filtern allein nach Adresse und Port gerade den einfachen Paketfilter beschreibt, von dem abgegrenzt werden soll.",
+   "Falsch, da eine NGFW bis zur Anwendungsschicht prüft und ihr Schwerpunkt nicht bei MAC-Adressen liegt.",
+   "Falsch, denn auch mit NGFW braucht man getrennte Netze, die sie allenfalls an den Übergängen kontrolliert."
+  ]
+ },
+ "M06-055": {
+  "blind": "Den Fehlalarm prüfen und gezielt eine Ausnahme für diesen Verkehr anlegen.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, weil erst der Verdacht auf einen Fehlalarm geklärt und dann nur der betroffene Verkehr freigegeben wird.",
+   "Falsch, denn ohne IPS wäre das gesamte Netz ungeschützt, nur um eine einzelne Störung zu beheben.",
+   "Falsch, weil veraltete Signaturen neue Angriffsmuster nicht mehr erkennen.",
+   "Falsch, da ein Signaturtreffer kurz nach einem Update noch keinen Schadcode in der Software belegt."
+  ]
+ },
+ "M06-058": {
+  "blind": "Auf einer XOR-Verknüpfung der Datenblöcke.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, weil sich aus den übrigen Blöcken und der Parität per XOR der fehlende Block zurückrechnen lässt.",
+   "Falsch, denn vollständige Doppel der Daten sind das Prinzip der Spiegelung wie bei RAID 1.",
+   "Falsch, weil Verkleinern der Daten keine Information über eine ausgefallene Platte bereitstellt.",
+   "Falsch, da eine Verschlüsselung mit AES nur vor unbefugtem Lesen schützt und keine Redundanz erzeugt."
+  ]
+ },
+ "M06-059": {
+  "blind": "Der Rebuild belastet die gleich alten Platten stark, ein zweiter Ausfall wird wahrscheinlicher.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, weil die verbliebenen, ähnlich verschlissenen Platten beim Wiederaufbau komplett gelesen werden und keine Reserve mehr besteht.",
+   "Falsch, denn ein degradierter Verbund läuft weiter und kennt keine zeitgesteuerte Selbstabschaltung der Platten.",
+   "Falsch, weil der Controller das Level nicht wechselt, auch wenn momentan jede Redundanz fehlt.",
+   "Falsch, da die Paritätsblöcke erhalten bleiben müssen, um die fehlenden Daten berechnen zu können."
+  ]
+ },
+ "M06-062": {
+  "blind": "Weil der Inhalt per TLS verschlüsselt ist und nur Verbindungsdaten sichtbar sind.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, weil TLS die Nutzdaten schützt und ein Sensor unterwegs im Wesentlichen nur Metadaten auswerten kann.",
+   "Falsch, denn ein IDS kann UDP ebenso untersuchen, und klassisches HTTPS nutzt ohnehin TCP.",
+   "Falsch, weil ein Spiegelport Frames unabhängig vom Anwendungsprotokoll kopiert.",
+   "Falsch, da verschlüsselter Webverkehr über dieselben Leitungen und Switches läuft wie anderer Verkehr."
+  ]
+ },
+ "M06-063": {
+  "blind": "Firewall: erlaubt oder sperrt Verbindungen nach Regeln. IDS: erkennt Angriffe und meldet sie. IPS: erkennt Angriffe und blockiert sie im Datenstrom. Virenscanner: findet Schadsoftware in Dateien auf dem Rechner.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-064": {
+  "blind": "Regel 3 vor Regel 2 setzen, weil die erste passende Regel entscheidet.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn so trifft das SSH-Paket auf die Erlaubnis, bevor das breite Verbot für das Zielnetz greift.",
+   "Falsch, weil das Paket schon an der zweiten Regel verworfen wird und das Schlussverbot gar nicht erreicht.",
+   "Falsch als Korrektur, denn SSH ginge dann zwar, stünde aber jeder beliebigen Quelle offen.",
+   "Falsch, da SSH auf TCP aufsetzt und eine UDP-Regel auf die Verbindung nicht passen würde."
+  ]
+ },
+ "M06-067": {
+  "blind": "Die Firewall merkt sich die von innen aufgebaute Verbindung in ihrer Verbindungstabelle und lässt die Antwort automatisch durch.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Falsch, denn eine Stateful Inspection Firewall kontrolliert auch eingehende Pakete und lässt nicht einfach alles von außen passieren.",
+   "Falsch, denn die Regel erlaubt nur den Aufbau vom LAN ins Internet und öffnet Port 443 nicht für die Gegenrichtung.",
+   "Richtig, denn der Eintrag in der Verbindungstabelle weist das Antwortpaket der von innen begonnenen Sitzung zu.",
+   "Falsch, denn im beschriebenen Aufbau gibt es keinen Proxy, und ein Cache erklärt das Verhalten der Firewall nicht."
+  ]
+ },
+ "M06-068": {
+  "blind": "Der Server liegt in einem eigenen Netzsegment; wird er übernommen, steht der Angreifer in der DMZ und nicht im LAN.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn die Trennung in ein eigenes Segment begrenzt den Schaden eines übernommenen Shop-Servers auf die DMZ.",
+   "Falsch, denn eine DMZ entsteht erst durch Firewalls mit Regeln und kann diese nicht ersetzen.",
+   "Falsch, denn der Kundenverkehr wird weiter gefiltert und eine DMZ bringt keinen Geschwindigkeitsvorteil.",
+   "Falsch, denn ein öffentlich adressierter Server mitten im LAN würde gerade die Trennung aufheben, die man erreichen will."
+  ]
+ },
+ "M06-069": {
+  "blind": "Richtig: Internet → LAN grundsätzlich sperren; Internet → Webserver nur TCP 443; Kundendatenbank gehört ins LAN; DMZ → LAN gesperrt, nur Webserver → Datenbank auf genau einem Port.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn der Webshop braucht von außen nur HTTPS, und jeder weitere offene Port vergrößert die Angriffsfläche.",
+   "Richtig, denn aus dem Internet soll keine Verbindung unmittelbar in das interne Netz aufgebaut werden.",
+   "Richtig, denn Kundendaten sind besonders schützenswert und gehören nicht in ein von außen erreichbares Segment.",
+   "Richtig, denn nur die eine nötige Datenbankverbindung wird freigegeben und alles andere aus der DMZ bleibt gesperrt.",
+   "Falsch, denn ein Dateiserver in der DMZ wäre aus dem Internet angreifbar; für den Außendienst ist ein VPN der Weg.",
+   "Falsch, denn eine offene Verbindung DMZ ins LAN macht die innere Firewall wirkungslos, sobald ein DMZ-Server kompromittiert ist."
+  ]
+ },
+ "M06-071": {
+  "blind": "Es sieht auch Angriffsversuche, die die Firewall abweist; üblich ist der Platz hinter der Firewall.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn außen läuft auch der später abgewiesene Verkehr am Sensor vorbei, hinter der Firewall nur der durchgelassene.",
+   "Falsch, denn Verschlüsselung erzeugt keine Alarmflut, und der Internetanschluss ist genau die Stelle, an der das IDS schon sitzt.",
+   "Falsch, denn die Firewall übergibt keine Angriffe an das IDS, und ein IDS kann eine Firewall nicht ersetzen.",
+   "Falsch, denn ein IDS meldet nur und blockiert nicht, und ein HIDS auf Clients ersetzt keinen Netzsensor."
+  ]
+ },
+ "M06-073": {
+  "blind": "Im DMZ-Segment hinter der Firewall, passiv an einem Spiegelport.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn dort läuft der zugelassene Verkehr zum Webserver vorbei und ein Spiegelport verzögert nichts.",
+   "Falsch, denn außen mischen sich die relevanten Ereignisse mit allen abgewiesenen Versuchen.",
+   "Falsch, denn Verkehr vom Internet in die DMZ durchquert das Büro-LAN nicht.",
+   "Falsch, denn ein Sensor auf einem einzelnen Client sieht den Datenverkehr des Webservers gar nicht."
+  ]
+ },
+ "M06-075": {
+  "blind": "Auf Stateful Inspection umstellen; Antworten werden über die Verbindungstabelle durchgelassen, unaufgeforderte Pakete bleiben gesperrt.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Falsch, denn eine Freigabe aller Ports von außen erlaubt fremden Rechnern, selbst Verbindungen ins LAN aufzubauen.",
+   "Richtig, denn die Zustandsverfolgung lässt nur zu bestehenden Sitzungen gehörende Antworten ein und sonst nichts von außen.",
+   "Falsch, denn ohne Zustandsverfolgung wird durch das Streichen des Verbots keine Antwort als Antwort erkannt, und je nach Voreinstellung ist alles offen oder weiter gesperrt.",
+   "Falsch, denn ein Application-Level-Gateway arbeitet bis Schicht 7 und führt eigene Verbindungen, die Begründung der Option ist also verkehrt."
+  ]
+ },
+ "M06-076": {
+  "blind": "Erlaubt: Internet → Webserver TCP 443; LAN-Client → Webserver TCP 443; Webserver → Datenbank TCP 3306. Nicht erlaubt: Mailserver → Datenbank, Webserver → Dateiserver, Internet → Datenbank.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn Regel 1 gibt HTTPS zum Webserver für jede Quelle frei.",
+   "Falsch, denn Regel 2 nennt als Quelle nur .10, der Mailserver läuft deshalb in das Verbot von Regel 3.",
+   "Richtig, denn auch für den LAN-Client passt als Erstes Regel 1 mit beliebiger Quelle.",
+   "Falsch, denn für Port 445 zum Dateiserver gibt es keine Erlaubnis und Regel 3 sperrt DMZ ins LAN.",
+   "Richtig, denn Quelle, Ziel und Port entsprechen genau Regel 2, die vor dem Verbot steht.",
+   "Falsch, denn keine Erlaubnisregel passt auf eine externe Quelle zur Datenbank, es bleibt das Schlussverbot."
+  ]
+ },
+ "M06-077": {
+  "blind": "Application-Level-Gateway (Proxy-Firewall), eigene Verbindungen und Inhaltsfilter bis Schicht 7.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Falsch, denn ein Paketfilter wertet nur Kopfdaten aus und kann keine Dateiinhalte beurteilen.",
+   "Falsch, denn die Verbindungstabelle speichert den Sitzungszustand und verschafft keine Einsicht in die Anwendungsdaten.",
+   "Richtig, denn der Proxy trennt Client und Server in zwei Verbindungen und kann den übertragenen Inhalt untersuchen.",
+   "Falsch, denn sie läuft auf dem einzelnen Rechner und bildet keine zentrale Grenze, die Verbindungen stellvertretend aufbaut."
+  ]
+ },
+ "M06-078": {
+  "blind": "Ausgehende Blockierregel für den Programmpfad von ShareIt; Regeln zentral per Gruppenrichtlinie verteilen; im öffentlichen Netzwerkprofil die strengsten Regeln.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn die ausgehende Programmregel trifft nur ShareIt und lässt den Browser arbeiten.",
+   "Falsch, denn eine eingehende Regel wirkt nicht auf Verbindungen, die das Programm selbst nach außen öffnet.",
+   "Richtig, denn per Gruppenrichtlinie gesetzte Regeln kann ein normaler Benutzer nicht abschalten.",
+   "Falsch, denn eine Sperre von Port 443 für alle Programme legt auch das Surfen über HTTPS lahm.",
+   "Richtig, denn nur wenn die Regel auch im öffentlichen Profil aktiv ist, bleibt ShareIt im Café gesperrt.",
+   "Falsch, denn die Router-Firewall kennt die Programme auf dem Notebook nicht und fehlt im Café."
+  ]
+ },
+ "M06-079": {
+  "blind": "Die Berechtigungen auf dem Ordner Gehälter anpassen (ACL oder Rolle), weil Zugang und Zugriff verschiedene Kontrollen sind.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Falsch, denn die Sperre nähme Jan auch die erlaubte Arbeit in der Einkaufsablage und ändert die Ordnerrechte nicht.",
+   "Richtig, denn nur die Rechte am Ordner bestimmen, was ein angemeldeter Benutzer dort öffnen darf.",
+   "Falsch, denn eine stärkere Anmeldung bestätigt nur Jans Identität und schränkt danach keinen Ordner ein.",
+   "Falsch, denn Jan darf das Gebäude betreten, und der Zutritt regelt keine Dateirechte."
+  ]
+ },
+ "M06-080": {
+  "blind": "Im Produktionsnetz ein IDS passiv am Spiegelport (meldet nur, kein Stillstand durch Blockade), am Webserver in der DMZ ein IPS inline (blockiert); 25.000 x 0,4 % = 100 Fehlalarme je Tag und Netz, die nur beim IPS legitime Verbindungen sperren.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, weil ein passives IDS die Steuerungen nie unterbricht und das IPS am Webserver die geforderte Abwehr auf Port 443 leistet.",
+   "Falsch, denn ein Fehlalarm im Inline-IPS verwirft die Verbindung wirklich und erzeugt nicht bloß eine Meldung.",
+   "Falsch, denn ein IDS am Spiegelport liest nur eine Kopie und kann den Angriff auf den Webserver nicht aufhalten.",
+   "Falsch, weil es 100 statt 10 Fehlalarme sind und die Systeme genau vertauscht eingesetzt würden."
+  ]
+ },
+ "M06-081": {
+  "blind": "Hinter der Firewall blieben 1.200 - 1.140 = 60 Alarme, 120 Minuten = 2 Stunden statt 2.400 Minuten = 40 Stunden; Angriffe über Port 443 werden dort weiterhin gesehen.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, 60 Alarme mal 2 Minuten sind 2 Stunden, und den durchgelassenen Verkehr auf Port 443 bekommt der Sensor weiter zu sehen.",
+   "Falsch, weil die Firewall erlaubten Verkehr auf Port 443 durchlässt, also gerade nicht alle Angriffe abweist.",
+   "Falsch, denn die vielen Alarme zu ohnehin abgewiesenem Verkehr binden Zeit und sagen nichts über die Qualität der Erkennung.",
+   "Falsch, weil nicht 6, sondern 60 Alarme übrig bleiben und Verschlüsseltes nicht vollständig sichtbar ist."
+  ]
+ },
+ "M06-082": {
+  "blind": "Richtig: Signaturen regelmäßig aktualisieren; zusätzlich anomaliebasierte Erkennung einsetzen; höhere Fehlalarmzahl einplanen und Alarme prüfen.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn der längst bekannte Teil der Werkzeuge wäre nur mit aktuellen Signaturen zu erfassen.",
+   "Richtig, weil für die Zero-Day-Lücke keine Signatur existierte und nur Abweichungen vom Normalverhalten auffallen können.",
+   "Richtig, da die Anomalieerkennung auch ungewöhnliches, aber harmloses Verhalten meldet und jemand das bewerten muss.",
+   "Falsch, weil damit auch die bekannten Muster zunehmend unentdeckt blieben.",
+   "Falsch, denn auch tagesaktuelle Signaturen beschreiben nichts, was noch unbekannt ist.",
+   "Falsch, weil ohne erlernten Normalzustand kein Maßstab für eine Abweichung vorhanden ist."
+  ]
+ },
+ "M06-083": {
+  "blind": "Das IDS sieht Adressen, Ports und Zeitpunkte (z. B. Portscan); Angriffe im verschlüsselten Inhalt erst mit TLS-Inspection oder hostbasiertem IDS.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, weil TLS nur den Inhalt verbirgt und dieser erst nach Entschlüsselung oder auf dem Server selbst prüfbar ist.",
+   "Falsch, denn auch eine vollständige Kopie bleibt verschlüsselt, und das Schweigen des IDS beweist keine Angriffsfreiheit.",
+   "Falsch, weil IP-Adressen und Ports lesbar bleiben und ein Verzicht auf TLS die Daten preisgäbe.",
+   "Falsch, denn Adressen und Ports werden von TLS nicht verschlüsselt, und ein IPS kann verschlüsselte Inhalte ebenso wenig lesen."
+  ]
+ },
+ "M06-084": {
+  "blind": "Beide Alarme prüfen; A mit dem Update abgleichen (voraussichtlich Fehlalarm), B als Angriffsverdacht eingrenzen und Spuren vor der Bereinigung sichern.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, weil A eine geplante Ursache zum Abgleichen hat und B Eindämmung und Spurensicherung vor der Bereinigung verlangt.",
+   "Falsch, denn ein geänderter Hash belegt nur eine Änderung, und eine Neuinstallation vernichtet Spuren.",
+   "Falsch, weil die Einstufung vertauscht ist und der verdächtige Server ungeschützt weiterliefe.",
+   "Falsch, denn das Abschalten nimmt die Erkennung weg und lässt den Verdacht auf Server B unbearbeitet."
+  ]
+ },
+ "M06-085": {
+  "blind": "Richtig: Virenscanner findet die Schadsoftware in der Datei; IDS meldet den Portscan, blockiert nicht; Angriff über 443 passiert die Firewall, IDS kann ihn melden.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Nur richtig, wenn die Suchpakete den Sensor erreichen; hinter einer Firewall mit erlaubtem Port 443 ist das im geschilderten Fall nicht gegeben, das Nichtblockieren stimmt.",
+   "Richtig, weil die Firewall die erlaubte Verbindung durchlässt und das IDS höchstens Alarm schlagen kann.",
+   "Richtig, die Prüfung von Dateien auf dem Rechner ist die Aufgabe des Virenscanners.",
+   "Falsch, denn selbstständiges Sperren ist Aufgabe eines IPS und nicht eines IDS.",
+   "Falsch, weil ein IDS keine Regeln zum Zulassen oder Sperren durchsetzt und die Firewall deshalb nötig bleibt.",
+   "Falsch, denn der Virenscanner auf den Büro-PCs sieht den Verkehr zum Webserver nicht."
+  ]
+ },
+ "M06-086": {
+  "blind": "Richtig: NGFW erkennt Anwendungen per DPI portunabhängig; bringt oft IPS mit; Durchsatz mit aktiver Inhaltsprüfung vor dem Kauf prüfen.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, weil Deep Packet Inspection die Anwendung am Inhalt statt an der Portnummer erkennt.",
+   "Richtig, denn viele NGFW enthalten ein IPS, was die Forderung nach Verzicht auf ein Extragerät bedient.",
+   "Richtig, weil zusätzliche Prüfschritte Rechenleistung kosten und am ausgelasteten Anschluss zum Engpass werden können.",
+   "Falsch, denn aus Adresse und Port allein lässt sich die sendende Anwendung nicht sicher bestimmen.",
+   "Falsch, weil die NGFW gerade mehr als den Port prüft und dadurch eher langsamer ist.",
+   "Falsch, denn Dateien, die nie durch die Firewall laufen, kann nur ein Schutz auf dem Client prüfen."
+  ]
+ },
+ "M06-087": {
+  "blind": "150/200 = 75 % False Positives; die 10 übersehenen Angriffe (False Negatives) sind gefährlicher; Fehlalarme durch gezielte Ausnahmen für geprüften Verkehr senken.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, weil 150 von 200 genau 75 % sind, übersehene Angriffe schwerer wiegen und gezielte Ausnahmen die Erkennung erhalten.",
+   "Falsch, denn die beiden Fachbegriffe sind vertauscht und die Anzahl bestimmt nicht das Risiko.",
+   "Falsch, weil Fehlalarme nicht gefährlicher sind als unentdeckte Angriffe und ein Update-Stopp die Erkennung schwächt.",
+   "Falsch, denn gerade ein Angriff ohne Alarm bleibt unbearbeitet und kann großen Schaden anrichten."
+  ]
+ }
+}

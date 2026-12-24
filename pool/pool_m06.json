@@ -3793,7 +3793,7 @@
       "Der Router steht im Betrieb und schützt im Café nicht. Welches Programm sendet, sieht zuverlässig nur die Personal Firewall auf dem Notebook."
     ],
     "erklaerungKurz": "Richtig sind die ausgehende Blockierregel für das Programm, die zentrale Verteilung per Gruppenrichtlinie und die Geltung der Regel auch im öffentlichen Netzwerkprofil für Cafés.",
-    "erklaerungLang": "Die Personal Firewall kennt Programme und lässt sich zentral steuern.\n• Programm sperren: eine ausgehende Regel mit dem Programmpfad und der Aktion Blockieren; der Browser bleibt unberührt.\n• Zentral: Die IT setzt die Regeln per Gruppenrichtlinie, damit Benutzer sie nicht abschalten oder aufweichen.\n• Im Café-WLAN gilt das öffentliche Netzwerkprofil. Es sperrt vor allem Verbindungen von außen, darum muss die ausgehende Regel auch dort aktiv sein.\nMerke: Programm sperren = ausgehende Regel mit Blockieren; die Netzwerk-Firewall kennt keine Programme.",
+    "erklaerungLang": "Die Personal Firewall kennt Programme und lässt sich zentral steuern.\n• Programm sperren: eine ausgehende Regel mit dem Programmpfad und der Aktion Blockieren; der Browser bleibt unberührt.\n• Zentral: Die IT setzt die Regeln per Gruppenrichtlinie, damit Benutzer sie nicht abschalten oder aufweichen.\n• Im Café-WLAN gilt das öffentliche Netzwerkprofil. Es sperrt von sich aus eingehende, aber nicht ausgehende Verbindungen, darum muss die ausgehende Regel auch dort aktiv sein.\nMerke: Programm sperren = ausgehende Regel mit Blockieren; die Netzwerk-Firewall kennt keine Programme.",
     "verweis": "Modul 06, Abschnitt 6.4 – Personal Firewall konfigurieren",
     "tipp": "Achte auf die Richtung der Verbindung und darauf, wer die Regel ändern kann. Prüfe auch, ob andere Programme mitbetroffen wären."
   },
@@ -3829,7 +3829,7 @@
       "Jan ist im Gebäude berechtigt; nicht der Zutritt ist die Ursache, sondern die Berechtigung auf dem Ordner."
     ],
     "erklaerungKurz": "Jan darf sich anmelden (Zugang), aber der Ordner ist falsch berechtigt (Zugriff). Die Ursache liegt in den Berechtigungen, nicht in Login oder Gebäudezutritt.",
-    "erklaerungLang": "Zugang und Zugriff sind zwei verschiedene Kontrollen.\n• Zugang (Authentifizierung): Wer kommt an das System? Der Login ist hier in Ordnung, ebenso der Zutritt zum Gebäude mit der Ausweiskarte.\n• Zugriff (Authorization): Wer darf welche Daten nutzen? Der Ordner „Gehälter“ ist für Jan zu offen.\n• Die Ursache behebt, wer die Berechtigungen (ACL, Rollen) nach dem Prinzip der minimalen Rechte anpasst.\nMerke: Zugang ist das Türschloss zum System, Zugriff der Schlüssel zum einzelnen Aktenschrank.",
+    "erklaerungLang": "Zugang und Zugriff sind zwei verschiedene Kontrollen.\n• Zugang (Authentifizierung): Wer kommt an das System? Der Login ist hier in Ordnung, ebenso der Zutritt zum Gebäude mit der Ausweiskarte.\n• Zugriff (Autorisierung): Wer darf welche Daten nutzen? Der Ordner „Gehälter“ ist für Jan zu offen.\n• Die Ursache behebt, wer die Berechtigungen (ACL, Rollen) nach dem Prinzip der minimalen Rechte anpasst.\nMerke: Zugang ist das Türschloss zum System, Zugriff der Schlüssel zum einzelnen Aktenschrank.",
     "verweis": "Modul 06, Abschnitt 6.4 – Zugangs- vs. Zugriffskontrolle",
     "tipp": "Verfolge Jans Weg: Gebäude, Anmeldung, Ordner. An welcher Stelle durfte er etwas, das er nicht dürfen sollte?"
   },

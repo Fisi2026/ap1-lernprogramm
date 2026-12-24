@@ -222,3 +222,4 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Zusatz in einer falschen Antwort ist manchmal Absicht** (Z432: M04-401 „Link-Local“): Er hält sie länger als die richtigen; ohne ihn wird `suite.sh didaktik` rot. Vor dem Streichen Längen messen.
 - **Mehrzahl aus dem Fragetext fehlt im Diagramm** (Z433: M04-958 „Räume“, M04-959 „Touren“): Zweiter Fall nach M04-871. Poolweit noch nicht nachgesucht.
 - **Schlusszeile eines Gerüsts nennt den gesuchten Baustein** (Z433: M04-937 „ENDE FUNKTION“): Bei jedem Baukasten die festen Zeilen auf Lösungswörter prüfen. In den 12 Baukästen dieses Pakets sonst nicht, poolweit noch nicht nachgesucht.
+- **Sensor sieht den Angriff im Fall gar nicht** (Z435: M06-085, Portscan von außen bei IDS hinter der Firewall): Bei jedem Fall mit IDS, Firewall und DMZ den Weg des Pakets bis zum Sensor verfolgen. Die übrigen IDS-Fragen dieses Pakets sind so geprüft.

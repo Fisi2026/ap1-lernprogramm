@@ -3400,3 +3400,41 @@ M04-994	bestaetigt	Z433: Beide gleichlautenden Zuweisungen und die Bedingung ein
 M04-997	bestaetigt	Z433: Alle vier ipconfig-Schalter gegen die zwei Aufgaben geprüft; nur /displaydns zeigt lediglich an, Zonenkoordinaten passen zum SVG.
 M04-998	bestaetigt	Z433: Ping-Ziele je Schritt verglichen: Schritt 4 wiederholt die Gateway-Adresse aus Schritt 3, die Schritte 1 bis 3 passen.
 M04-999	bestaetigt	Z433: Netzzugehörigkeit aller Adressen mit /24 geprüft: nur das Gateway 192.168.30.254 liegt außerhalb des Verwaltungsnetzes.
+M06-033	bestaetigt	Z435: RAID 5 mit vier Platten toleriert genau einen Ausfall; die Deutung von degraded und alle drei falschen Einschätzungen wurden einzeln widerlegt.
+M06-034	bestaetigt	Z435: Write Penalty, Rebuild-Aufwand, Netto 50 % gegen 75 % und Mindestplattenzahl 4 gegen 3 passen zur Lösung.
+M06-038	bestaetigt	Z435: Jede Verwechslungsoption (IDS gegen IPS, Erkennungsmethode, Bauform) wurde geprüft; keine taugt als Unterscheidung von HIDS und NIDS.
+M06-039	bestaetigt	Z435: Alle fünf Paare sind eindeutig: Musterabgleich und Updates gehören zur Signatur, Zero-Day, Lernphase und Fehlalarme zur Anomalie.
+M06-040	bestaetigt	Z435: Die TLS-Einschränkung bei Port 443 steht in der Erklärung, und keine der falschen Optionen beschreibt eine IPS-Funktion.
+M06-042	bestaetigt	Z435: Die Bedingungen ohne Verzögerung und ohne Unterbrechung schließen Inline- und Gateway-Betrieb aus, die DMZ sieht den LAN-Verkehr nicht vollständig.
+M06-043	bestaetigt	Z435: Die drei hinterlegten Aussagen halten, und keine der drei übrigen lässt sich mit IDS- oder IPS-Funktionen begründen.
+M06-046	bestaetigt	Z435: Bei RAID 1 ergibt min(2 TB, 4 TB) = 2 TB; 6 TB ist die Summe und 3 TB der Mittelwert.
+M06-048	bestaetigt	Z435: Nachgerechnet: RAID 5 (4−1)/4 = 75 %, RAID 6 (4−2)/4 = 50 %, und RAID 6 ist ab vier Platten möglich.
+M06-050	bestaetigt	Z435: Angegriffen wurde der Tausch von Eindämmen und Analysieren; bei bereits erfolgreicher Anmeldung ist die hinterlegte Folge (Eindämmen zuerst, Spuren vor dem Bereinigen) die gängige.
+M06-051	berichtigt	Z435: Zwei Sätze der Erklärung nannten Schadensminderung „vermeiden“ und erfanden eine Häufigkeit; die sechs Felder stimmen.
+M06-052	bestaetigt	Z435: Alle 18 Kreuze einzeln geprüft, auch den Sonderfall eines ersten inkrementellen Laufs gegen die Zeile GENAU EIN; als Aussage über die Sicherungsart bleibt die Lösung eindeutig.
+M06-053	bestaetigt	Z435: Beide Schritte an Art. 4 Nr. 12, Art. 33 Abs. 1 und 5 und Art. 34 DSGVO gemessen; die Verschlüsselung ist wegen der Formulierung am ehesten die einzige vertretbare Wahl.
+M06-054	bestaetigt	Z435: Die drei Gegenoptionen (Schicht 2, nur IP und Port, Ersatz der Segmentierung) lassen sich nicht vertreten, und die Fehlererklärungen sitzen an der passenden Option.
+M06-055	bestaetigt	Z435: Abschalten, Update-Stopp und Deinstallation als Ausbilderpositionen geprüft, keine trägt; der Rat zum Test im Erkennungsmodus ist fachlich richtig.
+M06-058	bestaetigt	Z435: Das Bitbeispiel A=1, B=0, C=1 mit P=0 nachgerechnet, die Rückrechnung von B ergibt wieder 0.
+M06-059	bestaetigt	Z435: Abschaltung nach 24 Stunden, Umwandlung in RAID 0 und Löschen der Parität sind erfunden; die Rebuild-Last bei gleicher Charge ist die einzige tragfähige Begründung.
+M06-062	bestaetigt	Z435: Die UDP-Option gegen HTTP/3 über QUIC geprüft: auch dort wäre das Protokoll nicht der Grund, sondern die Verschlüsselung.
+M06-063	bestaetigt	Z435: Die vier Paare auf Vertauschbarkeit geprüft (IDS gegen IPS, Scanner gegen IPS); VPN und Lastverteilung bleiben eindeutig übrig.
+M06-064	bestaetigt	Z435: Das Paket 10.0.1.7 nach 10.0.0.5:22 durch alle vier Regeln geführt: Regel 1 passt nicht, Regel 2 sperrt, nach dem Tausch greift Regel 3 und Port 443 bleibt frei.
+M06-067	bestaetigt	Z435: Geprüft, ob Port 443 oder ein Proxy als zweite Erklärung taugt; nur die Verbindungstabelle erklärt die durchgelassene Antwort ohne Eingangsregel.
+M06-068	bestaetigt	Z435: Jede der drei Gegenoptionen auf eine vertretbare Lesart angegriffen und die Zuordnung der Fehlererklärungen verglichen; keine hält.
+M06-069	bestaetigt	Z435: Alle vier hinterlegten Aussagen und beide Gegenaussagen einzeln gegen das Prinzip der kleinsten Öffnung geprüft; die fehlenden Mailserver-Regeln berühren keine Option.
+M06-071	bestaetigt	Z435: Die Zuordnung der drei Fehlererklärungen zu ihren Optionen und die Aussage zur Alarmflut vor der Firewall geprüft.
+M06-073	bestaetigt	Z435: Den TLS-Einwand (passives NIDS liest HTTPS nicht) angegriffen: Kurz- und Langerklärung nennen TLS-Inspection und HIDS, und kein anderer Ort wäre besser.
+M06-075	berichtigt	Z435: Zwei Fehlererklärungen übertrieben: Das Schlussverbot greift für anderen Verkehr weiter, und ohne es zählt die Voreinstellung.
+M06-076	bestaetigt	Z435: Alle sechs Verbindungen der Reihe nach durch die Regeln 1 bis 5 geführt; Ergebnis deckt sich mit den Indizes 0, 2, 4.
+M06-077	bestaetigt	Z435: Alle drei Anforderungen (Inhalt, keine Direktverbindung, langsamer erlaubt) gegen jede Art gehalten; HTTPS bräuchte TLS-Aufbruch, ändert die Wahl aber nicht.
+M06-078	berichtigt	Z435: Die Antwort zum öffentlichen Profil war keine Maßnahme und half nicht gegen ShareIt, sie nennt jetzt eine Handlung.
+M06-079	berichtigt	Z435: Zugang war mit Access Control beschriftet, das heißt Zugriffskontrolle; auch in Kurs 06 berichtigt.
+M06-080	bestaetigt	Z435: 25.000 x 0,4 % = 100 nachgerechnet und die Zuordnung IDS/IPS gegen beide Netzanforderungen geprüft; keine andere Kombination erfüllt beide.
+M06-081	berichtigt	Z435: Lösung versprach sichtbare Angriffe über Port 443, bei TLS sieht der Sensor nur den Verkehr; 60 Alarme und 2 Stunden stimmen.
+M06-082	bestaetigt	Z435: Beide Ursachen (bekannte Signatur, Zero-Day) einzeln den sechs Maßnahmen zugeordnet; keine der drei falschen lässt sich vertreten.
+M06-083	bestaetigt	Z435: Geprüft, was TLS gegenüber einem Sensor am Spiegelport verdeckt und ob HIDS und TLS-Inspection die Lücke schließen.
+M06-084	bestaetigt	Z435: Zeitpunkt 02:15 gegen das Wartungsfenster 02:00 bis 03:00 gehalten und die Reihenfolge prüfen, eingrenzen, sichern angegriffen.
+M06-085	berichtigt	Z435: Ein Portscan von außen käme nie bis zum IDS in der DMZ, er geht jetzt von einem übernommenen Server dort aus.
+M06-086	bestaetigt	Z435: Die drei Anforderungen (Port-Unabhängigkeit, IPS, ausgelasteter Anschluss) je einer richtigen Aussage zugeordnet und die übrigen angegriffen.
+M06-087	bestaetigt	Z435: 150/200 = 75 % nachgerechnet, Zuordnung False Positive/False Negative und die Maßnahme gegen Fehlalarme geprüft.
