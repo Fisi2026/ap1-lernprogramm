@@ -391,7 +391,7 @@
     "typ": "freitext",
     "schwierigkeit": 3,
     "frage": "Die Großkreutz Gebäudetechnik GmbH richtet 12 neue Arbeitsplätze ein. Nennen Sie 5 sinnvolle Prüfpunkte für ein Testprotokoll zur Abnahme der Arbeitsplätze.",
-    "musterloesung": "1. Systemstart (Boot): Rechner startet, Windows lädt, Desktop erreichbar. 2. Netzwerkanmeldung/Domänenanmeldung: Anmeldung an Active Directory erfolgreich, Benutzerprofile geladen. 3. Peripherie: Monitor, Drucker, USB-Geräte werden erkannt und funktionieren. 4. Software-Installation/Lizenzierung: Notwendige Software (z.B. Microsoft 365) ist installiert und lizenziert. 5. Benutzerordner/Berechtigungen: Persönliche Ordner auf Dateiserver sind erreichbar, Zugriff ist korrekt konfiguriert. Ebenfalls richtig: Netzwerkverbindung (IP-Adresse, Internet oder Server erreichbar) und Schutz (Virenschutz aktiv, Updates aktuell, Datensicherung eingerichtet).",
+    "musterloesung": "1. Systemstart (Boot): Rechner startet, Windows lädt, Desktop erreichbar. 2. Netzwerkanmeldung/Domänenanmeldung: Anmeldung an Active Directory erfolgreich, Benutzerprofile geladen. 3. Peripherie: Monitor, Drucker, USB-Geräte werden erkannt und funktionieren. 4. Software-Installation/Lizenzierung: Notwendige Software (z.B. Microsoft 365) ist installiert und lizenziert. 5. Benutzerordner/Berechtigungen: Persönliche Ordner auf Dateiserver sind erreichbar, Zugriff ist korrekt konfiguriert. Ebenfalls richtig: Netzwerkverbindung (IP-Adresse, Internet oder Server erreichbar) Schutz (Virenschutz aktiv, Updates aktuell, Datensicherung eingerichtet) und Ausstattung (vollständig laut Lieferschein, unbeschädigt, ergonomisch aufgestellt).",
     "punkteliste": {
       "nennungen": 5,
       "punkte": [
@@ -581,6 +581,29 @@
               "Backup",
               "Firewall",
               "Endpoint-Schutz"
+            ]
+          ]
+        },
+        {
+          "id": "p8",
+          "text": "Ausstattung ist vollständig und unbeschädigt (Lieferschein, Inventarnummer), ergonomisch aufgestellt",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Hardware vollständig",
+              "Ausstattung vollständig",
+              "Lieferung vollständig",
+              "Geräte vollständig",
+              "Lieferschein",
+              "Lieferumfang",
+              "unbeschädigt",
+              "keine Schäden",
+              "ergonomisch",
+              "Ergonomie",
+              "Inventarnummer",
+              "Seriennummer",
+              "Kabel verlegt",
+              "ordentlich verkabelt"
             ]
           ]
         }

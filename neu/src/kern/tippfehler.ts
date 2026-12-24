@@ -66,6 +66,7 @@ const NIE = /^(?:nichts?|kein(?:e[nmrs]?)?|eine[nmrs]?|ohne)$/;
 const ANDERES: ReadonlyArray<readonly [begriff: RegExp, wort: RegExp]> = [
   [/^router[ns]?$/, /^rout(?!er)/], [/^routen?$/, /^router/], [/^server[ns]?$/, /^servic/], [/^(?:http|smtp|imap|ldap)s$/, /^(?:http|smtp|imap|ldap)$/],
   [/^symmetrisch/, /^asymmetrisch/], [/^synchron/, /^asynchron/],
+  [/^rechten?$/, /^rech(?!t)/], [/^rechner[ns]?$/, /^rech(?!ner)/],
 ];
 export const istAnderesFachwort = (begriff: string, wort: string): boolean => ANDERES.some(([b, w]) => b.test(begriff) && w.test(wort));
 

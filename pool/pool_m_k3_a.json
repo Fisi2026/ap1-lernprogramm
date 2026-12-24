@@ -44,6 +44,7 @@
               "der Rundruf",
               "einen Rundruf",
               "den Rundruf",
+              "in die Runde",
               "hat noch keine IP",
               "als Broadcast",
               "per Broadcast",
@@ -233,13 +234,13 @@
     "typ": "erklaeren",
     "schwierigkeit": 4,
     "frage": "Bei der Hollmann Gerätebau GmbH vergibt bisher ein einziger DHCP-Server (192.168.30.10) alle Adressen, die Lease-Zeit beträgt 8 Stunden. Die Geschäftsleitung fragt: „Was passiert, wenn dieser Server am Freitagmittag ausfällt, und wie verhindern wir das künftig mit einem zweiten Server 192.168.30.11?“ Beantworten Sie die Frage in 5 Aussagen mit Begründung (je Aussage 1 Punkt).",
-    "musterloesung": "1. Neue oder neu gestartete Geräte erhalten sofort keine Adresse mehr – ihr Discover bleibt unbeantwortet, Windows setzt eine APIPA-Adresse 169.254.x.x und der Client ist praktisch offline.\n2. Laufende Geräte arbeiten zunächst weiter – ihre Lease ist noch gültig; sie versuchen bei 50 % (T1, nach 4 h) und bei 87,5 % (T2, nach 7 h) vergeblich zu verlängern und verlieren die Adresse spätestens 8 h nach der letzten Erneuerung.\n3. Die Lease-Zeit ist damit die Frist für die Reparatur – eine längere Lease verschafft mehr Zeit, verlängert aber auch die Zeit, bis geänderte Optionen bei allen Clients ankommen.\n4. Split-Scope 80/20: beide Server kennen denselben Bereich, Server 1 vergibt 80 %, Server 2 die übrigen 20 % (der Rest ist jeweils ausgeschlossen) – keine Doppelvergabe, aber ohne Abgleich der Leases.\n5. DHCP-Failover: beide Server teilen sich den Bereich und gleichen die Lease-Datenbank ab – im Lastenausgleich vergeben beide gleichzeitig, im Hot-Standby springt der zweite erst beim Ausfall ein.\nEbenfalls richtig: Am DHCP-Relay (IP-Helper) der Router auch 192.168.30.11 eintragen – sonst erreichen Anfragen aus anderen Netzen den zweiten Server nicht.",
+    "musterloesung": "1. Neue Geräte und Geräte mit abgelaufener Lease erhalten sofort keine Adresse mehr – ihr Discover bleibt unbeantwortet, Windows setzt eine APIPA-Adresse 169.254.x.x und der Client ist praktisch offline.\n2. Laufende Geräte arbeiten zunächst weiter – ihre Lease ist noch gültig; sie versuchen bei 50 % (T1, nach 4 h) und bei 87,5 % (T2, nach 7 h) vergeblich zu verlängern und verlieren die Adresse spätestens 8 h nach der letzten Erneuerung.\n3. Die Lease-Zeit ist damit die Frist für die Reparatur – eine längere Lease verschafft mehr Zeit, verlängert aber auch die Zeit, bis geänderte Optionen bei allen Clients ankommen.\n4. Split-Scope 80/20: beide Server kennen denselben Bereich, Server 1 vergibt 80 %, Server 2 die übrigen 20 % (der Rest ist jeweils ausgeschlossen) – keine Doppelvergabe, aber ohne Abgleich der Leases.\n5. DHCP-Failover: beide Server teilen sich den Bereich und gleichen die Lease-Datenbank ab – im Lastenausgleich vergeben beide gleichzeitig, im Hot-Standby springt der zweite erst beim Ausfall ein.\nEbenfalls richtig: Am DHCP-Relay (IP-Helper) der Router auch 192.168.30.11 eintragen – sonst erreichen Anfragen aus anderen Netzen den zweiten Server nicht.",
     "punkteliste": {
       "nennungen": 5,
       "punkte": [
         {
           "id": "p1",
-          "text": "Neue oder neu gestartete Geräte erhalten keine Adresse (APIPA 169.254.x.x) und sind offline",
+          "text": "Neue Geräte und Geräte ohne gültige Lease erhalten keine Adresse (APIPA 169.254.x.x) und sind offline",
           "punkte": 1,
           "begriffe": [
             [
@@ -252,13 +253,10 @@
               "kriegen keine IP",
               "keine IP-Adresse",
               "kein Netz",
-              "neu gestartet",
-              "neu gestartete",
               "wer neu",
               "neu dazukommen",
               "kommen nicht ins Netz",
               "nicht ins Netz",
-              "frisch gestartet",
               "ohne Adresse",
               "ohne IP",
               "keine Verbindung",
@@ -430,7 +428,7 @@
       ]
     },
     "erklaerungKurz": "Ausfall: neue Clients sofort ohne Adresse, laufende bis Lease-Ende. Abhilfe: Split-Scope 80/20 (ohne Abgleich) oder Failover (Abgleich, Lastenausgleich oder Hot-Standby).",
-    "erklaerungLang": "Entscheidend ist die Lease: Sie bestimmt, wie lange ein Ausfall unbemerkt bleibt.\n• Lease 8 h: Erneuerung ab 4 h (T1, Unicast an den eigenen Server), ab 7 h an jeden Server (T2, Broadcast).\n• Ein Client, der um 11:30 erneuert hat, fällt bei Ausfall um 12:00 erst um 19:30 aus – ein neues Notebook sofort.\n• Split-Scope: zwei Server, getrennte Teilbereiche (80/20) – einfach, aber der kleine Teil reicht nur für wenige Clients.\n• Failover: ein gemeinsamer Bereich mit abgeglichenen Leases – Lastenausgleich (beide aktiv) oder Hot-Standby (einer wartet).\nMerke: Die Lease-Zeit überbrückt einen Ausfall nur für Geräte, die schon eine Adresse haben – neue Geräte trifft er sofort.",
+    "erklaerungLang": "Entscheidend ist die Lease: Sie bestimmt, wie lange ein Ausfall unbemerkt bleibt.\n• Lease 8 h: Erneuerung ab 4 h (T1, Unicast an den eigenen Server), ab 7 h an jeden Server (T2, Broadcast).\n• Ein Client, der um 11:30 erneuert hat, fällt bei Ausfall um 12:00 erst um 19:30 aus – ein neues Notebook sofort. Nach einem Neustart darf ein Client seine noch gültige Lease weiter nutzen.\n• Split-Scope: zwei Server, getrennte Teilbereiche (80/20) – einfach, aber der kleine Teil reicht nur für wenige Clients.\n• Failover: ein gemeinsamer Bereich mit abgeglichenen Leases – Lastenausgleich (beide aktiv) oder Hot-Standby (einer wartet).\nMerke: Die Lease-Zeit überbrückt einen Ausfall nur für Geräte, die schon eine Adresse haben – neue Geräte trifft er sofort.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP im Betrieb (Relay, Bereich, Ausfallsicherheit)",
     "tipp": "Trenne nach Geräten, die schon eine Adresse haben, und solchen, die eine brauchen. Überlege dann, wie sich zwei Server die Arbeit teilen können.",
     "schluesselbegriffe": {

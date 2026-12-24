@@ -49,13 +49,14 @@ describe("offene Antworten", () => {
     expect(faelle.filter(([a, b]) => trifft(a, b)).length).toBe(0);
   });
   it("andere Woerter zaehlen nicht mehr mit", () => {
-    const faelle: Array<[string, string]> = [["Es gibt eine Warnung", "Wartung"], ["Das Routing und die Routen", "Router"], ["ein guter Service", "Server"], ["HTTP reicht", "HTTPS"], ["asymmetrisch", "symmetrisch"]];
+    const faelle: Array<[string, string]> = [["Es gibt eine Warnung", "Wartung"], ["Das Routing und die Routen", "Router"], ["ein guter Service", "Server"], ["HTTP reicht", "HTTPS"], ["asymmetrisch", "symmetrisch"],
+      ["Die Rechner sehen neu aus", "Berechtigungen"], ["Die Rechnung ist bezahlt", "Rechte"], ["Rechte vergeben", "Rechner"]];
     for (const [a, b] of faelle) expect(trifft(a, b), a).toBe(false);
     schalteSchreibregel(false);
     expect(faelle.filter(([a, b]) => trifft(a, b)).length).toBe(faelle.length);
   });
   it("das Fachwort selbst trifft weiter", () => {
-    for (const [a, b] of [["http ok", "http"], ["Router tauschen", "Router"], ["zwei Servern", "Server"], ["symmetrische Verfahren", "symmetrisch"], ["HTTPS", "https"]] as const) expect(trifft(a, b), a).toBe(true);
+    for (const [a, b] of [["http ok", "http"], ["Router tauschen", "Router"], ["zwei Servern", "Server"], ["symmetrische Verfahren", "symmetrisch"], ["HTTPS", "https"], ["die Rechte stimmen", "Berechtigungen"], ["zwei Rechnern", "Rechner"]] as const) expect(trifft(a, b), a).toBe(true);
   });
   it("eine verschriebene Verneinung bleibt eine Verneinung", () => {
     for (const n of ["nicht", "nciht", "nihct", "nich", "keine", "kiene", "keien", "ohne", "ohen", "nichr", "kene", "ohme"]) expect(trifft(`Die Daten sind ${n} Verschlüsselung`, "Verschlüsselung"), n).toBe(false);

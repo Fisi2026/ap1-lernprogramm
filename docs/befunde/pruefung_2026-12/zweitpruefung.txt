@@ -2782,3 +2782,15 @@ M08-604	bestaetigt	Z491: Grenze: „ordentlich mit vier Wochen Frist“ ist nach
 M08-606	bestaetigt	Z491: Tippfehler kosten nichts, die umständliche Antwort zählt, die fast richtigen bekommen keine vollen Punkte.
 M08-610	uneinig	Z491: Eine richtige Antwort mit vier Pflichten aus § 14 BBiG bekommt „unvollständig“, siehe offen.md; Berichtigung versucht und zurückgenommen.
 M08-614	berichtigt	Z491: „frei von staatlichen Vorgaben“ zählt jetzt wie „ohne staatliche Einmischung“.
+M04-303	bestaetigt	Z409: Drei Unterschiede blind genauso gelöst (Verfasser, Was und Wie, Zeitpunkt und Verbindlichkeit); ganz vertauschte Seiten bleiben als Grenze.
+M04-309	bestaetigt	Z409: n:m mit Zwischentabelle und zwei Fremdschlüsseln; eine Lösung ohne Zwischentabelle bekommt höchstens die Hälfte.
+M04-316	bestaetigt	Z409: Kein Vertrauen durch den Standort, jeder Zugriff geprüft; der Irrtum „intern ist vertrauenswürdig“ bekommt 0,33.
+M04-322	berichtigt	Z409: Frage fragt jetzt auch nach Hostname und Dienst, denn dafür gab es schon Punkte; drei neue richtige Antworten bekommen alle Punkte statt 0,67.
+M04-564	berichtigt	Z409: Broadcast, VLAN-Grenze, Unicast und giaddr stimmen; „ruft in die Runde“ zählt jetzt als Broadcast.
+M04-565	berichtigt	Z409: Ein Neustart beendet eine gültige Lease nicht (RFC 2131, 3.2); Musterlösung, Kernpunkt 1 und Erklärung angepasst.
+M04-566	bestaetigt	Z409: Fremder DHCP-Server, erstes Angebot, falsches Gateway und Snooping blind genauso gelöst; APIPA-Irrtum bekommt 0 Punkte.
+M04-567	bestaetigt	Z409: APIPA und die Wirkung von release und renew stimmen; ohne Lease gibt release nichts frei, das deckt „vorhandene Lease“ ab.
+M04-735	bestaetigt	Z409: Vier Mängel mit Prinzip und Vorschlag, drei richtige Antworten je voll; vertauschte Prinzipien höchstens 0,63.
+M04-750	berichtigt	Z409: tracert zeigt Router und Layer-3-Switches, keinen gewöhnlichen Switch; Beispiel in der Musterlösung angepasst.
+M05-001	bestaetigt	Z409: Vier Phasen und der Neubeginn stimmen; das Bild vom Wasserfallmodell bekommt 0, vertauschte Phasen 0,83.
+M05-005	berichtigt	Z409: Neuer Kernpunkt für vollständige, unbeschädigte und ergonomische Ausstattung; das Wort „Rechner“ bringt keinen Punkt für Berechtigungen mehr.

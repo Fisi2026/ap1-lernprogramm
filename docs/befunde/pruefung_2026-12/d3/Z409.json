@@ -1,0 +1,630 @@
+{
+ "M04-303": {
+  "blind": "Verfasser: Lastenheft vom Auftraggeber, Pflichtenheft vom Auftragnehmer. Inhalt: Was und wofür (Anforderungen) gegenüber Wie und womit (Umsetzung). Zeitpunkt: Lastenheft zuerst als Basis für Angebote, Pflichtenheft darauf aufbauend nach Auftrag bzw. vor der Umsetzung, vom Auftraggeber abgenommen.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Ersteller: Das Lastenheft verfasst der Auftraggeber, das Pflichtenheft der Auftragnehmer.",
+     "Inhalt: Das Lastenheft beschreibt die Gesamtheit der Anforderungen (Was und wofür), das Pflichtenheft die geplante Realisierung (Wie und womit).",
+     "Zeitpunkt: Das Lastenheft entsteht zuerst und dient der Ausschreibung, das Pflichtenheft wird darauf aufbauend erstellt und vom Auftraggeber freigegeben."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Das Lastenheft schreibt der Kunde, also die Reinigungsfirma, das Pflichtenheft schreibt die Softwarefirma, die den Job machen soll.",
+     "Im ersten steht, was der Kunde haben will und warum, im zweiten, wie die Softwareleute das genau bauen wollen.",
+     "Erst kommt der Wunschzettel vom Kunden, danach schreibt der Anbieter seinen Plan auf, und der Kunde muss ihn absegnen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Autor: Auftraggeber vs. Auftragnehmer",
+     "Fokus: Was/Wofür vs. Wie/Womit",
+     "Reihenfolge: zuerst Anforderungen/Angebotsgrundlage, danach Umsetzungskonzept auf dessen Basis"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Das Lastenheft kommt vom Auftraggeber, das Pflichtenheft vom Auftragnehmer.",
+     "Das Pflichtenheft ist meistens dicker.",
+     "Beide sind wichtig für das Projekt."
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Das Lastenheft erstellt der Auftragnehmer, das Pflichtenheft der Auftraggeber.",
+     "Das Lastenheft beschreibt wie und womit umgesetzt wird, das Pflichtenheft was und wofür.",
+     "Das Pflichtenheft entsteht zuerst, das Lastenheft wird daraus abgeleitet."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Das Lastenheft enthält die Kosten, das Pflichtenheft die Arbeitszeiten.",
+     "Das Lastenheft ist freiwillig für Hardware, das Pflichtenheft für Software.",
+     "Das Lastenheft wird nach Projektende als Abschlussdokumentation geschrieben, das Pflichtenheft davor."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Der Auftragnehmer formuliert im Lastenheft die Anforderungen und vertraglich geschuldeten Leistungen.",
+     "Das Pflichtenheft enthält nur das Was und Wofür, die technische Realisierung wird nicht beschrieben.",
+     "Die Abnahme erfolgt allein gegen das Lastenheft, das Pflichtenheft ist ein internes Papier ohne Freigabe durch den Auftraggeber."
+    ],
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: vertauschte Seiten („Lastenheft erstellt der Auftragnehmer“) mit allen Fachwörtern; die Bewertung prüft Wörter, nicht die Zuordnung.",
+  "fragetext": 0
+ },
+ "M04-309": {
+  "blind": "Kardinalität n:m, weil ein Mitarbeiter in mehreren Projekten arbeiten kann und ein Projekt mehrere Mitarbeiter haben kann. Umsetzung durch eine Zwischentabelle mit den Primärschlüsseln beider Tabellen als Fremdschlüssel, zusammen als zusammengesetzter Primärschlüssel.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Es liegt eine n:m-Beziehung vor, da ein Mitarbeiter mehreren Projekten und ein Projekt mehreren Mitarbeitern zugeordnet sein kann. Relational wird sie in eine Zwischentabelle aufgelöst, deren zusammengesetzter Primärschlüssel aus den Fremdschlüsseln MitarbeiterID und ProjektID besteht, sodass zwei 1:n-Beziehungen entstehen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Das ist viele-zu-viele: Jeder kann bei mehreren Projekten mitmachen und jedes Projekt hat mehrere Leute. In der Datenbank macht man dafür eine extra Tabelle dazwischen, in der immer steht, welche Mitarbeiternummer zu welcher Projektnummer gehört, beide verweisen auf die Originaltabellen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "m:n, weil beidseitig mehrfach möglich; Verknüpfungstabelle Mitarbeiter_Projekt; FK MitarbeiterID + FK ProjektID = gemeinsamer PK; zweimal 1:n",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Die Kardinalität ist n:m, weil jeder mehrere vom anderen haben kann. Das speichert man dann mit Fremdschlüsseln.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Es ist eine 1:n-Beziehung vom Projekt zum Mitarbeiter, weil ein Projekt mehrere Mitarbeiter hat. Die Tabelle Mitarbeiter bekommt die ProjektID als Fremdschlüssel.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "n:m, weil beide Seiten mehrfach vorkommen. Man trägt in der Mitarbeitertabelle eine Spalte mit allen Projektnummern durch Komma getrennt ein.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "n:m-Beziehung; sie wird umgesetzt, indem Mitarbeiter den Primärschlüssel von Projekt als Fremdschlüssel erhält und Projekt den Primärschlüssel von Mitarbeiter als Fremdschlüssel, eine Zwischentabelle ist nicht nötig.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "n:m stimmt in beiden falschen Antworten, nur die Umsetzung ist falsch; die Hälfte ist vertretbar.",
+  "fragetext": 0
+ },
+ "M04-316": {
+  "blind": "Zero Trust heißt: Keinem Gerät oder Nutzer wird allein wegen seines Standorts (WLAN, VPN, internes Netz) vertraut. Jeder Zugriff wird authentifiziert, autorisiert und geprüft, mit minimalen Rechten und Segmentierung.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Zero Trust ist ein Sicherheitskonzept nach dem Prinzip never trust, always verify: Die Einbuchung ins WLAN oder der VPN-Tunnel begründet kein implizites Vertrauen. Jeder Zugriff auf eine Ressource wird einzeln anhand von Identität (z. B. MFA), Gerätezustand und Kontext authentifiziert und autorisiert, mit Least Privilege und Mikrosegmentierung.",
+    "punkte": 0.83
+   },
+   {
+    "art": "richtig",
+    "a": "Man traut erst mal niemandem, auch nicht, wenn er schon im Firmen-WLAN ist oder per VPN drin ist. Jeder muss sich bei jedem Dienst neu ausweisen, das Gerät wird gecheckt, und man darf nur an das ran, was man wirklich für die Arbeit braucht.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "kein Vertrauen aufgrund Netzstandort; ständige Prüfung Nutzer + Gerät; MFA; minimale Rechte; Mikrosegmentierung; VPN/WLAN-Zugang allein gibt keinen Vollzugriff",
+    "punkte": 0.83
+   },
+   {
+    "art": "halb",
+    "a": "Bei Zero Trust muss man sich im WLAN und VPN mit starkem Passwort und zweitem Faktor anmelden, damit das Netz sicher ist.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Zero Trust bedeutet, dass alle Geräte im internen WLAN als vertrauenswürdig gelten und nur Zugriffe von außen über VPN geprüft werden.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Zero Trust heißt, dass es im Unternehmen gar kein WLAN und kein VPN geben darf, weil Funk und Fernzugriff grundsätzlich unsicher sind.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Zero Trust nutzt Authentifizierung und Verschlüsselung so, dass nach einmaliger erfolgreicher VPN-Einwahl mit MFA der Client dauerhaft Zugriff auf das gesamte Netz erhält, ohne weitere Autorisierung.",
+    "punkte": 0.33
+   }
+  ],
+  "grund": "",
+  "fragetext": 0
+ },
+ "M04-322": {
+  "blind": "Von innen nach außen: 1. ipconfig /all (eigene IP, Maske, Gateway, DNS; keine 169.254-Adresse). 2. ping 127.0.0.1 (TCP/IP-Stack). 3. ping eigene IP. 4. ping Standardgateway. 5. ping 192.168.20.50. 6. tracert 192.168.20.50 (wo bricht es ab). Server antwortet, aber Name geht nicht: nslookup Hostname, ggf. ipconfig /flushdns, hosts-Datei. Dienst geht nicht: Test-NetConnection 192.168.20.50 -Port x, Dienst auf dem Server und Firewall prüfen.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Zuerst ipconfig /all, um IP-Adresse, Subnetzmaske, Standardgateway und DNS-Server zu kontrollieren. Dann ping 127.0.0.1 für den TCP/IP-Stack, ping auf die eigene IP, ping auf das Gateway und dann ping 192.168.20.50. Mit tracert 192.168.20.50 sehe ich, an welchem Hop es hängt. Antwortet der Server, aber nicht über den Namen, prüfe ich mit nslookup <Hostname> die DNS-Auflösung und leere mit ipconfig /flushdns den Cache. Geht nur der Dienst nicht, teste ich mit Test-NetConnection 192.168.20.50 -Port <Port> den Port und schaue, ob der Dienst läuft und die Firewall ihn durchlässt.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Als erstes gucke ich mit ipconfig, ob der PC überhaupt eine vernünftige Adresse und ein Gateway hat. Dann pinge ich mich selbst an (127.0.0.1), danach den Router und dann den Server. Kommt nichts zurück, schaue ich mit tracert, wie weit die Pakete kommen. Wenn der Server antwortet, man ihn aber mit dem Namen nicht findet, frage ich mit nslookup beim DNS nach, ob die richtige IP rauskommt. Wenn das Programm dahinter nicht erreichbar ist, probiere ich mit Test-NetConnection den Port aus und gucke auf dem Server, ob der Dienst gestartet ist und die Firewall nichts blockt.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "1) ipconfig /all 2) ping 127.0.0.1 3) ping eigene IP 4) ping Gateway 5) ping 192.168.20.50 6) tracert. Name scheitert: nslookup, ipconfig /flushdns. Dienst scheitert: Test-NetConnection -Port, Dienst läuft?, Firewall.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Ich mache ipconfig und dann ping auf den Server 192.168.20.50. Wenn das nicht geht, mache ich noch tracert. Wenn er antwortet, starte ich den PC neu und schaue nochmal.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Zuerst tracert zum Server, dann ping auf den Server, dann ping auf das Gateway, dann ping 127.0.0.1 und ganz zum Schluss ipconfig. Wenn der Name nicht geht, nehme ich Test-NetConnection, und wenn der Dienst nicht geht, nslookup.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Wenn der Ping auf den Server klappt, funktioniert das Netzwerk komplett, also auch Name und Dienst. Deshalb mache ich nur ping 192.168.20.50 und bei Fehlern ipconfig /release und format bzw. den Server neu starten.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "ipconfig /all löst den Hostnamen in eine IP auf, nslookup zeigt die Route mit allen Hops, ping testet, ob der Port vom Dienst offen ist, und tracert zeigt meine MAC-Adresse und das Gateway.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: falsche Reihenfolge oder vertauschte Zwecke der Befehle nennen alle Befehle; die Bewertung prüft die Reihenfolge nicht.",
+  "fragetext": 0
+ },
+ "M04-564": {
+  "blind": "DHCP Discover ist ein Broadcast, den das Layer-3-Gerät nicht in andere VLANs/Subnetze weiterleitet, so erreicht er den Server in VLAN 30 nicht. Mit ip helper-address wird der Core-Switch DHCP-Relay-Agent, leitet die Anfrage als Unicast an 192.168.30.10 und trägt 192.168.10.1 (giaddr) ein, woran der Server den passenden Bereich wählt und über den Relay antwortet.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "1. Der Client sendet DHCPDISCOVER als Broadcast. 2. Broadcasts werden an der VLAN-/Subnetzgrenze nicht geroutet, der Server in VLAN 30 erhält die Anfrage nicht. 3. Durch ip helper-address arbeitet der Switch als Relay-Agent und leitet die Anfrage per Unicast an 192.168.30.10 weiter. 4. Er trägt die Gateway-Adresse 192.168.10.1 (giaddr) ein, sodass der Server aus dem Scope 192.168.10.0/24 vergibt und die Antwort über den Relay zurückgeht.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Der PC ruft am Anfang einfach in die Runde, und dieses Rufen bleibt in seinem eigenen VLAN. Der Server sitzt woanders und hört nichts. Mit dem Befehl spielt der Switch den Boten: Er fängt den Ruf auf und schickt ihn direkt an 192.168.30.10. Dabei schreibt er dazu, dass er aus dem Netz mit 192.168.10.1 kommt, damit der Server eine passende Adresse aussucht und über den Switch zurückschickt.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Discover = Broadcast; endet an VLAN-Grenze; helper-address = DHCP-Relay, Weiterleitung als Unicast an .30.10; giaddr 192.168.10.1 -> richtiger Scope, Antwort zurück an Client",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Die Anfrage ist ein Broadcast und kommt nicht über das VLAN hinaus. Die helper-address leitet sie an den Server weiter.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Der DHCP-Server sendet seine Angebote nur per Unicast, die nicht in VLAN 10 gelangen. ip helper-address auf der VLAN-30-Seite macht den Server zum Relay, der Broadcasts an den Client 192.168.10.1 schickt.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Ohne Einstellung fehlt den PCs die IP des DHCP-Servers. ip helper-address teilt den Clients die Adresse 192.168.30.10 mit, damit sie den Server selbst direkt anfragen.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "DHCP Discover ist ein Broadcast, der nicht geroutet wird; ip helper-address schaltet auf dem Switch das Broadcast-Routing ein, sodass der Broadcast unverändert in alle VLANs geflutet wird und der Server anhand der MAC-Adresse den Bereich wählt.",
+    "punkte": 0.75
+   }
+  ],
+  "grund": "Broadcast und fehlendes Weiterleiten sind in den falschen Antworten teils richtig beschrieben, die Wirkung des Relays ist verdreht; nie volle Punkte.",
+  "fragetext": 0
+ },
+ "M04-565": {
+  "blind": "Bestehende Clients behalten ihre Adresse bis zum Lease-Ende (Erneuerungsversuch nach 4 h, Rebinding nach 7 h), spätestens nach 8 h, also bis Freitagabend, verlieren sie sie und erhalten APIPA; neue Clients bekommen sofort keine. Abhilfe: zweiter Server per DHCP-Failover oder Split-Scope ohne Überlappung mit gleichen Optionen, zweite ip helper-address je VLAN.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Laufende Clients arbeiten zunächst weiter, weil ihre Lease noch gültig ist; die Erneuerung bei 50 % (T1) und das Rebinding bei 87,5 % (T2) schlagen fehl.",
+     "Spätestens 8 Stunden nach der letzten Erneuerung, also noch am Freitagabend, läuft die Lease ab; die Clients geben die Adresse auf und erhalten per APIPA 169.254.x.x, da eine gültige Konfiguration fehlt.",
+     "Neu gestartete oder neu angeschlossene Geräte ohne Lease bekommen sofort keine Adresse, da niemand auf ihr Discover antwortet.",
+     "Ein DHCP-Failover (Hot-Standby oder Load-Balancing) zwischen .30.10 und .30.11 repliziert die Leases, sodass der zweite Server übernimmt, ohne Adressen doppelt zu vergeben.",
+     "Auf den VLAN-Schnittstellen ist zusätzlich ip helper-address 192.168.30.11 einzutragen, weil sonst die Broadcasts den zweiten Server nicht erreichen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Wer schon eine Adresse hat, kann erst mal weiterarbeiten, weil er sie für eine Weile geliehen bekommen hat.",
+     "Die Leihzeit ist nur 8 Stunden und keiner kann verlängern, also sind bis abends nach und nach alle raus aus dem Netz.",
+     "Wer mittags seinen Rechner neu reinhängt, der noch nichts hat, kriegt gar nichts.",
+     "Man stellt den zweiten Server .11 daneben und teilt den Adresstopf auf, z. B. 80 zu 20, ohne Überschneidung, damit keine Adresse zweimal rausgeht und trotzdem einer antworten kann.",
+     "Dem Switch muss man auch die .11 als zweite Helper-Adresse sagen, sonst kommen die Anfragen aus den VLANs nie dort an."
+    ],
+    "punkte": 0.8
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Bestand: Lease bleibt gültig, Verlängerung nach 4 h scheitert",
+     "Ablauf spätestens nach 8 h -> APIPA, Wochenende/Montag kein Netz",
+     "Neue Clients: sofort keine IP, da kein DHCPOFFER",
+     "Zweitserver: Failover bzw. Split-Scope ohne Überlappung, gleiche Optionen (Gateway, DNS)",
+     "Relay: zweite helper-address .30.11 je VLAN"
+    ],
+    "punkte": 0.8
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Die Clients behalten die Adresse erst mal bis zum Ablauf der Lease.",
+     "Neue Geräte bekommen keine Adresse.",
+     "Man stellt einen zweiten DHCP-Server auf.",
+     "Dann ist man sicherer.",
+     "Die Lease-Zeit ist wichtig."
+    ],
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Alle Clients verlieren sofort beim Ausfall ihre IP-Adresse, weil der Server sie ständig bestätigen muss.",
+     "Neue Clients bekommen weiter Adressen, weil der Switch die Vergabe übernimmt.",
+     "Die Lease verlängert sich automatisch, solange der Server nicht erreichbar ist.",
+     "Der zweite Server erhält denselben kompletten Adressbereich ohne Abgleich, damit er nahtlos übernimmt.",
+     "Beide Server müssen die IP 192.168.30.10 bekommen, damit die Clients nichts merken."
+    ],
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Bis Montag passiert nichts, da die Clients ihre Adresse dauerhaft gespeichert haben.",
+     "Nach dem Ablauf wechseln die Clients automatisch auf den DNS-Server, der Adressen vergibt.",
+     "Neue Geräte erhalten eine APIPA-Adresse und kommen damit ins Internet.",
+     "Als Abhilfe setzt man die Lease-Zeit auf 1 Stunde, damit schneller neu vergeben wird.",
+     "Der zweite Server wird ausgeschaltet im Schrank gelagert, das ist ein Failover."
+    ],
+    "punkte": 0.6
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Bei T1 nach 50 % der Lease sendet der Client ein DHCPDISCOVER und verliert bei ausbleibender Antwort sofort die Adresse.",
+     "Das Rebinding nach 87,5 % richtet sich per Unicast nur an den ursprünglichen Server.",
+     "Neue Clients erhalten ohne DHCPOFFER die zuletzt vergebene Lease vom Relay-Agent.",
+     "Beim Split-Scope bekommen beide Server überlappende Pools und gleichen Konflikte per ARP selbst ab.",
+     "Eine zweite ip helper-address ist unnötig, weil der Relay-Agent nur eine Adresse kennt und Broadcasts ohnehin zum zweiten Server geroutet werden."
+    ],
+    "punkte": 0.8
+   }
+  ],
+  "grund": "Fachwörter wie T1, Split-Scope und helper-address stehen in verdrehten Aussagen; nie volle Punkte.",
+  "fragetext": 0
+ },
+ "M04-566": {
+  "blind": "Der private Router bringt einen eigenen (unerlaubten) DHCP-Server ins VLAN 20; Clients nehmen das erste Angebot, daher teils 192.168.0.x mit falschem Gateway und kein Zugriff bzw. Man-in-the-Middle-Gefahr. Schutz: DHCP Snooping, nur der Port zum echten Server/Uplink ist trusted, Server-Nachrichten an anderen Ports werden verworfen.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "1. Der WLAN-Router betreibt einen eigenen DHCP-Server (Rogue DHCP), der auf die Discover-Broadcasts im VLAN 20 antwortet. 2. Der Client übernimmt in der Regel das zuerst eintreffende Angebot, deshalb erhalten nur manche die falsche Konfiguration. 3. Diese haben ein falsches Gateway und damit keinen Zugang zum Firmennetz, zudem kann der Verkehr mitgelesen werden. 4. Gegenmaßnahme ist DHCP Snooping: Nur der Uplink zum legitimen Server ist trusted, DHCPOFFER/ACK an untrusted Ports werden verworfen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Der mitgebrachte Router verteilt selber Adressen und spielt ungefragt Adressverteiler. Welcher PC bei wem landet, ist ein Wettrennen: Wer zuerst antwortet, gewinnt. Die Verlierer-PCs schicken dann alles an 192.168.0.1 und kommen nicht mehr ins Firmennetz. Am Switch schaltet man DHCP Snooping ein, dann dürfen nur vom richtigen Anschluss Adressangebote kommen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Rogue-DHCP durch Privatrouter; erstes Offer gewinnt -> gemischte Adressen; falsches Gateway = kein Netz/MITM-Risiko; DHCP Snooping, nur Uplink trusted",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Der private Router verteilt auch Adressen per DHCP, deshalb haben manche falsche. Man sollte ihn abziehen.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Der echte DHCP-Server ist ausgefallen und die PCs geben sich selbst Adressen aus 192.168.0.0/24 (APIPA). Am Switch hilft ein Neustart.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Es ist ein IP-Konflikt, weil der Router dieselben Adressen wie die PCs hat. Am Switch legt man eine zweite ip helper-address an, dann gewinnt immer der richtige Server.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Rogue-DHCP-Server ist aktiv; dagegen aktiviert man DHCP Snooping und setzt alle Access-Ports auf trusted und den Uplink zum DHCP-Server auf untrusted.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Rogue-DHCP und Snooping sind richtig genannt, nur trusted und untrusted vertauscht; die Hälfte ist vertretbar.",
+  "fragetext": 0
+ },
+ "M04-567": {
+  "blind": "169.254.x.x/16 ist APIPA: Der Client ist auf DHCP eingestellt, hat aber von keinem Server eine Antwort bekommen; ohne Gateway nur lokale Kommunikation. Ursache (Kabel, Port/VLAN, Relay, Server, Scope) prüfen, dann ipconfig /release und /renew, anschließend mit ipconfig /all kontrollieren.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "1. Die Adresse 169.254.71.12/16 ist eine APIPA-Adresse: DHCP ist aktiv, aber kein DHCP-Server hat geantwortet. 2. Ohne Standardgateway ist nur Kommunikation im lokalen Segment möglich. 3. ipconfig /release verwirft die aktuelle Konfiguration, ipconfig /renew startet die DHCP-Anforderung (DORA) neu. 4. Danach mit ipconfig /all prüfen; bleibt es bei 169.254, Verbindung, VLAN-Port, Relay-Agent und Server bzw. Scope untersuchen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Der Rechner wollte sich eine Adresse holen, hat aber niemanden erreicht und sich deshalb selbst eine Notadresse gebastelt. Damit kommt er nicht aus seinem Netz raus, weil kein Router eingetragen ist. Ich werfe mit ipconfig /release die alte Einstellung weg und frage mit ipconfig /renew neu an. Klappt das nicht, liegt es eher an Kabel, VLAN oder Server als am PC.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "APIPA 169.254/16 = DHCP-Server nicht erreicht; kein GW -> nur lokales Netz; release = Konfiguration freigeben, renew = neu anfordern; Kontrolle per ipconfig /all, sonst Kabel/VLAN/Relay/Server prüfen",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Das ist eine APIPA-Adresse, der DHCP-Server wurde nicht erreicht. Man macht ipconfig /release und /renew.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Die 169.254.71.12 ist eine gültige Adresse vom DHCP-Server, nur das Gateway fehlt. Man trägt es von Hand ein und macht ipconfig /renew.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Die Adresse zeigt, dass jemand dem Rechner fest eine IP eingetragen hat. ipconfig /release löscht den DHCP-Server und ipconfig /renew startet den PC neu.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Es handelt sich um eine APIPA-Adresse, die der Relay-Agent vergibt, wenn der Scope voll ist; ipconfig /release fordert eine neue Lease an und ipconfig /renew gibt sie wieder frei.",
+    "punkte": 0.75
+   }
+  ],
+  "grund": "release und renew vertauscht, beide Wirkungen sind genannt; nie volle Punkte.",
+  "fragetext": 0
+ },
+ "M04-735": {
+  "blind": "(1) Ergonomie/Selbstbeschreibungsfähigkeit: Pflichtfelder mit Stern und Legende. (2) Barrierefreiheit: nicht nur Farbe, zusätzlich Text/Symbol. (3) Ergonomie (Fehlertoleranz/Robustheit, Steuerbarkeit): Rückfrage oder Rückgängig. (4) Corporate Identity: Firmenfarben und eigenes Logo gemäß Styleguide.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "(1) Software-Ergonomie (Selbstbeschreibungsfähigkeit): Pflichtfelder mit Sternchen und Legende kennzeichnen. (2) Barrierefreiheit: Information nicht nur über Farbe, Status zusätzlich als Text \"offen\"/\"erledigt\" mit Symbol. (3) Software-Ergonomie (Fehlertoleranz): vor dem Verwerfen eine Sicherheitsabfrage. (4) Corporate Identity: Farben und Logo gemäß Corporate-Design-Styleguide verwenden.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Bei 1 ist es Ergonomie, weil man nicht sieht, was man ausfüllen muss, also Sternchen dran. Bei 2 ist es Barrierefreiheit, Farbenblinde sehen rot und grün gleich, also Wort dazuschreiben. Bei 3 wieder Ergonomie, ein Fehlklick darf nicht alles kaputtmachen, also erst fragen \"wirklich verwerfen?\". Bei 4 Corporate Identity, die eigenen Farben und das eigene Logo der Hausverwaltung nehmen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "1 Ergonomie: * + Hinweis Pflichtfeld; 2 Barrierefreiheit: Textlabel + Icon; 3 Ergonomie/Fehlertoleranz: Bestätigungsdialog; 4 Corporate Identity: Firmenlogo und Hausfarben",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Pflichtfelder mit Stern markieren, beim Status Text dazu, beim Abbrechen nachfragen und das richtige Logo nehmen.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Corporate Identity: Logo neben Pflichtfelder. (2) Software-Ergonomie ist nicht betroffen, Punkte sind barrierefrei, größer machen reicht. (3) Corporate Identity: Button in Firmenfarbe. (4) Barrierefreiheit: Farben austauschen.",
+    "punkte": 0.38
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Ergonomie: alle Felder zu Pflichtfeldern machen. (2) Barrierefreiheit: statt Rot und Grün zwei kräftigere Farbtöne ohne Text nehmen. (3) Ergonomie: den Abbrechen-Button entfernen. (4) Corporate Identity: jede Maske bekommt eigene Farben zur Unterscheidung.",
+    "punkte": 0.38
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Barrierefreiheit: Pflichtfelder nur rot einfärben. (2) Corporate Identity: Status ausschließlich über Firmenfarben. (3) Fehlertoleranz bedeutet, dass das System Eingaben sofort ohne Dialog verwerfen soll, also belassen. (4) Selbstbeschreibungsfähigkeit: fremdes Logo mit Tooltip erklären.",
+    "punkte": 0.63
+   }
+  ],
+  "grund": "Prinzipien den falschen Mängeln zugeordnet; die Zuordnung prüft die Bewertung nicht, nie volle Punkte.",
+  "fragetext": 0.25
+ },
+ "M04-750": {
+  "blind": "Erst eingrenzen (wer, wann, LAN/WLAN), dann ipconfig /all, Dauerping mit Protokoll auf Gateway und Server (Verluste/Latenz), pathping/tracert, nslookup, Porttest (Test-NetConnection), arp -a auf IP-Konflikt, Server-Auslastung/Ereignislogs und Switch-Fehlerzähler, zuletzt Wireshark. Reihenfolge von einfach/breit nach speziell bzw. von unten nach oben im Schichtenmodell, Vergleich betroffener und nicht betroffener Clients.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Zuerst Eingrenzung: betroffene Clients, Zeiten, Segment. Dann bottom-up nach OSI: ipconfig /all (Konfiguration), ping -t zum Gateway und parallel zum Server mit Zeitstempel: Verluste schon zum Gateway deuten auf lokales Netz/WLAN/Kabel, nur zum Server auf Strecke oder Server. Danach pathping bzw. tracert zur Lokalisierung des verlustbehafteten Hops, arp -a (wechselnde MAC = IP-Konflikt), nslookup (falsche oder langsame Auflösung), Test-NetConnection -Port (Dienst lauscht?), Ressourcenmonitor und Ereignisanzeige am Server, Switch-Portstatistik (CRC, Duplex) und zuletzt Wireshark, weil die Analyse am aufwendigsten ist. Da sporadisch: über längere Zeit protokollieren und mit den Störzeiten korrelieren.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Weil es nur ab und zu passiert, reicht ein einzelner Ping nicht. Ich frage erst, wer wann Probleme hat. Dann prüfe ich mit ipconfig die Einstellungen und lasse stundenlang ping -t auf Router und ERP-Server laufen und schreibe das mit. Hakt schon der Router, ist mein Netz schuld, hakt nur der Server, liegt es dahinter. Mit pathping sehe ich, an welcher Station Pakete verschwinden, mit nslookup ob der Name richtig aufgelöst wird, mit arp -a ob zwei Geräte dieselbe IP haben. Dann schaue ich am Server, ob er zu den Zeiten ausgelastet ist, und erst ganz am Ende schneide ich mit Wireshark mit. So gehe ich vom Billigen und Nahen zum Aufwendigen.",
+    "punkte": 0.8
+   },
+   {
+    "art": "richtig",
+    "a": "1 Eingrenzen (wer/wann); 2 ipconfig /all; 3 ping -t Gateway+Server, Log -> Verlust/Latenzspitzen lokal vs. fern; 4 pathping -> Hop; 5 nslookup -> DNS; 6 arp -a -> IP-Konflikt; 7 Test-NetConnection Port; 8 Server-Last/Logs, Switch-Fehlerzähler; 9 Wireshark -> Retransmissions; Begründung: unten nach oben, Aufwand steigend, Langzeitmessung wegen sporadisch",
+    "punkte": 0.9
+   },
+   {
+    "art": "halb",
+    "a": "Ich würde ipconfig, dann ping auf den Server und tracert machen und schauen, ob Pakete verloren gehen.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Ein einziger ping auf den Server genügt: Antwortet er, ist das Netz nachweislich in Ordnung und das Problem liegt an den Benutzern, weitere Schritte entfallen.",
+    "punkte": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": "Zuerst starte ich den ERP-Server und alle Switches neu, danach formatiere ich die betroffenen Clients; Konsolenbefehle brauche ich bei unregelmäßigen Fehlern nicht, weil man sie nicht messen kann.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ich nutze nslookup, um Paketverluste je Hop zu messen, arp -a, um die Portauslastung des Servers zu sehen, und netstat, um die Route zum Server zu verfolgen; Verluste beim Gateway-Ping beweisen dabei einen Fehler auf dem ERP-Server.",
+    "punkte": 0.6
+   }
+  ],
+  "grund": "Werkzeuge genannt, Zwecke vertauscht; nie volle Punkte.",
+  "fragetext": 0
+ },
+ "M05-001": {
+  "blind": "PDCA (Deming-Kreis) ist ein vierphasiger Zyklus zur kontinuierlichen Verbesserung: Plan (Ist analysieren, Ziele und Maßnahmen planen), Do (im Kleinen umsetzen), Check (Ergebnis mit Ziel vergleichen), Act (standardisieren oder korrigieren) und dann von vorn.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Der PDCA-Zyklus (Deming-Kreis) ist ein iteratives Modell des KVP mit den Phasen Plan (Ist-Analyse, Ziele, Maßnahmen), Do (testweise Umsetzung), Check (Soll-Ist-Vergleich) und Act (Standardisierung bzw. Nachsteuern), danach beginnt der Kreislauf erneut.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Das ist eine Schleife zum Bessermachen: erst überlegen, was man ändern will, dann klein ausprobieren, dann nachschauen, ob es was gebracht hat, und wenn ja fest einführen, sonst nachbessern. Und dann wieder von vorne.",
+    "punkte": 0.83
+   },
+   {
+    "art": "richtig",
+    "a": "Plan-Do-Check-Act; Deming; planen, umsetzen/testen, prüfen Soll/Ist, handeln/standardisieren; Kreislauf; KVP",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "PDCA steht für Plan, Do, Check, Act und kommt aus dem Qualitätsmanagement; mehr fällt mir dazu nicht ein.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "PDCA heißt Plan, Do, Check, Act: In Do wird geprüft, ob das Ziel erreicht ist, in Check wird die Maßnahme umgesetzt, in Act geplant und in Plan standardisiert.",
+    "punkte": 0.83
+   },
+   {
+    "art": "falsch",
+    "a": "PDCA ist ein Wasserfallmodell für Softwareprojekte, das genau einmal durchlaufen wird und mit der Abnahme endet.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Der Deming-Kreis Plan-Do-Check-Act dient dem KVP; in der Act-Phase wird die Maßnahme erstmals testweise umgesetzt und in Check ohne Vergleich mit den Zielen sofort unternehmensweit zum Standard erklärt.",
+    "punkte": 0.83
+   }
+  ],
+  "grund": "Phasen vertauscht beschrieben, die Wörter aller Phasen stehen da; nie volle Punkte.",
+  "fragetext": 0
+ },
+ "M05-005": {
+  "blind": "Z. B. Gerät startet und Hardware vollständig, Netzwerkverbindung (IP, Internet/Server), Anmeldung mit Benutzerkonto und Rechte, Drucken eines Testdokuments, benötigte Software installiert und lizenziert; außerdem Updates, Virenschutz, Netzlaufwerke.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Hardware vollständig und funktionsfähig (Monitor, Tastatur, Maus) laut Lieferumfang",
+     "Netzwerkkonfiguration: IP-Adresse per DHCP, Zugriff auf Server und Internet",
+     "Anmeldung mit Domänenkonto und korrekte Berechtigungen inkl. Netzlaufwerke",
+     "Erforderliche Software installiert, lizenziert und startfähig",
+     "Virenschutz aktiv und Betriebssystem-Updates auf aktuellem Stand"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Geht der Rechner an und zeigen beide Bildschirme ein Bild",
+     "Kommt man ins Internet und an die Firmenordner",
+     "Kann sich der Mitarbeiter mit seinem eigenen Passwort anmelden",
+     "Kommt eine Testseite aus dem Drucker",
+     "Startet das Mailprogramm und kann man eine Testmail schicken und empfangen"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Bootvorgang ohne Fehlermeldung",
+     "LAN-Link + Ping Gateway",
+     "Benutzeranmeldung/Rechte",
+     "Testdruck",
+     "Virenscanner + Updates aktuell"
+    ],
+    "punkte": 0.8
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Rechner startet",
+     "Internet geht",
+     "Drucker druckt",
+     "Alles schön aufgestellt",
+     "Mitarbeiter ist zufrieden"
+    ],
+    "punkte": 0.6
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Kaufpreis der Rechner",
+     "Lieferzeit des Händlers",
+     "Gehalt des Technikers",
+     "Farbe der Verpackung",
+     "Aktienkurs des Herstellers"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Kundenzufriedenheit allgemein",
+     "Der Techniker hat ein gutes Gefühl",
+     "Die Rechner sehen neu aus",
+     "Die Kartons wurden entsorgt",
+     "Die Rechnung wurde bezahlt"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Lastenheft des ERP-Systems unterschrieben",
+     "Gantt-Diagramm mit kritischem Pfad erstellt",
+     "Amortisationsrechnung der Hardware",
+     "Quellcode-Review des Betriebssystem-Kernels",
+     "Nutzwertanalyse der Lieferanten"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "",
+  "fragetext": 0
+ }
+}
