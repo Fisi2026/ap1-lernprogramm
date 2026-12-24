@@ -177,3 +177,5 @@ Fehlerarten, die mehr als einmal vorkamen: Muster, Beispiel-ID, Suchweg.
 - **Neuer Befehl in der Liste öffnet einen falschen** (Z487: `grep -F` ließ `grep -f` zählen, `find … -print` auch `-print` vor `-name`): Vor jedem Eintrag denselben Befehl mit anderer Groß- und Kleinschreibung und mit dem Schalter an anderer Stelle messen.
 - **Antwort setzt die Frage außer Kraft** (Z438: M06-945 „Welche Frist gilt?“ mit der Antwort „keinerlei Meldepflicht“): Setzt die Frage etwas voraus, scheidet das Gegenteil ohne Fachwissen aus. Poolweit noch nicht nachgesucht.
 - **Begründung stützt sich auf Zeit oder Budget, die Frage nennt keines** (Z438: M07-032): Jede Fehlererklärung auf Angaben prüfen, die im Fragetext fehlen. Poolweit noch nicht nachgesucht.
+- **Begriff steckt im Fachwort der Frage** (Z490: M07-215 „falsche Ware“ trifft „Falschlieferung … Ware“): Jeden Begriff mit einem falschen Satz messen, der das Fachwort aus der Frage enthält. Poolweit noch nicht nachgesucht.
+- **Umgangssprache als Begriff** (Z490: „SLA reißt“, „jeden Monat Kohle“): Ohne Handelnden trifft sie auch den umgekehrten Fall („kostet uns jeden Monat Kohle“). Nicht eintragen.

@@ -239,3 +239,4 @@
 - Z484, bekannte Grenze (keine Entscheidung nötig): Eine falsche Einheit in einer Rechenzeile („12.000 kWh“ statt Wh) erkennt die App nicht, gemessen bei M03-914, M03-921, M03-924 und M03-929.
 - Z487, bekannte Grenzen (keine Entscheidung nötig): M04-939 und M04-990 geben je einer fast richtigen, aber falschen Antwort volle Punkte als Vorschlag; der Lerner bestätigt den unsicheren Punkt selbst neben der Musterlösung.
 - Z438: M07-043 sagt nicht mehr „ohne Auftragstext gibt es keinen Mangel“. Was ohne Vereinbarung gilt (§ 633 Abs. 2 BGB, https://www.gesetze-im-internet.de/bgb/__633.html), ist angenommen und steht darum nicht in der Frage; ergänzen, wenn jemand den Gesetzestext gelesen hat.
+- Z490, bekannte Grenze (keine Entscheidung nötig): M07-608 gibt volle Punkte als Vorschlag, wenn Mission und Vision vertauscht sind; der Lerner bestätigt jeden Punkt selbst neben der Musterlösung.
