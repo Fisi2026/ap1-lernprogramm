@@ -67,7 +67,13 @@ interface SimEintrag {
   punkte?: unknown;
   gesamt?: unknown;
   zeitSek?: unknown;
+  /** S1: Es fehlen noch Bewertungen des Lerners. Der Eintrag zaehlt weder im Verlauf noch in der Schaetzung (`istBestaetigt`). */
+  vorlaeufig?: unknown;
 }
+
+/** S1 (Nutzer-Entscheid 25.12.2026): In Verlauf und Schaetzung geht nur ein fertig bewertetes Ergebnis. Eintraege von frueher tragen
+    kein Feld und zaehlen weiter. */
+export const istBestaetigt = (e: { vorlaeufig?: unknown }): boolean => e.vorlaeufig !== true;
 
 /** Der Lernstand. ⛔ KEIN Index `[weiteres: string]`: unbekannte Felder werden
     beim Laden verworfen und gemeldet (E25) - der Typ sagt, was es gibt. */

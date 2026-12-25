@@ -39,12 +39,15 @@ const mc = (id: string): SimKarte => karte({ id, typ: "mc", frage: "?", thema: "
 const PUNKTE = [25, 25, 25, 25];
 
 describe("teilPunkte: neue Typen (vor der 0,99-Kappung)", () => {
-  it("unsicheres Element zaehlt erst mit abgeschlossener Bestaetigung (F1), dann volle 1 statt 0,99", () => {
+  it("S1: der Vorschlag zaehlt vorlaeufig mit, eine Entscheidung gilt sofort, abgeschlossen nur Bestaetigtes; volle 1 statt 0,99", () => {
     const werte = muster();
     const vorher = JSON.stringify(FELDER);
-    expect(teilPunkte(FELDER, { werte })).toBe(0.5);                                          // nur a + z sicher
+    expect(teilPunkte(FELDER, { werte })).toBe(1);                                            // a + z sicher, t vorgeschlagen (vor S1: 0,5)
+    expect(teilPunkte(FELDER, { werte: { ...werte, t: "Unsinn" } })).toBe(0.5);                // nichts erkannt: nichts vorlaeufig
     expect(offenNeu(FELDER, { werte })).toBe(true);
-    expect(teilPunkte(FELDER, { werte, bestaetigt: { t: true }, fertig: false })).toBe(0.5);   // Haken ohne Abschluss
+    expect(teilPunkte(FELDER, { werte, bestaetigt: { t: false }, fertig: false })).toBe(0.5);  // abgelehnt: gilt vor dem Abschluss
+    expect(teilPunkte(FELDER, { werte: { ...werte, t: "Unsinn" }, bestaetigt: { t: true }, fertig: false })).toBe(1);
+    expect(teilPunkte(FELDER, { werte, fertig: true })).toBe(0.5);                              // abgeschlossen ohne Entscheid: kein Vorschlag mehr
     expect(offenNeu(FELDER, { werte, bestaetigt: { t: true }, fertig: false })).toBe(true);
     expect(teilPunkte(FELDER, { werte, bestaetigt: { t: true }, fertig: true })).toBe(1);
     expect(offenNeu(FELDER, { werte, bestaetigt: { t: true }, fertig: true })).toBe(false);
@@ -84,7 +87,8 @@ describe("teilPunkte: Punkteliste", () => {
     /* je Nennung hoechstens ein Kernpunkt: drei kleine Haken bei „nennen Sie 2“ zaehlen nur zwei (pruefer-Fund 1) */
     const vier = { ...LISTE, punkteliste: { nennungen: 2, punkte: [...LISTE.punkteliste.punkte, { id: "p4", text: "D", punkte: 1, begriffe: ["d"] }] } };
     expect(teilPunkte(vier, a({ p2: true, p3: true, p4: true }))).toBeCloseTo(2 / 3, 9);
-    expect(teilPunkte(LISTE, a({ p1: true }, false))).toBe(0);
+    expect(teilPunkte(LISTE, a({ p1: true }, false))).toBe(1);                       // S1: B ist vorgeschlagen
+    expect(teilPunkte(LISTE, a({ p1: true, p2: false }, false))).toBeCloseTo(2 / 3, 9);
     expect(offenNeu(LISTE, a({ p1: true }, false))).toBe(true);
     expect(offenNeu(LISTE, a({ p1: true }))).toBe(false);
   });
@@ -159,12 +163,12 @@ describe("Simulation: Bestaetigung nach der Abgabe", () => {
   const fr = [karte(FELDER), karte(LISTE), mc("C"), karte({ ...LISTE, id: "O", punkteliste: undefined })];
   const antworten = (): Record<number, unknown> => ({ 0: { werte: muster() }, 1: { text: "A\nB" }, 2: 0 });
 
-  it("bewerte, wartet und offeneFragen: unfertig zaehlt nur das Sichere; offene Aufgabe wartet auf die Selbstbewertung", () => {
-    expect(bewerte(fr, antworten())).toEqual([0.5, 0, 1, 0]);
+  it("bewerte, wartet und offeneFragen: unfertig zaehlen die Vorschlaege vorlaeufig (S1); offene Aufgabe wartet auf die Selbstbewertung", () => {
+    expect(bewerte(fr, antworten())).toEqual([1, 1, 1, 0]);
     expect(offeneFragen(fr, {}, antworten())).toEqual([0, 1, 3]);
     expect(offeneFragen(fr, { 3: 1 }, antworten())).toEqual([0, 1]);
     expect(wartet(fr[2]!, 2, {}, antworten())).toBe(false);
-    expect(bewerte(fr, antworten(), { 1: 1, 3: 1 })).toEqual([0.5, 0, 1, 1]);   // Selbstbewertung gilt fuer die Punkteliste nicht
+    expect(bewerte(fr, antworten(), { 1: 1, 3: 1 })).toEqual([1, 1, 1, 1]);   // Selbstbewertung gilt fuer die Punkteliste nicht
   });
 
   it("verbucheSimulation ueberspringt unfertige Bestaetigungen, bucht aber sicher falsche sofort", () => {
@@ -179,7 +183,7 @@ describe("Simulation: Bestaetigung nach der Abgabe", () => {
     expect(Object.keys(s2.fehlerDeck)).toEqual(["F1"]);
   });
 
-  it("verbucheBestaetigung bucht einmal beim Abschluss: unter ½ ins Deck, Historie zieht mit", () => {
+  it("verbucheBestaetigung: ins Deck einmal beim Abschluss unter ½, die Historie zieht bei jeder Entscheidung mit (S1)", () => {
     const teil = bewerte(fr, antworten());
     const s0 = verbucheSimulation(stand, fr, teil, ergebnis(fr, teil, PUNKTE), 60, JETZT, {}, antworten());
     const vorher = { text: "A\nB" };
@@ -193,7 +197,11 @@ describe("Simulation: Bestaetigung nach der Abgabe", () => {
     expect(s1.simHistorie.length).toBe(1);
     /* kein Wechsel auf „fertig“ → nichts gebucht, gleicher Stand */
     expect(verbucheBestaetigung(s1, fr[1]!, neu, neu, t1[1]!, erg, JETZT)).toBe(s1);
-    expect(verbucheBestaetigung(s0, fr[1]!, vorher, { ...neu, fertig: false }, 0, erg, JETZT)).toBe(s0);
+    /* S1: Entscheidung ohne Abschluss: Ergebnis im Eintrag, weiter vorlaeufig, nichts im Deck */
+    const zwischen = verbucheBestaetigung(s0, fr[1]!, vorher, { ...neu, fertig: false }, 0, { ...erg, vorlaeufig: true }, JETZT);
+    expect(zwischen.simHistorie[0]).toMatchObject({ prozent: erg.prozent, vorlaeufig: true });
+    expect(zwischen.fehlerDeck).toEqual({});
+    expect(verbucheBestaetigung(zwischen, fr[1]!, vorher, neu, t1[1]!, erg, JETZT).simHistorie[0]).not.toHaveProperty("vorlaeufig");
     /* ab ½: kein Deck, aber Historie */
     const voll = { text: "A\nB", bestaetigt: { p1: true }, fertig: true };
     const s3 = verbucheBestaetigung(s0, fr[1]!, vorher, voll, 2 / 3, erg, JETZT);
@@ -208,13 +216,16 @@ describe("simablauf: Aktion `bestaetigt`", () => {
 
   it("uebernimmt nur bestaetigt/fertig, rechnet Punkte neu, friert nach dem Abschluss ein", () => {
     const a = werteAus(lauf(), 0);
-    expect(a.teil).toEqual([0.5, 1]);
-    const haken = mitBestaetigt(a, 0, { werte: { t: "anders" }, bestaetigt: { t: true }, fertig: false, extra: 1 });
-    expect(haken.antworten[0]).toEqual({ werte: muster(), bestaetigt: { t: true }, fertig: false });
-    expect(haken.teil).toEqual([0.5, 1]);
-    const fertig = mitBestaetigt(haken, 0, { bestaetigt: { t: true }, fertig: true });
+    expect(a.teil).toEqual([1, 1]);
+    expect(a.erg.vorlaeufig).toBe(true);
+    const nein = mitBestaetigt(a, 0, { werte: { t: "anders" }, bestaetigt: { t: false }, fertig: false, extra: 1 });
+    expect(nein.antworten[0]).toEqual({ werte: muster(), bestaetigt: { t: false }, fertig: false });
+    expect(nein.teil).toEqual([0.5, 1]);
+    expect(nein.erg.vorlaeufig).toBe(true);
+    const fertig = mitBestaetigt(nein, 0, { bestaetigt: { t: true }, fertig: true });
     expect(fertig.teil).toEqual([1, 1]);
-    expect(fertig.erg.punkte).toBeGreaterThan(a.erg.punkte);
+    expect(fertig.erg).not.toHaveProperty("vorlaeufig");
+    expect(fertig.erg.punkte).toBeGreaterThan(nein.erg.punkte);
     expect(mitBestaetigt(fertig, 0, { bestaetigt: {}, fertig: false })).toBe(fertig);   // eingefroren
     expect(mitBestaetigt(a, 1, { bestaetigt: {}, fertig: true })).toBe(a);              // alter Typ
     expect(mitBestaetigt(a, 9, {})).toBe(a);                                            // keine Frage
@@ -223,10 +234,10 @@ describe("simablauf: Aktion `bestaetigt`", () => {
   it("EF1: eine Selbstbewertung bleibt erhalten, wenn danach eine andere Frage bestaetigt wird", () => {
     const offen = karte({ id: "O1", typ: "erklaeren", frage: "Erklaere.", thema: "T", modul: "M01", musterloesung: "…" });
     const a = mitSelbst(werteAus({ ...lauf(), fragen: [karte(FELDER), offen], antworten: { 0: { werte: muster() }, 1: "Text" } }, 0), 1, 1);
-    expect(a.teil).toEqual([0.5, 1]);
-    const b = mitBestaetigt(a, 0, { bestaetigt: { t: true }, fertig: true });
-    expect(b.teil).toEqual([1, 1]);
-    expect(b.erg.punkte).toBeGreaterThan(a.erg.punkte);
+    expect(a.teil).toEqual([1, 1]);
+    const b = mitBestaetigt(a, 0, { bestaetigt: { t: false }, fertig: true });
+    expect(b.teil).toEqual([0.5, 1]);
+    expect(b.erg.punkte).toBeLessThan(a.erg.punkte);
   });
 
   it("simSchritt: `bestaetigt` aendert die Auswertung; ohne Auswertung nichts", () => {

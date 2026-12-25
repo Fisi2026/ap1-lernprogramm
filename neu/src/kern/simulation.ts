@@ -110,8 +110,9 @@ export function vorschlagMinuten(fragen: readonly SimKarte[]): number {
 export type Selbst = Record<number, SelbstWert>;
 
 /** Der Punkteanteil 0..1 je Frage (`teilpunkte.ts`) – `undefined` bei den Antworten heisst: nicht beantwortet.
-    Offene Aufgaben zaehlen, was der Lerner sich nach der Abgabe selbst gab; bis dahin 0.
-    G2: bestaetigbare Fragen (neue Typen, Freitext mit Punkteliste) rechnen aus der Antwort samt Bestaetigung. */
+    Offene Aufgaben ohne Punkteliste zaehlen, was der Lerner sich nach der Abgabe selbst gab; bis dahin 0.
+    G2: bestaetigbare Fragen (neue Typen, Freitext mit Punkteliste) rechnen aus der Antwort samt Bestaetigung,
+    S1: bis dahin zaehlen die Vorschlaege vorlaeufig mit. */
 export function bewerte(
   fragen: readonly SimKarte[], antworten: Record<number, unknown>, selbst: Selbst = {},
 ): number[] {
@@ -173,8 +174,13 @@ function simFalsch(deck: Lernstand["fehlerDeck"], id: string, jetzt: number): vo
   deck[id]!.seit = seit;
 }
 
+/** S1: `vorlaeufig`, solange Selbstbewertungen oder Bestaetigungen fehlen (gesetzt in `simablauf.ts`). */
+export type SimErgebnis = Ergebnis & { vorlaeufig?: true };
+
 /** Was der Verlauf (`simHistorie`) vom Ergebnis behaelt – beim Buchen und beim Nachziehen dasselbe. */
-const imVerlauf = (erg: Ergebnis) => ({ prozent: erg.prozent, note: erg.note.note, punkte: erg.punkte, gesamt: erg.gesamt });
+const imVerlauf = (erg: SimErgebnis) => ({
+  prozent: erg.prozent, note: erg.note.note, punkte: erg.punkte, gesamt: erg.gesamt, ...(erg.vorlaeufig && { vorlaeufig: true }),
+});
 
 /** Bucht das Ende einer Simulation: falsche Fragen ins Fehler-Deck, ein Eintrag
     in die Historie. ⛔ KEIN Modul, KEIN Tageszaehler — so macht es `simAbgeben`. */
@@ -182,7 +188,7 @@ export function verbucheSimulation(
   stand: Lernstand,
   fragen: readonly SimKarte[],
   teil: readonly number[],
-  erg: Ergebnis,
+  erg: SimErgebnis,
   zeitSek: number,
   jetzt: number = Date.now(),
   selbst: Selbst = {},
@@ -215,7 +221,7 @@ export function verbucheSelbstbewertung(
   frage: SimKarte,
   vorher: SelbstWert | undefined,
   neu: SelbstWert,
-  erg: Ergebnis,
+  erg: SimErgebnis,
   jetzt: number = Date.now(),
   eigener?: Eintragsort,
 ): Lernstand {
@@ -230,13 +236,15 @@ export function verbucheSelbstbewertung(
 /** Der Historien-Eintrag dieser Pruefung bekommt das neue Ergebnis (Selbstbewertung oder Bestaetigung nach der Abgabe).
     CR3: Gesucht wird er an seinem Platz – ein anderer Tab kann inzwischen eine zweite Pruefung gebucht haben, dann ist der
     letzte Eintrag ein fremder. Passt die Zeit dort nicht (anderer Stand geladen), aendert sich nichts. */
-function historieNachziehen(s: Lernstand, erg: Ergebnis, eigener?: Eintragsort): void {
+function historieNachziehen(s: Lernstand, erg: SimErgebnis, eigener?: Eintragsort): void {
   const eintrag = s.simHistorie.at(eigener?.platz ?? -1);
-  if (eintrag && (!eigener || eintrag.zeitSek === eigener.zeitSek)) Object.assign(eintrag, imVerlauf(erg));
+  if (!eintrag || (eigener && eintrag.zeitSek !== eigener.zeitSek)) return;
+  delete eintrag.vorlaeufig;
+  Object.assign(eintrag, imVerlauf(erg));
 }
 
-/** G2 (PLAN 3): bucht den ABSCHLUSS einer Bestaetigung nach der Abgabe – einmal, beim Wechsel auf `fertig`. Liegt die Frage
-    dann unter ½, kommt sie ins Fehler-Deck; der Historien-Eintrag dieser Pruefung bekommt das neue Ergebnis.
+/** G2 (PLAN 3): bucht eine Bestaetigung nach der Abgabe. Der Historien-Eintrag dieser Pruefung bekommt bei jeder Entscheidung das neue
+    Ergebnis (S1); ins Fehler-Deck kommt die Frage erst beim ABSCHLUSS (Wechsel auf `fertig`), wenn sie dann unter ½ liegt.
     `vorher`/`neu` sind die Antworten vor und nach der Bestaetigung, `teil` ist der neue Anteil der Frage. */
 export function verbucheBestaetigung(
   stand: Lernstand,
@@ -244,13 +252,13 @@ export function verbucheBestaetigung(
   vorher: unknown,
   neu: unknown,
   teil: number,
-  erg: Ergebnis,
+  erg: SimErgebnis,
   jetzt: number = Date.now(),
   eigener?: Eintragsort,
 ): Lernstand {
-  if (!offenNeu(frage, vorher) || offenNeu(frage, neu)) return stand;   // nur der Wechsel auf „fertig“ bucht
+  if (!offenNeu(frage, vorher)) return stand;   // schon abgeschlossen
   const s = jsonKopie(stand);
-  if (teil < DECK_UNTER && !istFallTeil(frage)) simFalsch(s.fehlerDeck, frage.id, jetzt);
+  if (!offenNeu(frage, neu) && teil < DECK_UNTER && !istFallTeil(frage)) simFalsch(s.fehlerDeck, frage.id, jetzt);
   historieNachziehen(s, erg, eigener);
   return s;
 }

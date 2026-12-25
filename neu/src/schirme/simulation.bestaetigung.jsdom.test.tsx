@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /* G2 (16.12.2026, PLAN_IHK_TYPEN 3): der Schirm nach der Abgabe zeigt bei neuen Typen die Bestaetigung statt der drei
-   Knoepfe; Punkte steigen erst mit „Bewertung abschließen“, das Fehler-Deck bucht erst dann.
+   Knoepfe; Vorschlaege zaehlen bis zur Entscheidung vorlaeufig mit (S1, 25.12.2026), das Fehler-Deck bucht erst beim Abschluss.
    ⚠️ `felder` steht noch nicht in `SIM_ZUSATZ` (schreibt die Leitung) – der Test haengt ihn hier per Mock an. */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
@@ -23,14 +23,17 @@ const mod = ["M01", "M04", "M03", "M05"];
 const pool = (): Frage[] => mod.flatMap((m, a) => Array.from({ length: 4 }, (_, i) => JSON.parse(JSON.stringify({
   id: `${m}-fe${i}`, modul: m, thema: m === "M04" ? "Netzwerkgrundlagen" : "Thema", typ: "felder", frage: `Tabelle Nr. ${a}-${i}`,
   schwierigkeit: 2, gebiet: "G", pruefungsteil: "AP1", spalten: ["Verfahren", "Wert"],
-  zeilen: [[{ fest: "RAID 1" }, { id: "t", art: "text", punkte: 2, begriffe: [["Spiegelung"]], muster: "Spiegelung" }]],
+  zeilen: [[{ fest: "RAID 1" }, { id: "t", art: "text", punkte: 2, begriffe: ["Spiegelung"], muster: "Spiegelung" }]],
 }))));
 
 beforeEach(() => { localStorage.clear(); sessionStorage.clear(); localStorage.setItem(LS_SCHLUESSEL, JSON.stringify(leererStand())); });
 afterEach(() => { cleanup(); });
 
+const historie = (): Array<Record<string, unknown>> => (JSON.parse(localStorage.getItem(LS_SCHLUESSEL)!) as { simHistorie: Array<Record<string, unknown>> }).simHistorie;
+const stand = () => screen.getByText(/^[\d.,]+ \/ \d+$/).textContent;
+
 describe("Simulation: Bestaetigung neuer Typen nach der Abgabe", () => {
-  it("Hinweis, Abzeichen „offen – bestätigen“, Abschluss hebt die Punkte; kein Deck vor dem Abschluss", async () => {
+  it("Hinweis, Abzeichen „offen – bestätigen“, der Vorschlag zaehlt vorlaeufig, das Urteil sofort; Verlauf erst nach dem Abschluss", async () => {
     const n = userEvent.setup({ delay: null });
     render(<Buehne pool={pool()} />);
     const feld = screen.getByLabelText("Fragen insgesamt");
@@ -50,13 +53,21 @@ describe("Simulation: Bestaetigung neuer Typen nach der Abgabe", () => {
     const klappe = [...document.querySelectorAll<HTMLElement>('[data-slot="accordion-trigger"]')]
       .find((k) => /^offen – bestätigen/.test(k.textContent ?? ""))!;
     expect(klappe).toBeTruthy();
-    const punkte = screen.getByText(/^[\d.,]+ \/ \d+$/).textContent;
+    const punkte = stand();
+    expect(punkte).not.toMatch(/^0 /);                       // S1: „Spiegelung“ ist erkannt und zaehlt vorlaeufig
+    expect(historie()).toMatchObject([{ vorlaeufig: true }]);
     await n.click(klappe);
-    await n.click(await screen.findByRole("checkbox", {}, { timeout: 5000 }));
-    expect(screen.getByText(/^[\d.,]+ \/ \d+$/).textContent).toBe(punkte);   // Haken allein zaehlt nicht (F1)
+    expect(await screen.findByText("Vorläufig 2 von 2 Punkten", {}, { timeout: 5000 })).toBeTruthy();
+    expect(screen.getByText(/zählt ein erkannter Punkt vorläufig mit/)).toBeTruthy();
+    await n.click(screen.getByRole("button", { name: /: trifft nicht zu$/ }));
+    expect(stand()).toMatch(/^0 /);                          // abgelehnt: gilt sofort
+    expect(deck()).toEqual(vorher);                          // gebucht wird erst beim Abschluss
+    await n.click(screen.getByRole("button", { name: /: trifft zu$/ }));
+    expect(stand()).toBe(punkte);
     await n.click(screen.getByRole("button", { name: "Bewertung abschließen" }));
     expect(klappe.textContent).toMatch(/^richtig/);
-    expect(screen.getByText(/^[\d.,]+ \/ \d+$/).textContent).not.toBe(punkte);
+    expect(stand()).toBe(punkte);
+    expect(historie()[0]).not.toHaveProperty("vorlaeufig");
     expect(screen.queryByText(/wartet auf deine Bestätigung/)).toBeNull();
     expect(deck()).toEqual(vorher);   // voll bestaetigt: nichts Neues im Deck
   });

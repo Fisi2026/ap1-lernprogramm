@@ -16,7 +16,7 @@
 import type { Frage, SimKarte } from "@/daten/typen";
 import type { Fall } from "@/daten/faelle";
 import type { Lernstand } from "./stand";
-import { bauePruefung, bewerte, ergebnis, vorschlagMinuten, type Ergebnis, type Selbst } from "./simulation";
+import { bauePruefung, bewerte, ergebnis, offeneFragen, vorschlagMinuten, type Selbst, type SimErgebnis } from "./simulation";
 import { offenNeu, type SelbstWert } from "./teilpunkte";
 import { leseAntwort } from "./neutypen/vertrag.ts";
 import { istObjekt } from "./pruefe.ts";
@@ -35,11 +35,12 @@ export interface Lauf {
 
 export interface Auswertung {
   fragen: SimKarte[];
-  /** Der Punkteanteil 0..1 je Frage (Teilpunkte; offene Aufgaben: die Selbstbewertung, bis dahin 0). */
+  /** Der Punkteanteil 0..1 je Frage (Teilpunkte; offene Aufgaben: die Selbstbewertung, bis dahin 0;
+      zu bestaetigende: bis zur Entscheidung der Vorschlag, S1). */
   teil: number[];
   /** Die Selbstbewertungen der offenen Aufgaben (Index in `fragen`), nach der Abgabe gesetzt. */
   selbst: Selbst;
-  erg: Ergebnis;
+  erg: SimErgebnis;
   punkte: number[];
   zeitSek: number;
   /** Der Platz im Verlauf (`simHistorie`), sobald gebucht ist – die Nachbuchung sucht den Eintrag dort (CR3). */
@@ -142,7 +143,8 @@ export function restZeit(lauf: Lauf, jetzt: number): number {
 /** Anteile und Ergebnis zu den gegebenen Antworten – nach der Abgabe, einer Selbstbewertung oder einer Bestaetigung. */
 function neuBewertet(a: Pick<Auswertung, "fragen" | "antworten" | "punkte">, selbst: Selbst): Pick<Auswertung, "teil" | "erg"> {
   const teil = bewerte(a.fragen, a.antworten, selbst);
-  return { teil, erg: ergebnis(a.fragen, teil, a.punkte) };
+  const offen = offeneFragen(a.fragen, selbst, a.antworten).length > 0;
+  return { teil, erg: { ...ergebnis(a.fragen, teil, a.punkte), ...(offen && { vorlaeufig: true }) } };
 }
 
 /** Rechnet die Auswertung mit einer neuen Selbstbewertung neu – Punkte, Prozent und Note ziehen mit. */

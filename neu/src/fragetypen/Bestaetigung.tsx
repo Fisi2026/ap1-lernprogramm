@@ -3,16 +3,17 @@
    Z400 (23.12.2026, Nutzer: „eine falsche Antwort darf nicht als richtig zählen“): kein Knopf mehr, der alle Vorschlaege auf einmal
    uebernimmt. Jeder Vorschlag braucht eine eigene Entscheidung, vorher laesst sich nicht abschliessen.
    ⛔ Gebucht wird hier nichts; `fertig` meldet nur, dass der Lerner durch ist (2.7). */
-import { useId, useRef } from "react";
+import { useContext, useId, useRef } from "react";
 import { flushSync } from "react-dom";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { neuMaximum, neuUrteile } from "@/kern/neutypen/register";
 import { leseAntwort, type ElementUrteil, type NeuAntwort, type NeuFrage } from "@/kern/neutypen/vertrag";
-import { brauchtBestaetigung, erreicht, zaehlt } from "@/kern/neutypen/vorschlag";
+import { brauchtBestaetigung, erreicht, vorlaeufigBestaetigt, zaehlt } from "@/kern/neutypen/vorschlag";
 import { punkteText } from "@/lib/punktetext";
 import type { EingabeProps } from "./vertrag";
+import { VorlaeufigKontext } from "./vorlaeufig";
 
 /** Was zu einem Element angezeigt wird. */
 export interface ElementText { name: string; loesung: string }
@@ -40,20 +41,22 @@ export function Bestaetigung({ urteile, texte, maximum, antwort, aufAntwort, auf
   /* Was der Lerner schon selbst entschieden hat, bleibt. */
   const nichts = () => setze(Object.fromEntries(urteile.flatMap((u) => (u.sicher || Object.hasOwn(bestaetigt, u.id) ? [] : [[u.id, false]]))));
 
-  const punkte = erreicht(urteile, bestaetigt, maximum, hoechstens);
+  const vorlaeufig = useContext(VorlaeufigKontext) && offen;
+  const punkte = erreicht(urteile, vorlaeufig ? vorlaeufigBestaetigt(urteile, bestaetigt) : bestaetigt, maximum, hoechstens);
   /* FB1: „Nennen Sie zwei“ ist mit zwei Treffern voll – weitere Loesungen sind dann nicht falsch, sondern auch moeglich. */
   const voll = (hoechstens !== undefined || zeilenFrei) && punkte >= maximum - 1e-9;
   return (
     <section ref={abschnitt} aria-label="Bewertung" data-teil="bewertung" tabIndex={-1} className="flex flex-col gap-3 rounded-md border border-input px-4 py-3 text-[0.8125rem]">
       <output className="block font-medium">
         {aufgegeben ? "Aufgegeben – zählt als nicht gelöst."
-                    : `${punkteText(punkte)} von ${punkteText(maximum)} Punkten`}
+                    : `${vorlaeufig ? "Vorläufig " : ""}${punkteText(punkte)} von ${punkteText(maximum)} Punkten`}
       </output>
       {offen && (
         <p className="text-muted-foreground">
           Vergleiche deine Antwort Punkt für Punkt mit der Lösung. Auch sinngemäß Richtiges zählt.
           Die App erkennt nur Wörter, nicht die Bedeutung: Auch ein falscher Satz kann die richtigen
-          Wörter enthalten. Es zählt nur, was du selbst bestätigst.
+          Wörter enthalten. {vorlaeufig ? "Bis du entscheidest, zählt ein erkannter Punkt vorläufig mit. Danach gilt dein Urteil."
+                                         : "Es zählt nur, was du selbst bestätigst."}
         </p>
       )}
       {unfertig && nurAnzeige && <p className="text-muted-foreground">Die Bewertung wurde nicht abgeschlossen.</p>}

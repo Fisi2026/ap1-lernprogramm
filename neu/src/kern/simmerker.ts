@@ -8,7 +8,7 @@
    ============================================================================ */
 import { restZeit, type Auswertung, type Lauf } from "./simablauf";
 import type { Mischer } from "./anzeige";
-import type { Lernstand } from "./stand";
+import { istBestaetigt, type Lernstand } from "./stand";
 import { istSimKarte } from "./simulation";
 import { hatEtwasEingetragen } from "./uebenablauf";
 import { istObjekt, istText, istWahrheit, istZahl, listeVon, tabelleVon } from "./pruefe.ts";
@@ -70,7 +70,9 @@ export function merkeAuswertung(quelle: object, l: LetzteAuswertung): void { let
 export function liesAuswertung(quelle: object, stand: Pick<Lernstand, "simHistorie">): LetzteAuswertung | null {
   const l = letzte.get(quelle);
   const eintrag = l?.auswertung.platz === undefined ? undefined : stand.simHistorie[l.auswertung.platz];
-  return l && eintrag && eintrag.zeitSek === l.auswertung.zeitSek && eintrag.prozent === l.auswertung.erg.prozent ? l : null;
+  if (!l || !eintrag || eintrag.zeitSek !== l.auswertung.zeitSek || eintrag.prozent !== l.auswertung.erg.prozent) return null;
+  /* S1: Bestaetigen aendert die Prozente oft nicht. Eine zurueckgeladene Sicherung von davor ist trotzdem ein anderer Stand. */
+  return istBestaetigt(eintrag) === istBestaetigt(l.auswertung.erg) ? l : null;
 }
 
 /* FB1: „nicht beantwortet“ in der Auswertung. Die Regel steht seit EA4-4 beim Ueben, das hier nicht laden soll (Startgroesse). */

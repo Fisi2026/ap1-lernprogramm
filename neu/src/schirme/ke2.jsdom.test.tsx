@@ -280,7 +280,7 @@ describe("Prüfungssimulation", () => {
     expect(pruefung.filter((i) => i.textContent!.includes("Fallaufgabe")).length).toBeGreaterThan(3);
   });
 
-  it("EA4-10, EA4-14, EA4-16: Fokus aufs Ergebnis, Zeit in einem Absatz, Hinweis auf den Verlust, vorläufig im Verlauf", () => {
+  it("EA4-10, EA4-14, EA4-16: Fokus aufs Ergebnis, Zeit in einem Absatz, Hinweis auf den Verlust; S1: vorläufig steht nicht im Verlauf", () => {
     render(<><h1 tabIndex={-1}>Titel</h1><SimBuehne /></>);
     fireEvent.click(knopf("Übungsprüfung 1 starten"));
     /* Eine offene Aufgabe wartet nur, wenn etwas dasteht. */
@@ -294,7 +294,10 @@ describe("Prüfungssimulation", () => {
     expect(screen.getByText(/bevor du die Seite schließt oder neu lädst/)).toBeTruthy();
     fireEvent.click(knopf("Zurück zum Start"));
     expect(fokus()?.tagName).toBe("H1");
-    expect(screen.getByText(/\(Note \d, vorläufig\)/)).toBeTruthy();
+    expect(screen.getByText(/Eine Prüfung ist nicht fertig bewertet und zählt deshalb/)).toBeTruthy();
+    expect(screen.queryByText(/\(Note \d/)).toBeNull();
+    expect(screen.queryByLabelText("Verlauf der Ergebnisse")).toBeNull();
+    expect(screen.getByText(/\(vorläufig, 1 Aufgabe ist noch nicht bewertet\)/)).toBeTruthy();
   });
 
   it("EA4-12: „Verwerfen“ fragt nach, Abbrechen lässt die Prüfung stehen", async () => {

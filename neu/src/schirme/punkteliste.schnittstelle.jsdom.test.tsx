@@ -71,7 +71,7 @@ describe("Punkteliste: Karte und Simulation rechnen gleich", () => {
     for (const k of ["Kernpunkt 2", "Kernpunkt 3"]) { await n.click(screen.getByRole("button", { name: `${k}: trifft zu` })); rerender(zeichne()); }
     await n.click(screen.getByRole("checkbox", { name: /Kernpunkt 4/ })); rerender(zeichne());
     expect(screen.getByText("2 von 3 Punkten")).toBeTruthy();
-    expect(a.teil[0]).toBe(0);                       // F1: Haken ohne Abschluss zaehlen nicht
+    expect(a.teil[0]).toBeCloseTo(2 / 3, 9);         // S1: in der Simulation gilt die Entscheidung sofort
     await n.click(abschluss()!);
     expect(a.antworten[0]).toEqual({ ...abgegeben, bestaetigt: { p2: true, p3: true, p4: true }, fertig: true });
     expect(a.teil[0]).toBeCloseTo(2 / 3, 9);

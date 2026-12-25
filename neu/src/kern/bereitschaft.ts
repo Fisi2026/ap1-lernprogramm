@@ -13,7 +13,7 @@
    M09 zaehlt NIE mit (Nutzer-Entscheid 20.07.2026). Ein Gebiet ohne eine einzige Antwort steht nicht in
    `gebiete` („noch nichts geuebt“, kein Balken auf 0); `gesamt.score` ist dann `null`.
    ============================================================================ */
-import type { Lernstand } from "./stand";
+import { istBestaetigt, type Lernstand } from "./stand.ts";
 import { ampelFuer, dayKey } from "./lernen.ts";
 import { THEMA_GEBIET } from "./tabellen/gebiete.ts";
 
@@ -87,9 +87,9 @@ export function aktivitaet(dailyCounts: Record<string, number> | undefined, jetz
   return out;
 }
 
-/** Die letzten `max` Simulationen (aelteste zuerst): Prozent und, falls vorhanden, die Note. */
-export function simVerlauf(hist: ReadonlyArray<{ prozent: number; note?: unknown }> | undefined, max = 5): Array<{ prozent: number; note: string | null }> {
-  return (hist ?? []).slice(-max).map((e) => ({
+/** Die letzten `max` fertig bewerteten Simulationen (aelteste zuerst): Prozent und, falls vorhanden, die Note. */
+export function simVerlauf(hist: ReadonlyArray<{ prozent: number; note?: unknown; vorlaeufig?: unknown }> | undefined, max = 5): Array<{ prozent: number; note: string | null }> {
+  return (hist ?? []).filter(istBestaetigt).slice(-max).map((e) => ({
     prozent: Math.round(e.prozent),
     note: typeof e.note === "number" || typeof e.note === "string" ? String(e.note) : null,
   }));

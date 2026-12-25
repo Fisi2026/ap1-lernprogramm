@@ -12,8 +12,9 @@
       Abgabe selbst bewertet (`selbstAnteil`).
    ⚠️ G2 (16.12.2026, PLAN_IHK_TYPEN 2.3/3): NEUE TYPEN und FREITEXT MIT PUNKTELISTE rechnen ihren Anteil aus den
       Element-Urteilen und der Bestaetigung (`kern/neutypen/vorschlag.ts` `anteil`) – VOR der 0,99-Kappung, sonst kaeme
-      eine voll bestaetigte Antwort nur auf 0,99 (`gradeSim` ist fuer sie nie wahr). Unsichere Elemente zaehlen erst,
-      wenn der Lerner die Bestaetigung abgeschlossen hat (`fertig`, F1); bis dahin ist die Frage `offenNeu`.
+      eine voll bestaetigte Antwort nur auf 0,99 (`gradeSim` ist fuer sie nie wahr). S1 (Nutzer-Entscheid 25.12.2026,
+      loest F1 fuer die Simulation ab): Unsichere Elemente zaehlen bis zur Entscheidung des Lerners, wie die App sie
+      vorschlaegt. Bis zum Abschluss (`fertig`) ist die Frage `offenNeu` und das Ergebnis vorlaeufig.
    ⛔ Importiert wird relativ mit Endung `.ts`, nie ueber `@/` (E49).
    ============================================================================ */
 import {
@@ -27,7 +28,7 @@ import { rundeAuf } from "./zahlen.ts";
 import { PUNKTELISTE } from "./neutypen/punkteliste.ts";
 import { neuMaximum, neuTypFuer, neuUrteile } from "./neutypen/register.ts";
 import { leseAntwort, type ElementUrteil } from "./neutypen/vertrag.ts";
-import { anteil as elementAnteil, brauchtBestaetigung } from "./neutypen/vorschlag.ts";
+import { anteil as elementAnteil, brauchtBestaetigung, vorlaeufigBestaetigt } from "./neutypen/vorschlag.ts";
 
 /** Die Selbstbewertung einer offenen Aufgabe: nichts / halb / voll. */
 export type SelbstWert = 0 | 0.5 | 1;
@@ -96,14 +97,17 @@ export function offenNeu(frage: BewertbareFrage, antwort: unknown): boolean {
   return brauchtBestaetigung(punktelisteVon(frage, antwort)?.urteile ?? []);
 }
 
-/** Der Anteil einer bestaetigbaren Frage – `undefined` fuer alle anderen. Unfertig: nur die sicheren Elemente (F1). */
+/** Der Anteil einer bestaetigbaren Frage – `undefined` fuer alle anderen. Unfertig: Vorschlaege zaehlen vorlaeufig mit (S1). */
 function bestaetigtAnteil(frage: BewertbareFrage, antwort: unknown): number | undefined {
   if (!bestaetigbar(frage)) return undefined;
   const a = leseAntwort(antwort);
-  const bestaetigt = a.fertig ? a.bestaetigt : {};
-  if (neuTypFuer(frage.typ)) return elementAnteil(neuUrteile({ ...frage }, antwort), bestaetigt, neuMaximum({ ...frage }));
+  const entscheid = (u: readonly ElementUrteil[]) => (a.fertig ? a.bestaetigt : vorlaeufigBestaetigt(u, a.bestaetigt));
+  if (neuTypFuer(frage.typ)) {
+    const urteile = neuUrteile({ ...frage }, antwort);
+    return elementAnteil(urteile, entscheid(urteile), neuMaximum({ ...frage }));
+  }
   const l = punktelisteVon(frage, antwort);
-  return l ? elementAnteil(l.urteile, bestaetigt, l.maximum, l.hoechstens) : 0;
+  return l ? elementAnteil(l.urteile, entscheid(l.urteile), l.maximum, l.hoechstens) : 0;
 }
 
 /** Der Punkteanteil 0..1 fuer diese Antwort. Unbeantwortet = 0. Ist die Frage ganz richtig, ist er 1. */

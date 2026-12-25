@@ -36,7 +36,7 @@ import { Bildflaeche } from "@/fragetypen/Bildflaeche";
 import { bildBeschriftung } from "@/kern/schalter";
 import { instanziiere } from "@/kern/instanz";
 import type { StandHaken } from "@/huelle/useLernstand";
-import type { Lernstand } from "@/kern/stand";
+import { istBestaetigt, type Lernstand } from "@/kern/stand";
 import {
   AP1_AUFGABEN, aufgabeVon, punkteVerteilung, jeAufgabe, verbucheSimulation, verbucheSelbstbewertung,
   verbucheBestaetigung, offeneFragen, selbstAnteil, wartet,
@@ -54,6 +54,7 @@ import { punkteText } from "@/lib/punktetext";
 import { neuerMischer, type Mischer } from "@/kern/anzeige";
 import { beantwortet, hatEtwasEingetragen, istAbgelaufen, liesAuswertung, liesLauf, merkeAuswertung, merkeLauf, vergissLauf } from "@/kern/simmerker";
 import { MischKontext } from "@/fragetypen/mischung";
+import { VorlaeufigKontext } from "@/fragetypen/vorlaeufig";
 
 const ortVon = (a: Auswertung) => (a.platz === undefined ? undefined : { platz: a.platz, zeitSek: a.zeitSek });
 
@@ -117,11 +118,11 @@ function nachAbgabe(lernstand: StandHaken, fertig: Auswertung | null, schritt: D
     schritt({ art: "selbst", i, wert });
   }
 
-  /* G2: Bestaetigung NACH der Abgabe (neue Typen, Punkteliste) – gebucht wird einmal, beim Abschluss. */
+  /* G2: Bestaetigung NACH der Abgabe (neue Typen, Punkteliste). S1: Jede Entscheidung aendert das vorlaeufige Ergebnis. */
   function bestaetige(i: number, antwort: unknown) {
     const neu = fertig && mitBestaetigt(fertig, i, antwort);
     if (!neu || neu === fertig) return;
-    if (!offenNeu(neu.fragen[i]!, neu.antworten[i])) lernstand.aendere((s) => verbucheBestaetigung(s, neu.fragen[i]!, fertig.antworten[i], neu.antworten[i], neu.teil[i] ?? 0, neu.erg, Date.now(), ortVon(fertig)));
+    lernstand.aendere((s) => verbucheBestaetigung(s, neu.fragen[i]!, fertig.antworten[i], neu.antworten[i], neu.teil[i] ?? 0, neu.erg, Date.now(), ortVon(fertig)));
     schritt({ art: "bestaetigt", i, antwort });
   }
 
@@ -301,7 +302,7 @@ function Startschirm({
 
         <Uebungspruefungen pool={pool} aufSatz={aufSatz} />
 
-        {historie.length > 0 && <Historie historie={historie} vorlaeufig={letzte && offeneFragen(letzte.fragen, letzte.selbst, letzte.antworten).length > 0 ? letzte.platz : undefined} />}
+        {historie.length > 0 && <Historie historie={historie} />}
       </div>
     </div>
   );
@@ -371,18 +372,17 @@ function Uebungspruefungen({ pool, aufSatz }: { pool: readonly Frage[]; aufSatz:
   );
 }
 
-function Historie({ historie, vorlaeufig }: {
-  historie: NonNullable<Lernstand["simHistorie"]>;
-  /** EA4-16: der Platz der letzten Pruefung, solange dort Bewertungen fehlen. */
-  vorlaeufig: number | undefined;
-}) {
+function Historie({ historie: alle }: { historie: NonNullable<Lernstand["simHistorie"]> }) {
+  /* S1: Ein vorlaeufiges Ergebnis geht erst nach der letzten Bewertung in den Verlauf. */
+  const historie = alle.filter(istBestaetigt);
+  const offen = alle.length - historie.length;
   return (
     <Card className="px-5 py-4">
       <b className="mb-3 block text-xs font-medium tracking-wider text-muted-foreground uppercase">
         Frühere Durchgänge
       </b>
       {/* Ein Trend aus Balken — die letzten zwölf, ältester links. */}
-      <div className="flex h-24 items-end gap-1.5" aria-label="Verlauf der Ergebnisse">
+      {historie.length > 0 && <div className="flex h-24 items-end gap-1.5" aria-label="Verlauf der Ergebnisse">
         {historie.slice(-12).map((e, i) => (
           // oxlint-disable-next-line react/no-array-index-key -- Balken ohne Zustand; das Fenster der letzten 12 verschiebt sich, der Index genuegt
           <div key={i} className="flex flex-1 flex-col items-center gap-1">
@@ -396,12 +396,18 @@ function Historie({ historie, vorlaeufig }: {
             />
           </div>
         ))}
-      </div>
-      <p className="mt-3 text-[0.8125rem] text-muted-foreground">
-        {historie.map((e, i) => String(e.datum) + ": " + punkteText(e.prozent) + " % (Note " + String(e.note) + (i === vorlaeufig ? ", vorläufig)" : ")"))
+      </div>}
+      {historie.length > 0 && <p className="mt-3 text-[0.8125rem] text-muted-foreground">
+        {historie.map((e) => String(e.datum) + ": " + punkteText(e.prozent) + " % (Note " + String(e.note) + ")")
           .slice(-5).reverse()
           .join(" · ")}
-      </p>
+      </p>}
+      {offen > 0 && (
+        <p className="mt-3 text-[0.8125rem] text-muted-foreground first-of-type:mt-0">
+          {offen === 1 ? "Eine Prüfung ist" : `${offen} Prüfungen sind`} nicht fertig bewertet und {offen === 1 ? "zählt" : "zählen"} deshalb
+          weder hier noch bei den geschätzten Punkten.
+        </p>
+      )}
     </Card>
   );
 }
@@ -671,11 +677,11 @@ function Auswertungsschirm({ a, zeitUm, ariaAltTexte, aufNeu, aufSelbst, aufBest
           {zuBestaetigen > 0 && (
             <b className="mt-1 block text-foreground" data-teil="bestaetigen-hinweis">
               {zuBestaetigen} {zuBestaetigen === 1 ? "Aufgabe wartet" : "Aufgaben warten"} auf deine Bestätigung —
-              unbestätigte Punkte zählen bis dahin nicht. Klappe die Frage unten auf.
+              bis dahin zählen die erkannten Punkte vorläufig mit. Klappe die Frage unten auf.
             </b>
           )}
           {offen > 0 && (
-            <p>Erledige das, bevor du die Seite schließt oder neu lädst: Danach lässt sich diese Auswertung nicht mehr öffnen, und das vorläufige Ergebnis bleibt stehen.</p>
+            <p>Erledige das, bevor du die Seite schließt oder neu lädst: Danach lässt sich diese Auswertung nicht mehr öffnen. Ein vorläufiges Ergebnis geht weder in den Verlauf noch in deine geschätzten Punkte ein.</p>
           )}
         </Card>
 
@@ -695,8 +701,8 @@ function Kennzahlen({ erg, vorlaeufig }: { erg: Auswertung["erg"]; vorlaeufig: b
   return (
     <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
       <Kennzahl gross={punkteText(erg.punkte) + " / " + punkteText(erg.gesamt)} klein={vorlaeufig ? "Punkte (vorläufig)" : "Punkte"} />
-      <Kennzahl gross={punkteText(erg.prozent) + " %"} klein="Ergebnis" />
-      {/* Zugprobe P3-Rest2 (10.12.2026): solange Selbstbewertungen fehlen, zaehlen offene Aufgaben 0 – Note und
+      <Kennzahl gross={punkteText(erg.prozent) + " %"} klein={vorlaeufig ? "Ergebnis (vorläufig)" : "Ergebnis"} />
+      {/* Zugprobe P3-Rest2 (10.12.2026): solange Bewertungen fehlen, ist nur vorlaeufig gerechnet – Note und
           „bestanden“ koennen noch kippen (gemessen 11 von 300 Laeufen bei 70 % richtig). Also auch hier „vorläufig“. */}
       <Kennzahl gross={"Note " + erg.note.note} klein={vorlaeufig ? erg.note.text + " (vorläufig)" : erg.note.text} />
       <Kennzahl
@@ -809,6 +815,7 @@ function AuswertungsEingabe({ roh, antwort, ariaAltTexte, selbst, aufSelbst, auf
   const offen = istOffen(roh) && !bestaetigen;
   return (
     <div className="mt-3 max-w-[80ch]" data-teil="auswertung-eingabe">
+      <VorlaeufigKontext.Provider value>
       {createElement(Eingabe, {
         frage,
         /* V4: die offene Aufgabe zeigt Musterloesung und die drei Knoepfe des Freitextfelds; was gewaehlt wird,
@@ -821,6 +828,7 @@ function AuswertungsEingabe({ roh, antwort, ariaAltTexte, selbst, aufSelbst, auf
           ? (neu: unknown) => { const w = selbstAnteil(neu); if (w !== undefined) aufSelbst(w); }
           : bestaetigen ? aufBestaetigt : () => {},
       })}
+      </VorlaeufigKontext.Provider>
     </div>
   );
 }

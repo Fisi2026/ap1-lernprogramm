@@ -189,7 +189,7 @@ function Verlauf({ stand, themen, jetzt }: { stand: Lernstand; themen: readonly 
               <li key={i}>{e.prozent} %{e.note ? ` · Note ${e.note}` : ""}</li>
             ))}
           </ol>
-        ) : <p className="text-[0.8125rem] text-muted-foreground">noch keine Simulation</p>}
+        ) : <p className="text-[0.8125rem] text-muted-foreground">{stand.simHistorie.length ? "noch keine fertig bewertete Simulation" : "noch keine Simulation"}</p>}
       </div>
       <div>
         <h3 className="mb-1 text-xs tracking-wider text-muted-foreground uppercase">Aktivität, 14 Tage</h3>

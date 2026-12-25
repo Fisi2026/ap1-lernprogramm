@@ -8,6 +8,12 @@ export function zaehlt(u: ElementUrteil, bestaetigt: Bestaetigt): boolean {
   return u.sicher ? u.vorschlag : Object.hasOwn(bestaetigt, u.id) && bestaetigt[u.id] === true;
 }
 
+/** S1 (Nutzer-Entscheid 25.12.2026, nur Simulation): Bis der Lerner ueber ein Element entscheidet, zaehlt der Vorschlag vorlaeufig mit;
+    sobald er es bestaetigt oder ablehnt, gilt sein Urteil. */
+export function vorlaeufigBestaetigt(urteile: readonly ElementUrteil[], bestaetigt: Bestaetigt): Bestaetigt {
+  return { ...Object.fromEntries(urteile.flatMap((u) => (!u.sicher && u.vorschlag ? [[u.id, true]] : []))), ...bestaetigt };
+}
+
 /** Erreichte Punkte, hoechstens `maximum` (bei freier Wahl koennen mehr Elemente treffen, als zaehlen).
     `hoechstens` (Punkteliste „nennen Sie n“): nur die n punktstaerksten gezaehlten Elemente – je Nennung ein Kernpunkt. */
 export function erreicht(urteile: readonly ElementUrteil[], bestaetigt: Bestaetigt, maximum: number, hoechstens = urteile.length): number {

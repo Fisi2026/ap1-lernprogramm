@@ -267,7 +267,7 @@ describe("Offene Aufgaben (Selbstbewertung)", () => {
     expect(screen.getByText("Punkte (vorläufig)")).toBeTruthy();
     /* Zugprobe P3-Rest2: auch Note und „bestanden“ sind bis zur Selbstbewertung vorläufig. */
     expect(screen.getByText("bestanden ab 50 % (vorläufig)")).toBeTruthy();
-    expect(screen.getAllByText(/\(vorläufig\)$/)).toHaveLength(3);
+    expect(screen.getAllByText(/\(vorläufig\)$/)).toHaveLength(4);
     expect(screen.getByText(/^0 \/ \d+$/)).toBeTruthy();
     /* noch nichts im Deck: eine unbewertete offene Aufgabe ist kein Fehler */
     expect(Object.keys((JSON.parse(localStorage.getItem(LS_SCHLUESSEL)!) as { fehlerDeck: object }).fehlerDeck)).toEqual([]);
