@@ -5,10 +5,16 @@ import { describe, it, expect } from "vitest";
 import { teilPunkte, istOffen, selbstAnteil, selbstFuerEingabe } from "./teilpunkte.ts";
 
 describe("teilPunkte", () => {
-  it("mtf: Anteil richtiger Aussagen; ganz richtig = 1; unbeantwortet = 0", () => {
+  /* S2 (Nutzer-Entscheid 25.12.2026): falsch angekreuzt = ein Minuspunkt in der Aufgabe, nie unter 0. Vorher: nur die richtigen zaehlen. */
+  it("mtf: richtige minus falsche Aussagen, nie unter 0; offen gelassen zaehlt 0", () => {
     const f = { typ: "mtf", aussagen: [{ wahr: true }, { wahr: false }, { wahr: true }, { wahr: false }] };
     expect(teilPunkte(f, [true, false, true, false])).toBe(1);
-    expect(teilPunkte(f, [true, false, false, true])).toBe(0.5);
+    expect(teilPunkte(f, [true, false, true, true])).toBe(0.5);           // 3 richtig, 1 falsch
+    expect(teilPunkte(f, [true, false, true, null])).toBe(0.75);          // 3 richtig, 1 offen
+    expect(teilPunkte(f, [true, false, false, true])).toBe(0);            // geraten: 2 zu 2
+    expect(teilPunkte(f, [false, true, false, false])).toBe(0);           // 1 zu 3, nicht negativ
+    expect(teilPunkte(f, [null, null, null, null])).toBe(0);
+    expect(teilPunkte(f, [true, false])).toBe(0.5);                       // kurze Liste: der Rest gilt als offen
     expect(teilPunkte(f, undefined)).toBe(0);
   });
 
@@ -19,13 +25,14 @@ describe("teilPunkte", () => {
   });
 
   /* BR3 (22.12.2026): vorher zaehlte jede richtig leere Zelle – 0,75 fuer ein Kreuz von zweien. */
-  it("kreuztabelle: je Zeile Treffer minus Fehlkreuze, leere Felder bringen nichts", () => {
+  it("kreuztabelle: Treffer minus Fehlkreuze ueber die ganze Aufgabe (S2, vorher je Zeile), leere Felder bringen nichts", () => {
     const f = { typ: "kreuztabelle", loesung: [[1, 0], [0, 1]] };
     expect(teilPunkte(f, [[true, false], [false, false]])).toBe(0.5);
     expect(teilPunkte(f, [[true, false], [false, true]])).toBe(1);
     expect(teilPunkte(f, [[false, false], [false, false]])).toBe(0);
     expect(teilPunkte(f, [[true, true], [true, true]])).toBe(0);
-    expect(teilPunkte(f, [[true, false], [true, false]])).toBe(0.5);      // falsche Spalte kostet nur ihre Zeile
+    expect(teilPunkte(f, [[true, false], [true, false]])).toBe(0);        // ein Treffer, ein Fehlkreuz
+    expect(teilPunkte(f, [[true, true], [false, true]])).toBe(0.5);       // zwei Treffer, ein Fehlkreuz
     expect(teilPunkte(f, [[true, false]])).toBe(0.5);                     // fehlende Zeile
   });
   it("kreuztabelle: Zeile ohne verlangtes Kreuz – ein gesetztes zieht ab", () => {

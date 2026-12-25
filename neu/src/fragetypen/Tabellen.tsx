@@ -102,7 +102,7 @@ export function Trace({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"tr
 }
 
 /* -------------------------------------------------------------- kreuztabelle */
-export function Kreuztabelle({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"kreuztabelle">) {
+export function Kreuztabelle({ frage, antwort, aufAntwort, gesperrt, teilpunkte }: EingabeProps<"kreuztabelle">) {
   const zeilen = Array.isArray(frage.zeilen) ? frage.zeilen : [];
   const spalten = Array.isArray(frage.spalten) ? frage.spalten : [];
   const loesung = Array.isArray(frage.loesung) ? frage.loesung : [];
@@ -122,7 +122,8 @@ export function Kreuztabelle({ frage, antwort, aufAntwort, gesperrt }: EingabePr
 
   return (
     <div className="flex flex-col gap-3">
-      <FieldDescription>Kreuz an, was zutrifft. Gewertet wird nur, wenn die ganze Tabelle stimmt.</FieldDescription>
+      <FieldDescription>Kreuz an, was zutrifft. {teilpunkte
+        ? "Jedes richtige Kreuz zählt plus, jedes falsche minus, nie unter 0 Punkte." : "Gewertet wird nur, wenn die ganze Tabelle stimmt."}</FieldDescription>
 
       <Table>
         <TableHeader>

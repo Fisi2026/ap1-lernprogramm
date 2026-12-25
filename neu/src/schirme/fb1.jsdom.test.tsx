@@ -9,6 +9,7 @@ import { RechenGenerator } from "./RechenGenerator";
 import { Simulation } from "./Simulation";
 import { Bestaetigung } from "@/fragetypen/Bestaetigung";
 import { Mtf, Szenario2 } from "@/fragetypen/Einfach";
+import { Kreuztabelle } from "@/fragetypen/Tabellen";
 import { kbloecke } from "@/kern/kursmd";
 import { Kurstext } from "./Kurstext";
 import { hatEtwasEingetragen } from "@/kern/simmerker";
@@ -131,9 +132,13 @@ it("Mtf und Szenario: in der Prüfung steht, dass es Teilpunkte gibt", () => {
   const m = FRAGEN.find((f) => f.typ === "mtf"); const s = FRAGEN.find((f) => f.typ === "szenario2");
   const rest = { antwort: undefined, aufAntwort: () => {}, gesperrt: false, teilpunkte: true };
   render(<><Mtf frage={m as EingabeProps<"mtf">["frage"]} {...rest} /><Szenario2 frage={s as EingabeProps<"szenario2">["frage"]} {...rest} /></>);
-  expect(screen.getByText("Wahr oder falsch? Jede richtige Antwort gibt Teilpunkte.")).toBeTruthy();
+  expect(screen.getByText("Wahr oder falsch? Jede richtige Antwort zählt plus, jede falsche minus, nie unter 0 Punkte.")).toBeTruthy();
   expect(screen.getByText("Jeder richtige Schritt gibt Teilpunkte.")).toBeTruthy();
-  expect(screen.queryByText(/Nur alles richtig|müssen stimmen/)).toBeNull();
+  /* S2: vorher stand auch in der Prüfung „nur, wenn die ganze Tabelle stimmt“. */
+  const k = FRAGEN.find((f) => f.typ === "kreuztabelle");
+  render(<Kreuztabelle frage={k as EingabeProps<"kreuztabelle">["frage"]} {...rest} />);
+  expect(screen.getByText("Kreuz an, was zutrifft. Jedes richtige Kreuz zählt plus, jedes falsche minus, nie unter 0 Punkte.")).toBeTruthy();
+  expect(screen.queryByText(/Nur alles richtig|müssen stimmen|ganze Tabelle/)).toBeNull();
 });
 
 describe("Prüfungssimulation", () => {

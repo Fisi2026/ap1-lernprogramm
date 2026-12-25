@@ -279,7 +279,8 @@ function Startschirm({
             Vier Aufgaben, 100 Punkte, eine Zeit. Die Fragen kommen einzeln aus der Fragensammlung, dazu höchstens eine
             Fallaufgabe mit gemeinsamer Ausgangssituation — in der echten AP1 hat jede Aufgabe eine.
             Rechnen und Befehle sind dabei; offene Aufgaben („Erklären Sie …“) bewertest du nach der Abgabe selbst
-            gegen die Musterlösung. Zeit: <b>{dauer}</b>. Während des Laufs wird nichts bewertet und nichts verraten.
+            gegen die Musterlösung. Beim Ankreuzen hebt jede falsche Wahl eine
+            richtige auf; unter 0 Punkte fällt eine Frage nie. Zeit: <b>{dauer}</b>. Während des Laufs wird nichts bewertet und nichts verraten.
           </p>
           <div className="mt-4 flex flex-col gap-1.5">
             {AP1_AUFGABEN.map((a, bi) => (

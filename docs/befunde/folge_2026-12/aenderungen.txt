@@ -2,3 +2,6 @@ Zeit	Paket	ID	Art	Feld	vorher	nachher	Grund	Beleg
 2026-12-25T12:19Z	S1	simulation	app	Bewertung nach der Abgabe	Vorgeschlagene Punkte zählten bis zum Abschluss der Bestätigung 0	zählen vorläufig mit; eine Entscheidung gilt sofort; Verlauf, Statistik und Schätzung nur mit fertig bewerteten Prüfungen	Nutzer-Entscheid 25.12.2026 Nr. 3	funde/S1.md
 2026-12-25T12:25Z	U5	Simulation	app	abgelaufene Prüfung	nur Hinweis, Antworten verloren	„Trotzdem auswerten“ oder „Verwerfen“ mit Rückfrage	Nutzer-Entscheid 13	funde/U5.md
 2026-12-25T12:25Z	U5	Rechner	app	Anzeige	0.5	0,5	Nutzer-Entscheid 13, die Taste zeigt ein Komma	funde/U5.md
+2026-12-25T12:38Z	S2	mtf	bewertung	Teilpunkte in der Simulation	nur richtige Aussagen zählen	richtige minus falsche, nie unter 0, offen zählt 0	Nutzer-Entscheid 25.12.2026 Nr. 3	funde/S2.md
+2026-12-25T12:38Z	S2	kreuztabelle	bewertung	Teilpunkte in der Simulation	Fehlkreuze ziehen nur in ihrer Zeile ab	Fehlkreuze ziehen über die ganze Aufgabe ab, nie unter 0	Nutzer-Entscheid 25.12.2026 Nr. 3	funde/S2.md
+2026-12-25T12:38Z	S2	Simulation	app	Erklärtexte	kein Hinweis auf Abzug	Regel in einem Satz auf dem Startschirm und an der Frage	Nutzer-Entscheid 25.12.2026 Nr. 3	funde/S2.md

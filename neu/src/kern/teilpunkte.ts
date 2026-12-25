@@ -3,8 +3,8 @@
    `teilPunkte(frage, antwort)` liefert den Anteil 0..1, den eine Antwort an den Punkten der Frage
    verdient. EINE Regel, EINE Stelle: die Simulation rechnet NUR hiermit (nicht mehr „ganz oder gar nicht“).
    ⛔ Die Wertung je Teil laeuft ueber DIESELBEN Bewerter wie die ganze Frage (`gradeX` mit einem
-      Teil der Frage) – keine zweite Fassung der Toleranz-Regeln. Neu geschrieben sind nur Mehrfach und Kreuztabelle
-      (Treffer minus Fehlgriffe), Zuordnung (je Paar) und Reihenfolge, weil ihre Bewerter nur das Ganze kennen.
+      Teil der Frage) – keine zweite Fassung der Toleranz-Regeln. Neu geschrieben sind nur Mehrfach, Kreuztabelle
+      und Wahr/Falsch (Treffer minus Fehlgriffe, S2), Zuordnung (je Paar) und Reihenfolge, weil ihre Bewerter nur das Ganze kennen.
    ⚠️ Gilt NUR in der Simulation. Ueben, Fehler-Deck und „richtig/falsch“ der Karten bleiben bei den
       `grade*` (ganz oder gar nicht). Ins Fehler-Deck kommt aus der Simulation erst eine Frage UNTER
       ½ der Punkte (Nutzer-Entscheid F10, E096).
@@ -153,20 +153,26 @@ function teilZuordnung(f: BewertbareFrage, a: unknown): number {
   return anteil(r, paare.length);
 }
 
-/** Kreuztabelle: je Zeile Treffer minus Fehlkreuze (nie unter 0), geteilt durch alle verlangten Kreuze. Leer gelassene Felder
-    bringen nichts: Bis 22.12.2026 zaehlte jede richtig LEERE Zelle, eine fast leere Tabelle gab so bis zu 77 %, alles angekreuzt bis
-    zu 67 % (BR3). Ein Kreuz in der falschen Spalte kostet nur seine Zeile. Steht in einer Zeile kein Kreuz an, zieht ein gesetztes ab. */
+/** Wahr/Falsch: richtige minus falsche Aussagen (S2, Nutzer-Entscheid 25.12.2026). Offen gelassen (`null`) zaehlt 0.
+    Vorher zaehlten nur die richtigen: blindes Raten gab im Mittel die Haelfte der Punkte (BR3). */
+function teilMtf(f: BewertbareFrage, a: unknown): number {
+  const treffer = mtfTreffer(f, a);   // keine Liste → 0
+  const beantwortet = Array.isArray(a) ? f.aussagen!.filter((_, i) => typeof a[i] === "boolean").length : 0;
+  return anteil(treffer - (beantwortet - treffer), f.aussagen!.length);
+}
+
+/** Kreuztabelle: Treffer minus Fehlkreuze ueber die ganze Aufgabe (S2, wie `teilMehrfach`; bis 25.12.2026 endete der Abzug je
+    Zeile), geteilt durch alle verlangten Kreuze. Leer gelassene Felder bringen nichts: Bis 22.12.2026 zaehlte jede richtig LEERE
+    Zelle, eine fast leere Tabelle gab so bis zu 77 % (BR3). */
 function teilKreuztabelle(f: BewertbareFrage, a: unknown): number {
   if (!Array.isArray(a)) return 0;
   let soll = 0, punkte = 0;
   f.loesung!.forEach((zeile, r) => {
     const z: unknown = a[r];
-    const gesetzt = zeile.map((_, c) => Array.isArray(z) && z[c] === true);
-    const verlangt = zeile.filter(Boolean).length;
-    const treffer = zeile.filter((x, c) => !!x && gesetzt[c]).length;
-    const netto = treffer - (gesetzt.filter(Boolean).length - treffer);
-    soll += verlangt;
-    punkte += verlangt > 0 ? Math.max(0, netto) : netto;
+    zeile.forEach((verlangt, c) => {
+      if (verlangt) soll++;
+      if (Array.isArray(z) && z[c] === true) punkte += verlangt ? 1 : -1;
+    });
   });
   return anteil(punkte, soll);
 }
@@ -260,7 +266,7 @@ function teilTrace(f: BewertbareFrage, a: unknown): number {
 }
 
 const TEIL = new Map<string, Teilbewerter>(Object.entries({
-  mtf: (f, a) => anteil(mtfTreffer(f, a), f.aussagen!.length),
+  mtf: teilMtf,
   szenario2: (f, a) => anteil(szenario2Treffer(f, a), 2),
   kreuztabelle: teilKreuztabelle,
   mehrfach: teilMehrfach,

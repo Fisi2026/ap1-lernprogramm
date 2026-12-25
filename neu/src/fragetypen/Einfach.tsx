@@ -67,7 +67,7 @@ export function Mtf({ frage, antwort, aufAntwort, gesperrt, teilpunkte }: Eingab
 
   return (
     <div className="flex flex-col gap-2">
-      <FieldDescription>Wahr oder falsch? {teilpunkte ? "Jede richtige Antwort gibt Teilpunkte." : "Nur alles richtig zählt."}</FieldDescription>
+      <FieldDescription>Wahr oder falsch? {teilpunkte ? "Jede richtige Antwort zählt plus, jede falsche minus, nie unter 0 Punkte." : "Nur alles richtig zählt."}</FieldDescription>
       {anzeige.map(({ wert: a, index: i }, k) => (
         <div key={i} data-urteil={gesperrt ? (stand[i] === a.wahr ? "richtig" : "falsch") : undefined}
              className={cn("flex flex-wrap items-start gap-x-3 gap-y-2 rounded-lg border px-4 py-3",
