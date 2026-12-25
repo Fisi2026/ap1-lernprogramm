@@ -8,3 +8,4 @@ Zeit	Paket	ID	Art	Feld	vorher	nachher	Grund	Beleg
 2026-12-25T12:39Z	S6	Generator subnetting	app	Hostzahlen	10, 14, 20, 25, 30, 50, 60, 100, 120	dazu 15, 31, 63, 127	Zeile 138: Vergessen von Netz- und Broadcastadresse fiel nie auf	funde/S6.md
 2026-12-25T12:39Z	S6	Generator subnetting	app	frage	ist die KLEINSTE passende?	ergibt das kleinste passende Subnetz?	Zeile 139: gemeint ist das Netz, nicht die Maske	funde/S6.md
 2026-12-25T12:39Z	S6	Generator netzteil	app	frage	Welches Netzteil (W) wählst du?	Welches ist das kleinste ausreichende Netzteil (W)?	Zeile 140: nur das kleinste zählt als richtig	funde/S6.md
+2026-12-25T13:00Z	S7	szenario2	app	Anzeige	beide Schritte zugleich	Schritt 2 erst nach der Wahl in Schritt 1, vorher ein Hinweis	Nutzer-Entscheid 6: Schritt 2 verriet oft Schritt 1	funde/S7.md

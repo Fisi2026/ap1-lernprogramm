@@ -113,6 +113,9 @@ export function Szenario2({ frage, antwort, aufAntwort, gesperrt, teilpunkte }: 
   const stand = (antwort && typeof antwort === "object" ? antwort : {}) as { s1?: number; s2?: number };
   /* N47 A: je Schritt gemischt (gemessen 10.10.: in allen 38 Schritten war Index 0 richtig). */
   const mischer = useMischer();
+  /* S7 (Nutzer-Entscheid 25.12.2026, Nr. 6): Schritt 2 verriet oft die Loesung von Schritt 1, darum steht er erst nach
+     der Wahl da. Nach dem Pruefen oder Aufgeben immer, ebenso bei einem alten Stand mit Wahl nur in Schritt 2. */
+  const zeige2 = gesperrt || typeof stand.s1 === "number" || typeof stand.s2 === "number";
 
   function block(nr: "s1" | "s2", schritt: Schritt | undefined, titel: string) {
     if (!schritt) return null;
@@ -141,7 +144,13 @@ export function Szenario2({ frage, antwort, aufAntwort, gesperrt, teilpunkte }: 
   return (
     <div className="flex flex-col gap-5">
       {block("s1", s1, "Schritt 1")}
-      {block("s2", s2, "Schritt 2")}
+      {/* Ein Element mit wechselndem Text, damit das Vorleseprogramm das Erscheinen ansagt. */}
+      {s2 && !gesperrt && (
+        <FieldDescription role="status" className={cn(zeige2 && "sr-only")}>
+          {zeige2 ? "Schritt 2 ist eingeblendet." : "Schritt 2 erscheint, sobald du in Schritt 1 gewählt hast."}
+        </FieldDescription>
+      )}
+      {zeige2 && block("s2", s2, "Schritt 2")}
       {/* ⚠️ gradeSzenario2 wertet nur als richtig, wenn BEIDE Schritte stimmen.
           Das gehoert auf den Schirm, sonst raet man beim zweiten Schritt. */}
       <FieldDescription>{teilpunkte ? "Jeder richtige Schritt gibt Teilpunkte." : "Beide Schritte müssen stimmen."}</FieldDescription>

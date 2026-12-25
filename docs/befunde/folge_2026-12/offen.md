@@ -5,3 +5,4 @@
 - S2, Wahr/Falsch zurücknehmen: Eine gewählte Aussage lässt sich umstellen, aber nicht wieder leeren. Seit falsch −1 und offen 0 zählt, wäre das in der Simulation sinnvoll. Empfehlung: zweiter Klick leert die Wahl, nur in der Simulation. Nicht gebaut, weil nicht entschieden.
 - S2, Anzeige: In der Auswertung sehen offene (0) und falsche (−1) Aussagen fast gleich aus. Empfehlung: offene als „nicht beantwortet“ kennzeichnen. Nicht gebaut.
 - S6, Rechen-Generator Netzteil: „20 % Reserve“ lässt sich auch als „20 % der Netzteilleistung bleiben frei“ lesen (bei 430 W Bedarf 537,5 statt 516 W). Der Text war schon vorher so. Vorschlag: „20 % Reserve auf die Summe“. Nicht geändert, weil es nicht zum Entscheid gehört.
+- S7: Nach dem Erscheinen von Schritt 2 lässt sich Schritt 1 noch ändern; wer Schritt 2 liest und zurückgeht, hat den Hinweis also weiterhin. Ein Sperren von Schritt 1 würde Fehlklicks und die Bedienung mit Pfeiltasten bestrafen. Nicht gebaut.
