@@ -1,0 +1,61 @@
+# Folgeplan nach v2.15.0 – Auftrag für jeden Cloud-Lauf
+Nutzer-Auftrag vom 25.12.2026 (Leit-Sitzung, Konto gmail). Jeder Lauf ist eine frische Sitzung ohne Vorwissen, der Stand steht nur auf dem Zweig `folge/2026-12`.
+Niemand sitzt am Rechner: keine Fragen, nie warten. Unklares nach `offen.md`, dann weiter. `D=docs/befunde/folge_2026-12`, `P=docs/befunde/pruefung_2026-12` (große Prüfung, nur lesen).
+
+## 1. Entscheide des Nutzers vom 25.12.2026 (alle 15 Punkte der Freigabeseite)
+| Nr. | Entscheid |
+|---|---|
+| 1, 2, 14 | v2.15.0 ist live, neue Inhalte und Datenschutztext freigegeben. Gerätekennung nach 1 Tag löschen: ja |
+| 3 | Vorgeschlagene Punkte vorläufig zählen: ja. Folgefehler nur einmal: ja. Runden auf ganze Punkte: nein. Raten: siehe Abschnitt 3 |
+| 4 | Bekannte Grenzen der Bewertung so lassen, kein Warnhinweis |
+| 5 | Alle rund 30 Ungenauigkeiten berichtigen, auch M07-304 und M08-613 |
+| 6 | Alle vier Umbauten: Bewertung bei 5 Fragen, 4 Fälle ohne Verrat, Rechen-Generator, Schritt 2 erst nach Schritt 1. So lassen: Stufe von M06-033, M03-909, Anrede Sie und du |
+| 7 | Die vier wichtigen Sätze, das Zusatzwissen und der Hinweis zum Bestehen von Teil 1 |
+| 8, 9 | Quellen nachlesen. Gesetze vor der Prüfung prüfen: macht die Leitung |
+| 10 | KI-Prüfer: nichts bauen |
+| 11 | Zufallsaufgaben mitzählen, Karte nach Fehlklick entfernen, Übungsprüfung nur mit erstem Durchgang schätzen. **Nicht** gewählt: Tempo nach Übungstagen, das bleibt wie es ist. „Kann ich schon“ und Tipps zählen weiter wie heute |
+| 12 | Zwei leichte Subnetting-Fragen, feste Zahl je Thema, Pseudocode in der Simulation |
+| 13 | Abgelaufene Prüfung auswerten, Komma im Taschenrechner, Fallaufgaben einzeln, Prüfung nacharbeiten, Zeit je Aufgabe, dazu „Wie sicher bist du?“ |
+| 15 | Alle vier Aufräumblöcke, alte Schnappschuss-Dateien löschen (hebt E043 auf), Probe-Sammlung mit 5 Fällen. **Nicht** gewählt: Commit-Regel in CLAUDE.md lockern |
+
+Den genauen Wortlaut der Einzelzeilen findest du in `$P/offen.md` (die Zeilennummern auf der Freigabeseite zählen dort) und lesbar in `$P/freigabe.html`, Teil „Deine Entscheide“. Was hier nicht steht, wird nicht gebaut.
+
+## 2. Ablauf eines Laufs
+| Spur | Dateien | Inhalt |
+|---|---|---|
+| A | `stand.txt`, `sperre.json` | Fragen, Kurs, Kurzseiten; später Aufräumen in `tools/` und `docs/` |
+| B | `stand_b.txt`, `sperre_b.json` | neue und geänderte Bildschirme (`neu/src/schirme`, `huelle`, Generator) |
+| C | `stand_c.txt`, `sperre_c.json` | Rechenkern, Bewertung, Statistik, Ziehung, Server, alle Kontrollen |
+
+1. `git fetch origin && git switch folge/2026-12 && git pull --ff-only`, `python3 $D/lauf.py start gmail`. Rückgabewert 3 = Sitzung sofort mit einem Satz beenden.
+2. `git config user.name Fisi2026`, `git config user.email 304312238+Fisi2026@users.noreply.github.com`. `python3 $D/lauf.py naechstes`, committen, `bash $D/hoch.sh` (rc 3 = ein anderer Lauf hat die Spur, beenden).
+3. Lesen, was das Paket braucht: Fragen und Lehrtext → `regeln/pool.md`, `regeln/messen.md` ganz, `$P/lehren.md`; App → `EINSTIEG.md`, `SCHIENE_NEU.md`, passende `.claude/rules/`. Der Skill `fisi:fisi-lernapp` und `tools/start.sh` gelten hier nicht, ebenso nicht `BUILD_LOG.md` und die Übergabe in Issue #3 (macht die Leitung).
+4. Paket bearbeiten, Bericht nach `$D/funde/<paket>.md`, jede Änderung als Zeile in `aenderungen.txt` (Format wie `$P/AUFTRAG.md` Abschnitt 3), `lauf.py fertig <paket> "<Ergebnis mit Zahlen>"`, `lauf.py puls`, committen, `hoch.sh`. Erst danach `naechstes`.
+5. Weitere Pakete, solange der Kontext unter etwa der Hälfte und das 5-Stunden-Limit unter 90 % liegt. Danach `lauf.py meldung` (bei JA eine `PushNotification`, höchstens drei kurze Sätze), `lauf.py frei`, committen, `hoch.sh`, beenden.
+
+- **Oft sichern:** Gestern ging ein ganzes Paket am Limit verloren. Lauffähige Zwischenstände spätestens alle 20 Minuten committen und mit `hoch.sh` hochladen, sonst wenigstens `bash $D/puls.sh`. Nach 75 Minuten ohne Puls übernimmt ein anderer Lauf.
+- **Zu groß:** `lauf.py teile <paket> "<Rest>"`, dann `fertig` für den erledigten Teil. Geht etwas nicht: `lauf.py klemmt <paket> "<Grund>"`. Stand-Dateien nie von Hand ändern.
+- **Commit:** nur eigene Pfade adden, `bash tools/gitc.sh commit -F <datei>`, Nachricht endet mit `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`. `gitc.sh push` gilt hier nicht.
+- **hoch.sh:** rc 1 Rot beheben; rc 3 eigene Arbeit verwerfen, beenden; rc 4 `git rebase origin/folge/2026-12` von Hand, beide Änderungen erhalten; rc 5 enthält der lokale Commit nur `naechstes`: `git reset --hard origin/folge/2026-12`, sonst wie rc 4.
+- **Getrennte Dateien:** `v2/`, `neu/src/kern/tabellen/`, `neu/src/server/fragen-ids.ts` und Sollwerte in `check.sh` erzeugt nur ein Kontroll-Paket (K1, K2, K3). Pool- und Kursdateien ändert Spur A; braucht B oder C dort etwas (oder A etwas in `neu/src`), kommt eine Zeile nach `fuer_c.md`, die das nächste Kontroll-Paket erledigt. Sammellisten nur unten ergänzen. In Pool-Dateien nie neu formatieren, Weg: `tools/opt_ersatz.py` oder Rohtext-Ersatz je Frageblock.
+- **Grenzen:** nur Zweig `folge/2026-12`. Kein PR, kein Merge, kein Push auf main, kein `--force`, kein Release, kein Versionssprung, keine Plugin-Version, keine weiteren Sitzungen oder Zeitpläne. Kein `WebFetch` (fragt nach Erlaubnis), nur `WebSearch`.
+- **Öffentlich:** Das Repo ist öffentlich. Keine Namen, Adressen, Rechnerpfade, Prüfungs- oder Buchtexte. Eine ausnutzbare Lücke, die auch live ist, nie auf dem Zweig beschreiben: nur „1 Fund, Einzelheiten in der Sitzung“, dazu sofort `PushNotification` „Sicherheitsfund, bitte Leitung fragen“.
+
+## 3. Regeln zu einzelnen Paketen
+- **Jede geänderte oder neue Frage** prüft vor dem Eintragen ein Subagent (`general-purpose`, `model: "sonnet"`), der sie zuerst blind löst. Widerlegtes nicht umsetzen, Uneiniges nach `offen.md`. Danach `node tools/validate_pool.js` und die betroffene Suite.
+- **I1 bis I3, I6, I7:** zuerst `quellen.md`. Was dort „offen“ ist, mit `WebSearch` nachsuchen. Ohne Beleg keine fachliche Änderung, reine Wortwahl nach der Empfehlung schon.
+- **App-Pakete:** Test zuerst rot, dann bauen. Nur vorhandene Farben, Bausteine und Abhängigkeiten, alter Lernstand muss weiter laden (Test), Tastatur, Vorleseprogramm und 390 px prüfen, Bild vorher und nachher ansehen.
+- **S2, Wortlaut des Nutzers:** „falsch angekreuzt gibt einen minus punkt innerhalb der aufgabe. aber für die gesamtpunktzahl zählt nur die gesamtpunkte der aufgabe, diese kann aber nicht unter 0 fallen“.
+  Mehrfachauswahl rechnet heute schon so (`teilMehrfach` in `neu/src/kern/teilpunkte.ts`: Treffer minus Fehlgriffe, nie unter 0) und bleibt. Neu gilt es für Wahr/Falsch (`mtf`): richtige minus falsche Aussagen, geteilt durch alle, nie unter 0; nicht beantwortet zählt 0.
+  Bei `kreuztabelle` nachmessen, ob dasselbe gilt. Nur Simulation; das Üben bleibt. Der Erklärtext in der Simulation nennt die Regel in einem Satz.
+- **S1:** Sobald der Lerner einen Punkt bestätigt oder ablehnt, gilt sein Urteil. Das Ergebnis heißt bis dahin sichtbar „vorläufig“; in den Verlauf und die Schätzung geht erst das bestätigte.
+- **S3, I9, I10:** S3 baut den Rechenkern und das Format und belegt beides an je zwei Fragen; I9 und I10 ergänzen die übrigen. Wer falsch startet und richtig weiterrechnet, verliert nur den ersten Punkt.
+- **S5:** Ein Test legt den heutigen Vorrang fest; er wird mit Begründung auf den Entscheid umgestellt. Über 200 Folgen zu je 20 Prüfungen messen, vorher und nachher.
+- **S8:** Entscheide vom 26.09. und 04.12.2026 zu den Fristen in `entscheide/` und `DEPLOY.md` nachziehen. Keine Änderung an gespeicherten Meldungen selbst.
+- **U4:** standardmäßig aus, in den Einstellungen als Versuch einschaltbar; so stört der zusätzliche Klick niemanden. Das als Annahme in `offen.md` nennen.
+- **W1:** Vor dem Löschen je Datei `git grep` nach Aufrufern. Ein Treffer = stehen lassen und nennen. **W2:** CLAUDE.md nur in den Punkten ändern, die R3 nennt, nicht die Commit-Regel.
+- **W5:** Lehnt GitHub den Push von `.github/` ab, die Änderung als Patch nach `$D/funde/W5.patch` legen und `klemmt` melden; die Leitung übernimmt.
+- **W7:** Das Verhalten der Tests bleibt gleich; `falsch_probe.js` soll absichtlich nur ein Zeichen vertauschen, dort genügt ein Kommentar.
+- **P1** zuletzt und allein: Während P1 darf keine andere Spur arbeiten (regelt `lauf.py`). Fragen vorher und nachher Feld für Feld vergleichen.
+- **K1, K2, K3:** Einrichten und Umfang wie `$P/AUFTRAG.md` Abschnitt 5, `fuer_c.md` ganz abarbeiten. Nie eine Prüfregel abschwächen. K3 schreibt `BERICHT.md` (was sich ändert, was offen ist, einfache Sprache) und den Entwurf für den CHANGELOG; danach leere Datei `SCHLUSS`.
+- Danach übernimmt die Leitung: Nutzer nach der Version fragen, PR, Livegang.

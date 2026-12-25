@@ -1,0 +1,217 @@
+#!/usr/bin/env python3
+"""lauf.py - Ablauf des Folgeplans (AUFTRAG.md): drei Spuren, Sperren, naechstes Paket. Nachbau der grossen Pruefung, gekuerzt.
+
+  python3 lauf.py start <gmail|web.de>   rc 0 = dieser Lauf arbeitet · rc 3 = nichts tun, Sitzung sofort beenden
+  python3 lauf.py puls | frei | meins | spur
+  python3 lauf.py naechstes              naechstes Paket nehmen (zaehlt den Versuch)
+  python3 lauf.py fertig <paket> <text>  · klemmt <paket> <grund> · teile <paket> <rest>
+  python3 lauf.py meldung                JA = heute noch keine Handy-Nachricht (vermerkt sie)
+  python3 lauf.py --probe                Listen und Regeln pruefen
+"""
+import datetime as dt
+import json
+import os
+import sys
+import tempfile
+import uuid
+
+HIER = os.path.dirname(os.path.abspath(__file__))
+MERKER = os.path.join(tempfile.gettempdir(), "folge_spur")
+SPUREN = "ABC"
+SPERRE = {"A": "sperre.json", "B": "sperre_b.json", "C": "sperre_c.json"}
+STAND = {"A": "stand.txt", "B": "stand_b.txt", "C": "stand_c.txt"}
+REIHE = "CBA"             # C traegt die meisten Abhaengigkeiten, darum zuerst
+PAUSE = ("web.de",)       # Nutzer 25.12.2026: Verteilung nur auf gmail; aendern nur auf sein Wort
+LAUF_MIN, VERSUCHE = 75, 5
+STATUS = ("offen", "fertig", "klemmt")
+# Paket: was vorher erledigt sein muss. Ein '*' am Ende meint alle Pakete, die so beginnen.
+BRAUCHT = {
+    "I1": ["QL"], "I2": ["QL"], "I3": ["QL"], "I6": ["QL"], "I7": ["QL"], "I9": ["S3"], "I10": ["I9"],
+    "U1": ["S1"], "U2": ["S1", "U1"], "U3": ["U2"], "U4": ["U3"],
+    "K1": ["S*", "U*", "I*"], "W4": ["K1"], "W5": ["W4"], "W6": ["K1"], "W7": ["K1"],
+    "Z1": ["K1"], "Z2": ["K1"], "Z3": ["K1", "W*"], "Z4": ["K1", "W*"], "K2": ["Z*", "W*"], "P1": ["K2"], "K3": ["P1"],
+}
+
+
+def pfad(n):
+    return os.path.join(HIER, n)
+
+
+def lies(spur):
+    if not os.path.exists(pfad(SPERRE[spur])):
+        return {}
+    with open(pfad(SPERRE[spur]), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def schreib(spur, d):
+    with open(pfad(SPERRE[spur]), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(d, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+
+
+def tabelle(spur):
+    with open(pfad(STAND[spur]), encoding="utf-8") as f:
+        return [z.split("\t") for z in f.read().rstrip("\n").split("\n")]
+
+
+def setze(spur, z):
+    with open(pfad(STAND[spur]), "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join("\t".join(x) for x in z) + "\n")
+
+
+def alle_pakete():
+    return [x for s in SPUREN for x in tabelle(s)[1:]]
+
+
+def besetzt(d, jetzt):
+    return bool(d.get("laeuft")) and jetzt - dt.datetime.fromisoformat(d["puls"]) < dt.timedelta(minutes=LAUF_MIN)
+
+
+def stamm(p):
+    return p.rstrip("b")
+
+
+def frei_von(p, alle):
+    offen = {stamm(x[0]) for x in alle if x[2] == "offen"} - {stamm(p)}
+    for v in BRAUCHT.get(stamm(p), []):
+        if any(o == v or v.endswith("*") and o.startswith(v[:-1]) for o in offen):
+            return False
+    return True
+
+
+def waehle(z, alle):
+    return next((x for x in z[1:] if x[2] == "offen" and int(x[3]) < VERSUCHE and frei_von(x[0], alle)), None)
+
+
+def spur_fuer(sperren, listen, jetzt):
+    alle = [x for z in listen.values() for x in z[1:]]
+    return next((s for s in REIHE if not besetzt(sperren[s], jetzt) and waehle(listen[s], alle)), None)
+
+
+def probe():
+    falsch = []
+    listen = {s: tabelle(s) for s in SPUREN}
+    ids = [x[0] for z in listen.values() for x in z[1:]]
+    falsch += [f"doppelt {i}" for i in set(ids) if ids.count(i) > 1]
+    falsch += [f"Format {x[0]}" for z in listen.values() for x in z if len(x) != 6]
+    falsch += [f"Status {x[0]}" for z in listen.values() for x in z[1:] if x[2] not in STATUS or not x[3].isdigit()]
+    falsch += [f"BRAUCHT {k}" for k in list(BRAUCHT) + [v for l in BRAUCHT.values() for v in l] if not any(i == k or k.endswith("*") and i.startswith(k[:-1]) for i in map(stamm, ids))]
+    # Laeuft der Plan ohne Verklemmung durch? (Reihenfolge der Abhaengigkeiten)
+    offen = [[stamm(i), "", "offen", "0"] for i in dict.fromkeys(map(stamm, ids))]
+    while offen:
+        los = [x for x in offen if frei_von(x[0], offen)]
+        if not los:
+            falsch.append("Kreis: " + ",".join(x[0] for x in offen))
+            break
+        offen = [x for x in offen if x not in los]
+    j = dt.datetime(2026, 12, 25, 12, tzinfo=dt.timezone.utc)
+    sp = lambda minuten, an: {"puls": (j - dt.timedelta(minutes=minuten)).isoformat(), "laeuft": an}
+    li = {s: [["x"] * 6, [f"Q{s}", "t", "offen", "0", "i", "-"]] for s in SPUREN}
+    for sperren, soll in (({"A": {}, "B": {}, "C": {}}, "C"), ({"A": {}, "B": {}, "C": sp(10, True)}, "B"), ({"A": {}, "B": sp(10, True), "C": sp(10, True)}, "A"),
+                          ({s: sp(10, True) for s in SPUREN}, None), ({"A": sp(1, True), "B": sp(1, True), "C": sp(80, True)}, "C")):
+        if spur_fuer(sperren, li, j) != soll:
+            falsch.append(f"Spur {soll}")
+    print("PROBE", "OK" if not falsch else f"ROT {falsch}")
+    return 1 if falsch else 0
+
+
+def merker():
+    if not os.path.exists(MERKER):
+        return None, None
+    with open(MERKER, encoding="utf-8") as f:
+        return f.read().split()
+
+
+def abschluss(spur, paket, status, text):
+    z = tabelle(spur)
+    x = next((x for x in z[1:] if x[0] == paket), None)
+    if x is None:
+        print("Paket nicht in dieser Spur")
+        return 2
+    if status == "teile":
+        neu = paket + "b"
+        while any(y[0] == neu for y in z):
+            neu += "b"
+        z.insert(z.index(x) + 1, [neu, x[1], "offen", "0", text, "-"])
+    else:
+        x[2], x[5] = status, text
+    setze(spur, z)
+    alle = alle_pakete()
+    print(f"{sum(y[2] == 'fertig' for y in alle)}/{len(alle)} fertig")
+    return 0
+
+
+def main(a):
+    if a == ["--probe"]:
+        return probe()
+    jetzt = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+    spur, nr = merker()
+    if len(a) == 2 and a[0] == "start" and a[1] in ("gmail", "web.de"):
+        sperren = {s: lies(s) for s in SPUREN}
+        wahl = None
+        if os.path.exists(pfad("SCHLUSS")):
+            grund = "alles fertig (Datei SCHLUSS)"
+        elif a[1] in PAUSE:
+            grund = f"Konto {a[1]} ist pausiert (Nutzer 25.12.2026)"
+        else:
+            wahl = spur_fuer(sperren, {s: tabelle(s) for s in SPUREN}, jetzt)
+            grund = "alle Spuren sind besetzt oder haben gerade nichts Freies"
+        if not wahl:
+            print("NICHTS TUN:", grund)
+            return 3
+        d, kennung = sperren[wahl], uuid.uuid4().hex[:12]
+        schreib(wahl, {"konto": a[1], "puls": jetzt.isoformat(), "laeuft": True, "laeufe": d.get("laeufe", 0) + 1, "kennung": kennung, "letzte_meldung": d.get("letzte_meldung", "")})
+        with open(MERKER, "w", encoding="utf-8") as f:
+            f.write(f"{wahl} {kennung}")
+        print(f"ARBEITEN in Spur {wahl} ({STAND[wahl]}): Sperre committen, dann hoch.sh; Rueckgabewert 3 = ein anderer war schneller -> beenden")
+        return 0
+    if a == ["meins"]:
+        return 0 if not spur or lies(spur).get("kennung") == nr else 3
+    if not spur:
+        print("Erst 'start <konto>' aufrufen: Spur unbekannt")
+        return 2
+    d = lies(spur)
+    if a == ["spur"]:
+        print(spur)
+        return 0
+    if a in (["puls"], ["frei"]):
+        d["puls"], d["laeuft"] = jetzt.isoformat(), a == ["puls"]
+        schreib(spur, d)
+        return 0
+    if a == ["meldung"]:
+        alt = [dt.datetime.fromisoformat(x["letzte_meldung"]) for x in map(lies, SPUREN) if x.get("letzte_meldung")]
+        if alt and jetzt - max(alt) < dt.timedelta(hours=23):
+            print("NEIN")
+            return 0
+        d["letzte_meldung"] = jetzt.isoformat()
+        schreib(spur, d)
+        print("JA")
+        return 0
+    if a == ["naechstes"]:
+        z = tabelle(spur)
+        for x in z[1:]:
+            if x[2] == "offen" and int(x[3]) >= VERSUCHE:
+                x[2], x[5] = "klemmt", f"{VERSUCHE} Versuche ohne Ergebnis"
+        alle = [y for s in SPUREN for y in (z if s == spur else tabelle(s))[1:]]
+        x = waehle(z, alle)
+        if x:
+            x[3] = str(int(x[3]) + 1)
+        setze(spur, z)
+        if x:
+            print("\t".join(x))
+        elif any(y[2] == "offen" for y in alle):
+            print("NICHTS FREI in dieser Spur - frei, committen, hoch.sh, Sitzung beenden")
+        else:
+            print("ALLES ERLEDIGT - leere Datei SCHLUSS anlegen, frei, committen, hoch.sh")
+        return 0
+    if len(a) == 3 and a[0] in ("fertig", "klemmt", "teile"):
+        return abschluss(spur, a[1], a[0], a[2].replace("\t", " ").replace("\n", " "))
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    sys.exit(main(sys.argv[1:]))
