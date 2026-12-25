@@ -160,7 +160,7 @@ it("Rechner: ein sehr kleines Ergebnis lässt sich weiterrechnen", async () => {
   const n = nutzer();
   const feld = screen.getAllByRole<HTMLInputElement>("textbox")[0]!;
   await n.type(feld, "1/10000000{Enter}");
-  expect(feld.value).toBe("0.0000001");
+  expect(feld.value).toBe("0,0000001");
 });
 
 it("Kurs: „Zurück“ verlässt die App nicht, wenn die Adresse direkt geöffnet war", async () => {

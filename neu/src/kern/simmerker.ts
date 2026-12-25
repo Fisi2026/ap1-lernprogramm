@@ -3,8 +3,8 @@
    Der Lauf lebt im Schirm (`simablauf.ts`). Gemessen im Browser: Neuladen oder ein Klick auf einen anderen Bereich warf
    eine 90-Minuten-Pruefung ohne Rueckfrage weg. Hier liegt eine Kopie im `sessionStorage`: nur dieser Tab, nie im Lernstand,
    nie in einer Sicherung. Der Startschirm bietet sie an („Weitermachen“ / „Verwerfen“), nichts geht von selbst weiter.
-   ⚠️ Die Uhr laeuft weiter (Wanduhr, `startTs`). Ist die Zeit um, gilt die Kopie als weg (`istAbgelaufen` sagt es noch): Eine vergessene Pruefung soll
-      weder eine Note 6 noch 40 Karten im Fehler-Deck hinterlassen.
+   ⚠️ Die Uhr laeuft weiter (Wanduhr, `startTs`). Ist die Zeit um, bucht nichts von selbst: Eine vergessene Pruefung soll
+      weder eine Note 6 noch 40 Karten im Fehler-Deck hinterlassen. Auswerten laesst sie sich auf Wunsch (`liesAbgelaufen`, U5).
    ============================================================================ */
 import { restZeit, type Auswertung, type Lauf } from "./simablauf";
 import type { Mischer } from "./anzeige";
@@ -53,10 +53,10 @@ export function liesLauf(jetzt: number, sp: Ablage | null = sitzung()): Lauf | n
   return lauf && restZeit(lauf, jetzt) > 0 ? lauf : null;
 }
 
-/** EP1-9: Liegt eine angefangene Pruefung da, deren Zeit um ist? Verworfen bleibt sie (BR7), aber der Startschirm sagt es. */
-export function istAbgelaufen(jetzt: number, sp: Ablage | null = sitzung()): boolean {
+/** EP1-9, U5 (Nutzer-Entscheid 25.12.2026): die angefangene Pruefung, deren Zeit um ist. Der Startschirm bietet das Auswerten an. */
+export function liesAbgelaufen(jetzt: number, sp: Ablage | null = sitzung()): Lauf | null {
   const lauf = liesKopie(sp);
-  return lauf !== null && restZeit(lauf, jetzt) <= 0;
+  return lauf && restZeit(lauf, jetzt) <= 0 ? lauf : null;
 }
 
 /** FB1: die letzte Auswertung. Wer den Schirm verliess, verlor die offenen Bestaetigungen, und die vorlaeufige Note blieb stehen.

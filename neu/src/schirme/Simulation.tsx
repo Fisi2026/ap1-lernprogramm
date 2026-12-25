@@ -52,9 +52,12 @@ import { fokusAufTitel, fokussiere } from "./useFokus";
 import { uhrzeit } from "./uhrzeit";
 import { punkteText } from "@/lib/punktetext";
 import { neuerMischer, type Mischer } from "@/kern/anzeige";
-import { beantwortet, hatEtwasEingetragen, istAbgelaufen, liesAuswertung, liesLauf, merkeAuswertung, merkeLauf, vergissLauf } from "@/kern/simmerker";
+import { beantwortet, hatEtwasEingetragen, liesAbgelaufen, liesAuswertung, liesLauf, merkeAuswertung, merkeLauf, vergissLauf } from "@/kern/simmerker";
 import { MischKontext } from "@/fragetypen/mischung";
 import { VorlaeufigKontext } from "@/fragetypen/vorlaeufig";
+
+/** U5: Ohne eine einzige Antwort gibt es nichts auszuwerten. */
+const auswertbar = (l: Lauf | null): boolean => l !== null && beantwortet(l) > 0;
 
 const ortVon = (a: Auswertung) => (a.platz === undefined ? undefined : { platz: a.platz, zeitSek: a.zeitSek });
 
@@ -86,13 +89,13 @@ function useUhr(lauf: Lauf | null, schritt: Dispatch<SimAktion>, abgeben: () => 
 function useAngefangen(lauf: Lauf | null, schritt: Dispatch<SimAktion>) {
   const [angefangen, setzeAngefangen] = useState(() => liesLauf(Date.now()));
   /* EP1-9: war die Zeit um, verschwand die Pruefung ohne ein Wort. */
-  const [abgelaufen, setzeAbgelaufen] = useState(() => istAbgelaufen(Date.now()));
+  const [abgelaufen, setzeAbgelaufen] = useState(() => liesAbgelaufen(Date.now()));
   useEffect(() => { if (lauf) merkeLauf(lauf); }, [lauf]);
-  const vergiss = () => { setzeAngefangen(null); setzeAbgelaufen(false); };
+  const vergiss = () => { setzeAngefangen(null); setzeAbgelaufen(null); };
   function setzeFort() {
     const l = liesLauf(Date.now());   // neu lesen: Die Zeit kann inzwischen um sein
     vergiss();
-    setzeAbgelaufen(istAbgelaufen(Date.now()));
+    setzeAbgelaufen(liesAbgelaufen(Date.now()));
     if (!l) { fokusAufTitel(); return; }
     schritt({ art: "gestartet", lauf: l });
     schritt({ art: "tick", jetzt: Date.now() });   // sonst stuende bis zum ersten Tick die volle Zeit da
@@ -173,20 +176,20 @@ export function Simulation({ lernstand, pool }: {
     schritt({ art: "gestartet", lauf: satzLauf(s, Date.now()) });
   }
 
-  function abgeben(vonDerUhr: boolean) {
-    if (!lauf) return;
+  function abgeben(l: Lauf | null, vonDerUhr: boolean) {
+    if (!l) return;
     setzeZeitUm(vonDerUhr);
-    const a = werteAus(lauf, restZeit(lauf, Date.now()));   // CR3: `restSek` ist nach einem Ruhezustand der Stand des letzten Ticks
+    const a = werteAus(l, restZeit(l, Date.now()));   // CR3: `restSek` ist nach einem Ruhezustand der Stand des letzten Ticks
     lernstand.aendere((s) => verbucheSimulation(s, a.fragen, a.teil, a.erg, a.zeitSek, Date.now(), {}, a.antworten));
     vergissLauf();
     schritt({ art: "abgegeben", auswertung: { ...a, platz: lernstand.quelle.zustand().stand.simHistorie.length - 1 } });
   }
-  useUhr(lauf, schritt, () => abgeben(true));
+  useUhr(lauf, schritt, () => abgeben(lauf, true));
 
   const { bewerteSelbst, bestaetige } = nachAbgabe(lernstand, fertig, schritt);
 
-  /* EA1: Ein Start ueberschreibt die angefangene Pruefung endgueltig – vorher nachfragen. */
-  const frage = (start: () => void) => { if (angefangen && liesLauf(Date.now())) setzeRueckfrage({ art: "start", tu: start }); else start(); };
+  /* EA1: Ein Start ueberschreibt die angefangene Pruefung endgueltig – vorher nachfragen. U5: auch eine abgelaufene, die sich noch auswerten laesst. */
+  const frage = (start: () => void) => { if ((angefangen && liesLauf(Date.now())) || auswertbar(liesAbgelaufen(Date.now()))) setzeRueckfrage({ art: "start", tu: start }); else start(); };
 
   if (fertig) {
     return (
@@ -205,7 +208,7 @@ export function Simulation({ lernstand, pool }: {
         aufAntwort={(i, a) => schritt({ art: "antwort", i, antwort: a })}
         aufSprung={(i) => schritt({ art: "sprung", i })}
         aufMarke={() => schritt({ art: "marke" })}
-        aufAbgabe={() => abgeben(false)}
+        aufAbgabe={() => abgeben(lauf, false)}
       />
       </MischKontext.Provider>
     );
@@ -217,6 +220,7 @@ export function Simulation({ lernstand, pool }: {
       vorschau={vorschau} aufStart={() => frage(starte)} pool={pool ?? FRAGEN} aufSatz={(s) => frage(() => starteSatz(s))}
       angefangen={angefangen} aufWeiter={setzeFort} aufVerwerfen={() => setzeRueckfrage({ art: "weg", tu: verwirf })}
       abgelaufen={abgelaufen} aufGelesen={() => { verwirf(); fokusAufTitel(); }}
+      aufAuswerten={() => { vergiss(); abgeben(abgelaufen, false); }}
       letzte={letzte?.auswertung ?? null}
       aufLetzte={() => { if (letzte) { setzeZeitUm(false); setzeMischer(letzte.mischer); schritt({ art: "abgegeben", auswertung: letzte.auswertung }); } }}
     />
@@ -227,7 +231,7 @@ export function Simulation({ lernstand, pool }: {
 
 /* ------------------------------------------------------------------ Start */
 function Startschirm({
-  stand, anzahl, setAnzahl, vorschau, aufStart, pool, aufSatz, angefangen, aufWeiter, aufVerwerfen, abgelaufen, aufGelesen, letzte, aufLetzte,
+  stand, anzahl, setAnzahl, vorschau, aufStart, pool, aufSatz, angefangen, aufWeiter, aufVerwerfen, abgelaufen, aufGelesen, aufAuswerten, letzte, aufLetzte,
 }: {
   stand: Lernstand;
   anzahl: number;
@@ -241,8 +245,9 @@ function Startschirm({
   aufWeiter: () => void;
   aufVerwerfen: () => void;
   /** EP1-9: eine angefangene Pruefung, deren Zeit inzwischen um ist. */
-  abgelaufen: boolean;
+  abgelaufen: Lauf | null;
   aufGelesen: () => void;
+  aufAuswerten: () => void;
   /** FB1: die zuletzt abgegebene Pruefung dieser Sitzung. */
   letzte: Auswertung | null;
   aufLetzte: () => void;
@@ -267,14 +272,7 @@ function Startschirm({
             </div>
           </Card>
         )}
-        {abgelaufen && (
-          <Card className="gap-3 px-5 py-4" data-teil="abgelaufen">
-            <p className="text-[0.9375rem] leading-relaxed">
-              <b>Die Zeit deiner angefangenen Prüfung ist um.</b> Sie wurde nicht gewertet und steht nicht unter den früheren Durchgängen.
-            </p>
-            <div><Button variant="outline" onClick={aufGelesen}>Hinweis schließen</Button></div>
-          </Card>
-        )}
+        {abgelaufen && <Abgelaufen lauf={abgelaufen} aufAuswerten={aufAuswerten} aufVerwerfen={aufVerwerfen} aufGelesen={aufGelesen} />}
         {letzte && <LetztesErgebnis a={letzte} oeffne={aufLetzte} />}
         <Card className="px-5 py-4">
           <p className="max-w-[80ch] text-[0.9375rem] leading-relaxed">
@@ -332,6 +330,26 @@ function Anzahlwahl({ anzahl, setAnzahl, aufStart }: { anzahl: number; setAnzahl
           Möglich sind 12 bis 80 Fragen. Die Prüfung startet mit etwa {startAnzahl(anzahl)} Fragen.
         </output>
       )}
+    </Card>
+  );
+}
+
+/** U5: die Zeit lief ab, waehrend die Pruefung nicht offen war. Mit Antworten laesst sie sich noch auswerten, ohne bleibt nur der Hinweis. */
+function Abgelaufen({ lauf, aufAuswerten, aufVerwerfen, aufGelesen }: {
+  lauf: Lauf; aufAuswerten: () => void; aufVerwerfen: () => void; aufGelesen: () => void;
+}) {
+  return (
+    <Card className="gap-3 px-5 py-4" data-teil="abgelaufen">
+      <p className="text-[0.9375rem] leading-relaxed">
+        <b>Die Zeit deiner angefangenen Prüfung ist um.</b> Sie wurde nicht gewertet und steht nicht unter den früheren Durchgängen.
+        {auswertbar(lauf) && ` Du hast ${beantwortet(lauf)} von ${lauf.fragen.length} Fragen beantwortet und kannst sie noch auswerten lassen. Leere Antworten zählen dann 0 Punkte.`}
+      </p>
+      {auswertbar(lauf) ? (
+        <div className="flex flex-wrap gap-2">
+          <Button onClick={aufAuswerten}>Trotzdem auswerten</Button>
+          <Button variant="outline" onClick={aufVerwerfen}>Verwerfen</Button>
+        </div>
+      ) : <div><Button variant="outline" onClick={aufGelesen}>Hinweis schließen</Button></div>}
     </Card>
   );
 }

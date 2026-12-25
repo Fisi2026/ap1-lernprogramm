@@ -74,13 +74,13 @@ describe("Rechnen ueber die Tasten", () => {
   it("Prozent, Vorrang, Komma und Funktionen", async () => {
     const nutzer = starte();
     await druecke(nutzer, "5", "0", "plus", "1", "0", "Prozent", "gleich");
-    expect(anzeige().value).toBe("50.1");
+    expect(anzeige().value).toBe("50,1");
     await druecke(nutzer, "Alles löschen", "Sinus", "3", "0", ")", "gleich");
-    expect(anzeige().value).toBe("0.5");
+    expect(anzeige().value).toBe("0,5");
     await druecke(nutzer, "Alles löschen", "Wurzel", "1", "6", ")", "mal", "2", "Komma", "5", "gleich");
     expect(anzeige().value).toBe("10");
     await druecke(nutzer, "Alles löschen", "Pi", "gleich");
-    expect(anzeige().value).toBe("3.141592654");
+    expect(anzeige().value).toBe("3,141592654");
   });
 
   it("ein Fehler steht in der Meldung, die Eingabe bleibt zum Korrigieren stehen", async () => {
@@ -89,7 +89,7 @@ describe("Rechnen ueber die Tasten", () => {
     expect(meldung().textContent).toBe("Division durch null");
     expect(anzeige().value).toBe("1÷0");
     await druecke(nutzer, "Rückschritt", "4", "gleich");
-    expect(anzeige().value).toBe("0.25");
+    expect(anzeige().value).toBe("0,25");
   });
 
   it("Rueckschritt nimmt eine Funktion als Ganzes zurueck, sonst ein Zeichen", async () => {
