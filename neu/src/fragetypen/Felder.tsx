@@ -2,10 +2,9 @@
    Antwort feste Zeilen: `{ werte: { [id]: Text | Index | Indizes }, bestaetigt, fertig }`.
    Antwort `zeilenFrei`: `{ werte: { zeilen: Array<{ [Spaltenindex]: Wert }> }, … }` – der Lerner fuellt `nennungen` leere Zeilen,
    jede nach dem Muster der ersten Soll-Zeile (`pruefe` verlangt gleiche Spalten). Ist alles leer, `undefined` (2.2). */
-import { neuMaximum, neuUrteile } from "@/kern/neutypen/register";
 import { leseAntwort } from "@/kern/neutypen/vertrag";
 import { istObjekt } from "@/kern/pruefe";
-import { Bestaetigung, type ElementText } from "./Bestaetigung";
+import { NeuBestaetigung, type ElementText } from "./Bestaetigung";
 import { Feldzeilen } from "./Feldzeilen";
 import { feldName, istFeld, type Feld, type FeldWert, type Zelle } from "./feldzelle";
 import type { EingabeProps } from "./vertrag";
@@ -33,7 +32,8 @@ function freieZeilen(frage: Frage): Zelle[][] {
   return Array.from({ length: frage.nennungen ?? 0 }, (_, r) => muster.map((z, c) => (istFeld(z) ? Object.assign({}, z, { id: freiId(r, c) }) : z)));
 }
 
-export function Felder({ frage, antwort, aufAntwort, gesperrt, aufgegeben, nurAnzeige }: EingabeProps<"felder">) {
+export function Felder(props: EingabeProps<"felder">) {
+  const { frage, antwort, aufAntwort, gesperrt } = props;
   const a = leseAntwort(antwort);
   const werte = istObjekt(a.werte) ? a.werte : {};
   const frei = frage.zeilenFrei === true;
@@ -79,8 +79,7 @@ export function Felder({ frage, antwort, aufAntwort, gesperrt, aufgegeben, nurAn
       )}
       <Feldzeilen spalten={frage.spalten} zeilen={zeilen} stand={stand} aufWert={setze} gesperrt={gesperrt} />
       {gesperrt && (
-        <Bestaetigung urteile={neuUrteile(frage, antwort)} texte={texte} maximum={neuMaximum(frage)} antwort={a}
-                      aufAntwort={aufAntwort} aufgegeben={aufgegeben === true} nurAnzeige={nurAnzeige === true} />
+        <NeuBestaetigung {...props} texte={texte} />
       )}
     </div>
   );

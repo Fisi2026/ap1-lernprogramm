@@ -26,14 +26,14 @@ const pool = (): Frage[] => mod.flatMap((m, a) => Array.from({ length: 4 }, (_, 
   zeilen: [[{ fest: "RAID 1" }, { id: "t", art: "text", punkte: 2, begriffe: [["Spiegelung"]], muster: "Spiegelung" }]],
 }))));
 
-beforeEach(() => { localStorage.clear(); localStorage.setItem(LS_SCHLUESSEL, JSON.stringify(leererStand())); });
+beforeEach(() => { localStorage.clear(); sessionStorage.clear(); localStorage.setItem(LS_SCHLUESSEL, JSON.stringify(leererStand())); });
 afterEach(() => { cleanup(); });
 
 describe("Simulation: Bestaetigung neuer Typen nach der Abgabe", () => {
   it("Hinweis, Abzeichen „offen – bestätigen“, Abschluss hebt die Punkte; kein Deck vor dem Abschluss", async () => {
     const n = userEvent.setup({ delay: null });
     render(<Buehne pool={pool()} />);
-    const feld = screen.getByLabelText("Aufgaben insgesamt");
+    const feld = screen.getByLabelText("Fragen insgesamt");
     await n.clear(feld);
     await n.type(feld, "12");
     await n.click(screen.getByRole("button", { name: "Prüfung starten" }));
@@ -43,6 +43,7 @@ describe("Simulation: Bestaetigung neuer Typen nach der Abgabe", () => {
       if (screen.queryByText(/^Tabelle Nr/)) { await n.type(await screen.findByRole("textbox", {}, { timeout: 5000 }), "Spiegelung"); break; }
     }
     await n.click(screen.getByRole("button", { name: "Abgeben" }));
+    await n.click(screen.getByRole("button", { name: "Jetzt abgeben" }));
     expect(screen.getByText(/1 Aufgabe wartet auf deine Bestätigung/)).toBeTruthy();
     expect(deck().some((id) => id.includes("-fe"))).toBe(true);   // unbeantwortete Tabellen: sicher ✗, sofort gebucht
     const vorher = deck();

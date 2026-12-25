@@ -35,7 +35,7 @@ anderswo nachbaut, hat zwei Fassungen derselben Regel gebaut — und die laufen 
 | Üben (`ueben`) | **gebaut** — Ziehung, Verlauf, Zufallsaufgaben, Themen-Serie |
 | Klausurvorbereitung (`unterricht`) | **gebaut** (N28, E47) — nur der ehrliche Schirm: zählt M09 im Pool, sagt bei 0 selbst „kein Klausurstoff"; Ziehung erst mit Stoff |
 | Tagesserie (`serie`) | **gebaut** (N21) — 5 Fragen aus dem schwächsten Gebiet, Gebiet ab Start fest, `serieDone` |
-| Fehler-Deck (`fd`) | **gebaut** — Liste, nicht zweiter Übungsschirm |
+| Fehler-Deck (`fd`) | **gebaut** — Liste, dazu Wiederholen nach Thema (UE2) |
 | Markierte Fragen (`markiert`) | **gebaut** (N20a) — Liste, Entfernen, „Markierte üben“ |
 | Statistik (`stat`) | **gebaut** — Bereitschaft je Prüfungsgebiet |
 | Einstellungen (`einst`) | **gebaut** — Termin, Tagesziel, Prüfungsteil |
@@ -43,7 +43,7 @@ anderswo nachbaut, hat zwei Fassungen derselben Regel gebaut — und die laufen 
 | Rechen-Generator (`gen`) | **gebaut** — Art wählen, rechnen, Lösungsweg; bucht nur `GEN:` und den Tag |
 | Netzplan (`netzplan`) | **gebaut** — fünf Felder je Knoten, kritischer Weg erst nach dem Prüfen |
 | Gantt (`gantt`) | **gebaut** — Planungsaufgabe, Balkenplan erst nach dem Prüfen |
-| Glossar (`glossar`) | **gebaut** — Begriffe aus dem Pool + Klausurliste, Abkürzungen hinter dem Tor |
+| Glossar (`glossar`) | **gebaut** — Begriffe aus dem Pool + Klausurliste, Abkürzungen und Training hinter dem Tor |
 | Spickzettel (`spickzettel`) | **gebaut** - neun Abschnitte, Suche, Markdown |
 | Einzelfrage (`frage`, **nicht in der Schiene**) | **gebaut** (N22) — `#frage=ID` oder Klick auf eine Kennung (Markiert, Fehler-Deck, Meldungsliste); bucht nichts |
 | Meldungen (`meldungen`, **nicht in der Schiene**) | **gebaut** (N20b) — über die Einstellungen |

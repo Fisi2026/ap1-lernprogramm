@@ -14,7 +14,8 @@
 import { Component, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import type { Bereich } from "@/kern/route";
-import { sendeFehlerbericht, type Berichtstand } from "@/kern/fehlerbericht";
+import { BERICHT_TEXT, sendeFehlerbericht, type Berichtstand } from "@/kern/fehlerbericht";
+import { browserAblage, netz } from "@/kern/meldeversand";
 import { istLadefehler, selbstNeuLaden } from "@/kern/ladefehler";
 
 interface Props {
@@ -31,12 +32,6 @@ interface Zustand { abgestuerzt: boolean; bericht: Berichtstand; ladefehler: boo
 function sitzungsSpeicher(): Storage | null {
   try { return window.sessionStorage; } catch { return null; }
 }
-
-const TEXT: Record<Berichtstand, string> = {
-  sendet: "Ein Fehlerbericht wird gesendet – ohne Lernstand, ohne Person …",
-  gesendet: "Ein Fehlerbericht wurde gesendet – ohne Lernstand, ohne Person.",
-  "nicht gesendet": "Der Fehlerbericht konnte nicht gesendet werden (kein Netz?). Dein Lernstand ist davon nicht berührt.",
-};
 
 export class Bereichsgrenze extends Component<Props, Zustand> {
   override state: Zustand = { abgestuerzt: false, bericht: "sendet", ladefehler: false };
@@ -57,7 +52,7 @@ export class Bereichsgrenze extends Component<Props, Zustand> {
       if (selbstNeuLaden(sitzungsSpeicher(), __APP_VERSION__, this.props.laeuft ?? false)) this.laden();
       return;
     }
-    void sendeFehlerbericht(this.props.bereich, wurf, localStorage, (u, i) => fetch(u, i), __APP_VERSION__)
+    void sendeFehlerbericht(this.props.bereich, wurf, browserAblage(), netz, __APP_VERSION__)
       .then((bericht) => this.setState({ bericht }));
   }
 
@@ -65,6 +60,9 @@ export class Bereichsgrenze extends Component<Props, Zustand> {
 
   override render(): ReactNode {
     if (!this.state.abgestuerzt) return this.props.children;
+    /* CR3: stuerzt die Startseite selbst ab, fuehrte der Knopf nirgendwohin (gleicher `key`). */
+    const zurStart = this.props.bereich === "start" ? null
+      : <Button variant="outline" onClick={this.props.zurStart}>Zur Startseite</Button>;
     if (this.state.ladefehler) {
       return (
         <div role="alert" className="grid place-items-center p-10">
@@ -75,7 +73,7 @@ export class Bereichsgrenze extends Component<Props, Zustand> {
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
               <Button onClick={this.laden}>Neu laden</Button>
-              <Button variant="outline" onClick={this.props.zurStart}>Zur Startseite</Button>
+              {zurStart}
             </div>
           </div>
         </div>
@@ -88,10 +86,10 @@ export class Bereichsgrenze extends Component<Props, Zustand> {
           <p className="text-muted-foreground">
             Die anderen Bereiche und dein Lernstand sind davon nicht betroffen.
           </p>
-          <p className="text-muted-foreground" aria-live="polite">{TEXT[this.state.bericht]}</p>
+          <p className="text-muted-foreground" aria-live="polite">{BERICHT_TEXT[this.state.bericht]}</p>
           <div className="flex flex-wrap gap-2 pt-1">
             <Button onClick={this.laden}>Neu laden</Button>
-            <Button variant="outline" onClick={this.props.zurStart}>Zur Startseite</Button>
+            {zurStart}
           </div>
         </div>
       </div>

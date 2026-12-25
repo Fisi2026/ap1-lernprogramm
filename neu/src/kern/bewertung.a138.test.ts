@@ -2,7 +2,8 @@
    Vorher entfernte `normBefehl` sie vor dem Vergleich – „rm -rf / tmp/alt“ (loescht ab der Wurzel) galt als
    „rm -rf /tmp/alt“. Was das echte Windows ohne Leerzeichen annimmt, gilt weiter (gemessen 14.12.2026). */
 import { describe, it, expect } from "vitest";
-import { befehlSchluessel, gradeKonsole } from "./bewertung";
+import { befehlSchluessel } from "./befehl";
+import { gradeKonsole } from "./bewertung";
 
 const konsole = (loesung: string, eingabe: string) => gradeKonsole({ aufgaben: [{ akzeptiert: [loesung] }] }, [eingabe]);
 

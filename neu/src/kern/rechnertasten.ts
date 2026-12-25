@@ -53,7 +53,7 @@ export function zurueck(s: string): string {
 
 /* ---- Wo der Rechner steht, und ob seine Klappe offen ist (N26 T4) ------------------
    Nutzer-Entscheide 22.09.2026: wie die alte App (`app_loeser.js` `rechnerAnhaengen`)
-   - bei `rechenassistent`, `kalkulation` und den Zufallsaufgaben (`generator`), in
+   - bei `rechenassistent`, `kalkulation`, `rechenweg` und den Zufallsaufgaben (`generator`), in
    einer Klappe, die ZU startet; NICHT in der Simulation, NICHT im Rechen-Generator-
    Schirm (alt dort auch nicht, gemessen). Ob sie offen ist, merkt sich - wie alt -
    `panelOffen.rechner` im Lernstand, damit beide Fassungen denselben Zustand zeigen. */

@@ -18,9 +18,10 @@ Fragenkomplex 01 (Taxonomiestufe: kennen, beurteilen, anwenden können). Projekt
 
 ### Merkmale eines Projektes
 
-Ein Projekt ist durch folgende Charakteristika definiert — sie stammen aus der
-**DIN 69901**, der deutschen Norm für Projektmanagement, und werden in der Prüfung oft
-ausdrücklich danach gefragt:
+Ein Projekt ist durch folgende Charakteristika definiert. Grundlage ist die
+**DIN 69901**, die deutsche Norm für Projektmanagement; in der Prüfung wird oft
+ausdrücklich nach diesen Merkmalen gefragt. Nur die Komplexität steht nicht in der Definition der Norm,
+sie wird aber meist als weiteres Merkmal mitgenannt:
 - **Einmaligkeit**: Kein Serienprodukt, jedes Projekt ist einzigartig
 - **Zielvorgabe**: Klare, definierte Ziele (z. B. „Netzwerk in Zweigstelle einrichten")
 - **Zeitliche Begrenzung**: Festgelegte Start- und Endtermine
@@ -31,9 +32,9 @@ ausdrücklich danach gefragt:
 ### Projektplanung mit Strukturplan, Netzplan und Gantt-Diagramm
 
 #### Strukturplan
-- Hierarchische Zerlegung des Gesamtprojekts in Arbeitspakete (Work Breakdown Structure, WBS)
+- Der **Projektstrukturplan (PSP)** zerlegt das Gesamtprojekt schrittweise in Arbeitspakete (englisch Work Breakdown Structure, WBS)
 - Ermöglicht Übersicht, Kostenschätzung, Ressourcenverteilung
-- Baumstruktur: Projekt → Phasen → Arbeitspakete → Tätigkeiten
+- Baumstruktur: Projekt → Teilprojekte oder Phasen → Arbeitspakete. Die einzelnen Tätigkeiten stehen in der Beschreibung des Arbeitspakets, nicht im Baum
 - **Arbeitspaket:** die unterste Ebene des PSP, die nicht weiter zerlegt wird. Es hat ein festgelegtes Ergebnis, einen Verantwortlichen, einen Termin und einen geschätzten Aufwand – darauf bauen Kostenplanung und Netzplan auf.
 - **Gliederungsarten:** objektorientiert (nach Bestandteilen des Ergebnisses, z. B. Server, Netzwerk, Clients), funktionsorientiert (nach Tätigkeiten, z. B. Beschaffen, Installieren, Testen), phasenorientiert (nach Projektphasen, z. B. Analyse, Umsetzung, Abnahme). Gemischte Formen sind üblich.
 - **Codierung:** Jedes Element erhält eine Nummer nach seiner Lage im Baum (z. B. 2.3 = drittes Arbeitspaket im zweiten Teilprojekt).
@@ -44,12 +45,12 @@ Zur **Terminplanung** werden folgende Parameter berechnet:
 
 | Parameter | Bedeutung |
 |-----------|-----------|
-| **FAZ** | Frühester Anfangszeitpunkt (Vorwärtsrechnung) |
+| **FAZ** | Frühester Anfangszeitpunkt (Vorwärtsrechnung) = größter FEZ aller Vorgänger; ohne Vorgänger 0 |
 | **FEZ** | Frühester Endzeitpunkt (FEZ = FAZ + Dauer) |
-| **SAZ** | Spätester Anfangszeitpunkt (Rückwärtsrechnung) |
-| **SEZ** | Spätester Endzeitpunkt |
+| **SAZ** | Spätester Anfangszeitpunkt (Rückwärtsrechnung; SAZ = SEZ − Dauer) |
+| **SEZ** | Spätester Endzeitpunkt = kleinster SAZ aller Nachfolger; beim letzten Vorgang = Projektende |
 | **GP** | Gesamtpuffer = SAZ − FAZ (oder SEZ − FEZ) |
-| **FP** | Freier Puffer = FAZ(Nachfolger) − FEZ(aktuell) |
+| **FP** | Freier Puffer = FAZ(Nachfolger) − FEZ(aktuell); bei mehreren Nachfolgern zählt der kleinste FAZ |
 
 **Kritischer Weg (KW), auch kritischer Pfad (englisch *critical path*):** Kette von Vorgängen ohne Pufferzeit (GP = 0); bestimmt die Gesamtprojektdauer. ⚠️ **Beide Bezeichnungen meinen dasselbe** und kommen in Prüfungsaufgaben nebeneinander vor.
 
@@ -59,6 +60,11 @@ Zur **Terminplanung** werden folgende Parameter berechnet:
 - Kürzung von Teilaufgaben (Scope Management): Umfang verringern oder Teile in eine spätere Ausbaustufe verschieben – nur in Absprache mit dem Auftraggeber
 - Lässt sich der Termin nicht halten: den Auftraggeber frühzeitig informieren und einen neuen Termin vereinbaren
 - ⚠️ **Nur Maßnahmen an Vorgängen des kritischen Wegs verkürzen die Projektdauer.** Wer einen Vorgang mit Puffer beschleunigt, gewinnt keinen Tag.
+
+⚠️ **Typische Fallen beim Netzplan:**
+- Bei mehreren Vorgängern den kleinsten statt den **größten** FEZ nehmen (vorwärts).
+- Bei mehreren Nachfolgern den größten statt den **kleinsten** SAZ nehmen (rückwärts).
+- Die Dauern aller Vorgänge addieren: Die Projektdauer ist der größte FEZ, nicht die Summe.
 
 #### Gantt-Diagramm
 - Balkendiagramm: y-Achse = Vorgänge, x-Achse = Zeit
@@ -144,14 +150,15 @@ Zur **Terminplanung** werden folgende Parameter berechnet:
 - **Sprint**: Iterative Arbeitsblöcke (typisch 1–4 Wochen)
 - **Product Owner**: Verwaltet Anforderungen, priorisiert Features
 - **Scrum Master**: Prozessverantwortlicher, moderiert Rituale
-- **Entwicklungsteam**: Umsetzt Features
+- **Entwicklungsteam** (seit dem Scrum Guide 2020 „Developer“): setzt die Features um und organisiert sich dabei selbst
 - **Product Backlog**: Alle Anforderungen und Verbesserungen
 - **Sprint Backlog**: Aufgaben für aktuellen Sprint
+- **Sprint Planning**: Zu Beginn des Sprints legt das Team fest, welche Aufgaben es übernimmt und wie es sie umsetzt
 - **Daily (Daily Standup)**: Täglich 15 Min Austausch (Was habe ich gemacht? Was mache ich heute? Wo stecke ich fest?)
-- **Sprint Review**: Demonstrationen von fertigen Inkrementen
+- **Sprint Review**: Das Team zeigt am Ende des Sprints das fertige Teilergebnis (**Inkrement**) und holt Rückmeldung ein
 - **Sprint Retrospektive**: Team reflektiert Verbesserungspotenzial
 
-**Merkmale:** Flexibel, iterativ; Anforderungen können sich ändern; regelmäßiges Feedback; kürzere Time-to-Market.
+**Merkmale:** Flexibel, iterativ; Anforderungen können sich ändern; regelmäßiges Feedback; ein nutzbares Ergebnis ist früher beim Kunden (kürzere *Time-to-Market*).
 
 **Vergleich:**
 | Aspekt | Wasserfall | Scrum |
@@ -205,7 +212,7 @@ Ein Einführungsplan ordnet jede Aufgabe einer Phase zu. Beispiel: Werkstattsoft
 
 - **GP = SAZ − FAZ**: Gesamtpuffer aus Spätestem und Frühestem Anfang
 - **Kritischer Weg = Longest Path**: Längste ununterbrochene Vorgangskette bestimmt Projektdauer
-- **SMART-Ziele** sind nicht verhandelbar in Projekten
+- **SMART-Ziele**: Erst Messgröße und Termin machen ein Ziel überprüfbar
 - **Wasserfall = planbar; Scrum = flexibel**
 
 ### Selbsttest
@@ -248,7 +255,7 @@ Eine Machbarkeitsanalyse (Feasibility Study) prüft vier zentrale Dimensionen:
 
 2. **Wirtschaftliche Machbarkeit:**
    - Liegen geschätzte Kosten unter dem Budget?
-   - Amortisiert sich die Investition (ROI, Return on Investment)?
+   - Lohnt sich die Investition? Amortisationszeit = Dauer, bis sie sich bezahlt macht; ROI (Return on Investment) = Gewinn im Verhältnis zum eingesetzten Geld
    - Welche Kostenrisiken bestehen?
 
 3. **Organisatorische Machbarkeit:**
@@ -289,8 +296,8 @@ nicht der Auftrag zum Wunschpreis angenommen und auf Nachträge gehofft.
 
 ⚠️ **Eine Abweichung ist erst dann ausgewertet, wenn die URSACHE benannt ist.** Die
 wiederkehrenden Ursachen bei IT-Projekten: **Datenqualität und Altlasten** (Bestandsdaten sind
-schlechter als angenommen, die Bereinigung dauert länger als geschätzt), **Kompatibilitäts-
-probleme**, die zusätzliche Tests erzwingen, und **zu optimistische Schätzungen** ohne Puffer für
+schlechter als angenommen, die Bereinigung dauert länger als geschätzt), **Kompatibilitätsprobleme**,
+die zusätzliche Tests erzwingen, und **zu optimistische Schätzungen** ohne Puffer für
 komplexe Daten. ►► In der Prüfung genügt die Zahl nicht — **Abweichung in Euro UND Prozent, dann
 zwei plausible Ursachen, dann die Lehre für die nächste Vorkalkulation.**
 
@@ -320,10 +327,13 @@ zwei plausible Ursachen, dann die Lehre für die nächste Vorkalkulation.**
 Implementierung waren aufwändiger, die Schulung effizienter als erwartet.
 ⚠️ **11 % sind keine Kleinigkeit:** Als Faustregel gilt eine Abweichung bis etwa **5 %** als
 tolerierbar (siehe Modul 07, Abschnitt 7.7). Hier gehören die Ursachen in die Lessons Learned und
-in die nächste Vorkalkulation — die Ist-Stunden für die Implementierung lagen 25 % über der Schätzung (75 h statt 60 h).
+in die nächste Vorkalkulation — die Iststunden für die Implementierung lagen 25 % über der Schätzung (75 h statt 60 h).
 ⚠️ **Nachrechnen ist der Sinn der Übung:** Die Gesamtkosten sind die **Summe der Positionen**
 (3.825 + 2.400 + 6.375 + 1.500), die Abweichung ihre Differenz zur Vorkalkulation
 (14.100 − 12.700). Wer die Summenzeile nicht nachrechnet, übernimmt jeden Fehler darin.
+
+⚠️ **Typische Falle bei der Prozentzahl:** Geteilt wird durch den **Planwert** aus der Vorkalkulation, nicht durch die tatsächlichen Kosten:
+1.400 € ÷ 12.700 € × 100 = 11,0 %. Ein Plus heißt teurer als geplant, ein Minus günstiger.
 
 ### Aufgabenpriorisierung: die Eisenhower-Matrix
 
@@ -446,12 +456,12 @@ Die Tabelle ist die Faustregel für die Prüfung; in der Praxis zählt zusätzli
 
 2. **Ein Projekt hat geplante Kosten von 50.000 € und tatsächliche Kosten von 48.000 €. Ist das ein Erfolg?**
    <details><summary>Lösung anzeigen</summary>
-   Ja, monetär: 4 % unter Budget ist eine positive Abweichung. Aber die Qualität muss geprüft werden: War Scope vollständig? Wurde Zeit gespart oder wurde qualitativ geschnitten? Nachkalkulation allein sagt nicht alles.
+   Ja, monetär: Die Kosten liegen 4 % unter dem Budget (2.000 € ÷ 50.000 €), das ist günstig. Aber die Qualität muss geprüft werden: Wurde der vereinbarte Umfang (Scope) vollständig geliefert? Wurde an der Qualität gespart? Nachkalkulation allein sagt nicht alles.
    </details>
 
 3. **Ein IT-Manager (hoher Einfluss, hohes Interesse) hat Zweifel am Projekt. Welche Strategie wählst du?**
    <details><summary>Lösung anzeigen</summary>
-   Der Manager gehört zur Kategorie „Manage" (Power-Interest-Grid). Strategie: **Intensive Kommunikation**, regelmäßige Updates, aktive Einbindung in Entscheidungen, Bedenken ernst nehmen und lösungsorientiert adressieren. Ziel: Überzeugung und aktive Unterstützung.
+   Der Manager gehört zum Feld „Eng managen“ (Einfluss/Interesse-Matrix). Strategie: **Intensive Kommunikation**, regelmäßige Updates, aktive Einbindung in Entscheidungen, Bedenken ernst nehmen und lösungsorientiert adressieren. Ziel: Überzeugung und aktive Unterstützung.
    </details>
 
 4. **Wie priorisierst du zwei Risiken: R1 (E=4, S=3) und R2 (E=2, S=5)?**
@@ -503,7 +513,7 @@ Professionelle Kundenkommunikation ist Basis aller IT-Serviceaufgaben:
 
 ### Ticketsystem & Ticket-Lebenszyklus
 
-Ein Ticketsystem (z. B. Jira Service Desk, osTicket, Zendesk) strukturiert Support-Anfragen:
+Ein Ticketsystem (z. B. Jira Service Management, osTicket, Zendesk) strukturiert Support-Anfragen:
 
 **Ticket-Lebens­zyklus (Standard):**
 
@@ -537,15 +547,17 @@ Ein Ticketsystem (z. B. Jira Service Desk, osTicket, Zendesk) strukturiert Suppo
 
 KI ermöglicht Automatisierung und Effizienzsteigerung:
 
-- **Chatbots**: Automatisierte Beantwortung häufiger Fragen (FAQ), Ticket-Erstellung ohne Umschweife
+- **Chatbots**: Automatisierte Beantwortung häufiger Fragen (FAQ), legen auf Wunsch gleich ein Ticket an
 - **Automatische Ticket-Klassifizierung**: KI erkennt Ticket-Kategorie, priorisiert und leitet an passende Warteschlange
-- **Predictive Ticketing**: KI vorhersagt ähnliche Probleme, schlägt Lösungsmuster vor
+- **Predictive Ticketing**: KI sagt anhand früherer Tickets voraus, welche Störungen bald auftreten, und schlägt Lösungen vor
 - **Wissensbase-Integration**: KI durchsucht Lösungsdatenbank, präsentiert passende Artikel
 - **Stimmungsanalyse (Sentiment Analysis)**: erkennt Anzeichen von Kundenfrust im Ticket-Text (unsicher, z. B. bei Ironie) und eskaliert kritische Fälle an Menschen – Frust wird nur begrenzt zuverlässig erkannt und nicht verstanden, Empathie fehlt der KI
 
 **Vorsicht:** KI (Künstliche Intelligenz) ersetzt nicht die persönliche Kommunikation bei komplexen Problemen; Datenschutz beachten (DSGVO): Personenbezogene Daten gehen nur nach **Datenminimierung** und nur mit **Auftragsverarbeitungsvertrag** an einen externen KI-Dienst; keine sensiblen Kundendaten in öffentliche KI-APIs, sonst intern verarbeiten.
 
 ### Support-Levels: First-, Second-, Third-Level-Support
+
+Die Zeiten und Anteile unten sind grobe Richtwerte. Verbindliche Zeiten legt der Betrieb fest, z. B. im SLA (Service Level Agreement, vereinbarte Servicequalität).
 
 **First-Level-Support (1st-Line, L1):**
 - Erste Kontaktperson des Kunden (Helpdesk)
@@ -563,7 +575,7 @@ KI ermöglicht Automatisierung und Effizienzsteigerung:
 
 **Third-Level-Support (3rd-Line, L3):**
 - Entwickler, Architekten, Hersteller-Support (Vendor Support)
-- **Aufgaben:** Entwicklung neuer Hotfixes, Architektur-Änderungen, Koordination mit Herstellern
+- **Aufgaben:** Entwicklung neuer Hotfixes (schnelle Fehlerkorrekturen), Architektur-Änderungen, Koordination mit Herstellern
 - **Eskalationskriterien:** Kritische Fehler, neue Probleme ohne Lösung in der Datenbank
 - **Kompetenz:** Höchste technische Expertise, Systemkompetenz
 - **Anteil:** ~5–10 % der Tickets
@@ -629,7 +641,7 @@ Datenträgers Firmendaten sichern und **sicher löschen** – oder den Datenträ
 
 ### Merksätze
 
-- **L1 = Gatekeeper:** Filtert 60–70 % der Tickets, nur schwierige eskalieren
+- **L1 = erste Anlaufstelle:** löst den größten Teil der Tickets selbst (Richtwert 60–70 %) und gibt nur schwierige weiter
 - **Ticketsystem = goldenes Gedächtnis:** Jedes Problem wird dokumentiert; nächstes Mal schneller lösen
 - **Priorität zuerst:** Kritische Tickets vor Nice-to-Have, sonst Chaos
 - **KI hilft, ersetzt aber nicht:** Automatisierung für Routine, Mensch für Empathie und Komplexes
@@ -649,7 +661,7 @@ Datenträgers Firmendaten sichern und **sicher löschen** – oder den Datenträ
 
 3. **Wann eskaliert man vom First-Level zum Second-Level?**
    <details><summary>Lösung anzeigen</summary>
-   Wenn nach **15–30 Minuten** kein Erfolg oder es geht über Basis-Troubleshooting hinaus (z. B. Systemkonfiguration, Fehleranalyse in Logs, Hardware-Defekt). Kriterium: L1 kann es nicht lösen und es erfordert Spezial-Wissen.
+   Wenn nach **15–30 Minuten** (Richtwert) keine Lösung gefunden ist oder das Problem über die einfache Fehlersuche hinausgeht (z. B. Systemkonfiguration, Fehleranalyse in Logs, Hardware-Defekt). Kriterium: L1 kann es nicht lösen und es erfordert Spezial-Wissen.
    </details>
 
 4. **Ein Chatbot-System klassifiziert automatisch Tickets. Welche Grenzen hat dieses System?**

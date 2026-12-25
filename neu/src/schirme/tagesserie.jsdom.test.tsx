@@ -55,7 +55,7 @@ function a4Schwach() {
   legeStand({ statistik: st });
 }
 
-beforeEach(() => { localStorage.clear(); cleanup(); history.replaceState(null, "", "#ueben");  /* N22: ohne Adresse öffnet die App die Startseite */ });
+beforeEach(() => { localStorage.clear(); sessionStorage.clear(); /* EP1-13: die offene Serie */ cleanup(); history.replaceState(null, "", "#ueben");  /* N22: ohne Adresse öffnet die App die Startseite */ });
 
 describe("Tagesserie durch die App", () => {
   it("fünf Karten aus A4, weiter erst nach der Antwort, gebucht, serieDone gesetzt", async () => {
@@ -109,7 +109,7 @@ describe("Tagesserie durch die App", () => {
     const nutzer = userEvent.setup({ delay: null });
     render(<App />);
     await nutzer.click(screen.getByRole("button", { name: "Tagesserie" }));
-    expect(screen.getByText(/Heute schon absolviert/)).toBeTruthy();
+    expect(screen.getByText(/Heute schon erledigt/)).toBeTruthy();
     for (let i = 0; i < 5; i++) {
       expect(screen.getByRole("heading", { name: A1 })).toBeTruthy();
       expect(POOL[kennung()].gebiet).toBe("A1");
@@ -129,7 +129,7 @@ describe("Tagesserie an einem festen Lauf (gebauter Fall)", () => {
   function Buehne() {
     const lernstand = useLernstand();
     const [lauf, setLauf] = useState<SerienLauf | null>({
-      gebiet: MC[0].gebiet, ids: MC.map((f) => f.id), pos: 0, richtig: 0, beantwortet: false, fertig: false,
+      gebiet: MC[0].gebiet, ids: MC.map((f) => f.id), pos: 0, richtig: 0, beantwortet: false, versuch: 1, fertig: false,
     });
     return lauf ? <Tagesserie lernstand={lernstand} lauf={lauf} setzeLauf={setLauf} zumUeben={() => {}} /> : null;
   }

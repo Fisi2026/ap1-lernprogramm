@@ -58,7 +58,7 @@ describe("Kopfzeile", () => {
   it("Name, deutsches Datum und die Menge der Fragen", () => {
     render(<Buehne set={baue()} />);
     expect(screen.getByRole("heading", { name: "Probeklausur" })).toBeTruthy();
-    expect(screen.getByText((_, el) => el?.tagName === "SPAN" && el.textContent === "Klausur ca. 20.10.2026 · 8 Fragen aus dem Pool")).toBeTruthy();
+    expect(screen.getByText((_, el) => el?.tagName === "SPAN" && el.textContent === "Klausur ca. 20.10.2026 · 8 Fragen aus der Sammlung")).toBeTruthy();
   });
 
   it("ein Datum, das keine drei Teile hat, bleibt unveraendert stehen", () => {
@@ -80,7 +80,7 @@ describe("K3-E40: Punkte und Fortschritt", () => {
       { nr: 2, titel: "Beta", generator: null, punkte: 6, ids: IDS_B },
     ] });
     render(<Buehne set={set} />);
-    expect(screen.getByText((_, el) => el?.tagName === "SPAN" && el.textContent === "Klausur ca. 20.10.2026 · 27 Punkte · 8 Fragen aus dem Pool")).toBeTruthy();
+    expect(screen.getByText((_, el) => el?.tagName === "SPAN" && el.textContent === "Klausur ca. 20.10.2026 · 27 Punkte · 8 Fragen aus der Sammlung")).toBeTruthy();
     const gezogen = angezeigt();
     const inA = IDS_A.includes(gezogen);
     expect(knopf(`Alpha 21 P. ${inA ? 1 : 0}/4 – 21 Punkte, 4 Fragen, ${inA ? 1 : 0} geübt`).textContent).toBe(`Alpha 21 P. ${inA ? 1 : 0}/4`);
@@ -167,7 +167,7 @@ describe("Leerer Stoff", () => {
     render(<Buehne set={baue({ themen: [] })} />);
     expect(screen.getByText("Gerade kein Klausurstoff.")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Aufgeben" })).toBeNull();
-    expect(screen.getByText(/0 Fragen aus dem Pool/)).toBeTruthy();
+    expect(screen.getByText(/0 Fragen aus der Sammlung/)).toBeTruthy();
     expect(gespeichert().uebenZaehler ?? 0, "nichts gezogen, nichts gebucht").toBe(0);
   });
 
@@ -249,6 +249,6 @@ describe("Kann ich schon in der Klausurvorbereitung", () => {
     }));
     render(<Buehne set={baue()} />);
     expect(screen.getByText(/mit „Kann ich schon“ übersprungen.*„Markierte Fragen“/)).toBeTruthy();
-    expect(screen.queryByText(/Wähle ein anderes Fach/)).toBeNull();
+    expect(screen.queryByText(/Ändere die Auswahl/)).toBeNull();
   });
 });

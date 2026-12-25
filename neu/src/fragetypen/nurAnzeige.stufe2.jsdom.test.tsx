@@ -55,7 +55,7 @@ describe("nurAnzeige im Gantt", () => {
       const bewertung = screen.getByRole("region", { name: "Bewertung" });
       expect(bewertung.querySelectorAll('[role="checkbox"]').length).toBe(0);
       expect(screen.queryByRole("button", { name: "Bewertung abschließen" })).toBeNull();
-      expect(screen.queryByRole("button", { name: "Vorschläge übernehmen" })).toBeNull();
+      expect(screen.queryByRole("button", { name: /trifft/ })).toBeNull();
       expect(screen.queryByText("Die Bewertung wurde nicht abgeschlossen.")).toBeNull();
       expect(screen.getByRole("status").textContent).toMatch(/Punkten/);
       expect(aufAntwort).not.toHaveBeenCalled();

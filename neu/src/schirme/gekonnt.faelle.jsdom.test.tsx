@@ -29,7 +29,7 @@ describe("Kann ich schon – vor der Antwort", () => {
     render(<Karteikarte frage={MC} nummer={1} merk={m} buche={buche} ueberspringen={weiter} aufErgebnis={ergebnis} />);
     await nutzer().click(screen.getByRole("button", { name: "Kann ich schon" }));
     /* ⚠️ A130 R2 (WP V1, Teil D): gebucht wird jetzt ueber `buche` mit `kannIchSchon` – nur so haengt Ueben
-       `deckFuer` an (`bucheFuer`), damit ein Gegenstueck seiner Deck-Karte gutschreibt und das Original austritt.
+       `deckFuer` an (`bucheMitPunkt`), damit ein Gegenstueck seiner Deck-Karte gutschreibt und das Original austritt.
        Vorher ein Schreiben (`ueberspringe` in `aendere`); jetzt zwei NACHEINANDER, beide funktional
        (`useLernstand.buche` = `aendere(s => verbuche(…))`), also ohne verlorene Aenderung. */
     expect(buche).toHaveBeenCalledTimes(1);

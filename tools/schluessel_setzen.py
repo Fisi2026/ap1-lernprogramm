@@ -107,6 +107,8 @@ def main():
     p.add_argument("--nullprobe", action="store_true")
     a = p.parse_args()
 
+    if a.nullprobe and a.trocken:
+        p.error("--nullprobe schreibt immer, --trocken passt nicht dazu")
     if a.nullprobe:
         for f in dateien():
             t = roh(f)

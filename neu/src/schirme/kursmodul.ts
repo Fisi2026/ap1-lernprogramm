@@ -1,5 +1,5 @@
-/* A67 T4: Zugriff auf die Kurstexte (`tabellen/kurs.ts`, 0,5 MB). Nur `KursAbschnitte.tsx` und `Kurs.tsx` importieren das –
-   beide werden ueber `huelle/faulschirme.ts` geladen, der Kurs bleibt im eigenen Chunk. Eigene Datei, damit die
+/* A67 T4: Zugriff auf die Kurstexte (`tabellen/kurs.ts`, 0,5 MB). Nur `KursAbschnitte.tsx`, `Kurs.tsx` und `Suche.tsx` importieren das –
+   alle werden erst bei Bedarf geladen (`huelle/faul.ts`), der Kurs bleibt im eigenen Chunk. Eigene Datei, damit die
    Komponenten-Dateien nur Komponenten exportieren (oxlint react/only-export-components). */
 import { KURS } from "@/kern/tabellen/kurs";
 

@@ -1,3 +1,4 @@
+button "Zum Inhalt springen"
 navigation "Bereiche"
   button "Startseite"
   button "Üben"
@@ -9,8 +10,10 @@ navigation "Bereiche"
   button "Rechen-Generator"
   button "Netzplan"
   button "Gantt"
+  button "Suche"
   button "Glossar"
   button "Spickzettel"
+  button "Kurzseiten"
   button "Kurs"
   button "Statistik"
   button "Einstellungen"
@@ -21,8 +24,11 @@ main
   img "Schwierigkeit 4 von 4"
   button "Zum gezielten Wiederholen markieren"
   button "Begriff: Netzplan"
+  button "Eigene Notiz"
   button "⚑ Frage melden"
   checkbox "Diese Bedienhilfe nicht mehr zeigen" [checked=false]
+  button "Tipp zeigen"
+  status
   region "Programmcode"
   table
     row "Vorgang FAZ FEZ"

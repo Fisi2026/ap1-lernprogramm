@@ -14,6 +14,7 @@
          Schreibweise dazu, die dieser Leser nicht kennt, wird der Test rot —
          statt dass eine Zeile still als Absatz durchrutscht.
    ============================================================================ */
+import { kommtVor } from "./suchform.ts";
 import { SPICKZETTEL } from "./tabellen/spickzettel.ts";
 
 export interface Sektion {
@@ -59,9 +60,9 @@ export function sektionen(quelle: string = SPICKZETTEL): Sektion[] {
     ⚠️ Gesucht wird im GANZEN Abschnitt samt Ueberschrift — wer "Netzplan"
     eintippt, will den Abschnitt auch dann sehen, wenn das Wort nur im Titel steht. */
 export function gefiltert(alle: readonly Sektion[], suche: string): Sektion[] {
-  const f = (suche || "").toLowerCase().trim();
+  const f = (suche || "").trim();
   if (!f) return [...alle];
-  return alle.filter((s) => s.suchtext.indexOf(f) >= 0);
+  return alle.filter((s) => kommtVor(s.suchtext, f));
 }
 
 /* ---- Auszeichnung im Fliesstext ------------------------------------------

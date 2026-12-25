@@ -75,7 +75,8 @@ describe("Das Pruefen der Eingaben", () => {
     const v = { id: "A", name: "n", dauer: 1, vorgaenger: [], start: 4, ende: 4,
                 spStart: 4, spEnde: 4, puffer: 0 } as GanttVorgang;
     expect(istRichtig(v, "start", " 4 ")).toBe(true);
-    expect(istRichtig(v, "start", "4 Tage")).toBe(false);
+    expect(istRichtig(v, "start", "4 Tage")).toBe(true);   // KE2 (EP1-2): bewusste Abweichung von der alten App
+    expect(istRichtig(v, "start", "4 Stunden")).toBe(false);
     expect(istRichtig(v, "start", "")).toBe(false);
     expect(istRichtig(v, "start", undefined)).toBe(false);
   });

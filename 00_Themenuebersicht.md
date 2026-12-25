@@ -3,7 +3,7 @@
 **Quelle:** IHK-Prüfungskatalog Fachinformatiker/-in Systemintegration, 2. Auflage 2024, AP1-Teil (S. 9–16).
 **Prüfungsbereich AP1:** „Einrichten eines IT-gestützten Arbeitsplatzes" – 90 Minuten, 20 % Gewichtung, 4 ungebundene Aufgaben (je 20–30 Punkte, gesamt 100 Punkte).
 
-**Wichtige Abgrenzung laut Katalog (2. Auflage):** SQL und RAID sind ausschließlich Thema der AP2. Struktogramm und PAP wurden gestrichen (stattdessen Pseudocode und UML). Wirtschafts- und Sozialkunde ist eigener Prüfungsbereich der AP2 – wirtschaftliche Themen tauchen in AP1 nur innerhalb der Fragenkomplexe 02, 03 und 07 auf. Kurs 08 (seit 02.12.2026) behandelt WiSo als AP2-Stoff – für AP1 nicht prüfungsrelevant.
+**Wichtige Abgrenzung laut Katalog (2. Auflage):** SQL und RAID sind ausschließlich Thema der AP2. Struktogramm und PAP wurden gestrichen (stattdessen Pseudocode und UML). Wirtschafts- und Sozialkunde ist eigener Prüfungsbereich der AP2 – wirtschaftliche Themen tauchen in AP1 nur innerhalb der Fragenkomplexe 01, 02, 03 und 07 auf. Kurs 08 (seit 02.12.2026) behandelt WiSo als AP2-Stoff – für AP1 nicht prüfungsrelevant.
 
 ## Kursmodule (= Fragenkomplexe des Katalogs, in Katalog-Reihenfolge = Auftragsdurchlauf)
 
@@ -61,7 +61,7 @@ Status: offen → in Arbeit → fertig → geprüft
 | 4.5 | Installation und Konfiguration (kennen, beurteilen): Hardware-/OS-Installation, Kommandozeile, Netzwerkkonfiguration (IP, DHCP, WLAN PSK/Enterprise, VPN), Konsolenbefehle (dir, ls, mkdir, ipconfig, ip, arp, cp, chmod, ping, traceroute, nslookup …) | geprüft |
 | 4.6 | Programmiersprachen (kennen, einordnen, unterscheiden): Compiler/Linker/Interpreter, prozedural vs. objektorientiert, Variablen, Datentypen, Kontrollstrukturen, Funktionen, Klassen, Bibliotheken, Skriptsprachen, Debugging | geprüft |
 | 4.7 | Programmierwerkzeuge (kennen, anwenden): Pseudocode, UML (Use-Case-, Klassen-, Aktivitätsdiagramm), Bildschirmmasken, Fehlersuche im Quellcode, Schreibtischtest | geprüft |
-| 4.8 | Grundlagen relationaler Datenbanken (kennen, anwenden): einfache ER-Modelle (kein SQL in AP1!) | geprüft |
+| 4.8 | Grundlagen relationaler Datenbanken (kennen, anwenden): einfache ER-Modelle, SQL (alles nur AP2) | geprüft |
 
 ### Modul 05 – Qualitätssicherung (FK 05, LF 3/5/6)
 

@@ -1,7 +1,7 @@
 /* ============================================================================
    N34 T2 (E50, E52, 26.09.2026): DIE BEWERTUNG AUS `logik.js`
    Uebernommen aus `referenz/logik.js` (Z. 896-1149): alle `grade*`, ihre Hilfen
-   (`normAntwort`, `distanzEins`, `gradeLueckeTolerant`, `dropdownAkzeptiert`, `normBefehl`,
+   (`normAntwort`, `distanzEins`, `gradeLueckeTolerant`, `dropdownAkzeptiert`,
    die drei `…Treffer`), die Registry MIT Bewertern (`TYP`) und `grade`/`gradeSim`.
    Regeln UND Begruendungs-Kommentare wortgleich, nur typisiert.
    Gehalten von `bewertung.gleichheit.test.ts`: jede Funktion gegen `referenz/logik.js`
@@ -14,8 +14,12 @@
    ============================================================================ */
 import { TIPP_MINLAENGE } from "./tabellen/konfig.ts";
 import { da } from "./da.ts";
+import { befehlSchluessel } from "./befehl.ts";
+import { istEndlich } from "./pruefe.ts";
+import { lueckeMitTippfehler, ohneArtikel, schreibregel } from "./tippfehler.ts";
+import { ohneUmlaute } from "./umlaute.ts";
 import { TYP_DATEN, type TypDaten } from "./tabellen/fragetypen.ts";
-import { toleranzFuer, zahlAusText, zahlFuerSoll } from "./zahlen.ts";
+import { toleranzFuer, zahlAusText, zahlFuerSoll, ZEITEN } from "./zahlen.ts";
 import { istAdressform, istIp } from "./zahlform.ts";
 
 /** Die Felder, die die Bewerter lesen – je Typ ein Teil davon. */
@@ -38,6 +42,9 @@ export interface BewertbareFrage {
   schritt1?: { loesungIndex?: unknown };
   schritt2?: { loesungIndex?: unknown };
   loesung?: unknown[][];
+  /** KE2: nur `gradeKalkulation` liest sie, um die gefragte Einheit zu finden. */
+  kopf?: unknown;
+  frage?: unknown;
 }
 export type Bewerter = (frage: BewertbareFrage, antwort: unknown) => boolean;
 
@@ -75,8 +82,7 @@ export function gradeMC(frage: BewertbareFrage, antwortIndex: unknown): boolean 
    Diese Zeile bleibt (sie bedient auch Text wie „7,1“/„7.1“); den Widerspruch faengt `trennerKonflikt` in `gradeLuecke` ab.
    „Zahlengleich zaehlt“: „577.5“ = „577,5“ = „577,50“, solange keine Tausendergruppe vorliegt (`zahlMitEinheit(…, true)`). */
 export function normAntwort(s: unknown): string {
-  return String(s ?? "").trim().toLowerCase()
-    .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+  return ohneUmlaute(String(s ?? "").trim().toLowerCase())
     .replace(/,/g, ".").replace(/\s+/g, " ")
     // Leerraum VOR dem Schlusszeichen mit abschneiden (26.11.2026, BUILD_LOG 291, Nutzer-Entscheid):
     // „Router ." ergab „router " und galt als falsch – gefunden per fast-check (eigenschaften.test.ts).
@@ -118,7 +124,7 @@ const EINHEITEN: Readonly<Record<string, string>> = {
   tb: "tb", terabyte: "tb", gb: "gb", gigabyte: "gb", mb: "mb", megabyte: "mb", kb: "kb", kilobyte: "kb",
   /* A140 (15.12.2026): Binaerpraefixe als EIGENE Einheit – „45 KiB“ = 45, aber „45 KB“ trifft „45 KiB“ nicht. */
   tib: "tib", tebibyte: "tib", gib: "gib", gibibyte: "gib", mib: "mib", mebibyte: "mib", kib: "kib", kibibyte: "kib",
-  bit: "bit", bits: "bit", byte: "byte", bytes: "byte", host: "host", hosts: "host", platte: "platte", platten: "platte", "%": "%",
+  bit: "bit", bits: "bit", byte: "byte", bytes: "byte", host: "host", hosts: "host", adresse: "host", adressen: "host", hostadresse: "host", hostadressen: "host", platte: "platte", platten: "platte", "%": "%",
 };
 /* pruefer 10.12.: Tausendergruppen beginnen nie mit 0 – „0.931“ (gbit2gibit, englisch) ist keine 931. */
 const ZAHL_TEXT = /^([+-]?)((?:[1-9][0-9]{0,2}(?:\.[0-9]{3})+|[1-9][0-9]{0,2}(?: [0-9]{3})+|[0-9]+)(?:,[0-9]+)?)$/;
@@ -178,13 +184,23 @@ function trennerKonflikt(a: unknown, e: unknown): boolean {
   const ke = (String(e ?? "").match(ZAHL_TOKEN) ?? []).map(zahlKanon);
   return ka.length === ke.length && ka.some((x, i) => x !== ke[i]);
 }
+/** CR2: „4.000 Sekunden“ trifft „4000 sekunden“ – Einheiten ausserhalb von `EINHEITEN` vergleicht nur der Text, hier ohne Tausenderpunkte. */
+function ohneTausenderpunkt(akzeptiert: readonly unknown[], eingabe: unknown): boolean {
+  const m = /^([1-9][0-9]{0,2}(?:\.[0-9]{3})+) ?([a-zäöü/]+)$/i.exec(String(eingabe ?? "").trim());
+  if (!m) return false;
+  const glatt = `${m[1]!.replace(/\./g, "")} ${m[2]!}`;
+  return akzeptiert.some((a) => normAntwort(a) === normAntwort(glatt));
+}
 function zahlTrifft(akzeptiert: readonly unknown[], eingabe: unknown): boolean {
   const ist = zahlMitEinheit(eingabe, true);
-  if (!ist) return false;
+  if (!ist) return ohneTausenderpunkt(akzeptiert, eingabe);
   const soll = akzeptiert.map((a) => zahlMitEinheit(a)).filter((x): x is { wert: number; einheit: string } => x !== null);
   const einheiten = new Set([...soll.map((x) => x.einheit).filter(Boolean), ...fremdeEinheiten(akzeptiert)]);
   /* Je Loesung Wert UND Einheit: „2000 TB“ trifft „2000“ nicht, wenn eine andere Loesung „2 TB“ heisst. */
-  return soll.some((x) => Math.abs(x.wert - ist.wert) < 1e-9 &&
+  /* CR2 (23.12.2026): Steht die gefragte Groesse ohne Einheit in der Liste („4000“, „4 tb“), zaehlt eine Zahl ohne Einheit nur in dieser –
+     sonst waere „4“ statt 4000 GB richtig. */
+  const nurOhne = ist.einheit === "" && soll.some((x) => x.einheit === "");
+  return soll.some((x) => Math.abs(x.wert - ist.wert) < 1e-9 && !(nurOhne && x.einheit !== "") &&
     (ist.einheit === "" || x.einheit === ist.einheit || (x.einheit === "" && einheiten.size === 0)));
 }
 const STRICHE = new Set(["-", "–", "—", "−", "kein", "keine"]);
@@ -223,7 +239,15 @@ export function distanzEins(a: string, b: string): boolean {
 export function gradeLueckeTolerant(akzeptiert: readonly unknown[], eingabe: unknown): boolean {
   if (gradeLuecke(akzeptiert, eingabe)) return true;
   const e = normAntwort(eingabe);
+  /* Z480 (Nutzer-Auftrag 23.12.2026): auch Buchstabendreher und 5 Buchstaben, dafuer nie mehr ein anderes echtes Wort
+     („Warnung“ fuer „Wartung“); Artikel davor stoert nicht. Die Zeilen darunter sind die Regel des Originals (Gleichheitstest). */
+  if (schreibregel.an) {
+    const ohne = ohneArtikel(e);
+    return (ohne !== e && gradeLuecke(akzeptiert, ohne)) || akzeptiert.some((a) => lueckeMitTippfehler(ohneArtikel(normAntwort(a)), ohne));
+  }
   if (e.length < TIPP_MINLAENGE || /[0-9]/.test(e)) return false;
+  /* Z400: „nie Analyse“ ist kein Tippfehler von „die Analyse“ (M08-351). */
+  if (/^(?:nie|kein)\s/.test(e)) return false;
   return akzeptiert.some((a) => {
     const n = normAntwort(a);
     return n.length >= TIPP_MINLAENGE && !/[0-9]/.test(n) && distanzEins(n, e);
@@ -271,10 +295,20 @@ export function dropdownAkzeptiert(l: unknown): unknown[] {   // N38 Q1: jede Lu
   const x = feld(l);
   return [feld(x.optionen)[String(x.loesung)]].concat(Array.isArray(x.akzeptiert) ? x.akzeptiert : []);
 }
+/* Z480 (Nutzer-Auftrag 23.12.2026 „kleiner Tippfehler soll keine Punkte kosten“) loest fuer diese Stelle den Entscheid vom 04.08. ab.
+   Schutz: gleicht die Eingabe einer FALSCHEN Option (auch mit Tippfehler), gibt es keine Toleranz. */
+function dropdownTextTrifft(l: unknown, eingabe: unknown): boolean {
+  const richtig = dropdownAkzeptiert(l);
+  if (gradeLuecke(richtig, eingabe)) return true;
+  if (!schreibregel.an) return false;
+  const optionen = feld(l).optionen, loesung = feld(l).loesung;
+  const falsch = Array.isArray(optionen) ? optionen.filter((_, i) => i !== loesung) : [];
+  return !gradeLueckeTolerant(falsch, eingabe) && gradeLueckeTolerant(richtig, eingabe);
+}
 export function gradeDropdownText(frage: BewertbareFrage, eingaben: unknown): boolean { // Freitext je Lücke
   const luecken = frage.luecken!;
   if (!Array.isArray(eingaben) || eingaben.length !== luecken.length) return false;
-  return luecken.every((l, i) => gradeLuecke(dropdownAkzeptiert(l), eingaben[i]));
+  return luecken.every((l, i) => dropdownTextTrifft(l, eingaben[i]));
 }
 export function gradeHotspot(frage: BewertbareFrage, index: unknown): boolean { // angeklickte Zone
   const z = frage.zonen ? feld(frage.zonen)[String(index)] : undefined;
@@ -282,6 +316,46 @@ export function gradeHotspot(frage: BewertbareFrage, index: unknown): boolean { 
 }
 export function gradeFehlersuche(frage: BewertbareFrage, zeileIndex: unknown): boolean { // angeklickte Zeile
   return zeileIndex === frage.fehlerZeile;
+}
+/** Ein fuehrendes „=“ schadet nicht („= 1.250“, BR4 22.12.2026). */
+export const ohneGleich = (t: string): string => t.replace(/^\s*=\s*(?=[^\s=])/, "");
+/** Masseinheiten ausserhalb von `EINHEITEN`: Stehen sie dort, wo eine andere gefragt ist, ist der Wert falsch (BR4). */
+const MASSE: ReadonlySet<string> = new Set(["kbit", "mbit", "gbit", "bit/s", "kbit/s", "mbit/s", "gbit/s", "kb/s", "mb/s", "gb/s", "wh", "kwh", "mwh", "kw",
+  "mw", "kg", "ct", "cent", "mio", "mrd"]);
+/** Keine Masse, sondern Zaehlwoerter: „254 Hosts“ im Adressen-Schritt bleibt richtig. */
+const ZAEHLWORT: ReadonlySet<string> = new Set(["host", "platte"]);
+const zeitart = (wort: string): number => ZEITEN.findIndex((g) => g.includes(wort));
+/** Steht hinter der Zahl eine andere Masseinheit als die des Schritts? Ohne Einheit am Schritt nie („25 %“ fuer 0,25). */
+function andereEinheit(t: string, einheit: string): boolean {
+  /* „Mb“ mit kleinem b ist Megabit, „MB“ Megabyte; „800 Mbit“ im Mbit/s-Schritt ist nur das vergessene „/s“. */
+  const wort = /[0-9]\s*([a-zäöüß€%][a-zäöüß/]*)\.?\s*$/i.exec(t)?.[1]?.replace(/^([KMG])b(?=\/s$|$)/, "$1bit").toLowerCase();
+  if (wort === undefined || einheit === "" || wort === einheit || (/bit$/.test(wort) && `${wort}/s` === einheit)) return false;
+  /* EA1: „21,6 Stunden“ im Minuten-Schritt zaehlte voll. */
+  if (zeitart(wort) >= 0 && zeitart(einheit) >= 0) return zeitart(wort) !== zeitart(einheit);
+  const ist = EINHEITEN[wort];
+  return ist === undefined ? MASSE.has(wort) : !ZAEHLWORT.has(ist) && ist !== EINHEITEN[einheit];
+}
+/* CR2 (23.12.2026): „1.500 €/Monat“ und „1.500 € netto“ – der Zusatz hinter dem Euro sagt nichts ueber den Betrag. */
+const EURO_ZUSATZ = /(?<=[0-9])\s*(€|eur|euro)\s*(?:(?:\/|pro\b|je\b|im\b)\s*[a-zäöüß]+|netto|brutto|jährlich|monatlich)\.?\s*$/i;
+/* EA1: ebenso „8.760 Stunden pro Jahr“ und „43.200 Minuten im Monat“ – galten als 8,76 und 43,2. */
+const ZEIT_ZUSATZ = /(?<=[0-9]\s*[a-zäöüß]+)\s*(?:pro|je|im)\s+(?:tag|woche|monat|jahr)\.?\s*$/i;
+/** Z400: „13 nicht“ ist keine 13 – das Wort hinter der Zahl fiel sonst wie eine Einheit weg. */
+const VERNEINT = /\b(?:nicht|nie|niemals|kein\p{L}*|falsch)\s*[.!]?\s*$/iu;
+/** Die Zahl, die in einem Rechenschritt gemeint ist – NaN, wenn keine. BR4 (22.12.2026): „1.000 W“ galt als 1, weil `zahlAusText`
+    den Tausenderpunkt nur ohne Einheit dahinter erkennt; darum faellt das Wort hinter der Zahl vorher weg. Eine ANDERE bekannte
+    Einheit („5 GB“ im MB-Schritt) macht den Wert falsch wie in `zahlTrifft` und im Rechenweg. */
+export function schrittZahl(eingabe: unknown, soll: number, einheit: unknown): number {
+  if (typeof eingabe !== "string") return zahlFuerSoll(eingabe, soll);
+  const ohneEuro = normVorzeichen(ohneGleich(eingabe)).replace(EURO_ZUSATZ, " $1");
+  const t = String(einheit ?? "").includes("/") ? ohneEuro : ohneEuro.replace(ZEIT_ZUSATZ, "");
+  if (VERNEINT.test(t)) return NaN;
+  if (istAdressform(t) || andereEinheit(t, String(einheit ?? "").toLowerCase())) return NaN;   /* A140: „10.0.0.0“ ist keine 10000 */
+  /* Zugprobe P3 (10.12.2026): ein Schritt mit Einheit „%“ fragt den Prozentsatz selbst (M07-536 s2, M07-543 s2: 0,05 %) –
+     „0,05 %“ ist dann 0,05, nicht 0,0005. */
+  const gefragt = EINHEITEN[String(einheit ?? "").toLowerCase()], ist = zahlMitEinheit(t, true);
+  if (gefragt !== undefined && ist !== null && ist.einheit === gefragt) return ist.wert;
+  if (einheit === "%") return zahlAusText(t.replace(/\s*%\s*$/, ""));
+  return zahlFuerSoll(t.replace(/(?<=[0-9])\s*[a-zäöüß][a-zäöüß/]*\.?\s*$/i, ""), soll);
 }
 /* Rechenschritt: { wert?: Zahl; dezimalen?: Zahl; loesung?: Text[] } – gelesen per `feld`. */
 export function gradeRechenassistent(frage: BewertbareFrage, eingaben: unknown): boolean { // Array je Schritt
@@ -292,13 +366,8 @@ export function gradeRechenassistent(frage: BewertbareFrage, eingaben: unknown):
     /* #35: berechnete Schritte werden NUMERISCH mit Toleranz geprüft (Nutzer-Entscheid:
        2 Dezimalen, 1 Cent). Das fängt abweichende Schreibweisen und Zwischenrundungen ab.
        Schritte ohne berechneten Wert bleiben beim bisherigen Schreibweisen-Vergleich.   */
-    if (typeof s.wert === "number" && isFinite(s.wert)) {
-      /* Zugprobe P3 (10.12.2026): Minus-Varianten/„+“ wie `normVorzeichen`; ein Schritt mit Einheit „%“ fragt den
-         Prozentsatz selbst (M07-536 s2, M07-543 s2: 0,05 %) – „0,05 %“ ist dann 0,05, nicht 0,0005. */
-      const ein: unknown = eingaben[i];
-      const roh = typeof ein === "string" ? normVorzeichen(ein) : ein;
-      if (istAdressform(roh)) return false;   /* A140: „10.0.0.0“ ist keine 10000 */
-      const e = s.einheit === "%" && typeof roh === "string" ? zahlAusText(roh.replace(/\s*%\s*$/, "")) : zahlFuerSoll(roh, s.wert);
+    if (istEndlich(s.wert)) {
+      const e = schrittZahl(eingaben[i], s.wert, s.einheit);
       if (!isFinite(e)) return false;
       return Math.abs(e - s.wert) <= toleranzFuer(s.dezimalen) + 1e-9;
     }
@@ -322,99 +391,14 @@ export function gradeTrace(frage: BewertbareFrage, eingaben: unknown): boolean {
       row.every((cell, c) => gradeLuecke([String(cell)], z[c]));
   });
 }
-export function normBefehl(s: unknown): string {
-  return String(s ?? "").trim().toLowerCase().replace(/\s+/g, " ").replace(/\s*([/|])\s*/g, "$1");
-}
-/* A130 FT V5 (09.12.2026): Vergleichsschluessel fuer Befehle. Windows nimmt `-all` wie `/all`, `.exe` ist
-   optional, die Reihenfolge der Schalter ist egal, und `-n 4` / `-c 4` (Anzahl) darf fehlen oder dazukommen
-   (Befund FT: `ping -n 4 127.0.0.1` galt als falsch). Je Teil einer Pipe getrennt; Argumente bleiben geordnet. */
-/* ZUGPROBE P3-Rest (10.12.2026, Nutzer-Entscheid „alle Funde umsetzen“), zusaetzlich im Schluessel:
-   - ' und " sind gleich (`alias ll="ls -l"`, `grep 'ERROR'`); Anfuehrungszeichen bleiben aber stehen –
-     `-name *.log` ohne bleibt falsch (die Shell expandiert vorher, pruefer 10.12.).
-   - Schraegstrich am Pfadende zaehlt nicht (`cd /var/log/`, `rm -r /tmp/altdaten/`); „/“ allein bleibt.
-   - kombinierte Kurzschalter werden zerlegt: `-la` = `-l -a`, `rm -fr` = `rm -rf` (auf BEIDEN Seiten gleich) –
-     nur, wo der Befehl Buendel kennt; welche das sind, steht an `schalterAus` (A137).
-   - `chmod 0755` = `chmod 755`, `systemctl status sshd.service` = `… sshd`, `kill -15`/`-term`/`-sigterm` = `kill` (SIGTERM ist Standard).
-   - nmcli: Langform = Kurzform des Objekts (`nmcli device` = `nmcli d`, `connection` = `c`, `general` = `g`).
-   - ANZAHL (M04-914 „genau 4 Pakete“): `mitAnzahl` = true laesst `-n 4`/`-c 4` stehen (als „-c:4“); `konsoleZeile`
-     nimmt das, sobald die Loesung selbst eine Anzahl traegt. Ohne Anzahl in der Loesung bleibt sie optional (V5). */
-const NMCLI_OBJEKT: Readonly<Record<string, string>> = {
-  d: "device", dev: "device", device: "device", c: "connection", con: "connection", connection: "connection",
-  g: "general", general: "general", r: "radio", radio: "radio", n: "networking", networking: "networking",
-};
-/* A137 (14.12.2026, Nutzer-Entscheid „Ja, beheben“): vorher galt jedes `/wort` und `-wort` als Buendel und wurde in
-   sortierte Buchstaben zerlegt – „ipconfig /lla“ = „/all“, „cp -r /netad …“ = „/daten …“, „cp /ziel /quelle“ vertauscht.
-   Nebenfunde, gleicher Entscheid: mehrere Schraegstriche am Pfadende (`/var/log//`) zaehlen nicht; die Anzahl ist nur
-   bei `ping` optional („grep -c 404 …“ galt als „grep …“). */
-/* A138 (14.12.2026, Nutzer-Entscheid „Ja, ganz beheben“): Leerzeichen um „/“ zaehlen. Vorher verglich `konsoleZeile` zuerst
-   ueber `normBefehl`, das sie entfernt – „rm -rf / tmp/alt“ galt als „rm -rf /tmp/alt“, „cp -r /a/b“ als „cp -r /a /b“.
-   Jetzt entscheidet nur noch der Schluessel; `normBefehl` bleibt fuer den Gleichheitsbeweis gegen `referenz/logik.js`. */
-/** Befehle, bei denen `/wort` ein Schalter ist (gleich `-wort`); sonst ist `/wort` ein Pfad und behaelt seinen Platz. */
-const WINDOWS_BEFEHLE: ReadonlySet<string> = new Set([
-  "arp", "chkdsk", "dir", "getmac", "gpresult", "gpupdate", "ipconfig", "nbtstat", "netstat", "nslookup", "pathping",
-  "ping", "route", "sfc", "shutdown", "systeminfo", "taskkill", "tasklist", "tracert",
-]);
-/** Linux-Befehle mit ganzen Woertern hinter einem `-` (`find -name`, `kill -kill`). */
-const WORT_BEFEHLE: ReadonlySet<string> = new Set(["find", "kill"]);
-export function befehlSchluessel(s: unknown, mitAnzahl = false): string {
-  const roh = String(s ?? "").trim().toLowerCase().replace(/\s+/g, " ").replace(/'/g, '"')
-    .replace(/((?:[0-9]+\.){3}[0-9]+) ?\/ ?([0-9]+)(?= |$)/g, "$1/$2");   /* Netzmaske: `192.168.1.5 / 24` = `192.168.1.5/24` */
-  return roh.split("|").map((teil) => {
-    const [kopf, ...t] = trenneSchalter(teil.trim()).split(" ").filter(Boolean);
-    if (kopf === undefined) return "";
-    const befehl = kopf.replace(/\.exe$/, "");
-    const schalter: string[] = [];
-    const rest: string[] = [];
-    for (let i = 0; i < t.length; i++) {
-      const w = ohneEndSchraegstrich(t[i] ?? "", WINDOWS_BEFEHLE.has(befehl));
-      const anz = befehl !== "ping" ? null : anzahlSchalter(w, t[i + 1] ?? "", mitAnzahl);
-      if (anz) { schalter.push(...anz.schalter); i += anz.woerter - 1; continue; }
-      if (befehl === "kill" && /^-(15|term|sigterm)$/.test(w)) continue;
-      const sch = schalterAus(befehl, w);
-      if (sch) schalter.push(...sch);
-      else rest.push(argumentNorm(befehl, w, rest.length === 0));
-    }
-    return [befehl, ...schalter.sort(), ...rest].join(" ");
-  }).join("|");
-}
-/** Ohne Leerzeichen getippter Schalter, wie Windows ihn annimmt: `ipconfig/all`, `cd/`, `chkdsk c:/f/r` (nur chkdsk trennt
-    auch dahinter, `taskkill /f/pid 1` lehnt Windows ab). Ein Pfad klebt nie (`cat/etc/hosts` sucht die Shell als Programm). */
-function trenneSchalter(teil: string): string {
-  if (/^chkdsk(\.exe)?[ /]/.test(teil)) return teil.replace(/([^ ])(?=\/[a-z])/g, "$1 ");
-  return teil.replace(/^([^ /]+)(\/[^ ]*)/, (ganz, kopf: string, rest: string) =>
-    WINDOWS_BEFEHLE.has(kopf.replace(/\.exe$/, "")) || ganz === "cd/" ? kopf + " " + rest : ganz);
-}
-/** Schraegstriche am Pfadende weg (`/etc/`, `/etc//` = `/etc`), ein einzelnes `/` bleibt. */
-/* A139 (15.12.2026, Nutzer-Entscheid „Beheben“): Schalter behalten den Schraegstrich – „ipconfig /all/“, „ls -l/“ sind falsch. */
-function ohneEndSchraegstrich(w: string, windows: boolean): string {
-  if (w.startsWith("-") || (windows && w.startsWith("/"))) return w;
-  return w.length > 1 && /[^/]\/+$/.test(w) ? w.replace(/\/+$/, "") : w;
-}
-/** Anzahl-Schalter von `ping`: `-n4`/`-c4` oder `-n 4`/`/n 4`: null = keiner; sonst die Schalter (nur bei mitAnzahl,
-    sonst ist die Anzahl optional) und wie viele Woerter er verbraucht. */
-function anzahlSchalter(w: string, naechstes: string, mitAnzahl: boolean): { schalter: string[]; woerter: number } | null {
-  const fest = /^-([nc])([0-9]+)$/.exec(w);
-  if (fest) return { schalter: mitAnzahl ? ["-" + fest[1] + ":" + fest[2]] : [], woerter: 1 };
-  if (/^[-/][nc]$/.test(w) && /^[0-9]+$/.test(naechstes)) return { schalter: mitAnzahl ? ["-" + w.slice(1) + ":" + naechstes] : [], woerter: 2 };
-  return null;
-}
-/** Wort → Schalter, null = Argument. Zerlegt (`-al` = `-a -l`) wird nur ein `-`-Buendel eines Linux-Befehls und bei
-    `netstat` (`-an` = `-a -n`, auch Windows); Wortschalter (`/all`, `-name`) bleiben ganz – vertauschte Buchstaben sind falsch. */
-function schalterAus(befehl: string, w: string): string[] | null {
-  const windows = WINDOWS_BEFEHLE.has(befehl);
-  if (!(windows ? /^[-/][a-z?][a-z0-9-]*$/ : /^-[a-z?][a-z0-9-]*$/).test(w)) return null;
-  const n = w.slice(1);
-  const buendel = befehl === "netstat" || !(windows || WORT_BEFEHLE.has(befehl));
-  return buendel && /^[a-z]+$/.test(n) ? n.split("").map((c) => "-" + c) : ["-" + n];
-}
-/** Argument je Befehl gleichgesetzt: `chmod 0755` = `755`, `sshd.service` = `sshd`, nmcli-Objekt Kurz = Lang. */
-function argumentNorm(befehl: string, w: string, erstes: boolean): string {
-  if (befehl === "chmod" && /^0[0-7]{3}$/.test(w)) return w.slice(1);
-  if (befehl === "systemctl") return w.replace(/\.service$/, "");
-  if (befehl === "nmcli" && erstes) return NMCLI_OBJEKT[w] ?? w;
-  return w;
+/** KZ3 (Z418): `ping -c 4` scheitert unter Windows, `ping -n 4` meint unter Linux etwas anderes. Kennt die Loesung nur den einen Schalter, zaehlt der andere nicht. */
+function andererPing(a: { akzeptiert?: readonly unknown[] }, eingabe: unknown): boolean {
+  const art = (s: unknown): string => /^\s*(?:sudo\s+)?ping(?:\.exe)?\s(?:.*\s)?[-/]([nc])\s*\d+(?:\s|$)/i.exec(String(s ?? ""))?.[1]?.toLowerCase() ?? "";
+  const ist = art(eingabe), soll = new Set((a.akzeptiert ?? []).map(art).filter((x) => x !== ""));
+  return ist !== "" && soll.size > 0 && !soll.has(ist);
 }
 function konsoleZeile(a: { akzeptiert?: readonly unknown[] }, eingabe: unknown): boolean {
+  if (andererPing(a, eingabe)) return false;
   const k = befehlSchluessel(eingabe);
   const kA = befehlSchluessel(eingabe, true);
   return (a.akzeptiert ?? []).some((ok) => {
@@ -435,13 +419,33 @@ export function gradeKonsole(frage: BewertbareFrage, eingaben: unknown): boolean
 }
 export function gradeKalkulation(frage: BewertbareFrage, eingaben: unknown): boolean { // {"r,c": wert} nur für Lösungszellen
   if (!eingaben) return false;
-  return frage.zeilen!.every((row, r) => Array.isArray(row) && row.every((cell, c) => {
-    const loesung = feld(cell).loesung;
-    if (!Array.isArray(loesung)) return true;             // feste Zelle
-    const l = loesung.map(String);
-    const eingabe = feld(eingaben)[r + "," + c];
-    return gradeLuecke(l, eingabe) || zahlZelleTrifft(l, eingabe);
-  }));
+  return frage.zeilen!.every((row, r) => Array.isArray(row) && row.every((_zelle, c) => kalkulationsZelle(frage, r, c, feld(eingaben)[r + "," + c])));
+}
+/** Stimmt diese eine Zelle? Feste Zellen gelten als richtig. Auch fuer die Markierung je Feld in `fragetypen/Rechnen.tsx`. */
+export function kalkulationsZelle(frage: BewertbareFrage, r: number, c: number, eingabe: unknown): boolean {
+  const row = frage.zeilen![r];
+  const loesung = Array.isArray(row) ? feld(row[c]).loesung : undefined;
+  if (!Array.isArray(row) || !Array.isArray(loesung)) return true;
+  const l = loesung.map(String);
+  const ist = ohneEinheitDerZeile(eingabe, frage, row, c);
+  return gradeLuecke(l, ist) || zahlZelleTrifft(l, ist);
+}
+/** Die Einheit, die eine Beschriftung verlangt: „in Stunden“ geht vor „(kWh)“. „pro Jahr“, „4 Jahre“ und „(Mbit ÷ Mbit/s)“ nennen keine. */
+function verlangteEinheit(text: unknown): string | undefined {
+  const t = String(text ?? "").toLowerCase();
+  return [...t.matchAll(/(?<!\p{L})in\s+([\p{L}/]+)/gu), ...t.matchAll(/\(([\p{L}/]+)\)/gu)].map((m) => m[1]!)
+    .find((w) => MASSE.has(w) || EINHEITEN[w] !== undefined || zeitart(w) >= 0);
+}
+/** KE2 (EP1-3, Z429): Die Einheit, die der Zeilenname oder der Spaltenkopf verlangt, darf hinter der Zahl stehen. Netzplan-Tabellen nennen
+    keine: dort zaehlt „Tage“, wenn die Frage keine andere Zeit nennt. Jede andere Einheit bleibt falsch. */
+function ohneEinheitDerZeile(eingabe: unknown, frage: BewertbareFrage, row: readonly unknown[], c: number): unknown {
+  const m = /^(\s*[-−–]?[0-9][0-9.,]*)\s*([\p{L}/]+)\.?\s*$/u.exec(String(eingabe ?? ""));
+  if (!m) return eingabe;
+  const wort = m[2]!.toLowerCase(), kopf: unknown = Array.isArray(frage.kopf) ? frage.kopf[c] : "";
+  const soll = verlangteEinheit(feld(row[0]).v) ?? verlangteEinheit(kopf);
+  if (soll !== undefined) return wort === soll || (zeitart(wort) >= 0 && zeitart(wort) === zeitart(soll)) ? m[1] : eingabe;
+  const andereZeit = String(frage.frage ?? "").toLowerCase().split(/[^\p{L}]+/u).some((w) => zeitart(w) >= 0 && zeitart(w) !== zeitart("tag"));
+  return /^(?:FAZ|FEZ|SAZ|SEZ|GP|FP)$/.test(String(kopf)) && zeitart(wort) === zeitart("tag") && !andereZeit ? m[1] : eingabe;
 }
 /* N48 P3 (Nutzer-Entscheid 11.10.2026, BUILD_LOG 136): ZAHLENZELLEN WIE DER RECHENASSISTENT.
    Gemessen: die Textpruefung lehnte „300 €" in 21 Kalkulationen ab (82 von 82 Proben) und
@@ -456,7 +460,7 @@ function zahlZelleTrifft(loesung: readonly string[], eingabe: unknown): boolean 
   /* ⛔ Nur SAUBERE Zahleingaben: `parseFloat` in `zahlAusText` ignoriert angehaengten Text –
      „1.000,00###falsch" galt sonst als 1000 (gefunden von bewertung.gleichheit, 11.10.). */
   /* Zugprobe P3 (10.12.2026): „−200“, „–200“, „- 200 €“ und „+800“ wie „-200“/„800“ (`normVorzeichen`). */
-  const roh = normVorzeichen(String(eingabe ?? "").replace(/€|EUR|eur/g, ""));
+  const roh = normVorzeichen(ohneGleich(String(eingabe ?? "")).replace(/€|EUR|eur/g, ""));
   if (!/^-?[0-9][0-9., ]*$/.test(roh) || istAdressform(roh)) return false;   /* A140: Adressen nur als Text */
   const ist = zahlAusText(roh);
   if (!isFinite(ist)) return false;
@@ -502,7 +506,7 @@ export function kreuztabelleTreffer(frage: BewertbareFrage, antwort: unknown): n
   frage.loesung!.forEach((row, r) => {
     row.forEach((soll, c) => {
       const zeile: unknown = Array.isArray(antwort) ? antwort[r] : undefined;
-      const v = Array.isArray(zeile) ? zeile[c] : undefined;
+      const v: unknown = Array.isArray(zeile) ? zeile[c] : undefined;
       if ((v === true) === !!soll) n++;   // richtig gesetzt ODER richtig leer gelassen
     });
   });

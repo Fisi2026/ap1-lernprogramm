@@ -39,7 +39,7 @@ describe("felder an der Karte: die Batch-Fragen laufen bis zur Buchung", () => {
     await perTastatur(n, "Antwort prüfen");
     if (screen.queryByRole("button", { name: "Bewertung abschließen" })) {
       expect(buche).not.toHaveBeenCalled();          // ⛔ unsichere Elemente: erst nach der Bestaetigung
-      await perTastatur(n, "Vorschläge übernehmen");
+      for (const k of screen.getAllByRole("button", { name: /: trifft zu$/ })) await perTastatur(n, k.getAttribute("aria-label")!);
       expect(buche).not.toHaveBeenCalled();
       await perTastatur(n, "Bewertung abschließen");
       mitBestaetigung++;

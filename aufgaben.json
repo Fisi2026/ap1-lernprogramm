@@ -2,6 +2,13 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag. Offene Eintraege tragen 'wer' (nutzer|chat); die Zeile nimmt nur 'chat', 'python3 tools/offen.py nutzer' zeigt die Nutzer-Punkte (start.sh).",
  "aufgaben": [
   {
+   "id": "A174",
+   "titel": "Folgeplan nach der großen Prüfung (Nutzer-Entscheide 25.12.2026 zu allen 15 Punkten der Freigabeseite): Pakete, Stand und Ablauf in `docs/befunde/folge_2026-12/` auf dem Zweig `folge/2026-12`, drei stündliche Cloud-Läufe auf gmail",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 443"
+  },
+  {
    "id": "A173",
    "titel": "Skill `fisi-lernapp` richtigstellen (Audit P1–P3, `docs/befunde/BEFUNDE_PROMPT_AUDIT_2026-12-21.md`): Werkzeug-Release nicht mehr „nur über die Training Shell“ (dazu `regeln/git.md` Abschnitt Release; vorher messen, ob es im eigenen Bash läuft), Satz zur Skill-Liste, Satz „jeder Nachricht [limits]“ – mit der nächsten Plugin-Version, Bump vorher erfragen",
    "status": "offen",

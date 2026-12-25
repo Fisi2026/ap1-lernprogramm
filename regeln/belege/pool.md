@@ -375,3 +375,38 @@ richtigen Fachbegriff – und erst eintragen, wenn die Gegenprobe am Ur-Zustand 
 ►► Module in `laengen_ausnahmen.json` `rang_fenster.module` (seit 14.12.2026 alle, M01–M08): die richtige Antwort liegt auf jedem Längenrang 1–4 in 10–40 % der Fragen,
 Rang 1 höchstens 1,15 × längster Distraktor. Die 3-%-Schwelle „richtige = längste“ und die Rang-2-Ratsche gelten nur noch für ein künftiges Modul außerhalb des Fensters.
 Ältere Regeln oben („ein Distraktor muss länger sein“, „RATSCHE … 3,0“) sind damit für mc-Poolfragen überholt; für Fall-Teilaufgaben (B86) gelten sie weiter. Vor jeder Längenänderung: `node tools/pool_query.js laengen`. `tools/apply_batch.py` lässt in Fenster-Modulen „richtige = längste“ bis 1,15 × zu und prüft die Rangverteilung inklusive Batch.
+
+### 23.12.2026 – Große Prüfung: Ablauf für neue Fragen (Paket DO1, aus `docs/befunde/pruefung_2026-12/lehren.md`)
+**Anker:** B-pool-29
+Anlass: Neue Fragen mussten durch rund zehn Werkzeuge einzeln, geprüft wurden sie erst im Pool. PR1 baute `tools/fragenwerkstatt.js` (22.12.2026): Wegwerf-Kopie, darin die vorhandenen Prüfungen und die Textregeln W01–W33, N01–N04.
+Gemessen: `apply_batch.py --write` änderte bei 15 neuen Fragen über 9.000 Zeilen (ZF1). F007 ging mit roter `test_matrix` hoch, seither fahren die Suiten vor dem Push. M07-110: Ein Beispiel in Anführungszeichen neben einem Paragrafen gilt als Gesetzeszitat.
+Ein Tipp landete beim Abgrenzen von ID zu ID bei der Nachbarfrage, weil `verweis` dort vor `id` steht (TI-Pakete).
+
+### 23.12.2026 – Große Prüfung: Frage, Antworten, Erklärung
+**Anker:** B-pool-30
+Für sich stehend: M07-717 („eines der gemieteten Geräte“), FALL-04e und M03-901 (Position), M01-004, M01-020, M01-106, M01-201 (Datum), FALL-11d (Teil verrät den vorigen).
+Angaben fehlen: M01-965 (Maßstab), M03-532, M03-761, M03-950, M03-952, M07-760 (Rundung), M03-103 (Umrechnung), M04-944, M04-948, M04-953 (Schreibweise, Startindex), M07-985 (Hausbegriff).
+Verrat: M01-117 (Wortlaut), M03-747 und M01-603 (Artikel), M07-301 und M07-302 (Verb), M03-036 und M08-603 (Klammer), MU1b („weil“), M04-210 (zweite Lücke), M03-051 (Zonen), M01-960 und M02-309 (Etikett), FALL-04c, 05d, 07d, 08d, 09d (eine von fünf falsch).
+Falsche Option stimmt: M01-700, M01-462, M03-849; vertauschbar oder gleichwertig: M04-121, M08-607. Rechnen: M01-050 (falscher Weg, gleiches Ergebnis), M06-010 und M06-018 (Ergebnis steht in der Aufgabe), M02-006, M02-985, M02-997 (Prozentzahl statt Faktor).
+Erklärung: M03-309, M03-310 (ohne Inhalt), M07-203, M07-205 (vertauscht), M03-627, M03-773, M03-907 (Optionen, die es nicht gibt), M08-305, M08-310, M08-112 („immer“), M04-806 (Testwert).
+
+### 23.12.2026 – Große Prüfung: Bewertung offener Antworten
+**Anker:** B-pool-31
+Gemessen in B3: Umschreibungen ohne Gegenbeispiele hoben falsch anerkannte Aussagen von 23 auf 35 von 94. BW1: Umschreibungen wirken nur bei der Frage, für die sie geschrieben sind.
+Frage verlangt es nicht oder nennt es schon: M08-111, M08-328, P01 (Raute, Kanalkonflikte), M03-776, M02-305, M02-750, M06-017, M06-308, M06-113. Überschrift statt Inhalt: M04-206, M04-106.
+Nennungen: M03-111, M03-612 (Sammelpunkt mit „oder“), M03-619 („SSD“ in beiden Gruppen), M01-111, M01-733 (Chancen und Grenzen), M04-235 (zwei Angaben in einem Punkt).
+Wortanfang: „nachts“ traf jedes „nach“ (M01-111), „Vertrag“ trifft „vertraulich“, „Router“ trifft „Route“, „planbar“ trifft „Plan…“ (M07-604), „nichts“ trifft „nicht“ (M08-014); über die Synonymliste trifft „BetrVG“ auch „Betriebsrat“ (M08-606).
+Verneinung: M08-309, M08-614 („keine Zinsen“). Füllwörter: M04-316 („auch im WLAN“). Oktette: „.192“ trifft jede 192.168-Adresse (M04-118). Einheit ohne Leerzeichen: M06-545.
+Befehle: M04-913, M04-977, M04-983, M04-987. Diagramm und Struktogramm: M04-804 (Richtung), M04-974 (zweiter richtiger Aufbau).
+
+### 23.12.2026 – Große Prüfung: Tipps
+**Anker:** B-pool-32
+Regeln und Prüfer: TI0, `tools/tipp_regeln.js` (FEHLER macht `validate_pool.js` rot, LESEN beurteilt der Mensch). In TI1 und TI2 umschrieben 10 von 81 Tipps die richtige Option.
+Zu deutlich: Signalwörter (M05-962, M06-750, M06-940), ein Merkmal je Option (M06-206, M06-622), Ausschluss von Optionen (M03-847, M03-850, M03-903), aufgezählte Kernpunkte (M05-005, M05-306, M04-114, M04-229, M04-303),
+englisches Wort hinter dem Befehl (M04-977, M04-979, M04-985), Knackwörter englischer Texte (M02-951, M02-959, M02-961). Auch Vorschläge der Gegenprüfung können die Lösung nennen (M03-627), darum danach erneut prüfen.
+
+### 23.12.2026 – Große Prüfung: wiederkehrende Fachfehler
+**Anker:** B-pool-33
+Recht: M01-051, M01-109, M06-209 (Beauftragte), M07-405, M07-406 („Inhaber“; beim Handelsgeschäft nach § 48 HGB ist das Wort richtig), M08-203, M08-604 (Abmahnungen), Kurs 8.6 (Tarif), Kurs 07 (Abnahme), FALL-07a (Wartung, BGH III ZR 79/09), M04-009, M04-019 (GPL).
+Technik: M02-956, M03-007 (Watt), M06-011, M06-079 (Zutritt), M03-606, M03-607 (Dateisysteme), M04-044 (169.254), M06-623 (IDS). Bild: M03-980, M04-997, M06-970 (Rand), M03-707 (Winkel). Kurs 06: „✗ Keine Sonderzeichen erzwingen“.
+Suchwege und Einzelheiten: `docs/befunde/pruefung_2026-12/lehren.md`.

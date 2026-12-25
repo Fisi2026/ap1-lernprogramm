@@ -10,12 +10,14 @@ import { Label } from "@/components/ui/label";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { anordnung, kanten, type NetzplanDaten } from "@/kern/netzplan";
 import { netzplanTexte, NETZ_FELDER, type NetzFeld } from "@/kern/neutypen/netzplan_rechnen";
-import { neuMaximum, neuUrteile } from "@/kern/neutypen/register";
+import { neuUrteile } from "@/kern/neutypen/register";
 import { leseAntwort } from "@/kern/neutypen/vertrag";
 import { istObjekt, istText } from "@/kern/pruefe";
 import { cn } from "cn";
-import { Bestaetigung } from "./Bestaetigung";
+import { NeuBestaetigung } from "./Bestaetigung";
+import { FalschMarke } from "./FalschMarke";
 import type { EingabeProps } from "./vertrag";
+import { useRollbar } from "@/lib/useRollbar";
 
 /* Masse des Knotens und der Luecken – die Pfeile rechnen damit. */
 const BREIT = 168;
@@ -54,9 +56,11 @@ function aufraeumen(w: Werte): { werte: Partial<Werte> } | undefined {
   return Object.keys(werte).length ? { werte } : undefined;
 }
 
-export function NetzplanEingabe({ frage, antwort, aufAntwort, gesperrt, aufgegeben, nurAnzeige }: EingabeProps<"netzplan">) {
+export function NetzplanEingabe(props: EingabeProps<"netzplan">) {
+  const { frage, antwort, aufAntwort, gesperrt, aufgegeben } = props;
   const a = leseAntwort(antwort);
   const stand = leseWerte(a.werte);
+  const basis = useId();
   const abgefragt = new Set<NetzFeld>(frage.abfrage.felder);
   const gegeben = frage.gegeben ?? {};
   const mitFp = abgefragt.has("fp") || Object.values(gegeben).some((k) => k.fp !== undefined);
@@ -73,15 +77,23 @@ export function NetzplanEingabe({ frage, antwort, aufAntwort, gesperrt, aufgegeb
   const setzePfad = (id: string, an: boolean) =>
     setze({ ...stand, kritischerPfad: an ? [...stand.kritischerPfad.filter((x) => x !== id), id] : stand.kritischerPfad.filter((x) => x !== id) });
 
+  /* EP1-8: falsch laut Bewertung (Folgefehler zaehlen, sind also nicht falsch); aufgegeben wird nichts beurteilt. */
+  const falsch = new Set(gesperrt && !aufgegeben ? neuUrteile(frage, antwort).flatMap((u) => (u.vorschlag ? [] : [u.id])) : []);
+
   /** Ein Feld im Knoten: vorgegeben (fest), abgefragt (Eingabe) oder leer. */
   const zelle = (id: string, f: NetzFeld) => {
     const vor = gegeben[id]?.[f];
     if (vor !== undefined) return <div className={KASTEN} title={`${f.toUpperCase()} (vorgegeben)`}>{String(vor).replace(".", ",")}</div>;
     if (!abgefragt.has(f)) return <div className={cn(KASTEN, "bg-muted/40")} aria-hidden="true" />;
+    const daneben = falsch.has(`${id}.${f}`), marke = `${basis}-${id}-${f}`;
     return (
-      <Input type="text" inputMode="decimal" autoComplete="off" disabled={gesperrt} value={stand.felder[id]?.[f] ?? ""}
-             onChange={(e) => setzeFeld(id, f, e.target.value)} placeholder={f.toUpperCase()}
-             aria-label={`${f.toUpperCase()} für Vorgang ${id}`} className={FELD} />
+      <div className="relative">
+        <Input type="text" inputMode="decimal" autoComplete="off" disabled={gesperrt} value={stand.felder[id]?.[f] ?? ""}
+               onChange={(e) => setzeFeld(id, f, e.target.value)} placeholder={f.toUpperCase()}
+               aria-label={`${f.toUpperCase()} für Vorgang ${id}`} aria-describedby={daneben ? marke : undefined}
+               className={cn(FELD, daneben && "border-destructive")} />
+        {daneben && <FalschMarke id={marke} kurz className="pointer-events-none absolute top-0 right-0.5 text-[0.625rem]" />}
+      </div>
     );
   };
 
@@ -90,14 +102,13 @@ export function NetzplanEingabe({ frage, antwort, aufAntwort, gesperrt, aufgegeb
       <Vorgangsliste frage={frage} />
       <Zeichnung daten={daten} mitFp={mitFp} zelle={zelle} />
       {frage.abfrage.kritischerPfad === true && (
-        <Pfad vorgaenge={frage.vorgaenge} an={stand.kritischerPfad} gesperrt={gesperrt} aufHaken={setzePfad} />
+        <Pfad vorgaenge={frage.vorgaenge} an={stand.kritischerPfad} gesperrt={gesperrt} falsch={falsch.has("kritischerPfad")} aufHaken={setzePfad} />
       )}
       {frage.abfrage.projektdauer === true && (
-        <Projektdauer wert={stand.projektdauer} gesperrt={gesperrt} aufWert={(w) => setze({ ...stand, projektdauer: w })} />
+        <Projektdauer wert={stand.projektdauer} gesperrt={gesperrt} falsch={falsch.has("projektdauer")} aufWert={(w) => setze({ ...stand, projektdauer: w })} />
       )}
       {gesperrt && (
-        <Bestaetigung urteile={neuUrteile(frage, antwort)} texte={netzplanTexte(frage)} maximum={neuMaximum(frage)} antwort={a}
-                      aufAntwort={aufAntwort} aufgegeben={aufgegeben === true} nurAnzeige={nurAnzeige === true} />
+        <NeuBestaetigung {...props} texte={netzplanTexte(frage)} />
       )}
     </div>
   );
@@ -126,6 +137,7 @@ function Vorgangsliste({ frage }: { frage: EingabeProps<"netzplan">["frage"] }) 
 
 /** Das Netz: Pfeile hinter den Knoten. Breiter als der Schirm → nur die Zeichnung rollt (Plan 9, 375 px). */
 function Zeichnung({ daten, mitFp, zelle }: { daten: NetzplanDaten; mitFp: boolean; zelle: (id: string, f: NetzFeld) => React.ReactNode }) {
+  const { ref, attribute } = useRollbar<HTMLDivElement>("Netzplan, seitlich rollbar");
   const hoch = mitFp ? 150 : 118;
   const plaetze = useMemo(() => anordnung(daten), [daten]);
   const platzVon = new Map(plaetze.map((p) => [p.id, p]));
@@ -133,7 +145,7 @@ function Zeichnung({ daten, mitFp, zelle }: { daten: NetzplanDaten; mitFp: boole
   const breite = x(Math.max(0, ...plaetze.map((p) => p.spalte))) + BREIT;
   const hoehe = y(Math.max(0, ...plaetze.map((p) => p.zeile))) + hoch;
   return (
-    <div className="overflow-x-auto rounded-md border border-input p-3">
+    <div ref={ref} {...attribute} className="overflow-x-auto rounded-md border border-input p-3 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none focus-visible:ring-inset">
       <fieldset className="relative min-w-0" style={{ width: breite, height: hoehe }}>
         <legend className="sr-only">Netzplan</legend>
         <svg className="absolute inset-0" width={breite} height={hoehe} aria-hidden="true">
@@ -168,8 +180,8 @@ function Zeichnung({ daten, mitFp, zelle }: { daten: NetzplanDaten; mitFp: boole
   );
 }
 
-function Pfad({ vorgaenge, an, gesperrt, aufHaken }: {
-  vorgaenge: ReadonlyArray<{ id: string; name?: string | undefined }>; an: readonly string[]; gesperrt: boolean; aufHaken: (id: string, an: boolean) => void;
+function Pfad({ vorgaenge, an, gesperrt, falsch, aufHaken }: {
+  vorgaenge: ReadonlyArray<{ id: string; name?: string | undefined }>; an: readonly string[]; gesperrt: boolean; falsch: boolean; aufHaken: (id: string, an: boolean) => void;
 }) {
   return (
     <fieldset className="flex flex-col gap-2">
@@ -179,6 +191,7 @@ function Pfad({ vorgaenge, an, gesperrt, aufHaken }: {
           <PfadHaken key={v.id} id={v.id} name={v.name} an={an.includes(v.id)} gesperrt={gesperrt} aufHaken={(x) => aufHaken(v.id, x)} />
         ))}
       </div>
+      {falsch && <FalschMarke />}
     </fieldset>
   );
 }
@@ -193,13 +206,15 @@ function PfadHaken({ id, name, an, gesperrt, aufHaken }: { id: string; name?: st
   );
 }
 
-function Projektdauer({ wert, gesperrt, aufWert }: { wert: string; gesperrt: boolean; aufWert: (w: string) => void }) {
+function Projektdauer({ wert, gesperrt, falsch, aufWert }: { wert: string; gesperrt: boolean; falsch: boolean; aufWert: (w: string) => void }) {
   const htmlId = useId();
   return (
     <div className="flex items-center gap-2">
       <Label htmlFor={htmlId} className="text-[0.8125rem] font-medium">Projektdauer</Label>
       <Input id={htmlId} type="text" inputMode="decimal" autoComplete="off" disabled={gesperrt} value={wert}
-             onChange={(e) => aufWert(e.target.value)} className="h-8 w-24 font-mono" />
+             aria-describedby={falsch ? `${htmlId}-falsch` : undefined}
+             onChange={(e) => aufWert(e.target.value)} className={cn("h-8 w-24 font-mono", falsch && "border-destructive")} />
+      {falsch && <FalschMarke id={`${htmlId}-falsch`} />}
     </div>
   );
 }

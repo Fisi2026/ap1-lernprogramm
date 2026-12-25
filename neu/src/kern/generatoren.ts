@@ -1,18 +1,18 @@
 /* ============================================================================
    N34 T5 (E50, 26.09.2026): DIE RECHENAUFGABEN-GENERATOREN AUS `logik.js`
    Uebernommen aus `referenz/logik.js` (Z. 1322-1745): Uebertragungszeit, RAID, Subnetting,
-   Netzplan (Vorwaerts-/Rueckwaertsrechnung), Gantt (frueheste Terminplanung), Zahlensysteme,
+   Netzplan, Gantt, Zahlensysteme,
    Datenmengen und die Registry `GENERATOREN` – Regeln UND Kommentare wortgleich, typisiert.
    Die Szenarien und Zahlensysteme kommen aus T1 (`tabellen/szenarien.ts`), der Zufall aus
    T3 (`zufall.ts`). Schnitt: Nutzer-Entscheid 26.09. abends (zwei Dateien, Aufrufer in T5).
-   ⚠️ Mutation wie in logik.js: `netzplanBerechne` schreibt faz/fez/saz/sez/gp/fp/nachfolger IN
-      die uebergebenen Vorgaenge und gibt dieselben Objekte zurueck; `genNetzplan` liest danach
-      die Namen ueber `vg` – beides haengt daran. `ganttBerechne` dagegen arbeitet auf Kopien.
+   Netzplan und Balkenplan rechnet `terminplan.ts` (CK1).
    Gehalten von `generatoren.gleichheit.test.ts` gegen `referenz/logik.js`.
    ⛔ Importiert wird relativ mit Endung `.ts`, nie ueber `@/` (E49).
    ============================================================================ */
 import { GANTT_SZENARIEN, NETZPLAN_SZENARIEN, ZAHLENSYSTEME } from "./tabellen/szenarien.ts";
 import { da } from "./da.ts";
+import { ganttBerechne, netzplanBerechne, type NetzplanKnoten } from "./terminplan.ts";
+import { mitKomma } from "./zahlform.ts";
 import { pick, type Zufall } from "./zufall.ts";
 
 /** Eine gewuerfelte Aufgabe, so wie logik.js sie liefert. */
@@ -21,12 +21,6 @@ export interface Generatoraufgabe {
   antwort?: string[]; antwort2?: string[][]; einheit?: string; weg?: string[];
   szenario?: unknown; daten?: unknown; [weiteres: string]: unknown;
 }
-export interface NetzplanEingang { id: string; dauer: number; vorgaenger: string[]; [weiteres: string]: unknown }
-export interface NetzplanKnoten extends NetzplanEingang {
-  name?: string; faz: number; fez: number; saz: number; sez: number; gp: number; fp: number; nachfolger: string[];
-}
-export interface GanttEingang { id: string; name: string; dauer: number; vorgaenger: string[] }
-export interface GanttKnoten extends GanttEingang { start: number; ende: number; spStart: number; spEnde: number; puffer: number }
 
 /* =====================================================================
    RECHENAUFGABEN-GENERATOREN (immer mit Schritt-für-Schritt-Lösungsweg)
@@ -57,12 +51,12 @@ export function genUebertragung(rng?: Zufall): Generatoraufgabe {
   const zeitText = k.sek + " s" + (k.sek >= 60 ? " (= " + min + " min" + (rest ? " " + rest + " s" : "") + ")" : "");
   return {
     typ: "generator", generator: "uebertragung",
-    frage: "Eine Datei von " + String(k.g).replace(".", ",") + " GB soll über eine Leitung mit " + k.r +
+    frage: "Eine Datei von " + mitKomma(k.g) + " GB soll über eine Leitung mit " + k.r +
       " Mbit/s übertragen werden (dezimale Einheiten: 1 GB = 1000 MB). Wie lange dauert die Übertragung in Sekunden?",
     antwort: zahlAntworten([k.sek], ["s", "sek", "sekunden"]),
     einheit: "Sekunden",
     weg: [
-      "Datenmenge in Megabit umrechnen: " + String(k.g).replace(".", ",") + " GB × 1000 = " + (k.g * 1000) + " MB; × 8 = " + mbit + " Mbit",
+      "Datenmenge in Megabit umrechnen: " + mitKomma(k.g) + " GB × 1000 = " + (k.g * 1000) + " MB; × 8 = " + mbit + " Mbit",
       "Zeit = Datenmenge ÷ Übertragungsrate = " + mbit + " Mbit ÷ " + k.r + " Mbit/s = " + k.sek + " s",
       "Ergebnis: " + zeitText
     ]
@@ -164,47 +158,6 @@ export function genSubnetting(rng?: Zufall): Generatoraufgabe {
   };
 }
 
-/* ---- Netzplan (Vorwärts-/Rückwärtsrechnung) ---- */
-export function netzplanBerechne(vorgaenge: NetzplanEingang[]): { vorgaenge: NetzplanKnoten[]; projektdauer: number; kritisch: string[] } {
-  // vorgaenge: [{id, dauer, vorgaenger:[ids]}] – topologisch sortierbar
-  /* N38 Q1: BEGRUENDET STEHEN GELASSEN (auch `vg` in genNetzplan und `as GanttKnoten` in ganttBerechne):
-     die Knoten werden IN PLACE ergaenzt (faz, fez, …) – `genNetzplan` liest danach die Namen an denselben
-     Objekten. Ein Umbau auf neue Objekte aendert, was der Gleichheitstest vergleicht; eigener Schritt. */
-  const vs = vorgaenge as NetzplanKnoten[];
-  const map: Record<string, NetzplanKnoten> = {}; vs.forEach((v) => { map[v.id] = v; });
-  const knoten = (id: string): NetzplanKnoten => da(map[id], "Netzplan-Vorgang " + id);
-  const offen = vs.slice(); let guard = 0;
-  while (offen.length && guard++ < 1000) {          // Vorwärtsrechnung
-    for (const [i, v] of offen.entries()) {       /* N38 Q1: nach dem splice folgt sofort break */
-      if (v.vorgaenger.every((p) => knoten(p).fez != null)) {
-        v.faz = v.vorgaenger.length ? Math.max(...v.vorgaenger.map((p) => knoten(p).fez)) : 0;
-        v.fez = v.faz + v.dauer;
-        offen.splice(i, 1); break;
-      }
-    }
-  }
-  const dauer = Math.max(...vs.map((v) => v.fez));
-  vs.forEach((v) => {                  // Nachfolger ermitteln
-    v.nachfolger = vs.filter((n) => n.vorgaenger.indexOf(v.id) >= 0).map((n) => n.id);
-  });
-  const offen2 = vs.slice(); guard = 0;
-  while (offen2.length && guard++ < 1000) {         // Rückwärtsrechnung
-    for (const [j, w] of offen2.entries()) {
-      if (w.nachfolger.every((n) => knoten(n).saz != null)) {
-        w.sez = w.nachfolger.length ? Math.min(...w.nachfolger.map((n) => knoten(n).saz)) : dauer;
-        w.saz = w.sez - w.dauer;
-        offen2.splice(j, 1); break;
-      }
-    }
-  }
-  vs.forEach((v) => {
-    v.gp = v.saz - v.faz;
-    v.fp = v.nachfolger.length ? Math.min(...v.nachfolger.map((n) => knoten(n).faz)) - v.fez : dauer - v.fez;
-  });
-  const kritisch = vs.filter((v) => v.gp === 0).map((v) => v.id);
-  return { vorgaenge: vs, projektdauer: dauer, kritisch };
-}
-
 /* N38 Q1: die Rueckgabetypen von genNetzplan/genGantt sind geschaerft – vorher kam `Generatoraufgabe`
    (daten: unknown) heraus, und `netzplan.ts`/`gantt.ts` behaupteten die Form mit `as unknown as`. */
 type Szenario = { titel: string; text: string };
@@ -263,50 +216,7 @@ export function genNetzplan(rng?: Zufall): NetzplanGeneratoraufgabe {
   };
 }
 
-/* ---- Gantt / Balkenplan: früheste Terminplanung (Ende-Start-Beziehung, Tag 1 = Projektstart) ---- */
-export function ganttBerechne(vg: GanttEingang[]): { vorgaenge: GanttKnoten[]; projektdauer: number; kritisch: string[] } {
-  type Arbeit = GanttEingang & Partial<Omit<GanttKnoten, keyof GanttEingang>>;
-  const map: Record<string, Arbeit> = {};
-  vg.forEach((v) => { map[v.id] = { id: v.id, name: v.name, dauer: v.dauer, vorgaenger: v.vorgaenger.slice() }; });
-  const knoten = (id: string): Arbeit => da(map[id], "Gantt-Vorgang " + id);
-  // Vorwärts: frühester Start-/End-Tag (Start = 1 wenn kein Vorgänger, sonst max. End-Tag der Vorgänger + 1)
-  let offen = vg.map((v) => v.id), guard = 0;
-  while (offen.length && guard++ < 300) {
-    offen = offen.filter((id) => {
-      const v = knoten(id);
-      const enden = v.vorgaenger.map((p) => knoten(p).ende);
-      if (!enden.every((e): e is number => e != null)) return true;
-      let s = 1;
-      enden.forEach((e) => { s = Math.max(s, e + 1); });
-      v.start = s; v.ende = s + v.dauer - 1;
-      return false;
-    });
-  }
-  let projektdauer = 0;
-  vg.forEach((v) => { projektdauer = Math.max(projektdauer, knoten(v.id).ende ?? NaN); });   /* wie vorher: ohne Ende NaN */
-  // Nachfolger bestimmen
-  const nachf: Record<string, string[]> = {}; vg.forEach((v) => { nachf[v.id] = []; });
-  vg.forEach((v) => { v.vorgaenger.forEach((p) => { da(nachf[p], "Gantt-Vorgaenger " + p).push(v.id); }); });
-  // Rückwärts: spätester Start-/End-Tag und Puffer
-  let offen2 = vg.map((v) => v.id); guard = 0;
-  while (offen2.length && guard++ < 300) {
-    // oxlint-disable-next-line eslint/no-loop-func -- filter laeuft synchron in derselben Runde; projektdauer aendert sich in der Schleife nicht
-    offen2 = offen2.filter((id) => {
-      const v = knoten(id), starts = da(nachf[id], "Gantt-Nachfolger von " + id).map((s) => knoten(s).spStart);
-      if (!starts.every((st): st is number => st != null)) return true;
-      let e = projektdauer;
-      starts.forEach((st) => { e = Math.min(e, st - 1); });
-      v.spEnde = e; v.spStart = e - v.dauer + 1; v.puffer = v.spStart - (v.start ?? NaN);   /* wie vorher: ohne Start NaN */
-      return false;
-    });
-  }
-  const vorgaenge = vg.map((v) => {
-    const mm = knoten(v.id);
-    return { id: mm.id, name: mm.name, dauer: mm.dauer, vorgaenger: mm.vorgaenger, start: mm.start, ende: mm.ende, spStart: mm.spStart, spEnde: mm.spEnde, puffer: mm.puffer } as GanttKnoten;
-  });
-  const kritisch = vorgaenge.filter((v) => v.puffer === 0).map((v) => v.id);
-  return { vorgaenge, projektdauer, kritisch };
-}
+/* ---- Gantt / Balkenplan ---- */
 export function genGantt(rng?: Zufall): GanttGeneratoraufgabe {
   const r = rng ?? Math.random;
   const sz = da(pick(GANTT_SZENARIEN, r), "Gantt-Szenario");
@@ -365,12 +275,12 @@ export function genDatenmengen(rng?: Zufall): Generatoraufgabe {
     return {
       typ: "generator", generator: "datenmengen",
       frage: "Ein Speichermodul hat " + gib + " GiB (Gibibyte). Wie viel ist das in GB (Gigabyte, dezimal)? Runden Sie auf 2 Nachkommastellen.",
-      antwort: zahlAntworten([String(gb).replace(".", ","), String(gb)], ["gb"]),
+      antwort: zahlAntworten([mitKomma(gb), String(gb)], ["gb"]),
       einheit: "GB",
       weg: [
         "1 GiB = 1024³ Byte = 1.073.741.824 Byte; 1 GB = 1000³ Byte = 1.000.000.000 Byte",
         gib + " GiB = " + gib + " × 1.073.741.824 Byte = " + (gib * 1073741824).toLocaleString("de-DE") + " Byte",
-        "÷ 1.000.000.000 = " + String(gb).replace(".", ",") + " GB"
+        "÷ 1.000.000.000 = " + mitKomma(gb) + " GB"
       ]
     };
   }
@@ -380,11 +290,11 @@ export function genDatenmengen(rng?: Zufall): Generatoraufgabe {
     return {
       typ: "generator", generator: "datenmengen",
       frage: "Eine Festplatte ist mit " + gb2 + " GB (dezimal) beschriftet. Wie viel GiB (binär) zeigt das Betriebssystem ungefähr an? Runden Sie auf 2 Nachkommastellen.",
-      antwort: zahlAntworten([String(gib2).replace(".", ","), String(gib2)], ["gib"]),
+      antwort: zahlAntworten([mitKomma(gib2), String(gib2)], ["gib"]),
       einheit: "GiB",
       weg: [
         gb2 + " GB = " + gb2 + " × 1.000.000.000 Byte",
-        "÷ 1024³ (= 1.073.741.824) = " + String(gib2).replace(".", ",") + " GiB",
+        "÷ 1024³ (= 1.073.741.824) = " + mitKomma(gib2) + " GiB",
         "Deshalb zeigt das Betriebssystem weniger an, als auf der Packung steht."
       ]
     };
@@ -424,7 +334,7 @@ export function genDatenmengen(rng?: Zufall): Generatoraufgabe {
     einheit: "Gibit/s",
     weg: [
       gbit + " Gbit = " + gbit + " × 10⁹ Bit",
-      "÷ 2³⁰ (= 1.073.741.824) = " + String(gibit).replace(".", ",") + " Gibit",
+      "÷ 2³⁰ (= 1.073.741.824) = " + mitKomma(gibit) + " Gibit",
       "Merke: Gbit (dezimal, 10⁹) ≠ Gibit (binär, 2³⁰)."
     ]
   };
@@ -438,7 +348,7 @@ export function genDatenmengen(rng?: Zufall): Generatoraufgabe {
    Alle Zahlen sind so gewuerfelt, dass die Loesung ganzzahlig ist (normAntwort kuerzt nur „,0“/„,00“ – seit 10.12.2026 nicht mehr „1.000“ zu „1“).
    ===================================================================== */
 /* A20: der Reserve-Faktor im Rechenweg mit Komma, wie der Leistungsfaktor. */
-const reserveFaktor = (prozent: number): string => String((100 + prozent) / 100).replace(".", ",");
+const reserveFaktor = (prozent: number): string => mitKomma((100 + prozent) / 100);
 
 /* ---- RAID 0/1/5/6/10/0+1: Kapazitaet, Ausfalltoleranz, Mindestanzahl (K3-E38) ---- */
 export const RAID_K3: Record<string, { min: number; n: number[]; netto: (n: number, s: number) => number; formel: string; tol: number; tolText: string }> = {
@@ -494,7 +404,7 @@ export function genUsv(rng?: Zufall): Generatoraufgabe {
     const mitReserve = summe * (100 + reserve) / 100;
     const va = Math.round(mitReserve / pf * 1000) / 1000;
     if ((!Number.isInteger(mitReserve) || !Number.isInteger(va)) && versuch < 200) continue;
-    const pfText = String(pf).replace(".", ",");
+    const pfText = mitKomma(pf);
     return {
       typ: "generator", generator: "usv",
       hinweis: "USV-Arten und Leistungsfaktor gehen über den AP1-Katalog hinaus – hier für die Klausur K3.",

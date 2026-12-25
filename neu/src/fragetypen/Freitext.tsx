@@ -14,6 +14,8 @@
 import { Button } from "@/components/ui/button";
 import { cn } from "cn";
 import { einschaetzen } from "@/kern/freitext";
+import { kbloecke } from "@/kern/kursmd";
+import { Texttabelle } from "@/schirme/Fliesstext";
 import type { Stufe, AutoBefund, TeilpunkteBefund } from "@/kern/freitext";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
@@ -40,7 +42,7 @@ interface FreitextAntwort {
 const STUFE_TEXT: Record<Stufe, string> = {
   richtig: "wahrscheinlich richtig",
   teilweise: "teilweise richtig",
-  "unvollständig": "eher unvollständig",
+  "unvollständig": "wenig erkannt, prüfe selbst",
   unklar: "nicht sicher bewertbar",
   leer: "keine Antwort erkannt",
 };
@@ -51,7 +53,7 @@ const STUFE_TEXT: Record<Stufe, string> = {
 const STUFE_RAHMEN: Record<Stufe, string> = {
   richtig: "border-chart-1/40",
   teilweise: "border-input",
-  "unvollständig": "border-destructive/50",
+  "unvollständig": "border-input",
   unklar: "border-input",
   leer: "border-destructive/50",
 };
@@ -84,13 +86,13 @@ function kernText(befund: AutoBefund | TeilpunkteBefund): string {
   return `${befund.pflichtTreffer} von ${befund.pflichtGesamt} Kernpunkten getroffen` + kuer;
 }
 
-/* Vorschlag wie in der alten App: richtig -> "wusste ich", teilweise -> Mitte,
-   leer/unvollstaendig -> "wusste ich nicht", unklar -> kein Vorschlag.
+/* Vorschlag wie in der alten App: richtig und teilweise -> Mitte (siehe unten),
+   leer -> "wusste ich nicht", unvollstaendig/unklar -> kein Vorschlag (B3).
    Die Zahl ist die Stelle in KNOEPFE, -1 = keiner. */
 const VORSCHLAG: Record<Stufe, number> = {
   richtig: 1,   /* A130 FT V1: die Automatik bestaetigt nie „Wusste ich" – hoechstens „Teilweise" (Befund FT B1) */
   teilweise: 1,
-  "unvollständig": 2,
+  "unvollständig": -1,   /* B3 (22.12.2026): nicht erkannt ist nicht falsch – der Abgleich zaehlt nur Woerter */
   unklar: -1,
   leer: 2,
 };
@@ -138,7 +140,9 @@ export function Freitext({ frage, antwort, aufAntwort, gesperrt, nurAnzeige }: P
 
       {typeof frage.musterloesung === "string" && <Musterloesung text={frage.musterloesung} />}
 
-      <Selbsteinschaetzung stand={stand} vorschlag={VORSCHLAG[befund.stufe]} aufAntwort={aufAntwort} />
+      <div data-teil="bewertung" tabIndex={-1}>
+        <Selbsteinschaetzung stand={stand} vorschlag={VORSCHLAG[befund.stufe]} aufAntwort={aufAntwort} fest={nurAnzeige === true} />
+      </div>
     </div>
   );
 }
@@ -238,7 +242,7 @@ function Einschaetzung({ befund }: { befund: AutoBefund | TeilpunkteBefund }) {
     <div className={cn("rounded-md border px-4 py-3", STUFE_RAHMEN[befund.stufe])}>
       <div className="text-[0.9375rem]">
         <b className="font-medium">Automatische Einschätzung:</b> {kernText(befund)} →{" "}
-        <b className={cn("font-semibold", befund.stufe === "unvollständig" || befund.stufe === "leer"
+        <b className={cn("font-semibold", befund.stufe === "leer"
           ? "text-destructive" : "text-foreground")}>
           {STUFE_TEXT[befund.stufe]}
         </b>
@@ -247,10 +251,19 @@ function Einschaetzung({ befund }: { befund: AutoBefund | TeilpunkteBefund }) {
           ein Begriffs-Abgleich, keine Bedeutungspruefung. Sie darf sich nicht als
           Urteil ausgeben. */}
       <div className="mt-1.5 text-xs text-muted-foreground">
-        Näherung über Begriffs-Abgleich — maßgeblich ist deine eigene Einschätzung.
+        Die App sucht nur nach Fachbegriffen, den Sinn versteht sie nicht. Es zählt deine eigene Einschätzung.
       </div>
     </div>
   );
+}
+
+/** EA4-18: Zeilen mit `|` am Anfang bilden eine Tabelle (Schreibtischtest M04-012, M04-106); alles andere bleibt Text, wie es dasteht. */
+const TABELLE = /((?:^[ \t]*\|.*(?:\n|$)){2,})/m;
+
+function Musterteil({ text }: { text: string }) {
+  const block = TABELLE.test(text) ? kbloecke(text)[0] : undefined;
+  if (block?.art === "tabelle") return <Texttabelle kopf={block.kopf} zeilen={block.zeilen} />;
+  return <p className="text-[0.9375rem] leading-relaxed whitespace-pre-wrap">{text.trim()}</p>;
 }
 
 function Musterloesung({ text }: { text: string }) {
@@ -259,28 +272,40 @@ function Musterloesung({ text }: { text: string }) {
       <b className="mb-1.5 block text-xs font-medium tracking-wider text-muted-foreground uppercase">
         Musterlösung
       </b>
-      <p className="text-[0.9375rem] leading-relaxed whitespace-pre-wrap">
-        {text}
-      </p>
+      {TABELLE.test(text) ? (
+        /* Schmalere Spalten als im Kurs: die Karte ist nur halb so breit, sonst rollte die Spalte „Ausgabe“ am PC aus dem Bild. */
+        <div className="flex flex-col gap-2 [&_td]:px-1.5 [&_th]:min-w-0! [&_th]:px-1.5">
+          {text.split(TABELLE).filter((t) => t.trim() !== "").map((t) => <Musterteil key={t} text={t} />)}
+        </div>
+      ) : (
+        <p className="text-[0.9375rem] leading-relaxed whitespace-pre-wrap">
+          {text}
+        </p>
+      )}
     </div>
   );
 }
 
-function Selbsteinschaetzung({ stand, vorschlag, aufAntwort }: StandProps & { vorschlag: number }) {
+/** `fest` (CR3): gebucht oder aus dem Verlauf. Die Wahl bleibt sichtbar, aendern laesst sie sich nicht mehr – sonst zeigte sie
+    etwas anderes, als gebucht ist. `aria-disabled` statt `disabled`: der Fokus bleibt auf dem gedrueckten Knopf. */
+function Selbsteinschaetzung({ stand, vorschlag, aufAntwort, fest }: StandProps & { vorschlag: number; fest: boolean }) {
+  if (fest && stand.selbst === undefined) return null;
   return (
     <div>
       <div className="mb-2 text-[0.8125rem] text-muted-foreground">
-        Deine Selbsteinschätzung — sie zählt für die Statistik:
+        {fest ? "Deine Selbsteinschätzung:" : "Deine Selbsteinschätzung — sie zählt für die Statistik:"}
       </div>
       <div className="flex flex-wrap gap-2">
         {KNOEPFE.map((k, i) => (
           <Button
             key={k.label}
             variant={stand.selbst === k.wert && stand.selbst !== undefined ? "default" : "secondary"}
-            onClick={() => aufAntwort({ ...stand, selbst: k.wert })}
+            aria-disabled={fest || undefined}
+            className={cn(fest && "cursor-default", fest && stand.selbst !== k.wert && "opacity-50")}
+            onClick={() => { if (!fest) aufAntwort({ ...stand, selbst: k.wert }); }}
           >
             {k.label}
-            {i === vorschlag && (
+            {i === vorschlag && !fest && (
               <span className="ml-1.5 text-xs opacity-70">(Vorschlag)</span>
             )}
           </Button>

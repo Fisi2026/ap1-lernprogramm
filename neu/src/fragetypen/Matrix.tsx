@@ -8,12 +8,18 @@
       ohne sie waeren die vier Namen eine Liste ohne Bedeutung.
    ⚠️ Eine Frage im Bestand (M05-702) traegt KEINE Achsenbeschriftung. Die Karte
       wird dann ohne Achsen gezeichnet, nicht mit erfundenen. */
+import { useId } from "react";
 import { cn } from "cn";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
+import { FalschMarke } from "./FalschMarke";
+import { Loesungskasten } from "./Loesungskasten";
 import type { EingabeProps } from "./vertrag";
 import { istZahl, tabelleVon } from "@/kern/pruefe";
 import { inReihenfolge } from "@/kern/anzeige";
 import { useMischer } from "./mischung";
+import { mitStelle } from "./stelle";
+import { VolleWahl } from "./VolleWahl";
+import { wahlRaster } from "./wahlraster";
 
 /* N25 P3: NativeSelect (Grund wie in Dropdown.tsx). Der Name „Element i“ ist Vertrag.
    Die Klasse sitzt am Rahmen des Bausteins, der Rand am <select> darin. */
@@ -35,12 +41,7 @@ export function Matrix({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"m
      Die Felder selbst bleiben fest (Achsen, siehe Kopf). */
   const anzeige = inReihenfolge(elemente, useMischer().reihenfolge(frage.id + ":elemente", elemente.length));
 
-  function setze(i: number, q: string) {
-    const neu = { ...stand };
-    if (q === "") delete neu[i];
-    else neu[i] = Number(q);
-    aufAntwort(neu);
-  }
+  const setze = (i: number, q: string) => aufAntwort(mitStelle(stand, i, q === "" ? undefined : Number(q)));
 
   return (
     <div className="flex flex-col gap-4">
@@ -53,14 +54,11 @@ export function Matrix({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"m
       <Zuordnen quadranten={quadranten} anzeige={anzeige} stand={stand} gesperrt={gesperrt} setze={setze} />
 
       {gesperrt && (
-        <div className="rounded-md border border-input px-4 py-3 text-[0.8125rem]">
-          <b className="mb-1 block text-xs font-medium tracking-wider text-muted-foreground uppercase">
-            Richtig wäre
-          </b>
+        <Loesungskasten titel="Richtig wäre">
           <span className="text-foreground">
             {anzeige.map(({ wert: e }) => `${e.text} → ${quadranten[e.quadrant]}`).join(" · ")}
           </span>
-        </div>
+        </Loesungskasten>
       )}
     </div>
   );
@@ -90,18 +88,18 @@ function Karte({ quadranten, elemente, stand, xAchse, yAchse }: FelderProps & { 
             {yAchse}
           </div>
         )}
-        <div className="grid flex-1 grid-cols-2 gap-1.5">
+        <div className="grid min-w-0 flex-1 grid-cols-2 gap-1.5">
           {quadranten.map((q, qi) => {
             const drin = elemente.filter((_, ei) => stand[ei] === qi);
             return (
               // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
-              <div key={qi} className="min-h-20 rounded-md border border-dashed border-input p-2.5">
-                <div className="text-xs font-medium tracking-wide text-muted-foreground">
+              <div key={qi} className="min-h-20 min-w-0 rounded-md border border-dashed border-input p-2.5">
+                <div className="text-xs font-medium tracking-wide wrap-anywhere text-muted-foreground hyphens-auto">
                   {q}
                 </div>
                 <div className="mt-1.5 flex flex-col gap-1">
                   {drin.map((e) => (
-                    <span key={e.text} className="line-clamp-2 text-[0.75rem] leading-snug text-foreground">
+                    <span key={e.text} className="line-clamp-2 wrap-anywhere text-[0.75rem] leading-snug text-foreground">
                       {e.text}
                     </span>
                   ))}
@@ -119,17 +117,21 @@ function Karte({ quadranten, elemente, stand, xAchse, yAchse }: FelderProps & { 
 function Zuordnen({ quadranten, anzeige, stand, gesperrt, setze }:
   Omit<FelderProps, "elemente"> & { anzeige: ReadonlyArray<{ wert: Element; index: number }>; gesperrt: boolean;
                                     setze: (i: number, q: string) => void }) {
+  const basis = useId();
+  const falsch = (e: Element, i: number) => gesperrt && stand[i] !== e.quadrant;
+  const raster = wahlRaster(quadranten), spalte = "px-2.5 sm:col-start-[-2]";
   return (
-    <div className="flex flex-col gap-2.5">
+    <div className="flex flex-col gap-3.5">
       {anzeige.map(({ wert: e, index: i }, k) => (
-        <div key={i} className="grid grid-cols-[minmax(0,1fr)_minmax(0,13rem)] items-center gap-3">
-          <span className="text-[0.875rem] leading-snug">{e.text}</span>
+        <div key={i} className={raster}>
+          <span id={`${basis}-${i}`} className="text-[0.875rem] leading-snug">{e.text}</span>
           <NativeSelect
             aria-label={`Element ${k + 1}`}
+            aria-describedby={cn(`${basis}-${i}`, falsch(e, i) && `${basis}-${i}-falsch`)}   /* EA4-21: der Name ist Vertrag */
             disabled={gesperrt}
             value={stand[i] === undefined ? "" : String(stand[i])}
             onChange={(ev) => setze(i, ev.target.value)}
-            className={cn("w-full", gesperrt && stand[i] !== e.quadrant && "[&>select]:border-destructive")}
+            className={cn("w-full", falsch(e, i) && "[&>select]:border-destructive")}
           >
             <NativeSelectOption value="">— wählen —</NativeSelectOption>
             {quadranten.map((q, qi) => (
@@ -137,6 +139,8 @@ function Zuordnen({ quadranten, anzeige, stand, gesperrt, setze }:
               <NativeSelectOption key={qi} value={qi}>{q}</NativeSelectOption>
             ))}
           </NativeSelect>
+          <VolleWahl text={quadranten[stand[i] ?? -1]} />
+          {falsch(e, i) && <FalschMarke id={`${basis}-${i}-falsch`} className={spalte} />}
         </div>
       ))}
     </div>

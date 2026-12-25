@@ -1,5 +1,17 @@
 # Changelog
 
+## v2.15.0
+
+- 53 neue Fragen und 6 neue Fallaufgaben. Der ganze Bestand wurde geprüft und an vielen Stellen berichtigt; vier doppelte Fragen sind weg.
+- Drei feste Übungsprüfungen in der Prüfungssimulation, immer 90 Minuten.
+- Tipp-Knopf bei schwierigen Fragen.
+- Tagesplan auf der Startseite, geschätzte Punkte und Wochenverlauf in der Statistik.
+- Neu zum Üben: Fehler-Deck nach Thema, ähnliche Aufgabe, Kurzübung und Abkürzungstraining.
+- Suche über Kurs, Lexikon, Spickzettel und Fragen; eigene Notizen je Frage; Kurzseiten und Formelsammlung.
+- Offene Antworten werden fairer bewertet, kleine Tippfehler kosten seltener Punkte. Erkannte Punkte bestätigst du einzeln.
+- Bessere Bedienung am Handy, mit Tastatur und Vorleseprogramm.
+- Der Datenschutzhinweis nennt jetzt auch die eigenen Notizen und den Inhalt des Absturzberichts.
+
 ## v2.14.39
 
 - Handy-Ansicht: Unter 768 px Breite steht die Navigation als Leiste unten – Startseite, Üben, Simulation, Statistik und „Mehr“ für alle übrigen Bereiche und die Einstellungen. Der Kopf ist am Handy kompakter, und Hinweise unten verdecken die Leiste nicht mehr.

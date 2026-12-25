@@ -41,7 +41,7 @@ describe("Karte aus dem Verlauf: Bestaetigung nur als Anzeige", () => {
     expect(await screen.findByRole("region", { name: "Bewertung" }, { timeout: 15000 })).toBeTruthy();
     expect(haken()).toHaveLength(0);
     expect(abschluss()).toBeNull();
-    expect(screen.queryByRole("button", { name: "Vorschläge übernehmen" })).toBeNull();
+    expect(screen.queryByRole("button", { name: /trifft/ })).toBeNull();
     expect(screen.getByText("Die Bewertung wurde nicht abgeschlossen.")).toBeTruthy();
     expect(screen.getAllByText(/– nicht bestätigt$/).length).toBeGreaterThan(0);
   });
@@ -59,7 +59,7 @@ describe("Karte aus dem Verlauf: Bestaetigung nur als Anzeige", () => {
 });
 
 describe("Punkteliste: Karte und Simulation rechnen gleich", () => {
-  it("drei kleine Haken bei „nennen Sie 2“ → 2 von 3 Punkten, hier wie dort; die Simulation speichert den Abschluss", async () => {
+  it("drei kleine Punkte bestätigt bei „nennen Sie 2“ → 2 von 3 Punkten, hier wie dort; die Simulation speichert den Abschluss", async () => {
     const n = userEvent.setup({ delay: null });
     const abgegeben = { text: "Beta\nGamma", nennungen: ["Beta", "Gamma"] };
     const fragen = [LISTE];
@@ -68,7 +68,8 @@ describe("Punkteliste: Karte und Simulation rechnen gleich", () => {
     const gemeldet = vi.fn();
     const zeichne = () => <Freitext frage={LISTE} antwort={a.antworten[0]} gesperrt aufAntwort={(x) => { gemeldet(x); a = mitBestaetigt(a, 0, x); }} />;
     const { rerender } = render(zeichne());
-    for (const i of [1, 2, 3]) { await n.click(haken()[i]!); rerender(zeichne()); }
+    for (const k of ["Kernpunkt 2", "Kernpunkt 3"]) { await n.click(screen.getByRole("button", { name: `${k}: trifft zu` })); rerender(zeichne()); }
+    await n.click(screen.getByRole("checkbox", { name: /Kernpunkt 4/ })); rerender(zeichne());
     expect(screen.getByText("2 von 3 Punkten")).toBeTruthy();
     expect(a.teil[0]).toBe(0);                       // F1: Haken ohne Abschluss zaehlen nicht
     await n.click(abschluss()!);

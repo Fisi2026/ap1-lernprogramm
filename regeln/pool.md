@@ -7,7 +7,7 @@
 Diese Datei trägt keinen Stand (der steht in den zwei Standzeilen von `START_PROMPT.md`). Zahlen mit Datum sind der damalige Messwert.
 
 ## 1. Vor jeder Pool-Arbeit
-- NIE `json.load`/`json.dump` in Korrekturskripten auf Pool-Dateien (formatiert die Datei um). Rezept: Block von der ID bis zur nächsten ID abgrenzen,
+- NIE `json.load`/`json.dump` in Korrekturskripten auf Pool-Dateien (formatiert die Datei um). Rezept: Block der Frage mit `raw_decode` abgrenzen (nicht von ID zu ID, siehe Abschnitt 9),
   alten Wert auf GENAU EINE Fundstelle prüfen, `json.loads` als Syntaxprobe VOR dem Schreiben, vorher sichern. (10.09./11.10., Beleg: B-pool-06, B-pool-11, B-pool-12)
 - Wird eine Pool-Datei doch von Hand neu geschrieben, dann wie `apply_batch`: `json.dump(..., ensure_ascii=False, indent=2)` + `sort(key=id)` + Schluss-Newline.
   Nach JEDEM Hand-Eingriff `validate_schema` (`apply_batch` prüft nur den äußeren Feldtyp). (27.07., Beleg: B-pool-18)
@@ -120,3 +120,34 @@ Diese Datei trägt keinen Stand (der steht in den zwei Standzeilen von `START_PR
   bleiben einziges Verweisziel, Buchbelege nur in Protokollen). Die öffentliche Abrufbarkeit der App ist einmal benannt, die Entscheidung liegt beim Nutzer. B126 (Art. 33/72 h) und B129 (PAP/Struktogramm) stehen lassen. (Beleg: B-pool-08)
 - 27./28.07.: „IHK-Standard“ = DIN 69901 · Eisenhower im Feinthema Risiko & Stakeholder · Umlaute auch in Firmennamen · Längengriff abgeschlossen ·
   CI auf `@v6` · Positionsverweise als Inhaltszitat. (Beleg: B-pool-08)
+
+## 9. Fragen schreiben oder umschreiben (Große Prüfung Dezember 2026)
+Aufträge an Agenten: `prompts/fragen_batch.md`. Felder je Typ: `SCHEMA.md`.
+**Ablauf**
+- `node tools/pool_query.js suche <Motiv>` (gibt es die Frage schon?) → schreiben → `node tools/fragenwerkstatt.js --batch <datei>` ohne FEHLER, jedes LESEN von Hand beurteilt →
+  ein anderer Agent löst die Frage blind → eintragen. Das Werkzeug prüft Form und bekannte Muster, nie die Fachlichkeit. (22.12., Beleg: B-pool-29)
+- Eintragen als Textblock an der sortierten Stelle: `apply_batch.py --write` schreibt die ganze Datei neu. `git diff --stat` darf bei neuen Fragen nur Einfügungen zeigen.
+  Manche Fragen führen `verweis` vor `id`: Objektgrenzen mit `raw_decode` bestimmen. (22.12., Beleg: B-pool-29)
+- Danach `bash tools/suite.sh didaktik matrix gantt freitext wirtschaft`; bei Texten mit „§“ zusätzlich `node tools/pool_query.js zitate`. (22.12., Beleg: B-pool-29)
+**Frage und Antworten**
+- Jede Frage steht für sich: keine Anspielung auf andere Fragen, kein „erste Aussage“ (Optionen werden gemischt), kein Datum mit Jahr, das veraltet. Teile eines Falls nennen nie das Ergebnis eines früheren Teils. (Beleg: B-pool-30)
+- Alles, was die Lösung braucht, steht in der Frage: Maßstab beim Bewerten, Rundung, Umrechnung (1.000 oder 1.024), Schreibweise mehrerer Werte in einer Zelle, Startindex, Erklärung eines Hausbegriffs. (Beleg: B-pool-30)
+- Die Lösung verrät sich nicht durch Wortlaut der Frage, Artikel vor der Lücke, Verb (kauft, mietet), Klammer oder Doppelpunkt nur bei der richtigen Option, „weil“ nur bei den falschen, eine zweite Lücke,
+  nicht anklickbare Kästen oder „alle bis auf eine“. Probe: Optionen ohne die Frage lesen. (Beleg: B-pool-30)
+- Jede falsche Option allein als Wahr/Falsch-Satz lesen, besonders nach dem Streichen einer Begründung: Stimmt sie für sich, ist sie keine falsche Antwort. Vertauschbare Lücken und gleichwertige Etiketten vermeiden. (Beleg: B-pool-30)
+- Rechenfrage: den typischen Fehler mitrechnen; er muss ein anderes Ergebnis geben, und das Ergebnis darf nicht schon in der Aufgabe stehen. Übliche andere Wege in `wege` eintragen (7 · 30 statt 7 · 0,30). (Beleg: B-pool-30)
+- Erklärung: sagt den Grund, nicht „unterscheiden sich in …“; jede Fehlererklärung gehört zu ihrer eigenen Option; nichts erklären, was nicht zur Auswahl steht. Merksätze mit „immer“ oder „nie“: erst die Ausnahme suchen. Behauptet sie, ein Testwert finde einen Fehler, das durchrechnen. (Beleg: B-pool-30)
+**Bewertung offener Antworten** (`punkteliste`, `schluesselbegriffe`)
+- Nur verlangen, was die Frage verlangt, und nichts belohnen, was schon in ihr steht: Fragetext als Antwort durchschicken, er darf keinen Punkt bringen. Den Inhalt verlangen, nicht die Überschrift. (Beleg: B-pool-31)
+- Je verlangter Nennung ein eigener Kernpunkt, zwei Gruppen teilen kein Wort. Bei „zwei Chancen und zwei Grenzen“ nie vier Kernpunkte einer Art anlegen. (Beleg: B-pool-31)
+- Je Frage drei richtige und zwei falsche Antworten durchschicken, je Begriff einen falschen Satz mit demselben Wort. Die Bewertung vergleicht Wortanfänge („Vertrag“ trifft „vertraulich“), kennt keine Reihenfolge und überliest „nicht“, „nur“, „auch“, „nach“ in
+  Mehrwort-Begriffen; direkt nach „kein“ oder „nicht“ zählt ein Begriff nicht, die Verneinung also als eigenen Begriff eintragen („keine Zinsen“). (Beleg: B-pool-31)
+- Zahl mit Einheit in beiden Schreibweisen („16 TB“, „16TB“); bei Konsolenbefehlen übliche Schalter und Zweitbefehle prüfen; bei Diagrammen und Struktogrammen eine blind geschriebene Lösung bewerten lassen. (Beleg: B-pool-31)
+**Tipp** (Feld `tipp`, höchstens 160 Zeichen)
+- Nennt den Denkweg oder die Formel, nie die Lösung. Gegen alle Optionen halten: Passt er nur zu einer, streicht er welche oder zählt er Kernpunkte auf, ist er zu deutlich. Keine Warnung vor Signalwörtern,
+  keine Zahlen bei Fragen mit `variablen`, nicht in Fällen. Prüfen: `node tools/tipp_regeln.js --stand`. (Beleg: B-pool-32)
+**Fachfallen, die mehrfach vorkamen** (vor dem Schreiben zum Thema nachsehen)
+- Recht: Datenschutzbeauftragte beraten, der Betriebsrat bestimmt mit · GmbH und AG haben keinen „Inhaber“ · keine feste Zahl an Abmahnungen · Tarifbindung braucht beide Seiten · Abnahme wirkt auch ohne Unterschrift ·
+  Wartung kann Werkvertrag sein · GPL-Quellcode steht den Empfängern zu. (Beleg: B-pool-33)
+- Technik: Watt ist Leistung, Verbrauch steht in kWh · Zutritt (Gebäude), Zugang (Anmeldung), Zugriff (Daten) · APFS und Btrfs arbeiten mit Copy-on-Write · ohne Kabel keine 169.254-Adresse · ein IDS sieht nur sein Segment. (Beleg: B-pool-33)
+- Bild: `viewBox` mindestens 5 Einheiten größer als der letzte Kasten; Maße und Winkel im gerenderten Bild gegen die Lösung halten. „✗ Keine …“ in Kurs und Spickzettel sagt das Gegenteil. (Beleg: B-pool-33)

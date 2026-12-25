@@ -16,3 +16,12 @@ describe("saubereZahl", () => {
   ])("„%s“ im Feld „%s“ → %s", (eingabe, einheit, soll) => expect(saubereZahl(eingabe, einheit)).toBe(soll));
   it("kein Text", () => { expect(saubereZahl(undefined)).toBeNull(); expect(saubereZahl({})).toBeNull(); expect(saubereZahl(12)).toBe(12); });
 });
+
+/* KZ1 (23.12.2026): Schreibweisen aus der dritten Pruefung (Z312, Z314), die als falsch galten. */
+describe("saubereZahl: uebliche Schreibweisen derselben Einheit", () => {
+  it.each<[string, string, number | null]>([
+    ["8,33 Prozent", "%", 8.33], ["8,33 %", "Prozent", 8.33], ["192 sec", "s", 192], ["192 sec.", "Sekunden", 192],
+    ["42 Mon.", "Monate", 42], ["0,75 Pkt.", "Punkte", 0.75], ["1 Punkt", "Punkte", 1],
+    ["8,33 Prozent", "Punkte", null], ["42 Mon.", "min", null], ["5 sec", "min", null], ["5 Pkt.", "%", null],
+  ])("%j im Feld %j → %s", (e, u, soll) => expect(saubereZahl(e, u)).toBe(soll));
+});

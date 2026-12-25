@@ -3,7 +3,7 @@
 
    Vier Aufgaben, 100 Punkte, eine Zeit. ⛔ GERECHNET WIRD IN `kern/pruefung.ts` (seit N34 T4,
    26.09.2026, E55 – vorher in logik.js): `baueAP1Pruefung` zieht die Fragen, `aufgabeVon` ordnet
-   sie den vier Aufgaben zu, `gradeSim` bewertet, `simErgebnis` rechnet Punkte, Prozent und Note.
+   sie den vier Aufgaben zu, `teilPunkte` (`teilpunkte.ts`) bewertet, `simErgebnis` rechnet Punkte, Prozent und Note.
    Diese Datei reicht Pool, Faelle und Lernstand hinein und ordnet nur.
 
    ⛔⛔ DIESE REGELN STANDEN FRUEHER IN `app_seiten.js` UND `app_sim.js` — also in
@@ -86,7 +86,7 @@ export function bauePruefung(
 /** N38: die GRENZE von `SimFrage` (lose) zu `SimKarte` – gleiche Tiefe wie `istFrage` beim Laden
     (Kennung, Text, Thema, bekannter Typ), nur ohne `gebiet`, das die Fall-Teile nicht haben.
     ⚠️ Ein Satz, der hier scheitert, faellt heraus (laut, wie beim Laden). Gemessen 30.09.2026:
-       alle 45 Teilaufgaben der 9 Faelle bestehen (`simulation.test.ts`). */
+       alle 75 Teilaufgaben der 15 Faelle bestehen (`simulation.test.ts`). */
 export function istSimKarte(f: SimFrage): f is SimFrage & SimKarte {
   const ok = typeof f.id === "string" && typeof f.frage === "string" && typeof f.thema === "string" &&
     FRAGETYPEN.some((t) => t === f.typ);
@@ -96,7 +96,7 @@ export function istSimKarte(f: SimFrage): f is SimFrage & SimKarte {
 
 /** Die echte AP1 dauert 90 Minuten (`docs/archiv/plaene/IDEEN_2026-07-18.md:29`); ein voller Lauf hat 40 Fragen
     (`simablauf.ts`: `simAnzahl || 40`). */
-const AP1_MINUTEN = 90;
+export const AP1_MINUTEN = 90;
 const AP1_FRAGEN = 40;
 
 /** Die vorgeschlagene Dauer in Minuten — der Zeitdruck der echten AP1, anteilig zur Fragenzahl (40 → 90, 12 → 27).
@@ -173,6 +173,9 @@ function simFalsch(deck: Lernstand["fehlerDeck"], id: string, jetzt: number): vo
   deck[id]!.seit = seit;
 }
 
+/** Was der Verlauf (`simHistorie`) vom Ergebnis behaelt – beim Buchen und beim Nachziehen dasselbe. */
+const imVerlauf = (erg: Ergebnis) => ({ prozent: erg.prozent, note: erg.note.note, punkte: erg.punkte, gesamt: erg.gesamt });
+
 /** Bucht das Ende einer Simulation: falsche Fragen ins Fehler-Deck, ein Eintrag
     in die Historie. ⛔ KEIN Modul, KEIN Tageszaehler — so macht es `simAbgeben`. */
 export function verbucheSimulation(
@@ -197,18 +200,14 @@ export function verbucheSimulation(
     if (wartet(f, i, selbst, antworten)) return;
     simFalsch(s.fehlerDeck, f.id, jetzt);
   });
-  s.simHistorie.push({
-    datum: dayKey(jetzt),
-    prozent: erg.prozent,
-    note: erg.note.note,
-    punkte: erg.punkte,
-    gesamt: erg.gesamt,
-    zeitSek,
-  });
+  s.simHistorie.push({ datum: dayKey(jetzt), ...imVerlauf(erg), zeitSek });
   return s;
 }
 
-/** Bucht die Selbstbewertung einer offenen Aufgabe NACH der Abgabe: der letzte Historien-Eintrag bekommt das
+/** Wo eine Pruefung im Verlauf steht (`simHistorie` wird nur hinten ergaenzt), dazu ihre Zeit als Gegenprobe. */
+export interface Eintragsort { platz: number; zeitSek: number }
+
+/** Bucht die Selbstbewertung einer offenen Aufgabe NACH der Abgabe: ihr Historien-Eintrag bekommt das
     neue Ergebnis, und liegt die Aufgabe unter ½, kommt sie ins Fehler-Deck (einmal je Wechsel unter ½).
     `vorher` ist die bisherige Selbstbewertung dieser Aufgabe. */
 export function verbucheSelbstbewertung(
@@ -218,28 +217,26 @@ export function verbucheSelbstbewertung(
   neu: SelbstWert,
   erg: Ergebnis,
   jetzt: number = Date.now(),
+  eigener?: Eintragsort,
 ): Lernstand {
   const s = jsonKopie(stand);
   if (neu < DECK_UNTER && (vorher === undefined || vorher >= DECK_UNTER) && !istFallTeil(frage)) {
     simFalsch(s.fehlerDeck, frage.id, jetzt);
   }
-  historieNachziehen(s, erg);
+  historieNachziehen(s, erg, eigener);
   return s;
 }
 
-/** Der letzte Historien-Eintrag bekommt das neue Ergebnis (Selbstbewertung oder Bestaetigung nach der Abgabe). */
-function historieNachziehen(s: Lernstand, erg: Ergebnis): void {
-  const letzter = s.simHistorie[s.simHistorie.length - 1];
-  if (letzter) {
-    letzter.prozent = erg.prozent;
-    letzter.note = erg.note.note;
-    letzter.punkte = erg.punkte;
-    letzter.gesamt = erg.gesamt;
-  }
+/** Der Historien-Eintrag dieser Pruefung bekommt das neue Ergebnis (Selbstbewertung oder Bestaetigung nach der Abgabe).
+    CR3: Gesucht wird er an seinem Platz – ein anderer Tab kann inzwischen eine zweite Pruefung gebucht haben, dann ist der
+    letzte Eintrag ein fremder. Passt die Zeit dort nicht (anderer Stand geladen), aendert sich nichts. */
+function historieNachziehen(s: Lernstand, erg: Ergebnis, eigener?: Eintragsort): void {
+  const eintrag = s.simHistorie.at(eigener?.platz ?? -1);
+  if (eintrag && (!eigener || eintrag.zeitSek === eigener.zeitSek)) Object.assign(eintrag, imVerlauf(erg));
 }
 
 /** G2 (PLAN 3): bucht den ABSCHLUSS einer Bestaetigung nach der Abgabe – einmal, beim Wechsel auf `fertig`. Liegt die Frage
-    dann unter ½, kommt sie ins Fehler-Deck; der letzte Historien-Eintrag bekommt das neue Ergebnis.
+    dann unter ½, kommt sie ins Fehler-Deck; der Historien-Eintrag dieser Pruefung bekommt das neue Ergebnis.
     `vorher`/`neu` sind die Antworten vor und nach der Bestaetigung, `teil` ist der neue Anteil der Frage. */
 export function verbucheBestaetigung(
   stand: Lernstand,
@@ -249,10 +246,11 @@ export function verbucheBestaetigung(
   teil: number,
   erg: Ergebnis,
   jetzt: number = Date.now(),
+  eigener?: Eintragsort,
 ): Lernstand {
   if (!offenNeu(frage, vorher) || offenNeu(frage, neu)) return stand;   // nur der Wechsel auf „fertig“ bucht
   const s = jsonKopie(stand);
   if (teil < DECK_UNTER && !istFallTeil(frage)) simFalsch(s.fehlerDeck, frage.id, jetzt);
-  historieNachziehen(s, erg);
+  historieNachziehen(s, erg, eigener);
   return s;
 }

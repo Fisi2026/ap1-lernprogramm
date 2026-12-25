@@ -3,8 +3,8 @@
 
    Vorbild `glossarWrap` (app_glossar.js): höchstens ZWEI Begriffe je Frage,
    längster zuerst, Wortgrenzen, keine Überlappung, und der **Leak-Schutz** —
-   ein Begriff, der in einer Antwortoption oder der Musterlösung vorkommt, wird
-   übersprungen, weil er die Lösung verriete.
+   ein Begriff, der in einer Antwortoption, Lücke, einem Paar oder der Musterlösung vorkommt, wird
+   übersprungen, ebenso einer, dessen Erklärung die Lösung nennt (`tipverrat.ts`, seit CR2; die alte App prüfte nur den Begriff).
 
    ⛔ EINE DATENQUELLE: `GLOSSAR_TIPS` aus `tabellen/glossar.ts` (seit N34 T6b;
       vorher `app_glossar.js`) — dieselbe Quelle wie das Lexikon, in beiden Programmen.
@@ -16,9 +16,10 @@
       React. **Dass beide dieselben Begriffe wählen, misst
       `glossartip.gleichheit.test.ts` an allen Fragen des Bestandes.**
    ============================================================================ */
+import { verraetLoesung } from "./tipverrat.ts";
 import * as GLOSSAR from "./tabellen/glossar.ts";
 import type { Frage } from "@/daten/typen";
-import { istText } from "./pruefe.ts";
+import { istObjekt, istText } from "./pruefe.ts";
 
 const TIPS = (GLOSSAR as { GLOSSAR_TIPS: Record<string, string> }).GLOSSAR_TIPS;
 
@@ -46,6 +47,9 @@ const LISTE: Eintrag[] = Object.keys(TIPS)
   }))
   .sort((a, b) => b.term.length - a.term.length);
 
+const alleTexte = (x: unknown): string[] =>
+  istText(x) ? [x] : Array.isArray(x) ? x.flatMap(alleTexte) : istObjekt(x) ? alleTexte(x.optionen) : [];
+
 /** Was die Lösung verraten würde: Optionen, Musterlösung, Antwortfelder. */
 export function leakText(f: Frage): string {
   const teile: string[] = [];
@@ -55,6 +59,8 @@ export function leakText(f: Frage): string {
   if (x.antwort != null) teile.push(String(x.antwort));
   if (Array.isArray(x.antwort2)) teile.push(...(x.antwort2 as unknown[]).map(String));
   if (Array.isArray(x.loesungen)) teile.push(...(x.loesungen as unknown[]).map(String));
+  /* CR2: auch Luecken und Zuordnungspaare – sie fehlten in der alten App. */
+  teile.push(...alleTexte(x.luecken), ...alleTexte(x.paare));
   return teile.join("  ").toLowerCase();
 }
 
@@ -72,6 +78,7 @@ export function tipTreffer(f: Frage, aktiv: boolean): Treffer[] {
     const start = m.index + m[1]!.length;
     const end = start + m[2]!.length;
     if (gewaehlt.some((g) => start < g.end && end > g.start)) continue;   // Überlappung
+    if (verraetLoesung(f, it.def)) continue;                // Leak-Schutz, Teil 2 (CR2)
     gewaehlt.push({ start, end, term: it.term, def: it.def });
   }
   return gewaehlt.sort((a, b) => a.start - b.start);

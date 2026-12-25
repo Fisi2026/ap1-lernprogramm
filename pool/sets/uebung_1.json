@@ -1,0 +1,76 @@
+{
+ "_kommentar": "Übungsprüfung (große Prüfung 12/2026, AUFTRAG.md Abschnitt 8, PS). Nur Verweise auf Pool-IDs, keine Kopien; FALL-11a ist die erste Teilaufgabe. Feste Reihenfolge, innerhalb einer Aufgabe zählen alle Fragen gleich.",
+ "name": "Übungsprüfung 1",
+ "dauerMin": 90,
+ "aufgaben": [
+  {
+   "nr": 1,
+   "titel": "Auftrag, Kundenberatung & kaufmännische Prozesse",
+   "punkte": 25,
+   "ids": [
+    "FALL-11a",
+    "FALL-11b",
+    "FALL-11c",
+    "FALL-11d",
+    "FALL-11e",
+    "M01-900",
+    "M02-983",
+    "M01-005",
+    "M02-029",
+    "M02-950"
+   ]
+  },
+  {
+   "nr": 2,
+   "titel": "Softwarelösung: Lasten-/Pflichtenheft, UML & Programmierung",
+   "punkte": 25,
+   "ids": [
+    "FALL-10a",
+    "FALL-10b",
+    "FALL-10c",
+    "FALL-10d",
+    "FALL-10e",
+    "M04-303",
+    "M04-703",
+    "M04-107",
+    "M04-802",
+    "M04-732"
+   ]
+  },
+  {
+   "nr": 3,
+   "titel": "IT-Systeme, Hardware & Netzwerk",
+   "punkte": 26,
+   "ids": [
+    "FALL-14a",
+    "FALL-14b",
+    "FALL-14c",
+    "FALL-14d",
+    "FALL-14e",
+    "M03-998",
+    "M03-773",
+    "M04-915",
+    "M04-565",
+    "M03-047",
+    "M03-914"
+   ]
+  },
+  {
+   "nr": 4,
+   "titel": "Qualität, IT-Sicherheit, Datenschutz & Auftragsabschluss",
+   "punkte": 24,
+   "ids": [
+    "FALL-12a",
+    "FALL-12b",
+    "FALL-12c",
+    "FALL-12d",
+    "FALL-12e",
+    "M06-020",
+    "M05-707",
+    "M07-988",
+    "M07-043",
+    "M07-940"
+   ]
+  }
+ ]
+}

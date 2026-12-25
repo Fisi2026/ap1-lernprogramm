@@ -121,6 +121,7 @@ describe("Pruefen", () => {
       expect(knoten(id).getAttribute("data-kritisch")).toBe("nein");
       expect(knoten(id).className).not.toContain("border-destructive");
     }
+    await n.type(feld("FAZ", "A"), "x");   // EA4-13 (24.12.2026): leer ist der Knopf gesperrt; „x“ ist kein Treffer
     await n.click(screen.getByRole("button", { name: "Netzplan prüfen" }));
     const stand = Object.fromEntries(["A", "B", "C", "D"].map((id) =>
       [id, [knoten(id).getAttribute("data-kritisch"), knoten(id).className.includes("border-destructive")]]));
@@ -190,6 +191,7 @@ describe("Neue Aufgabe", () => {
     const klein = { ...aufgabe("Klein"), daten: { vorgaenge: [vg("X", 1, [], [], 0, 0, 0)], projektdauer: 1, kritisch: ["X"] } };
     hier.aufgaben = [aufgabe("Erste"), klein];
     render(<Buehne />);
+    await n.type(feld("FAZ", "A"), "x");   // EA4-13 (24.12.2026): leer ist der Knopf gesperrt; „x“ ist kein Treffer
     await n.click(screen.getByRole("button", { name: "Netzplan prüfen" }));
     await n.click(screen.getByRole("button", { name: "Neue Aufgabe →" }));
     const flaeche = knoten("X").parentElement!;

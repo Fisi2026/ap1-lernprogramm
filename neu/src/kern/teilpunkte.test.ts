@@ -18,9 +18,21 @@ describe("teilPunkte", () => {
     expect(teilPunkte(f, { s1: 1, s2: 2 })).toBe(1);
   });
 
-  it("kreuztabelle: Anteil richtiger Zellen", () => {
+  /* BR3 (22.12.2026): vorher zaehlte jede richtig leere Zelle – 0,75 fuer ein Kreuz von zweien. */
+  it("kreuztabelle: je Zeile Treffer minus Fehlkreuze, leere Felder bringen nichts", () => {
     const f = { typ: "kreuztabelle", loesung: [[1, 0], [0, 1]] };
-    expect(teilPunkte(f, [[true, false], [false, false]])).toBe(0.75);
+    expect(teilPunkte(f, [[true, false], [false, false]])).toBe(0.5);
+    expect(teilPunkte(f, [[true, false], [false, true]])).toBe(1);
+    expect(teilPunkte(f, [[false, false], [false, false]])).toBe(0);
+    expect(teilPunkte(f, [[true, true], [true, true]])).toBe(0);
+    expect(teilPunkte(f, [[true, false], [true, false]])).toBe(0.5);      // falsche Spalte kostet nur ihre Zeile
+    expect(teilPunkte(f, [[true, false]])).toBe(0.5);                     // fehlende Zeile
+  });
+  it("kreuztabelle: Zeile ohne verlangtes Kreuz – ein gesetztes zieht ab", () => {
+    const f = { typ: "kreuztabelle", loesung: [[1, 1], [1, 0], [0, 0]] };
+    expect(teilPunkte(f, [[true, true], [false, false], [false, false]])).toBeCloseTo(2 / 3, 9);
+    expect(teilPunkte(f, [[true, true], [true, false], [true, false]])).toBeCloseTo(2 / 3, 9);
+    expect(teilPunkte(f, [[false, false], [false, false], [true, true]])).toBe(0);
   });
 
   it("mehrfach: Treffer minus Fehlgriffe, nie unter 0; alles gewaehlt ist kein voller Wert", () => {

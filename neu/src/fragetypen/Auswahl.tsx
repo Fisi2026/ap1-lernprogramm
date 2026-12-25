@@ -4,7 +4,7 @@
 
    N25 P3: Wahlkarten (shadcn „Choice Card“) wie in den Einstellungen – die ganze
    Karte ist anklickbar, der Knopf heißt genau wie die Option (Vertrag aus
-   eingabe.test.tsx: `radio`/`checkbox` mit Namen = Optionstext). Der Buchstabe
+   testhilfe/eingabe.treiber.ts: `radio`/`checkbox` mit Namen = Optionstext). Der Buchstabe
    davor ist Schmuck und bleibt für den Screenreader stumm. */
 import { useId, type ReactNode } from "react";
 import { cn } from "cn";
@@ -37,7 +37,7 @@ export function Karte({ id, i, text, knopf, marke, textKlasse, urteil }: {
       <Field orientation="horizontal">
         {knopf}
         <FieldContent>
-          <FieldTitle className={cn("font-normal text-[0.9375rem] leading-normal", textKlasse)}>
+          <FieldTitle className={cn("items-baseline font-normal text-[0.9375rem] leading-normal", textKlasse)}>
             <span aria-hidden className="mr-1 font-mono text-xs text-muted-foreground tabular-nums">
               {marke ?? String.fromCharCode(65 + i)}
             </span>

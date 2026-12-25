@@ -19,8 +19,9 @@
 import { CONFIG } from "./tabellen/konfig.ts";
 import type { Lernstand } from "./stand";
 import { jsonKopie } from "./kopie.ts";
-import { istObjekt } from "./pruefe.ts";
-import { adaptivBuchen, dayKey, fdOnCorrect, fdOnWrong, themaKey } from "./lernen.ts";
+import { istEndlich, istObjekt } from "./pruefe.ts";
+import { adaptivBuchen, fdOnCorrect, fdOnWrong, themaKey } from "./lernen.ts";
+import { zaehleAntwort, zaehleHeute } from "./zaehlen.ts";
 import {
   fdAustritt, fdNachpruefungAnlegen, fdPunktFalsch, fdPunktNurGut, fdPunktOriginalRichtig, fdPunktRichtig, merkeSeit,
   punktZiel,
@@ -66,7 +67,7 @@ export interface VerbuchOptionen {
   /** Wie in der alten App: manche Wege buchen bewusst NICHT ins Fehler-Deck. */
   keinFehlerDeck?: boolean;
   /** E3 (08.12.2026, PLAN_E3 §5): die Deck-Karte, fuer die diese Frage als Gegenstueck gezogen wurde
-      (`Zug.fuer`). Nur Üben gibt das weiter; alle anderen Wege buchen wie bisher. */
+      (`Zug.fuer`). Üben und die Übungsrunden (`Rundenlauf.tsx`) geben das weiter; alle anderen Wege buchen wie bisher. */
   deckFuer?: string | undefined;
   /** E3: schlaegt eine Pool-Frage nach (Wissenspunkt und Typ des Originals, `daten/laden.ts` `frageMitId`).
       Fehlt es, bucht das Deck wie vor E3 – der Kern bleibt ohne Pool rechenbar. Seit WP V5 (10.12.2026) geben es
@@ -81,13 +82,6 @@ export interface VerbuchOptionen {
 const NACHPRUEF_TYPEN: ReadonlySet<string> = new Set(["mc", "mehrfach", "mtf"]);
 /** A130 R4 (LS V2): so viele Antworten je Thema merkt `themaVerlauf`. */
 const THEMA_VERLAUF_LAENGE = 10;
-
-/** Zaehlt eine Antwort unter `schluessel` (Modul oder Feinthema). */
-function zaehle(statistik: Lernstand["statistik"], schluessel: string, korrekt: boolean): void {
-  const e = (statistik[schluessel] ??= { richtig: 0, gesamt: 0 });
-  e.gesamt++;
-  if (korrekt) e.richtig++;
-}
 
 /* --- Fehler-Deck ---
    ⚠️ M09 bekommt ein Erstintervall von 0 Tagen: eine falsch beantwortete Frage
@@ -255,18 +249,15 @@ export function verbuche(
   const s = jsonKopie(stand);
 
   /* --- Statistik je Modul und je Feinthema --- */
-  zaehle(s.statistik, frage.modul, korrekt);
-  zaehle(s.statistik, "T:" + frage.modul + ":" + frage.thema, korrekt);
+  zaehleAntwort(s, frage.modul, korrekt);
+  zaehleAntwort(s, "T:" + frage.modul + ":" + frage.thema, korrekt);
 
   /* --- die letzten 30 Antworten (Adaptivitaet) --- */
   const antworten = s.antworten;
   antworten.push({ richtig: korrekt });
   if (antworten.length > 30) antworten.shift();
 
-  /* --- Tageszaehler --- */
-  const tag = dayKey(jetzt);
-  const tage = s.dailyCounts;
-  tage[tag] = (tage[tag] || 0) + 1;
+  zaehleHeute(s, jetzt);
 
   /* A130: `geprueft` VOR dem Deck lesen – eine Frage, die gerade erst ins Deck kam (falsch), bekommt keine. */
   const ersterTreffer = korrekt && !s.fehlerDeck[frage.id];
@@ -356,7 +347,7 @@ export interface NeuUrteil {
 }
 
 function istNeuUrteil(x: unknown): x is NeuUrteil {
-  return istObjekt(x) && typeof x.anteil === "number" && Number.isFinite(x.anteil) && typeof x.offen === "boolean";
+  return istObjekt(x) && istEndlich(x.anteil) && typeof x.offen === "boolean";
 }
 
 /** Buchungsregel 2.7 fuer die neuen Typen.

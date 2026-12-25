@@ -33,7 +33,7 @@ function oeffne(id: string) {
   render(<App />);
 }
 
-beforeEach(() => { localStorage.clear(); cleanup(); history.replaceState(null, "", "#ueben"); });
+beforeEach(() => { localStorage.clear(); sessionStorage.clear(); cleanup(); history.replaceState(null, "", "#ueben"); });
 
 describe("Die Hilfe erscheint je Typ", () => {
   it("hotspot und zuordnung zeigen ihren Text, mc keinen", () => {
@@ -88,7 +88,7 @@ describe("Nicht in der Prüfungssimulation", () => {
   it("keine Frage im Lauf trägt eine Hilfe", async () => {
     const nutzer = userEvent.setup({ delay: null });
     render(<Buehne />);
-    const feld = screen.getByLabelText("Aufgaben insgesamt");
+    const feld = screen.getByLabelText("Fragen insgesamt");
     await nutzer.clear(feld);
     await nutzer.type(feld, "8");
     await nutzer.click(screen.getByRole("button", { name: "Prüfung starten" }));

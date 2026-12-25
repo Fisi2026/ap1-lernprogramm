@@ -7,7 +7,7 @@
       `fertig(o[2] === true, { keinFehlerDeck: o[2] === null })` — mit den drei
       Knoepfen true / null / false. */
 import { describe, it, expect } from "vitest";
-import { urteilAus, EIGENES_URTEIL } from "./verbuchen";
+import { urteilAus } from "./verbuchen";
 
 describe("Typen mit Maschinen-Urteil", () => {
   it("bucht ein true als richtig", () => {
@@ -36,10 +36,6 @@ describe("Typen mit Maschinen-Urteil", () => {
 });
 
 describe("Typen, bei denen der Mensch urteilt", () => {
-  it("kennt genau freitext und erklaeren", () => {
-    expect([...EIGENES_URTEIL].sort()).toEqual(["erklaeren", "freitext"]);
-  });
-
   it("bucht NICHT, solange keine Selbsteinschaetzung da ist", () => {
     expect(urteilAus("freitext", { text: "irgendwas" }, null)).toBeNull();
     expect(urteilAus("freitext", undefined, null)).toBeNull();

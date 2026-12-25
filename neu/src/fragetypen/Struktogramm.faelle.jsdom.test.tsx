@@ -101,7 +101,7 @@ describe("Struktogramm", () => {
     const block = { art: "anweisung", text: "Eingabe n", zweige: [] };
     render(<Stand frage={SUMME} gesperrt start={{ werte: { baum: [...(leseSoll(SUMME.soll) ?? []), block] } }} />);
     expect(screen.getByRole("status").textContent).toBe("0 von 5 Punkten");
-    expect(screen.getAllByRole("checkbox").length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("button", { name: /: trifft zu$/ }).length).toBeGreaterThan(0);
     expect(screen.getByText(/Überzählige oder falsch eingeordnete Blöcke: 1\./)).toBeTruthy();
   });
 

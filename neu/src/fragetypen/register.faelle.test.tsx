@@ -1,7 +1,7 @@
 // @ts-nocheck
 /* register: welche Komponente zeichnet welchen Typ, und welche Karte lässt sich auf die Eingabe ein. */
 import { describe, it, expect } from "vitest";
-import { eingabeFuer, wirkTyp, ZEICHNUNG_IST_EINGABE, FRAGETEXT_IST_EINGABE, EIGENES_URTEIL, URTEIL_IN_EINGABE } from "./register";
+import { eingabeFuer, wirkTyp, ZEICHNUNG_IST_EINGABE, FRAGETEXT_IST_EINGABE, URTEIL_IN_EINGABE } from "./register";
 import { MC, Mehrfach } from "./Auswahl";
 import { Dropdown } from "./Dropdown";
 import { Zuordnung } from "./Zuordnung";
@@ -56,9 +56,6 @@ describe("Mengen für die Karte", () => {
   });
   it("nur beim Lückentext ist der Fragetext die Eingabe", () => {
     expect([...FRAGETEXT_IST_EINGABE]).toEqual(["lueckentext"]);
-  });
-  it("freitext und erklären zeigen ihr Urteil selbst", () => {
-    expect([...EIGENES_URTEIL].sort()).toEqual(["erklaeren", "freitext"]);
   });
   it("dazu kommen genau die sieben neuen Typen", () => {
     expect([...URTEIL_IN_EINGABE].sort()).toEqual(

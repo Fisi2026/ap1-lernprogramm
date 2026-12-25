@@ -25,14 +25,63 @@
               "Redundanz",
               "redundant",
               "doppelt",
-              "Ausfall eines Switches",
-              "zweite"
+              "zweite übernimmt",
+              "zweiter übernimmt",
+              "andere übernimmt",
+              "anderer übernimmt",
+              "übernimmt der andere",
+              "springt ein",
+              "einspringen",
+              "einspringt",
+              "Ersatz",
+              "einer ausfällt",
+              "einer kaputt",
+              "einer defekt",
+              "Switch ausfällt",
+              "ein Switch kaputt",
+              "zweite Switch übernehmen",
+              "Gerätedefekt"
+            ],
+            [
+              "übernimmt",
+              "bringt nichts",
+              "hilft nicht",
+              "nützt nichts",
+              "wirkungslos",
+              "Ersatz",
+              "springt ein",
+              "kaputt",
+              "defekt",
+              "nur gegen",
+              "einspringen",
+              "einspringt",
+              "einer ausfällt",
+              "ein Switch ausfällt",
+              "wenn einer",
+              "eines einzelnen",
+              "einzelner Switch",
+              "nur bei Switches",
+              "nur bei den Switches",
+              "nur die Switches",
+              "nur vor",
+              "Geräteebene",
+              "nicht beim Strom",
+              "nicht für den Strom",
+              "wirkt nicht",
+              "nutzlos",
+              "sinnlos",
+              "aufgehoben",
+              "unwirksam",
+              "schützt Ausfall Switches",
+              "schützt Ausfall eines",
+              "durchgängig",
+              "dort alles doppelt"
             ]
           ]
         },
         {
           "id": "p2",
-          "text": "gemeinsame Stromversorgung: beide an derselben USV",
+          "text": "gemeinsame Stromversorgung: beide an derselben USV – ist deren Akku leer, fallen beide aus",
           "punkte": 1,
           "begriffe": [
             [
@@ -41,7 +90,53 @@
               "gemeinsame Stromversorgung",
               "gemeinsamen USV",
               "gleiche USV",
-              "eine USV"
+              "eine USV",
+              "selbe USV",
+              "selben USV",
+              "einer USV",
+              "einzige USV",
+              "einzigen USV",
+              "einzelnen USV",
+              "gleichen USV",
+              "gemeinsame USV",
+              "gleichen Stromquelle",
+              "gleiche Stromquelle",
+              "selben Stromquelle",
+              "dieselbe Stromquelle",
+              "derselben Stromquelle",
+              "eine Stromquelle",
+              "einer Stromquelle",
+              "teilen USV",
+              "beide USV",
+              "selben Strom"
+            ],
+            [
+              "Akku leer",
+              "USV leer",
+              "USV ausfällt",
+              "fällt die USV aus",
+              "USV defekt",
+              "USV kaputt",
+              "USV versagt",
+              "Strom ausfällt",
+              "Strom weg",
+              "ohne Strom",
+              "verlieren Strom",
+              "beide weg",
+              "beide betroffen",
+              "beide aus",
+              "gemeinsam aus",
+              "betrifft beide",
+              "trifft beide",
+              "Licht aus",
+              "Stromversorgung ausfällt",
+              "reißt beide",
+              "hilft nicht",
+              "hilft nichts",
+              "nützt nichts",
+              "bringt nichts",
+              "beide down",
+              "beide offline"
             ]
           ]
         },
@@ -54,7 +149,31 @@
               "Single Point of Failure",
               "SPOF",
               "einzelne Fehlerquelle",
-              "einzelne Komponente"
+              "einzelne Komponente",
+              "Schwachstelle",
+              "Schwachpunkt",
+              "einzelner Ausfallpunkt",
+              "einzelner Punkt",
+              "einziger Punkt",
+              "einzigen Punkt",
+              "Nadelöhr",
+              "alles hängt an",
+              "alles hängt davon",
+              "fällt alles aus",
+              "alles fällt aus",
+              "alles lahm",
+              "alles ausfällt",
+              "alles aus",
+              "einzige Fehlerquelle",
+              "Flaschenhals"
+            ],
+            [
+              "USV",
+              "Stromversorgung",
+              "Stromquelle",
+              "Notstrom",
+              "Strom",
+              "Akku"
             ]
           ]
         }
@@ -88,6 +207,7 @@
     "erklaerungKurz": "Die Core-Switches sind redundant, ihre gemeinsame USV aber nicht: Sie ist der Single Point of Failure, dessen Ausfall beide Switches gleichzeitig abschaltet.",
     "erklaerungLang": "Redundanz schützt nur gegen Ursachen, die nicht alle doppelten Komponenten zugleich treffen.\n• Redundanz: Zwei Core-Switches fangen den Defekt EINES Switches ab – der zweite übernimmt.\n• Gemeinsame Stromversorgung: Beide hängen an derselben USV; ist deren Akku leer, verlieren beide zugleich den Strom.\n• Single Point of Failure: Die eine USV ist die Komponente, deren Ausfall das ganze Netz stilllegt.\n• Abhilfe: zweite USV bzw. getrennte Stromkreise, Geräte mit zwei Netzteilen (A/B-Einspeisung).\nMerke: Redundanz ist nur so stark wie ihre gemeinsamen Abhängigkeiten.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "tipp": "Zeichne auf, wovon beide Core-Switches abhängen. Gegen welchen Ausfall hilft das zweite Gerät, gegen welchen nicht? Nutze alle drei Begriffe.",
     "wissenspunkt": {
       "id": "M03-redundanz",
       "naehe": "kern"
@@ -112,44 +232,169 @@
       "punkte": [
         {
           "id": "p1",
-          "text": "Aufgabe einer USV: Stromausfälle überbrücken, Begründung",
+          "text": "Aufgabe einer USV: Stromausfälle sofort aus dem Akku überbrücken, damit Server nicht abstürzen",
           "punkte": 1,
           "begriffe": [
             [
-              "überbrückt",
-              "überbrücken",
               "Akku",
               "Batterie",
               "unterbrechungsfrei",
+              "Spannungsschwankungen",
+              "Notstrom",
+              "Strom weg",
+              "Strom ausfällt",
+              "bei Stromausfall",
+              "Stromausfall weiter",
+              "Stromausfall weiterlaufen",
+              "puffert",
+              "Puffer",
+              "Netzteil gepuffert",
+              "weiter mit Strom",
+              "weiterhin mit Strom",
+              "Stromschwankungen",
+              "Spannungsspitzen",
+              "Überspannung",
+              "springt ein",
+              "Stromausfall überbrücken",
+              "Stromausfälle überbrücken",
+              "überbrückt kurze",
+              "Ausfälle überbrücken",
+              "Lücke überbrücken",
+              "Strom überbrücken"
+            ],
+            [
+              "abstürzen",
+              "Absturz",
+              "stürzen ab",
+              "laufen weiter",
+              "weiterlaufen",
+              "weiter laufen",
+              "sofort",
+              "unterbrechungsfrei",
+              "Datenverlust",
+              "Daten verloren",
+              "Daten kaputt",
+              "kurzzeitig",
+              "kurze Zeit",
+              "damit",
+              "sonst",
               "Spannungsschwankungen"
             ]
           ]
         },
         {
           "id": "p2",
-          "text": "Überbrückungszeit passend wählen, Begründung",
+          "text": "Überbrückungszeit: Akkukapazität so wählen, dass sie bis zum vollständigen Herunterfahren reicht",
           "punkte": 1,
           "begriffe": [
             [
-              "Überbrückungszeit",
               "Laufzeit",
               "Autonomiezeit",
               "Akkukapazität",
-              "Kapazität"
+              "Kapazität",
+              "Akkulaufzeit",
+              "Akkugröße",
+              "größere Akkus",
+              "größerer Akku",
+              "größeren Akku",
+              "stärkere Akkus",
+              "größere Batterie",
+              "wie lange",
+              "lange genug",
+              "halbe Stunde",
+              "länger durchhalten",
+              "Batterielaufzeit",
+              "Überbrückungszeit reicht",
+              "Überbrückungszeit mindestens",
+              "Überbrückungszeit länger",
+              "Überbrückungszeit lang genug",
+              "Überbrückungszeit Reserve",
+              "20 Minuten",
+              "30 Minuten",
+              "mindestens Minuten"
+            ],
+            [
+              "lange genug",
+              "reicht",
+              "reichen",
+              "ausreichen",
+              "Last",
+              "Reserve",
+              "Akku",
+              "Akkus",
+              "Akkukapazität",
+              "Kapazität",
+              "mindestens",
+              "so lange bis",
+              "passend",
+              "heruntergefahren sind"
             ]
           ]
         },
         {
           "id": "p3",
-          "text": "automatisches Herunterfahren der Server, Begründung",
+          "text": "automatisches Herunterfahren der Server per Signal der USV, verhindert Datenverlust",
           "punkte": 1,
           "begriffe": [
             [
               "herunterfahren",
               "Shutdown",
               "heruntergefahren",
+              "Shutdown-Software",
+              "runterfahren",
+              "runtergefahren",
+              "runterfährt",
+              "herunterfährt",
+              "automatisch ausschalten",
+              "geordnet ausschalten",
+              "sauber ausschalten",
+              "sauber ausgehen",
+              "automatisch abschalten",
+              "geordnet abschalten",
+              "sauber abschalten",
+              "kontrolliert abschalten",
+              "beendet ausschaltet",
+              "ordentlich ausschaltet",
+              "ordentlich beendet",
+              "von selbst ausschalten",
+              "von selbst aus",
+              "automatisch aus",
+              "Server ausgeschaltet",
+              "Rechner ausgeschaltet",
+              "Server ausschalten"
+            ],
+            [
+              "Datenverlust",
+              "Software",
+              "Programm",
+              "Signal",
+              "meldet",
               "Netzwerkkarte",
-              "Shutdown-Software"
+              "beschädigt",
+              "vor Ort",
+              "Restlaufzeit",
+              "kaputt",
+              "Daten verloren",
+              "keine Daten verloren",
+              "Daten beschädigt",
+              "Daten heil",
+              "Dateisystem",
+              "Datenbanken",
+              "offene Dateien",
+              "Dateien gespeichert",
+              "niemand da",
+              "ohne Personal",
+              "ohne Admin",
+              "bevor der Akku",
+              "bevor die Batterie",
+              "Akku leer",
+              "Akkustand",
+              "nachts niemand",
+              "schützt Daten",
+              "Daten erhalten",
+              "Dateien erhalten",
+              "Daten retten",
+              "Daten speichern"
             ]
           ]
         },
@@ -164,7 +409,59 @@
               "zweite USV",
               "zwei USV",
               "getrennte Stromkreise",
-              "A/B"
+              "A/B",
+              "zwei USVs",
+              "zwei getrennte USVs",
+              "zweite USVs",
+              "zweiten USV",
+              "zweites Netzteil",
+              "doppelte Netzteile",
+              "zwei Stromkreise",
+              "zwei Stromkreisen",
+              "zwei getrennten Stromkreisen",
+              "verschiedene Stromkreise",
+              "verschiedenen Stromkreisen",
+              "unterschiedliche Stromkreise",
+              "unterschiedlichen Stromkreisen",
+              "getrennten Stromkreisen",
+              "zwei Stromquellen",
+              "getrennte Stromquellen",
+              "zwei unabhängige",
+              "eigene USV",
+              "jeweils eine USV",
+              "je eine USV",
+              "separate USV",
+              "weitere USV",
+              "zusätzliche USV",
+              "verschiedene USVs",
+              "verschiedenen USVs",
+              "unterschiedliche USVs"
+            ],
+            [
+              "Single Point of Failure",
+              "SPOF",
+              "Netzteil",
+              "Netzteile",
+              "Stromkreis",
+              "Stromkreise",
+              "Stromquelle",
+              "Stromquellen",
+              "getrennt",
+              "unabhängig",
+              "andere weiter",
+              "andere übernimmt",
+              "eine ausfällt",
+              "einer ausfällt",
+              "eine kaputt",
+              "USV ausfällt",
+              "USV defekt",
+              "USV kaputt",
+              "falls eine",
+              "wenn eine",
+              "Ausfall einer",
+              "Ausfallsicherheit",
+              "A/B",
+              "einzelne Schwachstelle"
             ]
           ]
         }
@@ -206,6 +503,7 @@
     "erklaerungKurz": "Ein USV-Konzept klärt Aufgabe (sofort aus Akku überbrücken), Überbrückungszeit (bis zum sicheren Herunterfahren), automatisches Herunterfahren per Signal an die Server und eine redundante Einspeisung ohne Single Point of Failure.",
     "erklaerungLang": "Im Szenario versagte die USV an drei Stellen: zu kurze Laufzeit, kein Herunterfahren, nur eine USV.\n• Aufgabe: Die USV überbrückt Ausfälle und Schwankungen sofort aus Akkus, sodass nichts abstürzt.\n• Überbrückungszeit: hängt von Last und Akkukapazität ab und muss das Herunterfahren mit Reserve abdecken.\n• Herunterfahren: Die USV meldet per Netzwerkkarte oder USB an eine Shutdown-Software auf den Servern.\n• Redundanz: zwei USVs oder Stromkreise, Geräte mit zwei Netzteilen – je eines an jeder Quelle.\nMerke: Eine USV schützt nur, wenn sie lange genug hält UND die Server rechtzeitig sauber herunterfährt.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "tipp": "Gehe die vier Aspekte der Reihe nach durch: Was soll geschehen, und welcher Schaden aus dem Szenario wäre damit ausgeblieben?",
     "wissenspunkt": {
       "id": "M03-usv",
       "naehe": "kern"
@@ -246,8 +544,9 @@
       "Mit 25 % Reserve: 1.560 W · 1,25 = 1.950 W"
     ],
     "erklaerungKurz": "Erst alle Verbraucher addieren (1.560 W), dann mit 1,25 für die Reserve multiplizieren: 1.950 W.",
-    "erklaerungLang": "Die USV wird nach der Summe aller angeschlossenen Verbraucher plus Reserve dimensioniert.\n• Summe: 450 + 550 + 2 · 80 + 4 · 40 + 60 + 180 = 1.560 W\n• Mit 25 % Reserve: 1.560 W · 1,25 = 1.950 W\nMerke: Gleiche Geräte als Anzahl · Leistung ansetzen; die Reserve von 25 % ist der Faktor 1,25.",
+    "erklaerungLang": "Die USV wird nach der Summe aller angeschlossenen Verbraucher plus Reserve dimensioniert.\n• Summe: 450 + 550 + 2 · 80 + 4 · 40 + 60 + 180 = 1.560 W\n• Mit 25 % Reserve: 1.560 W · 1,25 = 1.950 W\n• Typischer Fehler: Wer die Switches nur je einmal zählt, erhält 1.360 W und damit 1.700 W statt 1.950 W.\nMerke: Gleiche Geräte als Anzahl · Leistung ansetzen; die Reserve von 25 % ist der Faktor 1,25.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "tipp": "Multipliziere zuerst die Leistung mit der Stückzahl, dann alles addieren. Die Reserve kommt zuletzt auf die gesamte Summe.",
     "wissenspunkt": {
       "id": "M03-usv",
       "naehe": "kern"
@@ -273,16 +572,55 @@
         [
           "beide Core-Switches",
           "beiden Core-Switches",
+          "beide Cores",
+          "beiden Cores",
+          "beide Core",
+          "beiden Core",
           "zwei Uplinks",
           "Dual-Homing",
-          "jeden Core-Switch"
+          "an beide",
+          "zwei Leitungen",
+          "zwei Kabel",
+          "doppelt angeschlossen",
+          "doppelt verkabelt",
+          "doppelt verbunden",
+          "doppelte Verbindungen",
+          "doppelte Kabel",
+          "doppelte Verkabelung",
+          "zweites Kabel",
+          "zweite Leitung",
+          "je ein Kabel",
+          "je eine Leitung",
+          "jeder Access zwei",
+          "Kabel jedem Core",
+          "Uplink jedem Core",
+          "Leitung jedem Core"
         ],
         [
-          "zweiter Core-Switch",
-          "zwei Core-Switches",
-          "redundante Komponenten",
           "Stack",
-          "redundante Netzteile"
+          "redundante Netzteile",
+          "zwei Netzteile",
+          "gleich stark",
+          "gleichwertig",
+          "gleichwertige",
+          "baugleich",
+          "baugleiche",
+          "gesamte Last",
+          "ganze Last",
+          "Last allein",
+          "allein tragen",
+          "allein schaffen",
+          "Hauptswitch alleine übernehmen",
+          "schafft alleine",
+          "doppelte Netzteile",
+          "Ersatzgerät",
+          "zwei gleiche",
+          "anderer übernimmt",
+          "andere übernimmt",
+          "zweite übernimmt",
+          "beide aktiv",
+          "doppelt vorhanden",
+          "großen allein"
         ],
         [
           "Spanning Tree",
@@ -290,7 +628,23 @@
           "STP",
           "VRRP",
           "HSRP",
-          "automatisch"
+          "selbstständig",
+          "von selbst",
+          "von allein",
+          "ohne Eingriff",
+          "selbsttätig",
+          "LACP",
+          "ohne Admin",
+          "ohne dass jemand",
+          "übernimmt sofort",
+          "merkt selbst",
+          "Failover",
+          "schaltet selbst",
+          "schaltet automatisch",
+          "automatisch frei",
+          "automatisch übernimmt",
+          "sekundenschnell",
+          "Sekunden"
         ]
       ],
       "kuer": [
@@ -304,6 +658,7 @@
     "erklaerungKurz": "Jeder Access-Switch bekommt je einen Uplink zu beiden Core-Switches, die Core-Switches sind gleichwertig und untereinander mehrfach verbunden, und Spanning Tree, Link-Bündelung und Gateway-Redundanz schalten automatisch um.",
     "erklaerungLang": "Redundanz braucht drei Ebenen: Wege, Geräte und eine Umschaltung ohne Handarbeit.\n• Wege: Dual-Homing – jeder Access-Switch hängt an BEIDEN Core-Switches; die Cores verbindet ein Leitungsbündel.\n• Geräte: zwei Core-Switches, von denen jeder die volle Last allein trägt, mit redundanten Netzteilen.\n• Umschaltung: Spanning Tree gibt blockierte Ersatzwege frei, LACP nutzt die verbleibenden Leitungen.\n• Gateway: VRRP bzw. HSRP lässt den zweiten Core-Switch die Gateway-Adresse übernehmen.\nMerke: Ohne zweiten Uplink je Access-Switch nützt der zweite Core-Switch nichts.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "tipp": "Zeichne das Netz und streiche einen Core-Switch durch. Welche Wege, welche Geräte und welcher Automatismus fehlen, damit alle weiterarbeiten?",
     "wissenspunkt": {
       "id": "M03-redundanz",
       "naehe": "kern"
@@ -332,7 +687,6 @@
           "punkte": 1,
           "begriffe": [
             [
-              "unzureichend",
               "nicht ausreichend",
               "ungenügend",
               "mangelhaft",
@@ -341,7 +695,58 @@
               "nicht redundant",
               "ungeeignet",
               "Single Point of Failure",
-              "SPOF"
+              "SPOF",
+              "nicht gut",
+              "nicht sicher",
+              "unsicher",
+              "nicht optimal",
+              "nicht sinnvoll",
+              "riskant",
+              "kritisch",
+              "problematisch",
+              "bringt nichts",
+              "nutzt nichts",
+              "nützt nichts",
+              "wirkungslos",
+              "reicht nicht",
+              "reicht nicht aus",
+              "beide fallen aus",
+              "fallen beide aus",
+              "fallen beide",
+              "beide weg",
+              "beide betroffen",
+              "geht gar nichts",
+              "einzelner Ausfallpunkt",
+              "keine echte Redundanz",
+              "keine richtige Redundanz",
+              "keine vollständige Redundanz",
+              "Redundanz aufgehoben",
+              "einzige Fehlerquelle",
+              "gemeinsame Fehlerquelle",
+              "nichts gewonnen",
+              "derselben Quelle",
+              "gleichen Quelle",
+              "gleiche Quelle",
+              "selbe Stromquelle",
+              "dann alles steht",
+              "steht alles still",
+              "alles tot",
+              "komplettes Netz weg",
+              "ganze Netz weg",
+              "ganze Netz aus",
+              "alles offline",
+              "Totalausfall",
+              "komplett ausfallen",
+              "hängen gleichen Strom",
+              "abhängig vom gleichen Strom",
+              "ist schlecht",
+              "schlechte Lösung",
+              "schlecht gelöst",
+              "schlecht umgesetzt",
+              "unzureichend",
+              "Redundanz fehlt",
+              "beide aus",
+              "Bewertung schlecht"
             ]
           ]
         },
@@ -351,12 +756,73 @@
           "punkte": 1,
           "begriffe": [
             [
+              "redundante Stromversorgung",
               "zwei USV",
               "zweite USV",
               "getrennte Stromkreise",
               "zwei Netzteile",
-              "redundante Stromversorgung",
-              "A/B"
+              "A/B",
+              "eigene USV",
+              "jeweils eine USV",
+              "separate USV",
+              "getrennte USV",
+              "verschiedene USV",
+              "unterschiedliche USV",
+              "weitere USV",
+              "zusätzliche USV",
+              "zwei USVs",
+              "zwei separate USV",
+              "eigene Stromquelle",
+              "eigene Stromversorgung",
+              "eigener Stromkreis",
+              "eigenen Stromkreis",
+              "separate Stromversorgung",
+              "separate Stromkreise",
+              "getrennte Stromversorgung",
+              "getrennte Stromquellen",
+              "getrennt Strom versorgen",
+              "verschiedene Stromkreise",
+              "verschiedene Stromquellen",
+              "verschiedene Stromanschlüsse",
+              "unterschiedliche Stromkreise",
+              "unterschiedliche Stromquellen",
+              "unterschiedliche Sicherungen",
+              "verschiedene Sicherungen",
+              "zwei Stromkreise",
+              "zwei Stromquellen",
+              "zwei Stromanschlüsse",
+              "zweiter Stromkreis",
+              "zweite Stromquelle",
+              "zweites Netzteil",
+              "redundante Netzteile",
+              "Stromversorgung doppelt",
+              "Stromversorgung trennen",
+              "Stromversorgung aufteilen",
+              "anderen Stromkreis",
+              "Notstromaggregat",
+              "zwei verschiedene Steckdosen",
+              "auf zwei Phasen",
+              "Dieselgenerator",
+              "je eine USV",
+              "jeder seine USV",
+              "jeden Switch eigene",
+              "getrennt absichern",
+              "einzeln absichern",
+              "zwei getrennte Stromversorgungen",
+              "zwei unabhängige Stromversorgungen",
+              "unabhängige Stromversorgung",
+              "zweite Stromversorgung einbauen",
+              "zweite Stromversorgung anschließen",
+              "zweite Stromversorgung installieren",
+              "zweite Stromversorgung nutzen",
+              "zweite unabhängige Stromversorgung",
+              "zusätzliche Stromversorgung",
+              "verschiedene Stromversorgungen",
+              "unterschiedliche Stromversorgungen",
+              "andere Stromversorgung",
+              "USV für jeden",
+              "pro Switch eine USV",
+              "Stromversorgung verwenden"
             ]
           ]
         }
@@ -420,26 +886,78 @@
     "schluesselbegriffe": {
       "pflicht": [
         [
-          "Schleife",
-          "Loop",
-          "Schleifen"
-        ],
-        [
           "Broadcast-Sturm",
           "Broadcaststurm",
           "Broadcast Storm",
-          "kreisen"
+          "kreisen",
+          "überlastet",
+          "überlasten",
+          "Überlastung",
+          "Netz lahm",
+          "legt lahm",
+          "lahmgelegt",
+          "Netz zusammenbricht",
+          "bricht zusammen",
+          "Netz verstopft",
+          "verstopft",
+          "geht nichts mehr",
+          "unendlich",
+          "vervielfältigt",
+          "immer mehr Pakete",
+          "Broadcasts kreisen",
+          "Broadcasts endlos",
+          "Broadcasts immer wieder",
+          "Pakete endlos",
+          "Flut",
+          "Schleife entsteht",
+          "Schleifen entstehen",
+          "im Kreis",
+          "endlos",
+          "Dauerschleife",
+          "Loop",
+          "MAC-Flattern",
+          "MAC-Tabelle",
+          "Broadcastflut"
         ],
         [
           "Spanning Tree",
           "STP",
-          "RSTP"
+          "RSTP",
+          "Spanningtree",
+          "MSTP"
         ],
         [
           "blockiert",
           "blockieren",
           "abschalten",
-          "deaktiviert"
+          "deaktiviert",
+          "schaltet ab",
+          "schaltet ein ab",
+          "sperrt",
+          "gesperrt",
+          "sperren",
+          "legt still",
+          "stillgelegt",
+          "schaltet Leitungen",
+          "schaltet Verbindung ab",
+          "schaltet Verbindungen ab",
+          "deaktivieren",
+          "nur ein Weg",
+          "schaltet doppelte",
+          "Standby",
+          "macht zu",
+          "schaltet aus",
+          "abgeschaltet",
+          "schleifenfrei",
+          "geblockt",
+          "blocken",
+          "blockt",
+          "verhindert Loops",
+          "verhindert Schleifen",
+          "Ersatzweg",
+          "Ersatzverbindung",
+          "macht dicht",
+          "Weg dicht"
         ]
       ],
       "kuer": [
@@ -453,6 +971,7 @@
     "erklaerungKurz": "Redundante Leitungen bilden Schleifen: Broadcasts kreisen endlos (Broadcast-Sturm), MAC-Tabellen flattern. Das Spanning Tree Protocol blockiert redundante Ports logisch und gibt sie bei Ausfall frei.",
     "erklaerungLang": "Switches leiten Broadcasts an alle Ports weiter – in einer Schleife kommen sie immer wieder an.\n• Problem: Ethernet-Frames haben keine Lebensdauer (TTL); sie kreisen und vervielfachen sich – Broadcast-Sturm.\n• Folge: Dieselbe MAC-Adresse taucht an wechselnden Ports auf (MAC-Flattern), das Netz ist überlastet.\n• Protokoll: Spanning Tree (STP, IEEE 802.1D) bzw. Rapid Spanning Tree (RSTP).\n• Aufgabe: Es blockiert redundante Ports logisch zu einem schleifenfreien Baum und gibt sie bei Ausfall frei.\nMerke: Redundante Kabel ja – aber nur mit Spanning Tree.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "tipp": "Verfolge ein Paket an alle durch zwei Switches, die doppelt verbunden sind. Was geschieht mit ihm, und wie ließe sich das verhindern?",
     "wissenspunkt": {
       "id": "M03-redundanz",
       "naehe": "kern"
@@ -471,12 +990,12 @@
     "gebiet": "A2",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "Bei der Hollmann Gerätebau GmbH sind die beiden Core-Switches im Serverraum über zwei Leitungen verbunden, und jeder Access-Switch hat zu jedem Core-Switch eine Leitung. Beide Core-Switches hängen an der einzigen USV des Serverraums. Welche Komponente ist in diesem Aufbau der Single Point of Failure?",
+    "frage": "Bei der Hollmann Gerätebau GmbH sind die beiden Core-Switches im Serverraum über zwei Leitungen verbunden, und jeder Access-Switch hat zu jedem Core-Switch eine Leitung. Im Serverraum steht eine USV, die beide Core-Switches versorgt. Welche Komponente ist in diesem Aufbau der Single Point of Failure?",
     "optionen": [
       "Die zentrale USV, weil ihr Ausfall beide Core-Switches zugleich abschaltet",
       "Jeder einzelne Core-Switch, weil an ihm alle Access-Switches gemeinsam hängen",
       "Das Management-VLAN, weil ohne es keine Frames zwischen den Switches fließen",
-      "Jeder Access-Switch, weil sein Ausfall das gesamte Firmennetz lahmlegt"
+      "Ein Access-Switch, weil sein Ausfall das gesamte Firmennetz lahmlegt"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -506,7 +1025,7 @@
     "gebiet": "A2",
     "typ": "rechenweg",
     "schwierigkeit": 3,
-    "frage": "Die Ostwald Laborbedarf GmbH plant eine USV für ihren Serverraum: zwei Server mit je 350 W, zwei Core-Switches mit je 75 W, vier Access-Switches mit je 30 W, eine Firewall mit 50 W und ein NAS mit 180 W. Berechne die gesamte Leistungsaufnahme, die Mindestleistung mit 25 % Reserve und die Scheinleistung in VA bei einem Leistungsfaktor von 0,8.",
+    "frage": "Die Ostwald Laborbedarf GmbH plant eine USV für ihren Serverraum: zwei Server mit je 350 W, zwei Core-Switches mit je 75 W, vier Access-Switches mit je 30 W, eine Firewall mit 50 W und ein NAS mit 180 W. Berechne die gesamte Leistungsaufnahme, die Mindestleistung mit 25 % Reserve und die dafür nötige Scheinleistung in VA bei einem Leistungsfaktor von 0,8.",
     "einheit": "VA",
     "zwischen": [
       {
@@ -536,8 +1055,9 @@
       "Scheinleistung: 1.500 W / 0,8 = 1.875 VA"
     ],
     "erklaerungKurz": "1.200 W Summe, mit Reserve 1.500 W, durch den Leistungsfaktor 0,8 ergibt 1.875 VA.",
-    "erklaerungLang": "USVs werden in Voltampere (Scheinleistung) angegeben; Watt werden über den Leistungsfaktor umgerechnet.\n• Summe: 2 · 350 + 2 · 75 + 4 · 30 + 50 + 180 = 1.200 W\n• Mit 25 % Reserve: 1.200 W · 1,25 = 1.500 W\n• Scheinleistung: 1.500 W / 0,8 = 1.875 VA\nMerke: VA = W / Leistungsfaktor – der Leistungsfaktor ist kleiner als 1, also ist die Scheinleistung größer als die Wirkleistung.",
+    "erklaerungLang": "USVs werden in Voltampere (Scheinleistung) angegeben; Watt werden über den Leistungsfaktor umgerechnet.\n• Summe: 2 · 350 + 2 · 75 + 4 · 30 + 50 + 180 = 1.200 W\n• Mit 25 % Reserve: 1.200 W · 1,25 = 1.500 W\n• Scheinleistung: 1.500 W / 0,8 = 1.875 VA\n• Typischer Fehler: Wer mit 0,8 malnimmt statt zu teilen, erhält 1.200 VA statt 1.875 VA.\nMerke: VA = W / Leistungsfaktor – ist der Leistungsfaktor kleiner als 1, ist die Scheinleistung größer als die Wirkleistung; bei 1 sind beide gleich.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "tipp": "Leistung mal Stückzahl, alles addieren, dann die Reserve aufschlagen. Zum Schluss gilt: Wirkleistung = Scheinleistung mal Leistungsfaktor.",
     "wissenspunkt": {
       "id": "M03-usv",
       "naehe": "kern"
@@ -569,6 +1089,14 @@
       0,
       1,
       2
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Ein Notstromaggregat braucht einige Sekunden zum Anlaufen. Diese Lücke muss die USV überbrücken.",
+      "Akkus altern unbemerkt. Ohne regelmäßigen Test fällt das erst beim nächsten Stromausfall auf.",
+      "Mehr Last verkürzt die Überbrückungszeit. Dann bleibt den Servern noch weniger Zeit zum Herunterfahren."
     ],
     "erklaerungKurz": "Shutdown-Software mit Signal der USV, eine an Last und Herunterfahrzeit angepasste Überbrückungszeit und eine zweite USV für Geräte mit zwei Netzteilen.",
     "erklaerungLang": "Ein USV-Konzept muss Laufzeit, Herunterfahren und Redundanz abdecken.\n• Shutdown-Software: wertet die Meldung der USV-Netzwerkkarte aus und fährt rechtzeitig herunter.\n• Überbrückungszeit: nach Last und benötigter Zeit zum Herunterfahren bemessen.\n• Zweite USV: Geräte mit zwei Netzteilen an zwei Quellen beseitigen den Single Point of Failure.\n• Falsch: Ein Notstromaggregat braucht Anlaufzeit, Akkus müssen regelmäßig getestet werden, Arbeitsplätze überlasten die Server-USV.\nMerke: Laufzeit, Herunterfahren, Redundanz – die drei Säulen des USV-Konzepts.",
@@ -607,8 +1135,9 @@
       "Eine Reserve ist sinnvoll, eine Pflicht zur halben Auslastung gibt es nicht."
     ],
     "erklaerungKurz": "Wirkleistung = Scheinleistung × Leistungsfaktor = 2000 × 0,8 = 1600 W – zu wenig für 1950 W.",
-    "erklaerungLang": "Auf USVs steht meist die Scheinleistung in Voltampere, die Last wird in Watt gerechnet.\n• Umrechnung: W = VA × Leistungsfaktor, also 2000 VA × 0,8 = 1600 W.\n• 1600 W < 1950 W: Die USV wäre überlastet.\n• Nötig wären mindestens 1950 W ÷ 0,8 ≈ 2438 VA.\nMerke: Die VA-Angabe ist immer größer als die nutzbare Leistung in Watt.",
+    "erklaerungLang": "Auf USVs steht meist die Scheinleistung in Voltampere, die Last wird in Watt gerechnet.\n• Umrechnung: W = VA × Leistungsfaktor, also 2000 VA × 0,8 = 1600 W.\n• 1600 W < 1950 W: Die USV wäre überlastet.\n• Nötig wären mindestens 1950 W ÷ 0,8 ≈ 2438 VA.\nMerke: Die VA-Angabe ist nie kleiner als die nutzbare Leistung in Watt; gleich sind beide nur beim Leistungsfaktor 1.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "tipp": "Vergleiche, was die USV nutzbar liefert, mit der Last. Formel: Leistung in Watt = Scheinleistung mal Leistungsfaktor.",
     "wissenspunkt": {
       "id": "M03-usv",
       "naehe": "kern"
@@ -627,7 +1156,7 @@
     "gebiet": "B2",
     "typ": "zuordnung",
     "schwierigkeit": 3,
-    "frage": "Ordnen Sie jeder Bauart der unterbrechungsfreien Stromversorgung ihre Arbeitsweise zu.",
+    "frage": "Ordnen Sie jeder Technik zum Schutz vor Stromausfall ihre Arbeitsweise zu.",
     "paare": [
       [
         "Offline-USV (VFD)",
@@ -643,15 +1172,16 @@
       ],
       [
         "Notstromaggregat",
-        "Generator, der nach einer Anlaufzeit auch stundenlange Ausfälle überbrückt"
+        "Überbrückt auch stundenlange Ausfälle, liefert aber erst nach einer Anlaufzeit Strom"
       ]
     ],
     "extra": [
-      "Überspannungsschutz – leitet Spannungsspitzen ab, hat aber keinen Akku"
+      "Begrenzt kurze Spannungsspitzen und leitet sie zur Erde ab"
     ],
     "erklaerungKurz": "Offline (VFD) schaltet erst bei Ausfall um, Line-Interactive (VI) regelt zusätzlich die Spannung, Online (VFI) wandelt dauernd doppelt und hat keine Umschaltzeit; ein Notstromaggregat überbrückt lange Ausfälle nach Anlauf.",
-    "erklaerungLang": "Die Bauarten unterscheiden sich darin, wie stark die Last vom Stromnetz entkoppelt ist.\n• Offline-USV (VFD): Last am Netz, bei Ausfall Umschaltung auf Akku (wenige Millisekunden) – Arbeitsplätze.\n• Line-Interactive (VI): wie Offline, gleicht aber Über- und Unterspannung aus – kleine Server.\n• Online-USV (VFI, Doppelwandler): Last hängt dauernd am Wechselrichter, keine Umschaltzeit – Serverraum.\n• Notstromaggregat: Generator mit Anlaufzeit, wird mit einer USV kombiniert.\nMerke: Für Server die Online-USV (VFI) – sie hat keine Umschaltzeit.",
+    "erklaerungLang": "Die USV-Bauarten unterscheiden sich darin, wie stark die Last vom Stromnetz entkoppelt ist.\n• Offline-USV (VFD): Last am Netz, bei Ausfall Umschaltung auf Akku (wenige Millisekunden) – Arbeitsplätze.\n• Line-Interactive (VI): wie Offline, gleicht aber Über- und Unterspannung aus – kleine Server.\n• Online-USV (VFI, Doppelwandler): Last hängt dauernd am Wechselrichter, keine Umschaltzeit – Serverraum.\n• Notstromaggregat: keine USV, sondern ein Generator mit Anlaufzeit; wird mit einer USV kombiniert.\nMerke: Für Server die Online-USV (VFI) – sie hat keine Umschaltzeit.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "tipp": "Verfolge bei jeder Technik den Weg des Stroms zum Gerät: im Normalbetrieb und im Moment des Ausfalls. Eine Beschreibung bleibt übrig.",
     "wissenspunkt": {
       "id": "M03-redundanz",
       "naehe": "rand"
@@ -670,9 +1200,9 @@
     "gebiet": "B2",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Bei der Hollmann Gerätebau GmbH fällt während einer Wartung Core-Switch 1 aus. Jeder Access-Switch hat je eine Leitung zu beiden Core-Switches, und auf allen Switches läuft das Spanning Tree Protocol. Was sorgt dafür, dass die Abteilungen ohne Eingriff weiterarbeiten können?",
+    "frage": "Bei der Hollmann Gerätebau GmbH fällt während einer Wartung Core-Switch 1 aus. Jeder Access-Switch hat je eine Leitung zu beiden Core-Switches, und auf allen Switches läuft das Spanning Tree Protocol; im Normalbetrieb geht der Verkehr über Core-Switch 1. Was sorgt dafür, dass die Abteilungen ohne Eingriff weiterarbeiten können?",
     "optionen": [
-      "Spanning Tree gibt den bisher blockierten Uplink zum Core-Switch 2 automatisch frei",
+      "Der bisher blockierte Uplink jedes Access-Switches zu Core-Switch 2 wird automatisch freigegeben",
       "Die Access-Switches bauen über ihre zwei Uplinks gezielt eine Schleife zum Ersatzweg auf",
       "Die Access-Switches lernen die MAC-Adressen über VRRP neu und schalten so auf Core-Switch 2 um",
       "Die USV überbrückt den Ausfall, bis Core-Switch 1 nach der Wartung wieder läuft"
@@ -687,6 +1217,7 @@
     "erklaerungKurz": "Spanning Tree hatte die Uplinks zum zweiten Core-Switch blockiert und gibt sie nach dem Ausfall automatisch frei.",
     "erklaerungLang": "Doppelte Uplinks sind im Normalbetrieb teilweise blockiert, damit keine Schleife entsteht.\n• Fällt Core-Switch 1 aus, berechnet Spanning Tree den Baum neu und gibt den Ersatzweg frei.\n• Mit RSTP dauert das wenige Sekunden, ohne Eingriff des Administrators.\n• Umstecken per Hand wäre gerade keine automatische Umschaltung.\nMerke: Spanning Tree = Ersatzweg liegt bereit, ist blockiert und wird im Fehlerfall frei.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "tipp": "Überlege, was mit den doppelten Leitungen im Normalbetrieb passiert und warum. Was ändert sich daran, wenn ein Weg wegfällt?",
     "wissenspunkt": {
       "id": "M03-redundanz",
       "naehe": "kern"
@@ -715,7 +1246,7 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "In Reihe hängt alles weiter an der ersten USV: Fällt sie aus, ist auch die zweite ohne Strom – der Single Point of Failure bleibt.",
+      "In Reihe hängen beide Switches an der hinteren USV: Fällt sie aus, sind beide zugleich ohne Strom – der Single Point of Failure bleibt.",
       "Bei Stromausfall fällt dieser Switch sofort aus; Redundanz besteht nur gegen den USV-Defekt.",
       "Mehr Leistung ändert nichts daran, dass es nur EINE USV gibt."
     ],
@@ -779,7 +1310,7 @@
     "paare": [
       [
         "Spanning Tree (STP/RSTP)",
-        "verhindert Schleifen, indem redundante Switch-Ports logisch blockiert werden"
+        "verhindert Schleifen, indem redundante Switchports logisch blockiert werden"
       ],
       [
         "Link Aggregation (LACP)",
@@ -795,7 +1326,7 @@
       ],
       [
         "Redundante Netzteile",
-        "versorgen ein Gerät weiter, wenn ein Netzteil oder Stromkreis ausfällt"
+        "hält ein Gerät in Betrieb, obwohl einer seiner Stromkreise ausfällt"
       ]
     ],
     "extra": [
@@ -804,6 +1335,7 @@
     "erklaerungKurz": "Spanning Tree verhindert Schleifen, LACP bündelt Leitungen, Stacking macht mehrere Switches zu einem, VRRP/HSRP sichert das Gateway, redundante Netzteile sichern die Stromzufuhr eines Geräts.",
     "erklaerungLang": "Jedes Verfahren schützt eine andere Ebene des Netzes.\n• Spanning Tree (STP/RSTP): Schleifenvermeidung durch logisch blockierte Ports.\n• Link Aggregation (LACP): mehrere Leitungen als eine – mehr Bandbreite und Ausfallschutz einer Leitung.\n• Stacking: mehrere Switches als ein Gerät mit gemeinsamer Verwaltung.\n• VRRP/HSRP: virtuelle Gateway-Adresse, die ein zweiter Router bzw. L3-Switch übernimmt.\n• Redundante Netzteile: Gerät läuft weiter, wenn ein Netzteil oder ein Stromkreis ausfällt.\nMerke: Wege (STP, LACP), Geräte (Stack), Gateway (VRRP), Strom (Netzteile).",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "tipp": "Frage bei jedem Verfahren, welchen Ausfall oder Fehler es abfängt und auf welcher Ebene es wirkt. Eine Aufgabe gehört zu keinem Verfahren.",
     "wissenspunkt": {
       "id": "M03-redundanz",
       "naehe": "kern"
@@ -839,6 +1371,7 @@
     "erklaerungKurz": "Ein Gateway-Redundanzprotokoll wie VRRP oder HSRP: Beide Core-Switches teilen sich eine virtuelle Gateway-Adresse, die bei Ausfall Core-Switch 2 übernimmt.",
     "erklaerungLang": "Die Clients kennen nur EINE Gateway-Adresse – sie muss auf einem anderen Gerät weiterleben.\n• VRRP/HSRP: 192.168.10.1 wird virtuell; aktiv ist Core 1, Core 2 übernimmt bei Ausfall.\n• Clients merken nichts, ihre Konfiguration bleibt gleich.\n• Spanning Tree schaltet Wege auf Schicht 2 um, keine Gateway-Adressen.\n• Eine kürzere Lease-Zeit hilft nicht, solange es kein zweites Gateway gibt.\nMerke: Gateway-Redundanz = virtuelle IP, die zwischen zwei Geräten wandert.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "tipp": "Überlege, wozu die Rechner das Standardgateway brauchen, auf welchem Gerät es liegt und was dessen Ausfall für sie bedeutet.",
     "wissenspunkt": {
       "id": "M03-redundanz",
       "naehe": "kern"
@@ -892,7 +1425,7 @@
     "gebiet": "A2",
     "typ": "szenario2",
     "schwierigkeit": 3,
-    "frage": "Bei der Hollmann Gerätebau GmbH fällt der Strom für 20 Minuten aus. Nach etwa 15 Minuten ist der Akku der einzigen USV leer: Beide Core-Switches gehen gleichzeitig aus, obwohl sie redundant über zwei Leitungen verbunden sind.",
+    "frage": "Bei der Hollmann Gerätebau GmbH fällt im Serverraum die USV durch einen Defekt aus. Beide Core-Switches gehen gleichzeitig aus, obwohl sie redundant über zwei Leitungen verbunden sind.",
     "schritt1": {
       "frage": "Warum hat die Redundanz der Core-Switches den Ausfall nicht verhindert?",
       "optionen": [
@@ -912,13 +1445,14 @@
       "loesungIndex": 0
     },
     "feedback1": [
-      "Richtig: Beide redundanten Switches hängen an derselben Quelle. Ist sie leer, fallen beide zugleich aus.",
+      "Richtig: Beide redundanten Switches hängen an derselben Quelle. Fällt sie aus, sind beide zugleich ohne Strom.",
       "Falsch: Die Leitungen waren gar nicht das Problem – beide Switches hatten keinen Strom mehr.",
       "Falsch: Selbst mit eigener USV der Access-Switches wären die Core-Switches ausgefallen."
     ],
     "erklaerungKurz": "Die gemeinsame USV ist der Single Point of Failure. Abhilfe: zweite USV, jeder Core-Switch mit je einem Netzteil an jeder USV.",
-    "erklaerungLang": "Redundanz scheitert, wenn eine gemeinsame Abhängigkeit alle Kopien zugleich trifft.\n• Ursache: Beide Core-Switches hängen an derselben USV – ein Single Point of Failure.\n• Die zwei Leitungen schützen nur vor dem Ausfall einer Leitung, nicht vor Stromausfall.\n• Abhilfe: zweite USV und A/B-Einspeisung über die zwei Netzteile jedes Core-Switches.\n• Ergänzend: Shutdown-Software, damit die Server vor Akku-Ende sauber herunterfahren.\nMerke: Erst die gemeinsame Abhängigkeit finden, dann sie verdoppeln.",
+    "erklaerungLang": "Redundanz scheitert, wenn eine gemeinsame Abhängigkeit alle Kopien zugleich trifft.\n• Ursache: Beide Core-Switches hängen an derselben USV – ein Single Point of Failure.\n• Die zwei Leitungen schützen nur vor dem Ausfall einer Leitung, nicht vor dem Ausfall der USV.\n• Abhilfe: zweite USV und A/B-Einspeisung über die zwei Netzteile jedes Core-Switches.\n• Server herunterfahren schützt Daten bei langem Stromausfall, ändert aber nichts an der gemeinsamen USV.\nMerke: Erst die gemeinsame Abhängigkeit finden, dann sie verdoppeln.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "tipp": "Zeichne auf, woher der Strom für jeden Core-Switch kommt. Prüfe dann bei jeder Maßnahme, ob sie genau daran etwas ändert.",
     "wissenspunkt": {
       "id": "M03-redundanz",
       "naehe": "kern"
@@ -937,7 +1471,7 @@
     "gebiet": "B2",
     "typ": "szenario2",
     "schwierigkeit": 3,
-    "frage": "Die IT der Hollmann Gerätebau GmbH schließt den Access-Switch der Fertigung zusätzlich an Core-Switch 2 an. Auf diesem Access-Switch ist das Spanning Tree Protocol versehentlich abgeschaltet. Minuten später ist das ganze Netz durch Dauerlast lahmgelegt.",
+    "frage": "Die IT der Hollmann Gerätebau GmbH schließt den Access-Switch der Fertigung, der bisher nur an Core-Switch 1 hängt, zusätzlich an Core-Switch 2 an. Die beiden Core-Switches sind miteinander verbunden. Die Konfiguration der Switches prüft sie vorher nicht. Minuten später ist das ganze Netz durch Dauerlast lahmgelegt.",
     "schritt1": {
       "frage": "Was ist passiert?",
       "optionen": [
@@ -959,11 +1493,12 @@
     "feedback1": [
       "Richtig: Zwei Wege zwischen denselben Switches ergeben ohne Spanning Tree eine Schleife – Broadcast-Sturm.",
       "Falsch: Jeder Uplink hat seinen eigenen Port; Bandbreite wird nicht geteilt.",
-      "Falsch: Die MAC-Tabelle lässt sich nicht abschalten; sie flattert nur durch die Schleife."
+      "Falsch: Die MAC-Tabelle ist weiter aktiv; ihre Einträge springen durch die Schleife ständig zwischen den Ports."
     ],
-    "erklaerungKurz": "Der zweite Uplink hat eine Schleife gebildet, Broadcasts kreisen (Broadcast-Sturm). Spanning Tree einschalten: Ein Uplink wird blockiert und erst bei Ausfall frei.",
+    "erklaerungKurz": "Der zweite Uplink hat ohne aktives Spanning Tree eine Schleife gebildet, Broadcasts kreisen (Broadcast-Sturm). Spanning Tree einschalten: Ein Uplink wird blockiert und erst bei Ausfall frei.",
     "erklaerungLang": "Ein zweiter Uplink ohne Spanning Tree ist eine Schleife.\n• Access – Core 1 – Core 2 – Access: Broadcasts laufen im Kreis und vervielfachen sich.\n• MAC-Tabellen flattern, die Last steigt bis zum Stillstand.\n• Spanning Tree blockiert einen der beiden Uplinks logisch und gibt ihn frei, wenn der andere ausfällt.\nMerke: Redundanter Uplink nur mit Spanning Tree.",
     "verweis": "Modul 03, Abschnitt 3.1 – Netzwerkredundanz und USV",
+    "tipp": "Zeichne die Verbindungen zwischen den Switches vor und nach dem Umbau. Welchen Weg kann ein Rundruf an alle jetzt nehmen?",
     "wissenspunkt": {
       "id": "M03-redundanz",
       "naehe": "kern"
@@ -1043,10 +1578,29 @@
             ],
             [
               "Datenverlust",
-              "verlorene Daten",
-              "Daten verloren",
               "Zeitspanne",
-              "Sicherung"
+              "Daten weg",
+              "Daten verlieren",
+              "Daten verliert",
+              "Datenmenge",
+              "wie alt",
+              "wie viele Daten",
+              "wie viel Daten",
+              "zuletzt gesichert",
+              "Datenstand",
+              "verloren gehen darf",
+              "maximal Daten verloren",
+              "Zeitraum Daten",
+              "wie häufig",
+              "wie oft",
+              "Datenstands",
+              "seit letzten Backup",
+              "seit letzter Sicherung",
+              "Zeit zwischen Backup",
+              "maximaler Verlust",
+              "Abstand letzten Backup",
+              "Alter Backups",
+              "Alter der Sicherung"
             ]
           ]
         },
@@ -1062,9 +1616,39 @@
             [
               "Ausfallzeit",
               "Wiederanlauf",
-              "wieder verfügbar",
-              "Wiederherstellungszeit",
-              "Stillstand"
+              "Stillstand",
+              "wieder läuft",
+              "wieder laufen",
+              "wieder laufen muss",
+              "wieder online",
+              "wie lange",
+              "wieder da",
+              "wieder funktioniert",
+              "wieder funktionieren",
+              "wieder in Betrieb",
+              "wiederhergestellt",
+              "Dauer",
+              "Ausfall dauern",
+              "stillstehen",
+              "wieder hochgefahren",
+              "zum Laufen",
+              "wieder einsatzbereit",
+              "down",
+              "verfügbar sind",
+              "verfügbar ist",
+              "bis wieder verfügbar",
+              "wieder arbeiten",
+              "Wiederherstellung dauern",
+              "Dauer Wiederherstellung",
+              "zur Wiederherstellung",
+              "bis Wiederherstellung",
+              "Zeit Wiederherstellung",
+              "maximale Wiederherstellungszeit",
+              "Wiederherstellungsdauer",
+              "wie schnell",
+              "ist die Wiederherstellungszeit",
+              "wann wieder verfügbar",
+              "Zeit bis zur Wiederherstellung"
             ]
           ]
         },
@@ -1082,7 +1666,14 @@
               "eine Stunde",
               "1 h",
               "einer Stunde",
-              "letzte Stunde"
+              "letzte Stunde",
+              "1h",
+              "60 Minuten",
+              "eine Std",
+              "1 Std",
+              "letzten Stunde",
+              "stündlich",
+              "erste Anforderung"
             ]
           ]
         },
@@ -1099,7 +1690,11 @@
               "4 Stunden",
               "vier Stunden",
               "4 h",
-              "4 Std"
+              "4 Std",
+              "4h",
+              "vier Std",
+              "240 Minuten",
+              "zweite Anforderung"
             ]
           ]
         }
@@ -1137,7 +1732,8 @@
     },
     "erklaerungKurz": "RPO = maximal tolerierbarer Datenverlust (Zeit seit letzter Sicherung) → „Daten der letzten Stunde“. RTO = maximal tolerierbare Ausfallzeit bis zum Wiederanlauf → „innerhalb von vier Stunden“.",
     "erklaerungLang": "Die beiden Ziele blicken vom Ausfallzeitpunkt in entgegengesetzte Richtungen.\n• RPO (Point): zurück – wie alt darf die letzte Sicherung höchstens sein? Bestimmt den Sicherungstakt.\n• RTO (Time): nach vorn – wie lange darf der Ausfall dauern? Bestimmt Restore-Verfahren und Ersatzhardware.\n• „Daten der letzten Stunde“ → RPO 1 h; „in vier Stunden verfügbar“ → RTO 4 h.\n• Im Szenario lag die letzte Sicherung fünf Tage zurück – das RPO wäre um ein Vielfaches verfehlt.\nMerke: Point = wie viel Daten weg, Time = wie lange Stillstand.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Wiederherstellungsziele, Generationenprinzip und Snapshots"
+    "verweis": "Modul 06, Abschnitt 6.4 – Wiederherstellungsziele, Generationenprinzip und Snapshots",
+    "tipp": "Bei beiden Begriffen geht es um Zeit rund um den Ausfall. Blickt man vom Ausfall aus zurück oder nach vorn?"
   },
   {
     "id": "M06-544",
@@ -1156,8 +1752,8 @@
     "gebiet": "A3",
     "typ": "erklaeren",
     "schwierigkeit": 3,
-    "frage": "Aufgabe 1A: Ein mittelständisches Unternehmen betreibt einen zentralen Serverraum. Dort befinden sich: zwei Core-Switches, vier Access-Switches, zwei physische Server, ein zentrales NAS-System, eine Firewall, eine zentrale USV. Die beiden Core-Switches sind redundant miteinander verbunden. Beide hängen aber an derselben USV. Nach einem Stromausfall von etwa 15 Minuten treten folgende Probleme auf: Beide Core-Switches fallen gleichzeitig aus. Die Server sind nicht mehr erreichbar. Die USV hat die Systeme nicht ordnungsgemäß heruntergefahren. Ein Mitarbeiter berichtet, dass die letzte Datensicherung fünf Tage zurückliegt. 1A.5 Datensicherung und Wiederherstellung (5 Punkte: a 3 Punkte, b 2 Punkte): a) Erläutern Sie den Unterschied zwischen einer vollständigen, einer inkrementellen und einer differenziellen Datensicherung. b) Schlagen Sie eine Backup-Strategie vor, die die Anforderungen aus 1A.4 erfüllt, und begründen Sie Ihren Vorschlag. Zusatz: 3-2-1-Regel sowie Vorteile des Großvater-Vater-Sohn-Prinzips erläutern. (Anforderungen aus 1A.4: höchstens die Daten der letzten Stunde dürfen verloren gehen; die wichtigsten Systeme müssen innerhalb von vier Stunden wieder verfügbar sein.)",
-    "musterloesung": "Erwartete Aussagen (a: je Sicherungsart 1 Punkt, b: Vorschlag und Begründung je 1 Punkt):\n• Vollständige Sicherung: sichert jedes Mal den gesamten Datenbestand – größter Speicher- und Zeitbedarf, aber die Wiederherstellung braucht nur diese eine Sicherung.\n• Inkrementelle Sicherung: sichert nur die Änderungen seit der letzten Sicherung (gleich welcher Art) – kleinste und schnellste Sicherung, die Wiederherstellung braucht aber die Vollsicherung plus ALLE Inkremente in der richtigen Reihenfolge.\n• Differenzielle Sicherung: sichert alle Änderungen seit der letzten Vollsicherung – wächst von Tag zu Tag, die Wiederherstellung braucht nur die Vollsicherung plus die letzte Differenz.\n• Vorschlag (b): wöchentlich eine Vollsicherung, täglich differenziell oder inkrementell und zusätzlich stündlich Snapshots bzw. stündliche inkrementelle Sicherungen der wichtigen Daten (erfüllt RPO 1 h); Sicherung auf ein schnell zurückspielbares Ziel (NAS/Disk), dokumentierter und regelmäßig getesteter Restore-Ablauf (erfüllt RTO 4 h).\n• Begründung mit 3-2-1-Regel und Großvater-Vater-Sohn: drei Kopien auf zwei Medientypen, eine davon außer Haus bzw. offline – schützt gegen Brand, Diebstahl und Ransomware. Die Rotation nach Großvater-Vater-Sohn (Sohn täglich, Vater wöchentlich, Großvater monatlich) hält mehrere Generationen bei überschaubarer Medienzahl vor; ein unbemerkt beschädigter Stand lässt sich aus einer älteren Generation zurückholen.",
+    "frage": "Aufgabe 1A: Ein mittelständisches Unternehmen betreibt einen zentralen Serverraum. Dort befinden sich: zwei Core-Switches, vier Access-Switches, zwei physische Server, ein zentrales NAS-System, eine Firewall, eine zentrale USV. Die beiden Core-Switches sind redundant miteinander verbunden. Beide hängen aber an derselben USV. Nach einem Stromausfall von etwa 15 Minuten treten folgende Probleme auf: Beide Core-Switches fallen gleichzeitig aus. Die Server sind nicht mehr erreichbar. Die USV hat die Systeme nicht ordnungsgemäß heruntergefahren. Ein Mitarbeiter berichtet, dass die letzte Datensicherung fünf Tage zurückliegt. 1A.5 Datensicherung und Wiederherstellung (6 Punkte: a 3 Punkte, b 2 Punkte, Zusatz 1 Punkt): a) Erläutern Sie den Unterschied zwischen einer vollständigen, einer inkrementellen und einer differenziellen Datensicherung. b) Schlagen Sie eine Backup-Strategie vor, die die Anforderungen aus 1A.4 erfüllt, und begründen Sie Ihren Vorschlag. Zusatz: 3-2-1-Regel sowie Vorteile des Großvater-Vater-Sohn-Prinzips erläutern. (Anforderungen aus 1A.4: höchstens die Daten der letzten Stunde dürfen verloren gehen; die wichtigsten Systeme müssen innerhalb von vier Stunden wieder verfügbar sein.)",
+    "musterloesung": "Erwartete Aussagen (a: je Sicherungsart 1 Punkt, b: Lösung für das RPO und Lösung für das RTO je 1 Punkt, Zusatz 1 Punkt):\n• Vollständige Sicherung: sichert jedes Mal den gesamten Datenbestand – größter Speicher- und Zeitbedarf, aber die Wiederherstellung braucht nur diese eine Sicherung.\n• Inkrementelle Sicherung: sichert nur die Änderungen seit der letzten Sicherung (gleich welcher Art) – kleinste und schnellste Sicherung, die Wiederherstellung braucht aber die Vollsicherung plus ALLE Inkremente in der richtigen Reihenfolge.\n• Differenzielle Sicherung: sichert alle Änderungen seit der letzten Vollsicherung – wächst von Tag zu Tag, die Wiederherstellung braucht nur die Vollsicherung plus die letzte Differenz.\n• Vorschlag (b): wöchentlich eine Vollsicherung, täglich differenziell oder inkrementell und zusätzlich stündlich Snapshots bzw. stündliche inkrementelle Sicherungen der wichtigen Daten (erfüllt RPO 1 h); Sicherung auf ein schnell zurückspielbares Ziel (NAS/Disk), dokumentierter und regelmäßig getesteter Restore-Ablauf (erfüllt RTO 4 h).\n• Zusatz (3-2-1-Regel und Großvater-Vater-Sohn): drei Kopien auf zwei Medientypen, eine davon außer Haus bzw. offline – schützt gegen Brand, Diebstahl und Ransomware. Die Rotation nach Großvater-Vater-Sohn (Sohn täglich, Vater wöchentlich, Großvater monatlich) hält mehrere Generationen bei überschaubarer Medienzahl vor; ein unbemerkt beschädigter Stand lässt sich aus einer älteren Generation zurückholen.",
     "punkteliste": {
       "punkte": [
         {
@@ -1171,7 +1767,25 @@
               "Vollsicherung",
               "Vollbackup",
               "gesamten Datenbestand",
-              "gesamte Datenbestand"
+              "gesamte Datenbestand",
+              "Komplettsicherung",
+              "komplette Sicherung",
+              "Voll",
+              "Full Backup"
+            ],
+            [
+              "alles",
+              "alle Daten",
+              "gesamten",
+              "gesamte",
+              "komplett",
+              "kompletten",
+              "komplette",
+              "sämtliche",
+              "ganzen",
+              "ganze",
+              "jedes Mal",
+              "vollständig kopiert"
             ]
           ]
         },
@@ -1189,7 +1803,17 @@
             [
               "Änderungen",
               "geänderte",
-              "seit der letzten Sicherung"
+              "seit der letzten Sicherung",
+              "geändert",
+              "ändert",
+              "Neues",
+              "neue Daten",
+              "seit dem letzten",
+              "seit letztem",
+              "seit letzter",
+              "verändert",
+              "verändertes",
+              "dazugekommen"
             ]
           ]
         },
@@ -1202,13 +1826,28 @@
               "differenziell",
               "differenzielle",
               "differentiell",
-              "Differenz"
+              "Differenz",
+              "Diff",
+              "differentielle"
             ],
             [
-              "Vollsicherung",
-              "seit der letzten",
-              "Änderungen",
-              "geänderte"
+              "letztes Vollbackup",
+              "letzten Vollbackup",
+              "letzten kompletten",
+              "letzten Komplettsicherung",
+              "letzten Vollsicherung",
+              "letzte Vollsicherung",
+              "seit Vollsicherung",
+              "letzte Vollbackup",
+              "seit dem Vollbackup",
+              "immer seit Voll",
+              "seit Sonntag",
+              "letzter Voll",
+              "letzten Voll",
+              "letzte Voll",
+              "letztem Vollbackup",
+              "letztem Full",
+              "letzten Full"
             ]
           ]
         },
@@ -1222,7 +1861,18 @@
               "stündliche",
               "stündlichen",
               "Snapshot",
-              "Snapshots"
+              "Snapshots",
+              "jede Stunde",
+              "alle Stunde",
+              "einmal pro Stunde",
+              "pro Stunde",
+              "alle 60 Minuten",
+              "alle 30 Minuten",
+              "Stundentakt",
+              "jede halbe Stunde",
+              "alle 15 Minuten",
+              "Replikation",
+              "stündliches"
             ]
           ]
         },
@@ -1232,28 +1882,76 @@
           "punkte": 1,
           "begriffe": [
             [
-              "Restore",
               "Restore-Test",
               "getestet",
               "testen",
               "Test",
-              "Wiederherstellungstest"
+              "Wiederherstellungstest",
+              "schnell zurück",
+              "schnell wiederherstellen",
+              "schnell wiederhergestellt",
+              "zurückspielen",
+              "zurückgespielt",
+              "Rücksicherung",
+              "wieder einspielen",
+              "einspielen",
+              "lokales NAS",
+              "lokal NAS",
+              "vor Ort",
+              "Image",
+              "Ersatzserver",
+              "Ersatzhardware",
+              "schnelles Medium",
+              "virtuelle Maschine",
+              "Wiederherstellung schnell",
+              "Wiederherstellung testen",
+              "Restore testen",
+              "Restore-Ablauf",
+              "Restore proben",
+              "regelmäßig üben"
             ]
           ]
         },
         {
           "id": "p6",
-          "text": "Begründung mit 3-2-1-Regel und Großvater-Vater-Sohn (mehrere Generationen, eine Kopie außer Haus)",
-          "punkte": 1,
+          "text": "Zusatz: 3-2-1-Regel (drei Kopien, zwei Medien, eine außer Haus)",
+          "punkte": 0.5,
           "begriffe": [
             [
-              "3-2-1",
               "drei Kopien",
-              "Großvater",
+              "außer Haus",
+              "offline",
+              "3 Kopien",
+              "zwei Medien",
+              "2 Medien",
+              "verschiedene Medien",
+              "zwei verschiedenen Medien",
+              "anderer Ort",
+              "anderem Ort",
+              "anderen Ort",
+              "extern",
+              "ausgelagert",
+              "auswärts"
+            ]
+          ]
+        },
+        {
+          "id": "p7",
+          "text": "Zusatz: Großvater-Vater-Sohn (mehrere Generationen, ältere Stände zurückholen)",
+          "punkte": 0.5,
+          "begriffe": [
+            [
               "Generationenprinzip",
               "Generationen",
-              "außer Haus",
-              "offline"
+              "täglich wöchentlich monatlich",
+              "alte Stände",
+              "ältere Stände",
+              "alten Stand",
+              "mehrere Stände",
+              "weit zurück",
+              "Tag Woche Monat",
+              "lange Historie",
+              "Tages Wochen Monatssicherung"
             ]
           ]
         }
@@ -1294,7 +1992,8 @@
     },
     "erklaerungKurz": "Voll = alles, inkrementell = seit letzter Sicherung, differenziell = seit letzter Vollsicherung. Strategie: Vollsicherung wöchentlich, täglich Zwischensicherungen, stündliche Snapshots (RPO 1 h), getesteter schneller Restore (RTO 4 h), 3-2-1 mit Offline-Kopie, Rotation nach Großvater-Vater-Sohn.",
     "erklaerungLang": "Sicherungsart, Takt und Aufbewahrung zusammen ergeben die Strategie.\n• Voll: größter Bedarf, einfachster Restore. Inkrementell: kleinste Sicherung, Restore mit allen Inkrementen.\n• Differenziell: wächst bis zur nächsten Vollsicherung, Restore mit Voll + letzter Differenz.\n• RPO 1 h verlangt einen Stundentakt (Snapshots oder stündlich inkrementell), RTO 4 h einen schnellen, geprobten Restore.\n• 3-2-1: drei Kopien, zwei Medientypen, eine außer Haus – schützt auch vor Brand und Ransomware.\n• Großvater-Vater-Sohn: tägliche, wöchentliche, monatliche Generationen; ältere Stände bleiben erreichbar.\nMerke: Takt aus dem RPO, Verfahren aus dem RTO, Aufbewahrung aus 3-2-1 und Generationenprinzip.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Wiederherstellungsziele, Generationenprinzip und Snapshots"
+    "verweis": "Modul 06, Abschnitt 6.4 – Wiederherstellungsziele, Generationenprinzip und Snapshots",
+    "tipp": "Frage bei a): Was landet am Dienstag, was am Freitag in der Sicherung, und was braucht man für den Restore? Prüfe bei b) die Vorgaben einzeln."
   },
   {
     "id": "M06-545",
@@ -1314,21 +2013,31 @@
     "typ": "erklaeren",
     "schwierigkeit": 2,
     "rechner": true,
-    "frage": "Aufgabe 5: Ein Unternehmen betreibt einen Dateiserver mit vier Festplatten zu je 4 TB. Die Geschäftsführung möchte die Ausfallsicherheit erhöhen. 5.1 (4 Punkte, je RAID-Level 1 Punkt): Berechnen Sie die nutzbare Speicherkapazität für die folgenden RAID-Konfigurationen: RAID 0 mit vier Festplatten, RAID 1 mit zwei der vier Festplatten, RAID 5 mit vier Festplatten, RAID 10 mit vier Festplatten.",
+    "frage": "Aufgabe 5: Ein Unternehmen betreibt einen Dateiserver mit vier Festplatten zu je 4 TB. Die Geschäftsführung möchte die Ausfallsicherheit erhöhen. 5.1 (4 Punkte, je RAID-Level 1 Punkt): Berechnen Sie die nutzbare Speicherkapazität für die folgenden RAID-Konfigurationen: RAID 0 mit vier Festplatten, RAID 1 mit zwei der vier Festplatten, RAID 5 mit vier Festplatten, RAID 10 mit vier Festplatten. Schreiben Sie in jedes Feld ein RAID-Level und sein Ergebnis, in der Form „RAID 6: 20 TB“.",
     "musterloesung": "Erwartete Aussagen (je 1 Punkt):\n• RAID 0 mit vier Platten: 4 × 4 TB = 16 TB – Striping ohne Redundanz, die volle Kapazität ist nutzbar.\n• RAID 1 mit zwei Platten: 4 TB – Spiegelung, die zweite Platte enthält eine identische Kopie.\n• RAID 5 mit vier Platten: (4 − 1) × 4 TB = 12 TB – die Kapazität einer Platte wird für die verteilte Parität gebraucht.\n• RAID 10 mit vier Platten: 16 TB ÷ 2 = 8 TB – zwei gespiegelte Paare, die Hälfte geht für die Spiegelung ab.",
     "schluesselbegriffe": {
       "pflicht": [
         [
           "16 TB",
-          "16"
+          "16",
+          "16TB"
         ],
         [
           "12 TB",
-          "12"
+          "12",
+          "12TB"
         ],
         [
           "8 TB",
-          "8"
+          "8",
+          "8TB"
+        ],
+        [
+          "RAID 1 4 TB",
+          "RAID 1 4TB",
+          "RAID1 4 TB",
+          "RAID1 4TB",
+          "RAID 1 vier TB"
         ]
       ],
       "kuer": [
@@ -1341,7 +2050,57 @@
     },
     "erklaerungKurz": "RAID 0: 16 TB · RAID 1 (zwei Platten): 4 TB · RAID 5: 12 TB · RAID 10: 8 TB.",
     "erklaerungLang": "Die Nettokapazität ist der Rohspeicher minus dem, was die Redundanz kostet.\n• RAID 0: 4 × 4 TB = 16 TB – Striping, keine Redundanz.\n• RAID 1 aus zwei Platten: 4 TB – die zweite Platte ist die Spiegelkopie.\n• RAID 5: (4 − 1) × 4 TB = 12 TB – eine Plattenkapazität für die Parität.\n• RAID 10: 16 TB ÷ 2 = 8 TB – zwei gespiegelte Paare.\nMerke: RAID 0 = n, RAID 5 = n − 1, RAID 6 = n − 2, RAID 1/10 = die Hälfte.",
-    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "punkteliste": {
+      "nennungen": 4,
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "RAID 0 mit vier Platten: 16 TB",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "RAID 0 16",
+              "RAID 0 16TB"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "RAID 1 mit zwei Platten: 4 TB",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "RAID 1 4 TB",
+              "RAID 1 4TB",
+              "RAID 1 4000 GB"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "RAID 5 mit vier Platten: 12 TB",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "RAID 5 12",
+              "RAID 5 12TB"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "RAID 10 mit vier Platten: 8 TB",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "RAID 10 8",
+              "RAID 10 8TB"
+            ]
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "M06-546",
@@ -1365,34 +2124,108 @@
     "schluesselbegriffe": {
       "pflicht": [
         [
-          "Parität",
-          "Paritätsberechnung",
-          "Write Penalty"
+          "einen Ausfall",
+          "eine Platte",
+          "einen Plattenausfall",
+          "ein Plattenausfall",
+          "eine Festplatte",
+          "einer Platte",
+          "eine kaputte",
+          "eine defekte",
+          "verschiedenen Paaren",
+          "anderen Paar",
+          "Spiegelpaar",
+          "anderen Spiegelpaar",
+          "pro Spiegel",
+          "je Spiegel",
+          "pro Paar",
+          "je Paar",
+          "jedem Paar",
+          "jedem Spiegel",
+          "nur eine verkraftet",
+          "nur einer",
+          "höchstens eine",
+          "nur einen verkraftet",
+          "nur einen",
+          "1 Platte",
+          "1 Ausfall",
+          "einen aushalten",
+          "eines beliebigen Laufwerks",
+          "jeder zweite Ausfall",
+          "nur ein Laufwerk",
+          "einem Laufwerk",
+          "eine HDD",
+          "einen Defekt",
+          "nur eine",
+          "mit Glück",
+          "mit etwas Glück"
         ],
         [
-          "Spiegel",
-          "Spiegelung",
-          "gespiegelt",
-          "Spiegelpaar"
+          "Parität",
+          "Paritätsberechnung",
+          "Write Penalty",
+          "Paritäten",
+          "Prüfsumme",
+          "Prüfsummen",
+          "Prüfwerte",
+          "nur doppelt schreiben",
+          "schreibt nur doppelt",
+          "RAID 10 schneller schreiben",
+          "RAID 10 Schreibleistung besser",
+          "RAID 10 Schreibleistung höher",
+          "RAID 5 langsamer schreiben",
+          "RAID 5 Schreibleistung schlechter",
+          "RAID 10 schreibt schneller",
+          "RAID 5 schreibt langsamer",
+          "vier I/O-Operationen",
+          "Prüfdaten",
+          "Strafe vier Zugriffen",
+          "Schreibgeschwindigkeit höher",
+          "nichts ausgerechnet",
+          "nichts berechnet"
         ],
         [
           "Rebuild",
-          "Wiederherstellung",
-          "wiederhergestellt",
-          "Wiederaufbau"
+          "Wiederaufbau",
+          "kopiert",
+          "kopieren",
+          "nur die Spiegelplatte",
+          "alle Platten lesen",
+          "alle anderen Platten",
+          "allen anderen Platten",
+          "alle übrigen",
+          "neu berechnen",
+          "neu berechnet",
+          "zurückrechnen",
+          "Stunden bis Tage",
+          "Rekonstruktion",
+          "nur kopiert",
+          "nur eine Platte kopieren",
+          "belastet alle",
+          "RAID 5 länger",
+          "Wiederherstellung dauert länger",
+          "Wiederherstellung länger",
+          "Wiederherstellen dauert",
+          "Rebuild länger",
+          "RAID 10 schneller fertig",
+          "RAID 10 schneller wiederhergestellt",
+          "Resync",
+          "Neuaufbau",
+          "Wiederherstellung schneller",
+          "synchronisiert nur Partner"
         ]
       ],
       "kuer": [
-        "einen Ausfall",
-        "Spiegelpaar",
-        "doppelt",
+        "Spiegelung",
         "Write Penalty",
-        "kopiert"
+        "Wiederherstellung",
+        "doppelt"
       ]
     },
     "erklaerungKurz": "Beide verkraften sicher einen Ausfall (RAID 10 mit Glück einen je Spiegelpaar); RAID 10 schreibt schneller (keine Parität) und ist nach einem Ausfall schneller wiederhergestellt (nur Spiegel kopieren).",
     "erklaerungLang": "Der Unterschied kommt aus dem Verfahren: Parität (RAID 5) gegen Spiegelung (RAID 10).\n• Ausfallsicherheit: RAID 5 genau ein Ausfall; RAID 10 einer sicher, ein zweiter nur im anderen Paar.\n• Schreibleistung: RAID 5 muss Parität lesen und neu berechnen (Write Penalty), RAID 10 schreibt nur doppelt.\n• Rebuild: RAID 10 kopiert eine Spiegelplatte; RAID 5 liest alle übrigen Platten und rechnet – länger und belastender.\n• Dafür hat RAID 5 mehr Nettokapazität (75 % statt 50 % bei vier Platten).\nMerke: RAID 10 = schnell und robust, RAID 5 = mehr Platz.",
-    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "tipp": "Überlege für beide Verfahren: Was muss beim Schreiben zusätzlich passieren, und welche Platten werden nach einem Ausfall zum Auffüllen gelesen?"
   },
   {
     "id": "M06-547",
@@ -1416,25 +2249,105 @@
     "schluesselbegriffe": {
       "pflicht": [
         [
+          "Nein",
           "nicht das Gleiche",
           "nicht gleich",
-          "Nein",
           "unterschiedlich",
-          "verschieden"
+          "verschieden",
+          "nicht dasselbe",
+          "nicht das selbe",
+          "nicht identisch",
+          "Unterschied",
+          "umgekehrt",
+          "umgekehrte Reihenfolge",
+          "anders herum",
+          "andersherum",
+          "andere Reihenfolge",
+          "Reihenfolge anders",
+          "Reihenfolge vertauscht",
+          "stimmt nicht",
+          "anders aufgebaut",
+          "ist andersrum"
         ],
         [
           "Stripeset",
           "Stripesets",
           "Stripesatz",
           "erst Striping",
-          "zuerst Striping"
+          "zuerst Striping",
+          "erst aufgeteilt",
+          "erst verteilt",
+          "zuerst verteilt",
+          "zuerst aufgeteilt",
+          "erst aufteilen",
+          "zuerst aufteilen",
+          "erst verteilen",
+          "zuerst verteilen",
+          "Daten erst verteilt",
+          "Daten zuerst aufgeteilt",
+          "aufgeteilt dann gespiegelt",
+          "verteilt dann gespiegelt",
+          "verteilt danach gespiegelt",
+          "verteilt danach kopiert",
+          "aufgeteilt dann kopiert",
+          "erst gestriped",
+          "zuerst gestriped",
+          "erst gestreift",
+          "zuerst gestreift",
+          "erst Streifen",
+          "zuerst Streifen",
+          "spiegelt Streifen",
+          "Streifenverbund",
+          "Streifenverbünde",
+          "Streifensatz",
+          "Streifensätze",
+          "gespiegelte Streifen",
+          "gespiegelte RAID 0",
+          "Stripe-Set",
+          "Stripe-Sets",
+          "Stripes gespiegelt",
+          "RAID-0-Verbünde",
+          "erst gesplittet",
+          "zuerst gesplittet"
         ],
         [
           "Spiegelpaar",
           "Spiegelpaare",
           "erst Spiegelung",
           "zuerst gespiegelt",
-          "Spiegelpartner"
+          "Spiegelpartner",
+          "erst gespiegelt",
+          "erst spiegeln",
+          "erst gespiegelt dann",
+          "zuerst kopiert",
+          "erst kopiert",
+          "zuerst kopieren",
+          "gespiegelte Paare",
+          "gespiegelten Paaren",
+          "gespiegeltes Paar",
+          "gespiegelte Platten Streifen",
+          "Pärchen",
+          "Plattenpaare",
+          "Paare Platten",
+          "Paare gespiegelt",
+          "Paare spiegeln",
+          "gespiegelt dann verteilt",
+          "gespiegelt dann aufgeteilt",
+          "gespiegelt danach verteilt",
+          "gespiegelt danach gestriped",
+          "gespiegelt dann gestriped",
+          "über Spiegel gestriped",
+          "Mirror-Paar",
+          "Mirror-Paare",
+          "Mirror-Sets",
+          "erst Mirroring",
+          "zuerst Mirroring",
+          "Spiegelsatz",
+          "Spiegelsätze",
+          "Spiegelverbünde",
+          "gespiegelte RAID 1",
+          "über Mirrors",
+          "RAID 1 per RAID 0"
         ]
       ],
       "kuer": [
@@ -1447,7 +2360,8 @@
     },
     "erklaerungKurz": "Nein: RAID 0+1 spiegelt zwei Stripesets, RAID 10 verbindet Spiegelpaare per Striping. Kapazität gleich, aber RAID 10 übersteht einen zweiten Ausfall öfter und baut schneller neu auf.",
     "erklaerungLang": "Gleiche Zutaten, andere Reihenfolge – und damit ein anderes Ausfallverhalten.\n• RAID 0+1: erst Striping (zwei RAID-0-Sätze), dann Spiegelung der beiden Sätze.\n• RAID 10 (1+0): erst Spiegelpaare (RAID 1), dann Striping über die Paare.\n• Nach einem Ausfall: bei 0+1 ist der ganze Stripesatz weg – 2 der 3 übrigen Platten wären tödlich; bei 10 nur der Partner (1 von 3).\n• Rebuild: RAID 10 kopiert eine Platte, RAID 0+1 den ganzen Stripesatz.\nMerke: Erst spiegeln, dann stripen (RAID 10) ist robuster.",
-    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "tipp": "Zeichne beide auf und achte darauf, was zuerst gebildet wird. Lass eine Platte ausfallen und zähle, welcher zweite Ausfall tödlich wäre."
   },
   {
     "id": "M06-548",
@@ -1524,7 +2438,8 @@
     ],
     "erklaerungKurz": "Nicht erfüllt: Fällt das NAS kurz vor der nächsten Sicherung aus, fehlen fast 24 Stunden Daten – erlaubt ist eine.",
     "erklaerungLang": "Das RPO ist der größte erlaubte Abstand zwischen letzter Sicherung und Ausfall.\n• Bei täglicher Sicherung um 22 Uhr kann der Verlust bis knapp 24 Stunden betragen (Ausfall um 21:59 Uhr).\n• Für ein RPO von 1 h braucht es mindestens stündliche Sicherungen oder Snapshots.\n• Die Wiederherstellungsdauer ist das RTO – ein anderes Ziel.\n• RAID schützt vor Plattenausfall, nicht vor Datenverlust durch Löschen oder Ransomware.\nMerke: Sicherungstakt ≤ RPO.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Wiederherstellungsziele, Generationenprinzip und Snapshots"
+    "verweis": "Modul 06, Abschnitt 6.4 – Wiederherstellungsziele, Generationenprinzip und Snapshots",
+    "tipp": "Das RPO sagt, wie alt der letzte gesicherte Stand höchstens sein darf. Suche den ungünstigsten Zeitpunkt für einen Ausfall."
   },
   {
     "id": "M06-550",
@@ -1550,16 +2465,25 @@
       "Regelmäßige, dokumentierte Restore-Tests, die die Wiederherstellungszeit messen",
       "Eine Vollsicherung einmal im Monat, weil sie die kürzeste Wiederherstellung bietet",
       "Ein zweites RAID im selben Serverraum anstelle einer getrennten Sicherung",
-      "Sicherungen ausschließlich auf das NAS1, das dauerhaft im Netz eingebunden ist"
+      "Sicherungen ausschließlich auf ein NAS, das dauerhaft im Netz eingebunden ist"
     ],
     "loesungIndizes": [
       0,
       1,
       2
     ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Zwischen zwei Sicherungen läge bis zu ein Monat. Erlaubt ist höchstens eine Stunde Datenverlust (RPO).",
+      "RAID ersetzt keine Sicherung, denn Löschen und Ransomware treffen es sofort mit. Im selben Raum trifft auch ein Brand beide.",
+      "Ein dauerhaft eingebundenes NAS kann Ransomware mitverschlüsseln. Es fehlt eine Kopie, die offline oder außer Haus liegt."
+    ],
     "erklaerungKurz": "Stündliche Snapshots bzw. Inkremente (RPO), eine Kopie offline oder außer Haus (3-2-1) und geprobte, gemessene Restores (RTO).",
     "erklaerungLang": "Jede Anforderung braucht ihren eigenen Baustein.\n• RPO 1 h: stündlich sichern – Snapshots oder inkrementelle Sicherungen.\n• RTO 4 h: Restore muss geübt und seine Dauer gemessen sein.\n• 3-2-1: eine Kopie getrennt vom Netz bzw. außer Haus gegen Brand und Ransomware.\n• Falsch: monatliche Vollsicherung verletzt das RPO; ein zweites RAID oder ein dauerhaft eingebundenes NAS ist keine getrennte Sicherung.\nMerke: Takt, Trennung, Test.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Wiederherstellungsziele, Generationenprinzip und Snapshots"
+    "verweis": "Modul 06, Abschnitt 6.4 – Wiederherstellungsziele, Generationenprinzip und Snapshots",
+    "tipp": "Frage je Baustein: Begrenzt oder belegt er Datenverlust und Ausfallzeit, auch bei Gerätedefekt, Feuer oder Angriff?"
   },
   {
     "id": "M06-551",
@@ -1583,16 +2507,27 @@
     "luecken": [
       [
         "12",
-        "12 TB"
+        "12 TB",
+        "zwölf"
       ],
       [
         "8",
-        "8 TB"
+        "8 TB",
+        "acht"
       ],
       [
         "2",
         "zwei",
-        "2 Platten"
+        "2 Platten",
+        "2 Stück",
+        "zwei Stück",
+        "2 Ausfälle",
+        "zwei Ausfälle",
+        "zwei Platten",
+        "bis zu 2",
+        "bis zu zwei",
+        "maximal 2",
+        "maximal zwei"
       ]
     ],
     "erklaerungKurz": "RAID 5: (4 − 1) × 4 TB = 12 TB. RAID 6: (4 − 2) × 4 TB = 8 TB, verkraftet zwei Ausfälle.",
@@ -1621,24 +2556,29 @@
     "luecken": [
       [
         "18",
-        "18 TB"
+        "18 TB",
+        "achtzehn"
       ],
       [
         "15",
-        "15 TB"
+        "15 TB",
+        "fünfzehn"
       ],
       [
         "12",
-        "12 TB"
+        "12 TB",
+        "zwölf"
       ],
       [
         "9",
-        "9 TB"
+        "9 TB",
+        "neun"
       ]
     ],
     "erklaerungKurz": "RAID 0: 18 TB · RAID 5: 15 TB · RAID 6: 12 TB · RAID 10: 9 TB.",
     "erklaerungLang": "Erst den Rohspeicher bilden (6 × 3 TB = 18 TB), dann den Redundanzanteil abziehen.\n• RAID 0: 18 TB, keine Redundanz.\n• RAID 5: (6 − 1) × 3 TB = 15 TB.\n• RAID 6: (6 − 2) × 3 TB = 12 TB.\n• RAID 10: 18 TB ÷ 2 = 9 TB (drei Spiegelpaare).\nMerke: Mehr Platten senken den Paritätsanteil, nicht aber den Spiegelanteil.",
-    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "tipp": "RAID 0 nutzt alle Platten, RAID 5 gibt eine für Parität ab, RAID 6 zwei, RAID 10 die Hälfte. Rest mal Plattengröße."
   },
   {
     "id": "M06-553",
@@ -1673,7 +2613,8 @@
     ],
     "erklaerungKurz": "Beim RAID 10 wird nur die Spiegelplatte auf die Ersatzplatte kopiert; RAID 5 muss alle Platten lesen und die Daten aus der Parität berechnen.",
     "erklaerungLang": "Der Rebuild-Aufwand hängt vom Redundanzverfahren ab.\n• RAID 10: Kopie der einen Spiegelplatte – nur zwei Platten beteiligt.\n• RAID 5: alle übrigen Platten werden vollständig gelesen, die Daten per XOR berechnet.\n• Hot Spares gibt es bei beiden Levels; das Backup wird beim Rebuild nicht gebraucht.\nMerke: Spiegel kopieren ist schneller als Parität rechnen.",
-    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "tipp": "Woher kommen die fehlenden Daten beim jeweiligen Verfahren, und was muss der Controller damit tun, bevor er sie schreibt?"
   },
   {
     "id": "M06-554",
@@ -1708,7 +2649,8 @@
     ],
     "erklaerungKurz": "Bei RAID 0+1 fällt mit einer Platte der ganze Stripesatz aus; zwei der drei übrigen Platten wären beim nächsten Ausfall tödlich. Bei RAID 10 ist es nur der Spiegelpartner (eine von drei).",
     "erklaerungLang": "Die Reihenfolge von Spiegeln und Striping entscheidet über den zweiten Ausfall.\n• RAID 0+1: Stripesatz A (2 Platten) ist mit der ersten Platte komplett weg, Satz B trägt alles.\n• Fällt danach eine der beiden Platten von Satz B aus, ist alles verloren – 2 von 3 Fällen.\n• RAID 10: nur der Partner der ausgefallenen Platte ist kritisch – 1 von 3 Fällen.\nMerke: RAID 10 übersteht einen zweiten Ausfall doppelt so oft wie RAID 0+1.",
-    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "tipp": "Lies die Namen von links nach rechts: Die erste Zahl sagt, was zuerst gebildet wird. Zeichne beide auf und streiche eine Platte."
   },
   {
     "id": "M06-555",
@@ -1740,9 +2682,17 @@
       1,
       2
     ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Beide arbeiten nur mit Spiegelung und Striping. Verteilte Parität gibt es bei RAID 5 und RAID 6.",
+      "Fällt in jedem der beiden Stripesätze eine Platte aus, sind beide Hälften defekt und die Daten verloren."
+    ],
     "erklaerungKurz": "Beide haben 50 % Nettokapazität; RAID 0+1 spiegelt Stripesätze, RAID 10 stripet über Spiegelpaare und übersteht einen zweiten Ausfall öfter.",
     "erklaerungLang": "RAID 0+1 und RAID 10 kombinieren dieselben Verfahren in umgekehrter Reihenfolge.\n• Kapazität: bei beiden die Hälfte des Rohspeichers.\n• Aufbau: 0+1 = gespiegelte Stripesätze, 10 = gestripte Spiegelpaare.\n• Zweiter Ausfall: bei RAID 10 nur tödlich, wenn er den Partner trifft – deshalb robuster.\n• Keines von beiden nutzt Parität; zwei beliebige Ausfälle verkraftet keines sicher.\nMerke: Gleiche Kapazität, unterschiedliche Ausfallsicherheit.",
-    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "tipp": "Zeichne beide Aufbauten mit vier Platten. Streiche nacheinander jedes mögliche Plattenpaar und prüfe, wann noch alles lesbar ist."
   },
   {
     "id": "M06-556",
@@ -1765,14 +2715,14 @@
     "schritt1": {
       "frage": "Wie ist die Lage einzuschätzen?",
       "optionen": [
-        "Alles ist noch lesbar, aber ohne Redundanz: ein zweiter Ausfall kostet alle Daten",
+        "Alles ist noch lesbar, aber ohne Redundanz, sodass ein zweiter Ausfall alle Daten kostet",
         "Die Daten auf Platte 3 sind verloren, die übrigen Daten bleiben weiterhin doppelt gesichert",
         "Kein Risiko, RAID 5 verkraftet zwei Ausfälle"
       ],
       "loesungIndex": 0
     },
     "schritt2": {
-      "frage": "Was hätte die Zeit ohne Redundanz am wirksamsten verkürzt?",
+      "frage": "Was hätte die Zeit im Zustand „degraded“ am wirksamsten verkürzt?",
       "optionen": [
         "Eine Hot Spare, auf die der Controller den Rebuild sofort startet",
         "Eine fünfte Platte, die als zusätzliche Datenplatte in den RAID-5-Verbund aufgenommen ist",
@@ -1786,8 +2736,9 @@
       "Falsch: Zwei Ausfälle verkraftet erst RAID 6."
     ],
     "erklaerungKurz": "Degraded heißt: alles lesbar, aber ohne Redundanz bis Dienstag. Eine Hot Spare hätte den Rebuild sofort automatisch gestartet und die ungeschützte Zeit auf die Rebuild-Dauer verkürzt.",
-    "erklaerungLang": "Im Zustand degraded läuft RAID 5 ohne Netz.\n• Die fehlenden Daten werden laufend aus Parität und übrigen Platten berechnet – nichts ist verloren.\n• Ein zweiter Ausfall vor Ende des Rebuilds kostet alle Daten.\n• Hot Spare: steht bereit, der Rebuild beginnt ohne Warten auf Lieferung oder Personal.\n• Bis dahin: aktuelles Backup sicherstellen, Last gering halten.\nMerke: Hot Spare verkürzt die Zeit ohne Redundanz.",
-    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)"
+    "erklaerungLang": "Im Zustand degraded läuft RAID 5 ohne Reserve.\n• Die fehlenden Daten werden laufend aus Parität und übrigen Platten berechnet – nichts ist verloren.\n• Ein zweiter Ausfall vor Ende des Rebuilds kostet alle Daten.\n• Hot Spare: steht bereit, der Rebuild beginnt ohne Warten auf Lieferung oder Personal.\n• Bis dahin: aktuelles Backup sicherstellen, Last gering halten.\nMerke: Hot Spare verkürzt die Zeit ohne Redundanz.",
+    "verweis": "Modul 06, Abschnitt 6.4 – RAID-Systeme (AP2)",
+    "tipp": "Schritt 1: Wie viele Ausfälle verkraftet RAID 5? Schritt 2: Was genau dauert hier bis Dienstag, und wie ließe sich das umgehen?"
   },
   {
     "id": "M06-557",
@@ -1806,7 +2757,7 @@
     "gebiet": "A3",
     "typ": "szenario2",
     "schwierigkeit": 3,
-    "frage": "Bei der Hollmann Gerätebau GmbH verschlüsselt eine Ransomware über das Netz alle Freigaben – auch den Sicherungsordner auf dem NAS, in den die nächtliche Sicherung schreibt. Eine weitere Kopie gibt es nicht.",
+    "frage": "Bei der Hollmann Gerätebau GmbH verschlüsselt eine Ransomware alle Freigaben auf dem NAS. Danach ist auch die nächtliche Sicherung unbrauchbar, die in einer Freigabe desselben NAS liegt. Eine weitere Kopie gibt es nicht.",
     "schritt1": {
       "frage": "Warum hat die Sicherung nicht geschützt?",
       "optionen": [
@@ -1832,7 +2783,8 @@
     ],
     "erklaerungKurz": "Die Sicherung war online erreichbar und wurde mit verschlüsselt. Nach der 3-2-1-Regel gehört eine Kopie auf ein anderes Medium, offline oder außer Haus.",
     "erklaerungLang": "Eine Sicherung, die der Angreifer erreicht, ist kein Schutz vor Ransomware.\n• Ursache: Das Sicherungsziel war dauerhaft als Freigabe eingebunden.\n• 3-2-1: drei Kopien, zwei Medientypen, eine außer Haus – ergänzt um eine Offline-Kopie (Air-Gap).\n• Eine zweite Freigabe auf demselben NAS hätte dasselbe Schicksal.\nMerke: Mindestens eine Kopie muss für das Netz unerreichbar sein.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Datensicherung und Backup-Verfahren"
+    "verweis": "Modul 06, Abschnitt 6.4 – Datensicherung und Backup-Verfahren",
+    "tipp": "Schritt 1: Worauf konnte der befallene Rechner schreiben? Schritt 2: Sage, wofür jede Zahl der 3-2-1-Regel steht, und prüfe daran."
   },
   {
     "id": "M06-558",
@@ -1902,7 +2854,8 @@
     ],
     "erklaerungKurz": "Falsch: Snapshots liegen auf demselben System. Fällt es aus oder wird es verschlüsselt, sind sie mit weg; sie ergänzen ein Backup, ersetzen es nicht.",
     "erklaerungLang": "Ein Snapshot friert den Zustand eines Datenträgers ein und speichert danach nur Änderungen.\n• Vorteil: in Sekunden erstellt, schneller Rückgriff auf ältere Stände – gut für ein kurzes RPO.\n• Nachteil: Er liegt auf demselben Speicher; Defekt, Brand oder Ransomware treffen ihn mit.\n• Ein Backup ist eine Kopie auf ein anderes Medium bzw. einen anderen Ort.\nMerke: Snapshot = schneller Rückgriff, Backup = getrennte Kopie.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Wiederherstellungsziele, Generationenprinzip und Snapshots"
+    "verweis": "Modul 06, Abschnitt 6.4 – Wiederherstellungsziele, Generationenprinzip und Snapshots",
+    "tipp": "Stelle dir vor, das NAS geht komplett kaputt. Was hast du dann noch in der Hand?"
   },
   {
     "id": "M06-560",
@@ -1937,7 +2890,7 @@
       ],
       [
         "Externe USB-Festplatte im Wechsel",
-        "einfach offline zu lagern, aber abhängig vom manuellen Wechsel"
+        "einfach offline zu lagern, aber auf die Sorgfalt der Mitarbeitenden angewiesen"
       ]
     ],
     "extra": [

@@ -46,11 +46,13 @@ export type KartenAktion =
 
 /** ⛔⛔ Eine Karte aus dem VERLAUF ist bereits beantwortet und gebucht (Befund 14.09.2026) –
     sie traegt die damals gegebene Antwort (seit 15.09.2026) und, bei neuen Typen, ob aufgegeben wurde (G1:
-    `mitAufgegeben`; sonst erschienen in der Anzeige wieder Haekchen). */
-export function kartenStart(ausVerlauf: boolean, antwortAusVerlauf?: unknown): KartenZustand {
+    `mitAufgegeben`; sonst erschienen in der Anzeige wieder Haekchen). Eine noch offene Karte beginnt mit der Eingabe, die
+    beim Blaettern gemerkt wurde, und bleibt geprueft, wenn nur noch die Selbsteinschaetzung fehlt (CR3): Die Musterloesung
+    war schon zu sehen. */
+export function kartenStart(ausVerlauf: boolean, antwortAusVerlauf?: unknown, schonGeprueft = false): KartenZustand {
   return {
-    antwort: ausVerlauf ? antwortAusVerlauf : undefined,
-    geprueft: ausVerlauf,
+    antwort: antwortAusVerlauf,
+    geprueft: ausVerlauf || schonGeprueft,
     gebucht: ausVerlauf,
     aufgedeckt: false,
     aufgegeben: ausVerlauf && istObjekt(antwortAusVerlauf) && antwortAusVerlauf.aufgegeben === true,

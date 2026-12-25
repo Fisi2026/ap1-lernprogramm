@@ -12,21 +12,25 @@
       und die beiden liefen auseinander. */
 import { Suspense, useCallback, useEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { Button } from "@/components/ui/button";
+import { cn } from "cn";
 import { Schiene } from "@/huelle/Schiene";
 import { UntereLeiste } from "@/huelle/UntereLeiste";
 import { useSchmal } from "@/huelle/useSchmal";
+import { useTageswechsel } from "@/huelle/useTageswechsel";
 import { lies, type Bereich, type Route } from "@/kern/route";
 import { Einstieg } from "@/schirme/Einstieg";
 import { merkeAuswahlZeit, weiterUeben } from "@/kern/einstieg";
 import { Einzelfrage } from "@/schirme/Einzelfrage";
 import { Kopf } from "@/huelle/Kopf";
+import { Speicherwarnung } from "@/huelle/Speicherwarnung";
 import { Ueben } from "@/schirme/Ueben";
 import { Statistik } from "@/schirme/Statistik";
 import { Markiert } from "@/schirme/Markiert";
-import { sendeAusstehende } from "@/kern/meldeversand";
+import { browserAblage, netz, schlange, sendeAusstehende } from "@/kern/meldeversand";
 import { Tagesserie } from "@/schirme/Tagesserie";
-/* N38 P3: diese erst beim Betreten (`huelle/faulschirme.tsx`). */
-import { Einstellungen, Meldungsliste, Spickzettel, RechenGenerator, Glossar, Gantt, Netzplan, Simulation, Kurs, Fehlerdeck } from "@/huelle/faulschirme";
+/* N38 P3: diese erst beim Betreten (`huelle/faulschirme.ts`). */
+import { Einstellungen, Meldungsliste, Spickzettel, RechenGenerator, Glossar, Gantt, Netzplan, Simulation, Kurs, Kurzseiten, Fehlerdeck, Suche } from "@/huelle/faulschirme";
 import { Klausurvorbereitung } from "@/schirme/Klausurvorbereitung";
 import type { SerienLauf } from "@/schirme/serienlauf";
 import { useLernstand } from "@/huelle/useLernstand";
@@ -35,7 +39,7 @@ import { Updatehinweis } from "@/huelle/Updatehinweis";
 import { Umstellungshinweis } from "@/huelle/Umstellungshinweis";
 import { Bereichsgrenze } from "@/huelle/Bereichsgrenze";
 import { PoolWartet, SchirmLaedt } from "@/huelle/Ladehuelle";
-import { usePoolStatus } from "@/huelle/usePool";
+import { usePoolNachschub, usePoolStatus } from "@/huelle/usePool";
 import { useRoute } from "@/huelle/useRoute";
 import { useSerienLauf } from "@/huelle/useSerienLauf";
 import { FRAGEN, frageMitId, nochmalPool } from "@/daten/laden";
@@ -44,22 +48,24 @@ import type { Messwert } from "@/huelle/Kopf";
 
 const TITEL: Partial<Record<Bereich, { titel: string; untertitel: string }>> = {
   start: { titel: "Start", untertitel: "Was willst du heute lernen?" },
-  frage: { titel: "Einzelne Frage", untertitel: "Zum Nachschlagen — zählt nicht" },
-  ueben: { titel: "Üben", untertitel: "Karteikasten — gezogen, nicht durchgeblättert" },
-  serie: { titel: "Tagesserie", untertitel: "Fünf Fragen aus einem Gebiet – gezielt auf deine Schwäche, sobald Daten da sind" },
+  frage: { titel: "Einzelne Frage", untertitel: "Zum Nachschlagen — zählt nicht für die Statistik" },
+  ueben: { titel: "Üben", untertitel: "Karteikasten — die App wählt die nächste Frage aus" },
+  serie: { titel: "Tagesserie", untertitel: "Fünf Fragen aus einem Gebiet" },
   stat: { titel: "Statistik", untertitel: "Bereitschaft je Prüfungsgebiet" },
   einst: { titel: "Einstellungen", untertitel: "Prüfung, Üben, Anzeige und Hilfe" },
-  fd: { titel: "Fehler-Deck", untertitel: "Was ansteht — geübt wird im Karteikasten" },
+  fd: { titel: "Fehler-Deck", untertitel: "Was ansteht — hier nach Thema üben oder nebenbei im Karteikasten" },
   markiert: { titel: "Markierte Fragen", untertitel: "Per ★ gemerkt — gezielt wiederholen" },
   meldungen: { titel: "Meldungen aller Lerner", untertitel: "Geschützt — nur mit Schlüssel" },
+  suche: { titel: "Suche", untertitel: "Glossar, Kurs, Kurzseiten, Spickzettel und Fragen auf einmal" },
   spickzettel: { titel: "Spickzettel", untertitel: "Die wichtigsten Fakten, Formeln und Merksätze" },
+  kurz: { titel: "Kurzseiten", untertitel: "Das Wichtigste je Modul, Formelsammlung und Prüfungstag" },
   kurs: { titel: "Kurs", untertitel: "Der Lehrtext zu den acht Modulen" },
   gen: { titel: "Rechen-Generator", untertitel: "Aufgabenart wählen — Werte frisch gewürfelt" },
   glossar: { titel: "Glossar", untertitel: "Begriffslexikon und Abkürzungen" },
-  gantt: { titel: "Gantt-Training", untertitel: "Balkenplan planen — früheste Termine" },
+  gantt: { titel: "Gantt-Training", untertitel: "Balkenplan ausfüllen — früheste Termine" },
   netzplan: { titel: "Netzplan-Training", untertitel: "FAZ, FEZ, SAZ, SEZ und Gesamtpuffer" },
   sim: { titel: "Prüfungssimulation", untertitel: "Vier Aufgaben, 100 Punkte, auf Zeit" },
-  unterricht: { titel: "Klausurvorbereitung", untertitel: "Nächste Klausur — Fragen aus dem Pool, nach Themen" },
+  unterricht: { titel: "Klausurvorbereitung", untertitel: "Nächste Klausur — Fragen aus der Sammlung, nach Themen" },
 };
 
 /** Was ein Schirm von der Huelle bekommt. */
@@ -81,22 +87,24 @@ interface SchirmKontext {
    ist ein Typfehler, kein stiller „noch nicht gebaut"-Kasten mehr. */
 const SCHIRME: Record<Bereich, (k: SchirmKontext) => ReactNode> = {
   /* E1 (Nutzer-Entscheid 07.12.2026): die Startseite IST der Einstieg; „Üben“ zeigt ihn, bis „Start“ gedrückt ist. */
-  start: ({ lernstand, starteUeben }) => <Einstieg lernstand={lernstand} starte={starteUeben} />,
+  start: ({ lernstand, starteUeben, geheZu }) => <Einstieg lernstand={lernstand} starte={starteUeben} zurSimulation={() => geheZu("sim")} />,
   frage: ({ lernstand, route, geheZu }) => (
     <Einzelfrage key={route.frageId ?? ""} id={route.frageId} lernstand={lernstand} geheZu={geheZu} />
   ),
-  ueben: ({ lernstand, uebenLaeuft, starteUeben, zumEinstieg }) => uebenLaeuft
+  ueben: ({ lernstand, uebenLaeuft, starteUeben, zumEinstieg, geheZu }) => uebenLaeuft
     ? <Ueben lernstand={lernstand} aendereAuswahl={zumEinstieg} />
-    : <Einstieg lernstand={lernstand} starte={starteUeben} />,
+    : <Einstieg lernstand={lernstand} starte={starteUeben} zurSimulation={() => geheZu("sim")} />,
   stat: ({ lernstand, poolDa }) => <Statistik stand={lernstand.stand} fragen={poolDa ? FRAGEN : []} />,
   einst: ({ lernstand, geheZu }) => <Einstellungen lernstand={lernstand} oeffneMeldungen={() => geheZu("meldungen")} />,
   fd: ({ lernstand, geheZu }) => <Fehlerdeck lernstand={lernstand} oeffneFrage={(id) => geheZu("frage", id)} />,
   meldungen: ({ geheZu }) => <Meldungsliste oeffneFrage={(id) => geheZu("frage", id)} />,
   markiert: ({ lernstand, geheZu }) => <Markiert lernstand={lernstand} oeffneFrage={(id) => geheZu("frage", id)} />,
-  spickzettel: () => <Spickzettel />,
+  spickzettel: ({ route }) => <Spickzettel key={route.ziel ?? ""} ziel={route.ziel ?? null} />,
+  suche: ({ lernstand, geheZu }) => <Suche lernstand={lernstand} geheZu={geheZu} />,
+  kurz: ({ route, geheZu }) => <Kurzseiten ziel={route.ziel ?? null} geheZu={geheZu} />,
   kurs: ({ route, geheZu }) => <Kurs ziel={route.ziel ?? null} geheZu={geheZu} />,
-  gen: ({ lernstand }) => <RechenGenerator lernstand={lernstand} />,
-  glossar: ({ lernstand }) => <Glossar stand={lernstand.stand} />,
+  gen: ({ lernstand, geheZu }) => <RechenGenerator lernstand={lernstand} zurAuswahl={() => geheZu("start")} zuEinstellungen={() => geheZu("einst")} />,
+  glossar: ({ lernstand }) => <Glossar lernstand={lernstand} />,
   gantt: ({ lernstand }) => <Gantt lernstand={lernstand} />,
   netzplan: ({ lernstand }) => <Netzplan lernstand={lernstand} />,
   /* Der Lauf wird beim Betreten gezogen (`wechsle`) – ohne Lauf gibt es nichts zu zeigen. */
@@ -111,13 +119,18 @@ const SCHIRME: Record<Bereich, (k: SchirmKontext) => ReactNode> = {
    Schirm) und zeichnen deshalb sofort. Die Startseite ist seit E1 (07.12.2026) der Einstieg;
    er zaehlt Fragen und wartet deshalb wie Ueben auf den Pool. ⛔ Wer einem dieser Schirme den Pool gibt, nimmt ihn hier heraus –
    `app.pool.jsdom.test.tsx` prueft die Liste gegen die Importe. */
-export const OHNE_POOL: ReadonlySet<Bereich> = new Set<Bereich>(["stat", "gen", "gantt", "netzplan", "spickzettel", "kurs"]);
+export const OHNE_POOL: ReadonlySet<Bereich> = new Set<Bereich>(["stat", "gen", "gantt", "netzplan", "spickzettel", "kurz", "kurs"]);
 
 /* N20b: liegengebliebene Meldungen beim Start und bei wiederhergestellter
    Verbindung nachschicken. ⚠️ Fehler bleiben still – die Meldung wartet weiter. */
 function useMeldeNachschub() {
+  /* EP1-14: Danach neu zeichnen – die offene Karte zeigte sonst weiter „wartet auf Verbindung“. */
+  const [, zeichneNeu] = useState(0);
   useEffect(() => {
-    const nach = () => { void sendeAusstehende(localStorage, (u, i) => fetch(u, i), __APP_VERSION__).catch(() => 0); };
+    const nach = () => {
+      if (schlange(browserAblage()).length === 0) return;
+      void sendeAusstehende(browserAblage(), netz, __APP_VERSION__).catch(() => 0).finally(() => zeichneNeu((n) => n + 1));
+    };
     nach();
     window.addEventListener("online", nach);
     return () => window.removeEventListener("online", nach);
@@ -126,15 +139,16 @@ function useMeldeNachschub() {
 
 /* N46-18 (WCAG 2.4.2): der Tab-Titel nennt den Bereich.
    N46-19 (WCAG 2.4.3): beim Bereichswechsel geht der Fokus auf die h1 – nicht beim ersten Laden. */
-function useTitelUndFokus(bereich: Bereich, titel: string, ohneFokus: boolean) {
+function useTitelUndFokus(bereich: string, titel: string, ohneFokus: boolean) {
   const titelRef = useRef<HTMLHeadingElement>(null);
-  const vorher = useRef(bereich);
+  const vorher = useRef({ bereich, ohneFokus });
   useEffect(() => { document.title = `${titel} – AP1-Lernprogramm`; }, [titel]);
   useEffect(() => {
-    if (vorher.current === bereich) return;
-    vorher.current = bereich;
-    /* A67: `kurs` mit Ziel fokussiert die Zielueberschrift selbst (`schirme/Kurs.tsx`). */
-    if (!ohneFokus) titelRef.current?.focus();
+    const alt = vorher.current;
+    vorher.current = { bereich, ohneFokus };
+    /* A67, SN1: `kurs`, `kurz` und `spickzettel` mit Ziel fokussieren den Abschnitt selbst.
+       KE1: Fällt das Ziel weg („Alle Module“), verschwindet der gedrückte Knopf – dann auch auf die h1. */
+    if (!ohneFokus && (alt.bereich !== bereich || alt.ohneFokus)) titelRef.current?.focus();
   }, [bereich, ohneFokus]);
   return titelRef;
 }
@@ -146,7 +160,7 @@ function messwerteAus(k: ReturnType<typeof kennzahlen>): Messwert[] {
     ...(k.quote === null
       ? []
       : [{ wert: `${k.quote} %`, bezeichnung: `Trefferquote (${k.beantwortet})` }]),
-    ...(k.tageBisPruefung === null
+    ...(k.tageBisPruefung === null || k.tageBisPruefung < 0   // EA4-8: „-4 Tage bis zur Prüfung“ nach dem Termin
       ? []
       : [{ wert: String(k.tageBisPruefung), bezeichnung: "Tage bis zur Prüfung" }]),
   ];
@@ -172,6 +186,37 @@ function useUebenLauf(
   return { uebenLaeuft, geheZu, starteUeben, zumEinstieg };
 }
 
+/* EA4-1: Reicht die Hoehe nicht (`niedrig`, index.css), rollt `main` als Ganzes und jeder Schirm bekommt seine volle Hoehe. */
+const RAHMEN = {
+  schmal: "grid h-dvh grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)_auto] overflow-hidden",
+  breit: "grid h-dvh grid-cols-[3.5rem_minmax(0,1fr)] overflow-hidden",
+};
+const BEHAELTER = "[container:app/size]";
+const HAUPT = "grid min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)] niedrig:grid-rows-[auto_minmax(min-content,1fr)] niedrig:overflow-y-auto";
+
+/** EA4-20: Mit der Schiene stehen 16 Knoepfe vor dem Inhalt. Ein Knopf statt eines Links: die Adresse (`#…`) waehlt den Bereich. */
+function Sprungknopf({ springe }: { springe: () => void }) {
+  return (
+    <Button type="button" onClick={springe}
+            className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:h-8 focus:px-2.5">
+      Zum Inhalt springen
+    </Button>
+  );
+}
+
+/** Was ueber allen Bereichen liegen kann. */
+function Hinweise({ lernstand }: { lernstand: ReturnType<typeof useLernstand> }) {
+  return (
+    <>
+      <Zuschauer lernstand={lernstand} />
+      {/* N33: nie waehrend einer Simulation oder Tagesserie dieses Tabs. */}
+      <Updatehinweis lauf={lernstand.lauf} />
+      {/* A130 F3: einmalig, wenn die Wanderung auf Fassung 4 etwas umgestellt hat. */}
+      <Umstellungshinweis saetze={lernstand.umgestellt} />
+    </>
+  );
+}
+
 export default function App() {
   const lernstand = useLernstand();
   const pool = usePoolStatus();
@@ -185,32 +230,36 @@ export default function App() {
   const { uebenLaeuft, geheZu, starteUeben, zumEinstieg } = useUebenLauf(route, lernstand, geheZuRoute);
 
   useMeldeNachschub();
+  usePoolNachschub();
+  useTageswechsel();
   /* Teilfilter-Audit 07.12.2026: die faellige Zahl im Kopf zaehlt, was Ueben ziehen kann – erst mit Pool. */
   const k = kennzahlen(lernstand.stand, undefined, poolDa ? frageMitId : null);
 
-  const messwerte = messwerteAus(k);
-
   const kopf = TITEL[bereich] ?? { titel: bereich, untertitel: "" };
-  const titelRef = useTitelUndFokus(bereich, kopf.titel, bereich === "kurs" && !!route.ziel);
+  /* EA4-19: „Start“ und „Auswahl ändern“ bleiben im Bereich Üben, der gedrückte Knopf ist danach weg. */
+  const titelRef = useTitelUndFokus(bereich === "ueben" && uebenLaeuft ? "ueben-laeuft" : bereich, kopf.titel, !!route.ziel);
   /* A68: unter 768 px die untere Leiste statt der Schiene (Nutzer-Entscheid 18.12.2026). */
   const schmal = useSchmal();
 
   return (
     <TooltipProvider delayDuration={300}>
       {/* N31/E27: ein Zuschauer-Tab zeigt nur an - alles darunter ist dann `inert`. */}
-      <div className={schmal
-             ? "grid h-dvh grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)_auto] overflow-hidden"
-             : "grid h-screen grid-cols-[3.5rem_minmax(0,1fr)] overflow-hidden"}
+      <div className={cn(BEHAELTER, schmal ? RAHMEN.schmal : RAHMEN.breit)}
            inert={lernstand.rolle === "zuschauer"}>
+        {!schmal && <Sprungknopf springe={() => titelRef.current?.focus()} />}
         {!schmal && <Schiene aktiv={bereich} aufBereich={geheZu} />}
-        <main className="grid min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)]">
-          <Kopf
-            titelRef={titelRef}
-            titel={kopf.titel}
-            untertitel={kopf.untertitel}
-            {...(k.faellig !== null ? { faelligeKarten: k.faellig } : {})}
-            messwerte={messwerte}
-          />
+        <main className={HAUPT}>
+          {/* ⛔ N25b: Kopf und Warnung sind EIN Grid-Item – ein drittes Kind in `main` fiele in eine implizite Zeile. */}
+          <div className="min-w-0">
+            <Kopf
+              titelRef={titelRef}
+              titel={kopf.titel}
+              untertitel={kopf.untertitel}
+              {...(k.faellig !== null ? { faelligeKarten: k.faellig } : {})}
+              messwerte={messwerteAus(k)}
+            />
+            <Speicherwarnung lernstand={lernstand} />
+          </div>
           {/* N32/E29: wirft ein Schirm, faellt nur dieser Bereich (key: frische Grenze je Bereich). */}
           <Bereichsgrenze key={bereich} bereich={bereich} zurStart={() => geheZu("start")} laeuft={lernstand.lauf !== null}>
           <Suspense fallback={<SchirmLaedt />}>
@@ -222,11 +271,7 @@ export default function App() {
         </main>
         {schmal && <UntereLeiste aktiv={bereich} aufBereich={geheZu} />}
       </div>
-      <Zuschauer lernstand={lernstand} />
-      {/* N33: nie waehrend einer Simulation oder Tagesserie dieses Tabs. */}
-      <Updatehinweis lauf={lernstand.lauf} />
-      {/* A130 F3: einmalig, wenn die Wanderung auf Fassung 4 etwas umgestellt hat. */}
-      <Umstellungshinweis saetze={lernstand.umgestellt} />
+      <Hinweise lernstand={lernstand} />
     </TooltipProvider>
   );
 }

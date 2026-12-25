@@ -7,7 +7,7 @@
 
    Hier steht zu jedem Typ eine Funktion, die aus der FRAGE SELBST die richtige
    Antwort baut. Das ist keine Hilfsfunktion fuer die App, sondern das Rueckgrat
-   der Gegenprobe: `antwortform.test.ts` laesst sie ueber ALLE 1131 Fragen laufen
+   der Gegenprobe: `antwortform.test.ts` laesst sie ueber ALLE Fragen laufen
    und verlangt, dass `grade` jede davon als richtig wertet.
 
    ⛔ Wenn ich die Form eines Typs falsch verstanden habe, faellt das damit fuer
@@ -155,7 +155,7 @@ const BAUER: BauerTabelle = {
 
   /* Array je Schritt.
      ⛔ VERLANGT EINE INSTANZIIERTE FRAGE. In der rohen Pool-Frage traegt ein Schritt
-        nur `formel`; `wert` und `loesung` entstehen erst in L.instanziiere. Ohne die
+        nur `formel`; `wert` und `loesung` entstehen erst in `instanziiere` (`rechenaufgabe.ts`). Ohne die
         gibt es hier nichts abzuleiten — das ist kein Rueckfall, das ist die
         Reihenfolge. (`wert` steht nicht im Schema; der Schritt traegt eine Index-Signatur.) */
   rechenassistent: (f) =>

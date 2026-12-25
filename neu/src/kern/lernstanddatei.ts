@@ -9,6 +9,7 @@
 import { migriere, pruefe, STAND_VERSION } from "./stand";
 import type { Lernstand } from "./stand";
 import { istObjekt } from "./pruefe.ts";
+import { dayKey } from "./lernen.ts";
 
 export const DATEI_FORMAT = "fisi-ap1-lernstand";
 const DATEI_FASSUNG = 1;
@@ -16,7 +17,7 @@ const DATEI_FASSUNG = 1;
 export const DATEI_GRENZE = 5_000_000;
 
 export function dateiname(jetzt: number): string {
-  return `ap1-lernstand-${new Date(jetzt).toISOString().slice(0, 10)}.json`;
+  return `ap1-lernstand-${dayKey(jetzt)}.json`;
 }
 
 export function alsDatei(stand: Lernstand, jetzt: number, appVersion: string): string {
@@ -26,6 +27,19 @@ export function alsDatei(stand: Lernstand, jetzt: number, appVersion: string): s
   }, null, 1);
 }
 
+/** Ein Rohtext aus dem Speicher (Sicherung oder der Stand nach einem Absturz) als Datei: Lesbares im Format von
+    `alsDatei`, damit „Lernstand laden“ es wieder annimmt; Unlesbares unveraendert als Text. `zeit` = ISO oder "". */
+export function rohAlsDatei(roh: string, zeit: string, appVersion: string): { name: string; text: string; mime: string } {
+  const tag = /^\d{4}-\d{2}-\d{2}/.exec(zeit)?.[0] ?? "ohne-datum";
+  let p: unknown;
+  try { p = JSON.parse(roh); } catch { p = undefined; }
+  if (!istObjekt(p)) return { name: `ap1-sicherung-${tag}.txt`, text: roh, mime: "text/plain;charset=utf-8" };
+  return {
+    name: `ap1-sicherung-${tag}.json`, mime: "application/json;charset=utf-8",
+    text: JSON.stringify({ format: DATEI_FORMAT, fassung: DATEI_FASSUNG, exportiert: zeit || null, appVersion, stand: p }, null, 1),
+  };
+}
+
 export type Import =
   | { ok: true; stand: Lernstand; reparaturen: string[]; exportiert: string | null }
   | { ok: false; fehler: string };
@@ -33,7 +47,7 @@ export type Import =
 export function ausDatei(text: string): Import {
   if (text.length > DATEI_GRENZE) return { ok: false, fehler: "Die Datei ist zu groß für einen Lernstand." };
   let roh: unknown;
-  try { roh = JSON.parse(text); } catch { return { ok: false, fehler: "Die Datei ist kein gültiges JSON." }; }
+  try { roh = JSON.parse(text); } catch { return { ok: false, fehler: "Die Datei ist beschädigt oder keine Lernstand-Datei." }; }
   if (!istObjekt(roh)) return { ok: false, fehler: "Die Datei enthält keinen Lernstand." };
   const o = roh;
   if (o.format !== DATEI_FORMAT) return { ok: false, fehler: "Das ist keine Lernstand-Datei dieser App." };
@@ -49,5 +63,7 @@ export function ausDatei(text: string): Import {
   const w = migriere(st);
   if (w.fehlt !== undefined) return { ok: false, fehler: `Der Lernstand (Fassung ${w.fehlt}) lässt sich nicht übernehmen.` };
   const p = pruefe(w.stand);
-  return { ok: true, stand: p.stand, reparaturen: p.reparaturen, exportiert: typeof o.exportiert === "string" ? o.exportiert : null };
+  /* SI1: `notizen` u. a. werden ungeprueft uebernommen. Zu tief Verschachteltes liest der Browser, kann es aber nicht mehr schreiben. */
+  try { JSON.stringify(p.stand); } catch { return { ok: false, fehler: "Die Datei ist beschädigt: Der Lernstand darin lässt sich nicht speichern." }; }
+  return { ok: true, stand: p.stand, reparaturen: p.reparaturen, exportiert: typeof o.exportiert === "string" && !Number.isNaN(Date.parse(o.exportiert)) ? o.exportiert : null };
 }

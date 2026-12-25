@@ -10,16 +10,20 @@
    ⚠️ Zwoelf namenlose Eingabefelder in einer Tabelle waren der schwerste der acht
       Befunde vom 27.07. Der Name jeder Zelle ist deshalb Spaltenkopf + Zeile —
       genau die zwei Angaben, die ein Sehender ablesen kann. */
+import { useId } from "react";
 import { cn } from "cn";
-import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { FieldDescription } from "@/components/ui/field";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { FalschMarke } from "./FalschMarke";
+import { Loesungskasten } from "./Loesungskasten";
+import { Kopfzeile, Zellenfeld } from "./Tabellenteile";
 import type { EingabeProps } from "./vertrag";
+import { gradeTrace } from "@/kern/bewertung";
 import { istText, istWahrheit, listeAus, listeVon } from "@/kern/pruefe";
 
 /* N25 P3: Table + Input (trace), Table + Checkbox (kreuztabelle). Die Namen
-   „<Spalte>, Zelle r“ und „<Zeile> — <Spalte>“ sind Vertrag (eingabe.test.tsx).
+   „<Spalte>, Zelle r“ und „<Zeile> — <Spalte>“ sind Vertrag (testhilfe/eingabe.treiber.ts).
    shadcns Table bringt den waagrechten Scroll-Rahmen selbst mit. */
 const ZELLE = "h-8 min-w-[4.5rem] px-2 font-mono text-[0.8125rem] disabled:opacity-80";
 
@@ -38,6 +42,9 @@ export function Trace({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"tr
   const code = Array.isArray(frage.code) ? frage.code : [];
 
   const stand: string[][] = listeVon(antwort, listeAus(istText)) ?? zeilen.map((r) => r.map(() => ""));
+  const basis = useId();
+  /* EA4-17: je Zelle dieselbe Regel wie die Bewertung. */
+  const falsch = (r: number, c: number) => gesperrt && !gradeTrace({ zeilen: [[zeilen[r]?.[c]]] }, [[stand[r]?.[c]]]);
 
   function setze(r: number, c: number, wert: string) {
     aufAntwort(
@@ -52,24 +59,20 @@ export function Trace({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"tr
       <FieldDescription>Führ das im Kopf aus (Schreibtischtest) und trag die Werte je Schritt ein.</FieldDescription>
 
       {code.length > 0 && (
-        /* N46-20: lange Zeilen rollen waagerecht – dann muss die Tastatur hineinkommen. */
-        // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- scrollbarer Bereich muss per Tastatur erreichbar sein (axe scrollable-region-focusable)
-        <section tabIndex={0} aria-label="Programmcode" className="overflow-x-auto rounded-md border border-input">
-          <pre className="w-max px-3 py-2 font-mono text-[0.8125rem] leading-relaxed text-foreground">
-            {code.join("\n")}
+        /* A4: lange Zeilen brechen um (vorher rollten sie, M03-315 war doppelt so breit wie die Karte); die Fortsetzung
+           ist eingerueckt, damit sie nicht wie eine eigene Zeile aussieht. */
+        <section aria-label="Programmcode" className="rounded-md border border-input">
+          <pre className="px-3 py-2 font-mono text-[0.8125rem] leading-relaxed whitespace-pre-wrap text-foreground">
+            {code.map((z, i) => (
+              // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
+              <span key={i} className="block min-h-[1lh] pl-8 -indent-8 wrap-break-word">{i < code.length - 1 ? `${z}\n` : z}</span>
+            ))}
           </pre>
         </section>
       )}
 
       <Table>
-        <TableHeader>
-          <TableRow>
-            {spalten.map((s, i) => (
-              // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
-              <TableHead key={i} scope="col" className={KOPF}>{s}</TableHead>
-            ))}
-          </TableRow>
-        </TableHeader>
+        <Kopfzeile spalten={spalten} klasse={KOPF} />
         <TableBody>
             {zeilen.map((row, r) => (
               // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
@@ -77,16 +80,9 @@ export function Trace({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"tr
                 {row.map((_, c) => (
                   // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
                   <TableCell key={c} className="p-1">
-                    <Input
-                      type="text"
-                      autoComplete="off"
-                      spellCheck={false}
-                      disabled={gesperrt}
-                      value={stand[r]?.[c] ?? ""}
-                      onChange={(e) => setze(r, c, e.target.value)}
-                      aria-label={`${spalten[c] ?? `Spalte ${c + 1}`}, Zelle ${r + 1}`}
-                      className={ZELLE}
-                    />
+                    <Zellenfeld name={`${spalten[c] ?? `Spalte ${c + 1}`}, Zelle ${r + 1}`}
+                                markeId={`${basis}-${r}-${c}`} falsch={falsch(r, c)} gesperrt={gesperrt}
+                                wert={stand[r]?.[c] ?? ""} setze={(wert) => setze(r, c, wert)} klasse={ZELLE} />
                   </TableCell>
                 ))}
               </TableRow>
@@ -95,14 +91,11 @@ export function Trace({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"tr
       </Table>
 
       {gesperrt && (
-        <div className="rounded-md border border-input px-4 py-3 text-[0.8125rem]">
-          <b className="mb-1 block text-xs font-medium tracking-wider text-muted-foreground uppercase">
-            Richtige Werte, zeilenweise
-          </b>
+        <Loesungskasten titel="Richtige Werte, zeilenweise">
           <span className="font-mono text-foreground">
             {zeilen.map((row) => row.join(" | ")).join("   ·   ")}
           </span>
-        </div>
+        </Loesungskasten>
       )}
     </div>
   );
@@ -115,6 +108,7 @@ export function Kreuztabelle({ frage, antwort, aufAntwort, gesperrt }: EingabePr
   const loesung = Array.isArray(frage.loesung) ? frage.loesung : [];
 
   const stand: boolean[][] = listeVon(antwort, listeAus(istWahrheit)) ?? zeilen.map(() => spalten.map(() => false));
+  const basis = useId();
 
   function kippe(r: number, c: number) {
     aufAntwort(
@@ -149,24 +143,28 @@ export function Kreuztabelle({ frage, antwort, aufAntwort, gesperrt }: EingabePr
                 </TableHead>
                 {spalten.map((s, c) => {
                   const an = stand[r]?.[c] === true;
-                  const richtig = loesung[r]?.[c] === true;
+                  const falsch = gesperrt && an !== (loesung[r]?.[c] === true);
                   return (
                     // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
                     <TableCell key={c} className="p-1 text-center max-lg:p-0.5">
-                      <Checkbox
-                        checked={an}
-                        aria-label={`${z} — ${s}`}
-                        disabled={gesperrt}
-                        onCheckedChange={() => kippe(r, c)}
-                        className={cn(
-                          /* N48 P4 (11.10.2026): 24 px statt 20 – WCAG 2.2 SC 2.5.8; neben „Frage melden“
-                             verfehlten 20-px-Zellen die Abstands-Ausnahme (4 Fragen, n48p4.js). */
-                          "size-6",
-                          /* Nach dem Pruefen zeigt die Zelle, wo sie falsch steht —
-                             nicht, was richtig gewesen waere. Das steht darunter. */
-                          gesperrt && an !== richtig && "border-destructive data-checked:border-destructive data-checked:bg-destructive",
-                        )}
-                      />
+                      <div className="relative w-fit">
+                        <Checkbox
+                          checked={an}
+                          aria-label={`${z} — ${s}`}
+                          aria-describedby={falsch ? `${basis}-${r}-${c}` : undefined}
+                          disabled={gesperrt}
+                          onCheckedChange={() => kippe(r, c)}
+                          className={cn(
+                            /* N48 P4 (11.10.2026): 24 px statt 20 – WCAG 2.2 SC 2.5.8; neben „Frage melden“
+                               verfehlten 20-px-Zellen die Abstands-Ausnahme (4 Fragen, n48p4.js). */
+                            "size-6",
+                            /* Nach dem Pruefen zeigt die Zelle, wo sie falsch steht —
+                               nicht, was richtig gewesen waere. Das steht darunter. */
+                            falsch && "border-destructive data-checked:border-destructive data-checked:bg-destructive",
+                          )}
+                        />
+                        {falsch && <FalschMarke id={`${basis}-${r}-${c}`} kurz className="absolute top-1 left-full pl-0.5" />}
+                      </div>
                     </TableCell>
                   );
                 })}
@@ -176,10 +174,7 @@ export function Kreuztabelle({ frage, antwort, aufAntwort, gesperrt }: EingabePr
       </Table>
 
       {gesperrt && (
-        <div className="rounded-md border border-input px-4 py-3 text-[0.8125rem]">
-          <b className="mb-1 block text-xs font-medium tracking-wider text-muted-foreground uppercase">
-            Richtig angekreuzt wäre
-          </b>
+        <Loesungskasten titel="Richtig angekreuzt wäre">
           <span className="text-foreground">
             {zeilen
               .map((z, r) => {
@@ -188,7 +183,7 @@ export function Kreuztabelle({ frage, antwort, aufAntwort, gesperrt }: EingabePr
               })
               .join(" · ")}
           </span>
-        </div>
+        </Loesungskasten>
       )}
     </div>
   );

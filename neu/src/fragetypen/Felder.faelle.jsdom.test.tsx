@@ -47,20 +47,21 @@ describe("Felder", () => {
     expect(screen.getByRole("status").textContent).toBe("2 von 3 Punkten");
     const ende = screen.getByRole("button", { name: "Bewertung abschließen" });
     expect((ende as HTMLButtonElement).disabled).toBe(true);
-    await n.click(screen.getByRole("button", { name: "Vorschläge übernehmen" }));
+    await n.click(screen.getByRole("button", { name: "Zweck, Zeile 1: trifft zu" }));
     expect(screen.getByRole("status").textContent).toBe("3 von 3 Punkten");
-    await n.click(screen.getByRole("checkbox"));
+    await n.click(screen.getByRole("button", { name: /: trifft nicht zu$/ }));
     expect(screen.getByRole("status").textContent).toBe("2 von 3 Punkten");
     await n.click(ende);
     expect(letzte).toEqual({ ...RICHTIG, bestaetigt: { t: false }, fertig: true });
     expect(screen.queryByRole("checkbox")).toBeNull();
     expect(screen.getByText("Lösung: 1,5 Std.")).toBeTruthy();
   });
-  it("Vorschlaege uebernehmen laesst eigene Entscheidungen stehen", async () => {
+  it("nichts erkannt, selbst angehakt: der Haken zaehlt, „Nichts davon“ faellt weg (FB1), der Abschluss ist frei", async () => {
     const n = userEvent.setup({ delay: null });
     render(<Stand gesperrt start={{ werte: { ...RICHTIG.werte, t: "druckt" } }} />);
     await n.click(screen.getByRole("checkbox"));
-    await n.click(screen.getByRole("button", { name: "Vorschläge übernehmen" }));
+    expect(screen.queryByRole("button", { name: /trifft (nichts )?zu|Vorschläge/ })).toBeNull();
+    expect(screen.getByRole<HTMLButtonElement>("button", { name: "Bewertung abschließen" }).disabled).toBe(false);
     expect(screen.getByRole("status").textContent).toBe("3 von 3 Punkten");
   });
   it("aufgegeben: Loesung ja, Haken und Punkte nein", () => {

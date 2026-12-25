@@ -24,7 +24,7 @@ function gespeichert(): Record<string, unknown> | null {
   return roh ? (JSON.parse(roh) as Record<string, unknown>) : null;
 }
 
-beforeEach(() => { localStorage.clear(); cleanup(); history.replaceState(null, "", "#ueben");  /* N22: ohne Adresse öffnet die App die Startseite */ });
+beforeEach(() => { localStorage.clear(); sessionStorage.clear(); cleanup(); history.replaceState(null, "", "#ueben");  /* N22: ohne Adresse öffnet die App die Startseite */ });
 
 async function zurSimulation(nutzer: ReturnType<typeof userEvent.setup>) {
   await nutzer.click(screen.getByRole("button", { name: "Prüfungssimulation" }));
@@ -32,12 +32,13 @@ async function zurSimulation(nutzer: ReturnType<typeof userEvent.setup>) {
 /** Startet eine kurze Pruefung (12 Fragen) und gibt den Nutzer zurueck. */
 async function starte(nutzer: ReturnType<typeof userEvent.setup>) {
   await zurSimulation(nutzer);
-  const feld = screen.getByLabelText("Aufgaben insgesamt");
+  const feld = screen.getByLabelText("Fragen insgesamt");
   await nutzer.clear(feld);
   await nutzer.type(feld, "12");
   await nutzer.click(screen.getByRole("button", { name: "Prüfung starten" }));
 }
-const navKnoepfe = () => screen.getAllByRole("button", { name: /^Frage \d+$/ });
+/* EF1 (24.12.2026): der Name nennt jetzt auch den Zustand („Frage 3, beantwortet“). */
+const navKnoepfe = () => screen.getAllByRole("button", { name: /^Frage \d+(,|$)/ });
 
 describe("Der Startbildschirm", () => {
   it("zeigt die vier Aufgaben mit Punkten, die sich auf 100 summieren", async () => {
@@ -112,7 +113,7 @@ describe("Der Lauf", () => {
       return Number(text.split("(")[1].split(" Punkte")[0]);
     });
 
-    const feld = screen.getByLabelText("Aufgaben insgesamt");
+    const feld = screen.getByLabelText("Fragen insgesamt");
     await nutzer.clear(feld);
     await nutzer.type(feld, "12");
     await nutzer.click(screen.getByRole("button", { name: "Prüfung starten" }));
@@ -214,6 +215,7 @@ describe("Die Abgabe und die Auswertung", () => {
     await starte(nutzer);
     const anzahl = navKnoepfe().length;
     await nutzer.click(screen.getByRole("button", { name: "Abgeben" }));
+    await nutzer.click(screen.getByRole("button", { name: "Jetzt abgeben" }));
 
     /* Nichts beantwortet: null Punkte, nicht bestanden — und das steht da. */
     expect(anzahl).toBeGreaterThan(0);
@@ -222,7 +224,7 @@ describe("Die Abgabe und die Auswertung", () => {
     expect(screen.getByText("Nicht bestanden")).toBeTruthy();
     expect(screen.getByText(/Ergebnis je Aufgabe/)).toBeTruthy();
     expect(screen.getByText(/Alle Fragen im Überblick/)).toBeTruthy();
-    expect(screen.queryAllByText("falsch").length + screen.queryAllByText("offen – bewerten").length).toBe(anzahl);
+    expect(screen.queryAllByText("nicht beantwortet").length + screen.queryAllByText("offen – bewerten").length).toBe(anzahl);
   });
 
   it("schreibt Historie und Fehler-Deck in den Lernstand", async () => {
@@ -231,6 +233,7 @@ describe("Die Abgabe und die Auswertung", () => {
     await starte(nutzer);
     const anzahl = navKnoepfe().length;
     await nutzer.click(screen.getByRole("button", { name: "Abgeben" }));
+    await nutzer.click(screen.getByRole("button", { name: "Jetzt abgeben" }));
 
     const s = gespeichert()!;
     const h = s.simHistorie as Array<Record<string, unknown>>;
@@ -260,6 +263,7 @@ describe("Die Abgabe und die Auswertung", () => {
     const klappen = () => document.querySelectorAll('[data-slot="accordion-item"]').length;
     expect(klappen()).toBe(0);
     await nutzer.click(screen.getByRole("button", { name: "Abgeben" }));
+    await nutzer.click(screen.getByRole("button", { name: "Jetzt abgeben" }));
     expect(klappen()).toBeGreaterThan(0);
     /* Zu steht die Erklaerung NICHT im DOM; ein Klick auf EINE Frage zeigt genau ihre.
        ⚠️ Gemessen: Radix laesst die HUELLE `accordion-content` zu stehen und haengt nur ihre
@@ -277,6 +281,7 @@ describe("Die Abgabe und die Auswertung", () => {
     render(<App />);
     await starte(nutzer);
     await nutzer.click(screen.getByRole("button", { name: "Abgeben" }));
+    await nutzer.click(screen.getByRole("button", { name: "Jetzt abgeben" }));
     await nutzer.click(screen.getByRole("button", { name: "Zurück zum Start" }));
 
     expect(screen.getByRole("button", { name: "Prüfung starten" })).toBeTruthy();
@@ -297,6 +302,51 @@ describe("Die Abgabe und die Auswertung", () => {
     expect(screen.getByText(/Ergebnis je Aufgabe/)).toBeTruthy();
     expect((gespeichert()!.simHistorie as unknown[]).length).toBe(1);
     vi.useRealTimers();
+  });
+});
+
+describe("Neuladen und Bereichswechsel (BR7)", () => {
+  async function unterbrochen() {
+    const nutzer = userEvent.setup();
+    render(<App />);
+    await starte(nutzer);
+    await nutzer.click(navKnoepfe()[4]!);
+    cleanup();   // wie Neuladen: Der Schirm ist weg, die Ablage des Tabs bleibt
+    history.replaceState(null, "", "#sim");
+    render(<App />);
+    return nutzer;
+  }
+  it("bietet die angefangene Prüfung an und macht an derselben Frage weiter", async () => {
+    const nutzer = await unterbrochen();
+    expect(screen.queryByLabelText("Restzeit")).toBeNull();
+    await nutzer.click(screen.getByRole("button", { name: "Weitermachen" }));
+    expect(screen.getByText(/^Frage 5 \/ \d+$/)).toBeTruthy();
+    expect(screen.getByLabelText("Restzeit").textContent).toMatch(/^\d\d:\d\d$/);
+  });
+  it("zeigt sofort die echte Restzeit, nicht die volle Dauer", async () => {
+    const nutzer = await unterbrochen();
+    const l = JSON.parse(sessionStorage.getItem("fisi_ap1_simlauf")!) as { startTs: number; dauerMin: number };
+    sessionStorage.setItem("fisi_ap1_simlauf", JSON.stringify({ ...l, startTs: Date.now() - (l.dauerMin - 3) * 60_000 }));
+    await nutzer.click(screen.getByRole("button", { name: "Weitermachen" }));
+    expect(screen.getByLabelText("Restzeit").textContent).toMatch(/^(3:00|2:5\d)$/);
+  });
+  it("Verwerfen räumt sie weg und schreibt nichts in den Verlauf", async () => {
+    const nutzer = await unterbrochen();
+    await nutzer.click(screen.getByRole("button", { name: "Verwerfen" }));
+    /* EA4-12 (24.12.2026): „Verwerfen“ fragt jetzt nach. */
+    await nutzer.click(screen.getByRole("button", { name: "Prüfung verwerfen" }));
+    expect(screen.queryByRole("button", { name: "Weitermachen" })).toBeNull();
+    expect(sessionStorage.length).toBe(0);
+    expect((gespeichert()?.simHistorie as unknown[] | undefined) ?? []).toHaveLength(0);
+  });
+  it("nach der Abgabe wird nichts mehr angeboten", async () => {
+    const nutzer = await unterbrochen();
+    await nutzer.click(screen.getByRole("button", { name: "Weitermachen" }));
+    await nutzer.click(screen.getByRole("button", { name: "Abgeben" }));
+    await nutzer.click(screen.getByRole("button", { name: "Jetzt abgeben" }));
+    cleanup();
+    render(<App />);
+    expect(screen.queryByRole("button", { name: "Weitermachen" })).toBeNull();
   });
 });
 

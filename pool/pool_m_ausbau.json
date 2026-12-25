@@ -21,14 +21,14 @@
       "KI-Systeme können \"halluzinieren\" und dem Nutzer falsche, aber überzeugend formulierte Lösungsvorschläge liefern",
       "KI-Chatbots können höchstens 50 % aller IT-Probleme lösen und lassen sich darüber hinaus nicht skalieren",
       "KI-Systeme dürfen nach der DSGVO grundsätzlich nicht im First-Level-Support eingesetzt werden",
-      "KI-Chatbots vergessen alles Gelernte automatisch nach 24 Stunden und müssen täglich neu trainiert werden"
+      "KI-Chatbots verstehen Anfragen erst, wenn sie exakt so wie in der Wissensdatenbank formuliert sind, und brechen sonst ab"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
       "Die Prozentgrenze ist nicht wissenschaftlich belegt; KI kann skalieren, wenn richtig gestaltet.",
       "DSGVO verbietet KI nicht – es braucht aber sichere Datenverarbeitung und Datenschutzerklärung.",
-      "KI-Modelle vergessen nicht automatisch; sie benötigen Retraining für neue Informationen."
+      "Gerade das Verstehen freier Formulierungen unterscheidet KI-Chatbots von starren Menü- oder Stichwortsystemen."
     ],
     "erklaerungKurz": "KI-Chatbots können plausible, aber falsche Antworten generieren (\"Halluzinationen\"), z.B. erfundene Commands oder fehlerhafte Lösungsschritte. Das ist ein dokumentiertes Risiko.",
     "erklaerungLang": "Eine bekannte Limitation von Language Models ist die sogenannte \"Halluzination\": Das Modell erzeugt grammatikalisch korrekte, fachlich aber falsche Auskünfte. Im IT-Support kann dies fatal sein – z.B. ein erfundenes Kommando zum Beheben eines Netzwerkfehlers, das in Wahrheit das System beschädigt. Deshalb ist bei KI-Einsatz im IT-Support eine menschliche Eskalation und Validierung obligatorisch. Die anderen Optionen sind entweder übertrieben oder faktisch falsch.",
@@ -56,8 +56,9 @@
       "Eine gepflegte, aktualisierte Wissensdatenbank mit häufigen Problemen und bewährten Lösungen",
       "Hohe Datenqualität und Konsistenz in den Trainingsquellen (FAQ, Tickets, Handbücher)",
       "Klare Eskalationsregeln, damit KI komplexe oder unbekannte Probleme an Menschen übergeben kann",
-      "Datenschutz-konforme Verarbeitung (externe KI-Dienste nur nach Datenminimierung und mit Auftragsverarbeitungsvertrag)",
-      "Vollständiger Verzicht auf menschliche Eskalation, weil die KI alle Störungen eigenständig abschließend löst"
+      "Datenschutzkonforme Verarbeitung (externe KI-Dienste nur nach Datenminimierung und mit Auftragsverarbeitungsvertrag)",
+      "Vollständiger Verzicht auf menschliche Eskalation, weil die KI alle Störungen eigenständig abschließend löst",
+      "Training allein mit öffentlichen Forenbeiträgen statt mit eigenen Tickets und Handbüchern, um Pflegeaufwand zu sparen"
     ],
     "loesungIndizes": [
       0,
@@ -70,11 +71,13 @@
       "",
       "",
       "",
-      "Falsch: KI unterstützt, ersetzt aber die menschliche Eskalation nicht – komplexe/unbekannte Fälle müssen an Fachkräfte übergeben werden."
+      "Falsch: KI unterstützt, ersetzt aber die menschliche Eskalation nicht – komplexe/unbekannte Fälle müssen an Fachkräfte übergeben werden.",
+      "Falsch: Ohne betriebseigene Daten fehlen Antworten zu den eigenen Systemen, und die Qualität der Beiträge ist ungeprüft."
     ],
     "erklaerungKurz": "KI im Support braucht Wissensgrundlage, saubere Daten, klare Grenzen und Datenschutz – alles essentiell für sichere Nutzung.",
     "erklaerungLang": "Damit KI-Assistenten im First-Level-Support effektiv und sicher arbeiten, sind mehrere Faktoren notwendig: (1) Eine zuverlässige, gepflegte Wissensdatenbank (KB), die regelmäßig aktualisiert wird – ohne diese würde die KI \"blind\" arbeiten. (2) Hohe Datenqualität in Trainingsdaten (FAQ, Ticketsystem, Handbücher), denn \"Müll rein, Müll raus\". (3) Klare Eskalationsregeln: Die KI muss wissen, wann sie unsicher ist und an einen Techniker übergeben muss (Confidence-Schwellwert, unbekannte Kategorien). (4) Datenschutz: Im Servicecenter geht es um Kundendaten – personenbezogene Daten gehen nur mit Auftragsverarbeitungsvertrag und nach Datenminimierung an einen externen KI-Dienst, sonst werden sie intern verarbeitet. Alle vier Punkte sind notwendig.",
-    "verweis": "Modul 01, Abschnitt 1.3 – KI im Störungsmanagement – Rahmenbedingungen"
+    "verweis": "Modul 01, Abschnitt 1.3 – KI im Störungsmanagement – Rahmenbedingungen",
+    "tipp": "Stell dir jeweils den Betrieb vor: Entsteht durch diesen Punkt ein fachliches oder rechtliches Problem, oder wird eines verhindert?"
   },
   {
     "id": "M03-746",
@@ -89,22 +92,22 @@
     "gebiet": "A2",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "Ein neuer Facharbeitsplatz bei Melsunger Facharztzentrum wird ausgestattet. Welche Komponente gehört zu einer modernen Arbeitsplatz-Ausstattung standardmäßig dazu?",
+    "frage": "Im Melsunger Facharztzentrum wird ein neuer Arbeitsplatz mit Notebook ausgestattet. Welche Komponente gehört zu einer modernen Arbeitsplatz-Ausstattung standardmäßig dazu?",
     "optionen": [
-      "Eine Docking-Station oder ein USB-Hub zur Verbindung von externen Geräten (Monitor, Drucker, Netzwerk)",
-      "Ein eigener lokaler File-Server im Schrank neben dem jeweiligen Arbeitsplatz",
+      "Eine Docking-Station zum Anschluss von externen Geräten und Netzwerk (Monitor, Tastatur, Drucker, LAN)",
+      "Ein eigener lokaler Dateiserver im Schrank neben dem jeweiligen Arbeitsplatz",
       "Ein dedizierter Internetrouter unter dem Schreibtisch jedes einzelnen Arbeitsplatzes",
       "Eine eigene USV (unterbrechungsfreie Stromversorgung) für jeden einzelnen Arbeitsplatzrechner im Büro und im Lager"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Lokale File-Server sind nicht Standard; zentrale Serversysteme sind üblich.",
+      "Lokale Dateiserver sind nicht Standard; zentrale Serversysteme sind üblich.",
       "Ein Router unter dem Schreibtisch ist nicht notwendig; zentrale Netzwerk-Infrastruktur ist Standard.",
       "USV ist nur für kritische Systeme (Server, Switche) sinnvoll, nicht für jeden Arbeitsplatz."
     ],
-    "erklaerungKurz": "Docking-Stationen verbinden Laptops oder Thin Clients mit Peripherie (Monitor, Tastatur, Drucker, Netzwerk) und sind in modernen Büros Standard.",
-    "erklaerungLang": "Bei der Ausstattung von Facharbeitsplätzen ist die Docking-Station eine Standardkomponente. Sie ermöglicht es, einen Laptop oder Thin Client schnell an mehrere Peripheriegeräte anzuschließen: externen Monitor (HDMI/DisplayPort), Tastatur, Maus, Drucker, und vor allem auch Netzwerkanbindung (RJ45). Dies verbessert Ergonomie und Produktivität. File-Server lokal zu installieren ist unwirtschaftlich und nicht skalierbar. Router gehören zur zentralen Infrastruktur. USV ist ein Schutzmaßnahme für kritische Serversysteme, nicht für einzelne Arbeitsplätze.",
+    "erklaerungKurz": "Docking-Stationen verbinden Notebooks mit Peripherie (Monitor, Tastatur, Drucker, Netzwerk) und sind in modernen Büros Standard.",
+    "erklaerungLang": "Bei Arbeitsplätzen mit Notebook ist die Docking-Station eine Standardkomponente. Sie ermöglicht es, ein Notebook schnell an mehrere Peripheriegeräte anzuschließen: externen Monitor (HDMI/DisplayPort), Tastatur, Maus, Drucker, und vor allem auch Netzwerkanbindung (RJ45). Dies verbessert Ergonomie und Produktivität. Dateiserver lokal zu installieren ist unwirtschaftlich und nicht skalierbar. Router gehören zur zentralen Infrastruktur. Eine USV ist eine Schutzmaßnahme für kritische Serversysteme, nicht für einzelne Arbeitsplätze.",
     "verweis": "Modul 03, Abschnitt 3.1 Netzwerk- und Arbeitsplatz-Ausstattung",
     "wissenspunkt": {
       "id": "M03-arbeitsplatz-ausstattung",
@@ -123,8 +126,8 @@
     "thema": "Netzwerk- und Arbeitsplatz-Ausstattung",
     "gebiet": "A2",
     "typ": "dropdown",
-    "schwierigkeit": 3,
-    "frage": "Im Serverraum von Homberger Datentechnik müssen Racks und deren Komponenten korrekt dimensioniert werden. Ergänzen Sie die Lücken: Eine ___ sichert den Betrieb bei Stromausfall; die Höheneinheit (HE) im Rack beträgt genau ___ mm; und eine leistungsstarke ___ sorgt für Wärmeabfuhr bei Dauerlast.",
+    "schwierigkeit": 1,
+    "frage": "Im Serverraum von Homberger Datentechnik müssen Racks und deren Komponenten korrekt dimensioniert werden. Ergänzen Sie die Lücken: Bei Stromausfall versorgt sofort und ohne Anlaufzeit folgende Technik die Geräte: ___. Eine Höheneinheit (HE) im Rack ist genau ___ mm hoch. Die Wärme der Geräte führt bei Dauerlast folgende Anlage ab: ___.",
     "luecken": [
       {
         "optionen": [
@@ -155,7 +158,7 @@
       }
     ],
     "erklaerungKurz": "USV puffert Stromausfälle; HE = 44,45 mm ist der Standard (IEC 60297); Klimatisierung ist essentiell für Rechenzentren.",
-    "erklaerungLang": "Im professionellen Serverraum-Betrieb sind drei Faktoren kritisch: (1) USV (Unterbrechungsfreie Stromversorgung) – ermöglicht einen geordneten Shutdown oder Übergabe auf Backup-Strom bei Stromausfall. Notstromaggregate sind langsamer und für Spitzen nicht geeignet. (2) Die Rack-Höheneinheit (HE, auch \"U\") ist genormt auf 44,45 Millimeter (IEC 60297). Dies ist essentiell für Kompatibilität. (3) Wärmemanagement: Eine leistungsstarke Klimaanlage oder Kühllösung ist obligatorisch, da Server und Switches permanent Wärmeleistung abgeben. Zu wenig Kühlung führt zu Überhitzung, Drosselung und Hardware-Schäden. Ein einfacher Lüfter reicht bei höherem Durchsatz nicht aus.",
+    "erklaerungLang": "Im professionellen Serverraum-Betrieb sind drei Faktoren kritisch: (1) USV (Unterbrechungsfreie Stromversorgung) – ermöglicht einen geordneten Shutdown oder Übergabe auf Backup-Strom bei Stromausfall. Ein Notstromaggregat braucht Anlaufzeit und überbrückt die ersten Sekunden nicht. (2) Die Rack-Höheneinheit (HE, auch \"U\") ist genormt auf 44,45 Millimeter (IEC 60297). Dies ist essentiell für Kompatibilität. (3) Wärmemanagement: Eine leistungsstarke Klimaanlage oder Kühllösung ist obligatorisch, da Server und Switches permanent Wärmeleistung abgeben. Zu wenig Kühlung führt zu Überhitzung, Drosselung und Hardware-Schäden. Ein einfacher Lüfter reicht bei höherem Durchsatz nicht aus.",
     "verweis": "Modul 03, Abschnitt 3.1 – Serverraum-Ausstattung und Infrastruktur",
     "wissenspunkt": {
       "id": "M03-arbeitsplatz-ausstattung",
@@ -181,7 +184,7 @@
     "schwierigkeit": 2,
     "frage": "Welche Maßnahme ist ein gutes Beispiel für \"Security by Design\" bei der Entwicklung einer Webanwendung?",
     "optionen": [
-      "Eingabevalidierung und Sanitizing von Benutzerdaten werden bereits im Design vorgegeben und in jedes Eingabefeld integriert",
+      "Eingabevalidierung und Sanitizing von Benutzerdaten werden bereits im Entwurf vorgegeben und in jedes Eingabefeld integriert",
       "Nach Fertigstellung der Webanwendung wird eine Penetrationsprüfung beauftragt und die dabei gefundenen Lücken werden behoben",
       "Die Anwendung wird mit Administratorrechten betrieben, damit sie ohne Einschränkungen auf alle Ressourcen zugreifen kann",
       "Sicherheitsmaßnahmen werden als optionale Module ausgeliefert, die der Betreiber bei Bedarf nachträglich hinzufügen kann"
@@ -219,7 +222,7 @@
       "Datensparsamkeit: Die Anwendung erhebt und speichert nur die Kundendaten, die wirklich nötig sind",
       "Sichere Algorithmen und Verschlüsselung werden von Anfang an in der Architektur vorgegeben, nicht optional",
       "Eingabevalidierung ist in jedem Eingabefeld integriert, um SQL-Injection und XSS zu verhindern",
-      "Eine nachträgliche Dokumentation aller Sicherheitsmaßnahmen als PDF am Ende des Projekts",
+      "Dokumentation: Alle Sicherheitsmaßnahmen werden am Ende des Projekts nachträglich in einem PDF festgehalten",
       "Ein Penetrationstest wird erst nach dem Go-live beauftragt, um verbliebene Lücken im Livebetrieb zu finden",
       "Alle optionalen Datenfelder sind bei der Registrierung vorausgefüllt und aktiviert"
     ],
@@ -232,13 +235,14 @@
       "",
       "",
       "",
-      "Nachträgliche Dokumentation ist nicht by Design; by Design bedeutet es ist von Anfang an Teil der Entwicklung.",
+      "Nachträgliche Dokumentation ist nicht by Design; by Design bedeutet, dass Sicherheit von Anfang an Teil der Entwicklung ist.",
       "Ein Test nach dem Go-live ist sinnvoll, aber nachträglich; by Design heißt, Sicherheit von Anfang an einzuplanen.",
       "Privacy by Default verlangt datenschutzfreundliche Voreinstellungen; optionale Felder bleiben aus."
     ],
-    "erklaerungKurz": "Security/Privacy by Design bedeutet: Minimale Datenverwaltung, sichere Algorithmen und Eingabevalidierung von Anfang an – nicht nachträglich dokumentiert.",
-    "erklaerungLang": "Security by Design und Privacy by Design sind zwei komplementäre Konzepte aus der modernen Softwareentwicklung: (1) **Datensparsamkeit** (Privacy by Design): Die Anwendung erhebt und verarbeitet nur die Personendaten, die für den Zweck absolut notwendig sind. Beispiel: Ein Kontaktformular braucht nicht Geburtsdatum, nur Name und E-Mail. (2) **Sichere Algorithmen**: Bereits in der initialen Architektur werden Verschlüsselung (z.B. AES-256 für Datenspeicherung, TLS für Übertragung) und sichere Hash-Funktionen festgelegt – nicht als optionale Ergänzung. (3) **Eingabevalidierung**: Jedes Eingabefeld ist designt und implementiert mit Validierungsregeln und Sanitizing, um SQL-Injection, XSS und andere Injection-Angriffe zu verhindern. Ein nachträgliches Dokument ist nicht by Design; by Design ist es von Anfang an integral Part der Anforderungen und Architektur.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Security by Design und Security by Default"
+    "erklaerungKurz": "Security/Privacy by Design bedeutet: Datensparsamkeit, sichere Algorithmen und Eingabevalidierung von Anfang an – nicht nachträglich dokumentiert.",
+    "erklaerungLang": "Security by Design und Privacy by Design sind zwei komplementäre Konzepte aus der modernen Softwareentwicklung: (1) Datensparsamkeit (Privacy by Design): Die Anwendung erhebt und verarbeitet nur die Personendaten, die für den Zweck absolut notwendig sind. Beispiel: Ein Kontaktformular braucht nicht Geburtsdatum, nur Name und E-Mail. (2) Sichere Algorithmen: Bereits in der initialen Architektur werden Verschlüsselung (z.B. AES-256 für Datenspeicherung, TLS für Übertragung) und sichere Hashfunktionen festgelegt – nicht als optionale Ergänzung. (3) Eingabevalidierung: Jedes Eingabefeld ist designt und implementiert mit Validierungsregeln und Sanitizing, um SQL-Injection, XSS und andere Injection-Angriffe zu verhindern. Ein nachträgliches Dokument ist nicht by Design; by Design heißt: Sicherheit und Datenschutz sind von Anfang an fester Teil von Anforderungen und Architektur.",
+    "verweis": "Modul 06, Abschnitt 6.4 – Security by Design und Security by Default",
+    "tipp": "„By Design“ heißt: schon beim Entwerfen mitgedacht. Prüfe bei jeder Maßnahme, zu welchem Zeitpunkt sie greift und wem sie nützt."
   },
   {
     "id": "M06-739",
@@ -259,20 +263,20 @@
     "schwierigkeit": 2,
     "frage": "Nach DSGVO: Felsberger Versicherungskontor entdeckt eine Datenpanne, bei der 500 Kundenadressen offengelegt wurden. Welche Meldepflicht besteht?",
     "optionen": [
-      "Meldung an die Aufsichtsbehörde (Datenschutzbehörde) innerhalb von 72 Stunden ohne unbegründete Verzögerung – falls ein Risiko für Betroffene besteht",
+      "Meldung an die zuständige Datenschutz-Aufsichtsbehörde innerhalb von 72 Stunden ohne unbegründete Verzögerung – falls ein Risiko für Betroffene besteht",
       "Zuerst sind sämtliche betroffenen Kunden schriftlich und einzeln zu informieren; die Meldung an die zuständige Aufsichtsbehörde erfolgt erst im Anschluss daran",
-      "Zuständig ist die örtliche Polizei; eine Meldung an die Datenschutz-Aufsichtsbehörde ist nicht vorgesehen",
+      "Zuständig ist die Polizei (örtliche Dienststelle); eine Meldung an die Datenschutz-Aufsichtsbehörde ist nicht vorgesehen",
       "Eine Meldung entfällt, sofern die offengelegten Kundenadressen innerhalb von 24 Stunden gelöscht werden"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Die Kundenmitteilung ist wichtig, erfolgt aber parallel/nach der Behördenmeldung, nicht vorher.",
-      "Datenpanne ist kein Straffall; Datenschutzbehörde (z.B. Landesamt) ist zuständig.",
-      "Es besteht eine Meldepflicht nach Art. 33 DSGVO, auch wenn Löschung geplant ist."
+      "Betroffene sind nur bei hohem Risiko zu benachrichtigen (Art. 34); die Meldung an die Behörde wartet nicht darauf.",
+      "Eine Strafanzeige ist möglich, ersetzt aber die Meldung an die Datenschutz-Aufsichtsbehörde nicht.",
+      "Löschen macht die Offenlegung nicht rückgängig; die Meldung entfällt nur, wenn ein Risiko unwahrscheinlich ist."
     ],
     "erklaerungKurz": "Art. 33 DSGVO verpflichtet zur Meldung an die Aufsichtsbehörde binnen 72 Stunden, falls ein Risiko für Betroffene besteht.",
-    "erklaerungLang": "Nach Art. 33 DSGVO besteht bei einer Datenpanne eine Meldepflicht an die zuständige Datenschutzbehörde (z.B. Landesamt für Datenschutz), die innerhalb von 72 Stunden nach Kenntnisnahme erfolgen muss – ohne unbegründete Verzögerung. Die Meldung ist Pflicht, falls der Vorfall ein Risiko für die Rechte und Freiheiten der Betroffenen darstellt (was bei offengelegten Adressen der Fall ist). Zusätzlich besteht nach Art. 34 DSGVO die Verpflichtung, die betroffenen Personen zu benachrichtigen, **wenn ein hohes Risiko** besteht (z.B. auch Kreditkartendaten). Die Polizeianmeldung ist unabhängig davon möglich, aber nicht die primäre regulatorische Pflicht. Löschung allein macht die Meldepflicht nicht überflüssig.",
+    "erklaerungLang": "Nach Art. 33 DSGVO besteht bei einer Datenpanne eine Meldepflicht an die zuständige Datenschutzbehörde (z.B. Landesamt für Datenschutz), die unverzüglich und möglichst binnen 72 Stunden nach Bekanntwerden erfolgen muss. Die Meldung ist Pflicht, falls der Vorfall ein Risiko für die Rechte und Freiheiten der Betroffenen darstellt (was bei offengelegten Adressen der Fall ist). Zusätzlich besteht nach Art. 34 DSGVO die Verpflichtung, die betroffenen Personen zu benachrichtigen, wenn ein hohes Risiko besteht (z.B. auch Kreditkartendaten). Eine Anzeige bei der Polizei ist unabhängig davon möglich, aber nicht die primäre regulatorische Pflicht. Löschung allein macht die Meldepflicht nicht überflüssig.",
     "verweis": "Modul 06, Abschnitt 6.1 – DSGVO Art. 33 und 34 – Meldepflichten bei Datenpannen"
   },
   {
@@ -294,9 +298,9 @@
     "schwierigkeit": 3,
     "frage": "Ein Mitarbeiter bei Gudensberger Verkehrsbetriebe bemerkt, dass sein Arbeitsplatz-PC anomale Netzwerkaktivität zeigt und möglicherweise von Schadsoftware befallen ist. Welche Maßnahme ist die BESTE Sofortmaßnahme?",
     "optionen": [
-      "PC vom Netzwerk isolieren (Kabel ziehen/WLAN deaktivieren), den Incident dokumentieren, und sofort die IT-Leitung informieren",
+      "PC vom Netzwerk isolieren, also Kabel ziehen oder WLAN abschalten, den Incident dokumentieren, und sofort die IT-Leitung informieren",
       "Das System sofort neu starten und anschließend vollständig neu aufsetzen, um die vermutete Schadsoftware zuverlässig und dauerhaft zu entfernen",
-      "Zunächst sämtliche Passwörter des betroffenen Mitarbeiters zurücksetzen und danach weiterarbeiten",
+      "Zunächst die Passwörter (E-Mail, Windows) des betroffenen Mitarbeiters zurücksetzen und danach weiterarbeiten",
       "Abwarten und einen vollständigen Virenscan durchführen, während der PC weiter im Netzwerk bleibt"
     ],
     "loesungIndex": 0,
@@ -307,8 +311,9 @@
       "Ein Scan bei laufender Netzverbindung ist zu langsam und lässt weiteren Datenabfluss und Ausbreitung zu."
     ],
     "erklaerungKurz": "Bei Sicherheitsverdacht: ISOLATION (vom Netz) > DOKUMENTATION > ESKALATION. Nicht löschen/neustarten, das zerstört Beweise.",
-    "erklaerungLang": "Wenn ein Sicherheitsvorfall vermutet wird (anomaler Netzwerkverkehr, verdächtige Prozesse, Schadsoftware-Warnung), ist die korrekte Abfolge essentiell: (1) **ISOLIEREN**: PC sofort vom Netzwerk trennen (Netzwerkkabel ziehen, WLAN ausschalten). So kann Malware nicht zu anderen Systemen lateral bewegt werden und keine Daten abfließen. (2) **DOKUMENTIEREN**: Der Zustand des Systems, die beobachteten Anomalien, Zeitpunkt, beteiligte Benutzer aufzeichnen. Dies ist wichtig für forensische Analyse. (3) **ESKALIEREN**: Sofort die IT-Leitung / Incident-Response-Team informieren. Sie entscheiden dann über weitere Maßnahmen (Forensik, Antivirus, Neuaufsetzen). **NICHT tun**: Das System neu starten oder neu aufsetzen, da dies flüchtige Speicherdaten löscht und Malware-Spuren vernichtet. Auch nicht einfach den Virenscanner laufen lassen, während es noch online ist – zu langsam und zu riskant.",
-    "verweis": "Modul 06, Abschnitt 6.1 – IT-Sicherheit: Notfallmaßnahmen und Incident Response"
+    "erklaerungLang": "Wenn ein Sicherheitsvorfall vermutet wird (anomaler Netzwerkverkehr, verdächtige Prozesse, Schadsoftware-Warnung), ist die korrekte Abfolge essentiell: (1) ISOLIEREN: PC sofort vom Netzwerk trennen (Netzwerkkabel ziehen, WLAN ausschalten). So kann sich die Schadsoftware nicht auf andere Systeme ausbreiten, und es fließen keine Daten ab. (2) DOKUMENTIEREN: Der Zustand des Systems, die beobachteten Anomalien, Zeitpunkt, beteiligte Benutzer aufzeichnen. Dies ist wichtig für forensische Analyse. (3) ESKALIEREN: Sofort die IT-Leitung / Incident-Response-Team informieren. Sie entscheiden dann über weitere Maßnahmen (Forensik, Antivirus, Neuaufsetzen). NICHT tun: Das System neu starten oder neu aufsetzen, da dies flüchtige Speicherdaten löscht und Malware-Spuren vernichtet. Auch nicht einfach den Virenscanner laufen lassen, während es noch online ist – zu langsam und zu riskant.",
+    "verweis": "Modul 06, Abschnitt 6.1 – IT-Sicherheit: Notfallmaßnahmen und Incident Response",
+    "tipp": "Prüfe jede Antwort: Kann sich die Schadsoftware weiter verbreiten, und lässt sich der Vorfall danach noch untersuchen?"
   },
   {
     "id": "M02-750",
@@ -323,7 +328,7 @@
     "gebiet": "A1",
     "typ": "freitext",
     "schwierigkeit": 4,
-    "frage": "Ein Techniker der Fritzlarer IT-Service GmbH ist bei der Schlosserei Voss vor Ort, um eine Störung an der Fertigungssteuerungs-Software zu beheben. Der Kunde sagt gereizt: \"Typisch IT – schon wieder funktioniert gar nichts, und ich habe wieder Ausfallzeit an der Maschine!\" Der Techniker antwortet knapp: \"Ich kann doch nichts dafür, dass Ihre Mitarbeiter falsch damit umgehen.\" Die Situation eskaliert, der Kunde droht mit Kündigung des Wartungsvertrags.\n\nAnalysieren Sie die Aussage des Kunden mit dem Vier-Ohren-Modell (Schulz von Thun): Welche vier Botschaften sendet er, und mit welchem Ohr hört der Techniker? Ordnen Sie das Missverständnis außerdem in das Sender-Empfänger-Modell ein. Entwickeln Sie anschließend eine deeskalierende Reaktion des Technikers mit den Mitteln des aktiven Zuhörens.",
+    "frage": "Ein Techniker der Fritzlarer IT-Service GmbH ist bei der Schlosserei Voss vor Ort, um eine Störung an der Fertigungssteuerungs-Software zu beheben. Der Kunde sagt gereizt: \"Typisch IT – schon wieder funktioniert gar nichts, und ich habe wieder Ausfallzeit an der Maschine!\" Der Techniker antwortet knapp: \"Ich kann doch nichts dafür, dass Ihre Mitarbeiter falsch damit umgehen.\" Die Situation eskaliert, der Kunde droht mit Kündigung des Wartungsvertrags.\n\nAnalysieren Sie die Aussage des Kunden mit dem Vier-Ohren-Modell (Schulz von Thun): Welche vier Botschaften sendet er, und mit welchem Ohr hört der Techniker? Ordnen Sie das Missverständnis außerdem in das Sender-Empfänger-Modell ein. Entwickeln Sie anschließend eine deeskalierende Reaktion des Technikers mit den Mitteln des aktiven Zuhörens, in der er auch sagt, was er als Nächstes tut.",
     "musterloesung": "VIER-OHREN-MODELL (Schulz von Thun) – die Aussage des Kunden:\n- Sachinhalt: Die Fertigungssoftware funktioniert nicht, die Maschine steht still.\n- Selbstoffenbarung: Ich bin gestresst und frustriert, der Ausfall kostet mich Geld und Liefertermine.\n- Beziehung: Auf euch als IT-Dienstleister ist kein Verlass („Typisch IT“, „schon wieder“).\n- Appell: Behebt das sofort und sorgt dafür, dass es nicht wieder passiert.\n\nDer Techniker hört vor allem mit dem Beziehungsohr: Er nimmt „Typisch IT“ als persönlichen Vorwurf und antwortet mit einem Gegenvorwurf an die Mitarbeiter des Kunden. Damit sendet er selbst eine Beziehungsbotschaft („Ihr seid schuld“) und überhört Selbstoffenbarung (Stress) und Appell (schnelle Hilfe) – der Konflikt eskaliert.\n\nSENDER-EMPFÄNGER-MODELL: Der Kunde codiert Ärger und Bitte um Hilfe in einen pauschalen Vorwurf; der Techniker decodiert die Nachricht nur als Angriff. Die Störung liegt nicht im Übertragungskanal, sondern in der Decodierung beim Empfänger. Die Rückkopplung (Nachfragen, Bestätigen) fehlt.\n\nDEESKALIERENDE REAKTION (aktives Zuhören): Gefühl spiegeln, Appell aufgreifen, Ich-Botschaft statt Schuldzuweisung, erst danach zur Sache, z. B.: „Ich verstehe, dass der Stillstand Sie gerade unter Druck setzt – und dass es nicht das erste Mal ist, ist ärgerlich. Ich kümmere mich jetzt sofort darum und sage Ihnen in zehn Minuten, woran es liegt und wie lange es dauert.“ Damit sind Selbstoffenbarung (Stress anerkannt), Beziehung (Verlässlichkeit zeigen) und Appell (sofort handeln) bedient; die Ursache (Bedienfehler oder Softwarefehler) wird danach sachlich geklärt und nicht als Vorwurf formuliert.",
     "punkteliste": {
       "punkte": [
@@ -336,8 +341,24 @@
               "Sachinhalt",
               "Sachebene",
               "Sachseite",
-              "Software funktioniert nicht",
-              "Maschine steht"
+              "Maschine steht",
+              "Maschine läuft nicht",
+              "Maschine still",
+              "steht still",
+              "Stillstand",
+              "Software geht nicht",
+              "Software läuft nicht",
+              "Software defekt",
+              "Software kaputt",
+              "Software fällt aus",
+              "Programm läuft nicht",
+              "Programm geht nicht",
+              "Produktion steht",
+              "Sachohr",
+              "Sachinformation",
+              "Sachaussage",
+              "System läuft nicht",
+              "funktioniert nicht"
             ]
           ]
         },
@@ -352,7 +373,19 @@
               "gestresst",
               "Frust",
               "frustriert",
-              "Stress"
+              "Stress",
+              "genervt",
+              "verärgert",
+              "sauer",
+              "Ärger",
+              "wütend",
+              "unter Druck",
+              "Zeitdruck",
+              "angespannt",
+              "Selbstaussage",
+              "Selbstmitteilung",
+              "verzweifelt",
+              "überfordert"
             ]
           ]
         },
@@ -366,7 +399,22 @@
               "Beziehungsebene",
               "Beziehungsseite",
               "kein Verlass",
-              "Typisch IT"
+              "unzuverlässig",
+              "taugt nichts",
+              "hält nichts von",
+              "hält nicht viel",
+              "kein Vertrauen",
+              "Vertrauen verloren",
+              "nicht zufrieden mit",
+              "unfähig",
+              "inkompetent",
+              "schlechte Arbeit",
+              "verlassen kann",
+              "nicht verlassen",
+              "kriegt nichts hin",
+              "bekommt nichts hin",
+              "kriegt es nicht hin",
+              "keine Ahnung"
             ]
           ]
         },
@@ -378,9 +426,31 @@
             [
               "Appell",
               "Aufforderung",
-              "sofort",
-              "beheben",
-              "Behebung"
+              "sofort beheben",
+              "sofort reparieren",
+              "schnell reparieren",
+              "schnell beheben",
+              "repariert",
+              "in Ordnung bringen",
+              "bringt in Ordnung",
+              "helft mir",
+              "helfen Sie mir",
+              "hilf mir",
+              "macht endlich",
+              "tut endlich",
+              "kümmert euch",
+              "soll sich kümmern",
+              "kümmern Sie sich",
+              "schnelle Hilfe",
+              "schnell wieder läuft",
+              "wieder zum Laufen",
+              "endlich richtig",
+              "sofort lösen",
+              "löst das",
+              "schnell helfen",
+              "reparier",
+              "behoben wird",
+              "behoben werden"
             ]
           ]
         },
@@ -391,10 +461,23 @@
           "begriffe": [
             [
               "Beziehungsohr",
-              "Beziehungsseite",
               "persönlicher Vorwurf",
               "Gegenvorwurf",
-              "Angriff"
+              "Angriff",
+              "angegriffen",
+              "persönlich genommen",
+              "nimmt persönlich",
+              "verteidigt sich",
+              "verteidigt",
+              "rechtfertigt",
+              "beleidigt",
+              "als Vorwurf",
+              "Schuldzuweisung",
+              "Defensive",
+              "Kritik an sich",
+              "hört Beziehungsebene",
+              "hört Beziehungsseite",
+              "Beziehungs-Ohr"
             ]
           ]
         },
@@ -410,7 +493,31 @@
               "Rückkopplung",
               "Feedback",
               "Codierung",
-              "Kodierung"
+              "Kodierung",
+              "falsch verstanden",
+              "falsch gedeutet",
+              "falsch interpretiert",
+              "anders verstanden",
+              "falsch aufgefasst",
+              "kommt anders an",
+              "kam anders an",
+              "anders ankommt",
+              "anders ankam",
+              "anders angekommen",
+              "falsch angekommen",
+              "entschlüsselt",
+              "verschlüsselt",
+              "entschlüsseln",
+              "interpretiert",
+              "Interpretation",
+              "Rückmeldung",
+              "missverstanden",
+              "versteht falsch",
+              "anders gemeint",
+              "decodieren",
+              "dekodiert",
+              "dekodieren",
+              "kommt falsch an"
             ]
           ]
         },
@@ -420,12 +527,25 @@
           "punkte": 1,
           "begriffe": [
             [
-              "aktiv zuhören",
-              "aktives Zuhören",
               "spiegeln",
               "Verständnis",
               "nachfragen",
-              "paraphrasieren"
+              "paraphrasieren",
+              "zusammenfassen",
+              "eigenen Worten",
+              "wiederholen",
+              "ich verstehe",
+              "verstehe Ihren",
+              "kann verstehen",
+              "verstehe dass",
+              "Empathie",
+              "nachvollziehen",
+              "ernst nehmen",
+              "ausreden lassen",
+              "tut mir leid",
+              "Gefühle ansprechen",
+              "Gefühl ansprechen",
+              "fragt nach"
             ]
           ]
         },
@@ -438,9 +558,32 @@
               "Ich-Botschaft",
               "Ich-Botschaften",
               "sofort kümmern",
-              "Lösung",
               "Zeitangabe",
-              "deeskalieren"
+              "kümmere mich",
+              "ich kümmere",
+              "schaue mir",
+              "schau mir",
+              "sehe mir",
+              "melde mich",
+              "in zehn Minuten",
+              "10 Minuten",
+              "gemeinsam Lösung",
+              "schnelle Lösung",
+              "Lösung anbieten",
+              "Lösung finden",
+              "so schnell wie möglich",
+              "sofort darum",
+              "ich prüfe",
+              "nächste Schritte",
+              "auf dem Laufenden",
+              "gebe Bescheid",
+              "sage Bescheid",
+              "gleich an",
+              "Ursache finden",
+              "finden wir die Ursache",
+              "ich behebe das",
+              "ich behebe den",
+              "werde das beheben"
             ]
           ]
         }
@@ -449,6 +592,7 @@
     "erklaerungKurz": "Der Kunde sendet vier Botschaften: Sache (Maschine steht), Selbstoffenbarung (Stress), Beziehung (kein Verlass auf die IT) und Appell (sofort beheben). Der Techniker hört mit dem Beziehungsohr nur den Vorwurf und kontert mit einem Gegenvorwurf. Deeskalation: aktiv zuhören, Gefühl und Appell aufgreifen, Ich-Botschaft statt Schuldzuweisung, dann die Sache klären.",
     "erklaerungLang": "Konflikte im Kundengespräch eskalieren selten wegen der Sachfrage, sondern weil eine Seite eine andere Botschaft heraushört, als gemeint war. Das Vier-Ohren-Modell zeigt, welche: Wer „Typisch IT“ mit dem Beziehungsohr hört, fühlt sich angegriffen und verteidigt sich – und sendet mit der Schuldzuweisung selbst eine Beziehungsbotschaft. Das Sender-Empfänger-Modell ergänzt den Blick auf den Ablauf: Die Störung liegt in der Decodierung beim Empfänger, nicht im Kanal, und es fehlt die Rückkopplung durch Nachfragen. Aktives Zuhören setzt genau dort an: Gefühle spiegeln, den Inhalt mit eigenen Worten wiederholen, nachfragen. Erst wenn der Kunde sich ernst genommen fühlt, ist das Gespräch wieder auf der Sachebene möglich.\nMerke: Erst die Beziehung klären, dann die Sache – und Vorwürfe nie mit Gegenvorwürfen beantworten.",
     "verweis": "Modul 02, Abschnitt 2.3 – Kommunikationsmodelle in Kundengesprächen",
+    "tipp": "Deute den Kundensatz Seite für Seite und schließe aus der Antwort auf das Ohr. Dann: Wo im Sender-Empfänger-Modell hakt es, was hätte beruhigt?",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -511,12 +655,43 @@
           "punkte": 1,
           "begriffe": [
             [
-              "Ping",
               "Schicht 1",
-              "Schicht 3",
               "Vermittlungsschicht",
               "Netzwerkschicht",
-              "Verbindung"
+              "Schichten 1 bis 3",
+              "Schichten 1-3",
+              "Schicht 1-3",
+              "Layer 1-3",
+              "Layer 3",
+              "erste drei Schichten",
+              "ersten drei Schichten",
+              "untere Schichten",
+              "unteren Schichten",
+              "unteren drei Schichten",
+              "Netzwerk läuft",
+              "Netzwerk funktioniert",
+              "Netzwerk in Ordnung",
+              "Netzwerk ok",
+              "Netz funktioniert",
+              "Kabel in Ordnung",
+              "Kabel ok",
+              "Routing in Ordnung",
+              "Routing funktioniert",
+              "Routing ok",
+              "über die Nummer erreicht",
+              "Leitung in Ordnung",
+              "physikalisch in Ordnung",
+              "Bitübertragungsschicht",
+              "Vermittlung funktioniert",
+              "Verbindung steht",
+              "Verbindung in Ordnung",
+              "Verbindung funktioniert",
+              "Verbindung ist da",
+              "Netz ist in Ordnung",
+              "unterste Schichten",
+              "Schichten 1, 2 und 3",
+              "Netzwerkverbindung steht",
+              "Netz ok"
             ]
           ]
         },
@@ -532,7 +707,26 @@
               "Port 80",
               "Port 443",
               "TCP",
-              "Browser"
+              "Layer 4",
+              "Schichten 1 bis 4",
+              "Schichten 1-4",
+              "Schicht 1-4",
+              "Seite IP aufrufen",
+              "Webseite IP",
+              "Website IP",
+              "Wiki IP aufrufen",
+              "IP Seite geht auf",
+              "Verbindung Webserver",
+              "Webserver funktioniert",
+              "Webserver läuft",
+              "Webserver antwortet",
+              "Webserver erreichbar",
+              "Webdienst läuft",
+              "Seite lädt IP",
+              "HTTP in Ordnung",
+              "HTTP ok",
+              "Verbindung zum Server steht",
+              "vier Schichten"
             ]
           ]
         },
@@ -542,10 +736,31 @@
           "punkte": 2,
           "begriffe": [
             [
+              "Anwendungsschicht",
               "DNS",
               "Namensauflösung",
-              "Anwendungsschicht",
-              "Schicht 7"
+              "Schicht 7",
+              "Name nicht aufgelöst",
+              "Name nicht übersetzt",
+              "Name nicht in die Adresse",
+              "Namen nicht auflösen",
+              "Name auflösen",
+              "Name aufgelöst",
+              "Namen auflösen",
+              "Name übersetzt",
+              "Name umgewandelt",
+              "Namen umwandeln",
+              "Name Adresse zuordnen",
+              "Name Adresse übersetzen",
+              "welche IP zu dem Namen",
+              "Name kennt IP nicht",
+              "Namensserver",
+              "Nameserver",
+              "Layer 7",
+              "Application Layer",
+              "Hostname auflösen",
+              "Übersetzung Namen",
+              "Auflösung Namen"
             ]
           ]
         },
@@ -558,7 +773,24 @@
               "nslookup",
               "dig",
               "Namensauflösung testen",
-              "DNS-Server abfragen"
+              "DNS-Server abfragen",
+              "Namensabfrage",
+              "Namensabfrage testen",
+              "Name abfragen",
+              "Namen abfragen",
+              "DNS abfragen",
+              "DNS-Abfrage",
+              "DNS testen",
+              "ns lookup",
+              "Resolve-DnsName",
+              "Auflösung testen",
+              "Namensauflösung prüfen",
+              "Namensauflösung überprüfen",
+              "Namensserver abfragen",
+              "Namensserver fragen",
+              "Name Kommandozeile",
+              "Namen in der cmd",
+              "Auflösung in der Konsole"
             ]
           ]
         },
@@ -573,7 +805,41 @@
               "DNS-Eintrag",
               "Zone",
               "A-Eintrag",
-              "Client-Konfiguration"
+              "Client-Konfiguration",
+              "Namensserver eingetragen",
+              "Namensserver prüfen",
+              "Namensserver kontrollieren",
+              "Namensserver drinsteht",
+              "Namensserver richtig",
+              "Namensserver erreichbar",
+              "Namensserver Eintrag",
+              "DNS eingetragen",
+              "DNS Einstellungen",
+              "DNS Eintrag",
+              "DNS richtig",
+              "DNS erreichbar",
+              "DNS Konfiguration",
+              "Nameserver Eintrag",
+              "Nameserver prüfen",
+              "Netzwerkeinstellungen",
+              "Einstellungen Client",
+              "Einstellungen vom PC prüfen",
+              "IP-Einstellungen",
+              "IP-Konfiguration",
+              "hosts-Datei",
+              "DNS-Cache",
+              "flushdns",
+              "anderer PC betroffen",
+              "andere Clients testen",
+              "A-Record",
+              "Wiki Eintrag vorhanden",
+              "Wiki Eintrag",
+              "Eintrag fehlt",
+              "Eintrag falsch",
+              "zweiten PC testen",
+              "anderen PC testen",
+              "andere Rechner testen",
+              "Zwischenspeicher leeren"
             ]
           ]
         }
@@ -582,6 +848,7 @@
     "erklaerungKurz": "Ping per IP und Laden der Seite per IP funktionieren – damit sind Schicht 1–4 (Physik, Sicherung, Vermittlung, Transport) nachweislich in Ordnung. Nur die Namensauflösung (DNS, Anwendungsschicht 7) schlägt fehl. Die Fehlersuche muss sich also gezielt auf DNS-Konfiguration und -Erreichbarkeit konzentrieren, nicht auf das Netzwerk selbst.",
     "erklaerungLang": "Diese Aufgabe verlangt die Fähigkeit, ein Störungsbild anhand des OSI-Schichtenmodells strukturiert einzugrenzen, statt wahllos zu testen. Grundprinzip: Jeder erfolgreiche Test auf einer höheren Schicht beweist implizit, dass alle darunterliegenden Schichten funktionieren. Da der Zugriff per IP-Adresse (inklusive Ping und vollständigem HTTP-Seitenaufbau) funktioniert, sind Schicht 1 bis 4 sowie sogar Teile der Anwendungsschicht (HTTP) bereits als fehlerfrei bewiesen. Der einzige Unterschied zwischen „per Name“ und „per IP“ ist der vorgeschaltete DNS-Auflösungsschritt – ein eigenständiges Anwendungsschicht-Protokoll (Port 53), das rein logisch getrennt von HTTP arbeitet. Die Fehlersuche muss daher zielgerichtet bei DNS ansetzen: Erreichbarkeit des DNS-Servers, Korrektheit der Client-Konfiguration und Vorhandensein/Korrektheit des DNS-Eintrags. Diese Vorgehensweise – vom Groben (funktioniert das Netz grundsätzlich) zum Feinen (welcher konkrete Dienst versagt) – ist die in der AP1 geprüfte systematische Fehlereingrenzung nach dem OSI-Modell, ohne dass eine Subnetz-Berechnung nötig wäre.",
     "verweis": "Modul 03, Abschnitt 3.2: OSI-Modell und schichtweise Fehlersuche",
+    "tipp": "Ordne jeden Test aus der Meldung einer Schicht zu. Was unterscheidet den Aufruf mit Namen vom Aufruf mit IP-Adresse? Dort setzt die Prüfung an.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -626,7 +893,7 @@
     "typ": "freitext",
     "schwierigkeit": 4,
     "frage": "Bei der Schwalmstädter Buchversand GmbH melden mehrere Mitarbeiter, dass der interne ERP-Server „manchmal“ nicht erreichbar ist – mal funktioniert der Zugriff einwandfrei, mal bricht die Verbindung ab oder ist sehr langsam. Es gibt keine feste, reproduzierbare Fehlermeldung, das Problem tritt unregelmäßig auf.\n\nEntwerfen Sie eine begründete Diagnosestrategie: Welche Konsolenbefehle bzw. Werkzeuge setzen Sie in welcher Reihenfolge ein? Begründen Sie die Reihenfolge fachlich, und erläutern Sie, wie Sie die jeweiligen Ergebnisse interpretieren würden.",
-    "musterloesung": "Da das Problem NICHT dauerhaft, sondern zeitweise auftritt, darf man sich nicht auf Einzelmessungen verlassen, sondern muss über einen längeren Zeitraum beobachten, um Muster zu erkennen. Vorgehen vom Allgemeinen zum Speziellen:\n\n1. Dauer-Ping (z. B. ping -t <Server-IP> mit Zeitstempel-Protokollierung) über mehrere Stunden laufen lassen: Zeigt, ob und wann Paketverlust oder stark schwankende Antwortzeiten auftreten. Interpretation: Regelmäßiger Paketverlust deutet auf ein Netzwerkproblem (Kabel, Switch, WLAN-Störung) hin; kein Paketverlust trotz gemeldeter Verbindungsabbrüche deutet eher auf ein serverseitiges oder anwendungsseitiges Problem hin.\n\n2. tracert/traceroute zum Server, wiederholt zu unterschiedlichen Zeitpunkten (auch während einer Störungsphase): Zeigt, ob Verzögerungen an einer bestimmten Zwischenstation (z. B. einem bestimmten Switch oder Router) auftreten – hilft, das Problem im Netzwerkpfad einzugrenzen statt pauschal „das Netzwerk“ zu vermuten.\n\n3. netstat -an sowohl auf betroffenen Client-Rechnern als auch auf dem Server während einer Störungsphase: Zeigt bestehende Verbindungen und deren Status. Viele Verbindungen im Status TIME_WAIT oder eine sehr hohe Anzahl gleichzeitiger Verbindungen können auf einen Ressourcenengpass (z. B. erschöpfte Verbindungs-Slots) hindeuten.\n\n4. Ressourcenauslastung auf dem Server prüfen (Task-Manager/Ressourcenmonitor bzw. Systemprotokolle für CPU, RAM, Festplatten-I/O, Netzwerklast): Wird geprüft, ob die Aussetzer zeitlich mit Lastspitzen zusammenfallen (z. B. Backup-Jobs, Batch-Verarbeitung, viele gleichzeitige Nutzer).\n\n5. Windows-Ereignisanzeige (Event Log) am Server auf den exakten Zeitpunkt der gemeldeten Aussetzer prüfen: Zeigt eventuelle Dienstneustarts, Fehler oder Warnungen, die zeitlich korrelieren.\n\n6. Ergänzend nslookup/DNS-Konfiguration prüfen, um kurzzeitige DNS-Aussetzer als Ursache für „nicht erreichbar“ auszuschließen, da diese sich ähnlich wie ein genereller Verbindungsabbruch äußern können, obwohl das Netzwerk selbst funktioniert.\n\nBegründung der Reihenfolge: Zunächst wird die grundsätzliche Netzwerk-Erreichbarkeit über die Zeit erfasst (Ping/Tracert), da dies am schnellsten ein Netzwerkproblem von einem Server-/Anwendungsproblem trennt. Erst danach wird auf Verbindungsebene (netstat) und schließlich serverseitig (Ressourcen, Ereignisprotokolle) tiefer analysiert, um die Ursache immer weiter einzugrenzen, statt vorschnell eine Komponente auszutauschen. Die Korrelation der Zeitstempel aus allen Schritten liefert am Ende die wahrscheinliche Ursache (z. B. Netzwerkinstabilität vs. Serverüberlastung zu bestimmten Uhrzeiten).",
+    "musterloesung": "Da das Problem NICHT dauerhaft, sondern zeitweise auftritt, darf man sich nicht auf Einzelmessungen verlassen, sondern muss über einen längeren Zeitraum beobachten, um Muster zu erkennen. Vorgehen vom Allgemeinen zum Speziellen:\n\n1. Dauer-Ping (z. B. ping -t <Server-IP> mit Zeitstempel-Protokollierung) über mehrere Stunden laufen lassen: Zeigt, ob und wann Paketverlust oder stark schwankende Antwortzeiten auftreten. Interpretation: Regelmäßiger Paketverlust deutet auf ein Netzwerkproblem (Kabel, Switch, WLAN-Störung) hin; kein Paketverlust trotz gemeldeter Verbindungsabbrüche deutet eher auf ein serverseitiges oder anwendungsseitiges Problem hin.\n\n2. tracert/traceroute zum Server, wiederholt zu unterschiedlichen Zeitpunkten (auch während einer Störungsphase): Zeigt, ob Verzögerungen an einer bestimmten Zwischenstation (z. B. einem bestimmten Router oder Layer-3-Switch) auftreten – hilft, das Problem im Netzwerkpfad einzugrenzen statt pauschal „das Netzwerk“ zu vermuten.\n\n3. netstat -an sowohl auf betroffenen Client-Rechnern als auch auf dem Server während einer Störungsphase: Zeigt bestehende Verbindungen und deren Status. Viele Verbindungen im Status TIME_WAIT oder eine sehr hohe Anzahl gleichzeitiger Verbindungen können auf einen Ressourcenengpass (z. B. erschöpfte Verbindungs-Slots) hindeuten.\n\n4. Ressourcenauslastung auf dem Server prüfen (Task-Manager/Ressourcenmonitor bzw. Systemprotokolle für CPU, RAM, Festplatten-I/O, Netzwerklast): Wird geprüft, ob die Aussetzer zeitlich mit Lastspitzen zusammenfallen (z. B. Backup-Jobs, Batch-Verarbeitung, viele gleichzeitige Nutzer).\n\n5. Windows-Ereignisanzeige (Event Log) am Server auf den exakten Zeitpunkt der gemeldeten Aussetzer prüfen: Zeigt eventuelle Dienstneustarts, Fehler oder Warnungen, die zeitlich korrelieren.\n\n6. Ergänzend nslookup/DNS-Konfiguration prüfen, um kurzzeitige DNS-Aussetzer als Ursache für „nicht erreichbar“ auszuschließen, da diese sich ähnlich wie ein genereller Verbindungsabbruch äußern können, obwohl das Netzwerk selbst funktioniert.\n\nBegründung der Reihenfolge: Zunächst wird die grundsätzliche Netzwerk-Erreichbarkeit über die Zeit erfasst (Ping/Tracert), da dies am schnellsten ein Netzwerkproblem von einem Server-/Anwendungsproblem trennt. Erst danach wird auf Verbindungsebene (netstat) und schließlich serverseitig (Ressourcen, Ereignisprotokolle) tiefer analysiert, um die Ursache immer weiter einzugrenzen, statt vorschnell eine Komponente auszutauschen. Die Korrelation der Zeitstempel aus allen Schritten liefert am Ende die wahrscheinliche Ursache (z. B. Netzwerkinstabilität vs. Serverüberlastung zu bestimmten Uhrzeiten).",
     "punkteliste": {
       "punkte": [
         {
@@ -639,7 +906,23 @@
               "ping -t",
               "Dauerping",
               "längeren Zeitraum",
-              "Paketverlust"
+              "Paketverlust",
+              "Ping laufen lassen",
+              "Ping laufen",
+              "durchgehend pingen",
+              "dauerhaft pingen",
+              "Dauerhafter Ping",
+              "ständig pingen",
+              "mehrere Stunden",
+              "über Stunden",
+              "Pakete verloren",
+              "Pakete gehen verloren",
+              "verlorene Pakete",
+              "Zeitüberschreitung",
+              "Antwortzeiten",
+              "Ping lange",
+              "Ping Endlosschleife",
+              "länger laufen"
             ]
           ]
         },
@@ -650,7 +933,16 @@
           "begriffe": [
             [
               "tracert",
-              "traceroute"
+              "traceroute",
+              "pathping",
+              "mtr",
+              "auf dem Weg",
+              "Weg zum Server",
+              "welcher Hop",
+              "welchem Hop",
+              "welcher Station",
+              "welcher Stelle",
+              "Strecke"
             ]
           ]
         },
@@ -662,7 +954,11 @@
             [
               "netstat",
               "TIME_WAIT",
-              "Verbindungen"
+              "offene Ports",
+              "Verbindungen anzeigen",
+              "offene Verbindungen",
+              "Verbindungsstatus",
+              "zu viele Verbindungen"
             ]
           ]
         },
@@ -677,7 +973,24 @@
               "CPU",
               "RAM",
               "Lastspitzen",
-              "Ressourcenmonitor"
+              "Ressourcenmonitor",
+              "Task-Manager",
+              "Taskmanager",
+              "überlastet",
+              "Überlastung",
+              "Last",
+              "Prozessor",
+              "Speicher",
+              "Arbeitsspeicher",
+              "ausgelastet",
+              "Server voll",
+              "Performance Monitor",
+              "Perfmon",
+              "Leistungsüberwachung",
+              "Leistungsmonitor",
+              "zu bestimmten Zeiten",
+              "Serverlast",
+              "Servermonitoring"
             ]
           ]
         },
@@ -691,7 +1004,17 @@
               "Event Log",
               "Logfiles",
               "Systemprotokolle",
-              "Ereignisprotokoll"
+              "Ereignisprotokoll",
+              "Logs",
+              "Log",
+              "Log-Dateien",
+              "Logdateien",
+              "Eventlog",
+              "Event Viewer",
+              "Ereignisse",
+              "Ereignisprotokolle",
+              "Serverlogs",
+              "eventvwr"
             ]
           ]
         },
@@ -702,7 +1025,11 @@
           "begriffe": [
             [
               "nslookup",
-              "DNS"
+              "DNS",
+              "Namensauflösung",
+              "Name aufgelöst",
+              "Namen auflösen",
+              "ipconfig DNS"
             ]
           ]
         },
@@ -716,7 +1043,53 @@
               "Korrelation",
               "vom Allgemeinen zum Speziellen",
               "Zeitstempel",
-              "eingrenzen"
+              "eingrenzen",
+              "erst danach",
+              "von einfach nach",
+              "vom Einfachen",
+              "erst Netzwerk dann Server",
+              "erst Netz dann Server",
+              "erst Leitung dann",
+              "zuerst Netzwerk",
+              "zuerst Netz",
+              "von unten nach oben",
+              "unterste Schicht",
+              "von außen nach innen",
+              "Schritt für Schritt",
+              "einkreisen",
+              "Uhrzeiten",
+              "Zeitpunkt vergleichen",
+              "Zeiten vergleichen",
+              "Zeitpunkte vergleichen",
+              "vom Groben",
+              "vom Netzwerk zum Server",
+              "vom Client zum Server"
+            ]
+          ]
+        },
+        {
+          "id": "p8",
+          "text": "Weitere Prüfung: Kabel und Switchport, doppelte IP-Adresse (arp) oder Paketmitschnitt mit Wireshark",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Wireshark",
+              "Paketmitschnitt",
+              "Mitschnitt",
+              "Netzwerkkabel",
+              "Kabel tauschen",
+              "Kabel prüfen",
+              "Switchport",
+              "Port am Switch",
+              "Switch prüfen",
+              "CRC",
+              "Link-LED",
+              "IP-Konflikt",
+              "IP-Adresskonflikt",
+              "Adresse doppelt",
+              "doppelte IP",
+              "arp",
+              "ipconfig"
             ]
           ]
         }
@@ -725,6 +1098,7 @@
     "erklaerungKurz": "Bei zeitweisen Störungen ist eine Langzeit-Beobachtung nötig statt einzelner Stichproben. Sinnvolle Reihenfolge: Dauer-Ping/Tracert (Netzwerkebene), dann netstat (Verbindungsebene), dann Server-Ressourcen und Ereignisprotokolle (Serverebene) – jeweils mit Zeitstempeln, um die Aussetzer zeitlich zu korrelieren und Netzwerk- von Server-Ursachen zu unterscheiden.",
     "erklaerungLang": "Diese Aufgabe prüft die Fähigkeit, bei einem diffusen, nicht reproduzierbaren Fehlerbild eine systematische, zeitbasierte Diagnosestrategie zu entwerfen – eine typische Transferleistung, die über reines Befehlswissen hinausgeht. Entscheidend ist, dass bei „manchmal auftretenden“ Problemen Einzelmessungen (ein einmaliger Ping) wenig aussagekräftig sind; erst die kontinuierliche Protokollierung über die Zeit erlaubt es, Muster zu erkennen und Zeitpunkte der Störung mit anderen Ereignissen (Serverlast, Backup-Fenster, Ereignisprotokoll-Einträge) zu korrelieren. Die Reihenfolge folgt dem Prinzip „vom Allgemeinen zum Speziellen bzw. vom Netzwerk zum Server“: Erst wird geprüft, ob überhaupt eine stabile Netzwerkverbindung besteht (Ping/Tracert), danach die Verbindungsebene (netstat) und zuletzt die serverseitigen Ressourcen und Protokolle. Diese Struktur verhindert, dass vorschnell die falsche Komponente (z. B. das Netzwerk) verdächtigt wird, obwohl die eigentliche Ursache z. B. in einer überlasteten Anwendung auf dem Server liegt.",
     "verweis": "Modul 04, Abschnitt 4.5: Strukturierte Fehlersuche mit Konsolenbefehlen",
+    "tipp": "Ein einzelner Test beweist hier nichts. Überlege, wie du über längere Zeit misst, und gehe dann vom Netz zum Server.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -771,11 +1145,11 @@
     "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
     "gebiet": "A3",
     "typ": "mc",
-    "schwierigkeit": 4,
+    "schwierigkeit": 3,
     "frage": "Ein Auszubildender der Ziegenhainer Softwarewerkstatt GmbH schreibt folgenden Pseudocode, um alle 10 Messwerte eines Sensor-Arrays A auszugeben (das Array A hat die gültigen Indizes 0 bis 9):\n\ni = 0\nSOLANGE i <= 10 TUN\n    Ausgabe: A[i]\n    i = i + 1\nENDE SOLANGE\n\nWelche Aussage zum tatsächlichen Verhalten dieses Programms trifft zu?",
     "optionen": [
       "Das Programm gibt alle zehn Werte korrekt aus und terminiert danach ordnungsgemäß, weil die Bedingung i <= 10 den Abbruch genau nach dem zehnten gelesenen Wert sicherstellt und der Zähler bereits bei 0 und nicht erst bei 1 zu zählen beginnt.",
-      "Die Schleife führt 11 Durchläufe aus (i = 0 bis 10) und versucht im letzten Durchlauf auf A[10] zuzugreifen – ein Index außerhalb des gültigen Bereichs 0–9, was zu einem Laufzeitfehler bzw. undefiniertem Verhalten führt.",
+      "Die Schleife führt 11 Durchläufe aus, weil i von 0 bis 10 läuft, und versucht im letzten Durchlauf auf A[10] zuzugreifen – ein Index außerhalb des gültigen Bereichs 0–9, was zu einem Laufzeitfehler bzw. undefiniertem Verhalten führt.",
       "Da die Schleife kopfgesteuert ist, wird der erste Wert A[0] übersprungen; die Ausgabe beginnt deshalb erst bei A[1] und endet nach neun Werten.",
       "Das Programm gibt nur neun Werte aus, weil die Bedingung i <= 10 die Schleife bereits vor dem letzten gültigen Index abbricht."
     ],
@@ -787,8 +1161,9 @@
       "Die Schleife läuft nicht zu kurz, sondern zu lang: Durch i <= 10 werden 11 Iterationen (i = 0 bis 10) ausgeführt, nicht 9 – der Fehler ist ein klassischer Off-by-One-Fehler mit Zugriff außerhalb des Arrays, keine zu frühe Terminierung."
     ],
     "erklaerungKurz": "Klassischer Off-by-One-Fehler: Bei einem Array mit den gültigen Indizes 0–9 (10 Elemente) muss die Schleifenbedingung i < 10 lauten. Mit i <= 10 läuft die Schleife 11-mal und greift im letzten Durchlauf auf den ungültigen Index A[10] zu.",
-    "erklaerungLang": "Diese Aufgabe prüft das genaue Nachvollziehen einer kopfgesteuerten SOLANGE-Schleife (Bedingungsprüfung vor jedem Durchlauf). Ein Array mit 10 Elementen hat in den meisten Programmiersprachen die gültigen Indizes 0 bis 9. Die korrekte Abbruchbedingung wäre i < 10 (oder i <= 9). Durch die fehlerhafte Bedingung i <= 10 nimmt i die Werte 0,1,2,...,9,10 an – das sind 11 statt 10 Werte. Im elften Durchlauf (i = 10) wird auf A[10] zugegriffen, was aber außerhalb des gültigen Bereichs liegt und zu einem Laufzeitfehler (z. B. „Index out of range“) oder – je nach Sprache – zu undefiniertem Verhalten führt. Dieser sogenannte Off-by-One-Fehler ist einer der häufigsten Programmierfehler bei Schleifen über Arrays und wird in der AP1-Prüfung gezielt als Transferaufgabe zum genauen Nachvollziehen von Kontrollstrukturen abgefragt.",
+    "erklaerungLang": "Diese Aufgabe prüft das genaue Nachvollziehen einer kopfgesteuerten SOLANGE-Schleife (Bedingungsprüfung vor jedem Durchlauf). Ein Array mit 10 Elementen hat in den meisten Programmiersprachen die gültigen Indizes 0 bis 9. Die korrekte Schleifenbedingung wäre i < 10 (oder i <= 9). Durch die fehlerhafte Bedingung i <= 10 nimmt i die Werte 0,1,2,...,9,10 an – das sind 11 statt 10 Werte. Im elften Durchlauf (i = 10) wird auf A[10] zugegriffen, was aber außerhalb des gültigen Bereichs liegt und zu einem Laufzeitfehler (z. B. „Index out of range“) oder – je nach Sprache – zu undefiniertem Verhalten führt. Dieser sogenannte Off-by-One-Fehler ist einer der häufigsten Programmierfehler bei Schleifen über Arrays und wird in der AP1-Prüfung gezielt als Transferaufgabe zum genauen Nachvollziehen von Kontrollstrukturen abgefragt.",
     "verweis": "Modul 04, Abschnitt 4.6: Kontrollstrukturen – Schleifen und typische Laufzeitfehler",
+    "tipp": "Schreibe auf, mit welchem i die Schleife beginnt und mit welchem sie endet. Vergleiche beides mit den gültigen Indizes.",
     "wissenspunkt": {
       "id": "M04-programmfehler",
       "naehe": "kern"
@@ -807,16 +1182,16 @@
     "gebiet": "A3",
     "typ": "mc",
     "schwierigkeit": 4,
-    "frage": "Bei der Modellierung des Auftragsverwaltungssystems der Neukirchener Auftragsfertigung GmbH gilt: Ein Fertigungsauftrag besteht aus mehreren Auftragspositionen (mindestens einer). Jede Auftragsposition gehört exakt zu genau einem Fertigungsauftrag und hat außerhalb dieses Auftrags keine eigenständige Bedeutung – wird der Fertigungsauftrag storniert, werden auch alle seine Positionen automatisch aus dem System gelöscht.\n\nWelche Beziehung mit welcher Multiplizität bildet diesen Sachverhalt im UML-Klassendiagramm korrekt ab?",
+    "frage": "Bei der Modellierung des Auftragsverwaltungssystems der Neukirchener Auftragsfertigung GmbH gilt: Ein Fertigungsauftrag besteht aus einer oder mehreren Auftragspositionen. Jede Auftragsposition gehört exakt zu genau einem Fertigungsauftrag und hat außerhalb dieses Auftrags keine eigenständige Bedeutung – wird der Fertigungsauftrag storniert, werden auch alle seine Positionen automatisch aus dem System gelöscht.\n\nWelche Beziehung mit welcher Multiplizität bildet diesen Sachverhalt im UML-Klassendiagramm korrekt ab?",
     "optionen": [
-      "Aggregation, Fertigungsauftrag 1 -- 0..* Auftragsposition, da die einzelnen Positionen als eigenständige Teile auch ohne den zugehörigen Fertigungsauftrag im System weiterbestehen können.",
+      "Aggregation, Fertigungsauftrag 1 -- 1..* Auftragsposition; der Fertigungsauftrag fasst als Ganzes mindestens eine Auftragsposition zusammen, jede Position gehört zu einem Auftrag.",
       "Komposition, Fertigungsauftrag 1 -- 1..* Auftragsposition; die Auftragsposition ist existenzabhängig vom Fertigungsauftrag und wird beim Löschen des Ganzen automatisch mitgelöscht.",
-      "Assoziation, Fertigungsauftrag 0..* -- 0..* Auftragsposition, da beide Klassen gleichberechtigt und unabhängig voneinander verwaltet werden.",
-      "Komposition, Fertigungsauftrag 0..1 -- 1..* Auftragsposition, da eine Auftragsposition auch ohne zugehörigen Auftrag angelegt werden kann."
+      "Assoziation, Fertigungsauftrag 0..* -- 0..* Auftragsposition; beide Klassen sind durch eine einfache Linie ohne Raute verbunden, die Beziehung trägt den Namen „enthält“.",
+      "Komposition, Fertigungsauftrag 0..1 -- 1..* Auftragsposition; die Auftragsposition ist ein Teil des Fertigungsauftrags und wird beim Löschen des Ganzen automatisch mitgelöscht."
     ],
     "loesungIndex": 1,
     "distraktorErklaerungen": [
-      "Aggregation modelliert eine „Ganzes-Teil“-Beziehung, bei der die Teile auch unabhängig vom Ganzen existieren können (z. B. ein Werkzeug ohne zugeordneten Mitarbeiter). Hier ist die Auftragsposition aber existenzabhängig und wird beim Löschen automatisch mitgelöscht – das erfordert eine Komposition, keine Aggregation.",
+      "Aggregation modelliert eine „Ganzes-Teil“-Beziehung, bei der die Teile auch unabhängig vom Ganzen existieren können (z. B. ein Werkzeug ohne zugeordneten Mitarbeiter). Die Multiplizität stimmt zwar, hier ist die Auftragsposition aber existenzabhängig und wird beim Löschen automatisch mitgelöscht – das erfordert eine Komposition, keine Aggregation.",
       "",
       "Eine einfache Assoziation drückt nur eine lose, gleichberechtigte Beziehung ohne Existenzabhängigkeit aus und würde die beschriebene automatische Lösch-Kaskade nicht korrekt abbilden. Außerdem widerspricht die Multiplizität 0..* auf Auftragsseite der Angabe, dass jede Position zu GENAU EINEM Auftrag gehört.",
       "Die Multiplizität 0..1 auf Seite des Fertigungsauftrags würde bedeuten, dass eine Auftragsposition auch ganz ohne zugehörigen Auftrag existieren kann. Das widerspricht der Angabe, dass jede Position exakt zu genau einem Auftrag gehört – hier muss die Multiplizität auf dieser Seite fest 1 sein, nicht 0..1."
@@ -824,6 +1199,7 @@
     "erklaerungKurz": "Existenzabhängigkeit (Löschen des Ganzen löscht automatisch die Teile) ist das Kennzeichen einer Komposition, nicht einer Aggregation oder einfachen Assoziation. Da jede Position zu GENAU EINEM Auftrag gehört, muss die Multiplizität auf Auftragsseite fest 1 sein: Fertigungsauftrag 1 -- 1..* Auftragsposition.",
     "erklaerungLang": "Die drei UML-Beziehungstypen Assoziation, Aggregation und Komposition unterscheiden sich vor allem in der Existenzabhängigkeit der Teile vom Ganzen. Eine Assoziation ist die schwächste Form ohne besondere Abhängigkeit. Eine Aggregation („kann-aus-Teilen-bestehen“) erlaubt, dass die Teile auch unabhängig vom Ganzen existieren und z. B. einem anderen Ganzen zugeordnet werden können. Eine Komposition („besteht-zwingend-aus-Teilen“) bedeutet dagegen, dass die Teile existenziell an genau ein Ganzes gebunden sind – wird das Ganze gelöscht, werden auch die Teile automatisch mitgelöscht. Im beschriebenen Szenario ist genau das der Fall: Die Auftragsposition hat ohne ihren Fertigungsauftrag keine eigenständige Bedeutung und wird bei dessen Stornierung automatisch entfernt. Die Multiplizität auf Seite des Ganzen (Fertigungsauftrag) muss fest 1 sein, da jede Position zu GENAU EINEM Auftrag gehört; auf Seite der Teile (Auftragsposition) gilt 1..*, da ein Auftrag mindestens eine Position enthalten muss.",
     "verweis": "Modul 04, Abschnitt 4.7: UML-Klassendiagramm – Assoziation, Aggregation, Komposition",
+    "tipp": "Zwei Fragen: Kann der Teil ohne das Ganze bestehen? Und wie viele gibt es auf jeder Seite mindestens und höchstens?",
     "wissenspunkt": {
       "id": "M04-uml-klassendiagramm",
       "naehe": "kern"
@@ -846,12 +1222,12 @@
     "gebiet": "A3",
     "typ": "mehrfach",
     "schwierigkeit": 4,
-    "frage": "Bei der Treysaer Steuerkanzlei PartG öffnet ein Mitarbeiter einen Phishing-Anhang. In der Folge werden (1) vertrauliche Mandantenakten und Kundendaten unbemerkt auf einen externen Server kopiert (Exfiltration), (2) sämtliche Dateien auf dem Fileserver durch Ransomware verschlüsselt, und (3) zusätzlich wurden vor der Verschlüsselung einige Rechnungsdatensätze durch den Angreifer unbemerkt manipuliert (Beträge verändert), um Spuren zu verwischen.\n\nWelche der folgenden Aussagen zur Betroffenheit und Priorisierung der Schutzziele sind zutreffend? (Mehrere Antworten richtig)",
+    "frage": "Bei der Treysaer Steuerkanzlei PartG öffnet ein Mitarbeiter einen Phishing-Anhang. In der Folge werden (1) vertrauliche Mandantenakten und Kundendaten unbemerkt auf einen externen Server kopiert (Exfiltration), (2) sämtliche Dateien auf dem Dateiserver durch Ransomware verschlüsselt, und (3) zusätzlich wurden vor der Verschlüsselung einige Rechnungsdatensätze durch den Angreifer unbemerkt manipuliert (Beträge verändert), um Spuren zu verwischen.\n\nWelche der folgenden Aussagen zur Betroffenheit und Priorisierung der Schutzziele sind zutreffend? (Mehrere Antworten richtig)",
     "optionen": [
       "Durch die Exfiltration der Mandantenakten und Kundendaten ist die Vertraulichkeit verletzt, da Unbefugte Kenntnis von schützenswerten Informationen erlangt haben.",
       "Durch die Manipulation der Rechnungsdatensätze ist die Integrität verletzt, da Daten unbemerkt und unautorisiert verändert wurden.",
-      "Durch die Verschlüsselung des Fileservers ist die Verfügbarkeit verletzt, da autorisierte Nutzer nicht mehr in angemessener Zeit auf ihre Daten zugreifen können.",
-      "Da alle drei Schutzziele betroffen sind, sollte die schnellstmögliche Wiederherstellung der Verfügbarkeit (Fileserver aus dem letzten Backup zurückspielen) automatisch oberste Priorität vor der Analyse der Vertraulichkeits- und Integritätsverletzung haben.",
+      "Durch die Verschlüsselung des Dateiservers ist die Verfügbarkeit verletzt, da autorisierte Nutzer nicht mehr in angemessener Zeit auf ihre Daten zugreifen können.",
+      "Da alle drei Schutzziele betroffen sind, sollte die schnellstmögliche Wiederherstellung der Verfügbarkeit (Dateiserver aus dem letzten Backup zurückspielen) automatisch oberste Priorität vor der Analyse der Vertraulichkeits- und Integritätsverletzung haben.",
       "Da die Manipulation der Rechnungsdaten vor der Verschlüsselung erfolgte, ist unabhängig vom Backup-Zeitpunkt sichergestellt, dass ein Restore aus dem letzten Backup automatisch auch unveränderte, korrekte Rechnungsdaten liefert."
     ],
     "loesungIndizes": [
@@ -868,7 +1244,8 @@
     ],
     "erklaerungKurz": "Der Vorfall verletzt alle drei Schutzziele gleichzeitig: Vertraulichkeit (Exfiltration), Integrität (Manipulation der Rechnungsdaten) und Verfügbarkeit (Verschlüsselung). Eine vorschnelle, rein auf Verfügbarkeit fokussierte Wiederherstellung ohne Analyse ist riskant und ein Backup-Restore garantiert nicht automatisch unveränderte Daten, wenn die Manipulation vor dem Sicherungszeitpunkt erfolgte.",
     "erklaerungLang": "Diese Aufgabe verlangt, einen zusammengesetzten Sicherheitsvorfall differenziert nach den drei Schutzzielen der Informationssicherheit zu analysieren: Vertraulichkeit (nur Befugte erhalten Zugriff auf Informationen), Integrität (Daten sind unverändert/korrekt bzw. Änderungen sind nachvollziehbar) und Verfügbarkeit (Daten/Systeme stehen Berechtigten bei Bedarf zur Verfügung). Alle drei sind hier gleichzeitig betroffen. Die beiden Distraktoren prüfen typische Fehlschlüsse im Incident-Management: Erstens darf die Wiederherstellung der Verfügbarkeit nicht reflexhaft und ohne vorherige forensische Sicherung erfolgen, weil sonst Spuren zur Aufklärung der Vertraulichkeits- und Integritätsverletzung verloren gehen und rechtliche Meldepflichten gefährdet werden können. Zweitens ist ein Backup kein automatischer Garant für korrekte Daten – enthält bereits das letzte Backup die manipulierten Werte (weil die Manipulation vor dem Sicherungszeitpunkt lag), würde ein Restore die falschen Daten lediglich reproduzieren. Eine saubere Incident-Response erfordert daher, Backup-Zeitstempel und Integrität der gesicherten Daten aktiv zu prüfen, statt dies anzunehmen.",
-    "verweis": "Modul 06, Abschnitt 6.1 – CIA-Schutzziele der Informationssicherheit"
+    "verweis": "Modul 06, Abschnitt 6.1 – CIA-Schutzziele der Informationssicherheit",
+    "tipp": "Ordne jedem Ereignis ein Schutzziel zu. Überlege dann, was vor einer Wiederherstellung geklärt sein muss und welchen Stand ein Backup enthält."
   },
   {
     "id": "M06-751",
@@ -897,9 +1274,23 @@
           "punkte": 1,
           "begriffe": [
             [
-              "Auftragsverarbeitung",
               "Auftragsverarbeiter",
-              "weisungsgebunden"
+              "weisungsgebunden",
+              "im Auftrag",
+              "Verarbeitung im Auftrag",
+              "Auftragsdatenverarbeitung",
+              "arbeitet nur im Auftrag",
+              "auf Anweisung",
+              "macht was sie sagt",
+              "nur machen was Firma sagt",
+              "Dienstleister verarbeitet für Firma",
+              "Firma bleibt verantwortlich",
+              "bleibt verantwortlich",
+              "weiter verantwortlich",
+              "Firma verantwortlich",
+              "nur was Firma vorgibt",
+              "nur tun was vorgibt",
+              "Firma vorgibt"
             ]
           ]
         },
@@ -911,7 +1302,20 @@
             [
               "AVV",
               "Auftragsverarbeitungsvertrag",
-              "Art. 28"
+              "Art. 28",
+              "Vertrag über Datenverarbeitung",
+              "Vertrag Datenverarbeitung",
+              "Vertrag Auftragsverarbeitung",
+              "Vertrag zur Auftragsverarbeitung",
+              "Auftragsdatenverarbeitungsvertrag",
+              "ADV-Vertrag",
+              "AV-Vertrag",
+              "ADV",
+              "AV Vertrag",
+              "Datenschutzvertrag",
+              "Artikel 28",
+              "DPA",
+              "Data Processing Agreement"
             ]
           ]
         },
@@ -925,7 +1329,35 @@
               "Drittlandtransfer",
               "Drittstaat",
               "Datenübermittlung",
-              "internationaler Datentransfer"
+              "internationaler Datentransfer",
+              "nicht zur EU",
+              "außerhalb der EU",
+              "außerhalb EU",
+              "außerhalb Europas",
+              "kein EU-Land",
+              "Datenschutz schlechter",
+              "schlechterer Datenschutz",
+              "weniger Datenschutz",
+              "geringerer Datenschutz",
+              "niedrigeres Datenschutzniveau",
+              "Datenschutzniveau",
+              "schwächerer Datenschutz",
+              "anderer Datenschutz USA",
+              "andere Datenschutzgesetze",
+              "US-Behörden",
+              "amerikanische Behörden",
+              "Behörden zugreifen",
+              "Geheimdienste",
+              "Cloud Act",
+              "Patriot Act",
+              "unsicheres Land",
+              "nicht in der",
+              "Nicht-EU",
+              "gilt nicht",
+              "kein sicheres Land",
+              "kein sicherer Datenschutz",
+              "kein gleicher Datenschutz",
+              "Daten verlassen EU"
             ]
           ]
         },
@@ -939,7 +1371,28 @@
               "SCC",
               "Data Privacy Framework",
               "DPF",
-              "Angemessenheitsbeschluss"
+              "Angemessenheitsbeschluss",
+              "Standardvertragsklausel",
+              "Standarddatenschutzklauseln",
+              "EU-Standardverträge",
+              "Standardverträge",
+              "Vertragsvorlagen EU",
+              "Vertragsklauseln EU",
+              "Vertragsklauseln",
+              "Musterverträge EU",
+              "Vorlagen EU-Kommission",
+              "Datenschutzabkommen",
+              "Abkommen EU USA",
+              "Abkommen zwischen",
+              "Datenschutz Zertifizierung Anbieter",
+              "Anbieter zertifiziert",
+              "Privacy Framework",
+              "Datenschutzrahmen",
+              "Standard Contractual Clauses",
+              "Anbieter aus der EU",
+              "EU-Anbieter",
+              "EU-Rechenzentrum wählen",
+              "in die EU verlegen"
             ]
           ]
         },
@@ -953,7 +1406,23 @@
               "berechtigte Interesse",
               "Einwilligung",
               "lit. f",
-              "lit. a"
+              "lit. a",
+              "zustimmen",
+              "zugestimmt",
+              "Zustimmung",
+              "einwilligen",
+              "eingewilligt",
+              "Einverständnis",
+              "einverstanden",
+              "Kunde Okay gegeben",
+              "Kunde ok",
+              "berechtigtem Interesse",
+              "berechtigten Interesses",
+              "berechtigten Interessen",
+              "Interesse der Firma",
+              "Opt-in",
+              "Consent",
+              "um Erlaubnis"
             ]
           ]
         },
@@ -963,13 +1432,42 @@
           "punkte": 1,
           "begriffe": [
             [
-              "Auskunft",
-              "Löschung",
               "Berichtigung",
               "Einschränkung",
               "Datenübertragbarkeit",
               "Art. 15",
-              "Art. 17"
+              "Art. 17",
+              "fragen was gespeichert",
+              "wissen was gespeichert",
+              "erfahren was gespeichert",
+              "erfahren welche Daten",
+              "wissen welche Daten",
+              "fragen welche Daten",
+              "Daten löschen",
+              "löschen lassen",
+              "berichtigen",
+              "Daten korrigieren",
+              "Daten ändern lassen",
+              "Daten einsehen",
+              "Einsicht",
+              "Datenauskunft",
+              "Daten mitnehmen",
+              "Daten herausgeben",
+              "Daten sehen",
+              "Recht zu erfahren",
+              "Recht zu wissen",
+              "erfahren gespeichert",
+              "falsche Daten",
+              "Daten entfernen",
+              "Recht auf Auskunft",
+              "Recht auf Löschung",
+              "Auskunft und Löschung",
+              "Auskunftsrecht",
+              "Auskunft verlangen",
+              "Auskunft bekommen",
+              "Kopie ihrer Daten",
+              "Löschrecht",
+              "beschweren"
             ]
           ]
         },
@@ -981,7 +1479,23 @@
             [
               "Widerspruch",
               "Widerspruchsrecht",
-              "Art. 21"
+              "Art. 21",
+              "widersprechen",
+              "widerspricht",
+              "Nein Werbung",
+              "Nein zur Werbung",
+              "Werbung ablehnen",
+              "Werbung abbestellen",
+              "Werbung abmelden",
+              "Werbung verbieten",
+              "Werbung untersagen",
+              "Werbung stoppen",
+              "keine Werbung bekommen wollen",
+              "jederzeit ablehnen",
+              "Opt-out",
+              "Artikel 21",
+              "jederzeit dagegen",
+              "dagegen wehren Werbung"
             ]
           ]
         }
@@ -990,6 +1504,7 @@
     "erklaerungKurz": "Der Fall verbindet drei DSGVO-Aspekte: Auftragsverarbeitung (Art. 28, AVV zwingend), Drittlandtransfer in die USA (zusätzliche Garantien wie SCC oder Data-Privacy-Framework-Zertifizierung nötig) und Rechtsgrundlage für Marketing (Art. 6 Abs. 1 lit. f berechtigtes Interesse oder lit. a Einwilligung), verbunden mit einem umfassenden Widerspruchsrecht der Kunden nach Art. 21 Abs. 2.",
     "erklaerungLang": "Diese Aufgabe verknüpft mehrere zentrale DSGVO-Bausteine zu einem realistischen Unternehmensfall. Erstens: Sobald ein externer Dienstleister personenbezogene Daten ausschließlich nach Weisung des Unternehmens verarbeitet (keine eigenen Zwecke), handelt es sich um Auftragsverarbeitung nach Art. 28 DSGVO, die zwingend vertraglich (AVV) geregelt werden muss – die datenschutzrechtliche Verantwortung bleibt beim auftraggebenden Unternehmen. Zweitens: Da der Server in einem Drittland (USA) steht, greift zusätzlich das Kapitel V der DSGVO zu internationalen Datentransfers; ohne einen pauschalen Angemessenheitsbeschluss für alle US-Anbieter braucht es entweder eine Zertifizierung des konkreten Anbieters nach dem EU-US Data Privacy Framework oder vertragliche Garantien wie Standardvertragsklauseln, ergänzt um technische Schutzmaßnahmen. Drittens: Die Verarbeitung selbst benötigt unabhängig vom Auftragsverarbeiter und vom Transfer eine eigene Rechtsgrundlage nach Art. 6 – bei Bestandskundendaten für Marketing meist berechtigtes Interesse, wobei Kunden jederzeit gemäß Art. 21 Abs. 2 widersprechen können, was dann eine sofortige Beendigung der Verarbeitung zu Marketingzwecken erzwingt. Die Kombination aller drei Aspekte in einem Fall entspricht dem Transfer- und Analyseniveau der AP1-Prüfung.",
     "verweis": "Modul 06, Abschnitt 6.1 – DSGVO – Auftragsverarbeitung, Drittlandtransfer und Rechtsgrundlagen",
+    "tipp": "Arbeite a bis c einzeln ab: Wer bestimmt über die Daten? Welches Recht gilt am Serverstandort? Was erlaubt Art. 6 DSGVO, was darf der Kunde?",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -1034,13 +1549,14 @@
     "gebiet": "A5",
     "typ": "mehrfach",
     "schwierigkeit": 4,
-    "frage": "Die Lauterbacher Werkzeugmaschinen GmbH möchte mit einem IT-Dienstleister einen SLA für den Betrieb der geschäftskritischen Fertigungssteuerungs-Software abschließen (ein Ausfall bedeutet unmittelbaren Produktionsstillstand). Welche der folgenden Klauseln bzw. Kennzahlen sind für die Gestaltung dieses SLA sinnvoll bzw. notwendig? (Mehrere Antworten richtig)",
+    "frage": "Die Lauterbacher Werkzeugmaschinen GmbH möchte mit einem IT-Dienstleister ein SLA für den Betrieb der geschäftskritischen Fertigungssteuerungs-Software abschließen (ein Ausfall bedeutet unmittelbaren Produktionsstillstand). Welche der folgenden Klauseln bzw. Kennzahlen sind für die Gestaltung dieses SLA sinnvoll bzw. notwendig? (Mehrere Antworten richtig)",
     "optionen": [
       "Getrennte Definition von Reaktionszeit (Zeit bis zur ersten Rückmeldung/Bearbeitung durch den Dienstleister) und Wiederherstellungszeit (Zeit bis zur vollständigen Behebung der Störung), da beide unterschiedliche Prozessphasen abbilden.",
-      "Gestaffelte Eskalationsstufen (z. B. Kategorisierung nach Kritikalität wie kritisch/hoch/mittel/niedrig) mit jeweils eigenen Reaktions- und Wiederherstellungszeiten, damit produktionskritische Störungen priorisiert behandelt werden.",
+      "Gestaffelte Prioritätsstufen (z. B. Einteilung nach Kritikalität wie kritisch/hoch/mittel/niedrig) mit jeweils eigenen Reaktions- und Wiederherstellungszeiten, damit produktionskritische Störungen priorisiert behandelt werden.",
       "Vertraglich vereinbarte Wartungsfenster außerhalb der Produktionszeiten, die klar von ungeplanten Ausfallzeiten abgegrenzt werden, damit geplante Wartung nicht in die Verfügbarkeitsberechnung einfließt.",
-      "Vertragsstrafen (Service Credits) bei Nichteinhaltung der vereinbarten Zeiten, um einen wirtschaftlichen Anreiz für den Dienstleister zur Einhaltung der SLA-Werte zu schaffen.",
-      "Eine einzige pauschale Verfügbarkeitskennzahl von „99% im Jahresmittel“ ohne Unterscheidung nach Störungsschwere oder Tageszeit reicht für ein geschäftskritisches Produktionssystem aus, da der Prozentwert bereits ausreichend Aussagekraft über die tatsächliche Betriebssicherheit besitzt."
+      "Vertragsstrafen (Service-Credits) bei Nichteinhaltung der vereinbarten Zeiten, um einen wirtschaftlichen Anreiz für den Dienstleister zur Einhaltung der SLA-Werte zu schaffen.",
+      "Eine einzige pauschale Verfügbarkeitskennzahl von „99% im Jahresmittel“ ohne Unterscheidung nach Störungsschwere oder Tageszeit reicht für ein geschäftskritisches Produktionssystem aus, da der Prozentwert bereits ausreichend Aussagekraft über die tatsächliche Betriebssicherheit besitzt.",
+      "Eine Klausel, nach der ungeplante Ausfälle unter vier Stunden weder gemeldet noch in die Verfügbarkeit eingerechnet werden (Bagatellgrenze), damit die monatlichen Berichte des Dienstleisters übersichtlich bleiben."
     ],
     "loesungIndizes": [
       0,
@@ -1053,11 +1569,13 @@
       "",
       "",
       "",
-      "Eine reine Jahres-Durchschnittsverfügbarkeit von 99% würde theoretisch einen einzelnen, sehr langen Ausfall von bis zu ca. 3,65 Tagen im Jahr zulassen, ohne dass dies zeitlich oder nach Kritikalität eingegrenzt wird. Für ein produktionskritisches System sind zusätzlich klare Reaktions-/Wiederherstellungszeiten je Störungsklasse sowie idealerweise eine Kernzeit-Verfügbarkeit nötig, da ein einzelner tagelanger Ausfall während der Produktionszeit weitaus schädlicher ist als viele kurze Unterbrechungen außerhalb davon."
+      "Eine reine Jahres-Durchschnittsverfügbarkeit von 99% würde theoretisch einen einzelnen, sehr langen Ausfall von bis zu ca. 3,65 Tagen im Jahr zulassen, ohne dass dies zeitlich oder nach Kritikalität eingegrenzt wird. Für ein produktionskritisches System sind zusätzlich klare Reaktions-/Wiederherstellungszeiten je Störungsklasse sowie idealerweise eine Kernzeit-Verfügbarkeit nötig, da ein einzelner tagelanger Ausfall während der Produktionszeit weitaus schädlicher ist als viele kurze Unterbrechungen außerhalb davon.",
+      "Bei einer Fertigungssteuerung bedeutet schon ein kurzer Ausfall Produktionsstillstand. Er muss gemeldet und mitgezählt werden, sonst zeigt die Kennzahl ein falsches Bild."
     ],
-    "erklaerungKurz": "Ein SLA für geschäftskritische Systeme braucht mehr als eine pauschale Jahres-Verfügbarkeit: getrennte Reaktions-/Wiederherstellungszeiten, nach Kritikalität gestaffelte Eskalationsstufen, klar abgegrenzte Wartungsfenster und Service Credits als wirtschaftlicher Anreiz. Eine einzelne 99%-Jahreskennzahl ohne weitere Differenzierung ist dafür NICHT ausreichend.",
-    "erklaerungLang": "Die Bewertung einer SLA-Gestaltung erfordert, über die reine Prozentrechnung hinauszudenken und zu beurteilen, welche vertraglichen Instrumente ein Ausfallrisiko für ein geschäftskritisches System wirksam begrenzen. Reaktionszeit und Wiederherstellungszeit sind bewusst zu trennen, da „schnell reagieren“ (z. B. Ticket wird in 15 Minuten bearbeitet) nicht gleichbedeutend mit „schnell behoben“ ist. Eskalationsstufen nach Kritikalität stellen sicher, dass ein Totalausfall der Fertigungssteuerung nicht in derselben Warteschlange wie eine kleine Komfortstörung landet. Wartungsfenster müssen vertraglich klar von ungeplanten Ausfällen abgegrenzt sein, damit die Verfügbarkeitsberechnung nicht durch geplante Arbeiten verfälscht wird. Service Credits schaffen einen wirtschaftlichen Anreiz, die vereinbarten Zeiten tatsächlich einzuhalten. Der Distraktor zur pauschalen 99%-Jahresverfügbarkeit prüft ein verbreitetes Missverständnis: Eine hohe Durchschnittskennzahl kann einen einzelnen, sehr langen zusammenhängenden Ausfall verdecken, der für ein geschäftskritisches Produktionssystem besonders schädlich wäre – ein SLA muss deshalb zusätzlich zeitliche und kritikalitätsbezogene Differenzierungen enthalten, keine reine Jahresdurchschnittsangabe.",
-    "verweis": "Modul 07, Abschnitt 7.1 – Gestaltung und Bewertung von SLA-Klauseln"
+    "erklaerungKurz": "Ein SLA für geschäftskritische Systeme braucht mehr als eine pauschale Jahres-Verfügbarkeit: getrennte Reaktions-/Wiederherstellungszeiten, nach Kritikalität gestaffelte Prioritätsstufen, klar abgegrenzte Wartungsfenster und Service-Credits als wirtschaftlicher Anreiz. Eine einzelne 99%-Jahreskennzahl ohne weitere Differenzierung ist dafür NICHT ausreichend.",
+    "erklaerungLang": "Die Bewertung einer SLA-Gestaltung erfordert, über die reine Prozentrechnung hinauszudenken und zu beurteilen, welche vertraglichen Instrumente ein Ausfallrisiko für ein geschäftskritisches System wirksam begrenzen. Reaktionszeit und Wiederherstellungszeit sind bewusst zu trennen, da „schnell reagieren“ (z. B. Ticket wird in 15 Minuten bearbeitet) nicht gleichbedeutend mit „schnell behoben“ ist. Prioritätsstufen nach Kritikalität stellen sicher, dass ein Totalausfall der Fertigungssteuerung nicht in derselben Warteschlange wie eine kleine Komfortstörung landet. Wartungsfenster müssen vertraglich klar von ungeplanten Ausfällen abgegrenzt sein, damit die Verfügbarkeitsberechnung nicht durch geplante Arbeiten verfälscht wird. Service-Credits schaffen einen wirtschaftlichen Anreiz, die vereinbarten Zeiten tatsächlich einzuhalten. Der Distraktor zur pauschalen 99%-Jahresverfügbarkeit prüft ein verbreitetes Missverständnis: Eine hohe Durchschnittskennzahl kann einen einzelnen, sehr langen zusammenhängenden Ausfall verdecken, der für ein geschäftskritisches Produktionssystem besonders schädlich wäre – ein SLA muss deshalb zusätzlich zeitliche und kritikalitätsbezogene Differenzierungen enthalten, keine reine Jahresdurchschnittsangabe.",
+    "verweis": "Modul 07, Abschnitt 7.1 – Gestaltung und Bewertung von SLA-Klauseln",
+    "tipp": "Stelle dir einen Stillstand am Montagmorgen vor. Hilft dir die Klausel dabei, dass schnell gehandelt und ehrlich gemessen wird?"
   },
   {
     "id": "M03-760",
@@ -1091,8 +1609,9 @@
       }
     ],
     "erklaerungKurz": "{watt} W x {stunden} h = {s1} Wh = {s2} kWh; x {preisCent/100|2} EUR = {s3|2} EUR.",
-    "erklaerungLang": "Schritt 1: {watt} W x {stunden} h/Jahr = {s1} Wh. Schritt 2: {s1} Wh / 1.000 = {s2} kWh. Schritt 3: {s2} kWh x {preisCent/100|2} EUR/kWh = {s3|2} EUR Jahres-Energiekosten.",
+    "erklaerungLang": "So rechnest du die jährlichen Energiekosten:\n• Schritt 1: {watt} W × {stunden} h = {s1} Wh pro Jahr.\n• Schritt 2: {s1} Wh ÷ 1.000 = {s2} kWh pro Jahr.\n• Schritt 3: {s2} kWh × {preisCent/100|2} EUR/kWh = {s3|2} EUR pro Jahr.\n• Typischer Fehler: Wer nicht durch 1.000 teilt, erhält das Tausendfache: {s3*1000|2} EUR.\nMerke: Energie = Leistung × Zeit; der Strompreis gilt je Kilowattstunde.",
     "verweis": "Modul 03, Abschnitt 3.3 – Energieeffizienz & Betriebskosten",
+    "tipp": "Watt mal Stunden ergibt Wattstunden. Der Strompreis gilt aber je Kilowattstunde, also vorher umrechnen.",
     "variablen": {
       "watt": {
         "min": 100,
@@ -1141,14 +1660,15 @@
         "formel": "s1/8"
       },
       {
-        "text": "Rechne die Datenmenge von Byte in Gigabyte um (dezimal: 1 GB = 1.000.000.000 Byte).",
+        "text": "Rechne die Datenmenge von Byte in Gigabyte um (dezimal: 1 GB = 1.000.000.000 Byte, auf 2 Dezimalstellen runden).",
         "einheit": "GB",
         "formel": "s2/1000000000"
       }
     ],
     "erklaerungKurz": "{bitrate} Mbit/s x {dauer} s = {s1} Bit = {s2} Byte = {s3|2} GB (dezimal).",
-    "erklaerungLang": "Schritt 1: {bitrate} Mbit/s = {bitrate*1000000} Bit/s; {bitrate*1000000} Bit/s x {dauer} s = {s1} Bit. Schritt 2: {s1} Bit / 8 = {s2} Byte. Schritt 3: {s2} Byte / 1.000.000.000 = {s3|2} GB (dezimale Präfixe, Basis 1000).",
+    "erklaerungLang": "So rechnest du von der Bitrate zur Dateigröße:\n• Bitrate in Bit/s: {bitrate} Mbit/s = {bitrate*1000000} Bit/s.\n• Schritt 1: {bitrate*1000000} Bit/s × {dauer} s = {s1} Bit.\n• Schritt 2: {s1} Bit ÷ 8 = {s2} Byte.\n• Schritt 3: {s2} Byte ÷ 1.000.000.000 ≈ {s3|2} GB (dezimale Präfixe, Basis 1000).\n• Typischer Fehler: Wer nicht durch 8 teilt, erhält {s1/1000000000|2} statt {s3|2} GB. Das wären Gigabit.\nMerke: Datenmenge = Bitrate × Dauer; durch 8 wird aus Bit Byte.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3 – Speichermedien und Kenngrößen",
+    "tipp": "Datenmenge = Bitrate mal Dauer. Danach erst von Bit auf Byte umrechnen, dann auf die große Einheit. Achte auf dezimale Schritte.",
     "variablen": {
       "bitrate": {
         "min": 4,
@@ -1198,8 +1718,9 @@
       }
     ],
     "erklaerungKurz": "{liste} × {1-rabatt/100|2} = {s1}; × {1-skonto/100|2} = {s2|2}; + {bezug} = {s3|2} EUR.",
-    "erklaerungLang": "Schritt 1: {liste} EUR × (1 − {rabatt/100|2}) = {liste} × {1-rabatt/100|2} = {s1} EUR Zieleinkaufspreis. Schritt 2: {s1} EUR × (1 − {skonto/100|2}) = {s1} × {1-skonto/100|2} = {s2|2} EUR Bareinkaufspreis. Schritt 3: {s2|2} EUR + {bezug} EUR Bezugskosten = {s3|2} EUR Bezugspreis.",
+    "erklaerungLang": "Bezugskalkulation: Listenpreis − Rabatt = Zieleinkaufspreis, − Skonto = Bareinkaufspreis, + Bezugskosten = Bezugspreis.\n• Zieleinkaufspreis: {liste} EUR × {1-rabatt/100|2} = {s1|2} EUR ({rabatt} % Rabatt abgezogen).\n• Bareinkaufspreis: {s1|2} EUR × {1-skonto/100|2} = {s2|2} EUR ({skonto} % Skonto abgezogen).\n• Bezugspreis: {s2|2} EUR + {bezug} EUR = {s3|2} EUR.\n• Typischer Fehler: Wer {rabatt} % und {skonto} % zu {rabatt+skonto} % zusammenzählt, erhält {liste*(1-(rabatt+skonto)/100)+bezug|2} statt {s3|2} EUR.\nMerke: Rabatt und Skonto nacheinander abziehen, Bezugskosten zum Schluss addieren.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation und Skonto",
+    "tipp": "Rechne von oben nach unten: Jeder Prozentsatz gilt für das Ergebnis des vorigen Schritts. Die Bezugskosten kommen am Schluss dazu.",
     "variablen": {
       "liste": {
         "min": 8000,
@@ -1252,14 +1773,16 @@
         "formel": "istk-sollk"
       },
       {
-        "text": "Berechne die prozentuale Abweichung (Abweichung / Sollkosten × 100).",
+        "text": "Berechne die prozentuale Abweichung (Abweichung / Sollkosten × 100, auf 1 Dezimalstelle runden).",
         "einheit": "%",
-        "formel": "s1/sollk*100"
+        "formel": "s1/sollk*100",
+        "dezimalen": 1
       }
     ],
     "erklaerungKurz": "{istk} − {sollk} = {s1} EUR; {s1} ÷ {sollk} × 100 = {s2|1} % Abweichung.",
-    "erklaerungLang": "Schritt 1: {istk} EUR − {sollk} EUR = {s1} EUR absolute Abweichung.\n• Schritt 2: {s1} EUR ÷ {sollk} EUR × 100 = {s2|1} % prozentuale Abweichung.\nMerke: Erst die absolute Abweichung, dann die Quote – und immer bezogen auf die SOLL-Kosten. Das Vorzeichen sagt die Richtung: positiv = Kostenüberschreitung, negativ = Unterschreitung.",
+    "erklaerungLang": "Die Abweichung ist Ist minus Soll, die Quote bezieht sie auf die Sollkosten.\n• Schritt 1: {istk} EUR − {sollk} EUR = {s1} EUR absolute Abweichung.\n• Schritt 2: {s1} EUR ÷ {sollk} EUR × 100 = {s2|1} % prozentuale Abweichung.\n• Typischer Fehler: Wer Istkosten durch Sollkosten teilt, erhält {istk/sollk*100|1} %. Das ist das Verhältnis zu den Sollkosten, nicht die Abweichung.\nMerke: Erst die absolute Abweichung, dann die Quote – und immer bezogen auf die SOLL-Kosten. Das Vorzeichen sagt die Richtung: positiv = Kostenüberschreitung, negativ = Unterschreitung.",
     "verweis": "Modul 07, Abschnitt 7.7 – Soll-Ist-Vergleich & Nachkalkulation",
+    "tipp": "Abweichung = Ist minus Soll, sie darf auch negativ sein. Für die Prozentzahl teilst du immer durch die Sollkosten.",
     "variablen": {
       "sollk": {
         "min": 18000,

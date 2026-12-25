@@ -6,10 +6,13 @@
    ⛔ Importe relativ mit Endung `.ts` (E49). `rechne` bleibt unveraendert (Gleichheitsbeweis `rechner.gleichheit.test.ts`).
    ============================================================================ */
 import { rechne } from "../rechner.ts";
-import { zahlAusText } from "../zahlen.ts";
+import { toleranzFuer, zahlAusText } from "../zahlen.ts";
+import { gleicheEinheit } from "./zahlfeld.ts";
 
-/** Eine Gleichung „links = rechts“ der Zeile; `null` = dieser Teil ist nicht auswertbar. */
-interface Paar { links: number | null; rechts: number | null; text: string }
+/** Eine Gleichung „links = rechts“ der Zeile; `null` = dieser Teil ist nicht auswertbar.
+    `rundung` (Z315): Spielraum fuer ein Ergebnis ab 100 mit EINER Nachkommastelle („… / 1.024^3 = 5.587,9“);
+    darunter waere „0,35 − 0,07 = 0,3“ sonst richtig. */
+interface Paar { links: number | null; rechts: number | null; text: string; rundung?: number }
 export interface Zeile {
   /** 1-basiert, wie der Lerner die Zeilen zaehlt (leere Zeilen zaehlen mit). */
   nr: number;
@@ -19,6 +22,8 @@ export interface Zeile {
   paare: Paar[];
   /** Benennt die Zeile eine Groesse („Schulung = …“, „Schulung: …“, „9.000 € Schulung“)? klein geschrieben. */
   namen: string[];
+  /** Alle Zahlen der Zeile, auch Zwischenwerte vor dem letzten „=“ (BR8). */
+  zahlen: number[];
 }
 
 const BUCHSTABE = "A-Za-zÄÖÜäöüß";
@@ -38,6 +43,22 @@ function zahl(roh: string): number {
   return zahlAusText(roh.replace(/^[−–]/, "-").replace(/^\+/, ""));
 }
 const glatt = (s: string): string => s.replace(/ /g, " ").replace(/\s+/g, " ").trim();
+/** BR8: „38 400 000“ – Dreiergruppen mit Leerzeichen sind EINE Zahl. */
+const ohneLuecken = (s: string): string => s.replace(/(?<![\d.,])\d{1,3}(?: \d{3})+(?![\d.]| \d)/g, (z) => z.replace(/ /g, ""));
+/** Z416: „1,2 · 10^13 Byte“, „10¹³“ und „1,2e13“ sind EINE Zahl. Mal zehn hoch nur, wenn das Stueck zwischen den Gleichheitszeichen
+    sonst nichts enthaelt: „6 / 3 · 10^2“ ist 200, nicht 6 / 300. */
+const HOCH = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+const E_ZAHL = new RegExp(`(?<![${BUCHSTABE}\\d.,])(\\d+(?:[.,]\\d+)?)e\\+?(\\d{1,2})(?![${BUCHSTABE}\\d])`, "gi");
+const MAL_ZEHN_HOCH = new RegExp(`(^|[=;]|[${BUCHSTABE}]:)(\\s*)(?:(\\d[\\d.]*(?:,\\d+)?)\\s*[·⋅∙•*xX×]\\s*)?10\\s*\\^\\s*(\\d{1,2})(?=\\s*(?:${EINHEIT})?\\s*(?:\\([^()=]*\\))?\\s*(?:[=;]|\\.?$))`, "g");
+function ausgeschrieben(mantisse: string, hoch: string): string {
+  const v = Number(`${String(zahlAusText(mantisse))}e${hoch}`);
+  return Number.isInteger(v) && v < 1e21 ? v.toFixed(0) : String(v).replace(".", ",");
+}
+function ohnePotenz(s: string): string {
+  return s.replace(new RegExp(`(?<=10)[${HOCH}]+`, "g"), (h) => "^" + h.replace(/./g, (c) => String(HOCH.indexOf(c))))
+    .replace(E_ZAHL, (_g, m: string, n: string) => ausgeschrieben(m, n))
+    .replace(MAL_ZEHN_HOCH, (_g, vor: string, luecke: string, m: string | undefined, n: string) => vor + luecke + ausgeschrieben(m ?? "1", n));
+}
 const ohneEnde = (s: string): string => s.replace(/[.;:!?]+$/, "").trim();
 /* Ein Name ist ein oder mehrere Woerter ohne Rechenzeichen; ein einzelnes „x“ ist ein Malzeichen, keine Benennung. */
 const NAME = new RegExp(`^[${BUCHSTABE}][${BUCHSTABE}0-9_]*(?: [${BUCHSTABE}][${BUCHSTABE}0-9_]*)*$`);
@@ -121,7 +142,7 @@ function nameHinten(letzter: string, m: RegExpExecArray): string {
 
 /** Zerlegt die Zeile; Namen anderer Zeilen loest erst `liesZeilen` auf. */
 function zerlege(roh: string): { wert: number | null; ketten: string[][]; namen: string[]; ohneEtikett: string[][] | null } {
-  let t = glatt(roh);
+  let t = ohnePotenz(ohneLuecken(glatt(roh)));
   const namen: string[] = [];
   /* „Schulung: 6 · 300 = 1.800“ */
   const doppel = /^([^:=]+):\s*(.*)$/.exec(t);
@@ -141,17 +162,79 @@ function zerlege(roh: string): { wert: number | null; ketten: string[][]; namen:
   return { wert: wert !== null && Number.isFinite(wert) ? wert : null, ketten: kette, namen, ohneEtikett };
 }
 
+/* BR8: „38400 Mbit = 38.400.000.000 Bit“ rechnet um, es ist keine Rechnung mit falschem Ergebnis. */
+const NUR_MENGE = new RegExp(`^\\d[\\d.]*(?:,\\d+)?\\s*(${EINHEIT})$`);
+function umgerechnet(links: string, rechts: string): boolean {
+  const a = NUR_MENGE.exec(ohneEnde(links))?.[1], b = NUR_MENGE.exec(ohneEnde(rechts))?.[1];
+  const euro = (e: string) => /^(?:€|euro?)$/i.test(e);
+  return a !== undefined && b !== undefined && !gleicheEinheit(a, b) && !(euro(a) && euro(b));
+}
+
+/** Z319: Umrechnen in der Zeile ist kein Rechenfehler: „1.750.000 Wh = 1.750 kWh · 0,29“, „55 W · 2.000 h · 5 = 550 kWh“ (der Vorsatz k, M, G, T muss den Unterschied genau erklaeren), „30 % = 117“ benennt einen Anteil. Der Lerner bestaetigt die Zeile dann selbst. */
+const MENGE_VORNE = new RegExp(`^\\d[\\d.]*(?:,\\d+)?\\s*(${EINHEIT})(?![${BUCHSTABE}/])`);
+const HINTER_ZAHL = new RegExp(`\\d\\s*(${EINHEIT})`, "g");
+/** Vorsatz und Grundeinheit: „kWh“ = 1000er-Stufe 1 von „wh“; „B“ (Byte) und „b“ (Bit) bleiben verschieden; `null` = keine solche Einheit. */
+function vorsatz(e: string): { stufe: number; basis: string } | null {
+  const m = /^([kKMGT]?)(wh?|bits?|bytes?|va|v|a|hz|b|g)$/i.exec(e);
+  if (!m) return null;
+  const roh = m[2]!, basis = roh === "B" || /^byte/i.test(roh) ? "byte" : /^b/i.test(roh) ? "bit" : roh.toLowerCase();
+  return { stufe: ["", "k", "m", "g", "t"].indexOf(m[1]!.toLowerCase()), basis };
+}
+function benanntOderUmgerechnet(linksText: string, rechtsText: string, links: number, erste: number): boolean {
+  const l = linksText.trim(), einheit = MENGE_VORNE.exec(rechtsText.trim())?.[1];
+  if (/^\d+(?:,\d+)?\s*%$/.test(l)) return erste > 1;
+  if (einheit === undefined) return false;
+  const ziel = vorsatz(einheit), quellen = [...l.matchAll(HINTER_ZAHL)].map((m) => vorsatz(m[1]!)).filter((v) => v !== null);
+  /* Beide Seiten in derselben Grundeinheit („W“ mal Stunden wird „Wh“): die Stufen muessen den Unterschied genau erklaeren. */
+  /* KE2 (EV1, EP2-2): Bei gleicher Einheit ist es eine Rechnung („600 W / 0,92 = 652,17 W“); nur ein groeber gerundetes Ergebnis („= 652 W“)
+     bestaetigt der Lerner weiter selbst. */
+  if (ziel && quellen.length === 1 && quellen[0]!.basis === ziel.basis && quellen[0]!.stufe === ziel.stufe && Math.abs(links - erste) <= toleranzFuer() + 1e-9) return false;
+  if (ziel && quellen.length > 0) return quellen.length === 1 && ziel.basis.startsWith(quellen[0]!.basis) &&
+    Math.abs(links * 1000 ** (quellen[0]!.stufe - ziel.stufe) - erste) <= 0.0005 * Math.abs(erste);
+  return umgerechnet(l, `1 ${einheit}`);
+}
+
+/** CR2: „2 / 98 = 2,04 %“ – das Prozentzeichen hinter der rechten Zahl (`rest`) steht fuer die Division durch 100. */
+function alsProzent(links: number | null, rechts: number | null, rest: string): number | null {
+  if (links === null || rechts === null || !/^\s*(?:%|prozent)/i.test(rest)) return links;
+  return Math.abs(links * 100 - rechts) <= 0.01 ? links * 100 : links;
+}
+
+/** Z315: „5 · 4 = 20 · 3 = 60“ rechnet mit dem Zwischenergebnis weiter: rechts vom ersten „=“ steht 20, nicht 60. */
+function fortlaufend(links: number | null, rechts: number | null, term: string): number | null {
+  const anfang = ZAHL.exec(term);
+  if (links === null || rechts === null || anfang?.index !== 0) return rechts;
+  const erste = zahl(anfang[0]);
+  /* Grenze auch relativ: „0,05 · 0,1 = 0,01 · 100“ ist ein Rechenfehler, keine Rundung. */
+  return Math.abs(erste - links) <= Math.min(0.01, 0.0005 * Math.abs(links)) + 1e-9 ? erste : rechts;
+}
+
+/** Links steht dieselbe Menge in anderer Einheit oder ein benannter Anteil, keine Rechnung mit falschem Ergebnis. */
+function nurUmgerechnet(linksText: string, rechtsText: string, links: number | null, rechts: number | null): boolean {
+  if (links === null || links === rechts) return false;
+  const erste = ZAHL.exec(rechtsText);
+  return umgerechnet(linksText, rechtsText) || (erste?.index === 0 && benanntOderUmgerechnet(linksText, rechtsText, links, zahl(erste[0])));
+}
+
+/** Eine Gleichung aus zwei Nachbarn der Kette; `letzte` = rechts steht das Ergebnis, sonst ein Zwischenterm. */
+function paarAus(linksText: string, rechtsText: string, letzte: boolean, namen: ReadonlyMap<string, number>): Paar {
+  const term = termWert(linksText, namen);
+  const m = letzte ? ZAHL.exec(rechtsText) : null;
+  const ergebnis = m ? zahl(m[0]) : null;
+  const rechts = letzte ? ergebnis : fortlaufend(term, termWert(rechtsText, namen), rechtsText);
+  const links = alsProzent(term, rechts, m ? rechtsText.slice(m.index + m[0].length) : "");
+  const gerundet = m !== null && /,\d$/.test(m[0]) && Math.abs(rechts ?? 0) >= 100;
+  return {
+    links: nurUmgerechnet(linksText, rechtsText, links, rechts) ? null : links,
+    rechts: rechts !== null && Number.isFinite(rechts) ? rechts : null,
+    text: linksText,
+    ...(gerundet ? { rundung: 0.05 } : {}),
+  };
+}
+
 /** Die Gleichungen einer Kettenliste; rechts vom letzten „=“ jeder Kette steht deren erste Zahl. */
 function paareAus(liste: readonly string[][], namen: ReadonlyMap<string, number>): Paar[] {
-  const paare: Paar[] = [];
-  for (const t of liste) {
-    for (let k = 0; k + 1 < t.length; k++) {
-      const m = k + 2 === t.length ? ZAHL.exec(t[k + 1]!) : null;
-      const rechts = k + 2 === t.length ? (m ? zahl(m[0]) : null) : termWert(t[k + 1]!, namen);
-      paare.push({ links: termWert(t[k]!, namen), rechts: rechts !== null && Number.isFinite(rechts) ? rechts : null, text: t[k]! });
-    }
-  }
-  return paare;
+  return liste.flatMap((t) => t.slice(1).map((rechts, k) => paarAus(t[k]!, rechts, k + 2 === t.length, namen)));
 }
 const stimmig = (p: readonly Paar[]): boolean => p.length > 0 &&
   p.every((x) => x.links !== null && x.rechts !== null && Math.abs(x.links - x.rechts) <= Math.max(0.01, 0.005 * Math.abs(x.rechts)));
@@ -170,7 +253,8 @@ export function liesZeilen(roh: readonly string[]): Zeile[] {
       const alt = paareAus(zeile.ohneEtikett, namen);
       if (stimmig(alt)) paare = alt;
     }
-    return [{ nr: zeile.nr, wert: zeile.wert, paare, namen: zeile.namen }];
+    const zahlen = (ohnePotenz(ohneLuecken(glatt(roh[i]!))).match(/\d[\d.]*(?:,\d+)?/g) ?? []).map((x) => zahl(x.replace(/\.$/, ""))).filter(Number.isFinite);
+    return [{ nr: zeile.nr, wert: zeile.wert, paare, namen: zeile.namen, zahlen }];
   });
 }
 
@@ -182,8 +266,8 @@ export function zahlText(n: number): string {
 /** Wie die Zeile zu einem Soll-Wert mit Toleranz `tol` steht. */
 export type Lage = { art: "ok" } | { art: "unklar" } | { art: "abweichend"; grund: string };
 export function lage(z: Zeile, tol: number): Lage {
-  const eps = Math.max(tol, 0.01) + 1e-9;
   for (const p of z.paare) {
+    const eps = Math.max(tol, 0.01, p.rundung ?? 0) + 1e-9;
     if (p.links !== null && p.rechts !== null && Math.abs(p.links - p.rechts) > eps)
       return { art: "abweichend", grund: `Zeile ${String(z.nr)}: ${p.text} ergibt ${zahlText(p.links)}, nicht ${zahlText(p.rechts)}.` };
   }

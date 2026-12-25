@@ -1,7 +1,7 @@
 /* ============================================================================
    N34 T6b (E50, E56, 26.09.2026): Tooltip-Glossar und M09-Begriffe
-   Uebernommen aus `referenz/app_glossar.js` (Z. 2-95) - Werte UND Kommentare wortgleich, per Skript
-   ausgeschnitten. Seit T6b ist DIESE Datei die Quelle (die Wurzel-Datei faellt mit T6c).
+   Uebernommen aus `referenz/app_glossar.js` (Z. 2-95) - per Skript ausgeschnitten,
+   seit KX1 (22.12.2026) mit berichtigten Texten. Seit T6b ist DIESE Datei die Quelle (die Wurzel-Datei faellt mit T6c).
    ⛔ Diese Datei importiert nichts - Werkzeuge laden sie direkt (E49).
    ============================================================================ */
 
@@ -21,9 +21,9 @@ export const GLOSSAR_TIPS: Record<string, string> = {
   "Firewall": "Filtert den Netzverkehr nach Regeln und trennt Netzbereiche.",
   "Subnetzmaske": "Trennt in einer IP-Adresse den Netz- vom Hostanteil.",
   "Subnetz": "Teilnetz eines IP-Netzes, festgelegt durch die Subnetzmaske.",
-  "Gateway": "Übergang in andere Netze; typisch der Router als Standard-Gateway.",
+  "Gateway": "Übergang in andere Netze; typisch der Router als Standardgateway.",
   "IP-Adresse": "Eindeutige Adresse eines Geräts im IP-Netz (IPv4/IPv6).",
-  "MAC-Adresse": "Weltweit eindeutige Hardware-Adresse einer Netzkarte.",
+  "MAC-Adresse": "Weltweit eindeutige Hardware-Adresse einer Netzwerkkarte.",
   "TCP": "Verbindungsorientiertes, zuverlässiges Transportprotokoll (mit Bestätigung).",
   "UDP": "Verbindungsloses, schnelles Transportprotokoll ohne Empfangsbestätigung.",
   "HTTPS": "HTTP über TLS – verschlüsselte Web-Kommunikation.",
@@ -88,8 +88,8 @@ export const GLOSSAR_TIPS: Record<string, string> = {
   "BBiG": "Berufsbildungsgesetz – Ausbildungsvertrag, Probezeit, Kündigung, Vergütung."
 };
 /* Begriffe der Kategorie „Klausurvorbereitung" fürs Begriffslexikon (Glossar-Seite, 2026-07-20).
-   Das Lexikon speist sich sonst automatisch aus kurzen erklaeren-Fragen – die fünf M09-Erklärfragen
-   sind aber Fallfragen (zu lang, mit Fragezeichen) und fallen durch diesen Filter. Deshalb hier eine
+   Das Lexikon speist sich sonst automatisch aus kurzen erklaeren-Fragen – zu diesen
+   Begriffen hat der Pool keine Fragen mehr. Deshalb hier eine
    ausdrückliche Liste. Sie enthält NUR Schlüssel, die Definition steht in GLOSSAR_TIPS: eine Quelle
    für Tooltip und Lexikon, damit beide nicht auseinanderlaufen (ein Test prüft das).
    Im Lexikon sind die Einträge durch den Modul-Tag „Klausurvorbereitung" als Nicht-AP1-Stoff erkennbar. */

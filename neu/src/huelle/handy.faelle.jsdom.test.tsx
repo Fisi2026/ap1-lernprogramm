@@ -30,12 +30,12 @@ describe("useSchmal", () => {
 });
 
 describe("Navigation", () => {
-  it("breit: die Schiene (15 Knöpfe mit Einstellungen vor der Klausur, sonst 14) – keine untere Leiste", () => {
+  it("breit: die Schiene (16 Knöpfe mit Einstellungen vor der Klausur, sonst 15) – keine untere Leiste", () => {
     breite(false);
     render(<App />);
     const nav = screen.getByRole("navigation", { name: "Bereiche" });
     expect(within(nav).queryByRole("button", { name: "Mehr Bereiche" })).toBeNull();
-    expect(within(nav).getAllByRole("button").length).toBeGreaterThanOrEqual(14);
+    expect(within(nav).getAllByRole("button").length).toBeGreaterThanOrEqual(15);
   });
 
   it("schmal: genau EINE Navigation mit Start, Üben, Simulation, Statistik und Mehr", () => {
@@ -58,7 +58,7 @@ describe("Navigation", () => {
     const blatt = screen.getByRole("dialog", { name: "Mehr Bereiche" });
     const namen = within(blatt).getAllByRole("button").map((b) => b.textContent).filter((t) => t);
     for (const n of ["Tagesserie", "Fehler-Deck", "Markierte Fragen", "Rechen-Generator", "Netzplan", "Gantt",
-                     "Glossar", "Spickzettel", "Kurs", "Statistik", "Einstellungen"].filter((n) => n !== "Statistik")) {
+                     "Suche", "Glossar", "Spickzettel", "Kurzseiten", "Kurs", "Statistik", "Einstellungen"].filter((n) => n !== "Statistik")) {
       expect(namen).toContain(n);
     }
     expect(namen).not.toContain("Üben");

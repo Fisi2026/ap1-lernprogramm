@@ -100,6 +100,25 @@ describe("Welche Fragen eine Serie fuellen duerfen", () => {
     expect(serienKandidaten(stand, alle, eigen, alle[0]).sort()).toEqual(["K-2", "K-3"]);
   });
 
+  it("A2: laesst weg, was unter den letzten zehn war – solange zwei andere bleiben", () => {
+    const f = ergiebigeFrage();
+    const alle = serienKandidaten(stand, FRAGEN, nachId, f);
+    const mit = (n: number) => serienKandidaten({ ...stand, lastShown: alle.slice(0, n) }, FRAGEN, nachId, f);
+    expect(alle.length).toBeGreaterThanOrEqual(5);
+    expect(mit(3)).toEqual(alle.slice(3));
+    /* Bliebe im Thema weniger als eine Serie uebrig: wie bei einem duennen Thema das Modul, wieder nur Frisches. */
+    const eng = { ...stand, lastShown: alle.slice(1, 11) };
+    expect(alle.length).toBeLessThanOrEqual(11);
+    const modul = serienKandidaten(eng, FRAGEN, nachId, f);
+    expect(modul.length).toBeGreaterThanOrEqual(2);
+    expect(modul.filter((id) => eng.lastShown.includes(id))).toEqual([]);
+    expect(new Set(modul.map((id) => POOL[id]!.modul))).toEqual(new Set([f.modul]));
+    expect(modul.some((id) => POOL[id]!.thema !== f.thema)).toBe(true);
+    /* Was laenger her ist, zaehlt nicht. */
+    const lang = [alle[0]!, ...Array.from({ length: 10 }, (_x, i) => `X-${i}`)];
+    expect(serienKandidaten({ ...stand, lastShown: lang }, FRAGEN, nachId, f)).toEqual(alle);
+  });
+
   it("bietet nichts an, wenn die Frage kein Thema hat", () => {
     const f = { ...ergiebigeFrage(), thema: "" } as Frage;
     expect(serienKandidaten(stand, FRAGEN, nachId, f)).toEqual([]);

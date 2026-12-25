@@ -30,7 +30,7 @@ export interface Fall {
 export let FAELLE: Fall[] = [];
 
 /* N38 Q1 (30.09.2026): jeder Fall wird so geprueft, wie der Typ ihn behauptet – vorher nur `id`
-   und „teilaufgaben ist eine Liste“. Gemessen: alle 9 Faelle in `pool/pool_faelle.json` bestehen,
+   und „teilaufgaben ist eine Liste“. Gemessen: alle 15 Faelle in `pool/pool_faelle.json` bestehen,
    das Ergebnis ist gleich; ein kaputter Fall faellt jetzt heraus, statt spaeter zu scheitern. */
 
 function istTeilaufgabe(x: unknown): x is Teilaufgabe {

@@ -1,3 +1,4 @@
+button "Zum Inhalt springen"
 navigation "Bereiche"
   button "Startseite"
   button "Üben"
@@ -9,8 +10,10 @@ navigation "Bereiche"
   button "Rechen-Generator"
   button "Netzplan"
   button "Gantt"
+  button "Suche"
   button "Glossar"
   button "Spickzettel" [current=page]
+  button "Kurzseiten"
   button "Kurs"
   button "Statistik"
   button "Einstellungen"
@@ -35,5 +38,7 @@ main
     button "Modul 06 – IT-Sicherheit und Datenschutz"
   heading "Modul 07 – Leistungserbringung und Auftragsabschluss" [Ebene 2]
     button "Modul 07 – Leistungserbringung und Auftragsabschluss"
-  heading "Die 10 häufigsten Rechenaufgaben-Typen der AP1" [Ebene 2]
-    button "Die 10 häufigsten Rechenaufgaben-Typen der AP1"
+  heading "Nur AP2 (in der AP1 nicht gefragt)" [Ebene 2]
+    button "Nur AP2 (in der AP1 nicht gefragt)"
+  heading "Typische Rechenaufgaben der AP1" [Ebene 2]
+    button "Typische Rechenaufgaben der AP1"

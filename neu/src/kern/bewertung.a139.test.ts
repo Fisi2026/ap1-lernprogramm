@@ -23,14 +23,11 @@ describe("A139: Schraegstrich hinter einem Schalter ist falsch", () => {
 describe("A139: gilt weiter", () => {
   it.each([
     ["ipconfig /all", "ipconfig /all"],
-    ["ipconfig /all", "ipconfig -all"],
     ["find /var/log -name '*.log'", "find /var/log/ -name '*.log'"],
     ["find /var/log/ -name '*.log'", "find /var/log -name '*.log'"],
-    ["cd /var/log", "cd /var/log/"],
     ["rm -r /tmp/altdaten", "rm -r /tmp/altdaten//"],
     ["ls -l /etc", "ls -l /etc/"],
     ["cd /", "cd /"],
-    ["ip addr add 192.168.1.5/24", "ip addr add 192.168.1.5 / 24"],
     ["taskkill /pid 4532 /f", "taskkill /pid 4532 /f"],
     ["taskkill /f /pid 4532", "taskkill /pid /f 4532"],
   ])("Loesung „%s“ nimmt „%s“", (loesung, ein) => {

@@ -4,9 +4,9 @@ import { achse, GANTT, gegebene, lerner, soll } from "./gantt.ts";
 /* A166: `gantt.ts` mit werfender Rechnung. ⛔ HIER laden, nicht im Test: sonst laufen alle nachgeladenen Module IN einem
    Test, und Stryker zaehlt ihre statischen Mutanten als „ueberlebt“ statt „ignoriert“ (`vitest.stryker.config.ts`). */
 vi.resetModules();
-vi.doMock("../generatoren.ts", () => ({ ganttBerechne: () => { throw new Error("kaputt"); } }));
+vi.doMock("../terminplan.ts", () => ({ ganttBerechne: () => { throw new Error("kaputt"); } }));
 const kaputt = await import("./gantt.ts");
-vi.doUnmock("../generatoren.ts");
+vi.doUnmock("../terminplan.ts");
 vi.resetModules();
 
 type F = Record<string, unknown>;

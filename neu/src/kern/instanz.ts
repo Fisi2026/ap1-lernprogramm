@@ -2,7 +2,7 @@
    AUS EINER POOL-FRAGE WIRD EINE GESTELLTE FRAGE
 
    ⛔⛔ GEMESSEN AM 14.09.2026, und bis dahin schlicht uebersehen: 27 Fragen im
-      Bestand tragen `variablen` und 2 tragen `varianten` — alle vom Typ
+      Bestand trugen `variablen` (heute 40) und 2 `varianten` — alle vom Typ
       `rechenassistent`. Ihre Schritte tragen KEINE Werte, sondern FORMELN
       (`s1+dauerB`), und ihr Fragetext traegt Platzhalter (`{dauerA}`).
       Ohne Instanziierung stuende im Text woertlich "{dauerA}", die Schritte
@@ -47,6 +47,11 @@ export function saatAus(text: string, versuch = 0): number {
   }
   return h >>> 0;
 }
+
+/** CR3: eine Nummer je Ziehung. Ohne sie hing der Zufall nur an der Kennung, und jede veraenderliche Frage kam beim Ueben
+    immer mit denselben Zahlen. Wer zieht, merkt sich die Nummer (Verlauf, Serie, Runde) – sonst zeigte die Karte aus dem
+    Verlauf andere Zahlen als beantwortet. Die Einzelfrage bleibt bei 0: dieselbe Adresse, dieselbe Aufgabe. */
+export const neuerVersuch = (): number => 1 + Math.floor(Math.random() * 1e9);
 
 /** Braucht diese Frage ueberhaupt eine Instanziierung? */
 export function istVeraenderlich(f: SimKarte): boolean {

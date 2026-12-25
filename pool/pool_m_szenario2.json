@@ -59,10 +59,10 @@
     "schwierigkeit": 2,
     "frage": "Ein Arbeitsplatz bei Gemündener Handelsbetriebe hat keinen Internetzugang. Andere PCs im selben Netz funktionieren normal.",
     "erklaerungKurz": "Mit ipconfig /all die IP-Konfiguration prüfen. Eine Adresse aus 169.254.x.x (APIPA) bedeutet: Der Client hat keine Antwort vom DHCP-Server erhalten – Kabel, Switch und DHCP prüfen.",
-    "erklaerungLang": "169.254.0.0/16 ist der APIPA-Bereich (Automatic Private IP Addressing). Windows vergibt ihn selbst, wenn kein DHCP-Server erreichbar ist. Folge: keine Standard-Gateway-Verbindung, kein Internet. Zu prüfen sind Netzwerkkabel/Port, Switch und der DHCP-Dienst. netstat und tracert helfen hier noch nicht: Ohne gültige IP-Konfiguration gibt es weder Verbindungen noch einen Weg zum Ziel.",
+    "erklaerungLang": "169.254.0.0/16 ist der APIPA-Bereich (Automatic Private IP Addressing). Windows vergibt ihn selbst, wenn kein DHCP-Server erreichbar ist. Folge: keine Verbindung zum Standardgateway, kein Internet. Zu prüfen sind Netzwerkkabel/Port, Switch und der DHCP-Dienst. netstat und tracert helfen hier noch nicht: Ohne gültige IP-Konfiguration gibt es weder Verbindungen noch einen Weg zum Ziel.",
     "verweis": "Modul 04, Abschnitt 4.5 – Konsolenbefehle",
     "schritt1": {
-      "frage": "Womit prüfst du zuerst die IP-Konfiguration des betroffenen PCs?",
+      "frage": "Mit welchem Befehl siehst du zuerst nach, welche Adresse, welches Gateway und welchen DNS-Server der PC benutzt?",
       "optionen": [
         "ipconfig /all",
         "netstat -an",
@@ -74,7 +74,7 @@
       "frage": "ipconfig zeigt die IPv4-Adresse 169.254.10.7. Was folgt daraus?",
       "optionen": [
         "Der PC hat keine DHCP-Adresse erhalten (APIPA) – DHCP/Verkabelung prüfen",
-        "Der PC hat eine gültige öffentliche Internetadresse",
+        "Der PC hat eine gültige öffentliche Internetadresse (WAN)",
         "Der DNS-Server ist damit nachweislich korrekt gesetzt"
       ],
       "loesungIndex": 0
@@ -106,25 +106,25 @@
     "gebiet": "A3",
     "typ": "szenario2",
     "schwierigkeit": 2,
-    "frage": "Eine Mitarbeiterin bei Schwalmtaler Buchhaltungsbuero erhält eine E-Mail: „Ihr Konto wird in 24 Stunden gesperrt. Klicken Sie hier und bestätigen Sie Ihr Passwort.“ Der Absender wirkt wie die interne IT, die Adresse endet aber auf @schwalmtaler-support.net.",
+    "frage": "Eine Mitarbeiterin bei Schwalmtaler Buchhaltungsbüro erhält eine E-Mail: „Ihr Konto wird in 24 Stunden gesperrt. Klicken Sie hier und bestätigen Sie Ihr Passwort.“ Der Absender wirkt wie die interne IT, die Adresse endet aber auf @schwalmtaler-support.net.",
     "erklaerungKurz": "Nicht auf den Link klicken, keine Zugangsdaten eingeben, die E-Mail an die IT melden. Phishing erkennt man an gefälschter Absenderdomain, Zeitdruck/Drohung und der Aufforderung zur Passworteingabe – Logo und fehlerfreie Sprache sind kein Echtheitsbeweis.",
-    "erklaerungLang": "Social-Engineering-Angriffe erzeugen Druck („Konto wird gesperrt“) und leiten auf gefälschte Seiten. Merkmale: abweichende Absenderdomain, generische Anrede, Aufforderung zur Eingabe von Zugangsdaten, verdächtige Links. Passwörter werden niemals per E-Mail abgefragt oder verschickt. Richtige Reaktion: melden und löschen.",
+    "erklaerungLang": "Social-Engineering-Angriffe erzeugen Druck („Konto wird gesperrt“) und leiten auf gefälschte Seiten. Merkmale: abweichende Absenderdomain, generische Anrede, Aufforderung zur Eingabe von Zugangsdaten, verdächtige Links. Eine persönliche Anrede und der angezeigte Name beweisen nichts, beides lässt sich leicht fälschen. Passwörter werden niemals per E-Mail abgefragt oder verschickt. Richtige Reaktion: melden und löschen.",
     "verweis": "Modul 06, Abschnitt 6.1 — Social Engineering und Phishing-Angriffe",
     "schritt1": {
       "frage": "Wie reagiert sie richtig?",
       "optionen": [
         "Nicht auf den Link klicken und die E-Mail der IT-Abteilung melden",
-        "Den Link nur im privaten Browserfenster öffnen und das Passwort dort eingeben",
+        "Den Link im privaten Browserfenster öffnen und das Passwort dort eingeben",
         "Die E-Mail löschen und Kollegen nicht warnen, damit keine Unruhe entsteht"
       ],
       "loesungIndex": 0
     },
     "schritt2": {
-      "frage": "Woran erkennt man solche Phishing-Mails am zuverlässigsten?",
+      "frage": "Woran prüft man am zuverlässigsten, ob eine solche E-Mail echt ist?",
       "optionen": [
-        "An gefälschter Absenderdomain, Drohkulisse und Aufforderung zur Passworteingabe",
-        "An der Anrede – steht dort der volle Name, ist die Mail echt",
-        "Am Absendernamen im Anzeigefeld – steht dort die IT-Abteilung, ist die Mail echt"
+        "An der genauen Absenderadresse und daran, ob die Mail Druck macht und das Passwort verlangt",
+        "An der Anrede und daran, ob der volle Name der Empfängerin vollständig und richtig geschrieben ist",
+        "Am angezeigten Absendernamen und daran, ob dort die eigene IT-Abteilung steht"
       ],
       "loesungIndex": 0
     },
@@ -151,15 +151,16 @@
     "gebiet": "A3",
     "typ": "szenario2",
     "schwierigkeit": 3,
-    "frage": "Bei Willingshaeuser Werksvertrieb wird einem Außendienstmitarbeiter ein Notebook mit einer unverschlüsselten Kundendatenbank (Namen, Adressen, Kontaktdaten) im Zug gestohlen.",
+    "frage": "Bei Willingshäuser Werksvertrieb wird einem Außendienstmitarbeiter ein Notebook mit einer unverschlüsselten Kundendatenbank (Namen, Adressen, Kontaktdaten) im Zug gestohlen.",
     "erklaerungKurz": "Den Vorfall sofort intern melden und dokumentieren. Besteht ein Risiko für die Betroffenen, ist die Datenpanne nach Art. 33 DSGVO ohne unangemessene Verzögerung, möglichst binnen 72 Stunden, der Aufsichtsbehörde zu melden.",
     "erklaerungLang": "Der Verlust personenbezogener Daten auf einem unverschlüsselten Gerät ist eine Verletzung des Schutzes personenbezogener Daten. Ablauf: intern melden und dokumentieren, Risiko bewerten, bei Risiko Meldung an die Aufsichtsbehörde nach Art. 33 DSGVO (unverzüglich, möglichst binnen 72 Stunden). Bei hohem Risiko sind zusätzlich die Betroffenen zu benachrichtigen (Art. 34). Verschweigen oder Abwarten verschärft den Verstoß. Verschlüsselung hätte das Risiko deutlich reduziert.",
     "verweis": "Modul 06, Abschnitt 6.1 – Datenschutzvorfall, Meldepflicht (Art. 33, 34 DSGVO)",
+    "tipp": "Schritt 1: Was hängt davon ab, wie schnell der Betrieb reagiert? Schritt 2: Erinnere dich, was Art. 33 DSGVO zum Zeitpunkt der Meldung sagt.",
     "schritt1": {
       "frage": "Was ist unmittelbar zu tun?",
       "optionen": [
         "Den Vorfall an den Datenschutzbeauftragten/Vorgesetzten melden und dokumentieren",
-        "Abwarten, ob überhaupt jemand die Daten missbraucht",
+        "Erst ein Ersatzgerät beschaffen und den Verlust in der nächsten Teambesprechung ansprechen",
         "Zunächst abwarten, bis die Polizei den Täter ermittelt hat, und erst dann intern berichten"
       ],
       "loesungIndex": 0
@@ -169,13 +170,13 @@
       "optionen": [
         "Ohne unangemessene Verzögerung, möglichst binnen 72 Stunden",
         "Innerhalb von 30 Tagen",
-        "Es besteht keinerlei Meldepflicht"
+        "Sobald die polizeilichen Ermittlungen abgeschlossen sind"
       ],
       "loesungIndex": 0
     },
     "feedback1": [
       "Richtig: Vorfall sofort melden und dokumentieren, damit fristgerecht reagiert werden kann.",
-      "Abwarten verstößt gegen die Meldepflichten und vergrößert den Schaden.",
+      "Falsch: Der Verlust gehört sofort gemeldet. Jeder Aufschub kostet Zeit für die Meldung an die Aufsichtsbehörde.",
       "Falsch: Datenpannen sind unverzüglich intern zu melden, nicht erst nach Ermittlung."
     ]
   },
@@ -203,7 +204,7 @@
     "schritt1": {
       "frage": "Wie reagiert der Einkauf richtig?",
       "optionen": [
-        "Die Mängel dokumentieren (Fotos) und dem Lieferanten unverzüglich anzeigen",
+        "Die Mängel mit Fotos dokumentieren und dem Lieferanten unverzüglich anzeigen",
         "Die drei Geräte selbst reparieren lassen und dem Lieferanten die Kosten erst bei der nächsten Bestellung nennen",
         "Alle 10 Geräte trotzdem vorbehaltlos als einwandfrei abnehmen"
       ],
@@ -212,7 +213,7 @@
     "schritt2": {
       "frage": "Der Lieferant reagiert. Welchen Anspruch macht Ottrauer Netzwerkhandel bei einem Sachmangel zunächst geltend?",
       "optionen": [
-        "Nacherfüllung – Nachlieferung mangelfreier oder Reparatur der Geräte",
+        "Nacherfüllung – Reparatur der Geräte oder mangelfreier Ersatz",
         "Sofortiger Rücktritt vom gesamten Vertrag, ohne Frist zu setzen",
         "Schadensersatz statt der ganzen Leistung ohne weitere Voraussetzungen"
       ],
@@ -242,20 +243,20 @@
     "typ": "szenario2",
     "schwierigkeit": 2,
     "frage": "Im First-Level-Support von Frielendorfer Produktionsservice geht ein Ticket ein: „Der zentrale Produktionsserver ist komplett ausgefallen, die Fertigung steht still.“",
-    "erklaerungKurz": "Hohe Auswirkung und hohe Dringlichkeit ergeben höchste Priorität. Kann der First Level die Störung nicht lösen, wird sie dokumentiert an den Second Level eskaliert – nicht geschlossen oder liegen gelassen.",
-    "erklaerungLang": "Die Priorität ergibt sich aus Auswirkung × Dringlichkeit. Ein Produktionsstillstand betrifft das gesamte Unternehmen und duldet keinen Aufschub → höchste Priorität. Ein Ausfall ist eine Störung (Incident), kein geplanter Change. Der First-Level-Support nimmt auf und löst Standardfälle; komplexe/ungelöste Störungen werden mit vollständiger Dokumentation an den Second Level eskaliert.",
+    "erklaerungKurz": "Hohe Auswirkung und hohe Dringlichkeit ergeben höchste Priorität. Kann der First Level die Störung nicht lösen, wird sie dokumentiert an den Second Level eskaliert – ohne eine Stufe zu überspringen.",
+    "erklaerungLang": "Die Priorität ergibt sich aus Auswirkung × Dringlichkeit. Ein Produktionsstillstand betrifft das gesamte Unternehmen und duldet keinen Aufschub → höchste Priorität. Ein Ausfall ist eine Störung (Incident); als Problem untersucht man die Ursache dahinter. Der First-Level-Support nimmt auf und löst Standardfälle; komplexe/ungelöste Störungen werden mit vollständiger Dokumentation an den Second Level eskaliert.",
     "verweis": "Modul 01, Abschnitt 1.3 – Support-Levels und Eskalationskriterien",
     "schritt1": {
       "frage": "Wie priorisierst bzw. kategorisierst du das Ticket?",
       "optionen": [
         "Höchste Priorität – hohe Auswirkung und Dringlichkeit (Produktionsstillstand)",
-        "Mittlere Priorität – nur ein Server ist betroffen, die Arbeitsplätze funktionieren weiter",
+        "Mittlere Priorität – nur ein Server ist betroffen (die Arbeitsplätze funktionieren weiter)",
         "Als Problem einordnen, weil die Ursache des Ausfalls noch unbekannt ist"
       ],
       "loesungIndex": 0
     },
     "schritt2": {
-      "frage": "Du kannst das Problem im First Level nicht lösen. Was ist der richtige nächste Schritt?",
+      "frage": "Du kannst den Ausfall im First Level nicht beheben. Was ist der richtige nächste Schritt?",
       "optionen": [
         "An den Second-Level-Support eskalieren und den Vorgang im Ticket dokumentieren",
         "Das Ticket direkt an den Hersteller (Third-Level-Support) übergeben, den Second Level überspringen",
@@ -285,12 +286,13 @@
     "rechner": true,
     "frage": "Die Borkener Bürotechnik GmbH holt für neue Switches zwei Angebote ein. Angebot A: Listenpreis 4.000,00 EUR netto, 10 % Rabatt, 2 % Skonto, Frachtkosten 120,00 EUR. Angebot B: Listenpreis 3.900,00 EUR netto, 5 % Rabatt, 3 % Skonto, Frachtkosten 80,00 EUR. Skonto wird in beiden Fällen genutzt.",
     "erklaerungKurz": "Verglichen wird der Bezugspreis: Listenpreis minus Rabatt = Zieleinkaufspreis, minus Skonto = Bareinkaufspreis, plus Bezugskosten = Bezugspreis. Angebot A liegt mit 3.648,00 EUR um 25,85 EUR unter Angebot B (3.673,85 EUR).",
-    "erklaerungLang": "Angebot A: 4.000,00 EUR - 10 % = 3.600,00 EUR Zieleinkaufspreis; - 2 % Skonto (72,00 EUR) = 3.528,00 EUR Bareinkaufspreis; + 120,00 EUR Fracht = 3.648,00 EUR Bezugspreis. Angebot B: 3.900,00 EUR - 5 % = 3.705,00 EUR; - 3 % Skonto (111,15 EUR) = 3.593,85 EUR; + 80,00 EUR Fracht = 3.673,85 EUR Bezugspreis. Angebot A ist also um 25,85 EUR günstiger, obwohl sein Listenpreis höher, sein Skontosatz niedriger und seine Fracht höher ist – der doppelt so hohe Rabatt (10 % statt 5 %) gleicht das mehr als aus. Wichtig: Skonto wird immer vom bereits um den Rabatt verminderten Betrag berechnet, Bezugskosten werden erst danach addiert und sind nicht skontierfähig.",
+    "erklaerungLang": "Angebot A: 4.000,00 EUR - 10 % = 3.600,00 EUR Zieleinkaufspreis; - 2 % Skonto (72,00 EUR) = 3.528,00 EUR Bareinkaufspreis; + 120,00 EUR Fracht = 3.648,00 EUR Bezugspreis. Angebot B: 3.900,00 EUR - 5 % = 3.705,00 EUR; - 3 % Skonto (111,15 EUR) = 3.593,85 EUR; + 80,00 EUR Fracht = 3.673,85 EUR Bezugspreis. Angebot A ist also um 25,85 EUR günstiger, obwohl sein Listenpreis höher, sein Skontosatz niedriger und seine Fracht höher ist – der doppelt so hohe Rabatt (10 % statt 5 %) gleicht das mehr als aus. Wichtig: Skonto wird immer vom bereits um den Rabatt verminderten Betrag berechnet, Bezugskosten werden erst danach addiert; auf sie gibt es hier kein Skonto.",
     "verweis": "Modul 02, Abschnitt 2.1 – Angebotsvergleich über den Einstandspreis",
+    "tipp": "Überlege, welche Stufe der Bezugskalkulation einen fairen Vergleich erlaubt. Rechne dann beide Angebote mit demselben Schema durch.",
     "schritt1": {
       "frage": "Welche Größe ist für den Angebotsvergleich maßgeblich?",
       "optionen": [
-        "Der Bezugspreis: Listenpreis abzüglich Rabatt und Skonto, zuzüglich der Bezugskosten",
+        "Der Bezugspreis, also Listenpreis abzüglich Rabatt und Skonto zuzüglich der Bezugskosten",
         "Der Listenpreis, weil er die Preisstellung des Lieferanten unverfälscht wiedergibt",
         "Der Zieleinkaufspreis, also der Listenpreis nach Rabatt – Skonto und Fracht bleiben außen vor"
       ],
@@ -379,22 +381,23 @@
     "erklaerungKurz": "Über fünf Jahre kostet Angebot A 12.400 EUR + 3.600 EUR Strom = 16.000 EUR, Angebot B 14.000 EUR + 1.800 EUR Strom = 15.800 EUR. Der höhere Anschaffungspreis wird durch die halbierte Leistungsaufnahme mehr als ausgeglichen.",
     "erklaerungLang": "Angebot A: 20 × 620,00 EUR = 12.400,00 EUR Anschaffung. Energie: 20 × 60 W = 1.200 W = 1,2 kW; 1,2 kW x 2.000 h = 2.400 kWh pro Jahr; x 0,30 EUR/kWh = 720,00 EUR pro Jahr; x 5 Jahre = 3.600,00 EUR. Gesamt 16.000,00 EUR. Angebot B: 20 × 700,00 EUR = 14.000,00 EUR Anschaffung. Energie: 20 × 30 W = 600 W = 0,6 kW; 0,6 kW x 2.000 h = 1.200 kWh pro Jahr; x 0,30 EUR/kWh = 360,00 EUR pro Jahr; x 5 Jahre = 1.800,00 EUR. Gesamt 15.800,00 EUR. Angebot B ist über die Nutzungsdauer um 200,00 EUR günstiger, obwohl es in der Anschaffung 1.600,00 EUR teurer ist. Genau das ist der Kern der TCO-Betrachtung: Neben Anschaffung und Energie gehören auch Wartung, Support, Lizenzen, Schulung und Entsorgung dazu – hier waren sie laut Aufgabenstellung gleich und konnten deshalb entfallen.",
     "verweis": "Modul 03, Abschnitt 3.4 – Wirtschaftlichkeitsbetrachtung und Total Cost of Ownership",
+    "tipp": "Überlege, welche Zahlen im Text den Vergleich beeinflussen. Für den Strom gilt: Verbrauch in kWh = Leistung in kW mal Betriebsstunden.",
     "schritt1": {
       "frage": "Welcher Maßstab ist für diese Beschaffungsentscheidung sachgerecht?",
       "optionen": [
-        "Die Gesamtkosten über die Nutzungsdauer (TCO): Anschaffung zuzüglich Betriebs-, Energie-, Support- und Entsorgungskosten",
-        "Allein der Anschaffungspreis, weil nur er zum Entscheidungszeitpunkt sicher feststeht",
-        "Allein die Energiekosten, weil sie über eine Nutzungsdauer von fünf Jahren stets den größten Kostenblock bilden"
+        "Die Gesamtkosten (TCO): Sie umfassen alle Kosten über die Nutzungsdauer",
+        "Der Anschaffungspreis: Er steht zum Zeitpunkt der Entscheidung schon sicher fest",
+        "Die Energiekosten: Sie bilden über fünf Jahre Nutzung den größten Kostenblock"
       ],
       "loesungIndex": 0
     },
     "schritt2": {
       "frage": "Welches Angebot ist über die fünf Jahre günstiger?",
       "optionen": [
-        "Angebot B mit 15.800,00 EUR, also 200,00 EUR unter Angebot A (16.000,00 EUR)",
+        "Angebot B mit 15.800,00 EUR, also 200,00 EUR unter Angebot A mit 16.000,00 EUR",
         "Angebot A mit 12.400,00 EUR, weil sein Anschaffungspreis der niedrigere ist",
         "Angebot A, weil die Stromkosten von 3.600,00 EUR gegenüber 1.800,00 EUR den Preisunterschied nicht aufwiegen",
-        "Beide sind gleichwertig, weil sich Mehrpreis und Stromersparnis genau ausgleichen"
+        "Beide sind gleichwertig, Mehrpreis und Stromersparnis gleichen sich genau aus"
       ],
       "loesungIndex": 0
     },
@@ -425,25 +428,25 @@
     "gebiet": "A3",
     "typ": "szenario2",
     "schwierigkeit": 2,
-    "frage": "Beim Testdurchlauf der neuen Arbeitsplatzumgebung schlägt der Testfall „Testseite drucken“ fehl. Bei der Untersuchung stellt sich heraus: Der Netzwerkdrucker war während des Tests ausgeschaltet – die in der Testfallbeschreibung geforderte Vorbedingung „Drucker betriebsbereit“ war also nicht erfüllt.",
+    "frage": "Beim Testdurchlauf der neuen Arbeitsplatzumgebung schlägt der Testfall „Testseite drucken“ fehl. Bei der Untersuchung stellt sich heraus: Der Netzwerkdrucker war während des Tests ausgeschaltet. Die Testfallbeschreibung nennt als Vorbedingung „Drucker betriebsbereit“.",
     "erklaerungKurz": "War eine Vorbedingung nicht erfüllt, ist der Durchlauf ungültig: Der Testfall wird nach Herstellung der Vorbedingung wiederholt. Beide Durchläufe – der abgebrochene mit Begründung und der Wiederholungslauf mit Ergebnis – gehören ins Protokoll.",
     "erklaerungLang": "Ein Testfall prüft eine Funktion unter definierten Vorbedingungen. Ist eine Vorbedingung nicht hergestellt, sagt das Ergebnis nichts über die getestete Funktion aus – der Durchlauf ist ungültig, nicht „nicht bestanden“. Eine Fehlermeldung an die Entwicklung wäre hier eine Falschmeldung und kostet Zeit auf beiden Seiten. Ebenso falsch wäre „bestanden“, denn die Funktion wurde ja gar nicht geprüft. Richtig ist: Vorbedingung herstellen, Testfall vollständig wiederholen, Ergebnis bewerten. Für die Nachvollziehbarkeit muss das Testprotokoll beide Durchläufe zeigen – mit Datum, Grund des Abbruchs und dem Ergebnis der Wiederholung. Ein Protokoll, das nur die gelungenen Läufe enthält, ist als Nachweis wertlos, weil sich nicht mehr erkennen lässt, unter welchen Umständen getestet wurde und wie oft nachgebessert werden musste.",
     "verweis": "Modul 05, Abschnitt 5.2 – Testprotokoll, Vorbedingungen und Wiederholungsläufe",
     "schritt1": {
       "frage": "Wie ist dieser Testdurchlauf zu bewerten?",
       "optionen": [
-        "Der Durchlauf ist ungültig: Die Vorbedingung war nicht erfüllt, der Testfall wird nach deren Herstellung wiederholt",
+        "Der Durchlauf ist ungültig, weil die Vorbedingung nicht erfüllt war; der Testfall wird nach deren Herstellung wiederholt",
         "Der Testfall gilt als nicht bestanden und wird als Mangel an die Entwicklung gemeldet",
         "Der Testfall gilt als bestanden, weil die Ursache außerhalb der getesteten Funktion lag"
       ],
       "loesungIndex": 0
     },
     "schritt2": {
-      "frage": "Was gehört dazu ins Testprotokoll?",
+      "frage": "Was hält das Testprotokoll zu diesem Durchlauf fest?",
       "optionen": [
-        "Beide Durchläufe: der abgebrochene mit Datum und Grund sowie der Wiederholungslauf mit seinem Ergebnis",
-        "Nur der Wiederholungslauf, damit das Protokoll übersichtlich bleibt",
-        "Gar nichts weiter, solange die Wiederholung bestanden wird"
+        "Datum, beobachtetes Ergebnis und den ausgeschalteten Drucker als Ursache",
+        "Nur das Ergebnis, weil der Zustand des Druckers nicht zum Testfall gehört",
+        "Nichts, weil nur bestandene Testfälle dokumentiert werden"
       ],
       "loesungIndex": 0
     },

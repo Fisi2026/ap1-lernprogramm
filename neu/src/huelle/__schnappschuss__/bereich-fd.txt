@@ -1,3 +1,4 @@
+button "Zum Inhalt springen"
 navigation "Bereiche"
   button "Startseite"
   button "Üben"
@@ -9,14 +10,20 @@ navigation "Bereiche"
   button "Rechen-Generator"
   button "Netzplan"
   button "Gantt"
+  button "Suche"
   button "Glossar"
   button "Spickzettel"
+  button "Kurzseiten"
   button "Kurs"
   button "Statistik"
   button "Einstellungen"
 main
   banner
     heading "Fehler-Deck" [Ebene 1]
+  heading "Nach Thema wiederholen" [Ebene 2]
+  list
+    listitem
+      button "SMART-Ziele wiederholen"
   heading "Jetzt fällig (1)" [Ebene 2]
   list
     listitem

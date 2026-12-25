@@ -25,7 +25,7 @@ async function html(element: unknown): Promise<string> {
 
 describe("faule Schirme ohne Vorabladen", () => {
   it("zeichnet den echten Schirm statt des Rueckfalls, sobald der Chunk geladen ist", async () => {
-    const seite = await html(<Suspense fallback={<p>Wird geladen …</p>}><Glossar stand={leererStand()} /></Suspense>)
+    const seite = await html(<Suspense fallback={<p>Wird geladen …</p>}><Glossar lernstand={{ stand: leererStand() }} /></Suspense>)
     expect(seite).toContain("Begriffe (")
     expect(seite).not.toContain("Wird geladen")
   }, 60000)

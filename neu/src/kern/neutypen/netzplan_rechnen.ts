@@ -1,15 +1,16 @@
 /* ============================================================================
    T4 (16.12.2026, PLAN_IHK_TYPEN 4.4): Helfer des Bewerters `netzplan` – Daten lesen, Soll rechnen, Folgewerte.
-   ⛔ Gerechnet wird mit `netzplanBerechne` (`kern/generatoren.ts`), und nur auf einer KOPIE: die Funktion schreibt
+   ⛔ Gerechnet wird mit `netzplanBerechne` (`kern/terminplan.ts`), und nur auf einer KOPIE: die Funktion schreibt
       faz…fp und `nachfolger` in die uebergebenen Objekte (sonst stuende die Loesung in der Pool-Frage).
    ⛔ `kern/netzplan.ts` (Lern-Netzplan) bleibt unberuehrt.
    Zaehlung ab 0 (FAZ des ersten Vorgangs = 0), anders als Gantt – nicht angleichen.
    ============================================================================ */
-import { netzplanBerechne, type NetzplanKnoten } from "../generatoren.ts";
+import { netzplanBerechne, type NetzplanKnoten } from "../terminplan.ts";
+import { mitKomma } from "../zahlform.ts";
 import { jsonKopie } from "../kopie.ts";
-import { istObjekt, istText, istZahl } from "../pruefe.ts";
-import { saubereZahl } from "./zahlfeld.ts";
-import type { NeuFrage } from "./vertrag.ts";
+import { istGefuellt, istObjekt, istText, istZahl, texteAus } from "../pruefe.ts";
+import { zeitpunkt } from "./zahlfeld.ts";
+import type { ElementUrteil, NeuFrage } from "./vertrag.ts";
 
 /** Die sechs Felder eines Vorgangskastens, in der Reihenfolge der Bewertung. */
 export const NETZ_FELDER = ["faz", "fez", "saz", "sez", "gp", "fp"] as const;
@@ -24,7 +25,7 @@ export function vorgaenge(frage: NeuFrage): Vorgang[] {
   if (!Array.isArray(frage.vorgaenge)) return [];
   return frage.vorgaenge.flatMap((v: unknown) => {
     if (!istObjekt(v) || !istText(v.id) || !istZahl(v.dauer) || !Array.isArray(v.vorgaenger) || !v.vorgaenger.every(istText)) return [];
-    return [{ id: v.id, name: istText(v.name) && v.name.trim() !== "" ? v.name : v.id, dauer: v.dauer, vorgaenger: v.vorgaenger.slice() }];
+    return [{ id: v.id, name: istGefuellt(v.name) ? v.name : v.id, dauer: v.dauer, vorgaenger: v.vorgaenger.slice() }];
   });
 }
 
@@ -87,25 +88,26 @@ export const fragtPfad = (frage: NeuFrage): boolean => istObjekt(frage.abfrage) 
 export const fragtDauer = (frage: NeuFrage): boolean => istObjekt(frage.abfrage) && frage.abfrage.projektdauer === true;
 
 /** Die Eingabe als Zahl – `null`, wenn leer oder keine saubere Zahl. */
-function zahlAus(x: unknown): number | null {
+function zahlAus(x: unknown, einheit = ""): number | null {
   if (istZahl(x)) return Number.isFinite(x) ? x : null;
-  if (!istText(x) || x.trim() === "") return null;
-  return saubereZahl(x);
+  return istGefuellt(x) ? zeitpunkt(x, einheit) : null;
 }
+/** „(Dauer in Tagen)“ im Fragetext: Projektdauer und Knotenfelder duerfen diese Einheit tragen, eine andere bleibt falsch. */
+export const dauerEinheit = (frage: NeuFrage): string => /Dauer in (Stunden|Tagen|Wochen)/.exec(String(frage.frage ?? ""))?.[1] ?? "";
 
 /** Die Eingaben des Lerners: `werte = { felder: { [id]: { [feld]: Text|Zahl } }, kritischerPfad: id[], projektdauer }`. */
 export interface Lerner { feld(id: string, f: NetzFeld): number | null; pfad: string[] | null; dauer: number | null }
-export function lerner(werte: unknown): Lerner {
+export function lerner(werte: unknown, einheit = ""): Lerner {
   const w = istObjekt(werte) ? werte : {};
   const felder = istObjekt(w.felder) ? w.felder : {};
-  const pfad = Array.isArray(w.kritischerPfad) ? w.kritischerPfad.filter(istText) : [];
+  const pfad = texteAus(w.kritischerPfad);
   return {
     feld: (id, f) => {
       const k = Object.hasOwn(felder, id) ? felder[id] : undefined;
-      return istObjekt(k) && Object.hasOwn(k, f) ? zahlAus(k[f]) : null;
+      return istObjekt(k) && Object.hasOwn(k, f) ? zahlAus(k[f], einheit) : null;
     },
     pfad: pfad.length > 0 ? pfad : null,
-    dauer: zahlAus(w.projektdauer),
+    dauer: zahlAus(w.projektdauer, einheit),
   };
 }
 
@@ -118,6 +120,16 @@ function wirksam(frage: NeuFrage, s: Soll, l: Lerner): (id: string, f: NetzFeld)
     const eigen = a.has(f) ? l.feld(id, f) : null;
     return eigen ?? s.knoten.get(id)?.[f] ?? Number.NaN;
   };
+}
+
+/** KE2 (EP1-4): Steht fast ueberall derselbe Wert, ist nichts gerechnet – ueberall „0“ brachte bei M01-904 7 von 11 Punkten, weil sich aus
+    Nullen wieder Nullen „ergeben“. Dann gibt es keine Folgefehler. „Fast“: mehr als drei Viertel von mindestens sechs Feldern und deutlich oefter als in der Loesung. */
+export function ueberallGleich(frage: NeuFrage, s: Soll, l: Lerner): boolean {
+  const paare = vorgaenge(frage).flatMap((v) => felderVon(frage, v.id).map((f) => ({ ist: l.feld(v.id, f), recht: s.knoten.get(v.id)?.[f] })))
+    .filter((p) => p.ist !== null);
+  const wieOft = (w: number | null) => paare.filter((p) => p.ist === w).length;
+  return paare.length >= 3 && paare.some(({ ist }) => wieOft(ist) === paare.length ||
+    (paare.length >= 6 && wieOft(ist) > 0.75 * paare.length && wieOft(ist) > 1.5 * paare.filter((p) => p.recht === ist).length));
 }
 
 /** Bezug fuer das Ende (SEZ ohne Nachfolger): das groesste wirksame FEZ – wie auf Papier. Die eingetragene Projektdauer
@@ -156,8 +168,14 @@ export function folgePfad(frage: NeuFrage, s: Soll, l: Lerner): string[] {
 
 /** Die Projektdauer nach den Werten des Lerners. */
 export function folgeDauer(frage: NeuFrage, s: Soll, l: Lerner): number {
-  const w = wirksam(frage, s, l);
-  return Math.max(...vorgaenge(frage).map((v) => w(v.id, "fez")));
+  return bezugsdauer(vorgaenge(frage), wirksam(frage, s, l));
+}
+
+/** Das Urteil ueber ein Element, das auch als Folgefehler zaehlt: richtig – oder aus den Vorwerten des Lerners richtig gerechnet
+    (`folgerichtig`, nur gefragt, wenn es nicht ohnehin richtig ist). Auch fuer Gantt. */
+export function urteilMitFolge(richtig: boolean, folgerichtig: () => boolean): Pick<ElementUrteil, "vorschlag" | "grund"> {
+  if (richtig) return { vorschlag: true };
+  return folgerichtig() ? { vorschlag: true, grund: "Folgefehler: aus deinen Vorwerten richtig gerechnet." } : { vorschlag: false };
 }
 
 export const gleich = (a: number, b: number): boolean => Math.abs(a - b) < 1e-9;
@@ -165,7 +183,7 @@ export const gleicheMenge = (a: readonly string[], b: readonly string[]): boolea
   new Set(a).size === new Set(b).size && a.every((x) => b.includes(x));
 
 /* ---- Elemente und Punkte (Entscheid 16) ---- */
-export const zahlText = (n: number): string => String(Math.round(n * 1e6) / 1e6).replace(".", ",");
+export const zahlText = (n: number): string => mitKomma(Math.round(n * 1e6) / 1e6);
 
 const gewichte = (frage: NeuFrage): Record<string, unknown> => (istObjekt(frage.gewichte) ? frage.gewichte : {});
 const zahlOder0 = (x: unknown): number => (istZahl(x) && Number.isFinite(x) ? x : 0);

@@ -7,7 +7,7 @@
       unsichtbar (`Updatehinweis.tsx`). So wird nie mitten im Lauf umgeschaltet.
    ►► Neu geladen wird nur der Tab, der geklickt hat. Ein ANDERER Tab bekommt
       „aktiv" und zeigt den Hinweis selbst – sein laufender Code bleibt, bis
-      der Lerner dort klickt (alles Noetige ist beim Start geladen).
+      der Lerner dort klickt (fehlt dann ein nachgeladener Schirm: `kern/ladefehler.ts`).
    ⚠️ Die ERSTE Installation loest auch `controllerchange` aus (clients.claim);
       das ist keine neue Fassung und wird uebergangen.
    ►► BEIM START (Nutzer-Entscheid 25.11.2026, BUILD_LOG 277): wartet schon beim Laden der Seite eine
@@ -28,6 +28,39 @@ export interface SwUmgebung {
   /** Beim Start: den wartenden SW bitten umzuschalten, wenn kein anderes Fenster offen ist.
       true = er schaltet um (dann folgt `controllerchange`). Fehlt es, bleibt es beim Hinweis. */
   umschaltenWennAllein?(w: ServiceWorker): Promise<boolean>
+  /** Pause vor dem naechsten Versuch, den SW zu holen. Fehlt sie, gibt es nur einen. */
+  warte?(ms: number): Promise<void>
+}
+
+/* A7: reisst die Leitung ab, waehrend `app-sw.js` geladen wird, gab es bis zum naechsten Oeffnen kein Offline. */
+const PAUSEN = [3000, 15_000, 60_000]
+
+async function holeSw(u: SwUmgebung, url: string, scope: string, versuch = 0): Promise<ServiceWorkerRegistration> {
+  try {
+    return await u.container.register(swAdresse(url), { scope })
+  } catch (e) {
+    const pause = PAUSEN[versuch]
+    if (!u.warte || pause === undefined) throw e
+    await u.warte(pause)
+    return holeSw(u, url, scope, versuch + 1)
+  }
+}
+
+/** A7: Beim ersten Besuch holt der SW alles Uebrige (Kurs, Kurzseiten …) erst NACH den Fragen – vorher teilten sie sich
+    die Leitung, und die Fragen kamen als Letztes an. Steuert schon ein SW die Seite, geht es sofort los: Die Fragen
+    liegen im Cache, und eine wartende Fassung soll umschalten, bevor der Lerner anfaengt. */
+export function erstWenn(gesteuert: boolean, fragen: Promise<unknown>): Promise<unknown> {
+  return gesteuert ? Promise.resolve() : fragen
+}
+
+/** Meldet jede fertig installierte Fassung. CR3: auch eine, die beim Registrieren schon installiert wird – sonst fehlte der Hinweis. */
+function beobachte(reg: ServiceWorkerRegistration, installiert: (w: ServiceWorker) => void): void {
+  const pruefe = () => {
+    const neu = reg.installing
+    neu?.addEventListener("statechange", () => { if (neu.state === "installed") installiert(neu) })
+  }
+  reg.addEventListener("updatefound", pruefe)
+  pruefe()
 }
 
 export function erzeugeAktualisierung(u: SwUmgebung | null) {
@@ -49,7 +82,8 @@ export function erzeugeAktualisierung(u: SwUmgebung | null) {
       wartend = null
       setze("aktiv")
     })
-    const reg = await c.register(swAdresse(url), { scope })
+    const reg = await holeSw(u, url, scope)
+    beobachte(reg, (w) => { if (c.controller) bereit(w) })
     if (reg.waiting && c.controller) {
       const w = reg.waiting
       let selbst = false
@@ -58,15 +92,8 @@ export function erzeugeAktualisierung(u: SwUmgebung | null) {
         selbst = await u.umschaltenWennAllein(w).catch(() => false)
         if (!selbst) angefordert = false
       }
-      if (!selbst) bereit(w)
+      if (!selbst) bereit(reg.waiting ?? w)   // waehrend der Frage kann eine noch neuere fertig geworden sein
     }
-    reg.addEventListener("updatefound", () => {
-      const neu = reg.installing
-      if (!neu) return
-      neu.addEventListener("statechange", () => {
-        if (neu.state === "installed" && c.controller) bereit(neu)
-      })
-    })
     u.beiSichtbar(() => { void reg.update().catch(() => undefined) })
   }
 
@@ -93,6 +120,7 @@ function browserUmgebung(): SwUmgebung | null {
   return {
     container: navigator.serviceWorker,
     neuLaden: () => location.reload(),
+    warte: (ms) => new Promise((weiter) => { setTimeout(weiter, ms) }),
     beiSichtbar: (cb) => document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") cb()
     }),

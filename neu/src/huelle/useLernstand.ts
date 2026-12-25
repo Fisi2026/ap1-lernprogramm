@@ -10,7 +10,7 @@
 
    ⚠️ Gespeichert wird bei JEDER Aenderung, sofort: ein Lerner schliesst den Tab,
       wenn er fertig ist, nicht wenn ein Programm bereit waere.
-   ⚠️ Ein Speicherfehler wird GEMELDET, nicht verschluckt (Banner in Ueben). */
+   ⚠️ Ein Speicherfehler wird GEMELDET, nicht verschluckt (`Speicherwarnung`, in jedem Bereich). */
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { erzeugeQuelle } from "@/kern/lernstandort";
 import type { Dauerhaft, Lauf, QuelleMitDauer, Rolle } from "@/kern/lernstandort";
@@ -22,7 +22,7 @@ export interface StandHaken {
   stand: Lernstand;
   /** Wie der Stand beim Start gelesen wurde. */
   befund: Ladebefund;
-  /** true, sobald ein Schreibversuch fehlgeschlagen ist (oder nicht geschrieben werden darf, E26). */
+  /** true, wenn der letzte Schreibversuch fehlgeschlagen ist (oder nicht geschrieben werden darf, E26). */
   speicherFehler: boolean;
   /** Bucht eine beantwortete Frage. */
   /** Nimmt jede verbuchbare Aufgabe – auch Zufallsaufgaben, ohne Cast (Pruefbericht 26.09.). */

@@ -4,10 +4,9 @@
 import { useId, useRef, type KeyboardEvent } from "react";
 import { FieldDescription } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
-import { neuMaximum, neuUrteile } from "@/kern/neutypen/register";
 import { leseAntwort } from "@/kern/neutypen/vertrag";
 import { istText } from "@/kern/pruefe";
-import { Bestaetigung, type ElementText } from "./Bestaetigung";
+import { NeuBestaetigung, type ElementText } from "./Bestaetigung";
 import type { EingabeProps } from "./vertrag";
 
 const EINZUG = "  ";
@@ -30,7 +29,8 @@ function elementTexte(frage: EingabeProps<"code">["frage"]): ReadonlyMap<string,
   return new Map((frage.zeilen ?? []).map((e, i) => [e.id, { name: `Codezeile ${i + 1}`, loesung: e.soll[0] ?? "" }]));
 }
 
-export function Code({ frage, antwort, aufAntwort, gesperrt, aufgegeben, nurAnzeige }: EingabeProps<"code">) {
+export function Code(props: EingabeProps<"code">) {
+  const { frage, antwort, aufAntwort, gesperrt } = props;
   const a = leseAntwort(antwort);
   const sql = frage.sprache === "sql";
   /* SQL: die Vorgabe beschreibt die Tabellen und steht darueber. Pseudocode: sie IST der Anfang der Antwort. */
@@ -51,8 +51,7 @@ export function Code({ frage, antwort, aufAntwort, gesperrt, aufgegeben, nurAnze
             <b className="mb-1.5 block text-xs font-medium tracking-wider text-muted-foreground uppercase">Musterlösung</b>
             <pre className="font-mono text-[0.8125rem] leading-relaxed whitespace-pre-wrap">{frage.musterloesung}</pre>
           </div>
-          <Bestaetigung urteile={neuUrteile(frage, antwort)} texte={elementTexte(frage)} maximum={neuMaximum(frage)} antwort={a}
-                        aufAntwort={aufAntwort} aufgegeben={aufgegeben === true} nurAnzeige={nurAnzeige === true} />
+          <NeuBestaetigung {...props} texte={elementTexte(frage)} />
         </>
       )}
     </div>
@@ -77,7 +76,7 @@ function Codefeld({ name, text, gesperrt, aufText }: { name: string; text: strin
 
   return (
     <div className="flex flex-col gap-1.5">
-      <Textarea aria-label={name} aria-describedby={hinweis} disabled={gesperrt} value={text} rows={6}
+      <Textarea aria-label={name} aria-describedby={gesperrt ? undefined : hinweis} disabled={gesperrt} value={text} rows={6}
                 autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false}
                 onChange={(e) => aufText(e.target.value)} onKeyDown={taste} onBlur={() => { frei.current = false; }}
                 className="min-h-36 px-3 font-mono text-[0.8125rem] leading-relaxed disabled:opacity-80" />

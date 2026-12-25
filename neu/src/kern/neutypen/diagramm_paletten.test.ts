@@ -77,9 +77,9 @@ describe("diagramm_paletten: Aktivitaet (namenlose Knoten)", () => {
     expect(normName("[Betrag > 500 €]")).toBe("betraggt500");
     expect(normName("Betrag >= 1000")).toBe(normName("Betrag ≥ 1000"));
     expect(normName("Betrag ≤ 500")).not.toBe(normName("Betrag > 500"));
-    /* Vertauschte Waechter: beide Kanten stimmen, ihre Bedingungen nicht. */
+    /* Vertauschte Waechter: beide Kanten stimmen, ihre Bedingungen nicht – seit KZ3 kein Vorschlag mehr (Z432: 9 von 9 Punkten). */
     const vertauscht = UA_KANTEN.map((k, i) => (i === 1 ? f("q1", "q2", "Betrag <= 500 €") : i === 2 ? f("q1", "q3", "Betrag > 500 €") : k));
-    expect(kurz(UA ?? {}, UA_KNOTEN, vertauscht)).toMatchObject({ f2: "✓?", f3: "✓?" });
+    expect(kurz(UA ?? {}, UA_KNOTEN, vertauscht)).toMatchObject({ f2: "✗?", f3: "✗?" });
   });
   it("nacheinander statt parallel: Teilung und Synchronisation fehlen, Knoten mit anderen Nachbarn nur zu bestaetigen", () => {
     const knoten = UA_KNOTEN.filter((k) => k.id !== "q4" && k.id !== "q7");
@@ -125,7 +125,9 @@ describe("diagramm_paletten: Use-Case und Klasse", () => {
       { ...n("c", "klasse", "Transporter"), attribute: [{ name: "Ladevolumen" }], methoden: [{ name: "ladeflaecheReservieren()" }] }];
     const kanten = [{ von: "b", nach: "a", art: "vererbung" }, { von: "c", nach: "a", art: "vererbung" },
       { von: "a", nach: "v1", art: "assoziation", name: "mietet", kard: ["*", "0..1"] }];
-    expect(kurz(UK ?? {}, knoten, kanten)).toEqual({ ...alle(UK ?? {}, "✓"), "r3.kard": "✗?" });
+    /* BR3 (22.12.2026): „*“ ist in UML die Kurzform von „0..*“ (vorher galt es als Abweichung). „1..*“ bleibt etwas anderes. */
+    expect(kurz(UK ?? {}, knoten, kanten)).toEqual(alle(UK ?? {}, "✓"));
+    expect(kurz(UK ?? {}, knoten, kanten.map((k) => (k.art === "assoziation" ? Object.assign({}, k, { kard: ["1..*", "0..1"] }) : k)))).toMatchObject({ "r3.kard": "✗?" });
     expect(kurz(UK ?? {}, knoten, kanten.map((k) => (k.art === "assoziation" ? Object.assign({}, k, { kard: ["0..*", "0..1"] }) : k)))).toEqual(alle(UK ?? {}, "✓"));
   });
 });

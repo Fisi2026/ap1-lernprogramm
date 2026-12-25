@@ -100,7 +100,7 @@ describe("Freitext – nach dem Prüfen", () => {
     expect(screen.getByText(/2 von 4 Kernpunkten getroffen →/)).toBeTruthy();
     expect(screen.queryByText(/ %\)/)).toBeNull();   /* A130 FT V7: keine Prozentzahl bei Schlüsselbegriffen */
     expect(screen.getByText("teilweise richtig")).toBeTruthy();
-    expect(screen.getByText("Näherung über Begriffs-Abgleich — maßgeblich ist deine eigene Einschätzung.")).toBeTruthy();
+    expect(screen.getByText("Die App sucht nur nach Fachbegriffen, den Sinn versteht sie nicht. Es zählt deine eigene Einschätzung.")).toBeTruthy();
   });
 
   it("Zusatzpunkte stehen nur da, wenn es welche gibt", () => {
@@ -120,10 +120,11 @@ describe("Freitext – nach dem Prüfen", () => {
     expect(screen.getByText("wahrscheinlich richtig")).toBeTruthy();
   });
 
-  it("keine Treffer: „eher unvollständig“ in Warnfarbe", () => {
+  it("keine Treffer: „wenig erkannt, prüfe selbst“, keine Warnfarbe, kein Vorschlag (B3)", () => {
     geprueft("Das ist eine ganz andere Antwort");
-    const stufe = screen.getByText("eher unvollständig");
-    expect(stufe.className).toContain("text-destructive");
+    const stufe = screen.getByText("wenig erkannt, prüfe selbst");
+    expect(stufe.className).not.toContain("text-destructive");
+    expect(screen.queryByText("(Vorschlag)")).toBeNull();
   });
 
   it("keine Antwort: „keine Antwort erkannt“ in Warnfarbe", () => {
@@ -173,10 +174,9 @@ describe("Freitext – nach dem Prüfen", () => {
     expect(screen.getAllByText("(Vorschlag)")).toHaveLength(1);
   });
 
-  it("unvollständig und leer → Wusste ich nicht", () => {
+  it("wenig erkannt → kein Vorschlag (B3), leer → Wusste ich nicht", () => {
     geprueft("Das ist eine ganz andere Antwort");
-    expect(knopf("Wusste ich nicht").textContent).toContain("(Vorschlag)");
-    expect(screen.getAllByText("(Vorschlag)")).toHaveLength(1);
+    expect(screen.queryByText("(Vorschlag)")).toBeNull();
     cleanup();
     geprueft("");
     expect(knopf("Wusste ich nicht").textContent).toContain("(Vorschlag)");

@@ -1,5 +1,5 @@
-/* Werkzeugschiene links. FÜNFZEHN Bereiche (A67: dazu „Kurs“) (dreizehn ab dem Tag nach der Klausur, K3-E41): die Startseite oben (seit N22), sechs im nächsten Block
-   (seit N21 mit „Tagesserie", seit N28 mit „Klausurvorbereitung"), zwei Bloecke zu je drei, dazu Einstellungen unten (nachgezaehlt 17.09.2026 am Typ `Bereich`).
+/* Werkzeugschiene links. SIEBZEHN Bereiche (A67: dazu „Kurs“, SN1: „Suche“, KS5: „Kurzseiten“) (sechzehn ab dem Tag nach der Klausur, K3-E41): die Startseite oben (seit N22), sechs im nächsten Block
+   (seit N21 mit „Tagesserie", seit N28 mit „Klausurvorbereitung"), ein Block zu drei, einer zu sechs, dazu Einstellungen unten (nachgezaehlt 17.09.2026 am Typ `Bereich`).
    Symbole aus lucide-react — gezeichnete SVG in einheitlicher Strichstaerke, keine Emoji. */
 import { BookOpenCheck, Settings } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -60,7 +60,7 @@ export function Schiene({
       aria-label="Bereiche"
       /* Proben 18.12.2026 (Nutzer-Entscheid „Schiene scrollbar"): bei 844×390 (Handy quer) lagen 6 von 14 Knöpfen
          unter dem Rand, bei 1024×600 „Einstellungen" – jetzt rollt die Schiene senkrecht, Kinder schrumpfen nicht. */
-      className="flex h-screen w-14 flex-col items-center gap-0.5 overflow-x-hidden overflow-y-auto border-r bg-sidebar py-3 [scrollbar-width:none] *:shrink-0"
+      className="flex h-dvh w-14 flex-col items-center gap-0.5 overflow-x-hidden overflow-y-auto border-r bg-sidebar py-3 [scrollbar-width:none] *:shrink-0"
     >
       <div className="mb-4 grid size-8 place-items-center rounded-md bg-primary text-sm font-bold tracking-tight text-primary-foreground">
         A1

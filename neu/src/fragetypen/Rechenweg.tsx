@@ -5,15 +5,15 @@ import { useId } from "react";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { neuMaximum, neuUrteile } from "@/kern/neutypen/register";
 import { leseAntwort } from "@/kern/neutypen/vertrag";
 import { istObjekt, istText } from "@/kern/pruefe";
-import { Bestaetigung, type ElementText } from "./Bestaetigung";
+import { NeuBestaetigung, type ElementText } from "./Bestaetigung";
 import type { EingabeProps } from "./vertrag";
 
 const zahlText = (n: number): string => new Intl.NumberFormat("de-DE", { maximumFractionDigits: 2 }).format(n);
 
-export function Rechenweg({ frage, antwort, aufAntwort, gesperrt, aufgegeben, nurAnzeige }: EingabeProps<"rechenweg">) {
+export function Rechenweg(props: EingabeProps<"rechenweg">) {
+  const { frage, antwort, aufAntwort, gesperrt } = props;
   const id = useId();
   const a = leseAntwort(antwort);
   const w = istObjekt(a.werte) ? a.werte : {};
@@ -49,8 +49,7 @@ export function Rechenweg({ frage, antwort, aufAntwort, gesperrt, aufgegeben, nu
       </Field>
       {gesperrt && (
         <>
-          <Bestaetigung urteile={neuUrteile(frage, antwort)} texte={texte} maximum={neuMaximum(frage)} antwort={a}
-                        aufAntwort={aufAntwort} aufgegeben={aufgegeben === true} nurAnzeige={nurAnzeige === true} />
+          <NeuBestaetigung {...props} texte={texte} />
           {frage.musterweg && (
             <section aria-label="Musterweg" className="flex flex-col gap-1 text-[0.8125rem]">
               <span className="font-medium">Musterweg</span>

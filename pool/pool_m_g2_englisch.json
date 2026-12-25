@@ -1,5 +1,668 @@
 [
   {
+    "id": "M02-901",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
+    "modul": "M02",
+    "thema": "Englische Fachtexte",
+    "gebiet": "A1",
+    "typ": "freitext",
+    "schwierigkeit": 3,
+    "frage": "In der Anleitung einer unterbrechungsfreien Stromversorgung (USV) der Burghauner Metallbau GmbH steht: \"If the battery indicator flashes red, the battery must be replaced within 30 days. The battery can be replaced while the UPS is running; connected devices remain powered by the mains. Do not dispose of used batteries with household waste. After replacing the battery, charge it for at least 8 hours before running a self-test.\" – Die Anzeige blinkt rot. Geben Sie die vier Aussagen des Textes zum Akkutausch auf Deutsch wieder. (4 Punkte)",
+    "musterloesung": "1. Der Akku muss innerhalb von 30 Tagen ausgetauscht werden.\n2. Der Tausch ist im laufenden Betrieb möglich, die angeschlossenen Geräte werden weiter aus dem Stromnetz versorgt.\n3. Der alte Akku darf nicht in den Hausmüll.\n4. Der neue Akku muss mindestens 8 Stunden laden, bevor der Selbsttest gestartet wird.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Akku innerhalb von 30 Tagen tauschen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "innerhalb 30",
+              "innerhalb dreißig",
+              "innerhalb Monat",
+              "binnen 30",
+              "binnen Monat",
+              "binnen dreißig",
+              "spätestens 30",
+              "spätestens dreißig",
+              "spätestens Monat",
+              "30 Tage Zeit",
+              "dreißig Tage Zeit",
+              "Monat Zeit",
+              "nächsten 30",
+              "maximal 30",
+              "höchstens 30",
+              "Frist 30",
+              "Frist dreißig"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Tausch im laufenden Betrieb möglich, Geräte bleiben versorgt",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "laufenden Betrieb",
+              "laufendem Betrieb",
+              "während des Betriebs",
+              "während die USV läuft",
+              "laufender USV",
+              "laufende USV",
+              "USV an ist",
+              "USV läuft",
+              "runterzufahren",
+              "hängen am Netz",
+              "ohne Abschalten",
+              "ohne auszuschalten",
+              "nicht ausschalten",
+              "nicht abschalten",
+              "nicht ausgeschaltet",
+              "bleiben an",
+              "laufen weiter",
+              "weiter mit Strom",
+              "weiter versorgt",
+              "weiterhin versorgt",
+              "bleiben versorgt",
+              "bleiben am Netz",
+              "Hot-Swap",
+              "nicht heruntergefahren",
+              "im Betrieb",
+              "eingeschalteter USV",
+              "am Stromnetz"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Alter Akku gehört nicht in den Hausmüll",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Hausmüll",
+              "Restmüll",
+              "Haushaltsmüll",
+              "normalen Müll",
+              "fachgerecht entsorgen",
+              "Sammelstelle",
+              "Sondermüll",
+              "Wertstoffhof",
+              "richtig entsorgen",
+              "kein Hausmüll"
+            ],
+            [
+              "nicht in den",
+              "nicht im",
+              "nicht in die",
+              "nicht ins",
+              "nicht mit dem",
+              "nicht über den",
+              "nicht zum",
+              "nicht normal",
+              "nicht Hausmüll",
+              "keine Entsorgung",
+              "kein Hausmüll",
+              "keinen Hausmüll",
+              "darf nicht",
+              "dürfen nicht",
+              "verboten",
+              "getrennt",
+              "fachgerecht entsorgen",
+              "Sammelstelle",
+              "Sondermüll",
+              "Wertstoffhof",
+              "richtig entsorgen"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Vor dem Selbsttest mindestens 8 Stunden laden",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "8 Stunden",
+              "acht Stunden",
+              "8 h",
+              "8h",
+              "8 Std",
+              "acht Std"
+            ],
+            [
+              "mindestens",
+              "wenigstens",
+              "Minimum",
+              "min",
+              "erst acht",
+              "erst 8",
+              "laden vor dem",
+              "volle",
+              "oder länger",
+              "oder mehr"
+            ]
+          ]
+        }
+      ]
+    },
+    "schluesselbegriffe": {
+      "pflicht": [
+        [
+          "30 Tage",
+          "Monat"
+        ],
+        [
+          "Betrieb",
+          "versorgt"
+        ],
+        [
+          "Hausmüll",
+          "entsorgen"
+        ],
+        [
+          "Stunden",
+          "laden"
+        ]
+      ],
+      "kuer": [
+        "Selbsttest",
+        "Akku",
+        "Stromnetz",
+        "mindestens"
+      ]
+    },
+    "erklaerungKurz": "Tausch binnen 30 Tagen, im laufenden Betrieb möglich, alter Akku nicht in den Hausmüll, neuer Akku mindestens 8 Stunden laden und erst danach den Selbsttest starten.",
+    "erklaerungLang": "Gefragt ist der Sinn, keine Übersetzung Wort für Wort.\n• must be replaced within 30 days: Der Tausch ist Pflicht, die Frist beträgt höchstens 30 Tage.\n• while the UPS is running: während die USV läuft. „Mains“ ist das Stromnetz, nicht die Hauptsache.\n• do not dispose of … with household waste: nicht im Hausmüll entsorgen.\n• at least 8 hours before running a self-test: erst mindestens 8 Stunden laden, dann testen.\n• Typischer Fehler: „within“ (innerhalb von) mit „after“ (nach) zu verwechseln.\nMerke: UPS heißt auf Deutsch USV, und Fristwörter wie „within“ und „at least“ gehören in die Antwort.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Gehe Satz für Satz vor. Achte auf „must“, „can“, „do not“ und „before“: Sie sagen, was Pflicht, erlaubt oder verboten ist und in welcher Folge.",
+    "wissenspunkt": {
+      "id": "M02-englisch-technik",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-902",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
+    "modul": "M02",
+    "thema": "Englische Fachtexte",
+    "gebiet": "A1",
+    "typ": "freitext",
+    "schwierigkeit": 3,
+    "frage": "Das Planungsbüro Kalbacher GmbH druckt 6.000 Seiten im Monat, immer beidseitig. Der neue Drucker soll per Netzwerkkabel angeschlossen werden. Im Datenblatt eines Modells steht: \"Print speed: up to 40 ppm. Recommended monthly page volume: 750 to 4,000 pages. Automatic duplex printing. Connectivity: USB 2.0, Gigabit Ethernet; wireless module sold separately.\" – Prüfen Sie die drei Anforderungen anhand des Datenblatts und entscheiden Sie, ob das Modell geeignet ist. (4 Punkte)",
+    "musterloesung": "Beidseitiger Druck: erfüllt, das Gerät druckt automatisch beidseitig. Netzwerkkabel: erfüllt, Gigabit Ethernet ist eingebaut. Druckmenge: nicht erfüllt, empfohlen sind höchstens 4.000 Seiten im Monat, gebraucht werden 6.000. Das Modell ist daher nicht geeignet.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Beidseitiger Druck ist erfüllt (automatic duplex printing)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Duplex",
+              "Duplexdruck",
+              "beidseitig",
+              "beidseitiger Druck",
+              "beidseitiges Drucken",
+              "doppelseitig",
+              "Vorder- und Rückseite"
+            ],
+            [
+              "erfüllt",
+              "ja",
+              "passt",
+              "vorhanden",
+              "möglich",
+              "eingebaut",
+              "gegeben",
+              "kann",
+              "hat",
+              "geht",
+              "gehen",
+              "unterstützt",
+              "dabei",
+              "okay",
+              "in Ordnung",
+              "besitzt",
+              "bietet",
+              "integriert",
+              "abgedeckt",
+              "beherrscht",
+              "drucken kann",
+              "anschließbar",
+              "ok",
+              "o k",
+              "check",
+              "klar",
+              "erledigt",
+              "nutzbar",
+              "ist da",
+              "an Bord",
+              "kommt",
+              "läuft",
+              "Port",
+              "von selbst"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Anschluss per Netzwerkkabel ist erfüllt (Gigabit Ethernet)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Ethernet",
+              "Netzwerkkabel",
+              "LAN",
+              "Netzwerkanschluss",
+              "LAN-Kabel",
+              "Netzwerkkarte",
+              "per Kabel",
+              "ins Netzwerk"
+            ],
+            [
+              "erfüllt",
+              "ja",
+              "passt",
+              "vorhanden",
+              "möglich",
+              "eingebaut",
+              "gegeben",
+              "kann",
+              "hat",
+              "geht",
+              "gehen",
+              "unterstützt",
+              "dabei",
+              "okay",
+              "in Ordnung",
+              "besitzt",
+              "bietet",
+              "integriert",
+              "abgedeckt",
+              "beherrscht",
+              "drucken kann",
+              "anschließbar",
+              "ok",
+              "o k",
+              "check",
+              "klar",
+              "erledigt",
+              "nutzbar",
+              "ist da",
+              "an Bord",
+              "kommt",
+              "läuft",
+              "Port",
+              "von selbst"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Druckmenge ist nicht erfüllt: empfohlen sind höchstens 4.000 Seiten im Monat",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "2.000 zu viel",
+              "2000 zu viel",
+              "Druckvolumen zu gering",
+              "Druckmenge zu hoch",
+              "reicht nicht",
+              "nur bis",
+              "zu viele Seiten",
+              "höchstens 4.000",
+              "höchstens 4000",
+              "maximal 4.000",
+              "maximal 4000",
+              "überschritten",
+              "übersteigt",
+              "überschreiten",
+              "überschreitet",
+              "nicht ausgelegt",
+              "mehr als empfohlen",
+              "zu niedrig",
+              "überlastet",
+              "zu wenig",
+              "liegt über",
+              "zu viel",
+              "zu viele",
+              "zu hoch",
+              "zu groß",
+              "nur 4000",
+              "nur für 4000",
+              "4000 statt 6000",
+              "über dem Maximum",
+              "schafft er nicht",
+              "nicht ausreichend",
+              "zu klein"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Entscheidung: Das Modell ist nicht geeignet",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "nicht geeignet",
+              "ungeeignet",
+              "nicht passend",
+              "passt nicht",
+              "nicht kaufen",
+              "nicht nehmen",
+              "nicht empfehlen",
+              "nicht zu empfehlen",
+              "anderes Modell",
+              "größeres Modell",
+              "anderer Drucker",
+              "anderen Drucker",
+              "kommt nicht in Frage",
+              "nicht in Betracht",
+              "eignet sich nicht",
+              "nicht das Richtige",
+              "nicht dieses Modell",
+              "nicht wählen"
+            ]
+          ]
+        }
+      ]
+    },
+    "schluesselbegriffe": {
+      "pflicht": [
+        [
+          "Duplex",
+          "beidseitig"
+        ],
+        [
+          "Ethernet",
+          "Netzwerkkabel",
+          "LAN"
+        ],
+        [
+          "4.000",
+          "Druckmenge"
+        ],
+        [
+          "nicht geeignet",
+          "ungeeignet"
+        ]
+      ],
+      "kuer": [
+        "Datenblatt",
+        "empfohlen",
+        "Seiten",
+        "Monat"
+      ]
+    },
+    "erklaerungKurz": "Duplexdruck und Gigabit Ethernet passen, die empfohlene Druckmenge von höchstens 4.000 Seiten im Monat reicht für 6.000 Seiten nicht. Das Modell ist nicht geeignet.",
+    "erklaerungLang": "Jede Anforderung wird einzeln gegen das Datenblatt gehalten.\n• automatic duplex printing: automatischer beidseitiger Druck, Anforderung erfüllt.\n• Gigabit Ethernet: Anschluss für das Netzwerkkabel, Anforderung erfüllt. Das WLAN-Modul („sold separately“ = gesondert zu kaufen) wird nicht gebraucht.\n• recommended monthly page volume: empfohlene Druckmenge im Monat. 6.000 Seiten liegen um 2.000 über der Obergrenze, das Gerät würde dauerhaft überlastet.\n• 40 ppm (pages per minute) ist die Geschwindigkeit und sagt nichts über die Monatsmenge.\n• Typischer Fehler: „4,000“ als 4,0 zu lesen. Im Englischen trennt das Komma die Tausender.\nMerke: Schon eine nicht erfüllte Mussanforderung macht das Gerät ungeeignet.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Lege eine Liste mit drei Zeilen an: Anforderung, Wert im Datenblatt, Urteil. Vergleiche bei Zahlen die obere Grenze.",
+    "wissenspunkt": {
+      "id": "M02-englisch-technik",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-903",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
+    "modul": "M02",
+    "thema": "Englische Fachtexte",
+    "gebiet": "A1",
+    "typ": "mc",
+    "schwierigkeit": 3,
+    "frage": "Ein Fertigungsrechner der Hosenfelder Verpackungen GmbH hat einen x86-Prozessor, ein 64-Bit-Betriebssystem, 8 GB RAM und 25 GB freien Speicherplatz. Er steht normalerweise ohne Internetzugang. Im Handbuch einer Software steht: \"Minimum requirements: 64-bit operating system, 8 GB RAM, 20 GB of free disk space. Recommended: 16 GB RAM. ARM-based processors are not supported. An internet connection is required for activation only.\" – Welche Beurteilung stimmt?",
+    "optionen": [
+      "Die Software läuft dort; Internet wird nur für die Aktivierung gebraucht.",
+      "Die Software läuft dort nicht, weil mindestens 16 GB RAM verlangt werden.",
+      "Die Software läuft dort nicht, weil sie ständig eine Internetverbindung benötigt.",
+      "Die Software läuft dort, auch die Aktivierung gelingt ganz ohne Internet."
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "16 GB sind nur empfohlen („recommended“). Verlangt werden 8 GB („minimum requirements“), und die sind vorhanden.",
+      "„for activation only“ heißt: nur für die Aktivierung. Danach läuft die Software ohne Verbindung.",
+      "„is required for activation“ heißt: Für die Aktivierung ist eine Verbindung nötig. Der Rechner muss dafür einmal ans Netz."
+    ],
+    "erklaerungKurz": "Alle Mindestwerte sind erfüllt: 64 Bit, 8 GB RAM und 25 GB frei bei verlangten 20 GB. Internet braucht der Rechner nur für die Aktivierung.",
+    "erklaerungLang": "Bei Systemvoraussetzungen zählt, ob ein Wert Pflicht oder Empfehlung ist.\n• minimum requirements: Mindestanforderungen. Fehlt eine davon, wird der Betrieb nicht zugesichert.\n• recommended: empfohlen. Mit 8 GB läuft die Software, mit 16 GB flüssiger.\n• not supported: nicht unterstützt. Das betrifft ARM-Prozessoren, hier steckt ein x86-Prozessor im Gerät.\n• required for activation only: nur zur Aktivierung nötig. Vor Ort muss also einmal ein Internetzugang eingeplant werden.\nMerke: „Minimum“ und „required“ sind Pflicht, „recommended“ ist ein Rat.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Unterscheide „minimum“ und „recommended“ und lies das Wort „only“ genau: Worauf bezieht es sich?",
+    "wissenspunkt": {
+      "id": "M02-englisch-technik",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-904",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
+    "modul": "M02",
+    "thema": "Englische Fachtexte",
+    "gebiet": "A1",
+    "typ": "mc",
+    "schwierigkeit": 3,
+    "frage": "Die Eiterfelder Werbetechnik GmbH hat ein Software-Abo, dessen Laufzeit am 31. Dezember endet. Im Vertrag steht: \"The subscription renews automatically for another 12 months unless cancelled in writing at least three months before the end of the current term.\" Das Abo soll nicht verlängert werden. Was ist zu tun?",
+    "optionen": [
+      "Bis zum 30. September schriftlich kündigen",
+      "Bis zum 31. Dezember schriftlich kündigen",
+      "Bis zum 30. September telefonisch kündigen",
+      "Nichts, das Abo endet am 31. Dezember von selbst"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "„at least three months before the end“ heißt mindestens drei Monate vor dem Ende. Am 31. Dezember hat sich das Abo bereits verlängert.",
+      "Der Termin stimmt, aber „in writing“ verlangt die Schriftform. Ein Anruf genügt nicht.",
+      "„renews automatically“ heißt: Ohne Kündigung verlängert sich das Abo von selbst um 12 Monate."
+    ],
+    "erklaerungKurz": "Das Abo verlängert sich automatisch, wenn es nicht mindestens drei Monate vor Laufzeitende schriftlich gekündigt wird. Drei Monate vor dem 31. Dezember ist der 30. September.",
+    "erklaerungLang": "Der Satz enthält eine Regel und eine Ausnahme.\n• renews automatically for another 12 months: verlängert sich von selbst um weitere 12 Monate.\n• unless cancelled: es sei denn, es wird gekündigt.\n• in writing: schriftlich.\n• at least three months before the end of the current term: mindestens drei Monate vor dem Ende der laufenden Laufzeit, hier also spätestens am 30. September.\nMerke: „unless“ leitet die Ausnahme ein. Wer es überliest, versteht das Gegenteil.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Übersetze „unless“ mit „es sei denn“. Suche dann zwei Bedingungen: In welcher Form und bis wann muss etwas geschehen?",
+    "wissenspunkt": {
+      "id": "M02-englisch-geschaeft",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-905",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
+    "modul": "M02",
+    "thema": "Englische Fachtexte",
+    "gebiet": "A1",
+    "typ": "dropdown",
+    "schwierigkeit": 2,
+    "frage": "In der englischen IT-Richtlinie der Neuhofer Medizintechnik GmbH steht: \"Employees must not share their passwords. Employees should lock their screen when leaving the desk. A restart after the update is not required.\" – Laut Richtlinie gilt: Passwörter weiterzugeben ist ___. Den Bildschirm beim Verlassen des Platzes zu sperren ist ___. Ein Neustart nach dem Update ist ___.",
+    "luecken": [
+      {
+        "optionen": [
+          "verboten",
+          "nicht nötig",
+          "freigestellt",
+          "empfohlen"
+        ],
+        "loesung": 0
+      },
+      {
+        "optionen": [
+          "empfohlen",
+          "verboten",
+          "nicht nötig",
+          "unerwünscht"
+        ],
+        "loesung": 0
+      },
+      {
+        "optionen": [
+          "nicht nötig",
+          "verboten",
+          "empfohlen",
+          "zwingend"
+        ],
+        "loesung": 0
+      }
+    ],
+    "erklaerungKurz": "must not = darf nicht (verboten), should = soll (empfohlen), not required = nicht erforderlich (nicht nötig).",
+    "erklaerungLang": "Kleine Wörter entscheiden, ob etwas Pflicht, Rat oder verboten ist.\n• must: muss, also Pflicht.\n• must not: darf nicht, also verboten.\n• should: sollte, also empfohlen.\n• may: darf, also erlaubt.\n• not required: nicht erforderlich. Man darf es trotzdem tun.\n• Typischer Fehler: „must not“ mit „muss nicht“ zu übersetzen. Dann wird aus dem Verbot eine freie Wahl.\nMerke: „must not“ verbietet, „not required“ stellt frei.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "wissenspunkt": {
+      "id": "M02-englisch-technik",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-906",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
+    "modul": "M02",
+    "thema": "Englische Fachtexte",
+    "gebiet": "A1",
+    "typ": "reihenfolge",
+    "schwierigkeit": 3,
+    "frage": "Eine Netzwerkkarte wird nach dieser Anleitung eingebaut: \"Insert the card into a free PCIe slot after removing the slot cover inside the case. Before opening the case, shut down the computer and unplug the power cord. Do not reconnect the power cord until the case has been closed. Once the computer has started, install the driver.\" Bringen Sie die Arbeitsschritte in die Reihenfolge, die der Text verlangt.",
+    "schritte": [
+      "Computer herunterfahren und Netzkabel abziehen",
+      "Gehäuse öffnen",
+      "Blende am Steckplatz entfernen",
+      "Karte in den freien PCIe-Steckplatz stecken",
+      "Gehäuse schließen",
+      "Netzkabel wieder anschließen",
+      "Computer starten",
+      "Treiber installieren"
+    ],
+    "erklaerungKurz": "Die Sätze stehen nicht in der Reihenfolge der Arbeit. Maßgeblich sind die Signalwörter after, before, not until und once.",
+    "erklaerungLang": "Jedes Signalwort legt fest, was zuerst kommt.\n• before opening the case: Vor dem Öffnen herunterfahren und das Netzkabel abziehen.\n• after removing the slot cover: Erst die Blende entfernen, dann die Karte einstecken.\n• do not … until the case has been closed: Das Netzkabel kommt erst wieder dran, wenn das Gehäuse geschlossen ist.\n• once the computer has started: Sobald der Computer gestartet ist, folgt der Treiber.\n• Typischer Fehler: die Schritte in der Reihenfolge der Sätze abzuarbeiten. Dann wird am offenen Gerät unter Spannung gearbeitet.\nMerke: Erst alle Sätze lesen, dann beginnen.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Der Text erzählt nicht der Reihe nach. Suche „after“, „before“, „not until“ und „once“ und ordne danach, was zuerst kommt.",
+    "wissenspunkt": {
+      "id": "M02-englisch-technik",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-907",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
+    "modul": "M02",
+    "thema": "Englische Fachtexte",
+    "gebiet": "A1",
+    "typ": "zuordnung",
+    "schwierigkeit": 2,
+    "frage": "Manche englischen Wörter ähneln deutschen, bedeuten aber etwas anderes. Ordnen Sie jedem Satz aus einer IT-Dokumentation die richtige Bedeutung des Wortes in Großbuchstaben zu.",
+    "paare": [
+      [
+        "The ACTUAL temperature is 71 °C.",
+        "tatsächlich, wirklich gemessen"
+      ],
+      [
+        "The service will EVENTUALLY stop.",
+        "schließlich, nach einiger Zeit"
+      ],
+      [
+        "The database holds two BILLION records.",
+        "Milliarden"
+      ],
+      [
+        "Encrypt all SENSITIVE data.",
+        "vertraulich, schutzbedürftig"
+      ],
+      [
+        "The BRAND of the monitor is on the label.",
+        "Marke, Hersteller"
+      ]
+    ],
+    "extra": [
+      "möglicherweise, unter Umständen",
+      "Billionen",
+      "Feuer, Schadensfall"
+    ],
+    "erklaerungKurz": "actual = tatsächlich, eventually = schließlich, billion = Milliarde, sensitive = vertraulich, brand = Marke.",
+    "erklaerungLang": "Solche Wörter heißen falsche Freunde, weil die Ähnlichkeit in die Irre führt.\n• actual: tatsächlich. „Aktuell“ heißt „current“.\n• eventually: schließlich. „Eventuell“ heißt „possibly“. Der Dienst wird also sicher anhalten, nur nicht sofort.\n• billion: Milliarde (1.000.000.000). Die deutsche Billion heißt „trillion“.\n• sensitive: vertraulich, schutzbedürftig. „Sensible“ heißt dagegen „vernünftig“.\n• brand: Marke. Ein Brand ist „fire“.\nMerke: Ergibt ein Satz mit der ähnlichen Bedeutung wenig Sinn, das Wort nachschlagen.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "wissenspunkt": {
+      "id": "M02-englisch-technik",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-908",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
+    "modul": "M02",
+    "thema": "Englische Fachtexte",
+    "gebiet": "A1",
+    "typ": "szenario2",
+    "schwierigkeit": 2,
+    "frage": "Eine Mitarbeiterin der Flieden Logistik GmbH ruft die Anmeldeseite eines Lieferantenportals auf. Der Browser zeigt: \"The security certificate of this website has expired. Attackers might be trying to steal your information. Do not enter any passwords. Contact the website owner.\"",
+    "schritt1": {
+      "frage": "Was sagt die Meldung aus?",
+      "optionen": [
+        "Die Gültigkeit des Sicherheitszertifikats der Website ist abgelaufen",
+        "Das Kennwort der Mitarbeiterin ist abgelaufen und muss jetzt geändert werden",
+        "Angreifer haben nachweislich bereits Daten der Mitarbeiterin gestohlen"
+      ],
+      "loesungIndex": 0
+    },
+    "schritt2": {
+      "frage": "Wie verhält sich die Mitarbeiterin laut Meldung richtig?",
+      "optionen": [
+        "Keine Zugangsdaten eingeben und den Betreiber der Website informieren",
+        "Die Warnung übergehen und sich wie gewohnt anmelden, weil das Portal bekannt ist",
+        "Das eigene Kennwort sofort auf der angezeigten Seite ändern"
+      ],
+      "loesungIndex": 0
+    },
+    "feedback1": [
+      "Richtig: „has expired“ heißt „ist abgelaufen“, gemeint ist das Zertifikat („certificate“) der Website.",
+      "Abgelaufen ist das Zertifikat der Website („security certificate“), nicht das Kennwort.",
+      "„might be trying“ beschreibt eine Möglichkeit, keinen festgestellten Diebstahl."
+    ],
+    "erklaerungKurz": "Das Zertifikat der Website ist abgelaufen. Bis der Betreiber es erneuert hat, werden dort keine Kennwörter eingegeben.",
+    "erklaerungLang": "Die Meldung nennt Ursache, Gefahr und Verhalten.\n• certificate has expired: Das Zertifikat ist abgelaufen. Der Browser kann nicht mehr bestätigen, dass die Website echt ist.\n• might be trying: versuchen möglicherweise. Es ist eine Warnung, kein Nachweis.\n• do not enter any passwords: keine Kennwörter eingeben, auch nicht zum Ändern.\n• contact the website owner: den Betreiber der Website informieren. Nur er kann das Zertifikat erneuern.\nMerke: „expired“ heißt abgelaufen. Entscheidend ist, was abgelaufen ist: Zertifikat, Kennwort oder Lizenz.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "wissenspunkt": {
+      "id": "M02-englisch-meldungen",
+      "naehe": "kern"
+    }
+  },
+  {
     "id": "M02-958",
     "pruefungsteil": "AP1",
     "wichtigkeit": {
@@ -23,7 +686,7 @@
     "distraktorErklaerungen": [
       "",
       "Falsch: „End of Sale“ (31.03.2027) beendet nur den Verkauf. Sicherheitsupdates laufen laut Text bis zum „End of Support“ am 31.03.2030 weiter.",
-      "Falsch: Der Text kehrt die Reihenfolge um – End of Sale kommt zuerst (2027), End of Support danach (2030).",
+      "Falsch: Diese Aussage vertauscht die Reihenfolge – End of Sale kommt zuerst (2027), End of Support danach (2030).",
       "Falsch: „migrate … before the End of Support date“ heißt vor diesem Datum, nicht danach."
     ],
     "erklaerungKurz": "End of Sale = Verkaufsende (31.03.2027), End of Support = Ende von Updates und Unterstützung (31.03.2030). Der Wechsel soll VOR dem End-of-Support-Datum erfolgen.",
@@ -70,6 +733,7 @@
     "erklaerungKurz": "RMA-Nummer vorab anfordern, sonst Zurückweisung; 14 Tage ab Ausstellung, Originalverpackung; Versandkosten trägt der Kunde außer im Garantiefall; Erstattung binnen 10 Arbeitstagen NACH der Prüfung.",
     "erklaerungLang": "RMA steht für „Return Merchandise Authorization“ – die vorherige Freigabe einer Rücksendung. Zwei Textstellen entscheiden hier über richtig und falsch. Erstens „unless“: „Shipping costs are borne by the customer unless …“ formuliert eine Ausnahme, keine generelle Kostenübernahme durch den Lieferanten – wer „unless“ überliest, dreht die Aussage um. Zweitens „after inspection“: Der Fristbeginn für die Erstattung ist die Prüfung, nicht der Wareneingang; zwischen beidem können Tage liegen. Beachtenswert außerdem „business days“ = Arbeitstage (Montag bis Freitag), nicht Kalendertage, und „within 14 days of RMA issuance“ – die Frist läuft ab Ausstellung der Nummer, nicht ab Rechnungs- oder Lieferdatum.",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Suche zu jeder Aussage den passenden Satz und prüfe genau, wer was tun muss, wann und unter welcher Bedingung.",
     "wissenspunkt": {
       "id": "M02-englisch-geschaeft",
       "naehe": "kern"
@@ -146,6 +810,7 @@
     "erklaerungKurz": "Wiederholte Fehlanmeldungen von einer externen IP, Konto nach 5 Versuchen gesperrt, keine erfolgreiche Anmeldung. Die Ursachenanalyse steht noch aus („pending“), betroffene Nutzer: keine („none“).",
     "erklaerungLang": "Incident Reports sind knapp und arbeiten mit festen Wendungen, die genau gelesen werden müssen. „still pending“ heißt: noch offen, noch nicht erledigt – wer es als „abgeschlossen“ liest, kehrt die Aussage um. „Affected users: none“ ist eine Null-Meldung, keine Mengenangabe. Fachlich zeigt der Bericht einen abgewehrten Angriff: Die Kontosperre nach fünf Fehlversuchen (Account Lockout) hat gegriffen, es gab keine erfolgreiche Authentifizierung („No successful authentication was recorded“), und die Quell-IP ist an der Firewall blockiert. Der Text begründet die hohe Einstufung nicht; denkbar ist, dass ein Dienstkonto gezielt angegriffen wurde – solche Konten haben oft weitreichende Rechte. Beachtenswert ist auch die Zeitangabe „02:14 UTC“: Für eine deutsche Zeitschiene muss sie umgerechnet werden (im Sommer UTC+2).",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Suche zu jeder Aussage den Satz im Bericht und übersetze ihn vollständig, bevor du entscheidest.",
     "wissenspunkt": {
       "id": "M02-englisch-meldungen",
       "naehe": "kern"
@@ -164,7 +829,7 @@
     "gebiet": "A1",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Im Handbuch eines neuen Schaltschrank-Geräts der Breidenbacher Schaltanlagenbau GmbH steht: \"WARNING: Risk of electric shock. Disconnect the device from the mains supply before removing the cover. Wait at least five minutes for the capacitors to discharge. Servicing must be carried out by qualified personnel only. Failure to follow these instructions may result in serious injury or death. CAUTION: Do not obstruct the ventilation openings; a minimum clearance of 10 cm must be maintained on all sides.\" – Welches Vorgehen entspricht dem englischen Text?",
+    "frage": "Im Handbuch eines neuen Schaltschrank-Geräts der Breidenbacher Schaltanlagenbau GmbH steht: \"WARNING: Risk of electric shock. Disconnect the device from the mains supply before removing the cover. Wait at least five minutes for the capacitors to discharge. Servicing must be carried out by qualified personnel only. Failure to follow these instructions may result in serious injury or death. NOTICE: Do not obstruct the ventilation openings; a minimum clearance of 10 cm must be maintained on all sides.\" – Welches Vorgehen entspricht dem englischen Text?",
     "optionen": [
       "Gerät vor dem Abnehmen der Abdeckung vom Netz trennen, mindestens fünf Minuten bis zur Entladung der Kondensatoren warten, Arbeiten nur durch qualifiziertes Personal ausführen lassen.",
       "Die Abdeckung darf im laufenden Betrieb abgenommen werden, solange die Kondensatoren nicht berührt und keine Kabel gelöst werden.",
@@ -179,8 +844,9 @@
       "Falsch: „on all sides“ heißt an allen Seiten, nicht nur hinten."
     ],
     "erklaerungKurz": "Netztrennung vor dem Öffnen, mindestens fünf Minuten Wartezeit für die Kondensatorentladung, Servicearbeiten nur durch qualifiziertes Personal, 10 cm Freiraum an ALLEN Seiten.",
-    "erklaerungLang": "Sicherheitshinweise in englischen Handbüchern sind gestuft: „WARNING“ warnt vor Gefahren für Personen (hier bis hin zu „serious injury or death“), „CAUTION“ vor leichten bis mittelschweren Verletzungen, „NOTICE“ vor reinen Sachschäden ohne Verletzungsgefahr. Die Rangfolge zu kennen hilft bei der Einordnung, welche Anweisung unbedingt einzuhalten ist. Fachlich wichtig ist die Wartezeit: Kondensatoren in Netzteilen speichern Ladung und können auch nach dem Trennen vom Netz noch gefährliche Spannungen führen – deshalb „wait at least five minutes“. „Qualified personnel“ meint eine Elektrofachkraft; als Fachinformatiker öffnet man solche Geräte nicht selbst. „On all sides“ bezieht den geforderten Freiraum von 10 cm auf alle Seiten – ein häufiger Planungsfehler beim Einbau in enge Schränke, der zu Überhitzung führt.",
+    "erklaerungLang": "Sicherheitshinweise in englischen Handbüchern sind gestuft: „WARNING“ warnt vor Gefahren für Personen (hier bis hin zu „serious injury or death“), „CAUTION“ vor leichten bis mittelschweren Verletzungen, „NOTICE“ vor reinen Sachschäden ohne Verletzungsgefahr (hier Überhitzung durch verdeckte Lüftungsöffnungen). Die Rangfolge zu kennen hilft bei der Einordnung, welche Anweisung unbedingt einzuhalten ist. Fachlich wichtig ist die Wartezeit: Kondensatoren in Netzteilen speichern Ladung und können auch nach dem Trennen vom Netz noch gefährliche Spannungen führen – deshalb „wait at least five minutes“. „Qualified personnel“ meint eine Elektrofachkraft; als Fachinformatiker öffnet man solche Geräte nicht selbst. „On all sides“ bezieht den geforderten Freiraum von 10 cm auf alle Seiten – ein häufiger Planungsfehler beim Einbau in enge Schränke, der zu Überhitzung führt.",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Übersetze Warnung und Hinweis Satz für Satz und halte dann jedes Vorgehen vollständig dagegen.",
     "wissenspunkt": {
       "id": "M02-englisch-meldungen",
       "naehe": "kern"
@@ -220,7 +886,7 @@
       "Falsch: „We do not sell your data to third parties“ – ein Verkauf ist ausgeschlossen, ohne Einschränkung auf bestimmte Länder."
     ],
     "erklaerungKurz": "Rechtsgrundlagen sind Vertragserfüllung und gesetzliche Pflichten; Aufbewahrung 10 Jahre; Betroffenenrechte auf Auskunft, Berichtigung und Löschung; kein Verkauf an Dritte; Weitergabe an Auftragsverarbeiter mit Vertrag ist zulässig.",
-    "erklaerungLang": "Der englische Datenschutzhinweis nutzt die Standardbegriffe der DSGVO in ihrer englischen Fassung: „access“ = Auskunft (Art. 15), „rectification“ = Berichtigung (Art. 16), „erasure“ = Löschung (Art. 17). „Processor“ ist der Auftragsverarbeiter, „data processing agreement“ der Auftragsverarbeitungsvertrag nach Art. 28 – die Weitergabe an solche Dienstleister ist zulässig und kein Widerspruch zu „we do not sell your data“. Wichtig ist der Unterschied zwischen Weitergabe zur Verarbeitung im Auftrag und Verkauf an Dritte. Die Aufbewahrung von zehn Jahren „as required by commercial law“ spiegelt die handelsrechtlichen Aufbewahrungsfristen wider; sie steht dem Löschrecht nicht entgegen, solange die gesetzliche Pflicht besteht.",
+    "erklaerungLang": "Der englische Datenschutzhinweis nutzt die Standardbegriffe der DSGVO in ihrer englischen Fassung: „access“ = Auskunft (Art. 15), „rectification“ = Berichtigung (Art. 16), „erasure“ = Löschung (Art. 17). „Processor“ ist der Auftragsverarbeiter, „data processing agreement“ der Auftragsverarbeitungsvertrag nach Art. 28 – die Weitergabe an solche Dienstleister ist zulässig und kein Widerspruch zu „we do not sell your data“. Wichtig ist der Unterschied zwischen Weitergabe zur Verarbeitung im Auftrag und Verkauf an Dritte. Die Aufbewahrung von zehn Jahren „as required by commercial law“ spiegelt die handelsrechtlichen Aufbewahrungsfristen wider (in Deutschland zehn Jahre für Handelsbücher und Jahresabschlüsse, für Buchungsbelege seit 2025 acht Jahre); solange die Aufbewahrungspflicht besteht, geht sie dem Löschrecht vor (Art. 17 Abs. 3 DSGVO), danach ist zu löschen.",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
     "wissenspunkt": {
       "id": "M02-englisch-geschaeft",

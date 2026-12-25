@@ -21,6 +21,7 @@
          der endgueltige Verlust.
    ============================================================================ */
 import { unerreichbar } from "./da.ts";
+import { istEndlich, istObjekt, istText } from "./pruefe.ts";
 
 /** Der Schluessel des Neubaus. ⛔ Nicht `ap1v2_state` (E17). */
 export const LS_SCHLUESSEL = "fisi_ap1_stand";
@@ -56,7 +57,7 @@ interface DeckEintrag {
   seit?: number;
 }
 /** Ein Durchgang der Pruefungssimulation. Geschrieben wird er vollstaendig (`verbucheSimulation`:
-    datum, prozent, note, punkte, gesamt, zeitSek); GERECHNET wird nur mit `prozent` – der Rest wird
+    datum, prozent, note, punkte, gesamt, zeitSek); GERECHNET wird mit `prozent` und `datum` (Lernplan) – der Rest wird
     nur angezeigt und bleibt deshalb ungeprueft (`unknown`), statt einen Durchgang wegen einer
     Anzeigezeile zu verwerfen. */
 interface SimEintrag {
@@ -185,19 +186,19 @@ export const SCHEMA: Record<keyof Lernstand, Art> = {
 function istGanz(v: unknown): v is number { return passt("ganz", v); }
 function passt(art: Art, v: unknown): boolean {
   switch (art) {
-    case "objekt": return typeof v === "object" && v !== null && !Array.isArray(v);
+    case "objekt": return istObjekt(v);
     case "liste": return Array.isArray(v);
-    case "zahl": return typeof v === "number" && Number.isFinite(v);
+    case "zahl": return istEndlich(v);
     case "ganz": return typeof v === "number" && Number.isInteger(v) && v >= 0;
-    case "text": return typeof v === "string";
-    case "textOderNull": return v === null || typeof v === "string";
+    case "text": return istText(v);
+    case "textOderNull": return v === null || istText(v);
     case "janein": return typeof v === "boolean";
     default: return unerreichbar(art, "passt");
   }
 }
 
 /* --------------------------------------------------------------- Inhalt */
-/* Seit dem Nutzer-Entscheid E62 (27.09.2026) prueft `pruefe` bei zwoelf Feldern auch den INHALT: jeder
+/* Seit dem Nutzer-Entscheid E62 (27.09.2026) prueft `pruefe` bei den Feldern in `INHALT` auch den INHALT: jeder
    Eintrag einer Liste bzw. jeder Wert eines Objekts muss die Form haben, in der die App ihn SCHREIBT
    (gemessen an allen Schreibstellen: verbuchen, merkeGezeigt, verbucheZufall/-Gantt/-Netzplan,
    verbucheSimulation, fdOnWrong/fdOnCorrect, adaptivBuchen, Ueben/Simulation).
@@ -208,11 +209,7 @@ function passt(art: Art, v: unknown): boolean {
       ist Anzeige). Eine Regel, die echte Lerndaten wegen einer Nebensache verwirft, waere ein Verlust
       ohne Gewinn. */
 type Inhaltsregel = (v: unknown) => boolean;
-const istObjekt = (v: unknown): v is Record<string, unknown> =>
-  typeof v === "object" && v !== null && !Array.isArray(v);
-const istZahl = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
-const istZaehler = (v: unknown): v is number => istZahl(v) && v >= 0;
-const istText = (v: unknown): v is string => typeof v === "string";
+const istZaehler = (v: unknown): v is number => istEndlich(v) && v >= 0;
 
 export const INHALT: Partial<Record<keyof Lernstand, Inhaltsregel>> = {
   lastShown: istText,
@@ -223,18 +220,18 @@ export const INHALT: Partial<Record<keyof Lernstand, Inhaltsregel>> = {
   antworten: (v) => istObjekt(v) && typeof v.richtig === "boolean",
   statistik: (v) => istObjekt(v) && istZaehler(v.richtig) && istZaehler(v.gesamt),
   dailyCounts: istZaehler,
-  themaLevel: istZahl,
+  themaLevel: istEndlich,
   themaTrack: (v) => Array.isArray(v) && v.every((b) => typeof b === "boolean"),
-  fehlerDeck: (v) => istObjekt(v) && istZahl(v.streak) && istZahl(v.due) &&
-    (v.gut === undefined || istZahl(v.gut)) &&
+  fehlerDeck: (v) => istObjekt(v) && istEndlich(v.streak) && istEndlich(v.due) &&
+    (v.gut === undefined || istEndlich(v.gut)) &&
     (v.gez === undefined || (Array.isArray(v.gez) && v.gez.every(istText))) &&
     (v.art === undefined || v.art === "fehler" || v.art === "pruefung") &&
-    (v.seit === undefined || istZahl(v.seit)),
+    (v.seit === undefined || istEndlich(v.seit)),
   themaVerlauf: (v) => Array.isArray(v) && v.every((b) => b === 0 || b === 1),
-  geprueft: istZahl,
+  geprueft: istEndlich,
   genSerie: istZaehler,
-  simHistorie: (v) => istObjekt(v) && istZahl(v.prozent),
-  gekonnt: istZahl,
+  simHistorie: (v) => istObjekt(v) && istEndlich(v.prozent),
+  gekonnt: istEndlich,
 };
 
 /** Behaelt nur die Eintraege, die ihre Regel erfuellen; liefert den Wert und die Zahl der verworfenen.
@@ -271,7 +268,7 @@ export type Migration = (s: Record<string, unknown>) => Record<string, unknown>;
     4 -> 5 (Runde 426 Weg B): das Feld `pruefungsform` (Schalter „Prüfungsform“), Vorgabe aus. */
 export const MIGRATIONEN: Record<number, Migration> = {
   1: (s) => ({ ...s, gekonnt: istObjekt(s.gekonnt) ? s.gekonnt : {} }),
-  2: (s) => ({ ...s, auswahlZeit: istZahl(s.auswahlZeit) ? s.auswahlZeit : 0 }),
+  2: (s) => ({ ...s, auswahlZeit: istEndlich(s.auswahlZeit) ? s.auswahlZeit : 0 }),
   3: (s) => ({
     ...s,
     themaVerlauf: istObjekt(s.themaVerlauf) ? s.themaVerlauf : {},
@@ -404,6 +401,23 @@ export function sicherungen(speicher: Storage | undefined = sichererSpeicher()):
   }
 }
 
+/** Loescht EINE Sicherung – nur auf Klick (Lehre N10), nie von selbst. `false`, wenn es nicht ging. */
+export function loescheSicherung(weg: Sicherung, speicher: Storage | undefined = sichererSpeicher()): boolean {
+  if (!speicher) return false;
+  try {
+    const p = JSON.parse(speicher.getItem(DEFEKT_SCHLUESSEL) ?? "[]") as unknown;
+    if (!Array.isArray(p)) return false;
+    const i = p.findIndex((e) => istSicherung(e) && e.zeit === weg.zeit && e.grund === weg.grund && e.roh === weg.roh);
+    if (i < 0) return false;
+    const rest = p.filter((_, n) => n !== i);
+    if (rest.length === 0) speicher.removeItem(DEFEKT_SCHLUESSEL);
+    else speicher.setItem(DEFEKT_SCHLUESSEL, JSON.stringify(rest));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /* ----------------------------------------------------------------- Laden */
 
 /** Was beim Laden herauskam. ⛔ Ein still verschluckter Lesefehler sieht aus wie ein neuer Lerner. */
@@ -440,10 +454,13 @@ function umstellHinweise(s: { uebenAP?: unknown; pruefungsdatum?: unknown }): st
 }
 
 /** Liest den Lernstand. Wirft nie. ⛔ Liest `ap1v2_state` nicht (E17). */
-export function lade(
-  speicher: Storage | undefined = sichererSpeicher(),
-  jetzt: number = Date.now(),
-): Ladeergebnis {
+export function lade(speicher: Storage | undefined = sichererSpeicher(), jetzt: number = Date.now()): Ladeergebnis {
+  return ladeMit(speicher, jetzt, sichere);
+}
+/** Nur ansehen, ohne Sicherung anzulegen (Zuschauer-Tab, `lernstandort.ts`); `schreibenErlaubt` ist bei Verlust false. */
+export const seheNach = (speicher: Storage | undefined, jetzt: number): Ladeergebnis => ladeMit(speicher, jetzt, () => false);
+
+function ladeMit(speicher: Storage | undefined, jetzt: number, sicherung: typeof sichere): Ladeergebnis {
   if (!speicher) return ergebnis(leererStand(), "unlesbar", { schreibenErlaubt: false });
   let roh: string | null;
   try {
@@ -460,7 +477,7 @@ export function lade(
     gelesen = undefined;
   }
   if (!istObjekt(gelesen)) {
-    const ok = sichere(speicher, roh, "unlesbar", jetzt);
+    const ok = sicherung(speicher, roh, "unlesbar", jetzt);
     return ergebnis(leererStand(), "unlesbar", { gesichert: ok, schreibenErlaubt: ok });
   }
 
@@ -485,7 +502,7 @@ export function lade(
   const p = pruefe(quelle);
   reparaturen.push(...p.reparaturen);
   if (reparaturen.length === 0) return ergebnis(p.stand, "gelesen", { gewandert, umgestellt });
-  const ok = sichere(speicher, roh, "repariert", jetzt);
+  const ok = sicherung(speicher, roh, "repariert", jetzt);
   return ergebnis(p.stand, "gelesen", { reparaturen, gewandert, umgestellt, gesichert: ok, schreibenErlaubt: ok });
 }
 

@@ -7,7 +7,7 @@
    K2 (docs/plaene/PLAN_KLAUSUR2.md, 14.10.2026): geuebt wird das Klausur-Set –
    Verweise auf Pool-Fragen je Klausurthema, keine Kopien (K2-E3). Gezogen wird mit derselben Regel wie
    im Bereich Ueben (`kern/klausur.ts` → `ziehe`), gezeichnet mit denselben Teilen (`UebenKarte`,
-   `Serienzeile`, `Fussleiste` aus Ueben.tsx) – kein Nachbau.
+   `Serienzeile`, `Unterleiste` aus Ueben.tsx) – kein Nachbau.
    * K2-E11: Antworten zaehlen ganz normal (Lernstand, Fehler-Deck, Statistik, Bereitschaft).
    * K2-E17: alle Themen gemischt; Themen an-/abwaehlbar. Die Wahl gilt fuer die Sitzung (sie steht
      bewusst NICHT im Lernstand – kein neues Feld, keine Migration).
@@ -27,7 +27,7 @@ import { istGekonnt } from "@/kern/gekonnt";
 import {
   KLAUSUR_SET, klausurBestand, klausurFortschritt, klausurIds, klausurSicht, zieheFuerKlausur, type KlausurSet,
 } from "@/kern/klausur";
-import { UebenKarte, Unterleiste, Warnungen } from "./Ueben";
+import { UebenKarte, Unterleiste } from "./Ueben";
 import { useZiehung, type Ziehlage } from "./useZiehung";
 
 function datumDeutsch(iso: string): string {
@@ -53,7 +53,7 @@ function Klausurkopf({ set, stand, bestand, themen, gesamt, alle, umschalten }: 
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 className="text-[0.9375rem] font-semibold">{set.name}</h2>
         <span className="text-[0.8125rem] text-muted-foreground tabular-nums">
-          Klausur ca. {datumDeutsch(set.datum)} · {punkteSumme ? `${punkteSumme} Punkte · ` : ""}{gesamt} Fragen aus dem Pool
+          Klausur ca. {datumDeutsch(set.datum)} · {punkteSumme ? `${punkteSumme} Punkte · ` : ""}{gesamt} Fragen aus der Sammlung
         </span>
       </div>
       <fieldset className="m-0 mt-2.5 flex min-w-0 flex-wrap gap-1.5 border-0 p-0">
@@ -120,14 +120,13 @@ export function Klausurvorbereitung({ lernstand, set = KLAUSUR_SET }: {
   const allesUebersprungen = auswahl.length > 0 && auswahl.every((id) => istGekonnt(stand, id));
 
   return (
-    <div className="grid min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-0">
+    <div className="grid min-h-0 grid-cols-1 grid-rows-[auto_minmax(0,1fr)] gap-0">
       <div>
-        <Warnungen lernstand={lernstand} />
         <Klausurkopf set={set} stand={stand} bestand={bestand} themen={themen} gesamt={gesamt}
                      alle={alle} umschalten={umschalten} />
       </div>
 
-      <div className="grid min-h-0 grid-rows-[minmax(0,1fr)_auto_auto] px-6 pt-3.5 pb-6 text-base">
+      <div className="grid min-h-0 grid-cols-1 grid-rows-[minmax(0,1fr)_auto_auto] px-6 pt-3.5 pb-6 text-base">
         {gesamt === 0 ? (
           <Card className="grid place-items-center px-8 text-center text-sm text-muted-foreground">
             Gerade kein Klausurstoff.

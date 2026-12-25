@@ -16,16 +16,19 @@
       abgeschaltet. Das haelt die Hilfe der alten App (dort verschwand er aus dem
       Vorrat), ohne die Liste unter den Fingern springen zu lassen. */
 import { useMemo } from "react";
+import { cn } from "cn";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import type { EingabeProps } from "./vertrag";
 import { istText, tabelleVon } from "@/kern/pruefe";
 import { zerlegeZeile } from "./zeilen";
 import { RichtigWaere } from "./RichtigWaere";
+import { mitStelle } from "./stelle";
+import { VolleWahl } from "./VolleWahl";
 import { inReihenfolge } from "@/kern/anzeige";
 import { useMischer } from "./mischung";
 
 /* N25 P3: die Auswahl ist shadcns NativeSelect (Grund wie in Dropdown.tsx); schmal
-   im Satz (size="sm"), breit darunter. Die Namen sind Vertrag (eingabe.test.tsx). */
+   im Satz (size="sm"), breit darunter. Die Namen sind Vertrag (testhilfe/eingabe.treiber.ts). */
 
 interface Ziel {
   nr?: number;
@@ -52,21 +55,24 @@ function Bausteinwahl({
   }, [stand, ziel]);
 
   return (
-    <NativeSelect
-      aria-label={name}
-      disabled={gesperrt}
-      value={wert}
-      onChange={(e) => aufWahl(e.target.value)}
-      size={breit ? "default" : "sm"}
-      className={breit ? "w-full" : "inline-block min-w-[7rem] align-baseline"}
-    >
-      <NativeSelectOption value="">— wählen —</NativeSelectOption>
-      {bausteine.map((b) => (
-        <NativeSelectOption key={b} value={b} disabled={vergeben.has(b)}>
-          {b}
-        </NativeSelectOption>
-      ))}
-    </NativeSelect>
+    <>
+      <NativeSelect
+        aria-label={name}
+        disabled={gesperrt}
+        value={wert}
+        onChange={(e) => aufWahl(e.target.value)}
+        size={breit ? "default" : "sm"}
+        className={breit ? "w-full" : "inline-block min-w-[7rem] align-baseline"}
+      >
+        <NativeSelectOption value="">— wählen —</NativeSelectOption>
+        {bausteine.map((b) => (
+          <NativeSelectOption key={b} value={b} disabled={vergeben.has(b)}>
+            {b}
+          </NativeSelectOption>
+        ))}
+      </NativeSelect>
+      <VolleWahl text={wert} className={cn("whitespace-normal", breit ? "col-start-2 -mt-2" : "basis-full")} />
+    </>
   );
 }
 
@@ -82,17 +88,13 @@ export function Beschriftung({ frage, antwort, aufAntwort, gesperrt }: EingabePr
   const labels = inReihenfolge(roh, useMischer().reihenfolge(frage.id + ":labels", roh.length)).map((x) => x.wert);
   const stand = ausStand(antwort);
 
-  function setze(i: number, text: string) {
-    const neu = { ...stand };
-    if (text === "") delete neu[i];
-    else neu[i] = text;
-    aufAntwort(neu);
-  }
+  /* Leerer Text = „— wählen —“: die Stelle ist wieder frei. */
+  const setze = (i: number, text: string) => aufAntwort(mitStelle(stand, i, text === "" ? undefined : text));
 
   return (
     <div className="flex flex-col gap-2.5">
       <p className="text-[0.8125rem] text-muted-foreground">
-        Ordne jeder markierten Stelle den passenden Begriff zu. Nicht jeder Begriff kommt vor.
+        Ordne jeder markierten Stelle den passenden Begriff zu.{labels.length > ziele.length && " Nicht jeder Begriff kommt vor."}
       </p>
 
       {ziele.map((z, i) => (
@@ -134,12 +136,8 @@ export function Baukasten({ frage, antwort, aufAntwort, gesperrt }: EingabeProps
   }, [ziele]);
   const nummern = useMemo(() => new Set(nachIndex.keys()), [nachIndex]);
 
-  function setze(i: number, text: string) {
-    const neu = { ...stand };
-    if (text === "") delete neu[i];
-    else neu[i] = text;
-    aufAntwort(neu);
-  }
+  /* Leerer Text = „— wählen —“: die Stelle ist wieder frei. */
+  const setze = (i: number, text: string) => aufAntwort(mitStelle(stand, i, text === "" ? undefined : text));
 
   return (
     <div className="flex flex-col gap-3">
@@ -150,11 +148,11 @@ export function Baukasten({ frage, antwort, aufAntwort, gesperrt }: EingabeProps
       <div className="overflow-x-auto rounded-md border border-input px-3 py-2.5">
         {geruest.map((zeile, r) => (
           // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
-          <div key={r} className="flex min-h-8 flex-wrap items-center font-mono text-[0.8125rem] leading-7 whitespace-pre">
+          <div key={r} className="flex min-h-8 flex-wrap items-center font-mono text-[0.8125rem] leading-7 whitespace-pre-wrap">
             {zerlegeZeile(zeile, nummern).map((t, k) =>
               "text" in t ? (
                 // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
-                <span key={k}>{t.text}</span>
+                <span key={k} className="min-w-0">{t.text}</span>
               ) : (
                 <Bausteinwahl
                   // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle

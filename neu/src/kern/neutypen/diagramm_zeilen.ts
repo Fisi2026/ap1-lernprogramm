@@ -29,7 +29,8 @@ const ohneLetzte = <T>(liste: readonly T[], leer: (t: T) => boolean): T[] => {
 };
 export const kuerzeListe = (x: readonly Eintrag[]): Eintrag[] => ohneLetzte(x, eintragLeer);
 
-export const istLeer = (m: Modell, standard?: string): boolean => m.knoten.every((k) => knotenLeer(k, standard)) && m.kanten.every((k) => kanteLeer(k));
+export const istLeer = (m: Modell, standard?: string, kantenStandard?: string): boolean =>
+  m.knoten.every((k) => knotenLeer(k, standard)) && m.kanten.every((k) => kanteLeer(k, kantenStandard));
 
 /** Nach dem Tippen faellt eine geleerte letzte Zeile weg – ausser eine Kante zeigt darauf: wer einen Namen loescht, um ihn
     neu zu tippen, darf seine Verbindungen nicht verlieren. */

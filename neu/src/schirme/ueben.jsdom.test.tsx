@@ -21,7 +21,7 @@ import userEvent from "@testing-library/user-event";
    die koennte auseinanderlaufen. So wird die echte mitgeprueft. */
 import App from "@/App";
 import { Karteikarte } from "./Karteikarte";
-import { LS_SCHLUESSEL } from "@/kern/stand";
+import { LS_SCHLUESSEL, STAND_VERSION } from "@/kern/stand";
 import { FRAGEN } from "@/daten/laden";
 import { leererStand } from "@/kern/stand";
 import type { Lernstand } from "@/kern/stand";
@@ -46,7 +46,7 @@ function stelleFrage(frage: (typeof FRAGEN)[number]) {
   localStorage.setItem(
     LS_SCHLUESSEL,
     JSON.stringify({
-      version: 1, abrufAn: false,
+      version: STAND_VERSION, abrufAn: false, uebenAP: "beide",   // Z416: freitext ohne Punkteliste gibt es nur noch in AP2
       uebenZaehler: 4,                       // +1 = 5 -> Fehler-Deck-Takt
       fehlerDeck: { [frage.id]: { streak: 0, due: Date.now() - 86400000 } },
     }),
@@ -364,6 +364,9 @@ describe("Zufallsaufgaben auf dem Schirm", () => {
     const erste = screen.getByText(/^M\d\d-\d+$/).textContent;
     await nutzer.click(screen.getByRole("button", { name: "Aufgeben" }));
     await nutzer.click(screen.getByRole("button", { name: /Nächste Frage/ }));
+    /* FB1: Ist die gewuerfelte Frage offen (Freitext), fragt die App vor dem Weitergehen einmal nach. */
+    const trotzdem = screen.queryByRole("button", { name: "Trotzdem weiter" });
+    if (trotzdem) await nutzer.click(trotzdem);
     expect(screen.getByText("Zufallsaufgabe")).toBeTruthy();
     const zurueck = screen.getByRole("button", { name: "← Zurück" }) as HTMLButtonElement;
     expect(zurueck.disabled).toBe(false);

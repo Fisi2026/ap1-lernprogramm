@@ -75,11 +75,12 @@ function KnotenZeile({ nr, knoten, neu, palette, gesperrt, aufKnoten, aufLoesche
   return (
     <FieldSet className={KASTEN}>
       <FieldLegend variant="label" className="mb-0 text-xs">{neu ? `${name} (neu)` : name}</FieldLegend>
-      <div className="flex items-center gap-1.5">
+      <div className="flex flex-wrap items-center gap-1.5">
         {palette.knoten.size > 1 && (
           <Artwahl name={`${name}: Art`} arten={palette.knoten} art={knoten.art} gesperrt={gesperrt} aufArt={(x) => aufKnoten({ ...knoten, art: x })} />
         )}
-        <Textfeld id={id} name={`${name}: Name`} sicht={art?.namenlos ? "Bezeichnung (frei, nicht bewertet)" : "Name"} wert={knoten.name} gesperrt={gesperrt} aufWert={(w) => aufKnoten({ ...knoten, name: w })} />
+        <Textfeld id={id} name={`${name}: Name`} sicht={art?.namenlos ? "Bezeichnung (frei, nicht bewertet)" : "Name"} wert={knoten.name} gesperrt={gesperrt}
+                  breit={art?.namenlos ? "min-w-52 flex-1" : "min-w-36 flex-1"} aufWert={(w) => aufKnoten({ ...knoten, name: w })} />
         {!neu && !gesperrt && <Loeschen name={name} ziel={id} aufLoeschen={aufLoeschen} />}
       </div>
       {!neu && art?.listen.map((l) => (
@@ -128,6 +129,13 @@ function Artwahl({ name, arten, art, gesperrt, aufArt }: {
   );
 }
 
+/** CR3: eine Art ohne Multiplizitaet nimmt sie mit weg – sonst blieb sie unsichtbar in Antwort und Zeichnung stehen. */
+function mitArt(k: Kante, art: string, hatKard: boolean): Kante {
+  const neu = { ...k, art };
+  if (!hatKard) delete neu.kard;
+  return neu;
+}
+
 function KantenZeile({ nr, kante, neu, palette, gesperrt, wahl, aufKante, aufLoeschen }: Rahmen & {
   nr: number; kante: Kante; neu: boolean; wahl: ReadonlyArray<{ id: string; name: string }>;
   aufKante: (k: Kante) => void; aufLoeschen: () => void;
@@ -142,7 +150,7 @@ function KantenZeile({ nr, kante, neu, palette, gesperrt, wahl, aufKante, aufLoe
         {wahl.map((k) => <NativeSelectOption key={k.id} value={k.id}>{k.name}</NativeSelectOption>)}
       </NativeSelect>
       {art?.kard && (
-        <Textfeld name={`${name}: ${kardTitel(palette, kante.art)} bei „${seite}“`} sicht={kardTitel(palette, kante.art).slice(0, 5) + "."} wert={kard[i]} gesperrt={gesperrt} breit="w-16 shrink-0 font-mono"
+        <Textfeld name={`${name}: ${kardTitel(palette, kante.art)} bei „${seite}“`} sicht={kardTitel(palette, kante.art).slice(0, 5) + "."} wert={kard[i]} gesperrt={gesperrt} breit="w-[5.25rem] shrink-0"
                   aufWert={(w) => aufKante(nurWennVoll({ ...kante, kard: i === 0 ? [w, kard[1]] : [kard[0], w] }))} />
       )}
     </div>
@@ -151,15 +159,16 @@ function KantenZeile({ nr, kante, neu, palette, gesperrt, wahl, aufKante, aufLoe
     <FieldSet className={KASTEN}>
       <FieldLegend variant="label" className="mb-0 text-xs">{neu ? `${name} (neu)` : name}</FieldLegend>
       {ende("von", 0)}
-      <div className="flex items-center gap-1.5">
+      <div className="flex flex-wrap items-center gap-1.5">
         {palette.kanten.size > 1 && (
-          <Artwahl name={`${name}: Art`} arten={palette.kanten} art={kante.art} gesperrt={gesperrt} aufArt={(x) => aufKante({ ...kante, art: x })} />
+          <Artwahl name={`${name}: Art`} arten={palette.kanten} art={kante.art} gesperrt={gesperrt} aufArt={(x) => aufKante(mitArt(kante, x, !!palette.kanten.get(x)?.kard))} />
         )}
-        <Textfeld name={`${name}: Name`} sicht={art?.nameTitel ?? "Name der Verbindung"} wert={kante.name ?? ""} gesperrt={gesperrt}
+        <Textfeld name={`${name}: Name`} sicht={art?.nameTitel ?? "Name der Verbindung"} wert={kante.name ?? ""} gesperrt={gesperrt} breit="min-w-40 flex-1"
                   aufWert={(w) => aufKante(nurWennVoll({ ...kante, name: w }))} />
         {!neu && !gesperrt && <Loeschen name={name} ziel={id} aufLoeschen={aufLoeschen} />}
       </div>
       {ende("nach", 1)}
+      {art?.richtung && <p className="text-xs text-muted-foreground">{art.richtung}</p>}
     </FieldSet>
   );
 }

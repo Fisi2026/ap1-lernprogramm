@@ -12,41 +12,52 @@
    * Beim START der Seite (Nutzer-Entscheid 25.11.2026, BUILD_LOG 277): SKIP_WAITING_ALLEIN schaltet nur um,
      wenn kein anderes Fenster der App offen ist (dort koennte ein Durchgang laufen); die Antwort geht
      ueber den mitgeschickten Port zurueck, VOR dem Umschalten.
+   * A7 (23.12.2026): `install` holt jede Datei einzeln und versucht es bis zu viermal. Mit `addAll` verwarf EINE
+     verlorene Anfrage von 80 alles (gemessen bei 5 % Verlust: 0 von 6 Besuchen offline bereit). Was schon da ist,
+     bleibt liegen; Dateien unter `assets/` tragen ihre Pruefsumme im Namen und kommen aus jedem eigenen Cache.
    * `activate` raeumt NUR eigene alte Caches (`ap1-app-*`). */
 "use strict";
 
-var CACHE = "ap1-app-2.14.39-f31bc37f";
+var CACHE = "ap1-app-2.15.0-9ab3cc66";
 var VORSATZ = "ap1-app-";
 var DATEIEN = [
   "./",
   "apple-touch-icon-180.png",
-  "assets/Code-2c7MEagJ.js",
-  "assets/Diagramm-DlKsO6mt.js",
-  "assets/Einstellungen-C4MKhuaU.js",
-  "assets/Fehlerdeck-TdBeT0Y9.js",
-  "assets/Felder-BdfWgI6N.js",
-  "assets/Feldzeilen-BfRtuJCW.js",
-  "assets/Gantt-mm32hzdk.js",
-  "assets/GanttEingabe-BijV9NBV.js",
-  "assets/Glossar-DP8Ggw3i.js",
-  "assets/Kurs-BQ1YWZQU.js",
-  "assets/KursAbschnitte-Cuj9L06e.js",
-  "assets/Meldungsliste-DjZcMvQk.js",
-  "assets/Netzplan-DZSwr7-S.js",
-  "assets/NetzplanEingabe-_qCgUB56.js",
-  "assets/RechenGenerator-w4ViCXfs.js",
-  "assets/Rechenweg-DYx8FBzc.js",
-  "assets/Simulation-Bn3hl6iO.js",
-  "assets/Spickzettel-fk6ykp6V.js",
-  "assets/Struktogramm-0vSiTPhw.js",
-  "assets/accordion-Cn9Lthex.js",
-  "assets/alle-ODrCTxEJ.js",
-  "assets/auswahl-BDNd8FzN.js",
-  "assets/bewertung-Dsq4UWyV.js",
+  "assets/Bestaetigung-CfVwWlqu.js",
+  "assets/Code-DeFYsTaU.js",
+  "assets/Diagramm-8N39arSw.js",
+  "assets/Einstellungen-B0LM19_Q.js",
+  "assets/Fehlerdeck-B72tk2Gk.js",
+  "assets/Felder-BCRL9aV1.js",
+  "assets/Feldzeilen-DcufT-Ac.js",
+  "assets/Gantt-DDvdSAFe.js",
+  "assets/GanttEingabe-D2wjf19R.js",
+  "assets/Glossar-Cd9MkYjB.js",
+  "assets/Kurs-DQutQBGN.js",
+  "assets/KursAbschnitte-VUoDX696.js",
+  "assets/Kurstext-DGq2EZpD.js",
+  "assets/Kurzseiten-B_pOaZsn.js",
+  "assets/Meldungsliste-CBqCympb.js",
+  "assets/Netzplan-CjOAOm_r.js",
+  "assets/NetzplanEingabe-D7JOMbpa.js",
+  "assets/Nichtgefunden-DdnWlGuD.js",
+  "assets/RechenGenerator-vCcoPcQB.js",
+  "assets/Rechenweg-Cx1uHL9k.js",
+  "assets/Simulation-CwUGJ0re.js",
+  "assets/Spickzettel-YB2mr2XP.js",
+  "assets/Struktogramm-B4MyyFZH.js",
+  "assets/Suche-D8oXZvSL.js",
+  "assets/Suchfeld-iN5LKfb2.js",
+  "assets/Trainingsergebnis-DGEQ6PNw.js",
+  "assets/accordion-DbgKTq-D.js",
+  "assets/alle-DIVl760I.js",
+  "assets/auswahl-B4dYerfK.js",
+  "assets/bewertung-C2fTo3dw.js",
   "assets/button-Dq86JQpB.js",
+  "assets/chevron-down-DFf-FVZm.js",
   "assets/createLucideIcon-wLZPd4j5.js",
-  "assets/da-Dy-ySOU9.js",
-  "assets/diagramm_vergleich-y3_CP4vU.js",
+  "assets/da-PI1FKJey.js",
+  "assets/diagramm_vergleich-5kxqFA_w.js",
   "assets/dist-0RVAmEW6.js",
   "assets/dist-B-f0NzQj.js",
   "assets/dist-BiMdh5Np.js",
@@ -54,23 +65,40 @@ var DATEIEN = [
   "assets/dist-DMagjxlY.js",
   "assets/dist-TcL4x5o7.js",
   "assets/dist-qi0nJi8p.js",
+  "assets/fehlerdeck-CB-BayzI.js",
   "assets/fragetypen-Dx5wxV68.js",
-  "assets/gantt-CRYxFkT9.js",
+  "assets/freitext-Bc2p0qod.js",
+  "assets/gantt-DkWJvgzG.js",
   "assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2",
   "assets/geist-latin-wght-normal-BgDaEnEv.woff2",
-  "assets/generatoren-DtGBy9s2.js",
-  "assets/index-CgQXZz4s.css",
-  "assets/index-DGqeSr3n.js",
+  "assets/generatoren-BmotIbNn.js",
+  "assets/glossar-BfDBFUOh.js",
+  "assets/index-BkLrO_mH.js",
+  "assets/index-DwhuHQKA.css",
+  "assets/input-RhcZL2S3.js",
   "assets/jsx-runtime-BxN1YdH5.js",
-  "assets/lernen-Lgek2gfN.js",
-  "assets/netzplan-CmCho99X.js",
-  "assets/netzplan_rechnen-DXIVm7EZ.js",
-  "assets/pooldaten-Ab--5nh8.js",
-  "assets/pruefe-CDyRw_2D.js",
+  "assets/kurs-Bt0TiIML.js",
+  "assets/kursmd-CFxnqh0d.js",
+  "assets/kurzmodul-BZha3SQ4.js",
+  "assets/label-CCA3Y9Ks.js",
+  "assets/netzplan-9tS0Jqdy.js",
+  "assets/netzplan_rechnen-CIJZKUzB.js",
+  "assets/pooldaten-DXxk6Sqt.js",
+  "assets/pruefe-c1InX6M5.js",
+  "assets/register-BLHOlIqX.js",
   "assets/rolldown-runtime-XKyaHtl9.js",
-  "assets/search-COXpxncs.js",
-  "assets/spickzettel-0qgE-Pbx.js",
-  "assets/struktogramm-Cyv3m-eP.js",
+  "assets/separator-i7pBxayv.js",
+  "assets/struktogramm-20BoGv0M.js",
+  "assets/suchform-Bmmt0von.js",
+  "assets/table-CSO7kWuR.js",
+  "assets/terminplan-C2RGXZli.js",
+  "assets/textarea-Cn_Z9IX1.js",
+  "assets/umlaute-CFlVgY9I.js",
+  "assets/useRollbar-DNZG3o1D.js",
+  "assets/useSprung-C4bKtMjP.js",
+  "assets/zahlen-BWrg6eTp.js",
+  "assets/zahlform-ib_2C0dS.js",
+  "assets/zufall-DZIFgkG8.js",
   "icon-192.png",
   "icon-512.png",
   "index.html",
@@ -89,8 +117,43 @@ self.addEventListener("message", function (e) {
   }
 });
 
+var VERSUCHE = 4;
+
+function hole(cache, datei, versuch) {
+  return cache.add(datei).catch(function (fehler) {
+    if (versuch >= VERSUCHE) throw fehler;
+    return new Promise(function (weiter) { setTimeout(weiter, versuch * 1000); })
+      .then(function () { return hole(cache, datei, versuch + 1); });
+  });
+}
+
+/* Sucht eine Datei mit Pruefsumme im Namen in den eigenen Caches (auch dem halb gefuellten eines abgebrochenen Laufs). */
+function schonDa(datei, namen) {
+  if (datei.indexOf("assets/") !== 0) return Promise.resolve(undefined);
+  return Promise.all(namen.map(function (k) { return caches.match(datei, { cacheName: k }); }))
+    .then(function (treffer) { return treffer.find(Boolean); });
+}
+
+/* KE2 (EA2): Kommt waehrend einer Auslieferung noch die alte Startseite, nennt sie ein Programm, das diese Fassung nicht hat – die App bliebe
+   dauerhaft auf „wird geladen“. Dann scheitert die Installation, die bisherige Fassung bleibt aktiv, der Browser versucht es spaeter wieder. */
+function passtHuelle(cache) {
+  return cache.match("./").then(function (antwort) { return antwort ? antwort.text() : ""; }).then(function (html) {
+    var programm = /assets\/index-[^"']+\.js/.exec(html);
+    if (!programm || DATEIEN.indexOf(programm[0]) >= 0) return undefined;
+    return cache.delete("./").then(function () { throw new Error("Startseite einer anderen Fassung"); });
+  });
+}
+
 self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(DATEIEN); }));
+  e.waitUntil(Promise.all([caches.keys(), caches.open(CACHE)]).then(function (l) {
+    var namen = l[0].filter(function (k) { return k.indexOf(VORSATZ) === 0; });
+    var cache = l[1];
+    return Promise.all(DATEIEN.map(function (datei) {
+      return schonDa(datei, namen).then(function (treffer) {
+        return treffer ? cache.put(datei, treffer) : hole(cache, datei, 1);
+      });
+    })).then(function () { return passtHuelle(cache); });
+  }));
 });
 
 self.addEventListener("activate", function (e) {

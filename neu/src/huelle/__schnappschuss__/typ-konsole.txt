@@ -1,3 +1,4 @@
+button "Zum Inhalt springen"
 navigation "Bereiche"
   button "Startseite"
   button "Üben"
@@ -9,8 +10,10 @@ navigation "Bereiche"
   button "Rechen-Generator"
   button "Netzplan"
   button "Gantt"
+  button "Suche"
   button "Glossar"
   button "Spickzettel"
+  button "Kurzseiten"
   button "Kurs"
   button "Statistik"
   button "Einstellungen"
@@ -18,10 +21,13 @@ main
   banner
     heading "Einzelne Frage" [Ebene 1]
   heading "Einzelne Frage" [Ebene 2]
-  img "Schwierigkeit 4 von 4"
+  img "Schwierigkeit 3 von 4"
   button "Zum gezielten Wiederholen markieren"
+  button "Eigene Notiz"
   button "⚑ Frage melden"
   checkbox "Diese Bedienhilfe nicht mehr zeigen" [checked=false]
+  button "Tipp zeigen"
+  status
   textbox "Befehl 1: Prüfe zuerst, ob der TCP/IP-Stack des eigenen Rechners über…"
   textbox "Befehl 2: Prüfe, ob das Standardgateway 192.168.10.1 erreichbar ist."
   textbox "Befehl 3: Prüfe, ob die Namensauflösung für www.example.com funktioni…"

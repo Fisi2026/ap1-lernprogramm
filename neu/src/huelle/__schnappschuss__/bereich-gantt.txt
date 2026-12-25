@@ -1,3 +1,4 @@
+button "Zum Inhalt springen"
 navigation "Bereiche"
   button "Startseite"
   button "Üben"
@@ -9,8 +10,10 @@ navigation "Bereiche"
   button "Rechen-Generator"
   button "Netzplan"
   button "Gantt" [current=page]
+  button "Suche"
   button "Glossar"
   button "Spickzettel"
+  button "Kurzseiten"
   button "Kurs"
   button "Statistik"
   button "Einstellungen"
@@ -64,4 +67,4 @@ main
         textbox "Start-Tag E"
       cell
         textbox "End-Tag E"
-  button "Planung prüfen"
+  button "Planung prüfen" [gesperrt]

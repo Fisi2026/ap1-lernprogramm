@@ -124,7 +124,7 @@ describe("Das Tor vor den Abkuerzungen", () => {
     render(<App />);
     await zumGlossar(nutzer);
 
-    await nutzer.click(reiter().getByRole("button", { name: /Abkürzungen/ }));
+    await nutzer.click(reiter().getByRole("button", { name: /^Abkürzungen \(/ }));
     expect(ABK.length).toBeGreaterThan(100);
     expect(screen.getByText(ABK[0].kurz)).toBeTruthy();
     expect(screen.getByText(ABK[0].lang)).toBeTruthy();
@@ -137,7 +137,7 @@ describe("Das Tor vor den Abkuerzungen", () => {
     const nutzer = userEvent.setup({ delay: null });
     render(<App />);
     await zumGlossar(nutzer);
-    await nutzer.click(reiter().getByRole("button", { name: /Abkürzungen/ }));
+    await nutzer.click(reiter().getByRole("button", { name: /^Abkürzungen \(/ }));
 
     const ziel = ABK.find((a) => a.lang.length > 8)!;
     await nutzer.type(screen.getByLabelText("Abkürzung suchen"), ziel.lang);
@@ -153,7 +153,7 @@ describe("Das Tor vor den Abkuerzungen", () => {
     await nutzer.type(screen.getByLabelText("Begriff suchen"), "qqxyzqq");
     expect(screen.getByText(/Dazu steht hier nichts/)).toBeTruthy();
 
-    await nutzer.click(reiter().getByRole("button", { name: /Abkürzungen/ }));
+    await nutzer.click(reiter().getByRole("button", { name: /^Abkürzungen \(/ }));
     expect((screen.getByLabelText("Abkürzung suchen") as HTMLInputElement).value).toBe("");
     expect(screen.getByText(ABK[0].kurz)).toBeTruthy();
   });

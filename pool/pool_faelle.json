@@ -63,7 +63,7 @@
         "paare": [
           [
             "Einzelplatzlizenz",
-            "An einen Arbeitsplatz gebunden und nicht auf andere Rechner übertragbar"
+            "Gilt für genau einen Arbeitsplatz, jeder weitere Rechner braucht eine eigene Lizenz"
           ],
           [
             "Concurrent-User-Lizenz",
@@ -83,7 +83,7 @@
           ]
         ],
         "erklaerungKurz": "Lizenzmodelle unterscheiden sich darin, woran das Nutzungsrecht hängt: an einem Arbeitsplatz, an der Zahl gleichzeitiger Nutzer, an einer laufenden Zahlung, an einer Offenlegungspflicht oder an einem Gerät.",
-        "erklaerungLang": "Für die Werkstatt sind zwölf Plätze zu versorgen, an denen selten alle gleichzeitig arbeiten – eine Concurrent-User-Lizenz über sechs Plätze ist dann günstiger als zwölf Einzelplatzlizenzen. Zwei Punkte werden in der Prüfung regelmäßig verwechselt. Erstens: Die GPL bedeutet NICHT kostenlos. GPL-Software darf verkauft werden; frei ist der Quellcode, nicht der Preis. Zweitens: Die Offenlegungspflicht greift bei der WEITERGABE einer geänderten Fassung. Wer GPL-Software nur im eigenen Betrieb anpasst und nicht weitergibt, muss nichts veröffentlichen. Die Subskription verschiebt die Kosten vom einmaligen Kauf in einen laufenden Aufwand – planbar, aber ohne dauerhaftes Nutzungsrecht.",
+        "erklaerungLang": "Für die Werkstatt sind zwölf Plätze zu versorgen, an denen selten alle gleichzeitig arbeiten – eine Concurrent-User-Lizenz für sechs gleichzeitige Nutzer kann dann günstiger sein als zwölf Einzelplatzlizenzen. Zwei Punkte werden in der Prüfung regelmäßig verwechselt. Erstens: Die GPL bedeutet NICHT kostenlos. GPL-Software darf verkauft werden; frei ist der Quellcode, nicht der Preis. Zweitens: Die Offenlegungspflicht greift bei der WEITERGABE einer geänderten Fassung. Wer GPL-Software nur im eigenen Betrieb anpasst und nicht weitergibt, muss nichts veröffentlichen. Die Subskription verschiebt die Kosten vom einmaligen Kauf in einen laufenden Aufwand – planbar, aber ohne dauerhaftes Nutzungsrecht. Zur OEM-Lizenz: Prüfungen erwarten „an die Hardware gebunden“; rechtlich ist der Weiterverkauf ohne Gerät in Deutschland aber erlaubt (BGH, I ZR 244/97).",
         "verweis": "Modul 04, Abschnitt 4.4 – Lizenzmodelle, GPL und Copyleft"
       },
       {
@@ -122,7 +122,7 @@
         "frage": "e) Für die Einführung der Werkstattsoftware wird ein Plan aufgestellt. Bewerten Sie die folgenden Aussagen zu Planung, Durchführung und Abschluss jeweils als wahr oder falsch.",
         "aussagen": [
           {
-            "text": "Das Exportieren und Bereinigen der bisherigen Geräteliste gehört bereits in die Planung und nicht erst in die Umstellung.",
+            "text": "Welche alten Gerätedaten übernommen und wie sie bereinigt werden, wird schon in der Planung festgelegt.",
             "wahr": true
           },
           {
@@ -143,7 +143,7 @@
           }
         ],
         "erklaerungKurz": "Planung: Anforderungen abstimmen, Altdaten vorbereiten, Schulung terminieren. Durchführung: installieren, Daten übernehmen, testen, schulen. Abschluss: Umstellung, Dokumentation, Ansprechpartner, Retrospektive. Die Sicherung der Altdaten steht VOR der Umstellung.",
-        "erklaerungLang": "Ein Einführungsplan ordnet jede Aufgabe einer Phase zu, und jede Phase hat ihre eigenen Risiken.\n• Planung: Lastenheft und Pflichtenheft abstimmen, die bisherige Geräteliste exportieren und bereinigen, Schulungstermine legen. Risiko: unvollständige Anforderungen, Terminverzug.\n• Durchführung: Software installieren, Daten übernehmen, Schnittstellen gegen die Inventarliste testen, Anwender schulen. Risiko: fehlerhafte Altdaten, Leistungsprobleme, Widerstand der Anwender.\n• Abschluss: Umstellung, Dokumentation, benannter Ansprechpartner, Retrospektive. Risiko: Ausfall im Betrieb, Datenverlust.\n• Die Sicherung der Altdaten ist die Rückfallebene für die Umstellung. Sie muss VORHER stehen, sonst schützt sie genau in dem Moment nicht, für den sie gedacht ist.\n• Eine ähnliche Oberfläche ersetzt keine Schulung: Die Abläufe dahinter ändern sich, nicht die Knöpfe.\nMerke: Jede Phase endet mit einem Meilenstein und einem Test, bevor die nächste beginnt.",
+        "erklaerungLang": "Ein Einführungsplan ordnet jede Aufgabe einer Phase zu, und jede Phase hat ihre eigenen Risiken.\n• Planung: Lastenheft und Pflichtenheft abstimmen, festlegen, welche Altdaten wie übernommen werden, Schulungstermine legen. Risiko: unvollständige Anforderungen, Terminverzug.\n• Durchführung: Software installieren, Daten übernehmen, Schnittstellen gegen die Inventarliste testen, Anwender schulen. Risiko: fehlerhafte Altdaten, Leistungsprobleme, Widerstand der Anwender.\n• Abschluss: Umstellung, Dokumentation, benannter Ansprechpartner, Retrospektive. Risiko: Ausfall im Betrieb, Datenverlust.\n• Die Sicherung der Altdaten ist die Rückfallebene für die Umstellung. Sie muss VORHER stehen, sonst schützt sie genau in dem Moment nicht, für den sie gedacht ist.\n• Eine ähnliche Oberfläche ersetzt keine Schulung: Die Abläufe dahinter ändern sich, nicht die Knöpfe.\nMerke: Jede Phase endet mit einem Meilenstein und einem Test, bevor die nächste beginnt.",
         "verweis": "Modul 01, Abschnitt 1.1 – Projektphasen: Wasserfallmodell vs. Scrum"
       }
     ]
@@ -261,13 +261,13 @@
           "Umgekehrt: Die Verfügungsgewalt ist eingeschränkt. Der Leasingnehmer ist nicht Eigentümer; Umbauten und vorzeitige Rückgabe sind vertraglich geregelt."
         ],
         "erklaerungKurz": "Für Leasing sprechen Planbarkeit, Liquidität und der einfache Gerätewechsel. Dagegen sprechen höhere Gesamtkosten und weniger Verfügungsgewalt. Der Kauf bringt Eigentum, Abschreibung und in der Regel niedrigere Gesamtkosten.",
-        "erklaerungLang": "Die Entscheidung hängt an drei Fragen.\n• Wie lange wird genutzt? Wer sechs Jahre plant, fährt mit dem Kauf meist günstiger; wer alle drei Jahre wechseln will, mit Leasing.\n• Wie steht es um die Liquidität? Der Kauf bindet auf einen Schlag Kapital, das Leasing verteilt die Belastung gleichmäßig – genau das ist sein Planbarkeitsvorteil, nicht der des Kaufs.\n• Wie wird gebucht? Beim Kauf wird das Gerät aktiviert und über die betriebsgewöhnliche Nutzungsdauer abgeschrieben; beim Operating-Leasing bleibt es beim Leasinggeber in der Bilanz, und die Rate ist beim Leasingnehmer sofort in voller Höhe Aufwand.\nFür die zwölf Schulungsnotebooks mit sechs Jahren geplanter Nutzung spricht deshalb mehr für den Kauf – die Frage nach den Leasingargumenten prüft, ob die Vorteile der jeweils anderen Seite zugeordnet werden können.",
+        "erklaerungLang": "Die Entscheidung hängt an drei Fragen.\n• Wie lange wird genutzt? Wer sechs Jahre plant, fährt mit dem Kauf meist günstiger; wer alle drei Jahre wechseln will, hat es mit Leasing einfacher, zahlt in der Summe aber meist mehr.\n• Wie steht es um die Liquidität? Der Kauf bindet auf einen Schlag Kapital, das Leasing verteilt die Belastung gleichmäßig – genau das ist sein Planbarkeitsvorteil, nicht der des Kaufs.\n• Wie wird gebucht? Beim Kauf wird das Gerät aktiviert und über die betriebsgewöhnliche Nutzungsdauer abgeschrieben; beim Operating-Leasing bleibt es beim Leasinggeber in der Bilanz, und die Rate ist beim Leasingnehmer sofort in voller Höhe Aufwand.\nFür die zwölf Schulungsnotebooks mit sechs Jahren geplanter Nutzung spricht deshalb mehr für den Kauf – die Frage nach den Leasingargumenten prüft, ob die Vorteile der jeweils anderen Seite zugeordnet werden können.",
         "verweis": "Modul 03, Abschnitt 3.4 – Kauf, Leasing und Erwerbsmodelle"
       },
       {
         "typ": "mc",
         "schwierigkeit": 2,
-        "frage": "e) Die Werkstatt bekommt einen eigenen Adressbereich im internen Firmennetz. Anzuschließen sind zwölf Notebooks, ein Drucker, zwei Kameras und der Verteiler; dazu soll Reserve bleiben. Welcher Adressbereich ist dafür geeignet?",
+        "frage": "e) Die Werkstatt bekommt einen eigenen Adressbereich im internen Firmennetz. Anzuschließen sind zwölf Notebooks, ein Drucker, zwei Kameras und das aktive Gerät im Verteiler (für seine Verwaltung); dazu soll Reserve bleiben. Welcher Adressbereich ist dafür geeignet?",
         "optionen": [
           "192.168.40.0/24 – privater Bereich nach RFC 1918 mit 254 nutzbaren Adressen",
           "172.32.40.0/24 – privater Bereich nach RFC 1918 mit 254 nutzbaren Adressen",
@@ -282,7 +282,7 @@
           "127.0.0.0/8 ist für Loopback reserviert – 127.x.x.x meint immer den eigenen Rechner und lässt sich keinem Gerät im Netz zuweisen."
         ],
         "erklaerungKurz": "Im internen Netz nimmt man einen privaten Bereich nach RFC 1918 (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16). 192.168.40.0/24 liegt darin und bietet 254 nutzbare Adressen – genug für 16 Geräte plus Reserve.",
-        "erklaerungLang": "Bedarf: 12 Notebooks + 1 Drucker + 2 Kameras + 1 Verteiler = 16 Geräte.\nIm internen Netz verwendet man private Adressen nach RFC 1918: 10.0.0.0/8, 172.16.0.0/12 (172.16 bis 172.31) und 192.168.0.0/16. Sie werden im Internet nicht weitergeleitet und dürfen in jedem Betrieb frei verwendet werden.\n192.168.40.0/24 liegt im privaten Bereich. Ein /24 hat 256 Adressen, davon 254 nutzbar – die Netzadresse und die Broadcastadresse fallen weg. 16 sind belegt, der Rest ist Reserve.\nDie Fallen: 172.32.x.x liegt knapp außerhalb von 172.16.0.0/12 und ist öffentlich; 169.254.x.x ist APIPA (Selbstzuweisung ohne DHCP); 127.x.x.x ist Loopback.\nMerke: Erst prüfen, ob der Bereich privat ist, dann, ob genug Adressen bleiben.",
+        "erklaerungLang": "Bedarf: 12 Notebooks + 1 Drucker + 2 Kameras + 1 Switch (Verwaltungsadresse) = 16 Adressen.\nIm internen Netz verwendet man private Adressen nach RFC 1918: 10.0.0.0/8, 172.16.0.0/12 (172.16 bis 172.31) und 192.168.0.0/16. Sie werden im Internet nicht weitergeleitet und dürfen in jedem Betrieb frei verwendet werden.\n192.168.40.0/24 liegt im privaten Bereich. Ein /24 hat 256 Adressen, davon 254 nutzbar – die Netzadresse und die Broadcastadresse fallen weg. 16 sind belegt, der Rest ist Reserve.\nDie Fallen: 172.32.x.x liegt knapp außerhalb von 172.16.0.0/12 und ist öffentlich; 169.254.x.x ist APIPA (Selbstzuweisung ohne DHCP); 127.x.x.x ist Loopback.\nMerke: Erst prüfen, ob der Bereich privat ist, dann, ob genug Adressen bleiben.",
         "verweis": "Modul 04, Abschnitt 4.1 – IP-Adressierung: Aufbau, Klassen und private Bereiche"
       }
     ]
@@ -343,7 +343,7 @@
           ]
         ],
         "erklaerungKurz": "Verschlüsselung und Mehr-Faktor-Anmeldung schützen die Vertraulichkeit, Prüfsummen die Integrität, Sicherungen die Verfügbarkeit. Protokolle gehören zur Zurechenbarkeit – sie weisen nach, WER etwas getan hat.",
-        "erklaerungLang": "Die drei klassischen Schutzziele sind Vertraulichkeit, Integrität und Verfügbarkeit. In der Praxis kommt ein viertes hinzu, das in der Prüfung gern mit der Integrität verwechselt wird: die Zurechenbarkeit.\n• Vertraulichkeit heißt: Nur Berechtigte sehen die Daten. Mittel sind Verschlüsselung, Zugriffsrechte und starke Anmeldeverfahren.\n• Integrität heißt: Die Daten sind unverändert. Mittel sind Prüfsummen, Hashwerte und digitale Signaturen – sie machen eine Veränderung SICHTBAR.\n• Verfügbarkeit heißt: Die Daten sind da, wenn man sie braucht. Mittel sind Sicherungen, Redundanz und Notfallpläne.\n• Zurechenbarkeit heißt: Eine Handlung lässt sich einer Person zuordnen. Mittel sind Protokolle, persönliche Konten und Zeitstempel.\nEin Protokoll sagt nichts darüber, ob eine Datei verändert wurde – es sagt, wer angemeldet war. Deshalb ist es Zurechenbarkeit und nicht Integrität.",
+        "erklaerungLang": "Die drei klassischen Schutzziele sind Vertraulichkeit, Integrität und Verfügbarkeit. In der Praxis kommt ein weiteres hinzu, das in der Prüfung gern mit der Integrität verwechselt wird: die Zurechenbarkeit.\n• Vertraulichkeit heißt: Nur Berechtigte sehen die Daten. Mittel sind Verschlüsselung, Zugriffsrechte und starke Anmeldeverfahren.\n• Integrität heißt: Die Daten sind unverändert. Mittel sind Prüfsummen, Hashwerte und digitale Signaturen – sie machen eine Veränderung SICHTBAR.\n• Verfügbarkeit heißt: Die Daten sind da, wenn man sie braucht. Mittel sind Sicherungen, Redundanz und Notfallpläne.\n• Zurechenbarkeit heißt: Eine Handlung lässt sich einer Person zuordnen. Mittel sind Protokolle, persönliche Konten und Zeitstempel.\nEin Protokoll sagt nichts darüber, ob eine Datei verändert wurde – es sagt, wer angemeldet war. Deshalb ist es Zurechenbarkeit und nicht Integrität.",
         "verweis": "Modul 06, Abschnitt 6.1 – Schutzziele und technische Maßnahmen"
       },
       {
@@ -373,7 +373,7 @@
           }
         ],
         "erklaerungKurz": "Melden ohne unangemessene Verzögerung, Richtwert 72 Stunden ab Bekanntwerden. Betroffene benachrichtigen, wenn ein hohes Risiko besteht – bei verschlüsselten Daten kann das entfallen. Dokumentiert wird jeder Vorfall.",
-        "erklaerungLang": "Ein verlorenes Gerät ist kein Bagatellfall: Sobald personenbezogene Daten betroffen sind, greift die Kette der Pflichten.\n• Der Begriff: Nach Artikel 4 Nummer 12 DSGVO ist schon der Verlust personenbezogener Daten eine Verletzung ihres Schutzes – ein nachgewiesener Missbrauch ist nicht nötig.\n• Meldung nach Artikel 33 DSGVO: ohne unangemessene Verzögerung, als Richtwert binnen 72 Stunden ab Bekanntwerden – nicht ab Abschluss der Untersuchung. Wer später meldet, muss die Verzögerung begründen. Eine unvollständige Meldung darf nachgereicht werden.\n• Benachrichtigung der Betroffenen nach Artikel 34 DSGVO: nötig bei voraussichtlich hohem Risiko. Nach Absatz 3 Buchstabe a entfällt sie, wenn die Daten durch geeignete Maßnahmen – ausdrücklich genannt: Verschlüsselung – für Unbefugte unzugänglich sind. Genau das ist der wirtschaftliche Wert der Verschlüsselung.\n• Dokumentation nach Artikel 33 Absatz 5 DSGVO: JEDER Vorfall wird festgehalten, mit Art, Umfang, Folgen und ergriffenen Maßnahmen – auch wenn am Ende keine Meldung nötig war. Das ist die Nachweispflicht gegenüber der Aufsicht.\nMerke: Melden, benachrichtigen, dokumentieren – die drei Pflichten hängen nicht voneinander ab.",
+        "erklaerungLang": "Ein verlorenes Gerät ist kein Bagatellfall: Sobald personenbezogene Daten betroffen sind, greift die Kette der Pflichten.\n• Der Begriff: Nach Artikel 4 Nummer 12 DSGVO ist schon der Verlust personenbezogener Daten eine Verletzung ihres Schutzes – ein nachgewiesener Missbrauch ist nicht nötig.\n• Meldung nach Artikel 33 DSGVO: ohne unangemessene Verzögerung, als Richtwert binnen 72 Stunden ab Bekanntwerden – nicht ab Abschluss der Untersuchung. Wer später meldet, muss die Verzögerung begründen. Fehlende Angaben dürfen nachgereicht werden. Die Meldung entfällt nur, wenn voraussichtlich kein Risiko für die Betroffenen besteht.\n• Benachrichtigung der Betroffenen nach Artikel 34 DSGVO: nötig bei voraussichtlich hohem Risiko. Nach Absatz 3 Buchstabe a entfällt sie, wenn die Daten durch geeignete Maßnahmen – ausdrücklich genannt: Verschlüsselung – für Unbefugte unzugänglich sind. Genau das ist der wirtschaftliche Wert der Verschlüsselung.\n• Dokumentation nach Artikel 33 Absatz 5 DSGVO: JEDER Vorfall wird festgehalten, mit Art, Umfang, Folgen und ergriffenen Maßnahmen – auch wenn am Ende keine Meldung nötig war. Das ist die Nachweispflicht gegenüber der Aufsicht.\nMerke: Melden, benachrichtigen, dokumentieren – die drei Pflichten hängen nicht voneinander ab.",
         "verweis": "Modul 06, Abschnitt 6.1 – Meldepflichten nach der DSGVO"
       },
       {
@@ -447,7 +447,7 @@
       {
         "typ": "mc",
         "schwierigkeit": 2,
-        "frage": "a) Ihre Ausbilderin fragt, woran man erkennt, dass es sich hier tatsächlich um ein Projekt handelt und nicht um Tagesgeschäft. Welche Begründung trifft zu?",
+        "frage": "a) Die Ausbildungsleitung fragt, woran man erkennt, dass es sich hier tatsächlich um ein Projekt handelt und nicht um Tagesgeschäft. Welche Begründung trifft zu?",
         "optionen": [
           "Der Auftrag ist einmalig, zeitlich befristet, hat ein klares Ziel sowie begrenzte Ressourcen und ist fachübergreifend – das sind typische Projektmerkmale",
           "Es handelt sich um ein Projekt, weil mehr als zehn Arbeitsplätze betroffen sind; unterhalb dieser Grenze spricht man vom laufenden Tagesgeschäft der Fachabteilung",
@@ -490,7 +490,7 @@
           }
         ],
         "erklaerungKurz": "In der Vorwärtsrechnung gilt FEZ = FAZ + Dauer. Ein Vorgang ohne Puffer (GP = 0) liegt auf dem kritischen Weg: Jede Verzögerung dort verschiebt den Projektendtermin.",
-        "erklaerungLang": "Der Netzplan wird in zwei Richtungen gerechnet. Die Vorwärtsrechnung ermittelt die frühesten Zeitpunkte: FAZ ist der früheste Anfangszeitpunkt, FEZ = FAZ + Dauer der früheste Endzeitpunkt. Die Rückwärtsrechnung liefert die spätesten Zeitpunkte SAZ und SEZ. Aus beiden ergibt sich der Gesamtpuffer GP = SAZ − FAZ (gleichwertig SEZ − FEZ). Vorgänge mit GP = 0 haben keinen zeitlichen Spielraum und bilden zusammen den kritischen Weg, der die Gesamtprojektdauer bestimmt. Für die Werkstatt heißt das: Verzögert sich ein Vorgang auf dem kritischen Weg, ist der 1. September nicht mehr zu halten.",
+        "erklaerungLang": "Der Netzplan wird in zwei Richtungen gerechnet. Die Vorwärtsrechnung ermittelt die frühesten Zeitpunkte: FAZ ist der früheste Anfangszeitpunkt, FEZ = FAZ + Dauer der früheste Endzeitpunkt. Die Rückwärtsrechnung liefert die spätesten Zeitpunkte SAZ und SEZ. Aus beiden ergibt sich der Gesamtpuffer GP = SAZ − FAZ (gleichwertig SEZ − FEZ). Vorgänge mit GP = 0 haben keinen zeitlichen Spielraum und bilden zusammen den kritischen Weg, der die Gesamtprojektdauer bestimmt. Für die Werkstatt heißt das: Verzögert sich ein Vorgang auf dem kritischen Weg, verschiebt sich das Projektende, und der 1. September ist in Gefahr.",
         "verweis": "Modul 01, Abschnitt 1.1 – Netzplan-Parameter"
       },
       {
@@ -499,10 +499,11 @@
         "frage": "c) Welche der folgenden Punkte sind echte Projektrisiken, die Sie in die Risikoanalyse aufnehmen sollten? (Mehrere Antworten richtig)",
         "optionen": [
           "Die bestellten Rechner werden wegen Lieferengpässen erst nach dem 1. September geliefert",
-          "Die Elektroinstallation der Werkstatt ist noch nicht abgenommen, sodass die Netzwerkverkabelung nicht beginnen kann",
-          "Die Schulungssoftware benötigt eine Lizenzform, die im Budget nicht eingeplant wurde",
+          "Die Abnahme der Elektroinstallation verzögert sich, sodass die Netzwerkverkabelung nicht rechtzeitig beginnen kann",
+          "Für die Schulungssoftware wird eine Lizenzform nötig, die im Budget nicht eingeplant ist",
           "Der zuständige Kollege fällt während der Hauptarbeitsphase längere Zeit aus und niemand ist eingearbeitet",
-          "Die Ausbildungswerkstatt wird von der Geschäftsführung als wichtig eingestuft"
+          "Die Ausbildungswerkstatt wird von der Geschäftsführung als wichtig eingestuft",
+          "Der Ausbildungsbeginn am 1. September steht als Endtermin fest"
         ],
         "loesungIndizes": [
           0,
@@ -515,7 +516,8 @@
           "",
           "",
           "",
-          "Eine hohe Bedeutung des Vorhabens ist kein Risiko, sondern eine Rahmenbedingung. Ein Risiko ist ein unsicheres Ereignis, das das Projektziel gefährden könnte."
+          "Eine hohe Bedeutung des Vorhabens ist kein Risiko, sondern eine Rahmenbedingung. Ein Risiko ist ein unsicheres Ereignis, das das Projektziel gefährden könnte.",
+          "Ein fester Termin ist eine bekannte Rahmenbedingung. Ein Risiko wäre erst ein unsicheres Ereignis, das ihn gefährdet."
         ],
         "erklaerungKurz": "Ein Risiko ist ein mögliches künftiges Ereignis mit negativer Auswirkung auf Termin, Kosten oder Qualität. Lieferverzug, Abhängigkeit von Vorgewerken, unklare Lizenzkosten und Personalausfall erfüllen das; die Wichtigkeit des Projekts an sich nicht.",
         "erklaerungLang": "In der Risikoanalyse werden mögliche Störereignisse gesammelt und nach Eintrittswahrscheinlichkeit und Schadenshöhe bewertet; aus dem Produkt beider ergibt sich die Priorität. Für jedes relevante Risiko wird eine Maßnahme festgelegt – vermeiden, vermindern, übertragen oder bewusst tragen. Lieferverzug lässt sich etwa durch frühzeitige Bestellung und Pufferzeiten vermindern, der Personalausfall durch eine eingearbeitete Vertretung. Die strategische Bedeutung des Projekts ist dagegen eine Rahmenbedingung: Sie beeinflusst die Priorisierung von Ressourcen, ist aber selbst kein unsicheres Ereignis.",
@@ -524,7 +526,7 @@
       {
         "typ": "mtf",
         "schwierigkeit": 2,
-        "frage": "d) Die Ausbildungsleitung schlägt vor, das Vorhaben agil nach Scrum abzuwickeln. Bewerte die folgenden Aussagen jeweils als wahr oder falsch.",
+        "frage": "d) Die Ausbildungsleitung schlägt vor, das Vorhaben agil nach Scrum abzuwickeln. Bewerten Sie die folgenden Aussagen jeweils als wahr oder falsch.",
         "aussagen": [
           {
             "text": "Im Wasserfallmodell werden die Phasen nacheinander durchlaufen; eine Phase beginnt erst, wenn die vorherige abgeschlossen ist.",
@@ -568,7 +570,7 @@
           "„Deutlich verbessert“ und „zufriedener“ sind nicht messbar und es fehlt ein Termin.",
           "Ohne feste Stückzahl und ohne Termin ist das Ziel weder spezifisch noch messbar noch terminiert."
         ],
-        "erklaerungKurz": "SMART verlangt Ziele, die spezifisch, messbar, attraktiv/akzeptiert, realistisch und terminiert sind. Nur die erste Formulierung nennt eine konkrete Stückzahl, ein überprüfbares Ergebnis, eine Budgetgrenze und einen festen Termin.",
+        "erklaerungKurz": "SMART verlangt Ziele, die spezifisch, messbar, attraktiv/akzeptiert, realistisch und terminiert sind. Nur das Ziel mit den zwölf betriebsbereiten Arbeitsplätzen nennt eine konkrete Stückzahl, ein überprüfbares Ergebnis, eine Budgetgrenze und einen festen Termin.",
         "erklaerungLang": "SMART ist eine Prüfregel für Zielformulierungen. Spezifisch: Was genau soll erreicht werden (zwölf Arbeitsplätze, betriebsbereit, im Netz erreichbar)? Messbar: Woran wird der Erfolg festgestellt (Stückzahl, Budgeteinhaltung)? Attraktiv beziehungsweise akzeptiert: Tragen die Beteiligten das Ziel mit? Realistisch: Ist es mit den vorhandenen Mitteln erreichbar? Terminiert: Bis wann (31.08.)? Unscharfe Ziele wie „möglichst bald“ oder „deutlich verbessert“ lassen sich am Projektende nicht überprüfen und taugen daher nicht als Abnahmemaßstab.",
         "verweis": "Modul 01, Abschnitt 1.1 – SMART-Prinzip für Ziele"
       }
@@ -634,7 +636,7 @@
       {
         "typ": "mtf",
         "schwierigkeit": 2,
-        "frage": "c) Bewerte die folgenden Aussagen zu Rabatt und Skonto jeweils als wahr oder falsch.",
+        "frage": "c) Bewerten Sie die folgenden Aussagen zu Rabatt und Skonto jeweils als wahr oder falsch.",
         "aussagen": [
           {
             "text": "Skonto wird vom bereits um den Rabatt verminderten Betrag berechnet, nicht vom Listenpreis.",
@@ -657,7 +659,7 @@
             "wahr": false
           }
         ],
-        "erklaerungKurz": "Rabatt und Skonto werden nacheinander auf jeweils den verbliebenen Betrag angewendet. Ein Addieren der Prozentsätze führt zu einem zu niedrigen Ergebnis, weil das Skonto sonst auch auf den bereits rabattierten Teil gewährt würde.",
+        "erklaerungKurz": "Rabatt und Skonto werden nacheinander auf jeweils den verbliebenen Betrag angewendet. Ein Addieren der Prozentsätze führt zu einem zu niedrigen Ergebnis, weil das Skonto dann auch auf den schon abgezogenen Rabattbetrag gerechnet würde.",
         "erklaerungLang": "Prozentsätze, die auf unterschiedliche Grundwerte wirken, dürfen nicht addiert werden. Der Rabatt bezieht sich auf den Listeneinkaufspreis, das Skonto dagegen auf den Zieleinkaufspreis, also auf den bereits geminderten Betrag. Im Beispiel: 15 % von 1.200,00 € sind 180,00 €, aber 2 % Skonto sind nur 20,40 € (von 1.020,00 €) und nicht 24,00 € (von 1.200,00 €). Die Differenz von 3,60 € je Gerät summiert sich bei zwölf Geräten bereits auf 43,20 €. Bezugskosten werden hinzugerechnet, weil sie den Einkauf tatsächlich verteuern.\nEin letzter Punkt wird oft übersehen: Skonto wird nur auf den Warenwert gewährt, nicht auf die Bezugskosten. Deshalb steht im Schema erst der Skontoabzug und danach die Addition von Fracht und Verpackung – die Reihenfolge ist keine Formsache, sie verändert das Ergebnis.",
         "verweis": "Modul 02, Abschnitt 2.1 – Rabatt, Skonto, Bezugskosten"
       },
@@ -670,7 +672,8 @@
           "Für jedes Kriterium wird je Anbieter eine Punktzahl vergeben und mit der Gewichtung multipliziert",
           "Die Nutzwertanalyse erlaubt es, auch nicht-monetäre Kriterien wie Lieferzeit oder Servicequalität einzubeziehen",
           "Den Zuschlag erhält das Angebot mit der höchsten gewichteten Gesamtpunktzahl",
-          "Die Nutzwertanalyse liefert ein objektives Ergebnis, das unabhängig von den gewählten Gewichtungen ist"
+          "Die Nutzwertanalyse liefert ein objektives Ergebnis, das unabhängig von den gewählten Gewichtungen ist",
+          "Der Anschaffungspreis darf nicht als Kriterium eingehen, weil er in Euro gemessen wird"
         ],
         "loesungIndizes": [
           0,
@@ -683,7 +686,8 @@
           "",
           "",
           "",
-          "Das Ergebnis hängt unmittelbar von der Wahl und Gewichtung der Kriterien ab. Die Nutzwertanalyse macht die Entscheidung nachvollziehbar, aber nicht objektiv im strengen Sinn."
+          "Das Ergebnis hängt unmittelbar von der Wahl und Gewichtung der Kriterien ab. Die Nutzwertanalyse macht die Entscheidung nachvollziehbar, aber nicht objektiv im strengen Sinn.",
+          "Der Preis darf ein Kriterium sein. Er wird wie alle anderen in Punkte umgerechnet und gewichtet."
         ],
         "erklaerungKurz": "Die Nutzwertanalyse macht eine Entscheidung mit mehreren, auch nicht in Euro messbaren Kriterien nachvollziehbar: Kriterien festlegen, gewichten, je Anbieter Punkte vergeben, Punkte mal Gewicht summieren. Objektiv ist sie dadurch nicht – Auswahl und Gewichtung bleiben Ermessensentscheidungen.",
         "erklaerungLang": "Der Ablauf ist stets gleich: Zuerst werden die Bewertungskriterien bestimmt (etwa Preis, Lieferzeit, Service, Garantie) und mit Gewichtungen versehen, deren Summe üblicherweise 100 % ergibt. Anschließend erhält jedes Angebot je Kriterium eine Punktzahl auf einer einheitlichen Skala. Punktzahl mal Gewichtung ergibt den Teilnutzen, die Summe aller Teilnutzen den Gesamtnutzwert. Das höchste Ergebnis gewinnt. Wichtig für die Prüfung: Die Methode strukturiert die Entscheidung und macht sie begründbar, verlagert die Subjektivität aber in die Festlegung der Gewichte – wer den Preis mit 70 % gewichtet, erhält ein anderes Ergebnis als bei 30 %. Deshalb müssen Kriterien und Gewichte vor der Bewertung feststehen.",
@@ -696,7 +700,7 @@
         "optionen": [
           "Der Mehrpreis von 300,00 € für alle zwölf Geräte ist den Ausfallkosten gegenüberzustellen, die entstehen, wenn Schulungsplätze mehrere Tage nicht nutzbar sind",
           "Das günstigste Angebot ist immer zu wählen, weil der Einkauf ausschließlich nach dem niedrigsten Preis zu entscheiden hat",
-          "Der Servicevertrag ist unerheblich, da die gesetzliche Gewährleistung ohnehin zwei Jahre läuft und damit auch eine Reparatur binnen weniger Arbeitstage einschließt",
+          "Der Servicevertrag ist unerheblich; die gesetzliche Gewährleistung läuft ohnehin zwei Jahre und schließt auch eine Reparatur binnen weniger Arbeitstage mit ein",
           "Da beide Angebote technisch gleichwertig sind, sollte per Losentscheid entschieden werden"
         ],
         "loesungIndex": 0,
@@ -725,7 +729,7 @@
         "schwierigkeit": 2,
         "frage": "a) Sie wollen den Vorfall nach dem PDCA-Zyklus aufarbeiten. Welche Zuordnung ist richtig?",
         "optionen": [
-          "Plan = Maßnahme planen, Do = umsetzen (zunächst im Kleinen), Check = Wirkung überprüfen, Act = bei Erfolg dauerhaft als Standard festschreiben",
+          "Plan = Maßnahme planen, Do = zunächst im Kleinen umsetzen, Check = Wirkung überprüfen, Act = bei Erfolg dauerhaft als Standard festschreiben",
           "Plan = den Fehler dokumentieren, Do = ihn an die Leitung melden, Check = die Schuldigen ermitteln, Act = arbeitsrechtliche Konsequenzen aussprechen",
           "Plan = Budget festlegen, Do = beschaffen, Check = Rechnung prüfen, Act = bezahlen",
           "Plan = testen, Do = planen, Check = standardisieren, Act = umsetzen"
@@ -744,14 +748,14 @@
       {
         "typ": "mtf",
         "schwierigkeit": 2,
-        "frage": "b) Bewerte die folgenden Aussagen zum Testprotokoll jeweils als wahr oder falsch.",
+        "frage": "b) Bewerten Sie die folgenden Aussagen zum Testprotokoll jeweils als wahr oder falsch.",
         "aussagen": [
           {
             "text": "Ein Testprotokoll hält fest, welcher Testfall mit welchem Ergebnis wann und von wem durchgeführt wurde.",
             "wahr": true
           },
           {
-            "text": "Zu einem Testfall gehören die Vorbedingungen, die Eingaben, das erwartete Ergebnis und das tatsächliche Ergebnis.",
+            "text": "Zu einem Testfall gehören die Vorbedingungen, die Eingaben und das erwartete Ergebnis.",
             "wahr": true
           },
           {
@@ -780,7 +784,8 @@
           "Erstellung und Pflege einer Testfallsammlung für den Rollout",
           "Durchführung der Funktionstests vor der Auslieferung an die Werkstatt",
           "Nacharbeit an den fehlerhaft ausgerollten Geräten nach der Meldung der Auszubildenden",
-          "Qualitätsplanung vor Beginn des Rollouts"
+          "Qualitätsplanung vor Beginn des Rollouts",
+          "Gutschrift an die Werkstatt für die ausgefallene Ausbildungszeit"
         ],
         "loesungIndizes": [
           0,
@@ -793,7 +798,8 @@
           "",
           "",
           "Nacharbeit nach dem Auftreten des Fehlers gehört zu den Fehlerkosten, nicht zu Verhütungs- oder Prüfkosten.",
-          ""
+          "",
+          "Die Gutschrift ist eine Folge des bereits eingetretenen Fehlers und gehört zu den Fehlerkosten."
         ],
         "erklaerungKurz": "Fehlerverhütungskosten (Schulung, Qualitätsplanung, Testfallpflege) und Prüfkosten (die eigentliche Testdurchführung) fallen an, bevor ein Fehler wirksam wird. Nacharbeit nach dem Auftreten des Fehlers zählt dagegen zu den Fehlerkosten.",
         "erklaerungLang": "Die Qualitätskosten werden klassisch in drei Gruppen eingeteilt. Fehlerverhütungskosten entstehen vorbeugend: Qualitätsplanung, Schulung, Prozessverbesserung, Aufbau von Testfällen. Prüfkosten entstehen durch die Kontrolle selbst: Testdurchführung, Abnahmeprüfungen, Prüfmittel. Fehlerkosten entstehen, wenn ein Fehler bereits eingetreten ist – intern, wenn er vor der Auslieferung entdeckt wird (Nacharbeit, Ausschuss), extern, wenn er den Kunden erreicht (Gewährleistung, Imageschaden). Der Grundgedanke: Investitionen in Verhütung und Prüfung senken die deutlich teureren Fehlerkosten. Im Beispiel wären wenige Stunden Testaufwand günstiger gewesen als die Nacharbeit an mehreren Geräten plus ausgefallene Ausbildungszeit.",
@@ -830,7 +836,7 @@
       {
         "typ": "mc",
         "schwierigkeit": 3,
-        "frage": "e) Als Sofortmaßnahme wollen Sie verhindern, dass sich der Fehler beim nächsten Rollout wiederholt. Welches Vorgehen entspricht dem KVP-Gedanken am besten?",
+        "frage": "e) Sie wollen verhindern, dass sich der Fehler beim nächsten Rollout wiederholt. Welches Vorgehen entspricht dem KVP-Gedanken am besten?",
         "optionen": [
           "Ursache des fehlgeschlagenen Software-Starts ermitteln, das Image korrigieren, einen Testfall dafür in die Rollout-Checkliste aufnehmen und die Checkliste verbindlich machen",
           "Die betroffenen Geräte einzeln von Hand nachinstallieren, den davon betroffenen Auszubildenden kurz Bescheid geben und den Vorfall anschließend im Protokoll als erledigt abhaken",
@@ -861,9 +867,9 @@
       {
         "typ": "mc",
         "schwierigkeit": 3,
-        "frage": "a) Wie sind die beiden Leistungen vertraglich einzuordnen: die einmalige Installation des Netzwerks und die anschließende laufende Betreuung?",
+        "frage": "a) Wie sind die beiden Leistungen vertraglich einzuordnen: die einmalige Installation des Netzwerks und die anschließende laufende Betreuung, bei der der Dienstleister jeden Monat eine vereinbarte Zahl an Arbeitsstunden leistet, ohne für einen bestimmten Erfolg einzustehen?",
         "optionen": [
-          "Die Installation ist ein Werkvertrag (geschuldet ist der Erfolg), die laufende Betreuung ein Dienstvertrag (geschuldet ist das Tätigwerden)",
+          "Die Installation ist ein Werkvertrag, weil der Erfolg geschuldet ist; die Betreuung ein Dienstvertrag, weil die Tätigkeit geschuldet ist",
           "Beide Leistungen sind Werkverträge, weil in beiden Fällen ein funktionierendes Netzwerk geschuldet wird",
           "Beide Leistungen sind Dienstverträge, weil der Dienstleister in beiden Fällen allein seine Arbeitskraft und sein Fachwissen zur Verfügung stellt",
           "Die Installation ist ein Kaufvertrag, weil Hardware geliefert wird; die Betreuung ist ein Werkvertrag"
@@ -871,12 +877,12 @@
         "loesungIndex": 0,
         "distraktorErklaerungen": [
           "",
-          "Bei der laufenden Betreuung wird kein bestimmter Erfolg geschuldet – niemand kann garantieren, dass keine Störung auftritt.",
+          "Bei der laufenden Betreuung sind die vereinbarten Arbeitsstunden geschuldet, kein bestimmter Erfolg.",
           "Bei der Installation wird sehr wohl ein Erfolg geschuldet: ein funktionsfähiges Netzwerk. Das ist das Kennzeichen des Werkvertrags.",
           "Zwar wird auch Hardware geliefert, der Schwerpunkt der Installationsleistung liegt aber auf der Herstellung eines funktionsfähigen Werks."
         ],
-        "erklaerungKurz": "Beim Werkvertrag (§ 631 BGB) wird ein Erfolg geschuldet, beim Dienstvertrag (§ 611 BGB) nur das Tätigwerden. Die Installation schuldet ein funktionierendes Netzwerk, die Wartung dagegen sorgfältige Betreuung – nicht die Abwesenheit jeder Störung.",
-        "erklaerungLang": "Die Abgrenzung entscheidet über Abnahme, Gewährleistung und Vergütung. Beim Werkvertrag nach § 631 BGB schuldet der Unternehmer die Herstellung des versprochenen Werks; erst mit der Abnahme wird die Vergütung fällig, und es bestehen Mängelrechte nach § 634 BGB. Beim Dienstvertrag nach § 611 BGB schuldet der Dienstverpflichtete das fachgerechte Tätigwerden, nicht dessen Erfolg; die Vergütung ist zeitabhängig, eine Abnahme gibt es nicht. Gemischte Verträge wie hier sind in der Praxis üblich und werden für jeden Leistungsteil getrennt beurteilt. Wichtig für die Prüfung: Ein SLA verändert diese Einordnung nicht, es konkretisiert lediglich die geschuldete Dienstleistungsqualität und macht sie über Kennzahlen messbar.",
+        "erklaerungKurz": "Beim Werkvertrag (§ 631 BGB) wird ein Erfolg geschuldet, beim Dienstvertrag (§ 611 BGB) nur das Tätigwerden. Die Installation schuldet ein funktionierendes Netzwerk, die Betreuung nach Stunden dagegen nur sorgfältige Arbeit – nicht die Abwesenheit jeder Störung.",
+        "erklaerungLang": "Die Abgrenzung entscheidet über Abnahme, Gewährleistung und Vergütung. Beim Werkvertrag nach § 631 BGB schuldet der Unternehmer die Herstellung des versprochenen Werks; erst mit der Abnahme wird die Vergütung fällig, und es bestehen Mängelrechte nach § 634 BGB. Beim Dienstvertrag nach § 611 BGB schuldet der Dienstverpflichtete das fachgerechte Tätigwerden, nicht dessen Erfolg; die Vergütung ist zeitabhängig, eine Abnahme gibt es nicht. Gemischte Verträge wie hier sind in der Praxis üblich und werden für jeden Leistungsteil getrennt beurteilt. Es zählt der Inhalt, nicht die Überschrift: Verspricht ein Wartungsvertrag, dass die Anlage funktionsfähig bleibt, kann er ein Werkvertrag sein. Der vorliegende Entwurf sagt zusätzlich eine Verfügbarkeit zu; vor der Unterschrift ist deshalb zu klären, ob damit ein Erfolg geschuldet sein soll. Ein SLA ist keine eigene Vertragsart, es macht die geschuldete Leistung über Kennzahlen messbar.",
         "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten"
       },
       {
@@ -892,18 +898,18 @@
         "loesungIndex": 0,
         "distraktorErklaerungen": [
           "",
-          "Das entspräche einer Verfügbarkeit von 99 %, also einem Zehntel der zugesagten Güte.",
+          "Das entspräche einer Verfügbarkeit von 99 %, also der zehnfachen Ausfallzeit.",
           "Das entspräche 99,99 % – eine Zehnerpotenz besser als zugesagt.",
           "Das ist die zulässige Ausfallzeit pro Monat bei 99,9 %, nicht pro Jahr."
         ],
         "erklaerungKurz": "8.760 h × 0,1 % = 8,76 Stunden pro Jahr. Jede weitere Neun verzehnfacht die Anforderung: 99 % sind 87,6 h, 99,99 % nur noch 52,6 Minuten im Jahr.",
-        "erklaerungLang": "Die Verfügbarkeit ist der Anteil der Zeit, in dem ein System vereinbarungsgemäß nutzbar ist. Die zulässige Ausfallzeit ergibt sich aus dem Gegenwert: Ein Jahr hat 365 × 24 = 8.760 Stunden; 100 % − 99,9 % = 0,1 % davon sind 8,76 Stunden. Zum Vergleich: 99 % erlauben 87,6 Stunden, 99,99 % nur 52,56 Minuten und 99,999 % gut fünf Minuten pro Jahr. Praktisch wichtig ist die Bezugsgröße: Bezieht sich die Zusage auf die vereinbarte Servicezeit (hier montags bis freitags 8–17 Uhr, also rund 2.350 Stunden im Jahr) statt auf das Kalenderjahr, ist dieselbe Prozentzahl deutlich weniger wert. Genau das gehört beim Prüfen eines SLA hinterfragt.",
+        "erklaerungLang": "Die Verfügbarkeit ist der Anteil der Zeit, in dem ein System vereinbarungsgemäß nutzbar ist. Die zulässige Ausfallzeit ergibt sich aus dem Gegenwert: Ein Jahr hat 365 × 24 = 8.760 Stunden; 100 % − 99,9 % = 0,1 % davon sind 8,76 Stunden. Zum Vergleich: 99 % erlauben 87,6 Stunden, 99,99 % nur 52,56 Minuten und 99,999 % gut fünf Minuten pro Jahr. Praktisch wichtig ist die Bezugsgröße: Bezieht sich die Zusage auf die vereinbarte Servicezeit (hier montags bis freitags 8–17 Uhr, also rund 2.350 Stunden im Jahr) statt auf das Kalenderjahr, sind nur rund 2,3 Stunden Ausfall erlaubt, dafür zählen Ausfälle außerhalb der Servicezeit nicht mit. Diese Bezugsgröße gehört beim Prüfen eines SLA geklärt.",
         "verweis": "Modul 07, Abschnitt 7.1 – Verfügbarkeit und Kennzahlen"
       },
       {
         "typ": "mtf",
         "schwierigkeit": 2,
-        "frage": "c) Bewerte die folgenden Aussagen zum Service Level Agreement jeweils als wahr oder falsch.",
+        "frage": "c) Bewerten Sie die folgenden Aussagen zum Service Level Agreement jeweils als wahr oder falsch.",
         "aussagen": [
           {
             "text": "Die Reaktionszeit gibt an, wie schnell mit der Bearbeitung einer gemeldeten Störung begonnen wird.",
@@ -922,7 +928,7 @@
             "wahr": false
           },
           {
-            "text": "Eine Verfügbarkeit von 99,9 % ist gleich viel wert, ob sie sich auf das Kalenderjahr oder nur auf die vereinbarte Servicezeit bezieht.",
+            "text": "Eine Verfügbarkeit von 99,9 % erlaubt gleich viele Stunden Ausfall, ob sie sich auf das Kalenderjahr oder nur auf die vereinbarte Servicezeit bezieht.",
             "wahr": false
           }
         ],
@@ -939,7 +945,8 @@
           "Die Gefahr geht auf den Auftraggeber über",
           "Die Verjährungsfrist für Mängelansprüche beginnt zu laufen",
           "Die Beweislast für das Vorliegen eines Mangels geht auf den Auftraggeber über",
-          "Sämtliche Mängelansprüche des Auftraggebers erlöschen"
+          "Sämtliche Mängelansprüche des Auftraggebers erlöschen",
+          "Der Dienstleister wird zur laufenden Wartung des Netzwerks verpflichtet"
         ],
         "loesungIndizes": [
           0,
@@ -952,10 +959,11 @@
           "",
           "",
           "",
-          "Die Mängelansprüche bleiben bestehen und verjähren erst nach Ablauf der Frist. Nur wer einen bei der Abnahme bereits bekannten Mangel nicht vorbehält, verliert insoweit Rechte (§ 640 Abs. 3 BGB)."
+          "Die Mängelansprüche bleiben bestehen und verjähren erst nach Ablauf der Frist. Nur wer einen bei der Abnahme bereits bekannten Mangel nicht vorbehält, verliert insoweit Rechte (§ 640 Abs. 3 BGB).",
+          "Eine laufende Betreuung entsteht nicht durch die Abnahme, sondern nur durch eine eigene Vereinbarung."
         ],
         "erklaerungKurz": "Die Abnahme nach § 640 BGB ist der zentrale Wendepunkt des Werkvertrags: Vergütung wird fällig (§ 641), Gefahr geht über (§ 644), die Verjährung beginnt (§ 634a) und die Beweislast kehrt sich um. Mängelansprüche erlöschen dadurch aber nicht.",
-        "erklaerungLang": "Mit der Abnahme erklärt der Besteller, das Werk als im Wesentlichen vertragsgemäß entgegenzunehmen. Vier Folgen sind prüfungsrelevant: Erstens wird die Vergütung fällig (§ 641 BGB). Zweitens geht die Leistungsgefahr auf den Besteller über (§ 644 BGB) – ein danach eintretender Zufallsschaden geht zu seinen Lasten. Drittens beginnt die Verjährungsfrist für Mängelansprüche (§ 634a BGB). Viertens muss ab der Abnahme der Besteller beweisen, dass ein Mangel vorliegt und bereits bei Abnahme vorhanden war; vorher trifft diese Last den Unternehmer. Deshalb ist ein sorgfältiges Abnahmeprotokoll so wichtig: Bekannte Mängel müssen ausdrücklich vorbehalten werden, sonst gehen die Rechte aus § 634 Nr. 1 bis 3 BGB insoweit verloren (§ 640 Abs. 3 BGB).",
+        "erklaerungLang": "Mit der Abnahme erklärt der Besteller, das Werk als im Wesentlichen vertragsgemäß entgegenzunehmen. Vier Folgen sind prüfungsrelevant: Erstens wird die Vergütung fällig (§ 641 BGB). Zweitens geht die Gefahr auf den Besteller über (§ 644 BGB) – ein danach eintretender Zufallsschaden geht zu seinen Lasten. Drittens beginnt die Verjährungsfrist für Mängelansprüche (§ 634a BGB). Viertens muss ab der Abnahme der Besteller beweisen, dass ein Mangel vorliegt und bereits bei Abnahme vorhanden war; vorher trifft diese Last den Unternehmer. Deshalb ist ein sorgfältiges Abnahmeprotokoll so wichtig: Bekannte Mängel müssen ausdrücklich vorbehalten werden, sonst gehen die Rechte aus § 634 Nr. 1 bis 3 BGB insoweit verloren (§ 640 Abs. 3 BGB).",
         "verweis": "Modul 07, Abschnitt 7.6 – Abnahme und Übergabe"
       },
       {
@@ -966,13 +974,13 @@
           "Den Mangel anzeigen und dem Dienstleister unter Fristsetzung Gelegenheit zur Nacherfüllung geben",
           "Sofort einen anderen Betrieb mit der Nacharbeit beauftragen und dessen Kosten vom Werklohn abziehen",
           "Sofort vom gesamten Vertrag zurücktreten, weil die Leistung mangelhaft ist",
-          "Den Mangel hinnehmen, da mit der Abnahme alle Ansprüche verbraucht sind"
+          "Den Mangel hinnehmen, da die Ansprüche mit der Abnahme verbraucht sind"
         ],
         "loesungIndex": 0,
         "distraktorErklaerungen": [
           "",
           "Die Selbstvornahme nach § 637 BGB setzt grundsätzlich voraus, dass zuvor erfolglos eine angemessene Frist zur Nacherfüllung gesetzt wurde.",
-          "Der Rücktritt kommt erst in Betracht, wenn die Nacherfüllung fehlgeschlagen oder unzumutbar ist; zudem wäre er bei einem unerheblichen Mangel ausgeschlossen.",
+          "Der Rücktritt kommt erst in Betracht, wenn die Frist zur Nacherfüllung erfolglos abgelaufen, die Nacherfüllung fehlgeschlagen oder unzumutbar ist; zudem wäre er bei einem unerheblichen Mangel ausgeschlossen.",
           "Die Abnahme verbraucht die Mängelansprüche nicht – sie lässt lediglich die Verjährungsfrist beginnen und kehrt die Beweislast um."
         ],
         "erklaerungKurz": "Das Gesetz gibt der Nacherfüllung den Vorrang: Erst wenn eine angemessene Frist erfolglos verstrichen ist, kommen Selbstvornahme, Minderung, Rücktritt oder Schadensersatz in Betracht.",
@@ -1006,8 +1014,8 @@
           "Access Points auf demselben Kanal teilen sich das Medium; der Durchsatz sinkt dadurch, statt zu steigen.",
           "Eine automatische Kanalwahl gibt es zwar in vielen Systemen, sie ersetzt aber keine Planung – und sie hebt die physikalische Überlappung nicht auf."
         ],
-        "erklaerungKurz": "Im 2,4-GHz-Band liegen die Kanalmitten nur 5 MHz auseinander, ein Kanal belegt aber rund 20 MHz. Nur die Kanäle 1, 6 und 11 sind daher überlappungsfrei nutzbar.",
-        "erklaerungLang": "Das 2,4-GHz-Band stellt in Europa die Kanäle 1 bis 13 bereit, deren Mittenfrequenzen jeweils 5 MHz auseinanderliegen. Da eine Übertragung mit 20 MHz Bandbreite arbeitet, überlappen sich unmittelbar benachbarte Kanäle stark. Nur bei einem Abstand von fünf Kanalnummern ist der Überlappungsbereich vernachlässigbar – daraus ergibt sich das klassische Muster 1/6/11. Benachbarte Funkzellen erhalten unterschiedliche dieser Kanäle, sodass sie sich nicht ins Gehege kommen. Access Points auf identischem Kanal stören sich zwar nicht im engeren Sinn, müssen sich das Medium aber teilen, wodurch der verfügbare Durchsatz je Zelle sinkt. In einer Halle mit vielen Geräten ist zusätzlich das 5-GHz-Band attraktiv, weil es deutlich mehr überlappungsfreie Kanäle bietet.",
+        "erklaerungKurz": "Im 2,4-GHz-Band liegen die Kanalmitten nur 5 MHz auseinander, ein Kanal belegt aber rund 20 MHz. Üblich sind deshalb die Kanäle 1, 6 und 11, sie überlappen sich nicht.",
+        "erklaerungLang": "Das 2,4-GHz-Band stellt in Europa die Kanäle 1 bis 13 bereit, deren Mittenfrequenzen jeweils 5 MHz auseinanderliegen. Da eine Übertragung mit 20 MHz Bandbreite arbeitet, überlappen sich unmittelbar benachbarte Kanäle stark. Bei einem Abstand von fünf Kanalnummern ist der Überlappungsbereich vernachlässigbar – daraus ergibt sich das klassische Muster 1/6/11. In Europa ist bei 20 MHz auch 1/5/9/13 möglich. Benachbarte Funkzellen erhalten unterschiedliche dieser Kanäle, sodass sie sich nicht ins Gehege kommen. Access Points auf identischem Kanal stören sich zwar nicht im engeren Sinn, müssen sich das Medium aber teilen, wodurch der verfügbare Durchsatz je Zelle sinkt. In einer Halle mit vielen Geräten ist zusätzlich das 5-GHz-Band attraktiv, weil es deutlich mehr überlappungsfreie Kanäle bietet.",
         "verweis": "Modul 03, Abschnitt 3.3 – WLAN-Kanalplanung"
       },
       {
@@ -1034,7 +1042,7 @@
       {
         "typ": "mtf",
         "schwierigkeit": 2,
-        "frage": "c) Bewerte die folgenden Aussagen zu den WLAN-Frequenzbändern jeweils als wahr oder falsch.",
+        "frage": "c) Bewerten Sie die folgenden Aussagen zu den WLAN-Frequenzbändern jeweils als wahr oder falsch.",
         "aussagen": [
           {
             "text": "Das 2,4-GHz-Band hat bei gleicher Sendeleistung die größere Reichweite und durchdringt Wände besser als das 5-GHz-Band.",
@@ -1058,19 +1066,20 @@
           }
         ],
         "erklaerungKurz": "Niedrigere Frequenzen reichen weiter und durchdringen Hindernisse besser, höhere bieten mehr Bandbreite und Kanäle. Die Sendeleistung pauschal hochzudrehen schadet in Mehrzellen-Umgebungen, weil sich die Zellen dann gegenseitig stören.",
-        "erklaerungLang": "Mit steigender Frequenz nimmt die Dämpfung durch Wände, Maschinen und Regale zu: 2,4 GHz reicht weiter, ist aber schmalbandiger und stark belegt – auch durch Bluetooth und Mikrowellen. 5 GHz bietet deutlich mehr überlappungsfreie Kanäle bei geringerer Reichweite, 6 GHz kam mit Wi-Fi 6E hinzu und ist bislang wenig belegt. Der letzte Punkt ist ein verbreiteter Praxisfehler: Werden alle Access Points auf maximale Sendeleistung gestellt, vergrößern sich die Funkzellen, überlappen stärker und die Clients halten zu lange an einem weit entfernten Access Point fest, statt zum nächstgelegenen zu wechseln. In Mehrzellen-Umgebungen wird die Sendeleistung deshalb bewusst begrenzt und die Zellgröße über Standort und Antennenwahl gesteuert.\nZu beachten ist außerdem die Fremdbelegung: Im 2,4-GHz-Band funken auch Bluetooth-Geräte, schnurlose Telefone und Mikrowellenherde. Sie erscheinen in keiner Kanalplanung, verschlechtern die Lage aber messbar – ein weiterer Grund, dicht genutzte Bereiche auf 5 GHz zu legen.",
+        "erklaerungLang": "Mit steigender Frequenz nimmt die Dämpfung durch Wände, Maschinen und Regale zu: 2,4 GHz reicht weiter, ist aber schmalbandiger und stark belegt – auch durch Bluetooth und Mikrowellen. 5 GHz bietet deutlich mehr überlappungsfreie Kanäle bei geringerer Reichweite, 6 GHz kam mit Wi-Fi 6E hinzu und ist bislang wenig belegt. Ein verbreiteter Praxisfehler ist zu hohe Sendeleistung: Werden alle Access Points auf maximale Sendeleistung gestellt, vergrößern sich die Funkzellen, überlappen stärker und die Clients halten zu lange an einem weit entfernten Access Point fest, statt zum nächstgelegenen zu wechseln. In Mehrzellen-Umgebungen wird die Sendeleistung deshalb bewusst begrenzt und die Zellgröße über Standort und Antennenwahl gesteuert.\nZu beachten ist außerdem die Fremdbelegung: Im 2,4-GHz-Band funken auch Bluetooth-Geräte, schnurlose Telefone und Mikrowellenherde. Sie erscheinen in keiner Kanalplanung, verschlechtern die Lage aber messbar – ein weiterer Grund, dicht genutzte Bereiche auf 5 GHz zu legen.",
         "verweis": "Modul 03, Abschnitt 3.3 – Frequenzbänder und Ausleuchtung"
       },
       {
         "typ": "mehrfach",
         "schwierigkeit": 3,
-        "frage": "d) Welche Maßnahmen verbessern die WLAN-Versorgung in der Halle sinnvoll? (Mehrere Antworten richtig)",
+        "frage": "d) Welche Maßnahmen gehören in die neue Planung von Funknetz und Stromversorgung der Access Points? (Mehrere Antworten richtig)",
         "optionen": [
           "Eine Ausleuchtungsmessung durchführen und die Standorte der Access Points danach festlegen",
           "Benachbarten Funkzellen unterschiedliche, überlappungsfreie Kanäle zuweisen",
           "Für dicht genutzte Bereiche bevorzugt das 5-GHz-Band verwenden",
           "PoE-fähige Switches mit ausreichendem Gesamtleistungsbudget einsetzen",
-          "Alle Access Points auf maximale Sendeleistung stellen und auf denselben Kanal legen"
+          "Alle Access Points auf maximale Sendeleistung stellen und auf denselben Kanal legen",
+          "Im 2,4-GHz-Band 40 MHz breite Kanäle einstellen, damit jede Funkzelle mehr Durchsatz erhält"
         ],
         "loesungIndizes": [
           0,
@@ -1083,7 +1092,8 @@
           "",
           "",
           "",
-          "Das verschlechtert die Lage doppelt: Gleicher Kanal bedeutet geteiltes Medium, maximale Sendeleistung vergrößert die Überlappung und erschwert den Wechsel zwischen den Zellen."
+          "Das verschlechtert die Lage doppelt: Gleicher Kanal bedeutet geteiltes Medium, maximale Sendeleistung vergrößert die Überlappung und erschwert den Wechsel zwischen den Zellen.",
+          "Ein 40 MHz breiter Kanal belegt etwa die Hälfte des Bandes. Für die Nachbarzellen bleiben dann zu wenige überlappungsfreie Kanäle."
         ],
         "erklaerungKurz": "Gute WLAN-Planung beruht auf Messung, sauberer Kanalverteilung, bewusster Bandwahl und einer tragfähigen Stromversorgung. Pauschal maximale Sendeleistung auf einem gemeinsamen Kanal ist der klassische Fehlgriff.",
         "erklaerungLang": "Eine belastbare Planung beginnt mit der Ausleuchtungsmessung: Sie zeigt Dämpfung durch Regale und Maschinen, Reflexionen und Fremdnetze und liefert die Grundlage für Anzahl und Standorte der Access Points. Danach werden benachbarte Zellen auf überlappungsfreie Kanäle gelegt und die Sendeleistung so eingestellt, dass sich die Zellen nur leicht überlappen – gerade genug für einen sauberen Übergang der Clients. In dicht genutzten Bereichen entlastet das 5-GHz-Band, weil es mehr Kanäle bietet und weniger belegt ist. Auf der Verkabelungsseite ist das Leistungsbudget der PoE-Switches zu prüfen: Nicht die Zahl der Ports entscheidet, sondern ob die Summe der angeschlossenen Geräte im Gesamtbudget bleibt.",
@@ -1096,8 +1106,8 @@
         "optionen": [
           "gut 5 Minuten",
           "rund 40 Sekunden",
-          "rund 40 Minuten",
-          "rund 2,5 Minuten"
+          "rund 43 Minuten",
+          "rund 2,7 Minuten"
         ],
         "loesungIndex": 0,
         "distraktorErklaerungen": [
@@ -1107,7 +1117,7 @@
           "Das entspräche der halben Datenmenge oder der doppelten Datenrate."
         ],
         "erklaerungKurz": "20 GB entsprechen 160 Gbit (20 × 8). Bei 500 Mbit/s sind das 160.000 Mbit ÷ 500 Mbit/s = 320 Sekunden, also rund 5 Minuten und 20 Sekunden.",
-        "erklaerungLang": "Der häufigste Fehler bei Übertragungsrechnungen ist das Vermischen von Byte und Bit: Dateigrößen werden in Byte angegeben, Datenraten in Bit pro Sekunde. Der Rechenweg lautet daher: 20 GB × 8 = 160 Gbit; 160 Gbit = 160.000 Mbit; 160.000 Mbit ÷ 500 Mbit/s = 320 s = 5 min 20 s. Wer den Faktor 8 vergisst, landet bei 40 Sekunden, wer ihn doppelt anwendet, bei rund 42 Minuten. In der Praxis kommt hinzu, dass die Nettorate im WLAN deutlich unter der Bruttorate liegt – gerechnet wird deshalb sinnvollerweise mit gemessenen Nettowerten wie hier.",
+        "erklaerungLang": "Der häufigste Fehler bei Übertragungsrechnungen ist das Vermischen von Byte und Bit: Dateigrößen werden in Byte angegeben, Datenraten in Bit pro Sekunde. Der Rechenweg lautet daher: 20 GB × 8 = 160 Gbit; 160 Gbit = 160.000 Mbit; 160.000 Mbit ÷ 500 Mbit/s = 320 s = 5 min 20 s. Wer den Faktor 8 vergisst, landet bei 40 Sekunden, wer ihn doppelt anwendet, bei rund 43 Minuten. In der Praxis kommt hinzu, dass die Nettorate im WLAN deutlich unter der Bruttorate liegt – gerechnet wird deshalb sinnvollerweise mit gemessenen Nettowerten wie hier.",
         "verweis": "Modul 03, Abschnitt 3.3 – Datenmengen und Übertragungszeiten"
       }
     ]
@@ -1123,7 +1133,7 @@
       {
         "typ": "mc",
         "schwierigkeit": 3,
-        "frage": "a) Führen Sie einen Schreibtischtest durch. Welchen Wert gibt der folgende Pseudocode aus?\n\nzaehler = 0\nFÜR i VON 1 BIS 5\n    WENN i MOD 2 = 0 DANN\n        zaehler = zaehler + i\n    ENDE WENN\nENDE FÜR\nAUSGABE zaehler",
+        "frage": "a) Gehen Sie den folgenden Pseudocode Zeile für Zeile durch. Welchen Wert gibt er aus?\n\nzaehler = 0\nFÜR i VON 1 BIS 5\n    WENN i MOD 2 = 0 DANN\n        zaehler = zaehler + i\n    ENDE WENN\nENDE FÜR\nAUSGABE zaehler",
         "optionen": [
           "6",
           "9",
@@ -1165,7 +1175,7 @@
       {
         "typ": "mtf",
         "schwierigkeit": 2,
-        "frage": "c) Bewerte die folgenden Aussagen zu Kontrollstrukturen und Datentypen jeweils als wahr oder falsch.",
+        "frage": "c) Bewerten Sie die folgenden Aussagen zu Kontrollstrukturen und Datentypen jeweils als wahr oder falsch.",
         "aussagen": [
           {
             "text": "Eine Verzweigung (WENN … DANN … SONST) führt abhängig von einer Bedingung unterschiedliche Anweisungen aus.",
@@ -1201,7 +1211,8 @@
           "Grenzfälle wie eine leere Inventarliste gezielt behandeln",
           "Das Skript mit Testfällen prüfen, deren erwartetes Ergebnis vorher feststeht",
           "Fehlerhafte Eingabedaten abfangen, statt das Skript abstürzen zu lassen",
-          "Variablennamen möglichst auf einzelne Buchstaben kürzen, um Tipparbeit zu sparen"
+          "Variablennamen möglichst auf einzelne Buchstaben kürzen, um Tipparbeit zu sparen",
+          "Auf eine Dokumentation verzichten, sobald das Skript fehlerfrei läuft"
         ],
         "loesungIndizes": [
           0,
@@ -1214,7 +1225,8 @@
           "",
           "",
           "",
-          "Einbuchstabige Namen sparen kaum Zeit, erschweren aber Lesbarkeit und Wartung erheblich. Übliche Ausnahme sind kurze Laufvariablen wie i in Zählschleifen."
+          "Einbuchstabige Namen sparen kaum Zeit, erschweren aber Lesbarkeit und Wartung erheblich. Übliche Ausnahme sind kurze Laufvariablen wie i in Zählschleifen.",
+          "Auch ein fehlerfreies Skript wird später geändert. Ohne Dokumentation muss sich jeder neu einarbeiten."
         ],
         "erklaerungKurz": "Lesbarkeit, bewusste Behandlung von Grenzfällen, Fehlerbehandlung und nachvollziehbare Testfälle machen ein Skript wartbar. Möglichst kurze Namen sind kein Qualitätsmerkmal.",
         "erklaerungLang": "Wartbarkeit entsteht vor allem durch Lesbarkeit: Sprechende Bezeichner machen Kommentare oft überflüssig, weil der Code seine Absicht selbst erklärt. Grenzfälle sind die klassische Fehlerquelle – die leere Liste, genau ein Element, der größte zulässige Wert. Fehlerhafte oder unerwartete Eingabedaten müssen abgefangen werden, damit das Programm kontrolliert reagiert statt abzustürzen. Testfälle mit vorab festgelegtem Sollergebnis machen die Prüfung wiederholbar und decken Regressionen auf, wenn das Skript später erweitert wird. Extrem kurze Variablennamen sparen praktisch keine Zeit, kosten aber jeden späteren Leser Verständnisaufwand; lediglich kurzlebige Laufvariablen in Schleifen sind hiervon üblicherweise ausgenommen.",
@@ -1247,6 +1259,902 @@
         "erklaerungKurz": "Das Struktogramm (Nassi-Shneiderman-Diagramm) stellt Algorithmen in geschachtelten Blöcken dar. Der Schreibtischtest spielt den Ablauf von Hand mit einer Wertetabelle durch.",
         "erklaerungLang": "Struktogramme bilden die Strukturen der strukturierten Programmierung unmittelbar ab: Sequenzen als untereinanderliegende Blöcke, Verzweigungen als geteilte Blöcke, Schleifen als umschließende Rahmen. Weil sie keine Sprünge zulassen, führen sie automatisch zu übersichtlichen Abläufen. Programmablaufpläne verwenden stattdessen Symbole und Pfeile. Vom Struktogramm zu unterscheiden sind die UML-Diagramme, die weniger den Ablauf als die Struktur und das Verhalten eines Systems beschreiben – etwa das Klassendiagramm oder das Anwendungsfalldiagramm. Der Schreibtischtest ist die einfachste Testform: Man notiert für jeden Schritt die aktuellen Werte aller Variablen und vergleicht das Ergebnis mit der Erwartung. Lasttests, Regressionstests und Abnahmetests setzen dagegen ein lauffähiges Programm voraus.",
         "verweis": "Modul 04, Abschnitt 4.7 – Struktogramm und Schreibtischtest"
+      }
+    ]
+  },
+  {
+    "id": "FALL-10",
+    "modul": "M04",
+    "thema": "Software auswählen: Standard oder individuell, Kosten, Cloud",
+    "pruefungsteil": "AP1",
+    "titel": "Neue Auftragsverwaltung – Software für einen Gartenbaubetrieb auswählen",
+    "szenario": "Die Rhöntal Gartenbau GmbH verwaltet Kunden, Termine und Rechnungen bisher in Tabellen. In drei Monaten beginnt die Saison, dann soll eine Auftragsverwaltung für 20 Benutzer laufen. Die Abläufe sind branchenüblich. Es liegen zwei Angebote vor, verglichen werden vier Jahre (48 Monate).\nAngebot A: Standardsoftware aus der Cloud (SaaS), 28,00 € je Benutzer und Monat, einmalige Einrichtung 1.800,00 €, in drei Wochen einsatzbereit.\nAngebot B: Individualsoftware für den eigenen Server, Entwicklung 36.000,00 €, Wartung 3.000,00 € je Jahr, Fertigstellung in neun Monaten.\nSie bereiten die Entscheidung vor.",
+    "teilaufgaben": [
+      {
+        "typ": "mc",
+        "schwierigkeit": 3,
+        "frage": "a) Wie viel kostet Angebot A in den vier Jahren insgesamt?",
+        "optionen": [
+          "28.680,00 €",
+          "26.880,00 €",
+          "34.080,00 €",
+          "8.520,00 €"
+        ],
+        "loesungIndex": 0,
+        "distraktorErklaerungen": [
+          "",
+          "Das ist nur die Miete: 20 · 28,00 € · 48. Die einmalige Einrichtung von 1.800,00 € fehlt.",
+          "Hier wurde die Einrichtung viermal gerechnet. Sie fällt nur einmal an.",
+          "Das sind die Kosten des ersten Jahres. Verglichen werden 48 Monate."
+        ],
+        "erklaerungKurz": "20 Benutzer · 28,00 € · 48 Monate = 26.880,00 €. Dazu kommt einmalig die Einrichtung: 26.880,00 € + 1.800,00 € = 28.680,00 €.",
+        "erklaerungLang": "Einmalige und laufende Kosten werden getrennt gerechnet und dann addiert.\n• Miete je Monat: 20 · 28,00 € = 560,00 €.\n• Miete in vier Jahren: 560,00 € · 48 = 26.880,00 €.\n• Einmalige Einrichtung: 1.800,00 €.\n• Summe Angebot A: 28.680,00 €.\n• Zum Vergleich Angebot B: 36.000,00 € + 4 · 3.000,00 € = 48.000,00 €. Der Betrieb des eigenen Servers ist darin noch nicht enthalten.\n• Unterschied: 48.000,00 € − 28.680,00 € = 19.320,00 €.\nMerke: Einmalige Kosten zählen einmal, laufende Kosten so oft, wie sie im Zeitraum anfallen.",
+        "verweis": "Modul 03, Abschnitt 3.4 – Total Cost of Ownership (TCO)"
+      },
+      {
+        "typ": "mehrfach",
+        "schwierigkeit": 3,
+        "frage": "b) Welche Gründe sprechen in dieser Situation für Angebot A? (Mehrere Antworten richtig)",
+        "optionen": [
+          "Angebot A ist vor Beginn der Saison einsatzbereit, Angebot B erst danach.",
+          "Die branchenüblichen Abläufe lassen sich meist auch mit Standardsoftware abbilden.",
+          "Die gesamten Kosten über vier Jahre sind bei Angebot A niedriger als bei Angebot B.",
+          "Bei Angebot A kann der Betrieb den Quellcode jederzeit selbst an seine Wünsche anpassen.",
+          "Bei Angebot A darf der Betrieb die Software nach dem Vertragsende ohne Zahlung weiter nutzen."
+        ],
+        "loesungIndizes": [
+          0,
+          1,
+          2
+        ],
+        "distraktorErklaerungen": [
+          "",
+          "",
+          "",
+          "Den Quellcode von Standardsoftware aus der Cloud ändert nur der Anbieter. Kunden passen höchstens Einstellungen an.",
+          "Bei SaaS wird die Nutzung gemietet. Mit dem Vertrag endet auch das Nutzungsrecht."
+        ],
+        "erklaerungKurz": "Für A sprechen der Termin (drei Wochen statt neun Monate), die branchenüblichen Abläufe und die Kosten (28.680,00 € gegen 48.000,00 €).",
+        "erklaerungLang": "Eine gute Begründung greift auf Angaben aus der Situation zurück.\n• Zeit: Die Saison beginnt in drei Monaten. A braucht drei Wochen, B neun Monate.\n• Abläufe: Sind sie branchenüblich, deckt eine Standardsoftware sie meist ab.\n• Kosten: 28.680,00 € gegen 48.000,00 € in vier Jahren.\n• Gegen A spricht: Der Betrieb hängt vom Anbieter und von der Internetverbindung ab, eigene Sonderwünsche sind nur begrenzt möglich.\nMerke: Individualsoftware lohnt sich, wenn kein fertiges Produkt zu den Abläufen passt.",
+        "verweis": "Modul 04, Abschnitt 4.3 – Standard- vs. Individualsoftware"
+      },
+      {
+        "typ": "mtf",
+        "schwierigkeit": 3,
+        "frage": "c) Von März bis Oktober (acht Monate) helfen acht Saisonkräfte im Büro. Statt Notebooks mit fest installierten Programmen prüfen Sie Cloud-Arbeitsplätze (Desktop as a Service, DaaS) für 45,00 € je Person und Monat, monatlich kündbar. Bewerten Sie die folgenden Aussagen jeweils als wahr oder falsch.",
+        "aussagen": [
+          {
+            "text": "Die Cloud-Arbeitsplätze kosten je Saison 2.880,00 €.",
+            "wahr": true
+          },
+          {
+            "text": "Fällt im Büro das Internet aus, sind die Cloud-Arbeitsplätze dort nicht erreichbar.",
+            "wahr": true
+          },
+          {
+            "text": "Mit DaaS brauchen die Saisonkräfte keine Endgeräte mehr.",
+            "wahr": false
+          },
+          {
+            "text": "Nach der Saison können die Zugänge gekündigt werden, die Kosten enden dann.",
+            "wahr": true
+          },
+          {
+            "text": "Weil der Anbieter die Desktops betreibt, muss der Betrieb keine Zugriffsrechte mehr festlegen.",
+            "wahr": false
+          }
+        ],
+        "erklaerungKurz": "8 Personen · 45,00 € · 8 Monate = 2.880,00 €. DaaS braucht Internet und ein Endgerät zur Anzeige. Wer worauf zugreifen darf, legt weiter der Betrieb fest.",
+        "erklaerungLang": "Bei DaaS läuft der ganze Desktop im Rechenzentrum des Anbieters, übertragen wird nur das Bild.\n• Kosten je Saison: 8 · 45,00 € · 8 = 2.880,00 €. Außerhalb der Saison fällt bei monatlicher Kündigung nichts an.\n• Internet: Ohne Verbindung ist der Desktop nicht erreichbar.\n• Endgerät: Bildschirm, Tastatur und ein einfaches Gerät für die Anzeige bleiben nötig, zum Beispiel ein Thin Client oder ein älterer PC.\n• Zugriffsrechte: Der Anbieter betreibt die Technik. Welche Person welche Daten sehen darf, entscheidet der Betrieb.\nMerke: DaaS passt gut zu Bedarf auf Zeit, wenn die Internetverbindung zuverlässig ist.",
+        "verweis": "Modul 03, Abschnitt 3.1 – Cloudlösungen, DaaS"
+      },
+      {
+        "typ": "mc",
+        "schwierigkeit": 3,
+        "frage": "d) Für das Büro stehen sechs neue PCs mit Windows 11 Home bereit. Sie sollen in die vorhandene Windows-Domäne (Active Directory) aufgenommen und zentral über Gruppenrichtlinien verwaltet werden. Was ist nötig?",
+        "optionen": [
+          "Die PCs auf Windows 11 Pro umstellen, denn Home kann keiner Domäne beitreten",
+          "Nichts, denn Windows 11 Home kann einer Domäne ebenso beitreten wie Windows 11 Pro",
+          "Auf jedem PC zusätzlich ein Serverbetriebssystem installieren, das Richtlinien liefert",
+          "Die Auftragsverwaltung kaufen, denn sie ersetzt die Anmeldung an der Domäne"
+        ],
+        "loesungIndex": 0,
+        "distraktorErklaerungen": [
+          "",
+          "Der Beitritt zu einer Active-Directory-Domäne ist erst ab der Edition Pro möglich.",
+          "Die Richtlinien verteilt der vorhandene Domänencontroller. Die PCs brauchen nur eine passende Edition.",
+          "Die Auftragsverwaltung ist ein Anwendungsprogramm. Sie verwaltet weder PCs noch Domänenkonten."
+        ],
+        "erklaerungKurz": "Windows 11 Home kann keiner Active-Directory-Domäne beitreten. Dafür ist mindestens die Edition Pro nötig, ein Wechsel ist per Lizenz möglich.",
+        "erklaerungLang": "Bei der Auswahl zählt nicht nur das Betriebssystem, sondern auch die Edition.\n• Home ist für Privatgeräte gedacht. Der Beitritt zu einer Domäne fehlt, damit auch die zentrale Verwaltung über Gruppenrichtlinien der Domäne.\n• Pro und Enterprise können beitreten.\n• Der Wechsel von Home auf Pro geht mit einer passenden Lizenz, ohne das Gerät neu aufzusetzen. Die Kosten dafür gehören in den Angebotsvergleich.\nMerke: Vor dem Kauf prüfen, welche Edition vorinstalliert ist.",
+        "verweis": "Modul 04, Abschnitt 4.3 – Betriebssysteme"
+      },
+      {
+        "typ": "dropdown",
+        "schwierigkeit": 3,
+        "frage": "e) Der Anbieter von Angebot A speichert für die Rhöntal Gartenbau GmbH Namen und Adressen der Kunden und nutzt sie nur nach deren Weisung. Ergänzen Sie: Dafür schließen beide einen Vertrag zur ___. Verantwortlich für die Daten bleibt gegenüber den Kunden ___. Damit die Daten bei einem späteren Wechsel nicht verloren gehen, wird vorab ein ___ vereinbart.",
+        "luecken": [
+          {
+            "optionen": [
+              "Datenschutz-Folgenabschätzung",
+              "Auftragsverarbeitung",
+              "Arbeitnehmerüberlassung",
+              "Vertraulichkeitsstufe"
+            ],
+            "loesung": 1
+          },
+          {
+            "optionen": [
+              "der Anbieter der Software",
+              "die Aufsichtsbehörde",
+              "die Rhöntal Gartenbau GmbH",
+              "das Rechenzentrum des Anbieters"
+            ],
+            "loesung": 2
+          },
+          {
+            "optionen": [
+              "Datenexport",
+              "Passwortwechsel",
+              "Preisnachlass",
+              "Lizenzschlüssel"
+            ],
+            "loesung": 0
+          }
+        ],
+        "erklaerungKurz": "Verarbeitet ein Anbieter personenbezogene Daten im Auftrag, ist ein Vertrag zur Auftragsverarbeitung nötig (Art. 28 DSGVO). Verantwortlich bleibt der Auftraggeber. Ein Datenexport sichert den späteren Wechsel.",
+        "erklaerungLang": "Mit der Cloud gibt der Betrieb die Technik ab, nicht die Verantwortung.\n• Vertrag zur Auftragsverarbeitung: Er regelt, welche Daten der Anbieter wofür verarbeitet und wie er sie schützt.\n• Verantwortlich im Sinne der DSGVO ist, wer über Zweck und Mittel der Verarbeitung entscheidet, hier die Rhöntal Gartenbau GmbH.\n• Datenexport: Ist vor Vertragsschluss geklärt, in welchem Format die Daten herausgegeben werden, bleibt ein Anbieterwechsel möglich.\n• Zur Abgrenzung: Eine Datenschutz-Folgenabschätzung ist kein Vertrag, sondern eine Prüfung bei hohem Risiko.\nMerke: Auslagern lässt sich die Verarbeitung, nicht die Verantwortung.",
+        "verweis": "Modul 06, Abschnitt 6.1 – Auftragsverarbeitung (Art. 28 DSGVO)"
+      }
+    ]
+  },
+  {
+    "id": "FALL-11",
+    "modul": "M01",
+    "thema": "Ticketsystem & Support-Level",
+    "pruefungsteil": "AP1",
+    "titel": "Störung am Arbeitsplatz – vom Anruf bis zum geschlossenen Ticket",
+    "szenario": "Sie arbeiten im First-Level-Support der Ulstertal Fensterbau GmbH. Um 8:40 Uhr meldet sich Frau Demir aus dem Vertrieb: „Seit heute Morgen geht nichts mehr, kein Laufwerk, keine E-Mail, kein Internet!“ Ihre Kollegen im selben Raum arbeiten normal. Um 10:00 Uhr braucht sie eine Präsentation vom Dateiserver für einen Kundentermin. Am Wochenende hat sie das Notebook zu Hause benutzt.\nFirmennetz: 10.20.30.0/24, Standardgateway 10.20.30.1, Adressen vergibt ein DHCP-Server.\nService Level Agreement (SLA) für einzelne Arbeitsplätze: Reaktionszeit 30 Minuten, Lösungszeit 4 Stunden, jeweils ab der Meldung.",
+    "teilaufgaben": [
+      {
+        "typ": "mc",
+        "schwierigkeit": 2,
+        "frage": "a) Frau Demir ist verärgert. Mit welcher Frage kommen Sie am Telefon am besten weiter?",
+        "optionen": [
+          "„Das ist vor dem Termin ärgerlich. Was wurde denn zuletzt am Notebook geändert?“",
+          "„Bei allen anderen läuft es doch. Was haben Sie denn am Wochenende wieder verstellt?“",
+          "„Haben Sie schon geprüft, ob der DHCP-Client eine Lease im richtigen Subnetz hat?“",
+          "„Können Sie bitte ein Ticket schreiben und morgen noch einmal bei uns anrufen?“"
+        ],
+        "loesungIndex": 0,
+        "distraktorErklaerungen": [
+          "",
+          "Der Vorwurf bringt die Anruferin in die Verteidigung. Dann erfahren Sie weniger.",
+          "Mit Fachbegriffen kann die Anruferin wenig anfangen. Diese Prüfung übernehmen Sie selbst.",
+          "Der Termin ist um 10:00 Uhr. Wer auf morgen verweist, hat die Dringlichkeit nicht erfasst."
+        ],
+        "erklaerungKurz": "Verständnis zeigen und dann offen und ohne Vorwurf nach der letzten Änderung fragen. Das beruhigt und liefert den wichtigsten Hinweis zur Ursache.",
+        "erklaerungLang": "Ein Störungsgespräch hat zwei Aufgaben: die Person ernst nehmen und Tatsachen sammeln.\n• Verständnis: Ein Satz genügt, dann geht es zur Sache.\n• Offene Frage: „Was wurde zuletzt geändert?“ lässt mehr zu als eine Frage, die nur Ja oder Nein erlaubt.\n• Letzte Änderung: Viele Störungen beginnen kurz nach einer Änderung.\n• Vermeiden: Vorwürfe, Fachsprache und Vertrösten.\nMerke: Erst zuhören, dann fragen, dann handeln.",
+        "verweis": "Modul 01, Abschnitt 1.3 – Kundenkommunikation"
+      },
+      {
+        "typ": "dropdown",
+        "schwierigkeit": 3,
+        "frage": "b) Sie legen das Ticket an und schätzen es mit der vereinfachten Matrix (hoch oder gering) ein. Die Dringlichkeit ist ___, die Auswirkung ist ___. Nach dem SLA müssen Sie spätestens um ___ mit der Bearbeitung beginnen.",
+        "luecken": [
+          {
+            "optionen": [
+              "hoch",
+              "gering"
+            ],
+            "loesung": 0
+          },
+          {
+            "optionen": [
+              "hoch",
+              "gering"
+            ],
+            "loesung": 1
+          },
+          {
+            "optionen": [
+              "8:55 Uhr",
+              "9:10 Uhr",
+              "10:00 Uhr",
+              "12:40 Uhr"
+            ],
+            "loesung": 1
+          }
+        ],
+        "erklaerungKurz": "Dringlichkeit hoch, weil der Termin um 10:00 Uhr ist. Auswirkung gering, weil nur eine Person betroffen ist. Reaktionszeit: 8:40 Uhr + 30 Minuten = 9:10 Uhr.",
+        "erklaerungLang": "Beide Achsen werden getrennt eingeschätzt.\n• Dringlichkeit: Von 8:40 Uhr bis 10:00 Uhr bleiben 80 Minuten, also hoch.\n• Auswirkung: Ein einzelner Arbeitsplatz ist betroffen, also gering.\n• Reaktionszeit: Bis 9:10 Uhr muss die Bearbeitung beginnen.\n• Lösungszeit: 8:40 Uhr + 4 Stunden = 12:40 Uhr. Das hält zwar den Vertrag ein, wäre für den Kundentermin aber zu spät.\nMerke: Das SLA nennt die späteste erlaubte Zeit, nicht die sinnvolle.",
+        "verweis": "Modul 01, Abschnitt 1.3 – Ticketsystem, Priorisierung"
+      },
+      {
+        "typ": "mc",
+        "schwierigkeit": 3,
+        "frage": "c) Sie lassen Frau Demir den Befehl ipconfig /all ausführen. Die Ausgabe zeigt: DHCP aktiviert: Nein · IPv4-Adresse 192.168.178.50 · Subnetzmaske 255.255.255.0 · Standardgateway 192.168.178.1. Was ist die Ursache?",
+        "optionen": [
+          "Am Notebook ist von Hand eine Adresse eingetragen, die nicht zum Firmennetz passt.",
+          "Der DHCP-Server der Firma ist ausgefallen, deshalb fehlt dem Notebook eine Adresse.",
+          "Das Netzwerkkabel ist nicht eingesteckt, deshalb zeigt es die alte Adresse an.",
+          "Nur der DNS-Server ist falsch eingetragen, deshalb findet das Notebook den Dateiserver nicht."
+        ],
+        "loesungIndex": 0,
+        "distraktorErklaerungen": [
+          "",
+          "Dann hätte Windows bei eingeschaltetem DHCP eine Adresse aus 169.254.0.0/16. Hier ist DHCP aber ausgeschaltet.",
+          "Ohne Kabel meldet Windows „Medium getrennt“ und zeigt keine IPv4-Adresse an.",
+          "Die genannten Zeilen sagen nichts zum DNS-Server. Schon Adresse und Gateway liegen im falschen Netz."
+        ],
+        "erklaerungKurz": "„DHCP aktiviert: Nein“ heißt: Die Adresse ist fest eingetragen. 192.168.178.50/24 gehört nicht zum Firmennetz 10.20.30.0/24.",
+        "erklaerungLang": "Die Ausgabe wird Zeile für Zeile mit dem Sollzustand verglichen.\n• DHCP aktiviert: Nein. Das Notebook fragt keinen DHCP-Server, sondern nutzt feste Werte.\n• Adresse 192.168.178.50 mit der Maske 255.255.255.0: Das Notebook hält nur 192.168.178.1 bis 192.168.178.254 für direkt erreichbar.\n• Gateway 192.168.178.1: Dieses Gerät steht vermutlich zu Hause, im Firmennetz gibt es dort keinen Router. Damit ist jeder Weg nach außen versperrt.\n• Lösung: In den Adaptereinstellungen „IP-Adresse automatisch beziehen“ und „DNS-Serveradresse automatisch beziehen“ wählen.\nMerke: Zuerst Adresse, Maske und Gateway mit dem Netzplan vergleichen, dann weitersuchen.",
+        "verweis": "Modul 04, Abschnitt 4.1 – Netzwerkanbindung und IP-Konfiguration"
+      },
+      {
+        "typ": "zuordnung",
+        "schwierigkeit": 3,
+        "frage": "d) Sie haben den Fehler behoben und prüfen nun Schritt für Schritt. Ordnen Sie jedem Befehl zu, was Sie damit hier feststellen oder auslösen.",
+        "paare": [
+          [
+            "ipconfig /renew",
+            "fordert beim DHCP-Server eine Adresse an"
+          ],
+          [
+            "ipconfig /all",
+            "zeigt Adresse, Gateway, DNS-Server und ob DHCP eingeschaltet ist"
+          ],
+          [
+            "ping 10.20.30.1",
+            "prüft, ob das Standardgateway antwortet"
+          ],
+          [
+            "nslookup srv-datei",
+            "prüft, ob der Name des Dateiservers aufgelöst wird"
+          ]
+        ],
+        "extra": [
+          "leert den Zwischenspeicher für Namen",
+          "listet die Router auf dem Weg zu einem Ziel auf"
+        ],
+        "erklaerungKurz": "Von innen nach außen prüfen: Adresse holen (/renew), Einstellungen lesen (/all), Gateway anpingen, Namensauflösung testen (nslookup).",
+        "erklaerungLang": "Die Reihenfolge folgt dem Weg der Daten.\n• ipconfig /renew: Das Notebook bekommt eine neue Adresse, erwartet wird eine aus 10.20.30.0/24.\n• ipconfig /all: Kontrolle, ob Adresse, Maske, Gateway und DNS-Server jetzt stimmen.\n• ping 10.20.30.1: Antwortet das Gateway, steht die Verbindung im eigenen Netz.\n• nslookup srv-datei: Liefert der DNS-Server eine Adresse, ist auch die Namensauflösung in Ordnung.\n• Nicht gefragt: Den Zwischenspeicher für Namen leert ipconfig /flushdns, die Router auf dem Weg listet tracert auf.\nMerke: Erst die eigene Adresse, dann das Gateway, dann der Name, zuletzt die Anwendung.",
+        "verweis": "Modul 04, Abschnitt 4.5 – Konsolenbefehle-Tabelle"
+      },
+      {
+        "typ": "mtf",
+        "schwierigkeit": 3,
+        "frage": "e) Um 9:20 Uhr funktioniert alles wieder. Frau Demir erzählt, sie habe am Wochenende eine Einstellung am Notebook geändert, um zu Hause drucken zu können. Bewerten Sie die folgenden Aussagen zum Abschluss jeweils als wahr oder falsch.",
+        "aussagen": [
+          {
+            "text": "Bevor das Ticket geschlossen wird, sollte Frau Demir bestätigen, dass Laufwerk, E-Mail und Internet gehen.",
+            "wahr": true
+          },
+          {
+            "text": "Die Störung war 40 Minuten nach der Meldung behoben, die Lösungszeit ist eingehalten.",
+            "wahr": true
+          },
+          {
+            "text": "Weil die Lösung einfach war, reicht im Ticket der Eintrag „erledigt“.",
+            "wahr": false
+          },
+          {
+            "text": "Damit es zu Hause weiter druckt, sollte sie die Einstellung vom Wochenende wieder setzen.",
+            "wahr": false
+          },
+          {
+            "text": "Ursache und Lösung gehören ins Ticket, damit der nächste gleiche Fall schneller gelöst wird.",
+            "wahr": true
+          }
+        ],
+        "erklaerungKurz": "Von 8:40 Uhr bis 9:20 Uhr sind es 40 Minuten, erlaubt waren 4 Stunden. Vor dem Schließen bestätigt die Nutzerin die Lösung, Ursache und Lösung stehen im Ticket.",
+        "erklaerungLang": "Eine Störung ist erst erledigt, wenn die betroffene Person wieder arbeiten kann.\n• Bestätigung: Das Ticket steht zuerst auf „gelöst“ und nach der Rückmeldung auf „geschlossen“.\n• Zeit: 9:20 Uhr − 8:40 Uhr = 40 Minuten, die Lösungszeit von 4 Stunden ist eingehalten.\n• Dokumentation: „Feste IP-Adresse aus dem Heimnetz, DHCP wieder eingeschaltet“ hilft beim nächsten Fall, „erledigt“ nicht.\n• Vorbeugen: Das Notebook bleibt auf DHCP. Braucht zu Hause ein Gerät eine feste Adresse, dann der Drucker, zum Beispiel über eine DHCP-Reservierung im Router.\nMerke: Lösen, bestätigen lassen, dokumentieren, schließen.",
+        "verweis": "Modul 01, Abschnitt 1.3 – Ticketsystem & Ticket-Lebenszyklus"
+      }
+    ]
+  },
+  {
+    "id": "FALL-12",
+    "modul": "M06",
+    "thema": "Schutzbedarf, Härtung und Datensicherung",
+    "pruefungsteil": "AP1",
+    "titel": "Empfangsrechner einer Praxis – Schutzbedarf, Härtung und Datensicherung",
+    "szenario": "Die Milseburg Physiotherapie GmbH lässt ihre IT von Ihnen prüfen. Am Empfang steht ein PC im Wartebereich, auf dem die Patientenverwaltung läuft. Alle sechs Beschäftigten melden sich daran mit demselben Administratorkonto an. Die Daten (240 GB) liegen auf dem Praxisserver und werden jeden Abend um 22:00 Uhr auf eine USB-Festplatte gesichert, die dauerhaft am Server angeschlossen ist: sonntags vollständig, montags bis samstags inkrementell mit je 6 GB. Eine weitere Kopie gibt es nicht. Nach Einschätzung der Leitung wäre der Schaden beträchtlich, wenn Patientendaten bekannt würden. Ein Ausfall des Rechners von einem Tag ist mit Papierlisten zu überbrücken, der Schaden bliebe überschaubar.",
+    "teilaufgaben": [
+      {
+        "typ": "dropdown",
+        "schwierigkeit": 3,
+        "frage": "a) Sie stellen den Schutzbedarf der Patientenverwaltung mit den Kategorien normal, hoch und sehr hoch fest. Ergänzen Sie: Für die Vertraulichkeit ist er ___, für die Verfügbarkeit ___. Auf dem Empfangs-PC läuft außerdem ein Büroprogramm mit normalem Schutzbedarf. Dass der PC trotzdem den höheren Wert der Patientenverwaltung übernimmt, nennt man ___.",
+        "luecken": [
+          {
+            "optionen": [
+              "normal",
+              "hoch",
+              "sehr hoch"
+            ],
+            "loesung": 1
+          },
+          {
+            "optionen": [
+              "normal",
+              "hoch",
+              "sehr hoch"
+            ],
+            "loesung": 0
+          },
+          {
+            "optionen": [
+              "Kumulationseffekt",
+              "Maximumprinzip",
+              "Verteilungseffekt",
+              "Minimalprinzip"
+            ],
+            "loesung": 1
+          }
+        ],
+        "erklaerungKurz": "Beträchtlicher Schaden bedeutet hoch, überschaubarer Schaden normal. Nach dem Maximumprinzip bestimmt die Anwendung mit dem höchsten Bedarf den Wert des Systems.",
+        "erklaerungLang": "Maßstab ist der Schaden, der bei einer Verletzung des Schutzziels entsteht.\n• Vertraulichkeit: Die Leitung rechnet mit beträchtlichem Schaden, also hoch. Sehr hoch wäre ein existenzbedrohender Schaden.\n• Verfügbarkeit: Ein Tag lässt sich mit Papierlisten überbrücken, der Schaden ist überschaubar, also normal.\n• Maximumprinzip: Der höchste Schutzbedarf einer Anwendung bestimmt den des Rechners, auf dem sie läuft.\n• Zur Abgrenzung: Beim Kumulationseffekt können viele Anwendungen mit normalem Bedarf zusammen den Wert erhöhen. Beim Verteilungseffekt kann der Bedarf des einzelnen Systems sinken, etwa durch Redundanz.\nMerke: Jedes Schutzziel wird einzeln bewertet.",
+        "verweis": "Modul 06, Abschnitt 6.2 – Schutzbedarfskategorien und Vererbung"
+      },
+      {
+        "typ": "mehrfach",
+        "schwierigkeit": 3,
+        "frage": "b) Welche Maßnahmen härten den Empfangs-PC? (Mehrere Antworten richtig)",
+        "optionen": [
+          "Für jede Person ein eigenes Konto ohne Administratorrechte einrichten",
+          "Nicht benötigte Programme und Dienste entfernen oder abschalten",
+          "Den Bildschirm nach kurzer Zeit ohne Eingabe automatisch sperren",
+          "Updates zeitnah einspielen, am besten außerhalb der Sprechstunde",
+          "Das gemeinsame Konto behalten und nur das Kennwort monatlich ändern",
+          "Alle Ports der Personal Firewall öffnen, damit jedes Programm sofort läuft"
+        ],
+        "loesungIndizes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "distraktorErklaerungen": [
+          "",
+          "",
+          "",
+          "",
+          "Auch mit neuem Kennwort bleibt unklar, wer was getan hat, und alle behalten volle Rechte.",
+          "Offene Ports vergrößern die Angriffsfläche. Freigegeben wird nur, was gebraucht wird."
+        ],
+        "erklaerungKurz": "Härten heißt: nur nötige Rechte, nur nötige Programme und Dienste, aktuelle Software. Eine automatische Sperre schützt den PC im Wartebereich zusätzlich vor fremden Blicken und Zugriffen.",
+        "erklaerungLang": "Ziel der Härtung ist eine kleine Angriffsfläche.\n• Eigene Konten ohne Administratorrechte: Schadsoftware bekommt nicht gleich volle Rechte, und Änderungen lassen sich einer Person zuordnen.\n• Nicht benötigte Programme und Dienste: Was fehlt, kann nicht angegriffen werden.\n• Automatische Sperre: Der PC steht im Wartebereich, dort kommen Fremde vorbei.\n• Updates: zeitnah einspielen, am besten zu einer festen Zeit außerhalb der Sprechstunde.\nMerke: So viele Rechte wie nötig, so wenige wie möglich.",
+        "verweis": "Modul 06, Abschnitt 6.4 – Härtung des Betriebssystems"
+      },
+      {
+        "typ": "mc",
+        "schwierigkeit": 3,
+        "frage": "c) Künftig sollen die Sicherungen von vier vollen Wochen aufbewahrt werden, am bisherigen Wochenplan ändert sich nichts. Wie viel Speicherplatz ist dafür nötig?",
+        "optionen": [
+          "1.104 GB",
+          "276 GB",
+          "960 GB",
+          "1.464 GB"
+        ],
+        "loesungIndex": 0,
+        "distraktorErklaerungen": [
+          "",
+          "Das ist der Bedarf einer einzigen Woche: 240 GB + 6 · 6 GB.",
+          "Hier sind nur die vier Vollsicherungen gezählt, die inkrementellen Sicherungen fehlen.",
+          "So viel braucht eine differenzielle Sicherung. Sie wächst täglich: 6, 12, 18 GB und so weiter."
+        ],
+        "erklaerungKurz": "Je Woche: 240 GB + 6 · 6 GB = 276 GB. In vier Wochen: 4 · 276 GB = 1.104 GB.",
+        "erklaerungLang": "Erst eine Woche rechnen, dann mal vier.\n• Vollsicherung am Sonntag: 240 GB.\n• Inkrementelle Sicherungen von Montag bis Samstag: 6 · 6 GB = 36 GB.\n• Eine Woche: 276 GB.\n• Vier Wochen: 4 · 276 GB = 1.104 GB, also rund 1,1 TB. Eine Festplatte mit 1 TB wäre zu klein.\n• Zum Vergleich differenziell: 6 + 12 + 18 + 24 + 30 + 36 = 126 GB je Woche, zusammen 4 · 366 GB = 1.464 GB.\nMerke: Inkrementell bleibt jeden Tag gleich klein, differenziell wächst bis zur nächsten Vollsicherung.",
+        "verweis": "Modul 06, Abschnitt 6.4 – Datensicherung und Backup-Verfahren"
+      },
+      {
+        "typ": "mtf",
+        "schwierigkeit": 3,
+        "frage": "d) Beurteilen Sie die bisherige Sicherung. Bewerten Sie die folgenden Aussagen jeweils als wahr oder falsch.",
+        "aussagen": [
+          {
+            "text": "Fällt der Server am Donnerstagmittag aus, braucht man die Vollsicherung und drei inkrementelle Sicherungen.",
+            "wahr": true
+          },
+          {
+            "text": "Fällt nur der Server aus und ist die Sicherung lesbar, geht höchstens die Arbeit von knapp einem Tag verloren.",
+            "wahr": true
+          },
+          {
+            "text": "Die dauerhaft angeschlossene Festplatte ist vor Verschlüsselungstrojanern sicher.",
+            "wahr": false
+          },
+          {
+            "text": "Mit dem Original und der USB-Festplatte ist die 3-2-1-Regel erfüllt.",
+            "wahr": false
+          },
+          {
+            "text": "Erst eine Probe der Rücksicherung zeigt, ob sich die Daten wiederherstellen lassen.",
+            "wahr": true
+          }
+        ],
+        "erklaerungKurz": "Donnerstagmittag: Vollsicherung vom Sonntag und die Sicherungen von Montag, Dienstag und Mittwoch. Für 3-2-1 fehlen eine dritte Kopie und ein Ort außer Haus.",
+        "erklaerungLang": "Die Prüfung folgt dem Ernstfall: Was liegt vor, was geht verloren, was hält stand?\n• Rücksicherung am Donnerstagmittag: Sonntag vollständig, dann Montag, Dienstag und Mittwoch in dieser Reihenfolge. Die Sicherung vom Donnerstag läuft erst um 22:00 Uhr.\n• Datenverlust bei lesbarer Sicherung: Kurz vor 22:00 Uhr ist die letzte Sicherung fast 24 Stunden alt.\n• Verschlüsselungstrojaner: Sie verschlüsseln alles, was erreichbar ist, auch die angeschlossene Festplatte.\n• 3-2-1-Regel: drei Kopien, zwei Medientypen, eine außer Haus. Hier gibt es zwei Kopien, beide am selben Ort.\n• Probe der Rücksicherung: Sie deckt defekte oder unvollständige Sicherungen auf, bevor es darauf ankommt.\nMerke: Eine nie zurückgespielte Sicherung ist nur eine Hoffnung.",
+        "verweis": "Modul 06, Abschnitt 6.4 – 3-2-1-Regel, Restore-Test und Offline-Kopie"
+      },
+      {
+        "typ": "zuordnung",
+        "schwierigkeit": 3,
+        "frage": "e) Sie stellen der Praxisleitung vor, was gegen welches Ereignis hilft. Ordnen Sie jedem Ereignis die Maßnahme zu, die am besten dazu passt.",
+        "paare": [
+          [
+            "Ein Brand zerstört Server und USB-Festplatte.",
+            "Zweite Sicherung an einem anderen Ort"
+          ],
+          [
+            "Der Strom fällt für fünf Minuten aus.",
+            "Unterbrechungsfreie Stromversorgung (USV)"
+          ],
+          [
+            "Die Festplatte mit der Sicherung wird gestohlen.",
+            "Verschlüsselung des Datenträgers"
+          ],
+          [
+            "Ein Anruf fragt angeblich im Auftrag der IT nach dem Kennwort.",
+            "Schulung der Beschäftigten"
+          ]
+        ],
+        "extra": [
+          "Längere Aufbewahrung der Sicherungen am selben Ort",
+          "Schnellerer Prozessor für den Server"
+        ],
+        "erklaerungKurz": "Brand: Kopie außer Haus. Kurzer Stromausfall: USV. Diebstahl des Datenträgers: Verschlüsselung. Trick am Telefon: geschulte Beschäftigte.",
+        "erklaerungLang": "Jede Maßnahme wirkt nur gegen bestimmte Ereignisse.\n• Brand: Was im selben Raum liegt, ist mit verloren. Nur eine Kopie an einem anderen Ort bleibt übrig.\n• Stromausfall: Die USV überbrückt kurze Ausfälle und lässt Zeit, den Server geordnet herunterzufahren.\n• Diebstahl: Die Verschlüsselung verhindert nicht den Verlust, aber das Lesen der Patientendaten.\n• Anruf: Das ist Social Engineering. Technik allein reicht dagegen nicht. Es hilft vor allem die geübte Regel, Kennwörter nie am Telefon zu nennen.\nMerke: Erst das Ereignis benennen, dann die Maßnahme wählen.",
+        "verweis": "Modul 06, Abschnitt 6.1 – Technische und organisatorische Maßnahmen (TOM)"
+      }
+    ]
+  },
+  {
+    "id": "FALL-13",
+    "modul": "M07",
+    "thema": "Einweisung & Übergabe",
+    "pruefungsteil": "AP1",
+    "titel": "Tablets für das Lager – Einführung begleiten, einweisen und übergeben",
+    "szenario": "Ihr Systemhaus richtet bei der Haunetal Logistik GmbH eine mobile Lagerverwaltung ein: zwölf Tablets samt Software an drei Standorten. Bisher wurde auf Papier gebucht. Gearbeitet wird in Früh- und Spätschicht. Eingewiesen werden 20 Beschäftigte in Hünfeld, 15 in Bebra und 10 in Alsfeld. Eine Einweisung dauert 90 Minuten, höchstens acht Personen nehmen teil, und jeder Standort wird für sich eingewiesen. Vertraglich vereinbart sind Lieferung, Einrichtung und je eine Einweisung für diese 45 Beschäftigten.",
+    "teilaufgaben": [
+      {
+        "typ": "zuordnung",
+        "schwierigkeit": 3,
+        "frage": "a) Bei der Ankündigung hören Sie vier Aussagen. Ordnen Sie jeder Aussage den Personentyp zu, zu dem sie am besten passt.",
+        "paare": [
+          [
+            "„Ich teste das gern vorab und zeige es meiner Schicht.“",
+            "Promotor"
+          ],
+          [
+            "„Gute Sache. Sagt mir Bescheid, wenn es losgeht.“",
+            "Unterstützer"
+          ],
+          [
+            "„Hält der Akku eine Schicht durch? Dann bin ich dabei.“",
+            "Skeptiker"
+          ],
+          [
+            "„Ich buche weiter auf Papier, das Tablet fasse ich nicht an.“",
+            "Widerständler"
+          ]
+        ],
+        "extra": [
+          "Auftraggeber",
+          "Projektleiter"
+        ],
+        "erklaerungKurz": "Promotoren treiben aktiv voran, Unterstützer sind dafür, aber nicht aktiv, Skeptiker haben Bedenken und bleiben offen, Widerständler lehnen aktiv ab.",
+        "erklaerungLang": "Wer den Typ erkennt, kann passend reagieren.\n• Promotor: Bietet von sich aus Hilfe an. Als Multiplikator einbinden.\n• Unterstützer: Ist einverstanden, wird aber nicht selbst tätig. Regelmäßig informieren.\n• Skeptiker: Stellt eine sachliche Bedingung. Frage beantworten, Gerät ausprobieren lassen.\n• Widerständler: Lehnt offen ab. Unter vier Augen nach der Ursache fragen.\nMerke: Bedenken sind kein Widerstand. Eine ehrliche Antwort macht aus Skeptikern oft Unterstützer.",
+        "verweis": "Modul 07, Abschnitt 7.5 – Personentypen bei Veränderungen"
+      },
+      {
+        "typ": "mc",
+        "schwierigkeit": 3,
+        "frage": "b) Sie planen die Termine für die Einweisung. Wie viele Stunden dauern alle Termine zusammen mindestens?",
+        "optionen": [
+          "10,5 Stunden",
+          "9,0 Stunden",
+          "4,5 Stunden",
+          "67,5 Stunden"
+        ],
+        "loesungIndex": 0,
+        "distraktorErklaerungen": [
+          "",
+          "45 Personen durch 8 ergibt aufgerundet sechs Termine. Das übersieht, dass jeder Standort eigene Termine braucht.",
+          "Das wäre ein Termin je Standort. Es dürfen aber höchstens acht Personen teilnehmen.",
+          "Hier ist jede Person einzeln gerechnet: 45 · 1,5 Stunden. Eingewiesen wird in Gruppen."
+        ],
+        "erklaerungKurz": "Hünfeld 20 ÷ 8 = 2,5, also 3 Termine. Bebra 15 ÷ 8, also 2. Alsfeld 10 ÷ 8, also 2. Zusammen 7 Termine · 1,5 Stunden = 10,5 Stunden.",
+        "erklaerungLang": "Je Standort einzeln rechnen und jedes Mal aufrunden.\n• Hünfeld: 20 ÷ 8 = 2,5, aufgerundet 3 Termine.\n• Bebra: 15 ÷ 8 = 1,875, aufgerundet 2 Termine.\n• Alsfeld: 10 ÷ 8 = 1,25, aufgerundet 2 Termine.\n• Summe: 3 + 2 + 2 = 7 Termine.\n• Dauer: 7 · 1,5 Stunden = 10,5 Stunden. Fahrzeiten kommen noch dazu.\nMerke: Bei Gruppen immer aufrunden, denn auch die letzte Person braucht einen Termin.",
+        "verweis": "Modul 07, Abschnitt 7.6 – Einweisung der Anwender"
+      },
+      {
+        "typ": "mehrfach",
+        "schwierigkeit": 3,
+        "frage": "c) Welche Maßnahmen helfen, damit alle 45 Beschäftigten sicher mit den Tablets arbeiten? (Mehrere Antworten richtig)",
+        "optionen": [
+          "Je Standort eine Person gründlicher schulen, die danach Fragen vor Ort beantwortet",
+          "Termine so legen, dass Früh- und Spätschicht während der Arbeitszeit teilnehmen können",
+          "Die Teilnehmer typische Buchungen selbst am Tablet ausführen lassen",
+          "Eine kurze Anleitung mit Bildschirmfotos der wichtigsten Schritte bereitlegen",
+          "Allen die vollständige Systemdokumentation mit Adressen, Schnittstellen und Einstellungen aushändigen",
+          "Beim ersten Termin nur vorführen, damit niemand etwas falsch macht"
+        ],
+        "loesungIndizes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "distraktorErklaerungen": [
+          "",
+          "",
+          "",
+          "",
+          "Die Systemdokumentation ist für die IT gedacht. Im Lager hilft eine kurze Anleitung mit Bildern.",
+          "Vom Zusehen lernt man die Handgriffe nicht. Fehler beim Üben sind erwünscht."
+        ],
+        "erklaerungKurz": "Ansprechpartner vor Ort, Termine in beiden Schichten, eigenes Üben und eine bebilderte Kurzanleitung sichern den Erfolg. Systemdokumentation und reine Vorführung tun das nicht.",
+        "erklaerungLang": "Eine Einweisung wirkt, wenn sie zu den Menschen und ihrem Alltag passt.\n• Multiplikator: Eine geschulte Person je Standort ist auch nach dem Termin noch da.\n• Schichten: Wer nicht kommen kann, wird nicht eingewiesen. Termine in der Arbeitszeit erreichen beide Schichten.\n• Selbst üben: Die typischen Buchungen am eigenen Gerät bleiben im Gedächtnis.\n• Unterlage: Wichtige Schritte mit Bildschirmfotos, keine Technik.\nMerke: Vormachen ist der Anfang, selbst machen ist das Ziel.",
+        "verweis": "Modul 07, Abschnitt 7.5 – Einbeziehung der Mitarbeiter"
+      },
+      {
+        "typ": "mc",
+        "schwierigkeit": 3,
+        "frage": "d) Bei der Übergabe zeigt sich: Zwei der zwölf Tablets haben einen Riss im Display. Alles andere ist in Ordnung. Wie gehen Sie richtig vor?",
+        "optionen": [
+          "Beide Geräte als Mangel mit Frist ins Protokoll aufnehmen, dann unterschreiben beide Seiten.",
+          "Das Protokoll ohne Vermerk unterschreiben lassen und den Austausch am Telefon zusagen.",
+          "Kein Protokoll erstellen, bis der Kunde alle Tablets mehrere Wochen lang benutzt hat.",
+          "Die beiden Geräte aus der Liste streichen und nur zehn Tablets als vereinbarte Menge angeben."
+        ],
+        "loesungIndex": 0,
+        "distraktorErklaerungen": [
+          "",
+          "Ohne Vermerk fehlt der Nachweis. Kennt der Kunde den Mangel und behält ihn sich nicht vor, kann er Rechte verlieren.",
+          "Damit bleibt offen, was wann übergeben wurde. Das Protokoll gehört zur Übergabe.",
+          "Vereinbart waren zwölf Geräte. Das Protokoll hält den wirklichen Stand fest, auch den Mangel."
+        ],
+        "erklaerungKurz": "Der Mangel gehört mit Gerät, Beschreibung und Frist ins Protokoll. Danach unterschreiben beide Seiten.",
+        "erklaerungLang": "Das Protokoll ist der Nachweis für beide Seiten.\n• Hinein gehören: Datum, Beteiligte, gelieferte Leistung, festgestellte Mängel, Frist für die Behebung und die Unterschriften.\n• Genau beschreiben: „Tablet 4 und 9, Riss im Display, Austausch bis zum vereinbarten Termin“ ist prüfbar, „kleinere Mängel“ nicht.\n• Vorbehalt: Wer einen bekannten Mangel ohne Vorbehalt abnimmt, verliert einen Teil seiner Rechte (§ 640 Abs. 3 BGB für Werkverträge).\n• Zugangsdaten: Im Protokoll steht nur, dass sie übergeben wurden. Kennwörter gehen getrennt auf sicherem Weg.\nMerke: Was nicht im Protokoll steht, lässt sich später schwer beweisen.",
+        "verweis": "Modul 07, Abschnitt 7.6 – Inhalt des Abnahmeprotokolls"
+      },
+      {
+        "typ": "mtf",
+        "schwierigkeit": 3,
+        "frage": "e) Einige Wochen später ziehen Sie Bilanz. Bewerten Sie die folgenden Aussagen jeweils als wahr oder falsch.",
+        "aussagen": [
+          {
+            "text": "Die Einweisung war erfolgreich, wenn die Beschäftigten ihre Buchungen ohne Hilfe erledigen.",
+            "wahr": true
+          },
+          {
+            "text": "Eine unterschriebene Teilnehmerliste beweist, dass alle das Tablet bedienen können.",
+            "wahr": false
+          },
+          {
+            "text": "Kommt dieselbe Frage immer wieder, sollte die Schulungsunterlage überarbeitet werden.",
+            "wahr": true
+          },
+          {
+            "text": "Wird eine neue Kraft eingestellt, muss das Systemhaus sie kostenlos einweisen.",
+            "wahr": false
+          },
+          {
+            "text": "Häufen sich Störungsmeldungen, wird zuerst geklärt, ob Software oder Bedienung die Ursache ist.",
+            "wahr": true
+          }
+        ],
+        "erklaerungKurz": "Maßstab ist das selbstständige Arbeiten, nicht die Teilnehmerliste. Vereinbart war eine Einweisung je Person, eine spätere Einweisung neuer Kräfte ist ein neuer Auftrag.",
+        "erklaerungLang": "Nach der Übergabe zählt der Alltag.\n• Erfolg: Die Beschäftigten buchen ohne Rückfragen zur Bedienung.\n• Teilnehmerliste: Sie belegt die Anwesenheit, nicht das Können.\n• Wiederkehrende Fragen: Sie zeigen eine Lücke in der Unterlage.\n• Neue Kraft: Die vereinbarten Einweisungen sind erbracht. Weitere Einweisungen werden beauftragt und bezahlt.\n• Störungsmeldungen: Liegt es an der Software, ist es ein Mangel. Liegt es an der Bedienung und war die Einweisung vertragsgemäß erbracht, ist eine Nachschulung ein neuer Auftrag.\nMerke: Erst die Ursache klären, dann über die Kosten sprechen.",
+        "verweis": "Modul 07, Abschnitt 7.6 – Einweisung der Anwender"
+      }
+    ]
+  },
+  {
+    "id": "FALL-14",
+    "modul": "M03",
+    "thema": "Arbeitsplätze ausstatten: Geräteklasse, Ergonomie, Energie",
+    "pruefungsteil": "AP1",
+    "titel": "Neue Geschäftsstelle – Arbeitsplätze passend ausstatten",
+    "szenario": "Die Hilders Reiseservice GmbH eröffnet eine Geschäftsstelle und lässt sich von Ihnen beraten. Am Empfang ist auf dem Tresen kaum Platz, Kabel sollen nicht zu sehen sein. Im Servicecenter arbeiten zwölf Personen mit denselben Programmen, die zentral auf einem vorhandenen Terminalserver laufen. Vier Beschäftigte beraten Kunden vor Ort und arbeiten auch unterwegs an Angeboten. Eine Person erstellt Kataloge und Videos mit rechenintensiver Software. Gearbeitet wird an 220 Tagen im Jahr je 8 Stunden, der Strompreis beträgt 0,35 € je kWh.",
+    "teilaufgaben": [
+      {
+        "typ": "zuordnung",
+        "schwierigkeit": 2,
+        "frage": "a) Ordnen Sie jedem Arbeitsbereich die Geräteklasse zu, die am besten passt.",
+        "paare": [
+          [
+            "Empfang",
+            "All-in-One-PC"
+          ],
+          [
+            "Servicecenter",
+            "Thin Client"
+          ],
+          [
+            "Beratung vor Ort",
+            "Notebook"
+          ],
+          [
+            "Kataloge und Videos",
+            "Desktop-PC mit starker Grafikkarte"
+          ]
+        ],
+        "extra": [
+          "Smartphone",
+          "Rack-Server"
+        ],
+        "erklaerungKurz": "Wenig Platz: All-in-One. Programme auf dem Terminalserver: Thin Client. Arbeiten unterwegs: Notebook. Rechenintensive Software: Desktop-PC mit starker Grafikkarte.",
+        "erklaerungLang": "Entscheidend ist, was der Arbeitsbereich verlangt.\n• Empfang: Beim All-in-One stecken Rechner und Bildschirm in einem Gehäuse, es bleiben wenige Kabel.\n• Servicecenter: Die Programme laufen zentral. Am Platz genügt ein Thin Client, der Bild und Eingaben überträgt.\n• Beratung vor Ort: Das Notebook hat Akku und Tastatur für die Arbeit an Angeboten. Ein Smartphone ist dafür zu klein.\n• Kataloge und Videos: Der Desktop-PC bietet die meiste Leistung für das Geld und lässt sich aufrüsten.\nMerke: Erst die Aufgabe klären, dann das Gerät wählen.",
+        "verweis": "Modul 04, Abschnitt 4.2 – Geräteklassen und Einsatzszenarien"
+      },
+      {
+        "typ": "mc",
+        "schwierigkeit": 3,
+        "frage": "b) Für das Servicecenter waren zuerst zwölf Desktop-PCs mit je 90 W Leistungsaufnahme geplant. Die stattdessen gewählten Geräte nehmen je 10 W auf. Wie viel Stromkosten spart das im Jahr am Arbeitsplatz? Monitore und Server bleiben außer Betracht.",
+        "optionen": [
+          "591,36 €",
+          "49,28 €",
+          "665,28 €",
+          "1.689,60 €"
+        ],
+        "loesungIndex": 0,
+        "distraktorErklaerungen": [
+          "",
+          "Das ist die Ersparnis eines einzigen Arbeitsplatzes. Es sind zwölf.",
+          "Das sind die Stromkosten der zwölf Desktop-PCs. Der Verbrauch der Thin Clients muss noch abgezogen werden.",
+          "1.689,6 ist die gesparte Energie in kWh. Sie muss noch mit 0,35 € je kWh multipliziert werden."
+        ],
+        "erklaerungKurz": "Unterschied je Platz: 80 W. Zwölf Plätze: 960 W. Im Jahr: 0,96 kW · 1.760 h = 1.689,6 kWh. Mal 0,35 € je kWh ergibt 591,36 €.",
+        "erklaerungLang": "Am schnellsten geht es über den Unterschied der Leistungsaufnahme.\n• Unterschied je Platz: 90 W − 10 W = 80 W.\n• Zwölf Plätze: 12 · 80 W = 960 W, das sind 0,96 kW.\n• Betriebszeit: 220 · 8 h = 1.760 h.\n• Gesparte Energie: 0,96 kW · 1.760 h = 1.689,6 kWh.\n• Gesparte Kosten: 1.689,6 kWh · 0,35 €/kWh = 591,36 €.\n• Vorsicht beim Ergebnis: Der Terminalserver braucht selbst Strom. Hier war er schon vorhanden.\nMerke: Watt durch 1.000 teilen, bevor mit Stunden und Preis gerechnet wird.",
+        "verweis": "Modul 03, Abschnitt 3.3 – Strom, Spannung, Leistung und Energiekosten"
+      },
+      {
+        "typ": "mehrfach",
+        "schwierigkeit": 3,
+        "frage": "c) Das Servicecenter hat eine Fensterfront. Welche Maßnahmen sind bei der Einrichtung der Bildschirmarbeitsplätze ergonomisch richtig? (Mehrere Antworten richtig)",
+        "optionen": [
+          "Bildschirme seitlich zum Fenster aufstellen, die Blickrichtung verläuft parallel zur Fensterfront",
+          "Einen Sehabstand von 50 bis 70 cm einrichten",
+          "Die Oberkante des Bildschirms auf Augenhöhe oder leicht darunter einstellen",
+          "Höhenverstellbare Tische beschaffen, damit die Haltung gewechselt werden kann",
+          "Bildschirme mit spiegelnder Oberfläche wählen, weil Farben darauf kräftiger wirken und Texte besser lesbar sind",
+          "Die Plätze mit dem Rücken zum Fenster anordnen"
+        ],
+        "loesungIndizes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "distraktorErklaerungen": [
+          "",
+          "",
+          "",
+          "",
+          "Spiegelungen blenden und ermüden die Augen. Verlangt ist eine entspiegelte Oberfläche.",
+          "Dann spiegelt sich das Fenster im Bildschirm. Richtig ist die seitliche Aufstellung."
+        ],
+        "erklaerungKurz": "Seitlich zum Fenster, 50 bis 70 cm Abstand, Oberkante höchstens auf Augenhöhe, höhenverstellbarer Tisch. Der Bildschirm muss entspiegelt sein.",
+        "erklaerungLang": "Grundlage ist die Arbeitsstättenverordnung, Anhang Nummer 6.\n• Fenster: Beim Blick zum Fenster blendet das Licht, mit dem Rücken zum Fenster spiegelt es sich im Bildschirm. Deshalb seitlich aufstellen.\n• Sehabstand: 50 bis 70 cm sind der übliche Richtwert.\n• Höhe: Der Blick geht leicht nach unten, das entlastet den Nacken.\n• Tisch: Der Wechsel zwischen Sitzen und Stehen entlastet den Rücken.\nMerke: Erst den Platz zum Licht ausrichten, dann Abstand und Höhe einstellen.",
+        "verweis": "Modul 03, Abschnitt 3.3 – Ergonomie am Bildschirmarbeitsplatz"
+      },
+      {
+        "typ": "mtf",
+        "schwierigkeit": 3,
+        "frage": "d) Eine Mitarbeiterin im Servicecenter ist schwerbehindert, ihre Sehschärfe ist stark herabgesetzt. Bewerten Sie die folgenden Aussagen zu ihrem Arbeitsplatz jeweils als wahr oder falsch.",
+        "aussagen": [
+          {
+            "text": "Der Arbeitgeber muss ihren Arbeitsplatz behinderungsgerecht einrichten, solange das zumutbar ist.",
+            "wahr": true
+          },
+          {
+            "text": "Vor dem Kauf eines Screenreaders wird geprüft, ob er mit den Programmen auf dem Terminalserver funktioniert.",
+            "wahr": true
+          },
+          {
+            "text": "Mit einem größeren Monitor ist der Arbeitsplatz in jedem Fall barrierefrei.",
+            "wahr": false
+          },
+          {
+            "text": "Bildschirmlupe und hoher Kontrast sind in gängigen Betriebssystemen bereits enthalten.",
+            "wahr": true
+          },
+          {
+            "text": "Rechtsgrundlage für ihren Arbeitsplatz ist die BITV, die für alle privaten Unternehmen gilt.",
+            "wahr": false
+          }
+        ],
+        "erklaerungKurz": "Grundlage ist § 164 Abs. 4 SGB IX, nicht die BITV. Hilfsmittel wirken nur, wenn Ausgabe, Eingabe und Software zusammenpassen.",
+        "erklaerungLang": "Geprüft wird die ganze Kette, nicht nur ein Gerät.\n• Pflicht des Arbeitgebers: § 164 Abs. 4 SGB IX verlangt eine behinderungsgerechte Einrichtung, begrenzt durch die Zumutbarkeit.\n• Screenreader: Er liest nur vor, was die Programme ihm liefern. Bei Programmen auf einem Terminalserver muss die Sprachausgabe auch am Thin Client ankommen.\n• Monitor: Er hilft, ersetzt aber weder Kontrast noch Vergrößerung noch passende Software.\n• BITV: Sie bindet öffentliche Stellen des Bundes und regelt deren Websites und Anwendungen.\nMerke: Zuerst die Person fragen, was sie braucht, dann testen und erst danach kaufen.",
+        "verweis": "Modul 03, Abschnitt 3.3 – Barrierefreier Zugriff"
+      },
+      {
+        "typ": "dropdown",
+        "schwierigkeit": 3,
+        "frage": "e) Der Rechner für Kataloge und Videos nimmt unter Last 200 W aus dem Stromnetz auf. Sein Netzteil hat dabei einen Wirkungsgrad von 90 %. An die Bauteile gehen ___, als Wärme verloren gehen ___. Achtet der Betrieb zusätzlich auf ein deutsches Umweltzeichen, sucht er nach dem Siegel ___.",
+        "luecken": [
+          {
+            "optionen": [
+              "180 W",
+              "190 W",
+              "200 W",
+              "222 W"
+            ],
+            "loesung": 0
+          },
+          {
+            "optionen": [
+              "10 W",
+              "20 W",
+              "22 W",
+              "90 W"
+            ],
+            "loesung": 1
+          },
+          {
+            "optionen": [
+              "80 PLUS",
+              "CE-Kennzeichnung",
+              "Blauer Engel",
+              "Energy Star"
+            ],
+            "loesung": 2
+          }
+        ],
+        "erklaerungKurz": "200 W · 0,90 = 180 W kommen an, 20 W werden zu Wärme. Das deutsche Umweltzeichen ist der Blaue Engel.",
+        "erklaerungLang": "Der Wirkungsgrad vergleicht, was ankommt, mit dem, was aus der Steckdose kommt.\n• Nutzbare Leistung: 200 W · 0,90 = 180 W.\n• Verlust: 200 W − 180 W = 20 W Wärme, die der Lüfter abführen muss.\n• Blauer Engel: deutsches Umweltzeichen, achtet auch auf Langlebigkeit.\n• 80 PLUS bewertet nur Netzteile, Energy Star den Stromverbrauch.\n• Die CE-Kennzeichnung ist kein Umweltzeichen. Der Hersteller erklärt damit, dass das Produkt den Vorschriften der EU entspricht.\n• Typischer Fehler: 200 W durch 0,90 zu teilen. Das wäre richtig, wenn 200 W die nutzbare Leistung wären.\nMerke: Aufnahme mal Wirkungsgrad ergibt die nutzbare Leistung.",
+        "verweis": "Modul 03, Abschnitt 3.3 – Gütesiegel für Energieeffizienz"
+      }
+    ]
+  },
+  {
+    "id": "FALL-15",
+    "modul": "M07",
+    "thema": "Nachkalkulation & Auftragsabschluss",
+    "pruefungsteil": "AP1",
+    "titel": "Auftrag abschließen – nachrechnen, auswerten und Folgeauftrag anbieten",
+    "szenario": "Ihr Systemhaus hat bei der Tanner Möbelwerke GmbH 24 Arbeitsplätze erneuert und abgenommen bekommen. Vereinbart war ein Festpreis von 5.400,00 € netto.\nGeplant: 40 Stunden Technik zu 80,00 €, 10 Stunden Projektleitung zu 110,00 €, Fahrtkosten 200,00 €.\nTatsächlich: 46 Stunden Technik, 9 Stunden Projektleitung zu denselben Stundensätzen, Fahrtkosten 280,00 €.\nSie bereiten die Abschlussbesprechung vor.",
+    "teilaufgaben": [
+      {
+        "typ": "dropdown",
+        "schwierigkeit": 3,
+        "frage": "a) Führen Sie die Nachkalkulation durch. Die tatsächlichen Kosten betragen ___. Sie weichen von den geplanten Kosten um ___ ab. Bezogen auf die geplanten Kosten sind das ___.",
+        "luecken": [
+          {
+            "optionen": [
+              "4.500,00 €",
+              "4.670,00 €",
+              "4.950,00 €",
+              "5.400,00 €"
+            ],
+            "loesung": 2
+          },
+          {
+            "optionen": [
+              "−450,00 €",
+              "+450,00 €",
+              "+900,00 €",
+              "+80,00 €"
+            ],
+            "loesung": 1
+          },
+          {
+            "optionen": [
+              "+9,1 %",
+              "+10,0 %",
+              "+110,0 %",
+              "+8,3 %"
+            ],
+            "loesung": 1
+          }
+        ],
+        "erklaerungKurz": "Geplant: 3.200 € + 1.100 € + 200 € = 4.500 €. Tatsächlich: 3.680 € + 990 € + 280 € = 4.950 €. Abweichung: +450 €, das sind 450 ÷ 4.500 = 10 %.",
+        "erklaerungLang": "Zuerst beide Summen bilden, dann vergleichen.\n• Geplant: 40 · 80,00 € = 3.200,00 €, dazu 10 · 110,00 € = 1.100,00 € und 200,00 € Fahrt, zusammen 4.500,00 €.\n• Tatsächlich: 46 · 80,00 € = 3.680,00 €, dazu 9 · 110,00 € = 990,00 € und 280,00 € Fahrt, zusammen 4.950,00 €.\n• Abweichung: 4.950,00 € − 4.500,00 € = +450,00 €.\n• In Prozent: 450,00 € ÷ 4.500,00 € · 100 = 10,0 %.\n• 110 % ist der Kostenerreichungsgrad (Ist ÷ Soll), nicht die Abweichung.\n• 9,1 % entsteht, wenn durch die tatsächlichen statt durch die geplanten Kosten geteilt wird.\nMerke: Die Abweichung bezieht sich auf den Plan.",
+        "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation"
+      },
+      {
+        "typ": "mc",
+        "schwierigkeit": 3,
+        "frage": "b) Welche Folge hat das Ergebnis der Nachkalkulation für den Gewinn aus diesem Auftrag?",
+        "optionen": [
+          "Der Gewinn sinkt von 900,00 € auf 450,00 €, der Preis steht fest.",
+          "Der Gewinn bleibt bei 900,00 €, denn der Kunde zahlt die Mehrkosten.",
+          "Aus dem Gewinn von 900,00 € wird ein Verlust von 450,00 €.",
+          "Der Gewinn steigt um 450,00 €, weil mehr Stunden geleistet wurden."
+        ],
+        "loesungIndex": 0,
+        "distraktorErklaerungen": [
+          "",
+          "Bei einem Festpreis zahlt der Kunde den vereinbarten Betrag. Mehrkosten trägt das Systemhaus.",
+          "5.400,00 € liegen noch über den tatsächlichen Kosten. Es bleibt also ein Gewinn.",
+          "Mehr Stunden bringen beim Festpreis nicht mehr Geld, sie kosten nur mehr."
+        ],
+        "erklaerungKurz": "Geplant: 5.400 € − 4.500 € = 900 €. Tatsächlich: 5.400 € − 4.950 € = 450 €. Der Gewinn halbiert sich.",
+        "erklaerungLang": "Beim Festpreis steht der Erlös fest, nur die Kosten bewegen sich.\n• Geplanter Gewinn: 5.400,00 € − 4.500,00 € = 900,00 €.\n• Tatsächlicher Gewinn: 5.400,00 € − 4.950,00 € = 450,00 €.\n• Schon 10 % höhere Kosten kosten hier die Hälfte des Gewinns.\n• Anders wäre es bei einer Abrechnung nach Aufwand: Dann würden die zusätzlichen Stunden bezahlt.\nMerke: Beim Festpreis trägt der Auftragnehmer das Risiko der Kalkulation.",
+        "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation"
+      },
+      {
+        "typ": "zuordnung",
+        "schwierigkeit": 3,
+        "frage": "c) In der Abschlussbesprechung sammeln Sie Beobachtungen. Ordnen Sie jeder Beobachtung die Maßnahme für den nächsten Auftrag zu.",
+        "paare": [
+          [
+            "An sechs Plätzen fehlten Netzwerkdosen, das kostete sechs Stunden.",
+            "Räume vor dem Angebot besichtigen"
+          ],
+          [
+            "Zwei Monitore fehlten im Wagen, eine zweite Fahrt war nötig.",
+            "Material vor der Abfahrt mit der Stückliste abgleichen"
+          ],
+          [
+            "Niemand beim Kunden konnte die Freigabe erteilen, ein halber Tag ging verloren.",
+            "Ansprechpartner und Vertretung vorab benennen lassen"
+          ],
+          [
+            "Mit einer Checkliste brauchte die Projektleitung eine Stunde weniger.",
+            "Als Vorlage für alle Aufträge übernehmen"
+          ]
+        ],
+        "extra": [
+          "Stundensatz der Technik senken",
+          "Abnahme künftig weglassen"
+        ],
+        "erklaerungKurz": "Zu jeder Beobachtung gehört die Ursache und daraus eine Maßnahme: Räume besichtigen, Material prüfen, Ansprechpartner klären und Bewährtes als Vorlage übernehmen.",
+        "erklaerungLang": "Lessons Learned hält fest, was sich beim nächsten Mal ändern soll, auch das Gute.\n• Fehlende Dosen: Eine Besichtigung vor dem Angebot hätte die Arbeit sichtbar gemacht, sie wäre im Preis enthalten gewesen.\n• Fehlende Monitore: Ein Abgleich mit der Stückliste dauert Minuten, eine zweite Fahrt kostet Stunden.\n• Fehlende Freigabe: Wer entscheiden darf und wer vertritt, wird vor dem Start geklärt.\n• Checkliste: Was Zeit spart, wird zum Standard.\n• Ein niedrigerer Stundensatz beseitigt keine dieser Ursachen.\nMerke: Beobachtung, Ursache, Maßnahme, verantwortliche Person.",
+        "verweis": "Modul 07, Abschnitt 7.7 – Lessons Learned"
+      },
+      {
+        "typ": "mc",
+        "schwierigkeit": 3,
+        "frage": "d) Der Kunde möchte sofort eine Erweiterung für 3.800,00 € beauftragen. Ihre Kollegin Frau Kern hat eine schriftliche Vollmacht, Aufträge bis 2.500,00 € anzunehmen. Die Geschäftsführung ist erst morgen erreichbar. Wie geht Frau Kern richtig vor?",
+        "optionen": [
+          "Das Angebot vorbereiten und morgen von der Geschäftsführung freigeben lassen",
+          "Den Auftrag annehmen und mit „ppa.“ unterschreiben, weil der Kunde nicht warten möchte",
+          "Den Auftrag in zwei Teile zu je 1.900,00 € aufteilen und beide sofort selbst annehmen",
+          "Den Auftrag mit „i. A.“ unterschreiben, denn damit entfällt die vereinbarte Wertgrenze"
+        ],
+        "loesungIndex": 0,
+        "distraktorErklaerungen": [
+          "",
+          "„ppa.“ steht für Prokura. Frau Kern hat keine und darf den Zusatz nicht verwenden.",
+          "Das Aufteilen umgeht die Wertgrenze. Sie gilt für den Auftrag als Ganzes.",
+          "„i. A.“ ändert nichts an der Vollmacht. Die Grenze von 2.500,00 € bleibt bestehen."
+        ],
+        "erklaerungKurz": "3.800,00 € liegen über der Grenze von 2.500,00 €. Frau Kern bereitet alles vor, die Geschäftsführung entscheidet.",
+        "erklaerungLang": "Eine Vollmacht hat Grenzen, und die gelten auch, wenn es eilt.\n• Artvollmacht mit Wertgrenze: Frau Kern darf Aufträge nur bis 2.500,00 € annehmen.\n• Richtiger Weg: Bedarf aufnehmen, Angebot vorbereiten, dem Kunden sagen, bis wann er Antwort bekommt, und die Freigabe einholen.\n• Unterschriften: „ppa.“ zeichnet nur, wer Prokura hat. „i. V.“ steht für eine Handlungsvollmacht, „i. A.“ für einen Auftrag ohne eigene Vollmacht.\n• Wer seine Grenze überschreitet, bringt den Betrieb und sich selbst in Schwierigkeiten.\nMerke: Dem Kunden einen Termin für die Antwort nennen, statt etwas zuzusagen, das man nicht darf.",
+        "verweis": "Modul 07, Abschnitt 7.4 – Handlungs- und Entscheidungsspielräume"
+      },
+      {
+        "typ": "mtf",
+        "schwierigkeit": 2,
+        "frage": "e) Der Kunde ist zufrieden und fragt nach weiteren Leistungen. Bewerten Sie die folgenden Aussagen jeweils als wahr oder falsch.",
+        "aussagen": [
+          {
+            "text": "Ein Wartungsvertrag für die neuen Arbeitsplätze ist ein Nachfolgeauftrag.",
+            "wahr": true
+          },
+          {
+            "text": "Bietet das Systemhaus zusätzlich eine Datensicherung an, ist das Cross-Selling.",
+            "wahr": true
+          },
+          {
+            "text": "Up-Selling bedeutet, dieselbe Leistung noch einmal teurer zu berechnen.",
+            "wahr": false
+          },
+          {
+            "text": "Für den Nachfolgeauftrag gelten die Preise des ersten Angebots automatisch weiter.",
+            "wahr": false
+          },
+          {
+            "text": "Mit Zustimmung des Kunden darf der Auftrag als Referenz genannt werden.",
+            "wahr": true
+          }
+        ],
+        "erklaerungKurz": "Nachfolgeaufträge entstehen aus Wartung, ergänzenden Leistungen (Cross-Selling) oder höherwertigen Varianten (Up-Selling). Jeder braucht ein eigenes Angebot.",
+        "erklaerungLang": "Nach einem guten Abschluss ist der Kunde offen für weitere Leistungen.\n• Wartungsvertrag: laufende Betreuung nach dem Auftrag, meist mit vereinbarten Reaktionszeiten.\n• Cross-Selling: eine andere, ergänzende Leistung, hier die Datensicherung.\n• Up-Selling: eine höherwertige Variante, zum Beispiel Geräte mit mehr Leistung.\n• Preise: Für jeden neuen Auftrag gibt es ein neues Angebot. Die Nachkalkulation hilft, es besser zu rechnen.\n• Referenz: Den Namen des Kunden nur mit seiner Zustimmung verwenden.\nMerke: Cross heißt etwas anderes dazu, Up heißt eine bessere Ausführung.",
+        "verweis": "Modul 07, Abschnitt 7.7 – Generierung von Nachfolgeaufträgen"
       }
     ]
   }

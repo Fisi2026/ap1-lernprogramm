@@ -16,10 +16,15 @@
       #root > .start { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; font: 1rem/1.4 system-ui, sans-serif; color: #E6E8EC; }
       #root > .start b { font-size: 1.5rem; }
       #root > .start span { color: #A8ADB7; }
+      /* EP2-4: Bricht das Netz beim ersten Besuch ab, stand hier fuer immer „wird geladen …“. Der Hinweis kommt ohne Skript (CSP);
+         der Link laedt die Startseite neu. */
+      #root > .start p { margin: 1rem 0 0; text-align: center; visibility: hidden; animation: hinweis 0s 10s forwards; }
+      #root > .start a { display: inline-block; margin-top: 0.5rem; padding: 0.375rem 0.75rem; border: 1px solid #A8ADB7; border-radius: 0.5rem; color: inherit; text-decoration: none; }
+      @keyframes hinweis { to { visibility: visible; } }
     </style>
   </head>
   <body>
-    <div id="root"><div class="start" role="status"><b>AP1-Trainer</b><span>wird geladen …</span></div></div>
+    <div id="root"><div class="start" role="status"><b>AP1-Trainer</b><span>wird geladen …</span><p>Dauert es länger? Vielleicht fehlt die Verbindung.<br /><a href="%BASE_URL%">Seite neu laden</a></p></div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

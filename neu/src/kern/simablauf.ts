@@ -6,11 +6,11 @@
    getestet in `simablauf.test.ts`. Der Schirm zeichnet und haelt nur noch die Uhr (setInterval).
 
    ⛔ WORTGLEICH UEBERNOMMEN: Regeln und Zahlen wie vorher im Schirm (Fragenzahl 12..80, Vorgabe 40,
-      Mindestens 8 Fragen, Dauer aus `simDauerMin` oder aus den Richtwerten).
+      Mindestens 8 Fragen, Dauer aus `simDauerMin` oder anteilig zu 90 Minuten fuer 40 Fragen).
    ⚠️ DIE UHR LAEUFT NACH DER WANDUHR (`jetzt - startTs`), nicht nach gezaehlten Ticks: ein gedrosselter
       Hintergrund-Tab wuerde die Pruefungszeit sonst verlaengern (app_sim.js R3). Deshalb nimmt `tick`
       die Zeit als Wert entgegen, statt einen Zaehler hochzuzaehlen.
-   ⚠️ Der Lauf lebt NUR im Schirm; was bleiben soll (Anzahl, Gedaechtnis, Historie, Fehler-Deck), bucht
+   ⚠️ Der Lauf lebt im Schirm, dazu eine Kopie im `sessionStorage` fuer das Neuladen (`simmerker.ts`); was bleiben soll (Anzahl, Gedaechtnis, Historie, Fehler-Deck), bucht
       der Schirm AUSSERHALB des Reducers in den Lernstand.
    ============================================================================ */
 import type { Frage, SimKarte } from "@/daten/typen";
@@ -22,7 +22,7 @@ import { leseAntwort } from "./neutypen/vertrag.ts";
 import { istObjekt } from "./pruefe.ts";
 import { unerreichbar } from "./da.ts";
 
-/** Der laufende Versuch — bewusst nur im Schirm, nicht im Lernstand. */
+/** Der laufende Versuch — bewusst nicht im Lernstand. */
 export interface Lauf {
   fragen: SimKarte[];
   antworten: Record<number, unknown>;
@@ -42,6 +42,8 @@ export interface Auswertung {
   erg: Ergebnis;
   punkte: number[];
   zeitSek: number;
+  /** Der Platz im Verlauf (`simHistorie`), sobald gebucht ist – die Nachbuchung sucht den Eintrag dort (CR3). */
+  platz?: number;
   /** N47 B (10.10.2026): die gegebenen Antworten – die Auswertung zeigt je Frage die gesperrte
       Eingabe mit markierter Loesung (Nutzer-Entscheid: Loesung ueberall, wo geprueft ist). */
   antworten: Lauf["antworten"];
@@ -137,11 +139,16 @@ export function restZeit(lauf: Lauf, jetzt: number): number {
   return lauf.dauerMin * 60 - Math.floor((jetzt - lauf.startTs) / 1000);
 }
 
+/** Anteile und Ergebnis zu den gegebenen Antworten – nach der Abgabe, einer Selbstbewertung oder einer Bestaetigung. */
+function neuBewertet(a: Pick<Auswertung, "fragen" | "antworten" | "punkte">, selbst: Selbst): Pick<Auswertung, "teil" | "erg"> {
+  const teil = bewerte(a.fragen, a.antworten, selbst);
+  return { teil, erg: ergebnis(a.fragen, teil, a.punkte) };
+}
+
 /** Rechnet die Auswertung mit einer neuen Selbstbewertung neu – Punkte, Prozent und Note ziehen mit. */
 export function mitSelbst(a: Auswertung, i: number, wert: SelbstWert): Auswertung {
   const selbst: Selbst = { ...a.selbst, [i]: wert };
-  const teil = bewerte(a.fragen, a.antworten, selbst);
-  return { ...a, selbst, teil, erg: ergebnis(a.fragen, teil, a.punkte) };
+  return { ...a, selbst, ...neuBewertet(a, selbst) };
 }
 
 /** G2: uebernimmt aus `antwort` NUR `bestaetigt` und `fertig` in die gegebene Antwort von Frage `i` und rechnet neu.
@@ -153,14 +160,12 @@ export function mitBestaetigt(a: Auswertung, i: number, antwort: unknown): Auswe
   if (!f || !istObjekt(alt) || !offenNeu(f, alt)) return a;
   const n = leseAntwort(antwort);
   const antworten = { ...a.antworten, [i]: { ...alt, bestaetigt: n.bestaetigt, fertig: n.fertig } };
-  const teil = bewerte(a.fragen, antworten, a.selbst);
-  return { ...a, antworten, teil, erg: ergebnis(a.fragen, teil, a.punkte) };
+  return { ...a, antworten, ...neuBewertet({ ...a, antworten }, a.selbst) };
 }
 
 /** Wertet den Lauf aus. Die benoetigte Zeit ist die Dauer minus die (nicht negative) Restzeit. */
 export function werteAus(lauf: Lauf, restSek: number): Auswertung {
-  const teil = bewerte(lauf.fragen, lauf.antworten);
-  const erg = ergebnis(lauf.fragen, teil, lauf.punkte);
+  const { teil, erg } = neuBewertet(lauf, {});
   const zeitSek = Math.max(0, lauf.dauerMin * 60 - Math.max(0, restSek));
   return { fragen: lauf.fragen, teil, selbst: {}, erg, punkte: lauf.punkte, zeitSek, antworten: lauf.antworten };
 }

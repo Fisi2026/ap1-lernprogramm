@@ -27,7 +27,7 @@
    "seit": "N23"
   },
   {
-   "datei": "neu/src/schirme/Einstellungen.tsx",
+   "datei": "neu/src/schirme/LernstandDatei.tsx",
    "element": "input",
    "grund": "Die Dateiauswahl fuer „Lernstand laden“ (Audit AUD-B2). Sie ist VERSTECKT (`hidden`) und wird vom sichtbaren Button-Baustein geoeffnet; components/ui hat keinen Datei-Baustein, und der Browser-Dialog laesst sich nur ueber ein echtes <input type=file> oeffnen.",
    "seit": "Audit 26.09.2026"
@@ -43,6 +43,18 @@
    "element": "summary",
    "grund": "Wie details: Kurstext als Zeichenkette in der erzeugten Tabelle, kein JSX.",
    "seit": "A67 (BUILD_LOG 397)"
+  },
+  {
+   "datei": "neu/src/kern/kurzseiten.ts",
+   "element": "details",
+   "grund": "Text fuer den Kurs-Leser: aufklapper() schreibt <details>/<summary> als Markdown in eine Zeichenkette, gezeichnet wird es erst von schirme/Kurstext.tsx (Aufklapper). Kein JSX.",
+   "seit": "KS5 (grosse Pruefung 23.12.2026)"
+  },
+  {
+   "datei": "neu/src/kern/kurzseiten.ts",
+   "element": "summary",
+   "grund": "Wie details: Zeichenkette fuer den Kurs-Leser, kein JSX.",
+   "seit": "KS5 (grosse Pruefung 23.12.2026)"
   },
   {
    "datei": "neu/src/kern/kursmd.ts",

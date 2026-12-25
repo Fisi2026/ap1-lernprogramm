@@ -1,3 +1,4 @@
+button "Zum Inhalt springen"
 navigation "Bereiche"
   button "Startseite"
   button "Üben"
@@ -9,8 +10,10 @@ navigation "Bereiche"
   button "Rechen-Generator"
   button "Netzplan" [current=page]
   button "Gantt"
+  button "Suche"
   button "Glossar"
   button "Spickzettel"
+  button "Kurzseiten"
   button "Kurs"
   button "Statistik"
   button "Einstellungen"
@@ -47,4 +50,4 @@ main
   textbox "SAZ für Vorgang F"
   textbox "GP für Vorgang F"
   textbox "SEZ für Vorgang F"
-  button "Netzplan prüfen"
+  button "Netzplan prüfen" [gesperrt]

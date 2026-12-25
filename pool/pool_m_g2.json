@@ -50,7 +50,7 @@
     "frage": "Bewerte die folgenden Aussagen zu Cloud-Servicemodellen jeweils als wahr oder falsch.",
     "verweis": "Modul 03, Abschnitt 3.1 – Cloudlösungen und Virtualisierung",
     "erklaerungKurz": "IaaS, PaaS und SaaS unterscheiden sich darin, wie viel der Anbieter übernimmt: bei IaaS nur die Infrastruktur (das Betriebssystem pflegt der Kunde), bei PaaS zusätzlich die Laufzeitumgebung, bei SaaS die fertige Anwendung. Unabhängig vom Modell bleibt der Kunde für seine Daten und die Vergabe von Zugriffsrechten verantwortlich – das ist der Kern der geteilten Verantwortung.",
-    "erklaerungLang": "Die drei Servicemodelle unterscheiden sich nur in einer Frage: Wo verläuft die Grenze zwischen Anbieter und Kunde?\n• IaaS liefert Rechenleistung, Speicher und Netz. Alles oberhalb – Betriebssystem, Patches, Laufzeitumgebung, Anwendung – bleibt Sache des Kunden.\n• PaaS liefert zusätzlich Betriebssystem und Laufzeitumgebung. Der Kunde bringt nur noch seinen eigenen Code mit und muss keine Updates einspielen.\n• SaaS liefert die fertige Anwendung. Der Kunde konfiguriert und benutzt sie, meist im Browser.\n• Die vierte Aussage ist der wichtigste Irrtum: Die geteilte Verantwortung endet NIE bei den Daten. Wer welche Zugriffsrechte bekommt und welche Daten überhaupt in die Cloud dürfen, entscheidet und verantwortet immer der Kunde – auch bei SaaS.\nMerke: Je höher das Modell, desto mehr macht der Anbieter – nur für die eigenen Daten und Rechte bleibt der Kunde in jedem Modell zuständig.",
+    "erklaerungLang": "Die drei Servicemodelle unterscheiden sich nur in einer Frage: Wo verläuft die Grenze zwischen Anbieter und Kunde?\n• IaaS liefert Rechenleistung, Speicher und Netz. Alles oberhalb – Betriebssystem, Patches, Laufzeitumgebung, Anwendung – bleibt Sache des Kunden.\n• PaaS liefert zusätzlich Betriebssystem und Laufzeitumgebung. Der Kunde bringt nur noch seinen eigenen Code mit und muss keine Updates einspielen.\n• SaaS liefert die fertige Anwendung. Der Kunde konfiguriert und benutzt sie, meist im Browser.\n• Der wichtigste Irrtum betrifft die eigenen Daten: Die geteilte Verantwortung endet NIE bei den Daten. Wer welche Zugriffsrechte bekommt und welche Daten überhaupt in die Cloud dürfen, entscheidet und verantwortet immer der Kunde – auch bei SaaS.\nMerke: Je höher das Modell, desto mehr macht der Anbieter – nur für die eigenen Daten und Rechte bleibt der Kunde in jedem Modell zuständig.",
     "aussagen": [
       {
         "text": "Bei SaaS betreibt der Anbieter die Anwendung; der Kunde nutzt sie in der Regel über den Browser.",
@@ -89,6 +89,7 @@
     "schwierigkeit": 3,
     "frage": "Kreuze an, welche Aufgaben beim jeweiligen Servicemodell vom Cloud-Anbieter übernommen werden.",
     "verweis": "Modul 03, Abschnitt 3.1 – Cloudlösungen und Virtualisierung",
+    "tipp": "Stell dir die Schichten als Stapel vor. Frage bei jedem Modell: Was findet der Kunde fertig vor, wenn er sich zum ersten Mal anmeldet?",
     "erklaerungKurz": "Die Verantwortung wandert mit steigendem Servicemodell zum Anbieter: Rechenzentrum und Hardware übernimmt er immer. Ab PaaS kommen Betriebssystem und Laufzeitumgebung dazu, erst bei SaaS auch die Anwendung selbst. Bei IaaS pflegt der Kunde das Betriebssystem, bei PaaS entwickelt und betreibt er noch seine eigene Anwendung.",
     "erklaerungLang": "Die Tabelle bildet den sogenannten Verantwortungsstapel ab: Von unten nach oben wandert jede Schicht bei steigendem Servicemodell zum Anbieter.\n• Rechenzentrum und physische Server: in allen drei Modellen beim Anbieter. Genau das ist der Grundgedanke von Cloud – niemand kauft mehr eigene Bleche.\n• Betriebssystem der virtuellen Maschine: bei IaaS beim Kunden, ab PaaS beim Anbieter. Das ist die Grenze, an der Prüfungsaufgaben am häufigsten hängen.\n• Laufzeitumgebung und Middleware: ebenfalls ab PaaS beim Anbieter – also Datenbank-Engine, Webserver, Interpreter.\n• Anwendungssoftware: erst bei SaaS beim Anbieter. Bei PaaS entwickelt und betreibt der Kunde seine Anwendung selbst, auch wenn er den Unterbau nicht mehr pflegt.\nMerke: Eine Zeile wandert nie zurück – wer eine Schicht beim Anbieter hat, hat auch alle darunter bei ihm.",
     "zeilen": [
@@ -183,7 +184,8 @@
       "Adressen mit dem Präfix fe80::/10 sind Link-Local-Adressen und gelten nur innerhalb desselben Netzsegments",
       "Führende Nullen innerhalb einer Gruppe dürfen weggelassen werden",
       "Die Kurzschreibweise :: darf in einer Adresse nur ein einziges Mal vorkommen",
-      "IPv6 kennt weiterhin eine Broadcast-Adresse, mit der alle Geräte des Subnetzes gleichzeitig angesprochen werden"
+      "IPv6 kennt weiterhin eine Broadcastadresse, mit der alle Geräte des Subnetzes gleichzeitig angesprochen werden",
+      "Eine IPv6-Adresse ist 64 Bit lang und wird in vier Gruppen zu je 16 Bit geschrieben"
     ],
     "loesungIndizes": [
       0,
@@ -196,11 +198,13 @@
       "",
       "",
       "",
-      "IPv6 hat den Broadcast abgeschafft. Diese Aufgabe übernehmen Multicast-Adressen (ff00::/8), zum Beispiel ff02::1 für alle Knoten im lokalen Segment."
+      "IPv6 hat den Broadcast abgeschafft. Diese Aufgabe übernehmen Multicast-Adressen (ff00::/8), zum Beispiel ff02::1 für alle Knoten im lokalen Segment.",
+      "Eine IPv6-Adresse ist 128 Bit lang und wird in acht Gruppen zu je 16 Bit geschrieben."
     ],
     "erklaerungKurz": "Ein /64-Präfix trennt Netzanteil und Interface-ID sauber in zwei Hälften. fe80::/10 kennzeichnet Link-Local-Adressen, die nicht geroutet werden. Zur Verkürzung dürfen führende Nullen einer Gruppe entfallen; :: ersetzt zusammenhängende Nullgruppen und ist genau einmal erlaubt, weil die Adresse sonst nicht mehr eindeutig rekonstruierbar wäre. Einen Broadcast gibt es in IPv6 nicht mehr – dafür sorgt Multicast.",
-    "erklaerungLang": "Die vier richtigen Aussagen beschreiben Aufbau und Schreibweise, die fünfte behauptet ein Verfahren, das IPv6 abgeschafft hat.\n• /64 für Endgeräte-Subnetze: Die obere Hälfte ist Netzanteil, die untere die Interface-ID. Diese saubere Halbierung ist Voraussetzung für die zustandslose Autokonfiguration (SLAAC).\n• fe80::/10 sind Link-Local-Adressen. Jedes IPv6-Interface hat eine, sie werden von keinem Router weitergeleitet und dienen der Kommunikation im selben Segment, etwa für Neighbor Discovery.\n• Führende Nullen einer Gruppe dürfen entfallen: 0db8 wird db8, 0000 wird 0.\n• Das Kürzel :: ersetzt eine zusammenhängende Folge von Nullgruppen und ist genau EINMAL erlaubt. Käme es zweimal vor, wäre nicht mehr berechenbar, wie viele Nullgruppen auf welche Stelle fallen – die Adresse würde mehrdeutig.\n• Broadcast gibt es in IPv6 nicht mehr. Seine Aufgaben übernimmt Multicast, etwa ff02::1 für alle Knoten im Segment – gezielter und ohne alle Geräte zu belasten.\nMerke: IPv6 kennt Unicast, Multicast und Anycast – aber keinen Broadcast.",
+    "erklaerungLang": "Die vier richtigen Aussagen beschreiben Aufbau und Schreibweise. Falsch sind die Länge von 64 Bit (richtig: 128 Bit in acht Gruppen) und der Broadcast, den IPv6 abgeschafft hat.\n• /64 für Endgeräte-Subnetze: Die obere Hälfte ist Netzanteil, die untere die Interface-ID. Diese saubere Halbierung ist Voraussetzung für die zustandslose Autokonfiguration (SLAAC).\n• fe80::/10 sind Link-Local-Adressen. Jedes IPv6-Interface hat eine, sie werden von keinem Router weitergeleitet und dienen der Kommunikation im selben Segment, etwa für Neighbor Discovery.\n• Führende Nullen einer Gruppe dürfen entfallen: 0db8 wird db8, 0000 wird 0.\n• Das Kürzel :: ersetzt eine zusammenhängende Folge von Nullgruppen und ist genau EINMAL erlaubt. Käme es zweimal vor, wäre nicht mehr berechenbar, wie viele Nullgruppen auf welche Stelle fallen – die Adresse würde mehrdeutig.\n• Broadcast gibt es in IPv6 nicht mehr. Seine Aufgaben übernimmt Multicast, etwa ff02::1 für alle Knoten im Segment – ein Paket an diese Adresse nehmen wie früher beim Broadcast alle Knoten an. Andere Gruppen sind gezielter: ff02::2 erreicht nur die Router.\nMerke: IPv6 kennt Unicast, Multicast und Anycast – aber keinen Broadcast.",
     "verweis": "Modul 04, Abschnitt 4.1: Praxisbeispiel IPv6-Konfiguration",
+    "tipp": "Prüfe getrennt: Länge, Schreibweise, Regeln zum Kürzen, Reichweite der Adressen und die Adressarten (wer empfängt ein Paket?).",
     "wissenspunkt": {
       "id": "M04-ipv6",
       "naehe": "kern"
@@ -261,23 +265,24 @@
     "gebiet": "A2",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Ein Kollege bestellt für seinen Arbeitsplatz ein Dock, das ausdrücklich „mit USB4“ beworben wird. Im Betrieb ist die Datenrate deutlich niedriger als erwartet. Welche Erklärung trifft zu?",
+    "frage": "Ein Kollege bestellt für seinen Arbeitsplatz ein Notebook, das ausdrücklich „mit USB4“ beworben wird. An einem Dock mit 40 Gbit/s und passendem Kabel ist die Datenrate deutlich niedriger als erwartet. Welche Erklärung trifft zu?",
     "optionen": [
-      "USB4 schreibt nur eine Mindestrate von 20 Gbit/s vor; höhere Raten wie 40 oder 80 Gbit/s sind optional, weshalb die Bezeichnung allein wenig über das tatsächliche Tempo aussagt",
+      "USB4 schreibt für Notebooks nur eine Mindestrate von 20 Gbit/s vor; höhere Raten wie 40 oder 80 Gbit/s sind optional, weshalb die Bezeichnung allein wenig über das tatsächliche Tempo aussagt",
       "USB4 ist auf 10 Gbit/s begrenzt; höhere Angaben der Hersteller beruhen auf der Bündelung mehrerer Kabel",
-      "Jedes USB4-Gerät durchläuft eine Zertifizierung und erreicht deshalb 40 Gbit/s – das Dock muss defekt sein",
-      "Die Datenrate hängt bei USB4 nur von der Kabellänge ab und nicht von der Ausstattung des Docks oder des Hosts; mit einem kürzeren Kabel erreicht das Dock deshalb die vollen 40 Gbit/s"
+      "Jedes USB4-Gerät durchläuft eine Zertifizierung und erreicht deshalb 40 Gbit/s – das Notebook muss defekt sein",
+      "Die Datenrate hängt bei USB4 nur von der Kabellänge ab und nicht von der Ausstattung des Docks oder des Hosts; mit einem kürzeren Kabel erreicht das Notebook deshalb die vollen 40 Gbit/s"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
       "USB4 sieht mindestens 20 Gbit/s vor, die Aussage ist falsch.",
-      "USB4 garantiert nur 20 Gbit/s Mindestrate; 40 Gbit/s sind nicht garantiert.",
+      "USB4 verlangt vom Notebook nur 20 Gbit/s; 40 Gbit/s sind nicht garantiert.",
       "Die Rate hängt auch von Dock, Host und Kabelspezifikation ab."
     ],
     "verweis": "Modul 03, Abschnitt 3.1 – Hardwareprodukte und Kenngrößen",
-    "erklaerungKurz": "USB4 ist ein Rahmenstandard mit vielen optionalen Merkmalen: Pflicht sind lediglich 20 Gbit/s, während 40 Gbit/s (USB4 Version 1) und 80 Gbit/s (USB4 Version 2.0) freiwillig sind. Zwei Geräte mit identischem USB4-Logo können deshalb sehr unterschiedlich schnell sein – beim Einkauf zählt das konkrete Datenblatt, nicht die Bezeichnung.",
-    "erklaerungLang": "Der Fall zeigt eine Falle, die bei USB4 systematisch eingebaut ist: Der Name sagt weniger, als man erwartet.\n• USB4 ist ein Rahmenstandard. Verbindlich sind nur 20 Gbit/s; 40 Gbit/s (USB4 Version 1) und 80 Gbit/s (USB4 Version 2.0) sind ausdrücklich OPTIONAL.\n• Zwei Geräte mit demselben USB4-Logo können deshalb um den Faktor vier auseinanderliegen, ohne dass eines davon defekt oder falsch beworben ist.\n• Weitere optionale Merkmale: PCIe-Tunneling für externe Grafik oder NVMe, Thunderbolt-3-Kompatibilität und die Höhe der Ladeleistung.\n• Praktische Folge für den Einkauf: nicht auf das Logo schauen, sondern auf die konkrete Gbit/s-Angabe im Datenblatt – und zwar bei Dock, Kabel UND Host, denn die langsamste Komponente bestimmt das Tempo.\n• Zu den Distraktoren: 10 Gbit/s ist die USB-3.2-Gen-2-Rate, nicht die von USB4. Eine Zertifizierung auf 40 Gbit/s gibt es nicht, und die Kabellänge ist nur EIN Faktor unter mehreren.\nMerke: Bei USB4 ist die Zahl im Datenblatt die Zusage, nicht der Name auf der Packung.",
+    "tipp": "Überlege für jedes Glied der Verbindung (Notebook, Kabel, Dock), welche Datenrate der USB4-Standard von ihm verlangt.",
+    "erklaerungKurz": "USB4 ist ein Rahmenstandard mit vielen optionalen Merkmalen: Für Notebooks sind lediglich 20 Gbit/s Pflicht, während 40 Gbit/s (USB4 Version 1) und 80 Gbit/s (USB4 Version 2.0) freiwillig sind. Docks und Hubs müssen dagegen 40 Gbit/s können. Zwei Geräte, die beide nur mit „USB4“ beworben werden, können deshalb sehr unterschiedlich schnell sein – beim Einkauf zählt das konkrete Datenblatt, nicht die Bezeichnung.",
+    "erklaerungLang": "Der Fall zeigt eine Falle, die bei USB4 systematisch eingebaut ist: Der Name sagt weniger, als man erwartet.\n• USB4 ist ein Rahmenstandard. Für Notebooks sind nur 20 Gbit/s verbindlich; 40 Gbit/s (USB4 Version 1) und 80 Gbit/s (USB4 Version 2.0) sind ausdrücklich OPTIONAL. Docks und Hubs müssen dagegen 40 Gbit/s können.\n• Zwei Geräte, die beide nur mit „USB4“ beworben werden, können deshalb um den Faktor vier auseinanderliegen, ohne dass eines davon defekt oder falsch beworben ist.\n• Beim Notebook ebenfalls optional: PCIe-Tunneling für externe Grafik oder NVMe und Thunderbolt-3-Kompatibilität (Docks müssen beides können). Auch die Höhe der Ladeleistung legt der Name USB4 nicht fest.\n• Praktische Folge für den Einkauf: nicht auf den Namen USB4 achten, sondern auf die konkrete Gbit/s-Angabe im Datenblatt – und zwar bei Dock, Kabel UND Host, denn die langsamste Komponente bestimmt das Tempo.\n• Zu den Distraktoren: 10 Gbit/s ist die USB-3.2-Gen-2-Rate, nicht die von USB4. Eine Zertifizierung auf 40 Gbit/s gibt es zwar, aber nicht jedes USB4-Gerät durchläuft sie oder erreicht diese Rate, und die Kabellänge ist nur EIN Faktor unter mehreren.\nMerke: Bei USB4 ist die Zahl im Datenblatt die Zusage, nicht der Name auf der Packung.",
     "wissenspunkt": {
       "id": "M03-schnittstellen",
       "naehe": "kern"
@@ -295,14 +300,15 @@
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
     "typ": "mehrfach",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "frage": "Welche Aussagen über Thunderbolt 5 treffen zu? (Mehrere Antworten richtig)",
     "optionen": [
       "Thunderbolt 5 überträgt bidirektional mit 80 Gbit/s",
       "Im asymmetrischen Modus (Bandwidth Boost) sind bis zu 120 Gbit/s in eine Richtung möglich",
       "Intel gibt für Thunderbolt 5 verbindliche Mindestanforderungen vor, die jedes zertifizierte Gerät erfüllen muss",
       "Technisch baut Thunderbolt 5 auf denselben Grundlagen auf wie USB4 Version 2.0",
-      "Thunderbolt 5 verwendet einen eigenen Steckertyp, der mechanisch nicht zu USB-C passt"
+      "Thunderbolt 5 verwendet einen eigenen Steckertyp, der mechanisch nicht zu USB-C passt",
+      "Thunderbolt 5 überträgt nur Bild und Daten, ein Notebook lässt sich darüber nicht laden"
     ],
     "loesungIndizes": [
       0,
@@ -315,11 +321,12 @@
       "",
       "",
       "",
-      "Thunderbolt nutzt seit Version 3 den USB-C-Steckverbinder; ein eigener Steckertyp existiert nicht."
+      "Thunderbolt nutzt seit Version 3 den USB-C-Steckverbinder; ein eigener Steckertyp existiert nicht.",
+      "Thunderbolt 5 überträgt auch Strom und kann Notebooks über dasselbe Kabel laden."
     ],
     "verweis": "Modul 03, Abschnitt 3.1 – Hardwareprodukte und Kenngrößen",
     "erklaerungKurz": "Thunderbolt 5 und USB4 Version 2.0 beruhen auf derselben Technik, unterscheiden sich aber in der Verbindlichkeit: Intel schreibt für Thunderbolt 5 unter anderem 80 Gbit/s bidirektional, den asymmetrischen 120-Gbit/s-Modus und vier PCIe-4.0-Lanes zwingend vor. Bei USB4 sind vergleichbare Merkmale optional. Der Stecker ist in beiden Fällen USB-C.",
-    "erklaerungLang": "Thunderbolt 5 und USB4 Version 2.0 sind technisch fast dasselbe – der Unterschied liegt nicht in der Physik, sondern in der Verbindlichkeit.\n• Gemeinsame Grundlage: beide nutzen USB-C als Stecker, dieselbe Signalcodierung (PAM-3) und dieselbe Tunneling-Architektur für PCIe und DisplayPort.\n• Bei Thunderbolt 5 schreibt Intel die Leistungsmerkmale ZWINGEND vor: 80 Gbit/s bidirektional, der asymmetrische Bandwidth-Boost auf bis zu 120 Gbit/s in eine Richtung und vier PCIe-4.0-Lanes.\n• Bei USB4 sind genau diese Merkmale optional – deshalb kann ein USB4-Gerät formal korrekt sein und trotzdem nur 20 Gbit/s liefern.\n• Der asymmetrische Modus ist für Bildschirme gedacht: 120 Gbit/s zum Monitor hin, 40 Gbit/s zurück, weil der Rückkanal bei Displays kaum Daten trägt.\n• Falsch ist allein der eigene Steckertyp: Thunderbolt nutzt seit Version 3 USB-C und ist mechanisch voll kompatibel.\nMerke: Thunderbolt 5 ist USB4 Version 2.0 mit Pflichtenheft – gleiche Technik, garantierte Werte.",
+    "erklaerungLang": "Thunderbolt 5 und USB4 Version 2.0 sind technisch fast dasselbe – der Unterschied liegt nicht in der Physik, sondern in der Verbindlichkeit.\n• Gemeinsame Grundlage: beide nutzen USB-C als Stecker, dieselbe Signalcodierung (PAM-3) und dieselbe Tunneling-Architektur für PCIe und DisplayPort.\n• Bei Thunderbolt 5 schreibt Intel die Leistungsmerkmale ZWINGEND vor: 80 Gbit/s bidirektional, der asymmetrische Bandwidth-Boost auf bis zu 120 Gbit/s in eine Richtung und vier PCIe-4.0-Lanes.\n• Bei USB4 sind genau diese Merkmale optional – deshalb kann ein USB4-Gerät formal korrekt sein und trotzdem nur 20 Gbit/s liefern.\n• Der asymmetrische Modus ist für Bildschirme gedacht: 120 Gbit/s zum Monitor hin, 40 Gbit/s zurück, weil der Rückkanal bei Displays kaum Daten trägt.\n• Falsch sind die Aussagen zum eigenen Steckertyp und zum Laden: Thunderbolt nutzt seit Version 3 USB-C, ist mechanisch voll kompatibel und versorgt Geräte auch mit Strom.\nMerke: Thunderbolt 5 ist USB4 Version 2.0 mit Pflichtenheft – gleiche Technik, garantierte Werte.",
     "wissenspunkt": {
       "id": "M03-schnittstellen",
       "naehe": "kern"
@@ -337,13 +344,13 @@
     "thema": "WLAN & Übertragungsstandards",
     "gebiet": "A2",
     "typ": "mc",
-    "schwierigkeit": 3,
-    "frage": "Welche Neuerung bringt Wi-Fi 7 (IEEE 802.11be) gegenüber Wi-Fi 6 und Wi-Fi 6E?",
+    "schwierigkeit": 1,
+    "frage": "Welche Neuerung bringt Wi-Fi 7 (IEEE 802.11be), die es bei Wi-Fi 6 und Wi-Fi 6E noch nicht gab?",
     "optionen": [
-      "Multi-Link Operation (MLO): ein Gerät kann mehrere Frequenzbänder gleichzeitig für dieselbe Verbindung nutzen",
-      "Die erstmalige Nutzung des 5-GHz-Bandes für WLAN-Verbindungen",
-      "Die erstmalige Einführung von MU-MIMO für mehrere Endgeräte gleichzeitig",
-      "Die erstmalige Nutzung des 6-GHz-Bandes für WLAN-Verbindungen, wodurch deutlich mehr breite Kanäle zur Verfügung stehen"
+      "Multi-Link Operation: Eine Verbindung nutzt mehrere Frequenzbänder gleichzeitig",
+      "5-GHz-Band: Es kommen Kanäle zum bisher allein genutzten 2,4-GHz-Band hinzu",
+      "MU-MIMO: Der Access Point sendet an mehrere Endgeräte gleichzeitig",
+      "6-GHz-Band: Es kommen breite Kanäle zu den Bändern mit 2,4 und 5 GHz hinzu"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -354,7 +361,7 @@
     ],
     "verweis": "Modul 03, Abschnitt 3.3 – WLAN-Standards",
     "erklaerungKurz": "Das eigentliche Kennzeichen von Wi-Fi 7 ist Multi-Link Operation: Ein Client kann 2,4-, 5- und 6-GHz-Verbindungen parallel für dieselbe Datenübertragung bündeln. Das erhöht nicht nur den Durchsatz, sondern senkt vor allem Latenz und Störanfälligkeit, weil bei Problemen auf ein anderes Band ausgewichen werden kann.",
-    "erklaerungLang": "Wi-Fi 7 bringt mehrere Verbesserungen, aber nur eine ist wirklich neu in der Art, wie eine Verbindung funktioniert.\n• Multi-Link Operation (MLO): Ein Client hält Verbindungen in 2,4, 5 und 6 GHz gleichzeitig und nutzt sie für DIESELBE Übertragung – entweder gebündelt für mehr Durchsatz oder umschaltend, wenn ein Band gestört ist.\n• Der eigentliche Gewinn ist deshalb nicht die Spitzenrate, sondern die Zuverlässigkeit: geringere Latenz und weniger Aussetzer, was für Videokonferenzen, VoIP und industrielle Anwendungen mehr zählt als Megabit.\n• Zur Abgrenzung: Das 5-GHz-Band gibt es seit 802.11a, MU-MIMO kam mit Wi-Fi 5 beziehungsweise Wi-Fi 6. Wi-Fi 6E hatte das 6-GHz-Band schon – aber nur EIN Band zur Zeit.\n• Verschlüsselung wird nicht abgeschafft, sondern verschärft: Für das 6-GHz-Band ist WPA3 zwingend.\nMerke: Wi-Fi 6E durfte ins 6-GHz-Band, Wi-Fi 7 darf in alle Bänder gleichzeitig.",
+    "erklaerungLang": "Wi-Fi 7 bringt mehrere Verbesserungen, aber nur eine ist wirklich neu in der Art, wie eine Verbindung funktioniert.\n• Multi-Link Operation (MLO): Ein Client hält Verbindungen in 2,4, 5 und 6 GHz gleichzeitig und nutzt sie für DIESELBE Übertragung – entweder gebündelt für mehr Durchsatz oder umschaltend, wenn ein Band gestört ist.\n• Der eigentliche Gewinn ist deshalb nicht die Spitzenrate, sondern die Zuverlässigkeit: geringere Latenz und weniger Aussetzer, was für Videokonferenzen, VoIP und industrielle Anwendungen mehr zählt als Megabit.\n• Zur Abgrenzung: Das 5-GHz-Band gibt es seit 802.11a, MU-MIMO kam mit Wi-Fi 5 beziehungsweise Wi-Fi 6. Wi-Fi 6E hatte das 6-GHz-Band schon – aber eine Verbindung nutzte nur EIN Band zur Zeit.\n• Verschlüsselung wird nicht abgeschafft, sondern verschärft: Für das 6-GHz-Band ist WPA3 zwingend.\nMerke: Wi-Fi 6E durfte ins 6-GHz-Band, bei Wi-Fi 7 nutzt eine Verbindung mehrere Bänder gleichzeitig.",
     "wissenspunkt": {
       "id": "M03-wlan-standards",
       "naehe": "kern"
@@ -372,14 +379,15 @@
     "thema": "WLAN & Übertragungsstandards",
     "gebiet": "A2",
     "typ": "mehrfach",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "frage": "Welche Merkmale gehören zu Wi-Fi 7 (IEEE 802.11be)? (Mehrere Antworten richtig)",
     "optionen": [
       "Kanalbreiten von bis zu 320 MHz",
       "Modulation bis 4096-QAM (4K-QAM)",
       "Nutzung der Frequenzbänder 2,4 GHz, 5 GHz und 6 GHz",
       "Multi-Link Operation (MLO)",
-      "Kanalbreiten von bis zu 640 MHz"
+      "Kanalbreiten von bis zu 640 MHz",
+      "Nutzung des Frequenzbands 60 GHz (Millimeterwellen)"
     ],
     "loesungIndizes": [
       0,
@@ -392,11 +400,12 @@
       "",
       "",
       "",
-      "Wi-Fi 7 erlaubt höchstens 320 MHz Kanalbreite."
+      "Wi-Fi 7 erlaubt höchstens 320 MHz Kanalbreite.",
+      "60 GHz nutzen IEEE 802.11ad und 802.11ay, nicht Wi-Fi 7."
     ],
     "verweis": "Modul 03, Abschnitt 3.3 – WLAN-Standards",
     "erklaerungKurz": "Wi-Fi 7 verdoppelt die maximale Kanalbreite auf 320 MHz, hebt die Modulation auf 4096-QAM an, arbeitet in allen drei Bändern (2,4/5/6 GHz) und führt Multi-Link Operation ein. Die oft genannten Spitzenwerte von rund 46 Gbit/s sind theoretische Bruttoraten unter Idealbedingungen; reale Datenraten liegen wegen Störungen, Entfernung und Geräteausstattung erheblich niedriger.",
-    "erklaerungLang": "Die vier richtigen Merkmale sind die Kennzahlen von 802.11be, das fünfte ist eine Werbeaussage.\n• 320 MHz Kanalbreite: Verdopplung gegenüber Wi-Fi 6 – und nur im 6-GHz-Band überhaupt möglich, weil nur dort so viel zusammenhängendes Spektrum frei ist.\n• 4096-QAM: Jedes Symbol trägt 12 Bit statt 10 wie bei 1024-QAM. Das bringt rund 20 Prozent mehr Rate, verlangt aber ein sehr gutes Signal-Rausch-Verhältnis, also kurze Distanz.\n• Alle drei Bänder plus Multi-Link Operation: siehe die Nachbarfrage – das ist der strukturelle Sprung.\n• Die 46 Gbit/s sind eine theoretische BRUTTORATE unter Idealbedingungen: maximale Kanalbreite, höchste Modulation, volle Antennenzahl, kein Störer. Reale Werte liegen um ein Vielfaches darunter, und der Overhead des Protokolls ist noch nicht abgezogen.\nMerke: Bei WLAN-Angaben immer fragen, ob brutto oder netto und unter welchen Bedingungen – garantierte Raten gibt es im Funk nie.",
+    "erklaerungLang": "Die vier richtigen Merkmale sind die Kennzahlen von 802.11be. Falsch sind 640 MHz (mehr als 320 MHz sieht der Standard nicht vor) und 60 GHz (dieses Band nutzen 802.11ad und 802.11ay).\n• 320 MHz Kanalbreite: Verdopplung gegenüber Wi-Fi 6 – und nur im 6-GHz-Band überhaupt möglich, weil nur dort so viel zusammenhängendes Spektrum frei ist.\n• 4096-QAM: Jedes Symbol trägt 12 Bit statt 10 wie bei 1024-QAM. Das bringt rund 20 Prozent mehr Rate, verlangt aber ein sehr gutes Signal-Rausch-Verhältnis, also kurze Distanz.\n• Alle drei Bänder plus Multi-Link Operation: Damit kann ein Gerät mehrere Bänder gleichzeitig für dieselbe Verbindung nutzen – das ist der strukturelle Sprung.\n• Die 46 Gbit/s sind eine theoretische BRUTTORATE unter Idealbedingungen: maximale Kanalbreite, höchste Modulation, volle Antennenzahl, kein Störer. Reale Werte liegen um ein Vielfaches darunter, und der Overhead des Protokolls ist noch nicht abgezogen.\nMerke: Bei WLAN-Angaben immer fragen, ob brutto oder netto und unter welchen Bedingungen – garantierte Raten gibt es im Funk nie.",
     "wissenspunkt": {
       "id": "M03-wlan-standards",
       "naehe": "kern"

@@ -2,14 +2,13 @@
    richtiger Text. Text aus `bausteine` ist sicher, frei getippter bleibt zu bestaetigen (F1).
    Antwort: `werte = { baum: Knoten[] }`. `alternativ` sind weitere gueltige Baeume mit denselben `id` und `punkte`.
    Bloecke ohne `id`/`punkte` sind Geruest (etwa das Vorgegebene). ⛔ Importe relativ mit Endung `.ts` (E49). */
-import { istObjekt, istText, listeAus } from "../pruefe.ts";
+import { istObjekt, istText, listeAus, texteAus } from "../pruefe.ts";
 import { istHalbePunkte } from "./punkteliste.ts";
 import { alle, leseBaum, leseSoll, norm, type Knoten, type SollKnoten } from "./struktogramm_baum.ts";
 import { ordne } from "./struktogramm_vergleich.ts";
 import type { ElementUrteil, Need, NeuFrage, NeuTyp } from "./vertrag.ts";
 
 const elemente = (baum: readonly SollKnoten[]): SollKnoten[] => alle(baum).filter((k) => k.id !== undefined);
-const texte = (x: unknown): string[] => (Array.isArray(x) ? x.filter((t) => istText(t)) : []);
 const alternativen = (frage: NeuFrage): unknown[] => (Array.isArray(frage.alternativ) ? frage.alternativ : []);
 
 function urteil(s: SollKnoten, l: Knoten | undefined, bausteine: ReadonlySet<string>): ElementUrteil {
@@ -45,7 +44,7 @@ function bestes(frage: NeuFrage, werte: unknown): Ergebnis {
   const soll = leseSoll(frage.soll);
   if (!soll) return { urteile: [], zuviel: 0 };
   const ist = leseBaum(istObjekt(werte) ? werte.baum : undefined);
-  const bausteine = new Set(texte(frage.bausteine).map(norm));
+  const bausteine = new Set(texteAus(frage.bausteine).map(norm));
   let best = gegen(soll, soll, ist, bausteine);
   for (const roh of alternativen(frage)) {
     const baum = leseSoll(roh);

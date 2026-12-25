@@ -52,7 +52,7 @@ async function geheZu(nutzer: ReturnType<typeof userEvent.setup>, name: string) 
 }
 const richtigeOption = (f: typeof A) => (f.optionen as string[])[f.loesungIndex as number];
 
-beforeEach(() => { localStorage.clear(); cleanup(); history.replaceState(null, "", "#ueben"); });
+beforeEach(() => { localStorage.clear(); sessionStorage.clear(); cleanup(); history.replaceState(null, "", "#ueben"); });
 
 describe("Abruf-Übung (abrufAn) — an der Karte", () => {
   it("an: mc zeigt zuerst nur die Frage, der Knopf deckt die Optionen auf", async () => {
@@ -125,7 +125,7 @@ describe("Abruf-Übung — jeder Übungsweg reicht den Schalter durch", () => {
     function Buehne() {
       const lernstand = useLernstand();
       const [lauf, setLauf] = useState<SerienLauf | null>({
-        gebiet: A.gebiet, ids: [A.id], pos: 0, richtig: 0, beantwortet: false, fertig: false,
+        gebiet: A.gebiet, ids: [A.id], pos: 0, richtig: 0, beantwortet: false, versuch: 1, fertig: false,
       });
       return lauf ? <Tagesserie lernstand={lernstand} lauf={lauf} setzeLauf={setLauf} zumUeben={() => {}} /> : null;
     }
@@ -172,7 +172,7 @@ describe("Inhaltliche Bildbeschreibungen — auch in der Prüfungssimulation", (
     legeStand({ ariaAltTexte: true });
     const nutzer = userEvent.setup({ delay: null });
     render(<Buehne />);
-    const feld = screen.getByLabelText("Aufgaben insgesamt");
+    const feld = screen.getByLabelText("Fragen insgesamt");
     await nutzer.clear(feld);
     await nutzer.type(feld, "8");
     await nutzer.click(screen.getByRole("button", { name: "Prüfung starten" }));

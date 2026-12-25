@@ -13,6 +13,15 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* EA4 (24.12.2026): der Rahmen der App (Behaelter „app“) ist zu niedrig, um Kopf, Frage und Fussleiste zugleich zu zeigen –
+   starke Vergroesserung, grosse Schrift, sehr kleines Handy. Gemessen am Behaelter statt am Fenster: `rem` folgt dort der
+   Schriftgroesse der Seite. */
+@custom-variant niedrig {
+  @container app ((max-height: 30rem) or ((max-width: 48rem) and (max-height: 40rem))) {
+    @slot;
+  }
+}
+
 @theme inline {
     --font-heading: var(--font-sans);
     --font-sans: 'Geist Variable', sans-serif;

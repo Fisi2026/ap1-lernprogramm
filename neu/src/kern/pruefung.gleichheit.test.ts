@@ -14,6 +14,10 @@
          neuen Typen prueft `simulation.test.ts`.
       2. `simErgebnis` rechnet Aufgabenpunkte aus Teilpunkten statt „Fragen ganz oder gar nicht“ (F5, FT B2): kein
          Vergleich mit L mehr, sondern gegen eine unabhaengige Rechnung (Test unten); die Note (`note`) bleibt gleich L.
+   ⛔⛔ GW1 (22.12.2026) – DRITTE BEWUSSTE ABWEICHUNG: WELCHE Fragen ein Block bekommt, entscheidet jetzt `nachThema` (Themen nach
+      Relevanz statt nach Fragenzahl; `pruefung.thema.test.ts`). Gleich bleiben muss alles andere, und genau das misst `bau`: Zahl
+      und Reihenfolge der Bloecke, Fallaufgabe samt Teilaufgaben, Zahl und Platz der Wiederholungen (frische Fragen zuerst), Fortschreiben und
+      Zuruecksetzen des Gedaechtnisses. Beide Seiten bekommen dafuer in jedem Lauf dasselbe Gedaechtnis.
    ============================================================================ */
 import { BESTAETIGUNG } from "./typdaten";
 import { describe, it, expect, vi, afterEach } from "vitest";
@@ -40,9 +44,9 @@ const QUELLEN: Array<[string, Lx]> = [
   ["referenz/logik.js", req(altQuelle(WURZEL, "logik.js")) as Lx],
 ];
 const NAMEN = ["wuerfelPunkte", "note", "metaFuer", "aufgabeVon", "simBewertbar", "fallFuerSim", "istFallTeil",
-  "baueAP1Pruefung", "simErgebnis", "aufgabenPunkte"];
-/* Nur noch die Namen, die es in `L` gibt (aufgabenPunkte ist neu in A130 Teil C). */
-const NAMEN_IN_L = NAMEN.filter((n) => n !== "aufgabenPunkte");
+  "baueAP1Pruefung", "simErgebnis", "aufgabenPunkte", "nachThema", "themenPunkte"];
+/* Nur noch die Namen, die es in `L` gibt (aufgabenPunkte ist neu in A130 Teil C, nachThema in GW1, themenPunkte in LP1). */
+const NAMEN_IN_L = NAMEN.filter((n) => n !== "aufgabenPunkte" && n !== "nachThema" && n !== "themenPunkte");
 
 /* A130 C: was `L` als simBewertbar kennt – darauf wird verglichen (siehe Kopf, Abweichung 1). */
 const LS = QUELLEN[0]![1];
@@ -70,6 +74,18 @@ function mitZufall(s: number, fn: (rng: () => number) => unknown): unknown[] {
   } finally { spion.mockRestore(); }
 }
 afterEach(() => { vi.restoreAllMocks(); });
+
+/** Was an einer gebauten Pruefung gleich L bleiben muss (GW1, siehe Kopf) – alles ausser der Wahl der einzelnen Frage. */
+interface Bau { fragen: Q[]; benutzt: string[] }
+function bau(p: Bau, ged: readonly string[]) {
+  const teil = p.fragen.filter((f) => K.istFallTeil!(f));
+  return {
+    bloecke: p.fragen.map((f) => String(K.aufgabeVon!(f)) + (K.istFallTeil!(f) ? "F" : "") + (ged.includes(String(f.id)) ? "W" : "")),
+    fall: [teil, p.benutzt.filter((id) => id.startsWith("FALL:")).slice(-1)],
+    gedaechtnis: p.benutzt.length,
+    verschieden: new Set(p.fragen.map((f) => f.id)).size,
+  };
+}
 
 /* Gebaute Faelle fuer Wege, die der Bestand nicht (sicher) nimmt – je Fall steht der Weg dabei. */
 const GEBAUT: Q[] = [
@@ -152,19 +168,20 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
   it("baueAP1Pruefung: 400 Laeufe – Anzahl, Punkte, Gedaechtnis ueber Laeufe, Faelle; rein", () => {
     const pool = nurAlt(FRAGEN as unknown as Q[]);
     const vorher = JSON.stringify([pool.length, FAELLE]);
-    let gedK: string[] = [], gedL: string[] = [];
+    let ged: string[] = [];
     let resets = 0;
     for (let s = 1; s <= 400; s++) {
       const anzahl = [undefined, 0, 10, 40, 80][s % 5];
       const punkte = s % 4 === 0 ? undefined : s % 4 === 1 ? [25, 25, 26] : (K.wuerfelPunkte!(4, 20, 30, 100, seed(s)) as number[]);
       const faelle = s % 6 === 0 ? [] : FAELLE_ALT;
       const teil = s % 9 === 0 ? pool.filter((f) => f.modul === "M03" || f.modul === "M04") : pool;
-      const opt = (ged: string[], r: () => number) => ({ pool: teil, faelle, benutzt: ged, anzahl, punkte, rng: r });
-      const k = mitZufall(s, (r) => K.baueAP1Pruefung!(opt(gedK, r))) as [{ benutzt: string[] }, number, number];
-      const l = mitZufall(s, (r) => L.baueAP1Pruefung!({ ...opt(gedL, r), pool: nurAP1(teil) })) as [{ benutzt: string[] }, number, number];
-      expect(k, "s=" + s).toEqual(l);
-      if (k[0].benutzt.length < gedK.length) resets++;
-      gedK = k[0].benutzt; gedL = l[0].benutzt;
+      const opt = (r: () => number) => ({ pool: teil, faelle, benutzt: ged, anzahl, punkte, rng: r });
+      const k = mitZufall(s, (r) => K.baueAP1Pruefung!(opt(r)))[0] as Bau;
+      const l = mitZufall(s, (r) => L.baueAP1Pruefung!({ ...opt(r), pool: nurAP1(teil) }))[0] as Bau;
+      expect(bau(k, ged), "s=" + s).toEqual(bau(l, ged));
+      expect(k.benutzt.slice(-k.fragen.length - 1).filter((id) => !id.startsWith("FALL:")).slice(-k.fragen.length)).toEqual(k.fragen.map((f) => f.id));
+      if (k.benutzt.length < ged.length) resets++;
+      ged = k.benutzt;
     }
     expect(resets, "das 70-%-Zuruecksetzen muss vorkommen").toBeGreaterThan(0);
     expect(JSON.stringify([pool.length, FAELLE])).toBe(vorher);
@@ -182,20 +199,25 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
     const extra: Q[] = sim.slice(0, 40).map((f, i) => Object.assign({}, f, { id: "G" + i },
       i % 2 ? { varianten: [{ frage: "Variante A" }, { frage: "Variante B" }, { frage: "Variante C" }] } : { modul: "M09" }));
     const einTeil = [{ id: "EIN", modul: "M03", thema: "T", titel: "t", szenario: "s", teilaufgaben: [{ typ: "mc", frage: "?" }] }];
+    let gezogen = 0;
     for (let s = 1; s <= 60; s++) {
       const opt = (r: () => number) => ({ pool: pool.concat(extra), faelle: einTeil, anzahl: s % 2 ? 5 : 40, rng: r });
-      expect(mitZufall(s, (r) => K.baueAP1Pruefung!(opt(r))), "s=" + s)
-        .toEqual(mitZufall(s, (r) => L.baueAP1Pruefung!({ ...opt(r), pool: nurAP1(opt(r).pool) })));
+      const k = mitZufall(s, (r) => K.baueAP1Pruefung!(opt(r)))[0] as Bau;
+      const l = mitZufall(s, (r) => L.baueAP1Pruefung!({ ...opt(r), pool: nurAP1(opt(r).pool) }))[0] as Bau;
+      expect(bau(k, []), "s=" + s).toEqual(bau(l, []));
+      expect(k.fragen.filter((f) => f.modul === "M09"), "M09 bleibt draussen").toEqual([]);
+      k.fragen.filter((f) => /^G\d+$/.test(String(f.id))).forEach((f) => { gezogen++; expect(String(f.frage)).toMatch(/^Variante [ABC]$/); });
     }
+    expect(gezogen, "Fragen mit Varianten muessen vorkommen").toBeGreaterThan(0);
     // 70-%-Grenze: Schritte von ~80 laufen sicher durch das Fenster 0,7..0,8 des Bestands
-    let gK: string[] = [], gL: string[] = [], resets = 0;
+    let ged: string[] = [], resets = 0;
     for (let s = 1; s <= 40; s++) {
-      const opt = (ged: string[], r: () => number) => ({ pool, faelle: FAELLE_ALT, benutzt: ged, anzahl: 80, rng: r });
-      const k = mitZufall(s, (r) => K.baueAP1Pruefung!(opt(gK, r))) as [{ benutzt: string[] }];
-      const l = mitZufall(s, (r) => L.baueAP1Pruefung!({ ...opt(gL, r), pool: nurAP1(pool) })) as [{ benutzt: string[] }];
-      expect(k, "Kette s=" + s).toEqual(l);
-      if (k[0].benutzt.length < gK.length) resets++;
-      gK = k[0].benutzt; gL = l[0].benutzt;
+      const opt = (r: () => number) => ({ pool, faelle: FAELLE_ALT, benutzt: ged, anzahl: 80, rng: r });
+      const k = mitZufall(s, (r) => K.baueAP1Pruefung!(opt(r)))[0] as Bau;
+      const l = mitZufall(s, (r) => L.baueAP1Pruefung!({ ...opt(r), pool: nurAP1(pool) }))[0] as Bau;
+      expect(bau(k, ged), "Kette s=" + s).toEqual(bau(l, ged));
+      if (k.benutzt.length < ged.length) resets++;
+      ged = k.benutzt;
     }
     expect(resets).toBeGreaterThan(0);
   });

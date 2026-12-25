@@ -10,7 +10,7 @@ import { Markiert } from "./Markiert";
 
 afterEach(cleanup);
 const MC = FRAGEN.filter((f) => f.typ === "mc");
-const LANG = MC.find((f) => (f.frage ?? "").length > 90)!;
+const LANG = MC.find((f) => (f.frage ?? "").length > 170)!;
 const [A, B] = [MC[0]!, MC[1]!];
 function haken(markiert: Record<string, unknown>) {
   const aendere = vi.fn();
@@ -27,14 +27,14 @@ describe("Übersicht", () => {
     expect(screen.queryByRole("button", { name: /Markierte üben/ })).toBeNull();
   });
 
-  it("mit Markierungen: Zahl, Knopf, je Frage eine Zeile mit Kennung, Modul · Thema und auf 80 Zeichen gekürztem Text", () => {
+  it("mit Markierungen: Zahl, Knopf, je Frage eine Zeile mit Kennung, Modul · Thema und auf 160 Zeichen gekürztem Text mit „…“", () => {
     render(<Markiert lernstand={haken({ [LANG.id]: 1, [A.id]: 1 }).h} />);
     expect(screen.getByRole("button", { name: "Markierte üben (2)" })).toBeTruthy();
     const liste = document.querySelector('[data-teil="markiert-liste"]') as HTMLElement;
     expect(within(liste).getAllByRole("listitem")).toHaveLength(2);
     expect(liste.textContent).toContain(LANG.id);
-    expect(liste.textContent).toContain((LANG.frage ?? "").slice(0, 80));
-    expect(liste.textContent).not.toContain((LANG.frage ?? "").slice(0, 90));
+    expect(liste.textContent).toContain(`${(LANG.frage ?? "").slice(0, 160).trimEnd()}…`);
+    expect(liste.textContent).not.toContain((LANG.frage ?? "").slice(0, 170));
   });
 
   it("Entfernen schreibt die Markierung heraus; die Kennung öffnet die Frage", async () => {

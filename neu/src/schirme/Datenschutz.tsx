@@ -1,7 +1,7 @@
 /* DATENSCHUTZHINWEIS (Audit 26.09.2026, AUD-A2; Art. 13 DSGVO).
    Inhalt vom Nutzer freigegeben am 26.09.2026 (Verantwortlicher: „J. Winterberg", web.de-Adresse).
    ⛔ Die Fristen stehen hier als Text – `datenschutz.jsdom.test.tsx` vergleicht sie mit
-      `AUFBEWAHRUNG` in server/api.ts. Den Server hier zu importieren zoege die 1131 Kennungen
+      `AUFBEWAHRUNG` in server/api.ts. Den Server hier zu importieren zoege alle Kennungen
       ins Buendel.
    ⛔ Wer an Melden, Fehlerbericht, Worker oder Hosting etwas aendert, liest diesen Text mit. */
 import { Field, FieldDescription, FieldTitle } from "@/components/ui/field";
@@ -18,8 +18,8 @@ function AnDenServer() {
         Erledigung. Schreib nichts Persönliches in den Text.
       </FieldDescription>
       <FieldDescription>
-        Absturzbericht (automatisch, wenn ein Bereich abstürzt): Bereich, Fehlermeldung ohne Frage und
-        Adresse, App-Version, Zeitpunkt, Gerätekennung. Gelöscht nach {FRIST_TEXT.fehlerTage} Tagen.
+        Absturzbericht (automatisch, wenn ein Bereich abstürzt): Bereich, Fehlermeldung und Stelle im Programm
+        (ohne Kennung der Frage), App-Version, Zeitpunkt, Gerätekennung. Gelöscht nach {FRIST_TEXT.fehlerTage} Tagen.
       </FieldDescription>
       <FieldDescription>
         Gelöschte Daten lassen sich noch bis zu {WIEDERHERSTELLUNG_TAGE} Tage über die
@@ -42,7 +42,7 @@ export function DatenschutzHinweis() {
       <Field>
         <FieldTitle>Auf diesem Gerät</FieldTitle>
         <FieldDescription>
-          Lernstand und Einstellungen liegen nur im Speicher dieses Browsers – sie gehen an keinen Server.
+          Lernstand, eigene Notizen und Einstellungen liegen nur im Speicher dieses Browsers – sie gehen an keinen Server.
         </FieldDescription>
       </Field>
       <AnDenServer />
@@ -50,7 +50,7 @@ export function DatenschutzHinweis() {
         <FieldTitle>Hosting</FieldTitle>
         <FieldDescription>
           Cloudflare, Inc. (USA, zertifiziert nach dem EU-U.S. Data Privacy Framework) liefert die App aus
-          und verarbeitet dabei technisch deine IP-Adresse, auch für die Mengenbremse. Die App selbst
+          und verarbeitet dabei technisch deine IP-Adresse, auch um zu viele Anfragen abzuwehren. Die App selbst
           speichert keine IP-Adresse.
         </FieldDescription>
       </Field>

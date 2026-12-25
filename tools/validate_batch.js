@@ -14,7 +14,7 @@ const v = L.validateFragen(batch);
 v.fehler.forEach(/** @param {any} e */ e => melde(e.id, e.meldung));
 
 const altIds = new Set(ALT.map(/** @param {any} f */ f => f.id)), gesehen = new Set();
-/* M09 „Unser Unterricht": kanonische Themenliste, Single Source ist L.M09_THEMEN in logik.js
+/* M09 „Unser Unterricht": kanonische Themenliste, Single Source ist L.M09_THEMEN in neu/src/kern/tabellen/gebiete.ts
    (bewusst getrennt von L.THEMA_RELEVANZ – Begründung dort). Früher stand die Liste hier als
    lokale Kopie; seit der Integration lesen validate_batch/validate_pool/build_schema dieselbe. */
 const M09_THEMEN = new Set(L.M09_THEMEN);
