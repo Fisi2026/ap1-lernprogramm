@@ -297,7 +297,7 @@ const GOLD: Record<string, unknown> = {
   "netzteil#1": {
     "typ": "generator",
     "generator": "netzteil",
-    "frage": "Ein CAD-Arbeitsplatz bekommt: CPU (TDP) 65 W, Grafikkarte 285 W, Mainboard 40 W, RAM (4 Module à 5 W) 20 W, NVMe-SSD 5 W, Lüfter und Pumpe 15 W. Geplant wird mit 20 % Reserve; lieferbar sind Netzteile mit 400, 450, 550, 650, 750, 850, 1000, 1200 W. (1) Benötigte Leistung mit Reserve in W? (2) Welches Netzteil (W) wählst du?",
+    "frage": "Ein CAD-Arbeitsplatz bekommt: CPU (TDP) 65 W, Grafikkarte 285 W, Mainboard 40 W, RAM (4 Module à 5 W) 20 W, NVMe-SSD 5 W, Lüfter und Pumpe 15 W. Geplant wird mit 20 % Reserve; lieferbar sind Netzteile mit 400, 450, 550, 650, 750, 850, 1000, 1200 W. (1) Benötigte Leistung mit Reserve in W? (2) Welches ist das kleinste ausreichende Netzteil (W)?",
     "antwort2": [
       [
         "516",

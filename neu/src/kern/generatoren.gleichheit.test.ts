@@ -153,11 +153,18 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
     }
     else expect(n.antwort, was).toEqual(a.antwort);
   };
+  /* S6 (Folgeplan, Nutzer-Entscheid 25.12.2026): „mindestens n Hosts“ zieht auch 15, 31, 63 und 127 und fragt nach dem kleinsten passenden SUBNETZ
+     (alt: „ist die KLEINSTE passende?“). Nur diese Aufgabenart weicht ab, die Loesung prueft `unabhaengig.test.ts`; der Zufallsverbrauch bleibt gleich. */
+  const hostAufgabe = (x: unknown): boolean => /mindestens \d+ Hosts/.test(String((x as { frage?: unknown }).frage));
+  const vergleiche = (neu: unknown, alt: unknown, was: string): void => {
+    expect(hostAufgabe(neu), was).toBe(hostAufgabe(alt));
+    if (!hostAufgabe(alt)) gleichBisAufMehrAntworten(neu, alt, was);
+  };
 
   it.each(GEN_FN)("%s: 1500 Samen – gleiche Aufgabe, gleicher Verbrauch", (n) => {
     for (let s = 1; s <= 1500; s++) {
       const a = seed(s), b = seed(s);
-      gleichBisAufMehrAntworten(G[n]!(a), L[n]!(b), n + "#" + s);
+      vergleiche(G[n]!(a), L[n]!(b), n + "#" + s);
       expect(a()).toBe(b());
     }
     expect(typeof (G[n]!() as { typ: string }).typ).toBe("string");   /* ohne Zufall: Math.random, laeuft */
@@ -203,7 +210,7 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
       /* Runde 426 (Nutzer-Entscheid 17.12.2026 „nach aktuellem Katalog“): subnetting ist AP1 – die alte App fuehrt ap2: true. */
       if (art === "subnetting") { expect(metaAlt.ap2, art).toBe(true); expect(meta.ap2, art).toBeUndefined(); delete metaAlt.ap2; }
       expect(meta, art).toEqual(metaAlt);
-      for (let s = 1; s <= 50; s++) gleichBisAufMehrAntworten(e.fn(seed(s)), (alt.fn as Fn)(seed(s)), art + "#" + s);
+      for (let s = 1; s <= 50; s++) vergleiche(e.fn(seed(s)), (alt.fn as Fn)(seed(s)), art + "#" + s);
     }
   });
 });

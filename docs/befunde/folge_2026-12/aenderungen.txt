@@ -5,3 +5,6 @@ Zeit	Paket	ID	Art	Feld	vorher	nachher	Grund	Beleg
 2026-12-25T12:38Z	S2	mtf	bewertung	Teilpunkte in der Simulation	nur richtige Aussagen zählen	richtige minus falsche, nie unter 0, offen zählt 0	Nutzer-Entscheid 25.12.2026 Nr. 3	funde/S2.md
 2026-12-25T12:38Z	S2	kreuztabelle	bewertung	Teilpunkte in der Simulation	Fehlkreuze ziehen nur in ihrer Zeile ab	Fehlkreuze ziehen über die ganze Aufgabe ab, nie unter 0	Nutzer-Entscheid 25.12.2026 Nr. 3	funde/S2.md
 2026-12-25T12:38Z	S2	Simulation	app	Erklärtexte	kein Hinweis auf Abzug	Regel in einem Satz auf dem Startschirm und an der Frage	Nutzer-Entscheid 25.12.2026 Nr. 3	funde/S2.md
+2026-12-25T12:39Z	S6	Generator subnetting	app	Hostzahlen	10, 14, 20, 25, 30, 50, 60, 100, 120	dazu 15, 31, 63, 127	Zeile 138: Vergessen von Netz- und Broadcastadresse fiel nie auf	funde/S6.md
+2026-12-25T12:39Z	S6	Generator subnetting	app	frage	ist die KLEINSTE passende?	ergibt das kleinste passende Subnetz?	Zeile 139: gemeint ist das Netz, nicht die Maske	funde/S6.md
+2026-12-25T12:39Z	S6	Generator netzteil	app	frage	Welches Netzteil (W) wählst du?	Welches ist das kleinste ausreichende Netzteil (W)?	Zeile 140: nur das kleinste zählt als richtig	funde/S6.md

@@ -98,7 +98,8 @@ export function genSubnetting(rng?: Zufall): Generatoraufgabe {
   const variante = pick(["teilen", "kteSubnetz", "maskeFuerHosts"], r);
   const o = basis.split(".").map(Number);
   if (variante === "maskeFuerHosts") {
-    const hosts = pick([10, 14, 20, 25, 30, 50, 60, 100, 120], r);
+    /* S6 (Nutzer-Entscheid 25.12.2026): Bei 15, 31, 63 und 127 faellt auf, wer Netz- und Broadcastadresse vergisst. */
+    const hosts = pick([10, 14, 15, 20, 25, 30, 31, 50, 60, 63, 100, 120, 127], r);
     let bits = 1; while (Math.pow(2, bits) - 2 < hosts) bits++;
     const prefix = 32 - bits;
     const maskeOktett = 256 - Math.pow(2, bits);
@@ -106,7 +107,7 @@ export function genSubnetting(rng?: Zufall): Generatoraufgabe {
     const nutzbar = Math.pow(2, bits) - 2;
     return {
       typ: "generator", generator: "subnetting",
-      frage: "Ein Subnetz soll mindestens " + hosts + " Hosts aufnehmen. Welche Subnetzmaske (dezimal) ist die KLEINSTE passende? Und wie viele Hostadressen sind damit nutzbar? (Antwort 1: Maske, Antwort 2: Anzahl)",
+      frage: "Ein Subnetz soll mindestens " + hosts + " Hosts aufnehmen. Welche Subnetzmaske (dezimal) ergibt das kleinste passende Subnetz? Und wie viele Hostadressen sind damit nutzbar? (Antwort 1: Maske, Antwort 2: Anzahl)",
       antwort2: [[maske, "/" + prefix], [String(nutzbar)]],
       weg: [
         "Benötigte Hostbits: 2^h − 2 ≥ " + hosts + " → h = " + bits + " (2^" + bits + " − 2 = " + nutzbar + ")",
@@ -491,7 +492,7 @@ export function genNetzteil(rng?: Zufall): Generatoraufgabe {
       typ: "generator", generator: "netzteil",
       frage: "Ein CAD-Arbeitsplatz bekommt: " + teile.map((t) => t[0] + " " + t[1] + " W").join(", ") + ". "
         + "Geplant wird mit " + reserve + " % Reserve; lieferbar sind Netzteile mit " + NETZTEIL_GROESSEN.join(", ") + " W. "
-        + "(1) Benötigte Leistung mit Reserve in W? (2) Welches Netzteil (W) wählst du?",
+        + "(1) Benötigte Leistung mit Reserve in W? (2) Welches ist das kleinste ausreichende Netzteil (W)?",
       antwort2: [zahlAntwort(mitReserve, "w"), zahlAntwort(groesse, "w")],
       einheit: "W · W",
       weg: [
