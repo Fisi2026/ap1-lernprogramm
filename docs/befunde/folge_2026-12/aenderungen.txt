@@ -9,3 +9,8 @@ Zeit	Paket	ID	Art	Feld	vorher	nachher	Grund	Beleg
 2026-12-25T12:39Z	S6	Generator subnetting	app	frage	ist die KLEINSTE passende?	ergibt das kleinste passende Subnetz?	Zeile 139: gemeint ist das Netz, nicht die Maske	funde/S6.md
 2026-12-25T12:39Z	S6	Generator netzteil	app	frage	Welches Netzteil (W) wählst du?	Welches ist das kleinste ausreichende Netzteil (W)?	Zeile 140: nur das kleinste zählt als richtig	funde/S6.md
 2026-12-25T13:00Z	S7	szenario2	app	Anzeige	beide Schritte zugleich	Schritt 2 erst nach der Wahl in Schritt 1, vorher ein Hinweis	Nutzer-Entscheid 6: Schritt 2 verriet oft Schritt 1	funde/S7.md
+2026-12-25T13:06Z	S3	M02-922	bewertung	folgeformeln	kein Feld, jede Folgezelle falsch	4 Formeln, Folgefehler kostet nur einmal	Nutzer-Entscheid 25.12.2026 Nr. 3	funde/S3.md
+2026-12-25T13:06Z	S3	M03-940	bewertung	folgeformeln	kein Feld, jede Folgezelle falsch	2 Formeln, Folgefehler kostet nur einmal	Nutzer-Entscheid 25.12.2026 Nr. 3	funde/S3.md
+2026-12-25T13:06Z	S3	M04-901	bewertung	folgeformeln	kein Feld, jede Folgezelle falsch	8 Formeln, Folgefehler kostet nur einmal	Nutzer-Entscheid 25.12.2026 Nr. 3	funde/S3.md
+2026-12-25T13:06Z	S3	M04-947	bewertung	folgeformeln	kein Feld, jede Folgezelle falsch	7 Formeln, Folgefehler kostet nur einmal	Nutzer-Entscheid 25.12.2026 Nr. 3	funde/S3.md
+2026-12-25T13:06Z	S3	kalkulation, trace	regel	Teilpunkte in der Simulation	je Zelle nur gegen die Lösung	auch gegen den Folgewert aus den eigenen Zahlen, wenn die Frage folgeformeln trägt	Nutzer-Entscheid 25.12.2026 Nr. 3	funde/S3.md

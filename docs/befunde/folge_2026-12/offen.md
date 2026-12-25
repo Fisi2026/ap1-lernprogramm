@@ -6,3 +6,5 @@
 - S2, Anzeige: In der Auswertung sehen offene (0) und falsche (−1) Aussagen fast gleich aus. Empfehlung: offene als „nicht beantwortet“ kennzeichnen. Nicht gebaut.
 - S6, Rechen-Generator Netzteil: „20 % Reserve“ lässt sich auch als „20 % der Netzteilleistung bleiben frei“ lesen (bei 430 W Bedarf 537,5 statt 516 W). Der Text war schon vorher so. Vorschlag: „20 % Reserve auf die Summe“. Nicht geändert, weil es nicht zum Entscheid gehört.
 - S7: Nach dem Erscheinen von Schritt 2 lässt sich Schritt 1 noch ändern; wer Schritt 2 liest und zurückgeht, hat den Hinweis also weiterhin. Ein Sperren von Schritt 1 würde Fehlklicks und die Bedienung mit Pfeiltasten bestrafen. Nicht gebaut.
+- S3, Anzeige: In der Auswertung der Simulation bleibt eine Zelle rot, auch wenn sie als Folgefehler Punkte bekommt (beim Rechenassistenten schon länger so). Empfehlung: „richtig weitergerechnet“ dazuschreiben. Nicht gebaut.
+- S3, Randfall: Trägt der Lerner in alle Felder mit Formel dieselbe Zahl ein, gilt das als geraten. Bei Minimum- und Maximum-Aufgaben (M04-944, M04-945) kann das selten einen echten Folgefehler treffen.

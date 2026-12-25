@@ -52,10 +52,10 @@ Kurzfassung von `tools/schema/frage.schema.json` (Stand 23.12.2026), `?` = freiw
 | `bild` | `svg`, `unterTyp` `mc`, `dropdown` oder `lueckentext` mit dessen Feldern |
 | `matrix` | `quadranten` (4), `elemente[]` {`text`, `quadrant`}, `xAchse`?, `yAchse`? |
 | `fehlersuche` | `zeilen` (ab 2), `fehlerZeile` (Index) |
-| `trace` | `code`, `spalten`, `zeilen` |
+| `trace` | `code`, `spalten`, `zeilen`, `folgeformeln`? |
 | `konsole` | `aufgaben[]` {`prompt`, `akzeptiert[]`} |
 | `baukasten` | `geruest`, `ziele[]` {`loesung`}, `bausteine` |
-| `kalkulation` | `kopf`, `zeilen` |
+| `kalkulation` | `kopf`, `zeilen`, `folgeformeln`? |
 | `rechenassistent` | `schritte[]`, siehe unten |
 | `rechenweg` | `zwischen[]` und `ergebnis` {`id`, `wert`, `punkte`, `toleranz`?, `folge`?}, `einheit`?, `wege`? (weitere richtige Wege), `musterweg`? |
 | `freitext`, `erklaeren` | `musterloesung`, `punkteliste`? {`punkte[]` {`id`, `text`, `punkte`, `begriffe`}, `nennungen`?}, `schluesselbegriffe`? {`pflicht`, `kuer`?}; neue Fragen brauchen `punkteliste`. `erklaeren` speist auch das Glossar |
@@ -65,6 +65,12 @@ Kurzfassung von `tools/schema/frage.schema.json` (Stand 23.12.2026), `?` = freiw
 | `code` | `sprache` `sql` (mit `sql.elemente`) oder `pseudocode` (mit `zeilen`), `musterloesung`, `vorgabe`? |
 | `struktogramm` | `bausteine`, `soll`, `alternativ`?, `vorgabe`? |
 | `diagramm` | `palette` `er`, `usecase`, `aktivitaet` oder `klasse`, `soll` {`knoten`, `kanten`}, `vorgabe`?, `sammel`? |
+
+**`folgeformeln`** (`kalkulation`, `trace`, seit 25.12.2026): Folgefehler kosten in der Simulation nur einmal.
+- Objekt `{"z4s2": "z3s2 * 0.02"}`: Zelle Zeile 4, Spalte 2 folgt aus Zeile 3. Gezählt wird ab 1 in `zeilen`, der Kopf zählt nicht mit.
+- Eine Formel bekommt nur eine Zelle, die aus **anderen Zellen** folgt; Zahlen aus der Aufgabe stehen als Zahl darin, mit Dezimalpunkt (`15 %` = `0.15`). Verweisen darf sie auch auf vorgegebene Zahlenzellen.
+- Es gelten `+ - * / ( )`, `min(a, b)`, `max(a, b)`, `div(a, b)`, `mod(a, b)`. Textzellen (Liste, Ja/Nein) bekommen keine Formel.
+- `node tools/validate_pool.js` rechnet jede Formel mit der Lösung nach und lehnt falsche und im Kreis laufende ab. Es rechnet nur mit den Musterwerten: Zeigt eine Formel auf eine falsche Zelle mit zufällig gleichem Wert, fällt das nicht auf, also von Hand gegenlesen. Gerechnet wird in `neu/src/kern/folgewerte.ts`.
 
 **`rechenassistent`**, zwei Bauformen, das Schema erzwingt genau eine:
 - Mindestens zwei Schritte, je Schritt freiwillig `einheit` (steht neben dem Feld).

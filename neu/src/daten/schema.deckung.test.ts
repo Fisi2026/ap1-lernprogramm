@@ -106,6 +106,9 @@ const NUR_KERN = [
   "dropdown.frage:\"x\" | frage (Dropdown-Lücken)", "dropdown.luecken:liste | frage (Dropdown-Lücken)",
   "dropdown.luecken:liste | luecken", "fehlersuche.zeilen:liste | fehlerZeile", "hotspot.zonen:liste | zonen",
   "kalkulation.kopf:liste | zeilen", "kalkulation.zeilen:liste | min. eine Lösungszelle",
+  /* S3 (25.12.2026): ob eine Folgeformel zur Tabelle passt, prueft nur der Kern. */
+  "kalkulation.zeilen:liste | folgeformeln (zNsN: Formel ergibt -N, nicht N,N)", "kalkulation.zeilen:liste | folgeformeln (zNsN: keine Lösungszelle)",
+  "trace.zeilen:liste | folgeformeln (zNsN: Formel ergibt N, nicht N)", "trace.zeilen:liste | folgeformeln (zNsN: keine Lösungszelle)",
   "kalkulation.zeilen:liste | zeilen", "kreuztabelle.loesung:liste | loesung (Matrix zeilen×spalten, bool)",
   "kreuztabelle.spalten:liste | loesung (Matrix zeilen×spalten, bool)",
   "kreuztabelle.zeilen:liste | loesung (Matrix zeilen×spalten, bool)", "lueckentext.frage:\"x\" | frage (Lücken)",

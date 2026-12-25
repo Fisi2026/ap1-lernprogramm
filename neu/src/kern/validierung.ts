@@ -9,6 +9,7 @@
    Gehalten von `validierung.gleichheit.test.ts` gegen `referenz/logik.js`.
    ⛔ Importiert wird relativ mit Endung `.ts`, nie ueber `@/` (E49).
    ============================================================================ */
+import { folgeformelFehler } from "./folgewerte.ts";
 import { pruefePunkteliste } from "./neutypen/punkteliste.ts";
 import { neuTypFuer } from "./neutypen/register.ts";
 import { ALLE_TYPEN } from "./typdaten.ts";
@@ -250,6 +251,14 @@ function pruefeTrace(f: Roh, need: Need): void {
   need("spalten", textListe(f.spalten, 1));
   need("zeilen", Array.isArray(f.zeilen) && f.zeilen.length >= 1 &&
     f.zeilen.every((r: Roh) => Array.isArray(r) && r.length === (f.spalten || []).length));
+  pruefeFolge(f, need);
+}
+
+/** S3 (25.12.2026): `folgeformeln` ist freiwillig; steht sie da, muss jede Formel genau die Loesung ihrer Zelle ergeben. */
+function pruefeFolge(f: Roh, need: Need): void {
+  if (f.folgeformeln === undefined) return;
+  const fehler = folgeformelFehler(f);
+  need("folgeformeln" + (fehler ? " (" + fehler + ")" : ""), !fehler);
 }
 
 function pruefeKonsole(f: Roh, need: Need): void {
@@ -263,6 +272,7 @@ function pruefeKalkulation(f: Roh, need: Need): void {
     f.zeilen.every((r: Roh) => Array.isArray(r) && r.length === (f.kopf || []).length &&
       r.every((c: Roh) => c && (typeof c.v === "string" || Array.isArray(c.loesung)))));
   need("min. eine Lösungszelle", f.zeilen && f.zeilen.some((r: Roh) => r.some((c: Roh) => Array.isArray(c.loesung))));
+  pruefeFolge(f, need);
 }
 
 function pruefeBaukasten(f: Roh, need: Need): void {

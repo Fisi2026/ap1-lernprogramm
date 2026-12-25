@@ -12623,6 +12623,10 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z4s2": "z1s2 + z2s2 + z3s2",
+      "z5s2": "z4s2 / 3"
+    },
     "erklaerungKurz": "Die TCO setzt sich aus Anschaffungskosten sowie den über die Nutzungsdauer laufenden Wartungs- und Stromkosten zusammen; Entsorgungskosten und Restwert gehören ebenfalls dazu, sind hier aber nicht angegeben. Die Jahreswerte ergeben sich durch Division durch die Anzahl der Jahre.",
     "erklaerungLang": "TCO Schritt für Schritt.\n• Wartungskosten gesamt = 500,00 × 3 = 1.500,00 EUR.\n• Stromkosten gesamt = 300,00 × 3 = 900,00 EUR.\n• TCO gesamt = 6.000,00 + 1.500,00 + 900,00 = 8.400,00 EUR.\n• TCO pro Jahr = 8.400,00 ÷ 3 = 2.800,00 EUR.\n• Typischer Fehler: Wer Wartung und Strom nur für ein Jahr ansetzt, erhält 6.800,00 EUR statt 8.400,00 EUR.\nMerke: Anschaffung plus alle laufenden Kosten ergeben die TCO.",
     "verweis": "Modul 03, Abschnitt 3.4 – Total Cost of Ownership",

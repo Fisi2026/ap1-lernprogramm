@@ -32,6 +32,8 @@ const bool = { type: "boolean" };
 const branch = (name, schema) => Object.assign({}, schema, {
   required: ["typ"].concat(schema.required || []),
   properties: Object.assign({ typ: { const: name } }, schema.properties || {}) });
+/** S3 (25.12.2026): Folgefehler je Zelle, { "z4s2": "z3s2 * 0.02" }; ob die Formeln stimmen, prueft der Kern (`folgewerte.ts`). */
+const folgeformelnSchema = () => ({ type: "object", minProperties: 1, propertyNames: { pattern: "^z[1-9]\\d*s[1-9]\\d*$" }, additionalProperties: S(1) });
 /** @param {string[]} required @param {Record<string, any>} [properties] */
 const req = (required, properties) => ({ required: required, properties: properties || {} });
 
@@ -155,12 +157,12 @@ base.oneOf.push(
     labels: strArr(2) })),
   branch("trace", req(["code", "spalten", "zeilen"], {
     code: { type: "array", minItems: 1, items: { type: "string" } }, spalten: strArr(1),
-    zeilen: { type: "array", minItems: 1, items: { type: "array" } } })),
+    zeilen: { type: "array", minItems: 1, items: { type: "array" } }, folgeformeln: folgeformelnSchema() })),
   branch("konsole", req(["aufgaben"], { aufgaben: { type: "array", minItems: 1, items: {
     type: "object", required: ["prompt", "akzeptiert"], properties: { prompt: S(1),
       akzeptiert: { type: "array", minItems: 1, items: S(1) } } } } })),
   branch("kalkulation", req(["kopf", "zeilen"], {
-    kopf: { type: "array", minItems: 1 }, zeilen: { type: "array", minItems: 1, items: { type: "array", minItems: 1 } } })),
+    kopf: { type: "array", minItems: 1 }, zeilen: { type: "array", minItems: 1, items: { type: "array", minItems: 1 } }, folgeformeln: folgeformelnSchema() })),
   branch("baukasten", req(["geruest", "ziele", "bausteine"], {
     geruest: { type: "array", minItems: 1, items: { type: "string" } },
     ziele: { type: "array", minItems: 2, items: { type: "object", required: ["loesung"], properties: { loesung: S(1) } } },

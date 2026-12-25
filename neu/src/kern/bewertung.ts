@@ -45,6 +45,8 @@ export interface BewertbareFrage {
   /** KE2: nur `gradeKalkulation` liest sie, um die gefragte Einheit zu finden. */
   kopf?: unknown;
   frage?: unknown;
+  /** S3: Folgefehler je Zelle bei kalkulation/trace (`folgewerte.ts`), nur in der Simulation. */
+  folgeformeln?: unknown;
 }
 export type Bewerter = (frage: BewertbareFrage, antwort: unknown) => boolean;
 

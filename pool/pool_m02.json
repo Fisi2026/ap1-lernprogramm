@@ -5915,6 +5915,12 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z3s2": "z1s2 - z2s2",
+      "z4s2": "z3s2 * 0.02",
+      "z5s2": "z3s2 - z4s2",
+      "z7s2": "z5s2 + z6s2"
+    },
     "erklaerungKurz": "Rabatt = 15 % von 2.000 = 300 → Ziel 1.700. Skonto = 2 % von 1.700 = 34 → bar 1.666. + Bezugskosten 84 = Bezugspreis 1.750.",
     "erklaerungLang": "Die Bezugskalkulation führt vom Listeneinkaufspreis zum Bezugspreis.\n• Lieferrabatt: 2.000 × 15 % = 300 → Zieleinkaufspreis 1.700.\n• Skonto vom Zieleinkaufspreis: 1.700 × 2 % = 34 → Bareinkaufspreis 1.666.\n• Bezugskosten (Fracht, Verpackung): 1.666 + 84 = 1.750 EUR.\n• Typischer Fehler: Wer das Skonto vom Listenpreis rechnet, zieht 40 EUR statt 34 EUR ab und erhält 1.744 statt 1.750 EUR.\nMerke: Rabatt und Skonto immer nacheinander vom jeweils reduzierten Wert abziehen.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation (Rabatt, Skonto, Bezugskosten)",

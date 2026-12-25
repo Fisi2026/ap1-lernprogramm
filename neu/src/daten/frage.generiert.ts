@@ -221,6 +221,9 @@ spalten: string[]
  * @minItems 1
  */
 zeilen: unknown[][]
+folgeformeln?: {
+[k: string]: string
+}
 } | {
 typ: "konsole"
 /**
@@ -243,6 +246,9 @@ kopf: unknown[]
  * @minItems 1
  */
 zeilen: unknown[][]
+folgeformeln?: {
+[k: string]: string
+}
 } | {
 typ: "baukasten"
 /**

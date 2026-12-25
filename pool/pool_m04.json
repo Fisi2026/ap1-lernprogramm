@@ -12274,6 +12274,16 @@
         "10"
       ]
     ],
+    "folgeformeln": {
+      "z1s2": "z1s1",
+      "z1s3": "z1s2",
+      "z2s2": "z1s2 + z2s1",
+      "z2s3": "z2s2",
+      "z3s2": "z2s2 + z3s1",
+      "z3s3": "z3s2",
+      "z4s2": "z3s2 + z4s1",
+      "z4s3": "z4s2"
+    },
     "erklaerungKurz": "summe akkumuliert 1+2+3+4. Nach den Durchläufen: 1, 3, 6, 10. Ausgabe = jeweils der aktuelle summe-Wert.",
     "erklaerungLang": "Die Zählschleife summiert die Zahlen 1 bis 4 und gibt nach jeder Erhöhung den Zwischenstand aus.\n• i läuft von 1 bis 4, summe startet bei 0 und wird jeweils um i erhöht: 0+1=1, 1+2=3, 3+3=6, 6+4=10.\n• Die Ausgabe steht innerhalb der Schleife – daher werden nacheinander 1, 3, 6, 10 ausgegeben.\n• Das Endergebnis (Summe der Zahlen 1 bis 4) ist 10.\nMerke: Steht die Ausgabe im Schleifenrumpf, sieht man jeden Zwischenstand, nicht nur das Endergebnis.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest (Variablen verfolgen)",
@@ -13721,6 +13731,15 @@
         "1"
       ]
     ],
+    "folgeformeln": {
+      "z1s4": "z1s2",
+      "z2s2": "mod(z1s3, 10)",
+      "z2s3": "div(z1s3, 10)",
+      "z2s4": "z2s2",
+      "z3s2": "mod(z2s3, 10)",
+      "z3s3": "div(z2s3, 10)",
+      "z3s4": "z3s2"
+    },
     "erklaerungKurz": "Mit DIV und MOD werden die Ziffern der Zahl 173 einzeln extrahiert.",
     "erklaerungLang": "Mit MOD und DIV werden die Ziffern einer Zahl einzeln herausgelöst – hier in umgekehrter Reihenfolge.\n• zahl MOD 10 liefert in jedem Durchlauf die letzte Ziffer, die ausgegeben wird.\n• zahl DIV 10 entfernt diese Ziffer aus der Zahl.\n• Bei zahl = 173: zuerst rest = 3 und zahl = 17, danach rest = 7 und zahl = 1, zuletzt rest = 1 und zahl = 0.\n• Ausgegeben werden die Ziffern somit rückwärts: 3, 7, 1.\nMerke: MOD (Rest der Ganzzahldivision) liefert die letzte Ziffer, DIV (ganzzahliger Quotient) schneidet sie ab.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest: Ganzzahldivision und Modulo",

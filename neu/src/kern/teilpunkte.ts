@@ -18,10 +18,11 @@
    ⛔ Importiert wird relativ mit Endung `.ts`, nie ueber `@/` (E49).
    ============================================================================ */
 import {
-  gradeBaukasten, gradeBeschriftung, gradeDropdown, gradeKalkulation, gradeKonsole, gradeLueckeTolerant, gradeMatrix,
-  gradeRechenassistent, gradeSim, gradeTrace, mtfTreffer, schrittZahl, szenario2Treffer, type BewertbareFrage,
+  gradeBaukasten, gradeBeschriftung, gradeDropdown, gradeKonsole, gradeLueckeTolerant, gradeMatrix,
+  gradeRechenassistent, gradeSim, mtfTreffer, schrittZahl, szenario2Treffer, type BewertbareFrage,
 } from "./bewertung.ts";
 import { OFFENE_TYPEN } from "./tabellen/simtypen.ts";
+import { tabellenTreffer } from "./folgewerte.ts";
 import { istObjekt, istText, istZahl } from "./pruefe.ts";
 import { evalFormel } from "./rechenaufgabe.ts";
 import { rundeAuf } from "./zahlen.ts";
@@ -224,20 +225,11 @@ const jeTeil = (n: (f: BewertbareFrage) => number, einzeln: (f: BewertbareFrage,
     return anteil(teileRichtig(zahl, (i) => einzeln(f, i, a)), zahl);
   };
 
+/** Kalkulation: Teil = eine Loesungszelle, feste Zellen zaehlen nicht. Folgefehler: `folgewerte.ts` (S3). */
 function teilKalkulation(f: BewertbareFrage, a: unknown): number {
-  /* Teil = eine Loesungszelle; feste Zellen zaehlen nicht. */
   const e: object = a && typeof a === "object" ? a : {};
-  let gesamt = 0, richtig = 0;
-  f.zeilen!.forEach((row, r) => {
-    if (!Array.isArray(row)) return;
-    row.forEach((cell, c) => {
-      if (!cell || typeof cell !== "object" || !Array.isArray(Reflect.get(cell, "loesung"))) return;
-      gesamt++;
-      const wert: unknown = Reflect.get(e, r + "," + c);
-      try { if (gradeKalkulation({ zeilen: [[cell]] }, { "0,0": wert })) richtig++; } catch { /* falsch */ }
-    });
-  });
-  return anteil(richtig, gesamt);
+  const t = tabellenTreffer(f, (r, c) => Reflect.get(e, `${String(r)},${String(c)}`));
+  return anteil(t.richtig, t.gesamt);
 }
 
 /** Matrix/Beschriftung/Baukasten speichern `{ index: wert }` (kein Array): je Element bzw. Ziel ein Teil, gewertet mit
@@ -249,20 +241,11 @@ const jeEintrag = (n: (f: BewertbareFrage) => number, einzeln: (f: BewertbareFra
     return anteil(teileRichtig(zahl, (i) => einzeln(f, i, Reflect.get(a, i))), zahl);
   };
 
+/** Schreibtischtest: Teil = eine Zelle der Tabelle. Folgefehler: `folgewerte.ts` (S3). */
 function teilTrace(f: BewertbareFrage, a: unknown): number {
-  /* Teil = eine Zelle der Trace-Tabelle; wie `gradeTrace` je Zelle mit `gradeLuecke`. */
   if (!Array.isArray(a)) return 0;
-  let gesamt = 0, richtig = 0;
-  f.zeilen!.forEach((row, r) => {
-    if (!Array.isArray(row)) return;
-    const z: unknown = a[r];
-    row.forEach((cell, c) => {
-      gesamt++;
-      const wert: unknown = Array.isArray(z) ? z[c] : undefined;
-      try { if (gradeTrace({ zeilen: [[cell]] }, [[wert]])) richtig++; } catch { /* falsch */ }
-    });
-  });
-  return anteil(richtig, gesamt);
+  const t = tabellenTreffer(f, (r, c) => { const z: unknown = a[r]; return Array.isArray(z) ? z[c] : undefined; });
+  return anteil(t.richtig, t.gesamt);
 }
 
 const TEIL = new Map<string, Teilbewerter>(Object.entries({
