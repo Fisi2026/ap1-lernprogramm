@@ -1,0 +1,2792 @@
+{
+ "M03-912": {
+  "blind": "496,8 kWh; 173,88 €",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Gesamtleistung: 6 · 40 W = 240 W",
+       "Verbrauch pro Tag: 240 W · 9 h = 2.160 Wh",
+       "Jahresverbrauch: 2.160 Wh · 230 = 496.800 Wh = 496,8 kWh",
+       "Energiekosten: 496,8 kWh · 0,35 €/kWh = 173,88 €"
+      ],
+      "ergebnis": "173,88 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Gesamtleitsung: 6 · 40 W = 240 W",
+       "Verbrauch pro Tag: 240 W · 9 h = 2.160 Wh",
+       "Jahresverbauch: 2.160 Wh · 230 = 496.800 Wh = 496,8 kWh",
+       "energiekosten: 496,8 kWh · 0,35 €/kWh = 173,88 €"
+      ],
+      "ergebnis": "173,88 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Betriebsstunden im Jahr: 9 h · 230 = 2.070 h",
+       "Jahresverbrauch in kWh: 6 · 0,04 kW · 2.070 h = 496,8 kWh",
+       "Kosten im Jahr: 496,8 · 0,35 € = 173,88 €"
+      ],
+      "ergebnis": "173,88 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Betriebstunden im Jahr: 9 h · 230 = 2.070 h",
+       "Jahresverbrauch in kWh: 6 · 0,04 kW · 2.070 h = 496,8 kWh",
+       "Kosten im Jhar: 496,8 · 0,35 € = 173,88 €"
+      ],
+      "ergebnis": "173,88 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "also erstmal alle 6 Monis zusammen, 6 mal 40 sind 240 W bzw. 0,24 kW",
+       "läuft ja 9 h am Tag und 230 Tage, macht 2.070 h",
+       "0,24 · 2.070 = 496,8 kWh Verbrauch im Jahr",
+       "und dann mal den Preis 0,35 = 173,88 € kostet der Spaß"
+      ],
+      "ergebnis": "173,88 € pro Jahr"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Leistung: 6 · 40 W = 240 W",
+       "Verbrauch: 0,24 kW · 9 h · 365 = 788,4 kWh",
+       "Kosten: 788,4 kWh · 0,35 €/kWh = 275,94 €"
+      ],
+      "ergebnis": "275,94 €"
+     }
+    },
+    "warum": "Mit 365 Kalendertagen statt 230 Betriebstagen gerechnet",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Leistung: 6 · 40 W = 240 W",
+       "Jahresverbrauch: 240 W · 9 h · 230 = 496.800 kWh",
+       "Kosten: 496.800 : 1.000 · 0,35 € = 173,88 €"
+      ],
+      "ergebnis": "173,88 €"
+     }
+    },
+    "warum": "Zwischenwert mit falscher Einheit: 496.800 sind Wh, nicht kWh",
+    "punkte": 0.33
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "Rechenzeilen zählen; das Ergebnisfeld liest „173,88 € pro Jahr“ nicht (App-Code, fuer_c.md)."
+ },
+ "M03-913": {
+  "blind": "Netz 876 kWh; Nutz 788,4 kWh; Verlust 87,6 kWh",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Verbrauch aus dem Netz: 120 W · 20 h · 365 = 876.000 Wh = 876 kWh",
+       "Nutzbare Energie: 876 kWh · 0,9 = 788,4 kWh",
+       "Verlustenergie: 876 kWh - 788,4 kWh = 87,6 kWh"
+      ],
+      "ergebnis": "87,6 kWh"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Verbrauch aus dem Netz: 120 W · 20 h · 365 = 876.000 Wh = 876 kWh",
+       "Nutzbare Enregie: 876 kWh · 0,9 = 788,4 kWh",
+       "Verlustenergei: 876 kWh - 788,4 kWh = 87,6 kWh"
+      ],
+      "ergebnis": "87,6 kWh"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Laufzeit pro Jahr: 20 h · 365 = 7.300 h",
+       "Netzverbrauch: 0,12 kW · 7.300 h = 876 kWh",
+       "Verlustleistung: 120 W · 0,1 = 12 W",
+       "Verlust im Jahr: 0,012 kW · 7.300 h = 87,6 kWh",
+       "abgegeben werden also: 876 - 87,6 = 788,4 kWh"
+      ],
+      "ergebnis": "Verlust 87,6 kWh"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Laufzeit pro Jahr: 20 h · 365 = 7.300 h",
+       "Netzverbrauh: 0,12 kW · 7.300 h = 876 kWh",
+       "Verlustleisung: 120 W · 0,1 = 12 W",
+       "Verlust im Jahr: 0,012 kW · 7.300 h = 87,6 kWh",
+       "abgegeben werden alos: 876 - 87,6 = 788,4 kWh"
+      ],
+      "ergebnis": "Verlust 87,6 kWh"
+     }
+    },
+    "punkte": 0.67,
+    "punkteSauber": 0.67
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "der zieht 120 W aus der Dose, mal 20 h mal 365 Tage = 876 kWh vom Netz",
+       "Gold heißt 90 % kommen an, also 788,4 kWh nutzbar",
+       "rest geht als Wärme flöten: 87,6 kWh"
+      ],
+      "ergebnis": "87,6 kWh Verlust"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Aus dem Netz: 120 W : 0,9 = 133,33 W",
+       "Netzverbrauch: 133,33 W · 7.300 h = 973,33 kWh",
+       "Nutzbar: 120 W · 7.300 h = 876 kWh",
+       "Verlust: 973,33 - 876 = 97,33 kWh"
+      ],
+      "ergebnis": "97,33 kWh"
+     }
+    },
+    "warum": "120 W ist bereits die Netzaufnahme, fälschlich durch η geteilt",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Netz: 120 W · 20 h · 365 = 876 kWh",
+       "Nutzbar: 876 kWh · 0,8 = 700,8 kWh",
+       "Verlust: 876 - 700,8 = 175,2 kWh"
+      ],
+      "ergebnis": "175,2 kWh"
+     }
+    },
+    "warum": "Wirkungsgrad 80 % statt 90 % verwendet",
+    "punkte": 0.67
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "Falsches Endergebnis 97,33 kWh zählt als Folgefehler, zugleich wird 876 kWh für denselben Schritt vorgeschlagen (App-Code, Korrektur erprobt, fuer_c.md)."
+ },
+ "M03-914": {
+  "blind": "3,5 Jahre; 42 Monate",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Amortisationszeit = Investition : jährliche Ersparnis",
+       "35.000 € : 10.000 € = 3,5 Jahre",
+       "Umrechnung in Monate: 3,5 · 12 = 42 Monate"
+      ],
+      "ergebnis": "42 Monate"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Amortisationzeit = Investition : jährliche Ersparniss",
+       "35.000 € : 10.000 € = 3,5 Jahre",
+       "Umrechung in Monate: 3,5 · 12 = 42 Monate"
+      ],
+      "ergebnis": "42 Monate"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Ersparnis je Monat: 10.000 € : 12 = 833,33 €",
+       "Dauer in Monaten: 35.000 € : 833,33 € = 42 Monate",
+       "in Jahren: 42 : 12 = 3,5 Jahre"
+      ],
+      "ergebnis": "42 Monate"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Erpsarnis je Monat: 10.000 € : 12 = 833,33 €",
+       "Dauer in Monten: 35.000 € : 833,33 € = 42 Monate",
+       "in jahren: 42 : 12 = 3,5 Jahre"
+      ],
+      "ergebnis": "42 Monate"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "35k durch 10k pro Jahr = 3,5 Jahre bis das Geld wieder drin ist",
+       "mal 12 weil Monate gefragt: 42"
+      ],
+      "ergebnis": "42 Monate (= 3,5 J.)"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "35.000 : 10.000 = 3,5 Jahre",
+       "3,5 Jahre = 3 Jahre 5 Monate = 41 Monate"
+      ],
+      "ergebnis": "41 Monate"
+     }
+    },
+    "warum": "0,5 Jahre als 5 Monate statt 6 Monate gelesen",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Amortisation: 35.000 € : 10.000 € = 3,5 Monate",
+       "in Monaten: 3,5 · 12 = 42 Monate"
+      ],
+      "ergebnis": "42 Monate"
+     }
+    },
+    "warum": "Zwischenwert mit falscher Einheit: 3,5 sind Jahre, nicht Monate",
+    "punkte": 1
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "Grenze: Einheit in der Rechenzeile („3,5 Monate“ statt Jahre) prüft die App nicht, der Lerner bestätigt den Schritt."
+ },
+ "M03-915": {
+  "blind": "15.000 €; 2,8 Jahre; 33,6 Monate",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Jährlicher Rückfluss: 19.500 € - 4.500 € = 15.000 €",
+       "Amortisationszeit: 42.000 € : 15.000 € = 2,8 Jahre",
+       "in Monaten: 2,8 · 12 = 33,6 Monate"
+      ],
+      "ergebnis": "33,6 Monate"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Jährlicher Rückflus: 19.500 € - 4.500 € = 15.000 €",
+       "Amortisatonszeit: 42.000 € : 15.000 € = 2,8 Jahre",
+       "in Moanten: 2,8 · 12 = 33,6 Monate"
+      ],
+      "ergebnis": "33,6 Monate"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Rückfluss pro Monat: (19.500 € - 4.500 €) : 12 = 1.250 €",
+       "Rückfluss pro Jahr: 1.250 € · 12 = 15.000 €",
+       "Monate bis zur Amortisation: 42.000 € : 1.250 € = 33,6",
+       "Jahre: 33,6 : 12 = 2,8 Jahre"
+      ],
+      "ergebnis": "33,6 Monate"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Rückfluss pro Monat: (19.500 € - 4.500 €) : 12 = 1.250 €",
+       "Rückfluß pro Jahr: 1.250 € · 12 = 15.000 €",
+       "Monate bis zur amortisation: 42.000 € : 1.250 € = 33,6",
+       "Jahre: 33,6 : 12 = 2,8 Jarhe"
+      ],
+      "ergebnis": "33,6 Monate"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Ersparnis minus die extra Betriebskosten: 19.500 - 4.500 = 15.000 € cashback pro Jahr",
+       "42.000 / 15.000 = 2,8 Jahre",
+       "x 12 -> 33,6 Monate, also vor Ende der 5 Jahre, passt"
+      ],
+      "ergebnis": "33,6 Monate"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Rückfluss: 19.500 € - 4.500 € = 15.000 €",
+       "Amortisation: 42.000 € : 15.000 € = 2,8 Jahre",
+       "2,8 Jahre = 2 Jahre 8 Monate = 32 Monate"
+      ],
+      "ergebnis": "32 Monate"
+     }
+    },
+    "warum": "Nachkommastelle 0,8 Jahre als 8 Monate gedeutet",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Rückfluss: 19.500 € pro Jahr",
+       "Amortisation: 42.000 € : 19.500 € = 2,15 Jahre",
+       "in Monaten: 42.000 : 19.500 · 12 = 25,8 Monate"
+      ],
+      "ergebnis": "25,8 Monate"
+     }
+    },
+    "warum": "Zusätzliche Betriebskosten nicht abgezogen",
+    "punkte": 0.67
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M03-916": {
+  "blind": "Kauf 11.500 €; L1 11.880 €; L2 13.200 €; Unterschied 1.700 €",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Kauf: 9.000 € + 3 · 1.500 € - 2.000 € Restwert = 11.500 €",
+       "Leasing L1: 36 · 290 € + 3 · 480 € = 11.880 €",
+       "Leasing L2: 36 · 250 € + 3 · 1.400 € = 13.200 €",
+       "Unterschied: 13.200 € - 11.500 € = 1.700 €"
+      ],
+      "ergebnis": "1.700 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Kauf: 9.000 € + 3 · 1.500 € - 2.000 € Restwret = 11.500 €",
+       "Leasign L1: 36 · 290 € + 3 · 480 € = 11.880 €",
+       "Leasing L2: 36 · 250 € + 3 · 1.400 € = 13.200 €",
+       "Unterschid: 13.200 € - 11.500 € = 1.700 €"
+      ],
+      "ergebnis": "1.700 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "L1 Rate und Strom je Jahr: 290 € · 12 + 480 € = 3.960 €",
+       "L1 gesamt: 3.960 € · 3 = 11.880 €",
+       "L2 je Jahr: 250 € · 12 + 1.400 € = 4.400 €",
+       "L2 gesamt: 4.400 € · 3 = 13.200 €",
+       "Kauf gesamt: 9.000 € - 2.000 € + 4.500 € = 11.500 €",
+       "teuerste L2 minus günstigste Kauf: 1.700 €"
+      ],
+      "ergebnis": "1.700 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "L1 Rate und Strom je Jahr: 290 € · 12 + 480 € = 3.960 €",
+       "L1 gesmat: 3.960 € · 3 = 11.880 €",
+       "L2 je Jahr: 250 € · 12 + 1.400 € = 4.400 €",
+       "L2 gesamt: 4.400 € · 3 = 13.200 €",
+       "Kauf gesamt: 9.000 € - 2.000 € + 4.500 € = 11.500 €",
+       "teurste L2 minus günstigste Kuaf: 1.700 €"
+      ],
+      "ergebnis": "1.700 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Kaufen: 9.000 plus 4.500 Betrieb, 2.000 kriegt man zurück -> 11.500 €",
+       "L1: 290 x 36 = 10.440 und Strom 1.440 drauf = 11.880 €",
+       "L2: 250 x 36 = 9.000 und nochmal 4.200 selber zahlen = 13.200 €",
+       "am teuersten L2, am billigsten kaufen, Differenz 1.700"
+      ],
+      "ergebnis": "1.700 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Kauf: 9.000 € + 4.500 € = 13.500 €",
+       "L1: 10.440 € + 1.440 € = 11.880 €",
+       "L2: 9.000 € + 4.200 € = 13.200 €",
+       "Unterschied: 13.500 € - 11.880 € = 1.620 €"
+      ],
+      "ergebnis": "1.620 €"
+     }
+    },
+    "warum": "Restwert beim Kauf nicht abgezogen",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Kauf: 9.000 € + 4.500 € - 2.000 € = 11.500 €",
+       "L1: 36 · 290 € + 480 € = 10.920 €",
+       "L2: 36 · 250 € + 1.400 € = 10.400 €",
+       "Unterschied: 11.500 € - 10.400 € = 1.100 €"
+      ],
+      "ergebnis": "1.100 €"
+     }
+    },
+    "warum": "Jährliche Kosten bei L1 und L2 nur für ein Jahr statt drei angesetzt",
+    "punkte": 0.25
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M03-917": {
+  "blind": "A 750 W; B 652,17 W; 299,95 €; 7,2 Monate",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Eingangsleistung A: 600 W : 0,8 = 750 W",
+       "Eingangsleistung B: 600 W : 0,92 = 652,17 W",
+       "Differenz: 750 W - 652,17 W = 97,83 W",
+       "eingesparte Energie: 97,83 W · 8.760 h = 856,99 kWh",
+       "Ersparnis: 856,99 kWh · 0,35 €/kWh = 299,95 €",
+       "Amortisation: 180 € : 299,95 € · 12 = 7,2 Monate"
+      ],
+      "ergebnis": "7,2 Monate"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Eingangsleistung A: 600 W : 0,8 = 750 W",
+       "Eingangsleisutng B: 600 W : 0,92 = 652,17 W",
+       "Differnz: 750 W - 652,17 W = 97,83 W",
+       "eingesparte Energie: 97,83 W · 8.760 h = 856,99 kWh",
+       "Erparnis: 856,99 kWh · 0,35 €/kWh = 299,95 €",
+       "Amortisation: 180 € : 299,95 € · 12 = 7,2 Monate"
+      ],
+      "ergebnis": "7,2 Monate"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Aufnahme A = 600 / 0,8 = 750 W, Aufnahme B = 600 / 0,92 = 652,17 W",
+       "Kosten A im Jahr: 0,75 kW · 8.760 h · 0,35 € = 2.299,50 €",
+       "Kosten B im Jahr: 0,65217 kW · 8.760 h · 0,35 € = 1.999,55 €",
+       "Stromersparnis: 2.299,50 € - 1.999,55 € = 299,95 €",
+       "Ersparnis pro Monat: 299,95 € : 12 = 25,00 €",
+       "Mehrpreis drin nach: 180 € : 25,00 € = 7,2 Monaten"
+      ],
+      "ergebnis": "7,2 Monate"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Aufnahme A = 600 / 0,8 = 750 W, Aufname B = 600 / 0,92 = 652,17 W",
+       "Kosten A im Jahr: 0,75 kW · 8.760 h · 0,35 € = 2.299,50 €",
+       "Kosten B im Jahr: 0,65217 kW · 8.760 h · 0,35 € = 1.999,55 €",
+       "Stromerspanis: 2.299,50 € - 1.999,55 € = 299,95 €",
+       "Ersparnis pro Monat: 299,95 € : 12 = 25,00 €",
+       "Mehrpries drin nach: 180 € : 25,00 € = 7,2 monaten"
+      ],
+      "ergebnis": "7,2 Monate"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "A braucht vom Netz 600/0,8 = 750 W",
+       "B nur 600/0,92 = 652,17 W",
+       "sind 97,83 W weniger, aufs Jahr (8760 h) 856,99 kWh",
+       "x 0,35 = 299,95 € gespart",
+       "180 / 299,95 = 0,6 Jahre, genauer mal 12 gerechnet 7,2 Monate dann hat sich das gelohnt"
+      ],
+      "ergebnis": "nach ca. 7,2 Monaten"
+     }
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Eingang A: 600 W · 1,2 = 720 W",
+       "Eingang B: 600 W · 1,08 = 648 W",
+       "Ersparnis: 0,072 kW · 8.760 h · 0,35 € = 220,75 €",
+       "Amortisation: 180 : 220,75 · 12 = 9,8 Monate"
+      ],
+      "ergebnis": "9,8 Monate"
+     }
+    },
+    "warum": "Verluste aufgeschlagen statt durch den Wirkungsgrad geteilt",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Eingang A: 600 : 0,8 = 750 W",
+       "Eingang B: 600 : 0,92 = 652,17 W",
+       "Ersparnis: 97,83 W · 8.760 h : 1.000 · 0,35 € = 299,95 €",
+       "Amortisation: 180 € : 299,95 € = 0,6 Monate"
+      ],
+      "ergebnis": "0,6 Monate"
+     }
+    },
+    "warum": "Ergebnis in Jahren als Monate ausgegeben, Faktor 12 fehlt",
+    "punkte": 0.75
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M03-918": {
+  "blind": "60 MB; 12 GB",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Pixel je Foto: 5.000 · 4.000 = 20.000.000",
+       "Größe in Bit: 20.000.000 · 24 Bit = 480.000.000 Bit",
+       "Größe eines Fotos: 480.000.000 : 8 = 60.000.000 Byte = 60 MB",
+       "Speicherbedarf: 200 · 60 MB = 12.000 MB = 12 GB"
+      ],
+      "ergebnis": "12 GB"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Pixel je Foto: 5.000 · 4.000 = 20.000.000",
+       "Größe in Bit: 20.000.000 · 24 Bit = 480.000.000 Bit",
+       "Größe eines Fotso: 480.000.000 : 8 = 60.000.000 Byte = 60 MB",
+       "Speicherbedraf: 200 · 60 MB = 12.000 MB = 12 GB"
+      ],
+      "ergebnis": "12 GB"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Farbtiefe 24 Bit sind 3 Byte pro Pixel",
+       "ein Foto: 5.000 · 4.000 · 3 Byte = 60 MB",
+       "alle Fotos: 60 MB · 200 : 1.000 = 12 GB"
+      ],
+      "ergebnis": "12 GB"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Farbtife 24 Bit sind 3 Byte pro Pixle",
+       "ein Foto: 5.000 · 4.000 · 3 Byte = 60 MB",
+       "alle fotos: 60 MB · 200 : 1.000 = 12 GB"
+      ],
+      "ergebnis": "12 GB"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "5000x4000 sind 20 Mio Pixel, jedes 24 bit also 3 Byte",
+       "macht pro Bild 60 MB (unkomprimiert halt)",
+       "mal 200 Stück = 12000 MB, durch 1000 -> 12 GB"
+      ],
+      "ergebnis": "12 GB braucht man"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "ein Foto: 5.000 · 4.000 · 24 : 8 = 60.000.000 Byte",
+       "60.000.000 : 1.024 : 1.024 = 57,22 MB",
+       "alle: 57,22 MB · 200 : 1.024 = 11,18 GB"
+      ],
+      "ergebnis": "11,18 GB"
+     }
+    },
+    "warum": "Binäre statt dezimale Präfixe verwendet",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "ein Foto: 5.000 · 4.000 · 24 = 480.000.000 = 480 MB",
+       "alle Fotos: 480 MB · 200 = 96.000 MB = 96 GB"
+      ],
+      "ergebnis": "96 GB"
+     }
+    },
+    "warum": "Bit nicht in Byte umgerechnet",
+    "punkte": 0.67
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M03-919": {
+  "blind": "24.000 Mbit; 200 Mbit/s",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Datenmenge: 3 GB = 3.000 MB",
+       "in Mbit: 3.000 MB · 8 = 24.000 Mbit",
+       "Übertragungsrate: 24.000 Mbit : 120 s = 200 Mbit/s"
+      ],
+      "ergebnis": "200 Mbit/s"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Datenmnege: 3 GB = 3.000 MB",
+       "in Mbit: 3.000 MB · 8 = 24.000 Mbit",
+       "Übertragunsrate: 24.000 Mbit : 120 s = 200 Mbit/s"
+      ],
+      "ergebnis": "200 Mbit/s"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "zuerst Gigabit: 3 GB · 8 = 24 Gbit",
+       "das entspricht 24.000 Mbit",
+       "Rate = Menge durch Zeit = 24.000 : 120 = 200 Mbit/s"
+      ],
+      "ergebnis": "200 Mbit/s"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "zuerts Gigabit: 3 GB · 8 = 24 Gbit",
+       "das entsprciht 24.000 Mbit",
+       "Rate = Menge durhc Zeit = 24.000 : 120 = 200 Mbit/s"
+      ],
+      "ergebnis": "200 Mbit/s"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "3 GB mal 8 = 24 Gbit, also 24000 Mbit die da rüber gingen",
+       "das in 120 sec, 24000/120 -> 200 Mbit pro Sekunde Speed"
+      ],
+      "ergebnis": "200 Mbit/s"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "3 GB = 3 · 1.024 · 8 = 24.576 Mbit",
+       "Rate: 24.576 : 120 = 204,8 Mbit/s"
+      ],
+      "ergebnis": "204,8 Mbit/s"
+     }
+    },
+    "warum": "Umrechnung mit 1024 trotz dezimaler Präfixe",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Datenmenge: 3 GB = 3.000 Mbit",
+       "Rate: 3.000 Mbit : 120 s = 25 Mbit/s"
+      ],
+      "ergebnis": "25 Mbit/s"
+     }
+    },
+    "warum": "Faktor 8 von Byte nach Bit fehlt",
+    "punkte": 0.67
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M03-920": {
+  "blind": "530 W; 689 W",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Gesamtbedarf: 180 W + 270 W + 80 W = 530 W",
+       "Reserve: 530 W · 0,30 = 159 W",
+       "Mindestleistung: 530 W + 159 W = 689 W"
+      ],
+      "ergebnis": "689 W"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Gesamtbedarf: 180 W + 270 W + 80 W = 530 W",
+       "Resreve: 530 W · 0,30 = 159 W",
+       "Mindestleitsung: 530 W + 159 W = 689 W"
+      ],
+      "ergebnis": "689 W"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Summe aller Komponenten (CPU, Grafikkarte, Sonstiges): 180 + 270 + 80 = 530 W",
+       "Netzteil mit Reserve mindestens: 530 W · 1,3 = 689 W"
+      ],
+      "ergebnis": "689 W"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Summe aller Komponeten (CPU, Grafikkarte, Sonstiges): 180 + 270 + 80 = 530 W",
+       "Netzteil mit Reserv mindstens: 530 W · 1,3 = 689 W"
+      ],
+      "ergebnis": "689 W"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "alles addieren: CPU 180, Graka 270, Rest 80 = 530 Watt",
+       "30 % obendrauf, also x1,3 -> 689 W muss das Netzteil min. können"
+      ],
+      "ergebnis": "689 W"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Gesamt: 180 + 270 + 80 = 530 W",
+       "mit Reserve: 530 W : 0,7 = 757,14 W"
+      ],
+      "ergebnis": "757,14 W"
+     }
+    },
+    "warum": "Reserve durch 0,7 geteilt statt 30 % aufgeschlagen",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Gesamtbedarf: 180 + 270 = 450 W",
+       "mit 30 % Reserve: 450 W · 1,3 = 585 W"
+      ],
+      "ergebnis": "585 W"
+     }
+    },
+    "warum": "Sonstige Komponenten vergessen",
+    "punkte": 0.67
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M03-921": {
+  "blind": "372,6 kWh; 1.490,4 kWh; 566,35 €",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Jahresverbrauch: 180 W · 9 h · 230 = 372.600 Wh = 372,6 kWh",
+       "Verbrauch über 4 Jahre: 372,6 kWh · 4 = 1.490,4 kWh",
+       "Energiekosten: 1.490,4 kWh · 0,38 €/kWh = 566,35 €"
+      ],
+      "ergebnis": "566,35 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Jahresverbruach: 180 W · 9 h · 230 = 372.600 Wh = 372,6 kWh",
+       "Verbrauch über 4 Jahre: 372,6 kWh · 4 = 1.490,4 kWh",
+       "Energiekotsen: 1.490,4 kWh · 0,38 €/kWh = 566,35 €"
+      ],
+      "ergebnis": "566,35 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Nutzungsstunden pro Jahr: 9 · 230 = 2.070 h",
+       "pro Jahr verbraucht: 0,18 kW · 2.070 h = 372,6 kWh",
+       "Kosten pro Jahr: 372,6 · 0,38 € = 141,588 €",
+       "in 4 Jahren: 372,6 · 4 = 1.490,4 kWh",
+       "Kosten in 4 Jahren: 141,588 € · 4 = 566,35 €"
+      ],
+      "ergebnis": "566,35 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Nutzungstunden pro Jahr: 9 · 230 = 2.070 h",
+       "pro Jahr verbrauht: 0,18 kW · 2.070 h = 372,6 kWh",
+       "Kosten pro Jahr: 372,6 · 0,38 € = 141,588 €",
+       "in 4 Jharen: 372,6 · 4 = 1.490,4 kWh",
+       "Kosten in 4 Jahren: 141,588 € · 4 = 566,35 €"
+      ],
+      "ergebnis": "566,35 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "PC frisst 0,18 kW, 9 Std mal 230 Tage = 2070 Std",
+       "0,18 x 2070 = 372,6 kWh im Jahr",
+       "das ganze mal 4 = 1490,4 kWh",
+       "mal 38 cent = 566,352, gerundet 566,35 €"
+      ],
+      "ergebnis": "566,35 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Jahr: 0,18 kW · 9 h · 230 = 372,6 kWh",
+       "4 Jahre: 1.490,4 kWh",
+       "Kosten: 372,6 kWh · 0,38 € = 141,59 €"
+      ],
+      "ergebnis": "141,59 €"
+     }
+    },
+    "warum": "Kosten nur für ein Jahr statt für 4 Jahre",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Jahr: 180 W · 9 h · 230 = 372.600 kWh",
+       "4 Jahre: 372,6 · 4 = 1.490,4 kWh",
+       "Kosten: 1.490,4 · 0,38 = 566,35 €"
+      ],
+      "ergebnis": "566,35 €"
+     }
+    },
+    "warum": "Zwischenwert Jahresverbrauch mit falscher Einheit (372.600 Wh als kWh bezeichnet)",
+    "punkte": 1
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "Kosten für ein Jahr zählen als Folgefehler, zugleich wird 1.490,4 kWh für denselben Schritt vorgeschlagen (App-Code, Korrektur erprobt, fuer_c.md). Die Zeile „372.600 kWh“ ist die Grenze Einheit; der Lerner bestätigt den Schritt."
+ },
+ "M03-922": {
+  "blind": "Zinsen 2.880 €, Gesamtausgaben 18.880 €",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Zinsen pro Jahr: 16.000 € * 6 % = 960 €",
+       "Zinsen über 3 Jahre: 960 € * 3 = 2.880 €",
+       "Gesamtausgaben: 16.000 € + 2.880 € = 18.880 €"
+      ],
+      "ergebnis": "18.880 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Zinsen pro Jhar: 16.000 € * 6 % = 960 €",
+       "zinsen über 3 Jahre: 960 € * 3 = 2.880 €",
+       "Gesamtausgben: 16.000 € + 2.880 € = 18.880 €"
+      ],
+      "ergebnis": "18.880 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Finanzierungskosten (Zinsen): 16.000 € * 0,06 * 3 = 2.880 €",
+       "Kreditsumme am Ende plus Zinsen: 2.880 € + 16.000 € = 18.880 €"
+      ],
+      "ergebnis": "18.880 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Finanzierungskosen (Zinsen): 16.000 € * 0,06 * 3 = 2.880 €",
+       "Kreditsume am Ende plus zinsen: 2.880 € + 16.000 € = 18.880 €"
+      ],
+      "ergebnis": "18.880 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "also jedes Jahr zahlt man 6 % von den 16.000 € weil ja nix getilgt wird = 960 €",
+       "mal 3 Jahre macht 2.880 € Zinsen (das sind die Finanzierungskosten)",
+       "und dann am Schluss noch die 16.000 € zurück, all in all 18.880 €"
+      ],
+      "ergebnis": "18.880 € insgesamt raus"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Jahr 1: 16.000 € * 0,06 = 960 €",
+       "Jahr 2: 16.960 € * 0,06 = 1.017,60 €",
+       "Jahr 3: 17.977,60 € * 0,06 = 1.078,66 €",
+       "Zinsen gesamt: 3.056,26 €",
+       "Gesamt: 16.000 € + 3.056,26 € = 19.056,26 €"
+      ],
+      "ergebnis": "19.056,26 €"
+     }
+    },
+    "warum": "Zinseszins gerechnet, obwohl die Zinsen jährlich gezahlt werden",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Zinsen: 16.000 € * 6 % = 960 €",
+       "Gesamtausgaben: 16.000 € + 960 € = 16.960 €"
+      ],
+      "ergebnis": "16.960 €"
+     }
+    },
+    "warum": "Zinsen nur für ein Jahr statt für 3 Jahre",
+    "punkte": 0.33
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M03-923": {
+  "blind": "I bei 24 V = 0,42 A, bei 5 V = 2 A",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Stromstärke bei 24 V: I = P / U = 10 W / 24 V = 0,42 A",
+       "Stromstärke bei 5 V: I = 10 W / 5 V = 2 A"
+      ],
+      "ergebnis": "2 A"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Stromstäkre bei 24 V: I = P / U = 10 W / 24 V = 0,42 A",
+       "Stromstrke bei 5 V: I = 10 W / 5 V = 2 A"
+      ],
+      "ergebnis": "2 A"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Formel umgestellt: P = U * I, also I = P : U",
+       "bei USB: 10 W : 5 V = 2 A",
+       "zum Vergleich bisher: 10 W : 24 V = 0,4167 A, gerundet 0,42 A"
+      ],
+      "ergebnis": "2 A"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Formel umgestelt: P = U * I, also I = P : U",
+       "bei USB: 10 W : 5 V = 2 A",
+       "zum Vergliech bisher: 10 W : 24 V = 0,4167 A, gerundet 0,42 A"
+      ],
+      "ergebnis": "2 A"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Strom is Watt durch Volt ne",
+       "bei den 24 Volt: 10/24 = so 0,42 A",
+       "mit USB dann 5 Volt, 10/5 = 2 A, also deutlich mehr Strom"
+      ],
+      "ergebnis": "2 A"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "I24 = 24 V / 10 W = 2,40 A",
+       "I5 = 5 V / 10 W = 0,5 A"
+      ],
+      "ergebnis": "0,5 A"
+     }
+    },
+    "warum": "Formel umgedreht (U / P statt P / U)",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "I bei 24 V: 10 W / 24 V = 0,41 A",
+       "I bei 5 V: 10 W / 5 V = 2 A"
+      ],
+      "ergebnis": "2 A"
+     }
+    },
+    "warum": "Zwischenwert falsch gerundet bzw. abgeschnitten: 0,42 A wäre richtig",
+    "punkte": 0.67
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M03-924": {
+  "blind": "1.260 kWh, 453,60 €",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Leistung in kW: 1.400 W = 1,4 kW",
+       "Verbrauch pro Tag: 1,4 kW * 4 h = 5,6 kWh",
+       "Jahresverbrauch: 5,6 kWh * 225 Tage = 1.260 kWh",
+       "Energiekosten: 1.260 kWh * 0,36 €/kWh = 453,60 €"
+      ],
+      "ergebnis": "453,60 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Leistung in kW: 1.400 W = 1,4 kW",
+       "Verbrauch pro Tag: 1,4 kW * 4 h = 5,6 kWh",
+       "Jahresverbruach: 5,6 kWh * 225 Tage = 1.260 kWh",
+       "Energiekoste: 1.260 kWh * 0,36 €/kWh = 453,60 €"
+      ],
+      "ergebnis": "453,60 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Betriebsstunden im Jahr: 4 h * 225 = 900 h",
+       "Jahresverbrauch: 1.400 W * 900 h = 1.260.000 Wh = 1.260 kWh",
+       "Kosten pro Jahr: 1.260 * 0,36 € = 453,60 €"
+      ],
+      "ergebnis": "453,60 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Betriebstunden im Jahr: 4 h * 225 = 900 h",
+       "Jahresverbauch: 1.400 W * 900 h = 1.260.000 Wh = 1.260 kWh",
+       "kosten pro Jahr: 1.260 * 0,36 € = 453,60 €"
+      ],
+      "ergebnis": "453,60 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "der Drucker läuft ja 900 Stunden im Jahr (4 mal 225)",
+       "1,4 kW mal die 900 = 1.260 kWh verbraucht",
+       "das mal 36 Cent und man zahlt 453,60 € Strom im Jahr"
+      ],
+      "ergebnis": "453,60 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "1,4 kW * 4 h * 365 = 2.044 kWh",
+       "2.044 kWh * 0,36 €/kWh = 735,84 €"
+      ],
+      "ergebnis": "735,84 €"
+     }
+    },
+    "warum": "365 Kalendertage statt 225 Arbeitstage",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "1.400 W * 4 h * 225 = 1.260.000 kWh",
+       "1.260.000 / 1.000 = 1.260",
+       "1.260 * 0,36 € = 453,60 €",
+       "Jahresverbrauch: 1.260.000 kWh"
+      ],
+      "ergebnis": "453,60 €"
+     }
+    },
+    "warum": "Jahresverbrauch in falscher Einheit (1.260.000 kWh statt 1.260 kWh)",
+    "punkte": 1
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "Grenze: „1.260.000 kWh“ statt Wh; der richtige Wert 1.260 und das richtige Ergebnis stehen auch da, eine falsche Einheit erkennt die App nicht."
+ },
+ "M03-925": {
+  "blind": "Pin 652,17 W, Verlust 52,17 W",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Eingangsleistung: 600 W / 0,92 = 652,17 W",
+       "Verlustleistung: 652,17 W - 600 W = 52,17 W"
+      ],
+      "ergebnis": "52,17 W"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Eingansleistung: 600 W / 0,92 = 652,17 W",
+       "Verlustleistng: 652,17 W - 600 W = 52,17 W"
+      ],
+      "ergebnis": "52,17 W"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Wirkungsgrad η = Pab / Pzu, daraus Pzu = Pab / η",
+       "Pzu = 600 W * 100 / 92 = 652,17 W",
+       "Verlust als Differenz: Pv = Pzu - Pab = 52,17 W"
+      ],
+      "ergebnis": "52,17 W"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Wirkungsgard η = Pab / Pzu, daraus Pzu = Pab / η",
+       "Pzu = 600 W * 100 / 92 = 652,17 W",
+       "Verlsut als Differrenz: Pv = Pzu - Pab = 52,17 W"
+      ],
+      "ergebnis": "52,17 W"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "die 600 W sind nur was rauskommt, also durch 0,92 teilen -> Input 652,17 W",
+       "der Rest wird halt zu Wärme: 652,17 minus 600 = 52,17 W Loss"
+      ],
+      "ergebnis": "52,17 W"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Pin = 600 W * 1,08 = 648 W",
+       "Pv = 648 W - 600 W = 48 W"
+      ],
+      "ergebnis": "48 W"
+     }
+    },
+    "warum": "8 % auf die Ausgangsleistung aufgeschlagen statt durch 0,92 geteilt",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Pin = 600 W * 0,92 = 552 W",
+       "Pv = 600 W - 552 W = 48 W"
+      ],
+      "ergebnis": "48 W"
+     }
+    },
+    "warum": "mit η multipliziert, Eingangsleistung kleiner als Ausgangsleistung",
+    "punkte": 0
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M03-926": {
+  "blind": "56.000 Mbit, 140 s",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Datenmenge: 7 GB * 8 = 56 Gbit = 56.000 Mbit",
+       "Übertragungsdauer: 56.000 Mbit / 400 Mbit/s = 140 s"
+      ],
+      "ergebnis": "140 s"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Datenmnege: 7 GB * 8 = 56 Gbit = 56.000 Mbit",
+       "Übertragungsdaur: 56.000 Mbit / 400 Mbit/s = 140 s"
+      ],
+      "ergebnis": "140 s"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "zuerst in MB umrechnen: 7 GB = 7.000 MB",
+       "Leitung in MB/s: 400 Mbit/s : 8 = 50 MB/s",
+       "Dauer: 7.000 MB : 50 MB/s = 140 s",
+       "Datenmenge in Mbit: 7.000 MB * 8 = 56.000 Mbit"
+      ],
+      "ergebnis": "140 s"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "zuerts in MB umrechnen: 7 GB = 7.000 MB",
+       "Leitung in MB/s: 400 Mbit/s : 8 = 50 MB/s",
+       "Duaer: 7.000 MB : 50 MB/s = 140 s",
+       "Datenmenge in Mbit: 7.000 MB * 8 = 56.000 Mbit"
+      ],
+      "ergebnis": "140 s"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "7 GB sind 7000 MB, mal 8 weil Byte zu Bit = 56.000 Mbit",
+       "das dann durch die 400er Leitung und zack 140 Sekunden"
+      ],
+      "ergebnis": "140 s"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "7 GB = 7.000 Mbit",
+       "7.000 Mbit / 400 Mbit/s = 17,5 s"
+      ],
+      "ergebnis": "17,5 s"
+     }
+    },
+    "warum": "Faktor 8 von Byte zu Bit vergessen",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "7 GB = 7 * 1.024 * 8 = 57.344 Mbit",
+       "57.344 Mbit / 400 Mbit/s = 143,36 s"
+      ],
+      "ergebnis": "143,36 s"
+     }
+    },
+    "warum": "binär mit 1.024 gerechnet statt dezimal",
+    "punkte": 0.67
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M03-927": {
+  "blind": "1.050 GB = 1,05 TB",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Speicherbedarf in GB: 75 Sicherungen * 14 GB = 1.050 GB",
+       "Umrechnung in TB: 1.050 GB / 1.000 = 1,05 TB"
+      ],
+      "ergebnis": "1,05 TB"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Speicherbedraf in GB: 75 Sicherungen * 14 GB = 1.050 GB",
+       "Umrechung in TB: 1.050 GB / 1.000 = 1,05 TB"
+      ],
+      "ergebnis": "1,05 TB"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "jedes Backup ist eine Vollsicherung, also 14 GB * 75 = 1.050 GB",
+       "dezimal gilt 1 TB = 1.000 GB, somit 1,05 TB"
+      ],
+      "ergebnis": "1,05 TB"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "jedes Backup ist eine Volsicherung, also 14 GB * 75 = 1.050 GB",
+       "dezimal gillt 1 TB = 1.000 GB, somti 1,05 TB"
+      ],
+      "ergebnis": "1,05 TB"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "75 mal die 14 Gig aufheben = 1.050 GB braucht man",
+       "in Tera is das dann 1,05 TB, passt nich auf ne 1er Platte"
+      ],
+      "ergebnis": "1,05 TB"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "14 GB * 75 = 1.050 GB",
+       "1.050 GB / 1.024 = 1,03 TB"
+      ],
+      "ergebnis": "1,03 TB"
+     }
+    },
+    "warum": "durch 1.024 statt 1.000 geteilt, obwohl dezimal verlangt",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "14 GB * 75 = 1.050 GB",
+       "1.050 GB / 1.000 = 1,05 GB"
+      ],
+      "ergebnis": "1,05 GB"
+     }
+    },
+    "warum": "falsche Einheit beim Endergebnis (GB statt TB)",
+    "punkte": 0.67
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M03-928": {
+  "blind": "7.680 Mbit je Stunde, 2,13 Mbit/s",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Datenmenge je Stunde: 80 * 12 MB = 960 MB",
+       "in Mbit: 960 MB * 8 = 7.680 Mbit",
+       "durchschnittliche Auslastung: 7.680 Mbit / 3.600 s = 2,13 Mbit/s"
+      ],
+      "ergebnis": "2,13 Mbit/s"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Datenmenge je Stude: 80 * 12 MB = 960 MB",
+       "in Mbit: 960 MB * 8 = 7.680 Mbit",
+       "durchschnitliche Auslatsung: 7.680 Mbit / 3.600 s = 2,13 Mbit/s"
+      ],
+      "ergebnis": "2,13 Mbit/s"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "pro Arbeitsplatz: 12 MB * 8 = 96 Mbit je Stunde",
+       "alle Plätze zusammen: 96 Mbit * 80 = 7.680 Mbit",
+       "eine Stunde hat 3.600 Sekunden, also 7.680 : 3.600 = 2,13 Mbit/s"
+      ],
+      "ergebnis": "2,13 Mbit/s"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "pro Arbeitsplaz: 12 MB * 8 = 96 Mbit je Stunde",
+       "alle Plätze zusamen: 96 Mbit * 80 = 7.680 Mbit",
+       "eine Stunde hat 3.600 Sekunde, also 7.680 : 3.600 = 2,13 Mbit/s"
+      ],
+      "ergebnis": "2,13 Mbit/s"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "80 Leute mal 12 MB sind 960 MB die Stunde, mal 8 -> 7.680 Mbit",
+       "auf Sekunden runterbrechen (durch 3600) und da kommt ca 2,13 Mbit/s raus im Schnitt"
+      ],
+      "ergebnis": "2,13 Mbit/s"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "80 * 12 MB = 960 MB",
+       "960 MB * 8 = 7.680 Mbit",
+       "7.680 Mbit / 60 = 128 Mbit/s"
+      ],
+      "ergebnis": "128 Mbit/s"
+     }
+    },
+    "warum": "durch 60 statt durch 3.600 Sekunden geteilt",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Datenmenge: 80 * 12 = 960 Mbit",
+       "960 Mbit / 3.600 s = 0,27 Mbit/s"
+      ],
+      "ergebnis": "0,27 Mbit/s"
+     }
+    },
+    "warum": "MB nicht in Mbit umgerechnet (Faktor 8 fehlt)",
+    "punkte": 0.67
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M03-929": {
+  "blind": "12 kWh/Tag, 4.380 kWh/Jahr, 1.357,80 €",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Tagesverbrauch: 0,75 kW * 16 h = 12 kWh",
+       "Jahresverbrauch: 12 kWh * 365 = 4.380 kWh",
+       "Stromkosten im Jahr: 4.380 kWh * 0,31 €/kWh = 1.357,80 €"
+      ],
+      "ergebnis": "1.357,80 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Tagesverbrauch: 0,75 kW * 16 h = 12 kWh",
+       "Jahresverbrauhc: 12 kWh * 365 = 4.380 kWh",
+       "Stromkosen im jahr: 4.380 kWh * 0,31 €/kWh = 1.357,80 €"
+      ],
+      "ergebnis": "1.357,80 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Energie pro Tag: 750 W * 16 h = 12.000 Wh = 12 kWh",
+       "auf das Jahr hochgerechnet: 365 * 12 kWh = 4.380 kWh",
+       "Kosten: 0,31 € * 4.380 = 1.357,80 €"
+      ],
+      "ergebnis": "1.357,80 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Energei pro Tag: 750 W * 16 h = 12.000 Wh = 12 kWh",
+       "auf das Jahr hochgerechent: 365 * 12 kWh = 4.380 kWh",
+       "Kostn: 0,31 € * 4.380 = 1.357,80 €"
+      ],
+      "ergebnis": "1.357,80 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Server zieht 0,75 kW, 16 Std am Tag = 12 kWh daily",
+       "mal 365 Tage sinds 4.380 kWh im Jahr",
+       "x 31 ct = 1.357,80 € was der Spaß jährlich kostet"
+      ],
+      "ergebnis": "1.357,80 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Tag: 0,75 kW * 24 h = 18 kWh",
+       "Jahr: 18 * 365 = 6.570 kWh",
+       "Kosten: 6.570 * 0,31 € = 2.036,70 €"
+      ],
+      "ergebnis": "2.036,70 €"
+     }
+    },
+    "warum": "24 h statt 16 h Laufzeit angesetzt",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Tag: 750 W * 16 h = 12.000 kWh",
+       "Jahr: 12 kWh * 365 = 4.380 kWh",
+       "Kosten: 4.380 * 0,31 € = 1.357,80 €"
+      ],
+      "ergebnis": "1.357,80 €"
+     }
+    },
+    "warum": "Tagesverbrauch mit falscher Einheit/Größe (12.000 kWh statt 12 kWh)",
+    "punkte": 1
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "Grenze: „12.000 kWh“ statt Wh; weitergerechnet wird mit 12 kWh, der Lerner bestätigt den Schritt."
+ },
+ "M03-934": {
+  "blind": "TCP, UDP, DHCP",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "TCP",
+     "UDP",
+     "DHCP"
+    ],
+    "a": [
+     "tcp",
+     "UDp",
+     "DHPC"
+    ],
+    "punkte": 0.67,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Transmission Control Protocol (TCP)",
+     "User Datagram Protocol (UDP)",
+     "Dynamic Host Configuration Protocol (DHCP)"
+    ],
+    "a": [
+     "Transmision Control Protocol (TCP)",
+     "User Datagramm Protocol (UDP)",
+     "Dynamic Host Configuraton Protocol (DHCP)"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "also TCP halt",
+     "das UDP dann",
+     "DHCP, macht meistens der Router"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "TCP",
+     "UDP",
+     "DNS"
+    ],
+    "warum": "DNS löst Namen auf und vergibt keine IP-Adressen",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "UDP",
+     "TCP",
+     "DHCP"
+    ],
+    "warum": "TCP und UDP vertauscht",
+    "punkte": 0.33
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "„DHPC“ bleibt falsch: Bei Kürzeln ist ein anderer Buchstabe oft ein anderes Protokoll. Ganze Sätze („also TCP halt“) gehören nicht in eine Lücke."
+ },
+ "M03-935": {
+  "blind": "14.400 Mbit, 240 s, 4 min",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Datenmenge: 1,8 GB * 1.000 * 8 = 14.400 Mbit",
+       "Dauer in Sekunden: 14.400 Mbit / 60 Mbit/s = 240 s",
+       "Dauer in Minuten: 240 s / 60 = 4 min"
+      ],
+      "ergebnis": "4 min"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Datenmege: 1,8 GB * 1.000 * 8 = 14.400 Mbit",
+       "Dauer in Sekundne: 14.400 Mbit / 60 Mbit/s = 240 s",
+       "Dauer in Minutn: 240 s / 60 = 4 min"
+      ],
+      "ergebnis": "4 min"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Leitung liefert 60 Mbit/s : 8 = 7,5 MB/s",
+       "Video hat 1.800 MB, das sind 1.800 * 8 = 14.400 Mbit",
+       "Zeit: 1.800 MB : 7,5 MB/s = 240 s",
+       "240 s entsprechen 4 min"
+      ],
+      "ergebnis": "4 min"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Leitung lifert 60 Mbit/s : 8 = 7,5 MB/s",
+       "Vidoe hat 1.800 MB, das sind 1.800 * 8 = 14.400 Mbit",
+       "Zeit: 1.800 MB : 7,5 MB/s = 240 s",
+       "240 s entspechen 4 min"
+      ],
+      "ergebnis": "4 min"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "1,8 GB = 14.400 Mbit (mal 8000)",
+       "bei 60 Mbit die Sekunde dauert das 240 Sek",
+       "sprich 4 Minütchen, ohne Overhead-Kram"
+      ],
+      "ergebnis": "4 min"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "1,8 * 1.024 * 8 = 14.745,6 Mbit",
+       "14.745,6 / 60 = 245,76 s",
+       "245,76 / 60 = 4,10 min"
+      ],
+      "ergebnis": "4,10 min"
+     }
+    },
+    "warum": "binär mit 1.024 gerechnet statt dezimal",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "1,8 GB = 14.400 Mbit",
+       "14.400 / 60 = 240 s",
+       "Dauer: 240 min"
+      ],
+      "ergebnis": "240 min"
+     }
+    },
+    "warum": "Sekunden als Minuten ausgegeben, Umrechnung durch 60 fehlt",
+    "punkte": 0.67
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "„1,8 GB = 14.400 Mbit“ liest die App als Rechenfehler, die Umrechnung ohne Rechenzeichen kennt sie nicht (App-Code, fuer_c.md)."
+ },
+ "M03-936": {
+  "blind": "270 MB; 16.200 MB; 16,2 GB",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Tagesmenge mit Redundanz: 90 MB × 3 = 270 MB",
+       "Menge über 60 Tage: 270 MB × 60 = 16.200 MB",
+       "Speicherbedarf: 16.200 MB : 1.000 = 16,2 GB"
+      ],
+      "ergebnis": "16,2 GB"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Tagesmenge mit Redundnaz: 90 MB × 3 = 270 MB",
+       "Menge ueber 60 Tage: 270 MB × 60 = 16.200 MB",
+       "speicherbedarf: 16.200 MB : 1.000 = 16,2 GB"
+      ],
+      "ergebnis": "16,2 GB"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Sicherungen in 60 Tagen mit dreifacher Ablage: 60 × 3 = 180 Kopien",
+       "Pro Tag sind das 3 × 90 MB = 270 MB",
+       "Gesamtmenge 180 × 90 MB = 16.200 MB",
+       "Umrechnen dezimal 16.200 / 1000 = 16,2 GB"
+      ],
+      "ergebnis": "16,2 GB"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Sicherugen in 60 Tagen mit dreifachr Ablage: 60 × 3 = 180 Kopien",
+       "Pro Tag sind das 3 × 90 MB = 270 MB",
+       "Gesammtmenge 180 × 90 MB = 16.200 MB",
+       "Umrechen dezimal 16.200 / 1000 = 16,2 GB"
+      ],
+      "ergebnis": "16,2 GB"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "also am tag halt 90 mal 3 weil dreifach, macht 270 MB",
+       "das dann 60 Tage lang aufheben: 270 x 60 = 16.200 MB",
+       "in GB dezimal einfach durch 1000, sind 16,2 GB Storage"
+      ],
+      "ergebnis": "16,2 GB"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "90 MB × 3 = 270 MB",
+       "270 MB × 60 = 16.200 MB",
+       "16.200 MB : 1.024 = 15,82 GB"
+      ],
+      "ergebnis": "15,82 GB"
+     }
+    },
+    "warum": "Umrechnung binär mit 1.024 statt dezimal mit 1.000",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Tag mit Redundanz: 90 MB × 3 = 270 MB",
+       "60 Tage: 90 MB × 60 = 5.400 MB",
+       "Mit dreifacher Ablage: 5.400 MB × 3 = 16.200 MB",
+       "16.200 MB : 1.000 = 16,2 TB"
+      ],
+      "ergebnis": "16,2 TB"
+     }
+    },
+    "warum": "Einheit falsch: 16.200 MB sind 16,2 GB, nicht TB",
+    "punkte": 0.67
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M03-937": {
+  "blind": "37.500 €; 92.500 €; 83.500 €",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Betriebskosten: 7.500 € × 5 = 37.500 €",
+       "Gesamtkosten ohne Restwert: 55.000 € + 37.500 € = 92.500 €",
+       "TCO: 92.500 € - 9.000 € = 83.500 €"
+      ],
+      "ergebnis": "83.500 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Betriebsksoten: 7.500 € × 5 = 37.500 €",
+       "Gesamtkostn ohne restwert: 55.000 € + 37.500 € = 92.500 €",
+       "TCO: 92.500 € - 9.000 € = 83.500 €"
+      ],
+      "ergebnis": "83.500 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Über die Nutzungsdauer fallen Betriebskosten von 5 × 7.500 € = 37.500 € an",
+       "Anschaffung plus Betrieb ergibt 92.500 €",
+       "Entsorgung entfällt, Restwert abziehen: 92.500 € - 9.000 € = 83.500 €"
+      ],
+      "ergebnis": "83.500 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Über die Nutzungsdaur fallen Betriebskosten von 5 × 7.500 € = 37.500 € an",
+       "Anschafung plus Betrieb ergibt 92.500 €",
+       "Entsorgung entfällt, Restwert abzeihen: 92.500 € - 9.000 € = 83.500 €"
+      ],
+      "ergebnis": "83.500 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "laufende Kosten erstmal: jedes Jahr 7500, mal 5 Jahre = 37.500 €",
+       "dann Kaufpreis drauf, 55.000 + 37.500, sind 92.500 € ohne Restwert",
+       "Restwert kriegt man ja wieder, also minus 9.000 -> TCO 83.500 €"
+      ],
+      "ergebnis": "83.500 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "7.500 € × 5 = 37.500 €",
+       "55.000 € + 37.500 € = 92.500 €",
+       "92.500 € + 9.000 € = 101.500 €"
+      ],
+      "ergebnis": "101.500 €"
+     }
+    },
+    "warum": "Restwert addiert statt abgezogen",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Betriebskosten: 7.500 € × 5 = 37.500 €",
+       "Ohne Restwert: 55.000 € - 9.000 € + 37.500 € = 83.500 €",
+       "TCO = 83.500 €"
+      ],
+      "ergebnis": "83.500 €"
+     }
+    },
+    "warum": "Zwischenwert Gesamtkosten ohne Restwert falsch (Restwert schon abgezogen), richtig 92.500 €",
+    "punkte": 0.67
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M03-938": {
+  "blind": "572 W; 78 W; 12 %",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Ausgangsleistung: 650 W × 0,88 = 572 W",
+       "Verlustleistung: 650 W - 572 W = 78 W",
+       "Verlustanteil: 78 W : 650 W × 100 = 12 %"
+      ],
+      "ergebnis": "12 %"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Ausgangsleistnug: 650 W × 0,88 = 572 W",
+       "Verlustleitung: 650 W - 572 W = 78 W",
+       "verlustanteil: 78 W : 650 W × 100 = 12 %"
+      ],
+      "ergebnis": "12 %"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Der Verlustanteil ergibt sich direkt aus 100 % - 88 % = 12 %",
+       "Verlustleistung somit 12 % von 650 W = 78 W",
+       "Am Ausgang bleiben 650 W - 78 W = 572 W"
+      ],
+      "ergebnis": "12 %"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Der Verlustanteil ergbit sich dirket aus 100 % - 88 % = 12 %",
+       "Verlustleistung somit 12 % von 650 W = 78 W",
+       "Am Ausgnag bleibn 650 W - 78 W = 572 W"
+      ],
+      "ergebnis": "12 %"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "raus kommt nur 88% von den 650 W Input, also 572 W",
+       "der Rest wird halt Wärme, 650 minus 572 = 78 W Verlust",
+       "prozentual sind das 78/650 = 12 %, passt ja zum Wirkungsgrad"
+      ],
+      "ergebnis": "12 %"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Ausgang: 650 W : 0,88 = 738,64 W",
+       "Verlust: 738,64 W - 650 W = 88,64 W",
+       "Anteil: 88,64 W : 738,64 W = 12 %"
+      ],
+      "ergebnis": "12 %"
+     }
+    },
+    "warum": "650 W ist die Eingangslast; durch den Wirkungsgrad geteilt statt multipliziert, Leistungswerte falsch",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "650 W × 0,88 = 572 W",
+       "650 W - 572 W = 78 W",
+       "78 W : 572 W × 100 = 13,64 %"
+      ],
+      "ergebnis": "13,64 %"
+     }
+    },
+    "warum": "Verlustanteil auf die Ausgangsleistung statt auf die Eingangsleistung bezogen",
+    "punkte": 0.67
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M03-939": {
+  "blind": "12.000.000.000.000 Byte; 10,91 TiB; 0,59 TiB",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Gerät A in Byte: 12 × 1.000.000.000.000 = 12.000.000.000.000 Byte",
+       "Gerät A in TiB: 12.000.000.000.000 : 1.099.511.627.776 = 10,91 TiB",
+       "Vorsprung von B: 11,5 TiB - 10,91 TiB = 0,59 TiB"
+      ],
+      "ergebnis": "0,59 TiB"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Geraet A in Byte: 12 × 1.000.000.000.000 = 12.000.000.000.000 Byte",
+       "Gerät A in TiB: 12.000.000.000.000 : 1.099.511.627.776 = 10,91 TiB",
+       "Vorsprnug vno B: 11,5 TiB - 10,91 TiB = 0,59 TiB"
+      ],
+      "ergebnis": "0,59 TiB"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "12 TB sind dezimal 12 × 10^12 = 12.000.000.000.000 Byte",
+       "Umrechnung binär durch 1024^4 ergibt 10,91 TiB für Gerät A",
+       "Damit liegt B um 11,5 - 10,91 = 0,59 TiB vorne"
+      ],
+      "ergebnis": "0,59 TiB"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "12 TB sind dezmial 12 × 10^12 = 12.000.000.000.000 Byte",
+       "Umrechung binär durch 1024^4 ergibt 10,91 TiB für Gerät A",
+       "damit liegt B um 11,5 - 10,91 = 0,59 TiB vrone"
+      ],
+      "ergebnis": "0,59 TiB"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "A: 12 Tera dezimal, das sind 12.000.000.000.000 Byte",
+       "in TiB halt viermal durch 1024 teilen, kommt 10,91 TiB raus (also weniger als die 11 TiB Daten, reicht nicht)",
+       "B hat 11,5, Differenz 11,5 minus 10,91 = 0,59 TiB mehr bei B"
+      ],
+      "ergebnis": "0,59 TiB"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "12 × 1.000^4 = 12.000.000.000.000 Byte",
+       "12.000.000.000.000 : 1.000^4 = 12,00 TiB",
+       "12,00 TiB - 11,5 TiB = 0,50 TiB"
+      ],
+      "ergebnis": "0,50 TiB"
+     }
+    },
+    "warum": "TB und TiB gleichgesetzt (durch 1.000^4 statt 1.024^4 geteilt)",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Byte A: 12 × 10^12 = 12.000.000.000.000 Byte",
+       "A in TiB: 12.000.000.000.000 : 1.024^4 = 10,91 TiB",
+       "Vorsprung B: 11,5 TiB - 11 TiB = 0,50 TiB"
+      ],
+      "ergebnis": "0,50 TiB"
+     }
+    },
+    "warum": "falsche Bezugsgröße: Vorsprung gegen die 11 TiB Archivdaten statt gegen Gerät A",
+    "punkte": 0.67
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M03-945": {
+  "blind": "0,30 €; 18.000 Auswertungen",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Unterschied je Auswertung: 0,35 € - 0,05 € = 0,30 €",
+       "Kostengleichheit: 5.400 € : 0,30 € = 18.000 Auswertungen"
+      ],
+      "ergebnis": "18.000 Auswertungen"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Unterschid je Auswertung: 0,35 € - 0,05 € = 0,30 €",
+       "Kostengleicheit: 5.400 € : 0,30 € = 18.000 Auswertugen"
+      ],
+      "ergebnis": "18.000 Auswertungen"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Gleichsetzen: 5.400 + 0,05x = 0,35x",
+       "Nach x auflösen: 5.400 = 0,30x, der Unterschied pro Auswertung ist also 0,30 €",
+       "x = 18.000, ab hier sind beide Angebote gleich teuer"
+      ],
+      "ergebnis": "18.000 Auswertungen"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Gleichsetzten: 5.400 + 0,05x = 0,35x",
+       "Nach x aufloesen: 5.400 = 0,30x, der Unterschied pro Auswertung ist also 0,30 €",
+       "x = 18.000, ab hier sind beide Angbote gleich teuer"
+      ],
+      "ergebnis": "18.000 Auswertungen"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "B ist pro Stück 30 Cent teurer (0,35 - 0,05 = 0,30 €)",
+       "die 5400 Kauf muss man damit wieder reinholen, also 5400 durch 0,3",
+       "macht 18000 Auswertungen, da ist Break-even, beides same"
+      ],
+      "ergebnis": "18.000 Auswertungen"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "0,35 € - 0,05 € = 0,30 €",
+       "5.400 € : 0,35 € = 15.429 Auswertungen"
+      ],
+      "ergebnis": "15.429 Auswertungen"
+     }
+    },
+    "warum": "durch den Preis von B statt durch die Preisdifferenz geteilt",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Differenz: 0,35 € + 0,05 € = 0,40 €",
+       "5.400 € : 0,40 € = 13.500 Auswertungen"
+      ],
+      "ergebnis": "13.500 Auswertungen"
+     }
+    },
+    "warum": "Stückpreise addiert statt subtrahiert",
+    "punkte": 0.67
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M03-946": {
+  "blind": "700.000 €; 550.000 €",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Vorleistungen: 520.000 € + 180.000 € = 700.000 €",
+       "Wertschöpfung: 1.250.000 € - 700.000 € = 550.000 €"
+      ],
+      "ergebnis": "550.000 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Vorleistugen: 520.000 € + 180.000 € = 700.000 €",
+       "Wertschoepfung: 1.250.000 € - 700.000 € = 550.000 €"
+      ],
+      "ergebnis": "550.000 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Zu den Vorleistungen zählen Hardware, Software und Fremdleistungen, zusammen 700.000 €",
+       "Wertschöpfung = Gesamtleistung minus Vorleistungen, also 550.000 €"
+      ],
+      "ergebnis": "550.000 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Zu den Vorliestungen zählne Hardware, Software und Fremdleistungen, zusammen 700.000 €",
+       "Wertschöpfung = Gesamtleisung minus Vorleistungen, aslo 550.000 €"
+      ],
+      "ergebnis": "550.000 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "alles was man von außen einkauft: 520.000 Hard/Software plus 180.000 Fremdleistung = 700.000 € Vorleistungen",
+       "und dann von der Gesamtleistung weg, 1.250.000 - 700.000, bleibt 550.000 € was die Firma selber an Wert schafft"
+      ],
+      "ergebnis": "550.000 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Vorleistungen: 520.000 €",
+       "Wertschöpfung: 1.250.000 € - 520.000 € = 730.000 €"
+      ],
+      "ergebnis": "730.000 €"
+     }
+    },
+    "warum": "Fremdleistungen nicht zu den Vorleistungen gezählt",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Vorleistungen: 520.000 € + 180.000 € = 700.000 €",
+       "Wertschöpfung: 1.250.000 € + 700.000 € = 1.950.000 €"
+      ],
+      "ergebnis": "1.950.000 €"
+     }
+    },
+    "warum": "Vorleistungen addiert statt abgezogen",
+    "punkte": 0.33
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M03-947": {
+  "blind": "750.000.000.000 Byte; 698,49 GiB",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Kapazität in Byte: 750 × 1.000.000.000 = 750.000.000.000 Byte",
+       "Anzeige im Betriebssystem: 750.000.000.000 : 1.073.741.824 = 698,49 GiB"
+      ],
+      "ergebnis": "698,49 GiB"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Kapazitaet in Byte: 750 × 1.000.000.000 = 750.000.000.000 Byte",
+       "Anziege im Betriebsystem: 750.000.000.000 : 1.073.741.824 = 698,49 GiB"
+      ],
+      "ergebnis": "698,49 GiB"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "750 GB dezimal sind 750 × 10^9 = 750.000.000.000 Byte",
+       "Das System rechnet binär, deshalb dreimal durch 1024 teilen",
+       "750.000.000.000 / 1024 / 1024 / 1024 = 698,49 GiB"
+      ],
+      "ergebnis": "698,49 GiB"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "750 GB deziaml sind 750 × 10^9 = 750.000.000.000 Byte",
+       "Das System rechent binär, deshlab dreimal durch 1024 teieln",
+       "750.000.000.000 / 1024 / 1024 / 1024 = 698,49 GiB"
+      ],
+      "ergebnis": "698,49 GiB"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Byte sind einfach 750 mit neun Nullen dran = 750.000.000.000 Byte",
+       "Windows zeigt aber GiB an, also durch 1024 hoch 3",
+       "kommt dann nur 698,49 GiB raus, nicht wundern"
+      ],
+      "ergebnis": "698,49 GiB"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "750 × 1.000^3 = 750.000.000.000 Byte",
+       "750.000.000.000 : 1.024^2 = 715.255,74 GiB"
+      ],
+      "ergebnis": "715.255,74 GiB"
+     }
+    },
+    "warum": "nur zweimal durch 1.024 geteilt, das sind MiB",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "750 × 1.000^3 = 750.000.000.000 Byte",
+       "750.000.000.000 : 1.024^3 = 698,49 GB"
+      ],
+      "ergebnis": "698,49 GB"
+     }
+    },
+    "warum": "Einheit falsch: Ergebnis ist in GiB, nicht GB",
+    "punkte": 0.33
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M03-948": {
+  "blind": "6.000.000.000.000 Byte; 5.587,9 GiB",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Byte-Zahl: 6 × 1.000.000.000.000 = 6.000.000.000.000 Byte",
+       "Anzeige in GiB: 6.000.000.000.000 : 1.073.741.824 = 5.587,9 GiB"
+      ],
+      "ergebnis": "5.587,9 GiB"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Byte-zahl: 6 × 1.000.000.000.000 = 6.000.000.000.000 Byte",
+       "Anzeiege in GiB: 6.000.000.000.000 : 1.073.741.824 = 5.587,9 GiB"
+      ],
+      "ergebnis": "5.587,9 GiB"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Die Festplatte hat dezimal 6 × 10^12 = 6.000.000.000.000 Byte",
+       "Für GiB wird durch 2^30 geteilt",
+       "Ergebnis gerundet auf eine Stelle: 5.587,9 GiB"
+      ],
+      "ergebnis": "5.587,9 GiB"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Die Festplate hat dezimal 6 × 10^12 = 6.000.000.000.000 Byte",
+       "Für GiB wird durch 2^30 getielt",
+       "Ergebnis gerundte auf eine Stele: 5.587,9 GiB"
+      ],
+      "ergebnis": "5.587,9 GiB"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "6 TB = 6 mal 1000 hoch 4 = 6.000.000.000.000 Byte",
+       "fürs Betriebssystem dann 3x durch 1024, ergibt so 5.587,9 GiB, eine Nachkommastelle halt"
+      ],
+      "ergebnis": "5.587,9 GiB"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "6 × 1.000^4 = 6.000.000.000.000 Byte",
+       "6.000.000.000.000 : 1.000^3 = 6.000,0 GiB"
+      ],
+      "ergebnis": "6.000,0 GiB"
+     }
+    },
+    "warum": "durch 1.000^3 statt 1.024^3 geteilt",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "6 × 1.024^4 = 6.597.069.766.656 Byte",
+       "6.597.069.766.656 : 1.024^3 = 6.144,0 GiB"
+      ],
+      "ergebnis": "6.144,0 GiB"
+     }
+    },
+    "warum": "dezimale TB binär in Byte umgerechnet",
+    "punkte": 0.67
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ }
+}

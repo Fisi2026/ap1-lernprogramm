@@ -1,0 +1,475 @@
+{
+ "M07-604": {
+  "blind": "Leistungen: Patch-/Updatemanagement, Monitoring/proaktive Wartung, Helpdesk mit SLA-Reaktionszeiten, Datensicherung samt Restore-Tests. Vorteile: planbare wiederkehrende Einnahmen, Kundenbindung/Folgeaufträge, bessere Personalauslastung und Planung.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Leistungsumfang: (1) Patch-Management für Betriebssystem und Anwendungen inklusive Test und Rollout, (2) Service-Desk mit im SLA definierten Reaktions- und Wiederherstellungszeiten, (3) proaktives Monitoring der Clients mit Alarmierung, (4) Backup-Betrieb mit regelmäßigen Wiederherstellungstests. Wirtschaftliche Vorteile: wiederkehrende, gut kalkulierbare Erlöse; höhere Kundenbindung mit Chancen auf Folgeaufträge; gleichmäßigere Auslastung der Techniker und damit bessere Kapazitätsplanung.",
+    "punkte": 0.86
+   },
+   {
+    "art": "richtig",
+    "a": "In den Vertrag gehört: Wir halten die Rechner auf dem neuesten Stand. Wenn etwas klemmt, kann der Kunde anrufen und bekommt innerhalb einer fest zugesagten Zeit Hilfe. Geht ein Gerät kaputt, stellen wir schnell Ersatz hin und richten ihn ein. Und wir schauen regelmäßig nach, ob der Virenschutz läuft und nichts Verdächtiges passiert. Für uns lohnt sich das, weil jeden Monat sicher Geld reinkommt, der Kunde bei uns bleibt und nicht zur Konkurrenz geht und wir beim Vorbeischauen mitbekommen, was er als Nächstes braucht, und ihm das verkaufen können.",
+    "punkte": 0.86
+   },
+   {
+    "art": "richtig",
+    "a": "Leistungen: Fernwartung; Hardwaretausch mit Vorabersatz; Lizenz- und Inventarverwaltung; Anwenderschulungen\nVorteile: fester monatlicher Umsatz (Liquidität); weniger Akquisekosten durch Bestandskunde; Einsätze planbar, weniger teure Notfälle",
+    "punkte": 0.71
+   },
+   {
+    "art": "halb",
+    "a": "Der Vertrag sollte das Einspielen von Sicherheitsupdates und eine Hotline mit vereinbarter Reaktionszeit enthalten. Für unseren Betrieb bringt er regelmäßige, planbare Einnahmen.",
+    "punkte": 0.57
+   },
+   {
+    "art": "falsch",
+    "a": "Die vier Leistungen sind planbarer Umsatz, Kundenbindung, gute Auslastung und Folgeaufträge. Die drei wirtschaftlichen Vorteile für uns sind, dass die Updates eingespielt werden, dass es eine Hotline gibt und dass Backups gemacht werden.",
+    "punkte": 0.86
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Wartungsvertrag ist dasselbe wie die Gewährleistung. Er enthält daher die kostenlose Behebung aller Mängel aus der Migration, kostenlose Ersatzhardware, kostenlose Updates und kostenlose Schulungen ohne zeitliche Grenze. Der Vorteil ist, dass der Kunde zufrieden ist und wir keine Rechnungen mehr schreiben müssen.",
+    "punkte": 0.43
+   },
+   {
+    "art": "falsch",
+    "a": "Der Vertrag enthält ein SLA, das die erneute Migration auf Windows 11 jedes Quartal vorsieht, ein Lastenheft, ein Monitoring der Mitarbeiterleistung und ein Change-Management, bei dem wir alle Änderungen verbieten. Wirtschaftlich sinken dadurch unsere Fixkosten, die Amortisation entfällt und der Deckungsbeitrag wird automatisch negativ, was Steuern spart.",
+    "punkte": 0.29
+   }
+  ],
+  "grund": "Fernwartung und Schulung zählen beide zum Kernpunkt Support, darum 0,71 statt 0,86: kein Mangel der Antwort. Vertauschte Leistungen und Vorteile (0,86) erkennt der Wortvergleich nicht.",
+  "fragetext": 0
+ },
+ "M08-111": {
+  "blind": "Azubis sind nicht zu Überstunden verpflichtet, außer in Notfällen; freiwillig nur, wenn es dem Ausbildungszweck dient und unter Aufsicht, im Rahmen ArbZG (max. 10 h/Tag, Ausgleich auf 8 h). Nach § 17 Abs. 7 BBiG besonders vergüten oder durch Freizeit ausgleichen. Unter 18: JArbSchG max. 8 h/Tag (8,5 h bei Verkürzung an anderen Tagen), 40 h/Woche, 5-Tage-Woche; Mehrarbeit nur in Notfällen (§ 21) mit Ausgleich innerhalb von 3 Wochen.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Grundsatz: Keine Verpflichtung zu Mehrarbeit; sie ist nur ausnahmsweise zulässig, wenn sie dem Ausbildungszweck dient, vom Azubi freiwillig geleistet wird (Ausnahme echter Notfall) und ein Ausbilder anwesend ist; die Grenzen des ArbZG (werktäglich höchstens 10 Stunden bei Ausgleich auf 8) sind einzuhalten. Gemäß § 17 Abs. 7 BBiG ist eine über die vereinbarte regelmäßige tägliche Ausbildungszeit hinausgehende Beschäftigung gesondert zu vergüten oder durch entsprechende Freizeit auszugleichen. Jugendliche: nach JArbSchG höchstens 8 Stunden täglich (bzw. 8,5 bei Verkürzung an anderen Werktagen derselben Woche) und 40 Stunden wöchentlich; Mehrarbeit nur in vorübergehenden, unaufschiebbaren Notfällen ohne verfügbare Erwachsene, mit Ausgleich binnen drei Wochen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Ein Lehrling muss normalerweise nicht länger bleiben. Er darf es, wenn er selbst will, dabei etwas für seinen Beruf lernt und jemand da ist, der ihn anleitet; gezwungen werden kann er nur, wenn wirklich Not am Mann ist. Mehr als zehn Stunden am Tag sind auch bei Volljährigen nicht drin. Die zusätzliche Zeit gibt es entweder extra bezahlt oder als freie Zeit zurück. Wer noch nicht volljährig ist, darf in der Regel nur acht Stunden am Tag und vierzig in der Woche ran (mal achteinhalb, wenn dafür ein anderer Tag kürzer ist). Länger geht nur bei einem plötzlichen Notfall, wenn kein Erwachsener einspringen kann, und die Zeit muss er innerhalb von drei Wochen wieder freibekommen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "- nur ausnahmsweise; freiwillig (außer Notfall); Ausbildungszweck; Aufsicht durch Ausbilder\n- ArbZG: max. 10 h/Tag, Durchschnitt 8 h\n- BBiG § 17: Zusatzvergütung ODER Freizeitausgleich\n- <18: JArbSchG, 8 h/Tag (8,5), 40 h/Woche, 5 Tage; Mehrarbeit nur Notfall § 21, Ausgleich in 3 Wochen",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Überstunden sind bei Azubis nur ausnahmsweise erlaubt, sie müssen dem Ausbildungsziel dienen und grundsätzlich freiwillig sein. Sie werden entweder zusätzlich bezahlt oder mit Freizeit ausgeglichen.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Überstunden sind vor allem bei Azubis unter 18 erlaubt, bis zu 10 Stunden täglich und 48 in der Woche, weil sie noch belastbarer sind. Volljährige Azubis dagegen dürfen nie länger als 8 Stunden arbeiten. Ein Ausgleich ist nur bei Volljährigen nötig.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Azubis sind Arbeitnehmer wie alle anderen und müssen Überstunden leisten, sobald der Chef sie anordnet. Mit der Ausbildungsvergütung sind diese bereits abgegolten, deshalb gibt es weder Geld noch Freizeit dafür. Für Jugendliche gilt dasselbe, sofern die Eltern einverstanden sind.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Nach dem BBiG sind Überstunden durch die Tarifautonomie immer zulässig, wenn der Betriebsrat schweigt. Die Vergütung erfolgt nach dem Mutterschutzgesetz als Akkordzuschlag. Das Jugendarbeitsschutzgesetz verlangt bei Minderjährigen eine tägliche Höchstarbeitszeit von 12 Stunden mit Ausgleich innerhalb eines Jahres.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Zwei falsche Antworten enthalten je zwei der drei Stichwortgruppen (Vergütung, JArbSchG) mit falscher Aussage und bekommen die Hälfte, nie volle Punkte.",
+  "fragetext": 0
+ },
+ "M08-345": {
+  "blind": "Kooperativer (demokratischer) bzw. delegativer Führungsstil, z. B. mit Management by Objectives: hohe Fachkompetenz und Selbstständigkeit; fördert Motivation, Kreativität, Eigenverantwortung; Führungskraft setzt Ziele und unterstützt.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Empfehlung: kooperativer Führungsstil, kombiniert mit Management by Objectives. Das Team verfügt über hohe Reife und Fachkompetenz; durch Partizipation an Entscheidungen und vereinbarte Ziele wird das Know-how genutzt, die intrinsische Motivation und Innovationskraft steigen und die Eigenverantwortung für die Bauteilentwicklung wird gestärkt. Der Abteilungsleiter koordiniert und kontrolliert die Ergebnisse statt jeden Arbeitsschritt.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Ich würde die Leute weitgehend machen lassen: Der Chef sagt, was am Ende herauskommen soll und bis wann, den Weg suchen sich die Ingenieure selbst aus. Sie sind alte Hasen und wissen oft mehr über die Technik als er. Wenn man ihnen Freiraum gibt, kommen eher neue Ideen und sie haben mehr Lust auf die Arbeit; er steht trotzdem bereit, wenn es hakt, und schaut sich Zwischenstände an.",
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": "Delegativer Führungsstil\n- erfahrene Fachleute, hoher Reifegrad\n- selbstständige Entwicklungsaufgabe braucht Freiraum für Kreativität\n- Verantwortung/Entscheidungen ans Team -> Motivation\n- Leiter entlastet, gibt Ziele vor, kontrolliert Ergebnisse",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Ich empfehle den kooperativen Führungsstil.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ich empfehle den autoritären Führungsstil, weil Ingenieure bei komplizierten Bauteilen klare Anweisungen brauchen. Der Leiter entscheidet allein und kontrolliert jeden Schritt, so wird das Team besonders kreativ und motiviert.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Da die Ingenieure sehr erfahren sind, braucht man gar keine Führung. Beim Laissez-faire gibt der Leiter weder Ziele noch Rückmeldung und kümmert sich um nichts; das ist immer der beste Stil, weil dadurch automatisch die Abstimmung im Team funktioniert.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Passend ist der situative Führungsstil, denn dabei trifft der Abteilungsleiter nach dem Prinzip Management by Exception sämtliche Entscheidungen selbst und bezieht die Mitarbeiter nicht ein. Das nennt man kooperativ und es eignet sich für Teams mit geringem Reifegrad.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Die Antwort mit 0 beschreibt den Stil, nennt aber keinen; verlangt ist die Empfehlung eines Führungsstils. Umschreibungen wie „Weg selbst bestimmen“ gäben auch Laissez-faire volle Punkte (gemessen).",
+  "fragetext": 0
+ },
+ "M08-353": {
+  "blind": "Aufgabenanalyse zerlegt die Gesamtaufgabe schrittweise in Teil-/Elementaraufgaben (nach Verrichtung, Objekt, Rang, Phase, Zweck); Aufgabensynthese fasst diese zu Stellen und Abteilungen zusammen (Aufbauorganisation). Beispiel: Werkstofftechnik zerlegt 'Werkstoffe prüfen und liefern' und bündelt z. B. Prüfaufgaben zur Stelle Werkstoffprüfer.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Die Aufgabenanalyse gliedert die Gesamtaufgabe der Sandersleber Werkstofftechnik, etwa Herstellung und Vertrieb von Werkstoffen, systematisch in Teil- und Elementaraufgaben (z. B. nach Verrichtung oder Objekt): Rohstoffe beschaffen, Proben entnehmen, Zugversuch durchführen, Prüfprotokoll erstellen. Die anschließende Aufgabensynthese bündelt zusammengehörige Elementaraufgaben zu Stellen und diese zu Abteilungen, etwa Probenentnahme, Zugversuch und Protokoll zur Stelle Werkstoffprüfer in der Abteilung Qualitätssicherung; daraus entsteht die Aufbauorganisation.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Zuerst nimmt die Sandersleber den großen Auftrag der Firma auseinander wie ein Puzzle: Was muss alles getan werden? Einkaufen, Material testen, Ergebnisse aufschreiben, verkaufen – und jedes davon noch kleiner. Danach werden die kleinen Häppchen wieder sinnvoll zu Paketen geschnürt, die je eine Person erledigen kann; zum Beispiel bekommt eine Laborkraft das Testen und das Aufschreiben. Mehrere solcher Posten bilden dann eine Abteilung wie das Labor.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Analyse = Zerlegen: Gesamtaufgabe -> Teilaufgaben -> Elementaraufgaben (Kriterien Verrichtung, Objekt, Phase, Rang); Bsp.: 'Qualität sichern' -> Probe ziehen, messen, dokumentieren\nSynthese = Zusammenfassen: Elementaraufgaben -> Stellen -> Abteilungen; Bsp.: Messen + Dokumentieren = Stelle Prüftechniker, Abteilung QS",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Bei der Aufgabenanalyse wird die Gesamtaufgabe der Sandersleber Werkstofftechnik in immer kleinere Teilaufgaben zerlegt, zum Beispiel in Einkauf, Prüfung und Verkauf und diese weiter in einzelne Tätigkeiten.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Die Aufgabenanalyse fasst bei der Sandersleber Werkstofftechnik einzelne Tätigkeiten zu Stellen und Abteilungen zusammen. Die Aufgabensynthese zerlegt dagegen die Gesamtaufgabe in Elementaraufgaben wie Probe messen oder Protokoll schreiben.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Die Aufgabenanalyse untersucht, ob die Mitarbeiter im Labor ihre Aufgaben gut erledigen, also eine Art Leistungsbeurteilung. Die Aufgabensynthese ist danach die Festlegung der zeitlichen Reihenfolge der Arbeitsschritte mit einem Netzplan.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Aufgabenanalyse ist die Ablauforganisation, bei der die Stellen im Organigramm gebildet werden. Aufgabensynthese ist die Elementaraufgabe, die man durch Dekomposition der Leitungsspanne in Stabsstellen erhält.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Grenze: Analyse und Synthese vertauscht enthält alle Fachwörter; der Wortvergleich kennt keine Zuordnung.",
+  "fragetext": 0
+ },
+ "M08-604": {
+  "blind": "Nach der Probezeit keine ordentliche Kündigung durch den Betrieb; nur außerordentliche aus wichtigem Grund (§ 22 BBiG), an die so kurz vor Ende sehr hohe Anforderungen gelten; hier i. d. R. vorher Abmahnung nötig, daher nicht sofort. Schritte: Gespräch, Abmahnung(en), ggf. bei Minderjährigen an Eltern; BR anhören (§ 102 BetrVG); schriftlich mit Gründen; binnen 2 Wochen ab Kenntnis. Rechte: Anhörung/Stellungnahme, Gegendarstellung, BR/JAV, IHK-Schlichtungsausschuss bzw. Klage (3 Wochen), Schadensersatz § 23, Zeugnis.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Eine ordentliche Kündigung ist nach der Probezeit ausgeschlossen; möglich wäre nur die fristlose Kündigung aus wichtigem Grund nach § 22 BBiG. Kurz vor Ausbildungsende sind die Anforderungen sehr hoch, und ohne vorherige einschlägige Abmahnung wäre sie hier regelmäßig unwirksam. Erforderlich: Sachverhalt klären und Anhörung, Abmahnung (bei Minderjährigen an die gesetzlichen Vertreter), bei Wiederholung Anhörung des Betriebsrats nach § 102 BetrVG, schriftliche Kündigung mit Angabe der Gründe innerhalb von zwei Wochen nach Kenntnis. Der Auszubildende kann sich äußern, Betriebsrat bzw. JAV einschalten, den Schlichtungsausschuss der IHK anrufen (sonst Arbeitsgericht, Klagefrist drei Wochen), ggf. Schadensersatz nach § 23 BBiG verlangen und erhält ein Zeugnis.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Einfach so rauswerfen geht nicht mehr, weil die ersten Monate zum Ausprobieren längst vorbei sind. Nur wenn etwas so Schlimmes passiert, dass man nicht mehr zusammenarbeiten kann, ginge ein sofortiger Rauswurf, und so kurz vor der Abschlussprüfung sagen Gerichte dazu meist nein. Der Chef sollte zuerst mit ihm reden und ihm schriftlich eine gelbe Karte geben. Passiert es wieder, muss er den Betriebsrat fragen und das Ganze auf Papier mit Begründung aushändigen, und zwar spätestens zwei Wochen nachdem er davon erfahren hat; bei unter Achtzehnjährigen an die Eltern. Der Lehrling darf seine Sicht schildern, sich Hilfe beim Betriebsrat holen, die Schlichtungsstelle der Kammer anrufen oder vor das Arbeitsgericht ziehen und bekommt ein Zeugnis.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "- ordentlich: nein (§ 22 Abs. 2 BBiG)\n- fristlos: nur wichtiger Grund; hier ohne Abmahnung i. d. R. nein, Ende nah -> strenger Maßstab\n- Schritte: Gespräch, Abmahnung, BR-Anhörung, Schriftform + Begründung, 2-Wochen-Frist, ggf. Eltern\n- Rechte: Stellungnahme, BR/JAV, Gegendarstellung, Schlichtungsausschuss IHK, Klage 3 Wochen, Schadensersatz, Zeugnis",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Ordentlich kann der Betrieb nach der Probezeit nicht mehr kündigen. Wegen des Verhaltens sollte er zunächst abmahnen; eine fristlose Kündigung käme erst bei Wiederholung als wichtiger Grund in Betracht.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Ja, der Betrieb darf mit einer Frist von vier Wochen ordentlich kündigen, weil dreimaliges Fehlen ausreicht. Eine Abmahnung ist nicht nötig, eine mündliche Kündigung genügt. Der Azubi selbst kann nichts dagegen unternehmen.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Da der Azubi noch in der Ausbildung ist, hat er absoluten Kündigungsschutz wie ein Betriebsratsmitglied. Selbst nach mehreren Abmahnungen kann ihm unter keinen Umständen gekündigt werden. Der Betrieb kann ihm nur die Vergütung kürzen.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Der Betrieb kann nach § 22 BBiG innerhalb der Probezeit, die bis zur Abschlussprüfung läuft, fristgerecht aus wichtigem Grund kündigen. Dafür braucht es die Zustimmung der IHK; der Azubi kann lediglich beim Finanzamt Widerspruch einlegen.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Drei falsche Antworten nennen Abmahnung, Probezeit oder IHK in falscher Aussage und bekommen die Hälfte, nie volle Punkte.",
+  "fragetext": 0
+ },
+ "M08-606": {
+  "blind": "Unzulässig: vorübergehende Verlängerung der Arbeitszeit und Pausenlage unterliegen der zwingenden Mitbestimmung (§ 87 Abs. 1 Nr. 2 und 3 BetrVG); ohne Zustimmung (ggf. Einigungsstelle) unwirksam, nachträgliche Info genügt nicht. Folgen: Mitarbeiter müssen nicht folgen, BR Unterlassungsanspruch/einstweilige Verfügung, § 23 Abs. 3, ggf. Ordnungsgeld. ArbZG-Pausen (30/45 Min) wären mit 45 Min eingehalten; Tarifvorrang prüfen.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Nicht zulässig. Die vorübergehende Verlängerung der betriebsüblichen Arbeitszeit (§ 87 Abs. 1 Nr. 3 BetrVG) sowie Beginn, Ende und Pausen (Nr. 2) sind mitbestimmungspflichtig; erforderlich ist die vorherige Zustimmung des Betriebsrats, bei Nichteinigung der Spruch der Einigungsstelle. Folge nach der Theorie der Wirksamkeitsvoraussetzung: Die Anordnung ist unwirksam, Beschäftigte können weiter 38 Stunden mit 60 Minuten Pause arbeiten; der Betriebsrat kann Unterlassung verlangen (auch per einstweiliger Verfügung) und bei grobem Verstoß nach § 23 Abs. 3 BetrVG das Arbeitsgericht anrufen, das Ordnungsgeld androhen kann.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "So geht das nicht. Bevor länger gearbeitet oder an der Mittagspause geknapst wird, muss die Vertretung der Belegschaft Ja sagen – erst fragen, dann verkünden. Ein Aushang oder Zeitungsartikel mit späterem Bescheidgeben reicht nicht. Deshalb gilt die neue Regel nicht, niemand muss sich danach richten. Der Betriebsrat kann vor Gericht durchsetzen, dass der Chef das lässt, notfalls im Eilverfahren und mit Geldstrafe. Will der Leiter es trotzdem, muss er verhandeln, und wenn man sich nicht einigt, entscheidet eine Schlichtungsrunde im Betrieb.",
+    "punkte": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": "- unzulässig: § 87 I Nr. 2 + 3 BetrVG, echte Mitbestimmung\n- Info nachträglich reicht nicht, vorherige Zustimmung / Einigungsstelle\n- Folge: Maßnahme unwirksam, AN nicht gebunden\n- BR: Unterlassungsanspruch, einstweilige Verfügung, § 23 III Ordnungsgeld",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Das ist nicht zulässig, weil der Betriebsrat bei Arbeitszeit und Pausen mitbestimmen darf und vorher zustimmen muss.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Das ist zulässig, denn Arbeitszeit fällt unter das Direktionsrecht des Arbeitgebers. Der Betriebsrat hat nur ein Informationsrecht, das auch nachträglich erfüllt werden kann. Da die Änderung nur drei Monate gilt, gibt es keine Folgen.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Unzulässig ist es allein deshalb, weil 42 Stunden gegen das Arbeitszeitgesetz verstoßen, das höchstens 40 Stunden pro Woche erlaubt, und weil 60 Minuten Pause gesetzlich vorgeschrieben sind. Mit Zustimmung des Betriebsrats wäre es trotzdem verboten.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Es handelt sich um ein Anhörungsrecht nach § 102 BetrVG. Der Betriebsrat hat eine Woche Zeit zu widersprechen; schweigt er, gilt die Friedenspflicht als erfüllt und die Änderung ist wirksam. Als Folge kann er nur zum Streik aufrufen.",
+    "punkte": 0
+   }
+  ],
+  "grund": "„Vertretung der Belegschaft muss Ja sagen“ bekommt nur 0,5: „Ja sagen“ und „braucht die Zustimmung“ gaben auch falschen Antworten Punkte (gemessen), darum nicht ergänzt.",
+  "fragetext": 0
+ },
+ "M08-614": {
+  "blind": "Tarifautonomie: Recht der Tarifparteien (Gewerkschaften, Arbeitgeber/-verbände), Arbeitsbedingungen ohne staatliche Einmischung per Tarifvertrag zu regeln (Art. 9 Abs. 3 GG). Friedenspflicht: während der Laufzeit keine Arbeitskämpfe zu geregelten Gegenständen. Zusammenhang: Tarifautonomie erlaubt Arbeitskampf, der Tarifvertrag begründet die Friedenspflicht und sorgt für Planungssicherheit.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Tarifautonomie ist das durch Art. 9 Abs. 3 GG geschützte Recht der Koalitionen, Löhne und Arbeitsbedingungen eigenverantwortlich und ohne staatliche Eingriffe durch Tarifverträge zu regeln. Die Friedenspflicht verbietet den Tarifparteien, während der Laufzeit eines Tarifvertrags Arbeitskampfmaßnahmen über die darin geregelten Inhalte zu führen. Zusammenhang: Die autonom geschlossenen Verträge entfalten diese schuldrechtliche Friedenswirkung; erst nach Ablauf sind im Rahmen der Tarifautonomie Streik und Aussperrung wieder zulässig.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Gewerkschaft und Chefverbände machen unter sich aus, wie viel verdient wird, wie lange gearbeitet wird und wie viel Urlaub es gibt; die Politik redet da nicht hinein. Solange die Abmachung läuft, müssen beide Ruhe geben: kein Streik und kein Aussperren wegen der Punkte, die schon geklärt sind. Beides hängt zusammen: Weil sie selbst verhandeln dürfen, dürfen sie auch Druck machen – aber wenn sie sich geeinigt haben, müssen sie sich daran halten, damit die Betriebe planen können.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Tarifautonomie: Art. 9 III GG; Gewerkschaft + AG(-Verband); Tarifverträge; keine Staatseinmischung\nFriedenspflicht: Laufzeit TV; kein Streik/Aussperrung zu Vertragsinhalten\nZusammenhang: Friedenspflicht folgt aus dem autonom geschlossenen TV; Ende Laufzeit -> Arbeitskampf wieder möglich; Planungssicherheit",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Tarifautonomie heißt, dass Gewerkschaften und Arbeitgeberverbände Löhne und Arbeitsbedingungen ohne Einmischung des Staates selbst aushandeln dürfen.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Tarifautonomie bedeutet, dass während eines laufenden Tarifvertrags nicht gestreikt werden darf. Friedenspflicht ist das Recht von Gewerkschaften und Arbeitgebern, ohne den Staat Löhne auszuhandeln. Beide haben miteinander nichts zu tun.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Tarifautonomie heißt, dass der Staat die Löhne in den Tarifverträgen festlegt und jede Firma selbst entscheiden kann, ob sie sich daran hält. Die Friedenspflicht verbietet Gewerkschaften grundsätzlich und dauerhaft das Streiken.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Die Tarifautonomie ist das Mitbestimmungsrecht des Betriebsrats, Betriebsvereinbarungen über Löhne abzuschließen. Die Friedenspflicht beginnt erst nach Ablauf des Tarifvertrags und verpflichtet während der Nachwirkung zur Aussperrung.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Grenze: Tarifautonomie und Friedenspflicht vertauscht enthält alle Fachwörter; der Wortvergleich kennt keine Zuordnung.",
+  "fragetext": 0
+ },
+ "M03-840": {
+  "blind": "VLANs sind getrennte Broadcastdomänen mit eigenen IP-Subnetzen; ein L2-Switch leitet nur anhand der MAC-Adressen innerhalb desselben VLANs weiter und wertet IP-Adressen nicht aus. Für den Netzwechsel braucht es Routing (Schicht 3).",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Jedes VLAN bildet eine eigene Broadcastdomäne und ein eigenes IP-Subnetz. Ein Layer-2-Switch trifft Weiterleitungsentscheidungen ausschließlich anhand von MAC-Adresse und VLAN-Zuordnung auf OSI-Schicht 2; er führt keine Routingtabelle und wertet keine IP-Adressen aus. Der Verkehr zwischen Subnetzen muss über ein Gateway auf Schicht 3 geroutet werden.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "So ein einfacher Switch kennt nur die Hardwarekennungen der Geräte und reicht Pakete nur innerhalb derselben abgeschotteten Gruppe weiter. Die Entwicklung und die Verwaltung liegen in verschiedenen Netzen, und um von einem ins andere zu kommen, braucht man jemanden, der die IP-Adressen liest und den Weg kennt – so wie eine Poststelle zwischen zwei Häusern. Das kann er nicht.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "- VLAN = eigene Broadcastdomäne + eigenes Subnetz\n- L2: nur MAC-Tabelle, keine IP-Auswertung, kein Routing\n- ARP-Broadcast bleibt im VLAN, Ziel im anderen VLAN nur via Gateway/Router (L3)",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Weil ein Layer-2-Switch nur mit MAC-Adressen arbeitet und keine IP-Adressen auswerten kann.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Der Layer-2-Switch arbeitet mit IP-Adressen und nicht mit MAC-Adressen, deshalb kann er innerhalb eines VLANs nichts weiterleiten, zwischen den VLANs aber schon, sofern die Kabel richtig stecken.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Layer-2-Switch kann keine VLANs verwenden, weil er alle Frames an alle Ports schickt wie ein Hub. Deshalb sind alle Geräte in einer Kollisionsdomäne und man braucht nur mehr Bandbreite.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Die Vermittlung scheitert, weil der Trunk nach IEEE 802.1Q die MAC-Adressen verschlüsselt und die Subnetzmaske /24 auf Schicht 2 die Broadcastdomäne sperrt. Erst ein DHCP-Server kann die VLAN-Tags routen.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Zwei falsche Antworten nennen MAC, IP und Broadcastdomäne in falscher Aussage und bekommen die Hälfte, nie volle Punkte.",
+  "fragetext": 0
+ },
+ "M04-568": {
+  "blind": "Scope: Adresspool .100–.199 des Netzes 192.168.40.0/24, aus dem dynamisch mit 8 h Lease vergeben wird. Ausschluss: Teilbereich im Scope, der nicht vergeben wird (z. B. .150–.159 für statisch konfigurierte Geräte). Reservierung: feste IP je MAC, z. B. Drucker .110/.111. Option: Zusatzparameter wie 003 Router 192.168.40.1, 006 DNS.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Bereich (Scope): der auf dem DHCP-Server definierte zusammenhängende Adresspool eines Subnetzes, hier 192.168.40.100 bis .199 für VLAN 40 mit 8 h Leasedauer. Ausschluss: Adressen innerhalb des Scopes, die nicht dynamisch vergeben werden, z. B. .100 bis .109 für statisch konfigurierte Maschinensteuerungen. Reservierung: feste Zuordnung einer IP zur MAC-Adresse (Client-ID), z. B. Drucker 1 immer .190, Drucker 2 immer .191. DHCP-Option: zusätzlich zur IP übermittelte Konfiguration, z. B. Option 3 Standardgateway 192.168.40.1 oder Option 6 DNS-Server.",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "Der Scope ist der Topf an Adressen, aus dem sich die Geräte der Fertigung bedienen, also hier die hundert Nummern von .100 bis .199, die man jeweils für acht Stunden ausleiht. Ein Ausschluss nimmt einzelne Nummern aus dem Topf, die der Server nie herausgibt, etwa .120, weil dort schon eine Anlage fest eingestellt ist. Bei der Reservierung merkt sich der Server die Hardwarekennung eines Druckers und gibt ihm jedes Mal dieselbe Nummer, z. B. .150 und .151. Optionen sind Beigaben zur Adresse, hier der Hinweis, dass es über 192.168.40.1 nach draußen geht.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Scope = Pool 192.168.40.100-.199, /24, Lease 8 h\nAusschluss = z. B. .195-.199 nicht verteilen (fest konfigurierte Geräte)\nReservierung = MAC Drucker -> feste IP (.101, .102)\nOption = Gateway 192.168.40.1 (003), DNS (006)",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Der Bereich ist der Adresspool 192.168.40.100 bis .199, aus dem die Clients eine Adresse bekommen. Mit einer Reservierung erhält ein Drucker anhand seiner MAC-Adresse immer dieselbe IP.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Der Bereich ist die Adresse, die ein Drucker fest behält. Eine Reservierung ist der gesamte Pool von .100 bis .199. Ein Ausschluss ist das Gateway, und als DHCP-Option bezeichnet man die Adressen, die nicht vergeben werden.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Der Scope ist das ganze Netz 192.168.40.0/24 inklusive Broadcast. Ausschluss bedeutet, dass ein Gerät wegen seiner MAC-Adresse keinen Netzzugang bekommt. Für die Reservierung trägt man am Drucker manuell eine statische IP ein, ohne den Server. Die DHCP-Option ist die Wahl, ob der Client DHCP nutzen möchte.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Der Scope ist die Lease-Dauer von 8 Stunden. Die Reservierung hält eine Adresse über DNS im Cache, der Ausschluss ist eine Firewallregel für die Drucker, und die DHCP-Option 82 vergibt jedem Client das Subnetz als MAC-Adresse.",
+    "punkte": 0.25
+   }
+  ],
+  "grund": "Vertauschte Begriffe (Bereich und Reservierung) bekommen 2 von 4 Punkten, nie alle.",
+  "fragetext": 0
+ },
+ "M06-113": {
+  "blind": "CA: vertrauenswürdige Instanz einer PKI, die nach Identitätsprüfung digitale Zertifikate ausstellt, mit ihrem privaten Schlüssel signiert (Bindung öffentlicher Schlüssel–Identität), verwaltet und sperrt (CRL/OCSP).",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Eine Certificate Authority ist eine vertrauenswürdige Instanz innerhalb einer Public-Key-Infrastruktur. Sie prüft die Identität des Antragstellers und stellt digitale Zertifikate (X.509) aus, die durch ihre Signatur den öffentlichen Schlüssel verbindlich dieser Identität zuordnen; außerdem sperrt sie kompromittierte Zertifikate (CRL, OCSP).",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "Das ist so etwas wie ein Passamt fürs Internet: Eine Stelle, der alle trauen, schaut nach, ob jemand wirklich der ist, der er behauptet, und gibt ihm dann einen elektronischen Ausweis mit ihrem Stempel. Darin steht, welcher öffentliche Schlüssel zu ihm gehört. Der Browser erkennt den Stempel und weiß, dass die Webseite echt ist. Wird der Ausweis missbraucht, erklärt das Amt ihn für ungültig.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "- vertrauenswürdige dritte Stelle (PKI)\n- Identitätsprüfung\n- Ausstellen + Signieren von Zertifikaten\n- Bindung Public Key <-> Inhaber\n- Sperrlisten; Vertrauenskette über Root-CA",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Eine Zertifizierungsstelle ist eine Organisation, die digitale Zertifikate ausgibt.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Die CA prüft Unternehmen nach ISO 27001 und verleiht ihnen ein Gütesiegel für gute Arbeit. Mit Verschlüsselung oder Schlüsseln hat sie nichts zu tun.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Die CA erzeugt für alle Nutzer die privaten Schlüssel, bewahrt sie zentral auf und entschlüsselt damit den gesamten Datenverkehr, um ihn auf Echtheit zu kontrollieren. Dadurch ist die Verbindung sicher.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Eine CA signiert Zertifikate mit dem öffentlichen Schlüssel des Antragstellers, und jeder kann die Signatur mit dem privaten Schlüssel der CA prüfen. Sie ist ein symmetrisches Hashverfahren, das die Daten verschlüsselt.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Vertauschte Schlüssel beim Signieren sieht der Wortvergleich nicht; die falsche Antwort bekommt die Hälfte.",
+  "fragetext": 0
+ },
+ "M06-620": {
+  "blind": "Firewall: filtert Verkehr zwischen Netzen nach Regeln (Perimeter/Segmentgrenzen). VLAN: logische Segmentierung, trennt Abteilungen. VPN: verschlüsselter authentisierter Tunnel über unsichere Netze (Homeoffice, Standorte). IDS: überwacht Verkehr/Systeme, erkennt Angriffe und alarmiert, blockiert nicht.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Firewall: kontrolliert den Datenverkehr an Netzgrenzen anhand eines Regelwerks (IP, Port, Protokoll, Zustand) und blockiert Unerlaubtes, z. B. zwischen Internet und LAN. VLAN: logische Segmentierung des Netzes in getrennte Broadcastdomänen, damit Abteilungen nicht direkt aufeinander zugreifen (Übergänge geregelt per ACL). VPN: verschlüsselter, authentifizierter Tunnel durch ein unsicheres Netz für Außendienst oder Standortkopplung. IDS: Angriffserkennung durch Analyse von Verkehr bzw. Logs anhand von Signaturen oder Anomalien; meldet Vorfälle an Administratoren, greift selbst nicht ein.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Die Firewall ist der Türsteher zwischen zwei Netzen und lässt nur durch, was auf seiner Liste steht; man stellt sie zum Internet hin auf. Mit VLANs zieht man im selben Switch unsichtbare Wände, sodass z. B. die Buchhaltung für sich bleibt. Ein VPN ist eine abgedichtete Röhre durchs Internet, damit Leute von daheim sicher ins Firmennetz kommen und niemand mitliest. Das IDS ist die Alarmanlage: Es beobachtet, was im Netz passiert, und schlägt Krach, wenn etwas nach Einbruch aussieht.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Firewall: Paketfilter nach Regeln; Schutz Netzübergang\nVLAN: logische Netztrennung; Abteilungen isolieren\nVPN: Tunnel + Verschlüsselung; Fernzugriff/Standorte über Internet\nIDS: Überwachung, Signatur/Anomalie, Alarm (kein Blocken)",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Eine Firewall filtert nach Regeln den Datenverkehr zwischen internem Netz und Internet. Ein VPN baut einen verschlüsselten Tunnel auf, damit Mitarbeiter von außen sicher zugreifen können.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Die Firewall erkennt Angriffe und meldet sie nur, während das IDS den Verkehr nach Regeln blockiert. Das VLAN verschlüsselt die Verbindung über das Internet, und das VPN trennt die Abteilungen am Switch in eigene Netze.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Die Firewall ist ein Virenscanner auf jedem PC, der Dateien löscht. VLAN ist das WLAN mit Kabel. Ein VPN macht den Nutzer im Firmennetz anonym und schützt vor Viren. Das IDS verteilt Benutzerkennungen und Passwörter.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Die Firewall routet Broadcasts zwischen allen Segmenten durch, ein VLAN ist ein virtueller Server, das VPN komprimiert Pakete per NAT ohne Verschlüsselung und das IDS verschlüsselt ruhende Daten mit einem Hash, um Zugriffe zu verhindern.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Grenze: Aufgaben von Firewall und IDS sowie VLAN und VPN vertauscht; alle Fachwörter kommen vor, die Zuordnung prüft der Wortvergleich nicht.",
+  "fragetext": 0
+ }
+}

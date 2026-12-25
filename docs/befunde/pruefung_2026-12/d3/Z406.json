@@ -1,0 +1,609 @@
+{
+ "M01-007": {
+  "blind": "R1: Vermindern durch Vertretungsregelung und Wissensdokumentation. R2: Vermindern durch frühe Bestellung und Zweitlieferant (oder Übertragen per Vertragsstrafe).",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "R1 gehört zum Typ Vermindern: Ich baue eine Stellvertretung auf und lasse Konfigurationswissen im Wiki festhalten. R2 ist Übertragen: Im Liefervertrag wird eine Konventionalstrafe bei verspäteter Hardware vereinbart.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Beim wichtigen Mitarbeiter sorge ich dafür, dass ein Kollege eingearbeitet wird, damit nicht alles an einer Person hängt, das verringert den Schaden (Vermindern). Bei der Lieferung bestelle ich die Geräte schon Wochen vorher, so sinkt die Wahrscheinlichkeit (auch Vermindern).",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "R1: Vermindern, Cross-Training im Team. R2: Vermeiden, nur lagernde Switches einplanen, die sofort verfügbar sind.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "R1: Vermindern durch Pair-Working und Doku. R2: Die Hardware früher bestellen.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "R1: Akzeptieren, denn mit Prio 10 kann man den Mitarbeiter ohnehin nicht festhalten und eine Vertretung wäre Übertragen. R2: Vermeiden, indem man nichts tut und die Verzögerung abwartet.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "R1: Übertragen, der Schlüsselmitarbeiter dokumentiert sein Wissen selbst. R2: Akzeptieren, ein zweiter Lieferant und frühe Bestellung sind reine Akzeptanz.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "R1 Maßnahmentyp Vermeiden: Stellvertreter einarbeiten, dadurch kann der Ausfall nicht mehr passieren. R2 Maßnahmentyp Vermindern: Puffer streichen und die Bestellung der Hardware verschieben.",
+    "punkte": 0.75
+   }
+  ],
+  "grund": "Grenze: vertauschte Maßnahmentypen mit allen Fachwörtern (0.50/0.75) lassen sich nicht zuordnen, die Liste kennt keine Zuordnung Typ zu Risiko.",
+  "fragetext": 0.25
+ },
+ "M01-012": {
+  "blind": "Längste Kette abhängiger Vorgänge im Netzplan ohne Pufferzeit; bestimmt die Projektdauer, Verzögerungen verschieben das Ende.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Der kritische Weg ist diejenige Vorgangskette im Netzplan, deren Gesamtpuffer null beträgt. Sie legt die kürzestmögliche Projektdauer fest, und jede Verzögerung darauf schiebt den Endtermin nach hinten.",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "Das sind die Aufgaben hintereinander, bei denen man gar keine Luft hat. Zusammen dauern sie am längsten, also wenn z. B. die Verkabelung zwei Tage später fertig wird, ist das ganze Projekt zwei Tage später fertig.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "längster Pfad vom Start bis Ende; Puffer = 0; bestimmt Gesamtdauer; Verzug verschiebt Projektende",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Der kritische Weg ist der längste Weg durch den Netzplan.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Der kritische Weg ist der kürzeste Pfad durch den Netzplan mit dem größten Puffer, deshalb bestimmt er die Projektdauer nicht.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Kritisch ist der Weg mit den riskantesten Vorgängen. Dort gibt es viel Pufferzeit, damit eine Verzögerung das Projektende nicht verschiebt.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Beim kritischen Weg haben alle Vorgänge freien Puffer, Verzögerungen wirken sich nicht auf den Endtermin aus, obwohl er die längste Dauer hat.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Grenze: verdrehte Sätze (kürzeste, freier Puffer) enthalten dieselben Wörter wie richtige.",
+  "fragetext": 0
+ },
+ "M01-013": {
+  "blind": "Am Projekt- oder Phasenende gesammelte und dokumentierte Erfahrungen (gut/schlecht), um es künftig besser zu machen.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Lessons Learned ist die systematische Auswertung der Projekterfahrungen: Was lief gut, was schlecht, und welche Empfehlungen ergeben sich? Das wird schriftlich festgehalten und steht Folgeprojekten zur Verfügung.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Am Schluss setzt man sich zusammen und schreibt auf, was man beim nächsten Mal anders macht, z. B. die Switches früher bestellen, damit andere nicht in dieselbe Falle tappen.",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "gewonnene Erkenntnisse; Projektabschluss; Fehler und Erfolge dokumentieren; Wissensdatenbank für künftige Projekte",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Das ist eine Besprechung am Projektende, in der man über das Projekt redet.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Lessons Learned sind die Schulungen, die Mitarbeiter vor Projektbeginn besuchen, um die nötigen Kenntnisse für das Projekt zu erwerben.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Dokument, in dem vor dem Start die Anforderungen und Ziele des Projekts für künftige Aufgaben festgelegt werden.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Lessons Learned dient dazu, am Projektende die Schuldigen für Fehler zu benennen; die Erfahrungen werden danach verworfen und nicht für neue Projekte genutzt.",
+    "punkte": 0.75
+   }
+  ],
+  "grund": "Grenze: 'Schuldige benennen, Erfahrungen verwerfen' nutzt alle Kernwörter verneint.",
+  "fragetext": 0
+ },
+ "M01-052": {
+  "blind": "Material 60.000 € übersteigt das Budget von 45.000 € schon ohne Arbeitskosten; Budget, Umfang, Termin passen nicht zusammen. Ausweg: Umfang priorisieren/Stufen, sonst Budget erhöhen; vorschnelle Zusage führt zu Verlust/Qualitätsmangel; Einigung schriftlich als Änderung/Vertrag festhalten.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Allein das Material kostet 60.000 Euro und liegt damit 15.000 Euro über dem Gesamtbudget, die 40 Personentage kommen noch dazu. Beim magischen Dreieck können Umfang, Kosten und Termin nicht alle fix bleiben. Ich schlage Ausbaustufen vor: erst die kritischen Komponenten in den acht Wochen, den Rest im nächsten Haushaltsjahr. Sage ich vorschnell zu, mache ich Verlust oder muss an der Qualität sparen. Die Einigung halte ich schriftlich mit angepasstem Pflichtenheft und Unterschrift beider Seiten fest.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Das geht so nicht auf: 45.000 reichen nicht mal für die Hardware (60.000), geschweige denn für die Arbeit. Der Kunde muss also beim Geld oder beim Umfang nachgeben. Ich würde mit ihm die Muss-Wünsche sortieren und nur die jetzt umsetzen. Wenn ich einfach Ja sage, gibt es später Streit und Nachforderungen. Am Ende schicke ich ihm ein Protokoll, das er gegenzeichnet.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Material 60.000 > Budget 45.000, plus Arbeitszeit; Zielkonflikt Kosten/Leistung/Zeit; Lösung: Umfang reduzieren oder Budget erhöhen, Teilprojekt; Folge Zusage: Budgetüberschreitung, Vertrauensverlust; Absicherung: schriftlicher Änderungsauftrag",
+    "punkte": 0.83
+   },
+   {
+    "art": "halb",
+    "a": "Das Budget von 45.000 Euro reicht nicht für das Material von 60.000 Euro. Man sollte den Umfang verkleinern.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Die Zahlen passen: 40 Personentage plus 60.000 Euro Material liegen innerhalb von 45.000 Euro, wenn man den Termin verschiebt. Alle Vorgaben bleiben bestehen, ich sage sofort schriftlich zu.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Das Material kostet 45.000 und das Budget ist 60.000 Euro, also bleibt genug übrig. Nur der Termin ist das Problem. Ausweg ist mehr Umfang. Eine vorschnelle Zusage hat keine Folgen, die Einigung sichert man mündlich ab.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ich reduziere nichts, sondern sage dem Kunden alles zu und spare bei Qualität und Tests. Budget, Termin und Umfang bleiben bestehen, die Folge der Zusage ist Kundenzufriedenheit, und eine schriftliche Vereinbarung ist unnötig.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Grenze: 'reduziere nichts, keine Vereinbarung nötig' verneint mit den Fachwörtern.",
+  "fragetext": 0
+ },
+ "M01-106": {
+  "blind": "Z. B. Bis 30.06. die Latenz im Büro-LAN von 40 ms auf unter 10 ms senken, gemessen mit Monitoring; S: Latenz Büro-LAN, M: Werte, A: mit IT-Leitung abgestimmt, R: mit vorhandenem Budget, T: Datum.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Bis zum 30. September wird der Durchsatz im LAN des Standorts Köln von 300 auf 900 Mbit/s erhöht, nachgewiesen per iPerf. Spezifisch: Durchsatz LAN Köln. Messbar: 900 Mbit/s mit iPerf. Attraktiv: von der Geschäftsführung gewünscht, weil Backups schneller laufen. Realistisch: Budget für neue Switches ist bewilligt. Terminiert: 30. September.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Unser Ziel: Die Ping-Zeit zum Fileserver soll in drei Monaten nur noch 5 ms statt 30 ms sein. S = es geht genau um den Fileserver-Zugriff, M = man kann die Millisekunden messen, A = das Team und die Anwender wollen das, R = mit einem neuen Core-Switch machbar, T = drei Monate.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Ziel: Paketverlust im WLAN Lager bis Jahresende unter 1 %. Spezifisch (WLAN Lager), Messbar (unter 1 %), Akzeptiert (mit Lagerleitung abgesprochen), Realistisch (zwei zusätzliche Access Points reichen), Terminiert (31.12.)",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Wir senken die Latenz bis zum 1. März auf unter 20 ms. Das ist messbar und terminiert.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Wir wollen die Netzwerk-Performance bald deutlich verbessern. Spezifisch: Netzwerk. Messbar: man merkt es. Attraktiv: alle mögen schnelles Netz. Realistisch: irgendwie. Terminiert: bald.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "SMART heißt Sicher, Modern, Automatisch, Redundant, Transparent: Wir bauen ein sicheres und modernes Netzwerk mit automatischem Failover, redundanten Switches und transparentem Monitoring.",
+    "punkte": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": "Bis 1. Mai 10 Gbit/s. Spezifisch ist das Datum, Messbar ist das Team, Attraktiv ist der Zeitraum, Realistisch ist die Einheit und Terminiert ist die Bandbreite.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: Kriteriennamen mit sinnlosem Inhalt sind per Stichwort nicht von richtigen Antworten zu unterscheiden.",
+  "fragetext": 0
+ },
+ "M01-111": {
+  "blind": "Chancen: 24/7-Verfügbarkeit, schnellere Ticketzuordnung/Entlastung. Grenzen: komplexe oder neue Probleme, Fehlklassifizierungen/Datenschutz.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Chance: Anwender bekommen auch nachts und am Wochenende sofort eine Antwort",
+     "Chance: Die Mitarbeiter im First Level werden von Passwort-Standardfragen entlastet",
+     "Grenze: Bei ungewöhnlichen, verschachtelten Störungen versteht der Bot das Problem nicht",
+     "Grenze: In Tickets stehen personenbezogene Daten, deren Verarbeitung nach DSGVO heikel ist"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Tickets landen schneller beim richtigen Team, weil die Sortierung automatisch läuft",
+     "Spart Kosten, da weniger Leute für Routineanfragen nötig sind",
+     "Die KI kann Sachen falsch einordnen, dann wandert das Ticket im Kreis",
+     "Manche Leute wollen lieber mit einem Menschen reden und sind genervt"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Vorteil: gleichbleibende Qualität der FAQ-Antworten",
+     "Vorteil: skaliert bei vielen gleichzeitigen Anfragen",
+     "Nachteil: erfundene, falsche Antworten (Halluzinationen)",
+     "Nachteil: Trainingsdaten müssen laufend gepflegt werden"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Chance: rund um die Uhr erreichbar",
+     "Chance: schnelle Antworten",
+     "Grenze: teuer",
+     "Grenze: keine Ahnung"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Chance: Der Chatbot versteht jede noch so komplexe Störung fehlerfrei",
+     "Chance: Datenschutz ist damit automatisch erledigt",
+     "Grenze: Er ist nur während der Bürozeiten erreichbar",
+     "Grenze: Er kann keine wiederkehrenden FAQ-Fragen beantworten"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Chance: Fehlklassifizierungen von Tickets nehmen zu",
+     "Chance: Halluzinationen der KI",
+     "Grenze: 24/7-Verfügbarkeit",
+     "Grenze: Entlastung des First-Level-Supports"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Chance: Er ersetzt den kompletten Second- und Third-Level-Support",
+     "Chance: Er tauscht defekte Hardware vor Ort aus",
+     "Grenze: Er klassifiziert Tickets langsamer als ein Mensch",
+     "Grenze: Er kann nicht mehrere Anfragen gleichzeitig bearbeiten"
+    ],
+    "punkte": 0.75
+   }
+  ],
+  "grund": "Grenze: Chancen und Grenzen vertauscht; die Punkteliste kennt keine Seite je Feld.",
+  "fragetext": 0.25
+ },
+ "M01-114": {
+  "blind": "Ein definierter Zeitpunkt mit überprüfbarem Zwischenergebnis/Ereignis, ohne Dauer, zur Fortschrittskontrolle.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ein Meilenstein ist ein terminierter Kontrollpunkt im Projekt, an dem ein bestimmtes Zwischenergebnis vorliegen muss. Er hat selbst die Dauer null und dient der Überwachung des Fortschritts.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Das ist so ein wichtiger Zwischenstand, z. B. 'Server ist abgenommen am 15.5.'. Da schaut man, ob man noch im Plan liegt und ob es weitergehen kann.",
+    "punkte": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": "wichtiges Ereignis; fester Termin; Dauer 0; prüfbares Teilergebnis; Soll-Ist-Vergleich",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Ein Meilenstein ist ein wichtiger Teil vom Projekt.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Meilenstein ist eine längere Projektphase mit eigener Dauer, in der mehrere Arbeitspakete abgearbeitet werden.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Der Meilenstein ist die Pufferzeit zwischen zwei Vorgängen, damit Zwischenergebnisse ohne Termin fertig werden können.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Meilensteine sind die Projektziele, die erst nach Projektende überprüft werden und während des Projekts keine Kontrolle erlauben.",
+    "punkte": 0.25
+   }
+  ],
+  "grund": "Zwei Alltagsantworten sind knapp: Zeitpunkt oder Dauer null fehlt (0,50); kein Fehler der Bewertung.",
+  "fragetext": 0
+ },
+ "M01-115": {
+  "blind": "Zeitlich fest begrenzte Iteration (höchstens ein Monat) in Scrum, in der das Team ein nutzbares Inkrement erstellt.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ein Sprint ist eine Iteration mit fester Länge von maximal einem Monat, in der das Scrum-Team ausgewählte Backlog-Einträge zu einem nutzbaren Inkrement umsetzt. Direkt danach beginnt der nächste.",
+    "punkte": 0.8
+   },
+   {
+    "art": "richtig",
+    "a": "Das Team nimmt sich für z. B. zwei Wochen ein Päckchen Aufgaben vor, arbeitet die ab und zeigt am Ende etwas Fertiges, das schon funktioniert.",
+    "punkte": 0.6
+   },
+   {
+    "art": "richtig",
+    "a": "Timebox 1–4 Wochen; Sprint Planning, Daily, Review, Retrospektive; Ziel: fertiges Inkrement",
+    "punkte": 0.8
+   },
+   {
+    "art": "halb",
+    "a": "Ein Sprint ist ein kurzer Zeitraum in Scrum, in dem gearbeitet wird.",
+    "punkte": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Sprint ist die Endphase kurz vor dem Release, in der das Team unter Zeitdruck so lange Überstunden macht, bis alles fertig ist.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Sprint ist das tägliche 15-Minuten-Meeting, in dem das Scrum-Team über das Inkrement und das Backlog spricht.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Der Sprint ist eine Iteration mit offener Länge: Er dauert so lange, bis das komplette Product Backlog als Inkrement geliefert ist, meist ein Jahr.",
+    "punkte": 0.6
+   }
+  ],
+  "grund": "Grenze: offene Sprintlänge mit allen Fachwörtern (0.60); die Alltagsantwort nennt weder Iteration noch Review (0.60).",
+  "fragetext": 0
+ },
+ "M01-204": {
+  "blind": "Treffen am Ende eines Sprints/Projekts, in dem das Team Zusammenarbeit und Prozess reflektiert und Verbesserungen festlegt.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Die Retrospektive ist ein Scrum-Ereignis zum Abschluss jedes Sprints, bei dem das Team seine Arbeitsweise, Werkzeuge und Zusammenarbeit überprüft und konkrete Verbesserungsmaßnahmen für den nächsten Sprint vereinbart.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Man guckt gemeinsam zurück: Was hat uns genervt, was war gut, was probieren wir nächstes Mal anders, etwa kürzere Absprachen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Rückblick im Team; Prozess und Miteinander; gut/schlecht; Maßnahmen zur Verbesserung; Sprintende",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Eine Retrospektive ist ein Meeting am Ende vom Sprint.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "In der Retrospektive stellt das Team dem Kunden das fertige Inkrement vor und holt Feedback zum Produkt ein.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Die Retrospektive ist die Planung zu Beginn eines Sprints, in der das Team Aufgaben auswählt und Verbesserungen am Produkt schätzt.",
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": "Bei der Retrospektive bewertet der Vorgesetzte rückblickend die Leistung jedes einzelnen Mitarbeiters, um Fehler im Sprint zu bestrafen.",
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Grenze: 'Planung zu Beginn ... Verbesserungen' ist verdreht (0.67); 'besser' bleibt, sonst verlieren richtige Antworten.",
+  "fragetext": 0
+ },
+ "M01-965": {
+  "blind": "Nicht tolerierbar, da 8,33 % über 5 % liegen; Ursachen analysieren. Mögliche Ursachen: unterschätzter Aufwand/schlechte Datenqualität, Zusatzanforderungen.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Die Abweichung ist mit 8,33 % größer als die erlaubten 5 % und damit nicht mehr tolerierbar, sie muss untersucht werden",
+     "Die Altdaten waren fehlerhaft und mussten aufwendig bereinigt werden",
+     "Der Kunde wollte nachträglich zusätzliche Tabellen übernehmen"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Nicht ok, weil 3,33 Prozentpunkte über der Grenze",
+     "Man hat sich beim Aufwand verschätzt",
+     "Ein Mitarbeiter war krank und die Vertretung musste sich erst einarbeiten"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "kritisch, Toleranz von 5 % überschritten",
+     "unerwartete Probleme mit der Schnittstelle zum Zielsystem",
+     "mehrere Testmigrationen fehlgeschlagen, Nacharbeit nötig"
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Das ist zu viel.",
+     "Fehler bei der Migration",
+     "weiß nicht"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Die Abweichung von 8,33 % ist tolerierbar, weil sie unter der Grenze von 10 % liegt",
+     "Datenqualität war schlecht",
+     "Zusatzwünsche des Kunden"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Die 5 % Toleranz werden eingehalten, es besteht kein Handlungsbedarf",
+     "Der Stundensatz von 80 € wurde erhöht",
+     "Es wurden weniger Stunden gebraucht als geplant"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Unkritisch, da 800 € weniger als 5 % von 10.400 € sind",
+     "Der Stundensatz war höher als kalkuliert",
+     "Die Migration ging schneller als erwartet"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "Falsche Bewertung mit zwei richtigen Ursachen erhält zu Recht nur die Ursachenpunkte (0.50).",
+  "fragetext": 0
+ },
+ "M01-996": {
+  "blind": "Einmaligkeit, klare Zielvorgabe, zeitliche Begrenzung (außerdem begrenzte Ressourcen, eigene Organisation, Komplexität).",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Einmaliges Vorhaben",
+     "Fester Anfang und festes Ende",
+     "Ein klar definiertes Ziel"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Es gibt nur ein bestimmtes Budget und begrenztes Personal",
+     "Ein eigenes Team aus verschiedenen Abteilungen",
+     "Die Aufgabe ist neu und keine Routine"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "hohe Komplexität",
+     "mit Unsicherheit und Risiko verbunden",
+     "Zeitrahmen ist befristet"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Einmaligkeit",
+     "dauert lange",
+     "macht Arbeit"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "wiederkehrende Routineaufgabe",
+     "unbegrenzte Laufzeit",
+     "unbegrenzte Ressourcen"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Es ist nicht einmalig",
+     "Kein festes Ziel",
+     "Kein Endtermin"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Tagesgeschäft in der Linie",
+     "Daueraufgabe ohne Ende",
+     "läuft jeden Monat gleich ab"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "",
+  "fragetext": 0
+ },
+ "M02-011": {
+  "blind": "Verfahren zur Entscheidung zwischen Alternativen: Kriterien gewichten, je Alternative bewerten, Gewicht × Punkte summieren; höchste Summe gewinnt; auch qualitative Kriterien.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Die Nutzwertanalyse ist ein Entscheidungsverfahren, bei dem mehrere Alternativen anhand gewichteter, auch nicht-monetärer Kriterien mit Punkten bewertet werden. Die Summe aus Gewicht mal Punktzahl ergibt den Nutzwert, die höchste gewinnt.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Wenn ich z. B. zwischen drei Laptops wählen will, lege ich fest, was mir wie wichtig ist, vergebe Noten, rechne alles zusammen und nehme den mit den meisten Punkten.",
+    "punkte": 0.8
+   },
+   {
+    "art": "richtig",
+    "a": "Kriterien festlegen; gewichten (100 %); Alternativen bepunkten; multiplizieren, addieren; Rangfolge; qualitative Faktoren",
+    "punkte": 0.8
+   },
+   {
+    "art": "halb",
+    "a": "Damit vergleicht man verschiedene Angebote.",
+    "punkte": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": "Die Nutzwertanalyse ist eine reine Kostenrechnung: Man vergleicht nur die Anschaffungspreise der Alternativen und nimmt die billigste.",
+    "punkte": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": "Bei der Nutzwertanalyse werden die Kriterien nicht gewichtet, sondern der Gewinn in Euro durch die Investition geteilt, um die Amortisationszeit zu erhalten.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Man gewichtet die Alternativen, bewertet die Kriterien mit Punkten und wählt die Alternative mit dem niedrigsten Nutzwert.",
+    "punkte": 0.8
+   }
+  ],
+  "grund": "Grenze: 'niedrigster Nutzwert' mit sonst richtiger Kette (0.80) ist nur durch Verlust richtiger Antworten abzufangen.",
+  "fragetext": 0
+ }
+}

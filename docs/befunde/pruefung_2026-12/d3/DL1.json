@@ -1,0 +1,902 @@
+{
+ "M01-022": {
+  "blind": "Aus Eintrittswahrscheinlichkeit und Schadenshöhe (Produkt = Risikowert).",
+  "mangel": "",
+  "antworten": [],
+  "optionen": [
+   "Option 0 richtig: Die Risikomatrix hat genau diese beiden Achsen, Risikowert = Wahrscheinlichkeit x Schaden.",
+   "Option 1 falsch: Dauer und Budget sind Projektrahmendaten, kein Risikomaß.",
+   "Option 2 falsch: Beteiligtenzahl und gemeldete Störungen sagen nichts über Wahrscheinlichkeit oder Auswirkung eines Risikos.",
+   "Option 3 falsch: Erfahrung und Werkzeugzahl sind höchstens Einflussfaktoren, keine Matrixachsen."
+  ]
+ },
+ "M01-050": {
+  "blind": "A: FAZ 0, FEZ 3; B: FAZ 3, FEZ 7; C: FAZ 3, FEZ 10; D: FAZ 7, FEZ 9; E: FAZ 10, FEZ 15 (Maximum aus FEZ C=10 und D=9).",
+  "mangel": "",
+  "antworten": []
+ },
+ "M01-051": {
+  "blind": "IT-Leiter: Eng managen; Finanzvorstand: Zufriedenstellen; Lagerverwaltung: Informieren / einbinden; Hausmeisterdienst: Beobachten.",
+  "mangel": "",
+  "antworten": []
+ },
+ "M01-052": {
+  "blind": "Material 60.000 Euro liegt schon ohne Arbeit 15.000 Euro (33 %) über dem Budget von 45.000 Euro; die 40 Personentage kommen noch dazu. Kosten, Leistung und Termin (magisches Dreieck) können nicht alle bleiben. Ausweg: Umfang priorisieren und in Stufen umsetzen (Muss in 8 Wochen, Rest später) oder Budget erhöhen bzw. günstigeres Material. Folge vorschneller Zusage: Verlust oder Nachforderungen, Terminbruch, Qualitätsmängel, Vertrauensverlust. Absicherung: schriftlich vereinbarter Umfang, Kosten, Termin (Angebot/Pflichtenheft), vom Kunden unterschrieben, Änderungen nur über Änderungsverfahren.",
+  "mangel": "",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Prüfung der Zahlen: Allein die Materialkosten von 60.000 Euro überschreiten das Budget von 45.000 Euro um 15.000 Euro, die 40 Personentage sind dabei noch nicht eingerechnet. Nach dem magischen Dreieck sind Leistung, Kosten und Zeit voneinander abhängig, daher können nicht alle drei Vorgaben bestehen bleiben. Ich schlage eine Priorisierung mit Muss- und Kann-Anforderungen und eine stufenweise Umsetzung vor: Die kritischen Komponenten werden innerhalb der acht Wochen im Budget modernisiert, der Rest in einer zweiten Phase. Eine vorschnelle Zusage führt zu Budgetüberschreitung und Nachforderungen oder zu Qualitätseinbußen. Die Einigung halte ich schriftlich im Pflichtenheft bzw. Angebot mit Leistungsumfang, Kosten und Termin fest, lasse sie unterschreiben und regle spätere Änderungen über Change Requests."
+   },
+   {
+    "art": "richtig",
+    "a": "Das geht so nicht auf: Schon das Material kostet 60.000 Euro, der Kunde hat aber nur 45.000 Euro, und meine Arbeit ist da noch gar nicht bezahlt. Also muss er irgendwo nachgeben, entweder beim Geld oder beim Umfang. Ich würde ihm sagen, wir machen jetzt in den acht Wochen nur das Wichtigste, was ins Geld passt, und den Rest später, wenn wieder Budget da ist. Wenn ich einfach Ja sage, gibt es am Ende Ärger, weil es teurer wird oder halb fertig bleibt. Das Ganze schreiben wir auf, was gemacht wird, was es kostet und bis wann, und beide unterschreiben."
+   },
+   {
+    "art": "richtig",
+    "a": "- Material 60.000 € > Budget 45.000 € (15.000 € zu viel, ohne 40 PT Arbeit)\n- magisches Dreieck: Umfang, Kosten, Termin nicht alle haltbar\n- Ausweg: priorisieren, Stufe 1 bis Termin im Budget, Stufe 2 später (oder Budget erhöhen)\n- vorschnelle Zusage: Verlust, Nachforderung, Terminverzug, Kunde unzufrieden\n- absichern: schriftliche Vereinbarung, Unterschrift, Änderungen nur schriftlich"
+   },
+   {
+    "art": "halb",
+    "a": "Das Budget reicht nicht, denn allein das Material kostet 60.000 Euro und damit 15.000 Euro mehr als die 45.000 Euro. Ich würde mit dem Kunden sprechen und ihm das so erklären."
+   },
+   {
+    "art": "falsch",
+    "a": "Die 45.000 Euro reichen für das Material, knapp wird es nur beim Termin, weil 40 Personentage in acht Wochen nicht zu schaffen sind. Deshalb behält der Kunde sein Budget und ich verschiebe den Termin. Eine vorschnelle Zusage hat keine Folgen für die Kosten. Eine mündliche Absprache genügt."
+   },
+   {
+    "art": "falsch",
+    "a": "Der Kunde ist König, deshalb sage ich alles zu: Budget, Termin und Umfang bleiben. Die fehlenden 15.000 Euro holen wir durch Überstunden des Teams wieder herein. So ist der Kunde zufrieden, und abgesichert wird das per Handschlag."
+   },
+   {
+    "art": "falsch",
+    "a": "Nach dem magischen Dreieck sind Kosten, Zeit und Qualität voneinander unabhängig, deshalb können alle Vorgaben bestehen bleiben. Ich priorisiere die Anforderungen im Pflichtenheft, erhöhe den Scope und sichere die Einigung durch einen Change Request ohne Unterschrift des Kunden ab."
+   }
+  ]
+ },
+ "M01-109": {
+  "blind": "Zufriedenstellen: gezielt informieren, nicht verärgern, nicht mit Details überhäufen.",
+  "mangel": "",
+  "antworten": [],
+  "optionen": [
+   "Option 0 richtig: hoher Einfluss und niedriges Interesse ist der Quadrant Zufriedenstellen.",
+   "Option 1 falsch: Informieren gilt bei niedrigem Einfluss und hohem Interesse.",
+   "Option 2 falsch: Eng managen setzt hohen Einfluss und hohes Interesse voraus; der Betriebsrat will nicht laufend beteiligt sein (Mitbestimmungsrechte ändern die Matrixeinordnung nicht).",
+   "Option 3 falsch: Beobachten gilt bei niedrigem Einfluss und niedrigem Interesse."
+  ]
+ },
+ "M01-115": {
+  "blind": "Ein Sprint ist in Scrum ein Zeitabschnitt fester Länge (Timebox, höchstens ein Monat, meist 1 bis 4 Wochen), in dem das Scrum Team auf ein Sprint-Ziel hin ein nutzbares Inkrement erstellt. Er enthält Sprint Planning, Daily Scrum, Sprint Review und Retrospektive; der nächste Sprint folgt direkt.",
+  "mangel": "",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ein Sprint ist eine Iteration mit fester Timebox von maximal einem Monat, in der das Scrum Team Einträge aus dem Product Backlog zu einem nutzbaren Inkrement umsetzt, ausgerichtet auf ein Sprint-Ziel. Er umfasst Sprint Planning, Daily Scrums, Review und Retrospektive."
+   },
+   {
+    "art": "richtig",
+    "a": "Das ist ein fester kurzer Arbeitsabschnitt, meistens zwei Wochen, in dem das Team ein paar ausgewählte Aufgaben fertig macht, sodass am Ende etwas Funktionierendes da ist, das man zeigen kann. Vorher wird geplant, danach schaut man, was gut lief, und dann geht gleich der nächste los."
+   },
+   {
+    "art": "richtig",
+    "a": "Timebox 1-4 Wochen, gleiche Länge; Sprint-Ziel; Aufgaben aus Product Backlog ins Sprint Backlog; Ergebnis: nutzbares Inkrement; Planning, Daily, Review, Retro; danach direkt nächster Sprint"
+   },
+   {
+    "art": "halb",
+    "a": "Ein Sprint ist eine Phase in Scrum, in der das Team an seinen Aufgaben arbeitet."
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Sprint ist das tägliche 15-minütige Treffen, in dem jeder sagt, was er gestern gemacht hat und heute vorhat."
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Sprint ist eine Endphase mit Überstunden, in der das Team kurz vor der Deadline möglichst schnell alles fertigstellt; er dauert so lange, bis alle Aufgaben erledigt sind."
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Sprint ist eine Timebox, in der der Scrum Master das Product Backlog abarbeitet und deren Länge verlängert wird, bis das Inkrement vollständig ist."
+   }
+  ]
+ },
+ "M01-401": {
+  "blind": "Richtig: Optionen 0, 1, 2, 4 (begrenzte Ressourcen, Einmaligkeit, zeitliche Begrenzung, projektspezifische Organisation).",
+  "mangel": "",
+  "antworten": [],
+  "optionen": [
+   "0 richtig: finanzielle, personelle und andere Begrenzungen nennt DIN 69901.",
+   "1 richtig: Einmaligkeit der Bedingungen ist das Kernmerkmal.",
+   "2 richtig: zeitliche Begrenzung.",
+   "3 falsch: Projekte sind typischerweise komplex und Teamarbeit.",
+   "4 richtig: projektspezifische Organisation.",
+   "5 falsch: widerspricht der zeitlichen Begrenzung."
+  ]
+ },
+ "M01-462": {
+  "blind": "Lücke 1: FEZ; Lücke 2: den Nachfolger; Lücke 3: Gesamtpuffer.",
+  "mangel": "",
+  "antworten": []
+ },
+ "M01-484": {
+  "blind": "Lücke 1: 3 (Arbeitstage 14-16); Lücke 2: 20 (Tag 1 bis Ende Tag 20).",
+  "mangel": "",
+  "antworten": []
+ },
+ "M01-505": {
+  "blind": "[1] FAZ; [2] Dauer; [3] SAZ; [4] 0.",
+  "mangel": "",
+  "antworten": []
+ },
+ "M01-551": {
+  "blind": "Geschäftsführerin: Eng managen; Betriebsrat: Zufriedenstellen; Sachbearbeiterinnen: Informieren / einbinden; Lieferant: Beobachten.",
+  "mangel": "",
+  "antworten": []
+ },
+ "M01-552": {
+  "blind": "Klimaanlage ausgefallen (41 Grad, Abschaltung ab 45): Sofort selbst erledigen (wichtig und dringend). Backup-Strategie bis 30. November: Terminieren / einplanen (wichtig, nicht dringend). Toner leer in Raum 3: Delegieren (dringend, wenig wichtig). 600 Werbe-Newsletter sortieren: Weglassen / Papierkorb (weder wichtig noch dringend).",
+  "mangel": "",
+  "antworten": []
+ },
+ "M01-700": {
+  "blind": "Richtig sind: formales Änderungsverfahren; Phasen nacheinander; Anforderungen zu Beginn vollständig erhoben und festgeschrieben.",
+  "mangel": "",
+  "antworten": [],
+  "optionen": [
+   "Formales Änderungsverfahren: richtig, Änderungen an festgeschriebenen Anforderungen laufen über Change Requests.",
+   "Lieferung alle zwei bis vier Wochen: falsch, das ist Scrum (Sprints).",
+   "Auftraggeber nicht einbezogen: falsch, es gibt Meilensteine, Phasenabnahmen und Änderungsanträge.",
+   "Phasen nacheinander: richtig, Kernmerkmal.",
+   "Reihenfolge je Abschnitt neu: falsch, das ist agile Sprint-Planung.",
+   "Anforderungen zu Beginn festgeschrieben: richtig, Lasten-/Pflichtenheft."
+  ]
+ },
+ "M01-705": {
+  "blind": "Richtig sind: jede Meldung erfasst und nachvollziehbar; Eskalation an höhere Stufe; Priorisierung nach Dringlichkeit und Auswirkung.",
+  "mangel": "",
+  "antworten": [],
+  "optionen": [
+   "Löschen gelöster Meldungen: falsch, sie werden geschlossen und dienen als Wissensbasis und Nachweis.",
+   "Erfassen und nachvollziehen: richtig.",
+   "Weitergabe an höhere Stufe: richtig, funktionale Eskalation.",
+   "Einstufung steuert Reihenfolge: richtig, Priorität aus Dringlichkeit und Auswirkung.",
+   "Stets nach Eingang: falsch, die Priorität entscheidet.",
+   "1st Level für Tiefenanalyse und Quellcode: falsch, das ist 2nd/3rd Level."
+  ]
+ },
+ "M02-308": {
+  "blind": "Sachebene: Der Berater greift die gemeldete Tatsache auf und klärt weitere Fakten.",
+  "mangel": "",
+  "antworten": [],
+  "optionen": [
+   "Beziehungsebene: falsch, er reagiert nicht auf einen Vorwurf.",
+   "Selbstoffenbarung: falsch, er geht nicht auf den Stress ein.",
+   "Sachebene: richtig, er fragt nach Fehlermeldung und Zeitpunkt.",
+   "Appellebene: falsch, er sagt nichts zu; die Option widerspricht der zitierten Antwort."
+  ]
+ },
+ "M03-203": {
+  "blind": "FAT32: wird von Windows, macOS und praktisch jedem Autoradio gelesen und beschrieben; die 4-GB-Grenze stört nicht.",
+  "mangel": "",
+  "antworten": [],
+  "optionen": [
+   "Ext4: falsch, Windows, macOS und Autoradios unterstützen es nicht nativ.",
+   "FAT32: richtig, höchste Kompatibilität, Dateien unter 4 GB.",
+   "HFS+: falsch, Windows und Autoradios lesen es nicht nativ.",
+   "NTFS: falsch, macOS liest nur, Autoradios meist gar nicht."
+  ]
+ },
+ "M03-903": {
+  "blind": "USB4 verlangt von Hosts wie Notebooks nur 20 Gbit/s; 40 und 80 Gbit/s sind optional. Das Notebook kann also auf 20 Gbit/s beschränkt sein.",
+  "mangel": "",
+  "antworten": [],
+  "optionen": [
+   "10-Gbit/s-Grenze: falsch, USB4 beginnt bei 20 Gbit/s, Kabelbündelung gibt es so nicht.",
+   "Mindestrate 20 Gbit/s, mehr optional: richtig.",
+   "Zertifizierung garantiert 40 Gbit/s: falsch, 40 ist beim Host optional.",
+   "Nur Kabellänge: falsch, Host, Dock und Kabel bestimmen gemeinsam die Rate."
+  ]
+ },
+ "M04-111": {
+  "blind": "Bei jedem Geldabheben wird auch die PIN geprüft (include); der Kontoauszug kann zusätzlich gedruckt werden (extend).",
+  "mangel": "Angabe fehlt (gering): Beim extend wird nicht genannt, mit welchem Use-Case 'Kontoauszug drucken' verbunden ist ('ist mit extend verbunden'); gemeint ist offenbar 'Geld abheben'.",
+  "antworten": [],
+  "optionen": [
+   "Beide Pflicht: falsch, extend ist optional bzw. an eine Bedingung geknüpft.",
+   "PIN immer, Auszug zusätzlich möglich: richtig.",
+   "PIN optional, Auszug Pflicht: falsch, include und extend vertauscht.",
+   "Beide optional: falsch, include ist verpflichtend."
+  ]
+ },
+ "M04-583": {
+  "blind": "Der Client erhält kein DHCP-Angebot (APIPA-Adresse bleibt): Kabel, Switchport, VLAN, DHCP-Relay und DHCP-Server inklusive Adressbereich prüfen.",
+  "mangel": "",
+  "antworten": [],
+  "optionen": [
+   "DNS ausgefallen: falsch, DHCP braucht kein DNS.",
+   "Subnetzmaske falsch: falsch, die /16-Maske gehört zu APIPA und blockiert /renew nicht.",
+   "Kein Angebot: richtig.",
+   "Lease noch gültig: falsch, 169.254.x.x ist keine Lease, und /release wurde ausgeführt."
+  ]
+ },
+ "M04-985": {
+  "blind": "1: mkdir -p /home/user/projekt  2: mv bericht.txt /home/user/projekt/  3: grep \"ERROR\" /var/log/syslog",
+  "mangel": "",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "mkdir --parents /home/user/projekt/",
+     "mv ./bericht.txt /home/user/projekt/",
+     "grep ERROR /var/log/syslog"
+    ]
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "mkdir -p \"/home/user/projekt\"",
+     "mv bericht.txt /home/user/projekt",
+     "grep 'ERROR' /var/log/syslog"
+    ]
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "sudo mkdir -p /home/user/projekt",
+     "mv -i bericht.txt /home/user/projekt/bericht.txt",
+     "cat /var/log/syslog | grep \"ERROR\""
+    ]
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "mkdir /home/user/projekt",
+     "cp bericht.txt /home/user/projekt/",
+     "grep /var/log/syslog \"ERROR\""
+    ]
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "touch /home/user/projekt",
+     "mv /home/user/projekt/ bericht.txt",
+     "find /var/log/syslog -name \"ERROR\""
+    ]
+   }
+  ]
+ },
+ "M06-010": {
+  "blind": "Lücke 1: Medientypen. Lücke 2: offsite (an einem anderen Standort).",
+  "mangel": "",
+  "antworten": []
+ },
+ "M06-018": {
+  "blind": "200 GB: Di 20 + Mi 40 + Do 60 + Fr 80 = 200 GB (Annahme wie üblich: die täglichen 20 GB überschneiden sich nicht; die Vollsicherung zählt nicht mit).",
+  "mangel": "",
+  "antworten": [],
+  "optionen": [
+   "380 GB: falsch, entspricht Vollsicherung 300 + 80 inkrementell.",
+   "500 GB: falsch, Vollsicherung 300 + 200; gefragt sind nur Di bis Fr.",
+   "80 GB: falsch, Summe inkrementeller Sicherungen.",
+   "200 GB: richtig."
+  ]
+ },
+ "M06-102": {
+  "blind": "Integrität: Der Betrag wird unterwegs unbefugt verändert.",
+  "mangel": "",
+  "antworten": [],
+  "optionen": [
+   "Authentizität: falsch; betrifft die Echtheit von Absender/Urheber, gefragt ist nach der Änderung des Inhalts.",
+   "Vertraulichkeit: falsch; sie betrifft unbefugte Kenntnisnahme, das Schadensereignis ist die Änderung.",
+   "Integrität: richtig; die Daten sind nicht mehr unverändert und korrekt.",
+   "Verfügbarkeit: falsch; die Daten bleiben nutzbar."
+  ]
+ },
+ "M06-104": {
+  "blind": "Firewall: technisch; Passwortrichtlinie: organisatorisch; Schulungen/Awareness: organisatorisch; Festplattenverschlüsselung: technisch; Vertretungsregelung: organisatorisch; Zutrittskarte RFID: technisch.",
+  "mangel": "",
+  "antworten": []
+ },
+ "M06-306": {
+  "blind": "Role-Based Access Control (RBAC): Rechte hängen an Rollen.",
+  "mangel": "",
+  "antworten": [],
+  "optionen": [
+   "RBAC: richtig; Berechtigungen werden Funktionen zugewiesen und über die Rolle geerbt.",
+   "DAC: falsch; der Eigentümer einer Ressource vergibt die Rechte nach eigenem Ermessen.",
+   "ABAC: falsch; Entscheidung anhand von Attributen und Regeln (Ort, Zeit usw.), hier ist von Funktionen/Rollen die Rede.",
+   "MAC: falsch; zentrale Sicherheitsstufen/Labels, nicht veränderbar durch Nutzer."
+  ]
+ },
+ "M06-310": {
+  "blind": "Lücke 1: Pretexting.",
+  "mangel": "",
+  "antworten": []
+ },
+ "M06-461": {
+  "blind": "Lücke 1: symmetrischen; Lücke 2: dem Schlüsselaustausch; Lücke 3: asymmetrischen.",
+  "mangel": "",
+  "antworten": []
+ },
+ "M06-624": {
+  "blind": "Schritt 1: VPN-Zugang (Remote Access) auf der Firewall, Freigabe nur durch den Tunnel (Option Index 2). Schritt 2: verschlüsselt die Daten und prüft die Gegenstelle, Schutz vor Mitlesen und unbemerkter Änderung (Option Index 2).",
+  "mangel": "",
+  "antworten": []
+ },
+ "M06-628": {
+  "blind": "Asymmetrische Verfahren sind für große Datenmengen zu langsam; sie sichern den Schlüsselaustausch, die Daten werden symmetrisch (AES) verschlüsselt.",
+  "mangel": "",
+  "antworten": [],
+  "optionen": [
+   "Kein Zertifikat nötig: falsch; der Sitzungsschlüssel weist den Server nicht aus, das tut das Zertifikat.",
+   "Zu langsam, Schlüsselaustausch asymmetrisch, Daten AES: richtig.",
+   "Asymmetrisch unsicher, Daten asymmetrisch: falsch; Rollen vertauscht und Begründung falsch.",
+   "Privater Schlüssel unbekannt, jede Nachricht zusätzlich symmetrisch: falsch; der Browser braucht den privaten Schlüssel nicht, und es wird nicht doppelt verschlüsselt."
+  ]
+ },
+ "M07-050": {
+  "blind": "Protokoll mit Vermerk fehlender Kabelkanal -> Abnahme wirksam, Gefahrenübergang, Nachbesserungsanspruch bleibt (Vorbehalt). Acht Wochen produktiv ohne Rüge -> stillschweigende Abnahme, Verjährung läuft, für bekannte Mängel entfällt die Nacherfüllung. Frist zur Abnahme verstrichen -> fiktive Abnahme, Vergütung fällig (§ 640 Abs. 2 BGB). Hälfte der Dosen ohne Signal, Unterschrift verweigert -> Abnahme zu Recht verweigert, keine Fälligkeit, Leistungspflicht bleibt. Mangel nach einem Jahr -> Gewährleistungsanspruch besteht, Beweislast beim Auftraggeber. (Notarielle Beurkundung bleibt ungenutzt.)",
+  "mangel": "",
+  "antworten": []
+ },
+ "M07-702": {
+  "blind": "1. Ware unverzüglich prüfen (§ 377 HGB); 2. Mangel unverzüglich rügen; 3. Nacherfüllung mit angemessener Frist verlangen; 4. nach Fristablauf prüfen, ob behoben; 5. sonst Rücktritt, Minderung oder Schadensersatz.",
+  "mangel": "",
+  "antworten": []
+ },
+ "M07-760": {
+  "blind": "Absolute Abweichung = Istkosten - Sollkosten (EUR, mit Vorzeichen). Prozentual = (Istkosten - Sollkosten) / Sollkosten * 100, kaufmännisch auf 1 Nachkommastelle (%). Beispiel: Soll 24000, Ist 25500: +1500 EUR, +6,3 %. Skriptprüfung: 9 von 585 Kombinationen liegen exakt auf x,x5 (Rundungsgrenze).",
+  "mangel": "",
+  "antworten": []
+ },
+ "M08-607": {
+  "blind": "Interessen Jugendliche/Azubis bei Ausbildungsfragen: JAV. Mitbestimmung soziale Angelegenheiten: Betriebsrat. Bezahlte Freistellung für Gremienarbeit: Betriebsrat und JAV (§§ 37 Abs. 2, 65 BetrVG). Betriebsvereinbarungen: Betriebsrat. Anhörung vor Kündigungen: Betriebsrat. Berufsbildungsmaßnahmen beim BR beantragen (§ 70): JAV.",
+  "mangel": "",
+  "antworten": []
+ },
+ "M04-052": {
+  "blind": "1) ping 127.0.0.1  2) ping 192.168.10.1  3) nslookup www.example.com  4) tracert 8.8.8.8",
+  "mangel": "",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "ping localhost",
+     "ping -n 4 192.168.10.1",
+     "nslookup www.example.com",
+     "tracert -d 8.8.8.8"
+    ]
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ping ::1",
+     "ping -t 192.168.10.1",
+     "Resolve-DnsName www.example.com",
+     "pathping 8.8.8.8"
+    ]
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "PING 127.0.0.1",
+     "Test-Connection 192.168.10.1",
+     "Resolve-DnsName -Name www.example.com",
+     "Test-NetConnection 8.8.8.8 -TraceRoute"
+    ]
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ipconfig 127.0.0.1",
+     "ipconfig /all",
+     "ipconfig /flushdns",
+     "route print"
+    ]
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ping 192.168.10.1",
+     "ping 127.0.0.1",
+     "ipconfig /displaydns",
+     "traceroute 8.8.8.8"
+    ]
+   }
+  ]
+ },
+ "M04-992": {
+  "blind": "v6 = 2001:db8::a1; m6 = Optionen 0 und 2 (Global-Unicast-Bereich/Dokumentationspräfix, 128 Bit). mac = 00:1B:44:11:3A:B7; mm = Optionen 0 und 2 (48 Bit, erste 24 Bit = Hersteller/OUI).",
+  "mangel": "",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "v6": "2001:DB8::A1",
+      "m6": [
+       0,
+       2
+      ],
+      "mac": "00:1b:44:11:3a:b7",
+      "mm": [
+       0,
+       2
+      ]
+     }
+    }
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "v6": "2001:db8::a1",
+      "m6": [
+       2,
+       0
+      ],
+      "mac": "00:1B:44:11:3A:B7",
+      "mm": [
+       2,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "v6": " 2001:Db8::a1 ",
+      "m6": [
+       0,
+       2
+      ],
+      "mac": " 00:1B:44:11:3a:b7 ",
+      "mm": [
+       0,
+       2
+      ]
+     }
+    }
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "v6": "2001:db8::a1::",
+      "m6": [
+       1,
+       2
+      ],
+      "mac": "00-1B-44-11-3A-B7",
+      "mm": [
+       0,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "v6": "2001:db8::a100",
+      "m6": [
+       0
+      ],
+      "mac": "00:1B:44:11:3A",
+      "mm": [
+       0,
+       1,
+       2
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "M04-114": {
+  "blind": "Open Source (Odoo/Linux): Vorteile: keine bzw. geringe Lizenzkosten; Quellcode offen und anpassbar (weniger Herstellerabhängigkeit). Nachteile: Support nicht garantiert bzw. muss eingekauft werden; hoher Eigenaufwand und Know-how für Anpassung, Betrieb und Updates.\nProprietär (SAP): Vorteile: Herstellersupport mit SLA und regelmäßigen Updates; ausgereift, großer Funktionsumfang, viele Partner und Fachkräfte. Nachteile: hohe Lizenz- und Wartungskosten; Vendor-Lock-in, Quellcode nicht einsehbar, komplexe und teure Einführung.",
+  "mangel": "",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Keine bzw. geringe Lizenzkosten",
+     "Quelloffener Code, frei anpassbar",
+     "Kein garantierter Herstellersupport, Support muss extern eingekauft werden",
+     "Hoher interner Know-how-Bedarf für Betrieb und Anpassung",
+     "Herstellersupport mit vertraglich zugesicherten SLA",
+     "Ausgereifte Software mit großem Funktionsumfang und regelmäßigen Updates",
+     "Hohe Lizenz- und Wartungskosten",
+     "Vendor-Lock-in, starke Abhängigkeit vom Hersteller"
+    ]
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Man muss keine Lizenz bezahlen",
+     "Man kann selber reinschauen und das Programm so umbauen, wie die Firma es braucht",
+     "Wenn was nicht geht, ist kein Hersteller da, der helfen muss",
+     "Die eigenen Leute müssen sich viel selber beibringen",
+     "Man hat eine Hotline, die bei Problemen hilft",
+     "Das läuft bei vielen Firmen und ist gut erprobt",
+     "Es ist richtig teuer",
+     "Man kommt schwer wieder davon weg"
+    ]
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Lizenzkosten niedrig",
+     "Anpassbarkeit (Quellcode offen)",
+     "Support unsicher",
+     "Know-how intern nötig",
+     "Herstellersupport, SLA",
+     "Funktionsumfang, erprobt",
+     "hohe Kosten",
+     "Vendor-Lock-in"
+    ]
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Keine Lizenzkosten",
+     "Quellcode anpassbar",
+     "Kein garantierter Support",
+     "Hoher Einarbeitungsaufwand",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Herstellersupport mit SLA",
+     "Hohe Rechtssicherheit durch Herstellergarantie",
+     "Hohe Lizenzkosten",
+     "Vendor-Lock-in",
+     "Keine Lizenzkosten",
+     "Quellcode frei anpassbar",
+     "Kein garantierter Support",
+     "Eigenes Know-how für Quellcode nötig"
+    ]
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Völlig kostenlos, auch Einführung, Schulung und Betrieb",
+     "Keine Wartung nötig",
+     "Darf nicht gewerblich genutzt werden",
+     "Es gibt niemals Updates",
+     "Keine Schulungskosten",
+     "Quellcode darf frei verändert werden",
+     "Man darf sie nur privat nutzen",
+     "Kein Support möglich"
+    ]
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Open Source hat hohe Lizenzgebühren je Nutzer",
+     "Der Quellcode ist bei Open Source geheim",
+     "Vendor-Lock-in ist bei Open Source am größten",
+     "Copyleft verbietet die Anpassung",
+     "Proprietäre Software hat keine Lizenzkosten",
+     "Bei SAP ist der Quellcode frei unter GPL",
+     "SLA sind bei proprietärer Software verboten",
+     "Proprietäre Software ist immer Freeware"
+    ]
+   }
+  ]
+ },
+ "M04-983": {
+  "blind": "1) pwd  2) cd /var/log  3) ls -l",
+  "mangel": "",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "pwd",
+     "cd /var/log/",
+     "ls -la"
+    ]
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "pwd -P",
+     "cd  /var/log",
+     "ls -lh"
+    ]
+   },
+   {
+    "art": "richtig",
+    "a": [
+     " pwd ",
+     "cd ../../var/log",
+     "ll"
+    ]
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "cd",
+     "cd var/log",
+     "ls"
+    ]
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "whoami",
+     "ls /var/log",
+     "ls -a"
+    ]
+   }
+  ]
+ },
+ "M04-987": {
+  "blind": "1) ps aux  2) kill -9 4532  3) systemctl status ssh (Debian/Ubuntu) bzw. sshd (RHEL)",
+  "mangel": "",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "ps -ef",
+     "kill -KILL 4532",
+     "systemctl status sshd"
+    ]
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ps -eF",
+     "kill -SIGKILL 4532",
+     "systemctl status ssh.service"
+    ]
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "sudo ps auxf",
+     "sudo kill -s KILL 4532",
+     "sudo systemctl status sshd.service"
+    ]
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ps",
+     "kill 4532",
+     "systemctl start ssh"
+    ]
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ls -la",
+     "kill -15 4532",
+     "systemctl restart sshd"
+    ]
+   }
+  ]
+ },
+ "M06-045": {
+  "blind": "Nettokapazität (6-2)*4 TB = 16 TB; 2 Platten dürfen ausfallen.",
+  "mangel": "",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "16",
+     "2"
+    ]
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "16,0",
+     "zwei"
+    ]
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "sechzehn",
+     "2 (beliebige)"
+    ]
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "20",
+     "1"
+    ]
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "12",
+     "3"
+    ]
+   }
+  ]
+ },
+ "M06-092": {
+  "blind": "RAID 5: 4 Platten; RAID 10: 6 Platten; 2 Platten mehr; 240 EUR Mehrkosten.",
+  "mangel": "",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "4",
+     "6",
+     "2",
+     "240"
+    ]
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "vier",
+     "sechs",
+     "zwei",
+     "240,00"
+    ]
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "4 ",
+     "6 ",
+     "2 ",
+     "240 "
+    ]
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "3",
+     "6",
+     "3",
+     "360"
+    ]
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "4",
+     "8",
+     "4",
+     "480"
+    ]
+   }
+  ]
+ },
+ "M04-235": {
+  "blind": "Individualsoftware. Begründung: selbst entwickeltes Messverfahren und kein Programm am Markt kann die Messdaten auswerten (zusätzlich: zwölf Monate reichen für eine Entwicklung). Nachteil: höhere Kosten (Alternativen: lange Entwicklungszeit, Abhängigkeit vom Entwickler, Anfangsfehler).",
+  "mangel": "",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ich wähle Individualsoftware. Die GmbH nutzt ein selbst entwickeltes Messverfahren, und am Markt gibt es keine Standardsoftware, die diese Messdaten auswerten kann. Nachteil sind die höheren Entwicklungskosten."
+   },
+   {
+    "art": "richtig",
+    "a": "Die sollten sich das Programm extra schreiben lassen. Die messen ja auf ihre eigene Art und es gibt nichts Fertiges zu kaufen, das die Daten versteht. Blöd ist, dass das viel teurer wird."
+   },
+   {
+    "art": "richtig",
+    "a": "Individualsoftware; eigenes Messverfahren; kein Produkt am Markt; Nachteil: hohe Kosten"
+   },
+   {
+    "art": "halb",
+    "a": "Individualsoftware, weil es kein passendes Programm am Markt gibt."
+   },
+   {
+    "art": "falsch",
+    "a": "Standardsoftware, weil sie in zwölf Monaten schneller eingeführt ist und am Markt erprobt ist. Ein Nachteil ist die geringe Anpassbarkeit."
+   },
+   {
+    "art": "falsch",
+    "a": "Individualsoftware, weil sie billiger und sofort verfügbar ist. Nachteil: Sie lässt sich nicht an das Messverfahren anpassen."
+   },
+   {
+    "art": "falsch",
+    "a": "Individualsoftware ist eine fertige Software von der Stange für den Massenmarkt. Sie passt zum eigenen Messverfahren, da kein Programm am Markt existiert; Nachteil sind die geringen Stückkosten."
+   }
+  ]
+ },
+ "M03-311": {
+  "blind": "Beschaffung → Produktion → Absatz; unterstützt durch Unterstützungsprozesse (z. B. Verwaltung, Personal, IT).",
+  "mangel": "Lücke 4 ist offen: Unterstützungsprozesse, Supportprozesse, Querschnittsfunktionen, Verwaltung/Personal/IT sind alle vertretbar (ebenso Einkauf/Fertigung/Vertrieb in 1-3); nur mit breiter Synonymliste fair bewertbar.",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Beschaffung",
+     "Produktion",
+     "Absatz",
+     "Unterstützungsprozesse"
+    ]
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Einkauf",
+     "Fertigung",
+     "Vertrieb",
+     "Supportprozesse"
+    ]
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Materialbeschaffung",
+     "Herstellung",
+     "Verkauf",
+     "Querschnittsfunktionen"
+    ]
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Absatz",
+     "Produktion",
+     "Beschaffung",
+     "Kernprozesse"
+    ]
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Produktion",
+     "Beschaffung",
+     "Absatz",
+     "Kunden"
+    ]
+   }
+  ]
+ },
+ "M07-608": {
+  "blind": "Mission (Zweck heute): Wir verarbeiten Fisch in hoher Qualität und versorgen Kunden zuverlässig mit sicheren Lebensmitteln. Vision (Zukunftsbild): Bis 2035 führender nachhaltiger Fischverarbeiter Norddeutschlands. Leitbild (Werte/Grundsätze): Qualität, Verantwortung für Meere und Umwelt, fairer Umgang mit Mitarbeitern und Lieferanten. Ökologisches Ziel: bis 2030 100 % Rohware aus zertifiziert nachhaltigem Fang (MSC/ASC). Soziales Ziel: Arbeitsunfälle bis 2028 um 30 % senken.",
+  "mangel": "",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Mission: Wir stellen hochwertige Fischprodukte her und versorgen unsere Kunden zuverlässig. Vision: Wir wollen bis 2035 der nachhaltigste Fischverarbeiter Norddeutschlands sein. Leitbild: Wir handeln nach den Werten Qualität, Verantwortung und Fairness gegenüber Kunden, Mitarbeitern und Umwelt. Ökologisches Ziel: Senkung des Wasserverbrauchs um 20 % bis 2028. Soziales Ziel: Bis 2027 erhalten alle Mitarbeiter jährlich mindestens eine Weiterbildung."
+   },
+   {
+    "art": "richtig",
+    "a": "Mission ist, was wir jetzt tun: guten und sicheren Fisch für die Leute machen. Vision ist, wo wir hinwollen: in zehn Jahren die Firma sein, bei der jeder an nachhaltigen Fisch denkt. Leitbild: Wir gehen ehrlich und respektvoll miteinander um und achten auf das Meer. Umwelt: bis 2030 nur noch Fisch aus nachhaltigem Fang. Soziales: bis nächstes Jahr 30 % weniger Arbeitsunfälle."
+   },
+   {
+    "art": "richtig",
+    "a": "Mission: hochwertige, sichere Fischprodukte liefern. Vision: 2035 nachhaltigster Verarbeiter der Region. Leitbild: Qualität, Fairness, Verantwortung. Ökologisch: CO2 -30 % bis 2030. Sozial: Ausbildungsquote 8 % bis 2028."
+   },
+   {
+    "art": "halb",
+    "a": "Mission: Wir liefern hochwertige Fischprodukte. Vision: Wir wollen Marktführer für nachhaltigen Fisch werden. Ziel: 20 % weniger Verpackungsmüll bis 2028."
+   },
+   {
+    "art": "falsch",
+    "a": "Mission: Wir wollen 2035 Weltmarktführer sein. Vision: Wir verarbeiten heute täglich Fisch. Leitbild: Umsatz 5 Mio. EUR. Ökologisches Ziel: faire Löhne. Soziales Ziel: weniger CO2."
+   },
+   {
+    "art": "falsch",
+    "a": "Mission, Vision und Leitbild sind die Quartalszahlen der Firma: Gewinn +10 %, Kosten -5 %. Nachhaltig heißt, dass der Gewinn dauerhaft steigt, ökologisch also mehr Umsatz und sozial höhere Dividenden."
+   },
+   {
+    "art": "falsch",
+    "a": "Die Mission ist das Zukunftsbild, die Vision ist der heutige Unternehmenszweck und das Leitbild ist ein gesetzlich vorgeschriebener Jahresabschluss. Ökologisches Ziel: Arbeitsschutz. Soziales Ziel: Energie sparen."
+   }
+  ]
+ },
+ "M01-903": {
+  "blind": "A: FAZ 0, FEZ 2, GP 0; B: FAZ 2, FEZ 6, GP 1; C: FAZ 2, FEZ 8, GP 0; D: FAZ 6, FEZ 9, GP 1; E: FAZ 8, FEZ 10, GP 0; F: FAZ 10, FEZ 11, GP 0. Kritischer Pfad A-C-E-F, neue Projektdauer 11 Tage (vorher 10).",
+  "mangel": ""
+ }
+}

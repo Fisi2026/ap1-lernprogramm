@@ -1,0 +1,318 @@
+{
+ "M04-503": {
+  "blind": "Zeile 4 'ergebnis = 5': wird immer 5, nie 10; richtig ergebnis = ergebnis + 1.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-504": {
+  "blind": "Zeile 3: -n ist unter Linux numerische Ausgabe, die Anzahl ist -c 4.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-506": {
+  "blind": "Zeile 5: /27 ist 255.255.255.224, nicht .128.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-514": {
+  "blind": "Zeile 3: .255 ist die Broadcastadresse im /24, kein Gateway.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-515": {
+  "blind": "Zeile 4: .0 ist die Netzadresse; erster Host .1.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-538": {
+  "blind": "3 Bits; /27 (255.255.255.224); 30 Hosts; .0, .32, .64, .96.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-562": {
+  "blind": "1 Rechteck Entitaet, 2 Ellipse Attribut, 3 Raute Beziehung.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-570": {
+  "blind": "Option 1: Discover ist Broadcast, Router leiten ihn nicht weiter (Relay noetig).",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der Client hat noch keine Adresse und ruft per Broadcast an 255.255.255.255, den die Schicht-3-Grenze des VLAN 10 ohne Relay nicht überschreitet.",
+   "Falsch: Discover wird nicht gezielt an das Gateway adressiert, sondern als Broadcast gesendet, und ein Gateway verwirft DHCP auch nicht grundsätzlich.",
+   "Falsch: Die Weiterleitung von UDP-Port 67 hängt nicht von DNS-Einträgen ab, denn ein Switch prüft zum Transport keine Namensauflösung.",
+   "Falsch: Für den Discover braucht der Client keine Server-MAC, weil der Rahmen an die Broadcast-Adresse FF:FF:FF:FF:FF:FF geht."
+  ],
+  "grund": ""
+ },
+ "M04-579": {
+  "blind": "Option 1: Uplink Richtung Server/Relay ist trusted.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Über den Uplink treffen die echten Offer- und Ack-Nachrichten vom Server bzw. Relay ein, und nur vertrauenswürdige Ports dürfen solche Antworten annehmen.",
+   "Falsch: An Drucker- und Messrechner-Ports sitzen Clients; wären sie trusted, könnte ein dort angeschlossener fremder DHCP-Server unbemerkt Adressen verteilen.",
+   "Falsch: Der Trust-Status wird statisch konfiguriert, und ein Discover kommt von einem Client-Port, der gerade nicht vertraut werden darf.",
+   "Falsch: Trusted gilt nur für den einzelnen Port und schaltet das Snooping nicht ab; ohne einen solchen Port würden auch legitime Antworten verworfen."
+  ],
+  "grund": ""
+ },
+ "M04-585": {
+  "blind": "Option 1: Anwendungsschicht, Transport UDP 67/68.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: DHCP ist ein Anwendungsprotokoll, das eigene Nachrichten wie Discover und Offer definiert und UDP mit den Ports 67 und 68 als Transport nutzt.",
+   "Falsch: Dass DHCP IP-Adressen verteilt, beschreibt nur den Inhalt; auf Schicht 3 arbeiten IP und Router, DHCP setzt darauf über UDP auf.",
+   "Falsch: Die Client-MAC steht zwar als Feld in der Nachricht, der Rahmenaustausch auf Schicht 2 wird aber von Ethernet und nicht von DHCP geregelt.",
+   "Falsch: Die Ports 67 und 68 gehören zum Transportprotokoll UDP; DHCP ist dessen Nutzer und liegt deshalb in der Anwendungsschicht darüber."
+  ],
+  "grund": ""
+ },
+ "M04-587": {
+  "blind": "1 wahr: DHCPv6 nutzt UDP 546 (Client) und 547 (Server/Relay).\n2 wahr: Stateful DHCPv6 führt Bindings (Zuordnung Client-DUID/IAID zu Adresse).\n3 wahr: Das Router Advertisement liefert in der Prefix Information Option das Präfix.\n4 falsch: IPv6 kennt keinen Broadcast; der Client nutzt Multicast ff02::1:2.\n5 falsch: Bei SLAAC bildet der Client seine Adresse selbst aus Präfix und Interface-ID; der Router führt keine Tabelle.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-588": {
+  "blind": "Option 1: Server muss unter gleicher Adresse erreichbar sein.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Freigaben, DNS-Einträge und Verknüpfungen zeigen auf den Server, deshalb darf seine Adresse nicht wechseln, während ein Client nur selbst Verbindungen aufbaut.",
+   "Falsch: Ob eine Adresse manuell oder per DHCP vergeben wurde, ändert nichts an der Datenrate, denn die hängt von Leitung und Netzwerkkarte ab.",
+   "Falsch: DHCP ist ein offener Standard und versorgt auch Linux-Rechner, Drucker, Telefone und Smartphones mit Adressen.",
+   "Falsch: Keine Datenschutzregel verbietet feste Adressen an Arbeitsplätzen; DHCP wird dort wegen des geringeren Pflegeaufwands gewählt."
+  ],
+  "grund": ""
+ },
+ "M04-594": {
+  "blind": "Schritt 1: Rogue-DHCP; Schritt 2: DHCP-Snooping.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-701": {
+  "blind": "1 Start/Ende, 2 Eingabe/Ausgabe (Parallelogramm), 3 Anweisung, 4 Verzweigung.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-731": {
+  "blind": "Option 1: Aufgabe effizient unterstuetzen.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Aufgabenangemessenheit verlangt, dass Funktionen und Dialogschritte zur Arbeitsaufgabe passen und keinen überflüssigen Aufwand erzeugen.",
+   "Falsch: Verständliche Erläuterungen gehören zur Selbstbeschreibungsfähigkeit, und lange Hilfetexte am Rand verursachen eher zusätzlichen Leseaufwand.",
+   "Falsch: Die Norm fordert keine pixelgleiche Darstellung auf allen Geräten; einheitliches Verhalten ist ein Thema der Erwartungskonformität.",
+   "Falsch: Das Abfangen von Eingabefehlern gehört zur Robustheit bzw. Fehlertoleranz, und gesperrte Felder würden die Erledigung der Aufgabe blockieren."
+  ],
+  "grund": ""
+ },
+ "M04-802": {
+  "blind": "Gabelung, zwei Aktionen, Vereinigung, Einweisung, Ende.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-803": {
+  "blind": "Entscheidung [richtig] Startseite, Ende; [falsch] Fehlermeldung, zurueck zur Zusammenfuehrung.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-804": {
+  "blind": "Rechnung(nummer, datum, summeBerechnen), Position(menge, einzelpreis), Komposition 1 zu 1..*, Kunde 1 zu 0..*.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-018": {
+  "blind": "20+40+60+80 = 200 GB.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Jede differenzielle Sicherung enthält alles seit Montag, also 20, 40, 60 und 80 GB, zusammen 200 GB.",
+   "Falsch: 380 GB ergeben sich aus 300 GB Vollsicherung plus viermal 20 GB, also aus einem inkrementellen Verfahren samt Vollsicherung.",
+   "Falsch: 80 GB wäre die Summe von vier inkrementellen Sicherungen zu je 20 GB oder nur die Freitagssicherung, nicht die Summe der differenziellen.",
+   "Falsch: 500 GB zählt die 300 GB der Montags-Vollsicherung zu den 200 GB hinzu, gefragt sind aber nur die Tagessicherungen Dienstag bis Freitag."
+  ],
+  "grund": ""
+ },
+ "M06-102": {
+  "blind": "Integritaet.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der Betrag wird unbefugt verändert, die Daten kommen nicht so an, wie sie gesendet wurden, und genau das schützt die Integrität.",
+   "Falsch: Die Rechnung erreicht den Empfänger und kann geöffnet werden, ein Ausfall von Dienst oder Daten liegt also nicht vor.",
+   "Falsch: Vertraulichkeit wäre verletzt, wenn jemand die Rechnung unbefugt liest; der Schaden im Fall entsteht durch das Ändern des Betrags.",
+   "Falsch: Authentizität fragt, ob der Absender echt ist; hier stammt die Rechnung vom richtigen Absender und wurde unterwegs inhaltlich manipuliert."
+  ],
+  "grund": ""
+ },
+ "M06-104": {
+  "blind": "technisch: Firewall, Festplattenverschluesselung, RFID-Karte; organisatorisch: Passwortrichtlinie, Schulungen, Vertretung.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-306": {
+  "blind": "RBAC",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Die Rechte hängen an Funktionen wie Sachbearbeiter, und neue Personen erben sie allein durch die Zuweisung dieser Rolle, was RBAC ausmacht.",
+   "Falsch: ABAC entscheidet anhand einer Regelauswertung von Attributen wie Uhrzeit, Standort oder Abteilung; hier zählt nur die zugewiesene Funktion.",
+   "Falsch: Bei DAC legt der Eigentümer einer Datei selbst fest, wer zugreifen darf, eine zentrale Rechtevergabe über Funktionen ist das nicht.",
+   "Falsch: MAC vergibt Zugriffe zentral nach Sicherheitsstufen und Klassifizierungen wie geheim, davon ist in der Klinikapotheke keine Rede."
+  ],
+  "grund": ""
+ },
+ "M06-310": {
+  "blind": "Pretexting",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-500": {
+  "blind": "Soll=so*satz+mat; Gewinn=fp-Soll; Ist=(so+d)*satz+mat; Rueckgang=(GP-GI)/GP*100.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-501": {
+  "blind": "43200; a+b; (1-(a+b)/43200)*100; 216; a+b-216.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-760": {
+  "blind": "istk-sollk; /sollk*100.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M08-607": {
+  "blind": "JAV, BR, beide, BR, BR, JAV.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-010": {
+  "blind": "Option 2",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Bei einem geschäftskritischen Ausfall mit Spezialthema SSO würde weiteres Probieren im First Level nur Zeit kosten.",
+   "Richtig: Die Integration von Single Sign-On liegt außerhalb des Basiswissens von L1 und braucht die Fachkenntnis des Second Level.",
+   "Falsch: Ein Wissensdatenbank-Artikel hilft bei Standardfällen, hier wurde aber bereits ein komplexes Integrationsproblem festgestellt.",
+   "Falsch: Eine Mindestbearbeitungszeit von zwei Stunden gibt es nicht; eskaliert wird, sobald das Wissen fehlt oder die Zeitvorgabe erreicht ist."
+  ],
+  "grund": ""
+ },
+ "M01-011": {
+  "blind": "Option 2",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Vorwärts- und Rückwärtsrechnung mit Puffern und kritischem Weg ist die Stärke des Netzplans, nicht des Balkendiagramms.",
+   "Richtig: Die Balken auf einer Zeitachse zeigen auf einen Blick, wann Vorgänge laufen und wie sie zusammenhängen.",
+   "Falsch: Fehlerursachen untersucht man etwa mit Ishikawa-Diagramm oder Fehlerbaum, ein Zeitplan bildet keine Störungsbehandlung ab.",
+   "Falsch: Ein Gantt-Diagramm ist eine Terminübersicht und enthält keine Programmlogik, aus der sich Quellcode erzeugen ließe."
+  ],
+  "grund": ""
+ },
+ "M01-014": {
+  "blind": "60-70 %",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Bei nur 10 bis 15 Prozent Lösungsquote wäre der First Level kaum mehr als eine Annahmestelle, die fast alles weiterreicht.",
+   "Falsch: 35 bis 45 Prozent liegen unter dem üblichen Richtwert, weil Passwort-, Drucker- und Standardfälle den Großteil ausmachen.",
+   "Richtig: Als gängiger Richtwert erledigt der First Level mit dokumentierten Lösungen etwa zwei Drittel der Anfragen selbst.",
+   "Falsch: 90 bis 95 Prozent würde bedeuten, dass Second und Third Level fast nie gebraucht werden, was bei komplexen Fehlern unrealistisch ist."
+  ],
+  "grund": ""
+ },
+ "M01-018": {
+  "blind": "Einmaligkeit; zeitliche Begrenzung; begrenzte Ressourcen; Komplexitaet.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-019": {
+  "blind": "Option 1",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Das sind die gängigen fünf Kriterien, wobei das A auch als Akzeptiert gelesen wird; sie machen ein Ziel überprüfbar.",
+   "Falsch: Schnell, rentabel und tolerant sind keine SMART-Kriterien; es fehlen konkrete Beschreibung, Messgröße und Termin.",
+   "Falsch: Testbar und reproduzierbar erinnern an Anforderungen an Software, die SMART-Regel verlangt aber Spezifität, Messbarkeit und Termin.",
+   "Falsch: Sparsam, aktuell und tragfähig beschreiben Qualitäten einer Lösung und legen weder Messgröße noch Zieldatum fest."
+  ],
+  "grund": ""
+ },
+ "M01-023": {
+  "blind": "Option 1",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Vor- und Nachkalkulation betrachten denselben Auftrag zu verschiedenen Zeitpunkten, erst geschätzt und dann mit Istwerten verglichen.",
+   "Falsch: Die Steuer unterscheidet die beiden nicht, denn Kalkulationen rechnen in der Regel durchgängig mit Nettowerten.",
+   "Falsch: Beide erstellt der Anbieter selbst; die Nachkalkulation ist eine interne Kontrolle und nicht die Rechnung an den Kunden.",
+   "Falsch: Beide müssen dieselben Kostenarten enthalten, also auch Material und Personal, sonst lässt sich nichts vergleichen."
+  ],
+  "grund": ""
+ },
+ "M01-024": {
+  "blind": "technisch-Technik; wirtschaftlich-Nutzen/Kosten; zeitlich-Zeit; organisatorisch-Mitarbeiter/Ablaeufe; rechtlich-Gesetze.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-025": {
+  "blind": "Option 1",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Text eingehender Tickets automatisch nach Kategorie und Dringlichkeit zu sortieren ist eine typische, gut prüfbare KI-Aufgabe.",
+   "Falsch: Ohne menschliche Kontrolle geschlossene Tickets können ungelöste Störungen verdecken, weil sich die KI irren kann.",
+   "Falsch: Service-Level-Vereinbarungen sind Verträge, die verantwortliche Personen aushandeln, keine Aufgabe der Ticketbearbeitung im First Level.",
+   "Falsch: Updates verteilt ein Patch- oder Softwareverteilungssystem; das ist keine Unterstützung der Ticketbearbeitung durch KI."
+  ],
+  "grund": ""
+ },
+ "M01-026": {
+  "blind": "Option 1",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Sprachmodelle können Falsches sehr flüssig formulieren, weshalb die Richtigkeit nur ein fachkundiger Mensch sicherstellen kann.",
+   "Falsch: Die Vorschläge sind meist vollständige, gut formulierte Sätze; das Problem liegt im Inhalt und nicht in der Form.",
+   "Falsch: Die DSGVO schützt personenbezogene Daten und verlangt nicht, jeden maschinell erzeugten Text vor dem Versand freizugeben.",
+   "Falsch: Ein Verfallen des Vorschlags wäre eine technische Einstellung und kein Grund, seinen Inhalt fachlich zu prüfen."
+  ],
+  "grund": ""
+ },
+ "M01-103": {
+  "blind": "Option 2",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Eine lange, budgetintensive Aufgabe ist ein Vorgang oder Arbeitspaket, ein Meilenstein hat dagegen keine Dauer.",
+   "Richtig: Ein Meilenstein ist ein Zwischenergebnis zu einem festen Termin mit Dauer null, an dem der Fortschritt geprüft wird.",
+   "Falsch: Die längste Einzelaktivität ist nur ein Vorgang, und den Endtermin bestimmt der kritische Weg, nicht sie allein.",
+   "Falsch: Risiken stehen mit Wahrscheinlichkeit und Schadenshöhe im Risikoregister und sind keine geplanten Zwischenziele."
+  ],
+  "grund": ""
+ },
+ "M01-121": {
+  "blind": "Option 1",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Die Abnahme ist ein überprüfbares Ergebnis an einem festen Tag ohne eigene Dauer, also ein Meilenstein.",
+   "Falsch: Die Migration läuft zehn Arbeitstage und verbraucht Zeit, sie ist deshalb ein Vorgang im Balkenplan.",
+   "Falsch: Die Schulung erstreckt sich über den ganzen April und ist damit eine Tätigkeit mit Dauer statt eines Zeitpunkts.",
+   "Falsch: Die wöchentliche Besprechung wiederholt sich als Routine und markiert kein bestimmtes erreichtes Zwischenziel."
+  ],
+  "grund": ""
+ },
+ "M01-122": {
+  "blind": "Option 1",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Am 30. Juni wird geprüft, ob der Pilotbetrieb abgeschlossen ist, und davon hängt der Start der Folgephase ab.",
+   "Falsch: Ein Meilenstein hat die Dauer null und reserviert keine Tage; Reserven bildet man als Puffer im Terminplan.",
+   "Falsch: Aufgaben werden in Arbeitspaketen des Projektstrukturplans gebündelt, der Meilenstein ist nur das Ereignis am Ende.",
+   "Falsch: Die Zuordnung von Personen zu Aufgaben gehört in die Ressourcen- und Einsatzplanung, nicht in einen Meilenstein."
+  ],
+  "grund": ""
+ },
+ "M01-123": {
+  "blind": "Optionen 1, 2, 3.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Das Klassifizieren eines Tickettextes und das Weiterleiten an die passende Warteschlange ist der Kern der KI-Vorsortierung.",
+   "Richtig: Die KI kann ähnliche Fälle in der Wissensdatenbank finden und dem Bearbeiter Artikel als Vorschlag anzeigen.",
+   "Richtig: Verarbeitet ein externer KI-Dienst Personendaten im Auftrag, verlangt Art. 28 DSGVO einen Vertrag zur Auftragsverarbeitung.",
+   "Falsch: Die KI kann Tickets falsch einstufen, deshalb muss ein Mensch die Einordnung prüfen und ändern können.",
+   "Falsch: Bei komplexen Störungen braucht es Rückfragen und Fachwissen von Menschen, ein Chatbot löst das nicht vollständig allein.",
+   "Falsch: Stimmungserkennung ist fehleranfällig, etwa bei Ironie oder knappen Sätzen, und darf nicht als sicher gelten."
+  ],
+  "grund": ""
+ }
+}

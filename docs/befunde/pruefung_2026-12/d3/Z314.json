@@ -1,0 +1,1393 @@
+{
+ "M06-552": {
+  "blind": "RAID0 18, RAID5 15, RAID6 12, RAID10 9 TB",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "18",
+     "15",
+     "12",
+     "9"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "18 TB",
+     "15 TB",
+     "12 TB",
+     "9 TB"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "18,0",
+     "15,0",
+     "12,0",
+     "9,0"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "18",
+     "15",
+     "12",
+     "12"
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "18",
+     "12",
+     "9",
+     "9"
+    ],
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt."
+ },
+ "M02-982": {
+  "blind": "Ziel 2040, Bar 1978,80, Bezug 2058,80 €",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "2400 - 15 % (360) = 2040 €",
+       "2040 - 61,20 = 1978,80 €",
+       "1978,80 + 80 = 2058,80 €"
+      ],
+      "ergebnis": "2058,80 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "2400*0,85*0,97+80 = 2058,80"
+      ],
+      "ergebnis": "2058,80 EUR"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Zieleinkaufspreis: 2400 x 0,85 = 2040",
+       "Bareinkaufspreis: 2040 x 0,97 = 1978,8",
+       "Bezugspreis: 80 + 1978,8 = 2058,8"
+      ],
+      "ergebnis": "2058,8 Euro"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "2400*0,82 = 1968",
+       "1968 + 80 = 2048"
+      ],
+      "ergebnis": "2048,00 €"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "2400*0,85 = 2040",
+       "(2040+80)*0,97 = 2056,40"
+      ],
+      "ergebnis": "2056,40 €"
+     }
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Richtige Antwort in einer Zeile ohne Zwischenwerte: Die Frage verlangt sie jetzt ausdrücklich."
+ },
+ "M02-983": {
+  "blind": "Ziel 11000, Bar 10780, Bezug 11020 €",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "12500 - 1500 = 11000",
+       "11000 - 220 = 10780",
+       "10780 + 240 = 11020"
+      ],
+      "ergebnis": "11020 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "12500*0,88*0,98+240 = 11.020,00"
+      ],
+      "ergebnis": "11.020,00 EUR"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "ZEP = 12.500 € * 88 % = 11.000 €",
+       "BEP = 11.000 € * 98 % = 10.780 €",
+       "BZP = 10.780 € + 240 € = 11.020 €"
+      ],
+      "ergebnis": "11.020 Euro"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "12500*0,86 = 10750",
+       "10750+240 = 10990"
+      ],
+      "ergebnis": "10990 €"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "12500*0,88 = 11000",
+       "(11000+240)*0,98 = 11015,20"
+      ],
+      "ergebnis": "11015,20 €"
+     }
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Richtige Antwort nennt verlangte Zwischenwerte nicht: Der Subagent antwortete unvollständig."
+ },
+ "M02-984": {
+  "blind": "BarA 5174,40; BarB 5175,92; BezA 5324,40; BezB 5265,92; Diff 58,48 €",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "A: 6000*0,88*0,98 = 5174,40",
+       " +150 = 5324,40",
+       "B: 5800*0,92*0,97 = 5175,92",
+       " +90 = 5265,92",
+       "5324,40 - 5265,92 = 58,48"
+      ],
+      "ergebnis": "58,48 €"
+     }
+    },
+    "punkte": 0.6
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "6000-720=5280",
+       "5280-105,60=5174,40",
+       "5174,40+150=5324,40",
+       "5800-464=5336",
+       "5336-160,08=5175,92",
+       "5175,92+90=5265,92",
+       "Unterschied 58,48"
+      ],
+      "ergebnis": "58,48 EUR"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "BarA = 5174,4",
+       "BarB = 5175,92",
+       "BezA = 5324,4",
+       "BezB = 5265,92",
+       "A - B = 58,48"
+      ],
+      "ergebnis": "58,48"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "A: 6000*0,86+150 = 5310",
+       "B: 5800*0,89+90 = 5252",
+       "5310-5252 = 58"
+      ],
+      "ergebnis": "58,00 €"
+     }
+    },
+    "punkte": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "BarA = 5174,40",
+       "BarB = 5175,92",
+       "5174,40 - 5175,92 = -1,52"
+      ],
+      "ergebnis": "-1,52 €"
+     }
+    },
+    "punkte": 0.4
+   }
+  ],
+  "grund": "Richtige Antwort in einer Zeile ohne Zwischenwerte: Die Frage verlangt sie jetzt ausdrücklich."
+ },
+ "M03-120": {
+  "blind": "Rest 360, Kauf 2690, Leasing 2400, Ersparnis 4350 €",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Restwert 1800*0,2 = 360",
+       "Kauf 1800+5*250-360 = 2690",
+       "Leasing 40*12*5 = 2400",
+       "(2690-2400)*15 = 4350"
+      ],
+      "ergebnis": "4350 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "15*2690 = 40350",
+       "15*2400 = 36000",
+       "40350-36000 = 4350"
+      ],
+      "ergebnis": "4.350,00 EUR"
+     }
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "1800 x 20 % = 360",
+       "1800 + 1250 - 360 = 2690",
+       "40 x 60 = 2400",
+       "15 x 290 = 4350"
+      ],
+      "ergebnis": "4350 Euro"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "1800+1250 = 3050",
+       "40*60 = 2400",
+       "650*15 = 9750"
+      ],
+      "ergebnis": "9750 €"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "2690 - 2400 = 290"
+      ],
+      "ergebnis": "290 €"
+     }
+    },
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt."
+ },
+ "M03-226": {
+  "blind": "Zins 1500, Rest 2500, Kauf 14500, Leasing 15120, Mehr 620 €",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Zinsen 12500*0,04*3 = 1500",
+       "Restwert 2500",
+       "Kauf 12500+1500+3000-2500 = 14500",
+       "Leasing 420*36 = 15120",
+       "15120-14500 = 620"
+      ],
+      "ergebnis": "620 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "420*36-(12500*1,12+3*1000-12500*0,2) = 620"
+      ],
+      "ergebnis": "620 EUR"
+     }
+    },
+    "punkte": 0.2
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "500*3 = 1500",
+       "12500/5 = 2500",
+       "10000+1500+3000 = 14500",
+       "12*3*420 = 15120",
+       "15120 - 14500 = 620"
+      ],
+      "ergebnis": "620 Euro"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "12500+3000-2500 = 13000",
+       "15120-13000 = 2120"
+      ],
+      "ergebnis": "2120 €"
+     }
+    },
+    "punkte": 0.6
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "12500+1500+3000 = 17000",
+       "17000-15120 = 1880"
+      ],
+      "ergebnis": "1880 €"
+     }
+    },
+    "punkte": 0.4
+   }
+  ],
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt. Richtige Antwort in einer Zeile ohne Zwischenwerte: Die Frage verlangt sie jetzt ausdrücklich."
+ },
+ "M03-778": {
+  "blind": "1560 W, USV 1950 W",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "450+550+2*80+4*40+60+180 = 1560 W",
+       "1560*1,25 = 1950 W"
+      ],
+      "ergebnis": "1950 W"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Summe: 1000 + 160 + 160 + 240 = 1560",
+       "25 % = 390",
+       " 1560 + 390 = 1950"
+      ],
+      "ergebnis": "1950 Watt"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "(450+550+160+160+60+180) x 1,25 = 1950"
+      ],
+      "ergebnis": "1,95 kW"
+     }
+    },
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "450+550+80+40+60+180 = 1360",
+       "1360*1,25 = 1700"
+      ],
+      "ergebnis": "1700 W"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "1560/0,75 = 2080"
+      ],
+      "ergebnis": "2080 W"
+     }
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt. Richtige Antwort nennt verlangte Zwischenwerte nicht: Der Subagent antwortete unvollständig. Schreibweise der Einheit oder ein Wort vor der Zahl im Ergebnisfeld wird nicht gelesen: Vorschlag in fuer_c.md bzw. Eingabefehler des Subagenten."
+ },
+ "M03-783": {
+  "blind": "1200 W, 1500 W, 1875 VA",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "2*350+2*75+4*30+50+180 = 1200 W",
+       "1200*1,25 = 1500 W",
+       "1500/0,8 = 1875 VA"
+      ],
+      "ergebnis": "1875 VA"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "700+150+120+50+180=1200",
+       "1200+300=1500",
+       "1500:0,8=1875"
+      ],
+      "ergebnis": "1.875 VA"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "1200 * 1,25 / 0,8 = 1875"
+      ],
+      "ergebnis": "1,875 kVA"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "1200*1,25 = 1500",
+       "1500*0,8 = 1200"
+      ],
+      "ergebnis": "1200 VA"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "1200/0,8 = 1500"
+      ],
+      "ergebnis": "1500 VA"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt. Richtige Antwort nennt verlangte Zwischenwerte nicht: Der Subagent antwortete unvollständig. Schreibweise der Einheit oder ein Wort vor der Zahl im Ergebnisfeld wird nicht gelesen: Vorschlag in fuer_c.md bzw. Eingabefehler des Subagenten."
+ },
+ "M03-911": {
+  "blind": "48000 Mbit, 192 s",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "6 GB * 8000 = 48000 Mbit",
+       "48000/250 = 192 s"
+      ],
+      "ergebnis": "192 s"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "6*1000*8 = 48.000",
+       "48.000 : 250 = 192"
+      ],
+      "ergebnis": "192 Sekunden"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "250 Mbit/s / 8 = 31,25 MB/s",
+       "6000 MB / 31,25 = 192 s"
+      ],
+      "ergebnis": "192 sec"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "6000/250 = 24 s"
+      ],
+      "ergebnis": "24 s"
+     }
+    },
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "6*1024*8 = 49152",
+       "49152/250 = 196,61"
+      ],
+      "ergebnis": "196,61 s"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt. Richtige Antwort nennt verlangte Zwischenwerte nicht: Der Subagent antwortete unvollständig. Schreibweise der Einheit oder ein Wort vor der Zahl im Ergebnisfeld wird nicht gelesen: Vorschlag in fuer_c.md bzw. Eingabefehler des Subagenten."
+ },
+ "M03-912": {
+  "blind": "496,8 kWh, 173,88 €",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "6*40*9*230/1000 = 496,8 kWh",
+       "496,8*0,35 = 173,88 €"
+      ],
+      "ergebnis": "173,88 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "240 W = 0,24 kW",
+       "0,24*2070 h = 496,8 kWh",
+       "496,8 x 0,35 = 173,88"
+      ],
+      "ergebnis": "173,88 EUR"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Pro Monitor 0,04*9*230 = 82,8 kWh",
+       "*6 = 496,8 kWh",
+       "*0,35 = 173,88"
+      ],
+      "ergebnis": "173,88 Euro"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "40*9*230/1000 = 82,8",
+       "82,8*0,35 = 28,98"
+      ],
+      "ergebnis": "28,98 €"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "6*40*9*365/1000 = 788,4",
+       "*0,35 = 275,94"
+      ],
+      "ergebnis": "275,94 €"
+     }
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": ""
+ },
+ "M03-913": {
+  "blind": "876 kWh Netz, 788,4 nutzbar, 87,6 Verlust",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "120*20*365/1000 = 876 kWh",
+       "876*0,9 = 788,4 kWh",
+       "876-788,4 = 87,6 kWh"
+      ],
+      "ergebnis": "87,6 kWh"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "0,12 kW * 7300 h = 876",
+       "davon 10 % Verlust: 87,6",
+       "nutzbar 876 - 87,6 = 788,4"
+      ],
+      "ergebnis": "87,60 kWh"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "120 W * 0,1 = 12 W Verlust",
+       "12*7300/1000 = 87,6"
+      ],
+      "ergebnis": "87,6"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "876/0,9 = 973,33",
+       "973,33-876 = 97,33"
+      ],
+      "ergebnis": "97,33 kWh"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "876*0,9 = 788,4"
+      ],
+      "ergebnis": "788,4 kWh"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt. Richtige Antwort nennt verlangte Zwischenwerte nicht: Der Subagent antwortete unvollständig."
+ },
+ "M03-914": {
+  "blind": "3,5 Jahre = 42 Monate",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "35000/10000 = 3,5 Jahre",
+       "3,5*12 = 42 Monate"
+      ],
+      "ergebnis": "42 Monate"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "10000/12 = 833,33",
+       "35000/833,33 = 42"
+      ],
+      "ergebnis": "42"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "35.000 € : 10.000 €/Jahr = 3,5 a",
+       "3,5 x 12 = 42"
+      ],
+      "ergebnis": "42 Mon."
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "35000/10000 = 3,5"
+      ],
+      "ergebnis": "3,5 Monate"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "3 Jahre 5 Monate = 36+5 = 41"
+      ],
+      "ergebnis": "41 Monate"
+     }
+    },
+    "punkte": 0
+   }
+  ],
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt. Richtige Antwort nennt verlangte Zwischenwerte nicht: Der Subagent antwortete unvollständig. Schreibweise der Einheit oder ein Wort vor der Zahl im Ergebnisfeld wird nicht gelesen: Vorschlag in fuer_c.md bzw. Eingabefehler des Subagenten."
+ },
+ "M03-915": {
+  "blind": "Rueckfluss 15000, 2,8 Jahre, 33,6 Monate",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "19500-4500 = 15000",
+       "42000/15000 = 2,8 Jahre",
+       "2,8*12 = 33,6"
+      ],
+      "ergebnis": "33,6 Monate"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "42000/((19500-4500)/12) = 33,6"
+      ],
+      "ergebnis": "33,6"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Rückfluss 15.000 €/a = 1.250 €/Monat",
+       "42.000/1.250 = 33,6",
+       "= 2,8 Jahre"
+      ],
+      "ergebnis": "33,6 Mon."
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "42000/19500 = 2,15",
+       "*12 = 25,8"
+      ],
+      "ergebnis": "25,8 Monate"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "42000/(19500+4500) = 1,75",
+       "*12 = 21"
+      ],
+      "ergebnis": "21 Monate"
+     }
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Richtige Antwort nennt verlangte Zwischenwerte nicht: Der Subagent antwortete unvollständig. Schreibweise der Einheit oder ein Wort vor der Zahl im Ergebnisfeld wird nicht gelesen: Vorschlag in fuer_c.md bzw. Eingabefehler des Subagenten."
+ },
+ "M03-916": {
+  "blind": "Kauf 11500, L1 11880, L2 13200, Diff 1700 €",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Kauf 9000+3*1500-2000 = 11500",
+       "L1 36*290+3*480 = 11880",
+       "L2 36*250+3*1400 = 13200",
+       "13200-11500 = 1700"
+      ],
+      "ergebnis": "1700 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "9000-2000+4500=11500",
+       "10440+1440=11880",
+       "9000+4200=13200",
+       "Differenz=1700"
+      ],
+      "ergebnis": "1.700,00 EUR"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "(250*12+1400)*3 = 13200",
+       "(1500*3)+7000 = 11500",
+       "(290*12+480)*3 = 11880",
+       "13200 - 11500 = 1700"
+      ],
+      "ergebnis": "1700 Euro"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "9000+4500 = 13500",
+       "L1 11880",
+       "L2 13200",
+       "13500-11880 = 1620"
+      ],
+      "ergebnis": "1620 €"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Kauf 11500",
+       "L1 290*36 = 10440",
+       "L2 250*36 = 9000",
+       "11500-9000 = 2500"
+      ],
+      "ergebnis": "2500 €"
+     }
+    },
+    "punkte": 0.25
+   }
+  ],
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt."
+ },
+ "M03-917": {
+  "blind": "PA 750 W, PB 652,17 W, 299,95 €, 7,2 Monate",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "600/0,8 = 750",
+       "600/0,92 = 652,17",
+       "(750-652,17)*8760/1000 = 856,99 kWh",
+       "856,99*0,35 = 299,95",
+       "180/299,95*12 = 7,2"
+      ],
+      "ergebnis": "7,2 Monate"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "PA=750 W",
+       "PB=652,17 W",
+       "97,83 W*8,76*0,35 € = 299,95 €",
+       "299,95/12 = 25,00 €",
+       "180/25 = 7,2"
+      ],
+      "ergebnis": "7,2"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "A: 750*8,76*0,35 = 2299,50",
+       "B: 652,17*8,76*0,35 = 1999,55",
+       "Ersparnis 299,95",
+       "180 : 299,95 x 12 = 7,2"
+      ],
+      "ergebnis": "7,2 Mon."
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "PA = 600*0,8 = 480",
+       "PB = 600*0,92 = 552",
+       "72*8,76*0,35 = 220,75",
+       "180/220,75*12 = 9,8"
+      ],
+      "ergebnis": "9,8 Monate"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "180/299,95 = 0,6"
+      ],
+      "ergebnis": "0,6 Monate"
+     }
+    },
+    "punkte": 0.25
+   }
+  ],
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt."
+ },
+ "M03-918": {
+  "blind": "60 MB, 12 GB",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "5000*4000*24/8 = 60000000 B = 60 MB",
+       "60*200 = 12000 MB = 12 GB"
+      ],
+      "ergebnis": "12 GB"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "20 MP * 3 Byte = 60 MB",
+       "200 * 60 MB / 1000 = 12"
+      ],
+      "ergebnis": "12,0 GB"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "5000 x 4000 x 24 x 200 = 96.000.000.000 Bit",
+       "/8/10^9 = 12"
+      ],
+      "ergebnis": "12"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "5000*4000*24 = 480 MB",
+       "480*200/1000 = 96"
+      ],
+      "ergebnis": "96 GB"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "60*200/1024 = 11,72"
+      ],
+      "ergebnis": "11,72 GB"
+     }
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt. Richtige Antwort nennt verlangte Zwischenwerte nicht: Der Subagent antwortete unvollständig."
+ },
+ "M03-919": {
+  "blind": "24000 Mbit, 200 Mbit/s",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "3*8*1000 = 24000 Mbit",
+       "24000/120 = 200 Mbit/s"
+      ],
+      "ergebnis": "200 Mbit/s"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "3000 MB/120 s = 25 MB/s",
+       "25*8 = 200"
+      ],
+      "ergebnis": "200 MBit/s"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "3 GB = 24.000 Mbit",
+       "24.000 : 120 s = 200"
+      ],
+      "ergebnis": "200"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "3000/120 = 25"
+      ],
+      "ergebnis": "25 Mbit/s"
+     }
+    },
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "3*1024*8 = 24576",
+       "24576/120 = 204,8"
+      ],
+      "ergebnis": "204,8 Mbit/s"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt. Richtige Antwort nennt verlangte Zwischenwerte nicht: Der Subagent antwortete unvollständig."
+ },
+ "M03-920": {
+  "blind": "530 W, 689 W",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "180+270+80 = 530 W",
+       "530*1,3 = 689 W"
+      ],
+      "ergebnis": "689 W"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "530 + 159 = 689"
+      ],
+      "ergebnis": "689 Watt"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "(180 + 270 + 80) x 1,3 = 689"
+      ],
+      "ergebnis": "689"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "530/0,7 = 757,14"
+      ],
+      "ergebnis": "757,14 W"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "530*0,3 = 159"
+      ],
+      "ergebnis": "159 W"
+     }
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Richtige Antwort nennt verlangte Zwischenwerte nicht: Der Subagent antwortete unvollständig."
+ },
+ "M03-921": {
+  "blind": "372,6 kWh, 1490,4 kWh, 566,35 €",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "180*9*230/1000 = 372,6 kWh",
+       "372,6*4 = 1490,4 kWh",
+       "1490,4*0,38 = 566,35 €"
+      ],
+      "ergebnis": "566,35 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "0,18*2070*4*0,38 = 566,352"
+      ],
+      "ergebnis": "566,35 EUR"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "372,6 x 0,38 = 141,59 pro Jahr",
+       "4 Jahre: 1490,4 kWh",
+       "x 0,38 = 566,35"
+      ],
+      "ergebnis": "566,35 Euro"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "372,6*0,38 = 141,59"
+      ],
+      "ergebnis": "141,59 €"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "180*9*365*4/1000 = 2365,2",
+       "*0,38 = 898,78"
+      ],
+      "ergebnis": "898,78 €"
+     }
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Richtige Antwort nennt verlangte Zwischenwerte nicht: Der Subagent antwortete unvollständig."
+ }
+}

@@ -1,0 +1,217 @@
+{
+ "M04-873": {
+  "blind": "Oberklasse Fahrzeug (sinnvollerweise abstrakt) mit den Attributen kennzeichen und tagespreis und der Methode mietpreisBerechnen(). PKW erbt von Fahrzeug und hat sitzplaetze. Transporter erbt von Fahrzeug und hat ladevolumen und ladeflaecheReservieren(). Assoziation Kunde - Fahrzeug: am Kunden 0..1, am Fahrzeug 0..* (bzw. *).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-901": {
+  "blind": "Durchlauf i=1: summe 1, Ausgabe 1. i=2: summe 3, Ausgabe 3. i=3: summe 6, Ausgabe 6. i=4: summe 10, Ausgabe 10.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-902": {
+  "blind": "Durchlauf 1: x 7, Ausgabe 7. Durchlauf 2: x 4, Ausgabe 4. Durchlauf 3: x 1, Ausgabe 1.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-907": {
+  "blind": "Die Erweiterung läuft über einen Änderungsantrag mit einem Mehrpreis von 5 x 2 x 80 = 800 EUR, wird vereinbart und im Pflichtenheft nachgezogen.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, weil ein Wunsch nach der Freigabe als Änderung beantragt und vereinbart wird und fünf Plätze zu je zwei Stunden à 80 EUR genau 800 EUR ergeben.",
+   "Falsch, denn der freigegebene Umfang endet bei 25 Plätzen und die 400 EUR lassen die zwei Stunden je Platz auf eine schrumpfen.",
+   "Falsch, weil eine Freigabe spätere Änderungen nicht verbietet; sie verlangt nur ein geregeltes Verfahren im laufenden Projekt.",
+   "Falsch, da die Zahl von 25 Plätzen im freigegebenen Pflichtenheft verbindlich beschrieben ist und zusätzliche Plätze nicht im Festpreis stecken."
+  ]
+ },
+ "M04-924": {
+  "blind": "Schritt 1: ipconfig /all. Schritt 2: Der PC hat keine DHCP-Adresse erhalten (APIPA), DHCP und Verkabelung prüfen.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-926": {
+  "blind": "Richtig: fe80::/10 ist Link-Local und gilt nur im Segment; führende Nullen dürfen weggelassen werden; /64 ist der Regelfall mit 64 Bit Interface-ID; :: darf nur einmal vorkommen. Falsch: Broadcast und 64 Bit Länge.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn in gewöhnlichen LANs wird /64 verwendet, und die hintere Hälfte der 128 Bit kennzeichnet die Schnittstelle.",
+   "Richtig, weil Link-Local-Adressen von Routern nicht weitergeleitet werden und daher nur auf dem eigenen Link gelten.",
+   "Richtig, da innerhalb eines 16-Bit-Blocks vorne stehende Nullen den Wert nicht ändern und entfallen können.",
+   "Richtig, weil bei zwei Doppel-Doppelpunkten unklar wäre, wie viele Nullgruppen jeder ersetzt.",
+   "Falsch, denn IPv6 definiert keine Broadcastadresse und nutzt stattdessen Multicast.",
+   "Falsch, weil die Adresse 128 Bit umfasst und aus acht Blöcken zu je 16 Bit besteht."
+  ]
+ },
+ "M04-928": {
+  "blind": "Die Lücke wird dokumentiert und mit dem Auftraggeber bewertet; bei Umsetzung Änderung des Pflichtenhefts mit Auswirkung auf Aufwand, Termin und Preis.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Falsch, weil das Lastenheft nicht pauschal über der später abgestimmten Leistungsbeschreibung steht und ein kostenfreier Anspruch daraus nicht automatisch folgt.",
+   "Richtig, denn die Lücke wird offengelegt, gemeinsam entschieden und bei Umsetzung mit ihren Folgen für Aufwand, Termin und Preis festgehalten.",
+   "Falsch, weil auch ein abgestimmtes Pflichtenheft einvernehmlich geändert werden kann und die Forderung nicht einfach verfällt.",
+   "Falsch, da eine nicht vereinbarte Ergänzung weder dokumentiert noch abnehmbar ist und den Plan unbemerkt verschiebt."
+  ]
+ },
+ "M04-931": {
+  "blind": "Stelle 1: FÜR. Stelle 2: summe = summe + i.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-932": {
+  "blind": "Stelle 1: WENN. Stelle 2: SONST. Stelle 3: ENDE WENN.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-933": {
+  "blind": "Stelle 1: SOLANGE. Stelle 2: ENDE SOLANGE.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-934": {
+  "blind": "Stelle 1: FÜR. Stelle 2: ENDE FÜR.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-935": {
+  "blind": "Stelle 1: SONST WENN. Stelle 2: SONST.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-936": {
+  "blind": "Stelle 1: WIEDERHOLE. Stelle 2: BIS.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-937": {
+  "blind": "Stelle 1: FUNKTION. Stelle 2: RÜCKGABE.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-941": {
+  "blind": "Zeilen (i, produkt, Ausgabe): 1,1,1; 2,2,2; 3,6,6; 4,24,24; 5,120,120.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-943": {
+  "blind": "Zeilen (vorher, Ausgabe, nachher): 1,1,2; 2,2,4; 4,4,8; 8,8,16; 16,16,32.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-944": {
+  "blind": "Zeilen (i, Liste[i], min, Ausgabe): 2,3,3,3; 3,9,3,3; 4,2,2,2; 5,5,2,2.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-945": {
+  "blind": "Zeilen (i, Liste[i], max, Ausgabe): 2,8,8,8; 3,3,8,8; 4,10,10,10; 5,6,10,10.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-946": {
+  "blind": "Zeilen (i, Liste[i], zaehler, Ausgabe): 1,1,0,0; 2,2,1,1; 3,3,1,1; 4,4,2,2; 5,5,2,2; 6,6,3,3.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-947": {
+  "blind": "Zeilen (i, rest, zahl, Ausgabe): 1,3,17,3; 2,7,1,7; 3,1,0,1.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-948": {
+  "blind": "Durchlauf 1: a=6, b=18, Ausgabe a=6, b=18. Durchlauf 2: a=6, b=12, Ausgabe a=6, b=12. Durchlauf 3: a=6, b=6, Ausgabe a=6, b=6. ggT ist 6.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-950": {
+  "blind": "i=1: Ausgabe 0, a=1, b=1. i=2: Ausgabe 1, a=1, b=2. i=3: Ausgabe 1, a=2, b=3. i=4: Ausgabe 2, a=3, b=5. i=5: Ausgabe 3, a=5, b=8. i=6: Ausgabe 5, a=8, b=13.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-951": {
+  "blind": "1: ziffer 6, summe 6, zahl 45, Ausgabe 6. 2: ziffer 5, summe 11, zahl 4, Ausgabe 11. 3: ziffer 4, summe 15, zahl 0, Ausgabe 15.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-952": {
+  "blind": "i=1: summe 10, Mittelwert 10. i=2: 30, 15. i=3: 60, 20. i=4: 100, 25. Ausgabe jeweils gleich dem Mittelwert.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-953": {
+  "blind": "i=1: ja, 2,5,8,1. i=2: nein, 2,5,8,1. i=3: ja, 2,5,1,8. Ausgabe jeweils die Liste.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-955": {
+  "blind": "i=1: MOD2 1, MOD4 1, ungerade. i=2: 0, 2, gerade. i=3: 1, 3, ungerade. i=4: 0, 0, durch 4 teilbar. i=5: 1, 1, ungerade. i=6: 0, 2, gerade.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-958": {
+  "blind": "Neue Entitäten Trainer (TrainerNr) und Raum. Beziehungen: Teilnehmer bucht Kurs n:m; Trainer leitet Kurs 1:n (1 beim Trainer, n beim Kurs); Kurs findet statt in Raum n:1 (1 beim Raum, n beim Kurs).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-959": {
+  "blind": "Entitäten Fahrer (FahrerNr) und Tour (TourNr), zwei Beziehungen. fährt: bei Fahrer (0,n), bei Tour (1,1). vertritt: bei Fahrer (0,n), bei Tour (0,1).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-960": {
+  "blind": "Stelle 1: FÜR. Stelle 2: produkt = produkt * i.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-964": {
+  "blind": "Stelle 1: SONST WENN. Stelle 2: SONST.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-965": {
+  "blind": "Lücke 1 = FÜR (innere Zählschleife über j), Lücke 2 = Ausgabe: i * j.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-970": {
+  "blind": "Lücke 1 = werte[i] > maximum, Lücke 2 = maximum = werte[i].",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-972": {
+  "blind": "Lücke 1 = zahl < 1 ODER zahl > 100, Lücke 2 = BIS (fußgesteuert, Abbruch bei gültigem Wert).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-974": {
+  "blind": "Eingabe betrag; Verzweigung betrag >= 500: ja rabatt := 10, nein Verzweigung betrag >= 100: ja rabatt := 5, nein rabatt := 0; danach Ausgabe betrag * (100 - rabatt) / 100.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-993": {
+  "blind": "Fehlerhaft ist die Zeile FÜR i = 1 BIS 4: (muss BIS 5 heißen).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-994": {
+  "blind": "Fehlerhaft ist die erste Zeile maximum = b im DANN-Zweig (muss maximum = a heißen).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-997": {
+  "blind": "ipconfig /displaydns trägt zu keiner Aufgabe bei, es zeigt nur den DNS-Cache an.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-998": {
+  "blind": "Schritt 4 Internetserver: Ping auf 192.168.10.1 ist das Gateway, nicht ein Ziel im Internet.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-999": {
+  "blind": "Der route-add-Befehl ist falsch: Gateway muss 192.168.10.254 sein statt 192.168.30.254.",
+  "stimmt": true,
+  "grund": ""
+ }
+}

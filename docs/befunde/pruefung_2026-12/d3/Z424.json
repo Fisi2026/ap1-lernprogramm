@@ -1,0 +1,302 @@
+{
+ "M02-312": {
+  "blind": "Er gibt Marge an die Partner ab und verliert Kontrolle über die Kundenbeziehung",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Systemhäuser übernehmen beim indirekten Vertrieb in der Regel gerade den Support vor Ort.",
+   "Richtig: Zwischenhändler erhalten Marge und stehen zwischen Hersteller und Endkunde.",
+   "Falsch: Lokale Systemhäuser betreuen besonders häufig kleine und mittlere Betriebe.",
+   "Falsch: Indirekter Vertrieb führt zu keiner kartellrechtlichen Beschränkung auf eine Region."
+  ],
+  "grund": ""
+ },
+ "M02-313": {
+  "blind": "Direkter Vertrieb->Hersteller vermarktet und verkauft direkt an Endkunden; Distributor->Großhändler lagert Bestände, beliefert Reseller und Fachhandel; Systemintegrator/Systemhaus->Beratung, Konfiguration und Installation von IT-Lösungen; Indirekter Vertrieb->Hersteller nutzt Distributoren, Reseller, Systemhäuser als Zwischenhändler; Multi-Channel-Vertrieb->Kombination mehrerer Kanäle. OEM bleibt als Distraktor übrig.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-401": {
+  "blind": "Fokusgruppen-Diskussionen mit potenziellen Nutzern; Experteninterviews mit Kunden und Fachleuten; Beobachtung von Nutzerverhalten am Arbeitsplatz",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Leitfadengestützte Experteninterviews gehören zur qualitativen Forschung.",
+   "Falsch: Statistische Auswertung von Verkaufszahlen misst Mengen und ist quantitativ.",
+   "Richtig: Gruppendiskussionen liefern offene Meinungen und Motive, typisch qualitativ.",
+   "Falsch: Ein Fragebogen mit großer Stichprobe ist eine typische quantitative Erhebung.",
+   "Richtig: Offene Beobachtung des Verhaltens am Arbeitsplatz gilt üblicherweise als qualitativ.",
+   "Falsch: Die automatisierte Auswertung von Datenbankdaten ist eine quantitative Methode."
+  ],
+  "grund": ""
+ },
+ "M02-434": {
+  "blind": "1. Eröffnung; 2. Problemdarstellung; 3. Lösungsdarstellung; 4. Call-to-Action",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-435": {
+  "blind": "1. Listenpreis notieren; 2. Mengenrabatt abziehen; 3. Skonto abziehen; 4. Bezugskosten addieren; 5. Bezugspreis berechnen",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-461": {
+  "blind": "Lücke 1: Polypol; Lücke 2: Monopol",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-462": {
+  "blind": "Lücke 1: Sachebene; Lücke 2: Selbstoffenbarungsebene; Lücke 3: Appellebene",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-502": {
+  "blind": "Formeln: Bezugspreis/Stück = {menge*stk}/{menge} = stk; Gewinn = stk*g/100; Netto = stk+Gewinn; USt = round(Netto*0,19; 2); Brutto = Netto+USt. Beispiel menge=10, stk=80, g=15: Bezugspreis/Stück 80.00 EUR (gesamt 800 EUR); Gewinn 12.00 EUR; Netto 92.00 EUR; USt 17.48 EUR; Brutto 109.48 EUR",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-701": {
+  "blind": "Angebotsmonopol->CAD-Programm (1 Anbieter, ca. 4.000 Nachfrager); Polypol->900 Elektronikhändler/Notebooks; Nachfragemonopol->40 Zulieferer für 1 Schienenfahrzeughersteller; Bilaterales Monopol->Tiefsee-Sondermaschine (1 Hersteller, 1 Betreiber)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-702": {
+  "blind": "Öffentliche Person (Arena)->Präsentationen klar aufgebaut; Blinder Fleck->ins Wort fallen; Privatperson (Fassade)->Bewerbung in Kassel; Unbekanntes->Moderation vor 200 Zuhörern",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-704": {
+  "blind": "Missverständnisse entstehen, wenn Sender und Empfänger unterschiedliche Seiten betonen; Jede Nachricht enthält vier Seiten; Appell: Füll bitte Papier oder Toner nach; Sachebene: Im Drucker fehlt Papier oder Toner",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Die vier Seiten sind Sachinhalt, Selbstoffenbarung, Beziehung und Appell.",
+   "Richtig: Die Aufforderung zum Nachfüllen ist ein plausibler Appell dieser Äußerung.",
+   "Falsch: Das Modell gilt für jede Art von Kommunikation, vor allem auch für mündliche.",
+   "Richtig: Weichen gesendete und gehörte Seite voneinander ab, entstehen Missverständnisse.",
+   "Richtig: Die reine Sachinformation ist, dass dem Drucker Verbrauchsmaterial fehlt.",
+   "Falsch: Zahlen, Daten und Fakten nimmt das Sachohr auf, nicht das Beziehungsohr."
+  ],
+  "grund": ""
+ },
+ "M02-732": {
+  "blind": "Das Dienstkonto besitzt keine Schreibrechte auf der Netzwerkfreigabe",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Fehler 0x80070005 und der Hinweis auf write permissions des service account belegen das.",
+   "Falsch: Die Meldung nennt 'Access is denied' und keinen Lese- oder Hardwarefehler.",
+   "Falsch: Vom Administratorkonto oder einem abgelaufenen Kennwort ist in der Meldung keine Rede.",
+   "Falsch: Ein voller Datenträger würde als Speicherplatzfehler gemeldet, nicht als Zugriffsfehler."
+  ],
+  "grund": ""
+ },
+ "M02-734": {
+  "blind": "Als Übergangslösung Web-Portal auf Port 443 deaktivieren; Firmware 8.x nicht betroffen; Angreifer können aus der Ferne ohne Anmeldung beliebigen Code ausführen",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Remote attackers may execute arbitrary code without authentication entspricht dem.",
+   "Richtig: Der temporäre Workaround ist genau das Deaktivieren des Web-Portals auf Port 443.",
+   "Richtig: Der Text sagt, dass Geräte mit Firmware 8.x nicht betroffen sind.",
+   "Falsch: Der Text verlangt, den Patch sofort (immediately) einzuspielen.",
+   "Falsch: Laut Text sind die Modelle VG-200 und VG-300 gleichermaßen betroffen."
+  ],
+  "grund": ""
+ },
+ "M02-760": {
+  "blind": "Formeln: Ziel = liste*(1-rabatt/100); Bar = Ziel*(1-skonto/100); Bezugspreis = Bar + bezug. Beispiel liste=8000, rabatt=8, skonto=2, bezug=150: Ziel 7360.00 EUR; Bar 7212.80 EUR; Bezugspreis 7362.80 EUR",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-770": {
+  "blind": "Zieleinkaufspreis 900 EUR, abzüglich 2 % Skonto = 882 EUR, plus 50 EUR Bezugskosten = 932 EUR",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Rabatt, dann Skonto, dann Bezugskosten ergibt 932 EUR Bezugspreis.",
+   "Falsch: Skonto wird vom Zieleinkaufspreis (900 EUR) berechnet, nicht vom Listenpreis.",
+   "Falsch: Rabatt und Skonto sind Abzüge und dürfen nicht aufgeschlagen werden.",
+   "Falsch: Der Bezugspreis berücksichtigt Rabatt, Skonto und Bezugskosten bereits vorab."
+  ],
+  "grund": ""
+ },
+ "M02-771": {
+  "blind": "Ist < Soll bedeutet günstigere Beschaffung; Skonto ist Abzug bei Zahlung innerhalb der Skontofrist; Bezugskosten erhöhen den Einstandspreis; Soll-Bezugspreis wird später mit Ist-Kosten verglichen",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der Soll-Ist-Vergleich stellt kalkulierte und tatsächliche Kosten gegenüber.",
+   "Richtig: Liegen die Ist-Kosten unter den Soll-Kosten, war die Beschaffung günstiger als geplant.",
+   "Richtig: Skonto wird nur bei Zahlung innerhalb der vereinbarten Frist abgezogen.",
+   "Richtig: Fracht und Verpackung werden als Bezugskosten zum Einkaufspreis addiert.",
+   "Falsch: Die Reihenfolge ist umgekehrt: erst Rabatt, dann Skonto vom Zieleinkaufspreis.",
+   "Falsch: Die Nachkalkulation erfolgt unabhängig davon, ob der Soll-Wert überschritten wurde."
+  ],
+  "grund": ""
+ },
+ "M02-900": {
+  "blind": "Er hat die Ursache behandelt, aber die Folge übersehen: das fehlgeschlagene Backup muss gemeldet und nachgeholt werden.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Ohne Nachholen fehlt die Sicherung dieser Nacht; der Ausfall muss gemeldet werden.",
+   "Falsch: Bis zum nächsten Lauf besteht eine Sicherungslücke, die nicht hingenommen werden darf.",
+   "Falsch: Eine Warnung ist nicht rein informativ, und hier ist zudem das Backup gescheitert.",
+   "Falsch: 'Backup failed' ist eine eigenständige Meldung über eine fehlgeschlagene Sicherung."
+  ],
+  "grund": ""
+ },
+ "M02-903": {
+  "blind": "Die Software läuft dort; Internet wird nur für die Aktivierung gebraucht.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: 64 Bit, 8 GB RAM, 25 GB frei und x86 erfüllen die Mindestanforderungen.",
+   "Falsch: 16 GB RAM sind nur empfohlen, das Minimum sind 8 GB und damit erfüllt.",
+   "Falsch: Internet ist laut Handbuch nur für die Aktivierung erforderlich, nicht ständig.",
+   "Falsch: Die Aktivierung verlangt laut Text ausdrücklich eine Internetverbindung."
+  ],
+  "grund": ""
+ },
+ "M02-904": {
+  "blind": "Bis zum 30. September schriftlich kündigen",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Drei Monate vor Laufzeitende am 31. Dezember ist spätestens der 30. September.",
+   "Falsch: Die Frist beträgt mindestens drei Monate vor Ende, der 31. Dezember ist zu spät.",
+   "Falsch: Der Vertrag verlangt die Schriftform (in writing), ein Anruf genügt nicht.",
+   "Falsch: Ohne Kündigung verlängert sich das Abo automatisch um weitere zwölf Monate."
+  ],
+  "grund": ""
+ },
+ "M02-905": {
+  "blind": "Lücke 1: verboten; Lücke 2: empfohlen; Lücke 3: nicht nötig",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-906": {
+  "blind": "1. Computer herunterfahren und Netzkabel abziehen; 2. Gehäuse öffnen; 3. Blende am Steckplatz entfernen; 4. Karte in den freien PCIe-Steckplatz stecken; 5. Gehäuse schließen; 6. Netzkabel wieder anschließen; 7. Computer starten; 8. Treiber installieren",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-907": {
+  "blind": "ACTUAL temperature->tatsächlich, wirklich gemessen; EVENTUALLY->schließlich, nach einiger Zeit; BILLION->Milliarden; SENSITIVE->vertraulich, schutzbedürftig; BRAND->Marke, Hersteller",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-908": {
+  "blind": "Schritt 1: Die Gültigkeit des Sicherheitszertifikats der Website ist abgelaufen. Schritt 2: Keine Zugangsdaten eingeben und den Betreiber der Website informieren.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-921": {
+  "blind": "Preis 2,40; Leistung 3,50; Service 1,20; Summe 7,10",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-922": {
+  "blind": "Lieferrabatt 300,00; Zieleinkaufspreis 1.700,00; Skonto 34,00; Bareinkaufspreis 1.666,00; Bezugspreis 1.750,00",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-923": {
+  "blind": "Skontobetrag 150,00; Zahlbetrag 4.850,00",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-924": {
+  "blind": "Bedienbarkeit 3,20; Funktionsumfang 2,10; Wartbarkeit 2,25; Gesamtnutzwert 7,55",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-925": {
+  "blind": "Bezugspreis je Stück 7,00; Verkaufspreis je Stück netto 8,40",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-926": {
+  "blind": "Schritt 1: Der Bezugspreis, also Listenpreis abzüglich Rabatt und Skonto zuzüglich der Bezugskosten. Schritt 2: Angebot A mit einem Bezugspreis von 3.648,00 EUR (B: 3.673,85 EUR).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-940": {
+  "blind": "Rabatt 1.000,00; Zieleinkaufspreis 4.000,00; Skonto 80,00; Bareinkaufspreis 3.920,00; Bezugspreis 4.040,00",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-959": {
+  "blind": "Richtig: 'Rücksendungen ohne gültige RMA-Nummer werden zurückgewiesen.'; 'Vor jeder Rücksendung muss über das Support-Portal eine RMA-Nummer angefordert werden.'; 'Die Ware ist innerhalb von 14 Tagen nach Ausstellung der RMA-Nummer in der Originalverpackung zurückzusenden.'",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Vor jeder Rücksendung ist eine RMA-Nummer über das Support-Portal anzufordern.",
+   "Richtig: Der Text sagt, dass Rücksendungen ohne gültige RMA-Nummer abgelehnt werden.",
+   "Richtig: Originalverpackung und 14 Tage ab Ausstellung der RMA-Nummer stehen so im Text.",
+   "Falsch: Die Versandkosten trägt der Kunde, außer bei einem von der Garantie gedeckten Defekt.",
+   "Falsch: Erstattet wird innerhalb von 10 Arbeitstagen nach der Prüfung, nicht vor ihr."
+  ],
+  "grund": ""
+ },
+ "M02-961": {
+  "blind": "Richtig: wiederholte fehlgeschlagene Anmeldeversuche von einer einzelnen externen IP-Adresse; Konto 'svc-backup' nach fünf Fehlversuchen gesperrt; keine erfolgreiche Anmeldung verzeichnet.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Das entspricht dem Satz über die wiederholten Fehlversuche von einer externen IP-Adresse.",
+   "Richtig: Der Bericht nennt die Sperrung des Kontos svc-backup nach 5 fehlgeschlagenen Versuchen.",
+   "Richtig: Der Text sagt, dass keine erfolgreiche Authentifizierung aufgezeichnet wurde.",
+   "Falsch: Die Ursachenanalyse steht laut Bericht noch aus (Root cause analysis is still pending).",
+   "Falsch: Im Bericht steht ausdrücklich, dass keine Benutzer betroffen sind (Affected users: none)."
+  ],
+  "grund": ""
+ },
+ "M03-002": {
+  "blind": "Glasfaserkabel (Lichtwellenleiter/LWL)",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Ein Ethernet-Switch arbeitet anhand von MAC-Adressen und zählt zur Schicht 2.",
+   "Falsch: Ein Router leitet anhand von IP-Adressen weiter und gehört zur Schicht 3.",
+   "Richtig: Das Übertragungsmedium für die Bitsignale wird der Schicht 1 zugeordnet.",
+   "Falsch: TCP ist ein Transportprotokoll und gehört zur Schicht 4 des OSI-Modells."
+  ],
+  "grund": ""
+ },
+ "M03-004": {
+  "blind": "Festplatte B (SSD) hat deutlich bessere Zugriffszeiten und höhere Leistung als die HDD.",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Die Drehzahl allein lässt keinen Vergleich mit den IOPS einer SSD zu, die HDD ist langsamer.",
+   "Falsch: Eine SSD hat keine rotierenden Scheiben und damit überhaupt keine Drehzahl.",
+   "Richtig: SSDs haben Zugriffszeiten weit unter 1 ms und ein Vielfaches der IOPS einer HDD.",
+   "Falsch: Der Unterschied ist groß und messbar, eine HDD erreicht nur wenige Hundert IOPS."
+  ],
+  "grund": ""
+ },
+ "M03-005": {
+  "blind": "USB-C->Universeller Steckverbinder für Daten und Laden; HDMI->Videoübertragung mit Ton (Consumer-Bereich); DisplayPort->Hochauflösende Videoübertragung (Professional/Gaming); RJ45 (Ethernet)->Kabelgebundene Netzwerkverbindung; Thunderbolt->Hochleistungs-Schnittstelle mit 40 Gbit/s und mehr",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-006": {
+  "blind": "200 Sekunden (2,5 GB = 20.000 Mbit; 20.000 / 100 = 200 s)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-007": {
+  "blind": "60 Euro (0,2 kW x 10 h x 100 Tage = 200 kWh; x 0,30 EUR = 60 EUR)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-013": {
+  "blind": "IEEE 802.11ax",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: 802.11n (Wi-Fi 4) erreicht theoretisch höchstens 600 Mbit/s.",
+   "Falsch: 802.11ac (Wi-Fi 5) kommt theoretisch nur auf etwa 6,9 Gbit/s.",
+   "Richtig: 802.11ax (Wi-Fi 6) hat mit bis zu 9,6 Gbit/s die höchste Rate der genannten.",
+   "Falsch: 802.11a erreicht theoretisch höchstens 54 Mbit/s im 5-GHz-Band."
+  ],
+  "grund": ""
+ },
+ "M03-014": {
+  "blind": "APFS",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: FAT32 ist ein altes, einfaches Dateisystem ohne jede Snapshot-Unterstützung.",
+   "Falsch: NTFS ist das Windows-Dateisystem und nicht für macOS oder iOS optimiert.",
+   "Richtig: APFS (Apple File System) ist für Apple-Geräte ausgelegt und kann Snapshots.",
+   "Falsch: ext4 ist ein Linux-Dateisystem und bietet selbst keine Snapshot-Funktion."
+  ],
+  "grund": ""
+ }
+}

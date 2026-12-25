@@ -1,0 +1,531 @@
+{
+ "M06-996": {
+  "blind": "Schutz vor standortweiten Schäden (Brand, Wasser, Diebstahl, Ransomware); beachten: ausreichende Entfernung, Verschlüsselung, sicherer Transport, Zugriffsschutz, Aktualität, Wiederherstellbarkeit, Datenschutz/AV-Vertrag.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Eine externe Lagerung schützt vor standortbezogenen Schadensereignissen wie Brand, Hochwasser oder Diebstahl (3-2-1-Regel). Zu beachten sind eine ausreichende räumliche Entfernung, Verschlüsselung der Medien, gesicherter Transport, Zutrittsschutz am Lagerort, regelmäßige Aktualisierung und Test der Wiederherstellung.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Wenn es in der Firma brennt oder eingebrochen wird, ist sonst das Original und die Sicherung weg. Deshalb bringt man eine Kopie woanders hin. Dabei muss der Ort weit genug weg sein, die Daten müssen verschlüsselt sein, nur befugte Leute dürfen ran und man muss ab und zu prüfen, ob man die Daten zurückspielen kann.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Schutz bei Feuer, Wasser, Diebstahl; Entfernung; Verschlüsselung; sicherer Transport; Zugriffskontrolle; regelmäßig aktuell; Restore-Test; DSGVO",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Damit die Daten bei einem Brand im Gebäude nicht verloren gehen.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Außer Haus sichert man, damit die Wiederherstellung schneller geht. Zu beachten ist, dass die Daten unverschlüsselt bleiben, damit man sie sofort lesen kann.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Eine externe Sicherung ersetzt die Sicherung vor Ort und schützt vor versehentlichem Löschen. Man kann sie im Nachbarraum lagern.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Die Auslagerung erhöht die Verfügbarkeit durch Redundanz wie RAID 1, deshalb braucht man weder Verschlüsselung noch Restore-Test.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Bekannte Grenze der Stichwortbewertung: verneinte oder vertauschte Aussage mit allen Fachwörtern.",
+  "fragetext": 0
+ },
+ "M07-007": {
+  "blind": "Vertrag zwischen Dienstleister und Kunde, der Leistungsumfang und messbare Qualität (Verfügbarkeit, Reaktions-/Lösungszeit) samt Folgen bei Verstoß festlegt.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ein SLA ist eine vertragliche Vereinbarung zwischen Dienstleister und Auftraggeber, die Leistungsumfang und messbare Qualitätskennzahlen wie Verfügbarkeit, Reaktionszeit und Lösungszeit sowie Sanktionen bei Nichteinhaltung festlegt.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Ein Vertrag zwischen IT-Firma und Kunde, in dem steht, was die Firma leisten muss, wie schnell sie bei Problemen reagiert, wie oft das System laufen muss und was passiert, wenn sie das nicht schafft.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Vertrag Anbieter-Kunde; Leistungsumfang; Verfügbarkeit 99,5 %; Reaktionszeit; Wiederherstellungszeit; Vertragsstrafe",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Ein SLA ist ein Vertrag mit einem IT-Dienstleister.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Ein SLA ist eine Softwarelizenz, die regelt, wie viele Benutzer ein Programm installieren dürfen.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein SLA garantiert, dass ein System zu 100 % verfügbar ist und nie ausfällt; die Reaktionszeit ist die Zeit bis zur vollständigen Behebung der Störung.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Ein SLA ist eine interne Arbeitsanweisung des Kunden an seine Mitarbeiter zur Verfügbarkeit am Arbeitsplatz.",
+    "punkte": 0.33
+   }
+  ],
+  "grund": "",
+  "fragetext": 0
+ },
+ "M07-011": {
+  "blind": "Skeptiker/ängstlicher Widerständler (z. B. Bewahrer); Maßnahmen: Gespräch, Ängste ernst nehmen, Nutzen erklären, früh informieren/einbeziehen, Schulung, Testsystem, Ansprechpartner/Key-User.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Es handelt sich um einen Bewahrer bzw. Skeptiker im Change Management, dessen Widerstand aus Unsicherheit entsteht. Ich führe ein persönliches Gespräch, höre mir die Bedenken an, erkläre Gründe (Supportende Windows 10) und Nutzen, biete eine bedarfsgerechte Schulung, eine Testumgebung und einen Key-User als Ansprechpartner an und beziehe ihn früh ein.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Das ist jemand, der Angst vor Neuem hat, also ein Skeptiker. Ich würde in Ruhe mit ihm reden, seine Sorgen ernst nehmen, erklären warum wir umstellen müssen, ihn schulen, ausprobieren lassen und ihm nach der Umstellung helfen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Skeptiker; Gespräch, Ängste ernst nehmen; Nutzen/Supportende erklären; Schulung; Testgerät; Ansprechpartner; einbeziehen",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Das ist ein Skeptiker. Ich würde ihm eine Schulung anbieten.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Das ist ein Promotor. Ich würde ihn als Multiplikator einsetzen, damit er die anderen schult.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Das ist ein Saboteur. Ich melde ihn beim Vorgesetzten, drohe mit einer Abmahnung und stelle die Migration ohne Gespräch um.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Das ist ein Skeptiker im Change Management. Schulung und Gespräch sind unnötig, er darf dauerhaft Windows 10 ohne Updates behalten.",
+    "punkte": 0.6
+   }
+  ],
+  "grund": "Bekannte Grenze der Stichwortbewertung: verneinte oder vertauschte Aussage mit allen Fachwörtern.",
+  "fragetext": 0
+ },
+ "M07-016": {
+  "blind": "Lessons Learned: systematische Auswertung der Erfahrungen am Projektende (was lief gut, was schlecht, warum), dokumentiert mit Maßnahmen für künftige Projekte. Nutzen für Kunden: weniger wiederholte Fehler, bessere Qualität, verlässlichere Planung von Termin und Kosten.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Lessons Learned sind die strukturierte Nachbetrachtung beim Projektabschluss, in der positive und negative Erfahrungen erfasst, analysiert und als Maßnahmen für Folgeprojekte dokumentiert werden. Der Kunde profitiert durch höhere Qualität, realistischere Termin- und Kostenplanung und weniger Fehler in Folgeprojekten.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Am Ende vom Projekt setzt man sich zusammen und überlegt, was gut geklappt hat und was schiefgegangen ist. Das schreibt man auf, damit man es beim nächsten Mal besser macht. Der Kunde hat davon, dass dieselben Fehler nicht nochmal passieren und alles schneller und zuverlässiger läuft.",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "- Rückblick am Projektende\n- gut/schlecht sammeln, Ursachen\n- dokumentieren, Wissen für Folgeprojekte\n- Kunde: weniger Fehler, bessere Qualität, Termintreue",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Lessons Learned heißt, dass das Team am Ende aufschreibt, was gut und was schlecht lief, damit man daraus für spätere Projekte lernt.",
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": "Lessons Learned sind die Schulungen, die der Kunde am Projektende bekommt, damit er die neue Software bedienen kann.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Lessons Learned ist das Abnahmeprotokoll, in dem der Kunde bestätigt, dass alle Leistungen erbracht wurden. Der Nutzen für den Kunden ist die Gewährleistung.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Lessons Learned ist die Dokumentation, in der festgehalten wird, welcher Mitarbeiter die Fehler gemacht hat, damit er nicht mehr im Projekt eingesetzt wird. Der Kunde bekommt dafür einen Preisnachlass.",
+    "punkte": 0
+   }
+  ],
+  "grund": "",
+  "fragetext": 0
+ },
+ "M07-044": {
+  "blind": "Selbstlern: Grundlagen, Oberfläche, Standardabläufe (E-Learning, Videos, Tests), zeitflexibel; Präsenz in Kleingruppen je Schicht: praktisches Üben an realen Fällen, Fragen, Sonderfälle; Multiplikatoren: vorab intensiv geschult, schulen/unterstützen Kollegen vor Ort, Rückmeldung an Projekt.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "In die Selbstlernphase gehören Grundlagen, Oberfläche, Begriffe und Standardabläufe als E-Learning mit Videos und Tests, zeitlich flexibel pro Schicht. In die Präsenzphase gehören in Kleingruppen je Schicht und Standort praktische Übungen an realen Dispositionsfällen, Sonderfälle und Fragen. Multiplikatoren werden vorab intensiv geschult, unterstützen ihre Kollegen vor Ort als erste Ansprechpartner und geben Rückmeldungen an das Projektteam weiter.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Zuhause bzw. wann es passt schauen die Leute Lernvideos und lernen die Grundfunktionen. Danach gibt es kleine Termine pro Schicht, wo man selbst am Programm übt und Fragen stellt. In jeder Schicht gibt es ein paar besonders gut geschulte Kollegen, die den anderen helfen und Probleme weitermelden.",
+    "punkte": 0.83
+   },
+   {
+    "art": "richtig",
+    "a": "Selbstlernen: E-Learning, Grundlagen, Videos, Quiz; Präsenz: Übungen, Praxisfälle, Fragen, Kleingruppen; Multiplikatoren: vorab geschult, Ansprechpartner, Wissen weitergeben, Feedback",
+    "punkte": 0.83
+   },
+   {
+    "art": "halb",
+    "a": "Selbstlernphase mit Videos zu den Grundlagen, Präsenzphase mit Übungen.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "In die Selbstlernphase gehören die praktischen Übungen an komplexen Sonderfällen, in die Präsenzphase der Frontalvortrag über die Grundlagen. Multiplikatoren sind nicht nötig.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Alle 300 Beschäftigten werden gleichzeitig in einer Präsenzschulung geschult. Multiplikatoren sind die Lautsprecher im Schulungsraum.",
+    "punkte": 0.17
+   },
+   {
+    "art": "falsch",
+    "a": "Blended Learning bedeutet reines E-Learning. Multiplikatoren programmieren die Dispositionssoftware und verwalten die Server.",
+    "punkte": 0.17
+   }
+  ],
+  "grund": "Bekannte Grenze der Stichwortbewertung: verneinte oder vertauschte Aussage mit allen Fachwörtern.",
+  "fragetext": 0
+ },
+ "M07-051": {
+  "blind": "Mangelhafte Schulung nicht allein aus Bedienfehlern ableitbar; prüfen, was vertraglich vereinbart war (Umfang, Zielgruppe, Lernziele), Schulungsnachweise/Teilnehmerliste, Fehlermeldungen analysieren (welche, wer), Ursachen (Teilnahme, Schichtdienst, fehlende Unterlagen). Vorgehen: Gespräch, gezielte Nachschulung, Kurzanleitung, Key User, Support. Zusätzliche Schulung ist nicht automatisch abgegolten: nur wenn Auftrag sie enthält oder Leistung mangelhaft war (Nachbesserung kostenlos), sonst Nachtrag/neues Angebot.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Bedienfehler allein belegen noch keinen Schulungsmangel. Zunächst ist zu prüfen, was vertraglich geschuldet war und ob dies erbracht wurde (Teilnehmerliste, Schulungsunterlagen, Protokoll). Dann werden die Störungsmeldungen nach Ursachen und Nutzergruppen ausgewertet. Als Vorgehen bietet sich ein Gespräch mit der Geschäftsführung, eine gezielte Nachschulung, Kurzanleitungen und Key User an. Eine weitere Schulung ist nicht automatisch abgegolten: Wurde die vereinbarte Leistung erbracht, ist sie ein kostenpflichtiger Zusatzauftrag, andernfalls muss das Systemhaus kostenlos nachbessern.",
+    "punkte": 0.83
+   },
+   {
+    "art": "richtig",
+    "a": "Nur weil Leute Fehler machen, war die Schulung nicht gleich schlecht. Man schaut erst in den Auftrag, was ausgemacht war, und ob alle Mitarbeiter überhaupt dabei waren. Dann guckt man, bei welchen Sachen die Fehler passieren. Danach redet man ruhig mit dem Chef und bietet eine kurze Nachschulung zu genau diesen Punkten und eine Anleitung an. Ob die extra kostet, hängt vom Vertrag ab. Wenn alles wie vereinbart gemacht wurde, muss der Kunde sie bezahlen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "- Vorwurf nicht vorschnell anerkennen/ablehnen\n- Vertrag prüfen: Schulungsumfang\n- Teilnahmenachweise\n- Fehlermeldungen analysieren\n- Gespräch, gezielte Nachschulung, Handout, Key User\n- Nachschulung nicht im Auftrag enthalten -> Angebot/Nachtrag, außer Leistung mangelhaft",
+    "punkte": 0.67
+   },
+   {
+    "art": "halb",
+    "a": "Das Systemhaus sollte mit dem Pflegedienst sprechen, die häufigen Fehler auswerten und eine Nachschulung mit einer Kurzanleitung anbieten.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Da Bedienfehler auftreten, war die Schulung mangelhaft. Das Systemhaus muss die Schulung im Rahmen der Gewährleistung kostenlos wiederholen, sie ist mit dem Auftrag abgegolten.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Bedienfehler sind immer Sache des Kunden. Das Systemhaus weist den Vorwurf schriftlich zurück und muss nichts tun, weil die Einweisung erfolgt ist und die Abnahme durch das laufende System erledigt ist.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Es liegt ein Sachmangel der Software vor, deshalb muss ein Change Request gestellt und im Incident Management ein Update eingespielt werden. Die Schulung ist laut SLA und Lastenheft automatisch Teil des Wartungsvertrags.",
+    "punkte": 0.17
+   }
+  ],
+  "grund": "Die Stichwortantwort nennt keine Ursache und das Gespräch nur als einzelnes Wort; ein einzelnes „Gespräch“ zählt nicht, sonst träfe auch das Gespräch mit Beschäftigten.",
+  "fragetext": 0
+ },
+ "M07-112": {
+  "blind": "Multiplikator: ausgewählte Person (z.B. Key User), die früh geschult wird/überzeugt ist und Wissen und Akzeptanz an Kollegen weitergibt. Herkunft: lateinisch multiplicare = vervielfachen (Mathematik/Pädagogik). Nutzen: schnellere Verbreitung, weniger Widerstand, Ansprechpartner vor Ort, geringere Schulungskosten.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ein Multiplikator ist im Change Management eine ausgewählte, anerkannte Person, die frühzeitig eingebunden und geschult wird und Wissen sowie Akzeptanz an Kollegen weitergibt. Der Begriff stammt vom lateinischen multiplicare (vervielfachen). Nutzen: Widerstände sinken, Informationen verbreiten sich schneller, Schulungsaufwand und Kosten werden reduziert.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Das ist jemand aus der Belegschaft, der die Neuerung zuerst lernt und sie dann den anderen erklärt. Das Wort kommt von multiplizieren, also vervielfachen, weil sich das Wissen dadurch vermehrt. Dadurch haben die Kollegen weniger Angst vor dem Neuen und haben immer jemanden, den sie fragen können.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "- Key User / Schlüsselperson, gibt Wissen weiter\n- Herkunft: lat. multiplicare = vervielfältigen\n- Nutzen: Akzeptanz, weniger Widerstand, Ansprechpartner, spart Schulungskosten",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Ein Multiplikator ist ein Mitarbeiter, der sein Wissen an die anderen weitergibt.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Multiplikator ist ein externer Berater, der die Änderung genehmigt. Das Wort kommt aus der BWL und bringt den Nutzen, dass die Mitarbeiter nicht gefragt werden müssen.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Der Multiplikator ist der Faktor, mit dem man den Aufwand eines Changes multipliziert, um die Kosten zu berechnen.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Multiplikator ist der Change Manager im CAB, der über das RFC entscheidet, die Akzeptanz misst und den Widerstand der Stakeholder durch Anweisungen unterbindet.",
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Bekannte Grenze der Stichwortbewertung: verneinte oder vertauschte Aussage mit allen Fachwörtern.",
+  "fragetext": 0
+ },
+ "M07-113": {
+  "blind": "Wartungsvertrag: Dauerschuldverhältnis zur Instandhaltung (Wartung, Inspektion, Instandsetzung) gegen wiederkehrende Vergütung. Geregelt: Leistungsumfang, Intervalle, Reaktions-/Wiederherstellungszeiten, Servicezeiten, Kosten, Laufzeit, Kündigung, Haftung. Unterschied: Einzelauftrag einmalig, bei Bedarf, separat abgerechnet; Wartungsvertrag laufend, regelmäßig, pauschal.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ein Wartungsvertrag ist ein Dauerschuldverhältnis, in dem sich ein Dienstleister zur regelmäßigen Wartung und Instandhaltung von IT-Systemen gegen eine wiederkehrende Vergütung verpflichtet. Geregelt sind Leistungsumfang, Wartungsintervalle, Reaktions- und Wiederherstellungszeiten, Servicezeiten, Kosten, Laufzeit und Kündigungsfristen. Im Gegensatz zum Einzelauftrag gilt er fortlaufend und nicht nur für eine einmalige Leistung.",
+    "punkte": 0.8
+   },
+   {
+    "art": "richtig",
+    "a": "Das ist ein Vertrag, bei dem eine Firma sich über längere Zeit um die Geräte und Programme kümmert. Drin steht, was genau gemacht wird, wie schnell jemand kommt, was es pro Monat kostet und wie lange der Vertrag läuft. Bei einem einzelnen Auftrag ruft man nur an, wenn etwas kaputt ist, und bezahlt jedes Mal neu.",
+    "punkte": 0.8
+   },
+   {
+    "art": "richtig",
+    "a": "- längerfristiger Vertrag über Pflege/Wartung\n- Inhalt: Leistungen, Intervalle, Reaktionszeit, Preis, Laufzeit, Kündigung\n- Unterschied: dauerhaft, Pauschale vs. einmalig nach Aufwand",
+    "punkte": 0.8
+   },
+   {
+    "art": "halb",
+    "a": "Ein Wartungsvertrag regelt, dass ein Dienstleister die IT regelmäßig wartet.",
+    "punkte": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Wartungsvertrag ist ein einmaliger Auftrag zur Reparatur eines defekten Geräts, abgerechnet nach Aufwand. Ein Einzelauftrag läuft dagegen über Jahre mit monatlicher Pauschale.",
+    "punkte": 0.6
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Wartungsvertrag ist die gesetzliche Gewährleistung, nach der der Hersteller zwei Jahre lang alle Defekte kostenlos beheben muss.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Der Wartungsvertrag ist ein Werkvertrag mit Abnahme, der SLA, Reaktionszeit und Laufzeit ersetzt und nach einmaliger Leistung endet.",
+    "punkte": 0.4
+   }
+  ],
+  "grund": "Bekannte Grenze der Stichwortbewertung: verneinte oder vertauschte Aussage mit allen Fachwörtern. Die vertauschte Antwort nennt einmalig, Pauschale und Jahre.",
+  "fragetext": 0
+ },
+ "M07-965": {
+  "blind": "Unwirtschaftlich: 720 € (20 %) Mehraufwand, die beim Festpreis die Firma trägt (Erlös 3600 < 4320 Kosten zum Verrechnungssatz). Konsequenzen: Abweichungsursachen analysieren, Schätzung verbessern/Puffer, Change Requests, Controlling.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Das Projekt war unwirtschaftlich: Bei einem Festpreis von 3.600 € stehen Leistungen von 4.320 € gegenüber, die Mehrkosten von 720 € (20 %) trägt der Auftragnehmer.",
+     "Ursachenanalyse der Abweichung durchführen und die Erkenntnisse in die Aufwandsschätzung künftiger Angebote einfließen lassen.",
+     "Während des Projekts ein laufendes Soll-Ist-Controlling einführen, um Abweichungen früh zu erkennen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Es hat sich nicht gelohnt, weil wir 8 Stunden mehr gearbeitet haben als bezahlt werden. Die 720 Euro zahlt der Kunde nicht.",
+     "Nächstes Mal mehr Zeit einplanen, also einen Puffer ins Angebot rechnen.",
+     "Wenn der Kunde Zusatzwünsche hat, die extra abrechnen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "unwirtschaftlich, 20 % über Plan, 720 € Verlust beim Festpreis",
+     "Aufwandsschätzung verbessern",
+     "Change-Request-Verfahren für Zusatzleistungen"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Das Projekt ist nicht wirtschaftlich, weil 720 € mehr angefallen sind.",
+     "Besser arbeiten.",
+     "Mehr Kaffee."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Das Projekt war sehr wirtschaftlich, weil ein Kostenerreichungsgrad von 120 % bedeutet, dass 20 % mehr Gewinn erzielt wurde.",
+     "Die Kalkulation so beibehalten.",
+     "Den Stundensatz senken."
+    ],
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Das Projekt ist wirtschaftlich neutral, da die Mehrkosten von 720 € beim Festpreis einfach dem Kunden in Rechnung gestellt werden.",
+     "Dem Kunden 4.320 € berechnen.",
+     "Keine Ursachenanalyse nötig."
+    ],
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Die Wirtschaftlichkeit ist gut, weil der Festpreis den Aufwand deckt und der Soll-Ist-Vergleich eine positive Abweichung zeigt.",
+     "Aufwandsschätzung kürzen und weniger Puffer einplanen.",
+     "Controlling abschaffen, da es nur Stunden kostet."
+    ],
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Bekannte Grenze der Stichwortbewertung: verneinte oder vertauschte Aussage mit allen Fachwörtern. „weniger Puffer“ und „Soll-Ist-Vergleich“ treffen trotzdem.",
+  "fragetext": 0
+ },
+ "M07-966": {
+  "blind": "Deckelung greift nicht: 480 € < 1.000 € (2,4 % < 5 %). Pro Tag 60 €, 1000/60 = 16,67, also ab dem 17. Verzugstag. Bewertung: 480 € sind überschaubar (2,4 % vom Auftrag), Risiko auf 1.000 € begrenzt und kalkulierbar, weiterer Verzug verteuert aber um 60 €/Tag.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Die Deckelung greift nicht, da 480 € (2,4 %) unter der Höchstgrenze von 1.000 € (5 %) liegen. Je Werktag fallen 60 € an, 1.000 € : 60 € = 16,67, die Deckelung greift somit ab dem 17. Verzugstag. Für die Wittensee ist die Strafe mit 2,4 % vom Auftragswert verkraftbar, und durch die Obergrenze ist das Risiko kalkulierbar.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Nein, der Deckel greift noch nicht, weil 480 Euro weniger als 1000 Euro sind. Pro Tag sind es 60 Euro, also wäre erst am 17. Tag Schluss. Für die Firma ist das ärgerlich, aber nicht schlimm, und mehr als 1000 Euro kann es nie werden.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Deckel greift nicht (480 € < 1.000 €); 60 €/Tag; ab 17. Werktag; Risiko begrenzt und planbar, schmälert aber den Gewinn",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Die Deckelung greift nicht, weil 480 € kleiner als 1.000 € sind.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Die Deckelung greift, weil 480 € schon mehr als 0,3 % sind. Sie greift ab dem 2. Verzugstag, die Strafe ist für die Wittensee existenzbedrohend.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Die Deckelung greift nicht. Sie würde ab dem 5. Verzugstag greifen, weil die Grenze 5 % beträgt. Für die Wittensee ist das Risiko unbegrenzt.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Die Konventionalstrafe und der Verzug sind bei der Deckelung unbegrenzt: 480 € liegen über der Auftragssumme, der 8. Werktag löst die Höchstgrenze aus.",
+    "punkte": 0
+   }
+  ],
+  "grund": "",
+  "fragetext": 0
+ },
+ "M07-967": {
+  "blind": "Nicht allein als Erfolg zu werten: 25 % unter Plan, aber Teil davon durch entfallene Arbeit (6.000, Sondereffekt durch Automatisierung), Planung mit 40.000 war zu hoch bzw. Effekte zufällig; Verzögerungen kosteten 2.000. (Rechnung stimmig: 34.000-6.000+2.000=30.000; unerklärt bleibt, warum schon die Hochrechnung 6.000 unter Plan lag.) Lehren: Automatisierung schon in Schätzung einplanen; Mitwirkungspflichten des Kunden vertraglich regeln.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Das Ergebnis ist positiv, aber differenziert zu sehen: Die Kosten liegen 25 % unter Plan, doch 6.000 € beruhen auf dem Sondereffekt der Automatisierung und die Planung war offenbar zu hoch angesetzt.",
+     "Automatisierungsmöglichkeiten schon bei der Aufwandsschätzung prüfen und berücksichtigen.",
+     "Mitwirkungspflichten und Termine des Kunden vertraglich festlegen, damit Verzögerungen keine Nacharbeiten verursachen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Super, dass es 10.000 Euro billiger wurde, aber das kam nur zum Teil von uns. Man hat auch zu teuer geplant.",
+     "Beim nächsten Mal gleich schauen, was man automatisch machen kann.",
+     "Mit dem Kunden früh absprechen, was er bis wann liefern muss."
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "25 % unter Budget, teils Sondereffekt, Planung zu hoch",
+     "Automatisierung früh einplanen",
+     "Kundenmitwirkung absichern, Risikopuffer"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Gutes Ergebnis, weil weniger Kosten angefallen sind.",
+     "Automatisieren.",
+     "Nichts."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Das Ergebnis ist schlecht, weil ein Kostenerreichungsgrad von 75 % bedeutet, dass das Budget um 25 % überschritten wurde.",
+     "Mehr Budget einplanen.",
+     "Automatisierung vermeiden."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Das Ergebnis zeigt eine perfekte Planung, die 10.000 € sind allein der Leistung des Teams zu verdanken.",
+     "Die Kalkulation unverändert übernehmen.",
+     "Den Kunden nicht mehr einbinden."
+    ],
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Die Verzögerungen des Kunden haben die Kosten gesenkt, die Automatisierung hat 2.000 € Nacharbeiten verursacht.",
+     "Kundenverzögerungen einplanen, weil sie sparen.",
+     "Automatisierung abschaffen."
+    ],
+    "punkte": 0.25
+   }
+  ],
+  "grund": "",
+  "fragetext": 0
+ }
+}

@@ -1,0 +1,678 @@
+{
+ "M04-983": {
+  "blind": "pwd; cd /var/log; ls -l",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "pwd",
+     "cd /var/log/",
+     "ls -la"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "pwd -P",
+     "cd /var/log",
+     "ls -lh"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "echo $PWD",
+     "cd  /var/log",
+     "ll"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "cd",
+     "cd var/log",
+     "ls"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "whoami",
+     "cd \\var\\log",
+     "dir"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "„ll“ ist ein Kürzel, das nicht jedes Linux kennt; bleibt falsch. „pwd“ und „echo $PWD“ zählen jetzt."
+ },
+ "M04-984": {
+  "blind": "chmod 750 backup.sh; chown svc-user:svc-group backup.sh; cp -r /daten /daten_sicherung",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "sudo chmod 0750 backup.sh",
+     "sudo chown svc-user:svc-group backup.sh",
+     "cp -a /daten /daten_sicherung"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "chmod 750 ./backup.sh",
+     "chown svc-user.svc-group backup.sh",
+     "cp -R /daten/ /daten_sicherung/"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "sudo chmod 750 backup.sh",
+     "sudo chown -v svc-user:svc-group ./backup.sh",
+     "sudo cp -rp /daten /daten_sicherung"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "chmod 755 backup.sh",
+     "chown svc-group:svc-user backup.sh",
+     "cp /daten /daten_sicherung"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "chmod 570 backup.sh",
+     "chmod svc-user:svc-group backup.sh",
+     "mv /daten /daten_sicherung"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "Seltene Doppelform „chown -v … ./backup.sh“; einzeln zählen „-v“ und „./“ jetzt beide."
+ },
+ "M04-986": {
+  "blind": "cat /etc/hosts; find /var/log -name '*.log'; rm -r /tmp/altdaten",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "cat /etc/hosts",
+     "find /var/log -type f -name \"*.log\"",
+     "rm -rf /tmp/altdaten"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "less /etc/hosts",
+     "sudo find /var/log -name '*.log'",
+     "rm -r /tmp/altdaten/"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "sudo cat /etc/hosts",
+     "find /var/log/ -iname \"*.log\" -type f",
+     "sudo rm -fR /tmp/altdaten"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "nano /etc/host",
+     "ls /var/log .log",
+     "rmdir /tmp/altdaten"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "cd /etc/hosts",
+     "grep .log /var/log",
+     "rm /tmp/altdaten"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "„find -iname“ findet auch „.LOG“, ist also nicht gleichwertig; „rm -fR“ zählt."
+ },
+ "M04-987": {
+  "blind": "ps aux; kill -9 4532; systemctl status ssh",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "ps -ef",
+     "kill -KILL 4532",
+     "systemctl status sshd"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ps auxf",
+     "sudo kill -SIGKILL 4532",
+     "sudo systemctl status ssh.service"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ps -eF",
+     "kill -s KILL 4532",
+     "service ssh status"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ps",
+     "kill 4532",
+     "systemctl start ssh"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ls -a",
+     "kill -15 4532",
+     "status sshd"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "„service ssh status“ ist nicht der verlangte systemd-Befehl; „kill -s KILL“ zählt jetzt."
+ },
+ "M04-913": {
+  "blind": "route print; netstat -an; ipconfig /flushdns",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "netstat -r",
+     "netstat -ano",
+     "ipconfig /flushdns"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "route print -4",
+     "netstat -n -a",
+     "Clear-DnsClientCache"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Get-NetRoute",
+     "netstat -nao",
+     "ipconfig /FlushDNS"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "tracert",
+     "netstat",
+     "ipconfig /release"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ipconfig /all",
+     "netstat -r",
+     "ipconfig /displaydns"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "„route print -4“ zeigt die IPv6-Routen nicht; die Gegenprüfung lehnte es ab. „Clear-DnsClientCache“ zählt jetzt."
+ },
+ "M04-914": {
+  "blind": "ip addr show; ping -c 4 8.8.8.8; ip route show",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "ip a",
+     "ping -c 4 8.8.8.8",
+     "ip r"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ip address show",
+     "ping -c4 8.8.8.8",
+     "ip route"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ip addr",
+     "ping 8.8.8.8 -c 4",
+     "ip route list"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ifconfig",
+     "ping -n 4 8.8.8.8",
+     "route print"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ip link show",
+     "ping 8.8.8.8",
+     "netstat -an"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M04-976": {
+  "blind": "nslookup www.example.de; netstat -an; arp -a",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "nslookup www.example.de",
+     "netstat -ano",
+     "arp -a"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Resolve-DnsName www.example.de",
+     "netstat -an -p tcp",
+     "arp /a"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "nslookup www.example.de.",
+     "netstat -na",
+     "arp -g"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ping www.example.de",
+     "netstat -r",
+     "arp -d"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ipconfig /dns www.example.de",
+     "netstat",
+     "getmac"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "„netstat -an -p tcp“ zeigt nur TCP über IPv4 und lässt IPv6 weg; die Gegenprüfung lehnte es ab. „Resolve-DnsName“ zählt jetzt."
+ },
+ "M04-977": {
+  "blind": "route print; getmac; nbtstat -a PC01",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "route print",
+     "getmac /v",
+     "nbtstat -a PC01"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "netstat -r",
+     "ipconfig /all",
+     "nbtstat.exe -a pc01"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "route.exe PRINT",
+     "Get-NetAdapter",
+     "NBTSTAT -a PC01"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ipconfig /all",
+     "arp -a",
+     "nbtstat -A PC01"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "tracert",
+     "ipconfig",
+     "nslookup PC01"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M04-979": {
+  "blind": "sfc /scannow; chkdsk C: /f; gpupdate /force",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "sfc /scannow",
+     "chkdsk C: /f",
+     "gpupdate /force"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "sfc.exe /SCANNOW",
+     "chkdsk C: /r",
+     "gpupdate.exe /force"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "SFC /scannow",
+     "chkdsk /f /r C:",
+     "gpupdate /target:computer /force"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "sfc /verifyonly",
+     "chkdsk C:",
+     "gpresult /r"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "scannow /sfc",
+     "format C: /q",
+     "gpupdate /refresh"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "„gpupdate /target:computer“ erneuert nur die Computerrichtlinien, nicht alle."
+ },
+ "M04-980": {
+  "blind": "ip addr show; ip route show; ping -c 4 8.8.8.8",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "ip a",
+     "ip r",
+     "ping -c 4 8.8.8.8"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ip address",
+     "ip route show",
+     "ping -c4 8.8.8.8"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ip -br addr show",
+     "ip -4 route",
+     "ping 8.8.8.8 -c 4"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ifconfig -a",
+     "route -n",
+     "ping -n 4 8.8.8.8"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ip link",
+     "ip addr",
+     "ping 8.8.8.8"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M04-981": {
+  "blind": "ss -tulpn; traceroute www.example.de; dig www.example.de",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "ss -tulpn",
+     "traceroute www.example.de",
+     "dig www.example.de"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "sudo ss -lntup",
+     "tracepath www.example.de",
+     "dig www.example.de A"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ss -t -u -l -p -n",
+     "mtr www.example.de",
+     "dig +short www.example.de"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ss -an",
+     "ping www.example.de",
+     "nslookup www.example.de"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ss -tlp",
+     "tracert www.example.de",
+     "dig -x www.example.de"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "dig und mtr zählen jetzt; ss ohne Prozess (-p) bleibt falsch, weil die Aufgabe ihn verlangt."
+ },
+ "M04-231": {
+  "blind": "alias ll='ls -l'; alias; unalias ll",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "alias ll='ls -l'",
+     "alias",
+     "unalias ll"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "alias ll=\"ls -l\"",
+     "alias -p",
+     "unalias  ll"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "alias ll='ls  -l'",
+     "alias",
+     "\\unalias ll"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "alias ll=ls -l",
+     "history",
+     "rm ll"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ll='ls -l'",
+     "alias ll",
+     "unset ll"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "Subagent irrte: „\\unalias ll“ ist keine übliche Schreibweise; der Backslash gehört nicht dazu."
+ },
+ "M04-982": {
+  "blind": "nmcli device status; nmcli connection show; nmcli device show eth0",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "nmcli device status",
+     "nmcli connection show",
+     "nmcli device show eth0"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "nmcli d",
+     "nmcli con show",
+     "nmcli dev show eth0"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "nmcli dev status",
+     "nmcli c s",
+     "nmcli -p device show eth0"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "nmcli status",
+     "nmcli show",
+     "nmcli eth0"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "nmcli networking",
+     "nmcli device wifi list",
+     "nmcli connection up eth0"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ }
+}

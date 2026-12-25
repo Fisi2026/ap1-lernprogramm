@@ -1,0 +1,637 @@
+{
+ "M05-109": {
+  "blind": "Es folgt Act: nachsteuern, da Ziel 2 % verfehlt, danach neuer PDCA-Zyklus. Massnahmen z.B. Restfehler analysieren und Checkliste ueberarbeiten, Mitarbeiter schulen.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Jetzt ist die Act-Phase dran (Handeln/Nachbessern).",
+     "Ursachenanalyse der verbliebenen 4 % Fehler mittels Ishikawa-Diagramm und darauf aufbauend die Checkliste um die fehlenden Prüfpunkte ergänzen.",
+     "Schulung aller Techniker im Umgang mit der Checkliste und verbindliche Einführung als Standard, danach neuer PDCA-Durchlauf."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Act, also man reagiert auf das Ergebnis und bessert nach.",
+     "Ich würde die Kollegen fragen, wo noch Fehler passieren, und die Liste dort genauer machen, z. B. Druckertreiber mit aufnehmen.",
+     "Die Leute nochmal kurz einweisen, damit alle die Liste wirklich abhaken."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ACT",
+     "Checkliste anpassen: fehlende Schritte ergänzen",
+     "Mitarbeiterschulung, Vier-Augen-Kontrolle beim Abschluss"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Es folgt die Act-Phase.",
+     "Man wartet einfach noch einen Monat ab.",
+     "Die Checkliste bleibt wie sie ist."
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Jetzt folgt die Plan-Phase, weil die Checkliste erstmals eingeführt wird.",
+     "Das Ziel von 2 % wird auf 4 % angehoben, damit es erreicht ist.",
+     "Die Checkliste wird abgeschafft, da sie die Fehlerquote nicht auf 2 % gebracht hat."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Es folgt die Check-Phase, in der man Maßnahmen umsetzt und die Checkliste zum Standard macht.",
+     "Keine Schulung nötig, die Ursachenanalyse entfällt bei Teilerfolg.",
+     "Den PDCA-Zyklus beenden, weil die Fehlerquote halbiert wurde."
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Do-Phase: Act ist erst nach Erreichen des Ziels erlaubt.",
+     "Die Ursachenanalyse der Fehlerquote einstellen und nichts an der Checkliste anpassen.",
+     "Mitarbeiter, die Fehler machen, abmahnen statt schulen."
+    ],
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: Die Do-Phase-Antwort (1,00) nennt Act, Ursachenanalyse und Schulung verneint oder abwertend hinter dem Begriff; Stichwortbewertung erkennt nur 'kein/nicht' direkt davor.",
+  "fragetext": 0
+ },
+ "M05-110": {
+  "blind": "Ein Audit ist eine systematische, unabhaengige und dokumentierte Ueberpruefung, ob Anforderungen/Normen erfuellt werden; intern durch eigene Auditoren oder extern durch Kunden bzw. Zertifizierungsstelle; Nutzen: Schwachstellen finden, Nachweis, Verbesserung, Zertifikat.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ein Audit ist eine systematische, unabhängige und dokumentierte Untersuchung, ob Prozesse die festgelegten Anforderungen (z. B. ISO 9001) erfüllen. Durchgeführt wird es von internen Auditoren, von Kunden (Lieferantenaudit) oder von einer externen Zertifizierungsstelle. Nutzen: Schwachstellen und Abweichungen werden erkannt, Verbesserungen angestoßen und ein Zertifikat kann erlangt werden.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Beim Audit schaut jemand planmäßig nach, ob in der Firma wirklich so gearbeitet wird, wie es in den Regeln steht. Das kann ein eigener Mitarbeiter sein, der nicht den eigenen Bereich prüft, oder ein Prüfer von außen wie der TÜV. Es bringt, dass man Fehlerstellen findet, besser wird und den Kunden beweisen kann, dass man ordentlich arbeitet.",
+    "punkte": 0.83
+   },
+   {
+    "art": "richtig",
+    "a": "Audit: geplante Soll-Ist-Prüfung gegen Norm, objektiv, mit Bericht. Wer: interner Auditor, Kunde, externe Zertifizierer. Nutzen: Verbesserungspotenzial finden, Vertrauen, Zertifizierung.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Ein Audit ist eine Überprüfung, ob Vorgaben eingehalten werden.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Audit ist eine unangekündigte Reparatur fehlerhafter Prozesse, die ausschließlich der betroffene Mitarbeiter selbst an seiner eigenen Arbeit durchführt. Nutzen ist die Bestrafung von Abweichungen.",
+    "punkte": 0.17
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Audit ist die jährliche Bilanzierung des Gewinns durch die Buchhaltung; nur sie darf es durchführen, und der Nutzen ist eine niedrigere Steuer.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Audit ist ein Softwaretest des Programmcodes, den nur der Entwickler selbst ausführt. Eine Norm, ein Nachweis oder eine Zertifizierung spielen dabei keine Rolle, externe Auditoren sind verboten.",
+    "punkte": 0.17
+   }
+  ],
+  "grund": "",
+  "fragetext": 0
+ },
+ "M05-306": {
+  "blind": "Testprotokolle weisen die ordnungsgemaesse Einrichtung nach (Haftung/Abnahme), machen Ergebnisse nachvollziehbar und helfen bei spaeterer Fehlersuche, sichern Qualitaet/Vollstaendigkeit und erfuellen QM-Anforderungen.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Nachweis: Das unterschriebene Protokoll belegt gegenüber dem Kunden, dass der Arbeitsplatz funktionsfähig übergeben wurde, und schützt bei Reklamationen.",
+     "Nachvollziehbarkeit: Man sieht, wer wann was mit welchem Ergebnis geprüft hat, was bei späteren Störungen die Fehlersuche erleichtert.",
+     "Qualitätssicherung: Durch feste Prüfpunkte wird kein Test vergessen und alle Plätze werden nach demselben Standard abgenommen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Wenn später jemand meckert, kann man schwarz auf weiß zeigen, dass alles beim Abgeben ging.",
+     "Geht irgendwann was kaputt, guckt man ins Protokoll und weiß, wie der Zustand damals war.",
+     "Man vergisst nichts, weil man Punkt für Punkt durchgehen muss, z. B. Netzlaufwerk und Drucker."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Rechtliche Absicherung / Beweis bei Gewährleistung und Haftung",
+     "Dokumentation: Referenzzustand für Support und Fehlersuche",
+     "Vollständigkeit und Vergleichbarkeit aller Abnahmen, Audit-Anforderung ISO 9001"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Als Nachweis für den Kunden, dass alles funktioniert.",
+     "Weil man das eben so macht.",
+     "Damit die Akte dicker wird."
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Testprotokolle ersetzen die Tests, sodass man die Geräte nicht mehr prüfen muss.",
+     "Sie heben die Gewährleistung und Haftung auf, sobald der Kunde unterschrieben hat.",
+     "Sie verschlüsseln die Daten am Arbeitsplatz und schützen so vor Viren."
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Sie sind nur für die Buchhaltung zur Berechnung der Abschreibung nötig.",
+     "Fehler sollen im Protokoll nicht stehen, damit der Nachweis gut aussieht.",
+     "Die Nachvollziehbarkeit ist unwichtig, weil ein Protokoll nach der Abnahme gelöscht werden muss."
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Ein Testprotokoll ist unverzichtbar, weil es die Fehler automatisch behebt.",
+     "Der Kunde kann damit nichts nachweisen, das Protokoll dient nur dem Techniker als Werbung.",
+     "Es beschreibt vor dem Test die gewünschten Ergebnisse, die tatsächlichen werden nie eingetragen."
+    ],
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Grenze: Zwei verdrehte Antworten (0,67) enthalten Haftung, Gewährleistung, Nachweis und Nachvollziehbarkeit mit falscher Aussage; ohne Verlust richtiger Antworten nicht trennbar.",
+  "fragetext": 0
+ },
+ "M05-311": {
+  "blind": "Qualitaetslenkung umfasst die operativen Taetigkeiten, um Qualitaetsanforderungen zu erfuellen: Prozesse ueberwachen und Ergebnisse pruefen waehrend der Leistungserstellung; bei Abweichungen Ursache ermitteln und korrigieren.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Qualitätslenkung ist der Teil des Qualitätsmanagements, der durch operative Überwachung sicherstellt, dass die Anforderungen erfüllt werden. Sie findet laufend während der Leistungserstellung statt (Ist-Soll-Vergleich). Bei Abweichungen werden die Ursachen ermittelt und Korrekturmaßnahmen eingeleitet, anschließend wird die Wirksamkeit geprüft.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Damit ist gemeint, dass man während der Arbeit kontrolliert, ob das Ergebnis passt, und sofort eingreift, wenn etwas schiefläuft. Man misst also nebenbei, vergleicht mit dem, was sein soll, sucht den Grund für den Fehler und stellt ihn ab.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Quality Control: Überwachung im laufenden Prozess, Soll/Ist-Abgleich; Abweichung: Ursache analysieren, korrigieren, nachprüfen, dokumentieren.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Qualitätslenkung bedeutet, die Qualität zu überwachen.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Qualitätslenkung ist die Planung der Qualitätsziele, die einmalig vor Projektbeginn stattfindet. Abweichungen werden dabei ignoriert und erst im nächsten Jahr betrachtet.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Qualitätslenkung findet erst nach der Auslieferung an den Kunden statt. Bei Abweichungen passt man die Soll-Vorgaben an die Ist-Werte an, ohne Ursachen zu suchen oder Korrekturmaßnahmen einzuleiten.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Qualitätslenkung ist das externe Zertifizierungsaudit alle drei Jahre; Abweichungen werden nicht korrigiert, sondern nur im Prozess überwacht und dokumentiert.",
+    "punkte": 0.25
+   }
+  ],
+  "grund": "",
+  "fragetext": 0
+ },
+ "M05-604": {
+  "blind": "Plan: Ist 12 h analysieren, Ursachen, Ziel 4 h, Massnahmen planen (Wissensdatenbank, Priorisierung, Eskalation). Do: Pilot im Team. Check: Loesungszeit messen, mit Ziel vergleichen. Act: standardisieren oder nachbessern, neuer Zyklus.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Plan: Ist-Analyse der 12 Stunden über die Ticketdaten, Ursachen ermitteln (z. B. falsche Zuordnung), Ziel 4 Stunden festlegen und Maßnahmen wie Wissensdatenbank und Prioritätsstufen planen. Do: Maßnahmen zunächst in einem Team als Pilot umsetzen. Check: Nach vier Wochen die mittlere Lösungszeit messen und mit dem Ziel vergleichen. Act: Bei Erfolg als Standard für alle festschreiben, sonst nachbessern und den Zyklus erneut starten.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Zuerst planen: schauen, warum Tickets so lange liegen, und überlegen, dass eine FAQ-Sammlung und ein Bereitschaftsplan helfen. Dann machen: das bei einer kleinen Gruppe ausprobieren. Dann prüfen: ob die Tickets jetzt wirklich in ungefähr 4 statt 12 Stunden fertig sind. Dann handeln: wenn ja, für alle so einführen, wenn nein, nochmal ran.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Plan: Engpässe analysieren, SLA-Ziel 4 h, First-Level-Schulung planen. Do: Schulung + Ticketvorlagen testweise. Check: Durchschnittszeit Ist vs. 4 h. Act: Standardisieren bzw. korrigieren, nächster Zyklus.",
+    "punkte": 0.83
+   },
+   {
+    "art": "halb",
+    "a": "Plan: Ursachen der 12 Stunden analysieren. Do: Wissensdatenbank einführen.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Plan: Wissensdatenbank sofort bei allen einführen. Do: Ursachen der 12 Stunden analysieren. Check: Ziel von 4 auf 12 Stunden festlegen. Act: Zeiten messen.",
+    "punkte": 0.83
+   },
+   {
+    "art": "falsch",
+    "a": "Beim PDCA-Zyklus wird einmalig geprüft, ob die Lösungszeit 4 Stunden beträgt. Plan, Do, Check, Act heißen Prüfen, Dokumentieren, Zertifizieren und Abschließen; danach wird nie wieder gemessen.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Plan: nichts analysieren. Do: Tickets nach 4 Stunden automatisch schließen, damit die Kennzahl stimmt. Check: keine Messung nötig. Act: Helpdesk abschaffen.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Grenze: Vertauschte Phaseninhalte (0,83) und 'nichts analysieren' (0,50) enthalten alle Begriffe; Zuordnung zur Phase prüft die Bewertung nicht.",
+  "fragetext": 0
+ },
+ "M06-007": {
+  "blind": "Pseudonymisierung ersetzt identifizierende Merkmale durch Kennzeichen, die Zuordnung ist nur mit getrennt aufbewahrten Zusatzinfos moeglich; Daten bleiben personenbezogen. Anonymisierung entfernt den Bezug unumkehrbar, DSGVO gilt nicht.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Pseudonymisierung ist die Verarbeitung personenbezogener Daten so, dass sie ohne Hinzuziehen zusätzlicher, getrennt und geschützt aufbewahrter Informationen keiner Person mehr zugeordnet werden können; sie sind weiterhin personenbezogen. Bei der Anonymisierung wird der Personenbezug dauerhaft und unumkehrbar entfernt, sodass die DSGVO nicht mehr gilt.",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "Beim Pseudonymisieren bekommt jeder statt seines Namens eine Nummer, und eine Liste, die woanders liegt, sagt, wer das ist. Man kann es also zurückdrehen. Beim Anonymisieren geht das gar nicht mehr, niemand findet heraus, um wen es ging, und dann ist es auch kein Datenschutzfall mehr.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Pseudonym: Name durch Kennung ersetzt, Schlüssel separat, rückführbar, DSGVO gilt. Anonym: Bezug irreversibel weg, keine DSGVO.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Pseudonymisierung heißt, dass der Name durch einen Code ersetzt wird.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Pseudonymisierung entfernt den Personenbezug unumkehrbar, sodass die DSGVO nicht mehr gilt. Anonymisierung ersetzt Namen durch Kennzeichen, die mit einer getrennt aufbewahrten Zuordnungstabelle rückführbar sind.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Pseudonymisierung ist eine Verschlüsselung, bei der der Schlüssel zusammen mit den Daten gespeichert wird; dadurch sind die Daten anonym und nicht mehr personenbezogen, genau wie bei der Anonymisierung.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Pseudonymisierte Daten fallen nicht unter die DSGVO, weil der Name durch eine Kennung ersetzt ist. Anonymisierte Daten dagegen bleiben personenbezogen, weil man sie jederzeit wieder zuordnen kann.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: Vertauschte Seiten (zweimal 1,00) enthalten jeden Begriff beider Verfahren.",
+  "fragetext": 0
+ },
+ "M06-017": {
+  "blind": "Verletzt ist vor allem Vertraulichkeit (Verfuegbarkeit ggf., wenn keine Kopie). Massnahmen: USB-Stick verschluesseln, USB-Verbot/Richtlinie, DLP, Schulung.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Verletzt ist die Vertraulichkeit, weil Unbefugte die Kundendaten lesen können. Maßnahmen: Sticks grundsätzlich mit BitLocker To Go verschlüsseln und eine Richtlinie, die private bzw. unverschlüsselte Datenträger verbietet.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Es geht um Confidentiality: Jeder Finder kann sich die Adressen ansehen. Dagegen hilft, nur Sticks mit PIN und Hardwareverschlüsselung auszugeben und die Belegschaft zu sensibilisieren.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Vertraulichkeit verletzt. 1. Datenträgerverschlüsselung 2. USB-Ports per Gruppenrichtlinie sperren",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Die Vertraulichkeit ist verletzt.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Verletzt ist die Integrität, weil die Kundendaten verändert wurden. Maßnahmen: Verschlüsselung und Schulung.",
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": "Verletzt ist ausschließlich die Verfügbarkeit, die Vertraulichkeit bleibt gewahrt. Maßnahmen: unverschlüsselte Kopien auf weiteren USB-Sticks verteilen und ein Backup anlegen.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Kein CIA-Schutzziel ist verletzt, da Namen und Adressen öffentlich sind; Verschlüsselung und eine USB-Richtlinie sind deshalb nicht nötig.",
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Grenze: Falsches Schutzziel mit richtigen Maßnahmen bekommt 2 von 3 Punkten; die Maßnahmenpunkte sind eigenständig, die Verneinung steht hinter dem Begriff.",
+  "fragetext": 0
+ },
+ "M06-020": {
+  "blind": "Unverzueglich, spaetestens innerhalb eines Monats (verlaengerbar um zwei Monate). Angaben: Verarbeitungszwecke, Datenkategorien, Empfaenger, Speicherdauer, Rechte, Beschwerderecht, Herkunft, Kopie.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Unverzüglich, spätestens innerhalb eines Monats nach Eingang (bei Komplexität um zwei weitere Monate verlängerbar).",
+     "Die Verarbeitungszwecke, also wofür die Daten genutzt werden.",
+     "Die Empfänger oder Kategorien von Empfängern, denen die Daten offengelegt wurden."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Man hat einen Monat Zeit.",
+     "Wie lange die Sachen gespeichert bleiben.",
+     "Woher man die Infos über den Kunden hat, wenn er sie nicht selbst gegeben hat."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "1 Monat",
+     "Kategorien personenbezogener Daten",
+     "Beschwerderecht bei der Aufsichtsbehörde"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Innerhalb eines Monats.",
+     "Den Firmenumsatz.",
+     "Die Schuhgröße des Geschäftsführers."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Innerhalb von 72 Stunden.",
+     "Die Passwörter aller Mitarbeiter.",
+     "Den Quellcode der Shop-Software."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Innerhalb von drei Monaten, verlängerbar um einen Monat.",
+     "Die Verarbeitungszwecke der Daten anderer Kunden.",
+     "Die Empfänger müssen geheim bleiben und dürfen nicht genannt werden."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Sofort, spätestens nach 14 Tagen.",
+     "Keine Speicherdauer angeben.",
+     "Kein Hinweis auf das Beschwerderecht nötig."
+    ],
+    "punkte": 0.25
+   }
+  ],
+  "grund": "Grenze: 'drei Monate, verlängerbar um einen Monat' (1,00) trifft 'einen Monat'; der Begriff kann nicht weg, ohne 'Man hat einen Monat Zeit' zu verlieren. Ein 0-Punkte-Kernpunkt fängt das nicht ab (gemessen).",
+  "fragetext": 0
+ },
+ "M06-114": {
+  "blind": "Ein ISMS ist die Gesamtheit aus Regeln, Verfahren, Verantwortlichkeiten, mit der eine Organisation Informationssicherheit systematisch plant, steuert, ueberwacht und verbessert (ISO 27001, BSI-Grundschutz, PDCA).",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ein ISMS ist ein Managementsystem aus Richtlinien, Prozessen und Zuständigkeiten, mit dem die Informationssicherheit dauerhaft geplant, umgesetzt, kontrolliert und verbessert wird, um Vertraulichkeit, Integrität und Verfügbarkeit zu schützen, etwa nach ISO/IEC 27001 oder BSI IT-Grundschutz.",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "Das ist sozusagen der feste Fahrplan einer Firma, wie sie ihre Informationen absichert: wer wofür zuständig ist, welche Regeln gelten, welche Risiken es gibt, und das wird immer wieder überprüft und besser gemacht.",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "ISMS: Regelwerk + Verfahren, Risikomanagement, Verantwortung der Leitung, PDCA-Zyklus, Schutzziele CIA, ISO 27001.",
+    "punkte": 0.75
+   },
+   {
+    "art": "halb",
+    "a": "Ein ISMS kümmert sich um die Sicherheit von Informationen.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein ISMS ist eine Sicherheitssoftware, die man einmal installiert und die als Firewall alle Angriffe blockiert; Richtlinien und Verantwortlichkeiten sind dann nicht mehr nötig.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Ein ISMS ist ein einmaliges Projekt zur Zertifizierung nach ISO 9001, das die Produktqualität prüft; Informationssicherheit, Risiken und PDCA spielen dabei keine Rolle.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Ein ISMS ist ausschließlich die Aufgabe des Administrators, der Passwörter vergibt. Die Geschäftsleitung trägt keine Verantwortung, und eine regelmäßige Überprüfung oder Verbesserung der Prozesse findet nicht statt.",
+    "punkte": 0.25
+   }
+  ],
+  "grund": "Grenze: 'einmaliges Projekt ... spielen keine Rolle' (0,50) nennt ISO, Risiken, PDCA mit nachgestellter Verneinung.",
+  "fragetext": 0
+ },
+ "M06-305": {
+  "blind": "Signiert wird der Hashwert mit dem privaten Schluessel des Absenders; Pruefung mit dem oeffentlichen beweist Urheber (nur er hat den privaten), Hashvergleich beweist Unveraendertheit. Verschluesselung mit oeffentlichem Schluessel des Empfaengers kann jeder, sichert nur Vertraulichkeit.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Der Absender bildet einen Hashwert der Nachricht und signiert ihn mit seinem privaten Schlüssel. Der Empfänger prüft mit dem öffentlichen Schlüssel und vergleicht den Hash: Stimmt er, wurde nichts verändert (Integrität), und da nur der Absender den privaten Schlüssel besitzt, ist die Herkunft belegt (Authentizität). Bei reiner Verschlüsselung mit dem öffentlichen Schlüssel des Empfängers kann jeder verschlüsseln; das schützt nur die Vertraulichkeit.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Beim Unterschreiben macht man quasi einen Fingerabdruck vom Dokument und schließt ihn mit dem geheimen Schlüssel ein, den nur ich habe. Passt der Fingerabdruck beim Empfänger noch, hat keiner dran rumgefummelt, und es muss von mir sein. Normales Verschlüsseln sorgt bloß dafür, dass Fremde nicht mitlesen; wer es geschickt hat, weiß man nicht, weil meinen öffentlichen Schlüssel jeder kennt.",
+    "punkte": 0.83
+   },
+   {
+    "art": "richtig",
+    "a": "Signatur: Hash + privater Schlüssel Sender. Hashvergleich = Integrität, nur Sender hat Private Key = Authentizität. Verschlüsselung: Public Key Empfänger, jeder kann das, nur Geheimhaltung.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Die Signatur benutzt einen Hashwert, deshalb merkt man Änderungen.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Der Absender signiert den Hashwert mit dem öffentlichen Schlüssel des Empfängers, der Empfänger prüft mit seinem privaten Schlüssel. So sind Authentizität und Integrität garantiert, während die Verschlüsselung den privaten Schlüssel des Absenders nutzt.",
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": "Die digitale Signatur verschlüsselt die ganze Nachricht, damit niemand sie lesen kann; dadurch ist sie vertraulich und somit auch authentisch und integer. Eine einfache Verschlüsselung schützt dagegen nicht vor dem Mitlesen.",
+    "punkte": 0.17
+   },
+   {
+    "art": "falsch",
+    "a": "Der Hashwert garantiert die Authentizität, weil man aus ihm die Nachricht zurückrechnen kann, und der private Schlüssel des Absenders, den alle kennen, garantiert die Integrität.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Grenze: Vertauschte Schlüssel (0,67) und 'Hash zurückrechnen' (0,50) enthalten alle Fachwörter.",
+  "fragetext": 0
+ },
+ "M06-543": {
+  "blind": "RPO = maximal tolerierbarer Datenverlust als Zeitraum vor dem Ausfall (bestimmt Backupintervall); RTO = maximale Dauer bis zur Wiederherstellung. 1 Stunde Datenverlust = RPO, 4 Stunden Wiederverfuegbarkeit = RTO.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Das RPO gibt an, wie viel Datenverlust, gemessen als Zeitspanne seit der letzten Sicherung, höchstens toleriert wird. Das RTO ist die maximal zulässige Zeit vom Ausfall bis zur Wiederherstellung der Systeme. Die Anforderung mit den Daten der letzten Stunde ist ein RPO von 1 h, die Verfügbarkeit innerhalb von vier Stunden ein RTO von 4 h.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "RPO sagt, wie alt die letzte Sicherung höchstens sein darf, also wie viel Arbeit futsch sein kann. RTO sagt, wie lange es dauern darf, bis alles wieder läuft. Die eine Stunde Daten gehört zu RPO, die vier Stunden bis zum Weiterarbeiten zu RTO.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "RPO = max. Datenverlust (Zeit) -> 1 Stunde Daten. RTO = max. Wiederherstellungsdauer -> 4 Stunden Systeme wieder da.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "RPO ist der maximale Datenverlust, RTO die Wiederanlaufzeit.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Das RPO ist die maximale Dauer bis zur Wiederherstellung der Systeme, das RTO der maximal tolerierte Datenverlust. Also gehört die eine Stunde zum RTO und die vier Stunden zum RPO.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "RPO und RTO bezeichnen beide die Backup-Häufigkeit. Die Daten der letzten Stunde sind das RTO, die Wiederverfügbarkeit in vier Stunden das RPO.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Das RPO beschreibt den Datenverlust, den man nach der Wiederherstellung erlaubt: 4 Stunden. Das RTO ist der Zeitpunkt der letzten Sicherung: 1 Stunde vor Ausfall.",
+    "punkte": 0.75
+   }
+  ],
+  "grund": "Grenze: Vertauschte Begriffe und Werte (1,00/0,75/0,50) sowie der abgeschriebene Fragetext (0,50) enthalten RPO, RTO und beide Zeiten; die Zuordnung prüft die Stichwortbewertung nicht.",
+  "fragetext": 0.5
+ },
+ "M06-545": {
+  "blind": "RAID 0: 16 TB, RAID 1 (2 Platten): 4 TB, RAID 5: 12 TB, RAID 10: 8 TB.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "RAID 0 liefert 16 TB netto",
+     "RAID 1 liefert 4 TB netto",
+     "RAID 5 liefert 12 TB netto",
+     "RAID 10 liefert 8 TB netto"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "RAID 10 = 8 TB, weil die Hälfte fürs Spiegeln draufgeht",
+     "RAID 5 = 12 TB, eine Platte geht für Parität weg",
+     "RAID 1 = 4 TB, die zweite ist nur die Kopie",
+     "RAID 0 = 16 TB, alles zusammen"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "RAID0 16TB",
+     "RAID1 4TB",
+     "RAID5 (4-1)*4 TB = 12TB",
+     "RAID10 8TB"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "halb",
+    "a": [
+     "RAID 0: 16 TB",
+     "RAID 1: 4 TB",
+     "RAID 5: 16 TB",
+     "RAID 10: 12 TB"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "RAID 0: nur 4 TB, der Rest sichert",
+     "RAID 1: 16 TB durch Spiegeln",
+     "RAID 5: 8 TB",
+     "RAID 10: 12 TB"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "RAID 0: 12 TB",
+     "RAID 1: 8 TB",
+     "RAID 5: 16 TB",
+     "RAID 10: 4 TB"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "RAID 0: 8 TB",
+     "RAID 1: 2 TB",
+     "RAID 5: 15 TB",
+     "RAID 10: 16 TB"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "Grenze: Ohne Leerzeichen ('RAID0 16TB') bleibt es bei 0. Begriffe wie 'RAID0 16TB' verlieren beim Matching die Level-Ziffer und gäben vertauschten Werten volle Punkte (gemessen 1,00); nötig wäre eine Änderung am Matcher.",
+  "fragetext": 0
+ }
+}

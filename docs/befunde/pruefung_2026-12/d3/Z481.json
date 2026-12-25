@@ -1,0 +1,1719 @@
+{
+ "M01-007": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "R1: Vertretungsregelung einführen und das Wissen dokumentieren, damit ein Kollege die Aufgaben übernehmen kann (Vermindern). R2: Die Hardware frühzeitig bestellen und einen Zeitpuffer im Terminplan vorsehen (Vermindern).",
+    "a": "r1: vertretungsreglung einfuehren und das wisen dokumetieren damit ein kollege die aufgaben uebernehmen kann (vermindren). r2: die hardwear fruehzeitig bestellen und einen zeitpufer im terminplan vorsehen (vermindern).",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Beim Ausfall des Mitarbeiters (R1) hilft es, einen Stellvertreter einzuarbeiten; Maßnahmentyp Vermindern. Bei der Lieferverzögerung (R2) wird mit dem Lieferanten eine Vertragsstrafe und ein fester Liefertermin vereinbart; Maßnahmentyp Übertragen.",
+    "a": "beim ausfall des mitarbieters (r1) hilft es einen stelvertreter einzuarbeiten; massnahmentyp vermindern. bei der lieferverzoegerung (r2) wird mit dem lieferranten eine vertagsstrafe und ein fester liefertermin vereinbrat; massnahmentyp uebertragen.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Also bei R1, wenn der Key-Mann weg ist: vorher Backup-Person anlernen und alles schön aufschreiben, das ist dann Vermindern. R2 mit der Hardware: früher ordern, bisschen Puffer rein in den Plan, auch Vermindern.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "R1: Stellvertreter einarbeiten und Wissen dokumentieren (Vermeiden). R2: Hardware frühzeitig bestellen und Puffer einplanen (Vermindern).",
+    "warum": "Maßnahmentyp bei R1 falsch: Eine Vertretung vermeidet den Ausfall nicht, sie vermindert nur die Folgen.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "R1: Wissen dokumentieren und eine Vertretung aufbauen (Vermindern). R2: Zeitpuffer im Projektplan einbauen, falls die Hardware später kommt (Übertragen).",
+    "warum": "Bei R2 falscher Typ: Ein Zeitpuffer überträgt das Risiko auf niemanden, das ist Vermindern.",
+    "punkte": 1
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "Grenze: Ob der Maßnahmentyp zur richtigen Maßnahme gehört, erkennt die Stichwortbewertung nicht; steht einmal „Vermindern“ da, zählt der Punkt."
+ },
+ "M01-008": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Vorkalkulation: 120 Std. * 80 € = 9.600 €",
+       "Nachkalkulation: 130 Std. * 80 € = 10.400 €",
+       "Abweichung in Euro: 10.400 € - 9.600 € = 800 €",
+       "Abweichung in Prozent: 800 € / 9.600 € * 100 = 8,33 %"
+      ],
+      "ergebnis": "8,33 % Mehrkosten (800 €)"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "vorkalkulaton: 120 std. * 80 € = 9.600 €",
+       "nachkalkualtion: 130 std. * 80 € = 10.400 €",
+       "abweichnug in euro: 10.400 € - 9.600 € = 800 €",
+       "abweichung in porzent: 800 € / 9.600 € * 100 = 8,33 %"
+      ],
+      "ergebnis": "8,33 % merkosten (800 €)"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Kosten geplant: 120 x 80 = 9.600 Euro",
+       "Kosten tatsächlich: 130 x 80 = 10.400 Euro",
+       "Differenz: 10.400 - 9.600 = 800 Euro",
+       "Prozentuale Abweichung bezogen auf die Vorkalkulation: 800 / 9.600 = 8,33 %"
+      ],
+      "ergebnis": "800 Euro bzw. 8,33 % teurer"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "kosen gepant: 120 x 80 = 9.600 euro",
+       "kosten tatsaechlich: 130 x 80 = 10.400 euro",
+       "diferenz: 10.400 - 9.600 = 800 euro",
+       "prozentaule abweichung bezogn auf die vorkalkulation: 800 / 9.600 = 8,33 %"
+      ],
+      "ergebnis": "800 euro bzw. 8,33 % teuerr"
+     }
+    },
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "also vorher gedacht: 120 Stunden mal 80 = 9.600 €",
+       "hinterher rausgekommen: 130 Stunden mal 80 = 10.400 €",
+       "macht 800 € drüber",
+       "800 durch die 9.600 vom Plan mal 100 = 8,33 %"
+      ],
+      "ergebnis": "800 € mehr, sind 8,33 % over budget"
+     }
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Vorkalkulation: 120 * 80 = 9.600 €",
+       "Nachkalkulation: 130 * 80 = 10.400 €",
+       "Abweichung: 10.400 - 9.600 = 800 €",
+       "Prozent: 800 / 10.400 * 100 = 7,69 %"
+      ],
+      "ergebnis": "7,69 %"
+     }
+    },
+    "warum": "Falsche Bezugsgröße: Abweichung auf die Nachkalkulation statt auf die Vorkalkulation bezogen.",
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Vorkalkulation: 120 * 80 = 9.600 €",
+       "Nachkalkulation: 130 * 80 = 10.400 €",
+       "Abweichung: 10.400 - 9.600 = 800 €",
+       "Prozent: 10.400 / 9.600 * 100 = 108,33 %"
+      ],
+      "ergebnis": "108,33 %"
+     }
+    },
+    "warum": "Verhältnis Ist zu Plan statt der prozentualen Abweichung (8,33 %) angegeben.",
+    "punkte": 0.75
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M01-012": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Der kritische Weg ist die längste Kette voneinander abhängiger Vorgänge im Netzplan. Die Vorgänge darauf haben keinen Puffer, jede Verzögerung verschiebt das Projektende.",
+    "a": "der krtische weg ist die laengste kette voneinander abhaengiger vorgaenger im netzpaln. die vorgaenge darauf haben keinen pufer jede verzoegrung verschiebt das projektned.",
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Als kritischen Weg bezeichnet man die Abfolge von Vorgängen mit einem Gesamtpuffer von null. Er bestimmt die minimale Projektdauer.",
+    "a": "als kritischen weg bezeichent man die abfoglge von vorgaengen mit einem gesamtpufer von null. er bestimt die minimale projektdauerr.",
+    "punkte": 0.5,
+    "punkteSauber": 0.5
+   },
+   {
+    "art": "holprig",
+    "a": "Das ist so der Pfad durchs Netzplan-Ding, wo null Puffer ist. Längste Strecke vom Start bis Ende. Wenn da was delayed, dann ganzes Projekt später fertig.",
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": "Der kritische Weg ist der kürzeste Weg durch den Netzplan vom Start bis zum Ende. Seine Vorgänge haben keinen Puffer.",
+    "warum": "Kürzester statt längster Weg.",
+    "punkte": 0.25
+   },
+   {
+    "art": "aehnlich",
+    "a": "Der kritische Weg umfasst die Vorgänge mit den höchsten Risiken und dem größten Puffer, die man deshalb besonders überwachen muss.",
+    "warum": "Verwechslung mit Risiko; kritische Vorgänge haben keinen statt den größten Puffer.",
+    "punkte": 0
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M01-013": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Lessons Learned sind die gesammelten Erfahrungen aus einem Projekt. Man hält fest, was gut und was schlecht lief, damit künftige Projekte davon profitieren.",
+    "a": "lessons learned sind die gesamelten erfahrugnen aus einem projeckt. man haelt fest was gut und was schelcht lief damit kuenftige projekte davon profitiren.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Unter Lessons Learned versteht man die strukturierte Auswertung am Ende eines Projekts, bei der das Team Erkenntnisse dokumentiert, um Fehler in Zukunft zu vermeiden und Gutes zu wiederholen.",
+    "a": "unter lessons learned verseht man die strukturirte auswertnug am ende eines projekts bei der das team erkentnisse dokumentirt um fehler in zukunft zu vermeiden und gutes zu widerholen.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Halt so eine Retro am Schluss: was war nice, was ging schief. Aufschreiben, damit man beim nächsten Projekt nicht wieder in dieselbe Falle tappt.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Lessons Learned ist die Abnahme am Projektende, bei der der Kunde prüft, ob alle Anforderungen erfüllt sind, und das Protokoll unterschreibt.",
+    "warum": "Verwechslung mit der Projektabnahme.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "Lessons Learned sind Schulungen, in denen die Anwender nach Projektende lernen, mit dem neuen System zu arbeiten.",
+    "warum": "Verwechslung mit Anwenderschulung.",
+    "punkte": 0.25
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M01-052": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Prüfung der Zahlen: Allein das Material kostet 60.000 Euro und liegt damit 15.000 Euro über dem Budget von 45.000 Euro, die 40 Personentage kommen noch dazu. Bei acht Wochen mit je fünf Tagen sind es genau 40 Arbeitstage, eine Person wäre also ohne Puffer voll ausgelastet. Budget, Umfang und Termin hängen im magischen Dreieck zusammen und können nicht alle unverändert bleiben. Als Ausweg schlage ich vor, die Modernisierung in Stufen zu teilen und zuerst nur die dringendsten Teile im Budget umzusetzen oder das Budget zu erhöhen. Eine vorschnelle Zusage führt zu Mehrkosten, die zu Streit mit dem Kunden oder zu Verlust für uns führen. Die Einigung sichere ich durch ein schriftliches, vom Kunden unterschriebenes Angebot mit Leistungsumfang, Preis und Termin ab.",
+    "a": "pruefung der zahlen: allein das materail kostet 60.000 euro und liegt damit 15.000 euro ueber dem budget von 45.000 euro die 40 persontage kommen noch dazu. bei acht wochen mit je fuenf tagen sind es genau 40 arbeitstage eine person waere also ohne puffer voll ausgelasstet. budget umfang und termin haengen im magischen dreick zusammen und koennen nicht alle unveraendert bleiben. als ausweg schlage ich vor die modernisirung in stufen zu teilen und zuerst nur die dringendsten teile im budget umzusetzen oder das budget zu erhoehen. eine vorschnelle zusage fuehrt zu mehrkosten die zu streit mit dem kunden oder zu verlust fuer uns fuehren. die einigung sichere ich durch ein schriftliches vom kunden unterschribenes angebot mit leistungsumfang preis und termin ab.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Die Vorgaben passen nicht zusammen: 60.000 Euro Materialkosten übersteigen das Gesamtbudget von 45.000 Euro schon um 15.000 Euro, und die Arbeitszeit von 40 Personentagen ist noch gar nicht bezahlt. Deshalb muss sich mindestens das Budget oder der Umfang ändern; der Termin ist mit acht Wochen nur machbar, wenn genügend Personal frei ist. Ich würde dem Kunden Varianten anbieten, zum Beispiel einen kleineren ersten Bauabschnitt mit günstigerer Hardware und den Rest später. Sage ich sofort zu, drohen Qualitätsmängel oder ein Projektabbruch mitten in der Umsetzung. Die gewählte Variante halte ich schriftlich im Protokoll und im Vertrag fest und lasse sie vom Kunden bestätigen; spätere Änderungen laufen über einen Änderungsantrag.",
+    "a": "die vorgabn passen nicht zusammen: 60.000 euro materialkosten uebersteigen das gesamtbudjet von 45.000 euro schon um 15.000 euro und die arbeitszeit von 40 personentagen ist noch gar nicht bezahlt. deshalb muss sich mindestens das budget oder der umfang aendern; der termin ist mit acht wochen nur machbar wenn genuegend personal frei ist. ich wuerde dem kunden varinaten anbieten zum beispiel einen kleineren ersten bauabschnitt mit guenstigerer hardwarre und den rest spaeter. sage ich sofort zu drohen qualitaetsmaengel oder ein projektabbruch mitten in der umsetzung. die gewaehlte variante halte ich schriftlich im protokol und im vertarg fest und lasse sie vom kunden bestaetigen; spaetere aenderungen laufen ueber einen aenderungsantrag.",
+    "punkte": 0.83,
+    "punkteSauber": 0.83
+   },
+   {
+    "art": "holprig",
+    "a": "Das geht so nicht auf. Material 60k, Budget nur 45k, also schon 15.000 zu wenig, und Arbeit (40 Personentage) noch obendrauf. Zeit: 8 Wochen = 40 Tage, für einen allein mega knapp, null Puffer. Heißt: nicht alles kann bleiben, Kosten, Scope, Termin beißen sich halt. Lösung: mit Kunde reden, abspecken auf Must-haves, Rest in Phase 2, oder er legt Geld drauf. Wenn man vorschnell Ja sagt: man bleibt auf den Mehrkosten sitzen, Ärger vorprogrammiert. Absichern: alles schriftlich, neues Angebot, Kunde unterschreibt, Änderungen nur per Change Request.",
+    "punkte": 0.83
+   },
+   {
+    "art": "aehnlich",
+    "a": "Das Material kostet 60.000 Euro, das Budget liegt bei 45.000 Euro, es fehlen also 15.000 Euro inklusive der Arbeitszeit. Alle drei Vorgaben können nicht bleiben. Ich schlage vor, den Umfang zu reduzieren und in Stufen umzusetzen. Eine vorschnelle Zusage führt zu Mehrkosten und Streit. Die Einigung halte ich schriftlich mit Unterschrift des Kunden fest.",
+    "warum": "Zahlenprüfung falsch: Die Lücke von 15.000 Euro entsteht allein durch das Material; die Arbeitszeit kommt zusätzlich hinzu.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "60.000 Euro Material übersteigen das Budget von 45.000 Euro um 15.000 Euro, dazu kommen 40 Personentage. Das Budget kann so nicht bleiben. Als Ausweg setze ich zwei zusätzliche Techniker ein, dadurch wird das Projekt schneller und günstiger. Eine vorschnelle Zusage führt zu Verlusten. Die Einigung sichere ich durch eine mündliche Zusage per Handschlag ab.",
+    "warum": "Mehr Personal senkt die Materialkosten nicht und löst die Budgetlücke nicht; mündliche Zusage sichert die Einigung nicht ab.",
+    "punkte": 0.17
+   }
+  ],
+  "mangel": "Unklarheit: Für die 40 Personentage ist kein Tagessatz genannt und keine Teamgröße; Personalkosten und Haltbarkeit des Termins lassen sich nur eingeschränkt prüfen (ggf. beabsichtigt). Kein Schreibfehler.",
+  "grund": "Grenze: Alle fünf Kernpunkte sind genannt, nur ein Nebensatz zur Fehlsumme ist falsch."
+ },
+ "M01-106": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Bis zum 30.06.2027 erhöht das IT-Team den Datendurchsatz im Büronetz von 100 Mbit/s auf 1 Gbit/s durch den Austausch der Switches. Spezifisch: Datendurchsatz im Büronetz durch neue Switches. Messbar: von 100 Mbit/s auf 1 Gbit/s. Attraktiv: Mitarbeiter können schneller arbeiten. Realistisch: Budget und Personal sind vorhanden. Terminiert: bis 30.06.2027.",
+    "a": "bis zum 30.06.2027 erhoeht das it-team den datendurchsaz im bueronetz von 100 mbit/s auf 1 gbit/s durch den austuasch der switches. spezifsch: datendurchsatz im bueronetz durch neue switches. messbar: von 100 mbit/s auf 1 gbit/s. atraktiv: mitarbeiter koennen schneller arbeiten. realistich: budget und personal sind vorhanden. terminirt: bis 30.06.2027.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Die durchschnittliche Latenz zwischen den Clients und dem Fileserver soll bis Ende März 2027 von 40 ms auf unter 10 ms sinken. S (spezifisch): Latenz zum Fileserver. M (messbar): von 40 ms auf unter 10 ms. A (akzeptiert): mit der Geschäftsleitung abgestimmt. R (realistisch): mit neuer Verkabelung und vorhandenem Budget machbar. T (terminiert): bis 31.03.2027.",
+    "a": "die durchschnitliche latenz zwichen den clients und dem fileserver soll bis ende maerz 2027 von 40 ms auf unter 10 ms sinken. s (spezifisch): latenz zum fileserver. m (messbar): von 40 ms auf unter 10 ms. a (akzeptirt): mit der geschaeftsleitung abgestimt. r (realistisch): mit neuer verkablung und vorhandenem budget machbar. t (terminiert): bis 31.03.2027.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Neues Ziel: Bis 30.6.2027 soll der Durchsatz im LAN von 100 Mbit auf 1 Gbit hoch, via neue Switches. S = genau LAN-Durchsatz, nicht irgendwie Performance. M = Mbit kann man messen (iperf). A = Chef und User wollen das auch. R = Geld und Leute sind da, also machbar. T = Deadline 30.6.2027.",
+    "punkte": 0.6
+   },
+   {
+    "art": "aehnlich",
+    "a": "Bis 30.06.2027 wird der Durchsatz im Büronetz deutlich verbessert. Spezifisch: Büronetz. Messbar: deutlich schneller. Attraktiv: hilft den Mitarbeitern. Realistisch: Budget ist da. Terminiert: 30.06.2027.",
+    "warum": "Nicht messbar: 'deutlich' nennt keinen Zielwert.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Bis 30.06.2027 steigt der Durchsatz im Büronetz von 100 Mbit/s auf 1 Gbit/s. Spezifisch: von 100 Mbit/s auf 1 Gbit/s. Messbar: Durchsatz im Büronetz. Attraktiv: schnelleres Arbeiten. Realistisch: bis 30.06.2027. Terminiert: Budget ist vorhanden.",
+    "warum": "Kriterien vertauscht: Spezifisch/Messbar und Realistisch/Terminiert falsch zugeordnet.",
+    "punkte": 1
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "Grenze: „Messbar: deutlich schneller“ und vertauschte Kriterien zählen, weil der Name des Kriteriums reicht. Eine Pflicht auf Zahl mit Einheit nahm richtigen Antworten („35 %“, „50ms“) den Punkt. Umgangssprache für „spezifisch“ und „akzeptiert“ („User wollen“) gäbe auch falschen Sätzen Punkte."
+ },
+ "M01-107": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Position 1 Techniker: 24 h * 85 €/h = 2.040 €",
+       "Position 3 Anfahrten: 3 * 40 € = 120 €",
+       "Angebotssumme netto: 2.040 € + 1.200 € Material + 120 € = 3.360 €"
+      ],
+      "ergebnis": "3.360 € netto"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "postion 1 technicker: 24 h * 85 €/h = 2.040 €",
+       "position 3 anfarten: 3 * 40 € = 120 €",
+       "angebotsumme netto: 2.040 € + 1.200 € materiel + 120 € = 3.360 €"
+      ],
+      "ergebnis": "3.360 € netto"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Kosten Techniker: 24 x 85 = 2.040 Euro",
+       "Kosten Anfahrten: 3 x 40 = 120 Euro",
+       "Summe ohne Umsatzsteuer: 2.040 + 1.200 + 120 = 3.360 Euro"
+      ],
+      "ergebnis": "Angebot netto 3.360 Euro"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "kotsen techniker: 24 x 85 = 2.040 euro",
+       "kosten anfahrten: 3 x 40 = 120 euro",
+       "sume onhe umsatzsteur: 2.040 + 1.200 + 120 = 3.360 euro"
+      ],
+      "ergebnis": "angbot netto 3.360 euro"
+     }
+    },
+    "punkte": 0.5,
+    "punkteSauber": 0.5
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Techniker halt 24 Stunden mal 85 = 2.040 €",
+       "dreimal hinfahren je 40 = 120 €",
+       "dann alles zusammen mit den 1.200 Material: 2.040 + 1.200 + 120 = 3.360 €"
+      ],
+      "ergebnis": "macht 3.360 € ohne Steuer"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Techniker: 24 * 85 = 2.040 €",
+       "Anfahrten: 3 * 40 = 120 €",
+       "Angebot: 2.040 + 1.200 + 40 = 3.280 €"
+      ],
+      "ergebnis": "3.280 €"
+     }
+    },
+    "warum": "In der Summe nur eine Anfahrt (40 €) statt 120 € addiert.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Techniker: 24 * 85 = 2.040 €",
+       "Anfahrten: 3 * 40 = 120 €",
+       "Angebot: (2.040 + 1.200 + 120) * 1,19 = 3.998,40 €"
+      ],
+      "ergebnis": "3.998,40 €"
+     }
+    },
+    "warum": "Brutto mit Umsatzsteuer statt netto.",
+    "punkte": 0.5
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "Wörter im Ergebnisfeld („macht 3.360 € ohne Steuer“) liest der Bewerter nicht; Vorschlag in fuer_c.md."
+ },
+ "M01-111": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Chance: Tickets werden automatisch und schnell der richtigen Stelle zugeordnet, das entlastet den Support.",
+     "Chance: Der Chatbot beantwortet häufige Fragen rund um die Uhr.",
+     "Grenze: Bei neuen oder komplexen Problemen kann der Chatbot nicht zuverlässig helfen.",
+     "Grenze: Er kann Tickets falsch einordnen oder falsche Antworten geben, daher braucht es eine Kontrolle durch Menschen."
+    ],
+    "a": [
+     "chance: tickets werden automatich und schnell der richtigen stelle zugeordent das entlasstet den support.",
+     "chance: der chatbot beantwotet haeufige fragen rund um die uhr.",
+     "grenze: bei neuen oder komplexsen problemen kann der chatbot nicht zuverlaessig helfen.",
+     "grenze: er kann tickets falsch einordnen oder falsche antworten geben daher braucht es eine kontrole durch menschen."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Schnellere Reaktionszeiten, weil die Klassifizierung sofort erfolgt",
+     "Entlastung der Mitarbeiter von wiederkehrenden Standardanfragen",
+     "Kein Einfühlungsvermögen bei verärgerten Anwendern",
+     "Abhängigkeit von guten Trainingsdaten, sonst sind die Ergebnisse fehlerhaft"
+    ],
+    "a": [
+     "schnellere reaktionzeiten weil die klassifizirung sofort erfolgt",
+     "entlastnug der mitarbeiter von wiederkehrenden standardanfragen",
+     "kein einfuehlungsvermoegen bei veraergerten anwedern",
+     "abhaengigkeit von guten trainigsdaten sonst sind die ergebnisse fehlerhaft"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Pro: Bot ist 24/7 am Start, auch nachts, Leute kriegen sofort FAQ-Antwort",
+     "Pro: Tickets sortiert der selber vor, spart dem First Level voll Zeit",
+     "Contra: bei weirden Spezialfällen ist der lost, da muss ein Mensch ran",
+     "Contra: wenn Trainingsdaten Müll, dann auch Antworten und Einsortierung Müll"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "24/7 erreichbar",
+     "Entlastet den First-Level-Support",
+     "Liefert immer fehlerfreie Antworten",
+     "Versteht komplexe Einzelfälle nicht zuverlässig"
+    ],
+    "warum": "Dritte Nennung ist falsch: KI liefert nicht immer fehlerfreie Antworten und das ist keine Grenze.",
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Schnellere Bearbeitung der Tickets",
+     "Weniger Routinearbeit für die Mitarbeiter",
+     "Hohe Einführungskosten",
+     "Er ersetzt den gesamten Second- und Third-Level-Support"
+    ],
+    "warum": "Vierte Nennung falsch: Ersatz des Second/Third Level ist keine Grenze und trifft nicht zu.",
+    "punkte": 0.5
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M01-114": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Ein Meilenstein ist ein wichtiges Ereignis im Projekt mit der Dauer null, an dem ein Zwischenergebnis geprüft wird.",
+    "a": "ein meilenstien ist ein wichtges ereigniss im projekt mit der dauer null an dem ein zwischenergbnis geprueft wird.",
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Meilensteine sind festgelegte Kontrollpunkte mit Termin, an denen man den Projektfortschritt überprüft und über das weitere Vorgehen entscheidet.",
+    "a": "meilensteien sind festgelgte kontrolpunkte mit termin an denen man den projektforschritt ueberprueft und ueber das weitere vorgehen entscheided.",
+    "punkte": 0.5,
+    "punkteSauber": 0.5
+   },
+   {
+    "art": "holprig",
+    "a": "So ein Checkpoint im Projekt, wo was Wichtiges fertig sein muss. Dauert selber nix, ist nur ein Zeitpunkt, da guckt man ob man im Plan ist.",
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein Meilenstein ist ein großes Arbeitspaket im Projekt, das mehrere Wochen dauert und besonders wichtig ist.",
+    "warum": "Meilenstein hat keine Dauer und ist kein Arbeitspaket.",
+    "punkte": 0.25
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein Meilenstein ist der späteste Endtermin des gesamten Projekts, der im Lastenheft steht und nicht verschoben werden darf.",
+    "warum": "Auf den Projektendtermin verengt; Meilensteine sind Zwischenziele im Projektverlauf.",
+    "punkte": 0.25
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M01-115": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Ein Sprint ist ein fester Zeitabschnitt von höchstens einem Monat, in dem das Scrum-Team ein nutzbares Inkrement erstellt, um das Sprint-Ziel zu erreichen. Direkt danach beginnt der nächste Sprint.",
+    "a": "ein sprint ist ein fester zeitabschitt von hoechtens einem monat in dem das scrum-team ein nutzbares inkremnet erstellt um das sprint-ziel zu erreichn. direkt danach beginnt der naechste sprint.",
+    "punkte": 0.8,
+    "punkteSauber": 0.8
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Der Sprint ist in Scrum eine Iteration mit gleichbleibender Länge, meist zwei bis vier Wochen. Darin werden ausgewählte Einträge aus dem Product Backlog zu einem fertigen, auslieferbaren Teilprodukt umgesetzt.",
+    "a": "der sprint ist in scrum eine itreation mit gleichbleibener laenge meist zwei bis vier wochen. darin werden ausgewaelte eintraege aus dem product baklog zu einem fertigen auslieferbaren teilprodukt umgestzt.",
+    "punkte": 0.8,
+    "punkteSauber": 0.8
+   },
+   {
+    "art": "holprig",
+    "a": "Also Sprint ist so ein Zeitfenster, immer gleich lang, maximal ein Monat halt. Team zieht sich Sachen aus dem Backlog, arbeitet die ab, am Ende was Fertiges zum Zeigen, also Inkrement. Dann gleich der nächste.",
+    "punkte": 0.8
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein Sprint ist ein kurzes tägliches Meeting von maximal 15 Minuten, in dem das Scrum-Team den Fortschritt abgleicht und die Arbeit für die nächsten 24 Stunden plant.",
+    "warum": "Verwechslung mit dem Daily Scrum.",
+    "punkte": 0.2
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein Sprint ist eine Projektphase, die so lange dauert, bis alle ausgewählten Anforderungen fertig sind. Reicht die Zeit nicht, wird der Sprint entsprechend verlängert, damit am Ende ein Inkrement vorliegt.",
+    "warum": "Ein Sprint ist eine feste Timebox und wird nicht verlängert.",
+    "punkte": 0.2
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M01-204": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Die Retrospektive ist ein Treffen am Ende eines Sprints, in dem das Team seine Zusammenarbeit und Arbeitsweise reflektiert und konkrete Verbesserungen für den nächsten Sprint vereinbart.",
+    "a": "die retrospecktive ist ein treffen am ende eines sprints in dem das team seine zusamenarbeit und arbeitsweise reflecktiert und konkrete verbeserungen fuer den naechsten sprint vereinbart.",
+    "punkte": 0.67,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "In einer Retrospektive blickt das Team auf den vergangenen Zeitraum zurück: Was lief gut, was lief schlecht und was soll künftig geändert werden? Daraus werden Maßnahmen zur Verbesserung abgeleitet.",
+    "a": "in einer retrospektive blickt das team auf den vergagnenen zeitruam zurueck: was lief gut was lief schlect und was soll kuenftig geaendert werden? daraus werden massnahmen zur verbesserung abgeleitt.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Retro halt: Team setzt sich nach dem Sprint zusammen, so Rückblick. Was war gut, was nervt, was machen wir anders. Am Ende paar To-dos, damit Zusammenarbeit und Prozess beim nächsten Mal besser laufen.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Die Retrospektive ist das Treffen am Sprintende, bei dem das Team den Stakeholdern das fertige Inkrement vorstellt und Feedback zum Produkt einholt, um das Product Backlog anzupassen.",
+    "warum": "Verwechslung mit dem Sprint Review.",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": "Eine Retrospektive ist ein Rückblick am Projektende, bei dem die Projektleitung die Leistung der einzelnen Mitarbeiter bewertet und Schuldige für aufgetretene Fehler benennt.",
+    "warum": "Keine Leistungsbewertung oder Schuldzuweisung, sondern gemeinsame Reflexion des Teams mit Verbesserungsmaßnahmen.",
+    "punkte": 0.33
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "„verbeserungen“ traf vorher zufällig „besser“ in „Verbesserungen“; die Leitfragen stehen auch in der fehlerfreien Antwort nicht."
+ },
+ "M01-604": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Ein moderiertes Konfliktgespräch mit Entwicklung und Anforderungsmanagement führen, in dem beide Seiten ihre Sicht sachlich darstellen und gemeinsam eine Lösung suchen.",
+     "Gemeinsam verbindliche Teamregeln für Kommunikation und Zusammenarbeit festlegen.",
+     "Rollen, Zuständigkeiten und die Schnittstelle zwischen beiden Bereichen klar definieren, zum Beispiel wie Anforderungen übergeben und abgenommen werden."
+    ],
+    "a": [
+     "ein moderirtes konfliktgesprech mit entwicklung und anforderungsmanagement fuehren in dem beide seiten ihre sicht sachlich darstellen und gemeinsam eine loesung suchen.",
+     "gemeinsam verbindlche teamregeln fuer kommunikaton und zusammenarbeit festlegen.",
+     "rollen zustendigkeiten und die schnitstelle zwischen beiden bereichen klar definieren zum beispiel wie anforderungen uebergeben und abgenommen werden."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Einen Workshop mit neutralem Moderator durchführen, um die Ursachen der Konflikte offen anzusprechen und zu klären.",
+     "Ein gemeinsames Projektziel mit klaren Prioritäten erarbeiten, hinter dem beide Gruppen stehen.",
+     "Regelmäßige gemeinsame Abstimmungstermine einführen, in denen Anforderungen zusammen besprochen werden."
+    ],
+    "a": [
+     "einen workshop mit neutralem moderatro durchfuehren um die ursachn der konflikte offen anzusprechen und zu klaeren.",
+     "ein gemeinsames projektziel mit klaren prioritetten erarbeiten hinter dem beide gruppen stehen.",
+     "regelmaessige gemeinsame abstimungstermine einfuehren in denen anforderungen zusammen besprohcen werden."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Mal alle an einen Tisch, mit wem Neutrales als Moderator, Konflikte auf den Tisch und ausreden.",
+     "So Teamregeln machen, gemeinsam, wie man miteinander redet und Feedback gibt, und alle halten sich dran.",
+     "Klar machen wer was macht, also Rollen und Übergabe Anforderungen an die Devs, damit kein Ping-Pong mehr."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Die Teamleitung entscheidet den Konflikt allein und gibt beiden Gruppen verbindliche Anweisungen, ohne weitere Diskussion.",
+     "Entwicklung und Anforderungsmanagement räumlich und organisatorisch trennen, damit sie möglichst wenig miteinander reden müssen.",
+     "Gemeinsame Teamregeln für die Zusammenarbeit vereinbaren."
+    ],
+    "warum": "Die ersten beiden Maßnahmen unterdrücken bzw. vermeiden den Konflikt und führen nicht zum Norming; nur eine passt.",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Ein großes Kick-off veranstalten, bei dem sich die Teammitglieder erstmals kennenlernen.",
+     "Die Konflikte ignorieren, weil sich die Storming-Phase von selbst erledigt.",
+     "Sofort die Leistungsziele erhöhen, damit das Team direkt in die Performing-Phase kommt."
+    ],
+    "warum": "Kick-off gehört zum Forming, Ignorieren und Leistungsdruck lösen den Konflikt nicht.",
+    "punkte": 0
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M01-733": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Chance: Der Chatbot ist rund um die Uhr erreichbar, sodass Mitarbeiter im Hotel auch nachts oder am Wochenende sofort eine erste Hilfe bekommen.",
+     "Chance: Er entlastet den First-Level-Support, weil Standardanfragen wie Passwort-Resets automatisch bearbeitet werden und die Techniker mehr Zeit für komplexe Störungen haben.",
+     "Risiko: Der Chatbot kann falsche Antworten geben oder ungewöhnliche Probleme nicht verstehen, deshalb muss eine Weiterleitung an einen Menschen möglich sein.",
+     "Risiko: Beim Datenschutz besteht die Gefahr, dass personenbezogene Daten an externe Anbieter gelangen, daher sind die DSGVO und ein Vertrag zur Auftragsverarbeitung zu beachten."
+    ],
+    "a": [
+     "chance: der chatbot ist rund um die uhr erreichbarr sodass mitarbeiter im hotel auch nachts oder am wochenende sofort eine erste hilfe bekommen.",
+     "chance: er entlasstet den first-level-support weil standartanfragen wie passwort-resets automatisch bearbeitet werden und die techniker mehr zeit fuer komplexe stoerungen haben.",
+     "risiko: der chatbot kann falsche antworten geben oder ungewoehnliche probleme nicht verstehen deshalb muss eine weiterleitnug an einen menschen moeglich sein.",
+     "risiko: beim datenschtuz besteht die gefahr dass personenbezogene daten an externe anbieter gelangen daher sind die dsgvo und ein vertrag zur auftragsverarbeitnug zu beachten."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Kürzere Wartezeiten: Viele Anfragen können gleichzeitig bearbeitet werden, dadurch müssen Anwender nicht in der Warteschlange warten.",
+     "Gleichbleibende Qualität und Dokumentation: Der Bot erfasst jede Meldung strukturiert als Ticket, was die Auswertung häufiger Störungen erleichtert.",
+     "Grenze: Bei komplexen oder neuen Fehlern sowie bei Hardwaredefekten kommt der Bot nicht weiter, weil er nur auf seine Wissensbasis zurückgreift und nichts vor Ort prüfen kann.",
+     "Risiko: Die Anwender akzeptieren den Bot möglicherweise nicht und sind frustriert, wenn sie keinen Ansprechpartner erreichen, was zu Umgehung des Supports führt."
+    ],
+    "a": [
+     "kuerzere wartezeiten: viele anfragen koennen gleichzeitg bearbeitet werden dadurch muessen anwender nicht in der warteschlage warten.",
+     "gleichbleibende qualitaet und dokumentation: der bot erfasst jede meldung struckturiert als ticket was die auswertung haeufiger stoerungen erleichtert.",
+     "grenze: bei komplexen oder neuen fehlern sowie bei hardwaredefekten kommt der bot nicht weiter weil er nur auf seine wissenbasis zurueckgreift und nichts vor ort pruefen kann.",
+     "risiko: die anwender akzeptiren den bot moeglicherweise nicht und sind frustriert wenn sie keinen ansprechparter erreichen was zu umgehung des supports fuehrt."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Plus: Bot ist 24/7 da, auch nachts an der Rezeption, keiner muss auf die IT warten.",
+     "Plus: So Kleinkram wie Passwort vergessen macht der Bot, die Leute vom Support haben dann Luft für die harten Sachen.",
+     "Minus: Bot kann halluzinieren, also Quatsch erzählen, und User macht das dann nach und es wird schlimmer.",
+     "Minus: Datenschutz, weil die Leute tippen da Namen und so rein und das landet evtl. beim Cloud-Anbieter, DSGVO-Thema."
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Chance: Der Chatbot ist rund um die Uhr verfügbar, dadurch erhalten Anwender jederzeit eine erste Hilfe.",
+     "Chance: Er kann den Second- und Third-Level-Support vollständig ersetzen, da er auch komplexe Hardwaredefekte selbst behebt.",
+     "Risiko: Er kann falsche Auskünfte geben, weshalb eine Eskalation an Mitarbeiter nötig ist.",
+     "Risiko: Da die KI alle Daten automatisch anonymisiert, entstehen Probleme nur durch zu hohe Stromkosten."
+    ],
+    "warum": "Chance 2 ist falsch (kein Ersatz für Second/Third Level, behebt keine Hardware); Risiko 2 beruht auf falscher Annahme automatischer Anonymisierung.",
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Schnell.",
+     "Spart Kosten.",
+     "Kann Fehler machen.",
+     "Datenschutz."
+    ],
+    "warum": "Nur Stichworte ohne die verlangte Erläuterung.",
+    "punkte": 0.75
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M01-773": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "1. Meldung im Ticketsystem aufnehmen: Melder, Gerät, Zeitpunkt, Häufigkeit, Fehlermeldung bzw. Stoppcode und Priorität erfassen. 2. Problem eingrenzen: nachfragen, was seit gestern geändert wurde, z. B. Updates, Treiber oder neue Hardware, und Ereignisanzeige sowie Speicherabbild auswerten. 3. Vermutete Ursachen gezielt prüfen, etwa Arbeitsspeichertest, Datenträgerprüfung, Temperatur und Treiber. 4. Lösung umsetzen, z. B. Treiber zurücksetzen oder RAM tauschen, und mit dem Anwender testen, ob der Fehler nicht mehr auftritt. 5. Ursache und Lösung dokumentieren und das Ticket nach Rückmeldung des Anwenders schließen.",
+    "a": "1. meldung im ticketsystem aufnehmen: melder geraet zeitpunkt haeufikeit fehlermeldung bzw. stoppcode und prioritet erfassen. 2. problem eingrenzen: nachfragen was seit gestern geaendert wurde z. b. updates treiber oder neue hardware und ereignisanzege sowie speicherabbild auswerten. 3. vermutete ursachen gezielt pruefen etwa arbeitspeichertest datentraegerpruefung temperatur und treiber. 4. loesung umsetzen z. b. treiber zuruecksetzen oder ram tauschen und mit dem anwender testen ob der fehler nicht mehr auftritt. 5. ursache und loesung dokumentiren und das ticket nach rueckmeldung des anwenders schliesen.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Zuerst lege ich ein Ticket an und notiere alle Angaben zum Fehler wie Stoppcode und Zeitpunkt des Auftretens. Danach analysiere ich das Problem, indem ich nach Änderungen frage und die Protokolle in der Ereignisanzeige ansehe. Anschließend teste ich die möglichen Ursachen einzeln, zum Beispiel RAM, SSD und Treiber. Dann behebe ich die gefundene Ursache und kontrolliere, ob der Messrechner stabil läuft. Zum Schluss dokumentiere ich die Lösung und schließe das Ticket, nachdem der Mitarbeiter bestätigt hat, dass alles funktioniert.",
+    "a": "zuerst lege ich ein ticket an und notire alle angaben zum fehler wie stoppcode und zeitpunkt des auftretens. danach analisiere ich das problem indem ich nach aenderungen frage und die protokole in der ereignisanzeige ansehe. anschliessend teste ich die moeglichen ursachen einzeln zum beispiel ram ssd und treiber. dann behebe ich die gefundene ursache und kontrolliere ob der messrechnr stabil laeuft. zum schluss dokumentiere ich die loesung und schliesse das ticket nachdem der mitarbeiter bestaetgt hat dass alles funktionirt.",
+    "punkte": 0.8,
+    "punkteSauber": 0.8
+   },
+   {
+    "art": "holprig",
+    "a": "Erstmal Ticket aufmachen, wer, welche Kiste, was steht im Bluescreen. Dann nachbohren: seit wann, was neu installiert, Update? Event Log und Dump checken. Dann durchtesten, Memtest, Treiber, Temperatur, immer eins nach dem anderen. Fix machen, z. B. Treiber-Rollback, und schauen ob's jetzt stabil läuft mit dem Kollegen. Am Ende alles ins Ticket schreiben und zumachen.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "1. Ticket anlegen und Meldung mit Stoppcode erfassen. 2. Sofort Windows neu installieren, damit alle Fehlerquellen beseitigt sind. 3. Programme und Daten wieder einspielen. 4. Kurz testen, ob der Rechner startet. 5. Ticket dokumentieren und schließen.",
+    "warum": "Keine systematische Fehleranalyse; Neuinstallation ohne Ursachensuche.",
+    "punkte": 0.8
+   },
+   {
+    "art": "aehnlich",
+    "a": "1. Meldung aufnehmen und Ticket anlegen. 2. Ticket direkt schließen und an den Second-Level weiterleiten. 3. Dort die Ereignisanzeige prüfen und Treiber testen. 4. Lösung umsetzen. 5. Den Anwender informieren.",
+    "warum": "Ticket wird vor der Lösung geschlossen; am Ende fehlen Dokumentation und Abschluss.",
+    "punkte": 1
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "Grenze: falsche Reihenfolge (Ticket zu früh geschlossen) erkennt die Stichwortbewertung nicht."
+ },
+ "M01-774": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Der PC gibt beim Einschalten keinerlei Reaktion: Stromkabel, Steckdose, Netzteilschalter und Netzteil mit einem Netzteiltester prüfen.",
+     "Der PC gibt Piepsignale aus und zeigt kein Bild: Beep-Code im Mainboard-Handbuch nachschlagen und die Arbeitsspeichermodule neu einsetzen bzw. einzeln testen.",
+     "Die Meldung No bootable device erscheint: im BIOS/UEFI prüfen, ob das Laufwerk erkannt wird und die Bootreihenfolge stimmt."
+    ],
+    "a": [
+     "der pc gibt beim einschalten keinerlei reakton: stromkabel steckdose netzteilschalter und netzteil mit einem netzteiltestr pruefen.",
+     "der pc gibt piepsinale aus und zeigt kein bild: beep-code im mainboard-handbuch nachschlagen und die arbeitsspeichermodlue neu einsetzen bzw. einzeln testen.",
+     "die meldung no bootable device erscheint: im bios/uefi pruefen ob das laufwerk erkannt wird und die bootreienfolge stimmt."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Lüfter drehen, aber der Bildschirm bleibt schwarz: Monitorkabel, Eingangsquelle und Sitz der Grafikkarte kontrollieren.",
+     "Fehlermeldung zur CMOS-Prüfsumme und falsche Uhrzeit: die CMOS-Batterie messen und austauschen.",
+     "Windows startet nicht und bleibt in einer Neustartschleife: die Starthilfe in der Wiederherstellungsumgebung ausführen."
+    ],
+    "a": [
+     "luefter drehen aber der bildschrim bleibt schwarz: monitorkabel eingangsquelle und sitz der grafikarte kontrollieren.",
+     "fehlermeldung zur cmos-pruefsumme und falsche uhzreit: die cmos-batterie messen und austauschn.",
+     "windows startet nicht und bleibt in einer neustartschleife: die starthilfe in der wiederherstellungsumgebnug ausfuehren."
+    ],
+    "punkte": 0.67,
+    "punkteSauber": 0.67
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Nix geht an, komplett tot: erstmal Kabel und Steckdose checken, dann Netzteil testen.",
+     "Piept rum und kein Bild: Beepcode nachgucken, meistens RAM, also Riegel raus und wieder rein.",
+     "Kommt 'No Boot Device': ins UEFI rein, schauen ob die SSD da ist und Boot Order passt."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Der PC bleibt komplett tot: Netzkabel und Netzteil prüfen.",
+     "Piepsignale beim Start: die Festplatte mit chkdsk überprüfen.",
+     "Meldung No bootable device: Arbeitsspeicher mit MemTest testen."
+    ],
+    "warum": "Prüfmaßnahmen bei Fehlerbild 2 und 3 passen nicht (Beep-Codes deuten auf POST/RAM, Bootfehler auf Laufwerk/Bootreihenfolge).",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Kein Strom: im Betriebssystem den Geräte-Manager öffnen und das Netzteil prüfen.",
+     "Schwarzer Bildschirm: Monitorkabel und Grafikkarte prüfen.",
+     "Falsche Uhrzeit nach dem Start: die CMOS-Batterie wechseln."
+    ],
+    "warum": "Bei stromlosem PC ist der Geräte-Manager nicht erreichbar; Prüfmaßnahme 1 ist falsch.",
+    "punkte": 1
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "Grenze: Netzteil prüfen ist richtig, der falsche Zusatz „Geräte-Manager“ wird nicht abgezogen."
+ },
+ "M01-955": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "kritische",
+     "Gesamtpuffer",
+     "Anfangszeit"
+    ],
+    "a": [
+     "kritsche",
+     "gesamtpufer",
+     "anfangzeit"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "kritische",
+     "Gesamtpuffer",
+     "Lage (Anfangs- bzw. Endzeit)"
+    ],
+    "a": [
+     "krtische",
+     "gesammtpuffer",
+     "lage (anfangs- bzw. endziet)"
+    ],
+    "punkte": 0.67,
+    "punkteSauber": 0.67
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "kritische (kritischer Pfad halt)",
+     "Puffer, also der Gesamtpuffer (GP)",
+     "Startzeit bzw. Endzeit, SAZ minus FAZ"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "kritische",
+     "freie Puffer",
+     "Anfangszeit"
+    ],
+    "warum": "Freier Puffer statt Gesamtpuffer: der freie Puffer bezieht sich auf den frühesten Start des Nachfolgers.",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "kürzeste",
+     "Gesamtpuffer",
+     "Dauer"
+    ],
+    "warum": "Erste Lücke muss 'kritische' heißen; Puffer ist nicht die Differenz von Dauern.",
+    "punkte": 0.33
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "Ganze Erklärungen in einer Lücke sind keine übliche Eingabe, verlangt ist ein Wort."
+ },
+ "M01-980": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "SAZ (spätester Anfang) = FAZ + Gesamtpuffer = 9 + 5 = 14 Tage",
+       "SEZ (spätestes Ende) = SAZ + Dauer = 14 + 4 = 18 Tage"
+      ],
+      "ergebnis": "SAZ = 14 Tage, SEZ = 18 Tage"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "saz (spaetster anfang) = faz + gesamtpufer = 9 + 5 = 14 tage",
+       "sez (spaetetes ende) = saz + duaer = 14 + 4 = 18 tage"
+      ],
+      "ergebnis": "saz = 14 tage sez = 18 tage"
+     }
+    },
+    "punkte": 0.5,
+    "punkteSauber": 0.5
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Frühestes Ende: FEZ = FAZ + Dauer = 9 + 4 = 13 Tage",
+       "Spätestes Ende: SEZ = FEZ + Gesamtpuffer = 13 + 5 = 18 Tage",
+       "Spätester Anfang: SAZ = SEZ - Dauer = 18 - 4 = 14 Tage"
+      ],
+      "ergebnis": "SAZ = 14 Tage, SEZ = 18 Tage"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "fruehstes ende: fez = faz + dauer = 9 + 4 = 13 tage",
+       "spaetetes ende: sez = fez + gesamtpuffr = 13 + 5 = 18 tage",
+       "spaetester anfnag: saz = sez - dauer = 18 - 4 = 14 tage"
+      ],
+      "ergebnis": "saz = 14 tage sez = 18 tage"
+     }
+    },
+    "punkte": 0.5,
+    "punkteSauber": 0.5
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "also Puffer einfach auf den Start drauf: 9 + 5 = 14, das ist SAZ",
+       "und dann noch die Dauer dazu: 14 + 4 = 18, SEZ"
+      ],
+      "ergebnis": "SAZ Tag 14 und SEZ Tag 18 (Tage)"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "SAZ = FAZ + GP = 9 + 5 = 14 Tage",
+       "SEZ = FAZ + Dauer = 9 + 4 = 13 Tage"
+      ],
+      "ergebnis": "SAZ = 14 Tage, SEZ = 13 Tage"
+     }
+    },
+    "warum": "SEZ mit FEZ verwechselt: richtig 18 Tage.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "SAZ = FAZ + GP - Dauer = 9 + 5 - 4 = 10 Tage",
+       "SEZ = SAZ + Dauer = 10 + 4 = 14 Tage"
+      ],
+      "ergebnis": "SAZ = 10 Tage, SEZ = 14 Tage"
+     }
+    },
+    "warum": "Dauer beim SAZ fälschlich abgezogen: richtig SAZ 14, SEZ 18.",
+    "punkte": 0.5
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "Zwei Werte im Ergebnisfeld; das Feld heißt „SEZ“ und nimmt einen Wert."
+ },
+ "M01-965": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Die Abweichung von 8,33 % liegt über der Toleranzgrenze von 5 %, sie ist also nicht tolerierbar. Die Ursachen müssen analysiert und bei künftigen Kalkulationen berücksichtigt werden.",
+     "Der Aufwand wurde zu niedrig geschätzt, zum Beispiel weil die Datenqualität der Altdaten schlechter war und zusätzliche Bereinigung nötig wurde.",
+     "Während des Projekts kamen zusätzliche Anforderungen des Kunden hinzu, die nicht eingeplant waren."
+    ],
+    "a": [
+     "die abweichnug von 8,33 % liegt ueber der tolleranzgrenze von 5 % sie ist also nicht tolerierbar. die ursachen muessen analisiert und bei kuenftigen kalkulationen beruecksichtigt werden.",
+     "der aufwand wurde zu niedrig geschaetz zum beispiel weil die datenqualitaet der altdaten schlechter war und zusaetzliche bereinigugn noetig wurde.",
+     "waehrend des projekts kamen zusaetzliche anfroderungen des kunden hinzu die nicht eingeplant waren."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Mit 800 € bzw. 8,33 % Mehrkosten wird die interne Grenze von 5 % überschritten. Die Abweichung ist daher kritisch zu bewerten und sollte begründet werden.",
+     "Eine mögliche Ursache sind technische Probleme bei der Migration, etwa inkompatible Datenformate, die Nacharbeit verursacht haben.",
+     "Eine weitere Ursache kann der Ausfall eines erfahrenen Mitarbeiters sein, sodass eine Vertretung mehr Einarbeitungszeit brauchte."
+    ],
+    "a": [
+     "mit 800 € bzw. 8,33 % mehrkosten wird die interne grenze von 5 % ueberschriten. die abweichung ist daher kritsch zu bewerten und sollte begruendet werden.",
+     "eine moegliche ursache sind technische probleme bei der migartion etwa inkompatible datenfromate die nacharbeit verursacht haben.",
+     "eine weitere ursache kann der ausfall eines erfahrenen mitarbeites sein sodass eine vertretung mehr einarbeitunszeit brauchte."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "8,33 % ist drüber, erlaubt sind nur 5 %, also nicht okay, muss man sich angucken warum.",
+     "Daten im Altsystem waren Müll, Dubletten und so, Cleanup hat extra Stunden gefressen.",
+     "Aufwand am Anfang zu optimistisch geschätzt, Testläufe nicht richtig eingerechnet."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Die Abweichung von 8,33 % ist tolerierbar, weil 800 € im Verhältnis zum Auftrag gering sind.",
+     "Die Datenqualität war schlechter als erwartet.",
+     "Es kamen zusätzliche Anforderungen hinzu."
+    ],
+    "warum": "Bewertung falsch: 8,33 % liegt über der Grenze von 5 %.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Die Abweichung ist mit 8,33 % nicht tolerierbar, da sie die 5 % überschreitet.",
+     "Der Stundensatz wurde während des Projekts erhöht.",
+     "Die Lizenzkosten für die Software sind gestiegen."
+    ],
+    "warum": "Ursachen falsch: Stundensatz blieb 80 €, die Abweichung entsteht allein durch 10 Mehrstunden.",
+    "punkte": 0.5
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M01-981": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Frühestes Ende FEZ = FAZ + Dauer = 6 + 5 = 11 Tage",
+       "Spätestes Ende SEZ = SAZ + Dauer = 10 + 5 = 15 Tage",
+       "Gesamtpuffer GP = SEZ - FEZ = 15 - 11 = 4 Tage"
+      ],
+      "ergebnis": "4 Tage"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "fruehestes Ende FEZ = FAZ + Daur = 6 + 5 = 11 Tage",
+       "Spätestes Ende SEZ = SAZ + Dauer = 10 + 5 = 15 Tage",
+       "Gesamtpufer GP = SEZ - FEZ = 15 - 11 = 4 Tage"
+      ],
+      "ergebnis": "4 tage"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Vorwärtsrechnung: FEZ = 6 Tage + 5 Tage = 11 Tage",
+       "Rückwärts betrachtet: SEZ = 10 Tage + 5 Tage = 15 Tage",
+       "Puffer: GP = 15 Tage - 11 Tage = 4 Tage"
+      ],
+      "ergebnis": "Gesamtpuffer 4 Tage"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Vorwaertsrechnung: FEZ = 6 Tage + 5 Tage = 11 Tage",
+       "Rückwärts betrachet: SEZ = 10 Tage + 5 Tage = 15 Tage",
+       "Pufer: GP = 15 Tage - 11 Tage = 4 Tage"
+      ],
+      "ergebnis": "gesamtpuffer 4 Tgae"
+     }
+    },
+    "punkte": 0.67,
+    "punkteSauber": 0.67
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "also FEZ erstmal: 6 plus 5, macht 11",
+       "SEZ dann genauso nur mit SAZ, 10 plus 5 = 15",
+       "GP ist SEZ minus FEZ, 15 - 11, bleiben 4 Tage Luft"
+      ],
+      "ergebnis": "4 Tage Puffer"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "FEZ = 6 + 5 - 1 = 10 Tage",
+       "SEZ = 10 + 5 = 15 Tage",
+       "GP = 15 - 10 = 5 Tage"
+      ],
+      "ergebnis": "5 Tage"
+     }
+    },
+    "warum": "FEZ mit -1 gerechnet, SEZ aber ohne: Konventionen gemischt, FEZ und GP falsch",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "FEZ = FAZ + Dauer = 6 + 5 = 11 Tage",
+       "SEZ = SAZ + Dauer = 10 + 5 = 15 Tage",
+       "GP = SEZ - FAZ = 15 - 6 = 9 Tage"
+      ],
+      "ergebnis": "9 Tage"
+     }
+    },
+    "warum": "GP als SEZ minus FAZ statt SEZ minus FEZ berechnet",
+    "punkte": 0.67
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M01-982": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Personalkosten: 40 h × 75 €/h = 3.000 €",
+       "Gesamtkosten: 3.000 € + 800 € Material + 120 € Anfahrt = 3.920 €",
+       "Gewinnzuschlag: 3.920 € × 15 % = 588 €",
+       "Angebotspreis: 3.920 € + 588 € = 4.508 €"
+      ],
+      "ergebnis": "4.508 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Personalkosten: 40 h × 75 €/h = 3.000 €",
+       "Gesammtkosten: 3.000 € + 800 € Materal + 120 € Anfahrt = 3.920 €",
+       "Gewinzuschlag: 3.920 € × 15 % = 588 €",
+       "angebotspreis: 3.920 € + 588 € = 4.508 €"
+      ],
+      "ergebnis": "4.508 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Kosten für die Arbeit = 40 × 75 = 3.000 Euro",
+       "Selbstkosten ohne Gewinn = 3.000 + 800 + 120 = 3.920 Euro",
+       "Gewinn = 15 % von 3.920 = 588 Euro",
+       "Angebot an den Kunden = 3.920 + 588 = 4.508 Euro"
+      ],
+      "ergebnis": "4.508 Euro"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Kosten fuer die Abreit = 40 × 75 = 3.000 Euro",
+       "Selbstkosten one Gewinn = 3.000 + 800 + 120 = 3.920 Euro",
+       "Gewinn = 15 % von 3.920 = 588 Euro",
+       "Angebot an den kunden = 3.920 + 588 = 4.508 Euro"
+      ],
+      "ergebnis": "4.508 Eruo"
+     }
+    },
+    "punkte": 0.75,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Personal halt 40 mal 75 sind 3000 €",
+       "dann Material 800 und Anfahrt 120 dazu, total 3920 €",
+       "Gewinn-Aufschlag 15 Prozent davon = 588 €",
+       "oben drauf: 4508 € als Angebot"
+      ],
+      "ergebnis": "4508 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Personalkosten: 40 × 75 = 3.000 €",
+       "Gesamtkosten: 3.000 + 800 + 120 = 3.920 €",
+       "Gewinnzuschlag: 3.000 × 15 % = 450 €",
+       "Angebotspreis: 3.920 + 450 = 4.370 €"
+      ],
+      "ergebnis": "4.370 €"
+     }
+    },
+    "warum": "Gewinnzuschlag nur auf Personalkosten statt auf die Gesamtkosten",
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Personalkosten: 40 × 75 = 3.000 €",
+       "Gesamtkosten: 3.000 + 800 + 120 = 3.920 €",
+       "Angebotspreis: 3.920 / 0,85 = 4.611,76 €",
+       "Gewinnzuschlag: 4.611,76 - 3.920 = 691,76 €"
+      ],
+      "ergebnis": "4.611,76 €"
+     }
+    },
+    "warum": "Zuschlag wie eine Handelsspanne im Hundert gerechnet (Division durch 0,85)",
+    "punkte": 0.75
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "Verschriebene Einheit („Eruo“) im Ergebnisfeld; Vorschlag in fuer_c.md."
+ },
+ "M01-983": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Techniker: 36 h × 92 €/h = 3.312 €",
+       "Angebotssumme netto: Material 4.200 € + Techniker 3.312 € + Konfiguration und Test 1.800 € = 9.312 €"
+      ],
+      "ergebnis": "9.312 € netto"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Technicker: 36 h × 92 €/h = 3.312 €",
+       "Angebotsumme netto: Materiel 4.200 € + Techniker 3.312 € + Konfiguraton und test 1.800 € = 9.312 €"
+      ],
+      "ergebnis": "9.312 € netto"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Arbeitskosten Techniker = 36 Stunden × 92 Euro = 3.312 Euro",
+       "Summe ohne Umsatzsteuer = 4.200 + 3.312 + 1.800 = 9.312 Euro"
+      ],
+      "ergebnis": "9.312 Euro"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Arbeitskosten Tehniker = 36 Stunden × 92 Euro = 3.312 Euro",
+       "summe ohne Umsatzsteur = 4.200 + 3.312 + 1.800 = 9.312 Eruo"
+      ],
+      "ergebnis": "9.312 Euro"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "der Techniker: 36 Stunden mal 92, also 3312 €",
+       "alles zusammenwerfen, 4200 Hardware-Zeug + 3312 + 1800 Pauschale für Config und Testing",
+       "macht 9312 € ohne MwSt"
+      ],
+      "ergebnis": "9312 € netto"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Techniker: 36 × 92 = 3.312 €",
+       "Netto: 4.200 + 3.312 + 1.800 = 9.312 €",
+       "inkl. 19 % USt: 9.312 × 1,19 = 11.081,28 €"
+      ],
+      "ergebnis": "11.081,28 €"
+     }
+    },
+    "warum": "Als Angebotssumme den Bruttobetrag angegeben, verlangt ist netto",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Techniker: 36 × 92 = 3.212 €",
+       "Angebotssumme: 4.200 + 3.212 + 1.800 = 9.212 €"
+      ],
+      "ergebnis": "9.212 €"
+     }
+    },
+    "warum": "Rechenfehler beim Technikerbetrag (3.212 statt 3.312), Folgefehler in der Summe",
+    "punkte": 0.67
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M01-998": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Schulung je Standort: 6 Personen × 300 € = 1.800 €",
+       "Schulung für alle Standorte: 3 × 1.800 € = 5.400 €",
+       "Gesamtkosten: 5.400 € + 3.600 € Lizenzen + 1.800 € Einrichtung = 10.800 €"
+      ],
+      "ergebnis": "10.800 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Schulung je Standrot: 6 Persohnen × 300 € = 1.800 €",
+       "Schulung fuer alle Standorte: 3 × 1.800 € = 5.400 €",
+       "Gesamtkosten: 5.400 € + 3.600 € Lizensen + 1.800 € einrichtung = 10.800 €"
+      ],
+      "ergebnis": "10.800 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Je Standort: 6 Beschäftigte × 300 Euro = 1.800 Euro",
+       "Alle drei Standorte zusammen: 1.800 Euro × 3 = 5.400 Euro",
+       "Mit Lizenzkosten und Einrichtung: 5.400 + 3.600 + 1.800 = 10.800 Euro"
+      ],
+      "ergebnis": "Gesamtkosten 10.800 Euro"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Je Standort: 6 Beschäftigte × 300 Euro = 1.800 Euro",
+       "Alle drei Standorte zusamen: 1.800 Euro × 3 = 5.400 Euro",
+       "Mit lizenzkosten und Einrichtnug: 5.400 + 3.600 + 1.800 = 10.800 Euro"
+      ],
+      "ergebnis": "Gesamtkotsen 10.800 Euro"
+     }
+    },
+    "punkte": 0.5,
+    "punkteSauber": 0.5
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "pro Standort 6 Leute je 300, sind 1800 €",
+       "mal die 3 Locations = 5400 € Training",
+       "plus Lizenzen 3600 plus Setup 1800, am Ende 10800 €"
+      ],
+      "ergebnis": "10800 € insgesamt"
+     }
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "je Standort: 6 × 300 = 1.800 €",
+       "alle Standorte: 3 × 1.800 = 5.400 €",
+       "Gesamt: 5.400 + 3 × 3.600 + 1.800 = 18.000 €"
+      ],
+      "ergebnis": "18.000 €"
+     }
+    },
+    "warum": "Lizenzkosten fälschlich je Standort dreimal angesetzt",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "je Standort: 6 × 300 = 1.800 €",
+       "alle Standorte: 6 × 1.800 = 10.800 €",
+       "Gesamt: 10.800 + 3.600 + 1.800 = 16.200 €"
+      ],
+      "ergebnis": "16.200 €"
+     }
+    },
+    "warum": "Mit 6 statt 3 Standorten multipliziert",
+    "punkte": 0.75
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M02-006": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Monitor A: 7 × 0,3 + 8 × 0,4 + 6 × 0,3 = 2,1 + 3,2 + 1,8 = 7,1 Punkte",
+       "Monitor B: 9 × 0,3 + 6 × 0,4 + 8 × 0,3 = 2,7 + 2,4 + 2,4 = 7,5 Punkte",
+       "Vorsprung von Monitor B: 7,5 - 7,1 = 0,4 Punkte"
+      ],
+      "ergebnis": "0,4 Punkte"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Monitro A: 7 × 0,3 + 8 × 0,4 + 6 × 0,3 = 2,1 + 3,2 + 1,8 = 7,1 Punkte",
+       "monitor B: 9 × 0,3 + 6 × 0,4 + 8 × 0,3 = 2,7 + 2,4 + 2,4 = 7,5 Punkte",
+       "Vorspurng von Monitor B: 7,5 - 7,1 = 0,4 Pnukte"
+      ],
+      "ergebnis": "0,4 Punkte"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Nutzwert A (Preis, Bildqualität, Ergonomie): 2,1 + 3,2 + 1,8 = 7,1",
+       "Nutzwert B (Preis, Bildqualität, Ergonomie): 2,7 + 2,4 + 2,4 = 7,5",
+       "Gewinner ist B mit einem Vorsprung von 0,4"
+      ],
+      "ergebnis": "0,4 Punkte Vorsprung für Monitor B"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Nutzwert A (Preis Bildqualitaet, Ergonomie): 2,1 + 3,2 + 1,8 = 7,1",
+       "Nutzwert B (Preis, Bildqualität, Ergonmie): 2,7 + 2,4 + 2,4 = 7,5",
+       "Gewiner ist B mit einem Vorsprung von 0,4"
+      ],
+      "ergebnis": "0,4 Punkte vorsprung für Monitor B"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "A gewichtet: 30% von 7 = 2,1; 40% von 8 = 3,2; 30% von 6 = 1,8; zusammen 7,1",
+       "B genauso: 2,7 und 2,4 und 2,4, gibt 7,5",
+       "B gewinnt, ist 0,4 besser als der A"
+      ],
+      "ergebnis": "0,4 Punkte"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Monitor A: (7 + 8 + 6) / 3 = 7,0 Punkte",
+       "Monitor B: (9 + 6 + 8) / 3 = 7,67 Punkte",
+       "Vorsprung B: 7,67 - 7,0 = 0,67 Punkte"
+      ],
+      "ergebnis": "0,67 Punkte"
+     }
+    },
+    "warum": "Gewichtung ignoriert, nur Mittelwert gebildet",
+    "punkte": 0.2
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Monitor A: 7 × 0,4 + 8 × 0,3 + 6 × 0,3 = 7,0 Punkte",
+       "Monitor B: 9 × 0,4 + 6 × 0,3 + 8 × 0,3 = 7,8 Punkte",
+       "Vorsprung B: 7,8 - 7,0 = 0,8 Punkte"
+      ],
+      "ergebnis": "0,8 Punkte"
+     }
+    },
+    "warum": "Gewichte von Preis und Bildqualität vertauscht",
+    "punkte": 0.2
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M02-011": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Die Nutzwertanalyse ist ein Verfahren, um mehrere Alternativen anhand von gewichteten, auch nicht in Geld messbaren Kriterien zu vergleichen. Jede Alternative erhält je Kriterium Punkte, die mit der Gewichtung multipliziert und addiert werden. Die Alternative mit dem höchsten Nutzwert ist die beste.",
+    "a": "die Nutzwertanalyse ist ein Verfahren um mehrere Alternativen anhand von gewichteten, auch nicht in Geld messbaren Kritierien zu vergleichen. Jede Alternative erhält je Kriterium Punkte, die mit der Gewichtung multiplizirt und addiert werden. Die Alternative mit dem hoechsten Nutzwert ist die beste.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Bei einer Nutzwertanalyse legt man zuerst Kriterien fest und gewichtet sie. Danach bewertet man jede Variante mit Punkten, rechnet Punkte mal Gewicht und bildet die Summe. So kann man auch qualitative Eigenschaften nachvollziehbar vergleichen und eine Entscheidung treffen.",
+    "a": "Bei einer Nutzwertanalyse legt man zuerst Kriterien fest und gewichtet sie. Danach bewertet man jede Variante mit Punkten rechnet Punkte mal Gewicht und bildet die Sume. So kann man auch qualitaive Eigenschaften nachvollziebar vergleichen und eine entscheidung treffen.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Ist so ein Scoring-Modell. Also Kriterien aussuchen, jedem Gewicht geben, dann die Optionen mit Punkten raten, Punkte mal Gewicht, alles addieren. Wer am meisten hat gewinnt. Geht auch für weiche Sachen, die man nicht in Euro ausrechnen kann.",
+    "punkte": 0.8
+   },
+   {
+    "art": "aehnlich",
+    "a": "Die Nutzwertanalyse vergleicht die Kosten und den in Euro bewerteten Nutzen mehrerer Alternativen. Die Alternative mit dem größten Überschuss des Nutzens über die Kosten wird gewählt.",
+    "warum": "Verwechslung mit der Kosten-Nutzen-Analyse, keine gewichteten Punkte",
+    "punkte": 0.4
+   },
+   {
+    "art": "aehnlich",
+    "a": "Bei der Nutzwertanalyse werden mehrere Angebote nur nach dem Preis verglichen und der Bezugspreis berechnet, damit man das günstigste Angebot mit dem höchsten Nutzwert findet.",
+    "warum": "Verwechslung mit dem quantitativen Angebotsvergleich, keine gewichteten Kriterien",
+    "punkte": 0.4
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M02-012": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Ein Käufermarkt ist eine Marktsituation, in der das Angebot größer ist als die Nachfrage. Die Käufer haben dadurch die stärkere Position, können zwischen vielen Anbietern wählen und die Preise sinken tendenziell.",
+    "a": "ein Käufermarkt ist eine Marktsituaton in der das Angebot grösser ist als die Nachfrage. Die Käufer haben dadurch die stärkere Position, können zwischen vielen Anbeitern wählen und die Preise sinken tendenzeill.",
+    "punkte": 0.8,
+    "punkteSauber": 0.8
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Beim Käufermarkt gibt es einen Angebotsüberschuss: Es werden mehr Güter angeboten als nachgefragt. Deshalb ist der Käufer im Vorteil und kann bessere Preise und Konditionen durchsetzen, während die Anbieter um Kunden konkurrieren müssen.",
+    "a": "Beim Kaeufermarkt gibt es einen Angebotsüberschus: Es werden mehr Güter angeboten als nachgefragt. Deshalb ist der Käufer im Vorteil und kann bessere Preise und Konditonen durchsetzen wärend die Anbieter um kunden konkurrieren müssen.",
+    "punkte": 0.8,
+    "punkteSauber": 0.8
+   },
+   {
+    "art": "holprig",
+    "a": "Markt wo mehr da ist als gebraucht wird, also Angebot höher als Nachfrage. Der Kunde ist dann am längeren Hebel, kann sich aussuchen wo er kauft, Preise gehen eher runter.",
+    "punkte": 0.8
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein Käufermarkt liegt vor, wenn die Nachfrage größer ist als das Angebot. Viele Käufer wollen kaufen, deshalb ist es ein Markt der Käufer und die Preise steigen.",
+    "warum": "Verwechslung mit dem Verkäufermarkt",
+    "punkte": 0.4
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein Käufermarkt ist ein Markt, auf dem es nur wenige Käufer und viele Verkäufer gibt, zum Beispiel ein Nachfrageoligopol, weshalb die Käufer die Preise bestimmen.",
+    "warum": "Verwechslung mit der Marktform (Anzahl der Teilnehmer) statt Verhältnis von Angebot und Nachfrage",
+    "punkte": 0.2
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M02-016": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Skonto ist ein Preisnachlass von 2 % für frühe Zahlung. Wer ihn nicht nutzt, bezahlt für 30 Tage zusätzlichen Zahlungsaufschub 2 %, also einen sehr teuren Lieferantenkredit. Effektiver Jahreszins: 2 / 98 × 360 / 30 × 100 = 24,49 %. Das ist meist viel höher als der Zins eines Bankkredits, deshalb lohnt sich die schnelle Zahlung.",
+    "a": "Skonto ist ein Preisnachlas von 2 % für frühe Zahlung. Wer ihn nicht nutzt bezahlt für 30 Tage zusätzlichen Zahlungsaufschub 2 %, also einen sehr teuren Liferantenkredit. effektiver Jahreszins: 2 / 98 × 360 / 30 × 100 = 24,49 %. Das ist meist viel höher als der Zins eines Bankkredtis, deshalb lohnt sich die schnelle Zahlugn.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Der Anreiz besteht darin, dass der Kunde bei Zahlung innerhalb von 10 Tagen 2 % spart. Verzichtet er darauf, gewinnt er nur 30 Tage Zeit und bezahlt dafür umgerechnet (2 × 100 / 98) × (360 / (40 - 10)) = 24,49 % Zinsen pro Jahr. Selbst ein Kontokorrentkredit wäre in der Regel günstiger.",
+    "a": "Der Anreiz besteht darin, das der Kunde bei Zahlung innerhalb von 10 Tagen 2 % spart. Verzichtet er darauf gewinnt er nur 30 Tage Zeit und bezahlt dafuer umgerechnet (2 × 100 / 98) × (360 / (40 - 10)) = 24,49 % Zinsen pro Jahr. Selbst ein Kontokorentkredit wäre in der regel günstiger.",
+    "punkte": 0.86,
+    "punkteSauber": 0.86
+   },
+   {
+    "art": "holprig",
+    "a": "Skonto = quasi Rabatt fürs schnell Zahlen, 2 % weniger. Wenn man's sausen lässt, leiht man sich praktisch Geld vom Lieferanten für 30 Tage (40 minus 10), und das ist mega teuer. Rechnung: 2 durch 98 mal 360 durch 30 = 0,2449, also ca. 24,49 % im Jahr. Bank ist billiger, darum lieber früh zahlen, ggf. sogar mit Dispo.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Skonto belohnt schnelles Zahlen mit 2 % Nachlass. Der effektive Jahreszins beträgt 2 % × 360 / 40 = 18 %. Da das höher als ein Bankzins ist, sollte man Skonto nutzen.",
+    "warum": "Mit 40 statt 30 Tagen gerechnet, Jahreszins 18 % falsch",
+    "punkte": 0.29
+   },
+   {
+    "art": "aehnlich",
+    "a": "Skonto ist ein Anreiz, weil der Lieferant bei später Zahlung 2 % Verzugszinsen aufschlägt. Effektiver Jahreszins: 2 / 98 × 360 / 10 × 100 = 73,47 %. Deshalb sollte man schnell zahlen.",
+    "warum": "Skonto als Verzugszins gedeutet und mit 10 statt 30 Tagen gerechnet",
+    "punkte": 0.29
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M01-996": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Das Projekt ist zeitlich befristet, es hat einen festen Anfang und ein festes Ende.",
+     "Es hat eine klare Zielvorgabe.",
+     "Es ist einmalig und keine Routineaufgabe."
+    ],
+    "a": [
+     "Das Projekt ist zeitlich befristett, es hat einen festen Anfang und ein festes ende.",
+     "Es hat eine klare Zielvorgbe.",
+     "Es ist einmalig und keine Routineaufgabe."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Einmaligkeit der Aufgabe in ihrer Gesamtheit",
+     "Begrenzte Ressourcen wie Budget und Personal",
+     "Komplexität, mehrere Fachbereiche arbeiten zusammen"
+    ],
+    "a": [
+     "Einmaligkeit der Aufgabe in irer Gesamtheit",
+     "begrenzte Resourcen wie Budget und Personal",
+     "Komplexitaet mehrere Fachbereiche arbeiten zusammen"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Hat ne Deadline, also Start und Ende stehen fest",
+     "Ist was Neues, nicht das übliche Daily Business",
+     "Es gibt ein konkretes Ziel, was am Schluss rauskommen soll"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Es hat einen Anfang und ein Ende.",
+     "Es wiederholt sich regelmäßig nach einem festen Ablauf.",
+     "Es hat ein klares Ziel."
+    ],
+    "warum": "Wiederkehrender Ablauf beschreibt Routine bzw. Prozess, nicht Projekt",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Unbegrenzte Laufzeit",
+     "Eindeutige Zielsetzung",
+     "Begrenztes Budget"
+    ],
+    "warum": "Unbegrenzte Laufzeit ist falsch, Projekte sind befristet",
+    "punkte": 0.67
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "„Ist was Neues“ erkennt die App nicht; der Begriff gäbe auch „nie was Neues“ den Punkt (Gegenprüfung)."
+ }
+}

@@ -1,0 +1,276 @@
+{
+ "M01-004": {
+  "blind": "Option 2: Messbar ist nicht erfüllt, weil kein Zielwert (z. B. Verfügbarkeit von 99,0 % auf 99,5 %) genannt ist.",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Gegenstand (Verfügbarkeit des Netzwerks) und Ort (Zentrale) sind im Ziel ausdrücklich benannt.",
+   "Richtig: Das Wort verbessern nennt weder Ausgangs- noch Zielwert, der Erfolg lässt sich daher nicht prüfen.",
+   "Falsch: Mit der Angabe bis zum Jahresende enthält die Formulierung bereits einen Endzeitpunkt.",
+   "Falsch: Eine höhere Netzwerkverfügbarkeit ist technisch üblich erreichbar, ein utopischer Wert wird nicht gefordert."
+  ],
+  "grund": ""
+ },
+ "M01-005": {
+  "blind": "Scrum: Anforderungen laufend anpassbar; regelmäßige Feedback-Schleifen mit Kunden; kurze Arbeitsblöcke von höchstens einem Monat. Wasserfallmodell: Änderungen schwierig und kostspielig; vollständige Dokumentation vor Implementierung; sequenzielle Phasen Analyse, Entwurf, Implementierung.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-009": {
+  "blind": "Option 3: Eng managen (hoher Einfluss, hohes Interesse) mit intensiver Kommunikation, regelmäßiger Abstimmung und Entscheidungsbeteiligung.",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Beobachten gilt für Beteiligte mit geringem Einfluss und geringem Interesse, beides ist hier aber hoch.",
+   "Falsch: Informieren passt zu hohem Interesse bei geringem Einfluss; der Geschäftsführer hat jedoch großen Einfluss.",
+   "Richtig: Bei hohem Einfluss und hohem Interesse ist er Schlüsselperson und wird aktiv in Entscheidungen eingebunden.",
+   "Falsch: Zufriedenstellen gilt für hohen Einfluss bei geringem Interesse, hier ist das Interesse aber groß."
+  ],
+  "grund": ""
+ },
+ "M01-017": {
+  "blind": "Option 2: Nein, Support-Anfragen sind wiederkehrende Routine und keine einmalige, befristete Aufgabe.",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Tägliche Aufgaben, ein festes Team und Überwachung beschreiben Linienarbeit, nicht Einmaligkeit und Befristung.",
+   "Richtig: Ein Projekt ist einmalig, zeitlich begrenzt und zielgerichtet, der laufende Helpdesk-Betrieb ist das nicht.",
+   "Falsch: Fachliche Komplexität und Zusammenarbeit allein machen aus einer wiederkehrenden Anfrage noch kein Projekt.",
+   "Falsch: Das Nein stimmt zwar, aber Einfachheit oder Qualifikation sind kein Kriterium der Projektdefinition."
+  ],
+  "grund": ""
+ },
+ "M01-020": {
+  "blind": "1 (um 15 % einen Kennwert) -> Spezifisch; 2 (spürbar steigen) -> Messbar; 3 (null Minuten) -> Realistisch; 4 (55 % auf 70 % ohne Datum) -> Terminiert. Attraktiv bleibt als Distraktor übrig.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-021": {
+  "blind": "Option 1: Stakeholder ist jede Person oder Gruppe, die vom Projekt betroffen ist oder es beeinflussen kann.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Die Definition umfasst alle Betroffenen und Einflussnehmer innerhalb und außerhalb des Projekts.",
+   "Falsch: Der Auftraggeber ist nur ein Stakeholder unter vielen, etwa neben Anwendern oder Betriebsrat.",
+   "Falsch: Teammitglieder gehören zwar dazu, der Begriff ist aber weit größer als das unterstellte Projektteam.",
+   "Falsch: Das verwechselt Stakeholder mit Shareholder, also den Anteilseignern mit finanziellem Interesse."
+  ],
+  "grund": ""
+ },
+ "M01-022": {
+  "blind": "Option 1: Eintrittswahrscheinlichkeit mal Schadenshöhe.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Die Risikomatrix trägt Wahrscheinlichkeit gegen Auswirkung auf, das Produkt ergibt die Priorität.",
+   "Falsch: Projektdauer und Budget sind Planungsgrößen des Gesamtprojekts und bewerten kein einzelnes Risiko.",
+   "Falsch: Beteiligtenzahl und gemeldete Störungen sagen weder etwas über Eintritt noch über Schaden eines Risikos.",
+   "Falsch: Teamerfahrung und Werkzeuganzahl können Risiken beeinflussen, sind aber nicht die Achsen der Matrix."
+  ],
+  "grund": ""
+ },
+ "M01-050": {
+  "blind": "A: FAZ 0, FEZ 3; B: FAZ 3, FEZ 7; C: FAZ 3, FEZ 10; D: FAZ 7, FEZ 9; E: FAZ 10, FEZ 15 (Projektdauer 15, Start bei 0).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-051": {
+  "blind": "IT-Leiter -> Eng managen; Finanzvorstand -> Zufriedenstellen; 30 Beschäftigte Lagerverwaltung -> Informieren / einbinden; Hausmeisterdienst -> Beobachten.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-102": {
+  "blind": "Option 2: 2 Tage Verzögerung ohne Auswirkung auf Nachfolger (FP), bis zu 5 Tage ohne Gefährdung des Projektendes (GP).",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Die 5 Tage sind der Gesamtpuffer; schon ab mehr als 2 Tagen verschiebt sich der früheste Start eines Nachfolgers.",
+   "Richtig: FP begrenzt die Verschiebung ohne Folgen für Nachfolger, GP die Verschiebung ohne Folgen für das Projektende.",
+   "Falsch: Puffer ist zeitlicher Spielraum nach hinten und kein Vorsprung, der einen früheren Start verlangen würde.",
+   "Falsch: Die Verschiebung ist auf 5 Tage begrenzt, darüber hinaus verschiebt sich auch das Projektende."
+  ],
+  "grund": ""
+ },
+ "M01-104": {
+  "blind": "PSP: hierarchische Zerlegung in Arbeitspakete. Netzplan: Berechnung von Puffer und kritischem Weg; Bestimmung der Vorgänge, deren Verzögerung den Endtermin verschiebt. Gantt-Diagramm: Beginn, Dauer, Ende auf Zeitachse; Kommunikation des Zeitplans an Kunden und Team.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-105": {
+  "blind": "Product Owner: Anforderungen verwalten und priorisieren; Scrum Master: moderieren, Hindernisse entfernen; Entwicklungsteam: Features iterativ umsetzen; Daily Standup: täglich 15 Minuten; Sprint Review: Demo an Stakeholder; Sprint Retrospektive: Team reflektiert Verbesserungen. Sprint Planning bleibt übrig.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-109": {
+  "blind": "Option 2: Zufriedenstellen (hoher Einfluss, niedriges Interesse): gezielt informieren, nicht verärgern, nicht mit Details überhäufen.",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Informieren ist der Quadrant für hohes Interesse bei geringem Einfluss, also genau die umgekehrte Lage.",
+   "Richtig: Wer blockieren kann, aber nicht laufend mitwirken will, wird gezielt informiert und zufrieden gehalten.",
+   "Falsch: Eng managen setzt neben hohem Einfluss auch hohes Interesse voraus, das der Betriebsrat hier nicht hat.",
+   "Falsch: Beobachten ist nur bei geringem Einfluss und geringem Interesse angemessen, er kann aber blockieren."
+  ],
+  "grund": ""
+ },
+ "M01-110": {
+  "blind": "Neu -> Offen -> In Bearbeitung -> Gelöst -> Geschlossen.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-113": {
+  "blind": "Freigabe (Arbeitstag 19 bis 20) endet zuletzt und bestimmt die Projektdauer von 20 Tagen.",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Der Feinentwurf läuft nur von Arbeitstag 6 bis 8 und endet damit lange vor dem Projektende.",
+   "Falsch: Die Implementierung belegt die Arbeitstage 9 bis 13; sie ist der längste Balken, aber nicht der letzte.",
+   "Falsch: Der Abnahmetest läuft an den Arbeitstagen 17 und 18, danach folgt noch die Freigabe.",
+   "Richtig: Die Freigabe belegt die Arbeitstage 19 und 20, ihr Balken reicht als einziger bis zum Diagrammende."
+  ],
+  "grund": ""
+ },
+ "M01-117": {
+  "blind": "Option 1: 3.000 + 40 × 95 (3.800) + 2.500 = 9.300 € netto.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Material 3.000 €, Arbeitszeit 40 mal 95 € gleich 3.800 € und Pauschale 2.500 € ergeben 9.300 €.",
+   "Falsch: 5.635 € entsteht, wenn 40 Stunden und 95 € addiert statt multipliziert werden (3.000 + 135 + 2.500).",
+   "Falsch: 6.800 € enthält nur Material und Arbeitszeit, die Pauschale für Konfiguration und Test fehlt.",
+   "Falsch: 6.545 € ist Material plus Pauschale mit 19 % Umsatzsteuer, ohne Technikerstunden und nicht netto."
+  ],
+  "grund": ""
+ },
+ "M01-119": {
+  "blind": "Option 2: Pfad 1 ist kritisch (10 Tage, GP = 0); Pfad 2 hat 1 Tag Puffer.",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Die Projektdauer wird vom längsten Pfad bestimmt, nicht vom kürzeren mit nur 9 Tagen.",
+   "Richtig: Der längste Pfad ohne Puffer legt das Projektende fest, jede Verzögerung dort verschiebt es.",
+   "Falsch: Parallelität macht nicht beide kritisch; Pfad 2 darf wegen GP gleich 1 einen Tag später fertig werden.",
+   "Falsch: Pfad 1 hat gerade keinen Puffer größer null, sondern GP gleich 0, und ist daher kritisch."
+  ],
+  "grund": ""
+ },
+ "M01-206": {
+  "blind": "x-Achse: Zeit; y-Achse: Vorgänge; Balkenlänge: Dauer.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-207": {
+  "blind": "Option 2: Scrum/Agil wegen unklarer und sich ändernder Anforderungen.",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Der Wasserfall setzt stabile Anforderungen voraus, späte Änderungen an abgeschlossenen Phasen sind teuer.",
+   "Richtig: Kurze Sprints mit Vorstellung des Ergebnisses erlauben, neue Sensoren und Algorithmen laufend einzuplanen.",
+   "Falsch: Das V-Modell legt die Anforderungen vorab vollständig fest, was hier ausdrücklich nicht möglich ist.",
+   "Falsch: Von getrennter Hardware oder Bedien-App ist keine Rede, und der unklare Steuerungsteil bliebe starr geplant."
+  ],
+  "grund": ""
+ },
+ "M01-462": {
+  "blind": "FP = FAZ des Nachfolgers − FEZ des Vorgangs; ohne den Nachfolger zu verzögern; nie größer als der Gesamtpuffer.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-483": {
+  "blind": "Software-Paketierung (Arbeitstag 7 bis 14, deckt die Tage 9 bis 12 vollständig ab; alle anderen Balken decken sie nicht oder nur teilweise ab).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-484": {
+  "blind": "Lücke 1: 3 Tage (Tag 14, 15, 16; Kernbohrung endet mit Tag 13, Montage beginnt an Tag 17). Lücke 2: 20 Tage (Tag 1 bis Ende Tag 20).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-485": {
+  "blind": "Aussage (2): Die Programmierung läuft von Tag 7 bis 14, der Testbetrieb beginnt aber schon an Tag 13.",
+  "stimmt": true,
+  "optionen": [
+   "Aussage (1) stimmt mit dem Plan überein, denn der Balken der Anforderungsanalyse reicht von Tag 1 bis Tag 3, also drei Tage.",
+   "Aussage (2) widerspricht dem Plan: Der Testbetrieb startet an Tag 13, die Programmierung endet erst mit Ablauf von Tag 14.",
+   "Aussage (3) stimmt: Die Schulung (Tag 15 bis 17) und die Datenmigration (Tag 12 bis 14) dauern jeweils drei Tage.",
+   "Aussage (4) stimmt: Der letzte Vorgang, die Abnahme, liegt auf Tag 20, sodass das Projekt mit Ablauf von Tag 20 endet."
+  ],
+  "grund": ""
+ },
+ "M01-486": {
+  "blind": "Echtmigration beginnt an Tag 20 (bisher 16, +4), Projektende mit Ablauf von Tag 24 (bisher 20, +4).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-487": {
+  "blind": "Puffer Zweig A: 5 Tage (A endet Tag 8, B endet Tag 13). Lizenzprüfung +2: B endet Tag 15, Client-Verteilung Tag 16 bis 18, Funktionstest 19 bis 20, Abnahme 21 bis 22; Projektende mit Ablauf von Tag 22.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-500": {
+  "blind": "FEZ A = dauerA; FEZ B = dauerA + dauerB; FEZ C = dauerA + dauerB + dauerC (Projektdauer).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-501": {
+  "blind": "FEZ A = dauerA; FEZ B = dauerA + dauerB; FEZ C = dauerA + dauerC; GP(B) = FEZ C - FEZ B = dauerC - dauerB (immer mindestens 2).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-502": {
+  "blind": "Pfad 1 = a1 + a2; Pfad 2 = b1 + b2; Projektdauer = a1 + a2 (Pfad 1 ist immer länger); Puffer Pfad 2 = (a1 + a2) - (b1 + b2).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-503": {
+  "blind": "A: FAZ 0, FEZ 3, SAZ 0, SEZ 3, GP 0. B: FAZ 3, FEZ 7, SAZ 5, SEZ 9, GP 2. C: FAZ 3, FEZ 9, SAZ 3, SEZ 9, GP 0. D: FAZ 9, FEZ 11, SAZ 9, SEZ 11, GP 0.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-507": {
+  "blind": "Option 1: Ohne Strukturplan ist die Vollständigkeit nicht gesichert; der Balkenplan ordnet nur Bekanntes.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil der Projektstrukturplan alle Arbeitspakete vollständig erfasst und der Balkenplan nur die bereits bekannten Vorgänge zeitlich anordnet.",
+   "Falsch, weil fehlende Arbeiten kein Schätzfehler bei den Dauern sind; Puffer ersetzen keine vollständige Erfassung der Arbeitspakete.",
+   "Falsch, weil Struktur- und Balkenplan verschiedene Fragen beantworten (was ist zu tun gegenüber wann) und eine Freigabe nichts Vergessenes ergänzt.",
+   "Falsch, weil der Strukturplan gerade keine Termine enthält und vor dem Balkenplan erstellt wird, nicht aus ihm abgeleitet."
+  ],
+  "grund": ""
+ },
+ "M01-511": {
+  "blind": "(1) Balken, (2) Meilenstein, (3) Zeitachse, (4) Abhängigkeitspfeil; \"Kritischer Pfad\" bleibt übrig.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-513": {
+  "blind": "Start Vorgang 2 nach dauer1 - ueberlappung Tagen; Ende Vorgang 2 = dauer1 - ueberlappung + dauer2; Gesamtdauer = dauer1 - ueberlappung + dauer2 + dauer3 (Ende 2 liegt immer nach Ende 1).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-514": {
+  "blind": "Woche 1: –, 5; Woche 2: A, 4; Woche 3: –, 3; Woche 4: B, 2; Woche 5: –, 1; Woche 6: C, 0.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-521": {
+  "blind": "Sofort selbst: Kundenlieferung nicht angekommen. Terminieren: Sortieranlage; Strategie-Grundkonzept. Delegieren: Messeflyer-Freigabe; Newsletter-Verteiler. Weglassen: Besucherliste 2023.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-539": {
+  "blind": "Personalkosten = stunden × satz; Gesamtkosten = Personalkosten + material + anfahrt; Gewinn = Gesamtkosten × marge / 100; Angebotspreis = Gesamtkosten + Gewinn.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-603": {
+  "blind": "Lücke 1: Retrospektive; Lücke 2: Review; Lücke 3: Lessons Learned.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-734": {
+  "blind": "Option 1: KI kann halluzinieren und überzeugend formulierte falsche Lösungen liefern.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil Sprachmodelle plausibel klingende, aber sachlich falsche Antworten erzeugen können, die Nutzer ungeprüft befolgen.",
+   "Falsch, weil es keine feste Obergrenze von 50 % gibt und Chatbots gerade wegen ihrer guten Skalierbarkeit eingesetzt werden.",
+   "Falsch, weil die DSGVO KI im First-Level-Support nicht pauschal verbietet, sondern Bedingungen an die Datenverarbeitung stellt.",
+   "Falsch, weil KI-Chatbots frei formulierte Anfragen verstehen; exakte Treffer brauchten allenfalls starre regelbasierte Bots."
+  ],
+  "grund": ""
+ },
+ "M01-775": {
+  "blind": "Piepcode Speicherfehler: Arbeitsspeicher (RAM); SMART-Sektoren: Datenträger; Abschalten unter Volllast: Kühlung; Bluescreen nach Update: Treiber; keine Reaktion/keine LED: Netzteil; Memtest86-Fehler: Arbeitsspeicher (RAM).",
+  "stimmt": true,
+  "grund": ""
+ }
+}

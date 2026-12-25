@@ -1,0 +1,325 @@
+{
+ "M01-001": {
+  "blind": "Option 2: zeitlich begrenzt, eindeutiges Ziel, einmalig, definierte Ressourcen.",
+  "stimmt": true,
+  "optionen": [
+   "Eine wiederkehrende Routineaufgabe ist Linienarbeit, denn ihr fehlt die Einmaligkeit, die DIN 69901 als Kern eines Projekts nennt.",
+   "Zeitliche Begrenzung, klare Zielvorgabe, Einmaligkeit und begrenzte Ressourcen sind genau die Kennzeichen, die DIN 69901 für ein Projekt anführt.",
+   "Ein Projekt hat einen festgelegten Anfang und ein Ende; eine bewusst offene Dauer beschreibt eine Daueraufgabe.",
+   "Projekte bestehen aus voneinander abhängigen Arbeitspaketen und brauchen eine eigene Organisation; eine einzelne Aktivität ohne Abhängigkeiten ist nur ein Arbeitsauftrag."
+  ],
+  "grund": ""
+ },
+ "M01-002": {
+  "blind": "10 Tage: A(3) vor C(4), D(2), E(1).",
+  "stimmt": true,
+  "optionen": [
+   "9 Tage entsteht, wenn C schon nach B (Tag 2) beginnt; C braucht aber auch A, das erst an Tag 3 fertig ist.",
+   "Der längste Weg A, C, D, E ergibt 3 + 4 + 2 + 1 = 10 Tage und bestimmt damit die Projektdauer.",
+   "11 Tage passt zu keinem Weg des Netzplans, denn der längste Weg A-C-D-E summiert sich nur auf 10 Tage.",
+   "12 Tage zählt A und B nacheinander, obwohl beide gleichzeitig starten und nur der längere Vorgang A den Beginn von C festlegt."
+  ],
+  "grund": ""
+ },
+ "M01-003": {
+  "blind": "SAZ; kritischen Weg.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-006": {
+  "blind": "Forming-Teambildung, Storming-Konflikte, Norming-Regeln, Performing-produktiv.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-015": {
+  "blind": "Dringlichkeit, Auswirkung, hoechste.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-053": {
+  "blind": "1st, 2nd, 3rd, Vertragsthema.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-054": {
+  "blind": "Um 3 Tage: A-C-D-E=16 Tage ist kritisch.",
+  "stimmt": true,
+  "optionen": [
+   "C liegt auf A-C-D-E mit 16 Tagen und hat null Puffer, also verlängern 3 Tage Verzögerung das Projekt auf 19 Tage.",
+   "C hat keinen Puffer, weil der Weg über C (9 Tage bis D) länger ist als der über B (7 Tage); nichts fängt die Verzögerung auf.",
+   "Die 2 Tage Puffer gehören zu Vorgang B und nicht zu C, deshalb darf man sie nicht von den 3 Tagen abziehen.",
+   "Die Dauer von Nachfolgern steckt schon in den 16 Tagen; verschoben wird nur um die 3 Tage der Verzögerung selbst."
+  ],
+  "grund": ""
+ },
+ "M01-101": {
+  "blind": "14; 7; 5; 4; 1.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-108": {
+  "blind": "Vermindern, Vermeiden, Uebertragen, Akzeptieren, Vermindern.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-112": {
+  "blind": "L2 Datenbank/Netzwerk, bei Bedarf L3.",
+  "stimmt": true,
+  "optionen": [
+   "Nach erfolglosem Standardvorgehen untersucht der 2nd Level mit Datenbank- und Netzwerkwissen Logs und Verbindung, was zum Timeout passt.",
+   "Weiteres Probieren durch den 1st Level verlängert nur die Ausfallzeit, weil ihm Zugriff und Fachwissen für Datenbank und Netz fehlen.",
+   "Ein Timeout belegt noch keinen Herstellerfehler; zuerst muss der 2nd Level die Ursache eingrenzen, bevor der Hersteller sinnvoll helfen kann.",
+   "Neuinstallation und Profil-Reset ändern die lokale Anwendung, während der Timeout auf eine nicht antwortende Verbindung oder Datenbank hinweist."
+  ],
+  "grund": ""
+ },
+ "M01-116": {
+  "blind": "FP=11-8=3: erste Option.",
+  "stimmt": true,
+  "optionen": [
+   "Der freie Puffer ist FAZ des Nachfolgers minus FEZ des Vorgangs, also 11 minus 8 gleich 3 Tage ohne Wirkung auf D.",
+   "Null wäre der freie Puffer nur, wenn D schon bei Tag 8 beginnen müsste; hier liegen 3 Tage Luft dazwischen.",
+   "8 ist der Endzeitpunkt von C selbst und kein Spielraum; ein Puffer ist immer die Differenz zweier Zeitpunkte.",
+   "11 ist der Startzeitpunkt von D; ohne Abzug des FEZ von C entsteht daraus keine Pufferdauer."
+  ],
+  "grund": ""
+ },
+ "M01-118": {
+  "blind": "Organisatorische Machbarkeit (Schluesselperson).",
+  "stimmt": true,
+  "optionen": [
+   "AWS bietet die benötigten Dienste laut Aufgabe bereits an, also steht die technische Umsetzbarkeit nicht in Frage.",
+   "Mit dem Weggang der einzigen Person mit Cloud-Erfahrung fehlen Personal und Know-how, was die organisatorische Machbarkeit betrifft.",
+   "Ein ROI von 25 % pro Jahr bedeutet, dass sich der Einsatz rechnet; die Wirtschaftlichkeit ist damit nicht gefährdet.",
+   "Die Aufgabe nennt kein rechtliches Hindernis, und Datenschutz in der Cloud ist mit passenden Verträgen und Maßnahmen grundsätzlich erfüllbar."
+  ],
+  "grund": ""
+ },
+ "M01-120": {
+  "blind": "Mittel/Niedrig -> Niedrig.",
+  "stimmt": true,
+  "optionen": [
+   "Kritisch und Hoch setzt einen Ausfall mit großer Breite voraus; hier ist eine Person betroffen und kann ausweichen.",
+   "Nur ein Nutzer ergibt niedrige Auswirkung, der Ersatzdrucker senkt die Dringlichkeit auf mittel, zusammen also niedrige Priorität.",
+   "Die Auswirkung ist nicht mittel, denn genau ein Arbeitsplatz ist betroffen und kein Bereich oder Geschäftsprozess.",
+   "Hohe Dringlichkeit passt nicht, weil der Nutzer über einen anderen Drucker weiterarbeiten kann."
+  ],
+  "grund": ""
+ },
+ "M01-201": {
+  "blind": "Option 2; 1 % von 8760 h = 87,6 h.",
+  "stimmt": true,
+  "optionen": [
+   "Der Satz nennt weder eine Kennzahl noch einen Zielwert oder Stichtag, die Zufriedenheit lässt sich so nicht prüfen.",
+   "Kennzahl, Ausgangs- und Zielwert, Messmethode und Stichtag sind genannt, und 99 % entsprechen höchstens 87,6 Stunden Ausfall im Jahr.",
+   "Schneller als der Wettbewerb und kommende Jahre sind ohne Messgröße und Datum nicht überprüfbar.",
+   "Zuverlässiger und zeitnah bleiben unbestimmt; die Nennung der zuständigen Abteilung ersetzt weder Messwert noch Termin."
+  ],
+  "grund": ""
+ },
+ "M01-202": {
+  "blind": "Spezifisch Was, Messbar Woran, Attraktiv Lohnt, Realistisch Ressourcen, Terminiert Bis wann.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-203": {
+  "blind": "Storming.",
+  "stimmt": true,
+  "optionen": [
+   "Forming ist die höfliche Kennenlernphase, offene Kritik und Streit um Zuständigkeiten gehören noch nicht dazu.",
+   "Gegenseitige Kritik und Ringen um Verantwortlichkeiten sind die typischen Konflikte der Storming-Phase nach Tuckman.",
+   "Beim Norming sind die Konflikte beigelegt und Regeln vereinbart, hier wird aber noch darüber gestritten.",
+   "Performing setzt geklärte Rollen und reibungsarme Zusammenarbeit voraus, was der beschriebene Streit ausschließt."
+  ],
+  "grund": ""
+ },
+ "M01-205": {
+  "blind": "Reihenfolge und Abhaengigkeiten; Kosten/Owner sind im PSP auch nicht zwingend dargestellt.",
+  "stimmt": true,
+  "optionen": [
+   "Die hierarchische Zerlegung in Teilaufgaben und Arbeitspakete ist gerade der Inhalt eines PSP.",
+   "Vorgänger, Nachfolger und Termine stellt erst der Netzplan oder das Gantt-Diagramm dar, der PSP gliedert nur.",
+   "Budgets werden je Arbeitspaket geplant und können im PSP an den Paketen vermerkt werden, er ist die Basis der Kostenplanung.",
+   "Jedem Arbeitspaket wird eine verantwortliche Person zugeordnet, die sich am Paket im PSP oder in dessen Beschreibung festhalten lässt."
+  ],
+  "grund": ""
+ },
+ "M01-210": {
+  "blind": "Optionen 1,2,3.",
+  "stimmt": true,
+  "optionen": [
+   "360 Grad bedeutet Rückmeldung von oben, seitlich und unten samt Abgleich mit dem eigenen Selbstbild.",
+   "Zuhören und Rückfragen sichern das Verständnis, während eine Rechtfertigung die Rückmeldung abwehren würde.",
+   "Feedback ist ein Angebot, deshalb liegt die Entscheidung über die Umsetzung beim Empfänger selbst.",
+   "Ein Urteil allein durch die Führungskraft hat nur eine Blickrichtung und ist damit kein 360-Grad-Feedback.",
+   "Ein einziger Jahrestermin liegt zu weit vom Anlass entfernt, sodass Verhalten nicht mehr gezielt angepasst werden kann.",
+   "Ein Zwang zur sofortigen Umsetzung ohne Rückfrage widerspricht dem Angebotscharakter und verhindert das Verstehen."
+  ],
+  "grund": ""
+ },
+ "M01-212": {
+  "blind": "Workaround.",
+  "stimmt": true,
+  "optionen": [
+   "Der Neustart stellt nur den Betrieb wieder her, während der Grund für den morgendlichen Absturz unbekannt bleibt.",
+   "Weil der Absturz jeden Morgen wiederkommt, ist nichts dauerhaft gelöst, sondern nur das Symptom überbrückt.",
+   "Dass ein Neustart hilft, belegt keine Ursache; dafür müssten Logs und Auslöser des Absturzes untersucht werden.",
+   "Eine Eskalation entsteht erst durch die Übergabe an eine höhere Stufe, nicht durch das Neustarten eines Dienstes."
+  ],
+  "grund": ""
+ },
+ "M01-215": {
+  "blind": "Optionen 1,2,3.",
+  "stimmt": true,
+  "optionen": [
+   "Das Arbeitspaket ist die kleinste Einheit eines Zweigs im PSP und wird dort nicht weiter untergliedert.",
+   "Ein klar beschriebenes Ergebnis mit einer verantwortlichen Person macht das Paket planbar und abnehmbar.",
+   "Aus Aufwand und Terminen je Paket werden Kostenplan und Zeitplan des Projekts abgeleitet.",
+   "Abfolge und Abhängigkeiten legt der Netzplan auf Basis der Vorgänge fest, nicht das Arbeitspaket selbst.",
+   "Teilprojekte und Phasen stehen im PSP über den Arbeitspaketen, ein Paket fasst sie also nicht zusammen.",
+   "Arbeitspakete werden zu Projektbeginn geplant; Lessons Learned sammeln erst am Ende Erfahrungen."
+  ],
+  "grund": ""
+ },
+ "M01-216": {
+  "blind": "B (kritisch) verkuerzen.",
+  "stimmt": true,
+  "optionen": [
+   "B liegt auf dem kritischen Weg, daher verkürzt jeder dort eingesparte Tag die Projektdauer, solange kein anderer Weg länger wird.",
+   "C hat 3 Tage Puffer und bestimmt das Ende nicht; ein Beschleunigen vergrößert nur diesen Puffer.",
+   "Ein Puffer ist eine Eigenschaft des Wegs über C und kein Guthaben, das sich als Zeit auf andere Vorgänge buchen lässt.",
+   "D liegt auf dem kritischen Weg, ein späterer Start schiebt das Projektende also unmittelbar nach hinten."
+  ],
+  "grund": ""
+ },
+ "M01-217": {
+  "blind": "Risiko; Personalkosten; in Absprache mit dem Auftraggeber.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-400": {
+  "blind": "Projektspezifische Organisation fehlt.",
+  "stimmt": true,
+  "optionen": [
+   "Ohne Leitung, Team und eigene Struktur fehlt die projektspezifische Organisation, die DIN 69901 als Kennzeichen nennt.",
+   "Der feste Endtermin erfüllt die zeitliche Begrenzung; verbindliche Zwischentermine verlangt das Merkmal nicht.",
+   "Die Umstellung des Warenwirtschaftssystems ist für diesen Betrieb ein einmaliges Vorhaben und kein laufendes Tagesgeschäft.",
+   "Ein schriftlich festgelegtes Ziel genügt der Zielvorgabe; eine Vereinbarung mit jeder Abteilung gehört nicht zum Merkmal."
+  ],
+  "grund": ""
+ },
+ "M01-401": {
+  "blind": "Optionen 1,3,6; Option 5 (Komplexitaet) ist kein DIN-69901-Merkmal, aber ueblich gelehrt.",
+  "stimmt": false,
+  "optionen": [
+   "Die Einmaligkeit der Bedingungen ist das zentrale Kennzeichen der DIN-Definition und grenzt von Routine ab.",
+   "Ein Projekt ist befristet; eine unbegrenzte Tätigkeit ist eine Daueraufgabe, auch wenn sie Jahre läuft.",
+   "Festgelegter Anfang und festgelegtes Ende sind die zeitliche Begrenzung, die zur Projektdefinition gehört.",
+   "Einfachheit und Alleinbearbeitung sind keine Projektmerkmale, Projekte brauchen meist mehrere Beteiligte und Koordination.",
+   "Komplexität mit Abhängigkeiten wird in Lehrbüchern oft genannt, steht aber nicht in der Definition der DIN 69901.",
+   "Begrenzungen bei Personal, Geld und anderen Mitteln nennt die DIN ausdrücklich als Kennzeichen."
+  ],
+  "grund": "Option 5 (komplex mit Abhängigkeiten) zählt als richtig, obwohl die Frage 'nach DIN 69901' fragt und die Norm Komplexität nicht nennt (so auch erklaerungLang)."
+ },
+ "M01-402": {
+  "blind": "Optionen 1,2,4,5.",
+  "stimmt": true,
+  "optionen": [
+   "Spezifisch ist das S in SMART und verlangt, dass klar benannt wird, was genau erreicht werden soll.",
+   "Messbar ist das M: Anhand von Kennzahlen oder Kriterien muss sich die Zielerreichung prüfen lassen.",
+   "Subjektiv widerspricht SMART, weil ein Ziel für alle gleich verständlich und nachprüfbar sein muss.",
+   "Attraktiv (auch akzeptiert) ist das A und meint, dass die Beteiligten das Ziel als lohnend mittragen.",
+   "Realistisch ist das R: Mit den vorhandenen Mitteln und der Technik muss das Ziel erreichbar sein.",
+   "Vereinfacht ist kein SMART-Kriterium; ein Ziel muss machbar sein, aber nicht einfach oder schnell."
+  ],
+  "grund": ""
+ },
+ "M01-403": {
+  "blind": "Option 1: Aenderung vereinbaren.",
+  "stimmt": true,
+  "optionen": [
+   "Neue Leistung ändert das Ziel und verbraucht Ressourcen, deshalb braucht sie eine vereinbarte Änderung mit angepassten Plänen.",
+   "Komplexität beschreibt die Verflechtung der Aufgaben zum vereinbarten Ziel und erlaubt keine stillschweigende Zielerweiterung.",
+   "Einmaligkeit bezieht sich auf die Bedingungen des Vorhabens und verbietet geordnete Änderungen am Umfang nicht.",
+   "Ziel und Ressourcen gelten für das Projekt als Ganzes, auch der Auftragnehmer muss Mehraufwand planen und vereinbaren."
+  ],
+  "grund": ""
+ },
+ "M01-431": {
+  "blind": "Analyse, Entwurf, Implementierung, Test, Betrieb.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-433": {
+  "blind": "Vorwaerts, Rueckwaerts, Puffer, kritischer Pfad.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-461": {
+  "blind": "einmalig, zeitlich begrenzte, eindeutig.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-471": {
+  "blind": "C: A-B-D=12, A-C-D=9, C hat 3 Tage Puffer.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-481": {
+  "blind": "10 Tage (Breite 175 px / 17,5).",
+  "stimmt": true,
+  "optionen": [
+   "5 Tage ist die Breite des Code-Review-Balkens von Tag 11 bis 15, nicht die des Balkens Entwicklung.",
+   "Der Balken Entwicklung reicht von Tag 6 bis Tag 15 und deckt damit zehn Tagesfelder von je 17,5 Pixeln ab.",
+   "15 Tage ist der Abstand vom Entwicklungsstart an Tag 6 bis zum Projektende an Tag 20, also keine Vorgangsdauer.",
+   "20 Tage umfasst die gesamte Zeitachse des Projekts und nicht die einzelne Aktivität Entwicklung."
+  ],
+  "grund": ""
+ },
+ "M01-482": {
+  "blind": "Ende Tag 15.",
+  "stimmt": true,
+  "optionen": [
+   "An Tag 11 beginnt die Switch-Konfiguration erst, ihr Balken läuft noch bis einschließlich Tag 15.",
+   "Die rechte Kante des fünf Tage breiten Balkens liegt an der Grenze nach Tag 15, also ist sie dann fertig.",
+   "Tag 16 gehört schon zu VLAN-Einrichtung und Lasttest, die Switch-Konfiguration endet einen Tag früher.",
+   "Der Anfang von Tag 13 liegt mitten im Balken der Tage 11 bis 15, der Vorgang läuft dann noch."
+  ],
+  "grund": ""
+ },
+ "M01-504": {
+  "blind": "Zeile 3 (10+3=13, nicht 14); Zeile 4 widerspricht Zeile 3.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-505": {
+  "blind": "FAZ, Dauer, SAZ, 0.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-506": {
+  "blind": "Schritt1 Option 1, Schritt2 Option 1.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-508": {
+  "blind": "FEZ=faz+d, SEZ=faz+d+fp+x, GP=fp+x, FP=fp.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-509": {
+  "blind": "h=pt*8, Personal=h*satz, Summe+Material, *(1+risiko/100), Budget minus.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-520": {
+  "blind": "Zeile 4 (kein Termin).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-551": {
+  "blind": "GF eng managen, BR zufriedenstellen, Sachbearbeiterinnen informieren, Lieferant beobachten.",
+  "stimmt": true,
+  "grund": ""
+ }
+}

@@ -1,0 +1,3195 @@
+{
+ "hinweis": "Eichsatz, AUFTRAG.md Abschnitt 13. Die Aufloesung erst nach dem Urteil ansehen.",
+ "fragen": {
+  "E01": {
+   "pruefungsteil": "AP2",
+   "modul": "M06",
+   "thema": "RAID-Systeme",
+   "gebiet": "B2",
+   "typ": "felder",
+   "schwierigkeit": 2,
+   "frage": "Ein Server erhält vier Platten zu je 2 TB. Ergänze die Tabelle zu den RAID-Verbünden.",
+   "spalten": [
+    "RAID-Level",
+    "Nutzbare Kapazität",
+    "Wie viele Platten dürfen sicher ausfallen?",
+    "Prinzip der Ausfallsicherheit"
+   ],
+   "zeilen": [
+    [
+     {
+      "fest": "RAID 5"
+     },
+     {
+      "id": "k5",
+      "art": "zahl",
+      "punkte": 1,
+      "loesung": [
+       6
+      ],
+      "einheit": "TB"
+     },
+     {
+      "id": "a5",
+      "art": "auswahl",
+      "punkte": 1,
+      "optionen": [
+       "keine",
+       "eine",
+       "zwei"
+      ],
+      "loesungIndex": 1
+     },
+     {
+      "id": "p5",
+      "art": "text",
+      "punkte": 1,
+      "begriffe": [
+       "Parität"
+      ],
+      "muster": "verteilte Parität"
+     }
+    ],
+    [
+     {
+      "fest": "RAID 6"
+     },
+     {
+      "id": "k6",
+      "art": "zahl",
+      "punkte": 1,
+      "loesung": [
+       4
+      ],
+      "einheit": "TB"
+     },
+     {
+      "id": "a6",
+      "art": "auswahl",
+      "punkte": 1,
+      "optionen": [
+       "keine",
+       "eine",
+       "zwei"
+      ],
+      "loesungIndex": 2
+     },
+     {
+      "id": "p6",
+      "art": "text",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "doppelte",
+        "zweifache",
+        "zwei"
+       ],
+       "Parität"
+      ],
+      "muster": "doppelte Parität"
+     }
+    ]
+   ],
+   "erklaerungKurz": "RAID 5 verliert eine Platte an die Parität, RAID 6 zwei.",
+   "erklaerungLang": "Die nutzbare Kapazität hängt davon ab, wie viele Platten für Redundanz gebraucht werden.\n• RAID 5 mit vier Platten zu 2 TB: eine Platte an Parität, 3 · 2 TB = 6 TB; eine Platte darf ausfallen.\n• RAID 6: zwei Platten an Parität, 2 · 2 TB = 4 TB; zwei Platten dürfen ausfallen.\n• Die Parität liegt bei RAID 5 verteilt auf allen Platten, bei RAID 6 doppelt.\n• Typischer Fehler: Wer die Parität vergisst und alle vier Platten zählt, erhält 8 TB statt 6 TB und 4 TB.\nMerke: RAID 5 verliert eine, RAID 6 zwei Platten an die Parität.",
+   "tipp": "Nutzbar = Platten für Daten mal Plattengröße. Überlege, wie viel Platz jedes Level abgibt, um Ausgefallenes wieder berechnen zu können.",
+   "wichtigkeit": {
+    "ap1": 0,
+    "ap2": 3,
+    "grund": "ZPA 2024: T2 Z. 1501 RAID"
+   }
+  },
+  "E02": {
+   "pruefungsteil": "AP1",
+   "modul": "M06",
+   "thema": "Backup & Verfügbarkeit",
+   "gebiet": "A3",
+   "typ": "felder",
+   "schwierigkeit": 2,
+   "frage": "Nenne zwei Sicherungsarten und gib je an, welche Dateien gesichert werden.",
+   "spalten": [
+    "Sicherungsart",
+    "Was wird gesichert?"
+   ],
+   "zeilenFrei": true,
+   "nennungen": 2,
+   "zeilen": [
+    [
+     {
+      "id": "v",
+      "art": "text",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Vollsicherung",
+        "Komplettsicherung"
+       ]
+      ],
+      "muster": "Vollsicherung"
+     },
+     {
+      "id": "vw",
+      "art": "auswahl",
+      "punkte": 1,
+      "optionen": [
+       "alle Dateien",
+       "Änderungen seit der letzten Sicherung",
+       "Änderungen seit der letzten Vollsicherung"
+      ],
+      "loesungIndex": 0
+     }
+    ],
+    [
+     {
+      "id": "i",
+      "art": "text",
+      "punkte": 1,
+      "begriffe": [
+       "inkrementell"
+      ],
+      "muster": "inkrementelle Sicherung"
+     },
+     {
+      "id": "iw",
+      "art": "auswahl",
+      "punkte": 1,
+      "optionen": [
+       "alle Dateien",
+       "Änderungen seit der letzten Sicherung",
+       "Änderungen seit der letzten Vollsicherung"
+      ],
+      "loesungIndex": 1
+     }
+    ],
+    [
+     {
+      "id": "d",
+      "art": "text",
+      "punkte": 1,
+      "begriffe": [
+       "differenziell"
+      ],
+      "muster": "differenzielle Sicherung"
+     },
+     {
+      "id": "dw",
+      "art": "auswahl",
+      "punkte": 1,
+      "optionen": [
+       "alle Dateien",
+       "Änderungen seit der letzten Sicherung",
+       "Änderungen seit der letzten Vollsicherung"
+      ],
+      "loesungIndex": 2
+     }
+    ]
+   ],
+   "erklaerungKurz": "Voll: alles; inkrementell: seit der letzten Sicherung gleich welcher Art; differenziell: seit der letzten Vollsicherung.",
+   "erklaerungLang": "Die drei Sicherungsarten unterscheiden sich darin, wie viele Daten sie sichern.\n• Die Vollsicherung sichert alle Dateien, unabhängig vom Stand der letzten Sicherung.\n• Die inkrementelle Sicherung sichert nur, was sich seit der letzten Sicherung (gleich welcher Art) geändert hat.\n• Die differenzielle Sicherung sichert alles, was sich seit der letzten Vollsicherung geändert hat. Gefragt waren zwei der drei Arten.\n• Typischer Fehler: Inkrementell und differenziell werden vertauscht. Nur die inkrementelle Sicherung bezieht sich auf die jeweils letzte Sicherung.\nMerke: Voll: alles; inkrementell: seit zuletzt; differenziell: seit der letzten Vollsicherung.",
+   "tipp": "Frage je Verfahren: Wird alles gesichert oder nur Geändertes? Und wenn nur Geändertes: Ab welchem Zeitpunkt wird gezählt?",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 2,
+    "grund": "ZPA 2024: T1-06.04 Backup-Verfahren"
+   }
+  },
+  "E03": {
+   "pruefungsteil": "AP2",
+   "wichtigkeit": {
+    "ap1": 0,
+    "ap2": 3,
+    "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
+   },
+   "modul": "M06",
+   "thema": "IDS/IPS",
+   "gebiet": "B2",
+   "typ": "mc",
+   "schwierigkeit": 4,
+   "frage": "Ein netzwerkbasiertes IDS soll den gesamten Verkehr zwischen LAN und Firewall auswerten, ohne den Datenfluss zu verzögern oder bei einem Ausfall zu unterbrechen. Wie wird es angeschlossen?",
+   "optionen": [
+    "An einen Spiegelport des Switches, weil dieser den gesamten Verkehr in Kopie erhält",
+    "Inline zwischen Firewall und Switch, sodass wirklich alle Pakete durch das IDS laufen",
+    "Als Standardgateway aller Clients, damit es jeden ausgehenden Verkehr selbst routet und prüft",
+    "In der DMZ (neben dem Webserver), wo es den Verkehr zu diesem Server mitliest"
+   ],
+   "loesungIndex": 0,
+   "distraktorErklaerungen": [
+    "",
+    "Inline sitzt ein IPS – das verzögert jeden Datenfluss und unterbricht ihn bei einem Ausfall.",
+    "Als Gateway läge es ebenfalls im Datenstrom und wäre ein zusätzlicher Ausfallpunkt.",
+    "In der DMZ sähe es nur einen Teil des Verkehrs, nicht den zwischen LAN und Firewall."
+   ],
+   "erklaerungKurz": "Ein IDS arbeitet passiv: Es bekommt eine Kopie des Verkehrs über einen Spiegelport (SPAN) oder einen TAP. So bremst es nichts und unterbricht bei einem Ausfall nichts.",
+   "erklaerungLang": "Die Platzierung folgt aus der Arbeitsweise.\n• IDS (passiv): Anschluss an Spiegelport/SPAN-Port oder Netzwerk-TAP, sieht eine Kopie.\n• IPS (aktiv): inline im Datenstrom – kann blockieren, ist aber selbst ein möglicher Engpass.\n• Ein IDS in der DMZ überwacht nur das, was dort ankommt.\nMerke: IDS am Spiegel, IPS in der Leitung.",
+   "tipp": "Prüfe jeden Anschluss mit einer Frage: Was passiert mit dem Netzverkehr, wenn das Gerät ausfällt? Und sieht es wirklich alles?"
+  },
+  "E04": {
+   "pruefungsteil": "AP2",
+   "wichtigkeit": {
+    "ap1": 0,
+    "ap2": 2,
+    "grund": "nicht im Katalog: Firma & Handelsregister"
+   },
+   "modul": "M08",
+   "thema": "Firma & Handelsregister",
+   "gebiet": "B3",
+   "typ": "erklaeren",
+   "schwierigkeit": 3,
+   "frage": "Erläutern Sie, warum die Firmierung ‚Billig-IT Mustermann‘ vom Registergericht abgelehnt werden könnte, und nennen Sie zwei Gestaltungsalternativen.",
+   "musterloesung": "Das Registergericht prüft eine angemeldete Firma an den Firmengrundsätzen des HGB. Zwei davon sind hier berührt. Erstens der Grundsatz der Firmenwahrheit: Der Bestandteil ‚Billig‘ ist eine Angabe über die Preisstellung des Unternehmens und damit geeignet, über wesentliche geschäftliche Verhältnisse zu täuschen; er wäre nur zulässig, wenn das Unternehmen dauerhaft tatsächlich deutlich unter dem Marktpreis anbietet, was sich weder nachweisen noch auf Dauer sichern lässt. Zweitens fehlt der zwingende Rechtsformzusatz: Jede Firma muss die Rechtsform erkennbar machen, bei einem eingetragenen Einzelkaufmann also ‚e.K.‘, ‚e.Kfm.‘ oder ‚eingetragener Kaufmann‘. Ohne ihn ist die Firma unabhängig vom Wortbestandteil ‚Billig‘ nicht eintragungsfähig. Zwei Gestaltungsalternativen: Erstens eine Personenfirma mit Rechtsformzusatz und sachlichem Tätigkeitshinweis, etwa ‚Mustermann IT-Service e.K.‘ – wahr, klar, unterscheidbar. Zweitens eine Fantasiefirma ohne wertende Preisaussage, etwa ‚NordIT e.K.‘. Wer die Preisaussage unbedingt kommunizieren möchte, kann sie als Werbeslogan außerhalb der Firma führen; der Slogan unterliegt nicht dem Firmenrecht.",
+   "erklaerungKurz": "‚Billig‘ verstößt gegen die Firmenwahrheit (Täuschung über die Preisstellung), und der Rechtsformzusatz ‚e.K.‘ fehlt. Alternativen: ‚Mustermann IT-Service e.K.‘ oder ‚NordIT e.K.‘.",
+   "erklaerungLang": "Das Registergericht prüft jede Firma an den Firmengrundsätzen – hier scheitern gleich zwei.\n• Firmenwahrheit: Die Firma darf nicht über wesentliche geschäftliche Verhältnisse täuschen. Wertende Preisangaben wie ‚Billig‘, ‚Günstig‘ oder ‚Discount‘ sind heikel, weil sie eine Zusage machen, die dauerhaft gelten müsste.\n• Rechtsformzusatz: Er ist Pflicht und macht die Haftungsverhältnisse erkennbar. Beim eingetragenen Einzelkaufmann ist das ‚e.K.‘.\n• Die weiteren Grundsätze zur Kontrolle: Klarheit (verständlich und unterscheidbar), Ausschließlichkeit (Unterscheidbarkeit von bestehenden Firmen am Ort), Beständigkeit (bleibt bei Inhaberwechsel), Öffentlichkeit (Eintragung).\n• Fantasienamen sind erlaubt, solange sie nicht irreführen – das Problem ist nicht die Fantasie, sondern die Behauptung.\nMerke: Was die Firma verspricht, muss dauerhaft stimmen. Werbeaussagen gehören in den Slogan, nicht in den Handelsnamen.",
+   "tipp": "Prüfe den Namen Wort für Wort: Was verspricht er den Kunden, und was erfährt man über das Unternehmen selbst nicht?",
+   "schluesselbegriffe": {
+    "pflicht": [
+     [
+      "Firmenwahrheit",
+      "irreführend",
+      "täuschen",
+      "in die Irre",
+      "Irre führen",
+      "irreführen",
+      "Irreführung",
+      "täuscht",
+      "Täuschung",
+      "getäuscht",
+      "vortäuschen",
+      "gelogen",
+      "Lüge",
+      "lügt",
+      "belogen",
+      "unwahr",
+      "nicht wahr",
+      "wahr sein",
+      "Wahrheit",
+      "wahrheitsgemäß",
+      "falsche Erwartung",
+      "falsche Erwartungen",
+      "falscher Eindruck",
+      "falschen Eindruck",
+      "falsche Vorstellung",
+      "falsche Versprechen",
+      "falsches Versprechen",
+      "verspricht Preise",
+      "nicht stimmt",
+      "nicht stimmen",
+      "nicht der Wahrheit",
+      "Kunden verwirren",
+      "nicht beweisen",
+      "keiner beweisen",
+      "nicht nachweisbar"
+     ],
+     [
+      "Rechtsformzusatz",
+      "e.K.",
+      "eingetragener Kaufmann",
+      "Rechtsform",
+      "Rechtsform fehlt",
+      "Gesellschaftsform",
+      "Unternehmensform",
+      "eingetragene Kauffrau",
+      "e.Kfr.",
+      "eK",
+      "UG",
+      "OHG",
+      "Zusatz Kaufmann",
+      "Kürzel hinten fehlt"
+     ],
+     [
+      "Preisstellung",
+      "Marktpreis",
+      "Billigpreis",
+      "niedrige Preise",
+      "niedriger Preis",
+      "günstige Preise",
+      "wirklich billig",
+      "wirklich billiger",
+      "wirklich günstig",
+      "günstiger als die Konkurrenz",
+      "Preis der Konkurrenz",
+      "Preisaussage",
+      "Preisangabe",
+      "Preisversprechen",
+      "Preiswerbung",
+      "dauerhaft billig",
+      "immer billig",
+      "Preisniveau",
+      "billiger als",
+      "günstiger als",
+      "billiger ist als",
+      "Billig suggeriert"
+     ]
+    ],
+    "kuer": [
+     "Firmengrundsätze",
+     "Klarheit",
+     "Ausschließlichkeit"
+    ]
+   }
+  },
+  "E05": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 0,
+    "grund": "ZPA 2024: T1-07.02 Leitbild"
+   },
+   "modul": "M07",
+   "thema": "Unternehmensziele & Leitbild",
+   "gebiet": "A5",
+   "typ": "freitext",
+   "schwierigkeit": 3,
+   "frage": "Formulieren Sie für die Glückstadt Fischverarbeitung GmbH Mission, Vision und Leitbild sowie mindestens zwei konkrete Nachhaltigkeitsziele (ein ökologisches, ein soziales).",
+   "musterloesung": "Mission: „Die Glückstadt Fischverarbeitung GmbH verarbeitet Fisch aus regionaler und zertifizierter Fischerei zu Frischeprodukten für den Lebensmitteleinzelhandel im norddeutschen Raum.“ Vision: „Wir wollen ein Betrieb sein, der hochwertige Lebensmittel herstellt, ohne die Bestände zu übernutzen, von denen er lebt.“ Leitbild: „Wir arbeiten nach den Grundsätzen von Qualität, Rückverfolgbarkeit und Verantwortung gegenüber Mensch und Meer.“ Konkrete Nachhaltigkeitsziele: (1) Bis 2030 den Energie- und Wasserverbrauch je Tonne Fertigware um 30 % senken, durch Wärmerückgewinnung in der Kühlkette und geschlossene Wasserkreisläufe (ökologisches Ziel). (2) Die Ausbildungsquote auf 10 % erhöhen und jeder Beschäftigten mindestens 5 Weiterbildungstage im Jahr ermöglichen, auch in der Produktion (soziales Ziel).",
+   "punkteliste": {
+    "punkte": [
+     {
+      "id": "p1",
+      "text": "Mission: was das Unternehmen für wen tut (konkret formuliert)",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Mission",
+        "unser Auftrag",
+        "unsere Aufgabe",
+        "unser Zweck",
+        "Unternehmenszweck",
+        "dafür gibt es uns",
+        "warum es uns gibt",
+        "wozu es uns gibt",
+        "darum gibt es uns",
+        "dafür stehen wir",
+        "was wir machen",
+        "wir verarbeiten Fisch",
+        "verarbeitet Fisch",
+        "wir versorgen",
+        "wir produzieren Fisch",
+        "wir stellen Fisch",
+        "wir beliefern",
+        "versorgen mit Fisch"
+       ]
+      ]
+     },
+     {
+      "id": "p2",
+      "text": "Vision: wohin das Unternehmen will (inspirierend formuliert)",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Vision",
+        "unser Traum",
+        "Zukunftsbild",
+        "Zukunft wollen",
+        "Zukunft sein",
+        "Zukunft werden",
+        "in zehn Jahren",
+        "in 10 Jahren",
+        "in fünf Jahren",
+        "da wollen wir hin",
+        "wo wir hinwollen",
+        "wohin wir wollen",
+        "Marktführer",
+        "wir wollen führender",
+        "führend werden",
+        "langfristiges Ziel",
+        "langfristig wollen",
+        "beliebteste",
+        "bekanntester werden",
+        "Nummer eins",
+        "Zukunftstraum"
+       ]
+      ]
+     },
+     {
+      "id": "p3",
+      "text": "Leitbild: Werte und Grundsätze des Handelns",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Werte",
+        "Grundsätze",
+        "uns ist wichtig",
+        "ist uns wichtig",
+        "legen Wert",
+        "wir legen Wert auf",
+        "wir stehen für",
+        "stehen wir für",
+        "daran halten wir uns",
+        "unsere Regeln",
+        "unsere Prinzipien",
+        "Prinzipien",
+        "Grundsatz",
+        "ehrlich fair",
+        "ehrlich",
+        "Ehrlichkeit",
+        "Respekt",
+        "respektvoll",
+        "Fairness",
+        "fairer Umgang",
+        "Zusammenhalt",
+        "Offenheit",
+        "Unternehmenskultur",
+        "wir handeln verantwortungsvoll",
+        "Verhaltensregeln",
+        "Miteinander",
+        "Umgang miteinander",
+        "Wertvorstellungen"
+       ]
+      ]
+     },
+     {
+      "id": "p4",
+      "text": "Konkretes ökologisches Nachhaltigkeitsziel (z. B. Energie-, Wasser- oder CO2-Reduktion)",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "CO2",
+        "Energie",
+        "Wasser",
+        "Recycling",
+        "Verbrauch",
+        "weniger Strom",
+        "Strom sparen",
+        "Strom senken",
+        "Strom reduzieren",
+        "Stromverbrauch",
+        "Ökostrom",
+        "Solaranlage",
+        "Photovoltaik",
+        "weniger Müll",
+        "Müll reduzieren",
+        "Müll vermeiden",
+        "weniger Abfall",
+        "Plastik",
+        "Plastikverpackung",
+        "Verpackung reduzieren",
+        "Verpackungsmüll",
+        "umweltfreundlich",
+        "Umweltschutz",
+        "Umwelt schonen",
+        "Emissionen",
+        "klimaneutral",
+        "Klima",
+        "erneuerbar",
+        "E-Autos",
+        "Elektroautos",
+        "Überfischung",
+        "Fischbestände schonen",
+        "nachhaltiger Fischfang",
+        "MSC",
+        "Treibhausgase",
+        "papierlos",
+        "die Umwelt",
+        "der Umwelt",
+        "weniger Abgase",
+        "Solarstrom"
+       ]
+      ]
+     },
+     {
+      "id": "p5",
+      "text": "Konkretes soziales Nachhaltigkeitsziel (z. B. Ausbildung, Weiterbildung, Arbeitsbedingungen)",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Weiterbildung",
+        "Ausbildung",
+        "Ausbildungsquote",
+        "Arbeitsbedingungen",
+        "Gesundheit",
+        "Azubis",
+        "Auszubildende",
+        "Lehrlinge",
+        "Azubis einstellen",
+        "Kurs bezahlt",
+        "Kurse für Mitarbeiter",
+        "Mitarbeiter Kurs",
+        "Schulung Mitarbeiter",
+        "Schulungen für alle",
+        "Fortbildung",
+        "Fortbildungen",
+        "Arbeitszeit",
+        "Arbeitszeiten",
+        "familienfreundlich",
+        "gleicher Lohn",
+        "gleiche Bezahlung",
+        "faire Löhne",
+        "fairer Lohn",
+        "faire Bezahlung",
+        "höhere Löhne",
+        "Mindestlohn",
+        "Gleichberechtigung",
+        "Frauenanteil",
+        "Frauenquote",
+        "Chancengleichheit",
+        "Barrierefreiheit",
+        "Menschen mit Behinderung",
+        "Schwerbehinderte",
+        "Inklusion",
+        "Arbeitsschutz",
+        "Arbeitsunfälle",
+        "Betriebssport",
+        "Kita",
+        "Kinderbetreuung",
+        "Homeoffice",
+        "spenden",
+        "Krankenstand",
+        "Mitarbeiterzufriedenheit",
+        "Überstunden abbauen",
+        "mehr Urlaub"
+       ]
+      ]
+     }
+    ]
+   },
+   "erklaerungKurz": "Mission, Vision und Leitbild sind drei Ebenen: was wir tun, wohin wir wollen, nach welchen Grundsätzen. Messbare Nachhaltigkeitsziele machen sie prüfbar.",
+   "erklaerungLang": "Mission, Vision und Leitbild sind drei Ebenen, die zusammenpassen müssen: Mission konkret, Vision inspirierend, Leitbild mit gelebten Werten.\n• Mission beantwortet, was wir für wen tun – und ist konkret.\n• Vision beantwortet, wohin wir gehen – und ist inspirierend.\n• Das Leitbild nennt Werte und Grundsätze – sie müssen gelebt werden, nicht nur aufgeschrieben.\n• Nachhaltigkeitsziele sollten alle drei Säulen abdecken; hier ökologisch (Energie und Wasser) und sozial (Ausbildung und Weiterbildung).\n• Der ökologische Aspekt muss zum Betrieb passen: In der Lebensmittelverarbeitung sind das Energie, Wasser und Herkunft der Rohware – nicht allgemeine Digitalisierungsziele.\n• Der soziale Aspekt zeigt den Mitarbeiter-Fokus: Bindung und Kompetenz.\nMerke: Ein Leitbild ist nicht nur Marketing, sondern Verhaltenskompass für Entscheidungen.",
+   "tipp": "Trenne die drei Begriffe nach Zeitbezug und Zweck, dann je ein Satz passend zur Fischverarbeitung. Ziele müssen messbar und terminiert sein.",
+   "schluesselbegriffe": {
+    "pflicht": [
+     [
+      "Mission",
+      "Vision"
+     ],
+     [
+      "ökologisch",
+      "CO2",
+      "Energie",
+      "Wasser",
+      "Recycling"
+     ],
+     [
+      "sozial",
+      "Ausbildungsquote",
+      "Weiterbildung",
+      "faire Arbeitsbedingungen"
+     ]
+    ],
+    "kuer": [
+     "Leitbild",
+     "Nachhaltigkeit",
+     "Transparenz",
+     "Verantwortung"
+    ]
+   }
+  },
+  "E06": {
+   "pruefungsteil": "AP2",
+   "wichtigkeit": {
+    "ap1": 0,
+    "ap2": 2,
+    "grund": "ZPA 2024: T2-WiSo-01.02"
+   },
+   "modul": "M08",
+   "thema": "Ausbildungsvertrag & BBiG",
+   "gebiet": "B3",
+   "typ": "erklaeren",
+   "schwierigkeit": 1,
+   "frage": "Erkläre den Begriff: Duales System",
+   "musterloesung": "Das duale System ist das Ausbildungssystem in Deutschland, bei dem die berufliche Ausbildung an zwei Lernorten stattfindet: im Ausbildungsbetrieb und in der Berufsschule. Der Betrieb vermittelt praktische Fertigkeiten und betriebliche Abläufe, die Berufsschule vermittelt theoretisches Wissen und allgemeinbildende Inhalte. Diese Kombination sorgt dafür, dass Auszubildende sowohl praktisch als auch theoretisch qualifiziert werden. Das duale System ist eine Besonderheit des deutschen Ausbildungswesens und wird international als Vorbild angesehen. Es verbindet Ausbildung mit Praxis.",
+   "erklaerungKurz": "Das duale System ist die Kombination aus betrieblicher Praxis und schulischem Unterricht. Auszubildende lernen im Betrieb und in der Berufsschule.",
+   "erklaerungLang": "Das duale System teilt die Ausbildung zwischen Betrieb und Berufsschule auf.\n• Im Ausbildungsbetrieb findet die praktische Ausbildung statt.\n• In der Berufsschule findet die theoretische und allgemeinbildende Ausbildung statt.\n• Das ist im BBiG verankert (BBiG = Berufsbildungsgesetz).\n• Die Kammern (IHK, HwK) überwachen dieses System und sichern die Ausbildungsqualität durch Prüfungen (IHK = Industrie- und Handelskammer; HwK = Handwerkskammer).\nMerke: Das duale System gilt als ein Erfolgsmodell der deutschen Berufsbildung und bietet Betrieben und Auszubildenden große Vorteile.",
+   "schluesselbegriffe": {
+    "pflicht": [
+     [
+      "praktische Fertigkeiten",
+      "Praxis",
+      "arbeitet mit",
+      "beim Arbeiten",
+      "arbeiten im Unternehmen",
+      "arbeiten in Firma",
+      "arbeitet in Firma",
+      "Arbeit in Firma",
+      "lernt im Betrieb",
+      "im Betrieb lernen",
+      "im Betrieb arbeiten",
+      "Ausbildungsbetrieb",
+      "selbst anpacken",
+      "Berufserfahrung",
+      "echte Aufgaben",
+      "am Arbeitsplatz",
+      "Alltag im Betrieb",
+      "on the job",
+      "Tage Firma",
+      "Tage Betrieb",
+      "praxisnah",
+      "Praxiserfahrung"
+     ],
+     [
+      "Berufsschule",
+      "Theorie",
+      "Unterricht",
+      "Berufskolleg",
+      "Berufsschulunterricht",
+      "Fachwissen Schule",
+      "Blockunterricht",
+      "theoretisch",
+      "Berufsbildende Schule",
+      "Lehrer"
+     ],
+     [
+      "Lernorte",
+      "zwei Orte",
+      "zwei Stellen",
+      "zwei Lernorten",
+      "zwei verschiedenen Orten",
+      "zwei Orten",
+      "zwei Plätzen",
+      "zweigeteilt",
+      "zwei Partner",
+      "abwechselnd",
+      "im Wechsel",
+      "wechselt zwischen",
+      "einmal im Betrieb einmal",
+      "sowohl Betrieb als auch Schule",
+      "Betrieb und Schule",
+      "Firma und Schule",
+      "Betrieb Berufsschule",
+      "Firma Berufsschule",
+      "Betrieb Schule",
+      "Firma Unterricht",
+      "an beiden Orten",
+      "Tage Firma Schule",
+      "parallel Betrieb Schule",
+      "Berufsschule und Betrieb",
+      "gleichzeitig Betrieb Schule",
+      "zwei Seiten"
+     ]
+    ],
+    "kuer": [
+     "Ausbildungssystem",
+     "praktische Fertigkeiten",
+     "theoretisches Wissen",
+     "Deutschland"
+    ]
+   }
+  },
+  "E07": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 2,
+    "ap2": 3,
+    "grund": "ZPA 2024: T1-04.05 ipconfig/DHCP"
+   },
+   "modul": "M04",
+   "thema": "DHCP & Netzwerkdienste",
+   "gebiet": "A3",
+   "typ": "mc",
+   "schwierigkeit": 3,
+   "frage": "Ein Rechner der Verwaltung (VLAN 20) der Hollmann Gerätebau GmbH zeigt bei „ipconfig /all“: IPv4-Adresse 192.168.0.23 · Standardgateway 192.168.0.1 · DHCP-Server 192.168.0.1. Was ist die wahrscheinlichste Ursache?",
+   "optionen": [
+    "Ein fremdes Gerät im VLAN arbeitet als zusätzlicher, nicht autorisierter DHCP-Server",
+    "Der DHCP-Server 192.168.30.10 ist ausgefallen und hat vorher eine Ersatzadresse vergeben",
+    "Die Lease ist abgelaufen, und Windows hat sich selbst eine Adresse gesetzt",
+    "Der Relay auf dem Core-Switch hat den Bereich für VLAN 20 falsch ausgewählt"
+   ],
+   "loesungIndex": 0,
+   "distraktorErklaerungen": [
+    "",
+    "Ein ausgefallener Server vergibt gar nichts – der Client erhielte 169.254.x.x.",
+    "Eine selbst gesetzte Adresse wäre 169.254.x.x ohne DHCP-Server-Eintrag.",
+    "Der Relay meldet sich mit 192.168.20.1 – eine Antwort aus 192.168.0.0/24 kann so nicht entstehen."
+   ],
+   "erklaerungKurz": "Der DHCP-Server 192.168.0.1 gehört nicht zur Firma – typisch für einen eingesteckten privaten Router (Rogue-DHCP).",
+   "erklaerungLang": "Der Eintrag „DHCP-Server“ in ipconfig /all zeigt, wer die Adresse vergeben hat.\n• Der richtige Server wäre 192.168.30.10 (über den Relay).\n• 192.168.0.1 ist die typische Adresse eines Heimrouters.\n• Abhilfe: Gerät suchen und entfernen, dauerhaft DHCP-Snooping auf den Access-Switches.\nMerke: Fremder DHCP-Server im ipconfig = Rogue-DHCP.",
+   "tipp": "Vergleiche die gezeigten Adressen mit denen der Firma. Welche Angabe verrät, von wem der Rechner seine Einstellungen hat?"
+  },
+  "E08": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-04.07 Klassendiagramm"
+   },
+   "modul": "M04",
+   "thema": "UML & Schreibtischtest",
+   "gebiet": "A3",
+   "typ": "erklaeren",
+   "schwierigkeit": 3,
+   "frage": "Erklären Sie den Unterschied zwischen Aggregation und Komposition im UML-Klassendiagramm und nennen Sie je ein Beispiel.",
+   "musterloesung": "Beides sind Teil-Ganzes-Beziehungen, die sich in der Stärke der Abhängigkeit unterscheiden. Die Aggregation wird mit einer leeren Raute am Ende des Ganzen gezeichnet: Der Teil existiert unabhängig weiter, wenn das Ganze wegfällt (Beispiel: Team ◇ Spieler – der Spieler bleibt, wenn das Team aufgelöst wird). Die Komposition wird mit einer ausgefüllten Raute gezeichnet und beschreibt eine starke Abhängigkeit: Der Teil wird mit dem Ganzen zerstört (Beispiel: Haus ◆ Zimmer – ohne Haus kein Zimmer). Die Raute steht in beiden Fällen am Ende des Ganzen.",
+   "punkteliste": {
+    "punkte": [
+     {
+      "id": "p1",
+      "text": "Beide sind Teil-Ganzes-Beziehungen",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Teil-Ganzes",
+        "Teil und Ganzes",
+        "Teil-Ganze",
+        "besteht aus Teilen",
+        "aus mehreren Teilen",
+        "setzt sich aus",
+        "zusammengesetzt aus",
+        "Objekt gehört",
+        "gehört zu einem",
+        "gehört zu anderen",
+        "Teil von etwas",
+        "Teil eines Ganzen",
+        "Teile eines Ganzen",
+        "Ganzes aus Teilen",
+        "Ganze und Teile",
+        "Teile und Ganze",
+        "has-a",
+        "part-of",
+        "ist Teil von",
+        "Teil-von-Beziehung",
+        "ein Teil von einem",
+        "Hat-ein-Beziehung",
+        "Enthält-Beziehung",
+        "enthält andere Objekte",
+        "Beziehung zwischen Teil"
+       ]
+      ]
+     },
+     {
+      "id": "p2",
+      "text": "Aggregation: leere Raute; der Teil existiert unabhängig vom Ganzen weiter",
+      "punkte": 2,
+      "begriffe": [
+       [
+        "nicht ausgefüllte Raute",
+        "leere Raute",
+        "offene Raute",
+        "weiße Raute",
+        "Raute weiß",
+        "Raute leer",
+        "Raute hohl",
+        "hohle Raute",
+        "unausgefüllte Raute",
+        "Raute unausgefüllt",
+        "nicht ausgefüllt",
+        "nicht ausgemalt",
+        "nicht gefüllt",
+        "ohne Füllung"
+       ],
+       [
+        "unabhängig",
+        "überlebt",
+        "bleibt",
+        "auch ohne das Ganze",
+        "auch ohne",
+        "auch alleine existieren",
+        "alleine existieren",
+        "allein existieren",
+        "alleine weiterleben",
+        "weiterleben",
+        "lebt weiter",
+        "leben weiter",
+        "weiter existieren",
+        "existiert weiter",
+        "existieren weiter",
+        "weiterhin existieren",
+        "weiter bestehen",
+        "besteht weiter",
+        "bestehen weiter",
+        "eigenständig",
+        "selbstständig",
+        "selbständig",
+        "für sich allein",
+        "für sich alleine",
+        "noch da",
+        "nicht mitgelöscht",
+        "nicht mit gelöscht",
+        "bleibt übrig",
+        "bleibt erhalten",
+        "bleibt bestehen",
+        "existieren selbstständig"
+       ]
+      ]
+     },
+     {
+      "id": "p3",
+      "text": "Beispiel Aggregation, z. B. Team ◇ Spieler",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Team",
+        "Spieler",
+        "Abteilung",
+        "Student",
+        "Studenten",
+        "Schüler Klasse",
+        "Klasse Schüler",
+        "Mitglied",
+        "Räder",
+        "Auto Reifen",
+        "Auto Rad",
+        "Auto Motor",
+        "Mannschaft",
+        "Kurs",
+        "Bibliothek",
+        "Bücher",
+        "Playlist",
+        "Fuhrpark",
+        "Computer Maus",
+        "PC Monitor",
+        "Flotte",
+        "Orchester",
+        "Projektgruppe"
+       ]
+      ]
+     },
+     {
+      "id": "p4",
+      "text": "Komposition: ausgefüllte Raute; der Teil wird mit dem Ganzen zerstört",
+      "punkte": 2,
+      "begriffe": [
+       [
+        "ausgefüllte Raute",
+        "gefüllte Raute",
+        "volle Raute",
+        "schwarze Raute",
+        "schwarz ausgefüllt",
+        "ausgefüllte schwarze Raute",
+        "Raute schwarz",
+        "schwarzer Raute",
+        "Raute voll",
+        "Raute ausgefüllt",
+        "Raute gefüllt",
+        "Raute ausgemalt",
+        "ausgemalte Raute",
+        "dunkle Raute"
+       ],
+       [
+        "zerstört",
+        "geht mit unter",
+        "verschwindet",
+        "gelöscht",
+        "auch die Teile weg",
+        "Teile weg",
+        "Teil weg",
+        "Teil auch weg",
+        "sind weg",
+        "mitgelöscht",
+        "kaputt",
+        "stirbt",
+        "sterben mit",
+        "nicht ohne das Ganze",
+        "nicht ohne",
+        "ohne das andere nicht",
+        "ohne das Ganze nicht",
+        "existiert nicht mehr",
+        "existieren nicht mehr",
+        "existenzabhängig",
+        "hängt vom Ganzen ab",
+        "abhängig vom Ganzen",
+        "geht verloren",
+        "hört auf zu existieren",
+        "verschwinden",
+        "nicht alleine",
+        "nicht allein",
+        "nicht mehr",
+        "löscht man das Ganze",
+        "existieren nicht",
+        "alleine nicht",
+        "allein nicht",
+        "geht mit kaputt",
+        "geht mit verloren",
+        "wird mit entfernt",
+        "mit entfernt"
+       ]
+      ]
+     },
+     {
+      "id": "p5",
+      "text": "Beispiel Komposition, z. B. Haus ◆ Zimmer",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Haus",
+        "Gebäude",
+        "Raum",
+        "Rechnungsposition",
+        "Rechnungspositionen",
+        "Bestellposition",
+        "Bestellpositionen",
+        "Auftragsposition",
+        "Position Rechnung",
+        "Wohnung",
+        "Räume",
+        "Räumen",
+        "Buch Seiten",
+        "Buch Kapitel",
+        "Mensch Herz",
+        "Körper Organ",
+        "Mensch Organe",
+        "Ordner Datei",
+        "Formular Feld",
+        "Fenster Schaltfläche",
+        "Hotel"
+       ]
+      ]
+     },
+     {
+      "id": "p6",
+      "text": "Die Raute steht jeweils am Ende des Ganzen",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Ende des Ganzen",
+        "am Ganzen",
+        "bei dem Ganzen",
+        "zum Ganzen",
+        "zeigt auf Ganze",
+        "Raute beim Großen",
+        "Raute Klasse das Große",
+        "Raute am Container",
+        "Raute Container Klasse",
+        "Raute übergeordnete Klasse",
+        "Raute bei der Klasse die besteht",
+        "Raute übergeordneten Element",
+        "Raute am Besitzer",
+        "Raute am Behälter",
+        "Raute beim Besitzer",
+        "Raute Hauptklasse"
+       ]
+      ]
+     }
+    ]
+   },
+   "erklaerungKurz": "Aggregation = leere Raute, der Teil überlebt. Komposition = ausgefüllte Raute, der Teil geht mit dem Ganzen unter.",
+   "erklaerungLang": "Aggregation und Komposition beantworten dieselbe Frage – gehört A zu B? – mit unterschiedlicher Verbindlichkeit.\n• Aggregation: leere Raute, schwache Abhängigkeit. Team ◇ Spieler: Wird das Team aufgelöst, bleibt der Spieler im System.\n• Komposition: ausgefüllte Raute, starke Abhängigkeit. Haus ◆ Zimmer: Wird das Haus abgerissen, verschwinden auch die Zimmer.\n• Die Raute steht immer am Ende des Ganzen; das Teil hängt am anderen Ende der Linie.\n• Prüffrage in der Klausur: Überlebt der Teil das Ganze? Ja, dann leere Raute; nein, dann ausgefüllte.\nMerke: Leere Raute = überlebt, ausgefüllte Raute = geht mit unter.",
+   "tipp": "Frage bei beiden: Wie wirkt es sich auf das eine Objekt aus, wenn man das andere entfernt? Beschreibe auch die Zeichnung.",
+   "schluesselbegriffe": {
+    "pflicht": [
+     "Aggregation",
+     "Komposition",
+     [
+      "leere Raute",
+      "nicht ausgefüllte Raute",
+      "offene Raute"
+     ],
+     [
+      "ausgefüllte Raute",
+      "gefüllte Raute",
+      "volle Raute",
+      "schwarze Raute"
+     ]
+    ],
+    "kuer": [
+     "Teil-Ganzes",
+     "Abhängigkeit",
+     "Team",
+     "Spieler",
+     "Haus",
+     "Zimmer",
+     "existiert unabhängig"
+    ]
+   }
+  },
+  "E09": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-04.01 Lastenheft"
+   },
+   "modul": "M04",
+   "thema": "Lastenheft & Pflichtenheft",
+   "gebiet": "A1",
+   "typ": "mc",
+   "schwierigkeit": 4,
+   "rechner": true,
+   "frage": "Für ein Auftragssystem der Wehner Büromöbel GmbH ist ein Budget von 60.000 EUR vorgesehen. Es wird um 15 % gekürzt. Die Kosten der Anforderungen im Lastenheft: Musskriterium 1 = 18.000 EUR, Musskriterium 2 = 22.000 EUR, Kannkriterium A (Smartphone-App) = 6.000 EUR, Kannkriterium B (mehrsprachige Oberfläche) = 14.000 EUR. Der Auftraggeber will so wenig wie möglich streichen. Welche Anpassung ist richtig?",
+   "optionen": [
+    "Kannkriterium A streichen: Die Kosten sinken auf 54.000 EUR, die Musskriterien bleiben vollständig erhalten.",
+    "Musskriterium 2 streichen: Die Kosten sinken auf 38.000 EUR und liegen deutlich unter dem gekürzten Budget von 51.000 EUR; die Kannkriterien bleiben.",
+    "Beide Kannkriterien streichen: Die Kosten sinken auf 40.000 EUR, das gekürzte Budget wird deutlich eingehalten und alle Musskriterien bleiben bestehen.",
+    "Kannkriterium B streichen: Die Kosten sinken auf 46.000 EUR und liegen unter dem gekürzten Budget von 51.000 EUR; die Musskriterien bleiben."
+   ],
+   "loesungIndex": 3,
+   "distraktorErklaerungen": [
+    "54.000 EUR liegen noch über dem gekürzten Budget von 51.000 EUR (60.000 EUR − 15 % = 51.000 EUR).",
+    "Musskriterien sind unverzichtbar und werden bei der Abnahme geprüft; sie dürfen nicht gestrichen werden.",
+    "Das Budget wird zwar eingehalten, aber es wird mehr gestrichen als nötig – Kannkriterium A passt noch ins Budget.",
+    ""
+   ],
+   "erklaerungKurz": "15 % von 60.000 EUR = 9.000 EUR; neues Budget 51.000 EUR. Nur Kannkriterien sind verhandelbar: Streichen von B (14.000 EUR) reicht (46.000 EUR), A allein (54.000 EUR) nicht.",
+   "erklaerungLang": "Gekürzt wird zuerst bei den verhandelbaren Wünschen.\n• Kürzung: 60.000 EUR × 15 % = 9.000 EUR → Budget 51.000 EUR.\n• Musskriterien bleiben, sie sind unverzichtbar. Verhandelbar sind nur die Kannkriterien.\n• Kannkriterium A allein spart nur 6.000 EUR (54.000 EUR > 51.000 EUR), Kannkriterium B spart 14.000 EUR (46.000 EUR ≤ 51.000 EUR).\n• Beide zu streichen (40.000 EUR) würde mehr Leistung opfern als nötig.\nMerke: Erst rechnen, was fehlt – dann nur so viele Kannkriterien streichen, wie nötig.",
+   "tipp": "Rechne zuerst das gekürzte Budget und die Summe aller Anforderungen aus. Wie viel muss weg, und wo darf überhaupt gestrichen werden?"
+  },
+  "E10": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-01.03 Fehlermanagement"
+   },
+   "modul": "M01",
+   "thema": "Ticketsystem & Support-Level",
+   "gebiet": "A5",
+   "typ": "erklaeren",
+   "schwierigkeit": 2,
+   "frage": "Hollmann Gerätebau GmbH: Beim Einschalten von Arbeitsplatz-PCs treten unterschiedliche Fehler auf.\n(6 Punkte, je Fehlerbild und je Prüfmaßnahme 1 Punkt)\nNennen Sie drei typische Fehlerbilder beim Start eines PCs und je eine passende Prüfmaßnahme.",
+   "musterloesung": "Erwartete Aussagen (drei Paare):\n• Keine Reaktion (keine LED, kein Lüfter) → Stromversorgung prüfen: Kabel, Steckdose, Schalter, Netzteil testen oder tauschen.\n• Pieptöne und kein Bild, der POST (Power-On Self-Test) bricht ab → Piepcode im Mainboard-Handbuch nachschlagen; meist Arbeitsspeicher oder Grafik: RAM neu stecken, Riegel einzeln testen.\n• Meldung „No bootable device“ → Bootreihenfolge im UEFI prüfen, SMART-Werte des Datenträgers auslesen, Kabel/Steckplatz prüfen.\n• Bluescreen beim Start nach einem Treiber-Update → im abgesicherten Modus starten, Treiber zurücksetzen (Rollback), Stop-Code auswerten.\n• PC schaltet nach kurzer Zeit wieder ab → Überhitzung oder Netzteil: Temperaturen auslesen, Kühler und Lüfter reinigen, Netzteil prüfen.\n• Uhrzeit falsch oder BIOS-Einstellungen nach jedem Ausschalten weg → BIOS-Batterie (CMOS-Batterie) tauschen.",
+   "punkteliste": {
+    "nennungen": 3,
+    "punkte": [
+     {
+      "id": "p1",
+      "text": "Keine Reaktion, Stromversorgung prüfen",
+      "punkte": 2,
+      "begriffe": [
+       [
+        "keine Reaktion",
+        "kein Lüfter",
+        "keine LED",
+        "geht nicht an",
+        "startet nicht",
+        "tot",
+        "tut sich nichts",
+        "tut sich nix",
+        "tut sich gar nichts",
+        "tut sich gar nix",
+        "passiert nichts",
+        "passiert gar nichts",
+        "nichts passiert",
+        "bleibt aus",
+        "bleibt tot",
+        "geht gar nicht an",
+        "kein Strom",
+        "reagiert nicht",
+        "keine Lampe",
+        "kein Lebenszeichen",
+        "springt nicht an",
+        "lässt sich nicht einschalten"
+       ],
+       [
+        "Netzteil",
+        "Stromversorgung",
+        "Kabel",
+        "Steckdose",
+        "Stromkabel",
+        "Stecker",
+        "Netzschalter",
+        "Strom ankommt",
+        "Strom prüfen",
+        "Strom da",
+        "Steckerleiste",
+        "Stromzufuhr"
+       ]
+      ]
+     },
+     {
+      "id": "p2",
+      "text": "Pieptöne ohne Bild, Piepcode bzw. RAM prüfen",
+      "punkte": 2,
+      "begriffe": [
+       [
+        "Piepton",
+        "Pieptöne",
+        "Piepcode",
+        "POST",
+        "kein Bild",
+        "piept",
+        "piepen",
+        "piepst",
+        "Piepsen",
+        "Beep",
+        "Beepcode",
+        "Bildschirm schwarz",
+        "schwarzer Bildschirm",
+        "Monitor schwarz",
+        "bleibt schwarz",
+        "bleibt dunkel",
+        "kein Signal",
+        "zeigt nichts an"
+       ],
+       [
+        "RAM",
+        "Arbeitsspeicher",
+        "Handbuch",
+        "neu stecken",
+        "Riegel",
+        "Grafikkarte",
+        "Monitorkabel",
+        "Speicherriegel",
+        "Speichermodul",
+        "anderen Monitor",
+        "anderen Bildschirm",
+        "Monitor prüfen",
+        "Bildschirmkabel",
+        "Videokabel",
+        "Beepcode nachschlagen",
+        "Piepcode nachschlagen",
+        "nachschlagen",
+        "Grafik prüfen"
+       ]
+      ]
+     },
+     {
+      "id": "p3",
+      "text": "No bootable device, Bootreihenfolge bzw. Datenträger prüfen",
+      "punkte": 2,
+      "begriffe": [
+       [
+        "No bootable device",
+        "Bootmedium",
+        "kein Bootgerät",
+        "bootet nicht",
+        "Betriebssystem nicht gefunden",
+        "kein Betriebssystem",
+        "Betriebssystem fehlt",
+        "kein Betriebssystem gefunden",
+        "Operating System not found",
+        "findet keine Festplatte",
+        "Festplatte nicht erkannt",
+        "nicht erkannt",
+        "Windows startet nicht",
+        "fährt nicht hoch",
+        "Windows lädt nicht",
+        "boot device",
+        "kein Startlaufwerk"
+       ],
+       [
+        "Bootreihenfolge",
+        "UEFI",
+        "BIOS",
+        "SMART",
+        "Datenträger",
+        "Festplatte prüfen",
+        "Festplatte",
+        "SSD",
+        "Laufwerk",
+        "Datenkabel",
+        "SATA",
+        "Kabel der Festplatte",
+        "Bootmenü",
+        "Startreihenfolge",
+        "USB-Stick"
+       ]
+      ]
+     },
+     {
+      "id": "p4",
+      "text": "Bluescreen beim Start, abgesicherter Modus bzw. Treiber zurücksetzen",
+      "punkte": 2,
+      "begriffe": [
+       [
+        "Bluescreen",
+        "BSOD",
+        "Absturz",
+        "blauer Bildschirm",
+        "blauen Bildschirm",
+        "Stopfehler",
+        "stürzt ab",
+        "Windows hängt"
+       ],
+       [
+        "abgesicherter Modus",
+        "abgesicherten Modus",
+        "Treiber",
+        "Rollback",
+        "Stop-Code",
+        "Fehlercode",
+        "Safe Mode",
+        "Wiederherstellungspunkt",
+        "Systemwiederherstellung",
+        "letztes Update",
+        "Update deinstallieren",
+        "Startreparatur",
+        "Memtest",
+        "Speichertest",
+        "RAM testen"
+       ]
+      ]
+     },
+     {
+      "id": "p5",
+      "text": "PC schaltet ab, Temperatur bzw. Kühlung prüfen",
+      "punkte": 2,
+      "begriffe": [
+       [
+        "schaltet ab",
+        "Überhitzung",
+        "heiß",
+        "schaltet sich aus",
+        "Abschaltung",
+        "geht wieder aus",
+        "geht aus",
+        "von selbst aus",
+        "von alleine aus",
+        "schaltet sich wieder aus",
+        "schaltet sich kurz",
+        "schaltet sich ab",
+        "schaltet aus",
+        "zu warm",
+        "überhitzt",
+        "wird warm"
+       ],
+       [
+        "Temperatur",
+        "Lüfter",
+        "Kühler",
+        "reinigen",
+        "Netzteil",
+        "Kühlung",
+        "Staub",
+        "entstauben",
+        "Wärmeleitpaste",
+        "CPU-Kühler",
+        "säubern",
+        "sauber machen"
+       ]
+      ]
+     },
+     {
+      "id": "p6",
+      "text": "Uhrzeit falsch oder BIOS-Einstellungen weg, BIOS-Batterie tauschen",
+      "punkte": 2,
+      "begriffe": [
+       [
+        "Uhrzeit",
+        "Datum falsch",
+        "CMOS",
+        "BIOS-Einstellungen weg",
+        "BIOS-Einstellungen verloren",
+        "BIOS vergisst"
+       ],
+       [
+        "Batterie",
+        "Knopfzelle",
+        "CR2032"
+       ]
+      ]
+     }
+    ]
+   },
+   "erklaerungKurz": "Jedes Startfehlerbild zeigt auf eine Baugruppe: keine Reaktion → Strom, Pieptöne → POST/RAM/Grafik, kein Bootgerät → Datenträger/Bootreihenfolge, Abschalten → Hitze/Netzteil.",
+   "erklaerungLang": "Der Startablauf verrät, wo der Fehler sitzt.\n• Bevor der POST läuft: Strom und Netzteil.\n• Im POST: Pieptöne nach Mainboard-Handbuch, meist RAM oder Grafik.\n• Nach dem POST: Bootreihenfolge, Datenträger (SMART), Treiber (Bluescreen).\nMerke: Fehlerbild → Baugruppe → gezielte Prüfung, nicht raten.",
+   "schluesselbegriffe": {
+    "pflicht": [
+     [
+      "Pieptöne",
+      "Piepcode",
+      "POST",
+      "Power-On Self-Test"
+     ],
+     [
+      "Netzteil",
+      "Stromversorgung",
+      "Strom",
+      "Kabel"
+     ],
+     [
+      "Arbeitsspeicher",
+      "RAM",
+      "Speicher"
+     ]
+    ],
+    "kuer": [
+     "SMART",
+     "Bootreihenfolge",
+     "UEFI",
+     "Überhitzung",
+     "Treiber"
+    ]
+   }
+  },
+  "E11": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-03.03 WLAN"
+   },
+   "modul": "M03",
+   "thema": "WLAN & Übertragungsstandards",
+   "gebiet": "A2",
+   "typ": "dropdown",
+   "schwierigkeit": 2,
+   "frage": "Das 2,4-GHz-Band hat in Gebäuden eine ___ Reichweite als das 5-GHz-Band und ist anfällig für Störungen durch Mikrowellen und schnurlose Telefone. Das 5-GHz-Band bietet höhere Datenraten (802.11ac Wave 1 bis 1.300 Mbit/s) und weniger Interferenz. Deshalb brauchen weitläufige Büros oft ___ 5-GHz-Access-Points.",
+   "luecken": [
+    {
+     "optionen": [
+      "geringere",
+      "größere",
+      "gleiche",
+      "doppelt so hohe"
+     ],
+     "loesung": 1
+    },
+    {
+     "optionen": [
+      "weniger",
+      "gleich viele",
+      "mehr",
+      "keine"
+     ],
+     "loesung": 2
+    }
+   ],
+   "erklaerungKurz": "2,4 GHz: größere Reichweite, störanfällig. 5 GHz: kürzere Reichweite, schneller, weniger Störung.",
+   "erklaerungLang": "WLAN-Frequenzbänder unterscheiden sich in Reichweite, Bandbreite und Interferenz.\n• 2,4 GHz (802.11b/g/n): größere Reichweite (lange Wellenlänge durchdringt Hindernisse besser). Nur 3 nicht-überlappende Kanäle (1, 6, 11), Störungen durch Mikrowellen, schnurlose Telefone, Bluetooth.\n• 5 GHz (802.11a/n/ac/ax): höhere Datenraten (bis 1.300 Mbit/s), viele Kanäle (25+), weniger Interferenz – aber kürzere Reichweite, weil höhere Frequenzen stärker gedämpft werden.\n• Typischer Fehler: höhere Frequenz mit größerer Reichweite gleichsetzen. Es ist umgekehrt: Je höher die Frequenz, desto stärker dämpfen Wände das Signal.\nMerke: Große Flächen mit überlappenden 5-GHz-APs abdecken, 2,4 GHz als Reichweiten-Fallback."
+  },
+  "E12": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 2,
+    "ap2": 2,
+    "grund": "ZPA 2024: T1-06.04 Backup-Verfahren"
+   },
+   "modul": "M06",
+   "thema": "Backup & Verfügbarkeit",
+   "gebiet": "A3",
+   "typ": "rechenweg",
+   "schwierigkeit": 3,
+   "frage": "Die Kuhlmann Modevertrieb GmbH sichert jeden Sonntag vollständig (500 MB) und von Montag bis Freitag differenziell (je 120 MB). Alle Sicherungen werden 28 Tage aufbewahrt. Berechne den Speicherbedarf in GB (1 GB = 1.000 MB).",
+   "einheit": "GB",
+   "zwischen": [
+    {
+     "id": "voll",
+     "name": "Speicher Vollsicherungen in MB",
+     "wert": 2000,
+     "punkte": 1
+    },
+    {
+     "id": "anz",
+     "name": "Anzahl differenzielle Sicherungen",
+     "wert": 20,
+     "punkte": 1
+    },
+    {
+     "id": "diff",
+     "name": "Speicher differenzielle Sicherungen in MB",
+     "wert": 2400,
+     "punkte": 1,
+     "folge": "anz*120"
+    }
+   ],
+   "ergebnis": {
+    "id": "e",
+    "name": "Gesamtspeicherbedarf",
+    "wert": 4.4,
+    "punkte": 1,
+    "folge": "(voll+diff)/1000"
+   },
+   "musterweg": [
+    "Vollsicherungen: 28 Tage sind 4 Wochen, 4 · 500 MB = 2.000 MB",
+    "Anzahl: 5 Arbeitstage · 4 Wochen = 20 differenzielle Sicherungen",
+    "Differenzielle Sicherungen: 20 · 120 MB = 2.400 MB",
+    "Gesamt: (2.000 MB + 2.400 MB) / 1.000 = 4,4 GB"
+   ],
+   "erklaerungKurz": "2.000 MB + 2.400 MB = 4.400 MB = 4,4 GB.",
+   "erklaerungLang": "Speicherbedarf = Vollsicherungen + differenzielle Sicherungen über die Aufbewahrungsdauer.\n• Vollsicherungen: 28 Tage sind 4 Wochen, 4 · 500 MB = 2.000 MB\n• Anzahl: 5 Arbeitstage · 4 Wochen = 20 differenzielle Sicherungen\n• Differenzielle Sicherungen: 20 · 120 MB = 2.400 MB\n• Gesamt: (2.000 MB + 2.400 MB) / 1.000 = 4,4 GB\n• Typischer Fehler: Wer an allen 28 Tagen eine differenzielle Sicherung zählt, erhält 5,36 GB statt 4,4 GB.\nMerke: Dezimal umrechnen: 1 GB = 1.000 MB; die Anzahl der Sicherungen kommt aus den Wochen.",
+   "tipp": "Rechne die Aufbewahrung zuerst in Wochen um. Zähle dann je Sicherungsart: Anzahl mal Größe, und addiere erst am Ende."
+  },
+  "E13": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-06.04 Signatur"
+   },
+   "modul": "M06",
+   "thema": "Verschlüsselung & Signaturen",
+   "gebiet": "A3",
+   "typ": "erklaeren",
+   "schwierigkeit": 3,
+   "frage": "Erkläre, warum eine digitale Signatur SOWOHL Authentizität als AUCH Integrität garantiert, im Gegensatz zu einer einfachen Verschlüsselung.",
+   "musterloesung": "Digitale Signatur funktioniert so: (1) Sender erstellt einen Hashwert der Nachricht (z. B. SHA-256). (2) Sender verschlüsselt diesen Hashwert mit seinem PRIVATEN Schlüssel. Dies ist die Signatur. (3) Sender sendet Nachricht + Signatur. (4) Empfänger entschlüsselt die Signatur mit dem öffentlichen Schlüssel des Senders und erhält den Original-Hashwert. (5) Empfänger berechnet selbst den Hashwert der empfangenen Nachricht. (6) Wenn die beiden Hashwerte übereinstimmen, ist garantiert: AUTHENTIZITÄT (nur der Sender konnte mit seinem privaten Schlüssel signieren), INTEGRITÄT (wenn auch nur ein Byte verändert wurde, ist der Hashwert unterschiedlich). Eine einfache Verschlüsselung (z. B. nur mit öffentlichem Schlüssel) schützt nur Vertraulichkeit (nur mit privatem Schlüssel dekodierbar), aber nicht Authentizität und Integrität, da jeder den öffentlichen Schlüssel nutzen kann, um zu verschlüsseln.",
+   "punkteliste": {
+    "punkte": [
+     {
+      "id": "p1",
+      "text": "Vom Klartext wird ein Hashwert gebildet",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Hashwert",
+        "Hash",
+        "Prüfsumme",
+        "Fingerabdruck",
+        "digitaler Fingerabdruck",
+        "Quersumme",
+        "Checksumme",
+        "SHA",
+        "SHA-256",
+        "MD5",
+        "Kontrollsumme",
+        "Prüfwert",
+        "Kontrollwert",
+        "Prüfziffer",
+        "Hashfunktion",
+        "eindeutiger Wert Nachricht",
+        "Kurzfassung Nachricht",
+        "Fingerprint",
+        "wird gehasht",
+        "gehasht wird"
+       ]
+      ]
+     },
+     {
+      "id": "p2",
+      "text": "Der Hashwert wird mit dem privaten Schlüssel des Senders verschlüsselt – das ist die Signatur",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "privater Schlüssel",
+        "privaten Schlüssel",
+        "privaten Key",
+        "private Key",
+        "geheimer Schlüssel",
+        "geheimen Schlüssel",
+        "eigener Schlüssel",
+        "eigenen Schlüssel",
+        "privater Key",
+        "Private-Key",
+        "privatem Schlüssel",
+        "persönlicher Schlüssel",
+        "persönlichen Schlüssel"
+       ],
+       [
+        "verschlüsselt",
+        "signiert",
+        "verschlüsseln",
+        "unterschreibt",
+        "unterschrieben",
+        "unterschreiben",
+        "Unterschrift",
+        "signieren",
+        "signierte",
+        "unterzeichnet",
+        "codiert",
+        "kodiert"
+       ]
+      ]
+     },
+     {
+      "id": "p3",
+      "text": "Der Empfänger prüft mit dem öffentlichen Schlüssel und vergleicht die Hashwerte",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "öffentlicher Schlüssel",
+        "öffentlichen Schlüssel",
+        "Public Key",
+        "Schlüssel öffentlich",
+        "öffentlichem Schlüssel",
+        "öffentlicher Key",
+        "öffentlichen Key",
+        "Public-Key",
+        "allgemein bekannter Schlüssel",
+        "frei verfügbarer Schlüssel",
+        "öffentlich bekannten Schlüssel",
+        "zugänglicher Schlüssel"
+       ],
+       [
+        "vergleicht",
+        "Vergleich",
+        "übereinstimmen",
+        "stimmen überein",
+        "gleich",
+        "vergleichen",
+        "verglichen",
+        "abgleichen",
+        "Abgleich",
+        "gleicht ab",
+        "gegenprüfen",
+        "rechnet nach",
+        "rechnet selbst",
+        "selbst berechnet",
+        "passt zusammen",
+        "passen zusammen",
+        "identisch",
+        "dasselbe",
+        "dasselbe rauskommt",
+        "derselbe Wert",
+        "übereinstimmt",
+        "übereinstimmung",
+        "überprüft",
+        "kontrolliert",
+        "stimmt überein",
+        "stimmt der Wert"
+       ]
+      ]
+     },
+     {
+      "id": "p4",
+      "text": "Authentizität: nur der Besitzer des privaten Schlüssels kann signieren",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Authentizität",
+        "authentisch",
+        "von wem",
+        "von wem es kommt",
+        "wer es geschickt",
+        "wer gesendet",
+        "wer geschrieben",
+        "wer unterschrieben",
+        "wer der Verfasser",
+        "Verfasser",
+        "Urheber",
+        "Herkunft",
+        "wirklich von ihm",
+        "wirklich von der Person",
+        "wirklich von dem",
+        "tatsächlich von",
+        "echt ist",
+        "nur einer hat",
+        "niemand sonst hat Schlüssel",
+        "ausgibt jemand anderes",
+        "wer dahinter",
+        "Versender",
+        "Unterzeichner",
+        "Nichtabstreitbarkeit",
+        "gefälscht Person",
+        "Identität nachweisen",
+        "Identität bestätigt",
+        "Identität prüfen",
+        "nur der Absender",
+        "nur der Sender"
+       ]
+      ]
+     },
+     {
+      "id": "p5",
+      "text": "Integrität: jede Veränderung ergibt einen anderen Hashwert",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Integrität",
+        "unverändert",
+        "verändert",
+        "Veränderung",
+        "manipuliert",
+        "nichts geändert",
+        "etwas geändert",
+        "was geändert",
+        "was ändert",
+        "wurde geändert",
+        "geändert wurde",
+        "geändert hat",
+        "ändert sich der Hash",
+        "Änderung",
+        "Änderungen",
+        "nicht geändert",
+        "abgeändert",
+        "manipulation",
+        "Manipulationen",
+        "manipulieren",
+        "noch im Original",
+        "Original ist",
+        "originaler Inhalt",
+        "verfälscht",
+        "unverfälscht",
+        "gefälscht Inhalt",
+        "bearbeitet wurde",
+        "vollständig und richtig",
+        "passt nicht mehr",
+        "stimmt nicht mehr",
+        "dran rumgepfuscht",
+        "kaputt gegangen",
+        "nicht verändert",
+        "nicht manipuliert",
+        "keine Veränderung",
+        "keine Manipulation"
+       ]
+      ]
+     },
+     {
+      "id": "p6",
+      "text": "Gegensatz: Verschlüsselung mit öffentlichem Schlüssel schützt nur die Vertraulichkeit, denn verschlüsseln kann jeder",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Vertraulichkeit",
+        "vertraulich",
+        "geheim bleibt",
+        "geheim halten",
+        "bleibt geheim",
+        "Geheimhaltung",
+        "mitlesen",
+        "mitliest",
+        "keiner lesen",
+        "niemand lesen",
+        "nicht lesen",
+        "nicht lesbar",
+        "lesen können",
+        "Fremder lesen",
+        "Fremde lesen",
+        "Unbefugte lesen",
+        "andere lesen",
+        "Lesen schützt",
+        "Schutz vor Lesen",
+        "nur Empfänger lesen",
+        "Inhalt versteckt",
+        "nur geheim",
+        "Inhalt geheim"
+       ],
+       [
+        "Verschlüsselung",
+        "verschlüsseln",
+        "verschlüsselt",
+        "jeder",
+        "Verschlüsselungen",
+        "verschlüsselte",
+        "verschlüsselter",
+        "Verschlüsseln allein",
+        "Chiffrieren"
+       ]
+      ]
+     }
+    ]
+   },
+   "erklaerungKurz": "Digitale Signatur = Hashwert mit privatem Schlüssel verschlüsselt → Authentizität (nur Sender hat privaten Schlüssel) + Integrität (Hashwert-Vergleich).",
+   "erklaerungLang": "Die Signatur nutzt den PRIVATEN Schlüssel des Senders und deckt deshalb Authentizität UND Integrität ab.\n• Verschlüsselung mit öffentlichem Schlüssel schützt die Vertraulichkeit (nur mit privatem Schlüssel lesbar), aber nicht die Authentizität – verschlüsseln kann jeder.\n• Die digitale Signatur mit privatem Schlüssel schützt die Authentizität, weil nur der Sender den privaten Schlüssel kennt.\n• Sie schützt zugleich die Integrität, weil der Hashwert jede Veränderung sichtbar macht.\n• Im realen Szenario sendet ein Kunde eine Bestellung mit digitaler Signatur. Der Händler weiß dann sicher: Es war wirklich dieser Kunde (Authentizität), die Bestellung wurde nicht manipuliert (Integrität), und der Kunde kann nicht abstreiten, dass er signiert hat (Nichtabstreitbarkeit).\nMerke: Der eigenhändigen Unterschrift gleichgestellt ist eine Signatur nur als qualifizierte elektronische Signatur nach der eIDAS-Verordnung (eIDAS = electronic Identification, Authentication and Trust Services).",
+   "tipp": "Gehe den Weg Schritt für Schritt: Was tut der Absender mit welchem Schlüssel, und wie prüft der Empfänger es nach? Wer besitzt welchen Schlüssel?",
+   "schluesselbegriffe": {
+    "pflicht": [
+     [
+      "Hashwert",
+      "Hash",
+      "Prüfsumme"
+     ],
+     [
+      "privater Schlüssel",
+      "privaten Schlüssel"
+     ],
+     [
+      "Integrität",
+      "unverändert"
+     ]
+    ],
+    "kuer": [
+     "Authentizität",
+     "öffentlicher Schlüssel",
+     "SHA-256",
+     "Signatur"
+    ]
+   }
+  },
+  "E14": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-07.07 Soll-Ist"
+   },
+   "modul": "M07",
+   "thema": "Soll-Ist & Nachkalkulation",
+   "gebiet": "A5",
+   "typ": "freitext",
+   "schwierigkeit": 4,
+   "rechner": true,
+   "frage": "Ein Projekt für die Alsterkamp Projektservice GmbH war mit 6 Wochen und 50.000 EUR veranschlagt. Tatsächlich hat es 7 Wochen gedauert (1 Woche Verzögerung durch verspätete Anforderungen des Kunden) und hat 48.000 EUR gekostet (2.000 EUR unter Plan). Nennen Sie zwei Abweichungen und je eine mögliche Ursache. Bewerten Sie das Projekt insgesamt.",
+   "musterloesung": "Abweichung 1 – ZEIT: Soll 6 Wochen, Ist 7 Wochen. Abweichung: +1 Woche (16,7 % Überschreitung). Ursache: Verspätete Anforderungs-Freigaben durch Kunde (externe Abhängigkeit). Abweichung 2 – KOSTEN: Soll 50.000 EUR, Ist 48.000 EUR. Abweichung: -2.000 EUR (4 % Ersparnis). Ursache: Effiziente Implementierung oder Einsatz von Automation/Templates, dadurch weniger Stunden nötig. Nachkalkulation: (48.000 / 50.000) × 100 % = 96 % → Wirtschaftlicher als geplant! BEWERTUNG: Gemischte Bilanz. Zeitlich überschritten (Kundenrisiko für Integration/Deployment-Window), aber budgetär besser. Insgesamt akzeptabel, wenn Kundenzufriedenheit stimmt. Lessons Learned: (1) Zukünftig Anforderungs-Prozess mit Kunde vorab klären (Checkliste); (2) Automation-Ansätze funktionieren – weiter ausbauen.",
+   "punkteliste": {
+    "punkte": [
+     {
+      "id": "p1",
+      "text": "Zeitabweichung: 7 statt 6 Wochen, also 1 Woche (16,7 %) über Plan",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "1 Woche",
+        "eine Woche",
+        "16,7",
+        "16,67",
+        "7 Wochen statt",
+        "7 statt 6",
+        "sieben statt sechs",
+        "sieben Wochen",
+        "17 Prozent",
+        "17 %",
+        "16,6",
+        "Woche länger",
+        "Woche später",
+        "Woche zu spät",
+        "Woche zu lang",
+        "Woche über"
+       ]
+      ]
+     },
+     {
+      "id": "p2",
+      "text": "Ursache der Verzögerung: Der Kunde hat seine Anforderungen verspätet geliefert",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Kunde",
+        "Kunden",
+        "Auftraggeber",
+        "Auftraggebers",
+        "Anforderungen",
+        "Freigabe",
+        "Freigaben",
+        "Kundenseite"
+       ],
+       [
+        "spät",
+        "zu spät",
+        "später",
+        "verspätet",
+        "verspätete",
+        "verzögert",
+        "Verzögerung",
+        "nicht rechtzeitig",
+        "nicht pünktlich",
+        "zu langsam",
+        "gewartet",
+        "warten",
+        "Schuld",
+        "schuld",
+        "verursacht",
+        "lag am Kunden",
+        "durch den Kunden",
+        "wegen Kunden",
+        "geändert",
+        "nachgereicht",
+        "getrödelt",
+        "nicht fertig"
+       ]
+      ]
+     },
+     {
+      "id": "p3",
+      "text": "Kostenabweichung: 48.000 € statt 50.000 €, also 2.000 € unter Plan (96 %)",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "2.000",
+        "2000",
+        "96",
+        "48.000",
+        "4 Prozent",
+        "4 %",
+        "zweitausend"
+       ],
+       [
+        "Kosten unter Plan",
+        "Kostenabweichung Aufwand",
+        "Budget unter Plan",
+        "günstiger",
+        "billiger",
+        "weniger",
+        "gespart",
+        "eingespart",
+        "Ersparnis",
+        "Einsparung",
+        "unterschritten",
+        "unter dem Plan",
+        "unter Budget",
+        "nicht ausgeschöpft"
+       ]
+      ]
+     },
+     {
+      "id": "p4",
+      "text": "Ursache der Ersparnis: effizientere Umsetzung, z. B. durch Automatisierung oder Vorlagen",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "effizient",
+        "effizientere",
+        "Effizienz",
+        "Automatisierung",
+        "Automation",
+        "automatisiert",
+        "Vorlagen",
+        "Templates",
+        "weniger Stunden",
+        "weniger Aufwand",
+        "weniger Arbeitszeit",
+        "weniger Arbeitsstunden",
+        "weniger Personal",
+        "weniger Personalkosten",
+        "weniger Material",
+        "Material günstiger",
+        "günstiger eingekauft",
+        "günstigere",
+        "günstigeres",
+        "billiger eingekauft",
+        "billigere",
+        "Einkauf",
+        "Rabatt",
+        "Rabatte",
+        "bessere Preise",
+        "gute Preise",
+        "gut verhandelt",
+        "zu hoch geschätzt",
+        "zu hoch kalkuliert",
+        "zu hoch angesetzt",
+        "großzügig kalkuliert",
+        "großzügig geplant",
+        "vorsichtig kalkuliert",
+        "Puffer eingeplant",
+        "Puffer nicht",
+        "nicht gebraucht",
+        "nicht benötigt",
+        "gut gearbeitet",
+        "schneller gearbeitet",
+        "sparsam",
+        "gute Planung",
+        "wiederverwendet",
+        "Standardlösung",
+        "eigene Leute",
+        "weniger externe"
+       ]
+      ]
+     },
+     {
+      "id": "p5",
+      "text": "Bewertung insgesamt: gemischte Bilanz – wirtschaftlich besser als geplant, aber Termin überschritten",
+      "punkte": 2,
+      "begriffe": [
+       [
+        "gemischt",
+        "gemischte",
+        "einerseits",
+        "zwar",
+        "sowohl",
+        "positiv und negativ",
+        "teils teils",
+        "teils gut",
+        "aber",
+        "jedoch",
+        "Budget eingehalten",
+        "Kosten eingehalten",
+        "Kosten unterschritten",
+        "Budget unterschritten",
+        "gemischtes",
+        "durchwachsen",
+        "Teilerfolg",
+        "teilweise erfolgreich",
+        "größtenteils",
+        "überwiegend",
+        "überwiegend erfolgreich",
+        "weitgehend",
+        "insgesamt erfolgreich",
+        "insgesamt positiv",
+        "insgesamt in Ordnung",
+        "insgesamt akzeptabel",
+        "insgesamt zufriedenstellend",
+        "recht gut",
+        "ganz gut",
+        "im Großen und Ganzen",
+        "dennoch",
+        "obwohl",
+        "akzeptabel",
+        "zufriedenstellend",
+        "unterm Strich",
+        "finanziell gut",
+        "wirtschaftlich gut",
+        "wirtschaftlich erfolgreich",
+        "Termin verfehlt",
+        "zeitlich nicht",
+        "zeitlich schlecht",
+        "andererseits",
+        "auf der anderen Seite"
+       ]
+      ]
+     }
+    ]
+   },
+   "erklaerungKurz": "Zeitverzug durch Kunden-Abhängigkeit; Kostenersparnis durch Effizienz. Projekt war budgetär erfolgreich, zeitlich aber kritisch.",
+   "erklaerungLang": "Soll-Ist-Vergleiche müssen beide Abweichungen analysieren – Zeit und Kosten sind oft gegenläufig.\n• Die Verzögerung entstand extern, weil der Kunde seine Anforderungen verspätet geliefert hat → kein Verschulden des Dienstleisters, aber dennoch ein Zeitrisiko.\n• Die Kostenersparnis entstand durch technische Effizienz – das ist gut.\n• Die Nachkalkulation zeigt wirtschaftlichen Erfolg: 96 % liegt unter Plan.\n• ABER: Eine Woche Verspätung kann erhebliche Konsequenzen haben, z. B. ein verpasstes Deployment-Fenster oder ein verschobenes Folgeprojekt.\n• Die Bewertung muss kontextuell sein: Ist der Kunde zufrieden, unabhängig von der Zeit? Können Nachfolgearbeiten noch durchgeführt werden? War die Zeit-Überschreitung verschuldbar?\nMerke: Diese qualitative Bewertung ergänzt die Zahlen.",
+   "tipp": "Vergleiche Soll und Ist getrennt nach Zeit und Geld. Eine Abweichung kann auch günstig sein. Für die Bewertung zählt beides zusammen.",
+   "schluesselbegriffe": {
+    "pflicht": [
+     [
+      "1 Woche",
+      "eine Woche",
+      "16,7"
+     ],
+     [
+      "2.000",
+      "2000"
+     ],
+     [
+      "96",
+      "96 %"
+     ]
+    ],
+    "kuer": [
+     "Anforderungs-Freigaben",
+     "Ersparnis",
+     "Überschreitung",
+     "Automation"
+    ]
+   }
+  },
+  "E15": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-03.03 Dateisysteme"
+   },
+   "modul": "M03",
+   "thema": "Dateisysteme & Software",
+   "gebiet": "A2",
+   "typ": "mc",
+   "schwierigkeit": 3,
+   "frage": "Die Killwangen Fotostudio GmbH muss einen USB-Stick für Datenaustausch zwischen Windows-PCs, Mac-Computern und einem Autoradio mit USB-Port vorbereiten. Die Dateien sind alle < 4 GB. Welches Dateisystem ist optimal?",
+   "optionen": [
+    "NTFS: von Windows voll nutzbar, von Macs ohne Zusatzsoftware nur lesbar, vom Autoradio meist gar nicht.",
+    "HFS+: nur unter macOS nativ nutzbar, mit Windows und dem Autoradio dagegen nicht kompatibel.",
+    "FAT32: von Windows und macOS les- und beschreibbar, vom Autoradio meist lesbar; höchstens 4 GB je Datei.",
+    "Ext4: der Linux-Standard; Windows und macOS benötigen dafür zusätzliche Treiber."
+   ],
+   "loesungIndex": 2,
+   "distraktorErklaerungen": [
+    "NTFS ist auf Windows ausgerichtet; viele Autoradios lesen nur FAT32.",
+    "HFS+ ist Apple-exklusiv.",
+    "",
+    "Ext4 ist zu spezialisiert auf Linux."
+   ],
+   "erklaerungKurz": "FAT32 ist universell kompatibel (Windows, macOS, Linux, Autoradios), begrenzt auf 4 GB pro Datei. exFAT hebt diese Grenze auf, ist aber weniger weit verbreitet. Hier: FAT32 reicht, da alle Dateien < 4 GB.",
+   "erklaerungLang": "Dateisystem-Kompatibilität im Überblick.\n• NTFS: Windows nativ, macOS nur lesend, Linux mit Treiber, Autoradios nicht kompatibel.\n• HFS+: macOS nativ, Windows braucht Zusatz-Software.\n• FAT32: uralt, aber universell kompatibel – Problem: max. Dateigröße 4 GB.\n• exFAT: moderne FAT32-Variante ohne die 4-GB-Grenze, aber nicht überall automatisch unterstützt.\nMerke: Für Killwangen ist FAT32 die sichere Wahl (USB-Stick), exFAT nur wenn das Autoradio es versteht.",
+   "tipp": "Prüfe jedes Dateisystem gegen alle drei Geräte. Das Gerät mit den geringsten Fähigkeiten entscheidet."
+  },
+  "E16": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-01.01 Pufferzeiten"
+   },
+   "modul": "M01",
+   "thema": "Netzplan & Puffer",
+   "gebiet": "A5",
+   "typ": "dropdown",
+   "schwierigkeit": 1,
+   "freitext": true,
+   "frage": "Im Netzplan heißt die längste Kette von Vorgängen, die keine Verzögerung verträgt, der ___ Pfad. Der Spielraum, um den ein Vorgang verschoben werden kann, ohne das Projektende zu gefährden, ist der ___. Er ergibt sich als Differenz aus spätester und frühester ___.",
+   "erklaerungKurz": "Der kritische Pfad hat keinen Puffer; der Gesamtpuffer ist der Verschiebespielraum eines Vorgangs und ergibt sich aus der Differenz von spätester und frühester Lage (SAZ − FAZ).",
+   "erklaerungLang": "Die drei Lücken hängen zusammen: Der kritische Pfad ist definiert über den Puffer, und der Puffer über die Lage.\n• Kritischer Pfad: die LÄNGSTE Kette von Vorgängen durch den Netzplan. Seine Länge ist die Projektdauer, und genau deshalb hat jeder Vorgang darauf einen Puffer von null.\n• ⚠️ Der häufigste Fehler ist „kürzeste“: Der kürzeste Weg ist irrelevant, weil das Projekt erst fertig ist, wenn auch die längste Kette durch ist.\n• Gesamtpuffer: der Spielraum, um den ein Vorgang verschoben oder verlängert werden darf, ohne dass sich das Projektende verschiebt.\n• Berechnung über die LAGE, nicht die Dauer: GP = SAZ − FAZ, gleichwertig SEZ − FEZ. Die Dauer steht auf beiden Seiten der Differenz und fällt heraus – deshalb ist „Dauer“ hier falsch.\n• Praktische Folge: Ein Vorgang mit Puffer null ist kritisch. Wer Termine retten will, muss auf dem kritischen Pfad ansetzen; Puffer auf anderen Ketten helfen dem Endtermin nicht.\nMerke: Längste Kette, Puffer null – und der Puffer ist eine Differenz von Zeitpunkten, nicht von Dauern.",
+   "luecken": [
+    {
+     "optionen": [
+      "kritische",
+      "kürzeste",
+      "parallele",
+      "optionale"
+     ],
+     "loesung": 0,
+     "akzeptiert": [
+      "kritischer"
+     ]
+    },
+    {
+     "optionen": [
+      "Puffer",
+      "Meilenstein",
+      "Vorgang",
+      "Zeitplan"
+     ],
+     "loesung": 0,
+     "akzeptiert": [
+      "Gesamtpuffer",
+      "Zeitpuffer",
+      "Pufferzeit"
+     ]
+    },
+    {
+     "optionen": [
+      "Lage",
+      "Dauer",
+      "Anzahl",
+      "Reihenfolge"
+     ],
+     "loesung": 0,
+     "akzeptiert": [
+      "Anfangslage",
+      "Anfangszeit",
+      "Anfangszeitpunkt",
+      "Startzeit",
+      "Startzeitpunkt",
+      "Anfang",
+      "Endlage",
+      "Endzeit",
+      "Endzeitpunkt",
+      "Ende",
+      "Zeitpunkt"
+     ]
+    }
+   ]
+  },
+  "E17": {
+   "pruefungsteil": "AP2",
+   "wichtigkeit": {
+    "ap1": 0,
+    "ap2": 3,
+    "grund": "E4-Gegenstück zu M04-586: ZPA 2024: T2 Z. 1360–1440 DHCP/IPv6"
+   },
+   "modul": "M04",
+   "thema": "Netzwerktopologien",
+   "gebiet": "B2",
+   "typ": "mc",
+   "schwierigkeit": 3,
+   "frage": "Ein Router sendet in einem Netz regelmäßig Router Advertisements mit dem Präfix 2001:db8:10:5::/64. Ein neuer Client konfiguriert sich per Stateless Address Autoconfiguration. Woher stammen die unteren 64 Bit seiner Adresse?",
+   "optionen": [
+    "Der Client bildet die Interface-ID selbst; der Router liefert nur das Präfix",
+    "Der Router weist dem Client die Adresse einschließlich der Interface-ID zu",
+    "Ein DHCPv6-Server liefert per Broadcast die vollständige Adresse samt Interface-ID",
+    "Die Interface-ID ist bei SLAAC fest vorgegeben und für alle Clients im Netz identisch"
+   ],
+   "loesungIndex": 0,
+   "distraktorErklaerungen": [
+    "",
+    "Bei SLAAC führt der Router keine Adresstabelle; er nennt nur das Präfix.",
+    "DHCPv6 nutzt Multicast statt Broadcast, und bei SLAAC ist kein Server beteiligt, der Adressen vergibt.",
+    "Die Interface-ID bildet der Client selbst; sie unterscheidet die Geräte im Netz."
+   ],
+   "erklaerungKurz": "SLAAC: Das Präfix kommt per Router Advertisement vom Router, die Interface-ID in den unteren 64 Bit bildet der Client selbst.",
+   "erklaerungLang": "Bei SLAAC teilen sich Router und Client die Arbeit.\n• Router: nennt per Router Advertisement nur das Präfix (hier /64).\n• Client: bildet die Interface-ID (untere 64 Bit) selbst.\n• Stateful DHCPv6 dagegen vergibt und verwaltet die Adressen auf dem Server (UDP 546/547, Multicast).\nMerke: SLAAC = Präfix vom Router, Interface-ID vom Client.",
+   "tipp": "Übersetze „Stateless Address Autoconfiguration“ Wort für Wort. Was steht laut Text in der Nachricht des Routers und was nicht?"
+  },
+  "E18": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-03.04 Kauf/Leasing"
+   },
+   "modul": "M03",
+   "thema": "Wirtschaftlichkeit & TCO",
+   "gebiet": "A2",
+   "typ": "rechenweg",
+   "schwierigkeit": 4,
+   "frage": "Die Schwanheide Reederei GmbH wählt für 15 Workstations zwischen Kauf und Leasing über 5 Jahre. Kauf: 1.800 € je Workstation, 250 € Betriebskosten je Jahr, Restwert nach 5 Jahren 20 % des Kaufpreises. Leasing: 40 € je Workstation und Monat, Betriebskosten inklusive. Berechne die Kosten je Workstation für beide Varianten und die Ersparnis des Leasings für alle 15 Workstations.",
+   "einheit": "€",
+   "zwischen": [
+    {
+     "id": "rest",
+     "name": "Restwert je Workstation in €",
+     "wert": 360.0,
+     "punkte": 1
+    },
+    {
+     "id": "kauf",
+     "name": "Kosten Kauf je Workstation in €",
+     "wert": 2690,
+     "punkte": 1,
+     "folge": "1800+250*5-rest"
+    },
+    {
+     "id": "leas",
+     "name": "Kosten Leasing je Workstation in €",
+     "wert": 2400,
+     "punkte": 1
+    }
+   ],
+   "ergebnis": {
+    "id": "e",
+    "name": "Ersparnis des Leasings (15 Workstations)",
+    "wert": 4350,
+    "punkte": 1,
+    "folge": "(kauf-leas)*15"
+   },
+   "musterweg": [
+    "Restwert: 20 % von 1.800 € = 360 €",
+    "Kauf: 1.800 € + 250 € · 5 − 360 € = 2.690 €",
+    "Leasing: 40 € · 60 Monate = 2.400 €",
+    "Ersparnis: (2.690 € − 2.400 €) · 15 = 4.350 €"
+   ],
+   "erklaerungKurz": "Kauf je Workstation 2.690 € (nach Restwert), Leasing 2.400 €: Leasing spart für 15 Geräte 4.350 €.",
+   "erklaerungLang": "Der Restwert mindert beim Kauf die Gesamtkosten; Leasing hat keinen Restwert.\n• Restwert: 20 % von 1.800 € = 360 €\n• Kauf: 1.800 € + 250 € · 5 − 360 € = 2.690 €\n• Leasing: 40 € · 60 Monate = 2.400 €\n• Ersparnis: (2.690 € − 2.400 €) · 15 = 4.350 €\n• Typischer Fehler: Wer den Restwert vergisst, erhält 9.750 € statt 4.350 € Ersparnis.\nMerke: Beim Kauf: Anschaffung + Betrieb − Restwert; beim Leasing: Rate · Monate – und erst dann vergleichen.",
+   "tipp": "Kauf: Anschaffung + Betrieb − Restwert. Leasing: Rate × Zahl der Monate. Erst je Gerät vergleichen, dann hochrechnen."
+  },
+  "E19": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-06.01 Phishing-Mail erkennen"
+   },
+   "modul": "M06",
+   "thema": "Phishing & Social Engineering",
+   "gebiet": "A3",
+   "typ": "freitext",
+   "schwierigkeit": 3,
+   "frage": "Nennen Sie 3 Erkennungsmerkmale einer typischen Phishing-Mail und erklären Sie kurz, warum jedes ein Warnsignal ist.",
+   "musterloesung": "(1) Absender-E-Mail wirkt ähnlich, ist aber nicht identisch (z. B. chef@aschhorn.de vs. chef@aschhom.de): Angreifer fälschen Adressen leicht ab. (2) Dringende Aufforderung („Bitte sofort antworten!“, „Ihr Konto wird gesperrt“): Social Engineering erzeugt Handlungsdruck und zerstört rationales Denken. (3) Verdächtige Links oder Dateianhänge mit unerwarteten Dateitypen (.zip, .exe): Der Link führt zu einer gefälschten Anmeldeseite, die Zugangsdaten abgreift, der Anhang installiert Schadsoftware. (4) Grammatikfehler und komische Satzstellung (bes. bei gefälschten Bank-E-Mails): Oft schlechte Übersetzung oder Automatismus. (5) Generische Anrede („Sehr geehrter Kunde“ statt Name): Echte Mails von der Bank enthalten Personalisierung.",
+   "punkteliste": {
+    "nennungen": 3,
+    "punkte": [
+     {
+      "id": "p1",
+      "text": "Absenderadresse ähnlich, aber nicht identisch: Adressen lassen sich leicht fälschen",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Absender",
+        "Absenderadresse",
+        "Adresse",
+        "gefälschte Adresse",
+        "Mailadresse",
+        "E-Mail-Adresse",
+        "Domain",
+        "Domäne",
+        "falsch geschrieben",
+        "Buchstabendreher",
+        "sieht aus wie",
+        "nicht vom echten",
+        "Absendername"
+       ]
+      ]
+     },
+     {
+      "id": "p2",
+      "text": "Dringende Aufforderung / Zeitdruck: Social Engineering erzeugt Handlungsdruck",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Dringlichkeit",
+        "dringend",
+        "dringende",
+        "Zeitdruck",
+        "sofort",
+        "Druck",
+        "schnell",
+        "Eile",
+        "eilig",
+        "Drohung",
+        "drohen",
+        "gedroht",
+        "gesperrt",
+        "Frist",
+        "unter Druck",
+        "innerhalb 24",
+        "24 Stunden",
+        "sonst Konto",
+        "Panik",
+        "Angst",
+        "Stress",
+        "Mahnung"
+       ]
+      ]
+     },
+     {
+      "id": "p3",
+      "text": "Verdächtige Links oder unerwartete Anhänge: führen zu gefälschten Anmeldeseiten oder installieren Schadsoftware",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Link",
+        "Links",
+        "Anhang",
+        "Anhänge",
+        "Dateianhang",
+        "URL",
+        "Webadresse",
+        "Datei öffnen",
+        "Dateien",
+        "anklicken",
+        "Klick",
+        "ZIP",
+        "exe",
+        "QR-Code",
+        "Webseite führt",
+        "gefälschte Seite",
+        "gefälschte Webseite"
+       ]
+      ]
+     },
+     {
+      "id": "p4",
+      "text": "Grammatik- oder Rechtschreibfehler: oft schlechte Übersetzung oder Automatismus",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Grammatik",
+        "Grammatikfehler",
+        "Rechtschreibung",
+        "Rechtschreibfehler",
+        "Satzstellung",
+        "Sprachfehler",
+        "Schreibfehler",
+        "Tippfehler",
+        "schlechtes Deutsch",
+        "komisches Deutsch",
+        "holpriges",
+        "holprig",
+        "Übersetzung",
+        "übersetzt",
+        "falsche Grammatik",
+        "Fehler im Text",
+        "merkwürdige Sprache",
+        "Zeichenfehler",
+        "schlechte Sprache",
+        "komische Sprache"
+       ]
+      ]
+     },
+     {
+      "id": "p5",
+      "text": "Generische Anrede statt Name: echte Absender personalisieren",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Anrede",
+        "generisch",
+        "unpersönlich",
+        "anonym",
+        "Sehr geehrter Kunde",
+        "Sehr geehrte",
+        "Hallo Kunde",
+        "Lieber Kunde",
+        "ohne Namen",
+        "kein Name",
+        "nicht mit Namen",
+        "Namen nicht",
+        "allgemeine Begrüßung",
+        "kennt Namen",
+        "persönlich angesprochen",
+        "allgemein"
+       ]
+      ]
+     },
+     {
+      "id": "p6",
+      "text": "Abfrage vertraulicher Daten (Passwort, PIN, TAN): seriöse Absender fragen das nie per Mail ab",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "nach Passwort",
+        "Passwort fragt",
+        "Passwörter eingeben",
+        "Passwort eingeben",
+        "Zugangsdaten",
+        "vertrauliche Daten",
+        "persönliche Daten",
+        "Kontodaten",
+        "PIN",
+        "TAN",
+        "Kreditkarte",
+        "Kreditkartendaten",
+        "Daten bestätigen",
+        "Daten eingeben",
+        "Bankdaten",
+        "Login-Daten",
+        "sensible Daten",
+        "Anmeldedaten"
+       ]
+      ]
+     },
+     {
+      "id": "p7",
+      "text": "Unerwarteter oder unglaubwürdiger Inhalt (Gewinn, unbekannte Rechnung): soll neugierig machen",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "zu gut um wahr",
+        "Gewinn",
+        "gewonnen",
+        "Gewinnspiel",
+        "Erbschaft",
+        "unerwartet",
+        "nicht erwartet",
+        "nichts bestellt",
+        "unerwartete Rechnung",
+        "kein Kunde",
+        "gar kein Konto",
+        "Geschenk"
+       ]
+      ]
+     }
+    ]
+   },
+   "erklaerungKurz": "Phishing-Merkmale: falsche Absender, Dringlichkeit, verdächtige Links/Anhänge, Fehler, generische Anrede.",
+   "erklaerungLang": "Phishing ist eine häufige Angriffsform, die nur mit Benutzer-Bewusstsein zu stoppen ist.\n• Organisationen sollten Awareness-Trainings durchführen.\n• Sie sollten auch interne Phishing-Simulationen starten.\n• Die Erkennungsmerkmale sind gute Indikatoren, aber kein 100%iger Schutz.\nMerke: Technische Maßnahmen wie E-Mail-Filter und Zwei-Faktor-Authentifizierung ergänzen das Training.",
+   "tipp": "Gehe eine Mail gedanklich von oben nach unten durch. Was ist jeweils anders als bei einer echten Mail, und was soll das bei dir auslösen?",
+   "schluesselbegriffe": {
+    "pflicht": [
+     [
+      "Absenderadresse",
+      "Absender",
+      "gefälschte Adresse"
+     ],
+     [
+      "Dringlichkeit",
+      "dringende Aufforderung",
+      "Zeitdruck",
+      "sofort"
+     ],
+     [
+      "Anhang",
+      "Anhänge",
+      "verdächtige Links",
+      "Grammatikfehler"
+     ]
+    ],
+    "kuer": [
+     "Social Engineering",
+     "Malware",
+     "Handlungsdruck",
+     "unpersönliche Anrede"
+    ]
+   }
+  },
+  "E20": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-04.03 KI-Software"
+   },
+   "modul": "M04",
+   "thema": "Lizenzen & Urheberrecht",
+   "gebiet": "A2",
+   "typ": "freitext",
+   "schwierigkeit": 3,
+   "frage": "Die Oelder Maschinenbau GmbH möchte KI-Software einsetzen, um Angebote mit vertraulichen Kalkulationen zu formulieren. Zur Wahl stehen ein Cloud-Dienst im Abo und eine im eigenen Haus betriebene Lösung. Nennen Sie je einen Vorteil und einen Nachteil beider Betriebsarten und empfehlen Sie eine.",
+   "musterloesung": "Cloud-Dienst: Vorteil – schnell startklar, keine eigene Hardware, Abrechnung im Abo je Nutzer oder nach Nutzung. Nachteil – die vertraulichen Kalkulationen verlassen das Unternehmen; zu prüfen ist, ob der Anbieter die Eingaben zum Training nutzt. Lokale Lösung (On-Premises): Vorteil – die Daten bleiben im Haus. Nachteil – es braucht leistungsfähige Hardware (meist mit Grafikprozessoren) und eigenen Betrieb. Empfehlung: wegen der vertraulichen Kalkulationen die lokale Lösung – oder ein Cloud-Angebot nur dann, wenn vertraglich ausgeschlossen ist, dass die Eingaben zum Training verwendet werden.",
+   "punkteliste": {
+    "punkte": [
+     {
+      "id": "p1",
+      "text": "Cloud – Vorteil: schnell startklar, keine eigene Hardware, Abrechnung im Abo",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "schnell",
+        "startklar",
+        "keine eigene Hardware",
+        "sofort",
+        "gleich loslegen",
+        "direkt loslegen",
+        "direkt nutzen",
+        "sofort nutzbar",
+        "keine Hardware",
+        "keine eigenen Server",
+        "kein eigener Server",
+        "keine teure Hardware",
+        "keine Anschaffung",
+        "nichts installieren",
+        "keine Installation",
+        "Anbieter kümmert",
+        "Wartung Anbieter",
+        "wenig Aufwand",
+        "kein Aufwand",
+        "geringer Aufwand",
+        "einfach zu starten",
+        "immer aktuell",
+        "günstiger Einstieg",
+        "geringe Anfangskosten",
+        "günstig am Anfang",
+        "skalierbar",
+        "Anbieter pflegt",
+        "neueste Modell",
+        "kümmert sich der Anbieter",
+        "Fernzugriff",
+        "von überall"
+       ]
+      ]
+     },
+     {
+      "id": "p2",
+      "text": "Cloud – Nachteil: vertrauliche Eingaben verlassen das Unternehmen (Gefahr der Nutzung zum Training), dauerhafte Abo-Kosten oder Abhängigkeit vom Internet",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "verlassen",
+        "Training",
+        "trainier",
+        "Datenabfluss",
+        "aus der Hand",
+        "außer Haus",
+        "fremden Servern",
+        "fremde Server",
+        "fremden Server",
+        "fremder Server",
+        "landen beim",
+        "nach draußen",
+        "an Dritte",
+        "an fremde Firma",
+        "Daten raus",
+        "Daten im Internet",
+        "Kontrolle verlieren",
+        "keine Kontrolle",
+        "weiß nicht was mit den Daten",
+        "Daten gehen",
+        "auf anderen Servern",
+        "Datenschutz Risiko",
+        "Datenschutzrisiko",
+        "Datenschutz problematisch",
+        "beim Anbieter",
+        "zum Anbieter",
+        "Abhängigkeit vom Anbieter",
+        "nicht in unserer Hand",
+        "Daten Hand",
+        "laufende Kosten",
+        "monatliche Kosten",
+        "Abokosten",
+        "dauerhafte Kosten",
+        "Internet nötig",
+        "Internetverbindung nötig",
+        "ohne Internet",
+        "braucht Internet",
+        "Internetausfall"
+       ]
+      ]
+     },
+     {
+      "id": "p3",
+      "text": "Lokal – Vorteil: die Daten bleiben im Haus, unabhängig von Anbieter und Internet",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "bleiben im Haus",
+        "im Haus",
+        "Daten bleiben",
+        "Daten im eigenen",
+        "bleibt im Haus",
+        "bleibt alles im",
+        "bleibt alles intern",
+        "Daten intern",
+        "bleiben intern",
+        "volle Kontrolle",
+        "eigene Kontrolle",
+        "Kontrolle über Daten",
+        "verlassen Haus nicht",
+        "verlassen die Firma nicht",
+        "nichts nach draußen",
+        "bei uns",
+        "in der Firma bleiben",
+        "im eigenen Netz",
+        "im Unternehmen bleiben",
+        "bleiben im Unternehmen",
+        "bleibt im Unternehmen",
+        "bleiben in der Firma",
+        "bleibt in der Firma",
+        "verlässt nichts",
+        "nichts verlässt",
+        "nichts Firmennetz verlässt",
+        "keine Abokosten",
+        "keine Abo-Kosten",
+        "keine laufenden Lizenzkosten",
+        "unabhängig vom Internet",
+        "offline",
+        "unabhängig vom Anbieter",
+        "selbst anpassen",
+        "frei anpassbar"
+       ]
+      ]
+     },
+     {
+      "id": "p4",
+      "text": "Lokal – Nachteil: leistungsfähige Hardware (GPU) und eigener Betrieb nötig",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Grafikprozessor",
+        "GPU",
+        "eigener Betrieb",
+        "eigene Server",
+        "eigenen Server",
+        "starke Rechner",
+        "starker Rechner",
+        "teure Technik",
+        "teure Rechner",
+        "teure Server",
+        "teuren Server",
+        "Grafikkarte",
+        "Grafikkarten",
+        "selbst betreiben",
+        "selber betreiben",
+        "selbst warten",
+        "selber warten",
+        "selbst kümmern",
+        "selber kümmern",
+        "Wartungsaufwand",
+        "Fachpersonal",
+        "Know-how",
+        "hohe Anschaffungskosten",
+        "teurer Anschaffung",
+        "hohe Investition",
+        "eigenes Personal",
+        "teuer am Anfang",
+        "Leistungsfähige Rechner",
+        "muss man warten",
+        "leistungsfähige Hardware",
+        "teure Hardware",
+        "starke Hardware",
+        "eigene Hardware nötig",
+        "Hardware kaufen",
+        "Hardware anschaffen",
+        "Hardware selbst",
+        "eigener Hardware",
+        "Betrieb selbst",
+        "Hardware nötig",
+        "Hardware braucht"
+       ]
+      ]
+     },
+     {
+      "id": "p5",
+      "text": "Begründete Empfehlung: wegen vertraulicher Kalkulationen lokal (oder Cloud nur mit Vertrag ohne Trainingsnutzung)",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Empfehlung",
+        "empfehle",
+        "lokale Lösung",
+        "On-Premises",
+        "würde nehmen",
+        "nehme",
+        "würde ich",
+        "ich würde",
+        "rate zu",
+        "rate ich",
+        "empfohlen",
+        "Empfehle",
+        "im Haus nehmen",
+        "lokal weil",
+        "lokal wegen",
+        "Inhouse",
+        "eigene Lösung wegen",
+        "sinnvoller",
+        "besser geeignet",
+        "Entscheidung",
+        "mein Tipp",
+        "meine Wahl",
+        "deshalb lokal",
+        "daher lokal",
+        "fällt die Wahl",
+        "vertraglich",
+        "Vertrag mit Anbieter"
+       ]
+      ]
+     }
+    ]
+   },
+   "erklaerungKurz": "Cloud: schnell startklar, aber die Kalkulationen verlassen das Haus. Lokal: Die Daten bleiben drin, aber Hardware und Betrieb kosten. Bei Vertraulichem spricht viel für lokal.",
+   "erklaerungLang": "Die Entscheidung hängt an den Daten, die hineingehen.\n• Der Cloud-Dienst ist sofort nutzbar und braucht keine eigene Hardware; dafür verlassen die Eingaben das Unternehmen, und die Nutzungsbedingungen zur Trainingsnutzung müssen passen.\n• Die lokale Lösung hält die Daten im Haus, verlangt aber leistungsfähige Hardware, meist mit Grafikprozessoren, und eigenen Betrieb.\nMerke: Je vertraulicher die Eingaben, desto mehr spricht für lokalen Betrieb oder einen Vertrag ohne Trainingsnutzung.",
+   "tipp": "Vergleiche beide Betriebsarten unter denselben Maßstäben, vom Start bis zum Alltag. Stütze deinen Rat auf eine Besonderheit aus der Aufgabe.",
+   "schluesselbegriffe": {
+    "pflicht": [
+     [
+      "Training",
+      "trainier"
+     ],
+     [
+      "Hardware",
+      "Grafikprozessor",
+      "GPU"
+     ],
+     [
+      "verlassen",
+      "beim Anbieter",
+      "Datenabfluss",
+      "außer Haus",
+      "bleiben im eigenen Haus"
+     ]
+    ],
+    "kuer": [
+     "Abo",
+     "Datenschutz",
+     "Vertrag",
+     "schnell",
+     "Betrieb",
+     "vertraulich",
+     "Cloud"
+    ]
+   }
+  },
+  "E21": {
+   "pruefungsteil": "AP2",
+   "wichtigkeit": {
+    "ap1": 0,
+    "ap2": 2,
+    "grund": "ZPA 2024: T2 Z. 1381 Vermaschung"
+   },
+   "modul": "M03",
+   "thema": "Netzwerktopologien",
+   "gebiet": "B2",
+   "typ": "mc",
+   "schwierigkeit": 3,
+   "frage": "Fünf Standortrouter sollen vollständig vermascht werden – jeder mit jedem direkt. Wie viele Verbindungen sind nötig?",
+   "optionen": [
+    "10",
+    "20",
+    "5",
+    "25"
+   ],
+   "loesungIndex": 0,
+   "distraktorErklaerungen": [
+    "",
+    "20 = 5 × 4 zählt jede Verbindung doppelt (A–B und B–A).",
+    "5 Verbindungen ergäben nur einen Ring.",
+    "25 = 5 × 5 würde jeden Router auch mit sich selbst verbinden."
+   ],
+   "erklaerungKurz": "Vollvermaschung: n × (n − 1) ÷ 2 = 5 × 4 ÷ 2 = 10 Verbindungen.",
+   "erklaerungLang": "Die Zahl der Leitungen wächst bei Vollvermaschung schnell.\n• Jeder der n Knoten braucht n − 1 Verbindungen.\n• Jede Leitung verbindet zwei Knoten, wird also halbiert: n × (n − 1) ÷ 2.\n• 5 Knoten → 10, 10 Knoten → 45 Verbindungen.\n• Darum wird in der Praxis oft nur teilvermascht.\nMerke: n × (n − 1) ÷ 2.",
+   "tipp": "Jeder Router braucht eine Leitung zu allen anderen. Bedenke, dass eine Leitung immer zwei Router verbindet und nicht doppelt zählt."
+  },
+  "E22": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 2,
+    "grund": "ZPA 2024: T1-07.04 Zeichnung ppa."
+   },
+   "modul": "M07",
+   "thema": "Aufbauorganisation & Vollmachten",
+   "gebiet": "A5",
+   "typ": "erklaeren",
+   "schwierigkeit": 3,
+   "frage": "Ein Prokurist unterschreibt für die Meyer GmbH mit dem Zusatz ‚Meyer GmbH, ppa. Schmidt‘. Beurteilen Sie die formale Richtigkeit dieser Unterschrift.",
+   "musterloesung": "Die Unterschrift ist formal richtig. Wer als Prokurist zeichnet, hat der Firma seinen Namen mit einem Zusatz beizufügen, der die Prokura andeutet; üblich und anerkannt ist die Abkürzung ‚ppa.‘ für per procura. Die Unterschrift besteht damit aus drei Bestandteilen, die hier alle vorhanden sind: der Firma des Unternehmens, dem Vertretungszusatz und dem eigenen Namen des Prokuristen. Der Zusatz erfüllt einen doppelten Zweck. Zum einen macht er dem Geschäftspartner erkennbar, dass nicht der Unterzeichner persönlich, sondern die Gesellschaft verpflichtet wird; zum anderen zeigt er den Umfang der Vertretungsmacht an, denn die Prokura ist gesetzlich festgelegt und im Umfang nicht wirksam beschränkbar. Zur Abgrenzung: Ein Handlungsbevollmächtigter zeichnet mit ‚i. V.‘ oder ‚i. A.‘, ein Geschäftsführer oder Vorstand als gesetzlicher Vertreter dagegen ohne Vertretungszusatz. Würde Schmidt nur mit seinem Namen ohne Firma und ohne Zusatz unterschreiben, bestünde die Gefahr, dass er persönlich in Anspruch genommen wird. Bei einer Gesamtprokura müsste zusätzlich ein zweiter Prokurist mitzeichnen; aus dem Sachverhalt ergibt sich dafür kein Anhaltspunkt.",
+   "punkteliste": {
+    "punkte": [
+     {
+      "id": "p1",
+      "text": "Beurteilung: Die Unterschrift ist formal richtig",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "richtig",
+        "korrekt",
+        "zulässig",
+        "in Ordnung",
+        "passt so",
+        "das passt",
+        "richtig gemacht",
+        "richtig unterschrieben",
+        "ist gültig",
+        "rechtsgültig",
+        "alles richtig",
+        "stimmt so",
+        "ist okay",
+        "ist ok",
+        "kein Fehler",
+        "fehlerfrei",
+        "rechtswirksam",
+        "so erlaubt",
+        "ordnungsgemäß",
+        "einwandfrei",
+        "formgerecht",
+        "alle Bestandteile vorhanden",
+        "entspricht den Vorschriften",
+        "entspricht dem HGB",
+        "ist wirksam",
+        "alles vorhanden",
+        "alles dran",
+        "in dieser Form gültig",
+        "unterschrieben richtig",
+        "nichts auszusetzen"
+       ]
+      ]
+     },
+     {
+      "id": "p2",
+      "text": "ppa. steht für per procura und kennzeichnet den Prokuristen",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "ppa.",
+        "ppa",
+        "per procura",
+        "zeigt Prokura",
+        "Kürzel Prokura",
+        "Abkürzung Prokura",
+        "bedeutet Prokura",
+        "Prokura erkennbar",
+        "Hinweis auf Prokura",
+        "pp.",
+        "per prokura",
+        "Prokurazusatz",
+        "mit Prokura"
+       ]
+      ]
+     },
+     {
+      "id": "p3",
+      "text": "Bestandteile: Firma, Vertretungszusatz und eigener Name",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Firma",
+        "Name der Gesellschaft",
+        "Gesellschaft",
+        "Firmenname",
+        "Firmennamen",
+        "Unternehmensname",
+        "Name des Unternehmens",
+        "Meyer GmbH"
+       ],
+       [
+        "Zusatz",
+        "Vertretungszusatz",
+        "Name",
+        "Kürzel",
+        "Abkürzung",
+        "Nachname",
+        "Nachnamen",
+        "eigenen Namen",
+        "eigener Name"
+       ]
+      ]
+     },
+     {
+      "id": "p4",
+      "text": "Zweck: erkennbar machen, dass die Gesellschaft verpflichtet wird und wie weit die Vertretungsmacht reicht",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Gesellschaft verpflichtet",
+        "Vertretungsmacht",
+        "Vertretung",
+        "Umfang",
+        "erkennbar",
+        "im Namen der Firma",
+        "im Namen der GmbH",
+        "im Namen des Unternehmens",
+        "in Namen Firma handelt",
+        "handelt für GmbH",
+        "nicht privat",
+        "nicht als Privatperson",
+        "nicht persönlich",
+        "nicht für sich selbst",
+        "nicht für sich",
+        "selbst haften",
+        "haftet Firma",
+        "haftet die GmbH",
+        "Firma gebunden",
+        "GmbH gebunden",
+        "GmbH verpflichtet",
+        "Firma verpflichtet",
+        "vertritt Firma",
+        "vertritt GmbH",
+        "vertreten darf",
+        "Vertreter der Firma",
+        "Geschäftspartner sieht",
+        "Geschäftspartner weiß",
+        "Vertragspartner weiß",
+        "für die Firma",
+        "für die GmbH",
+        "für das Unternehmen",
+        "für die Gesellschaft",
+        "im fremden Namen"
+       ]
+      ]
+     },
+     {
+      "id": "p5",
+      "text": "Abgrenzung: Handlungsbevollmächtigte zeichnen mit i. V. oder i. A.",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "i. V.",
+        "i.V.",
+        "i. A.",
+        "i.A.",
+        "Handlungsbevollmächtigter",
+        "in Vollmacht",
+        "in Vertretung",
+        "Handlungsvollmacht",
+        "Bevollmächtigter",
+        "Bevollmächtigte",
+        "iV",
+        "iA",
+        "Handlungsbevollmächtigte"
+       ]
+      ]
+     }
+    ]
+   },
+   "erklaerungKurz": "Formal richtig: Firma + Vertretungszusatz ‚ppa.‘ + eigener Name. ‚ppa.‘ steht für per procura und ist der Zusatz des Prokuristen; der Handlungsbevollmächtigte zeichnet mit ‚i. V.‘ oder ‚i. A.‘.",
+   "erklaerungLang": "Die Zeichnungszusätze sind ein beliebter Prüfungsstoff, weil sie den Umfang der Vertretungsmacht sichtbar machen.\n• ‚ppa.‘ – per procura, zeichnet der Prokurist. Vertretungsmacht gesetzlich festgelegt und nach außen nicht beschränkbar.\n• ‚i. V.‘ – in Vollmacht, zeichnet der Handlungsbevollmächtigte mit weiterreichender Befugnis.\n• ‚i. A.‘ – im Auftrag, zeichnet, wer nur eine Erklärung überbringt oder eng begrenzt bevollmächtigt ist.\n• Ohne Zusatz zeichnen die gesetzlichen Vertreter: Geschäftsführer der GmbH, Vorstand der AG, der Einzelkaufmann selbst.\n• Der Zusatz schützt auch den Unterzeichner: Wer ohne Firma und ohne Zusatz unterschreibt, riskiert die persönliche Inanspruchnahme.\nMerke: Die Firma sagt, WER verpflichtet wird, der Zusatz sagt, WIE WEIT die Vollmacht reicht.",
+   "tipp": "Prüfe die Bestandteile einzeln: Für wen wird unterschrieben, in welcher Rolle und von wem? Was bedeutet die Abkürzung?",
+   "schluesselbegriffe": {
+    "pflicht": [
+     [
+      "ppa.",
+      "per procura"
+     ],
+     [
+      "richtig",
+      "korrekt",
+      "zulässig"
+     ],
+     [
+      "Firma",
+      "Name der Gesellschaft"
+     ]
+    ],
+    "kuer": [
+     "i. V.",
+     "Vertretungszusatz",
+     "Gesamtprokura",
+     "Prokurist"
+    ]
+   }
+  },
+  "E23": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-04.01 Lastenheft"
+   },
+   "modul": "M04",
+   "thema": "Lastenheft & Pflichtenheft",
+   "gebiet": "A1",
+   "typ": "mehrfach",
+   "schwierigkeit": 2,
+   "frage": "Die Krämer Logistik GmbH erstellt ein Lastenheft für ein neues Lagerverwaltungssystem. Welche Inhalte gehören typischerweise in dieses Lastenheft? (Mehrere Antworten richtig)",
+   "optionen": [
+    "Beschreibung des Ist-Zustands und der Ziele des Vorhabens",
+    "Muss- und Kannanforderungen an die künftige Lösung",
+    "Rahmenbedingungen wie Terminvorgaben und Budgetgrenzen",
+    "Konkrete Servermodelle und deren technische Konfiguration",
+    "Kalkulation und Stundensätze des Auftragnehmers",
+    "Feinkonzept der Datenbanktabellen mit allen Feldern"
+   ],
+   "loesungIndizes": [
+    0,
+    1,
+    2
+   ],
+   "distraktorErklaerungen": [
+    "",
+    "",
+    "",
+    "Servermodelle sind bereits die Lösung (WIE). Sie legt der Auftragnehmer im Pflichtenheft fest.",
+    "Kalkulation und Stundensätze sind Sache des Auftragnehmers. Der Preis steht in seinem Angebot.",
+    "Das Feinkonzept der Tabellen ist technische Umsetzung. Im Lastenheft steht nur, welche Daten gebraucht werden."
+   ],
+   "erklaerungKurz": "Das Lastenheft beschreibt aus Sicht des Auftraggebers, WAS gebraucht wird: Ausgangslage, Ziele, Anforderungen und Rahmenbedingungen. Technik, Kalkulation und Feinkonzept beschreiben das WIE und gehören ins Pflichtenheft bzw. Angebot.",
+   "erklaerungLang": "Ein Lastenheft sammelt die Anforderungen des Auftraggebers, ohne die technische Lösung vorwegzunehmen.\n• Typische Inhalte: Ist-Zustand, Ziele (Soll-Zustand), funktionale und nichtfunktionale Anforderungen.\n• Anforderungen werden nach Muss-, Kann- und Abgrenzungskriterien gegliedert.\n• Rahmenbedingungen wie Termine, Budget und Schnittstellen gehören ebenfalls hinein.\n• Servermodelle, Datenbankfeinkonzept und Kalkulation legt der Auftragnehmer fest – im Pflichtenheft bzw. Angebot.\nMerke: Lastenheft = Anforderungen und Ziele (WAS), keine Lösungstechnik."
+  },
+  "E24": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-03.03 WLAN-Standards"
+   },
+   "modul": "M03",
+   "thema": "WLAN & Übertragungsstandards",
+   "gebiet": "A2",
+   "typ": "mc",
+   "schwierigkeit": 1,
+   "frage": "Welcher WLAN-Standard bietet die höchste theoretische Datenrate?",
+   "optionen": [
+    "IEEE 802.11n",
+    "IEEE 802.11ac",
+    "IEEE 802.11ax",
+    "IEEE 802.11a"
+   ],
+   "loesungIndex": 2,
+   "distraktorErklaerungen": [
+    "802.11n (Wi-Fi 4) schafft bis zu 600 Mbit/s.",
+    "802.11ac (Wi-Fi 5) schafft bis etwa 3,5 Gbit/s und ist damit schneller als 802.11n, aber langsamer als 802.11ax.",
+    "",
+    "802.11a stammt von 1999 und schafft bis zu 54 Mbit/s."
+   ],
+   "erklaerungKurz": "Von den genannten hat Wi-Fi 6 (802.11ax, 2,4/5 GHz) die höchste Rate; 6 GHz kam erst mit Wi-Fi 6E. Aktueller Nachfolger: Wi-Fi 7 (802.11be, seit 2024, bis ca. 46 Gbit/s).",
+   "erklaerungLang": "802.11ax (Wi-Fi 6) ist der modernste der genannten Standards.\n• Theoretisch bis zu ca. 10 Gbit/s Datenrate.\n• Nutzt 2,4 GHz und 5 GHz (als Wi-Fi 6E auch 6 GHz).\n• OFDMA (Orthogonal Frequency Division Multiple Access) sorgt für Effizienz bei vielen gleichzeitigen Geräten.\nMerke: Wi-Fi 6 = 802.11ax, sehr hohe Datenrate und viele Geräte."
+  },
+  "E25": {
+   "pruefungsteil": "AP2",
+   "wichtigkeit": {
+    "ap1": 0,
+    "ap2": 2,
+    "grund": "ZPA 2024: T2-WiSo-01.07"
+   },
+   "modul": "M08",
+   "thema": "Mitbestimmung: JAV & Betriebsrat",
+   "gebiet": "B3",
+   "typ": "freitext",
+   "schwierigkeit": 4,
+   "frage": "Der Betriebsleiter der Henstedter Verpackungswerk GmbH plant, die Arbeitszeit ab April für drei Monate vorübergehend von 38 auf 42 Stunden pro Woche zu erhöhen und die Pausenregelung zu straffen (von 60 auf 45 Minuten täglich). Er informiert den Betriebsrat NACH Veröffentlichung in der Betriebszeitung. Ist das rechtlich zulässig? Was sind die Folgen?",
+   "musterloesung": "Nein, das ist NICHT zulässig. Dies ist ein Mitbestimmungsrecht des Betriebsrats: (1) MITBESTIMMUNG: Nach § 87 Abs. 1 Nr. 2 BetrVG (Beginn und Ende der täglichen Arbeitszeit einschließlich der Pausen) und Nr. 3 BetrVG (vorübergehende Verlängerung der betriebsüblichen Arbeitszeit) hat der Betriebsrat mitzubestimmen: (a) die vorübergehende Verlängerung der Arbeitszeit (hier: drei Monate 42 statt 38 Stunden), (b) Pausen und deren Lage (hier: Reduktion von 60 auf 45 Minuten). (2) PROZESS: Der Arbeitgeber braucht VOR der Umsetzung die Zustimmung des Betriebsrats – eine bloße Anhörung oder eine Nachricht NACH der Bekanntgabe genügt nicht. Kann keine Einigung erzielt werden, läuft ein Einigungsstellenverfahren. (3) FOLGE: Ohne Zustimmung des Betriebsrats oder Spruch der Einigungsstelle ist die geplante Änderung UNWIRKSAM. Die Arbeitszeit bleibt bei 38 Stunden, die Pausen bei 60 Minuten. Der Betriebsleiter kann nicht einfach eine Betriebszeitung verteilen und damit die Änderung durchsetzen.",
+   "erklaerungKurz": "§ 87 Abs. 1 BetrVG: Arbeitszeit-Regelung ist echte Mitbestimmung. Arbeitgeber braucht Betriebsrat-Zustimmung VORHER. Änderung ohne Mitbestimmung ist unwirksam.",
+   "erklaerungLang": "Arbeitszeit und Pausen unterliegen der ECHTEN Mitbestimmung – der Arbeitgeber kann nicht allein entscheiden.\n• Schutzbereich des § 87 Abs. 1 BetrVG: Der Betriebsrat hat Mitspracherecht in Fragen der sozialen Angelegenheiten (BetrVG = Betriebsverfassungsgesetz).\n• Nr. 2 erfasst Beginn und Ende der täglichen Arbeitszeit EINSCHLIESSLICH der Pausen sowie die Verteilung der Arbeitszeit auf die Wochentage.\n• Nr. 3 erfasst die vorübergehende Verkürzung oder Verlängerung der betriebsüblichen Arbeitszeit – eine DAUERHAFTE Änderung der Wochenstundenzahl ist dagegen Sache des Arbeits- bzw. Tarifvertrags.\n• Nr. 7 erfasst Regelungen zur Verhütung von Arbeitsunfällen und zum Gesundheitsschutz.\n• Das ist ECHTE, paritätische Mitbestimmung, nicht nur Anhörung: Der Arbeitgeber muss mit dem Betriebsrat verhandeln, eine Einigung ist erforderlich.\n• Einigungsstelle: Kommt keine Einigung zustande, wird eine Einigungsstelle angerufen (Arbeitgeber + Betriebsrat + neutraler Dritter); sie trifft die endgültige Entscheidung.\n• Verletzung: Ändert der Arbeitgeber ohne Mitbestimmung – wie hier per Ankündigung ohne Verhandlung –, ist die Änderung UNWIRKSAM; die alten Bedingungen (38 h, 60 min Pause) gelten weiter, und einzelne Arbeitnehmer können dagegen vorgehen.\nMerke: Eine Betriebszeitungs-Ankündigung ersetzt keine Verhandlung – der Betriebsrat kann blockieren, bis eine echte Einigung gefunden ist.",
+   "tipp": "Gehört das Thema zu den sozialen Angelegenheiten? Frage dann: Wann muss der Betriebsrat beteiligt werden, und was gilt sonst?",
+   "schluesselbegriffe": {
+    "pflicht": [
+     [
+      "§ 87",
+      "Mitbestimmung",
+      "mitzubestimmen",
+      "Mitbestimmungsrecht",
+      "Mitbestimmungsrechte",
+      "mitbestimmungspflichtig",
+      "mitbestimmen",
+      "mitbestimmt",
+      "mitentscheiden",
+      "mitzuentscheiden",
+      "Mitspracherecht",
+      "mitreden",
+      "Mitsprache",
+      "muss zustimmen",
+      "muss vorher zustimmen",
+      "zustimmen muss",
+      "ohne Zustimmung",
+      "ohne die Zustimmung",
+      "zustimmungspflichtig"
+     ],
+     [
+      "vorher",
+      "vorab",
+      "im Voraus",
+      "davor",
+      "zuerst",
+      "erst fragen",
+      "erst gefragt",
+      "rechtzeitig",
+      "frühzeitig",
+      "bevor",
+      "vor der Umsetzung",
+      "vor der Veröffentlichung",
+      "zu spät",
+      "Zustimmung",
+      "zustimmen",
+      "zustimmt",
+      "zugestimmt",
+      "Einverständnis",
+      "Einigung",
+      "nicht nur informieren",
+      "nicht nur informiert",
+      "nur informieren reicht nicht",
+      "Informieren reicht nicht",
+      "informieren genügt nicht"
+     ],
+     [
+      "unwirksam",
+      "nicht wirksam",
+      "ungültig",
+      "nicht gültig",
+      "gilt nicht",
+      "gelten nicht",
+      "nicht bindend",
+      "Einigungsstelle",
+      "Einigungsstellenverfahren",
+      "Arbeitsgericht",
+      "Gericht",
+      "klagen",
+      "Unterlassung",
+      "stoppen",
+      "gestoppt",
+      "zurücknehmen",
+      "zurückgenommen",
+      "rückgängig",
+      "nicht umsetzen",
+      "nicht umgesetzt",
+      "nicht durchsetzen",
+      "nicht in Kraft",
+      "nicht einführen",
+      "nicht befolgen",
+      "nicht daran halten",
+      "müssen nicht länger",
+      "nicht rechtskräftig",
+      "bleiben bei 38",
+      "bleibt bei",
+      "alte Regelung",
+      "alten Regelung",
+      "alte Arbeitszeit",
+      "bisherige Regelung",
+      "bisherigen",
+      "ist nichtig",
+      "sind nichtig",
+      "und nichtig"
+     ]
+    ],
+    "kuer": [
+     "BetrVG",
+     "Arbeitszeit",
+     "Pausen",
+     "nachträglich"
+    ]
+   }
+  },
+  "E26": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-01.01 Reflektionsmethoden"
+   },
+   "modul": "M01",
+   "thema": "Teambildung & Reflexion",
+   "gebiet": "A1",
+   "typ": "erklaeren",
+   "schwierigkeit": 1,
+   "frage": "Erkläre den Begriff: Retrospektive",
+   "musterloesung": "Eine Retrospektive (kurz: Retro) ist ein Reflexions-Meeting am Ende einer Arbeitsphase (z. B. nach einem 2-Wochen-Sprint in Scrum), in dem das Team gemeinsam überprüft: (1) Was lief gut? (2) Was könnte besser laufen? (3) Was tun wir konkret anders nächstes Mal? Oft wird ein strukturiertes Format verwendet: ‚Start–Stop–Continue‘: Was sollen wir STARTEN (Neue Praktiken), was STOPPEN (funktioniert nicht), was FORTSETZEN (funktioniert)? Ziel: Kontinuierliche Verbesserung des Prozesses und der Zusammenarbeit.",
+   "punkteliste": {
+    "punkte": [
+     {
+      "id": "p1",
+      "text": "Reflexionsmeeting am Ende einer Arbeitsphase bzw. eines Sprints",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Reflexion",
+        "Rückblick",
+        "zurückschaut",
+        "überprüft",
+        "Meeting",
+        "reflektiert",
+        "Team trifft sich",
+        "regelmäßiges Treffen",
+        "Treffen am Ende",
+        "Treffen nach dem",
+        "Besprechung",
+        "setzt sich zusammen",
+        "hockt sich zusammen",
+        "Ende des Sprints",
+        "Ende vom Sprint",
+        "Ende eines Sprints",
+        "nach dem Sprint",
+        "nach jedem Sprint",
+        "Sprintende",
+        "rückblickend",
+        "zurückblicken",
+        "zurückblickt",
+        "Rückschau",
+        "reflektieren"
+       ]
+      ]
+     },
+     {
+      "id": "p2",
+      "text": "Leitfragen: was gut lief, was besser laufen kann",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "gut",
+        "besser",
+        "anders",
+        "Verbesserungen",
+        "Probleme",
+        "schlecht",
+        "geklappt",
+        "klappt",
+        "nervt",
+        "lief schief",
+        "positiv",
+        "negativ",
+        "wie es lief",
+        "wie lief",
+        "funktioniert hat"
+       ]
+      ]
+     },
+     {
+      "id": "p4",
+      "text": "Ziel: kontinuierliche Verbesserung von Prozess und Zusammenarbeit",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Verbesserung",
+        "verbessern",
+        "Prozess",
+        "Zusammenarbeit",
+        "anders machen",
+        "anders macht",
+        "beim nächsten Mal",
+        "nächstes Mal",
+        "optimieren",
+        "besser werden",
+        "besser machen",
+        "Maßnahmen",
+        "Arbeitsweise"
+       ]
+      ]
+     }
+    ]
+   },
+   "erklaerungKurz": "Retrospektive ist die strukturierte Reflexion nach einer Phase, um Prozesse zu verbessern.",
+   "erklaerungLang": "Im agilen Projektmanagement ist die Retrospektive zentral – sie fragt nicht „Haben wir die Features geschafft?“, sondern „Wie gut war unser PROZESS?“.\n• Start: „Wir wollen täglich 30 Minuten Sync statt E-Mail-Austausch.“\n• Stop: „Wir speichern Anforderungen nicht mehr im Wiki – alles ist in Tickets.“\n• Continue: „Die tägliche Standup-Runde bleibt (funktioniert).“\n• Oft moderiert der Scrum Master, damit die Retro psychologisch sicher ist (keine Schuldzuweisungen).\nMerke: Fokus auf den Prozess und auf Verbesserung, nicht auf Schuld.",
+   "schluesselbegriffe": {
+    "pflicht": [
+     [
+      "Retrospektive",
+      "Retro"
+     ],
+     [
+      "Reflexion",
+      "Reflexions-Meeting",
+      "überprüft",
+      "zurückschaut"
+     ],
+     [
+      "Verbesserung",
+      "kontinuierliche Verbesserung"
+     ]
+    ],
+    "kuer": [
+     "Sprint",
+     "Team",
+     "Scrum",
+     "Start-Stop-Continue"
+    ]
+   }
+  },
+  "E27": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-03.03 RAM"
+   },
+   "modul": "M03",
+   "thema": "Hardware-Komponenten",
+   "gebiet": "A2",
+   "typ": "mc",
+   "schwierigkeit": 3,
+   "frage": "Ein Büro-Laptop mit 8 GB RAM wird mit einer Anwendung benutzt, die 10 GB Speicher benötigt. Was passiert?",
+   "optionen": [
+    "Das System lädt die Anwendung gar nicht erst und meldet einen Speicherfehler.",
+    "Das Betriebssystem lagert Teile in die SSD aus; durch das Swapping sinkt die Leistung deutlich.",
+    "Die Anwendung lagert sich selbst aus und läuft mit reduziertem Funktionsumfang weiter.",
+    "Das Betriebssystem stellt den Grafikspeicher der Anwendung als Arbeitsspeicher bereit."
+   ],
+   "loesungIndex": 1,
+   "distraktorErklaerungen": [
+    "Das System wird nicht sofort das Programm ablehnen; es versucht, über das Swap-Memory auszuweichen.",
+    "",
+    "Anwendungen schalten nicht selbst in einen reduzierten Funktionsumfang; das Betriebssystem lagert stattdessen Speicherseiten aus.",
+    "Grafikspeicher lässt sich nicht als Arbeitsspeicher für Anwendungen umwidmen; fehlt RAM, wird auf den Massenspeicher ausgelagert."
+   ],
+   "erklaerungKurz": "Wenn RAM zu knapp ist, nutzt das Betriebssystem virtuellen Speicher (Paging/Swapping) auf der SSD; dies ist sehr langsam.",
+   "erklaerungLang": "Reicht der physische RAM nicht, lagert das Betriebssystem seltener genutzte Speicherseiten auf Festplatte/SSD aus (Swapping/Paging).\n• Das sichert die Stabilität, ist aber extrem langsam: SSD ist 100−1.000× langsamer als RAM.\n• Das System wird träge, die Festplattenzugriffe nehmen zu.\n• Lösung: RAM-Upgrade oder ein Programm mit weniger Speicherbedarf.\nMerke: Im Beispiel sollte der Laptop 16 GB RAM haben.",
+   "tipp": "Überlege, wie Speicher verwaltet wird, wenn Programme mehr davon anfordern, als eingebaut ist."
+  },
+  "E28": {
+   "pruefungsteil": "AP2",
+   "wichtigkeit": {
+    "ap1": 0,
+    "ap2": 3,
+    "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
+   },
+   "modul": "M06",
+   "thema": "IDS/IPS",
+   "gebiet": "B2",
+   "typ": "mehrfach",
+   "schwierigkeit": 3,
+   "frage": "Welche Aussagen zu IDS und IPS treffen zu? (Mehrere Antworten richtig)",
+   "optionen": [
+    "Ein IPS kann Verbindungen selbstständig unterbrechen",
+    "Ein IDS ergänzt die Firewall, ersetzt sie aber nicht",
+    "Signaturen eines IDS müssen regelmäßig aktualisiert werden",
+    "Ein IDS verhindert Angriffe, indem es Pakete selbst verwirft",
+    "Ein IPS verschlüsselt den Datenverkehr zwischen zwei Standorten",
+    "Mit einem IDS ist ein Virenschutz auf den Clients überflüssig"
+   ],
+   "loesungIndizes": [
+    0,
+    1,
+    2
+   ],
+   "distraktorErklaerungen": [
+    "",
+    "",
+    "",
+    "Ein IDS erkennt und meldet nur. Pakete verwerfen kann das IPS.",
+    "Den Verkehr zwischen zwei Standorten verschlüsselt ein VPN. Ein IPS prüft Verkehr und blockiert Angriffe.",
+    "Ein IDS meldet Auffälligkeiten, entfernt aber keine Schadsoftware auf dem Client. Beide Systeme ergänzen sich."
+   ],
+   "erklaerungKurz": "Ein IPS greift ein, ein IDS meldet nur. Beide ergänzen Firewall und Virenschutz, ersetzen sie aber nicht; Signaturen brauchen Updates. Verschlüsselung leistet ein VPN.",
+   "erklaerungLang": "IDS und IPS sind Bausteine eines mehrstufigen Schutzes (Defense in Depth).\n• IPS: blockiert erkannte Angriffe selbst.\n• IDS: erkennt und meldet, verwirft selbst keine Pakete.\n• Signaturbasierte Erkennung braucht aktuelle Muster.\n• Firewall, Virenschutz und VPN bleiben nötig – jedes deckt andere Risiken ab.\nMerke: mehrere Schutzschichten statt einer.",
+   "tipp": "Die Buchstaben D und P stehen für Detection und Prevention. Prüfe jede Aussage daran und achte auf Aufgaben, die andere Systeme haben."
+  }
+ },
+ "aufloesung": "RTAxCU0wNi05OTkJRkVITEVSOiBaMDU3OiA2IFRCIHVuZCA0IFRCIHN0aW1tZW47IDIgUGFyaXTDpHRzYmzDtmNrZSB3dXJkZW4gYWJnZWxlaG50CkUwMglNMDYtOTk3CUZFSExFUjogWjA1NzogTMO2c3VuZyBzdGltbXQ7IFZvbGxiYWNrdXAsIGRpZmZlcmVudGllbGxlIFNpY2hlcnVuZyB1bmQgZW5nbGlzY2hlIE5hbWVuIHd1cmRlbiBhYmdlbGVobnQKRTAzCU0wNi0wNDIJZ3V0CkUwNAlNMDgtMzM4CUZFSExFUjogWjAxODogTMO2c3VuZyBzdGltbXQgKMKnwqcgMTgsIDE5IEhHQik7IOKAnnTDpHVzY2h0IMO8YmVyIGRpZSBQcmVpc2XigJwgd2lyZCBqZXR6dCBlcmthbm50CkUwNQlNMDctNjA4CUZFSExFUjogWjAxNjogTGVpdGJpbGQgYXVzIFF1YWxpdMOkdCB1bmQgVmVyYW50d29ydHVuZyB6w6RobHQgamV0enQgYXVjaCBvaG5lIGRhcyBXb3J0IFdlcnRlCkUwNglNMDgtMDEyCWd1dApFMDcJTTA0LTU3OAlGRUhMRVI6IFowNjk6IEzDtnN1bmcgc3RpbW10OyBOZXR6IHZvbiBWTEFOIDIwIHVuZCBESENQLVNlcnZlciBkZXIgRmlybWEgZmVobHRlbiBpbiBkZXIgRnJhZ2UKRTA4CU0wNC0yMTIJRkVITEVSOiBaMDEwOiBLZXJucHVua3Qg4oCeUmF1dGUgYW0gRW5kZSBkZXMgR2FuemVu4oCcIHdhciBuaWNodCBnZWZyYWd0IHVuZCBpc3QgZ2VzdHJpY2hlbjsgTMO2c3VuZyBzdGltbXQKRTA5CU0wNC0wNjUJZ3V0CkUxMAlNMDEtNzc0CWd1dApFMTEJTTAzLTYxNAlGRUhMRVI6IFowMzQ6IEzDtnN1bmcgc3RpbW10OyBmYWxzY2hlIEFudHdvcnQg4oCeZG9wcGVsdCBzbyBob2hl4oCcIHdhciB2ZXJ0cmV0YmFyLCBqZXR6dCDigJ5oYWxiIHNvIGdyb8OfZeKAnApFMTIJTTA2LTk4OQlGRUhMRVI6IFowNTc6IDQsNCBHQiBzdGltbXQ7IFJlY2hudW5nIGplIFdvY2hlIHVuZCBSZWNobnVuZyBpbiBHQiBicmFjaHRlbiB6dSB3ZW5pZyBQdW5rdGUKRTEzCU0wNi0zMDUJRkVITEVSOiBaMDE0OiDigJ5BdXRoZW50aXppdMOkdOKAnCB1bmQg4oCeSW50ZWdyaXTDpHTigJwgYXVzIGRlciBGcmFnZSBicmluZ2VuIGFsbGVpbiBrZWluZSBQdW5rdGUgbWVocgpFMTQJTTA3LTExNQlGRUhMRVI6IFowMTY6IMOcYmxpY2hlIEdlc2FtdHVydGVpbGUgdW5kIOKAnjQ4LjAwMCBzdGF0dCA1MC4wMDAgRXVyb+KAnCB3ZXJkZW4gamV0enQgZXJrYW5udApFMTUJTTAzLTIwMwlGRUhMRVI6IFowMDc6IEzDtnN1bmcgc3RpbW10OyBPcHRpb25lbiBuYW5udGVuIHNlbGJzdCwgd2FydW0gc2llIGF1c3NjaGVpZGVuLCBqZXR6dCBuZXV0cmFsCkUxNglNMDEtOTU1CUZFSExFUjogWjAyNDogTMO2c3VuZyBzdGltbXQ7IOKAnlN0YXJ0dGVybWlu4oCcLCDigJ5aZWl04oCcLCDigJ5CZWdpbm7igJwgdW5kIOKAnkdQ4oCcIHd1cmRlbiBhYmdlbGVobnQsIHrDpGhsZW4gamV0enQKRTE3CU0wNC0xMzQJZ3V0CkUxOAlNMDMtMTIwCWd1dApFMTkJTTA2LTEwNwlndXQKRTIwCU0wNC0yMjkJRkVITEVSOiBaMDEwOiBGcmFnZXRleHQgYnJhY2h0ZSBkcmVpIFB1bmt0ZSwgamV0enQgZWluZW47IEzDtnN1bmcgc3RpbW10CkUyMQlNMDMtMDMzCWd1dApFMjIJTTA3LTQwOAlGRUhMRVI6IFowMTY6IFp3ZWNrIHVuZCBBYmdyZW56dW5nIGkuIFYuIHdhcmVuIG5pY2h0IGdlZnJhZ3QgdW5kIHNpbmQgZ2VzdHJpY2hlbjsgTMO2c3VuZyBzdGltbXQKRTIzCU0wNC0wMjcJZ3V0CkUyNAlNMDMtMDEzCWd1dApFMjUJTTA4LTYwNglndXQKRTI2CU0wMS0yMDQJZ3V0CkUyNwlNMDMtMTA2CWd1dApFMjgJTTA2LTA0MwlndXQ="
+}

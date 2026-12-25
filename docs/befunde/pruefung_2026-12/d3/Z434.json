@@ -1,0 +1,364 @@
+{
+ "M05-006": {
+  "blind": "Lücke 1: Plan; Lücke 2: Do; Lücke 3: Check; Lücke 4: Act",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M05-008": {
+  "blind": "Option 1: 'Zertifizierung ist ein formales Verfahren, bei dem eine akkreditierte externe Stelle prüft ...'",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Eine akkreditierte externe Stelle auditiert nach ISO 9001, das Zertifikat gilt drei Jahre und wird durch jährliche Überwachungsaudits bestätigt.",
+   "Falsch: Eine Selbstbescheinigung ist keine Zertifizierung, und ISO 9000 beschreibt nur Grundlagen und Begriffe, die Anforderungen stehen in ISO 9001.",
+   "Falsch: Die Prüfung führen externe Auditoren durch, ein jährlicher vollständiger Neuantrag bei der Kammer ist nicht vorgesehen.",
+   "Falsch: Das Zertifikat gilt nicht fünf Jahre ohne Nachweise, sondern drei Jahre mit regelmäßigen jährlichen Überwachungsaudits."
+  ],
+  "grund": ""
+ },
+ "M05-010": {
+  "blind": "Option 1: 'KVP ... ist ein systematischer Prozess, bei dem Mitarbeiter regelmäßig kleine, nachhaltige Verbesserungen einbringen ...'",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: KVP lebt von vielen kleinen, dauerhaften Verbesserungen, an denen die Mitarbeiter im Arbeitsalltag fortlaufend beteiligt sind.",
+   "Falsch: Eine jährliche Planung von oben nach unten ist weder fortlaufend noch bindet sie die Mitarbeiter unmittelbar ein.",
+   "Falsch: Pauschale jährliche Kürzungen sind ein Sparprogramm und zielen nicht auf die Verbesserung von Prozessen und Qualität.",
+   "Falsch: Reines Sammeln und Melden von Fehlern ohne abgeleitete Maßnahmen führt zu keiner Verbesserung und ist daher kein KVP."
+  ],
+  "grund": ""
+ },
+ "M05-102": {
+  "blind": "Option 1: 'Qualitätskosten gliedern sich in Fehlerverhütungskosten, Prüfkosten und Fehlerkosten ...'",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Die Einteilung in Fehlerverhütungs-, Prüf- und Fehlerkosten entspricht der üblichen Gliederung, und Vorbeugen ist meist günstiger als Nachbessern.",
+   "Falsch: Auch fachkundige Monteure machen Fehler, deshalb sind Fehlerkosten nicht vernachlässigbar und Prüfungen weiterhin nötig.",
+   "Falsch: Neben den Prüfkosten zählen Verhütungs- und Fehlerkosten dazu, und weniger Prüfungen können die Fehlerkosten sogar erhöhen.",
+   "Falsch: Reparaturen beim Kunden sind in der Regel deutlich teurer als Vorbeugung und schaden zusätzlich dem Ruf des Betriebs."
+  ],
+  "grund": ""
+ },
+ "M05-104": {
+  "blind": "Option 1: 'Verifizierung prüft, ob ... den Spezifikationen entspricht ... Validierung prüft, ob das richtige Produkt für den Zweck des Kunden gebaut wurde ...'",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Verifizierung fragt, ob richtig gebaut wurde, Validierung fragt, ob das Richtige für den Bedarf des Kunden gebaut wurde.",
+   "Falsch: Der Unterschied liegt in der Fragestellung und nicht nur im Zeitpunkt, denn die Validierung prüft die Eignung für den Verwendungszweck.",
+   "Falsch: Auch bei Hardware kann ein datenblattkonformes Gerät am Bedarf vorbeigehen, deshalb ist Validierung dort ebenfalls sinnvoll.",
+   "Falsch: Validierung entfällt nicht einfach, sie erfolgt etwa durch Abnahmetests oder Pilotbetrieb schon vor oder bei der Übergabe."
+  ],
+  "grund": ""
+ },
+ "M05-105": {
+  "blind": "Lösung Option 1; Menge und Gleichartigkeit standen nur in den Antworten, jetzt in der Frage",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Stichproben sind bei vielen gleichartigen Einheiten wirtschaftlich, während kritische oder fehleranfällige Objekte vollständig geprüft werden.",
+   "Falsch: Gleicher Aufbau garantiert keine gleichen Ergebnisse, und besonders kritische Arbeitsplätze verlangen gerade eine vollständige Prüfung.",
+   "Falsch: Vollprüfung ist nicht grundsätzlich vorzuziehen, und Stichproben sind keineswegs auf Messgeräte und Verbrauchsmaterial beschränkt.",
+   "Falsch: Neben dem Budget sind vor allem Kritikalität, Fehlerrisiko und Stückzahl für die Wahl des Prüfumfangs entscheidend."
+  ],
+  "grund": ""
+ },
+ "M05-106": {
+  "blind": "Lücke 1: Check; Lücke 2: Act",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M05-107": {
+  "blind": "Lücke 1: Prüfers; Lücke 2: Freigabe",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M05-111": {
+  "blind": "Option 1: 'Unzulässig, weil ein Zertifikat in der Regel drei Jahre gilt und jährliche Überwachungsaudits voraussetzt ...'",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Nach vier Jahren ist die dreijährige Gültigkeit abgelaufen und die Überwachungsaudits fehlen, die Werbung führt daher in die Irre.",
+   "Falsch: Ein ISO-9001-Zertifikat ist befristet und gilt nicht unbegrenzt, nur weil es einmal rechtmäßig erteilt wurde.",
+   "Falsch: Überwachungsaudits sind Pflicht für den Erhalt des Zertifikats, und nach Ablauf der Laufzeit braucht es keinen ausdrücklichen Entzug.",
+   "Falsch: Die Laufzeit beträgt drei und nicht fünf Jahre, und Überwachungsaudits finden jährlich unabhängig von Prozessänderungen statt."
+  ],
+  "grund": ""
+ },
+ "M05-112": {
+  "blind": "Option 1: 'Er taugt nicht, weil ein Qualitätsmanagementsystem an seiner Wirkung gemessen wird ...'",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Entscheidend ist die Wirksamkeit, also Kundenzufriedenheit, sinkende Fehlerzahlen und Verbesserung, was auch das Audit untersucht.",
+   "Falsch: Die Menge der Verfahrensanweisungen sagt nichts über Reifegrad oder Wirkung aus, auch wenn sie leicht zu zählen ist.",
+   "Falsch: Der Maßstab ist zwar ungeeignet, doch Qualität lässt sich durchaus mit Kennzahlen messen und in Audits prüfen.",
+   "Falsch: ISO 9001:2015 verlangt dokumentierte Information, aber nicht für jeden wichtigen Prozess eine ausformulierte Verfahrensanweisung."
+  ],
+  "grund": ""
+ },
+ "M05-121": {
+  "blind": "Der Einrichtungsablauf ist stabil und gleichbleibend (Option 1).",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Eine Stichprobe lässt nur dann auf alle Geräte schließen, wenn sie aus einem stabilen, gleichbleibenden Prozess stammen.",
+   "Falsch: Bei täglich neuen 80 Notebooks bestätigt ein Wechsel der Auswahl nie jedes Gerät, und ungeprüfte Geräte gelten nicht als fehlerfrei.",
+   "Falsch: Gerade bei hohem Risiko kann eine Stichprobe Fehler übersehen, weshalb dort eher vollständig geprüft wird.",
+   "Falsch: Ein größerer Prüfumfang findet allenfalls mehr Fehler, er beseitigt aber nicht ihre Ursache im Einrichtungsablauf."
+  ],
+  "grund": ""
+ },
+ "M05-122": {
+  "blind": "Die Erstlösungsquote liegt seit drei Monaten bei 71 %, vorher 52 % (Option 1).",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Die Angabe misst genau die Zielgröße, liegt über den geforderten 65 % und zeigt den Vergleich zum vorherigen Stand.",
+   "Falsch: Freigabe und Aushändigung der Verfahrensanweisung belegen nur die Einführung, nicht die Wirkung des Prozesses.",
+   "Falsch: Eine bestandene Schulung weist Kompetenz nach, sagt aber nichts darüber, ob Störungen beim ersten Kontakt gelöst werden.",
+   "Falsch: Mehr angelegte und dokumentierte Tickets sind kein Maß für die Lösungsquote beim ersten Kontakt."
+  ],
+  "grund": ""
+ },
+ "M05-123": {
+  "blind": "Richtig sind Option 1 (Formular ergänzen und als verbindliche Vorlage festlegen) und Option 2 (nächsten PDCA-Zyklus anstoßen).",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: In der Act-Phase wird die Verbesserung aus der Ursachenanalyse umgesetzt und als neuer Standard verbindlich festgelegt.",
+   "Richtig: Da 80 % das Ziel von 95 % verfehlen, führt die Act-Phase in einen neuen Zyklus mit erneuter Planung.",
+   "Falsch: Das erstmalige Erheben und Vergleichen mit dem Ziel ist die Check-Phase, und diese Messung ist bereits erfolgt.",
+   "Falsch: Solange das Ziel von 95 % nicht erreicht ist, wird der Zyklus nicht abgeschlossen, auch wenn eine Verbesserung vorliegt.",
+   "Falsch: Der kontinuierliche Verbesserungsprozess lebt von Vorschlägen aller Mitarbeitenden und ist nicht allein Sache der QM-Leitung."
+  ],
+  "grund": ""
+ },
+ "M05-125": {
+  "blind": "Er reicht einen Verbesserungsvorschlag ein, den Prüfpunkt in die Vorlage aufzunehmen (Option 1).",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: KVP bedeutet, erkannte Schwächen als Vorschlag einzubringen und die Vorlage dauerhaft zu verbessern.",
+   "Falsch: Verbesserungen dürfen jederzeit intern angestoßen werden und hängen nicht von externen Auditoren ab.",
+   "Falsch: Das Weglassen eines notwendigen Prüfpunkts verschlechtert die Prüfung und lässt die Lücke in der Vorlage bestehen.",
+   "Falsch: Der kontinuierliche Verbesserungsprozess ist laufend und an keinen dreijährigen Zertifizierungsrhythmus gebunden."
+  ],
+  "grund": ""
+ },
+ "M05-204": {
+  "blind": "Jeder Arbeitsplatz muss separat nachvollziehbar dokumentiert sein (Option 1).",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Für elf Plätze fehlt jeder Beleg, wann was mit welchem Ergebnis geprüft wurde, das zählt bei Garantie und Audit.",
+   "Falsch: Der Fehler liegt im fehlenden Qualitätsnachweis und nicht darin, dass Protokolle angeblich keine Kosten verursachen.",
+   "Falsch: Die Gültigkeit eines Testprotokolls setzt nicht voraus, dass statt des Technikers allein der Kunde unterschreibt.",
+   "Falsch: Ein ungeprüfter Rest macht den ersten geprüften Arbeitsplatz nicht automatisch fehlerhaft oder sein Protokoll ungültig."
+  ],
+  "grund": ""
+ },
+ "M05-300": {
+  "blind": "Unzulässig, weil eigene geschulte Mitarbeiter auditieren dürfen, aber nicht den eigenen Bereich (Option 1).",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Auditoren müssen objektiv und unparteiisch sein und dürfen deshalb nicht ihre eigene Arbeit prüfen.",
+   "Falsch: Auch im internen Audit verlangt ISO 9001 Objektivität und Unparteilichkeit, Fachkunde ersetzt diese nicht.",
+   "Falsch: Interne Audits führt die Organisation selbst oder in ihrem Auftrag durch, eine Zertifizierungsstelle ist dafür nicht nötig.",
+   "Falsch: Eine schriftliche Anordnung der Geschäftsführung kann die fehlende Unabhängigkeit des Auditors nicht ersetzen."
+  ],
+  "grund": ""
+ },
+ "M05-309": {
+  "blind": "Interne Audits zur Vorbereitung, Zertifikat nach externem Audit einer akkreditierten Stelle (Option 1).",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Interne Audits decken als Selbstbewertung Schwachstellen auf, und das Zertifikat folgt erst auf das externe Audit.",
+   "Falsch: Aus internen Prüfberichten allein entsteht kein Zertifikat, dafür ist eine unabhängige externe Stelle erforderlich.",
+   "Falsch: Interne Audits werden von ISO 9001 ausdrücklich gefordert und liefern wichtige Erkenntnisse für Verbesserungen.",
+   "Falsch: ISO 9001 schreibt kein Quartalsintervall vor, und das externe Audit ist für das Zertifikat zwingend."
+  ],
+  "grund": ""
+ },
+ "M05-310": {
+  "blind": "Lücke 1: Verifizierung; Lücke 2: Validierung; Lücke 3: technisch korrektes.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M05-312": {
+  "blind": "Die Verdopplung sichert ab, behebt aber nichts; Ursache im Prozess suchen (Option 1).",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Gehäufte Fehler deuten auf eine Prozessursache, die gefunden und abgestellt werden muss, statt nur mehr zu prüfen.",
+   "Falsch: Mehr Prüfen kann zwar mehr Defekte abfangen, senkt aber die Fehlerentstehung nicht und lässt den Prozess nicht von selbst einpendeln.",
+   "Falsch: Eine seit zwei Wochen anhaltende Häufung ist ein Warnsignal und darf nicht als normale Streuung abgetan werden.",
+   "Falsch: Eine zwingende Vollprüfung schon beim ersten Stichprobenfehler ist nicht allgemein vorgeschrieben."
+  ],
+  "grund": ""
+ },
+ "M05-601": {
+  "blind": "Qualitätssicherung: Überprüfung bestehender Prozesse auf Einhaltung (Option 1).",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Ein Audit, das die Einhaltung bestehender Prozesse prüft und Abweichungen festhält, wird der Qualitätssicherung zugeordnet.",
+   "Falsch: Bei der Qualitätsplanung werden Ziele und Maßnahmen festgelegt, hier wird dagegen bereits Bestehendes geprüft.",
+   "Falsch: Der Auditor notiert nur Abweichungen und leitet noch keine neuen Optimierungen als Verbesserung daraus ab.",
+   "Falsch: Qualitätslenkung greift während der Durchführung korrigierend ein, der Auditor passt hier jedoch keine Maßnahmen an."
+  ],
+  "grund": ""
+ },
+ "M05-701": {
+  "blind": "Zone Act (Kasten unten links)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M05-702": {
+  "blind": "Schweißerschulung 6.400 Euro = Fehlerverhütungskosten; Wareneingangskontrolle 52.000 Euro = Prüfkosten; Ausschuss 9.800 Euro = Interne Fehlerkosten; Nacharbeit 22 Stunden = Interne Fehlerkosten; Garantie-Reparaturen 31.000 Euro = Externe Fehlerkosten; Rückruf 145.000 Euro = Externe Fehlerkosten",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M05-704": {
+  "blind": "Testfall-Nummer und Bezeichnung; Datum und Tester; Soll und Ist; Testumgebung",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Ohne Nummer und Bezeichnung lässt sich das Ergebnis keinem Testfall eindeutig zuordnen.",
+   "Richtig: Datum und Name des Testers machen den Durchlauf nachvollziehbar und ermöglichen Rückfragen.",
+   "Richtig: Der Vergleich von Soll und Ist ist der Kern des Protokolls und begründet die Bewertung.",
+   "Falsch: Projektkosten und Stundensätze gehören in die Kalkulation bzw. das Controlling, nicht in den Testnachweis.",
+   "Richtig: Die Testumgebung mit Betriebssystem und Version ist nötig, um Fehler reproduzieren zu können.",
+   "Falsch: Lizenzschlüssel sind vertrauliche Daten und haben für die Nachvollziehbarkeit eines Tests keinen Nutzen."
+  ],
+  "grund": ""
+ },
+ "M05-770": {
+  "blind": "Das Testprotokoll gehört zur Check-Phase; in Act werden daraus Maßnahmen des KVP abgeleitet (Option 1)",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Das Protokoll liefert in der Check-Phase den Soll-Ist-Vergleich, und die Act-Phase leitet daraus Maßnahmen ab.",
+   "Falsch: Testprotokolle entstehen beim Durchführen und Prüfen; geplant werden höchstens die Testfälle, und ausgewertet werden sie sehr wohl.",
+   "Falsch: Eine Häufung von Fehlern ist kein normaler Teil der Umsetzung, sondern verlangt eine Analyse und Korrektur.",
+   "Falsch: Der PDCA-Zyklus besitzt als vierte Phase Act und beginnt danach erneut, er endet nicht mit Check."
+  ],
+  "grund": ""
+ },
+ "M05-962": {
+  "blind": "1 wahr, 2 wahr, 3 falsch, 4 wahr, 5 falsch",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M05-963": {
+  "blind": "Als 'nicht bestanden' werten, Mangel dokumentieren, beheben oder mit schriftlicher Freigabe als geänderte Sollvorgabe festschreiben (Option 2)",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Eine nur mündliche Zustimmung ist nicht nachweisbar, und das Protokoll dient auch gegenüber dem Kunden als Abnahmenachweis.",
+   "Richtig: Die Bewertung folgt dem Soll-Ist-Vergleich, und eine Abweichung darf nur behoben oder schriftlich freigegeben werden.",
+   "Falsch: Das nachträgliche Anpassen des Solls an das Ist verfälscht den Nachweis und umgeht den Auftraggeber.",
+   "Falsch: Das Entfernen eines Testfalls unterschlägt einen Befund und macht das Protokoll unvollständig."
+  ],
+  "grund": ""
+ },
+ "M05-964": {
+  "blind": "Schritt 1: ungültig, Vorbedingung herstellen und wiederholen. Schritt 2 (neue Fassung, vom Gegenprüfer gelöst): Datum, Ergebnis und ausgeschalteter Drucker als Ursache",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M05-973": {
+  "blind": "fehler := 0; Zählschleife 'i von 1 bis 5' { Testfall i ausführen; Verzweigung 'ist <> soll': Ja -> fehler := fehler + 1, Nein -> leer }; danach Ausgabe fehler. Baustein 'ist = soll' wird nicht verwendet (Distraktor).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-004": {
+  "blind": "Erzwungener Passwortwechsel alle 90 Tage ohne Anlass (Option 1)",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Diese Anforderung ist veraltet, denn das BSI rät vom anlasslosen regelmäßigen Passwortwechsel ab.",
+   "Falsch: Lange Passwörter mit weniger Zeichenarten sind einer der beiden Wege, die das BSI heute nennt.",
+   "Falsch: Die Wiederverwendung alter Passwörter zu verhindern ist weiterhin eine übliche und sinnvolle Vorgabe.",
+   "Falsch: Gesalzene Hashwerte statt Klartext sind Stand der Technik bei der Speicherung von Passwörtern."
+  ],
+  "grund": ""
+ },
+ "M06-005": {
+  "blind": "Symmetrische Verschlüsselung (z. B. AES-256) (Option 1)",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Symmetrische Verfahren wie AES sind sehr schnell und deshalb Standard für gespeicherte Daten.",
+   "Falsch: Asymmetrische Verfahren wie RSA sind rechenaufwendig und eignen sich nicht für große Datenmengen.",
+   "Falsch: Die Hybridverschlüsselung kombiniert beide Verfahren und dient vor allem der Übertragung mit Schlüsselaustausch.",
+   "Falsch: Eine Hashfunktion ist eine Einwegfunktion und keine Verschlüsselung, die Daten sind nicht wiederherstellbar."
+  ],
+  "grund": ""
+ },
+ "M06-008": {
+  "blind": "Sehr hoch",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Existenzbedrohende Schadensauswirkungen kennzeichnen nach BSI-Standard 200-2 die Kategorie sehr hoch.",
+   "Falsch: Hoch beschreibt beträchtliche Auswirkungen, die das Unternehmen aber noch nicht in seiner Existenz gefährden.",
+   "Falsch: Normal gilt nur, wenn die Schäden begrenzt und überschaubar bleiben, was hier eindeutig nicht zutrifft.",
+   "Falsch: Ein existenzgefährdendes Produktionssystem muss im Rahmen der Schutzbedarfsfeststellung zwingend eingestuft werden."
+  ],
+  "grund": ""
+ },
+ "M06-010": {
+  "blind": "Lücke 1: Medientypen; Lücke 2: offsite",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-011": {
+  "blind": "Zugriffskontrolle (Authorization)",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der Benutzer ist bereits angemeldet, ihm fehlt lediglich die Berechtigung für den Personalordner, also greift die Zugriffskontrolle.",
+   "Falsch: Die Zugangskontrolle regelt die Anmeldung am System, und diese war laut Aufgabe bereits erfolgreich.",
+   "Falsch: Die Authentifizierung prüft die Identität und wurde mit der erfolgreichen Passworteingabe schon abgeschlossen.",
+   "Falsch: Verschlüsselung schützt die Vertraulichkeit der Inhalte, ist aber keine Kontrollart zur Vergabe von Berechtigungen."
+  ],
+  "grund": ""
+ },
+ "M06-013": {
+  "blind": "Auskunft -> offenlegen, welche Daten gespeichert sind; Berichtigung -> fehlerhafte Daten korrigieren; Löschung -> löschen, wenn Grund entfällt; Datenübertragbarkeit -> strukturiert exportieren und übertragen; Widerspruch -> Widerspruch gegen bestimmte Verarbeitungen (Direktwerbung); Distraktor: 72-Stunden-Meldung bleibt übrig",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-014": {
+  "blind": "Symmetrisch -> ein Schlüssel, schnell, AES-256; Asymmetrisch -> Schlüsselpaar, langsam, RSA; Hybrid -> Kombination, TLS; Hashfunktion -> Einwegfunktion, SHA-256; Distraktor: Base64 bleibt übrig",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-019": {
+  "blind": "Risiko X ist kritisch (hohe Wahrscheinlichkeit, sehr hohe Schadenshöhe)",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der Punkt liegt in der Spalte Hoch (über 50 Prozent) und der Zeile Sehr hoch, also in einem roten Feld.",
+   "Falsch: Der Punkt liegt weder in der mittleren Wahrscheinlichkeitsspalte noch in der Zeile mit hoher Schadenshöhe.",
+   "Falsch: Niedrige Wahrscheinlichkeit und normale Schadenshöhe wären das grüne Feld unten links, nicht die Position von X.",
+   "Falsch: Beide Achsen sind beschriftet und der Punkt liegt eindeutig in einem Feld, daher ist eine Einstufung möglich."
+  ],
+  "grund": ""
+ },
+ "M06-029": {
+  "blind": "Richtig: Option 1 (gespiegelte Paare mit Striping), Option 2 (Netto die Hälfte), Option 3 (je eine Platte pro Spiegelpaar darf ausfallen)",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: RAID 10 bildet zunächst Spiegelpaare (RAID 1) und verteilt die Daten anschließend per Striping (RAID 0) darüber.",
+   "Richtig: Weil jede Platte gespiegelt wird, stehen bei vier gleich großen Platten nur zwei Plattenkapazitäten netto zur Verfügung.",
+   "Richtig: In jedem Spiegelpaar bleibt dann eine Kopie erhalten, sodass alle Daten weiterhin vollständig lesbar sind.",
+   "Falsch: Fallen beide Platten desselben Spiegelpaares aus, sind die Daten verloren, also sind nicht beliebige zwei Ausfälle abgedeckt.",
+   "Falsch: RAID 10 arbeitet ohne Parität; eine eigene Paritätsplatte gehört beispielsweise zu RAID 3 oder RAID 4.",
+   "Falsch: Ein RAID erhöht die Verfügbarkeit, schützt aber nicht vor Löschen, Schadsoftware, Brand oder Diebstahl."
+  ],
+  "grund": ""
+ },
+ "M06-031": {
+  "blind": "Versehentlich gelöschte oder verschlüsselte Daten überträgt das RAID sofort auf alle Platten",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Das RAID setzt jede Änderung sofort um und hält keinen älteren Stand, Löschen und Schadsoftware treffen also alles.",
+   "Falsch: RAID 5 verkraftet gerade den Ausfall einer einzelnen Platte und bietet für sich keinen Schutz vor Stromausfällen.",
+   "Falsch: RAID 5 erstellt überhaupt keine zeitgesteuerte Sicherung, sondern berechnet die Parität laufend beim Schreiben.",
+   "Falsch: Ein Backup ist unabhängig vom RAID-Level nötig, denn auch RAID 5 ersetzt keine getrennte Datensicherung."
+  ],
+  "grund": ""
+ },
+ "M06-032": {
+  "blind": "RAID 5",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: RAID 5 liefert bei vier Platten die Kapazität von drei Platten und übersteht den Ausfall einer Platte.",
+   "Falsch: RAID 0 bietet zwar die volle Kapazität, verliert aber schon beim Ausfall einer einzigen Platte alle Daten.",
+   "Falsch: RAID 10 übersteht zwar einen Ausfall, liefert aber nur die Kapazität von zwei der vier Platten.",
+   "Falsch: RAID 6 verkraftet zwei Ausfälle, belegt dafür aber zwei Plattenkapazitäten mit Parität und bietet weniger Speicher."
+  ],
+  "grund": ""
+ }
+}

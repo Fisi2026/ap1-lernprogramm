@@ -1,0 +1,307 @@
+{
+ "M04-313": {
+  "blind": "Bei WPA2-PSK melden sich alle Geräte mit demselben vorab geteilten Passwort an. WPA2-Enterprise authentifiziert jeden Benutzer oder jedes Gerät einzeln über IEEE 802.1X mit EAP gegen einen Authentifizierungsserver, meist RADIUS.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn PSK beruht auf einem gemeinsamen Schlüssel und Enterprise auf einer individuellen Anmeldung über 802.1X und RADIUS.",
+   "Falsch, denn die Anmeldeart bestimmt nicht die Datenrate, beide Verfahren verschlüsseln die Nutzdaten üblicherweise mit AES-CCMP.",
+   "Falsch, weil auch WPA2-Enterprise den Funkverkehr verschlüsselt und dabei sogar für jede Sitzung eigene Schlüssel ableitet.",
+   "Falsch, weil ein allen bekanntes Passwort die Sicherheit senkt und sich die Teilnehmer damit nicht gegenseitig verlässlich prüfen."
+  ]
+ },
+ "M04-314": {
+  "blind": "Lücke 1: Tunnel. Lücke 2: Teil. Lücke 3: Netzwerke. Ein VPN stellt einen verschlüsselten Tunnel zwischen Client und Server her, der Client agiert als Teil des VPN-Netzes, und ein Site-to-Site-VPN verbindet zwei Netzwerke.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-315": {
+  "blind": "IPsec verschlüsselt die Nutzdaten (ESP) typischerweise mit AES; die Sitzungsschlüssel werden beim Aufbau über IKE mit dem Diffie-Hellman-Verfahren vereinbart.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, weil IPsec üblicherweise AES in ESP zur Datenverschlüsselung und Diffie-Hellman in IKE zur Schlüsselvereinbarung nutzt.",
+   "Falsch, denn Base64 ist nur eine umkehrbare Darstellung ohne Schlüssel und bietet keinerlei Vertraulichkeit der Daten.",
+   "Falsch, da DES mit 56 Bit als gebrochen gilt und ein im Klartext übertragenes Passwort den gesamten Schutz aufheben würde.",
+   "Falsch, weil die Rollen vertauscht sind: Blowfish ist eine symmetrische Chiffre und Diffie-Hellman verschlüsselt keine Nutzdaten."
+  ]
+ },
+ "M04-318": {
+  "blind": "Lücke 1: Link-Local. Lücke 2: 169.254.0.0/16. Lücke 3: lokale. Der Client gibt sich selbst eine Link-Local-Adresse (APIPA) aus 169.254.0.0/16, mit der er nur lokal im selben Segment kommunizieren kann.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-319": {
+  "blind": "Ohne Lease-Abgleich teilt man den Adressraum auf (Split Scope): Jeder Server bekommt einen eigenen, nicht überlappenden Bereich, z. B. Server 1 .2 bis .127 und Server 2 .128 bis .254. So gibt es keine Doppelvergabe, und beim Ausfall eines Servers vergibt der andere weiter.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, weil getrennte Bereiche Doppelvergaben ohne Lease-Abgleich verhindern und beide Server unabhängig weiterarbeiten können.",
+   "Falsch, da das Einschalten von Hand nicht automatisch ausfallsicher ist und Server 2 die vergebenen Leases nicht kennt.",
+   "Falsch, weil eine nächtliche Sicherung der Konfiguration keine Adressen vergibt, wenn Server 1 ausfällt.",
+   "Falsch, weil zwei Server ohne Abgleich dieselbe Adresse an verschiedene Clients vergeben können."
+  ]
+ },
+ "M04-320": {
+  "blind": "Die aktuelle IP-Konfiguration zeigt man unter Windows mit ipconfig (ausführlich ipconfig /all) und unter Linux mit ip addr beziehungsweise dem älteren ifconfig an.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn ipconfig unter Windows und ifconfig unter Linux listen Adressen und Masken der Netzwerkschnittstellen auf.",
+   "Falsch, weil ping 127.0.0.1 nur den eigenen TCP/IP-Stack über Loopback testet und keine Konfiguration ausgibt.",
+   "Falsch für diese Frage, weil route print und ip route die Routingtabelle zeigen und nicht die vollständige IP-Konfiguration.",
+   "Falsch, denn arp -a und ip neigh zeigen die Zuordnung von IP- zu MAC-Adressen der Nachbarn im lokalen Netz."
+  ]
+ },
+ "M04-321": {
+  "blind": "Lücke 1: ping 192.168.1.100. Lücke 2: tracert 192.168.1.100. Lücke 3: nslookup.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-401": {
+  "blind": "Private Bereiche nach RFC 1918 sind 10.0.0.0/8, 172.16.0.0/12 und 192.168.0.0/16.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn 10.0.0.0/8 ist einer der drei in RFC 1918 festgelegten privaten Adressblöcke.",
+   "Richtig, denn 172.16.0.0/12 mit den Adressen bis 172.31.255.255 ist in RFC 1918 als privat festgelegt.",
+   "Richtig, denn 192.168.0.0/16 ist der in Heim- und Firmennetzen übliche private Block aus RFC 1918.",
+   "Falsch, weil 8.8.8.0/24 öffentlich geroutet wird und unter anderem den DNS-Server von Google enthält.",
+   "Falsch, weil 127.0.0.0/8 für Loopback reserviert ist und nicht zu den privaten Netzen nach RFC 1918 zählt.",
+   "Falsch, denn 169.254.0.0/16 ist der Link-Local-Bereich nach RFC 3927 und gehört nicht zu RFC 1918."
+  ]
+ },
+ "M04-402": {
+  "blind": "Der DHCP-Server weist IPv4-Adressen automatisch zu, legt die Lease-Dauer fest und teilt Optionen wie DNS-Server, Standardgateway und Routen mit.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn die dynamische Vergabe von IPv4-Adressen ist die Kernaufgabe eines DHCP-Servers.",
+   "Richtig, denn das Gateway wird über Option 3 und zusätzliche Routen werden über Option 121 mitgeteilt.",
+   "Richtig, weil der DHCP-Server die Adressen der DNS-Server als Option 6 an die Clients übermittelt.",
+   "Falsch, weil DHCP selbst unverschlüsselt arbeitet und keine Netzwerkkommunikation absichert.",
+   "Richtig, denn der Server bestimmt mit der Lease-Dauer, wie lange der Client die Adresse verwenden darf.",
+   "Falsch, weil das Ändern von Firewall-Regeln nicht zum DHCP-Protokoll gehört und von anderen Systemen erledigt wird."
+  ]
+ },
+ "M04-438": {
+  "blind": "Reihenfolge: 1. ipconfig /all (lokale IP-Konfiguration prüfen), 2. ping zum Gateway, 3. ping zur externen Adresse 8.8.8.8, 4. nslookup oder ping www.google.de (DNS-Auflösung testen). Also von lokal nach außen und zuletzt die Namensauflösung.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-439": {
+  "blind": "1. Festplatte partitionieren. 2. Partitionen formatieren (Dateisystem NTFS oder ext4). 3. Betriebssystem installieren. 4. Treiber installieren. 5. System-Updates und Anwendungssoftware installieren.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-461": {
+  "blind": "Das Lastenheft wird vom Auftraggeber geschrieben. Das Pflichtenheft wird vom Auftragnehmer erstellt und konkretisiert die verbindliche Umsetzung mit technischen Details.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-462": {
+  "blind": "10.0.0.0 gehört zur Klasse A, 192.168.0.0 gehört zur Klasse C, 127.0.0.1 ist für Localhost/Loopback reserviert.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-485": {
+  "blind": "Auto erbt die Attribute und Methoden von Fahrzeug und kann eigene Attribute und Methoden ergänzen.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn die Unterklasse Auto erbt die Member der Oberklasse Fahrzeug und darf sie um eigene erweitern.",
+   "Falsch, denn eine Vererbung ist eine sehr enge Kopplung, bei der die Unterklasse von der Oberklasse abhängt.",
+   "Falsch, weil ein enthaltenes Objekt eine Aggregation oder Komposition wäre, das Bild aber den Vererbungspfeil zeigt.",
+   "Falsch, denn die Vererbungsrichtung ist vertauscht: Die Oberklasse Fahrzeug erhält nichts von der Unterklasse Auto."
+  ]
+ },
+ "M04-486": {
+  "blind": "1:N, ein Kunde hat viele Bestellungen, jede Bestellung gehört zu genau einem Kunden.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Falsch, denn bei 1:1 stünde auch auf der Seite der Bestellung eine 1, dort steht jedoch ein n.",
+   "Richtig, denn die 1 steht beim Kunden und das n bei der Bestellung, also eine Eins-zu-viele-Beziehung.",
+   "Falsch in der genannten Leserichtung Kunde zu Bestellung, denn N:1 würde viele Kunden je einer Bestellung bedeuten.",
+   "Falsch, denn bei M:N stünde auf beiden Seiten der Raute eine Viele-Angabe, hier steht links aber eine 1."
+  ]
+ },
+ "M04-505": {
+  "blind": "Fehlerhaft ist die vierte Zeile chmod 755 .htaccess: Eine Konfigurationsdatei braucht kein Ausführungsrecht, richtig wäre 644 (oder restriktiver 640).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-507": {
+  "blind": "Fehlerhaft ist die Zeile ausgabe(summe): Sie steht vor der Initialisierung und der Schleife und muss ans Ende nach ENDE.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-516": {
+  "blind": "Fehlerhaft ist die vierte Zeile www IN CNAME example.com: Für www existiert bereits ein A-Record, ein CNAME darf nicht neben anderen Records desselben Namens stehen.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-573": {
+  "blind": "Aussage 1 (Notebook um 12:30 erhält keine Adresse und nimmt 169.254): richtig. Aussage 2 (um 11:00 erneuert, behält die Adresse bis Ausfallende): richtig, Lease läuft bis 19:00, Ausfall endet 17:00. Aussage 3 (um 11:30 erneuert, versucht um 15:30 vergeblich zu verlängern): richtig, T1 bei 50 Prozent ist 15:30. Aussage 4 (alle verlieren sofort die Adresse): falsch. Aussage 5 (1 Stunde Lease hätte die Auswirkungen verringert): falsch, sie hätte sie verschlimmert.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-574": {
+  "blind": "Server 1 vergibt 192.168.20.100 bis .179 (80 Adressen), Server 2 vergibt .180 bis .199 (20 Adressen).",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, weil Server 1 genau 80 und Server 2 genau 20 der 100 Adressen ohne Überschneidung erhält.",
+   "Falsch, weil beide Server denselben Bereich vergeben und ohne Failover-Abgleich Adresskonflikte entstehen können.",
+   "Falsch als Antwort nach Konvention, weil Server 1 nur 20 und Server 2 80 Adressen erhält, rechnerisch ist es aber ein 20/80-Split.",
+   "Falsch, weil sich beide Bereiche bei der Adresse .180 überlappen und Server 1 damit 81 Adressen erhielte."
+  ]
+ },
+ "M04-575": {
+  "blind": "Split-Scope 80/20 -> Zwei Server, getrennte Teilbereiche, kein Abgleich der Leases. Failover Lastenausgleich -> Beide Server vergeben gleichzeitig aus einem gemeinsamen, abgeglichenen Bereich. Failover Hot-Standby -> Ein Server vergibt, der Partner übernimmt erst bei dessen Ausfall. Ein Server mit langer Lease -> Kein zweiter Server; laufende Clients überbrücken den Ausfall bis zum Lease-Ende. Übrig bleibt als Ablenker: Zwei Server vergeben unabhängig aus demselben Bereich, ohne Abgleich.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-577": {
+  "blind": "Fehlerhafte Zeile: Option 003 Router: 192.168.30.1. Der Router muss im Netz des Clients liegen, also 192.168.40.1. Bereich .100 bis .199, Maske 255.255.255.0, DNS 192.168.30.10 und Lease 8 Stunden sind in Ordnung.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-578": {
+  "blind": "Ein fremdes Gerät im VLAN (z. B. privater Router) arbeitet als nicht autorisierter DHCP-Server: Adresse 192.168.0.23, Gateway und DHCP-Server 192.168.0.1 passen nicht zum Netz 192.168.20.0/24 und nicht zum Server 192.168.30.10.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn ein fremdes Gerät wie ein mitgebrachter Heimrouter antwortet mit 192.168.0.1 als DHCP-Server und Gateway in diesem typischen Netz.",
+   "Falsch, weil ein ausgefallener Server nichts vergibt und der Client als DHCP-Server 192.168.30.10 und nicht 192.168.0.1 gesehen hätte.",
+   "Falsch, denn die Selbstvergabe von Windows (APIPA) liefert 169.254.x.x ohne Gateway und ohne einen Eintrag für den DHCP-Server.",
+   "Ein Relay wählt keinen Bereich aus, und auch ein falsch gewählter Firmenbereich ergäbe weder 192.168.0.x noch 192.168.0.1 als DHCP-Server."
+  ]
+ },
+ "M04-580": {
+  "blind": "1. Acknowledge: der Client erhält Adresse und Lease-Zeit. 2. Bei 50 % (T1): Request per Unicast an den eigenen Server. 3. Bei 87,5 % (T2): Request per Broadcast an jeden Server. 4. Lease-Ende: Client gibt die Adresse auf. 5. Neues Discover bleibt ohne Antwort: Windows setzt 169.254.x.x (APIPA).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-582": {
+  "blind": "Lücke 1: Broadcast. Lücke 2: DHCP-Relay-Agent. Lücke 3: Unicast. Lücke 4: 192.168.40.1 (giaddr).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-583": {
+  "blind": "Der Client erreicht keinen DHCP-Server; Kabel, Switchport, VLAN-Zuordnung oder Relay (und den Server selbst) prüfen.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, weil 169.254 nach dem fehlgeschlagenen renew zeigt, dass kein Angebot ankam, egal ob der Weg, der Server oder ein erschöpfter Bereich schuld ist.",
+   "Falsch, weil die Adressvergabe per Broadcast ohne Namensauflösung läuft und ein DNS-Ausfall die Lease nicht verhindern kann.",
+   "Falsch, weil eine 169.254-Adresse keine Lease ist und renew auch vor Ablauf eine Lease beim Server erneuern darf.",
+   "Falsch, denn die Subnetzmaske wird vom DHCP-Server geliefert und eine falsche Maske am Client verhindert keinen neuen Discover."
+  ]
+ },
+ "M04-586": {
+  "blind": "SLAAC (Stateless Address Autoconfiguration).",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn bei SLAAC bildet der Client aus dem Präfix des Router Advertisements selbst seine Adresse ohne zustandsbehafteten Server.",
+   "Falsch, denn APIPA ist die IPv4-Selbstvergabe aus 169.254.0.0/16 ohne Router und hat mit Router Advertisements nichts zu tun.",
+   "Falsch, weil bei Stateful DHCPv6 ein Server Adressen vergibt und Leases führt, die Frage aber ausdrücklich keinen DHCPv6-Server nennt.",
+   "Falsch, weil ein DHCP-Relay nur Anfragen zu einem entfernten Server weiterleitet und selbst keine Adresse oder ein Präfix bildet."
+  ]
+ },
+ "M04-591": {
+  "blind": "(A) Auf dem Core-Switch (Layer 3), je auf den VLAN-Schnittstellen 10 und 40.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn der Core-Switch besitzt die Gateway-Schnittstellen der VLANs, empfängt dort die Broadcasts und leitet sie als Unicast weiter.",
+   "Falsch im abgebildeten Netz, da die Layer-2-Access-Switches keine IP-Schnittstelle in den VLANs haben und das Routing auf dem Core liegt.",
+   "Falsch, denn auf dem Server selbst hilft ein Relay nicht, weil die Broadcasts aus VLAN 10 und 40 ihn gar nicht erreichen.",
+   "Falsch, weil der Access-Switch am Server die Broadcasts der anderen VLANs nicht empfängt und dort keine Gateway-Schnittstellen liegen."
+  ]
+ },
+ "M04-592": {
+  "blind": "Schritt 1: Er hat keine Antwort von einem DHCP-Server erhalten (APIPA). Schritt 2: Auf der VLAN-40-Schnittstelle des Core fehlt ip helper-address.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-593": {
+  "blind": "Schritt 1: Neu gestartete (bzw. neu verbundene oder Lease-lose) Geräte sind sofort betroffen, laufende behalten ihre Lease. Schritt 2: DHCP-Failover im Modus Lastenausgleich.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-703": {
+  "blind": "Richtig sind: Bei proprietärer Software erwirbt der Kunde in der Regel nur ein Nutzungsrecht; Copyleft-Lizenzen wie die GPL verlangen bei Weitergabe abgeleiteter Werke dieselbe Lizenz; eine Volumenlizenz erlaubt die Nutzung auf einer vertraglich festgelegten Anzahl von Geräten; bei Open-Source-Software darf der Quellcode eingesehen, verändert und weitergegeben werden.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, Einsehen, Verändern und Weitergeben des Quellcodes sind die Kernfreiheiten nach der Open-Source-Definition.",
+   "Falsch, Freeware ist zwar kostenlos nutzbar, der Quellcode wird aber meist nicht offengelegt und darf nicht verändert werden.",
+   "Richtig, der Lizenzvertrag räumt bei proprietärer Software üblicherweise nur Nutzungsrechte ein, das Urheberrecht bleibt beim Urheber.",
+   "Falsch, denn nach § 29 UrhG ist das Urheberrecht nicht übertragbar (außer durch Erbfolge), übertragen werden nur Nutzungsrechte.",
+   "Richtig, das Copyleft der GPL verpflichtet dazu, weitergegebene abgeleitete Werke wieder unter die GPL zu stellen.",
+   "Richtig, eine Volumenlizenz deckt eine vertraglich vereinbarte Zahl von Installationen, Geräten oder Nutzern in einem Vertrag ab."
+  ]
+ },
+ "M04-732": {
+  "blind": "Die Meldung verstößt vor allem gegen die Selbstbeschreibungsfähigkeit, weil sie nicht erklärt, was falsch war und wie man es korrigiert.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Falsch, Aufgabenangemessenheit betrifft die effiziente Unterstützung der Arbeitsaufgabe ohne unnötige Schritte, nicht die Verständlichkeit der Meldung.",
+   "Richtig, der Dialog soll aus sich heraus verständlich sein, und Fehler 37 erklärt weder die Ursache noch die Korrektur.",
+   "Falsch, Steuerbarkeit betrifft, ob der Nutzer Ablauf, Richtung und Tempo der Bedienung selbst bestimmen kann.",
+   "Falsch, Individualisierbarkeit meint die Anpassung der Oberfläche an persönliche Vorlieben und Fähigkeiten der Nutzer."
+  ]
+ },
+ "M04-733": {
+  "blind": "Barrierefreiheit verbessern: Alternativtexte für Bilder und Icons, vollständige Tastaturbedienung und ausreichende Farbkontraste.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, ein hoher Kontrast zwischen Text und Hintergrund verbessert die Lesbarkeit bei Sehschwäche deutlich.",
+   "Richtig, Menschen mit motorischen Einschränkungen oder ohne Sehvermögen können oft keine Maus benutzen.",
+   "Richtig, Screenreader lesen Alternativtexte vor und machen Bilder und Icons so für blinde Menschen zugänglich.",
+   "Falsch, bei Rot-Grün-Sehschwäche geht die Information verloren, Farbe darf nie das einzige Merkmal sein.",
+   "Falsch, kleine und feste Schrift erschwert das Lesen, die Schrift soll vergrößerbar und skalierbar sein."
+  ]
+ },
+ "M04-751": {
+  "blind": "Die Schleife läuft für i = 0 bis 10, also 11-mal; im letzten Durchlauf wird auf A[10] außerhalb des Bereichs 0 bis 9 zugegriffen (Off-by-one), was zu einem Laufzeitfehler oder undefiniertem Verhalten führt.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Falsch, die Schleife endet nicht nach dem zehnten Wert, sondern erst bei i = 11 und liest vorher noch A[10].",
+   "Richtig, die Bedingung i <= 10 ist auch für i = 10 wahr, daher wird nach A[0] bis A[9] noch auf das ungültige A[10] zugegriffen.",
+   "Falsch, eine kopfgesteuerte Schleife prüft nur vor jedem Durchlauf und überspringt A[0] bei i = 0 nicht.",
+   "Falsch, i <= 10 bricht nicht zu früh ab, sondern zu spät; alle zehn gültigen Indizes werden durchlaufen."
+  ]
+ },
+ "M04-752": {
+  "blind": "Komposition mit Fertigungsauftrag 1 zu 1..* Auftragsposition (gefüllte Raute am Fertigungsauftrag); die Positionen sind existenzabhängig und werden mit dem Auftrag gelöscht.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Falsch, weil die Zahlen zwar passen, die Aggregation aber Teile zulässt, die ohne das Ganze weiterbestehen.",
+   "Richtig, die Existenzabhängigkeit verlangt eine Komposition, und genau ein Ganzes mit mindestens einer Position ergibt 1 zu 1..*.",
+   "Falsch, weil eine einfache Assoziation mit 0..* auf beiden Seiten weder die Löschregel noch den genau einen Auftrag zeigt.",
+   "Falsch, weil die Raute stimmt, 0..1 am Auftrag aber Positionen ohne Auftrag zuließe."
+  ]
+ },
+ "M04-800": {
+  "blind": "Akteure Mitarbeiter und Techniker; Anwendungsfälle Störung melden, Status abfragen, Ticket schließen (sinnvoll innerhalb der Systemgrenze Ticketsystem). Assoziationen: Mitarbeiter - Störung melden, Mitarbeiter - Status abfragen, Techniker - Status abfragen, Techniker - Ticket schließen. Keine include-, extend- oder Vererbungsbeziehungen nötig.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-801": {
+  "blind": "Vorgegeben: Kunde - Termin buchen. Neu: Anwendungsfall Verfügbarkeit prüfen mit include-Beziehung von Termin buchen zu Verfügbarkeit prüfen; Anwendungsfall Leihrad reservieren mit extend-Beziehung von Leihrad reservieren zu Termin buchen (Pfeil zeigt auf den Basisfall); Anwendungsfall Termin absagen mit Assoziation zum Kunden. Keine eigene Assoziation des Kunden zu den eingebundenen oder erweiternden Fällen nötig.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-872": {
+  "blind": "Start - Bestellung erfassen - Entscheidungsknoten. Kante [Betrag > 500 €] zur Aktion Freigabe einholen, von dort zur Zusammenführung; Kante [sonst bzw. Betrag <= 500 €] direkt zur Zusammenführung. Danach Teilungsknoten (Fork) zu den parallelen Aktionen Bestellung senden und Budget buchen, beide in den Synchronisationsknoten (Join), dann Endknoten.",
+  "stimmt": true,
+  "grund": "Lösung stimmt. Grenze der App: vertauschte Bedingungen werden als unsicher, aber mit vollen Punkten vorgeschlagen (fuer_c.md)."
+ }
+}

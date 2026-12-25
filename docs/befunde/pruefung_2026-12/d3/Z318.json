@@ -1,0 +1,367 @@
+{
+ "M01-702": {
+  "blind": "Brand: hoch/niedrig = übertragen (oben links). Admin-Urlaub: hoch/hoch = vermeiden. Testrechner: niedrig/niedrig = akzeptieren. Tippfehler: niedrig/hoch = vermindern.",
+  "stimmt": true,
+  "antworten": [],
+  "grund": ""
+ },
+ "M03-010": {
+  "blind": "Höhenverstellbarkeit/Neigung (Nacken), Reflexionsarmut/matt (Augen), Auflösung/Größe (Zeichen lesbar), flimmerfrei, Helligkeit/Kontrast einstellbar.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Höhenverstellbarkeit: Die oberste Zeile liegt auf oder unter Augenhöhe, das beugt Nackenverspannungen vor.",
+     "Entspiegelte, matte Oberfläche: verhindert Reflexionen und Blendung, die Augen ermüden weniger.",
+     "Ausreichende Bildschirmdiagonale und Auflösung: Zeichen sind scharf und groß genug lesbar, weniger Augenbelastung."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Man kann ihn rauf und runter stellen, damit man nicht den Hals verdrehen oder hochgucken muss.",
+     "Er spiegelt nicht, so blendet das Fenster einen nicht und die Augen tun nicht weh.",
+     "Das Bild wackelt und flackert nicht, sonst bekommt man Kopfschmerzen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Neigbar und drehbar – angepasste Körperhaltung",
+     "Helligkeit/Kontrast einstellbar – Anpassung an Umgebungslicht",
+     "Blaulichtfilter/flimmerfrei – weniger Augenermüdung"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Höhenverstellbar, damit der Nacken entspannt bleibt.",
+     "Entspiegelt.",
+     "Günstiger Preis, damit die Kasse spart."
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Hochglanzdisplay, weil Spiegelungen die Augen entlasten.",
+     "Monitor möglichst hoch über Augenhöhe, damit der Nacken gestreckt wird.",
+     "Niedrige Bildwiederholfrequenz, damit die Augen weniger arbeiten."
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Geringer Stromverbrauch, weil das die Kosten senkt.",
+     "Viele USB-Anschlüsse, damit man Geräte anschließen kann.",
+     "Schickes Design, damit das Büro modern wirkt."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Die Höhenverstellung ist wichtig, damit die Auflösung steigt.",
+     "Entspiegelung ist wichtig, weil sie den Stromverbrauch senkt.",
+     "Kontrast sollte fest und nicht einstellbar sein, damit die Augen sich gewöhnen."
+    ],
+    "punkte": 1
+   }
+  ],
+  "grund": "Falsche Begründungen: Die App zählt genannte Merkmale, nicht die Begründung (bekannte Grenze). Die Musterlösung steht in einem Text statt in Feldern.",
+  "fragetext": 0
+ },
+ "M03-085": {
+  "blind": "Richtig: 1, 2, 3. Falsch: 4 (Patchpanel passiv), 5 (Gelände = Primär), 6 (Begründung falsch; GV ist Übergang Primär/Sekundär).",
+  "stimmt": true,
+  "antworten": [],
+  "grund": ""
+ },
+ "M03-086": {
+  "blind": "Option 4: 30·3·45=4050 €/Ausfall, 8100 €/Jahr > 1050 €.",
+  "stimmt": true,
+  "antworten": [],
+  "grund": ""
+ },
+ "M07-002": {
+  "blind": "Dienstvertrag (§611 BGB): Beratung, kein Erfolg geschuldet.",
+  "stimmt": true,
+  "antworten": [],
+  "grund": ""
+ },
+ "M07-536": {
+  "blind": "Jahresstunden 8760; Ausfallprozent = ausfallH/100; Stunden = 8760·p/100 = 0,876·ausfallH; Minuten = ·60 (z. B. 99,95 %: 4,38 h = 262,8 min).",
+  "stimmt": true,
+  "antworten": [],
+  "grund": ""
+ },
+ "M07-604": {
+  "blind": "4 Leistungen: Updates/Patches, Monitoring, Support/Hotline mit Reaktionszeit, Backup-Prüfung. 3 Vorteile: planbare wiederkehrende Einnahmen, Kundenbindung, bessere Auslastung/Planbarkeit, Folgeaufträge.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Leistungen: Patchmanagement, Monitoring der Arbeitsplätze, Helpdesk mit definierter Reaktionszeit, regelmäßige Datensicherung samt Rücksicherungstest. Vorteile: planbare wiederkehrende Umsätze, stärkere Kundenbindung, Chancen auf Folgeaufträge.",
+    "punkte": 0.86
+   },
+   {
+    "art": "richtig",
+    "a": "Der Vertrag umfasst: Wir spielen Updates ein, helfen per Telefon bei Problemen, tauschen kaputte Geräte aus und schulen die Leute. Für uns gut: jeden Monat festes Geld, der Kunde bleibt bei uns, wir können die Mitarbeiter besser einplanen.",
+    "punkte": 0.86
+   },
+   {
+    "art": "richtig",
+    "a": "Fernwartung, Virenschutzpflege, Hardwaretausch, Dokumentation; Vorteile: Fixeinnahmen, Auslastung, Upselling",
+    "punkte": 0.86
+   },
+   {
+    "art": "halb",
+    "a": "Leistungen: Updates, Support, Monitoring, Backup. Vorteil: regelmäßige Einnahmen.",
+    "punkte": 0.57
+   },
+   {
+    "art": "falsch",
+    "a": "Leistungen: planbare Umsätze, Kundenbindung, Folgeaufträge, Auslastung. Vorteile für uns: Updates, Support, Monitoring.",
+    "punkte": 0.71
+   },
+   {
+    "art": "falsch",
+    "a": "Der Wartungsvertrag ist ein Werkvertrag: Wir garantieren, dass nie ein Fehler auftritt, machen alles kostenlos und verdienen dadurch nichts, aber der Kunde ist glücklich.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Updates sollten nicht enthalten sein, Support nur gegen Vorkasse, Monitoring ist unnötig, Backup macht der Kunde. Vorteil: keine Kundenbindung, unregelmäßige Einnahmen, keine Planbarkeit.",
+    "punkte": 0.57
+   }
+  ],
+  "grund": "Vertauschte Seiten und Verneinung ganzer Listen: bekannte Grenze des Wortvergleichs. Support und Monitoring sind ein gemeinsamer Kernpunkt.",
+  "fragetext": 0
+ },
+ "M01-985": {
+  "blind": "A 1-3; B Vorgänger A 4-5; C Vorgänger A 4-7; D Vorgänger B,C 8-9; E Vorgänger D 10-10.",
+  "stimmt": true,
+  "antworten": [],
+  "grund": ""
+ },
+ "M02-202": {
+  "blind": "Hersteller verkauft direkt an Endkunden ohne Zwischenhändler; Beispiel Werksverkauf/eigener Onlineshop; Vorteil höhere Marge/Kundenkontakt; Nachteil hoher Aufwand/geringe Reichweite.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Direktvertrieb ist der Absatz ohne Zwischenhändler vom Hersteller an den Endkunden. Beispiel: Onlineshop eines Notebookherstellers wie Dell. Vorteil: höhere Marge, da keine Handelsspanne. Nachteil: hohe Kosten für eigene Vertriebsorganisation und Logistik.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Wer etwas herstellt, verkauft es selbst an die Leute, die es benutzen, ohne Laden dazwischen. Zum Beispiel der Bauer mit seinem Hofladen. Gut ist, dass er direkt mit den Kunden redet und hört, was sie wollen. Schlecht ist, dass er sich um alles selbst kümmern muss.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Verkauf Hersteller -> Kunde direkt; z.B. Werksverkauf; + Kontrolle über Preis und Beratung; - geringe Reichweite",
+    "punkte": 0.8
+   },
+   {
+    "art": "halb",
+    "a": "Direktvertrieb heißt, dass der Hersteller direkt an den Kunden verkauft.",
+    "punkte": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": "Beim Direktvertrieb verkauft der Hersteller über Großhändler und Einzelhändler. Beispiel: Supermarkt. Vorteil: große Reichweite. Nachteil: Handelsspanne.",
+    "punkte": 0.6
+   },
+   {
+    "art": "falsch",
+    "a": "Direktvertrieb bedeutet, dass die Ware sofort am selben Tag geliefert wird. Beispiel Amazon Prime. Vorteil schnell, Nachteil teuer.",
+    "punkte": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": "Direktvertrieb ist der Vertrieb ohne Zwischenhandel. Beispiel Handelsvertreter im Großhandel. Vorteil: keine eigenen Kosten, weil der Händler alles übernimmt. Nachteil: kein Kundenkontakt.",
+    "punkte": 0.4
+   }
+  ],
+  "grund": "Hofladen usw. ergänzt.",
+  "fragetext": 0
+ },
+ "M03-115": {
+  "blind": "Domäne: logischer Verbund von Computern und Benutzern mit zentraler Verwaltung über Domänencontroller (AD DS), zentrale Anmeldung, Gruppenrichtlinien. Vorteil zentrale Verwaltung; Nachteil Ausfall DC / Aufwand, Kosten.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Eine Domäne ist eine zentrale Verwaltungseinheit im Active Directory, in der Benutzer, Computer und Gruppen in einer gemeinsamen Datenbank auf Domänencontrollern gespeichert sind. Vorteil: Single Sign-on und Gruppenrichtlinien. Nachteil: Lizenz- und Administrationskosten.",
+    "punkte": 0.8
+   },
+   {
+    "art": "richtig",
+    "a": "Das ist ein Verbund von PCs in einer Firma, bei dem ein Server alle Konten verwaltet, sodass man sich an jedem Rechner mit demselben Namen und Passwort anmelden kann. Gut: Man ändert Dinge an einer Stelle. Schlecht: Wenn der Server ausfällt, kommt keiner mehr rein, und man braucht Fachwissen.",
+    "punkte": 0.6
+   },
+   {
+    "art": "richtig",
+    "a": "Zentrale Benutzerverwaltung via DC; + zentrale Rechtevergabe; - Single Point of Failure ohne zweiten DC",
+    "punkte": 0.6
+   },
+   {
+    "art": "halb",
+    "a": "Eine Domäne ist ein Netzwerk mit zentraler Benutzerverwaltung.",
+    "punkte": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": "Eine Domäne ist der Name einer Webseite wie beispiel.de, der per DNS in eine IP-Adresse aufgelöst wird. Vorteil leicht zu merken, Nachteil Kosten.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Eine Domäne ist eine Arbeitsgruppe, in der jeder PC seine Benutzer selbst lokal verwaltet. Vorteil: kein Server nötig. Nachteil: Aufwand.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Eine Domäne speichert Konten zentral auf jedem Client; der Domänencontroller ist der Drucker. Vorteil: ohne Netz. Nachteil: keine Gruppenrichtlinien.",
+    "punkte": 0.2
+   }
+  ],
+  "grund": "Kurze Antworten nennen Verzeichnisdienst oder Gruppenrichtlinien nicht; diese Kernpunkte bleiben. Active Directory steht in der Frage und bringt 0,2.",
+  "fragetext": 0.2
+ },
+ "M04-212": {
+  "blind": "Beide Teil-Ganzes-Beziehungen. Aggregation: Teil kann ohne Ganzes existieren, leere (weiße) Raute am Ganzen (Mannschaft-Spieler). Komposition: existenzabhängig, ausgefüllte Raute am Ganzen (Haus-Raum), Teil gehört genau zu einem Ganzen.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Beides sind Teil-Ganzes-Beziehungen (Sonderformen der Assoziation). Bei der Aggregation existiert das Teil unabhängig vom Ganzen, leere Raute beim Ganzen, z. B. Team und Spieler. Bei der Komposition ist das Teil existenzabhängig, gefüllte Raute beim Ganzen, z. B. Rechnung und Rechnungsposition.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Bei beiden gehört etwas zu etwas Größerem. Wenn bei der ersten Art das Große weg ist, bleibt das Kleine bestehen, wie Bücher in einer Bibliothek, die man auflöst; gezeichnet mit weißem Karo. Bei der zweiten verschwindet das Kleine mit, wie Zimmer beim Abriss eines Hauses; gezeichnet mit schwarzem Karo beim Großen.",
+    "punkte": 0.57
+   },
+   {
+    "art": "richtig",
+    "a": "Ganzes-Teile; Aggregation: offene Raute, Auto–Rad; Komposition: schwarze Raute, Teil stirbt mit dem Ganzen, Buch–Seite",
+    "punkte": 0.71
+   },
+   {
+    "art": "halb",
+    "a": "Beide sind Teil-Ganzes-Beziehungen und werden mit einer Raute gezeichnet.",
+    "punkte": 0.14
+   },
+   {
+    "art": "falsch",
+    "a": "Aggregation: ausgefüllte Raute, Teil stirbt mit dem Ganzen (Haus-Raum). Komposition: leere Raute, Teil lebt weiter (Team-Spieler).",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Beides sind Vererbungsbeziehungen mit Dreieckspfeil. Aggregation: PKW ist ein Fahrzeug. Komposition: Hund ist ein Tier.",
+    "punkte": 0.14
+   },
+   {
+    "art": "falsch",
+    "a": "Beide sind Teil-Ganzes-Beziehungen, die Raute steht am Teil. Bei der Komposition kann das Teil zu mehreren Ganzen gehören und bleibt nach dessen Löschen erhalten.",
+    "punkte": 0.14
+   }
+  ],
+  "grund": "Seiten samt Rauten vollständig vertauscht: bekannte Grenze, steht in offen.md. Weißes Karo wird jetzt erkannt.",
+  "fragetext": 0
+ },
+ "M06-016": {
+  "blind": "2FA: zwei unabhängige Faktoren aus verschiedenen Kategorien: Wissen, Besitz, Biometrie (Sein). Nutzen: ein gestohlener Faktor reicht nicht.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "2FA verlangt zur Anmeldung zwei Faktoren aus unterschiedlichen Kategorien: Wissen (Passwort), Besitz (Smartcard) und Inhärenz (Fingerabdruck). Nutzen: Ein kompromittierter Faktor reicht einem Angreifer nicht.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Man muss sich auf zwei verschiedene Arten ausweisen: mit etwas, das man weiß wie eine PIN, etwas, das man hat wie das Handy, oder etwas, das man ist wie das Gesicht. So kommt ein Dieb auch mit dem geklauten Passwort nicht rein.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Zwei Nachweise verschiedener Art; Wissen, Haben, Sein; höhere Sicherheit gegen Phishing und Passwortdiebstahl",
+    "punkte": 0.6
+   },
+   {
+    "art": "halb",
+    "a": "2FA bedeutet, dass man sich mit zwei Faktoren anmeldet, zum Beispiel Passwort und SMS-Code. Das ist sicherer.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "2FA heißt, zwei Passwörter nacheinander einzugeben. Faktoren: Passwort, PIN, Sicherheitsfrage. Nutzen: länger.",
+    "punkte": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": "2FA nutzt Wissen, Besitz und Biometrie; man muss immer alle drei nutzen, und dadurch ist ein Passwort nicht mehr nötig und Phishing unmöglich.",
+    "punkte": 0.8
+   },
+   {
+    "art": "falsch",
+    "a": "Die drei Faktoren sind Verschlüsselung, Firewall und Virenscanner. Nutzen: keine Malware.",
+    "punkte": 0
+   }
+  ],
+  "grund": "„Haben“ und „Sein“ als Faktornamen lassen sich nicht aufnehmen, sie treffen normale Sätze. Falsche Antwort irrt nur in der Zahl: beides bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M08-111": {
+  "blind": "§17 Abs. 7 BBiG (bzw. §17 Abs.3 alt): über die vereinbarte regelmäßige Ausbildungszeit hinaus ist besonders zu vergüten oder durch Freizeit auszugleichen. Zulässig nur ausnahmsweise, wenn dem Ausbildungszweck dienlich, freiwillig/keine Pflicht ohne Vereinbarung, ArbZG-Grenzen (8h, max 10h). Unter 18: JArbSchG: 8 h/Tag, 40 h/Woche, grundsätzlich keine Überstunden, nur Notfälle §21 mit Ausgleich innerhalb 3 Wochen.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Überstunden sind nur ausnahmsweise zulässig, wenn sie dem Ausbildungszweck dienen und die Grenzen des Arbeitszeitgesetzes eingehalten werden. Sie müssen nach § 17 BBiG besonders vergütet oder durch Freizeit ausgeglichen werden. Jugendliche unter 18 dürfen höchstens 8 Stunden täglich und 40 Stunden wöchentlich arbeiten, Mehrarbeit nur in Notfällen mit Ausgleich innerhalb von drei Wochen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Azubis müssen normalerweise nicht länger bleiben. Nur ausnahmsweise, wenn sie dabei etwas lernen. Dann gibt es entweder extra Geld oder freie Zeit dafür. Wer noch nicht volljährig ist, darf nicht mehr als 8 Stunden am Tag und 40 in der Woche, außer im echten Notfall.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Ausnahme, Ausbildungszweck; Vergütung oder Freizeitausgleich; unter 18: JArbSchG, max. 8 h/Tag, 40 h/Woche",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Überstunden müssen bezahlt oder mit Freizeit ausgeglichen werden.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Überstunden sind für Azubis unbegrenzt zulässig, wenn der Chef es anordnet; sie sind mit der Ausbildungsvergütung abgegolten. Unter 18 gilt dasselbe.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Azubis unter 18 dürfen bis zu 10 Stunden täglich und 60 Stunden pro Woche arbeiten; Erwachsene dürfen gar keine Überstunden machen. Ausgleich nicht nötig.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Überstunden sind nach BBiG zulässig, wenn der Azubi sie freiwillig macht; dann werden sie weder vergütet noch durch Freizeit ausgeglichen.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Vergütet und Freizeitausgleich in einem verneinten Satz: bekannte Grenze.",
+  "fragetext": 0
+ }
+}

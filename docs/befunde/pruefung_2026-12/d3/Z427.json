@@ -1,0 +1,310 @@
+{
+ "M03-507": {
+  "blind": "Werte n=2, ws=300, sw=2, wsw=40, res=20, lf=0,7: 1) 680 W; 2) 816 W; 3) 1166 VA; 4) 1834 VA",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-601": {
+  "blind": "A=IaaS, B=PaaS, C=SaaS",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Falsch: Service A bietet keine Plattformsoftware (kein PaaS), und die fertige Web-Applikation C ist kein IaaS.",
+   "Richtig: Reine Rechenressourcen sind IaaS, eine vorbereitete Datenbank- und Webplattform ist PaaS, die fertige Anwendung ist SaaS.",
+   "Falsch: Service A liefert nur virtuelle Hardware und ist damit IaaS, nicht SaaS; auch B und C sind vertauscht.",
+   "Falsch: Service B ist keine fertige Anwendung und daher kein SaaS; Service C ist SaaS und nicht PaaS."
+  ]
+ },
+ "M03-602": {
+  "blind": "Typ 1 -> Läuft direkt auf Hardware (ESXi, Hyper-V, KVM); Typ 2 -> Anwendung im Host-OS (VirtualBox, Workstation Pro); Performance-Vorteil Typ 1 -> direkter Hardware-Zugriff ohne Host-OS-Overhead; Anwendungsfall Typ 2 -> Laptop/Desktop mit Test-VMs; Container-Eintrag bleibt übrig",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-604": {
+  "blind": "Gemischte Kosten (CapEx für Private + OpEx für Public) + segmentierter Datenschutz (kritische Daten lokal, Rest ausgelagert)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Falsch: Eine Hybrid Cloud hängt nicht vollständig von der Public Cloud ab, da ein Teil im eigenen Rechenzentrum betrieben wird.",
+   "Richtig: Eigene Infrastruktur kostet Investitionen, die Public Cloud laufende Gebühren, und kritische Daten bleiben lokal.",
+   "Falsch: Die Kostenarten sind vertauscht, denn eigene Infrastruktur wird investiert (CapEx) und die Public Cloud laufend bezahlt (OpEx).",
+   "Falsch: Verwaltet der Public-Anbieter auch alle sensiblen Finanzdaten, liegt ein reines Public-Modell und keine Hybrid Cloud vor."
+  ]
+ },
+ "M03-607": {
+  "blind": "NTFS unterstützt Dateirechte/ACLs; ext4 ist Standard bei vielen Linux-Distributionen; FAT32 speichert Dateien bis 4 GB und ist auf USB-Sticks verbreitet",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: NTFS speichert je Datei und Ordner Zugriffskontrolllisten, über die Rechte für Benutzer und Gruppen vergeben werden.",
+   "Richtig: ext4 ist etwa bei Debian und Ubuntu das voreingestellte Dateisystem bei der Installation.",
+   "Richtig: FAT32 erlaubt Dateien bis 4 GiB minus 1 Byte und wird wegen der hohen Kompatibilität weiter auf USB-Sticks genutzt.",
+   "Falsch: Journaling beherrschen auch ext3, ext4 oder XFS; es sichert die Konsistenz des Dateisystems und ist nicht NTFS-exklusiv.",
+   "Falsch: Partitionieren teilt den Datenträger in Bereiche ein, Formatieren legt danach in einem Bereich ein Dateisystem an."
+  ]
+ },
+ "M03-611": {
+  "blind": "(1) Hoher Kontrast, nicht nur Farbe zur Unterscheidung; (2) Screenreader-kompatible Alt-Texte und semantisches HTML; (3) Tastatur-Navigation ohne Maus, große Hit-Targets",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-613": {
+  "blind": "Wi-Fi 4 = 802.11n; Wi-Fi 5 = 802.11ac; Wi-Fi 6 = 802.11ax",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die Wi-Fi Alliance bezeichnet 802.11n als Wi-Fi 4, 802.11ac als Wi-Fi 5 und 802.11ax als Wi-Fi 6.",
+   "Falsch: Wi-Fi 4 ist 802.11n und nicht 802.11g, und Wi-Fi 6 ist 802.11ax und nicht 802.11n.",
+   "Falsch: 802.11ac ist Wi-Fi 5 und 802.11n Wi-Fi 4; 802.11b ist ein alter Standard und nicht Wi-Fi 6.",
+   "Falsch: 802.11n und 802.11ax arbeiten auch im 2,4-GHz-Band, Wi-Fi 6E zusätzlich im 6-GHz-Band."
+  ]
+ },
+ "M03-621": {
+  "blind": "System X: RAM, VRAM und NVMe-SSD decken die CAD-Anforderungen, im Budget",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: 32 GB RAM, 12 GB Grafikspeicher und NVMe-SSD passen zur Aufgabe, und 1.540 Euro liegen unter 1.600 Euro.",
+   "Falsch: Viele CAD-Funktionen laufen überwiegend auf wenigen Kernen, daher beschleunigt die doppelte Kernzahl nicht jede Anwendung.",
+   "Falsch: Das Netzteil liefert nur elektrische Leistung und berechnet keine 3D-Darstellung, die Begründung trägt also nicht.",
+   "Falsch: 16 GB RAM und 4 GB Grafikspeicher begrenzen große 3D-Baugruppen; mehr Kerne und SSD-Platz gleichen das nicht aus."
+  ]
+ },
+ "M03-622": {
+  "blind": "1 wahr; 2 wahr (1.850 - 1.600 = 250 Euro); 3 falsch; 4 falsch",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-624": {
+  "blind": "Hyper-V-Host mit vielen gleichzeitig zugreifenden virtuellen Maschinen",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Viele VMs erzeugen parallele, zufällige Zugriffe, bei denen NVMe mit vielen Warteschlangen und geringer Latenz klar vorn liegt.",
+   "Falsch: E-Mail und Textverarbeitung erzeugen wenig Datenträgerlast, sodass der Unterschied zur SATA-SSD kaum spürbar ist.",
+   "Falsch: Nach dem Laden liegen die Spieldaten im RAM und VRAM, der Datenträger wird dann nur noch wenig beansprucht.",
+   "Falsch: Selten gelesene Archivdaten brauchen keine hohe Leistung; hier entscheidet der Preis je Terabyte."
+  ]
+ },
+ "M03-625": {
+  "blind": "Arbeitsspeicher auf 32 GB oder mehr erweitern; Grafikkarte mit mehr Grafikspeicher (NVMe-SSD behandelt nur die Folge des Auslagerns, ist aber vertretbar)",
+  "stimmt": false,
+  "grund": "Blinder Löser ließ die NVMe-SSD weg, weil „beheben“ offen ließ, ob Folgen zählen; Frage ergänzt, danach blind gleich gelöst.",
+  "optionen": [
+   "Richtig: Bei 97 % Belegung reicht der Arbeitsspeicher nicht aus; mit 32 GB oder mehr entfällt das Auslagern und damit auch die hohe SSD-Last.",
+   "Richtig: Mit 3,9 von 4 GB ist der Grafikspeicher praktisch voll, eine Karte mit mehr VRAM beseitigt diesen Engpass beim Laden großer Baugruppen.",
+   "Richtig: Der Datenträger steht bei 100 %, eine NVMe-SSD entlastet ihn und verschärft keinen anderen Engpass.",
+   "Falsch: Die CPU ist nur zu 35 % ausgelastet, ein höherer Takt ändert weder am vollen Arbeitsspeicher noch an der SSD-Last etwas.",
+   "Falsch: Ohne Auslagerungsdatei fehlt bei 97 % belegtem RAM die Reserve, Programme brechen dann mit Speichermangel ab oder stürzen ab."
+  ]
+ },
+ "M03-627": {
+  "blind": "Schritt 1: Angebot 2, 250 Euro Mehrkosten begründet freigeben lassen. Schritt 2: RAM auf 32 GB und Grafikkarte mit mehr VRAM samt größerem Netzteil",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-628": {
+  "blind": "Schritt 1: 430 W; mit 30 % Reserve 559 W, Netzteil 650 W. Schritt 2: Gold hat den höheren Wirkungsgrad, weniger Abwärme und Stromkosten",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-629": {
+  "blind": "750 W (Summe 551 W, mit 25 % Reserve 688,75 W)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Falsch: 550 W liegen schon unter der Summe der Verbraucher von 551 W und enthalten keinerlei Reserve für Lastspitzen.",
+   "Falsch: 650 W liegen unter den benötigten 688,75 W, die sich aus 551 W Summe zuzüglich 25 % Reserve ergeben.",
+   "Richtig: 551 W mal 1,25 ergibt 688,75 W, und 750 W ist die kleinste angebotene Stufe, die darüber liegt.",
+   "Falsch: 1.000 W decken den Bedarf von rund 689 W zwar ab, sind aber nicht die kleinste passende Stufe unter den Angeboten."
+  ]
+ },
+ "M03-630": {
+  "blind": "Lücke 1: Simultaneous Multithreading (Hyperthreading); Lücke 2: mehrere Anwendungen oder Rechenaufgaben parallel laufen",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-701": {
+  "blind": "DIMM-Steckplätze",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-702": {
+  "blind": "Switch",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-703": {
+  "blind": "4 – Transportschicht",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-704": {
+  "blind": "Laserdrucker",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-705": {
+  "blind": "1 = CPU-Sockel; 2 = RAM-Steckplätze (DIMM); 3 = PCIe-x16-Steckplatz; 4 = SATA-Anschlüsse",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-706": {
+  "blind": "1 = Stern, 2 = Bus, 3 = Ring",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-707": {
+  "blind": "1 = Sehabstand ca. 50–70 cm, 2 = Ellenbogenwinkel ca. 90 Grad, 3 = Bildschirmoberkante auf bzw. leicht unter Augenhöhe, 4 = Kniewinkel ca. 90 Grad",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-709": {
+  "blind": "A ist kleiner: 8 TB sind rund 7,28 TiB und reichen für 7,4 TiB nicht; nur B mit 7,5 TiB fasst das Archiv",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: 8 TB entsprechen rund 7,28 TiB und liegen unter den 7,4 TiB des Archivs, während 7,5 TiB ausreichen.",
+   "Falsch: TB steht für 10^12 Byte, TiB für 2^40 Byte, das sind verschieden große Einheiten.",
+   "Falsch: Hersteller geben Speicherkapazitäten üblicherweise dezimal an, und TB und TiB sind hier ausdrücklich verschieden.",
+   "Falsch: 8 TB sind 8 × 10^12 Byte, geteilt durch 2^40 ergibt das rund 7,28 TiB und nicht 8,8 TiB."
+  ]
+ },
+ "M03-715": {
+  "blind": "ab mehr als 19.200 Auswertungen (4.800 / 0,25 = 19.200)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: 4.800,00 EUR geteilt durch 0,25 EUR ergibt 19.200, darüber ist Angebot B teurer als der Kauf.",
+   "Falsch: Bei 1.200 Auswertungen kostet Angebot B erst 300,00 EUR und ist weit günstiger als der Kauf.",
+   "Falsch: Bei 12.000 Auswertungen kostet Angebot B nur 3.000,00 EUR und bleibt unter den 4.800,00 EUR.",
+   "Falsch: Schon ab mehr als 19.200 Auswertungen ist der Kauf günstiger, 24.000 liegt deutlich über der Grenze."
+  ]
+ },
+ "M03-717": {
+  "blind": "360.000,00 EUR (900.000 − 540.000)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Wertschöpfung ist Gesamtleistung minus Vorleistungen, also 900.000 − 540.000 = 360.000 EUR.",
+   "Falsch: 540.000,00 EUR sind die von Vorlieferanten bezogenen Vorleistungen, nicht der selbst geschaffene Wert.",
+   "Falsch: 900.000,00 EUR ist die Gesamtleistung, von der die Vorleistungen noch abgezogen werden müssen.",
+   "Falsch: 1.440.000,00 EUR addiert die Vorleistungen zur Gesamtleistung, statt sie davon abzuziehen."
+  ]
+ },
+ "M03-721": {
+  "blind": "Hersteller rechnet dezimal (10^12 Byte), Betriebssystem binär (2^30 Byte je GiB); es fehlt kein Speicher",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Falsch: Der Master Boot Record belegt nur 512 Byte, und eine pauschale Reserve von 7 % dafür gibt es nicht.",
+   "Richtig: 10^12 Byte geteilt durch 2^30 ergibt rund 931 GiB, die Byte-Zahl ist also vollständig vorhanden.",
+   "Falsch: Die Abweichung entsteht allein durch die Umrechnung der Einheiten und ist kein Hinweis auf defekte Sektoren.",
+   "Falsch: Die 10^12 Byte sind vorhanden, sie werden vom Betriebssystem nur in binären Einheiten dargestellt."
+  ]
+ },
+ "M03-722": {
+  "blind": "Lücke 1: 1.024; Lücke 2: 1.000; Lücke 3: Gibi; Lücke 4: Tebi",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-723": {
+  "blind": "ca. 465 GiB (exakt 465,66); nur ein Umrechnungseffekt (dezimale vs. binäre Präfixe)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-725": {
+  "blind": "Richtig: 64-GB-Stick ca. 59,6 GiB; 1 Gibit = 2^30 Bit; 1 Gbit/s = 10^9 Bit/s; 1 MB = 8 Mbit",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Das Präfix Gibi steht für 2^30, ein Gibit umfasst daher genau 1.073.741.824 Bit.",
+   "Richtig: Übertragungsraten werden mit SI-Präfixen angegeben, 1 Gbit/s sind also 10^9 Bit pro Sekunde.",
+   "Richtig: 64 × 10^9 Byte geteilt durch 2^30 ergibt rund 59,6 GiB, der Unterschied ist reine Umrechnung.",
+   "Richtig: Ein Byte hat 8 Bit und beide Angaben nutzen das dezimale Mega, also gilt 1 MB = 8 Mbit.",
+   "Falsch: 1 GiB sind 2^30 = 1.073.741.824 Byte, 1 GB dagegen 10^9 Byte, die Mengen unterscheiden sich.",
+   "Falsch: 1 KiB sind 1.024 Byte und damit mehr als die 1.000 Byte, die ein kB umfasst."
+  ]
+ },
+ "M03-726": {
+  "blind": "tb = 1: Schritt 1 = 1.000.000.000.000 Byte; Schritt 2 = 1.073.741.824 Byte; Schritt 3 = 931,3 GiB",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-727": {
+  "blind": "mb=100: 100.000.000 Byte; 800.000.000 Bit; 800 Mbit",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-742": {
+  "blind": "Die eigene Wertschöpfungstiefe sinkt, weil mehr Leistung als Vorleistung eingekauft wird",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Zugekaufter Support zählt als Vorleistung, dadurch sinkt der im eigenen Betrieb erbrachte Anteil der Leistung.",
+   "Falsch: Weniger eigenes Personal bedeutet, dass weniger Leistung selbst erbracht wird; die Wertschöpfungstiefe sinkt also.",
+   "Falsch: Die Fremdleistung ist eine Vorleistung und mindert den eigenen Wertschöpfungsanteil, es ist keine interne Verschiebung.",
+   "Falsch: Outsourcing garantiert keine höhere Qualität; sie hängt vom Dienstleister und den vereinbarten SLAs ab."
+  ]
+ },
+ "M03-744": {
+  "blind": "Leistungsstarke dedizierte Grafikkarte, ausreichend RAM und schnelle SSD",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: 3D-Konstruktion verlangt Grafikleistung, genug Arbeitsspeicher für große Baugruppen und schnellen Datenzugriff.",
+   "Falsch: Eine große HDD bietet zwar Speicherplatz, ist aber beim Laden großer Modelle viel langsamer als eine SSD.",
+   "Falsch: CAD braucht meist eine dedizierte Grafikkarte, für die ein Gehäuse ohne Steckplatz und mit passiver Kühlung nicht taugt.",
+   "Falsch: CAD-Daten sind oft groß und liegen auf Servern, 100 Mbit/s wäre dafür ein deutlicher Engpass."
+  ]
+ },
+ "M03-745": {
+  "blind": "Cat 6a bis 10 Gbit/s über 100 m; Switch auf Schicht 2; PoE versorgt das IP-Telefon über das Netzwerkkabel",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Cat 6a ist für 10GBASE-T über eine Kanallänge von höchstens 100 Metern spezifiziert.",
+   "Richtig: PoE nach IEEE 802.3af/at überträgt Strom und Daten gemeinsam, sofern Switch oder Injektor es unterstützen.",
+   "Richtig: Ein Switch leitet Frames anhand der MAC-Adressen weiter und arbeitet damit auf der Sicherungsschicht.",
+   "Falsch: Ein Repeater arbeitet auf Schicht 1 und verstärkt nur Signale; Broadcastdomänen trennt erst ein Router oder VLAN.",
+   "Falsch: Im LAN genügt eine private IP-Adresse nach RFC 1918, der Internetzugang läuft in der Regel über NAT."
+  ]
+ },
+ "M03-746": {
+  "blind": "Docking-Station oder USB-Hub zur Verbindung externer Geräte",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die Docking-Station bindet Monitor, Tastatur, Drucker und LAN über einen Anschluss an das Notebook an.",
+   "Falsch: Dateien werden zentral auf einem Server oder NAS gehalten, nicht auf einem eigenen Server je Arbeitsplatz.",
+   "Falsch: Der Internetzugang wird zentral über einen Router bereitgestellt, Arbeitsplätze hängen am Switch.",
+   "Falsch: Eine eigene USV je Arbeitsplatzrechner ist nicht üblich; abgesichert werden vor allem Server und Netzwerktechnik."
+  ]
+ },
+ "M03-747": {
+  "blind": "Unterbrechungsfreie Stromversorgung (USV); 44,45 mm; Klimaanlage",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-760": {
+  "blind": "watt=100, stunden=2000, preisCent=25: 200.000 Wh; 200 kWh; 50,00 EUR",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-761": {
+  "blind": "bitrate=4, dauer=600: 2.400.000.000 Bit; 300.000.000 Byte; 0,30 GB",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-770": {
+  "blind": "TCO über die gesamte Nutzungsdauer einbeziehen (Energie, Wartung, Ausfall/Garantie, Anschaffung)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die TCO erfasst Anschaffungs- und Folgekosten über die Laufzeit und macht die beiden PCs vergleichbar.",
+   "Falsch: Folgekosten wie Energie und Reparaturen lassen sich abschätzen und gehören in den Vergleich beider Angebote.",
+   "Falsch: Der Stromverbrauch ist nur ein Kostenblock; Anschaffung, Wartung und Garantie dürfen nicht wegfallen.",
+   "Falsch: Auch technisch passende Geräte müssen wirtschaftlich bewertet werden; die schnellste CPU allein entscheidet nicht."
+  ]
+ }
+}

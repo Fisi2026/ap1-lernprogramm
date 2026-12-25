@@ -1,0 +1,1245 @@
+{
+ "M03-995": {
+  "blind": "Anschaffung 15*900=13500; Wartung 120*15*4=7200; Kauf 20700; Miete 35*15*48=25200; Ersparnis 4500 EUR. Eindeutig.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Anschaffung: 15 * 900 € = 13.500 €",
+       "Wartung: 15 * 120 € * 4 = 7.200 €",
+       "Kauf: 13.500 + 7.200 = 20.700 €",
+       "Miete: 15 * 35 € * 48 = 25.200 €",
+       "Ersparnis: 25.200 - 20.700 = 4.500 €"
+      ],
+      "ergebnis": "4.500 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Pro Gerät Wartung 4 Jahre = 480 €, mal 15 = 7200",
+       "Anschaffung = 900x15 = 13500",
+       "Miete je Gerät 35x12x4=1680, x15 = 25200",
+       "Kauf gesamt je Gerät 1380 x15 = 20700",
+       "Differenz 4500"
+      ],
+      "ergebnis": "4500"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Miete gesamt = 525 €/Monat * 48 Monate = 25200,00 EUR",
+       "Wartung gesamt = 1800 €/Jahr * 4 Jahre = 7200,00 EUR",
+       "Anschaffungskosten = 13500,00 EUR",
+       "Gesamtkosten Kauf = 20700,00 EUR",
+       "Kauf ist um 4500,00 EUR günstiger"
+      ],
+      "ergebnis": "4500,00 EUR"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Anschaffung 15*900=13500",
+       "Wartung 15*120=1800",
+       "Kauf 15300",
+       "Miete 15*35*48=25200",
+       "Ersparnis 9900"
+      ],
+      "ergebnis": "9.900 €"
+     }
+    },
+    "punkte": 0.8
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Anschaffung 13500",
+       "Wartung 7200",
+       "Kauf 20700",
+       "Miete 15*35*12=6300",
+       "Differenz 14400"
+      ],
+      "ergebnis": "14.400 €"
+     }
+    },
+    "punkte": 0.6
+   }
+  ],
+  "grund": "Falsche Antworten bekommen nur Folgefehlerpunkte für richtig gerechnete Zwischenwerte, das Endergebnis zählt nicht (Wartung nur ein Jahr, Miete nur zwölf Monate)"
+ },
+ "M03-996": {
+  "blind": "6000*4000=24000000 px; *3 Byte=72000000 Byte; /1048576=68,66 MiB. Eindeutig (ohne Header, unkomprimiert).",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Bildpunkte: 6000 * 4000 = 24.000.000",
+       "24 Bit = 3 Byte; 24.000.000 * 3 = 72.000.000 Byte",
+       "72.000.000 / 1024 / 1024 = 68,66 MiB"
+      ],
+      "ergebnis": "68,66 MiB"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "24 Mio Pixel",
+       "24000000*24 = 576000000 Bit; /8 = 72000000 B",
+       "72000000 / 2^20 = 68.66"
+      ],
+      "ergebnis": "68.66"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Pixelanzahl = 4000 x 6000 = 24 000 000 px",
+       "Größe = 24 000 000 x 24 / 8 = 72 000 000 Byte",
+       "= 70312,5 KiB = 68,66455 MiB ≈ 68,66 MiB"
+      ],
+      "ergebnis": "ca. 68,66 MiB"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "6000*4000=24000000",
+       "24000000*3=72000000 Byte",
+       "72000000/1000000=72,00 MiB"
+      ],
+      "ergebnis": "72,00 MiB"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "6000*4000=24000000",
+       "24000000*24=576000000 Byte",
+       "576000000/1048576=549,32 MiB"
+      ],
+      "ergebnis": "549,32 MiB"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Richtig 0,67 wegen „ca.“ im Ergebnisfeld, bekannte Grenze des Bewerters. Falsche Antworten bekommen nur Folgefehlerpunkte für richtig gerechnete Zwischenwerte, das Endergebnis zählt nicht"
+ },
+ "M03-997": {
+  "blind": "24*365=8760 h; 0,12 kW*8760=1051,2 kWh; *0,32=336,384 -> 336,38 EUR. Eindeutig (Rundung auf Cent selbstverständlich).",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Stunden: 24 * 365 = 8.760 h",
+       "Energie: 120 W * 8.760 h = 1.051.200 Wh = 1.051,2 kWh",
+       "Kosten: 1.051,2 kWh * 0,32 €/kWh = 336,38 €"
+      ],
+      "ergebnis": "336,38 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "365x24=8760",
+       "0,12 kW x 8760 h = 1051,2 kWh",
+       "1051,2 x 0,32 = 336,384 €"
+      ],
+      "ergebnis": "336,384 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "t = 8760 Stunden/Jahr",
+       "W = 0.12*8760 = 1051.2 kWh",
+       "K = 32 ct * 1051.2 = 33638,4 ct"
+      ],
+      "ergebnis": "ca. 336,38 EUR"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "24*365=8760",
+       "120*8760=1051200 kWh",
+       "1051200*0,32=336384"
+      ],
+      "ergebnis": "336.384 €"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "12*365=4380 h",
+       "0,12*4380=525,6 kWh",
+       "525,6*0,32=168,19"
+      ],
+      "ergebnis": "168,19 €"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Richtig 0,67 wegen „ca.“ im Ergebnisfeld, bekannte Grenze des Bewerters. Falsche Antworten bekommen nur Folgefehlerpunkte für richtig gerechnete Zwischenwerte, das Endergebnis zählt nicht"
+ },
+ "M03-998": {
+  "blind": "45*1000*8=360000 Mbit; /100=3600 s; =60 min. Eindeutig.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "45 GByte = 45.000 MByte",
+       "45.000 * 8 = 360.000 Mbit",
+       "360.000 Mbit / 100 Mbit/s = 3.600 s",
+       "3.600 / 60 = 60 min"
+      ],
+      "ergebnis": "60 min"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "100 Mbit/s = 12,5 MByte/s",
+       "Datenmenge 45000 MB x 8 = 360000 Mbit",
+       "t = 45000/12,5 = 3600 Sekunden",
+       "= 60 Minuten"
+      ],
+      "ergebnis": "60"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "45*8 = 360 Gbit = 360000 Mbit",
+       "360000/100 = 3600 sek",
+       "3600 sek = 1 h = 60 Min."
+      ],
+      "ergebnis": "60 Minuten"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "45*1024*8=368640 Mbit",
+       "368640/100=3686,4 s",
+       "61,44 min"
+      ],
+      "ergebnis": "61,44 min"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "45 GByte = 45.000 MByte",
+       "45.000 MByte / 100 Mbit/s = 450 s",
+       "450 s * 8 gibt es nicht, da Leitung schon in Bit: 450 / 60"
+      ],
+      "ergebnis": "7,5 Minuten"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Falsche Antworten bekommen nur Folgefehlerpunkte für richtig gerechnete Zwischenwerte, das Endergebnis zählt nicht (1.024 statt 1.000, Faktor 8 vergessen)"
+ },
+ "M04-030": {
+  "blind": "Lücke 1: Abgrenzungskriterien (Nicht-Ziele / Ausschlusskriterien); Lücke 2: Muss-Kriterien. Weitgehend eindeutig; für Lücke 1 gibt es Synonyme (Negativabgrenzung, Nicht-Ziele, Kann-nicht). Strenggenommen gehören Abgrenzungskriterien nach Balzert ins Pflichtenheft, die Frage sagt Lastenheft; Antwort bleibt dieselbe.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Abgrenzungskriterien",
+     "Muss-Kriterien"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Nicht-Ziele",
+     "Musskriterien"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Ausschlusskriterien",
+     "Muss-Anforderungen"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Abnahmekriterien",
+     "Kann-Kriterien"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Muss-Nicht-Kriterien wären Wunschkriterien",
+     "K.-o.-Kriterien"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "funktionale Anforderungen",
+     "nicht-funktionale Anforderungen"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "„Ausschlusskriterien“ zählt nicht, weil das Wort auch K.-o.-Kriterien meint, also die zweite Lücke. Falsch 0,5: die zweite Lücke stimmt dort"
+ },
+ "M04-052": {
+  "blind": "ping 127.0.0.1; ping 192.168.10.1; nslookup www.example.com; tracert 8.8.8.8. Eindeutig (Alternativen: ping ::1/localhost, pathping, Resolve-DnsName).",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "ping 127.0.0.1",
+     "ping 192.168.10.1",
+     "nslookup www.example.com",
+     "tracert 8.8.8.8"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ping localhost",
+     "ping -n 4 192.168.10.1",
+     "Resolve-DnsName www.example.com",
+     "tracert -d 8.8.8.8"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "PING -t 127.0.0.1",
+     "Test-Connection 192.168.10.1",
+     "nslookup www.example.com 8.8.8.8",
+     "pathping 8.8.8.8"
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ipconfig /all",
+     "ping 192.168.10.1",
+     "ping 8.8.8.8",
+     "tracert 8.8.8.8"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ping 127.0.0.1",
+     "ping 192.168.10.1",
+     "ipconfig /displaydns",
+     "traceroute 8.8.8.8"
+    ],
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Falsch 0,5: zwei der vier Befehle stimmen dort. nslookup mit 8.8.8.8 prüft einen anderen als den eingetragenen DNS-Server"
+ },
+ "M04-053": {
+  "blind": "ipconfig /all; ipconfig /release; ipconfig /renew; ipconfig /flushdns. Eindeutig.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "ipconfig /all",
+     "ipconfig /release",
+     "ipconfig /renew",
+     "ipconfig /flushdns"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ipconfig -all",
+     "ipconfig -release",
+     "ipconfig -renew",
+     "Clear-DnsClientCache"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "IPCONFIG /ALL",
+     "ipconfig /release \"Ethernet\"",
+     "ipconfig /renew \"Ethernet\"",
+     "ipconfig.exe /flushdns"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ipconfig",
+     "ipconfig /renew",
+     "ipconfig /release",
+     "ipconfig /flushdns"
+    ],
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ipconfig /all",
+     "ipconfig /flushdns",
+     "ipconfig /refresh",
+     "ipconfig /displaydns"
+    ],
+    "punkte": 0.25
+   }
+  ],
+  "grund": ""
+ },
+ "M04-058": {
+  "blind": "12 Subnetze -> 4 Bit (16); /28; .240; 14 Hosts; 7. Subnetz .96 (6*16). Eindeutig; 9 Geräte passen in 14.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "vier",
+     "/28",
+     ".240",
+     "14 Hosts",
+     ".96"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "4 Bit",
+     "28",
+     "255.255.255.240",
+     "vierzehn",
+     "96"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "4 Stück",
+     "Präfix 28",
+     "/28 = .240",
+     "16-2 = 14",
+     "96 (6 x 16)"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "vier Hostbits",
+     "/ 28",
+     "11110000 = 240",
+     "14 nutzbare Adressen",
+     "192.168.100.96"
+    ],
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "4",
+     "28",
+     "240",
+     "14",
+     "112"
+    ],
+    "punkte": 0.8
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "4",
+     "28",
+     "224",
+     "14",
+     "96"
+    ],
+    "punkte": 0.8
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "12",
+     "/36",
+     "240",
+     "9",
+     "84"
+    ],
+    "punkte": 0.2
+   }
+  ],
+  "grund": "Falsch 0,8: eine von fünf Lücken ist falsch. Die beiden niedrigen richtigen schreiben Rechnungen oder ganze Ausdrücke in die Lücke („16-2 = 14“, „4 Stück“), dafür ist das Feld nicht gedacht"
+ },
+ "M04-121": {
+  "blind": "Netzanteil; Hostanteil; CIDR (Präfix/Slash); 10.0.0.0. Eindeutig.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Netz-Anteil",
+     "Host-Teil",
+     "Präfix-",
+     "10.0.0.0"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Netzwerk-ID",
+     "Hostteil",
+     "Slash-",
+     "10.0.0.0 /8"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Network-Anteil",
+     "Geräteanteil",
+     "CIDR",
+     "10.x.x.x (10.0.0.0)"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Netzanteil",
+     "Hostanteil",
+     "CIDR",
+     "172.16.0.0"
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Subnetzanteil",
+     "Broadcastanteil",
+     "CIDR",
+     "10.0.0.0"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Netzanteil",
+     "Hostanteil",
+     "Binär",
+     "127.0.0.0"
+    ],
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Falsch 0,5 und 0,75: die übrigen Lücken stimmen dort. „Network-Anteil“ und „10.x.x.x (10.0.0.0)“ sind keine üblichen Schreibweisen"
+ },
+ "M04-231": {
+  "blind": "alias ll='ls -l'; alias (oder alias -p); unalias ll. Eindeutig.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "alias ll=\"ls -l\"",
+     "alias -p",
+     "unalias 'll'"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "alias ll='/bin/ls -l'",
+     "builtin alias",
+     "builtin unalias ll"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "alias ll ls -l",
+     "alias -a",
+     "unalias ll"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ln -s 'ls -l' ll",
+     "history",
+     "rm ll"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "alias ll=\"ls  -l\"",
+     "alias -p",
+     "unalias -- ll"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "alias ll=ls\\ -l",
+     "alias",
+     "\\unalias ll"
+    ],
+    "punkte": 0.67
+   }
+  ],
+  "grund": "/bin/ls statt ls weicht von der Aufgabe ab; „builtin“, „\\unalias“ und „unalias --“ sind gültig, aber schreibt kein Prüfling"
+ },
+ "M04-590": {
+  "blind": "ipconfig /release; ipconfig /renew; ipconfig /all. Eindeutig.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "ipconfig /release",
+     "ipconfig /renew",
+     "ipconfig /all"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ipconfig.exe /release",
+     "ipconfig.exe /renew",
+     "ipconfig.exe /all"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "IPCONFIG /RELEASE",
+     "IPCONFIG /RENEW",
+     "IPCONFIG -all"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ipconfig /flushdns",
+     "ipconfig /registerdns",
+     "ipconfig"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ipconfig /renew",
+     "ipconfig /release",
+     "ipconfig"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M04-805": {
+  "blind": "Startwert max = w[0]; Vergleich w[i] > max. Eindeutig (Schleife ab 0 oder 1 gleichwertig; 'Zwei Zeilen' passt).",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "max := w[0]\nfor i = 0 to n - 1\n  if max < w[i] then\n    max := w[i]\n  end if\nend for\nprint max"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "max = w[0]\nfor i = 0 to n - 1\n  if w[i] >= max then\n    max = w[i]\n  end if\nend for\nprint max"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "max := w[0];\nfor (i := 1; i <= n-1; i++)\n  if (w[i] > max) then\n    max := w[i];\n  end if\nend for\nprint(max)"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "max=w[0]\nfor i=0 to n-1\n  if not (w[i]<=max) then\n    max=w[i]\n  end if\nend for\nprint max"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "max ← w[0]\nfor i = 0 to n - 1\n  if (max <= w[i])\n    max ← w[i]\n  end if\nend for\nprint max"
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": "max = -1\nfor i = 0 to n - 1\n  if w[i] > max then\n    max = w[i]\n  end if\nend for\nprint max"
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Pfeil als Zuweisung und „not (w[i] <= max)“ erkennt die App nicht; sie zeigt das als unsicher, der Lerner bestätigt selbst"
+ },
+ "M04-806": {
+  "blind": "Bedingung betrag >= 500; rabatt = betrag * 10 / 100. Eindeutig. Schreibweise '> 499.99' ist nur bei Cent-Beträgen gleichwertig.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "rabatt = 0\nif betrag >= 500 then\n  rabatt = betrag * 0.1\nend if\nendbetrag = betrag - rabatt\nprint endbetrag"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "rabatt = 0\nif 500 <= betrag then\n  rabatt = betrag * 10 / 100\nend if\nendbetrag = betrag - rabatt\nprint endbetrag"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "rabatt = 0\nif betrag > 499.99 then\n  rabatt = betrag / 10\nend if\nendbetrag = betrag - rabatt\nprint endbetrag"
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "rabatt := 0\nif (betrag >= 500) then\n  rabatt := betrag*10/100\nend if\nendbetrag := betrag-rabatt\nprint(endbetrag)"
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "rabatt = 0\nif not (betrag < 500) then\n  rabatt = 0,1 * betrag\nend if\nendbetrag = betrag - rabatt\nprint endbetrag"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "rabatt=0\nif 500<=betrag then\n  rabatt=(betrag/100)*10\nend if\nendbetrag=betrag-rabatt\nprint endbetrag"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": "rabatt = 0\nif betrag > 500 then\n  rabatt = betrag * 10 / 100\nend if\nendbetrag = betrag - rabatt\nprint endbetrag"
+    },
+    "punkte": 0.5
+   }
+  ],
+  "grund": "„> 499.99“ ist nur bei ganzen Cent gleichwertig; := beim Rabatt gilt als unsicher (Vorschlag in fuer_c.md). Falsch 0,5: der Faktor stimmt dort"
+ },
+ "M04-807": {
+  "blind": "while versuche < 3 and ok == false; fehlende Zeile versuche = versuche + 1 in der Schleife. Eindeutig (Position der Zählzeile im Rumpf beliebig).",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "versuche = 0\nok = false\nwhile ok == false and versuche < 3\n  read pin\n  if pin == gespeichert then\n    ok = true\n  end if\n  versuche++\nend while\nprint ok"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "versuche = 0\nok = false\nwhile not ok and versuche <= 2\n  versuche += 1\n  read pin\n  if pin == gespeichert then\n    ok = true\n  end if\nend while\nprint ok"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": "versuche = 0\nok = false\nwhile versuche <= 3 and ok == false\n  read pin\n  if pin == gespeichert then\n    ok = true\n  end if\n  versuche = versuche + 1\nend while\nprint ok"
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "versuche := 0\nok := false\nwhile (versuche < 3) && (!ok)\n  read pin\n  if (pin == gespeichert) then\n    ok := true\n  end if\n  versuche := versuche + 1\nend while\nprint(ok)"
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "versuche = 0\nok = false\nwhile not (versuche >= 3 or ok == true)\n  read pin\n  versuche += 1\n  if gespeichert == pin then\n    ok = true\n  end if\nend while\nprint ok"
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "versuche=0\nok=false\nwhile ok!=true and 3>versuche\n  read pin\n  if pin==gespeichert then\n    ok=true\n  else\n    versuche=versuche+1\n  end if\nend while\nprint ok"
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": "versuche = 0\nok = false\nwhile versuche < 3 and ok == false\n  versuche = 0\n  read pin\n  if pin == gespeichert then\n    ok = true\n  end if\n  versuche = versuche + 1\nend while\nprint ok"
+    },
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: Setzt eine zusätzliche Zeile den Zähler zurück, schlägt die App volle Punkte vor, zeigt sie aber als unsicher. Umgekehrt gelten „&& (!ok)“ und „not (… or …)“ als unsicher statt als erkannt"
+ },
+ "M04-808": {
+  "blind": "anzahl = anzahl + 1 im if ergänzen; print summe / anzahl. Eindeutig.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "summe = 0\nanzahl = 0\nfor i = 0 to n - 1\n  if m[i] >= 0 then\n    anzahl++\n    summe += m[i]\n  end if\nend for\nprint summe / anzahl"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "summe = 0\nanzahl = 0\nfor i = 0 to n - 1\n  if not (m[i] < 0) then\n    anzahl += 1\n    summe = m[i] + summe\n  end if\nend for\nschnitt = summe / anzahl\nprint schnitt"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "summe := 0;\nanzahl := 0;\nfor (i = 0; i < n; i++)\n  if (m[i] >= 0) then\n    summe += m[i];\n    anzahl += 1;\n  end if\nend for\nprint(summe / anzahl)"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "summe=0\nanzahl=0\nfor i=0 to n-1\n  if 0<=m[i] then\n    anzahl=anzahl+1\n    summe=m[i]+summe\n  end if\nend for\nprint summe/anzahl"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "summe = 0\nanzahl = 0\nfor i = 0 to n - 1\n  if not m[i] < 0 then\n    summe = summe + m[i]\n    anzahl++\n  end if\nend for\ndurchschnitt := summe / anzahl\nprint durchschnitt"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": "summe = 0\nanzahl = 0\nfor i = 0 to n - 1\n  if m[i] >= 0 then\n    summe = summe + m[i]\n  end if\n  anzahl++\nend for\nprint summe / anzahl"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": "summe = 0\nanzahl = 1\nfor i = 0 to n - 1\n  if m[i] >= 0 then\n    summe = summe + m[i]\n    anzahl = anzahl + 1\n  end if\nend for\nprint summe / anzahl"
+    },
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: Zähler außerhalb des if oder Startwert 1 bekommt volle Punkte vorgeschlagen, aber als unsicher. Ausgabe über eine eigene Variable erkennt die App nicht"
+ },
+ "M04-809": {
+  "blind": "position = -1; while i < n and position == -1. Eindeutig (auch i <= n - 1; liefert erstes Vorkommen).",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "position = -1\ni = 0\nwhile i <= n - 1 and position == -1\n  if gesucht == nr[i] then\n    position = i\n  end if\n  i++\nend while\nprint position"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "position = -1\ni = 0\nwhile position == -1 and n > i\n  if nr[i] == gesucht then\n    position = i\n  end if\n  i += 1\nend while\nprint position"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": "position = 0\ni = 0\nwhile i < n and position == 0\n  if nr[i] == gesucht then\n    position = i\n  end if\n  i = i + 1\nend while\nprint position"
+    },
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "position := -1\ni := 0\nwhile (i < n) && (position == -1)\n  if (nr[i] == gesucht) then\n    position := i\n  end if\n  i += 1\nend while\nprint(position)"
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "position=-1\ni=0\nwhile n-1>=i and not position!=-1\n  if gesucht==nr[i] then\n    position=i\n  end if\n  i=i+1\nend while\nprint position"
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "position = -1\ni = 0\nwhile not (i >= n or position <> -1)\n  if nr[i] = gesucht then\n    position = i\n  end if\n  i = i + 1\nend while\nprint position"
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": "position = -1\ni = 1\nwhile i < n and position == -1\n  if nr[i] == gesucht then\n    position = i\n  end if\n  i = i + 1\nend while\nprint position"
+    },
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: Start mit i = 1 bekommt volle Punkte vorgeschlagen, aber als unsicher. Schleifen mit „not (…)“ und „&&“ in Klammern erkennt die App nicht"
+ },
+ "M04-912": {
+  "blind": "tracert 8.8.8.8; arp -a; ipconfig /renew. Teilaufgabe 2 nennt kein Betriebssystem (arp -a, ip neigh ebenfalls vertretbar). pathping wäre bei 1 vertretbar.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "tracert 8.8.8.8",
+     "arp -a",
+     "ipconfig /renew"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "tracert -d 8.8.8.8",
+     "arp /a",
+     "ipconfig.exe /renew"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "TRACERT.EXE 8.8.8.8",
+     "arp -g",
+     "IPCONFIG /RENEW"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ping 8.8.8.8",
+     "arp -d",
+     "ipconfig /release"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "traceroute 8.8.8.8",
+     "ipconfig /all",
+     "ipconfig /refresh"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M04-913": {
+  "blind": "route print; netstat -ano (oder -an); ipconfig /flushdns. Eindeutig; 'aktive Verbindungen und lauschende Ports' = -a, numerisch = -n.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "route print",
+     "netstat -an",
+     "ipconfig /flushdns"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "netstat -r",
+     "netstat -ano",
+     "ipconfig.exe /flushdns"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "route PRINT -4",
+     "netstat -n -a",
+     "Clear-DnsClientCache"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ipconfig /all",
+     "netstat -a",
+     "ipconfig /displaydns"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "tracert",
+     "netstat -n",
+     "ipconfig /release"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M04-914": {
+  "blind": "ip addr show; ping -c 4 8.8.8.8; ip route show. Eindeutig.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "ip addr show",
+     "ping -c4 8.8.8.8",
+     "ip route show"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "sudo ip address",
+     "ping 8.8.8.8 -c 4",
+     "ip route list"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ifconfig",
+     "ping -n 4 8.8.8.8",
+     "route -n"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ip link show",
+     "ping 8.8.8.8",
+     "ip addr"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ip -c a",
+     "ping -c 4 -i 1 8.8.8.8",
+     "ip -4 route"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ip address list",
+     "sudo ping -c 4 8.8.8.8",
+     "ip r s"
+    ],
+    "punkte": 1
+   }
+  ],
+  "grund": "„-i 1“ (eine Sekunde Abstand) ist ohnehin Standard; die Liste führt nicht jeden unnötigen Schalter"
+ },
+ "M04-917": {
+  "blind": "getmac; tasklist; systeminfo. Eindeutig ('Direktbefehl' meint getmac; ipconfig /all zeigt MAC auch, ist aber ausgeschlossen). PowerShell Get-Process vertretbar.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "getmac",
+     "tasklist",
+     "systeminfo"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "getmac /v",
+     "tasklist /v",
+     "systeminfo.exe"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "GETMAC.EXE /FO LIST",
+     "tasklist.exe /svc",
+     "systeminfo /fo list"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ipconfig",
+     "taskmgr",
+     "msinfo32"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "arp -a",
+     "taskkill",
+     "ver"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ }
+}

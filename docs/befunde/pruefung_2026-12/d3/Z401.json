@@ -1,0 +1,594 @@
+{
+ "M01-604": {
+  "blind": "Moderiertes Klärungsgespräch; Rollen/Zuständigkeiten klären; Teamregeln vereinbaren; gemeinsames Ziel; Retrospektive",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Ein neutraler Moderator leitet einen Workshop, in dem Entwickler und Anforderungsmanager die Streitpunkte offen ansprechen und lösen",
+     "Aufgaben und Verantwortlichkeiten beider Gruppen schriftlich in einer RACI-Matrix festlegen",
+     "Gemeinsam verbindliche Spielregeln für die Kommunikation und Übergabe von Anforderungen vereinbaren"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Alle an einen Tisch holen und mit einem Unbeteiligten in Ruhe über den Streit reden",
+     "Klar sagen, wer für was zuständig ist",
+     "Ein gemeinsames Projektziel festlegen, hinter dem beide Seiten stehen"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Konfliktmoderation",
+     "Definition of Ready für Anforderungen gemeinsam beschließen",
+     "regelmäßige Retrospektiven"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Ich würde ein Teamevent machen, damit sich alle besser kennenlernen",
+     "Abwarten",
+     "Mehr Kaffee bereitstellen"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Die Konflikte ignorieren, damit die Norming-Phase von selbst kommt",
+     "Jeden direkten Austausch zwischen Entwicklung und Anforderungsmanagement unterbinden",
+     "Die Rollen bewusst offen lassen, damit jeder alles entscheiden darf"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Der Projektleiter entscheidet den Konflikt allein per Machtwort und verbietet weitere Diskussionen",
+     "Die Teammitglieder austauschen und damit zurück in die Forming-Phase gehen",
+     "Den Zeitdruck erhöhen, damit keine Zeit für Streit über Regeln und Rollen bleibt"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Keine gemeinsamen Meetings mehr, damit sich die Konfliktparteien nicht sehen",
+     "Teamregeln abschaffen, weil Regeln Konflikte erzeugen",
+     "Schuldige öffentlich im Meeting benennen"
+    ],
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Eigene Nennungen wie Daily Standup oder Gewaltfreie Kommunikation galten als falsch, jetzt ergänzt.",
+  "fragetext": 0
+ },
+ "M01-733": {
+  "blind": "Chancen: 24/7, Entlastung, schnelle Antworten, Skalierung; Grenzen: Falschantworten, Datenschutz, komplexe Fälle, Akzeptanz",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Chance: Der Chatbot ist rund um die Uhr erreichbar, sodass Mitarbeiter auch in der Nachtschicht sofort Hilfe bekommen",
+     "Chance: Standardanfragen wie Passwort-Reset übernimmt der Bot, dadurch wird das Support-Team entlastet und hat Zeit für schwierige Fälle",
+     "Risiko: Die KI kann falsche Antworten erfinden (Halluzination), wodurch Nutzer falsche Schritte ausführen",
+     "Risiko: Personenbezogene Daten können an den Anbieter gelangen, das ist ein Datenschutzproblem nach DSGVO"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Man muss nicht mehr lange in der Warteschleife hängen, weil er sofort antwortet",
+     "Er kann viele Leute gleichzeitig bedienen, auch wenn alle auf einmal anfragen",
+     "Bei komplizierten Problemen kommt er nicht weiter, dann muss doch ein Mensch ran",
+     "Manche Mitarbeiter wollen nicht mit einer Maschine reden und sind frustriert"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "24/7 Verfügbarkeit - keine Wartezeit außerhalb der Bürozeiten",
+     "Kostensenkung - weniger Personalaufwand für Routinetickets",
+     "fehlende Empathie - verärgerte Anrufer fühlen sich nicht ernst genommen",
+     "Pflegeaufwand - Wissensdatenbank muss ständig aktualisiert werden, sonst veraltete Auskünfte"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Chance: Er ist immer erreichbar",
+     "Chance: Er spart Geld, weil weniger Personal nötig ist",
+     "Risiko: ist neu",
+     "Risiko: kostet"
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Chance: Der Chatbot macht nie Fehler, da KI keine falschen Antworten geben kann",
+     "Chance: Datenschutz ist automatisch gewährleistet, weil keine Menschen die Daten lesen",
+     "Risiko: Der Bot ist nur während der Bürozeiten erreichbar",
+     "Risiko: Die Support-Mitarbeiter werden stärker mit Standardanfragen belastet"
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Chance: Der Chatbot löst auch jeden komplexen Hardwaredefekt ohne Techniker",
+     "Chance: Er ersetzt den Second- und Third-Level-Support vollständig",
+     "Risiko: Er ist zu schnell und dadurch für Nutzer immer unverständlich",
+     "Risiko: Er ist rund um die Uhr erreichbar, was Kosten verursacht"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Risiko: 24/7 Verfügbarkeit",
+     "Risiko: Entlastung der Mitarbeiter",
+     "Chance: Halluzinationen",
+     "Chance: Datenschutzverstöße"
+    ],
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: Je Feld wird ein Stichwort gesucht; ob es unter Chance oder Risiko steht, sieht die Bewertung nicht.",
+  "fragetext": 0
+ },
+ "M01-773": {
+  "blind": "Aufnehmen/Ticket, Analyse/Fehler eingrenzen, Ursache ermitteln, beheben, testen, dokumentieren und schließen",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "1. Ticket anlegen und Meldung aufnehmen: wer, welcher PC, seit wann, Fehlercode, was wurde geändert. 2. Informationen sammeln: Ereignisanzeige und Minidump auswerten. 3. Ursache eingrenzen: Hypothesen bilden, z. B. Treiber oder RAM, und testen. 4. Fehler beheben, z. B. Treiber zurücksetzen oder RAM tauschen. 5. Prüfen ob es läuft, Lösung dokumentieren und Ticket schließen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Zuerst frage ich den Kollegen genau aus und schreibe alles ins Ticket. Dann schaue ich nach, was der Bluescreen für einen Stopcode anzeigt und was seit gestern installiert wurde. Danach probiere ich nacheinander die möglichen Ursachen aus, bis ich den Schuldigen habe. Den repariere ich. Am Ende teste ich mit dem Nutzer, schreibe die Lösung auf und mache das Ticket zu.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Störung erfassen und priorisieren; Analyse der Logs; Diagnose mit MemTest und smartctl; Behebung durch Treiberupdate; Funktionstest, Dokumentation, Ticketabschluss",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Ich schaue mir den PC an, installiere die Treiber neu und wenn es geht schließe ich das Ticket.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "1. Ticket schließen. 2. PC neu aufsetzen. 3. Danach den Nutzer fragen, was das Problem war. 4. Fehlercode löschen. 5. Ereignisprotokoll leeren.",
+    "punkte": 0.8
+   },
+   {
+    "art": "falsch",
+    "a": "Zuerst tausche ich sofort das Mainboard aus, ohne zu fragen. Dann lösche ich die Ereignisanzeige und die Minidumps. Testen ist nicht nötig, das Ticket wird ohne Dokumentation geschlossen.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Ticket erst nach der Reparatur anlegen, keine Rückfragen an den Nutzer, Ursache raten, direkt Windows neu installieren, nicht testen, nicht dokumentieren.",
+    "punkte": 0.2
+   }
+  ],
+  "grund": "Falsche Reihenfolge der Schritte mit richtigen Fachwörtern bleibt teilweise anerkannt (bekannte Grenze, nicht voll).",
+  "fragetext": 0
+ },
+ "M01-774": {
+  "blind": "Kein Strom/keine Reaktion -> Netzkabel/Netzteil; Piepcodes/kein Bild -> RAM/GPU; Boot Device not found -> Bootreihenfolge/Datenträger; CMOS Uhr -> Batterie",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "PC reagiert gar nicht: Stromkabel, Steckdose und Netzteilschalter prüfen",
+     "Piepcodes und kein Bild: RAM-Riegel neu einsetzen und einzeln testen",
+     "Meldung No bootable device: im UEFI die Bootreihenfolge und die Festplattenerkennung prüfen"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Der Bildschirm bleibt schwarz, obwohl die Lüfter laufen - Monitorkabel und Grafikkarte kontrollieren",
+     "Uhrzeit ist nach jedem Start falsch - CMOS-Batterie messen bzw. wechseln",
+     "Windows startet immer wieder neu - abgesicherten Modus und Starthilfe nutzen"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Nichts passiert beim Drücken des Knopfes -> Netzteil mit Tester prüfen",
+     "Bluescreen beim Hochfahren -> Minidump auswerten",
+     "Lüfter drehen kurz und PC geht wieder aus -> CPU-Kühler und Kurzschluss prüfen"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "PC geht nicht an",
+     "Kein Bild",
+     "Festplatte nicht gefunden"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "PC reagiert gar nicht: Bootreihenfolge im BIOS ändern",
+     "Piepcodes: Netzwerkkabel tauschen",
+     "No bootable device: CMOS-Batterie wechseln"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Kein Strom: Arbeitsspeicher mit MemTest86 prüfen",
+     "Schwarzer Bildschirm: Druckertreiber neu installieren",
+     "Uhrzeit falsch: Netzteil austauschen"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Drucker druckt nicht: Toner prüfen",
+     "Internet langsam: Router neu starten",
+     "Excel stürzt ab: Office reparieren"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "Boot-Loop, Minidump, Blackscreen und CPU-Fan fehlten in der Punkteliste, jetzt ergänzt.",
+  "fragetext": 0
+ },
+ "M02-115": {
+  "blind": "Offene W-Fragen: Wer nutzt wie; wie viele Seiten; welche Funktionen/Anforderungen",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Wer wird den Drucker nutzen und wie arbeiten diese Personen damit?",
+     "Wie viele Seiten drucken Sie ungefähr im Monat?",
+     "Welche Funktionen soll das neue Gerät erfüllen?"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Welche Abteilungen sollen mit dem Gerät arbeiten?",
+     "Wie hoch ist Ihr Druckaufkommen?",
+     "Was stört Sie am bisherigen Drucker?"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Beschreiben Sie mir bitte, wer darauf zugreift.",
+     "Was drucken Sie typischerweise und in welchen Mengen?",
+     "Worauf legen Sie bei Datenschutz und Sicherheit besonderen Wert?"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Wer nutzt den Drucker?",
+     "Brauchen Sie Farbe?",
+     "Wollen Sie ein Fax?"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Nutzen mehr als fünf Personen den Drucker?",
+     "Drucken Sie über 1000 Seiten im Monat?",
+     "Brauchen Sie Duplexdruck?"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Sie wollen doch sicher einen Farblaser, oder?",
+     "Ist Ihr Volumen hoch?",
+     "Soll der Drucker scannen können?"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Wir haben ein tolles Modell mit hoher Seitenleistung.",
+     "Der Drucker kostet nur 300 Euro, passt das?",
+     "Kann ich Ihnen gleich den Wartungsvertrag dazu verkaufen?"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "Häufige Wörter wie Mengen, häufig, Probleme fehlten, jetzt ergänzt.",
+  "fragetext": 0.33
+ },
+ "M02-202": {
+  "blind": "Direktvertrieb: Hersteller verkauft ohne Zwischenhandel an Endkunden; Bsp. Dell Onlineshop; Vorteil Marge/Kundenkontakt; Nachteil eigener Vertriebsaufwand/geringe Reichweite",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Direktvertrieb bedeutet, dass der Hersteller seine Produkte ohne Zwischenhändler direkt an den Endkunden verkauft. Beispiel: Dell verkauft PCs über den eigenen Onlineshop. Vorteil: Die Handelsspanne bleibt beim Hersteller. Nachteil: Er muss Logistik und Vertrieb selbst aufbauen, was teuer ist.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Das ist, wenn die Firma selbst an die Kunden verkauft und kein Laden dazwischen ist. Zum Beispiel ein Bauer mit Hofladen. Gut ist, dass man die Kunden direkt kennt und mehr verdient. Schlecht ist, dass man weniger Leute erreicht.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Direktvertrieb: Verkauf vom Produzenten an den Verbraucher ohne Groß- und Einzelhandel. Bsp.: Vorwerk mit Vertretern. Pro: enger Kundenkontakt. Contra: hohe Personalkosten.",
+    "punkte": 0.8
+   },
+   {
+    "art": "halb",
+    "a": "Direktvertrieb heißt, ohne Zwischenhändler an Kunden zu verkaufen, zum Beispiel Vorwerk.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Direktvertrieb bedeutet, dass der Hersteller über Großhandel und Einzelhandel verkauft. Beispiel: Cola im Supermarkt. Vorteil: große Reichweite. Nachteil: Die Handelsspanne geht an den Händler.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Direktvertrieb ist der Verkauf über Zwischenhändler direkt an den Kunden. Beispiel: MediaMarkt. Vorteil: keine eigenen Vertriebskosten. Nachteil: wenig Kundenkontakt.",
+    "punkte": 0.6
+   },
+   {
+    "art": "falsch",
+    "a": "Direktvertrieb heißt Verkauf ohne Zwischenhandel. Beispiel: Aldi. Vorteil: Der Hersteller hat keine Kosten für Vertrieb und Logistik. Nachteil: Die Marge ist kleiner, weil der Händler mitverdient.",
+    "punkte": 0.4
+   }
+  ],
+  "grund": "Bloßes Reichweite oder Marge zählt nicht mehr; verdrehte Aussagen bekommen höchstens 0,6.",
+  "fragetext": 0
+ },
+ "M02-205": {
+  "blind": "Fehler/Lücken in der Anfragephase pflanzen sich in Angebot, Lösung, Umsetzung fort; Lösung muss zum Bedarf passen, sonst Nacharbeit, Kosten, Unzufriedenheit. Themen z. B. Ist-Zustand/vorhandene Infrastruktur, Ziele/Anforderungen, Budget, Termin, Nutzerzahl, Datenschutz. Eindeutig; Maßstab (Punkte) fehlt, unkritisch.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Die Bedarfserhebung ist die Grundlage für Angebot und Umsetzung. Werden Anforderungen falsch oder unvollständig erfasst, passt die Lösung nicht zum Kunden, es entstehen Nacharbeiten und Mehrkosten und der Nutzen für den Kunden bleibt aus. Ich befrage den Kunden zur vorhandenen IT-Ausstattung, zum Budget und zum gewünschten Termin.",
+    "punkte": 0.83
+   },
+   {
+    "art": "richtig",
+    "a": "Wenn man am Anfang nicht richtig nachfragt, verkauft man am Ende etwas, das der Kunde gar nicht braucht. Dann muss man alles nochmal machen, das kostet Geld und der Kunde ist sauer und kauft nicht wieder. Ich würde fragen, was er jetzt schon für Geräte hat, wie viele Leute damit arbeiten und wie viel er ausgeben will.",
+    "punkte": 0.83
+   },
+   {
+    "art": "richtig",
+    "a": "Grundlage für passendes Angebot; Fehler am Anfang ziehen sich durch alle Phasen, teure Korrekturen, unzufriedener Kunde. Themen: Ist-Zustand, Ziele und Anforderungen, Datenschutz und Sicherheit.",
+    "punkte": 0.83
+   },
+   {
+    "art": "halb",
+    "a": "Ich befrage den Kunden zum Budget, zum Zeitrahmen und zur vorhandenen Hardware.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Die Bedarfserhebung ist für die Wertschöpfung kaum entscheidend, weil Fehler erst in der Umsetzung entstehen und dort billig korrigiert werden können. Themen sind Budget, Termin und vorhandene Hardware.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Eine sorgfältige Erhebung ist wichtig, damit der Anbieter möglichst viele Produkte verkaufen kann und so seine Marge steigt, auch wenn der Kunde sie nicht braucht. Ich frage nach Budget, Umsatz und Zahlungsfähigkeit.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "In der Anfragephase wird der Vertrag geschlossen, deshalb muss der Bedarf genau sein, damit der Kunde später keine Änderungen mehr verlangen darf und keine Gewährleistung hat. Ich frage nach Hobbys, Lieblingsfarbe und Familienstand.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Kernpunkte verlangten drei feste Bereiche, die Frage nannte sie nicht; Fragetext ergänzt. Rest: Alltagsantworten mit fehlendem Folgepunkt.",
+  "fragetext": 0
+ },
+ "M02-305": {
+  "blind": "Teilnutzwert = Gewicht x Punktwert je Kriterium und Alternative; Gesamtnutzwert = Summe der Teilnutzwerte je Alternative, Vergleich/Rangfolge. Gewichtung bestimmt Einfluss der Kriterien und damit das Ergebnis; spiegelt Prioritäten. Eindeutig.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Der Teilnutzwert entsteht, indem man für ein Kriterium die Gewichtung mit der vergebenen Punktzahl multipliziert. Der Gesamtnutzwert ist die Summe aller Teilnutzwerte einer Alternative. Die Gewichtung ist wichtig, weil sie festlegt, wie stark ein Kriterium ins Ergebnis eingeht, und so die Rangfolge verändern kann.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Teilnutzwert ist sozusagen die Note für einen einzelnen Punkt mal wie wichtig mir der ist. Zählt man das alles für ein Angebot zusammen, hat man den Gesamtnutzwert und kann die Angebote vergleichen. Gewichtet man falsch, gewinnt das Angebot, das bei Unwichtigem gut ist.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Teilnutzwert: Gewicht x Bewertung pro Kriterium. Gesamtnutzwert: Addition der Teilwerte je Variante, höchster Wert gewinnt. Gewichtung: bildet Prioritäten ab, beeinflusst die Entscheidung stark.",
+    "punkte": 0.8
+   },
+   {
+    "art": "halb",
+    "a": "Der Teilnutzwert ist der Wert für ein einzelnes Kriterium, der Gesamtnutzwert ist alles zusammen.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Der Teilnutzwert ist die Summe aller Punkte einer Alternative, der Gesamtnutzwert ist diese Summe mal die Gewichtung. Die Gewichtung ist wichtig, weil sie die Priorität festlegt.",
+    "punkte": 0.6
+   },
+   {
+    "art": "falsch",
+    "a": "Der Gesamtnutzwert ergibt sich je Kriterium aus Gewichtung mal Punkte, der Teilnutzwert ist die Summe davon für eine Alternative. Die Gewichtung bestimmt den Einfluss der Kriterien.",
+    "punkte": 0.6
+   },
+   {
+    "art": "falsch",
+    "a": "Teilnutzwert ist Gewichtung plus Punktzahl, Gesamtnutzwert ist das Produkt aller Teilnutzwerte. Die Gewichtung ist unwichtig für die Rangfolge, weil sie alle Alternativen gleich trifft.",
+    "punkte": 0.6
+   }
+  ],
+  "grund": "Grenze: Rechenzeichen gehen beim Abgleich verloren, darum gilt „Punkte plus Gewichtung“ wie „Punkte × Gewichtung“; Vorschlag für Spur C in fuer_c.md.",
+  "fragetext": 0
+ },
+ "M02-314": {
+  "blind": "Distributor: Großhändler zwischen Hersteller und Wiederverkäufern, Lager, Logistik, Finanzierung; verkauft nicht an Endkunden. Systemintegrator: berät Endkunden, plant, integriert Komponenten verschiedener Hersteller zur Gesamtlösung, Service. Eindeutig.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ein Distributor ist ein Großhändler, der Produkte vieler Hersteller einkauft, lagert und an Händler und Systemhäuser weiterverkauft, nicht an Endkunden. Ein Systemintegrator berät den Endkunden, stellt Komponenten verschiedener Hersteller zu einer Gesamtlösung zusammen, installiert sie und betreut sie.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Der Distributor ist der Zwischenhändler im Hintergrund, der viel Ware auf Lager hat und die Wiederverkäufer beliefert. Der Systemintegrator sitzt beim Kunden, schaut was der braucht, baut alles so zusammen dass es miteinander läuft und kümmert sich danach um Support.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Distributor: Bindeglied zwischen Hersteller und Reseller, Logistik, Lagerhaltung, Finanzierung. Systemintegrator: Ansprechpartner des Endkunden, Beratung, Planung, Integration, Wartung.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Der Distributor verkauft Hardware in großen Mengen und der Systemintegrator baut sie ein.",
+    "punkte": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": "Der Distributor berät den Endkunden und integriert die Komponenten zu einer Gesamtlösung. Der Systemintegrator ist der Großhändler, der Ware vom Hersteller lagert und an Wiederverkäufer liefert.",
+    "punkte": 0.8
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Distributor stellt die Hardware selbst her und verkauft sie direkt an Endkunden. Der Systemintegrator ist nur für den Transport und die Lagerung der Ware zuständig.",
+    "punkte": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": "Der Distributor kauft beim Hersteller große Mengen, lagert sie und verkauft sie direkt an private Endkunden. Der Systemintegrator programmiert eigene Software und hat mit Beratung und Vertrieb nichts zu tun.",
+    "punkte": 0.6
+   }
+  ],
+  "grund": "Bloßes Endkunden zählt nicht mehr; vertauschte Rollen bekommen weiter 0,8 (Grenze der Stichwortbewertung, nicht voll).",
+  "fragetext": 0
+ },
+ "M02-750": {
+  "blind": "Sachebene: nichts funktioniert / Ausfall an der Maschine. Selbstoffenbarung: Ich bin frustriert, unter Druck. Beziehung: Ihr IT-ler bekommt nichts hin. Appell: Behebt es schnell und dauerhaft. Techniker hört mit Beziehungsohr. Sender-Empfänger: Kunde kodiert, Nachricht, Techniker dekodiert anders, Störung; Feedback. Deeskalation: Verständnis, Paraphrasieren, Gefühl spiegeln, offene Fragen, Ich-Botschaft. Eindeutig.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Sachinhalt: Die Software läuft nicht und die Maschine steht. Selbstoffenbarung: Ich bin genervt und unter Zeitdruck. Beziehung: Ich halte euch IT-Leute für unzuverlässig. Appell: Beheben Sie das schnell und dauerhaft. Der Techniker hört mit dem Beziehungsohr und fühlt sich angegriffen. Sender-Empfänger-Modell: Der Kunde kodiert seinen Frust, der Techniker dekodiert ihn als persönlichen Vorwurf, so entsteht eine Störung. Reaktion: \"Ich verstehe, dass Sie verärgert sind, der Ausfall ist wirklich ärgerlich. Wenn ich Sie richtig verstehe, steht die Maschine wieder. Seit wann tritt der Fehler auf?\"",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Der Kunde sagt sachlich, dass wieder nichts geht und er Ausfallzeit hat. Von sich zeigt er, dass er gestresst ist. Über die Beziehung sagt er, dass er von der IT nicht viel hält. Er will, dass man ihm sofort hilft. Der Techniker nimmt es persönlich, also Beziehungsohr. Die Botschaft wird beim Empfänger anders entschlüsselt als vom Sender gemeint. Besser: ruhig zuhören, ausreden lassen, zusammenfassen: \"Sie meinen also, die Anlage fällt immer wieder aus und das kostet Sie Geld. Das kann ich gut nachvollziehen. Was genau passiert dabei?\"",
+    "punkte": 0.88
+   },
+   {
+    "art": "richtig",
+    "a": "Sachebene: Ausfall Fertigungssoftware. Selbstkundgabe: Frust, Druck. Beziehungsebene: Vorwurf, IT ist unfähig. Appell: Problem sofort lösen. Ohr: Beziehungsohr. Sender Kunde, Empfänger Techniker, Codierung/Decodierung verschieden, Missverständnis. Aktives Zuhören: Blickkontakt, paraphrasieren, Gefühle spiegeln, offene Fragen, Lösung anbieten.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Der Techniker hört auf dem Beziehungsohr und fühlt sich angegriffen. Er sollte ruhig bleiben, Verständnis zeigen und nachfragen.",
+    "punkte": 0.38
+   },
+   {
+    "art": "falsch",
+    "a": "Sachebene: Ich bin verärgert. Selbstoffenbarung: Die Maschine steht. Beziehung: Reparieren Sie das sofort. Appell: Ihr IT-ler seid unfähig. Der Techniker hört mit dem Sachohr. Sender-Empfänger: Der Techniker ist der Sender, der Kunde dekodiert falsch. Deeskalation: Verständnis zeigen und paraphrasieren.",
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": "Sachinhalt: Maschine steht. Selbstoffenbarung: Frust. Beziehung: Vorwurf an die IT. Appell: sofort beheben. Der Techniker hört mit dem Appellohr. Sender kodiert, Empfänger dekodiert. Aktives Zuhören heißt, dem Kunden sachlich zu erklären, dass die Bedienfehler seiner Mitarbeiter die Ursache sind, und ihn zu unterbrechen, wenn er Unrecht hat.",
+    "punkte": 0.63
+   },
+   {
+    "art": "falsch",
+    "a": "Die vier Botschaften sind Sache, Selbstoffenbarung, Beziehung und Appell. Der Kunde meint nur die Sache und keinen Vorwurf. Der Techniker hört richtig mit dem Beziehungsohr, deshalb gibt es kein Missverständnis. Er sollte sich rechtfertigen und auf den Vertrag verweisen.",
+    "punkte": 0.63
+   }
+  ],
+  "grund": "Vertauschte Botschaften werden teilweise anerkannt (Grenze, nicht voll); konkrete Zusage wird jetzt im Fragetext verlangt.",
+  "fragetext": 0.25
+ },
+ "M02-901": {
+  "blind": "1 Blinkt Anzeige rot, Akku innerhalb von 30 Tagen tauschen. 2 Tausch im laufenden Betrieb möglich, Geräte werden weiter aus dem Netz versorgt. 3 Alte Akkus nicht in den Hausmüll. 4 Nach Tausch mindestens 8 Stunden laden, bevor Selbsttest. Frage: 'vier Aussagen' passt. Die Anzeige blinkt rot steht im Text. Eindeutig.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Blinkt die Akkuanzeige rot, muss der Akku innerhalb von 30 Tagen ersetzt werden. Der Tausch ist im laufenden Betrieb möglich, die angeschlossenen Geräte werden dabei über das Stromnetz versorgt. Alte Akkus dürfen nicht in den Hausmüll. Nach dem Wechsel muss der Akku mindestens 8 Stunden laden, bevor man einen Selbsttest durchführt.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Man hat 30 Tage Zeit den Akku zu wechseln wenn das Lämpchen rot blinkt. Die USV kann dabei anbleiben, die Geräte kriegen weiter Strom aus der Steckdose. Die alten Batterien gehören nicht in den normalen Müll. Den neuen Akku erst 8 Stunden aufladen und dann den Selbsttest machen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "1. Rot: Akkutausch spätestens in 30 Tagen. 2. Hot-Swap möglich, Versorgung über Netz. 3. Keine Entsorgung im Restmüll. 4. Vor Selbsttest min. 8 h laden.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Blinkt die Anzeige rot, muss der Akku erst nach 30 Tagen ersetzt werden. Zum Tausch muss die USV ausgeschaltet werden. Alte Akkus kommen in den Hausmüll. Nach dem Tausch 8 Stunden Selbsttest.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Der Akku muss innerhalb von 3 Tagen ersetzt werden. Er kann im laufenden Betrieb getauscht werden, die Geräte werden dabei vom Akku versorgt. Gebrauchte Akkus nicht in den Hausmüll. Nach dem Einbau höchstens 8 Stunden laden, dann Selbsttest.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Innerhalb von 30 Tagen tauschen. Der Tausch geht nicht im laufenden Betrieb, weil die Geräte nicht mehr über das Netz versorgt werden. Akkus nicht im Hausmüll entsorgen. Nach dem Tausch sofort den Selbsttest starten und danach 8 Stunden laden.",
+    "punkte": 0.75
+   },
+   {
+    "art": "halb",
+    "a": "Rotes Blinken heißt: Batterie spätestens nach 30 Tagen auswechseln, und die alte bitte zum Wertstoffhof bringen. Mehr habe ich vom Text nicht verstanden.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Frist, mindestens und Verneinung beim Hausmüll werden jetzt verlangt; verneinter laufender Betrieb bleibt Grenze (0,75).",
+  "fragetext": 0
+ }
+}

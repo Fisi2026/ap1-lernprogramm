@@ -1,0 +1,580 @@
+{
+ "M02-902": {
+  "blind": "40 ppm ist bis zu und reicht zeitlich; 6.000 Seiten liegen über dem empfohlenen Monatsvolumen von 750-4.000 (nicht erfüllt); Duplex automatisch erfüllt; LAN per Gigabit Ethernet erfüllt. Ergebnis: nicht geeignet wegen des Volumens.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Volumen: 6.000 Seiten/Monat überschreiten das Recommended Monthly Page Volume von max. 4.000 Seiten, nicht erfüllt. Duplex: automatischer Duplexdruck vorhanden, erfüllt. Netzwerkanschluss: Gigabit Ethernet onboard, erfüllt. Fazit: Das Modell ist ungeeignet, da es für das Druckaufkommen nicht ausgelegt ist.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Also beidseitig kann der von selbst, passt. Ein Netzwerkkabel kann man auch reinstecken, der hat Ethernet, passt auch. Aber die drucken 6000 Seiten im Monat und der ist nur für höchstens 4000 gedacht. Deshalb würde ich den nicht kaufen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "- 6000 > 4000 Seiten empfohlen -> nein\n- beidseitig: auto duplex -> ja\n- LAN: Gigabit Ethernet -> ja\n=> nicht geeignet (Monatsvolumen)",
+    "punkte": 0.75
+   },
+   {
+    "art": "halb",
+    "a": "Der Drucker kann automatisch beidseitig drucken und hat einen Gigabit-LAN-Anschluss, beides passt also. Er ist geeignet.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Das Volumen passt, weil bis 40 Seiten pro Minute locker reichen. Duplex geht nicht, das muss man manuell machen, und LAN gibt es nur als Modul extra. Also ungeeignet.",
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": "Geeignet: Er schafft 40 ppm, damit sind 6.000 Seiten im Monat in ein paar Stunden gedruckt. Duplex und Ethernet sind auch da.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Nicht geeignet, weil Gigabit Ethernet nur über das separat erhältliche Wireless-Modul läuft. Das Recommended Monthly Page Volume von 4.000 ist die Mindestmenge, die wird mit 6.000 erfüllt, und Automatic Duplex bedeutet nur einseitiger Druck mit automatischem Einzug.",
+    "punkte": 0.75
+   }
+  ],
+  "grund": "Beide falschen Antworten nennen „ungeeignet“ und die Fachwörter mit falscher Begründung; Ablehnung ohne Aussage zur Menge zählt nie voll. „6000 > 4000“ als Zeichen erkennt die App nicht.",
+  "fragetext": 0
+ },
+ "M03-010": {
+  "blind": "z.B. Höhenverstellbarkeit/Neigbarkeit (Haltung, Nacken), entspiegelte matte Oberfläche (Blendung, Augen), ausreichende Größe/Auflösung (Lesbarkeit), flimmerfrei/Blaulichtfilter (Ermüdung).",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Höhenverstellbarkeit und Neigung: Oberkante auf oder unter Augenhöhe, beugt Verspannungen im Nacken- und Schulterbereich vor",
+     "Entspiegelte, matte Displayoberfläche: vermeidet Reflexionen und Blendung, dadurch weniger Augenbelastung",
+     "Ausreichende Diagonale und Auflösung (mind. 24 Zoll, Full HD): scharfe, gut lesbare Zeichen ohne angestrengtes Fokussieren"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Man sollte ihn hoch und runter stellen können, weil die Leute unterschiedlich groß sind und sonst der Hals wehtut",
+     "Er darf nicht spiegeln, sonst sieht man das Fenster drin und kneift dauernd die Augen zu",
+     "Darf nicht flimmern, davon kriegt man nach ein paar Stunden Kopfweh und müde Augen"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "höhenverstellbar/drehbar -> gute Sitzhaltung, kein Nackenschmerz",
+     "matt -> keine Blendung, Augen geschont",
+     "Helligkeit+Kontrast einstellbar -> an Raumlicht anpassbar, weniger Ermüdung"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Höhenverstellbar, damit der Nacken nicht verspannt",
+     "Groß",
+     "Schickes Design"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Glänzendes Display, weil die Farben dadurch kräftiger sind und die Augen weniger arbeiten müssen",
+     "Monitor möglichst hoch über Augenhöhe, damit man den Kopf hebt und gerade sitzt",
+     "Maximale Helligkeit, damit man nie blinzeln muss"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Hohe Bildwiederholrate von 240 Hz, damit die Sachbearbeiter schneller arbeiten",
+     "Niedriger Stromverbrauch, weil das die Augen schont",
+     "Viele HDMI-Anschlüsse, damit man ergonomisch mehr anschließen kann"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Entspiegelung erhöht die Reflexion und sorgt so für mehr Licht am Arbeitsplatz",
+     "Pivot-Funktion verhindert das Bildschirmflimmern",
+     "Eine geringe Auflösung erhöht die Pixeldichte und entlastet die Augen"
+    ],
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: Kriterium genannt, Wirkung absichtlich verdreht („Entspiegelung erhöht die Reflexion“); jeder Punkt wird einzeln bestätigt.",
+  "fragetext": 0
+ },
+ "M03-115": {
+  "blind": "Domäne: logischer Verbund von Computern, Benutzern und Ressourcen mit zentraler Verwaltung und Authentifizierung über Active Directory auf Domänencontrollern. Vorteil: zentrale Verwaltung/Single Sign-on; Nachteil: Aufwand/Kosten, Abhängigkeit vom DC.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Eine Domäne ist ein logischer Verbund von Computern und Benutzern, der zentral durch einen Domain Controller verwaltet wird. Die Konten liegen in der Verzeichnisdatenbank von Active Directory; die PCs werden über Gruppenrichtlinien einheitlich konfiguriert. Vorteil: Single Sign-On. Nachteil: Abhängigkeit vom Domain Controller.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Alle Firmenrechner hängen an einem Chef-Server. Die Benutzerkonten sind dort im Active Directory gespeichert und nicht auf jedem einzelnen PC. Mit GPOs stellt der Admin alles einmal ein und es gilt überall. Gut: man kann sich an jedem Rechner mit demselben Passwort anmelden. Schlecht: ist der Server weg, kommt keiner mehr rein.",
+    "punkte": 0.8
+   },
+   {
+    "art": "richtig",
+    "a": "zentrale Verwaltung per DC; Konten in AD (ntds.dit); Konfiguration per GPO; Vorteil: ein Konto für alle PCs; Nachteil: Lizenzkosten und Einrichtungsaufwand",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "In einer Domäne verwaltet ein Server alle Benutzer zentral. Vorteil ist, dass man nur ein Konto braucht.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "In einer Domäne speichert jeder PC seine Konten selbst, und der Domain Controller holt sie sich von dort. Der Vorteil ist die Unabhängigkeit vom Server, der Nachteil die zentrale Verwaltung.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Eine Domäne ist die Internetadresse der Firma, z. B. firma.de. Die Konten liegen beim Provider im DNS. Konfiguriert werden die PCs über die Website. Vorteil: man ist weltweit erreichbar. Nachteil: hohe Kosten.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Active Directory ist ein Protokoll, mit dem jeder Client per DHCP seine Gruppenrichtlinien selbst festlegt; die Domänencontroller sind nur Backup-Speicher, und Single Sign-On heißt, dass man sich an jedem PC einzeln neu registrieren muss.",
+    "punkte": 0.8
+   }
+  ],
+  "grund": "Absichtlich verdrehte Fachwörter (AD als Protokoll) bekommen 0,8. Frage ergänzt, weil die Punkteliste Verzeichnisdienst und Richtlinien verlangt; die Antworten sind zur neuen Frage geschrieben.",
+  "fragetext": 0.4
+ },
+ "M03-603": {
+  "blind": "VMs: stärkere Isolation durch eigenen Kernel (Sicherheit, Fehler bleiben lokal), eigene/feste Ressourcen und eigenes Betriebssystem, das je Last getunt werden kann; reife Tools wie Live-Migration.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Stärkere Isolation: Jede VM besitzt einen eigenen Kernel auf virtualisierter Hardware, ein Kernel-Fehler oder Angriff bleibt auf diese Instanz begrenzt",
+     "Eigenes, individuell konfigurierbares Gast-OS: Kernelparameter (z. B. Limits für Prozesse und Netzwerkpuffer) lassen sich passgenau für die hohe Last tunen, ohne andere Dienste zu beeinflussen"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Bei VMs ist jede Kiste für sich. Wenn eine gehackt wird oder abschmiert, laufen die anderen weiter, weil sie nicht den gleichen Betriebssystemkern teilen.",
+     "Man kann jeder VM fest RAM und CPU geben, dann klaut ihr kein Nachbar die Leistung, wenn der Webserver viel zu tun hat."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Isolation: eigener Kernel -> sicherer als geteilter Host-Kernel",
+     "feste Ressourcen (vCPU/RAM reserviert) -> planbare Performance, keine noisy neighbors"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Bessere Sicherheit, weil jede VM ihr eigenes Betriebssystem hat und dadurch isoliert ist",
+     "VMs sind einfach moderner"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Container haben eine stärkere Isolation, weil jeder einen eigenen Kernel hat, VMs teilen sich dagegen den Host-Kernel",
+     "VMs sind sicherer, weil Container nur auf echter Hardware laufen"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "VMs starten viel schneller als Container, was bei tausenden Prozessen wichtig ist",
+     "VMs brauchen weniger Speicher, weil sie kein Betriebssystem mitbringen"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Der Hypervisor sorgt für Overhead-freie Virtualisierung, wodurch der Durchsatz höher ist als nativ",
+     "Container können keine persistenten Volumes einbinden, daher sind Massendaten unmöglich"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "Seiten vertauscht, das Wort „sicherer“ zählt trotzdem; nur ein Punkt von zwei.",
+  "fragetext": 0
+ },
+ "M03-608": {
+  "blind": "Partitionieren teilt den Datenträger in logische Bereiche; Formatieren legt auf einer Partition ein Dateisystem an. Szenario: neue Festplatte im Server, z.B. getrennte Partitionen für OS und Daten, danach NTFS/ext4 formatieren.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Partitionieren unterteilt einen physischen Datenträger in logische Bereiche und trägt diese in die Partitionstabelle (MBR/GPT) ein. Formatieren erzeugt innerhalb einer Partition ein Dateisystem wie NTFS oder ext4. Szenario: In einen Server wird eine neue 4-TB-Platte eingebaut; der Admin legt per GPT eine Partition an und formatiert sie dann mit ext4, bevor er sie einhängt.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Partitionieren heißt, die Platte in Stücke schneiden, Formatieren heißt, in ein Stück die Ordnung reinbringen, damit man Dateien speichern kann. Beispiel: neuer PC, Windows soll auf C und die Daten auf D. Erst teilt man die leere Platte in zwei Teile, dann formatiert man beide mit NTFS.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Partitionieren: Datenträger in Bereiche aufteilen\nFormatieren: Dateisystem auf Partition anlegen\nBsp: neue SSD für Dualboot Win+Linux -> erst 2 Partitionen, dann NTFS bzw. ext4",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Beim Partitionieren teilt man die Festplatte in mehrere Bereiche auf, beim Formatieren bekommt ein Bereich ein Dateisystem.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Partitionieren legt das Dateisystem an, Formatieren teilt die Platte in Laufwerke auf. Beispiel: neue Platte, erst NTFS drauf, dann in C und D teilen.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Partitionieren und Formatieren ist beides Löschen der Festplatte, Partitionieren nur gründlicher. Macht man, wenn man einen alten PC verkauft.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Partitionieren schreibt das Dateisystem in die GPT, Formatieren erstellt danach die Partitionstabelle und überschreibt jeden Sektor physisch. Szenario: RAID-Rebuild.",
+    "punkte": 0.6
+   }
+  ],
+  "grund": "Grenze: Partitionieren und Formatieren vertauscht, alle Wörter kommen vor; Reihenfolge und Zuordnung liest die App nicht.",
+  "fragetext": 0.4
+ },
+ "M03-612": {
+  "blind": "Bildschirmlupe/Vergrößerung, Screenreader, großer Monitor mit Schwenkarm, hoher Kontrast, Großschrifttastatur mit Fingerführungsraster, Eingabeverzögerung/Anschlagverzögerung, Trackball/Joystickmaus, Spracheingabe.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Bildschirmvergrößerungssoftware (z. B. Windows-Lupe, ZoomText)",
+     "Kontrastreiches Farbschema mit vergrößertem Mauszeiger",
+     "Tastatur mit Fingerführraster und Aktivierung der Anschlagverzögerung",
+     "Spracheingabesoftware zur Reduzierung manueller Eingaben"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Einen richtig großen Bildschirm, den man nah ranziehen kann",
+     "Vorlesefunktion, damit er nicht alles selbst lesen muss",
+     "Eine dicke Kugelmaus (Trackball), die nicht wegrutscht, wenn die Hand zittert",
+     "In Windows einstellen, dass doppelt gedrückte Tasten ignoriert werden"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Screenreader",
+     "Großschrifttastatur, hoher Kontrast",
+     "Lochmaske auf Tastatur",
+     "Mauszeiger langsamer + größer"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Bildschirmlupe",
+     "Größere Schrift einstellen",
+     "Guter Bürostuhl",
+     "Zimmerpflanzen"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Höhere Auflösung ohne Skalierung, damit alles kleiner und schärfer ist",
+     "Sehr empfindliche Maus mit hoher DPI, damit er die Hand kaum bewegen muss",
+     "Touchscreen mit kleinen Schaltflächen",
+     "Tastenwiederholung besonders schnell stellen"
+    ],
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Gebärdensprachdolmetscher",
+     "Lichtsignalanlage statt Tonsignalen",
+     "Rollstuhlgerechter Schreibtisch",
+     "Induktive Höranlage"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Screenreader zum Stabilisieren der Hände",
+     "Einrastfunktion zum Vergrößern der Schrift",
+     "Braillezeile zur Kompensation des Tremors",
+     "Anschlagverzögerung zur Erhöhung des Visus"
+    ],
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: Hilfsmittel richtig genannt, aber dem falschen Zweck zugeordnet; verlangt ist nur die Nennung.",
+  "fragetext": 0
+ },
+ "M03-616": {
+  "blind": "Ein AP deckt 1500 m² mit dicken Wänden nicht ab (Dämpfung, v. a. bei 5 GHz; außerdem geteilte Bandbreite). Mehrere APs verteilt aufstellen, per LAN/PoE anbinden, gleiche SSID fürs Roaming, überlappende Zellen mit nicht überlappenden Kanälen (2,4 GHz: 1/6/11).",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Bei 1500 m² Fläche und massivem Mauerwerk wird das Signal durch Dämpfung und Reflexion so stark abgeschwächt, dass ein einzelner AP keine flächendeckende Versorgung schafft; 5 GHz ist davon besonders betroffen, zudem teilen sich alle Clients dessen Bandbreite. Ich würde drei APs nach einer Ausleuchtungsmessung verteilt montieren, per Ethernet mit PoE anbinden, einheitliche SSID mit WPA3 für Roaming konfigurieren und die Funkzellen ca. 15 % überlappen lassen, wobei benachbarte APs verschiedene Kanäle nutzen (2,4 GHz: 1, 6, 11).",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Ein Router in der Ecke kommt einfach nicht durch die dicken Wände, hinten im Gebäude hätte man kaum oder gar kein Netz, gerade mit 5 GHz. Außerdem wird's eng, wenn alle am selben Gerät hängen. Besser zwei oder drei Access Points an verschiedenen Stellen aufhängen, jeden mit Kabel ans Netzwerk, alle mit demselben WLAN-Namen, damit man beim Rumlaufen automatisch wechselt, und auf unterschiedliche Kanäle stellen, damit sie sich nicht stören.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Ein AP reicht nicht: 50x30 m groß, Wände/Mauern dämpfen (v.a. 5 GHz), Funklöcher, geteilte Bandbreite. Lösung: 3 APs gleichmäßig verteilt (z.B. links, Mitte, rechts), LAN-Anbindung + PoE, gleiche SSID -> Roaming, Zellen leicht überlappen, Kanäle 1/6/11, 5 GHz für Tempo, 2,4 für Reichweite",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Ein Access Point reicht nicht, weil das Gebäude groß ist und die dicken Wände das Funksignal stark dämpfen. Dann gibt es Funklöcher. Man sollte also mehrere aufstellen.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Ein AP reicht nicht, weil 2,4 GHz durch Wände überhaupt nicht durchkommt, 5 GHz dagegen schon weiter reicht. Man stellt zwei APs auf, die beide auf genau demselben Kanal funken, damit die Geräte nahtlos wechseln können, und gibt ihnen verschiedene SSIDs.",
+    "punkte": 0.6
+   },
+   {
+    "art": "falsch",
+    "a": "Ein AP kann nur eine begrenzte Anzahl an Metern, nämlich 10 m. Man stellt einfach zwei Stück direkt nebeneinander in die Mitte, dann verdoppelt sich die Sendeleistung und die Reichweite, am besten beide auf Kanal 6.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Wegen der Dämpfung durch Interferenz braucht man Roaming: Dabei bündeln zwei Access Points per Kanalbündelung ihre SSID, sodass ein Client gleichzeitig mit beiden verbunden ist. PoE verstärkt dabei das Funksignal durch die Mauern, und 5 GHz durchdringt Wände wegen der höheren Frequenz besser.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: Fachwörter mit falscher Aussage verknüpft (Dämpfung durch Interferenz). „Kanal“ allein zählt nicht mehr.",
+  "fragetext": 0.2
+ },
+ "M03-618": {
+  "blind": "SATA-SSD nutzt die SATA-Schnittstelle (6 Gbit/s, ca. 550 MB/s) mit AHCI (eine Queue, 32 Befehle); NVMe-SSD läuft über PCIe mit dem NVMe-Protokoll (bis 64k Queues), mehrere GB/s und geringere Latenz. Anwendungen: SATA für Office/Datenablage, NVMe für CAD, Videoschnitt, VMs, Datenbanken.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Die SATA-SSD wird über die SATA-III-Schnittstelle (6 Gbit/s) angebunden und erreicht maximal etwa 550 MB/s; sie verwendet das AHCI-Protokoll mit einer Warteschlange zu 32 Befehlen. Die NVMe-SSD ist direkt über PCIe-Lanes angebunden, erreicht je nach Generation 3.500 bis über 7.000 MB/s bei deutlich geringerer Latenz und nutzt das NVMe-Protokoll mit bis zu 65.535 Queues. Anwendungsfälle: NVMe für CAD mit großen Baugruppen und Videoschnitt, SATA für Office-PCs und als Datenlaufwerk.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Die SATA-Platte hängt am alten SATA-Anschluss und schafft so rund 500 MB pro Sekunde. Die NVMe steckt meistens als kleiner Riegel im M.2-Slot, läuft über PCI Express und ist locker fünf- bis zehnmal so schnell. Beim Protokoll redet die SATA mit AHCI, das eigentlich für Festplatten gedacht war, die NVMe mit NVMe, das viele Anfragen gleichzeitig abarbeiten kann. SATA reicht fürs Büro oder zum Archivieren, NVMe nimmt man für CAD, Videoschnitt oder virtuelle Maschinen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "SATA: SATA-Bus, 6 Gbit/s, ~550 MB/s, AHCI, 1 Queue/32 Befehle. NVMe: PCIe (M.2/U.2), bis ~7000 MB/s, niedrige Latenz, NVMe-Protokoll, 64k Queues. Einsatz: SATA = Office-PC, Datenspeicher; NVMe = CAD, Videobearbeitung, Datenbankserver",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Die SATA-SSD wird über SATA angeschlossen, die NVMe-SSD über PCIe. NVMe ist deshalb viel schneller.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "NVMe-SSDs werden über den SATA-Anschluss betrieben und schaffen ungefähr 550 MB/s, SATA-SSDs hängen direkt an PCIe und kommen auf mehrere GB/s. Die SATA-SSD nutzt das NVMe-Protokoll, die NVMe das AHCI. Für CAD nimmt man deshalb die SATA.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Jede M.2-SSD ist automatisch eine NVMe. Der Unterschied ist eigentlich nur die Bauform, NVMe ist kleiner und SATA das 2,5-Zoll-Gehäuse, schnell sind beide gleich. Protokoll ist bei beiden SATA. Anwendung: Laptop und PC.",
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": "NVMe ist eine Schnittstelle, die über AHCI mit PCIe-Lanes und 6 Gbit/s arbeitet und wegen höherer IOPS eine größere Latenz hat. SATA verwendet dagegen viele parallele Queues und eignet sich darum besonders für Datenbanken.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: SATA und NVMe vertauscht, alle Fachwörter kommen vor.",
+  "fragetext": 0.25
+ },
+ "M03-619": {
+  "blind": "Ursache 1: zu wenig RAM, Auslagern auf Datenträger - RAM aufrüsten. Ursache 2: langsamer Datenträger (HDD) bzw. thermisches Drosseln oder schwache GPU - SSD einbauen bzw. Kühlung reinigen oder CAD-Grafikkarte.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Arbeitsspeicher reicht nicht aus, das Betriebssystem lagert in die Auslagerungsdatei aus. Maßnahme: RAM auf z. B. 32 GB erweitern.",
+     "Als Systemlaufwerk dient eine HDD mit hoher Zugriffszeit, was Laden und Auslagern bremst. Maßnahme: Umstieg auf eine NVMe-SSD."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Der Rechner hat einfach zu wenig RAM für mehrere große Projekte auf einmal - mehr Riegel reinstecken.",
+     "Die CPU wird zu heiß und bremst sich selbst runter, weil der Lüfter voller Staub ist. Sauber machen und neue Wärmeleitpaste drauf."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "RAM voll -> Swapping; RAM aufrüsten (32/64 GB)",
+     "Grafikkarte zu schwach / Grafikspeicher voll; dedizierte Workstation-GPU mit mehr VRAM"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Zu wenig Arbeitsspeicher, deshalb RAM erweitern.",
+     "Die Festplatte ist vielleicht auch irgendwie schuld."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Zu wenig Arbeitsspeicher; Maßnahme: eine größere SSD kaufen, damit mehr Speicher da ist.",
+     "Langsame Festplatte; Maßnahme: mehr RAM einbauen."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Die Festplatte ist fast voll mit den CAD-Dateien, dadurch ist der Arbeitsspeicher voll. Dateien löschen.",
+     "Die Internetverbindung ist zu langsam. Schnelleren DSL-Tarif buchen."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Der CPU-Cache lagert in den ROM aus, weil Hyperthreading fehlt. ROM vergrößern.",
+     "Das Netzteil drosselt den Bustakt des RAM per Paging; ein Netzteil mit mehr Watt erhöht die Speicherkapazität."
+    ],
+    "punkte": 0.5
+   }
+  ],
+  "grund": "RAM und SSD über Kreuz verbunden; ein Paar von zwei wird erkannt.",
+  "fragetext": 0
+ },
+ "M03-779": {
+  "blind": "Jeden Access-Switch mit je einem Uplink an beide Core-Switches anbinden (Dual-Homing) und die Cores untereinander verbinden; redundante Core-Switches mit redundanten Netzteilen; automatische Umschaltung per (R)STP bzw. Stacking/MLAG mit LACP und VRRP/HSRP für das Gateway.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Jeder der vier Access-Switches erhält zwei physische Uplinks, je einen zu Core 1 und Core 2; die Cores werden zusätzlich untereinander gekoppelt. Beide Core-Switches sind gleichwertig ausgelegt und verfügen über redundante Netzteile an getrennten USVs. Die Umschaltung erfolgt automatisch über RSTP auf Layer 2 und VRRP für das Default-Gateway.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Man sorgt dafür, dass jeder Verteiler-Switch mit einem Kabel an beiden Hauptswitches hängt. Der zweite Hauptswitch ist voll eingerichtet und kann alles alleine übernehmen. Damit das von selbst passiert, ohne dass jemand umstecken muss, stellt man Spanning Tree ein und ein virtuelles Gateway (HSRP), das bei Ausfall auf den anderen springt.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "- Dual-Uplink: jeder Access-SW -> beide Cores\n- 2. Core-Switch redundant, gleiche Config, doppelte Netzteile\n- Failover automatisch: MLAG/Stack + LACP, VRRP fürs Gateway",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Man sollte jeden Access-Switch mit beiden Core-Switches verkabeln, dann gibt es immer noch einen zweiten Weg.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Die Access-Switches werden untereinander redundant verkabelt und jeweils an nur einen Core angeschlossen. Ein dritter Core-Switch liegt als Ersatz im Lager und wird bei Ausfall vom Admin eingebaut.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Man verbindet jeden Access-Switch doppelt mit beiden Core-Switches und schaltet Spanning Tree aus, damit beide Leitungen sofort und ohne Verzögerung genutzt werden. Backup der Konfiguration reicht als Redundanz.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Die automatische Umschaltung übernimmt DHCP: fällt ein Core aus, verteilt er per NAT neue Routen. RAID 1 spiegelt die Core-Switches und eine USV fängt den Ausfall der Verbindung ab.",
+    "punkte": 0
+   }
+  ],
+  "grund": "„Spanning Tree aus“ enthält den Begriff; zwei von drei Gruppen, keine volle Wertung.",
+  "fragetext": 0
+ },
+ "M03-842": {
+  "blind": "Der Client erkennt, dass das Ziel in einem anderen Netz liegt, und sendet den Frame an die MAC des Default-Gateways (ARP) mit Ziel-IP des Servers. Der L3-Switch routet von VLAN 10 nach VLAN 30 und setzt neue Quell-/Ziel-MAC (Switch/Server); die IP-Adressen bleiben unverändert.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Der Client stellt anhand der Subnetzmaske fest, dass 192.168.30.x nicht im eigenen Netz liegt, ermittelt per ARP die MAC seines Standardgateways (SVI VLAN 10) und adressiert den Frame dorthin, während als Ziel-IP die des Servers eingetragen ist. Der Layer-3-Switch entfernt den Frame, routet anhand seiner Routingtabelle ins VLAN 30 und kapselt neu: Quell-MAC ist nun seine eigene, Ziel-MAC die des Servers. Quell- und Ziel-IP bleiben auf dem gesamten Weg gleich.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Der PC merkt, dass der Server in einem anderen Netz ist, und schickt das Paket erstmal an sein Gateway, also den Layer-3-Switch - deshalb steht als Ziel-MAC die vom Switch drin, als Ziel-IP aber schon der Server. Der Switch schaut, wohin es muss, leitet es rüber ins Server-VLAN und tauscht dabei die MAC-Adressen aus (jetzt von ihm zum Server). Die IP-Adressen werden nicht angefasst.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "1. Ziel in anderem Subnetz -> an Gateway (ARP)\n2. MAC: Ziel = L3-Switch VLAN10\n3. IP: Quelle Client, Ziel Server, unverändert\n4. L3-Switch routet VLAN10 -> VLAN30\n5. neue MACs: Quelle Switch, Ziel Server",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Der Client schickt das Paket an den Layer-3-Switch, und der routet es von VLAN 10 in VLAN 30 zum Server.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Auf dem Weg bleiben die MAC-Adressen von Client und Server immer gleich, nur die IP-Adressen werden vom Layer-3-Switch beim Routing ausgetauscht, erst Ziel Gateway, dann Ziel Server.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Der Client fragt per ARP direkt nach der MAC-Adresse des Servers und schickt den Frame an ihn. Der Switch leitet ihn anhand der MAC-Tabelle weiter, Routing braucht man nicht, weil alles am selben Switch hängt.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Der Layer-3-Switch führt Inter-VLAN-Routing durch, indem er per NAT die Quell-IP durch seine SVI ersetzt. Der 802.1Q-Tag trägt die Ziel-MAC bis zum Server, sodass ARP über VLAN-Grenzen als Broadcast weitergeleitet wird.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "MAC und IP vertauscht oder ARP direkt zum Server: die Fachwörter kommen vor, volle Wertung gibt es nicht.",
+  "fragetext": 0
+ }
+}

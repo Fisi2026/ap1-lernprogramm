@@ -1,0 +1,1928 @@
+{
+ "M04-809": {
+  "blind": "position = -1; while i < n and position == -1",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": "position = -1\ni = 0\nwhile i < n and position == -1\n  if nr[i] == gesucht then\n    position = i\n  end if\n  i = i + 1\nend while\nprint position"
+    },
+    "a": {
+     "werte": "Position = -1\ni=0\nWhile i<n AND position==-1\n    if nr[i]==gesucht then\n        position=i\n    end if\n    i=i+1\nend while\nprint position"
+    },
+    "punkte": 0.67,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": "position = -1\ni = 0\nwhile position == -1 and i <= n - 1\n  if nr[i] == gesucht then\n    position = i\n  end if\n  i = i + 1\nend while\nprint position"
+    },
+    "a": {
+     "werte": "position  =  -1\n\ni = 0\nwhile position == -1 And i <= n-1\n if nr[ i ] == gesucht Then\n  position = i\n End If\n i = i+1\nEnd While\nPrint position"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": "position = 0\nposition = position - 1\ni = 0\nwhile not (i >= n) and not (position <> -1)\n  if nr[i] == gesucht then\n    position = i\n  else\n    position = -1\n  end if\n  i = i + 1\nend while\nprint position"
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": "position = -1\ni = 0\nwhile i <= n and position == -1\n  if nr[i] == gesucht then\n    position = i\n  end if\n  i = i + 1\nend while\nprint position"
+    },
+    "warum": "Nur der Startwert korrigiert; Schleife läuft bis Index n und liest hinter der Liste",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": "position = -1\ni = 0\nwhile i < n - 1 and position == -1\n  if nr[i] == gesucht then\n    position = i\n  end if\n  i = i + 1\nend while\nprint position"
+    },
+    "warum": "Letzter Eintrag nr[n - 1] wird nie geprüft",
+    "punkte": 0.33
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "„Position“ groß geschrieben zählt nicht, weil Code Groß- und Kleinschreibung unterscheidet; der Lerner kann den Punkt selbst bestätigen. Umständliche Bedingung mit not kennt die Liste nicht."
+ },
+ "M04-911": {
+  "blind": "ipconfig /all; ping 8.8.8.8; nslookup www.google.de",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "ipconfig /all",
+     "ping 8.8.8.8",
+     "nslookup www.google.de"
+    ],
+    "a": [
+     "IPCONFIG /ALL",
+     "Ping  8.8.8.8",
+     " NSLookup www.Google.de "
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "ipconfig -all",
+     "ping -n 4 8.8.8.8",
+     "nslookup www.google.de 8.8.8.8"
+    ],
+    "a": [
+     "ipconfig  -ALL",
+     "PING -N 4 8.8.8.8",
+     "nslookup   www.google.de 8.8.8.8 "
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "ipconfig.exe /all",
+     "ping -4 -n 6 -w 2000 8.8.8.8",
+     "nslookup -type=A www.google.de"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "ipconfig",
+     "ping 8.8.8.8",
+     "nslookup www.google.de"
+    ],
+    "warum": "ipconfig ohne /all zeigt die DNS-Server nicht",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "ifconfig -a",
+     "ping 8.8.8.8",
+     "nslookup www.google.de"
+    ],
+    "warum": "ifconfig ist Linux und gibt es unter Windows nicht",
+    "punkte": 0.67
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "-w 2000 und -4 bei ping. Überladener Befehl aus der holprigen Antwort: richtig, aber mit seltenen Zusatzschaltern; die Liste nennt nur übliche Schreibweisen."
+ },
+ "M04-912": {
+  "blind": "tracert 8.8.8.8; arp -a; ipconfig /renew",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "tracert 8.8.8.8",
+     "arp -a",
+     "ipconfig /renew"
+    ],
+    "a": [
+     "TRACERT 8.8.8.8",
+     "ARP  -A",
+     "IpConfig/renew"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "tracert -d 8.8.8.8",
+     "arp -g",
+     "ipconfig /renew"
+    ],
+    "a": [
+     " Tracert  -d 8.8.8.8",
+     "arp -G ",
+     "ipconfig   /RENEW"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "tracert.exe -h 30 -w 4000 8.8.8.8",
+     "arp.exe -a -v",
+     "ipconfig.exe /renew"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "traceroute 8.8.8.8",
+     "arp -a",
+     "ipconfig /renew"
+    ],
+    "warum": "traceroute ist der Linux-Befehl, unter Windows heißt er tracert",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "tracert 8.8.8.8",
+     "arp -a",
+     "ipconfig /release"
+    ],
+    "warum": "/release gibt die Adresse nur frei, fordert keine neue an",
+    "punkte": 0.67
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "-h und -w bei tracert. Überladener Befehl aus der holprigen Antwort: richtig, aber mit seltenen Zusatzschaltern; die Liste nennt nur übliche Schreibweisen."
+ },
+ "M04-913": {
+  "blind": "route print; netstat -an; ipconfig /flushdns",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "route print",
+     "netstat -an",
+     "ipconfig /flushdns"
+    ],
+    "a": [
+     "ROUTE PRINT",
+     "netstat  -AN",
+     "ipconfig/flushDNS"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "netstat -r",
+     "netstat -a -n -o",
+     "ipconfig /flushdns"
+    ],
+    "a": [
+     "NetStat -R",
+     " netstat -A -N -O",
+     "IPCONFIG  /FlushDns "
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "route.exe print",
+     "netstat -n -a -o",
+     "ipconfig.exe /flushdns"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "route print",
+     "netstat -a",
+     "ipconfig /flushdns"
+    ],
+    "warum": "netstat -a ohne -n löst Namen auf, nicht rein numerisch",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "route print",
+     "netstat -an",
+     "ipconfig /displaydns"
+    ],
+    "warum": "/displaydns zeigt den Cache nur an und leert ihn nicht",
+    "punkte": 0.67
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M04-914": {
+  "blind": "ip a; ping -c 4 8.8.8.8; ip route",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "ip a",
+     "ping -c 4 8.8.8.8",
+     "ip route"
+    ],
+    "a": [
+     "ip  a",
+     " ping -c4 8.8.8.8",
+     "ip route "
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "ip address show",
+     "ping -c 4 8.8.8.8",
+     "ip r show"
+    ],
+    "a": [
+     " ip address  show",
+     "ping  -c  4  8.8.8.8",
+     "ip  r  show"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "sudo ip addr show",
+     "sudo ping -n -c 4 8.8.8.8",
+     "sudo ip -4 route list"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "ip a",
+     "ping -n 4 8.8.8.8",
+     "ip route"
+    ],
+    "warum": "-n ist die Windows-Syntax; unter Linux heißt -n numerisch, die Anzahl wird nicht begrenzt",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "ip link show",
+     "ping -c 4 8.8.8.8",
+     "ip route"
+    ],
+    "warum": "ip link zeigt keine IP-Adressen",
+    "punkte": 0.67
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M04-915": {
+  "blind": "cd /var/log; pwd; chmod 755 start.sh",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "cd /var/log",
+     "pwd",
+     "chmod 755 start.sh"
+    ],
+    "a": [
+     "cd  /var/log",
+     " pwd ",
+     "chmod  755  start.sh"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "cd /var/log/",
+     "pwd -P",
+     "chmod 0755 start.sh"
+    ],
+    "a": [
+     " cd /var/log/",
+     "pwd  -P",
+     "chmod 0755   start.sh "
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "cd -- /var/log",
+     "/bin/pwd",
+     "sudo chmod -v 0755 ./start.sh"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "cd /var/log",
+     "pwd",
+     "chmod 644 start.sh"
+    ],
+    "warum": "644 ergibt rw-r--r--, nicht rwxr-xr-x",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "cd var/log",
+     "pwd",
+     "chmod 755 start.sh"
+    ],
+    "warum": "Ohne führenden Schrägstrich ist der Pfad relativ",
+    "punkte": 0.67
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "„cd -- /var/log“ läuft, schreibt aber kaum jemand."
+ },
+ "M04-916": {
+  "blind": "whoami; ps aux; kill 4321",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "whoami",
+     "ps aux",
+     "kill 4321"
+    ],
+    "a": [
+     " whoami",
+     "ps  aux",
+     "kill  4321 "
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "id -un",
+     "ps axu",
+     "kill -15 4321"
+    ],
+    "a": [
+     "id  -un ",
+     "  ps axu",
+     "kill  -15  4321"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "/usr/bin/whoami",
+     "sudo ps auxww",
+     "sudo kill -s SIGTERM 4321"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "whoami",
+     "ps aux",
+     "kill -9 4321"
+    ],
+    "warum": "-9 sendet SIGKILL statt des Standardsignals SIGTERM",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "who",
+     "ps -ef",
+     "kill 4321"
+    ],
+    "warum": "who listet alle angemeldeten Benutzer; ps -ef ist das System-V-Format, nicht BSD",
+    "punkte": 0.33
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "„/usr/bin/whoami“ mit vollem Pfad läuft, schreibt aber kaum jemand."
+ },
+ "M04-917": {
+  "blind": "getmac; tasklist; systeminfo",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "getmac",
+     "tasklist",
+     "systeminfo"
+    ],
+    "a": [
+     "GETMAC",
+     "TaskList ",
+     " SystemInfo"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "getmac /v",
+     "tasklist /v",
+     "systeminfo /fo list"
+    ],
+    "a": [
+     "GetMac  /V",
+     "TASKLIST /V",
+     "systeminfo/FO LIST"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "getmac.exe /v /fo list",
+     "tasklist.exe /fo table",
+     "systeminfo.exe /fo list"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "ipconfig /all",
+     "tasklist",
+     "systeminfo"
+    ],
+    "warum": "ipconfig /all zeigt die MAC zwar, ist aber nicht der verlangte Direktbefehl",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "getmac",
+     "taskkill",
+     "msinfo32"
+    ],
+    "warum": "taskkill beendet Prozesse und braucht Argumente; msinfo32 öffnet ein Fenster statt Konsolenausgabe",
+    "punkte": 0.33
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M04-922": {
+  "blind": "Schleife; for; Verzweigung",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Schleife",
+     "for",
+     "Verzweigung"
+    ],
+    "a": [
+     "Schliefe",
+     "for",
+     "Verzweigugn"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "while-Schleife",
+     "for",
+     "if-Verzweigung"
+    ],
+    "a": [
+     "while Schleiffe",
+     "For",
+     "if-verzweigung"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Schleife (Loop)",
+     "for",
+     "Verzweigung (if-else halt)"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Verzweigung",
+     "for",
+     "Schleife"
+    ],
+    "warum": "Schleife und Verzweigung vertauscht",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Schleife",
+     "while",
+     "Verzweigung"
+    ],
+    "warum": "Bei bekannter Anzahl ist for gefragt, nicht while",
+    "punkte": 0.67
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "Zusätze in Klammern wie „Schleife (Loop)“ gehören nicht in eine Lücke; die App zeigt hier ohnehin eine Auswahl."
+ },
+ "M04-938": {
+  "blind": "18 Stunden; 1.530 €",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Zusätzliche Stunden: 6 × 3 h = 18 h",
+       "Mehrpreis: 18 h × 85 € = 1.530 €"
+      ],
+      "ergebnis": "1.530 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Zusätzlche Studnen: 6 × 3 h = 18 h",
+       "mehrpreis: 18 h × 85 € = 1.530 €"
+      ],
+      "ergebnis": "1.530 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Preis je Arbeitsplatz = 3 h × 85 € = 255 €",
+       "Stunden gesamt für die neuen Plätze = 3 h × 6 = 18 h",
+       "Mehrkosten = 6 × 255 € = 1.530 €"
+      ],
+      "ergebnis": "1.530 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Preis je Arbeitsplaz = 3 h × 85 € = 255 €",
+       "Stunden gesammt für die neuen Plätze = 3 h × 6 = 18 h",
+       "Mehrkostn = 6 × 255 € = 1.530 €"
+      ],
+      "ergebnis": "1.530 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "also 6 Plätze extra mal je 3 Std macht 18 Std obendrauf",
+       "die dann mal 85 € = 1.530 €, das kommt per Change Request on top"
+      ],
+      "ergebnis": "1.530 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "46 × 3 h = 138 h",
+       "138 h × 85 € = 11.730 €"
+      ],
+      "ergebnis": "11.730 €"
+     }
+    },
+    "warum": "Alle 46 Arbeitsplätze statt nur der 6 zusätzlichen berechnet",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Stunden: 6 × 3 h = 18 h",
+       "Mehrpreis: 6 × 85 € = 510 €"
+      ],
+      "ergebnis": "510 €"
+     }
+    },
+    "warum": "Stundensatz mit Anzahl der Plätze statt mit den 18 Stunden multipliziert",
+    "punkte": 0.5
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M04-939": {
+  "blind": "Summe 78.000 €, gekürztes Budget 64.000 €, einzusparen 14.000 €",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Kosten aller Anforderungen: 30.000 € + 26.000 € + 12.000 € + 10.000 € = 78.000 €",
+       "Gekürztes Budget: 80.000 € × 0,8 = 64.000 €",
+       "Einzusparender Betrag: 78.000 € - 64.000 € = 14.000 €"
+      ],
+      "ergebnis": "14.000 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Kosten aller Anforderugnen: 30.000 € + 26.000 € + 12.000 € + 10.000 € = 78.000 €",
+       "gekürztes Budegt: 80.000 € × 0,8 = 64.000 €",
+       "Einzusparender Betarg: 78.000 € - 64.000 € = 14.000 €"
+      ],
+      "ergebnis": "14.000 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Kürzung: 80.000 € × 20 / 100 = 16.000 €",
+       "Neues Budget: 80.000 € - 16.000 € = 64.000 €",
+       "Musskriterien: 30.000 € + 26.000 € = 56.000 €",
+       "Kannkriterien: 12.000 € + 10.000 € = 22.000 €",
+       "Gesamtkosten: 56.000 € + 22.000 € = 78.000 €",
+       "Senkung der Kosten um: 78.000 € - 64.000 € = 14.000 €"
+      ],
+      "ergebnis": "14.000 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Kuerzung: 80.000 € × 20 / 100 = 16.000 €",
+       "Neues Budgte: 80.000 € - 16.000 € = 64.000 €",
+       "Musskriterien: 30.000 € + 26.000 € = 56.000 €",
+       "Kannkritrien: 12.000 € + 10.000 € = 22.000 €",
+       "Gesamtkosten: 56.000 € + 22.000 € = 78.000 €",
+       "senkung der Kosten um: 78.000 € - 64.000 € = 14.000 €"
+      ],
+      "ergebnis": "14.000 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "also alles zusammen Muss und Kann: 30.000 + 26.000 + 12.000 + 10.000 = 78.000 €",
+       "Budget wird ja gecuttet um 20 %, bleiben 80 %: 80.000 × 0,80 = 64.000 €",
+       "heisst wir sind drüber, muss runter: 78.000 - 64.000 = 14.000 €"
+      ],
+      "ergebnis": "14.000 € müssen eingespart werden"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Kosten gesamt: 30.000 € + 26.000 € + 12.000 € + 10.000 € = 78.000 €",
+       "Budget gekürzt: 80.000 € - 20 € = 79.980 €",
+       "Differenz: 79.980 € - 78.000 € = 1.980 €"
+      ],
+      "ergebnis": "1.980 €"
+     }
+    },
+    "warum": "20 % als 20 € abgezogen; Budget und Einsparbetrag falsch",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Gesamtkosten: 30.000 € + 26.000 € + 12.000 € + 10.000 € = 78.000 €",
+       "Gekürztes Budget: 80.000 € × 0,2 = 16.000 €",
+       "Einsparung: 78.000 € - 64.000 € = 14.000 €"
+      ],
+      "ergebnis": "14.000 €"
+     }
+    },
+    "warum": "Als gekürztes Budget wird der Kürzungsbetrag 16.000 € angegeben statt 64.000 €; nur Zwischenwert falsch",
+    "punkte": 1
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "Grenze: 64.000 steht nur in der letzten Rechnung, als Budget steht 16.000 da. Die App schlägt den Schritt vor, der Lerner bestätigt."
+ },
+ "M04-975": {
+  "blind": "ipconfig /all; ping -n 4 8.8.8.8; tracert www.example.de",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "ipconfig /all",
+     "ping -n 4 8.8.8.8",
+     "tracert www.example.de"
+    ],
+    "a": [
+     "IPCONFIG /ALL",
+     "Ping  -n 4  8.8.8.8",
+     " Tracert www.example.de "
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "ipconfig /all",
+     "ping 8.8.8.8",
+     "tracert -d www.example.de"
+    ],
+    "a": [
+     "ipconfig/all",
+     "PING 8.8.8.8 ",
+     "TRACERT  -d  www.example.de"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "ipconfig /all",
+     "ping -4 -n 4 -w 2000 8.8.8.8",
+     "tracert -h 30 -w 4000 www.example.de"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "ipconfig",
+     "ping -c 4 8.8.8.8",
+     "tracert www.example.de"
+    ],
+    "warum": "ipconfig ohne /all zeigt keine DNS-Server; -c ist die Linux-Syntax für die Anzahl",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "ipconfig /all",
+     "ping -t 4 8.8.8.8",
+     "traceroute www.example.de"
+    ],
+    "warum": "-t pingt endlos statt 4-mal; traceroute gibt es unter Windows nicht",
+    "punkte": 0.33
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "-4, -w und -h bei ping und tracert. Überladener Befehl aus der holprigen Antwort: richtig, aber mit seltenen Zusatzschaltern; die Liste nennt nur übliche Schreibweisen."
+ },
+ "M04-976": {
+  "blind": "nslookup www.example.de; netstat -ano; arp -a",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "nslookup www.example.de",
+     "netstat -ano",
+     "arp -a"
+    ],
+    "a": [
+     "NSLOOKUP www.example.de",
+     "Netstat  -ano",
+     "ARP -a "
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "nslookup www.example.de",
+     "netstat -a -n",
+     "arp -g"
+    ],
+    "a": [
+     " Nslookup  www.example.de",
+     "NETSTAT -a  -n",
+     "Arp  -g"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "nslookup -type=A www.example.de",
+     "netstat -n -a -o",
+     "arp -a -v"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "nslookup www.example.de",
+     "netstat -r",
+     "arp -a"
+    ],
+    "warum": "netstat -r zeigt die Routingtabelle statt der Verbindungen und Ports",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "ipconfig /displaydns www.example.de",
+     "netstat -an",
+     "arp -d"
+    ],
+    "warum": "/displaydns zeigt nur den Cache und löst nicht auf; arp -d löscht die Einträge",
+    "punkte": 0.33
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M04-977": {
+  "blind": "route print; getmac; nbtstat -a PC01",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "route print",
+     "getmac",
+     "nbtstat -a PC01"
+    ],
+    "a": [
+     "ROUTE PRINT",
+     "GetMac ",
+     "Nbtstat  -a  PC01"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "netstat -r",
+     "getmac /v",
+     "nbtstat -a pc01"
+    ],
+    "a": [
+     "NetStat  -r",
+     "GETMAC /V",
+     " NBTSTAT -a pc01"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "route.exe print",
+     "getmac /v /fo list",
+     "nbtstat.exe -a PC01"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "route print",
+     "getmac",
+     "nbtstat -A PC01"
+    ],
+    "warum": "-A erwartet eine IP-Adresse, für den Namen ist -a nötig",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "route add",
+     "arp -a",
+     "nbtstat -n"
+    ],
+    "warum": "route add ohne Argumente zeigt keine Tabelle; arp -a zeigt MACs von Nachbarn, nicht der eigenen Adapter; -n zeigt die lokale Namenstabelle",
+    "punkte": 0
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M04-978": {
+  "blind": "tasklist; taskkill /PID 4532 /F; systeminfo",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "tasklist",
+     "taskkill /PID 4532 /F",
+     "systeminfo"
+    ],
+    "a": [
+     "TaskList",
+     "TASKKILL /pid 4532 /f",
+     "SystemInfo "
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "tasklist /v",
+     "taskkill /f /pid 4532",
+     "systeminfo /fo list"
+    ],
+    "a": [
+     "TASKLIST  /V",
+     " Taskkill /F /PID 4532",
+     "SYSTEMINFO /FO LIST"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "tasklist /fo table",
+     "taskkill /F /T /PID 4532",
+     "systeminfo /fo list"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "tasklist",
+     "taskkill /IM 4532 /F",
+     "systeminfo"
+    ],
+    "warum": "/IM erwartet den Abbildnamen, nicht die PID",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "tasklist",
+     "taskkill /PID 4532",
+     "msinfo"
+    ],
+    "warum": "ohne /F nicht zwangsweise; msinfo ist kein vorhandener Befehl",
+    "punkte": 0.33
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "taskkill /T beendet auch alle Kindprozesse, verlangt ist nur der eine Prozess."
+ },
+ "M04-979": {
+  "blind": "sfc /scannow; chkdsk C: /f; gpupdate /force",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "sfc /scannow",
+     "chkdsk C: /f",
+     "gpupdate /force"
+    ],
+    "a": [
+     "SFC /SCANNOW",
+     "Chkdsk  c:  /F",
+     "GPUpdate /Force "
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "sfc /scannow",
+     "chkdsk C: /r",
+     "gpupdate /force"
+    ],
+    "a": [
+     " Sfc  /ScanNow",
+     "CHKDSK C: /R",
+     "gpupdate  /FORCE"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "sfc.exe /scannow",
+     "chkdsk C: /f /r /x",
+     "gpupdate /target:computer /force && gpupdate /target:user /force"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "sfc /verifyonly",
+     "chkdsk C: /f",
+     "gpupdate /force"
+    ],
+    "warum": "/verifyonly prüft nur und repariert nicht",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "sfc /scannow",
+     "chkdsk C:",
+     "gpresult /r"
+    ],
+    "warum": "chkdsk ohne /f behebt nichts; gpresult zeigt nur die angewendeten Richtlinien an",
+    "punkte": 0.33
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "Zwei verkettete Aufrufe mit /target statt gpupdate /force; umständlich, nicht aufgenommen."
+ },
+ "M04-980": {
+  "blind": "ip addr show; ip route show; ping -c 4 8.8.8.8",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "ip addr show",
+     "ip route show",
+     "ping -c 4 8.8.8.8"
+    ],
+    "a": [
+     "ip  addr  show",
+     " ip route show ",
+     "ping  -c 4  8.8.8.8"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "ip a",
+     "ip r",
+     "ping -c4 8.8.8.8"
+    ],
+    "a": [
+     " ip a ",
+     "ip  r",
+     "ping   -c4 8.8.8.8"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "sudo ip address show",
+     "sudo ip route list",
+     "sudo ping -n -c 4 8.8.8.8"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "ip link show",
+     "ip route show",
+     "ping -c 4 8.8.8.8"
+    ],
+    "warum": "ip link zeigt keine IP-Adressen",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "ip addr show",
+     "ip neigh show",
+     "ping -n 4 8.8.8.8"
+    ],
+    "warum": "ip neigh zeigt die Nachbartabelle; -n ist unter Linux numerische Ausgabe, nicht die Anzahl",
+    "punkte": 0.33
+   }
+  ],
+  "mangel": "keiner",
+  "grund": ""
+ },
+ "M04-981": {
+  "blind": "ss -tulpn; traceroute www.example.de; dig www.example.de",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "ss -tulpn",
+     "traceroute www.example.de",
+     "dig www.example.de"
+    ],
+    "a": [
+     "ss  -tulpn",
+     " traceroute  www.example.de",
+     "dig www.example.de "
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "ss -l -n -t -u -p",
+     "tracepath www.example.de",
+     "dig www.example.de A"
+    ],
+    "a": [
+     " ss -l -n  -t -u -p",
+     "tracepath  www.example.de ",
+     "dig  www.example.de  A"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "sudo ss --listening --tcp --udp --processes --numeric",
+     "sudo traceroute -m 30 www.example.de",
+     "dig -t A www.example.de"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "ss -tuln",
+     "traceroute www.example.de",
+     "dig www.example.de"
+    ],
+    "warum": "ohne -p fehlt der Prozessname",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "ss -tapn",
+     "tracert www.example.de",
+     "dig www.example.de"
+    ],
+    "warum": "-a ohne -u zeigt nur TCP, inklusive aller Verbindungen; tracert ist der Windows-Befehl",
+    "punkte": 0.33
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "Lange Schalter bei ss vergleicht die App nach Reihenfolge, darum nicht aufgenommen; -m 30 bei traceroute ist der Standardwert."
+ },
+ "M04-982": {
+  "blind": "nmcli device status; nmcli connection show; nmcli device show eth0",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "nmcli device status",
+     "nmcli connection show",
+     "nmcli device show eth0"
+    ],
+    "a": [
+     "nmcli  device status",
+     " nmcli connection  show ",
+     "nmcli device show  eth0"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "nmcli d",
+     "nmcli con show",
+     "nmcli dev show eth0"
+    ],
+    "a": [
+     "nmcli  d ",
+     " nmcli  con show",
+     "nmcli dev  show eth0 "
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "sudo nmcli --pretty device status",
+     "sudo nmcli --pretty connection show",
+     "sudo nmcli --pretty device show eth0"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "nmcli device status",
+     "nmcli device show",
+     "nmcli device show eth0"
+    ],
+    "warum": "device show listet Gerätedetails, nicht die Verbindungsprofile",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "nmcli general status",
+     "nmcli connection show",
+     "nmcli connection show eth0"
+    ],
+    "warum": "general status zeigt nur den Gesamtzustand; connection show erwartet einen Profilnamen, nicht die Schnittstelle",
+    "punkte": 0.33
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "--pretty ändert nur die Darstellung. Eintrag mit -p verworfen: Dann zählte auch -p an falscher Stelle."
+ },
+ "M04-983": {
+  "blind": "pwd; cd /var/log; ls -l",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "pwd",
+     "cd /var/log",
+     "ls -l"
+    ],
+    "a": [
+     " pwd ",
+     "cd  /var/log",
+     "ls  -l"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "pwd",
+     "cd /var/log/",
+     "ls -lah"
+    ],
+    "a": [
+     "pwd  ",
+     " cd /var/log/ ",
+     "ls   -lah"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "pwd -P",
+     "cd /var/./log",
+     "ls -l -a -h --color=auto"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "pwd",
+     "cd var/log",
+     "ls -l"
+    ],
+    "warum": "relativer Pfad ohne führenden Schrägstrich führt nur von / aus ans Ziel",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "whoami",
+     "cd /var/log",
+     "ls -a"
+    ],
+    "warum": "whoami zeigt den Benutzer statt des Verzeichnisses; ls -a ist keine Langansicht",
+    "punkte": 0.33
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "„cd /var/./log“ und „ls --color=auto“ laufen, schreibt aber kaum jemand."
+ },
+ "M04-984": {
+  "blind": "chmod 750; chown svc-user:svc-group; cp -r",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "chmod 750 backup.sh",
+     "chown svc-user:svc-group backup.sh",
+     "cp -r /daten /daten_sicherung"
+    ],
+    "a": [
+     "chmod  750 backup.sh ",
+     "chown svc-user:svc-group  backup.sh",
+     "  cp -r /daten   /daten_sicherung"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "chmod 0750 ./backup.sh",
+     "chown svc-user:svc-group ./backup.sh",
+     "cp -a /daten /daten_sicherung"
+    ],
+    "a": [
+     " chmod 0750  ./backup.sh",
+     "chown  svc-user:svc-group ./backup.sh ",
+     "cp  -a /daten /daten_sicherung  "
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "sudo chmod -v 750 backup.sh",
+     "sudo chown --verbose svc-user:svc-group backup.sh",
+     "sudo cp --recursive --verbose /daten /daten_sicherung"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "chmod 705 backup.sh",
+     "chown svc-user:svc-group backup.sh",
+     "cp -r /daten /daten_sicherung"
+    ],
+    "warum": "705 gibt der Gruppe keine Rechte und den anderen r-x (Gruppe und andere vertauscht).",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "chmod 750 backup.sh",
+     "chown svc-group:svc-user backup.sh",
+     "cp /daten /daten_sicherung"
+    ],
+    "warum": "Eigentümer und Gruppe vertauscht; cp ohne -r kopiert kein Verzeichnis.",
+    "punkte": 0.33
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "--verbose bei chown und cp. Überladener Befehl aus der holprigen Antwort: richtig, aber mit seltenen Zusatzschaltern; die Liste nennt nur übliche Schreibweisen."
+ },
+ "M04-985": {
+  "blind": "mkdir -p; mv; grep ERROR",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "mkdir -p /home/user/projekt",
+     "mv bericht.txt /home/user/projekt/",
+     "grep \"ERROR\" /var/log/syslog"
+    ],
+    "a": [
+     "mkdir  -p /home/user/projekt ",
+     "mv bericht.txt  /home/user/projekt/",
+     "  grep \"ERROR\"   /var/log/syslog"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "mkdir --parents /home/user/projekt",
+     "mv ./bericht.txt /home/user/projekt/",
+     "grep -F ERROR /var/log/syslog"
+    ],
+    "a": [
+     " mkdir --parents  /home/user/projekt",
+     "mv  ./bericht.txt /home/user/projekt/ ",
+     "grep  -F  ERROR /var/log/syslog"
+    ],
+    "punkte": 0.67,
+    "punkteSauber": 0.67
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "sudo mkdir -p -v /home/user/projekt",
+     "sudo mv -v ./bericht.txt /home/user/projekt/bericht.txt",
+     "cat /var/log/syslog | grep -n \"ERROR\""
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "mkdir /home/user/projekt",
+     "mv bericht.txt /home/user/projekt/",
+     "grep \"ERROR\" /var/log/syslog"
+    ],
+    "warum": "mkdir ohne -p schlägt fehl, wenn übergeordnete Verzeichnisse fehlen.",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "mkdir -p /home/user/projekt",
+     "cp bericht.txt /home/user/projekt/",
+     "grep /var/log/syslog \"ERROR\""
+    ],
+    "warum": "cp verschiebt nicht, sondern kopiert; bei grep sind Muster und Datei vertauscht.",
+    "punkte": 0.33
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "„mv -v“ zusammen mit vollem Zielnamen und „grep -n“ hinter cat. Überladener Befehl aus der holprigen Antwort: richtig, aber mit seltenen Zusatzschaltern; die Liste nennt nur übliche Schreibweisen. „grep -F“ verworfen: Dann zählte auch „grep -f“."
+ },
+ "M04-986": {
+  "blind": "cat /etc/hosts; find /var/log -type f -name \"*.log\"; rm -r /tmp/altdaten",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "cat /etc/hosts",
+     "find /var/log -type f -name \"*.log\"",
+     "rm -r /tmp/altdaten"
+    ],
+    "a": [
+     "cat  /etc/hosts ",
+     "find /var/log  -type f -name  \"*.log\"",
+     " rm -r   /tmp/altdaten"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "less /etc/hosts",
+     "find /var/log -name '*.log' -type f",
+     "rm -rf /tmp/altdaten"
+    ],
+    "a": [
+     "  less /etc/hosts",
+     "find  /var/log -name '*.log'  -type f ",
+     "rm  -rf /tmp/altdaten  "
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "sudo cat -n /etc/hosts",
+     "sudo find /var/log -type f -name \"*.log\" -print",
+     "sudo rm --recursive --force --verbose /tmp/altdaten"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "cat /etc/hosts",
+     "find /var/log -name \".log\"",
+     "rm -r /tmp/altdaten"
+    ],
+    "warum": "-name \".log\" findet nur Dateien, die genau .log heißen; der Platzhalter * fehlt.",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "cat /etc/hosts",
+     "find /var/log -type f -name \"*.log\"",
+     "rmdir /tmp/altdaten"
+    ],
+    "warum": "rmdir löscht nur leere Verzeichnisse.",
+    "punkte": 0.67
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "„-print“ bei find verworfen: Die App sortiert Schalter um, dann zählte auch „-print“ vor „-name“. Bei rm nur --verbose zusätzlich."
+ },
+ "M04-987": {
+  "blind": "ps aux; kill -9 4532; systemctl status ssh",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "ps aux",
+     "kill -9 4532",
+     "systemctl status ssh"
+    ],
+    "a": [
+     "ps  aux ",
+     "kill  -9 4532",
+     "  systemctl status   ssh"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "ps -ef",
+     "kill -s SIGKILL 4532",
+     "systemctl status sshd.service"
+    ],
+    "a": [
+     " ps -ef",
+     "kill -s  SIGKILL  4532 ",
+     "systemctl  status sshd.service"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "sudo ps -e -f",
+     "sudo kill -KILL 4532",
+     "sudo systemctl --no-pager -l status ssh.service"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "ps aux",
+     "kill 4532",
+     "systemctl status ssh"
+    ],
+    "warum": "kill ohne -9 sendet nur SIGTERM, das der Prozess ignorieren kann.",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "ps",
+     "kill -9 4532",
+     "systemctl start ssh"
+    ],
+    "warum": "ps allein zeigt nur eigene Prozesse des Terminals; start startet den Dienst statt den Status zu prüfen.",
+    "punkte": 0.33
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "-l und --no-pager vor „status“. Überladener Befehl aus der holprigen Antwort: richtig, aber mit seltenen Zusatzschaltern; die Liste nennt nur übliche Schreibweisen."
+ },
+ "M04-988": {
+  "blind": "SELECT Bezeichnung, Baujahr FROM Geraet WHERE Raum = 'R12' ORDER BY Baujahr ASC;",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": "SELECT Bezeichnung, Baujahr\nFROM Geraet\nWHERE Raum = 'R12'\nORDER BY Baujahr ASC;"
+    },
+    "a": {
+     "werte": "select bezeichnung,baujahr\n  from geraet\n where raum='R12'\n order by  baujahr asc;"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": "SELECT Bezeichnung, Baujahr FROM Geraet WHERE Raum = 'R12' ORDER BY Baujahr;"
+    },
+    "a": {
+     "werte": "Select Bezeichnung , Baujahr From Geraet  Where Raum = 'R12'\n\nOrder By Baujahr ;"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": "SELECT g.Bezeichnung AS Bezeichnung, g.Baujahr AS Baujahr\nFROM Geraet AS g\nWHERE (g.Raum IN ('R12'))\nORDER BY g.Baujahr ASC, g.Bezeichnung;"
+    },
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": "SELECT Bezeichnung, Baujahr\nFROM Geraet\nWHERE Raum = 'R12'\nORDER BY Baujahr DESC;"
+    },
+    "warum": "DESC sortiert die neuesten zuerst.",
+    "punkte": 0.83
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": "SELECT Bezeichnung\nFROM Geraet\nWHERE Raum = 'R12'\nORDER BY Baujahr;"
+    },
+    "warum": "Die verlangte Spalte Baujahr wird nicht ausgegeben.",
+    "punkte": 0.67
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "Tabellen-Kurzname und IN löst der SQL-Bewerter nicht auf (fuer_c.md, Z421); der Lerner bestätigt selbst."
+ },
+ "M04-989": {
+  "blind": "SELECT Standort, COUNT(*) FROM Ticket WHERE Status = 'offen' GROUP BY Standort;",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": "SELECT Standort, COUNT(*) AS Anzahl\nFROM Ticket\nWHERE Status = 'offen'\nGROUP BY Standort;"
+    },
+    "a": {
+     "werte": "select standort,count(*) as anzahl\n  from ticket\n  where status='offen'\n  group by standort;"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": "SELECT Standort, COUNT(TicketNr) FROM Ticket WHERE Status = 'offen' GROUP BY Standort;"
+    },
+    "a": {
+     "werte": "Select Standort, Count( TicketNr )  From Ticket\nWhere Status = 'offen'\n\nGroup By Standort ;"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": "SELECT t.Standort AS Standort, SUM(1) AS AnzahlOffeneTickets\nFROM Ticket AS t\nWHERE t.Status IN ('offen')\nGROUP BY t.Standort\nORDER BY t.Standort ASC;"
+    },
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": "SELECT Standort, COUNT(*) AS Anzahl\nFROM Ticket\nGROUP BY Standort;"
+    },
+    "warum": "Filter auf Status 'offen' fehlt, es werden alle Tickets gezählt.",
+    "punkte": 0.83
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": "SELECT Standort, COUNT(*) AS Anzahl\nFROM Ticket\nWHERE Status = 'offen';"
+    },
+    "warum": "GROUP BY Standort fehlt, es gibt keine Zählung je Standort.",
+    "punkte": 0.67
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "Tabellen-Kurzname, SUM(1) und IN löst der SQL-Bewerter nicht auf (fuer_c.md, Z421); der Lerner bestätigt selbst."
+ },
+ "M04-990": {
+  "blind": "while i <= n und i = i + 1 in der Schleife ergänzen",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": "summe = 0\ni = 1\nwhile i <= n\n  summe = summe + i\n  i = i + 1\nend while\nprint summe"
+    },
+    "a": {
+     "werte": "Summe=0\nI = 1\nWhile i<=n\n    summe = summe+i\n    i=i+1\nEnd While\nPrint summe"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": "summe = 0\ni = 1\nwhile i < n + 1\n  summe = summe + i\n  i = i + 1\nend while\nprint summe"
+    },
+    "a": {
+     "werte": "summe  =  0\ni=1\n\nwhile i < n+1\nsumme = summe + i\ni = i + 1\nend while\nPRINT summe"
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": "summe = 0\ni = 1\nwhile not (i > n)\n  neu = summe + i\n  summe = neu\n  i = i + 1\nend while\nprint summe"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": "summe = 0\ni = 1\nwhile i < n\n  summe = summe + i\n  i = i + 1\nend while\nprint summe"
+    },
+    "warum": "Bedingung i < n lässt n selbst aus.",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": "summe = 0\ni = 1\nwhile i <= n\n  i = i + 1\n  summe = summe + i\nend while\nprint summe"
+    },
+    "warum": "Erhöhung vor der Addition: addiert 2 bis n+1.",
+    "punkte": 1
+   }
+  ],
+  "mangel": "keiner",
+  "grund": "Grenze: Die Reihenfolge der Zeilen im Schleifenrumpf prüft die App nicht (offen.md, CR2)."
+ },
+ "M04-992": {
+  "blind": "v6 2001:db8::a1, m6 [0,2], mac 00:1B:44:11:3A:B7, mm [0,2]",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "v6": "2001:db8::a1",
+      "m6": [
+       0,
+       2
+      ],
+      "mac": "00:1B:44:11:3A:B7",
+      "mm": [
+       0,
+       2
+      ]
+     }
+    },
+    "a": {
+     "werte": {
+      "v6": "2001:DB8::A1",
+      "m6": [
+       0,
+       2
+      ],
+      "mac": "00:1b:44:11:3a:b7",
+      "mm": [
+       0,
+       2
+      ]
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "v6": "2001:db8::a1",
+      "m6": [
+       2,
+       0
+      ],
+      "mac": "00:1b:44:11:3a:b7",
+      "mm": [
+       2,
+       0
+      ]
+     }
+    },
+    "a": {
+     "werte": {
+      "v6": " 2001:Db8::a1 ",
+      "m6": [
+       2,
+       0
+      ],
+      "mac": " 00:1B:44:11:3A:B7 ",
+      "mm": [
+       2,
+       0
+      ]
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "v6": "2001:db8::a1",
+      "m6": [
+       2,
+       0
+      ],
+      "mac": "00:1b:44:11:3A:B7",
+      "mm": [
+       0,
+       2
+      ]
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "v6": "2001:db8::a1",
+      "m6": [
+       1,
+       2
+      ],
+      "mac": "00:1B:44:11:3A:B7",
+      "mm": [
+       0,
+       2
+      ]
+     }
+    },
+    "warum": "2001:db8 ist keine Link-Local-Adresse (die beginnt mit fe80).",
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "v6": "2001:db8::a1",
+      "m6": [
+       0,
+       2
+      ],
+      "mac": "00:1B:44:11:3A:B7",
+      "mm": [
+       0,
+       1
+      ]
+     }
+    },
+    "warum": "Die MAC wird vom Hersteller vergeben, nicht vom Router; die OUI-Aussage fehlt.",
+    "punkte": 0.75
+   }
+  ],
+  "mangel": "keiner (2001:db8::/32 liegt formal in 2000::/3, die Erklärung sagt es)",
+  "grund": ""
+ }
+}

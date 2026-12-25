@@ -1,0 +1,538 @@
+{
+ "M02-011": {
+  "blind": "Die Nutzwertanalyse bewertet Alternativen anhand mehrerer gewichteter, auch nicht-monetärer Kriterien. Je Kriterium werden Punkte vergeben, mit der Gewichtung multipliziert und addiert; die höchste Summe gewinnt.",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Die Nutzwertanalyse ist ein Verfahren zur Entscheidungsfindung, bei dem mehrere Alternativen anhand qualitativer Kriterien verglichen werden. Die Kriterien werden gewichtet, die Alternativen mit Punkten bewertet, und die Summe aus Gewicht mal Punkten ergibt den Nutzwert.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Wenn man sich zwischen z. B. drei Laptops entscheiden muss und nicht nur der Preis zählt, schreibt man auf was einem wichtig ist, sagt wie wichtig in Prozent, gibt jedem Gerät Noten und rechnet Note mal Prozent zusammen. Wer am meisten Punkte hat, wird genommen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Scoring-Modell; Kriterien festlegen, gewichten (Summe 100 %), Punkte je Alternative, Teilnutzen = Gewicht x Punkte, addieren, Rangfolge; auch weiche Faktoren",
+    "punkte": 0.8
+   },
+   {
+    "art": "halb",
+    "a": "Damit vergleicht man verschiedene Angebote nach mehreren Kriterien und guckt, welches am besten ist.",
+    "punkte": 0.6
+   },
+   {
+    "art": "falsch",
+    "a": "Die Nutzwertanalyse vergleicht nur die Anschaffungs- und Betriebskosten von Alternativen in Euro; die günstigste Variante hat den höchsten Nutzwert.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Man berechnet, ab welcher Stückzahl sich eine Investition lohnt, also wann die Erlöse die Fixkosten und variablen Kosten decken.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Bei der Nutzwertanalyse werden die Kriterien nach der Bewertung gewichtet, sodass der Favorit gewinnt; die Gewichte werden durch die Punktzahl geteilt und die kleinste Summe ist am besten.",
+    "punkte": 1
+   }
+  ],
+  "stimmt": true,
+  "grund": "Verdrehte Aussage mit allen Fachwörtern (falsche Rechenrichtung): bekannte Grenze der Stichwortbewertung.",
+  "fragetext": 0
+ },
+ "M02-012": {
+  "blind": "Ein Käufermarkt liegt vor, wenn das Angebot größer ist als die Nachfrage. Die Käufer haben die stärkere Position, die Preise sinken tendenziell und die Anbieter müssen werben bzw. Service bieten.",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Beim Käufermarkt übersteigt das Angebot die Nachfrage (Angebotsüberhang). Die Nachfrager haben die Marktmacht, die Preise geraten unter Druck.",
+    "punkte": 0.8
+   },
+   {
+    "art": "richtig",
+    "a": "Es gibt mehr Zeug als Leute, die es haben wollen. Deshalb kann ich als Kunde aussuchen und handeln, und die Firmen müssen sich anstrengen mit Rabatten, Werbung und Extras, damit ich bei ihnen kaufe.",
+    "punkte": 0.8
+   },
+   {
+    "art": "richtig",
+    "a": "Angebot > Nachfrage; Käufer im Vorteil; sinkende Preise; starker Wettbewerb der Anbieter; Marketing/Service wichtig",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Ein Markt, auf dem der Käufer im Vorteil ist.",
+    "punkte": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": "Beim Käufermarkt ist die Nachfrage größer als das Angebot, deshalb können die Verkäufer die Preise erhöhen.",
+    "punkte": 0.6
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Käufermarkt ist ein Markt, auf dem es nur einen einzigen Käufer und viele Anbieter gibt, also ein Nachfragemonopol.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Käufermarkt heißt Angebotsüberhang, wodurch die Anbieter die Marktmacht haben und die Gleichgewichtspreise steigen.",
+    "punkte": 0.6
+   }
+  ],
+  "stimmt": true,
+  "grund": "Verdrehte Seiten (Nachfrage größer als Angebot, Marktmacht bei den Anbietern): bekannte Grenze, die Begriffe stehen alle im Satz.",
+  "fragetext": 0
+ },
+ "M02-016": {
+  "blind": "Skonto ist ein Preisnachlass für frühe Zahlung; der Lieferant erhält schneller Liquidität und geringeres Ausfallrisiko, der Kunde spart Geld. Verzicht entspricht einem 30-tägigen Kredit: 2/30*360 = 24 % p. a. (genau 2/98*360/30 = 24,49 %).",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Skonto ist ein Nachlass bei vorzeitiger Zahlung: Der Kunde spart 2 %, der Lieferant gewinnt Liquidität und senkt sein Forderungsausfallrisiko. Wer verzichtet, nimmt faktisch für 30 Tage (40-10) einen Lieferantenkredit auf. Effektivzins = 2 % x 360 / 30 = 24 % p. a. Das liegt weit über Bankzinsen, also lohnt sich Skontoziehen.",
+    "punkte": 0.86
+   },
+   {
+    "art": "richtig",
+    "a": "Wenn man früh zahlt, kriegt man 2 % geschenkt, und der Verkäufer hat sein Geld schneller und muss weniger hinterherlaufen. Zahlt man erst am Tag 40, bezahlt man die 2 % nur dafür, dass man 30 Tage länger wartet. Aufs Jahr sind das 12 mal 30 Tage, genauer: 2/(100-2) x 360/30 = ca. 24,49 %. Sogar ein Dispokredit wäre billiger.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Anreiz: Preisvorteil für Käufer; Lieferant: früher Geld, weniger Mahnaufwand/Ausfall, weniger Zwischenfinanzierung. Kreditzeitraum 30 Tage. i = 2/98 * 360/30 * 100 = 24,49 % > Kontokorrentzins -> Skonto nutzen",
+    "punkte": 0.86
+   },
+   {
+    "art": "halb",
+    "a": "Skonto ist ein Anreiz, weil man 2 % sparen kann, wenn man schnell zahlt. Deshalb zahlen die Kunden früher.",
+    "punkte": 0.14
+   },
+   {
+    "art": "falsch",
+    "a": "Skonto ist ein Anreiz, weil der Lieferant 2 % mehr bekommt, wenn früh gezahlt wird. Der Jahreszins ist 2 % x 360 / 40 = 18 %.",
+    "punkte": 0.14
+   },
+   {
+    "art": "falsch",
+    "a": "Man spart 2 %, das ist gut. Der Jahreszins ist einfach 2 %, weil Skonto nur einmal abgezogen wird; also lieber erst nach 40 Tagen zahlen, ein Kredit bei der Bank kostet ja mehr.",
+    "punkte": 0.14
+   },
+   {
+    "art": "falsch",
+    "a": "Der Lieferantenkredit bei Skontoverzicht verbessert die Liquidität des Lieferanten; der effektive Jahreszins beträgt 2 x 30 / 360 = 0,17 %, daher ist der Skontoverzicht sehr günstig.",
+    "punkte": 0.29
+   }
+  ],
+  "stimmt": true,
+  "grund": "",
+  "fragetext": 0.29
+ },
+ "M02-114": {
+  "blind": "Ein Unternehmen verkauft über mehrere parallele Vertriebskanäle (z. B. Filiale, Onlineshop, Außendienst), um mehr Kunden zu erreichen. Die Kanäle sind typischerweise nicht zwingend verknüpft (anders als Omnichannel).",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Multi-Channel-Vertrieb bedeutet, dass ein Anbieter seine Produkte parallel über mehrere Absatzwege vertreibt, z. B. stationärer Handel, Onlineshop und Katalog, um verschiedene Zielgruppen zu erreichen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Die Firma verkauft nicht nur im Laden, sondern auch im Internet, am Telefon oder über eine App. So kann jeder Kunde da kaufen, wo er will.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "mehrere Absatzkanäle gleichzeitig; direkt und indirekt (eigener Vertreter + Großhändler/Marktplatz); größere Reichweite; Risikostreuung; Kanäle meist getrennt geführt; Gefahr Kanalkonflikt",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Wenn eine Firma online verkauft, also über das Internet zusätzlich Werbung auf vielen Kanälen macht.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Beim Multi-Channel-Vertrieb verkauft ein Unternehmen ausschließlich über einen einzigen Kanal, bietet dort aber viele verschiedene Produkte an.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Das ist Werbung auf mehreren Kanälen wie TV, Radio und Social Media, um die Marke bekannt zu machen.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Multi-Channel-Vertrieb ist der indirekte Absatz über eine mehrstufige Handelskette, also Hersteller, Großhändler, Einzelhändler nacheinander.",
+    "punkte": 0.25
+   }
+  ],
+  "stimmt": true,
+  "grund": "„einziger Kanal, verschiedene Produkte“ und „Werbung auf mehreren Kanälen“ enthalten den Kernbegriff: bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M03-011": {
+  "blind": "Der Wirkungsgrad ist das Verhältnis von nutzbarer abgegebener Leistung (Energie) zu zugeführter Leistung, η = P_ab/P_zu, zwischen 0 und 1 bzw. unter 100 %. Der Rest geht als Verlust (meist Wärme) verloren.",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Der Wirkungsgrad η ist der Quotient aus abgegebener Nutzleistung und zugeführter Leistung (η = Pab / Pzu). Er ist immer kleiner als 1, die Differenz ist Verlustleistung.",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "Sagt, wie viel vom Strom, den ich reinstecke, wirklich beim Gerät ankommt. Ein Netzteil mit 80 % zieht z. B. 500 W aus der Dose und gibt 400 W an den PC, der Rest wird warm.",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "Nutzen/Aufwand; Eab/Ezu; in %; max. theoretisch 100 %; Verluste als Wärme; hoch = effizient",
+    "punkte": 0.75
+   },
+   {
+    "art": "halb",
+    "a": "Der Wirkungsgrad sagt, wie effizient ein Gerät ist.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "η = Pzu / Pab, also zugeführte durch abgegebene Leistung; er ist immer über 100 %.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Der Wirkungsgrad ist die maximale Leistung in Watt, die ein Netzteil liefern kann.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Der Wirkungsgrad gibt den Anteil der zugeführten Leistung an, der als Verlustwärme verloren geht; je höher η, desto mehr Abwärme.",
+    "punkte": 0.5
+   }
+  ],
+  "stimmt": true,
+  "grund": "Zähler und Nenner vertauscht bzw. „Anteil als Verlust“: Reihenfolge wird nicht geprüft, bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M03-012": {
+  "blind": "TCO sind die Gesamtkosten eines Wirtschaftsguts über den gesamten Lebenszyklus: Anschaffung plus Betrieb, Wartung, Schulung, Support, Ausfälle, Entsorgung, direkt und indirekt.",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "TCO bezeichnet die gesamten Kosten einer Investition über ihre komplette Nutzungsdauer, also direkte Kosten (Anschaffung, Lizenzen, Wartung, Energie) und indirekte Kosten (Ausfallzeiten, Selbsthilfe der Anwender).",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "Nicht nur was der Drucker im Laden kostet, sondern auch Toner, Strom, Reparaturen, Einarbeitung und am Ende das Wegwerfen. Alles zusammen über die Jahre.",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "Gesamtbetriebskosten; Lebenszyklus; CAPEX + OPEX; Beschaffung, Betrieb, Support, Schulung, Migration, Entsorgung; Angebotsvergleich",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "TCO sind die Kosten für Anschaffung und Strom eines Geräts.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "TCO ist der reine Anschaffungspreis inklusive Mehrwertsteuer und Lieferkosten.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "TCO ist der Gewinn, den eine Investition über ihre Lebensdauer erwirtschaftet, abzüglich der Anschaffung.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "TCO umfasst nur die laufenden Betriebskosten (OPEX); die Anschaffung (CAPEX) wird nicht mitgerechnet, da sie über die Abschreibung schon erledigt ist.",
+    "punkte": 0.5
+   }
+  ],
+  "stimmt": true,
+  "grund": "Falsche Aussage mit den richtigen Kostenarten: bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M03-111": {
+  "blind": "Kriterien z. B. Energieeffizienz (effiziente Hardware, Energiesparmodi, Virtualisierung), Kühlung/Stromversorgung im Serverraum, Lebenszyklus (längere Nutzung, Refurbishing, fachgerechtes Recycling nach ElektroG), nachhaltige Beschaffung mit Siegeln, Ökostrom.",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Energieeffizienz der IT: Virtualisierung/Serverkonsolidierung, damit weniger physische Server laufen und weniger Strom verbraucht wird.",
+     "Nachhaltige Beschaffung: Geräte mit Umweltzeichen wie Blauer Engel, TCO Certified oder Energy Star kaufen, da sie Vorgaben zu Verbrauch und Schadstoffen erfüllen.",
+     "End-of-Life-Management: Altgeräte nach ElektroG über zertifizierte Verwerter entsorgen oder refurbishen, damit Rohstoffe zurückgewonnen werden."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Ich würde schauen ob die PCs nachts wirklich aus sind oder in den Ruhezustand gehen, z. B. per Gruppenrichtlinie, weil sonst sinnlos Strom weggeht.",
+     "Wie der Serverraum gekühlt wird: Kalt- und Warmgang trennen und nicht auf 18 Grad runterkühlen, sondern etwas wärmer, oder die Abwärme zum Heizen nutzen. Spart viel Strom.",
+     "Ob Laptops länger als 3 Jahre benutzt werden, mit mehr RAM aufgerüstet statt neu gekauft, weil die Herstellung am meisten CO2 macht."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Strombezug: Ökostrom / eigene PV-Anlage -> weniger CO2",
+     "Thin Clients statt Fat Clients: geringerer Verbrauch am Arbeitsplatz, längere Lebensdauer",
+     "Papierverbrauch: DMS, Duplexdruck als Standard -> weniger Papier und Toner"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Energieverbrauch: Server virtualisieren, um Strom zu sparen.",
+     "Recycling",
+     "Siegel"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Performance: Alle drei Jahre die komplette Hardware neu kaufen, weil neue Geräte immer umweltfreundlicher sind als weiterbenutzte.",
+     "Verfügbarkeit: Jeden Server doppelt redundant betreiben, damit nichts ausfällt.",
+     "Entsorgung: Alte Geräte in den Restmüll, damit das Lager leer ist."
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Bildschirmschoner auf allen PCs einschalten, weil das den meisten Strom spart.",
+     "PCs nie ausschalten, weil das Hochfahren mehr Strom braucht als der Dauerbetrieb.",
+     "Klimaanlage so kalt wie möglich stellen, damit die Server effizienter sind."
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "PUE: Je höher der PUE-Wert, desto effizienter ist das Rechenzentrum.",
+     "Blauer Engel: Das ist ein Siegel für die IT-Sicherheit nach BSI.",
+     "ElektroG: verpflichtet Firmen, Altgeräte mindestens 10 Jahre weiterzubetreiben."
+    ],
+    "punkte": 1
+   }
+  ],
+  "stimmt": true,
+  "grund": "Echte Fachwörter (PUE, Blauer Engel, ElektroG) mit falscher Aussage: bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M03-116": {
+  "blind": "IOPS ist die Anzahl der Lese- und Schreibvorgänge, die ein Datenträger pro Sekunde ausführen kann; Maß für die Leistung vor allem bei kleinen, zufälligen Zugriffen. SSDs haben weit höhere Werte als HDDs.",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "IOPS ist eine Kennzahl für die Leistungsfähigkeit von Speichermedien: die Anzahl der Ein- und Ausgabeoperationen (Lesen/Schreiben) pro Sekunde, abhängig von Blockgröße und Zugriffsmuster.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Wie viele kleine Lese- oder Schreibaufträge die Platte in einer Sekunde schafft. Eine SSD schafft zehntausende, eine normale Festplatte nur so um die hundert, deshalb fühlt sich die SSD schneller an.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Lese-/Schreibzugriffe je Sekunde; Speicherperformance; wichtig für Datenbanken, VMs; random 4K; höher = besser",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "IOPS gibt an, wie schnell eine Festplatte ist.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "IOPS ist die Datenübertragungsrate einer Festplatte in Megabyte pro Sekunde.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "IOPS misst die Zugriffszeit in Millisekunden; je niedriger die IOPS, desto schneller ist der Datenträger.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "IOPS gibt an, wie viele Rechenoperationen die CPU pro Sekunde bei Ein- und Ausgaben ausführt, also die Taktfrequenz des Prozessors.",
+    "punkte": 0.67
+   }
+  ],
+  "stimmt": true,
+  "grund": "Zugriffszeit mit „je niedriger“ trifft über „je Sekunde“, CPU-Operationen pro Sekunde treffen die Fachwörter: Streichen kostet richtige Antworten, bekannte Grenze.",
+  "fragetext": 0.33
+ },
+ "M03-117": {
+  "blind": "Kriterien: Höhenverstellbarkeit/Neige-/Schwenkfunktion, matte entspiegelte Oberfläche, Größe und Auflösung, flimmerfrei/Blaulichtfilter, Energieeffizienzklasse und Verbrauch (Betrieb/Standby), Siegel (TCO Certified, Blauer Engel).",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Ergonomie: höhenverstellbarer Standfuß mit Neige- und Drehfunktion, damit die oberste Bildschirmzeile höchstens auf Augenhöhe liegt und Nackenbeschwerden vermieden werden.",
+     "Entspiegeltes, mattes Display, um Reflexionen und Augenermüdung zu vermeiden.",
+     "Gute EU-Energieeffizienzklasse und niedrige Leistungsaufnahme im Betrieb und Standby, da bei 25 Geräten die Stromkosten ins Gewicht fallen.",
+     "Prüfsiegel wie TCO Certified, das Ergonomie- und Umweltanforderungen abdeckt."
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Mindestens 24 Zoll mit Full HD oder besser, damit man die Schrift gut lesen kann und nicht die Augen zusammenkneift.",
+     "Flimmerfrei und mit Low-Blue-Light, sonst kriegen die Leute nach 8 Stunden Kopfweh.",
+     "Helligkeitssensor, der den Bildschirm automatisch dunkler macht, wenn es im Büro dunkel ist, spart auch Strom.",
+     "Geht nach ein paar Minuten ohne Eingabe in Standby und hat am besten einen richtigen Ausschalter."
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "VESA-Halterung / Monitorarm: Abstand und Höhe frei einstellbar",
+     "IPS-Panel: blickwinkelstabil, guter Kontrast",
+     "LED-Backlight, wenig Watt, Eco-Modus",
+     "Blauer Engel / Energy Star"
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Höhenverstellbar, damit man gerade sitzen kann.",
+     "Wenig Stromverbrauch.",
+     "Sollte gut aussehen.",
+     "Nicht zu teuer."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Glänzendes Display, weil Spiegelungen die Augen entlasten.",
+     "Monitor so hoch stellen, dass man nach oben schauen muss, das schont den Nacken.",
+     "Energieeffizienzklasse G wählen, weil G am sparsamsten ist.",
+     "Möglichst niedrige Bildwiederholfrequenz wie 30 Hz, damit nichts flimmert."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Hohe Reaktionszeit von 20 ms für flüssiges Arbeiten.",
+     "RGB-Beleuchtung an der Rückseite.",
+     "Integrierte Lautsprecher mit viel Watt.",
+     "Möglichst hohe Helligkeit immer auf 100 % einstellen."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Ergonomie: Der Monitor braucht Schutzklasse IP68.",
+     "Energieeffizienz: Ein Netzteil mit hoher Wattzahl ist effizienter.",
+     "Die DPI-Zahl der Maus bestimmt die Ergonomie des Monitors.",
+     "Das CE-Zeichen garantiert, dass der Monitor besonders stromsparend und ergonomisch ist."
+    ],
+    "punkte": 0.25
+   }
+  ],
+  "stimmt": true,
+  "grund": "Falsche Aussagen mit den richtigen Kriterien (Spiegelung, Energieklasse, Hertz): bekannte Grenze.",
+  "fragetext": 0.25
+ },
+ "M03-620": {
+  "blind": "Ein zu schwaches Netzteil kann die benötigte Leistung, v. a. bei Lastspitzen (GPU/CPU), nicht liefern. Folgen: Abstürze/Neustarts/Abschalten, Instabilität, Überhitzung, Hardwareschäden, Datenverlust, keine Aufrüstreserve.",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Reicht die Nennleistung des Netzteils nicht für den Leistungsbedarf aller Komponenten, bricht unter Volllast die Spannung ein bzw. die Schutzschaltung greift. Probleme: 1. spontane Abschaltungen oder Neustarts, ggf. mit Datenverlust. 2. Das dauerhaft am Limit laufende Netzteil überhitzt und altert schneller.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Wenn die Grafikkarte beim Rendern richtig Strom zieht und das Netzteil nicht hinterherkommt, stürzt der PC einfach ab oder geht aus. Außerdem läuft der Lüfter vom Netzteil dauernd voll, es wird laut und heiß und geht irgendwann kaputt.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Unterversorgung bei Lastspitzen; 1) Instabilität: Bluescreen/Freeze 2) keine Reserve für Aufrüstung (zweite GPU, mehr Platten) bzw. Rechner bootet nicht",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Der Computer kann abstürzen, weil er zu wenig Strom bekommt.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Ein zu schwaches Netzteil verbraucht zu viel Strom, dadurch steigt die Stromrechnung und die Sicherung fliegt raus.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Die CPU taktet dann dauerhaft höher, um den fehlenden Strom auszugleichen, und der Monitor bekommt eine niedrigere Auflösung.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Netzteil mit zu geringer Wattzahl liefert eine zu hohe Spannung, wodurch die Komponenten durch Überspannung zerstört werden und der Wirkungsgrad über 100 % steigt.",
+    "punkte": 0
+   }
+  ],
+  "stimmt": true,
+  "grund": "",
+  "fragetext": 0
+ },
+ "M03-743": {
+  "blind": "Die Wertschöpfungskette ist die Abfolge aller Tätigkeiten von Beschaffung über Produktion bis Absatz und Service, die schrittweise den Wert eines Produkts erhöhen. Kriterien Make-or-Buy: Kosten, Know-how/Personal, Kernkompetenz, Qualität, Verfügbarkeit, Datenschutz, Abhängigkeit.",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Die Wertschöpfungskette beschreibt nach Porter die aufeinanderfolgenden primären und unterstützenden Aktivitäten eines Unternehmens, die jeweils Wert hinzufügen. Make-or-Buy-Kriterien: 1. Kostenvergleich Eigen- vs. Fremdleistung, 2. vorhandenes Know-how und Personalkapazität.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Das ist der ganze Weg vom Einkauf der Sachen über Lagern und Verarbeiten bis zum Verkauf und Kundendienst, wobei jeder Schritt was draufpackt, wofür der Kunde zahlt. Ob der Baumarkt IT selber macht: Gehört das zu dem, was die Firma besonders gut kann bzw. wichtig fürs Geschäft ist? Und will man sensible Kundendaten wirklich aus der Hand geben?",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "Wertschöpfungskette: Beschaffung -> Produktion/Leistung -> Marketing/Vertrieb -> Service; Wertzuwachs je Stufe. Kriterien: Abhängigkeit vom Dienstleister; Reaktionszeit/Verfügbarkeit (SLA)",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Die Wertschöpfungskette sind alle Schritte vom Rohstoff bis zum fertigen Produkt, bei denen Wert entsteht. Die Firma sollte nach den Kosten entscheiden.",
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": "Die Wertschöpfungskette ist die Lieferkette der Banken zur Geldschöpfung. Kriterien: Farbe des Logos und Größe des Parkplatzes.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Wertschöpfungskette = der Gewinn, der nach Abzug aller Kosten übrig bleibt. Man sollte immer outsourcen, weil das grundsätzlich billiger ist, und immer selbst machen, wenn die Leistung einmalig ist und niemand Zeit hat.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Die Wertschöpfungskette beschreibt den Lebenszyklus eines Produkts mit Einführung, Wachstum, Reife und Sättigung. Kriterien für Make-or-Buy sind die Marktform und der Skontosatz.",
+    "punkte": 0
+   }
+  ],
+  "stimmt": true,
+  "grund": "",
+  "fragetext": 0
+ }
+}

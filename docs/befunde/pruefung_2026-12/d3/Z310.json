@@ -1,0 +1,523 @@
+{
+ "M04-118": {
+  "blind": "/26, 62 Hosts; .0/.63, .64/.127, .128/.191, .192/.255",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Für 4 Subnetze werden 2 Bit vom Hostanteil geliehen, neues Präfix /26 (255.255.255.192). Nutzbare Hosts je Subnetz: 2^6 - 2 = 62. Subnetze: 192.168.100.0 (BC 192.168.100.63), 192.168.100.64 (BC .127), 192.168.100.128 (BC .191), 192.168.100.192 (BC .255).",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Ich brauche 4 gleich große Teile, also mache ich aus der /24 eine /26. In jedes Netz passen dann 62 Geräte. Das erste fängt bei 192.168.100.0 an und der Broadcast ist .63, das zweite geht von .64 bis .127, das dritte von .128 bis .191 und das letzte von .192 bis .255.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "/26; 62 Hosts; Netz/BC: .0/.63, .64/.127, .128/.191, .192/.255 (192.168.100.x)",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Neues Präfix ist /26, pro Subnetz 62 nutzbare Hosts. Die Subnetze beginnen bei 192.168.100.0, .64, .128 und .192.",
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": "Neues Präfix /26, 64 nutzbare Hosts je Subnetz. Netze .0, .64, .128, .192 mit Broadcast .64, .128, .192, .256.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Weil es 4 Netze sind, rechne ich /24 + 4 = /28, also 14 Hosts pro Netz. Subnetze .0 (BC .15), .16 (BC .31), .32 (BC .47), .48 (BC .63).",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Präfix /26, 62 Hosts. Die Netzadressen sind 192.168.100.63, .127, .191, .255 und die Broadcastadressen 192.168.100.0, .64, .128, .192.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Vertauschte oder verdrehte Aussage mit den richtigen Fachwörtern: bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M04-206": {
+  "blind": "Mitarbeiter, Gerät; Attribute; 1:n",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Entitäten: Mitarbeiter (PersonalNr als Primärschlüssel, Name, Abteilung) und Gerät (InventarNr als Primärschlüssel, Bezeichnung, Typ). Kardinalität Mitarbeiter:Gerät = 1:n, da ein Mitarbeiter mehrere Geräte nutzen kann, jedes Gerät aber genau einem Mitarbeiter zugeordnet ist; der Fremdschlüssel PersonalNr liegt bei Gerät.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Es gibt den Mitarbeiter mit Nummer, Vorname und Nachname und das Gerät mit Seriennummer, Name und Kaufdatum. Das ist eine 1-zu-viele-Beziehung, weil einer mehrere Geräte haben kann, aber ein Gerät immer nur einem gehört.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Mitarbeiter(MA-ID, Name, Abteilung); Gerät(Geräte-ID, Typ, Seriennr.); 1:n; 1 MA viele Geräte, Gerät genau 1 MA",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Die Entitäten sind Mitarbeiter (ID, Name) und Gerät (ID, Typ). Die Kardinalität ist 1:n.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Mitarbeiter(ID, Name, Abteilung) und Gerät(ID, Typ, Seriennummer). Kardinalität n:1 von Mitarbeiter zu Gerät, weil viele Mitarbeiter sich ein Gerät teilen und jeder Mitarbeiter nur ein Gerät hat.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Entitäten Mitarbeiter(Name, PersonalNr) und Gerät(Typ, InventarNr). Es ist eine m:n-Beziehung, weil ein Mitarbeiter mehrere Geräte nutzt und es viele Geräte gibt, deshalb braucht man eine Zwischentabelle.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Entitäten sind Name und Seriennummer, Attribute sind Mitarbeiter und Gerät. Kardinalität 1:1, weil jedes Gerät genau einem Mitarbeiter gehört.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Vertauschte oder verdrehte Aussage mit den richtigen Fachwörtern: bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M04-235": {
+  "blind": "Individualsoftware; kein Programm am Markt / eigenes Verfahren, 12 Monate Zeit; Nachteil Kosten",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Individualsoftware. Begründung: Das Messverfahren ist eine Eigenentwicklung und keine Standardsoftware am Markt kann die Messdaten auswerten; zudem stehen zwölf Monate für Entwicklung und Einführung zur Verfügung. Nachteil: hohe Entwicklungs- und Wartungskosten.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Sie sollten sich was Eigenes programmieren lassen, weil es nichts zu kaufen gibt, das ihre Daten lesen kann, und sie ein Jahr Zeit haben, was dafür reicht. Blöd daran ist, dass es viel teurer ist als etwas von der Stange.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Individualsoftware; kein Marktprodukt vorhanden; 12 Monate Zeit reichen für Entwicklung; Nachteil: Abhängigkeit vom Entwickler",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Individualsoftware, weil es am Markt kein passendes Programm gibt.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Standardsoftware, weil sie sofort verfügbar und günstiger ist und die zwölf Monate zum Einführen reichen. Nachteil: muss angepasst werden.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Individualsoftware, weil sie billiger ist und sofort einsatzbereit, obwohl kein Programm am Markt passt. Nachteil: man hat wenig Anpassungsmöglichkeiten.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Individualsoftware bedeutet eine lizenzierte Software vom Massenmarkt; die wählt man wegen des eigenen Messverfahrens und der zwölf Monate. Nachteil: viele Funktionen bleiben ungenutzt.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Die Frage verlangt zwei Angaben aus dem Text, darum trifft auch der abgeschriebene Fragetext; ein Verbot würde richtige Antworten kosten. Vertauschte oder verdrehte Aussage mit den richtigen Fachwörtern: bekannte Grenze.",
+  "fragetext": 0.75
+ },
+ "M04-238": {
+  "blind": "z.B. Bedienbarkeit, Support, Datenschutz, Schnittstellen",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Usability: Das Pflegepersonal muss Kommen und Gehen im Schichtbetrieb ohne lange Schulung mit wenigen Klicks erfassen können.",
+     "Schnittstellen: Die Zeiterfassung sollte die Stunden automatisch an die Lohnabrechnung übergeben, damit niemand sie doppelt eintippen muss.",
+     "Datenschutz: Die Arbeitszeiten sind personenbezogene Daten, daher muss das Programm die DSGVO einhalten und nur Berechtigten Zugriff geben."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Support: Wenn die Stempeluhr nachts spinnt, muss jemand beim Hersteller erreichbar sein und schnell helfen.",
+     "Bedienung: Auch Leute ohne PC-Erfahrung sollen beim Schichtbeginn einfach einstempeln können.",
+     "Updates: Ändern sich die Gesetze zur Arbeitszeit, sollte der Anbieter das Programm regelmäßig anpassen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Kompatibilität: Zeiterfassung läuft auf vorhandenen PCs und Terminals im Heim",
+     "Folgekosten: jährliche Wartungsgebühr für die Zeiterfassung prüfen",
+     "Skalierbarkeit: neue Pflegekräfte in der Zeiterfassung ohne Probleme anlegbar"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Support: Bei Ausfall der Zeiterfassung muss der Hersteller schnell helfen.",
+     "Datenschutz: Die erfassten Arbeitszeiten der Pflegekräfte müssen vor Unbefugten geschützt sein.",
+     "Schnittstellen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Kaufpreis: Das günstigere Zeiterfassungsprogramm sollte gewählt werden.",
+     "Funktionsumfang: Das Programm mit mehr Funktionen zur Zeiterfassung ist besser.",
+     "Anschaffungskosten: Die Zeiterfassung darf beim Kauf nicht zu teuer sein."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Usability: Das beschreibt, wie viele Daten das Zeiterfassungsprogramm pro Sekunde verarbeiten kann.",
+     "Skalierbarkeit: Damit ist gemeint, dass die Bildschirmschrift der Zeiterfassung größer gestellt werden kann.",
+     "Kompatibilität: Das heißt, dass der Hersteller eine Hotline für die Zeiterfassung anbietet."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Farbe des Programmsymbols: Die Zeiterfassung sollte ein blaues Icon haben, weil das schöner aussieht.",
+     "Bekanntheit: Das Programm mit dem bekannteren Namen erfasst die Zeiten automatisch richtiger.",
+     "Alter: Je älter das Zeiterfassungsprogramm, desto sicherer ist es automatisch, auch ohne Updates."
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "Vertauschte oder verdrehte Aussage mit den richtigen Fachwörtern: bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M06-107": {
+  "blind": "Absender, Dringlichkeit, Links/Anhänge, Anrede",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Gefälschte Absenderadresse bzw. abweichende Domain: Der Anzeigename wirkt seriös, die Domain gehört aber nicht zum Unternehmen, was auf Spoofing hinweist.",
+     "Erzeugung von Zeitdruck oder Drohungen: Das Opfer soll ohne Prüfung handeln, ein typisches Mittel des Social Engineering.",
+     "Link, dessen Ziel-URL vom angezeigten Text abweicht: Er führt auf eine gefälschte Login-Seite zum Abgreifen von Zugangsdaten."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Komische Anrede wie 'Sehr geehrter Kunde': Die echte Bank kennt meinen Namen, Betrüger schicken an alle dasselbe.",
+     "Ich soll mein Passwort eingeben: Seriöse Firmen fragen nie per Mail danach, da will jemand meine Daten klauen.",
+     "Unerwarteter Anhang wie eine ZIP oder Rechnung: Da kann Schadsoftware drin sein, die beim Öffnen startet."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Absenderadresse falsch geschrieben: Absender ist nicht echt",
+     "Dringlichkeit 'Konto wird gesperrt': soll unüberlegtes Klicken auslösen",
+     "Rechtschreibfehler: seriöse Firmen prüfen Texte, Fehler deuten auf Fälschung"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Falscher Absender: die Domain passt nicht zur Firma, also ist er gefälscht.",
+     "Zeitdruck: man soll nicht nachdenken.",
+     "Rechtschreibfehler."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "HTTPS-Link: Ein Link mit https ist verdächtig, weil er verschlüsselt ist und damit von Angreifern stammt.",
+     "Persönliche Anrede mit vollem Namen: Das machen nur Betrüger.",
+     "Kein Anhang: Echte Mails haben immer einen Anhang."
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Spoofing: Daran erkennt man, dass die Mail verschlüsselt ist und deshalb gefährlich.",
+     "Phishing-Filter: Wenn die Mail im Posteingang landet, wurde sie geprüft und ist sicher, das Warnsignal ist der Spamordner allein.",
+     "Digitale Signatur: Eine gültige Signatur beweist, dass es Phishing ist."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Die Mail kommt nachts an: Nachts verschickt niemand echte Mails.",
+     "Die Mail enthält ein Firmenlogo: Logos können nur Betrüger einfügen.",
+     "Die Mail ist sehr kurz: Kurze Mails enthalten immer Viren."
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "Vertauschte oder verdrehte Aussage mit den richtigen Fachwörtern: bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M06-119": {
+  "blind": "V hoch (bzw. sehr hoch), I hoch, A normal",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Vertraulichkeit: Hoch, da Kundendaten (personenbezogen) auf dem mobilen Gerät erreichbar sind und bei Verlust oder Diebstahl DSGVO-Verstöße mit Bußgeld und Imageschaden drohen. Integrität: Hoch, weil verfälschte Kundendaten zu falschen Aufträgen und Rechnungen führen. Verfügbarkeit: Normal, da bei Ausfall ein Ersatzgerät genutzt werden kann und die Daten auf dem Server liegen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Vertraulichkeit sehr hoch, denn das Notebook kann leicht geklaut werden und dann kommt jemand an die Kundendaten, das wäre richtig schlimm. Integrität hoch, weil niemand unbemerkt Daten ändern darf, sonst stimmen Bestellungen nicht. Verfügbarkeit normal, wenn es kaputt ist, nimmt er für ein, zwei Tage einen anderen Rechner.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "C: hoch (Kundendaten, DSGVO, Diebstahlrisiko); I: hoch (falsche Daten = Schaden für Kunden); A: normal (Ersatzgerät, kurzer Ausfall verkraftbar)",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Vertraulichkeit hoch wegen der Kundendaten nach DSGVO. Integrität hoch. Verfügbarkeit normal.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Vertraulichkeit normal, weil das Notebook ein Passwort hat und Kundendaten nicht geheim sind. Integrität normal, Daten ändern sich eh ständig. Verfügbarkeit normal.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Vertraulichkeit hoch, weil der Mitarbeiter jederzeit auf die Daten zugreifen können muss. Integrität hoch, weil niemand Unbefugtes die Daten lesen darf. Verfügbarkeit hoch, weil die Daten nicht verändert werden dürfen.",
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": "Vertraulichkeit: Normal, da Verschlüsselung nur die Verfügbarkeit betrifft. Integrität: Sehr hoch, weil Integrität bedeutet, dass das Notebook immer läuft. Authentizität: Hoch, weil man sich anmelden muss.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Vertauschte oder verdrehte Aussage mit den richtigen Fachwörtern: bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M06-202": {
+  "blind": "Manipulation von Menschen, um an Infos/Zugang zu kommen",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Social Engineering ist die gezielte psychologische Manipulation von Personen, um sie zur Preisgabe vertraulicher Informationen oder zu sicherheitsrelevanten Handlungen zu bewegen; ausgenutzt wird der Faktor Mensch, z. B. durch Phishing oder Pretexting.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Wenn ein Betrüger nicht den Computer hackt, sondern Leute austrickst, etwa am Telefon so tut, als wäre er von der IT, damit man ihm sein Passwort verrät.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Manipulation von Menschen; Ausnutzen von Vertrauen, Hilfsbereitschaft, Angst; Ziel: Passwörter, Daten, Zugang",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Ein Angriff, bei dem Menschen ausgetrickst werden.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Social Engineering ist eine Schadsoftware, die sich selbstständig im Netzwerk verbreitet und Passwörter ausliest.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Das ist die Entwicklung von Social-Media-Plattformen und deren Software durch Ingenieure.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein technischer Angriff auf den Faktor Mensch, bei dem per Brute Force alle Passwörter eines Benutzers durchprobiert werden.",
+    "punkte": 0.33
+   }
+  ],
+  "grund": "",
+  "fragetext": 0
+ },
+ "M06-308": {
+  "blind": "4 Maßnahmen mit T/O",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Patchmanagement: Windows-Updates regelmäßig einspielen (T)",
+     "Nicht benötigte Dienste, Rollen und Ports deaktivieren (T)",
+     "Berechtigungskonzept nach dem Least-Privilege-Prinzip festlegen und dokumentieren (O)",
+     "Windows-Firewall mit restriktiven eingehenden Regeln konfigurieren (T)"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Ein schriftlicher Plan, wer wann Updates macht und das kontrolliert (O)",
+     "Das Standard-Administratorkonto umbenennen und ein langes Passwort setzen (T)",
+     "Einen Virenschutz installieren und aktuell halten (T)",
+     "Die Admins schulen, wie sie sicher mit dem Server umgehen (O)"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "MFA für Admin-Zugänge (T)",
+     "RDP einschränken / nur über VPN (T)",
+     "Zutritt Serverraum nur für Berechtigte, Regelung (O)",
+     "Notfall- und Backupkonzept dokumentieren (O)"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Updates installieren (T)",
+     "Firewall aktivieren (T)",
+     "Mitarbeiterschulung",
+     "Passwortrichtlinie"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Gastkonto aktivieren, damit Fehler leichter gefunden werden (T)",
+     "Firewall deaktivieren, damit alle Dienste erreichbar sind (T)",
+     "Allen Benutzern Adminrechte geben (O)",
+     "Automatische Updates abschalten (T)"
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Updates einspielen (O)",
+     "Firewall konfigurieren (O)",
+     "Mitarbeiterschulung durchführen (T)",
+     "Sicherheitsrichtlinie schreiben (T)"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Härtung: alle Dienste und Ports öffnen (T)",
+     "Least Privilege: jeder bekommt Domänenadmin (O)",
+     "Patchmanagement: Server nie neu starten und nicht patchen (O)",
+     "MFA: ein gemeinsames Passwort für alle Admins (T)"
+    ],
+    "punkte": 1
+   }
+  ],
+  "grund": "Vertauschte oder verdrehte Aussage mit den richtigen Fachwörtern: bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M06-544": {
+  "blind": "voll/inkr/diff; stündlich sichern, Restore <4h; 3-2-1; GVS",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "a) Vollsicherung sichert alle Daten; inkrementell nur die Änderungen seit der letzten Sicherung (egal welcher Art), Restore braucht Vollsicherung und alle Inkremente; differenziell alle Änderungen seit der letzten Vollsicherung, Restore braucht Vollsicherung und letzte Differenzsicherung. b) Wöchentliche Vollsicherung, tägliche differenzielle und stündliche inkrementelle Sicherung (RPO 1 h), Sicherung auf lokales NAS für schnellen Restore sowie Replikation extern; Wiederherstellung wichtiger Systeme per Image regelmäßig testen, damit RTO 4 h eingehalten wird. Zusatz: 3-2-1 = 3 Kopien, 2 verschiedene Medien, 1 außer Haus. Großvater-Vater-Sohn: Tages-, Wochen- und Monatssicherungen rotieren, so sind auch ältere Stände vorhanden bei begrenztem Medienbedarf.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "a) Voll heißt alles kopieren. Inkrementell heißt nur das, was seit dem letzten Backup neu ist, geht schnell, aber beim Zurückholen braucht man die ganze Kette. Differenziell heißt alles seit dem letzten Vollbackup, wird jeden Tag größer, aber man braucht nur zwei Sätze. b) Ich würde jede Stunde sichern, damit höchstens eine Stunde weg ist, jede Nacht komplett und eine Kopie im Haus behalten, damit man in unter vier Stunden alles wieder hat, plus eine Kopie woanders. Zusatz: drei Kopien, zwei Arten von Speicher, eine außer Haus. Bei Großvater-Vater-Sohn hebt man tägliche, wöchentliche und monatliche Stände auf, so kommt man auch an alte Versionen und braucht nicht endlos Bänder.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "a) voll: alles; inkr.: Änderungen seit letzter Sicherung, Restore Voll + alle Inkr.; diff.: seit letzter Voll, Restore Voll + letzte Diff. b) tägl. Voll nachts + stündlich inkrementell (RPO 1h), lokal auf Backup-Speicher + extern, Restore-Tests, RTO 4h. Zusatz: 3 Kopien/2 Medien/1 extern; GVS: Tag/Woche/Monat, lange Historie, wenig Medien",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "a) Voll sichert alles, inkrementell die Änderungen seit der letzten Sicherung, differenziell die Änderungen seit der letzten Vollsicherung. b) Täglich eine Sicherung aufs NAS.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "a) Inkrementell sichert alle Änderungen seit der letzten Vollsicherung, differenziell nur die Änderungen seit der letzten Sicherung. b) Einmal pro Woche eine Vollsicherung, das reicht für die Anforderungen. Zusatz: 3 Server, 2 USVs, 1 NAS.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "a) Voll sichert alles, inkrementell nur neue Dateien, differenziell nur gelöschte Dateien. b) RAID 1 im NAS als Backup, weil die Daten dann sofort gespiegelt sind und keine Sicherung nötig ist. Zusatz: GVS heißt, dass drei Mitarbeiter sichern.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "a) Differenzielle Sicherung braucht zum Restore die Vollsicherung und die ganze Kette aller Differenzsicherungen, inkrementelle nur die letzte. b) RPO 4 Stunden und RTO 1 Stunde, daher alle vier Stunden sichern. Zusatz: 3-2-1 bedeutet 3 Vollsicherungen, 2 pro Woche, 1 pro Tag.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Vertauschte oder verdrehte Aussage mit den richtigen Fachwörtern: bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M07-215": {
+  "blind": "aliud = andere Sache; Schlechtleistung = richtige Sache mangelhaft",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Bei der Falschlieferung (aliud) liefert der Verkäufer eine andere als die vertraglich geschuldete Sache; bei der Schlechtleistung wird zwar die geschuldete Sache geliefert, sie weist aber einen Mangel auf. Nach § 434 BGB steht die Falschlieferung dem Sachmangel gleich.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Aliud heißt, man bekommt was ganz anderes, als man bestellt hat, zum Beispiel Drucker statt Monitor. Schlechtleistung heißt, man bekommt schon das Richtige, aber es ist kaputt oder taugt nicht.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Falschlieferung: falsche Ware/anderer Artikel; Schlechtleistung: richtige Ware, aber mangelhaft; beides Mängelrechte",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Falschlieferung bedeutet, dass die falsche Ware geliefert wurde.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Falschlieferung ist, wenn die bestellte Ware defekt ankommt; Schlechtleistung ist, wenn ein ganz anderer Artikel geliefert wird.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Falschlieferung bedeutet, dass zu spät geliefert wird, Schlechtleistung, dass gar nicht geliefert wird.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein aliud ist eine Minderlieferung, also zu wenig Stück; die Schlechtleistung ist ein Lieferverzug, für den es keine Gewährleistung gibt.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Vertauschte oder verdrehte Aussage mit den richtigen Fachwörtern: bekannte Grenze.",
+  "fragetext": 0
+ }
+}

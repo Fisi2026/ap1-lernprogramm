@@ -1,0 +1,1053 @@
+{
+ "M07-981": {
+  "blind": "3600 EUR; 15 %",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Abweichung: 27.600 € - 24.000 € = 3.600 €; 3.600 € / 24.000 € * 100 = 15 %",
+       ""
+      ],
+      "ergebnis": "15 %"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "27600 / 24000 * 100 = 115 %",
+       "115 % - 100 % = 15 %",
+       "24000 * 0,15 = 3600 EUR"
+      ],
+      "ergebnis": "15"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "1 % von 24000 = 240 EUR",
+       "Delta = -24000 + 27600 = 3600 EUR",
+       "3600 : 240 = 15"
+      ],
+      "ergebnis": "15 Prozent"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "27600 - 24000 = 3600",
+       "3600 / 27600 * 100 = 13,04"
+      ],
+      "ergebnis": "13,04 %"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "27600 - 24000 = 3600",
+       "3600 / 24000 = 0,15"
+      ],
+      "ergebnis": "0,15 %"
+     }
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": ""
+ },
+ "M07-982": {
+  "blind": "43200 min; 129,6 min",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30*24*60 = 43200 min; 43200*(100-99,7)/100 = 129,6 min",
+       ""
+      ],
+      "ergebnis": "129,6 Minuten"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30 d * 24 h = 720 h",
+       "720 h * 0,3 % = 2,16 h",
+       "2,16 * 60 = 129,6",
+       "Monat: 720*60 = 43.200 Min"
+      ],
+      "ergebnis": "129,6"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "1440 min pro Tag * 30 = 43200",
+       "43200 * 0,997 = 43070,4",
+       "43200 - 43070,4 = 129,6 min"
+      ],
+      "ergebnis": "129,6 min"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30*24*60 = 43200",
+       "43200 * 0,003 = 129,6"
+      ],
+      "ergebnis": "130 min"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30*24*60 = 43200",
+       "43200*0,03 = 1296"
+      ],
+      "ergebnis": "1296 min"
+     }
+    },
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Grenze: 0,5 ist Teilpunkt für die richtigen Gesamtminuten."
+ },
+ "M07-983": {
+  "blind": "3400; 12; 1530; 4930",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "40*85 = 3400 €, 52-40 = 12 h, 12*85*1,5 = 1530 €, 3400+1530 = 4930 €",
+       "",
+       "",
+       ""
+      ],
+      "ergebnis": "4.930,00 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Mehrstunden: 52 h - 40 h = 12 h",
+       "Satz Mehrarbeit: 85 € * 1,5 = 127,50 €/h",
+       "12 h * 127,50 €/h = 1.530,00 €",
+       "Plan: 40 h * 85 €/h = 3.400,00 €",
+       "Gesamt = 4.930,00 €"
+      ],
+      "ergebnis": "4930 EUR"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "52 * 85 = 4420",
+       "12 * 42,50 = 510 Zuschlag",
+       "4420 + 510 = 4930",
+       "40 * 85 = 3400",
+       "4930 - 3400 = 1530 für 12 Mehrstunden"
+      ],
+      "ergebnis": "4930"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "40*85=3400",
+       "52-40=12",
+       "12*85=1020",
+       "3400+1020=4420"
+      ],
+      "ergebnis": "4420 €"
+     }
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "40*85=3400",
+       "52-40=12",
+       "12*127,50=1530",
+       "3400+1530=4930"
+      ],
+      "ergebnis": "4903 €"
+     }
+    },
+    "punkte": 0.75
+   }
+  ],
+  "grund": "Grenze: Folgefehlerwertung bzw. drei richtige Zwischenwerte."
+ },
+ "M03-311": {
+  "blind": "Beschaffung, Produktion, Absatz, unterstuetzende Prozesse/Querschnittsfunktionen",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Einkauf",
+     "Fertigung",
+     "Vertrieb",
+     "Querschnittsfunktionen"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Materialbeschaffung",
+     "Herstellung",
+     "Verkauf",
+     "Supportprozesse"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Beschaffungswirtschaft",
+     "Leistungserstellung",
+     "Absatzwirtschaft",
+     "Unterstützungsprozesse"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Produktion",
+     "Beschaffung",
+     "Absatz",
+     "Supportprozesse"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Beschaffung",
+     "Produktion",
+     "Absatz",
+     "Kernprozesse"
+    ],
+    "punkte": 0.75
+   }
+  ],
+  "grund": "Grenze: Teilpunkte je Lücke; Beschaffungswirtschaft/Absatzwirtschaft bewusst nicht ergänzt."
+ },
+ "M04-911": {
+  "blind": "ipconfig /all; ping 8.8.8.8; nslookup www.google.de",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "ipconfig.exe /ALL",
+     "ping -n 4 8.8.8.8",
+     "nslookup www.google.de 8.8.8.8"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "IPCONFIG -all",
+     "ping 8.8.8.8 -t",
+     "Resolve-DnsName www.google.de"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Get-NetIPConfiguration -Detailed",
+     "Test-Connection 8.8.8.8",
+     "nslookup -type=a www.google.de"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ipconfig",
+     "ping 8.8.8.8",
+     "nslookup www.google.de"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ipconfig /all",
+     "ping 8.8.4.4",
+     "tracert www.google.de"
+    ],
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Grenze: Teilpunkte je Befehlszeile."
+ },
+ "M04-915": {
+  "blind": "cd /var/log; pwd; chmod 755 start.sh",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "cd /var/log/",
+     "pwd -P",
+     "sudo chmod 0755 ./start.sh"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "cd \"/var/log\"",
+     "/bin/pwd",
+     "chmod -v 755 start.sh"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "cd /var/log && ls",
+     "echo $PWD",
+     "chmod u=rwx,go=rx start.sh"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "cd var/log",
+     "pwd",
+     "chmod 755 start.sh"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "cd /var/log",
+     "ls",
+     "chmod 775 start.sh"
+    ],
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Grenze: symbolische Rechte zu Recht abgelehnt (oktal verlangt); falsche Antwort hat zwei richtige Zeilen."
+ },
+ "M04-916": {
+  "blind": "whoami; ps aux; kill 4321",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "id -un",
+     "ps -aux",
+     "kill -15 4321"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "echo $USER",
+     "ps auxf",
+     "sudo kill -TERM 4321"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "who am i",
+     "ps aux | less",
+     "kill -s SIGTERM 4321"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "whoami",
+     "ps -ef",
+     "kill 4321"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "whoami",
+     "ps aux",
+     "kill -9 4321"
+    ],
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Grenze: Teilpunkte je Zeile; 'who am i' nicht gleichwertig."
+ },
+ "M04-922": {
+  "blind": "Schleife (while); for; Verzweigung",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "while-Schleife",
+     "for",
+     "if-Anweisung"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Wiederholungsstruktur",
+     "For",
+     "bedingte Anweisung"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "kopfgesteuerte Schleife",
+     "'for'",
+     "Fallunterscheidung"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Schleife",
+     "while",
+     "Verzweigung"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Verzweigung",
+     "for",
+     "Schleife"
+    ],
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Grenze: Teilpunkte je Lücke."
+ },
+ "M04-988": {
+  "blind": "SELECT Bezeichnung, Baujahr FROM Geraet WHERE Raum='R12' ORDER BY Baujahr ASC;",
+  "stimmt": true,
+  "antworten": [],
+  "grund": ""
+ },
+ "M05-113": {
+  "blind": "ISO 9000; ISO 9001; KVP",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "DIN EN ISO 9000:2015",
+     "DIN EN ISO 9001:2015",
+     "kontinuierlicher Verbesserungsprozess"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ISO9000",
+     "ISO9001",
+     "KVP"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "9000",
+     "9001",
+     "Continual Improvement / CIP"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ISO 9001",
+     "ISO 9000",
+     "KVP"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ISO 9000",
+     "ISO 9004",
+     "KVP"
+    ],
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Grenze: Teilpunkte je Lücke."
+ },
+ "M05-952": {
+  "blind": "Plan; Check; KVP",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Planen",
+     "Prüfen",
+     "kontinuierlicher Verbesserungsprozess"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "P (Plan)",
+     "Check-Phase",
+     "Kaizen"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Planung",
+     "Überprüfen",
+     "KVP (Kaizen)"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Plan",
+     "Act",
+     "KVP"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Plan",
+     "Check",
+     "PDCA"
+    ],
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Grenze: Teilpunkte je Lücke; 'P (Plan)' und 'Check-Phase' nicht ergänzt."
+ },
+ "M06-028": {
+  "blind": "6; 4",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "6,0",
+     "4,0"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "sechs",
+     "vier"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "6 TB",
+     "4 TB"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "6",
+     "6"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "8",
+     "4"
+    ],
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Grenze: Teilpunkte je Lücke; Zahlwörter nicht ergänzt."
+ },
+ "M06-060": {
+  "blind": "IDS; IPS",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Intrusion Detection System",
+     "Intrusion Prevention System"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "IDS (Intrusion-Detection-System)",
+     "IPS (Intrusion-Prevention-System)"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ein Angriffserkennungssystem (IDS)",
+     "Intrusion-Prevention"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "IPS",
+     "IDS"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "IDS",
+     "Firewall"
+    ],
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Grenze: Teilpunkte je Lücke; Umschreibung nicht ergänzt."
+ },
+ "M06-551": {
+  "blind": "12; 8; 2",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "12,0",
+     "8,0",
+     "zwei"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "12 TB",
+     "8 TB",
+     "2 Platten"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "zwölf",
+     "acht",
+     "maximal 2"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "12",
+     "8",
+     "1"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "16",
+     "8",
+     "2"
+    ],
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Grenze: Teilpunkte je Lücke; Zahlwörter nicht ergänzt."
+ },
+ "M07-224": {
+  "blind": "förmliche; stillschweigende (konkludente); fiktive",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "ausdrückliche",
+     "konkludente",
+     "fiktiven"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "formelle",
+     "schlüssige",
+     "fingierte"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "förmlich",
+     "stillschweigend",
+     "Abnahmefiktion"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "förmliche",
+     "fiktive",
+     "stillschweigende"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "schriftliche",
+     "stillschweigende",
+     "faktische"
+    ],
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Grenze: 'Abnahmefiktion' passt grammatisch nicht."
+ },
+ "M07-404": {
+  "blind": "Artvollmacht (Handlungsvollmacht)",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Art-Vollmacht"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Artvollmacht (Teil der Handlungsvollmacht)"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "die Art-Handlungsvollmacht"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Einzelvollmacht"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "allgemeine Handlungsvollmacht"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "Grenze: Zusätze und Artikel nicht ergänzt."
+ },
+ "M07-418": {
+  "blind": "Aufbauorganisation; Organigramm; Ablauforganisation",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Aufbau-Organisation",
+     "Organisationsdiagramm",
+     "Ablauf-Organisation"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Aufbauorganisation",
+     "Organigramm (Organisationsplan)",
+     "Prozessorganisation"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Aufbaustruktur",
+     "Organisationsschaubild",
+     "Ablaufplanung"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Ablauforganisation",
+     "Organigramm",
+     "Aufbauorganisation"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Aufbauorganisation",
+     "Flussdiagramm",
+     "Ablauforganisation"
+    ],
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Grenze: Teilpunkte je Lücke; Zusatz in Klammern nicht ergänzt."
+ },
+ "M07-932": {
+  "blind": "SLA; Reaktionszeit; Verfügbarkeit",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Service-Level-Agreement",
+     "Reaktions-Zeit",
+     "Availability"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "SLA (Service Level Agreement)",
+     "Response Time",
+     "Systemverfügbarkeit"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Service Level Agreement",
+     "maximale Reaktionszeit",
+     "Verfügbarkeitsquote"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "SLA",
+     "Wiederherstellungszeit",
+     "Verfügbarkeit"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "SLA",
+     "Reaktionszeit",
+     "Zuverlässigkeit"
+    ],
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Grenze: Teilpunkte je Lücke."
+ },
+ "M08-323": {
+  "blind": "Istkaufmann; Kannkaufmann; Formkaufmann",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Ist-Kaufmann",
+     "Kann-Kaufmann",
+     "Form-Kaufmann"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Istkaufmann (§ 1 HGB)",
+     "Kannkaufmann (§ 2 HGB)",
+     "Formkaufmann (§ 6 HGB)"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Ist Kaufmann",
+     "Kann Kaufmann",
+     "Form Kaufmann"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Istkaufmann",
+     "Formkaufmann",
+     "Kannkaufmann"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Istkaufmann",
+     "Sollkaufmann",
+     "Formkaufmann"
+    ],
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Grenze: Paragrafenzusatz unüblich; Teilpunkte je Lücke."
+ },
+ "M08-351": {
+  "blind": "Aufgabenanalyse; Aufgabensynthese",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Die Aufgabenanalyse",
+     "die Aufgabensynthese"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Aufgaben-Analyse",
+     "Aufgaben-Synthese"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Analyse",
+     "Synthese"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Aufgabensynthese",
+     "Aufgabenanalyse"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Arbeitsanalyse",
+     "Arbeitssynthese"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ }
+}

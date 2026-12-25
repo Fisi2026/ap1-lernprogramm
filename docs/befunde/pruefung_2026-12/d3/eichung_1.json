@@ -1,0 +1,4240 @@
+{
+ "hinweis": "Eichsatz, AUFTRAG.md Abschnitt 13. Die Aufloesung erst nach dem Urteil ansehen.",
+ "fragen": {
+  "E01": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-06.04 Zweifaktor"
+   },
+   "modul": "M06",
+   "thema": "Passwörter & Authentifizierung",
+   "gebiet": "A3",
+   "typ": "mehrfach",
+   "schwierigkeit": 2,
+   "frage": "Welche der folgenden Faktoren werden für Multi-Faktor-Authentifizierung (MFA) eingesetzt? (Mehrere Antworten richtig)",
+   "optionen": [
+    "Wissen – etwas das der Nutzer weiß (Passwort, PIN, Sicherheitsfrage)",
+    "Besitz – etwas das der Nutzer hat (Smartphone, Hardware-Token, Smartcard)",
+    "Biometrie – etwas das der Nutzer ist (Fingerabdruck, Iris-Scan, Gesichtserkennung)",
+    "Vertrauen – der Nutzer gilt als vertrauenswürdig (Betriebszugehörigkeit, Rolle)",
+    "Standort – die Position des Nutzers wird überprüft (GPS, IP-Adresse)",
+    "Lernfähigkeit – künstliche Intelligenz lernt das Nutzerverhalten (Tippen, Uhrzeiten)"
+   ],
+   "loesungIndizes": [
+    0,
+    1,
+    2
+   ],
+   "erklaerungKurz": "MFA kombiniert typisch 2–3 Faktoren aus: Wissen (Passwort), Besitz (Smartphone), Biometrie. Vertrauen und Standort sind Ergänzungen, nicht Kern-Faktoren.",
+   "erklaerungLang": "Für Multi-Faktor-Authentifizierung werden Wissen, Besitz und Biometrie eingesetzt (MFA = Multi-Factor Authentication, Multi-Faktor-Authentifizierung).\n• Die drei primären Faktoren sind unabhängig voneinander und schwer gleichzeitig zu kompromittieren.\n• 2FA (zwei Faktoren) ist das Minimum, z. B. Passwort + SMS-Code (SMS = Short Message Service).\n• 3FA wäre z. B. Passwort + Hardware-Token + Fingerabdruck.\n• Standort-Checks (Risk-Based Authentication, risikobasierte Authentifizierung) sind optional.\nMerke: Vertrauen und KI sind keine echten Authentifizierungs-Faktoren nach gängigen Standards (KI = Künstliche Intelligenz).",
+   "distraktorErklaerungen": [
+    "",
+    "",
+    "",
+    "„Vertrauen“ ist kein anerkannter MFA-Faktor; die drei Kategorien sind Wissen, Besitz und Biometrie.",
+    "Standort ist höchstens ein Zusatzsignal zur Risikobewertung, kein klassischer MFA-Faktor.",
+    "Verhaltensbasierte KI-Analyse ist kein klassischer MFA-Faktor, sondern eine ergänzende Risikobewertung."
+   ]
+  },
+  "E02": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 0,
+    "grund": "ZPA 2024: T1-01.03 KI-Unterstützung"
+   },
+   "modul": "M01",
+   "thema": "KI im Störungsmanagement",
+   "gebiet": "A5",
+   "typ": "erklaeren",
+   "schwierigkeit": 3,
+   "frage": "Die Geschäftsleitung der Barenberg Hotelbetriebe GmbH möchte einen KI-Chatbot im First-Level-Support einführen. Nennen und erläutern Sie zwei Chancen und zwei Grenzen bzw. Risiken dieses Vorhabens.",
+   "musterloesung": "Chancen (zwei genügen): 1. Entlastung und Verfügbarkeit: Der Chatbot beantwortet Standardanfragen (z. B. Passwort zurücksetzen, bekannte Störungen) automatisch und rund um die Uhr; die Mitarbeiter im First-Level gewinnen Zeit für komplexere Fälle. 2. Schnellere und konsistente Erstreaktion: Anfragen werden sofort beantwortet oder vorqualifiziert (Kategorie, Priorität), Antworten stammen einheitlich aus der gepflegten Wissensdatenbank – das verkürzt Reaktionszeiten und unterstützt die SLA-Einhaltung. Grenzen/Risiken (zwei genügen): 1. Fehlerhafte Antworten: KI-Systeme können falsche oder erfundene Antworten liefern (Halluzinationen) und neue, untypische Störungsbilder falsch einordnen; komplexe Fälle müssen zuverlässig an menschliche Mitarbeiter eskaliert werden (Human in the Loop). 2. Datenschutz und Pflegeaufwand: Ticketinhalte können personenbezogene Daten enthalten (DSGVO beachten, insbesondere bei externen Cloud-KI-Diensten: Auftragsverarbeitung, Datenminimierung); außerdem müssen Wissensbasis und Modell laufend gepflegt und die Antwortqualität überwacht werden. Entlastung und Verfügbarkeit zählen auch als zwei getrennte Chancen. Weitere mögliche Punkte: Akzeptanz bei Nutzern, fehlende Empathie bei verärgerten Anwendern, Kosten der Einführung.",
+   "punkteliste": {
+    "nennungen": 4,
+    "punkte": [
+     {
+      "id": "p1",
+      "text": "Chance: Entlastung bei Standardanfragen, erläutert",
+      "punkte": 2,
+      "begriffe": [
+       [
+        "Entlastung",
+        "entlastet",
+        "Standardanfragen",
+        "entlasten",
+        "Standardfragen",
+        "einfache Fragen",
+        "immer gleichen Fragen",
+        "gleiche Fragen",
+        "Routine",
+        "Zeit für",
+        "spart Geld",
+        "Geld sparen",
+        "weniger Personal",
+        "spart Personal",
+        "weniger zu tun",
+        "Arbeit abnehmen",
+        "nimmt Arbeit ab"
+       ]
+      ]
+     },
+     {
+      "id": "p2",
+      "text": "Chance: schnelle, einheitliche Erstreaktion bzw. SLA-Einhaltung, erläutert",
+      "punkte": 2,
+      "begriffe": [
+       [
+        "Erstreaktion",
+        "Reaktionszeit",
+        "Reaktionszeiten",
+        "SLA",
+        "vorqualifiziert",
+        "Wissensdatenbank",
+        "einheitlich",
+        "sofort",
+        "schneller",
+        "schnelle Antwort",
+        "schnelle Antworten",
+        "keine Wartezeit",
+        "kürzere Wartezeiten",
+        "weniger Wartezeit",
+        "nicht mehr in der Warteschleife",
+        "keine Warteschleife",
+        "keine Warteschlange",
+        "gleichbleibend",
+        "gleichbleibende Qualität",
+        "gleiche Qualität",
+        "gleiche Antwort",
+        "konstante Qualität",
+        "viele gleichzeitig",
+        "viele auf einmal",
+        "vorsortiert"
+       ]
+      ]
+     },
+     {
+      "id": "p3",
+      "text": "Grenze: falsche oder erfundene Antworten, Eskalation nötig, erläutert",
+      "punkte": 2,
+      "begriffe": [
+       [
+        "Halluzination",
+        "Halluzinationen",
+        "falsche Antworten",
+        "erfunden",
+        "erfundene",
+        "eskaliert",
+        "Eskalation",
+        "Human in the Loop",
+        "macht Fehler",
+        "Fehler machen",
+        "Fehler passieren",
+        "falsch",
+        "falsche Auskunft",
+        "versteht nicht",
+        "nicht versteht",
+        "missversteht",
+        "knifflig",
+        "schwierige Fragen",
+        "schwierige Fälle",
+        "komplizierte Fragen",
+        "komplizierte Fälle",
+        "bei komplexen",
+        "bei komplexeren",
+        "komplexe Anfragen",
+        "komplexe Fälle",
+        "komplexe Probleme",
+        "kapiert",
+        "überfordert",
+        "erfindet",
+        "ausgedacht",
+        "Quatsch",
+        "Unsinn",
+        "veraltete Auskünfte"
+       ]
+      ]
+     },
+     {
+      "id": "p4",
+      "text": "Grenze: Datenschutz, Pflegeaufwand oder Kosten, erläutert",
+      "punkte": 2,
+      "begriffe": [
+       [
+        "Datenschutz",
+        "DSGVO",
+        "Pflegeaufwand",
+        "Pflege",
+        "Wissensbasis",
+        "Kosten",
+        "gepflegt",
+        "pflegen",
+        "aktuell halten",
+        "aktualisieren",
+        "aktualisiert",
+        "Wartung",
+        "Anschaffung",
+        "persönliche Daten",
+        "personenbezogen",
+        "personenbezogene",
+        "sensible Daten",
+        "vertrauliche Daten",
+        "Kundendaten",
+        "Gästedaten",
+        "Daten schützen",
+        "private Daten"
+       ]
+      ]
+     },
+     {
+      "id": "p5",
+      "text": "Chance: rund um die Uhr erreichbar, erläutert",
+      "punkte": 2,
+      "begriffe": [
+       [
+        "rund um die Uhr",
+        "24/7",
+        "Verfügbarkeit",
+        "jederzeit",
+        "auch nachts",
+        "nachts um",
+        "nachts erreichbar",
+        "in der Nacht",
+        "Wochenende",
+        "24 Stunden",
+        "immer erreichbar",
+        "immer verfügbar",
+        "durchgehend",
+        "außerhalb der Arbeitszeit",
+        "außerhalb der Geschäftszeiten"
+       ]
+      ]
+     },
+     {
+      "id": "p6",
+      "text": "Grenze: fehlende Akzeptanz oder Empathie, erläutert",
+      "punkte": 2,
+      "begriffe": [
+       [
+        "Akzeptanz",
+        "akzeptieren",
+        "Empathie",
+        "Einfühlungsvermögen",
+        "unpersönlich",
+        "lieber mit einem Menschen",
+        "mit einem Menschen",
+        "menschlicher Kontakt",
+        "ablehnen",
+        "Ablehnung",
+        "Misstrauen",
+        "genervt",
+        "verärgert",
+        "abgewimmelt",
+        "Angst um"
+       ]
+      ]
+     }
+    ]
+   },
+   "erklaerungKurz": "Chancen: 24/7-Verfügbarkeit, Entlastung, schnellere und konsistente Erstreaktion, Vorqualifizierung von Tickets. Grenzen: Halluzinationen/Fehlklassifizierung, notwendige Eskalation an Menschen, Datenschutz, Pflegeaufwand und Akzeptanz.",
+   "erklaerungLang": "In der Prüfung wird eine ausgewogene Bewertung erwartet: KI (Künstliche Intelligenz) als Unterstützung des Störungsmanagements, nicht als Ersatz der Support-Level.\n• Chancen mit dem Ticketprozess verbinden: schnelle Erstreaktion, Einhalten der SLA (Service Level Agreement), Entlastung des First-Level.\n• Risiken mit konkreten Gegenmaßnahmen: menschliche Kontrolle, klarer Eskalationspfad, DSGVO-konforme Datenverarbeitung, regelmäßige Qualitätsprüfung.\nMerke: Gut ist eine Antwort, die Chancen UND Risiken jeweils mit dem Ticketprozess verknüpft.",
+   "tipp": "Vergleiche den Chatbot mit einer Person am Telefon: Was macht er besser, und wann würdest du lieber mit der Person sprechen?",
+   "schluesselbegriffe": {
+    "pflicht": [
+     [
+      "Entlastung",
+      "Wissensdatenbank",
+      "Wissensbasis"
+     ],
+     [
+      "vorqualifiziert",
+      "Erstreaktion",
+      "Reaktionszeiten"
+     ],
+     [
+      "Halluzinationen",
+      "erfundene",
+      "eskaliert"
+     ]
+    ],
+    "kuer": [
+     "Wissensdatenbank",
+     "SLA",
+     "Empathie",
+     "Priorität"
+    ]
+   }
+  },
+  "E03": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 2,
+    "grund": "ZPA 2024: T1-07.01 SLA"
+   },
+   "modul": "M07",
+   "thema": "SLA & Servicevertrag",
+   "gebiet": "A5",
+   "typ": "mehrfach",
+   "schwierigkeit": 2,
+   "frage": "Die Elmshorner Wohnbau eG schließt mit einem IT-Dienstleister ein Service Level Agreement (SLA) für die Serverbetreuung. Welche Inhalte gehören typischerweise in ein SLA? (Mehrere Antworten richtig)",
+   "optionen": [
+    "Zugesicherte Verfügbarkeit, z. B. 99,5 % pro Monat",
+    "Reaktions- und Wiederherstellungszeiten je Prioritätsstufe",
+    "Der vollständige Quellcode der eingesetzten Serversoftware",
+    "Vereinbarte Servicezeiten und Wartungsfenster",
+    "Vertragsstrafen bei Nichteinhaltung der zugesicherten Werte",
+    "Die Verpflichtung des Dienstleisters, dem Auftraggeber die eingesetzten Server zu übereignen"
+   ],
+   "loesungIndizes": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "erklaerungKurz": "Ein SLA regelt messbare Servicequalität: Verfügbarkeit, Reaktions- und Wiederherstellungszeiten, Servicezeiten/Wartungsfenster und Sanktionen bei Nichteinhaltung.",
+   "erklaerungLang": "Ein Service Level Agreement definiert die zugesicherte Dienstgüte messbar und überprüfbar (SLA = Service Level Agreement).\n• Die Verfügbarkeit, z. B. 99,5 % pro Monat.\n• Reaktions- und Wiederherstellungszeiten abhängig von der Störungspriorität.\n• Servicezeiten, z. B. Mo–Fr 7–19 Uhr, sowie geplante Wartungsfenster.\n• Vertragsstrafen (Pönalen) geben den Zusagen Gewicht.\n• Der Quellcode der Software gehört nicht ins SLA – er ist Eigentum des Herstellers.\n• Eine Übereignung der Server gehört ebenfalls nicht hinein – das SLA regelt die Servicegüte, keinen Eigentumsübergang.\nMerke: Ins SLA gehört, was messbar zugesichert werden kann – sonst nichts.",
+   "distraktorErklaerungen": [
+    "",
+    "",
+    "Ein SLA regelt Servicequalität, nicht die Herausgabe des Quellcodes der eingesetzten Software.",
+    "",
+    "",
+    "Ein SLA regelt Servicegüte, keinen Eigentumsübergang an Servern."
+   ]
+  },
+  "E04": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-04.05 Konsolenbefehle (mkdir)"
+   },
+   "modul": "M04",
+   "thema": "Konsolenbefehle & Fehlersuche",
+   "gebiet": "A3",
+   "typ": "konsole",
+   "schwierigkeit": 3,
+   "frage": "Für ein neues Projekt soll auf einem Linux-Server eine Ordnerstruktur angelegt, eine Datei verschoben und ein Logeintrag gesucht werden.",
+   "aufgaben": [
+    {
+     "prompt": "Lege das Verzeichnis /home/user/projekt inklusive aller fehlenden übergeordneten Verzeichnisse an (Linux).",
+     "akzeptiert": [
+      "mkdir -p /home/user/projekt"
+     ]
+    },
+    {
+     "prompt": "Verschiebe die Datei bericht.txt aus dem aktuellen Verzeichnis in /home/user/projekt/ (Linux).",
+     "akzeptiert": [
+      "mv bericht.txt /home/user/projekt/",
+      "mv bericht.txt /home/user/projekt"
+     ]
+    },
+    {
+     "prompt": "Durchsuche die Datei /var/log/syslog nach der Zeichenkette \"ERROR\" (Linux).",
+     "akzeptiert": [
+      "grep \"error\" /var/log/syslog",
+      "grep error /var/log/syslog",
+      "grep -r \"error\" /var/log/syslog",
+      "grep -r error /var/log/syslog",
+      "grep -n \"error\" /var/log/syslog",
+      "grep -n error /var/log/syslog"
+     ]
+    }
+   ],
+   "erklaerungKurz": "mkdir -p legt Verzeichnisbäume an, mv verschiebt Dateien, grep durchsucht Dateien nach einem Suchbegriff, mit -r auch ganze Verzeichnisbäume.",
+   "erklaerungLang": "Diese Linux-Befehle legen Verzeichnisse an, verschieben Dateien und durchsuchen Inhalte.\n• mkdir -p: erzeugt das Zielverzeichnis samt aller fehlenden übergeordneten Verzeichnisse in einem Schritt, ohne Fehler, falls Teile bereits existieren.\n• mv: verschiebt (oder benennt) eine Datei bzw. ein Verzeichnis; hier wird bericht.txt in den neuen Projektordner verschoben.\n• grep: durchsucht eine Datei nach einem Suchmuster und gibt alle passenden Zeilen aus – essenziell für die Fehlersuche in Logdateien. Die Option -r braucht man erst, wenn ein ganzes VERZEICHNIS durchsucht werden soll; bei einer einzelnen Datei ist sie überflüssig.\nMerke: mkdir -p = Pfad anlegen, mv = verschieben/umbenennen, grep = suchen (mit -r durch ganze Verzeichnisse).",
+   "tipp": "Die Befehle sind englische Kürzel fürs Tun. Denke beim Anlegen an fehlende Oberordner und beim Suchen an die Reihenfolge von Muster und Datei."
+  },
+  "E05": {
+   "pruefungsteil": "AP2",
+   "wichtigkeit": {
+    "ap1": 0,
+    "ap2": 1,
+    "grund": "nicht im Katalog: Führungsstile"
+   },
+   "modul": "M08",
+   "thema": "Führung & Managementtechniken",
+   "gebiet": "B3",
+   "typ": "erklaeren",
+   "schwierigkeit": 3,
+   "frage": "In der Konstruktionsabteilung der Riedstädter Konstruktionstechnik GmbH arbeitet ein Team aus erfahrenen Ingenieuren, die selbstständig neue Bauteile entwickeln sollen. Der Abteilungsleiter überlegt, welchen Führungsstil er anwenden soll. Empfiehl einen passenden Führungsstil und begründe deine Wahl.",
+   "musterloesung": "Für dieses Team empfiehlt sich der kooperative Führungsstil, da die Ingenieure erfahren und fachlich kompetent sind und selbstständig kreative Lösungen entwickeln sollen. Beim kooperativen Führungsstil werden die Mitarbeiter an Entscheidungen beteiligt, was ihre Motivation erhöht und ihr Fachwissen einbezieht. Ein autoritärer Führungsstil wäre hier ungeeignet, weil Entscheidungen allein beim Abteilungsleiter liegen und die eigenständige Entwicklungsarbeit der Ingenieure gebremst würde. Ein laissez-faire Führungsstil mit völliger Freiheit ohne Führung birgt dagegen die Gefahr, dass die Arbeit an gemeinsamen Projektzielen unkoordiniert bleibt. Deshalb passt der kooperative Führungsstil am besten zur Situation eines erfahrenen, selbstständigen Ingenieursteams.",
+   "erklaerungKurz": "Erfahrene, selbstständige Teams profitieren vom kooperativen Führungsstil, weil er Beteiligung und Motivation fördert, während ein autoritärer Führungsstil bremst und laissez-faire zu Orientierungslosigkeit führen kann.",
+   "erklaerungLang": "Der Führungsstil sollte situativ zur Aufgabe und zum Reifegrad der Mitarbeiter passen. Ein autoritärer Stil eignet sich für einfache, zeitkritische Entscheidungen, wirkt bei erfahrenen Fachkräften aber demotivierend, weil ihre Kompetenz ungenutzt bleibt. Ein kooperativer Stil bezieht die Mitarbeiter in Entscheidungen ein, nutzt ihr Fachwissen und fördert die Motivation, braucht dafür aber mehr Zeit. Laissez-faire gewährt völlige Freiheit, birgt aber bei komplexen Projekten die Gefahr der Orientierungslosigkeit ohne Abstimmung. Für ein Team erfahrener Ingenieure mit eigenständiger Entwicklungsaufgabe ist der kooperative Stil daher die beste Wahl.",
+   "tipp": "Sieh dir das Team an: Wie erfahren ist es, und wie selbstständig soll es arbeiten? Prüfe daran jeden Führungsstil, den du kennst.",
+   "schluesselbegriffe": {
+    "pflicht": [
+     [
+      "kooperativ",
+      "kooperativer",
+      "kooperativen",
+      "kooperative",
+      "partizipativ",
+      "partizipativen",
+      "Delegation",
+      "delegativ",
+      "delegativen",
+      "delegierend",
+      "delegierenden",
+      "demokratisch",
+      "demokratischen",
+      "partnerschaftlich",
+      "mitarbeiterorientiert",
+      "Team mitentscheiden",
+      "Ingenieure mitentscheiden"
+     ],
+     [
+      "Motivation",
+      "motivieren",
+      "motiviert",
+      "motivierter",
+      "Eigenverantwortung",
+      "eigenverantwortlich",
+      "Verantwortung",
+      "Ideen",
+      "einbringen",
+      "Fachwissen",
+      "Fachleute",
+      "Know-how",
+      "Wissen",
+      "Expertise",
+      "Kompetenz",
+      "kompetent",
+      "kreativ",
+      "Kreativität",
+      "Innovation",
+      "mitreden",
+      "Mitsprache",
+      "einbezogen",
+      "einbeziehen",
+      "einbezieht",
+      "beteiligt",
+      "beteiligen",
+      "Freiraum",
+      "Freiräume",
+      "Freiheit",
+      "Freiheiten",
+      "Spielraum",
+      "Vertrauen",
+      "wissen selbst",
+      "wissen selber",
+      "kennen sich aus",
+      "kennen sich gut aus",
+      "wissen was sie tun",
+      "bessere Lösungen",
+      "keine Kontrolle",
+      "nicht kontrolliert",
+      "entscheiden mit",
+      "mitentscheiden",
+      "weil erfahren",
+      "da sie erfahren",
+      "viel Erfahrung",
+      "genug Erfahrung",
+      "Erfahrung haben",
+      "weil selbstständig"
+     ]
+    ],
+    "kuer": [
+     "Reifegrad",
+     "Führungsstil passt",
+     "Entscheidungen beteiligt"
+    ]
+   }
+  },
+  "E06": {
+   "pruefungsteil": "AP2",
+   "wichtigkeit": {
+    "ap1": 0,
+    "ap2": 2,
+    "grund": "ZPA 2024: T2 Z. 1391 Inter-VLAN"
+   },
+   "modul": "M03",
+   "thema": "Netzwerktopologien",
+   "gebiet": "B2",
+   "typ": "erklaeren",
+   "schwierigkeit": 4,
+   "frage": "Ein Unternehmen möchte die Abteilungen Entwicklung und Verwaltung logisch voneinander trennen. Alle VLANs werden auf einem zentralen Layer-3-Switch eingerichtet.\n• VLAN 10: Entwicklung – 192.168.10.0/24\n• VLAN 20: Verwaltung – 192.168.20.0/24\n• VLAN 30: Server – 192.168.30.0/24\n\n3.4 (6 Punkte, je Ursache und je Prüfmaßnahme 1 Punkt)\nNennen Sie drei mögliche Ursachen und je eine passende Prüfmaßnahme für folgenden Fehler: Zwei Rechner im selben VLAN können miteinander kommunizieren, aber keine Verbindung zu einem anderen VLAN aufbauen.",
+   "musterloesung": "• Ursache: Am PC fehlt das Standardgateway oder es ist falsch eingetragen (z. B. 192.168.10.254 statt 192.168.10.1). Prüfung: mit ipconfig /all die Gateway-Adresse ablesen und das Gateway anpingen. (2 P.)\n• Ursache: Das Inter-VLAN-Routing auf dem Layer-3-Switch fehlt – die VLAN-Schnittstelle (SVI) ist nicht angelegt, abgeschaltet oder IP-Routing ist nicht eingeschaltet. Prüfung: Schnittstellenstatus und Routingtabelle des Layer-3-Switches anzeigen (z. B. show ip interface brief, show ip route). (2 P.)\n• Ursache: Das VLAN ist auf dem Trunk zwischen Access-Switch und Layer-3-Switch nicht erlaubt (oder der Uplink ist als Access-Port eingerichtet). Prüfung: die Trunk-Konfiguration und die erlaubten VLANs am Uplink kontrollieren (z. B. show interfaces trunk). (2 P.)\n• Ebenfalls richtig: eine Zugriffsregel (ACL/Firewall) zwischen den VLANs sperrt den Verkehr – Regelwerk und Trefferzähler lesen; eine falsche Subnetzmaske lässt den PC das Ziel im eigenen Netz vermuten – Maske mit ipconfig prüfen; tracert zeigt, an welcher Station der Weg endet.",
+   "erklaerungKurz": "Gleiches VLAN geht, anderes nicht → der Fehler liegt am Übergang zwischen den Netzen: Gateway am PC, SVI/Routing am Layer-3-Switch, VLAN auf dem Trunk oder eine sperrende Regel.",
+   "erklaerungLang": "Wenn die Kommunikation im eigenen VLAN funktioniert, sind Kabel, Access-Port und IP-Adresse grundsätzlich in Ordnung – gestört ist der Weg ins andere Netz.\n• Gateway am Client: ohne richtiges Standardgateway erreicht der PC kein fremdes Netz (ipconfig /all, ping auf das Gateway).\n• Routing am Layer-3-Switch: jede VLAN-Schnittstelle (SVI) muss angelegt und aktiv sein, IP-Routing eingeschaltet (Schnittstellenstatus, Routingtabelle).\n• Trunk: das VLAN muss auf dem Uplink zum Layer-3-Switch erlaubt sein (Trunk-Übersicht).\n• Regeln: eine ACL oder Firewall zwischen den VLANs kann den Verkehr absichtlich sperren (Regelwerk lesen).\nMerke: Erst den Weg bis zum Gateway prüfen (ping), dann das Routing, dann die Regeln.",
+   "tipp": "Gehe den Weg vom Rechner bis ins andere VLAN Station für Station ab. Was kann dort falsch eingestellt sein, und womit siehst du es?",
+   "schluesselbegriffe": {
+    "pflicht": [
+     [
+      "Gateway Routing",
+      "Gateway SVI",
+      "Gateway Schnittstelle",
+      "Gateway Trunk",
+      "Gateway Uplink",
+      "Gateway Firewall",
+      "Gateway ACL",
+      "Gateway Zugriffsregel",
+      "Gateway Zugriffsliste",
+      "Gateway Subnetzmaske",
+      "Routing Trunk",
+      "Routing Uplink",
+      "SVI Trunk",
+      "SVI Uplink",
+      "Schnittstelle Trunk",
+      "Schnittstelle Uplink",
+      "Routing Firewall",
+      "Routing ACL",
+      "Routing Zugriffsregel",
+      "Routing Zugriffsliste",
+      "SVI Firewall",
+      "SVI ACL",
+      "SVI Zugriffsregel",
+      "SVI Zugriffsliste",
+      "Schnittstelle Firewall",
+      "Schnittstelle ACL",
+      "Schnittstelle Zugriffsregel",
+      "Schnittstelle Zugriffsliste",
+      "Routing Subnetzmaske",
+      "SVI Subnetzmaske",
+      "Schnittstelle Subnetzmaske",
+      "Trunk Firewall",
+      "Trunk ACL",
+      "Trunk Zugriffsregel",
+      "Trunk Zugriffsliste",
+      "Uplink Firewall",
+      "Uplink ACL",
+      "Uplink Zugriffsregel",
+      "Uplink Zugriffsliste",
+      "Trunk Subnetzmaske",
+      "Uplink Subnetzmaske",
+      "Firewall Subnetzmaske",
+      "ACL Subnetzmaske",
+      "Zugriffsregel Subnetzmaske",
+      "Zugriffsliste Subnetzmaske"
+     ],
+     [
+      "Gateway Routing Trunk",
+      "Gateway Routing Uplink",
+      "Gateway SVI Trunk",
+      "Gateway SVI Uplink",
+      "Gateway Schnittstelle Trunk",
+      "Gateway Schnittstelle Uplink",
+      "Gateway Routing Firewall",
+      "Gateway Routing ACL",
+      "Gateway Routing Zugriffsregel",
+      "Gateway Routing Zugriffsliste",
+      "Gateway SVI Firewall",
+      "Gateway SVI ACL",
+      "Gateway SVI Zugriffsregel",
+      "Gateway SVI Zugriffsliste",
+      "Gateway Schnittstelle Firewall",
+      "Gateway Schnittstelle ACL",
+      "Gateway Schnittstelle Zugriffsregel",
+      "Gateway Schnittstelle Zugriffsliste",
+      "Gateway Routing Subnetzmaske",
+      "Gateway SVI Subnetzmaske",
+      "Gateway Schnittstelle Subnetzmaske",
+      "Gateway Trunk Firewall",
+      "Gateway Trunk ACL",
+      "Gateway Trunk Zugriffsregel",
+      "Gateway Trunk Zugriffsliste",
+      "Gateway Uplink Firewall",
+      "Gateway Uplink ACL",
+      "Gateway Uplink Zugriffsregel",
+      "Gateway Uplink Zugriffsliste",
+      "Gateway Trunk Subnetzmaske",
+      "Gateway Uplink Subnetzmaske",
+      "Gateway Firewall Subnetzmaske",
+      "Gateway ACL Subnetzmaske",
+      "Gateway Zugriffsregel Subnetzmaske",
+      "Gateway Zugriffsliste Subnetzmaske",
+      "Routing Trunk Firewall",
+      "Routing Trunk ACL",
+      "Routing Trunk Zugriffsregel",
+      "Routing Trunk Zugriffsliste",
+      "Routing Uplink Firewall",
+      "Routing Uplink ACL",
+      "Routing Uplink Zugriffsregel",
+      "Routing Uplink Zugriffsliste",
+      "SVI Trunk Firewall",
+      "SVI Trunk ACL",
+      "SVI Trunk Zugriffsregel",
+      "SVI Trunk Zugriffsliste",
+      "SVI Uplink Firewall",
+      "SVI Uplink ACL",
+      "SVI Uplink Zugriffsregel",
+      "SVI Uplink Zugriffsliste",
+      "Schnittstelle Trunk Firewall",
+      "Schnittstelle Trunk ACL",
+      "Schnittstelle Trunk Zugriffsregel",
+      "Schnittstelle Trunk Zugriffsliste",
+      "Schnittstelle Uplink Firewall",
+      "Schnittstelle Uplink ACL",
+      "Schnittstelle Uplink Zugriffsregel",
+      "Schnittstelle Uplink Zugriffsliste",
+      "Routing Trunk Subnetzmaske",
+      "Routing Uplink Subnetzmaske",
+      "SVI Trunk Subnetzmaske",
+      "SVI Uplink Subnetzmaske",
+      "Schnittstelle Trunk Subnetzmaske",
+      "Schnittstelle Uplink Subnetzmaske",
+      "Routing Firewall Subnetzmaske",
+      "Routing ACL Subnetzmaske",
+      "Routing Zugriffsregel Subnetzmaske",
+      "Routing Zugriffsliste Subnetzmaske",
+      "SVI Firewall Subnetzmaske",
+      "SVI ACL Subnetzmaske",
+      "SVI Zugriffsregel Subnetzmaske",
+      "SVI Zugriffsliste Subnetzmaske",
+      "Schnittstelle Firewall Subnetzmaske",
+      "Schnittstelle ACL Subnetzmaske",
+      "Schnittstelle Zugriffsregel Subnetzmaske",
+      "Schnittstelle Zugriffsliste Subnetzmaske",
+      "Trunk Firewall Subnetzmaske",
+      "Trunk ACL Subnetzmaske",
+      "Trunk Zugriffsregel Subnetzmaske",
+      "Trunk Zugriffsliste Subnetzmaske",
+      "Uplink Firewall Subnetzmaske",
+      "Uplink ACL Subnetzmaske",
+      "Uplink Zugriffsregel Subnetzmaske",
+      "Uplink Zugriffsliste Subnetzmaske"
+     ],
+     [
+      "ipconfig",
+      "ping",
+      "anpingen",
+      "tracert",
+      "traceroute",
+      "show",
+      "Routingtabelle ansehen",
+      "Konfiguration prüfen",
+      "Konfiguration ansehen",
+      "Einstellungen prüfen",
+      "Regeln prüfen",
+      "Regelwerk prüfen",
+      "nachsehen",
+      "nachschauen",
+      "kontrollieren",
+      "überprüfen",
+      "Konfig anschauen",
+      "vergleichen"
+     ]
+    ],
+    "kuer": [
+     "Trunk-Port",
+     "allowed"
+    ]
+   }
+  },
+  "E07": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 2,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-02.04; T2-01.03"
+   },
+   "modul": "M02",
+   "thema": "Präsentation & Quellen",
+   "gebiet": "A4",
+   "typ": "lueckentext",
+   "schwierigkeit": 2,
+   "frage": "Sie bauen eine Kundenpräsentation für ein Angebot auf. Nach dem Deckblatt folgt die ___, damit die Zuhörer den Ablauf kennen. Nach der Problemdarstellung kommt der ___, danach zeigen Sie zwei bis drei ___ mit unterschiedlichem Budget. Den Abschluss bilden die ___ (Call-to-Action).",
+   "luecken": [
+    [
+     "Agenda",
+     "agenda",
+     "Inhaltsverzeichnis",
+     "Übersicht",
+     "Gliederung"
+    ],
+    [
+     "Lösungsvorschlag",
+     "lösungsvorschlag",
+     "Lösungsweg",
+     "Lösung",
+     "Lösungskonzept"
+    ],
+    [
+     "Handlungsoptionen",
+     "handlungsoptionen",
+     "Alternativen",
+     "Optionen",
+     "Varianten",
+     "Lösungsvarianten",
+     "Lösungsoptionen",
+     "Handlungsalternativen",
+     "Lösungsalternativen"
+    ],
+    [
+     "nächsten Schritte",
+     "nächste Schritte",
+     "Nächsten Schritte",
+     "Nächste Schritte",
+     "Handlungsaufforderung",
+     "Handlungsaufforderungen"
+    ]
+   ],
+   "erklaerungKurz": "Aufbau: Deckblatt, Agenda, Problemdarstellung, Lösungsvorschlag, Handlungsoptionen, nächste Schritte, Anhang.",
+   "erklaerungLang": "Der Aufbau folgt der Frage, die der Kunde im Kopf hat – erst worum geht es, dann was ist mein Problem, dann was schlagen Sie vor, dann was kostet mich das, dann was passiert jetzt.\n• Die Agenda direkt nach dem Deckblatt nimmt dem Zuhörer die Unsicherheit, wie lange es dauert und wann sein Thema kommt.\n• Handlungsoptionen sind kein Beiwerk: zwei bis drei Alternativen mit verschiedenem Budget machen aus einer Vorführung eine Entscheidungsgrundlage.\n• Der Anhang trägt Detaildaten und technische Spezifikationen – er wird nicht vorgetragen, sondern nachgereicht.\nMerke: Eine Präsentation endet nie mit „Danke für Ihre Aufmerksamkeit“, sondern mit dem nächsten Schritt."
+  },
+  "E08": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-01.02 Stakeholder"
+   },
+   "modul": "M01",
+   "thema": "Risiko & Stakeholder",
+   "gebiet": "A1",
+   "typ": "mc",
+   "schwierigkeit": 3,
+   "frage": "Der Betriebsrat eines Unternehmens hat hohen Einfluss auf ein IT-Projekt (er kann es blockieren) und niedriges Interesse (er möchte nicht laufend beteiligt sein). In welchen Quadranten der Power-Interest-Matrix fällt er und welche Strategie ist angemessen?",
+   "optionen": [
+    "Informieren: regelmäßige Updates per E-Mail, aber keine tiefe Einbindung in das Vorhaben",
+    "Zufriedenstellen: gezielt informieren, nicht verärgern, aber nicht mit laufenden Details überhäufen",
+    "Eng managen: intensive Kommunikation, kurze Abstimmungswege und volle Beteiligung an allen Entscheidungen",
+    "Beobachten: bei Bedarf informieren, ansonsten mit wenig Aufwand im Blick behalten, was der Beteiligte tut"
+   ],
+   "loesungIndex": 1,
+   "distraktorErklaerungen": [
+    "„Informieren“ (Keep Informed) ist der Quadrant mit NIEDRIGEM Einfluss und hohem Interesse – dort stehen etwa die späteren Anwender. Der Betriebsrat hat aber hohen Einfluss.",
+    "",
+    "„Eng managen“ gilt für hohen Einfluss UND hohes Interesse – etwa eine Geschäftsführung, die wöchentlich Bericht verlangt.",
+    "„Beobachten“ gilt für niedrigen Einfluss und niedriges Interesse."
+   ],
+   "erklaerungKurz": "Hoher Einfluss + niedriges Interesse = „Zufriedenstellen“ (Keep Satisfied). Der Betriebsrat könnte blockieren, daher gezielt informieren, damit er zufrieden bleibt.",
+   "erklaerungLang": "Ein Betriebsrat ist ein mächtiger Stakeholder (kann per Mitbestimmung verzögern), interessiert sich aber nicht für tägliche Details.\n• Proaktiv über den Fortschritt informieren (monatlicher Report).\n• Seine Bedenken (z. B. um Arbeitsplätze) ernst nehmen.\n• Ihn bei kritischen Meilensteinen einbinden.\n• Nicht mit täglichen Updates überfluten.\nMerke: Ziel ist Vertrauen, damit er das Projekt nicht blockiert.",
+   "tipp": "Kann diese Gruppe das Projekt stoppen? Will sie laufend eingebunden werden? Beide Antworten zusammen ergeben das Feld."
+  },
+  "E09": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-04.07 Schreibtischtest"
+   },
+   "modul": "M04",
+   "thema": "UML & Schreibtischtest",
+   "gebiet": "A3",
+   "typ": "freitext",
+   "schwierigkeit": 3,
+   "frage": "Führen Sie einen Schreibtischtest für folgendes Pseudoprogramm durch:\n\nEingabe: n = 3\nSumme = 0\nFÜR i = 1 BIS n TUN\n  Summe = Summe + i * 2\n  Ausgabe: i, Summe\nENDE FÜR\nAusgabe: \"Finale Summe: \" + Summe\n\nWelcher Wert wird für die finale Summe ausgegeben? Erstellen Sie eine Ablauf-Tabelle.",
+   "musterloesung": "Schreibtischtest-Tabelle:\n| Iteration | i | i <= n? | i*2 | Summe (alt) | Summe (neu) | Ausgabe |\n|---|---|---|---|---|---|---|\n| Start | - | - | - | 0 | 0 | - |\n| 1 | 1 | JA | 2 | 0 | 2 | \"1, 2\" |\n| 2 | 2 | JA | 4 | 2 | 6 | \"2, 6\" |\n| 3 | 3 | JA | 6 | 6 | 12 | \"3, 12\" |\n| 4 | 4 | NEIN | - | 12 | - | Schleife beendet |\n| Ende | - | - | - | - | 12 | \"Finale Summe: 12\" |\n\nFINALE SUMME = 12",
+   "erklaerungKurz": "Der Schreibtischtest verfolgt Variablen Schritt für Schritt. Die Schleife läuft 3x (i=1,2,3), addiert jeweils i*2 zur Summe: 0+2=2, 2+4=6, 6+6=12. Finale Summe: 12.",
+   "erklaerungLang": "Der Schreibtischtest ist ein manuelles Verfahren, um einen Algorithmus zu überprüfen, indem man alle Variablen in einer Tabelle Schritt für Schritt mitführt.\n• Start: Summe = 0.\n• Iteration 1: i=1, Summe = 0+(1*2) = 2.\n• Iteration 2: i=2, Summe = 2+(2*2) = 6.\n• Iteration 3: i=3, Summe = 6+(3*2) = 12.\n• Nach Iteration 3 wird die Bedingung i <= 3 falsch, die Schleife endet – Endergebnis 12.\nMerke: Beim Schreibtischtest verfolgt man jede Variable Zeile für Zeile und liest am Ende das Ergebnis ab.",
+   "tipp": "Lege eine Spalte je Variable an und schreibe pro Durchlauf eine Zeile. Prüfe genau, für welche i die Schleife läuft.",
+   "schluesselbegriffe": {
+    "pflicht": [
+     [
+      "Schreibtischtest",
+      "Trockentest",
+      "Ablauf-Tabelle",
+      "Ablauftabelle",
+      "Tabelle Summe",
+      "Wertetabelle",
+      "Trace",
+      "Tracetabelle",
+      "von Hand durchgehen",
+      "im Kopf durchgehen",
+      "Schritt für",
+      "Zeile für"
+     ],
+     [
+      "i <= n",
+      "i<=n",
+      "i kleiner gleich n",
+      "i kleiner gleich 3",
+      "i kleiner oder gleich",
+      "4 größer als 3",
+      "3 Durchläufe",
+      "drei Durchläufe",
+      "3 Durchgänge",
+      "drei Runden",
+      "Schleifenbedingung",
+      "Abbruchbedingung",
+      "Schleife beendet"
+     ],
+     "2",
+     [
+      "12",
+      "zwölf"
+     ]
+    ],
+    "kuer": [
+     "Iteration",
+     "Schleife",
+     "Summe",
+     "Ausgabe"
+    ]
+   }
+  },
+  "E10": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 0,
+    "grund": "ZPA 2024: T1-02.01"
+   },
+   "modul": "M02",
+   "thema": "Marktformen & Marktsituation",
+   "gebiet": "A1",
+   "typ": "mc",
+   "schwierigkeit": 3,
+   "frage": "Der Cloud-Services-Markt wird von wenigen großen Anbietern dominiert (AWS, Microsoft Azure, Google Cloud). Ein Unternehmen muss eine Cloud-Infrastruktur auswählen. Welche Auswirkung hat diese Marktstruktur (Oligopol) auf die Verhandlungsposition des Unternehmens?",
+   "optionen": [
+    "Das Unternehmen hat starke Verhandlungsmacht — viele Anbieter konkurrieren um denselben Auftrag",
+    "Das Unternehmen hat schwache Verhandlungsmacht — wenige Anbieter, kaum Ausweichoptionen; Anbieter können Preise diktieren",
+    "Die Verhandlungsmacht spielt in Oligopolen keine Rolle, weil der Preis dort feststeht",
+    "Das Unternehmen kann die Preise beliebig verhandeln, weil Cloud-Services weitgehend standardisiert und damit austauschbar sind"
+   ],
+   "loesungIndex": 1,
+   "distraktorErklaerungen": [
+    "Oligopol bedeutet wenige, nicht viele Anbieter.",
+    "",
+    "Verhandlungsmacht ist in Oligopolen zentral — Anbieter haben Macht.",
+    "Standardisierung schützt nicht vor hoher Preissetzung in Oligopolen."
+   ],
+   "erklaerungKurz": "Oligopol (wenige Anbieter, viele Nachfrager) = Verhandlungsmacht beim Anbieter. Für das Unternehmen ist es schwierig, günstigere Preise zu erzielen.",
+   "erklaerungLang": "In Oligopolen dominieren wenige Anbieter und können Preise quasi diktieren.\n• AWS (Amazon Web Services), Azure und Google Cloud sind Marktführer – ein Wechsel ist schwer, wenn Dienste nicht unterstützt werden oder die Migration teuer ist.\n• Der Anbieter weiß das und kann höhere Preise verlangen.\n• Ausnahme: sehr große Kunden können verhandeln („Volume Discount“).\nMerke: Für kleine und mittlere Unternehmen ist die Verhandlungsmacht begrenzt.",
+   "tipp": "Überlege, wie leicht das Unternehmen zu einem anderen Anbieter wechseln kann und wer in Verhandlungen darauf angewiesen ist."
+  },
+  "E11": {
+   "pruefungsteil": "AP1",
+   "modul": "M06",
+   "thema": "Schutzziele (CIA)",
+   "gebiet": "A3",
+   "typ": "felder",
+   "schwierigkeit": 3,
+   "frage": "Nenne zu jedem Vorfall das verletzte Schutzziel und eine passende Gegenmaßnahme.",
+   "spalten": [
+    "Vorfall",
+    "Schutzziel",
+    "Maßnahme"
+   ],
+   "zeilen": [
+    [
+     {
+      "fest": "Ein Unbefugter liest Kundendaten mit."
+     },
+     {
+      "id": "s1",
+      "art": "auswahl",
+      "punkte": 1,
+      "optionen": [
+       "Vertraulichkeit",
+       "Integrität",
+       "Verfügbarkeit"
+      ],
+      "loesungIndex": 0
+     },
+     {
+      "id": "m1",
+      "art": "text",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Verschlüsselung",
+        "Zugriffskontrolle",
+        "Zugriffsschutz",
+        "Zugriffsbeschränkung",
+        "Zugriffsrechte einschränken",
+        "Zugriffsrechte vergeben",
+        "Berechtigungen einschränken",
+        "Berechtigungskonzept",
+        "Authentifizierung",
+        "TLS",
+        "HTTPS"
+       ]
+      ],
+      "muster": "Verschlüsselung der Daten"
+     }
+    ],
+    [
+     {
+      "fest": "Der Server steht nach einem Stromausfall still."
+     },
+     {
+      "id": "s2",
+      "art": "auswahl",
+      "punkte": 1,
+      "optionen": [
+       "Vertraulichkeit",
+       "Integrität",
+       "Verfügbarkeit"
+      ],
+      "loesungIndex": 2
+     },
+     {
+      "id": "m2",
+      "art": "text",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "USV",
+        "Notstrom"
+       ]
+      ],
+      "muster": "USV einsetzen"
+     }
+    ]
+   ],
+   "erklaerungKurz": "Mitlesen verletzt die Vertraulichkeit, Stillstand die Verfügbarkeit.",
+   "erklaerungLang": "Die drei Schutzziele Vertraulichkeit, Integrität und Verfügbarkeit ordnen Vorfälle und Maßnahmen.\n• Unbefugtes Mitlesen verletzt die Vertraulichkeit; dagegen helfen Verschlüsselung und enge Zugriffsrechte.\n• Ein Serverstillstand nach Stromausfall verletzt die Verfügbarkeit; dagegen hilft eine USV (Notstrom).\n• Typischer Fehler: Beim Stillstand wird Integrität gewählt. Die Daten sind unverändert, nur nicht erreichbar.\nMerke: Mitlesen: Vertraulichkeit; Stillstand: Verfügbarkeit.",
+   "tipp": "Frage bei jedem Vorfall: Hat jemand etwas gesehen, etwas verändert, oder fehlt etwas? Die Maßnahme muss genau diese Ursache treffen.",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 2,
+    "grund": "ZPA 2024: T1-06.01 CIA"
+   }
+  },
+  "E12": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 2,
+    "grund": "ZPA 2024: T1-05.02, T2-03.01"
+   },
+   "modul": "M05",
+   "thema": "QM-Prozesse",
+   "gebiet": "A3",
+   "typ": "erklaeren",
+   "schwierigkeit": 1,
+   "frage": "Erkläre den Begriff: Qualitätslenkung (Quality Control)",
+   "musterloesung": "Qualitätslenkung ist der operative Prozess, bei dem geplante Maßnahmen umgesetzt und während der Umsetzung kontinuierlich überwacht werden. Im Gegensatz zur Qualitätsplanung (strategisch, am Anfang) und Qualitätssicherung (systematische Prüfung, ob Vorgaben eingehalten werden) ist Qualitätslenkung das „Lenken“ der laufenden Produktion. Qualitätslenkung beinhaltet: (1) Prozessüberwachung — werden die Standards eingehalten? (2) Sofortkorrektur — wenn Abweichungen auftreten, werden diese unmittelbar behoben. (3) Dokumentation von Abweichungen und Korrekturen. Qualitätslenkung ist „live“ — während der Arbeit, nicht nur nachher. Dies reduziert die Anzahl der Fehler insgesamt und erleichtert die Qualitätssicherung. Im PDCA-Zyklus entspricht Qualitätslenkung der Do-Phase, in der das geplante Verfahren durchgeführt wird, aber nicht unbeobachtet, sondern mit Steuerung.",
+   "punkteliste": {
+    "punkte": [
+     {
+      "id": "p1",
+      "text": "Qualitätslenkung ist der operative Prozess, in dem geplante Maßnahmen umgesetzt und während der laufenden Produktion überwacht werden",
+      "punkte": 2,
+      "begriffe": [
+       [
+        "operative",
+        "operativer",
+        "laufenden Produktion",
+        "während der Umsetzung",
+        "live",
+        "im laufenden Betrieb",
+        "laufenden Prozess",
+        "laufender Prozess",
+        "laufende Produktion",
+        "laufende Arbeit",
+        "laufenden Arbeit",
+        "während der Arbeit",
+        "während der Produktion",
+        "während der Herstellung",
+        "während gearbeitet",
+        "direkt bei der Arbeit",
+        "laufend",
+        "währenddessen",
+        "während produziert",
+        "während es läuft",
+        "fortlaufend",
+        "noch während",
+        "mitten im",
+        "steuern",
+        "gesteuert",
+        "Steuerung",
+        "lenken",
+        "im Tagesgeschäft"
+       ]
+      ]
+     },
+     {
+      "id": "p2",
+      "text": "Prozessüberwachung: laufend prüfen, ob die Standards eingehalten werden",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Prozessüberwachung",
+        "überwacht",
+        "Überwachung",
+        "kontrolliert",
+        "kontrollieren",
+        "kontrolliert laufend",
+        "überprüft",
+        "überprüfen",
+        "gemessen",
+        "messen",
+        "Stichproben",
+        "Stichprobe",
+        "im Auge behalten",
+        "im Auge",
+        "Vorgaben eingehalten",
+        "Soll-Ist",
+        "Soll Ist",
+        "beobachtet",
+        "beobachten",
+        "überwachen",
+        "Kontrolle",
+        "Prüfungen",
+        "Messungen",
+        "Messwerte",
+        "Standards eingehalten",
+        "laufend prüfen",
+        "ständig geprüft",
+        "ständig prüfen",
+        "laufend geprüft",
+        "regelmäßig geprüft",
+        "währenddessen prüfen"
+       ]
+      ]
+     },
+     {
+      "id": "p3",
+      "text": "Sofortkorrektur: Abweichungen werden unmittelbar behoben",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Sofortkorrektur",
+        "unmittelbar",
+        "korrigiert",
+        "eingreifen",
+        "eingegriffen",
+        "greift ein",
+        "greift man ein",
+        "gegensteuern",
+        "gegengesteuert",
+        "korrigieren",
+        "nachbessern",
+        "nachgebessert",
+        "ausbessern",
+        "direkt beheben",
+        "sofort beheben",
+        "sofort behoben",
+        "behoben",
+        "beheben",
+        "sofort reagieren",
+        "reagieren",
+        "gleich ändern",
+        "nachjustieren",
+        "nachgestellt",
+        "Korrektur",
+        "Korrekturen",
+        "korrigierend",
+        "Fehler beseitigt",
+        "beseitigen",
+        "aussortiert",
+        "aussortieren",
+        "nachregeln",
+        "anpassen",
+        "greift sofort ein",
+        "sofort eingreifen",
+        "passt an",
+        "Abweichungen beheben",
+        "Abweichungen korrigieren",
+        "greift abweicht"
+       ]
+      ]
+     }
+    ]
+   },
+   "erklaerungKurz": "Qualitätslenkung ist die operative Überwachung und Korrektur während der Ausführung. Sie unterscheidet sich von Planung (vorher) und Sicherung (systematische Prüfung, ob Vorgaben eingehalten werden).",
+   "erklaerungLang": "Qualitätslenkung ist das Steuern des Prozesses während der Ausführung – nicht erst die Prüfung am Ende.\n• Sie wird oft missverstanden als „nur Prüfung“.\n• Beispiel Arbeitsplatz-Einrichtung: Während der Techniker den Arbeitsplatz aufbaut, folgt er der Checkliste, wechselt zwischen Ausführung und Selbstprüfung, erkennt kleine Fehler sofort und behebt sie live.\n• Qualitätslenkung umfasst auch Anpassungen an veränderte Bedingungen, z.B. „Die Software ist nicht verfügbar, die Priorität muss angepasst werden“.\n• Diese Anpassungen werden dokumentiert und dem Qualitätssicherungs-Bereich mitgeteilt.\n• Dadurch werden viele Fehler gar nicht erst geboren, sondern schon in der Lenkungsphase unterbunden.\nMerke: Fehler früh zu verhindern senkt die Fehlerquote erheblich und ist wirtschaftlicher als Reparatur am Ende.",
+   "schluesselbegriffe": {
+    "pflicht": [
+     [
+      "Qualitätslenkung",
+      "operativer Prozess",
+      "laufende Produktion"
+     ],
+     [
+      "Überwachung",
+      "Prozessüberwachung",
+      "überwacht",
+      "Standards"
+     ],
+     [
+      "Sofortkorrektur",
+      "Abweichungen",
+      "korrigiert"
+     ]
+    ],
+    "kuer": [
+     "Quality Control",
+     "Qualitätsplanung",
+     "Qualitätssicherung",
+     "Umsetzung"
+    ]
+   }
+  },
+  "E13": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 0,
+    "grund": "ZPA 2024: T1-02.01; T1-03.04 Angebotsvergleich"
+   },
+   "modul": "M02",
+   "thema": "Bezugskalkulation & Skonto",
+   "gebiet": "A2",
+   "typ": "rechenweg",
+   "schwierigkeit": 3,
+   "frage": "Die Dorsten Steuerberatung GmbH holt für neue Switches zwei Angebote ein. A: Listenpreis 6.000 € netto, 12 % Rabatt, 2 % Skonto, Fracht 150 €. B: Listenpreis 5.800 € netto, 8 % Rabatt, 3 % Skonto, Fracht 90 €. Skonto wird in beiden Fällen genutzt. Berechne beide Bezugspreise und den Unterschied (auf zwei Nachkommastellen gerundet).",
+   "einheit": "€",
+   "zwischen": [
+    {
+     "id": "bara",
+     "name": "Bareinkaufspreis A in €",
+     "wert": 5174.4,
+     "punkte": 1
+    },
+    {
+     "id": "barb",
+     "name": "Bareinkaufspreis B in €",
+     "wert": 5175.92,
+     "punkte": 1
+    },
+    {
+     "id": "beza",
+     "name": "Bezugspreis A in €",
+     "wert": 5324.4,
+     "punkte": 1,
+     "folge": "bara+150"
+    },
+    {
+     "id": "bezb",
+     "name": "Bezugspreis B in €",
+     "wert": 5265.92,
+     "punkte": 1,
+     "folge": "barb+90"
+    }
+   ],
+   "ergebnis": {
+    "id": "e",
+    "name": "Unterschied (A − B)",
+    "wert": 58.48,
+    "punkte": 1,
+    "folge": "beza-bezb"
+   },
+   "musterweg": [
+    "A: 6.000 € · 0,88 = 5.280 €; · 0,98 = 5.174,40 €",
+    "B: 5.800 € · 0,92 = 5.336 €; · 0,97 = 5.175,92 €",
+    "Bezugspreis A: 5.174,40 € + 150 € = 5.324,40 €",
+    "Bezugspreis B: 5.175,92 € + 90 € = 5.265,92 €",
+    "Unterschied: 5.324,40 € − 5.265,92 € = 58,48 € (B ist günstiger)"
+   ],
+   "erklaerungKurz": "A 5.324,40 €, B 5.265,92 € – B ist um 58,48 € günstiger.",
+   "erklaerungLang": "Verglichen wird der Bezugspreis: Listenpreis − Rabatt − Skonto + Bezugskosten.\n• A: 6.000 € · 0,88 = 5.280 €; · 0,98 = 5.174,40 €\n• B: 5.800 € · 0,92 = 5.336 €; · 0,97 = 5.175,92 €\n• Bezugspreis A: 5.174,40 € + 150 € = 5.324,40 €\n• Bezugspreis B: 5.175,92 € + 90 € = 5.265,92 €\n• Unterschied: 5.324,40 € − 5.265,92 € = 58,48 € (B ist günstiger)\n• Typischer Fehler: Wer die Fracht vergisst, hält A für 1,52 € günstiger und wählt das falsche Angebot.\nMerke: Je Angebot alle Stufen rechnen; die Reihenfolge Rabatt, Skonto, Fracht ist festgelegt.",
+   "tipp": "Rechne A und B getrennt mit demselben Schema: Rabatt, Skonto vom Rest, dann Fracht dazu. Runde erst am Ende."
+  },
+  "E14": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-04.03 Open Source/proprietär"
+   },
+   "modul": "M04",
+   "thema": "Lizenzen & Urheberrecht",
+   "gebiet": "A2",
+   "typ": "freitext",
+   "schwierigkeit": 3,
+   "frage": "Für die Kastenholz Armaturenwerk GmbH, ein mittelständisches Fertigungsunternehmen mit 150 Mitarbeitern, sollen Vorteile und Nachteile einer Open-Source-ERP-Lösung (z. B. Odoo auf Linux) vs. einer proprietären Lösung (z. B. SAP) untersucht werden. Nennen Sie je 2 VORTEILE und 2 NACHTEILE für beide Optionen.",
+   "musterloesung": "OPEN SOURCE (Odoo auf Linux):\nVORTEILE:\n1. Kostenersparnis — Keine Lizenzgebühren, nur Hosting/Support kosten.\n2. Flexibilität/Anpassbarkeit — Quellcode ist offen, Module können selbst entwickelt werden.\n\nNACHTEILE:\n1. Geringerer professioneller Support — Community-basiert, zeitlich verzögert.\n2. Implementierungsaufwand — Oft mehr Eigenentwicklung nötig, längere Go-Live.\n\nPROPRIETÄR (SAP):\nVORTEILE:\n1. Standardisierte Best Practices — Bewährte Prozesslogik für Fertigungsbetriebe.\n2. Professioneller Support — 24/7 Hotline, schnelle Bugfixes, Sicherheitsupdates.\n\nNACHTEILE:\n1. Hohe Lizenzkosten — dazu oft Beratungs- und Consulting-Gebühren.\n2. Weniger flexibel — Anpassungen sind teuer und zeitintensiv, Vendor Lock-in.",
+   "punkteliste": {
+    "punkte": [
+     {
+      "id": "p1",
+      "text": "Open Source – Vorteil: keine Lizenzgebühren, Kostenersparnis",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "kostenlos",
+        "Lizenzkosten",
+        "Lizenzgebühren",
+        "Kostenersparnis",
+        "keine Lizenz kaufen",
+        "Lizenz kaufen spart",
+        "kostet nichts",
+        "kostet keine Lizenz",
+        "gratis",
+        "umsonst",
+        "spart Geld",
+        "Geld sparen",
+        "kostengünstig",
+        "Open Source günstig",
+        "Odoo günstig",
+        "kostenfrei",
+        "lizenzfrei",
+        "keine Anschaffungskosten",
+        "geringere Kosten",
+        "niedrige Kosten",
+        "keine Lizenzen bezahlen",
+        "keine Lizenz bezahlen",
+        "nichts für Lizenz",
+        "frei verfügbar",
+        "frei nutzbar",
+        "keine Lizenzen",
+        "keine Lizenz",
+        "keine Gebühren"
+       ]
+      ]
+     },
+     {
+      "id": "p2",
+      "text": "Open Source – Vorteil: Flexibilität durch offenen Quellcode, Module selbst entwickelbar",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "selbst entwickeln",
+        "Quellcode",
+        "Anpassbarkeit",
+        "Flexibilität",
+        "selber umbauen",
+        "selbst umbauen",
+        "selbst ändern",
+        "selber ändern",
+        "frei anpassen",
+        "leicht anpassen",
+        "gut anpassbar",
+        "Open Source anpassbar",
+        "Odoo anpassen",
+        "an Firma anpassen",
+        "anpassen eigene",
+        "lässt sich anpassen",
+        "individuell anpassbar",
+        "Code anschauen",
+        "Code einsehen",
+        "Code sehen",
+        "Sourcecode",
+        "Source Code",
+        "selber programmieren",
+        "selbst programmieren",
+        "selbst erweitern",
+        "eigene Module",
+        "frei erweiterbar",
+        "sehr flexibel",
+        "eigene Funktionen",
+        "Funktionen programmieren",
+        "so ändern",
+        "ändern braucht",
+        "frei veränderbar",
+        "nach Wunsch anpassen",
+        "Freiheit anpassen",
+        "veränderbar"
+       ]
+      ]
+     },
+     {
+      "id": "p3",
+      "text": "Open Source – Nachteil: Support nur über die Community, verzögert",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Forum",
+        "Community",
+        "Gemeinschaft",
+        "kein Ansprechpartner",
+        "kein fester Ansprechpartner",
+        "kein direkter Ansprechpartner",
+        "keinen festen Ansprechpartner",
+        "fester Ansprechpartner fehlt",
+        "kein Kundendienst",
+        "kein richtiger Kundendienst",
+        "keinen richtigen Kundendienst",
+        "kein offizieller Support",
+        "keinen offiziellen Support",
+        "kein richtiger Support",
+        "keinen richtigen Support",
+        "kein garantierter Support",
+        "kein Hersteller Support",
+        "weniger Support",
+        "wenig Support",
+        "schlechter Support",
+        "eingeschränkter Support",
+        "nur Internet Hilfe",
+        "Hilfe nur Internet",
+        "hilft nur Internet",
+        "Foren",
+        "niemand anrufen",
+        "selbst Hilfe suchen",
+        "keine Hotline",
+        "langsamer Support",
+        "niemand zuständig",
+        "niemand verantwortlich",
+        "keiner zuständig",
+        "keiner hilft",
+        "niemand hilft",
+        "keine Garantie",
+        "keine Firma dahinter",
+        "Hilfe suchen Internet",
+        "keine feste Unterstützung"
+       ]
+      ]
+     },
+     {
+      "id": "p4",
+      "text": "Open Source – Nachteil: hoher Implementierungs- bzw. Eigenentwicklungsaufwand",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Implementierungsaufwand",
+        "Eigenentwicklung",
+        "Go-Live",
+        "Einführungsaufwand",
+        "viel selbst machen",
+        "viel selber machen",
+        "alles selbst machen",
+        "selbst einrichten",
+        "selber einrichten",
+        "Einrichtung dauert",
+        "Einrichtung aufwendig",
+        "Einrichtung aufwändig",
+        "Einrichtung kompliziert",
+        "Einführung dauert",
+        "Einführung aufwendig",
+        "Aufwand Einführen",
+        "Aufwand Einführung",
+        "Aufwand Einrichtung",
+        "hoher Aufwand",
+        "mehr Aufwand",
+        "Aufwand Installation",
+        "braucht Fachwissen",
+        "eigenes Fachwissen",
+        "eigenes Know-how",
+        "Know-how nötig",
+        "Leute mit Ahnung",
+        "braucht Fachpersonal",
+        "eigene Entwickler",
+        "eigene Programmierer",
+        "schwer einzurichten",
+        "Einarbeitung",
+        "viel Arbeit",
+        "mehr Arbeit",
+        "eigene IT-Leute",
+        "eigene Leute",
+        "Leute auskennen",
+        "Fachleute",
+        "Experten nötig",
+        "Installation kompliziert",
+        "Installation schwierig",
+        "kompliziert einzurichten",
+        "viel konfigurieren",
+        "Zeitaufwand",
+        "zeitaufwendig",
+        "zeitaufwändig"
+       ]
+      ]
+     },
+     {
+      "id": "p5",
+      "text": "Proprietär – Vorteil: standardisierte, bewährte Prozesse (Best Practices)",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Best Practices",
+        "Standardprozess",
+        "Standardprozesse",
+        "bewährt",
+        "erprobt",
+        "lange am Markt",
+        "viele Firmen nutzen",
+        "viele Unternehmen nutzen",
+        "weit verbreitet",
+        "fertige Abläufe",
+        "fertige Prozesse",
+        "vorgefertigte Prozesse",
+        "vorgegebene Prozesse",
+        "standardisierte Prozesse",
+        "standardisierte Abläufe",
+        "ausgereift",
+        "Branchenstandard",
+        "Industriestandard",
+        "etabliert",
+        "Erfahrung aus vielen Firmen",
+        "fertige Module",
+        "fertige Lösung",
+        "Standardabläufe",
+        "gute Abläufe",
+        "großen Firmen genutzt",
+        "vielen Firmen genutzt",
+        "Firmen genutzt",
+        "Unternehmen genutzt",
+        "große Firmen benutzen",
+        "läuft stabil",
+        "stabil zuverlässig",
+        "Marktführer",
+        "Abläufe schon dabei",
+        "Prozesse schon dabei",
+        "Prozesse vorhanden"
+       ]
+      ]
+     },
+     {
+      "id": "p6",
+      "text": "Proprietär – Vorteil: professioneller Support (Hotline, Bugfixes, Sicherheitsupdates)",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Hotline",
+        "24/7",
+        "Bugfixes",
+        "Sicherheitsupdates",
+        "professionell",
+        "guter Support Hersteller",
+        "guter Support",
+        "besserer Support",
+        "schneller Support",
+        "Support vom Hersteller",
+        "Support durch Hersteller",
+        "Herstellersupport",
+        "fester Ansprechpartner",
+        "jederzeit anrufen",
+        "rund um die Uhr",
+        "Hersteller hilft",
+        "Hilfe vom Hersteller",
+        "Hersteller Updates",
+        "regelmäßig Updates",
+        "regelmäßige Updates",
+        "garantierter Support",
+        "fester Support",
+        "Kundendienst",
+        "Kundenservice",
+        "SLA",
+        "Wartung durch Hersteller"
+       ]
+      ]
+     },
+     {
+      "id": "p7",
+      "text": "Proprietär – Nachteil: hohe Lizenz- und Beratungskosten",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Lizenzkosten",
+        "Beratung",
+        "Consulting",
+        "hohe Kosten",
+        "Lizenz teuer",
+        "Lizenzen teuer",
+        "Lizenz kostet viel",
+        "teure Berater",
+        "Berater teuer",
+        "kostet sehr viel",
+        "kostet viel Geld",
+        "kostet viel",
+        "hohe Anschaffungskosten",
+        "sehr teuer",
+        "hoher Preis",
+        "laufende Lizenzgebühren",
+        "SAP teuer",
+        "teuer in der Anschaffung",
+        "hohe Kosten Berater",
+        "kostet mehr",
+        "hoher Kaufpreis",
+        "viel Geld für Lizenzen",
+        "teure Schulungen"
+       ]
+      ]
+     },
+     {
+      "id": "p8",
+      "text": "Proprietär – Nachteil: Anpassungen teuer, Abhängigkeit vom Hersteller (Vendor Lock-in)",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "teuer",
+        "Vendor Lock-in",
+        "Lock-in",
+        "Abhängigkeit",
+        "Anbieter gebunden",
+        "Hersteller gebunden",
+        "an SAP gebunden",
+        "Bindung Hersteller",
+        "Bindung Anbieter",
+        "Herstellerbindung",
+        "Anbieterbindung",
+        "abhängig vom Hersteller",
+        "abhängig vom Anbieter",
+        "abhängig von SAP",
+        "schwer wechseln",
+        "Wechsel schwierig",
+        "Wechsel schwer",
+        "Änderungen nur Hersteller",
+        "Änderungen kosten",
+        "Anpassungen kosten",
+        "Anpassungen schwierig",
+        "schwer anpassbar",
+        "weniger flexibel",
+        "unflexibel",
+        "wenig anpassbar",
+        "geschlossener Quellcode",
+        "anderes System wechseln",
+        "anderen System wechseln",
+        "abhängig von einer Firma",
+        "abhängig von einem Anbieter",
+        "Umstieg schwierig",
+        "Umstieg schwer",
+        "Umstieg teuer",
+        "kaum anpassbar",
+        "nicht selbst"
+       ]
+      ]
+     }
+    ],
+    "nennungen": 8
+   },
+   "erklaerungKurz": "Open Source: kostengünstig, flexibel, aber weniger Support. Proprietär: teuer, stabil, standardisiert.",
+   "erklaerungLang": "Open Source lohnt sich mit eigenem technischem Personal, proprietäre Lösungen bei Standardprozessen und kritischem Support.\n• Open Source (Odoo, Dolibarr) ist ideal, wenn technisches Personal vorhanden ist – die Kostenersparnis ist beachtlich.\n• Proprietär (SAP, Oracle) ist besser, wenn Standardprozesse ausreichen und der Support kritisch ist (Produktionsausfallrisiko).\n• Kastenholz-Spezifika: Die Metallfertigungsprozesse sind komplex, aber oft standardisierbar.\n• Open Source könnte mit einer guten Implementierungspartnerschaft ausreichen; SAP böte schnellere Best Practices, aber hohe Kosten.\n• Auch eine Zwischenlösung ist denkbar: das quelloffene ERP als Basis, ergänzt um zugekaufte Zusatzmodule und einen Wartungsvertrag mit einem Implementierungspartner.\nMerke: Für ein KMU (kleines oder mittleres Unternehmen) wie Kastenholz ist die Wahl entscheidend – sie hängt vor allem am eigenen technischen Personal.",
+   "tipp": "Vergleiche beide Lösungen unter denselben Maßstäben. Denke dabei an die ganze Nutzungszeit, von der Anschaffung bis zum laufenden Betrieb.",
+   "schluesselbegriffe": {
+    "pflicht": [
+     [
+      "Kostenersparnis",
+      "Lizenzgebühren",
+      "Lizenzkosten"
+     ],
+     [
+      "Flexibilität",
+      "Anpassbarkeit",
+      "Quellcode"
+     ],
+     [
+      "Support",
+      "Vendor Lock-in",
+      "Implementierungsaufwand",
+      "Abhängigkeit"
+     ]
+    ],
+    "kuer": [
+     "Odoo",
+     "SAP",
+     "Open-Source",
+     "proprietär"
+    ]
+   }
+  },
+  "E15": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 2,
+    "grund": "ZPA 2024: T1-07.01 Servicevertrag/SLA"
+   },
+   "modul": "M07",
+   "thema": "Vertragsarten",
+   "gebiet": "A5",
+   "typ": "freitext",
+   "schwierigkeit": 3,
+   "frage": "Ein Cloud-Anbieter stellt der Hehlingen Cloudservice GmbH drei virtuelle Maschinen bereit, gegen eine monatliche Gebühr von 2.000 EUR. Die VMs sind konfiguriert und laufen rund um die Uhr. Der Anbieter schuldet eine Verfügbarkeit von 99,5 %. Um welche Vertragsart handelt es sich? Begründen Sie.",
+   "musterloesung": "Dies ist ein Servicevertrag (mit SLA) oder – aus vertragsrechtlicher Perspektive – ein Mietvertrag mit Servicevereinbarung. Es ist NICHT: (1) Werkvertrag – es wird kein Werk erstellt, sondern eine laufende Leistung (Betrieb); (2) Kaufvertrag – es gibt keinen Eigentumsübergang; (3) Dienstvertrag im klassischen Sinne – es ist eine Dauerleistung mit definierten Qualitätsstandards. Begründung: Der Anbieter schuldet die VERFÜGBARKEIT einer Leistung (99,5 %), nicht nur Bemühen (wie beim Dienstvertrag). Die monatliche Gebühr ist wiederkehrend (Miet-Struktur). Das SLA mit Verfügbarkeitszusage ist typisch für moderne IT-Service-Verträge und konkretisiert die messbare Servicegüte, ohne die Vertragsart zu ersetzen.",
+   "punkteliste": {
+    "punkte": [
+     {
+      "id": "p1",
+      "text": "Vertragsart: Servicevertrag mit SLA bzw. Mietvertrag mit Servicevereinbarung",
+      "punkte": 2,
+      "begriffe": [
+       [
+        "Servicevertrag",
+        "Mietvertrag",
+        "Dauerleistung",
+        "Servicevereinbarung",
+        "IT-Servicevertrag",
+        "Mieten",
+        "gemietet",
+        "wie mieten",
+        "Mietverhältnis",
+        "Mietcharakter",
+        "Mietverträge",
+        "Mietrecht",
+        "Serviceleistungsvertrag",
+        "Nutzungsüberlassung",
+        "Überlassung Zeit",
+        "zeitweise Überlassung",
+        "Hosting-Vertrag",
+        "Hostingvertrag",
+        "Vertrag zur Miete"
+       ]
+      ]
+     },
+     {
+      "id": "p2",
+      "text": "Begründung: Dauerleistung gegen wiederkehrende monatliche Gebühr (Mietstruktur)",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "monatliche Gebühr",
+        "wiederkehrend",
+        "Dauerleistung",
+        "Miete",
+        "regelmäßig",
+        "Dauerschuldverhältnis",
+        "jeden Monat",
+        "pro Monat",
+        "monatliche Zahlung",
+        "monatlicher Betrag",
+        "monatlicher Preis",
+        "Monatsgebühr",
+        "Monatsmiete",
+        "immer wieder zahlen",
+        "Zahlung immer wieder",
+        "wiederkehrende",
+        "wiederholt bezahlt",
+        "dauerhaft",
+        "dauerhafte Leistung",
+        "auf Dauer",
+        "Abo",
+        "Abonnement",
+        "zeitlich benutzen Geld",
+        "langfristig",
+        "nicht einmalig"
+       ]
+      ]
+     },
+     {
+      "id": "p3",
+      "text": "Der Anbieter schuldet die zugesagte Verfügbarkeit (99,5 %), nicht nur Bemühen",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Verfügbarkeit",
+        "99,5",
+        "SLA",
+        "nicht nur Bemühen",
+        "fast immer laufen",
+        "fast immer erreichbar",
+        "immer laufen",
+        "immer erreichbar",
+        "immer verfügbar",
+        "dafür sorgen dass laufen",
+        "sorgen Server laufen",
+        "muss laufen",
+        "müssen laufen",
+        "muss funktionieren",
+        "müssen funktionieren",
+        "garantiert",
+        "Garantie",
+        "garantieren",
+        "zugesichert",
+        "zusichern",
+        "versprochen",
+        "verspricht",
+        "zugesagt",
+        "Ausfallquote",
+        "Ausfallzeit",
+        "Ausfallzeiten",
+        "reicht nicht sich anzustrengen",
+        "nicht nur versuchen",
+        "nicht nur Mühe",
+        "Erfolg geschuldet",
+        "Ergebnis liefern",
+        "Uptime",
+        "99 Prozent",
+        "99,5 Prozent",
+        "erreichbar sein",
+        "Prozent erreichbar",
+        "Betriebsbereitschaft"
+       ]
+      ]
+     },
+     {
+      "id": "p4",
+      "text": "Abgrenzung: kein Werkvertrag (kein Werk), kein Kaufvertrag (kein Eigentumsübergang)",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "kein Werk",
+        "Eigentumsübergang",
+        "nichts gekauft",
+        "gekauft hat man nichts",
+        "nicht gekauft",
+        "nicht verkauft",
+        "wird nichts verkauft",
+        "kein Kauf",
+        "gehören dem Anbieter",
+        "gehören weiter",
+        "gehört weiter",
+        "Eigentum bleibt",
+        "bleibt Eigentum",
+        "bleiben Eigentum",
+        "kein Eigentum",
+        "nicht Eigentümer",
+        "nicht der Besitzer",
+        "nichts hergestellt",
+        "nichts gebaut",
+        "nicht hergestellt",
+        "kein Produkt hergestellt",
+        "nichts erstellt",
+        "kein fertiges Werk",
+        "kein Ergebnis hergestellt",
+        "kein Eigentumswechsel",
+        "nichts in den Besitz"
+       ]
+      ]
+     }
+    ]
+   },
+   "erklaerungKurz": "Cloud-Miete mit SLA ist ein moderner Servicevertrag – eine Dauerleistung mit definierten Verfügbarkeitskennzahlen.",
+   "erklaerungLang": "Ein Cloud-Service-Vertrag mit SLA ist ein Servicevertrag – vertragsrechtlich ein Mietvertrag mit Servicevereinbarung.\n• Das SLA ersetzt die Vertragsart nicht, es konkretisiert die messbare Servicegüte.\n• Miete: monatliche Gebühr, keine Eigentums-Übertragung.\n• Zusage: SLA mit 99,5 % Verfügbarkeit (SLA = Service Level Agreement).\n• Kein Werkvertrag (kein Werk) und kein Kaufvertrag (kein Eigentumsübergang).\n• Wichtig: Der Anbieter schuldet eine Leistung – die Verfügbarkeit –, nicht nur Bemühen.\nMerke: Fällt die Verfügbarkeit unter 99,5 %, hat der Kunde Anspruch auf Service-Credits oder eine Gutschrift – sofern eine Pönale vereinbart ist.",
+   "tipp": "Gehe die Vertragsarten durch: Wechselt das Eigentum? Entsteht ein Werk? Oder wird etwas auf Zeit bereitgestellt, und was sagt die Zusage dazu?",
+   "schluesselbegriffe": {
+    "pflicht": [
+     [
+      "SLA",
+      "Service Level Agreement",
+      "Servicevereinbarung"
+     ],
+     [
+      "Verfügbarkeit",
+      "99,5"
+     ],
+     [
+      "Servicevertrag",
+      "Mietvertrag",
+      "Dauerleistung"
+     ]
+    ],
+    "kuer": [
+     "Werkvertrag",
+     "Qualitätsstandards",
+     "Eigentumsübergang",
+     "laufende Leistung"
+    ]
+   }
+  },
+  "E16": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 1,
+    "grund": "E4-Gegenstück zu M04-108: ZPA 2024: T1-04.06 Datentypen"
+   },
+   "modul": "M04",
+   "thema": "Programmiersprachen, Kontrollstrukturen & Systemgrundlagen",
+   "gebiet": "A3",
+   "typ": "mc",
+   "schwierigkeit": 2,
+   "frage": "In einem Messprogramm soll eine Temperatur mit Nachkommastellen (z. B. 21,75 °C) gespeichert werden; mit dem Wert soll anschließend gerechnet werden. Welcher Datentyp passt am besten?",
+   "optionen": [
+    "float oder double, denn sie speichern Dezimalzahlen mit Nachkommastellen",
+    "integer, denn er speichert nur ganze Zahlen ohne Nachkommastellen",
+    "boolean, denn er speichert ausschließlich die beiden Werte true und false",
+    "string, denn er speichert Zeichenketten und damit auch jeden Messwert als Text"
+   ],
+   "loesungIndex": 0,
+   "distraktorErklaerungen": [
+    "",
+    "integer speichert nur ganze Zahlen; die Nachkommastellen gingen verloren.",
+    "boolean kennt nur die Werte true und false.",
+    "string speichert Text; für Berechnungen mit Nachkommastellen passt float bzw. double."
+   ],
+   "erklaerungKurz": "Dezimalzahlen mit Nachkommastellen speichert man als float oder double; integer ist für Ganzzahlen.",
+   "erklaerungLang": "Der Datentyp richtet sich nach dem Wert.\n• float/double: Dezimalzahlen wie 3.14 oder 21.75, rechenbar.\n• Für Geldbeträge nimmt man in der Praxis lieber decimal: float und double speichern viele Dezimalbrüche nur angenähert, das gibt Rundungsfehler.\n• int: nur ganze Zahlen, Nachkommastellen gehen verloren.\n• boolean: true/false, char: ein Zeichen, string: Text.\nMerke: Dezimalzahl = float/double, Ganzzahl = int."
+  },
+  "E17": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 2,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-02.03 Englisch"
+   },
+   "modul": "M02",
+   "thema": "Englische Fachtexte",
+   "gebiet": "A1",
+   "typ": "freitext",
+   "schwierigkeit": 3,
+   "frage": "Das Planungsbüro Kalbacher GmbH druckt 6.000 Seiten im Monat, immer beidseitig. Der neue Drucker soll per Netzwerkkabel angeschlossen werden. Im Datenblatt eines Modells steht: \"Print speed: up to 40 ppm. Recommended monthly page volume: 750 to 4,000 pages. Automatic duplex printing. Connectivity: USB 2.0, Gigabit Ethernet; wireless module sold separately.\" – Prüfen Sie die drei Anforderungen anhand des Datenblatts und entscheiden Sie, ob das Modell geeignet ist. (4 Punkte)",
+   "musterloesung": "Beidseitiger Druck: erfüllt, das Gerät druckt automatisch beidseitig. Netzwerkkabel: erfüllt, Gigabit Ethernet ist eingebaut. Druckmenge: nicht erfüllt, empfohlen sind höchstens 4.000 Seiten im Monat, gebraucht werden 6.000. Das Modell ist daher nicht geeignet.",
+   "punkteliste": {
+    "punkte": [
+     {
+      "id": "p1",
+      "text": "Beidseitiger Druck ist erfüllt (automatic duplex printing)",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Duplex",
+        "Duplexdruck",
+        "beidseitig",
+        "beidseitiger Druck",
+        "beidseitiges Drucken",
+        "doppelseitig",
+        "Vorder- und Rückseite"
+       ]
+      ]
+     },
+     {
+      "id": "p2",
+      "text": "Anschluss per Netzwerkkabel ist erfüllt (Gigabit Ethernet)",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Ethernet",
+        "Netzwerkkabel",
+        "LAN",
+        "Netzwerkanschluss",
+        "LAN-Kabel",
+        "Netzwerkkarte",
+        "per Kabel",
+        "ins Netzwerk"
+       ]
+      ]
+     },
+     {
+      "id": "p3",
+      "text": "Druckmenge ist nicht erfüllt: empfohlen sind höchstens 4.000 Seiten im Monat",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "4.000",
+        "4000",
+        "2.000 zu viel",
+        "2000 zu viel",
+        "Druckvolumen zu gering",
+        "Druckmenge zu hoch",
+        "reicht nicht",
+        "nur bis",
+        "zu viele Seiten"
+       ]
+      ]
+     },
+     {
+      "id": "p4",
+      "text": "Entscheidung: Das Modell ist nicht geeignet",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "nicht geeignet",
+        "ungeeignet",
+        "nicht passend",
+        "passt nicht",
+        "nicht kaufen",
+        "nicht nehmen",
+        "nicht empfehlen",
+        "nicht zu empfehlen",
+        "anderes Modell",
+        "größeres Modell",
+        "anderer Drucker",
+        "anderen Drucker",
+        "kommt nicht in Frage",
+        "nicht in Betracht"
+       ]
+      ]
+     }
+    ]
+   },
+   "schluesselbegriffe": {
+    "pflicht": [
+     [
+      "Duplex",
+      "beidseitig"
+     ],
+     [
+      "Ethernet",
+      "Netzwerkkabel",
+      "LAN"
+     ],
+     [
+      "4.000",
+      "Druckmenge"
+     ],
+     [
+      "nicht geeignet",
+      "ungeeignet"
+     ]
+    ],
+    "kuer": [
+     "Datenblatt",
+     "empfohlen",
+     "Seiten",
+     "Monat"
+    ]
+   },
+   "erklaerungKurz": "Duplexdruck und Gigabit Ethernet passen, die empfohlene Druckmenge von höchstens 4.000 Seiten im Monat reicht für 6.000 Seiten nicht. Das Modell ist nicht geeignet.",
+   "erklaerungLang": "Jede Anforderung wird einzeln gegen das Datenblatt gehalten.\n• automatic duplex printing: automatischer beidseitiger Druck, Anforderung erfüllt.\n• Gigabit Ethernet: Anschluss für das Netzwerkkabel, Anforderung erfüllt. Das WLAN-Modul („sold separately“ = gesondert zu kaufen) wird nicht gebraucht.\n• recommended monthly page volume: empfohlene Druckmenge im Monat. 6.000 Seiten liegen um 2.000 über der Obergrenze, das Gerät würde dauerhaft überlastet.\n• 40 ppm (pages per minute) ist die Geschwindigkeit und sagt nichts über die Monatsmenge.\n• Typischer Fehler: „4,000“ als 4,0 zu lesen. Im Englischen trennt das Komma die Tausender.\nMerke: Schon eine nicht erfüllte Mussanforderung macht das Gerät ungeeignet.",
+   "tipp": "Lege eine Liste mit drei Zeilen an: Anforderung, Wert im Datenblatt, Urteil. Vergleiche bei Zahlen die obere Grenze."
+  },
+  "E18": {
+   "pruefungsteil": "AP2",
+   "wichtigkeit": {
+    "ap1": 0,
+    "ap2": 3,
+    "grund": "ZPA 2024: T2-WiSo-01.01"
+   },
+   "modul": "M08",
+   "thema": "Rechte & Pflichten",
+   "gebiet": "B3",
+   "typ": "zuordnung",
+   "schwierigkeit": 2,
+   "frage": "Ordnen Sie die Rechte und Pflichten korrekt dem Auszubildenden oder dem Ausbildungsbetrieb zu.",
+   "paare": [
+    [
+     "Lernpflicht erfüllen; aktiv an der Ausbildung teilnehmen",
+     "Auszubildender"
+    ],
+    [
+     "Berufsschulpflicht beachten; Besuche dokumentieren",
+     "Auszubildender"
+    ],
+    [
+     "Berichtsheft führen und regelmäßig aktualisieren",
+     "Auszubildender"
+    ],
+    [
+     "Betriebsgeheimnisse und Geschäftsvertraulichkeit wahren",
+     "Auszubildender"
+    ],
+    [
+     "Weisungen des Ausbilders befolgen (im Rahmen der Ausbildung)",
+     "Auszubildender"
+    ],
+    [
+     "Kostenlos Ausbildungsmittel und Lehrmaterialien bereitstellen",
+     "Ausbildungsbetrieb"
+    ],
+    [
+     "Fachgerechte Ausbildung durchführen; Lernplan befolgen",
+     "Ausbildungsbetrieb"
+    ],
+    [
+     "Angemessene Ausbildungsvergütung zahlen",
+     "Ausbildungsbetrieb"
+    ],
+    [
+     "Für die Berufsschule bezahlt freistellen (Zeiten anrechnen)",
+     "Ausbildungsbetrieb"
+    ],
+    [
+     "Für Zwischen- und Abschlussprüfungen bezahlt freistellen (§ 15 BBiG)",
+     "Ausbildungsbetrieb"
+    ]
+   ],
+   "erklaerungKurz": "Auszubildende: Lern-, Berufsschul-, Berichtsheftpflicht; Geheimhaltung; Gehorsam. Betrieb: Ausbildung, Vergütung, Freistellung, Mittel.",
+   "erklaerungLang": "Das Ausbildungsverhältnis basiert auf gegenseitigen Rechten und Pflichten, verankert in BBiG §§ 13–17: (BBiG = Berufsbildungsgesetz)\n• Azubi – Lernpflicht (§ 13 BBiG): aktiv an der Berufsausbildung teilnehmen und alles Notwendige tun, um Fertigkeiten und Kenntnisse zu erwerben. Faulheit und Nichtmitarbeit sind Vertragsverletzungen.\n• Azubi – Berufsschulpflicht: die Berufsschule besuchen, im Vollzeitunterricht oder blockweise. Dazu die Berichtsheftpflicht: regelmäßiges Führen des Ausbildungsnachweises als Zulassungsvoraussetzung zur Abschlussprüfung.\n• Azubi – Weisungsgebundenheit: Weisungen des Ausbilders befolgen, aber NUR insoweit, als sie der Ausbildung dienen und rechtmäßig sind. Dazu die Geheimhaltung von Betriebsgeheimnissen.\n• Betrieb – Ausbildungspflicht (§ 14 BBiG): fachgerechte Ausbildung im vereinbarten Beruf, und Ausbildungsmittel kostenlos: Werkzeuge, Materialien, Lehrmittel.\n• Betrieb – Vergütung (§ 17 BBiG): angemessene Ausbildungsvergütung, regelmäßig erhöht.\n• Betrieb – Freistellung Berufsschule (§ 15 Abs. 1): bezahlte Freistellung; die Berufsschulzeit wird auf die Wochenarbeitszeit angerechnet. Ebenso bezahlte Freistellung für Zwischen- und Abschlussprüfungen.\nMerke: Der Ausbilder muss außerdem das Berichtsheft regelmäßig kontrollieren und unterzeichnen."
+  },
+  "E19": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-03.04 Kostenvergleich"
+   },
+   "modul": "M03",
+   "thema": "Wirtschaftlichkeit & TCO",
+   "gebiet": "A2",
+   "typ": "rechenweg",
+   "schwierigkeit": 3,
+   "frage": "Die Harsewinkel Landtechnik GmbH braucht einen Server für 3 Jahre. Kauf auf Kredit: Kaufpreis 12.500 €, Kredit über die volle Summe zu 4 % Zinsen pro Jahr (Zinsen jährlich gezahlt, Kredit am Ende in einer Summe zurückgezahlt), Betriebskosten 1.000 € pro Jahr, Restwert nach 3 Jahren 20 % des Kaufpreises. Leasing: 420 € pro Monat, Betriebskosten in der Rate enthalten. Berechne die Gesamtkosten beider Varianten über 3 Jahre und um wie viel Euro das Leasing teurer ist.",
+   "einheit": "€",
+   "zwischen": [
+    {
+     "id": "zins",
+     "name": "Zinsen über 3 Jahre in €",
+     "wert": 1500.0,
+     "punkte": 1
+    },
+    {
+     "id": "rest",
+     "name": "Restwert in €",
+     "wert": 2500.0,
+     "punkte": 1
+    },
+    {
+     "id": "kauf",
+     "name": "Gesamtkosten Kauf auf Kredit in €",
+     "wert": 14500,
+     "punkte": 1,
+     "folge": "12500+zins+1000*3-rest"
+    },
+    {
+     "id": "leas",
+     "name": "Gesamtkosten Leasing in €",
+     "wert": 15120,
+     "punkte": 1
+    }
+   ],
+   "ergebnis": {
+    "id": "e",
+    "name": "Mehrkosten des Leasings",
+    "wert": 620,
+    "punkte": 1,
+    "folge": "leas-kauf"
+   },
+   "musterweg": [
+    "Zinsen: 12.500 € · 4 % · 3 Jahre = 1.500 €",
+    "Restwert: 20 % von 12.500 € = 2.500 €",
+    "Kauf: 12.500 € + 1.500 € + 1.000 € · 3 − 2.500 € = 14.500 €",
+    "Leasing: 420 € · 36 Monate = 15.120 €",
+    "Differenz: 15.120 € − 14.500 € = 620 €"
+   ],
+   "erklaerungKurz": "Kreditkauf 14.500 €, Leasing 15.120 € – der Kauf ist um 620 € günstiger.",
+   "erklaerungLang": "Beim Kreditkauf zählen Kaufpreis, Zinsen und Betrieb; der Restwert wird abgezogen.\n• Zinsen: 12.500 € · 4 % · 3 Jahre = 1.500 €\n• Restwert: 20 % von 12.500 € = 2.500 €\n• Kauf: 12.500 € + 1.500 € + 1.000 € · 3 − 2.500 € = 14.500 €\n• Leasing: 420 € · 36 Monate = 15.120 €\n• Differenz: 15.120 € − 14.500 € = 620 €\n• Typischer Fehler: Wer den Restwert vergisst, erhält für den Kauf 17.000 € und hält das Leasing für 1.880 € günstiger.\nMerke: Zinsen dazu, Restwert ab – erst dann gegen die Leasingkosten vergleichen.",
+   "tipp": "Kauf: Preis + Zinsen + Betrieb − Restwert. Leasing: Rate × Monate. Die Zinsen fallen jedes Jahr auf die volle Kreditsumme an."
+  },
+  "E20": {
+   "pruefungsteil": "AP2",
+   "wichtigkeit": {
+    "ap1": 0,
+    "ap2": 2,
+    "grund": "ZPA 2024: T2-01.02 BGB/HGB (AP1-Katalog nennt nur den Angebotsvergleich, E087)"
+   },
+   "modul": "M08",
+   "thema": "Vertragsanbahnung: Anfrage & Angebot",
+   "gebiet": "B3",
+   "typ": "erklaeren",
+   "schwierigkeit": 3,
+   "frage": "Erkläre, unter welchen Voraussetzungen ein Angebot rechtlich als Antrag gilt, und begründe, warum Annahmefristen für Angebote notwendig sind.",
+   "musterloesung": "Ein Angebot gilt rechtlich als Antrag, wenn es erstens an eine bestimmte Person gerichtet ist, zweitens dieser Person zugegangen ist und drittens vollständig und verbindlich ist, also Ware, Menge und Preis nennt und keine Freizeichnungsklausel wie „freibleibend“ enthält. Sind diese drei Voraussetzungen erfüllt, ist der Anbieter an sein Angebot gebunden. Annahmefristen sind notwendig, weil der Anbieter ohne eine solche Frist auf unbestimmte Zeit an sein Angebot gebunden wäre und nicht anderweitig disponieren könnte. Deshalb gilt ein Angebot nur so lange, wie unter normalen Umständen eine Antwort erwartet werden kann: unter Anwesenden sofort, bei einem Brief etwa eine Woche (bei E-Mail kürzer), oder bis zum Ablauf einer ausdrücklich gesetzten Frist.",
+   "erklaerungKurz": "Ein Angebot ist Antrag, wenn es an eine bestimmte Person gerichtet, zugegangen, vollständig und verbindlich ist; Annahmefristen verhindern eine unbegrenzte Bindung des Anbieters.",
+   "erklaerungLang": "Ein Angebot wird rechtlich zum Antrag, wenn drei Bedingungen erfüllt sind: Es ist an eine bestimmte Person gerichtet, dieser zugegangen sowie vollständig (Ware, Menge, Preis) und verbindlich, also ohne Freizeichnungsklauseln wie „Preis freibleibend“. Ist dies der Fall, ist der Anbieter an sein Angebot gebunden. Ohne Annahmefristen bestünde diese Bindung zeitlich unbegrenzt, was den Anbieter unangemessen belasten würde, da er nicht anderweitig über seine Ware verfügen könnte. Deshalb gilt ein Angebot nur so lange, wie unter normalen Umständen mit einer Antwort zu rechnen ist: unter Anwesenden sofort, bei brieflichem Kontakt etwa eine Woche (bei E-Mail kürzer), oder bis zum Ablauf einer ausdrücklich gesetzten Frist.",
+   "tipp": "Prüfe ein Angebot: An wen geht es, was steht drin, und wann wird es wirksam? Stelle dir dann vor, der Kunde sagt erst nach einem Jahr zu.",
+   "schluesselbegriffe": {
+    "pflicht": [
+     [
+      "alle wichtigen",
+      "alles Wesentliche",
+      "alles wichtige drin",
+      "alles Wichtige enthält",
+      "wesentlichen",
+      "alle nötigen",
+      "Menge und Preis",
+      "Preis und Menge",
+      "Ware Preis",
+      "Menge Preis",
+      "Produkt Preis",
+      "Preis Lieferzeit",
+      "Preis und",
+      "ohne Freizeichnungsklausel",
+      "genau genug",
+      "bestimmt genug",
+      "eindeutig",
+      "klar formuliert",
+      "ernst gemeint",
+      "ja sagen",
+      "einfach zustimmen",
+      "nur noch zustimmen",
+      "nur noch annehmen",
+      "Rechtsbindungswille",
+      "ist verbindlich",
+      "verbindlich ist",
+      "und verbindlich",
+      "muss verbindlich",
+      "verbindlich sein",
+      "ist vollständig",
+      "vollständig ist",
+      "vollständig und",
+      "und vollständig",
+      "muss vollständig",
+      "vollständig sein",
+      "bindend sein",
+      "bindend ist"
+     ],
+     [
+      "zugegangen",
+      "erhalten",
+      "empfangen",
+      "Zugang",
+      "zugehen",
+      "zugeht",
+      "angekommen",
+      "bekommen hat",
+      "bestimmte Person",
+      "bestimmten Person",
+      "bestimmte Personen",
+      "bestimmten Kunden",
+      "bestimmter Kunde",
+      "konkrete Person",
+      "an jemanden",
+      "direkt an",
+      "jemand Konkretes",
+      "jemanden Bestimmtes",
+      "bestimmter Empfänger",
+      "nicht an die Allgemeinheit",
+      "kein Schaufenster",
+      "keine Werbung",
+      "Empfänger"
+     ],
+     [
+      "Bindefrist",
+      "unbestimmte Zeit",
+      "auf unbestimmte",
+      "nicht ewig",
+      "nicht für immer",
+      "nicht unbegrenzt",
+      "unbegrenzt",
+      "für immer",
+      "ewig",
+      "endlos",
+      "dauerhaft gebunden",
+      "gebunden",
+      "gebunden bleibt",
+      "wie lange",
+      "bis wann",
+      "Planungssicherheit",
+      "disponieren",
+      "anderweitig",
+      "anderen verkaufen",
+      "jemand anderem",
+      "jemand anderes",
+      "Preise ändern",
+      "Preise sich ändern",
+      "Preisänderung",
+      "Preisänderungen",
+      "Preise steigen",
+      "Preis steigt",
+      "Preise schwanken",
+      "Rohstoffpreise",
+      "Lagerbestand",
+      "Ware reservieren",
+      "Klarheit",
+      "besser planen",
+      "planen kann",
+      "schwanken",
+      "Rechtssicherheit",
+      "festhängt",
+      "nicht dauerhaft"
+     ]
+    ],
+    "kuer": [
+     "Freizeichnungsklausel",
+     "gebunden",
+     "vollständig"
+    ]
+   }
+  },
+  "E21": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-06.03 ISMS"
+   },
+   "modul": "M06",
+   "thema": "BSI-Grundschutz & Schutzbedarf",
+   "gebiet": "A3",
+   "typ": "erklaeren",
+   "schwierigkeit": 1,
+   "frage": "Erkläre den Begriff: ISMS (Informationssicherheits-Managementsystem)",
+   "musterloesung": "Ein ISMS ist ein Managementsystem zur geplanten, gesteuerten und kontinuierlichen Etablierung und Aufrechterhaltung der Informationssicherheit in einem Unternehmen. Es ist risikobasiert: Das Unternehmen analysiert Risiken, leitet gezielte Maßnahmen ab, und überwacht deren Umsetzung. Ein ISMS ist dokumentiert mit Richtlinien, Verfahren, und Maßnahmenplänen. Es wird regelmäßig überprüft und angepasst (PDCA-Zyklus: Plan, Do, Check, Act) — kontinuierliche Verbesserung ist das Ziel. Beispiel: Die Gronemeyer Unternehmensberatung GmbH definiert eine Sicherheitsstrategie (Plan), führt Schulungen und Härtung durch (Do), prüft Compliance mit Audits (Check), und passt Richtlinien an Lessons Learned an (Act). Die Norm ISO 27001 ist ein internationaler Standard für ISMS.",
+   "punkteliste": {
+    "punkte": [
+     {
+      "id": "p1",
+      "text": "Managementsystem für die geplante, gesteuerte und dauerhafte Informationssicherheit im Unternehmen",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Managementsystem",
+        "plant steuert",
+        "planen steuern",
+        "plant und steuert",
+        "organisiert",
+        "organisieren",
+        "gesteuert",
+        "steuern",
+        "Abläufe Regeln",
+        "Abläufe und Regeln",
+        "Prozesse Regeln",
+        "dauerhaft im Griff",
+        "Rahmenwerk",
+        "Framework",
+        "Konzept Unternehmen",
+        "Zuständigkeiten Maßnahmen",
+        "geregelt Unternehmen"
+       ],
+       [
+        "Informationssicherheit",
+        "Informationen geschützt",
+        "Informationen schützen",
+        "Schutz Informationen",
+        "Daten schützen",
+        "Daten geschützt",
+        "Schutz Daten",
+        "Schutz von Informationen",
+        "schützt Daten",
+        "Informationsschutz"
+       ]
+      ]
+     },
+     {
+      "id": "p2",
+      "text": "Risikobasiert: Risiken werden analysiert und daraus Maßnahmen abgeleitet",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Risiko",
+        "Risiken",
+        "Risikoanalyse",
+        "risikobasiert",
+        "Gefahren",
+        "Gefahr",
+        "Bedrohungen",
+        "Gefährdungen",
+        "was passieren kann",
+        "was alles passieren",
+        "was passieren könnte",
+        "was schiefgehen",
+        "was schief gehen",
+        "Schwachstellen",
+        "Sicherheitslücken suchen",
+        "Schwachstellenanalyse",
+        "Gefährdungsanalyse"
+       ]
+      ]
+     },
+     {
+      "id": "p3",
+      "text": "Dokumentiert mit Richtlinien, Verfahren und Maßnahmenplänen",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Richtlinien",
+        "Richtlinie",
+        "Verfahren",
+        "Maßnahmenpläne",
+        "dokumentiert",
+        "feste Regeln",
+        "klare Regeln",
+        "Regeln aufgeschrieben",
+        "Regeln festgelegt",
+        "aufgeschrieben",
+        "schriftlich",
+        "schriftlich fest",
+        "Leitlinie",
+        "Leitlinien",
+        "Sicherheitsleitlinie",
+        "Abläufe Regeln",
+        "Abläufe und Regeln",
+        "Policies",
+        "Policy",
+        "Dokumente",
+        "Anweisungen",
+        "Handbuch",
+        "Vorschriften",
+        "Regeln erstellt",
+        "Regeln für Mitarbeiter",
+        "Regeln gibt",
+        "Konzepte schriftlich"
+       ]
+      ]
+     },
+     {
+      "id": "p4",
+      "text": "Regelmäßig überprüft und verbessert (PDCA-Zyklus), Norm ISO 27001",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "PDCA",
+        "regelmäßig überprüft",
+        "Plan Do Check Act",
+        "KVP",
+        "ISO 27001",
+        "Verbesserung",
+        "immer wieder",
+        "ständig besser",
+        "ständig verbessert",
+        "ständig geprüft",
+        "stetig verbessert",
+        "dauernd verbessert",
+        "laufend verbessert",
+        "laufend angepasst",
+        "laufend überprüft",
+        "regelmäßig geprüft",
+        "regelmäßig kontrolliert",
+        "regelmäßig verbessert",
+        "regelmäßig angepasst",
+        "regelmäßig überarbeitet",
+        "regelmäßig nachschauen",
+        "Jahr geprüft",
+        "jährlich geprüft",
+        "nachgebessert",
+        "nachbessern",
+        "verbessert",
+        "aktuell gehalten",
+        "Kreislauf",
+        "Audits",
+        "Audit",
+        "ISO 27000",
+        "27001"
+       ]
+      ]
+     }
+    ]
+   },
+   "erklaerungKurz": "ISMS ist ein systematischer Ansatz zur Informationssicherheit mit PDCA-Zyklus (kontinuierliche Verbesserung).",
+   "erklaerungLang": "Ein ISMS (Informationssicherheits-Managementsystem) ist keine Einzelmaßnahme, sondern ein ganzheitliches System.\n• Es umfasst technische Maßnahmen wie Firewall und Verschlüsselung.\n• Es umfasst organisatorische Maßnahmen wie Richtlinien und Schulungen.\n• Es umfasst die Menschen: Awareness und klare Rollen.\n• Der PDCA-Zyklus sichert die ständige Verbesserung: Plan (Risikoanalyse, Strategieentwicklung) → Do (Implementierung) → Check (Audit, Monitoring) → Act (Anpassung).\nMerke: Ein ISMS hilft, Sicherheit nachweisbar und systematisch zu verbessern und Compliance zu zeigen – z. B. für DSGVO, BSI C5 oder eine ISO 27001-Zertifizierung (DSGVO = Datenschutz-Grundverordnung; BSI = Bundesamt für Sicherheit in der Informationstechnik; ISO = International Organization for Standardization).",
+   "schluesselbegriffe": {
+    "pflicht": [
+     "Managementsystem",
+     [
+      "risikobasiert",
+      "Risikoanalyse",
+      "Risiken"
+     ],
+     [
+      "PDCA",
+      "ISO 27001",
+      "regelmäßig überprüft"
+     ]
+    ],
+    "kuer": [
+     "Informationssicherheit",
+     "Richtlinien",
+     "Maßnahmen",
+     "kontinuierlich"
+    ]
+   }
+  },
+  "E22": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-04.01 Lastenheft"
+   },
+   "modul": "M04",
+   "thema": "Lastenheft & Pflichtenheft",
+   "gebiet": "A1",
+   "typ": "lueckentext",
+   "schwierigkeit": 1,
+   "frage": "Anforderungen, die ein System ausdrücklich NICHT erfüllen soll, stehen im Lastenheft als ___. Unverzichtbare Anforderungen heißen ___.",
+   "luecken": [
+    [
+     "Abgrenzungskriterien",
+     "Abgrenzungskriterium",
+     "abgrenzungskriterien",
+     "Abgrenzungen"
+    ],
+    [
+     "Musskriterien",
+     "Musskriterium",
+     "Muss-Kriterien",
+     "musskriterien",
+     "Mussanforderungen",
+     "Mussanforderung"
+    ]
+   ],
+   "erklaerungKurz": "Abgrenzungskriterien legen fest, was nicht zum Auftrag gehört; Musskriterien sind die Pflichtanforderungen für die Abnahme.",
+   "erklaerungLang": "Kriterienarten im Lastenheft ordnen die Anforderungen nach Verbindlichkeit.\n• Musskriterien: unverzichtbar, werden bei der Abnahme geprüft.\n• Kannkriterien: wünschenswert, aber verhandelbar.\n• Abgrenzungskriterien: was das System ausdrücklich nicht leisten soll.\nMerke: Abgrenzung = nicht Teil des Auftrags."
+  },
+  "E23": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-06.01 CIA/TOM"
+   },
+   "modul": "M06",
+   "thema": "Schutzziele (CIA)",
+   "gebiet": "A3",
+   "typ": "freitext",
+   "schwierigkeit": 3,
+   "frage": "Ein Mitarbeiter der Terbrüggen Personalberatung GmbH verliert einen unverschlüsselten USB-Stick mit Kundendaten (Namen, Adressen, Telefonnummern). Welches oder welche CIA-Schutzziele sind verletzt? Nennen Sie 2 passende technische oder organisatorische Maßnahmen, um dies zu verhindern.",
+   "musterloesung": "Schutzziele verletzt: Primär Vertraulichkeit (unbefugte Einsicht der Kundendaten möglich), sekundär ggf. Verfügbarkeit (falls keine Kopie der Daten existiert). Geeignete Maßnahmen: (1) Technisch: Verschlüsselung aller Daten auf portablen Medien (z. B. AES-256 auf USB-Stick); (2) Organisatorisch: Richtlinie, dass sensible Daten nicht auf USB-Sticks transportiert werden dürfen, oder alternativ Cloud-basierte Datenverwaltung mit Zugriffskontrolle. Zusätzlich: DSGVO-Meldung erforderlich (Art. 33 DSGVO bei Datenschutzverletzung).",
+   "punkteliste": {
+    "punkte": [
+     {
+      "id": "p1",
+      "text": "Verletzt ist die Vertraulichkeit (unbefugte Einsicht in die Kundendaten)",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Vertraulichkeit",
+        "Geheimhaltung",
+        "Unbefugte lesen",
+        "Fremde lesen",
+        "Fremde sehen",
+        "Unbefugte sehen",
+        "jeder lesen",
+        "Confidentiality",
+        "Geheimnis",
+        "geheim bleiben Daten"
+       ]
+      ]
+     },
+     {
+      "id": "p2",
+      "text": "Erste passende Maßnahme, am besten technisch: Verschlüsselung der Daten auf dem Datenträger",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Verschlüsselung",
+        "verschlüsseln",
+        "AES",
+        "BitLocker",
+        "Passwortschutz",
+        "passwortgeschützt",
+        "VeraCrypt",
+        "Kennwortschutz",
+        "mit Passwort",
+        "Hardwareverschlüsselung",
+        "sperren zentral",
+        "sperren Cloud",
+        "sperren Server",
+        "deaktivieren zentral",
+        "deaktivieren Cloud",
+        "deaktivieren Server",
+        "sperren verbieten",
+        "sperren Verbot",
+        "deaktivieren verbieten",
+        "deaktivieren Verbot",
+        "zentral verbieten",
+        "zentral Verbot",
+        "Cloud verbieten",
+        "Cloud Verbot",
+        "Server verbieten",
+        "Server Verbot",
+        "Schulungen sperren",
+        "Schulungen Cloud",
+        "Schulungen Verbot",
+        "Richtlinien sperren",
+        "Richtlinien Cloud",
+        "Richtlinien Schulungen",
+        "verboten Cloud",
+        "verboten sperren",
+        "verboten Schulungen"
+       ]
+      ]
+     },
+     {
+      "id": "p3",
+      "text": "Zweite Maßnahme, z. B. Richtlinie, Schulung oder Verbot für den Transport sensibler Daten; auch technisch: USB-Anschlüsse sperren oder Daten zentral statt auf USB-Sticks speichern",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Verbot",
+        "USB-Ports sperren",
+        "USB-Ports gesperrt",
+        "USB-Anschlüsse sperren",
+        "USB-Anschlüsse gesperrt",
+        "USB sperren",
+        "USB-Sperre",
+        "USB deaktivieren",
+        "USB-Anschluss deaktivieren",
+        "statt USB",
+        "statt auf USB",
+        "zentral ablegen",
+        "zentral speichern",
+        "zentral gespeichert",
+        "verbieten",
+        "verboten",
+        "untersagt",
+        "untersagen",
+        "Anweisung",
+        "Dienstanweisung",
+        "Regel",
+        "Vorschrift",
+        "aufklären",
+        "sensibilisieren",
+        "Cloud",
+        "VPN",
+        "Netzlaufwerk",
+        "Server speichern",
+        "keine USB-Sticks",
+        "USB-Ports",
+        "Ports sperren",
+        "sperren",
+        "DLP",
+        "nur Firmen-Sticks",
+        "nur freigegebene",
+        "Fernlöschung",
+        "Remote-Zugriff",
+        "geschult",
+        "Schulungen",
+        "Richtlinien",
+        "Regelungen",
+        "Sicherheitsschulung"
+       ]
+      ]
+     }
+    ]
+   },
+   "erklaerungKurz": "Vertraulichkeit ist Hauptziel, Verschlüsselung + Richtlinien sind Schutz.",
+   "erklaerungLang": "Der Verlust eines unverschlüsselten USB-Sticks verstößt gegen die Vertraulichkeit (USB = Universal Serial Bus).\n• Ggf. ist auch die Verfügbarkeit betroffen, wenn keine Kopie der Daten existiert.\n• Technische Maßnahmen wie Verschlüsselung sind der Standardschutz.\n• Organisatorische Maßnahmen wie ein Regelwerk verhindern das Risiko von vornherein.\n• Zudem ist die Aufsichtsbehörde zu informieren (Art. 33 DSGVO = Datenschutz-Grundverordnung), bei hohem Risiko für ihre Rechte auch die betroffenen Personen (Art. 34 DSGVO).\nMerke: Das Szenario ist realistisch und prüfungsrelevant – Verschlüsselung ist die eine Hälfte, die Meldepflicht die andere.",
+   "tipp": "Gehe die drei Ziele einzeln durch: Kann jemand mitlesen, etwas ändern, oder fehlt etwas? Überlege dann, was den Finder aufgehalten hätte.",
+   "schluesselbegriffe": {
+    "pflicht": [
+     [
+      "Vertraulichkeit",
+      "Geheimhaltung"
+     ],
+     [
+      "Verschlüsselung",
+      "verschlüsseln",
+      "AES"
+     ],
+     [
+      "Richtlinie",
+      "organisatorisch",
+      "schulen",
+      "Schulung"
+     ],
+     [
+      "USB-Stick",
+      "USB-Sticks",
+      "Datenträger",
+      "Wechseldatenträger",
+      "portable Medien",
+      "mobile Datenträger"
+     ]
+    ],
+    "kuer": [
+     "Meldepflicht",
+     "Datenschutzverletzung",
+     "unbefugte Einsicht"
+    ]
+   }
+  },
+  "E24": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 3,
+    "grund": "ZPA 2024: T1-05.02, T2-03.02"
+   },
+   "modul": "M05",
+   "thema": "Testprotokoll",
+   "gebiet": "A3",
+   "typ": "mehrfach",
+   "schwierigkeit": 2,
+   "frage": "Welche Angaben gehören in ein ordnungsgemäßes Testprotokoll? (Mehrere Antworten richtig)",
+   "optionen": [
+    "Testfall-Nummer und Bezeichnung des Testfalls",
+    "Datum der Durchführung und Name des Testers",
+    "Erwartetes und tatsächliches Ergebnis, also Soll und Ist",
+    "Die Projektkosten des Testprojekts und die Stundensätze der Tester",
+    "Angaben zur Testumgebung, z. B. Betriebssystem und Softwareversion",
+    "Die Lizenzschlüssel aller auf den Testrechnern installierten Programme"
+   ],
+   "loesungIndizes": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "erklaerungKurz": "Ins Testprotokoll gehören Testfall-ID, Datum und Tester, Soll- und Ist-Ergebnis sowie die Testumgebung – so wird der Test nachvollziehbar und reproduzierbar.",
+   "erklaerungLang": "Ein Testprotokoll dokumentiert die Testdurchführung nachvollziehbar und reproduzierbar.\n• Testfall-Nummer und Bezeichnung.\n• Datum und Tester.\n• Erwartetes und tatsächliches Ergebnis.\n• Status: bestanden oder nicht bestanden.\n• Testumgebung mit Versionsangaben – nur so lässt sich ein Fehler später unter gleichen Bedingungen nachstellen.\n• Projektkosten, Stundensätze und Lizenzschlüssel gehören nicht hinein.\nMerke: Eine Garantie auf Fehlerfreiheit kann Testen grundsätzlich nicht liefern – Tests zeigen die Anwesenheit von Fehlern, nie deren Abwesenheit.",
+   "distraktorErklaerungen": [
+    "",
+    "",
+    "",
+    "Kosten und Stundensätze dokumentiert kein Testprotokoll; es hält Testfälle, Ergebnisse und Umgebung fest.",
+    "",
+    "Lizenzschlüssel sind kein Bestandteil eines Testprotokolls und für die Nachvollziehbarkeit des Tests ohne Belang."
+   ]
+  },
+  "E25": {
+   "pruefungsteil": "AP2",
+   "wichtigkeit": {
+    "ap1": 0,
+    "ap2": 2,
+    "grund": "ZPA 2024: T2-01.02 BGB/HGB (AP1-Katalog nennt nur den Angebotsvergleich, E087)"
+   },
+   "modul": "M08",
+   "thema": "Vertragsanbahnung: Anfrage & Angebot",
+   "gebiet": "B3",
+   "typ": "freitext",
+   "schwierigkeit": 3,
+   "frage": "Ein Kunde schickt der Stahlhandel Werratal GmbH eine Anfrage nach Stahlträgern mit gewünschten Mengen und Lieferterminen. Erkläre die rechtliche Wirkung dieser Anfrage. Ist der Kunde damit bereits zur Bestellung verpflichtet?",
+   "musterloesung": "Die Anfrage ist rechtlich unverbindlich und begründet keinerlei Verpflichtung zum Kauf. Sie bekundet lediglich ein Kaufinteresse des Kunden und dient dazu, von der Stahlhandel Werratal GmbH ein Angebot mit Preisen und Konditionen zu erhalten. Weder der Kunde noch die Stahlhandel Werratal GmbH gehen durch die Anfrage einen rechtlich bindenden Vertrag ein; ein Vertrag kommt erst durch Angebot und Annahme zustande. Der Kunde ist also nicht verpflichtet, nach Erhalt eines Angebots tatsächlich zu bestellen.",
+   "erklaerungKurz": "Die Anfrage ist rechtlich unverbindlich und bekundet nur ein Kaufinteresse; ein bindender Vertrag entsteht erst durch Angebot und Annahme.",
+   "erklaerungLang": "Die Anfrage eines Kunden hat keine rechtliche Bindungswirkung. Sie ist lediglich die Kundgabe eines Kaufinteresses und die Bitte um ein Angebot mit Informationen zu Preisen, Mengen und Lieferbedingungen. Ein Vertrag im rechtlichen Sinn entsteht erst, wenn auf ein Angebot (Antrag) eine Annahme erfolgt. Da bei einer bloßen Anfrage noch kein Angebot vorliegt, ist weder der Kunde noch der Anbieter zu irgendetwas verpflichtet.",
+   "tipp": "Überlege, was für einen Vertrag nötig ist und ob der Kunde hier schon etwas davon erklärt hat. Wozu schreibt er überhaupt?",
+   "schluesselbegriffe": {
+    "pflicht": [
+     [
+      "unverbindlich",
+      "nicht bindend",
+      "keine Verpflichtung",
+      "nicht verbindlich",
+      "nicht verpflichtet",
+      "nicht verpflichtend",
+      "nicht gebunden",
+      "keine Pflicht",
+      "keine Kaufpflicht",
+      "keinerlei Verpflichtung",
+      "keine Bindung",
+      "muss nicht kaufen",
+      "muss nicht bestellen",
+      "keine rechtliche Wirkung",
+      "keine rechtlichen Folgen",
+      "keine rechtliche Bindung",
+      "keine Rechtswirkung",
+      "rechtlich keine Wirkung",
+      "kein Vertrag",
+      "noch kein Vertrag",
+      "noch kein Kaufvertrag",
+      "kein Kaufvertrag",
+      "freibleibend",
+      "ohne Verpflichtung",
+      "kann noch ablehnen",
+      "kann noch absagen",
+      "jederzeit abspringen",
+      "muss nichts",
+      "nicht kaufen",
+      "nicht bestellen",
+      "braucht nicht",
+      "verpflichtet niemanden",
+      "verpflichtet keinen",
+      "woanders kaufen",
+      "woanders bestellen"
+     ],
+     [
+      "Kaufinteresse",
+      "Interesse",
+      "vielleicht kaufen",
+      "vielleicht bestellen",
+      "eventuell kaufen",
+      "eventuell bestellen",
+      "möchte kaufen vielleicht",
+      "will nur wissen",
+      "nur mal wissen",
+      "möchte nur wissen",
+      "wissen kosten würde",
+      "fragt nur nach",
+      "fragt nur",
+      "nur nachfragen",
+      "nur eine Frage",
+      "nur Erkundigung",
+      "erkundigt",
+      "erkundigen",
+      "informiert sich",
+      "informiert Preise",
+      "informieren",
+      "Informationen einholen",
+      "Information einholen",
+      "überlegt zu kaufen",
+      "Kaufabsicht",
+      "Preise vergleichen",
+      "möglicher Kauf",
+      "interessiert sich",
+      "sammelt Informationen",
+      "sammelt nur",
+      "unverbindlich nachfragen",
+      "holt Informationen",
+      "holt sich Informationen",
+      "Preis herausfinden"
+     ],
+     [
+      "Offerte",
+      "Preisangebot",
+      "schickt Preise",
+      "Preise schicken",
+      "Preise nennen",
+      "nennt Preise",
+      "Preise erfahren",
+      "Preise mitteilen",
+      "Preis mitteilen",
+      "Preis nennen",
+      "etwas anbietet",
+      "Kostenvoranschlag",
+      "was es kosten würde",
+      "wissen kosten würde",
+      "Preise Konditionen",
+      "Preise Lieferzeit",
+      "Preisauskunft",
+      "Händler antwortet Preis",
+      "Preise wissen",
+      "Preis wissen",
+      "Preise genannt",
+      "Preise zu erhalten",
+      "Preise bekommen",
+      "kein Angebot",
+      "kein verbindliches Angebot",
+      "noch kein Angebot"
+     ]
+    ],
+    "kuer": [
+     "Anfrage",
+     "Vertrag",
+     "Annahme",
+     "Konditionen"
+    ]
+   }
+  },
+  "E26": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-03.02 OSI/DNS"
+   },
+   "modul": "M03",
+   "thema": "OSI-Modell & Protokolle",
+   "gebiet": "A3",
+   "typ": "mc",
+   "schwierigkeit": 3,
+   "frage": "Ein PC bei Guxhagener Internetdienste erreicht Webseiten über die direkte Eingabe der IP-Adresse, aber nicht über den Domainnamen. Auf welcher OSI-Schicht liegt das Problem am ehesten und welches Konsolenwerkzeug hilft bei der Diagnose?",
+   "optionen": [
+    "Namensauflösung (DNS) auf der Anwendungsschicht (Schicht 7); Diagnose mit nslookup.",
+    "Bitübertragung auf der physischen Schicht 1 (Kabel und Stecker); Diagnose mit ping.",
+    "Vermittlungsschicht 3 (Routing zwischen den Netzen); Diagnose mit dem Befehl tracert.",
+    "Transportschicht 4 (TCP-Ports und Verbindungsaufbau); Diagnose mit dem Befehl netstat."
+   ],
+   "loesungIndex": 0,
+   "distraktorErklaerungen": [
+    "",
+    "Da der Zugriff per IP funktioniert, ist die physische Verbindung intakt; ein ping auf die IP wäre erfolgreich.",
+    "Der Fehler liegt bei der Namensauflösung (DNS), nicht beim Routing.",
+    "Der Fehler liegt bei der Namensauflösung (DNS), nicht bei der Transportschicht."
+   ],
+   "erklaerungKurz": "IP funktioniert, Name nicht ⇒ DNS-Problem. DNS ist ein Dienst der Anwendungsschicht (Schicht 7); nslookup prüft gezielt die Namensauflösung.",
+   "erklaerungLang": "Die Symptomkopplung „IP geht, Name geht nicht“ isoliert das Problem eindeutig auf die Namensauflösung (DNS). DNS ist ein Anwendungsschicht-Dienst (Schicht 7 des OSI-Modells). Das passende Diagnosewerkzeug ist nslookup, das einen Domainnamen gegen den DNS-Server auflöst und so zeigt, ob und welche Antwort kommt. ping prüft die Erreichbarkeit auf Schicht 3 (funktioniert hier per IP), tracert zeigt den Weg über die Router (Schicht 3), netstat die offenen Verbindungen und Ports (Schicht 4). Diese Aufgabe koppelt das OSI-Schichtmodell mit der praktischen Konsolen-Fehlersuche.",
+   "tipp": "Überlege, was der PC beim Aufruf über den Domainnamen zusätzlich tun muss. Welcher Dienst erledigt das, und womit fragst du ihn direkt ab?"
+  },
+  "E27": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-03.02 OSI"
+   },
+   "modul": "M03",
+   "thema": "OSI-Modell & Protokolle",
+   "gebiet": "A3",
+   "typ": "dropdown",
+   "schwierigkeit": 2,
+   "frage": "Im OSI-Modell arbeitet die ___ (Schicht 7) mit Anwendungsprotokollen wie HTTP und SMTP, die ___ (Schicht 3) verwaltet IP-Adressen und Routing, und die ___ (Schicht 1) kümmert sich um rein physikalische Signalübertragung.",
+   "luecken": [
+    {
+     "optionen": [
+      "Sicherungsschicht",
+      "Anwendungsschicht",
+      "Vermittlungsschicht",
+      "Darstellungsschicht",
+      "Sitzungsschicht"
+     ],
+     "loesung": 1
+    },
+    {
+     "optionen": [
+      "Anwendungsschicht",
+      "Vermittlungsschicht",
+      "Transportschicht",
+      "Sicherungsschicht",
+      "Darstellungsschicht"
+     ],
+     "loesung": 1
+    },
+    {
+     "optionen": [
+      "Bitübertragungsschicht",
+      "Sicherungsschicht",
+      "Transportschicht",
+      "Vermittlungsschicht",
+      "Anwendungsschicht"
+     ],
+     "loesung": 0
+    }
+   ],
+   "erklaerungKurz": "Anwendungsschicht (S7) = Services. Vermittlungsschicht (S3) = Routing/IP. Bitübertragungsschicht (S1) = Kabel und Signale.",
+   "erklaerungLang": "Die sieben OSI-Schichten strukturieren die Netzwerkfunktionen hierarchisch.\n• S7 (Anwendung): Benutzerdienste.\n• S3 (Netzwerk): Routing über IP.\n• S1 (Physikalisch): Kabel und Strom.\n• Typischer Fehler: Vermittlungsschicht (3) und Sicherungsschicht (2) verwechseln. Schicht 3 arbeitet mit IP-Adressen, Schicht 2 mit MAC-Adressen.\nMerke: Jede Schicht hat klare Verantwortlichkeiten – Grundlage für Troubleshooting und Systemintegration."
+  },
+  "E28": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 2,
+    "grund": "ZPA 2024: T1-06.04 Backup-Verfahren"
+   },
+   "modul": "M06",
+   "thema": "Backup & Verfügbarkeit",
+   "gebiet": "A3",
+   "typ": "rechenweg",
+   "schwierigkeit": 3,
+   "frage": "Jeden Sonntag läuft ein Vollbackup von 200 GB, von Montag bis Samstag täglich ein inkrementelles Backup von je 15 GB. Alle Sicherungen werden vier Wochen aufbewahrt. Berechne den Speicherbedarf in TB (1 TB = 1.000 GB).",
+   "einheit": "TB",
+   "zwischen": [
+    {
+     "id": "inkr",
+     "name": "Inkrementelle pro Woche",
+     "wert": 90,
+     "punkte": 1
+    },
+    {
+     "id": "woche",
+     "name": "Bedarf pro Woche",
+     "wert": 290,
+     "punkte": 1,
+     "folge": "200+inkr"
+    },
+    {
+     "id": "gesamt",
+     "name": "Bedarf vier Wochen",
+     "wert": 1160,
+     "punkte": 1,
+     "folge": "woche*4"
+    }
+   ],
+   "ergebnis": {
+    "id": "e",
+    "name": "Speicherbedarf",
+    "wert": 1.16,
+    "punkte": 1,
+    "folge": "gesamt/1000"
+   },
+   "wege": [
+    {
+     "inkr": {
+      "wert": 800,
+      "folge": "4*200"
+     },
+     "woche": {
+      "wert": 360,
+      "folge": "24*15"
+     },
+     "gesamt": {
+      "wert": 1160,
+      "folge": "inkr+woche"
+     }
+    }
+   ],
+   "musterweg": [
+    "Inkrementelle je Woche: 6 · 15 GB = 90 GB",
+    "Eine Woche: 200 GB + 90 GB = 290 GB",
+    "Vier Wochen: 290 GB · 4 = 1.160 GB",
+    "In TB: 1.160 GB / 1.000 = 1,16 TB"
+   ],
+   "erklaerungKurz": "Pro Woche ein Vollbackup und sechs inkrementelle: 290 GB; vier Wochen = 1.160 GB = 1,16 TB (dezimales Präfix).",
+   "erklaerungLang": "Speicherbedarf einer Sicherungsreihe: erst eine Woche rechnen, dann den Aufbewahrungszeitraum.\n• Inkrementelle Sicherungen je Woche: 6 Tage · 15 GB = 90 GB (Montag bis Samstag).\n• Eine Woche: 200 GB Vollbackup + 90 GB = 290 GB.\n• Vier Wochen: 4 · 290 GB = 1.160 GB.\n• In TB: 1.160 GB / 1.000 = 1,16 TB.\n• Typischer Fehler: Wer nur ein Vollbackup für alle vier Wochen rechnet, erhält 0,56 TB statt 1,16 TB.\nMerke: Jede Woche beginnt mit einem neuen Vollbackup; bei vier Wochen Aufbewahrung liegen vier Vollbackups und 24 inkrementelle Sicherungen vor.",
+   "tipp": "Rechne zuerst den Bedarf einer Woche aus: Vollsicherung plus alle Tagessicherungen. Prüfe, wie viele Tage Montag bis Samstag sind."
+  },
+  "E29": {
+   "pruefungsteil": "AP2",
+   "wichtigkeit": {
+    "ap1": 0,
+    "ap2": 2,
+    "grund": "ZPA 2024: T2 Z. 1381 Baum"
+   },
+   "modul": "M03",
+   "thema": "Netzwerktopologien",
+   "gebiet": "B2",
+   "typ": "mc",
+   "schwierigkeit": 3,
+   "frage": "Ein Bürogebäude ist als Baum verkabelt: Ein Kern-Switch verbindet die Etagen-Switches. Der Switch der 2. Etage fällt aus. Was ist die Folge?",
+   "optionen": [
+    "Nur die Geräte der 2. Etage verlieren die Verbindung",
+    "Das gesamte Gebäudenetz fällt aus, auch alle anderen Etagen",
+    "Nur der Internetzugang fällt aus, intern läuft alles weiter",
+    "Die Geräte schalten automatisch auf den Kern-Switch um"
+   ],
+   "loesungIndex": 0,
+   "distraktorErklaerungen": [
+    "",
+    "Das gilt nur beim Ausfall des Kern-Switches an der Wurzel.",
+    "Der Etagen-Switch trennt die Etage komplett, nicht nur vom Internet.",
+    "Ohne zweite Verkabelung gibt es keinen Ersatzweg zum Kern-Switch."
+   ],
+   "erklaerungKurz": "Im Baum fällt beim Ausfall eines Verteilers nur der Ast darunter aus. Fällt die Wurzel (Kern-Switch) aus, ist das ganze Netz betroffen.",
+   "erklaerungLang": "Im Baum hängt die Wirkung eines Ausfalls von der Ebene ab.\n• Endgerät oder Kabel: nur dieses Gerät.\n• Etagen-Switch: die ganze Etage.\n• Kern-Switch (Wurzel): das gesamte Netz.\n• Gegenmittel: redundante Uplinks und ein zweiter Kern-Switch.\nMerke: Je höher im Baum, desto größer der Schaden.",
+   "tipp": "Zeichne den Baum auf und streiche den ausgefallenen Switch. Welche Wege führen über ihn, welche nicht?"
+  },
+  "E30": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 2,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-06.01 Rechte der Betroffenen"
+   },
+   "modul": "M06",
+   "thema": "DSGVO & Datenschutz",
+   "gebiet": "A3",
+   "typ": "freitext",
+   "schwierigkeit": 3,
+   "frage": "Die Halverscheid Versandapotheke GmbH erhält ein Auskunftsersuchen von einem Kunden nach Art. 15 DSGVO. In welcher Frist muss das Unternehmen antworten? Nennen Sie zwei Angaben, die die Auskunft enthalten muss.",
+   "musterloesung": "Frist: 1 Monat ab Erhalt des Auskunftsersuchens (kann um 2 Monate verlängert werden bei komplexen Anfragen). Pflichtangaben der Auskunft, zwei davon genügen: (1) Herkunft der Daten, soweit sie nicht beim Kunden selbst erhoben wurden; (2) Gespeicherte personenbezogene Daten (z. B. Name, Adresse, E-Mail, Telefon, Kundennummer, Kaufhistorie); (3) Zweck der Verarbeitung (z. B. Vertragserfüllung, Marketing); (4) Empfänger der Daten (z. B. Logistik-Partner, Steuerberater); (5) Speicherdauer; (6) Betroffenenrechte (Berichtigung, Löschung, Widerspruch).",
+   "punkteliste": {
+    "nennungen": 3,
+    "punkte": [
+     {
+      "id": "p1",
+      "text": "Frist: ein Monat ab Erhalt des Ersuchens (bei Komplexität um zwei Monate verlängerbar)",
+      "punkte": 2,
+      "begriffe": [
+       [
+        "Monat",
+        "einen Monat",
+        "ein Monat",
+        "1 Monat",
+        "einen Kalendermonat",
+        "Kalendermonat",
+        "eines Monats",
+        "4 Wochen",
+        "vier Wochen",
+        "30 Tage",
+        "30 Tagen",
+        "dreißig Tage",
+        "31 Tage",
+        "einem Monat",
+        "one month"
+       ]
+      ]
+     },
+     {
+      "id": "p2",
+      "text": "Pflichtangabe: Zweck der Verarbeitung",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Zweck",
+        "Verarbeitungszweck",
+        "Zwecke",
+        "wofür Daten",
+        "wofür benutzt",
+        "wofür genutzt",
+        "wofür verwendet",
+        "wofür gebraucht",
+        "wofür gespeichert",
+        "wofür verarbeitet",
+        "warum Daten",
+        "warum gespeichert",
+        "warum verarbeitet",
+        "wozu Daten",
+        "wozu gespeichert",
+        "wozu verwendet",
+        "wozu genutzt",
+        "Grund der Speicherung",
+        "Grund der Verarbeitung",
+        "Grund Daten gespeichert",
+        "was mit den Daten gemacht",
+        "was mit Daten passiert",
+        "Verwendungszweck",
+        "Nutzung der Daten",
+        "weshalb Daten",
+        "weshalb gespeichert",
+        "wieso Daten",
+        "wieso gespeichert",
+        "Verwendung der Daten"
+       ]
+      ]
+     },
+     {
+      "id": "p3",
+      "text": "Pflichtangabe: Empfänger der Daten",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Empfänger",
+        "weitergegeben",
+        "weitergibt",
+        "Weitergabe",
+        "weitergeleitet",
+        "wer die Daten bekommt",
+        "wer Daten bekommt",
+        "wer Daten bekommen",
+        "wer Daten erhält",
+        "wer Daten erhalten",
+        "wer Zugriff",
+        "an wen Daten",
+        "an wen übermittelt",
+        "an wen gesendet",
+        "an wen geschickt",
+        "wem Daten gegeben",
+        "welche Firmen Daten bekommen",
+        "mit wem geteilt",
+        "Dritte Daten",
+        "an Dritte"
+       ]
+      ]
+     },
+     {
+      "id": "p4",
+      "text": "Pflichtangabe: Speicherdauer",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Speicherdauer",
+        "Dauer der Speicherung",
+        "Löschfristen",
+        "wie lange gespeichert",
+        "wie lange aufbewahrt",
+        "wie lange Daten",
+        "wie lange behalten",
+        "wie lange gelagert",
+        "Aufbewahrungsdauer",
+        "Aufbewahrungszeit",
+        "Speicherfrist",
+        "Speicherzeit",
+        "Dauer der Aufbewahrung",
+        "Speicherungsdauer",
+        "Löschfrist",
+        "wann gelöscht",
+        "bis wann gespeichert",
+        "Zeitraum Speicherung"
+       ]
+      ]
+     },
+     {
+      "id": "p5",
+      "text": "Pflichtangabe: Herkunft der Daten bzw. die gespeicherten personenbezogenen Daten selbst",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Herkunft",
+        "gespeicherte personenbezogene Daten",
+        "gespeicherten Daten",
+        "Kategorien",
+        "woher Daten",
+        "woher die Daten",
+        "woher stammen",
+        "Datenquelle",
+        "Ursprung der Daten",
+        "wo Daten her",
+        "welche Daten gespeichert",
+        "welche Daten über",
+        "welche Daten vorhanden",
+        "welche Daten vorliegen",
+        "welche Daten Firma hat",
+        "welche personenbezogenen Daten",
+        "was gespeichert ist",
+        "was gespeichert wurde",
+        "was über ihn gespeichert",
+        "alle gespeicherten Daten",
+        "gespeicherte Daten",
+        "gespeicherte Kundendaten",
+        "Name und Adresse",
+        "Name Anschrift",
+        "Name Adresse",
+        "Art der Daten",
+        "Bestellhistorie",
+        "Kaufhistorie",
+        "Datenkategorien",
+        "E-Mail-Adresse",
+        "Daten über die Person",
+        "Daten die gespeichert",
+        "Daten gespeichert sind",
+        "Liste der Daten",
+        "Kopie der Daten"
+       ]
+      ]
+     },
+     {
+      "id": "p6",
+      "text": "Pflichtangabe: Betroffenenrechte (Berichtigung, Löschung, Einschränkung, Widerspruch)",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Betroffenenrechte",
+        "Berichtigung",
+        "Löschung",
+        "Widerspruch",
+        "Einschränkung",
+        "Beschwerderecht",
+        "Rechte des Kunden",
+        "Rechte des Betroffenen",
+        "Rechte der Betroffenen",
+        "löschen lassen",
+        "löschen kann",
+        "Daten löschen ändern",
+        "Daten ändern lassen",
+        "ändern lassen",
+        "berichtigen",
+        "korrigieren lassen",
+        "widersprechen",
+        "beschweren",
+        "Beschwerde",
+        "Korrektur falscher Daten"
+       ]
+      ]
+     }
+    ]
+   },
+   "erklaerungKurz": "Auskunftspflicht: 1 Monat Frist, Offenlegung aller Daten und Verarbeitungszwecke.",
+   "erklaerungLang": "Die Frist beträgt einen Kalendermonat, verlängerbar um 2 Monate (DSGVO = Datenschutz-Grundverordnung).\n• Art. 15 DSGVO gibt Betroffenen das Recht auf Auskunft.\n• Das Unternehmen muss transparent mitteilen, was gespeichert wird und warum.\n• Ebenso, wie lange gespeichert wird und wer die Daten erhält.\n• Verlängert werden darf, wenn viele Anfragen eingehen oder die Anfrage besonders komplex ist.\nMerke: Das ist zentral für Transparenz und Vertrauen in der Datenverarbeitung.",
+   "tipp": "Die Frist steht in Art. 12 DSGVO. Für die Angaben: Was würdest du als Kunde über deine Daten bei der Firma wissen wollen?",
+   "schluesselbegriffe": {
+    "pflicht": [
+     [
+      "1 Monat",
+      "einen Monat",
+      "ein Monat"
+     ],
+     [
+      "Verarbeitungszweck",
+      "Zweck der Verarbeitung",
+      "Empfänger",
+      "Speicherdauer",
+      "gespeicherte personenbezogene Daten",
+      "Herkunft der Daten"
+     ]
+    ],
+    "kuer": [
+     "Art. 15",
+     "DSGVO",
+     "Auskunft",
+     "verlängert"
+    ]
+   }
+  },
+  "E31": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 2,
+    "ap2": 3,
+    "grund": "ZPA 2024: T1-04.05 IP-Adressen / T2 Z. 1360–1440 Subnetting"
+   },
+   "modul": "M04",
+   "thema": "Praxisszenarien",
+   "gebiet": "A3",
+   "typ": "freitext",
+   "schwierigkeit": 4,
+   "frage": "Die Wenninghoff Kunststoffspritzguss GmbH betreibt einen Maschinenpark mit 50 Maschinen. Ein neuer Maschinencontroller wird mit IP-Adresse aus dem Netz 192.168.100.0/24 verwaltet. IT-Abteilung plant die Infrastruktur: Das Netz soll in 4 Subnetze aufgeteilt werden — eines für den Maschinenpark, eines für Büro-PCs, eines für Drucker, eines als Reserve. Berechnen Sie: (1) Das neue Präfix, (2) die Anzahl nutzbarer Hosts pro Subnetz, (3) die vier Subnetzadressen und deren Broadcastadressen.",
+   "musterloesung": "BERECHNUNG:\n192.168.100.0/24 in 4 Subnetze:\n\n(1) PRÄFIX:\n256 Adressen ÷ 4 = 64 Adressen pro Subnetz.\n2^6 = 64, also 6 Bits für Hosts.\nPräfix: 32 - 6 = /26\n→ Neues Präfix: /26\n\n(2) NUTZBARE HOSTS PRO SUBNETZ:\n64 Adressen - 2 (Netz + Broadcast) = 62 nutzbare Host-Adressen\n→ 62 Hosts pro Subnetz\n\n(3) VIER SUBNETZADRESSEN UND BROADCAST:\nBlockgröße: 64, Startpunkt: .0\n\nSubnetz 1 (Maschinenpark):\n  Netzadresse: 192.168.100.0/26\n  Broadcast: 192.168.100.63\n  Nutzbare Hosts: 192.168.100.1 – 192.168.100.62\n\nSubnetz 2 (Büro-PCs):\n  Netzadresse: 192.168.100.64/26\n  Broadcast: 192.168.100.127\n  Nutzbare Hosts: 192.168.100.65 – 192.168.100.126\n\nSubnetz 3 (Drucker):\n  Netzadresse: 192.168.100.128/26\n  Broadcast: 192.168.100.191\n  Nutzbare Hosts: 192.168.100.129 – 192.168.100.190\n\nSubnetz 4 (Reserve):\n  Netzadresse: 192.168.100.192/26\n  Broadcast: 192.168.100.255\n  Nutzbare Hosts: 192.168.100.193 – 192.168.100.254",
+   "punkteliste": {
+    "punkte": [
+     {
+      "id": "p1",
+      "text": "Neues Präfix /26 (256 ÷ 4 = 64 Adressen je Subnetz, 6 Hostbits)",
+      "punkte": 2,
+      "begriffe": [
+       [
+        "/26",
+        "Präfix 26",
+        "255.255.255.192",
+        "Präfix ist 26",
+        "Suffix 26"
+       ]
+      ]
+     },
+     {
+      "id": "p2",
+      "text": "62 nutzbare Hosts je Subnetz (64 − Netz- und Broadcastadresse)",
+      "punkte": 2,
+      "begriffe": [
+       "62"
+      ]
+     },
+     {
+      "id": "p3",
+      "text": "Subnetzadressen 192.168.100.0, .64, .128 und .192 (je /26)",
+      "punkte": 2,
+      "begriffe": [
+       [
+        "192.168.100.64",
+        ".64"
+       ],
+       [
+        "192.168.100.128",
+        ".128"
+       ]
+      ]
+     },
+     {
+      "id": "p4",
+      "text": "Broadcastadressen 192.168.100.63, .127, .191 und .255",
+      "punkte": 2,
+      "begriffe": [
+       [
+        "192.168.100.63",
+        ".63"
+       ],
+       [
+        "192.168.100.127",
+        ".127"
+       ],
+       [
+        "192.168.100.191",
+        ".191"
+       ]
+      ]
+     }
+    ]
+   },
+   "erklaerungKurz": "/24 mit 256 Adressen ÷ 4 = 64 Adressen pro Subnetz = /26. Pro Subnetz: 62 nutzbare Hosts. Vier Subnetze: .0–.63, .64–.127, .128–.191, .192–.255.",
+   "erklaerungLang": "Die Subnetz-Aufteilung läuft immer über dieselben vier Schritte: Blockgröße, Bits, Netzadressen, Broadcast.\n• Blockgröße: 256 ÷ 4 = 64 Adressen je Subnetz.\n• Bits: 2^6=64, also Hostbits=6 und Netzpräfix=32-6=26.\n• Netzadressen mit Blockgröße 64: 0×64=0, 1×64=64, 2×64=128, 3×64=192.\n• Broadcast: Netzadr. + 63, das ist die letzte Adresse des Blocks.\nMerke: Zuerst die Blockgröße bestimmen – alles Weitere ergibt sich daraus. Das Vorgehen ist praxisnah für die Infrastrukturplanung.",
+   "tipp": "Adressen je Subnetz = Gesamtzahl geteilt durch Zahl der Subnetze. Das ist zugleich die Schrittweite, mit der die Blöcke beginnen.",
+   "schluesselbegriffe": {
+    "pflicht": [
+     [
+      "/26",
+      "26"
+     ],
+     "62",
+     [
+      "192.168.100.64",
+      "192.168.100.128",
+      "192.168.100.192"
+     ]
+    ],
+    "kuer": [
+     "Subnetzmaske",
+     "Blockgröße",
+     "Präfix",
+     "Broadcast"
+    ]
+   }
+  },
+  "E32": {
+   "pruefungsteil": "AP2",
+   "wichtigkeit": {
+    "ap1": 0,
+    "ap2": 3,
+    "grund": "ZPA 2024: T2 Z. 2028–2080 IDS/IPS"
+   },
+   "modul": "M06",
+   "thema": "IDS/IPS",
+   "gebiet": "B2",
+   "typ": "mc",
+   "schwierigkeit": 2,
+   "frage": "Was unterscheidet ein hostbasiertes IDS (HIDS) von einem netzwerkbasierten IDS (NIDS)?",
+   "optionen": [
+    "Das HIDS überwacht einen einzelnen Rechner, das NIDS den Verkehr eines Netzsegments",
+    "Das HIDS arbeitet nur mit Signaturen, das NIDS nur mit Anomalieerkennung",
+    "Das HIDS blockiert erkannte Angriffe aktiv, das NIDS meldet sie nur passiv",
+    "Das HIDS ist eine Hardware-Appliance, das NIDS eine reine Software-Lösung"
+   ],
+   "loesungIndex": 0,
+   "distraktorErklaerungen": [
+    "",
+    "Beide Bauformen können Signaturen und Anomalieerkennung nutzen – die Erkennungsmethode ist kein Unterscheidungsmerkmal.",
+    "Ob ein System blockiert, unterscheidet IDS von IPS, nicht HIDS von NIDS.",
+    "Ein HIDS läuft als Software auf dem überwachten Rechner; ein NIDS kann Appliance oder Software sein."
+   ],
+   "erklaerungKurz": "HIDS = auf dem Host installiert (Logdateien, Dateiänderungen, Prozesse). NIDS = beobachtet den Netzwerkverkehr eines ganzen Segments.",
+   "erklaerungLang": "IDS werden danach unterschieden, WO sie hinschauen.\n• HIDS: Software auf einem Server oder Client, prüft z. B. Logdateien, Dateiintegrität, Anmeldeversuche.\n• NIDS: Sensor im Netz, wertet den Datenverkehr eines Segments aus.\n• In der Praxis ergänzen sich beide: das NIDS sieht Angriffe im Netz, das HIDS auch verschlüsselte Vorgänge auf dem Rechner.\nMerke: H = Host (ein Rechner), N = Netzwerk (ein Segment)."
+  },
+  "E33": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-07.04 Hebel Aufbauorganisation"
+   },
+   "modul": "M07",
+   "thema": "Aufbauorganisation & Vollmachten",
+   "gebiet": "A5",
+   "typ": "erklaeren",
+   "schwierigkeit": 3,
+   "frage": "Im Support der Wallendorfer Systemhaus GmbH werden Kundenaufträge stark verzögert. Skizzieren Sie zwei Hebel innerhalb der Aufbauorganisation, mit denen sich die Wertschöpfung verbessern lässt, und begründen Sie jeweils.",
+   "musterloesung": "Ein erster Hebel ist die Verringerung der Hierarchiestufen zwischen Support und Entscheidung. Muss ein Mitarbeitender für jede Ersatzteilbestellung oder Kulanzentscheidung eine Instanz höher fragen, entstehen Liege- und Wartezeiten, die keinen Wert schaffen; werden Entscheidungsbefugnisse bis zu einer festen Wertgrenze auf die Sachbearbeiterstelle verlagert, sinkt die Durchlaufzeit, ohne dass zusätzliche Vorleistungen eingekauft werden müssen – die Wertschöpfung je Auftrag steigt. Ein zweiter Hebel ist die eindeutige Zuordnung der Weisungswege. Erhält der Support Anweisungen sowohl vom Teamleiter als auch aus den Fachabteilungen, entstehen Kompetenzkonflikte und Doppelarbeit; die Umstellung auf eindeutige Zuständigkeiten, etwa durch ein Stabliniensystem mit klar beratender statt weisungsbefugter Fachabteilung, beseitigt widersprüchliche Aufträge. Ergänzend lässt sich die Aufgabensynthese neu ausrichten: Werden Stellen nach Kundengruppen statt nach Verrichtungen gebildet, entfallen Übergaben zwischen Stellen, die jeweils Wartezeit und Fehlerrisiko erzeugen. Alle drei Ansätze setzen an der Struktur an und nicht an zusätzlichem Personal, senken also die unproduktiven Anteile der Durchlaufzeit.",
+   "punkteliste": {
+    "nennungen": 2,
+    "punkte": [
+     {
+      "id": "p1",
+      "text": "Hebel: weniger Hierarchiestufen bzw. Entscheidungsbefugnis verlagern, damit entfallen Wartezeiten",
+      "punkte": 2,
+      "begriffe": [
+       [
+        "Entscheidungsbefugnis",
+        "Entscheidungsbefugnisse",
+        "Entscheidungskompetenz",
+        "weniger Hierarchie",
+        "weniger Hierarchien",
+        "weniger Hierarchiestufen",
+        "weniger Hierarchieebenen",
+        "Hierarchie abbauen",
+        "Hierarchien abbauen",
+        "Hierarchiestufen abbauen",
+        "Hierarchieebenen abbauen",
+        "Hierarchieebene streichen",
+        "Hierarchiestufe streichen",
+        "Hierarchie verkürzen",
+        "Hierarchie flacher",
+        "selbst zu entscheiden",
+        "weniger Instanzen",
+        "Instanzen abbauen",
+        "Entscheidungswege verkürzen",
+        "Budgetverantwortung",
+        "ohne Chef",
+        "Hierarchieebene entfernen",
+        "Hierarchiestufe entfernen",
+        "mehr Kompetenz",
+        "flache Hierarchie",
+        "flache Hierarchien",
+        "flachere",
+        "flacher",
+        "weniger Ebenen",
+        "weniger Vorgesetzte",
+        "weniger Stufen",
+        "weniger Chefs",
+        "kurze Wege",
+        "kürzere Wege",
+        "kurze Entscheidungswege",
+        "kürzere Entscheidungswege",
+        "selbst entscheiden",
+        "selbst entscheidet",
+        "selber entscheiden",
+        "selbstständig entscheiden",
+        "eigenständig entscheiden",
+        "allein entscheiden",
+        "direkt entscheiden",
+        "Entscheidungen selbst",
+        "Entscheidungen direkt",
+        "Entscheidungsspielraum",
+        "mehr Befugnisse",
+        "mehr Verantwortung",
+        "mehr Kompetenzen",
+        "nicht erst fragen",
+        "nicht jedes Mal fragen",
+        "ohne Rücksprache",
+        "ohne Freigabe",
+        "Genehmigung Chef",
+        "Delegation",
+        "delegieren",
+        "delegiert"
+       ]
+      ]
+     },
+     {
+      "id": "p2",
+      "text": "Hebel: eindeutige Weisungswege, damit keine widersprüchlichen Aufträge und Doppelarbeit entstehen",
+      "punkte": 2,
+      "begriffe": [
+       [
+        "Weisungswege",
+        "Weisungsbefugnis",
+        "Weisungssystem",
+        "Stablinie",
+        "eindeutige Zuständigkeiten",
+        "Kompetenzkonflikte",
+        "klare Zuständigkeiten",
+        "klare Zuständigkeit",
+        "feste Zuständigkeiten",
+        "Zuständigkeiten klar",
+        "Zuständigkeiten festlegen",
+        "Zuständigkeiten regeln",
+        "Zuständigkeiten aufteilen",
+        "zentrale Stelle",
+        "klare Verantwortlichkeiten",
+        "Verantwortungsbereiche",
+        "klare Verantwortung",
+        "wer wofür zuständig",
+        "wer für was",
+        "wer macht was",
+        "wer was macht",
+        "ein Vorgesetzter",
+        "einen Vorgesetzten",
+        "nur ein Chef",
+        "nur einen Chef",
+        "Einliniensystem",
+        "vom Teamleiter",
+        "Stabliniensystem",
+        "Stabsstelle",
+        "klare Weisungen",
+        "eindeutige Anweisungen",
+        "eine Anlaufstelle",
+        "zentrale Anlaufstelle",
+        "Kompetenzen klar",
+        "doppelte Arbeit",
+        "doppelt bearbeitet",
+        "Doppelarbeit"
+       ]
+      ]
+     },
+     {
+      "id": "p3",
+      "text": "Hebel: Stellen oder Teams neu zuschneiden, z. B. nach Kundengruppen statt Verrichtungen, damit Übergaben entfallen",
+      "punkte": 2,
+      "begriffe": [
+       [
+        "Kundengruppen",
+        "Aufgabensynthese",
+        "Stellenbildung",
+        "Übergaben",
+        "Objektprinzip",
+        "ganzheitlich",
+        "Übergabe",
+        "weitergereicht",
+        "Kundengruppe",
+        "Kundenteams",
+        "nach Kunden",
+        "Stellen Kunden",
+        "feste Teams",
+        "festes Team",
+        "eigenes Team",
+        "eigene Teams",
+        "kleine Teams",
+        "Teams bilden",
+        "Team bilden",
+        "Teams nach",
+        "Spezialisierung",
+        "spezialisierte",
+        "spezialisieren",
+        "Spezialisten",
+        "First-Level",
+        "Second-Level",
+        "1st Level",
+        "2nd Level",
+        "Support-Stufen",
+        "Supportstufen",
+        "Level-Support",
+        "Abteilungen zusammenlegen",
+        "zusammenlegen",
+        "zusammenlegt",
+        "zusammengelegt",
+        "Aufgaben neu verteilen",
+        "Aufgaben umverteilen",
+        "Aufgaben anders verteilen",
+        "eigene Stelle",
+        "Koordinator",
+        "Dispatcher",
+        "Stellen neu",
+        "aus einer Hand",
+        "fester Ansprechpartner",
+        "feste Ansprechpartner"
+       ]
+      ]
+     }
+    ]
+   },
+   "erklaerungKurz": "Hebel der Aufbauorganisation sind flachere Hierarchien mit verlagerter Entscheidungsbefugnis und eindeutige Weisungswege. Beide senken Warte- und Abstimmungszeiten, ohne Vorleistungen zu erhöhen.",
+   "erklaerungLang": "Die Aufgabe verlangt ausdrücklich Hebel der Aufbauorganisation – also an der Struktur, nicht am Ablauf oder am Personalbestand.\n• Entscheidungsbefugnis verlagern: Jede Rückfrage nach oben ist Wartezeit ohne Wertzuwachs. Eine Wertgrenze, bis zu der die Stelle selbst entscheidet, wirkt sofort.\n• Weisungswege eindeutig machen: Widersprüchliche Anweisungen aus Linie und Fachabteilung sind das Kennzeichen des Mehrliniensystems und erzeugen Doppelarbeit.\n• Stellen nach Kundengruppen statt nach Verrichtungen bilden: Jede Übergabe zwischen Stellen kostet Zeit und erzeugt Fehlerrisiko.\n• Der Bezug zur Wertschöpfung: Sie ist der Unterschied zwischen Leistungswert und Vorleistungen. Strukturhebel senken die unproduktive Zeit, ohne die Vorleistungen zu erhöhen.\nMerke: Wer bei einer Organisationsaufgabe mehr Personal fordert, hat die Frage nach der Struktur nicht beantwortet.",
+   "tipp": "Verfolge einen Auftrag durch den Support: An welchen Stellen bleibt er liegen, und was davon liegt am Aufbau der Organisation?",
+   "schluesselbegriffe": {
+    "pflicht": [
+     [
+      "Hierarchie",
+      "Hierarchiestufen",
+      "Entscheidungsbefugnis"
+     ],
+     [
+      "Weisungswege",
+      "Weisungsbefugnis",
+      "Kompetenzkonflikte"
+     ],
+     [
+      "Wertschöpfung",
+      "Vorleistungen"
+     ]
+    ],
+    "kuer": [
+     "Durchlaufzeit",
+     "Stellenbildung",
+     "Stablinie",
+     "Aufgabensynthese"
+    ]
+   }
+  },
+  "E34": {
+   "pruefungsteil": "AP2",
+   "wichtigkeit": {
+    "ap1": 0,
+    "ap2": 2,
+    "grund": "nicht im Katalog: Firma & Handelsregister"
+   },
+   "modul": "M08",
+   "thema": "Firma & Handelsregister",
+   "gebiet": "B3",
+   "typ": "freitext",
+   "schwierigkeit": 3,
+   "frage": "Begründen Sie, warum ein Einzelkaufmann mit der Firma ‚Max Mustermann e.K.‘ haftet und welches Vermögen davon betroffen ist.",
+   "musterloesung": "Der eingetragene Kaufmann ist keine eigene juristische Person, sondern eine natürliche Person, die ein Handelsgewerbe betreibt. Die Firma ‚Max Mustermann e.K.‘ ist lediglich der Handelsname, unter dem diese Person am Markt auftritt und klagen oder verklagt werden kann; sie ist kein eigenes Rechtssubjekt und kein Haftungsschild. Verpflichtungen, die unter der Firma eingegangen werden, treffen deshalb unmittelbar Max Mustermann selbst. Er haftet unbeschränkt, also der Höhe nach unbegrenzt, und unmittelbar, also ohne dass ein Gläubiger sich zuerst an ein Gesellschaftsvermögen halten müsste. Betroffen ist sein gesamtes Vermögen: sowohl das dem Betrieb gewidmete Geschäftsvermögen als auch sein Privatvermögen, einschließlich privater Konten, Wertpapiere, Fahrzeuge und Immobilien. Eine Trennung zwischen Betriebs- und Privatvermögen gibt es haftungsrechtlich nicht; sie besteht nur buchhalterisch und steuerlich. Genau hierin liegt der Unterschied zur GmbH oder zur Unternehmergesellschaft, bei denen die Gesellschaft eine eigene juristische Person ist und den Gläubigern nur das Gesellschaftsvermögen haftet. Der Rechtsformzusatz ‚e.K.‘ ist deshalb für den Geschäftsverkehr eine wichtige Information: Er signalisiert gerade, dass hier eine natürliche Person voll einsteht.",
+   "erklaerungKurz": "Der e.K. ist keine juristische Person – die Firma ist nur ein Name. Max Mustermann haftet unbeschränkt und unmittelbar mit Geschäfts- UND Privatvermögen.",
+   "erklaerungLang": "Der Kern der Aufgabe ist die Frage, ob die Firma ein eigenes Rechtssubjekt ist. Sie ist es nicht.\n• Die Firma nach § 17 HGB ist der Handelsname eines Kaufmanns, nicht das Unternehmen und nicht eine eigene Person.\n• Der eingetragene Kaufmann bleibt eine natürliche Person; Verpflichtungen aus dem Betrieb sind seine eigenen.\n• Umfang der Haftung: unbeschränkt (der Höhe nach unbegrenzt) und unmittelbar (kein Vorrang eines Gesellschaftsvermögens).\n• Betroffenes Vermögen: Geschäfts- UND Privatvermögen. Die Trennung existiert nur in Buchführung und Steuerrecht, nicht im Haftungsrecht.\n• Gegenbeispiel zur Kontrolle: Bei GmbH und Unternehmergesellschaft haftet den Gläubigern nur das Gesellschaftsvermögen, weil die Gesellschaft selbst juristische Person ist.\nMerke: Ein Name schützt nicht. Haftungsbeschränkung gibt es nur über die Rechtsform, nie über die Firmierung.",
+   "tipp": "Frage dich, ob die Firma eine eigene Person im Rechtssinn ist oder nur ein Name. Wer ist dann der Schuldner?",
+   "schluesselbegriffe": {
+    "pflicht": [
+     [
+      "unbeschränkt und unmittelbar",
+      "der Höhe nach unbegrenzt",
+      "unbeschränkt",
+      "unbegrenzt",
+      "uneingeschränkt",
+      "voll",
+      "vollständig",
+      "komplett",
+      "in voller Höhe",
+      "mit allem",
+      "alles was er",
+      "alles was ihm",
+      "alles was er besitzt",
+      "ganzen Vermögen",
+      "ganzes Vermögen",
+      "ganzem Vermögen",
+      "gesamten Vermögen",
+      "gesamtes Vermögen",
+      "gesamtem Vermögen",
+      "kompletten Vermögen",
+      "ohne Begrenzung",
+      "keine Begrenzung",
+      "keine Haftungsbeschränkung",
+      "ohne Haftungsbeschränkung"
+     ],
+     [
+      "Privatvermögen",
+      "privat",
+      "privates",
+      "privaten",
+      "private",
+      "privatem",
+      "Privatbesitz",
+      "Privateigentum",
+      "Privatkonto",
+      "Haus",
+      "Auto",
+      "Ersparnisse",
+      "Erspartes",
+      "gesamten Vermögen",
+      "gesamtes Vermögen",
+      "gesamtem Vermögen",
+      "ganzes Vermögen",
+      "ganzen Vermögen",
+      "ganzem Vermögen"
+     ],
+     [
+      "natürliche Person",
+      "natürlichen Person",
+      "keine juristische Person",
+      "keine eigene juristische",
+      "keine eigene Rechtspersönlichkeit",
+      "keine eigene Rechtsperson",
+      "kein eigenes",
+      "keine eigenständige",
+      "Handelsname",
+      "Haftungsschild",
+      "Rechtssubjekt",
+      "er selbst",
+      "selbst die Firma",
+      "selbst das Unternehmen",
+      "selbst der Unternehmer",
+      "alleiniger Inhaber",
+      "Einzelperson",
+      "Einzelunternehmer",
+      "Einzelunternehmen",
+      "ein und dieselbe",
+      "nicht getrennt",
+      "keine Trennung",
+      "nicht trennt",
+      "ohne Trennung",
+      "kein Partner",
+      "als Mensch",
+      "als Person",
+      "Mensch dahinter",
+      "Person dahinter",
+      "eine einzelne Person",
+      "nur sein Name",
+      "keine Gesellschaft dahinter"
+     ],
+     [
+      "Geschäftsvermögen",
+      "Betriebsvermögen",
+      "Firmenvermögen",
+      "betrieblich",
+      "betriebliches",
+      "geschäftlich",
+      "geschäftliches",
+      "betrieblich und privat",
+      "geschäftlich und privat",
+      "nicht nur",
+      "sowohl",
+      "auch privat",
+      "auch das private",
+      "auch sein privates",
+      "gesamte Vermögen"
+     ]
+    ],
+    "kuer": [
+     "Handelsname",
+     "Haftungsschild"
+    ]
+   }
+  },
+  "E35": {
+   "pruefungsteil": "AP2",
+   "wichtigkeit": {
+    "ap1": 0,
+    "ap2": 2,
+    "grund": "nicht im Katalog: Kaufmannseigenschaft"
+   },
+   "modul": "M08",
+   "thema": "Kaufmannseigenschaft",
+   "gebiet": "B3",
+   "typ": "mehrfach",
+   "schwierigkeit": 1,
+   "frage": "Welche Merkmale gelten für einen Geschäftsbetrieb, der „in kaufmännischer Weise eingerichtet“ ist? (Mehrere Antworten möglich)",
+   "optionen": [
+    "Es wird eine geordnete, doppelte Buchführung mit Bilanzierung geführt",
+    "Es gibt eine kaufmännische Organisation: geordnete Ablage, Schriftverkehr, Verwaltung",
+    "Die Eintragung ins Handelsregister ist Voraussetzung dafür, dass der Betrieb kaufmännisch eingerichtet ist",
+    "Gesetzlich vorgeschrieben sind mindestens zehn Mitarbeiter"
+   ],
+   "loesungIndizes": [
+    0,
+    1
+   ],
+   "distraktorErklaerungen": [
+    "",
+    "",
+    "Falsch herum: Die kaufmännische Einrichtung ist Merkmal des Betriebs selbst; die Eintragung folgt daraus (beim Istkaufmann deklaratorisch), sie erzeugt die Einrichtung nicht.",
+    "Eine feste Mitarbeiterzahl schreibt das HGB nicht vor – Art oder Umfang des Betriebs entscheiden im Gesamtbild."
+   ],
+   "erklaerungKurz": "Kaufmännische Einrichtung zeigt sich v. a. an geordneter Buchführung/Bilanzierung und kaufmännischer Organisation; feste Schwellenwerte gibt es nicht.",
+   "erklaerungLang": "Nach § 1 Abs. 2 HGB kommt es darauf an, ob das Unternehmen nach Art oder Umfang einen kaufmännisch eingerichteten Geschäftsbetrieb erfordert. Typische Merkmale: (1) räumliche Trennung (Büro vs. Produktionsstätte), Verwaltungspersonal, (2) systematische Buchhaltung (nicht nur Kassenbuch), (3) Lagerhaltung, Logistik, oft EDV-Systeme für Bestellwesen und Versand. Größe (Anzahl Mitarbeiter) ist kein zwingendes Merkmal. Ein Ein-Mann-Handwerksbetrieb, der keine kaufmännische Einrichtung erfordert, ist kein Istkaufmann – er kann aber durch freiwillige Eintragung Kannkaufmann werden (§ 2 HGB) –, während ein Großhandel mit systematischen Prozessen typischerweise Kaufmann ist."
+  },
+  "E36": {
+   "pruefungsteil": "AP2",
+   "wichtigkeit": {
+    "ap1": 0,
+    "ap2": 3,
+    "grund": "ZPA 2024: T2-WiSo-01.01"
+   },
+   "modul": "M08",
+   "thema": "Rechte & Pflichten",
+   "gebiet": "B3",
+   "typ": "freitext",
+   "schwierigkeit": 3,
+   "frage": "Welche Pflichten hat der Ausbildende (Ausbildungsbetrieb) nach §§ 14–17 BBiG? Nenne mindestens vier konkrete Pflichten und erkläre, warum diese wichtig sind.",
+   "musterloesung": "§§ 14–17 BBiG regeln die Pflichten des Ausbildenden (Betrieb); er kann sie durch Ausbilder erfüllen lassen. Mindestens vier konkrete Pflichten: (1) FACHGERECHTE AUSBILDUNG: Der Ausbilder muss den Azubi „darin ausbilden“, dass dieser Fertigkeiten, Kenntnisse und Fähigkeiten des Ausbildungsberufs erwirbt. Dies ist die Kernaufgabe. (2) KOSTENLOSE AUSBILDUNGSMITTEL: Der Ausbilder/Betrieb muss kostenlos alle erforderlichen Materialien, Werkzeuge, Maschinen, Schulungen und Lehrmittel bereitstellen. Der Azubi darf nicht aus eigener Tasche bezahlen. (3) FREISTELLUNG ZUR BERUFSSCHULE: Der Ausbilder muss den Azubi BEZAHLT freistellen, um die Berufsschule zu besuchen (§ 15 Abs. 1 BBiG). Vollzeitige Berufsschultage müssen angerechnet werden. (4) FREISTELLUNG ZUR PRÜFUNG: Der Ausbilder muss den Azubi für Zwischen- und Abschlussprüfungen bezahlt freistellen (§ 15 BBiG). Einen allgemeinen Anspruch auf Lerntage gibt es nicht. (5) ANGEMESSENE VERGÜTUNG: Der Betrieb/Ausbilder muss eine „angemessene Ausbildungsvergütung“ zahlen, die mindestens jährlich ansteigt. Dies ist in § 17 Abs. 1 BBiG geregelt. (6) ZEUGNIS: Der Ausbildende muss am Ende der Ausbildung ein Zeugnis ausstellen (§ 16 BBiG). WARUM? Diese Pflichten schützen den Auszubildenden vor Ausbeutung und Benachteiligung. Sie sichern eine echte Fachausbildung statt nur Billiglöhner-Einsatz.",
+   "erklaerungKurz": "BBiG §§ 14–17: Pflichten des Ausbildenden sind (1) fachgerechte Ausbildung, (2) kostenlose Mittel, (3) Freistellung Berufsschule, (4) Freistellung Prüfung, (5) angemessene Vergütung, (6) Zeugnis.",
+   "erklaerungLang": "§ 14 BBiG richtet sich an den Ausbildenden, also den Ausbildungsbetrieb; der Ausbilder erfüllt die Pflichten in dessen Auftrag (BBiG = Berufsbildungsgesetz).\n• Fachgerechte Berufsausbildung (§ 14 Abs. 1 Nr. 1): Der Ausbilder muss so ausbilden, dass der Auszubildende die in der Ausbildungsordnung vorgesehenen Fertigkeiten, Kenntnisse und Fähigkeiten – die berufliche Handlungsfähigkeit – erwirbt. Maßstab für den Betrieb ist die Ausbildungsordnung; der Rahmenlehrplan gilt für die Berufsschule.\n• Kostenlose Ausbildungsmittel (§ 14 Abs. 1 Nr. 3): erforderliche Materialien, Gegenstände und Instrumente zur Verfügung stellen; dafür zahlt der Azubi nichts.\n• Freistellung (§ 15): bezahlt für Berufsschultage, Ausbildungsmaßnahmen außerhalb der Ausbildungsstätte sowie Zwischen- und Abschlussprüfungen.\n• Ausbildereignung: Der Ausbilder selbst muss persönlich und fachlich geeignet sein (§§ 28–30 BBiG; § 30 regelt die fachliche Eignung); die berufs- und arbeitspädagogische Eignung wird meist mit der Ausbildereignungsprüfung nach AEVO nachgewiesen. Das sichert die Qualität der Ausbildung.\n• Ausbildungsnachweis: Der Ausbildende hält den Azubi zum Führen des Berichtshefts an und sieht es regelmäßig durch (§ 14 Abs. 2 BBiG); die Führungspflicht des Azubis steht in § 13.\nMerke: Ein Ausbilder, der den Azubi nur für private Besorgungen nutzt, verfehlt diese Pflicht – das ist rechtswidrig.",
+   "tipp": "Begleite einen Azubi in Gedanken vom ersten bis zum letzten Tag: Was muss der Betrieb in jeder Phase für ihn tun, und wovor schützt ihn das?",
+   "schluesselbegriffe": {
+    "pflicht": [
+     [
+      "Fertigkeiten",
+      "Kenntnisse",
+      "Ausbildungsziel",
+      "beibringen",
+      "beigebracht",
+      "alles beibringen",
+      "Beruf richtig lernt",
+      "Beruf lernt",
+      "Beruf erlernen",
+      "Beruf lernen",
+      "lernen was Beruf",
+      "Wissen vermitteln",
+      "Wissen Können",
+      "Können vermitteln",
+      "Fähigkeiten vermitteln",
+      "Fähigkeiten",
+      "Inhalte vermitteln",
+      "Ausbildungsinhalte",
+      "Ausbildungsplan",
+      "Ausbildungsrahmenplan",
+      "Ausbildungsordnung",
+      "richtig ausbilden",
+      "ordentlich ausbilden",
+      "gut ausbilden",
+      "fachlich ausbilden",
+      "Fachwissen",
+      "Kompetenzen vermitteln",
+      "Lerninhalte",
+      "Ausbilder zeigen",
+      "Prüfung vorbereiten",
+      "qualifizierter Ausbilder"
+     ],
+     [
+      "Ausbildungsmittel",
+      "Werkzeuge",
+      "Lehrmittel",
+      "Material stellen",
+      "Material geben",
+      "Material bereitstellen",
+      "Arbeitsmaterial",
+      "Arbeitsmittel",
+      "Arbeitsmittel stellen",
+      "Lernmaterial",
+      "Bücher",
+      "Bücher bezahlen",
+      "Laptop bezahlen",
+      "Laptop stellen",
+      "Laptop geben",
+      "PC stellen",
+      "Werkzeug",
+      "Werkzeug stellen",
+      "Ausrüstung",
+      "Ausstattung stellen",
+      "Arbeitskleidung",
+      "Geräte stellen",
+      "nichts selbst bezahlen",
+      "Kosten übernehmen",
+      "umsonst geben",
+      "umsonst bekommen",
+      "umsonst stellen",
+      "umsonst bereitstellen",
+      "gratis stellen",
+      "gratis bekommen",
+      "nichts selber bezahlen"
+     ],
+     [
+      "Freistellung",
+      "Ausbildungsnachweis",
+      "freistellen",
+      "freigestellt",
+      "frei stellen",
+      "freigeben",
+      "frei bekommt",
+      "bekommt frei",
+      "frei geben",
+      "frei für die Schule",
+      "Schule frei",
+      "Schule gehen",
+      "Schule besuchen",
+      "Schule schicken",
+      "Schultage",
+      "Schultagen",
+      "Schulbesuch",
+      "Unterricht freigeben",
+      "frei für die Prüfung",
+      "Prüfung frei",
+      "Prüfungstag",
+      "Prüfungen teilnehmen",
+      "Prüfung teilnehmen",
+      "Berichtsheft",
+      "Berichtshefte",
+      "Ausbildungsnachweise",
+      "Tage frei Prüfung",
+      "zum Unterricht",
+      "Unterricht frei"
+     ]
+    ],
+    "kuer": [
+     "§ 14 BBiG",
+     "Gefährdung",
+     "angemessen",
+     "Ausbildungsberuf"
+    ]
+   }
+  },
+  "E37": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-03.04 Wertschöpfung"
+   },
+   "modul": "M03",
+   "thema": "Wirtschaftlichkeit & TCO",
+   "gebiet": "A2",
+   "typ": "erklaeren",
+   "schwierigkeit": 3,
+   "frage": "Erklären Sie den Begriff Wertschöpfungskette und nennen Sie zwei Kriterien, nach denen die Brügge Baumarkt GmbH entscheiden kann, ob sie eine IT-Leistung selbst erbringt (Eigenleistung) oder einkauft (Fremdleistung).",
+   "musterloesung": "Wertschöpfungskette: Die Wertschöpfungskette beschreibt alle Stufen bzw. Tätigkeiten, die ein Produkt oder eine Dienstleistung vom Rohstoff/Einkauf bis zum Kunden durchläuft und auf denen jeweils Wert hinzugefügt wird. Sie unterscheidet Kernprozesse (Beschaffung, Produktion, Absatz) und Unterstützungsprozesse (z. B. IT, Personal, Verwaltung). Für jede Stufe kann geprüft werden, wie viel Wertschöpfung sie beiträgt und ob sie selbst erbracht oder fremdvergeben werden soll. Zwei Kriterien für die Make-or-Buy-Entscheidung (zwei genügen): 1. Kostenvergleich: Sind die Kosten der Eigenleistung (Personal, Ausbildung, Infrastruktur) höher oder niedriger als der Einkaufspreis der Fremdleistung? 2. Strategische Bedeutung/Kernkompetenz: Kernleistungen mit wettbewerbsrelevantem Know-how sollten im Haus bleiben, Standardleistungen können ausgelagert werden. Weitere mögliche Kriterien: Qualität und Verfügbarkeit des Dienstleisters, Abhängigkeitsrisiko, Datenschutz/Vertraulichkeit, eigene Kapazitäten.",
+   "punkteliste": {
+    "punkte": [
+     {
+      "id": "p1",
+      "text": "Wertschöpfungskette: Stufen, auf denen Wert hinzugefügt wird",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Stufen",
+        "Tätigkeiten",
+        "Wert hinzugefügt",
+        "Wertzuwachs",
+        "Rohstoff",
+        "Schritte",
+        "Schritt für Schritt",
+        "Arbeitsschritte",
+        "Stationen",
+        "wertvoller",
+        "Wertsteigerung",
+        "Aktivitäten",
+        "Wert dazu",
+        "Wert dazukommt",
+        "Wert hinzukommt",
+        "Wert steigt",
+        "Wert entsteht",
+        "an Wert",
+        "mehr wert"
+       ]
+      ]
+     },
+     {
+      "id": "p2",
+      "text": "vom Einkauf bis zum Kunden bzw. Kern- und Unterstützungsprozesse",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Kernprozesse",
+        "Unterstützungsprozesse",
+        "Primärprozesse",
+        "Sekundärprozesse",
+        "Kernprozess",
+        "primäre Aktivitäten",
+        "unterstützende Aktivitäten",
+        "Einkauf Kunde",
+        "Beschaffung Kunde",
+        "Beschaffung Absatz",
+        "Einkauf Verkauf",
+        "Rohstoff Kunde",
+        "Rohstoff Endprodukt",
+        "Lieferant Kunde",
+        "bis zum Kunden",
+        "bis zum Endkunden",
+        "bis zum Verkauf",
+        "fertigen Produkt",
+        "fertiges Produkt",
+        "Endprodukt",
+        "Herstellung Verkauf",
+        "Produktion Verkauf",
+        "Produktion Vertrieb",
+        "Einkauf Vertrieb"
+       ]
+      ]
+     },
+     {
+      "id": "p3",
+      "text": "erstes Kriterium (z. B. Kostenvergleich)",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Kosten",
+        "Kostenvergleich",
+        "günstiger",
+        "Einkaufspreis",
+        "wirtschaftlich",
+        "Kernkompetenz Qualität",
+        "Kernkompetenz Abhängigkeit",
+        "Kernkompetenz Datenschutz",
+        "Kernkompetenz Kapazität",
+        "Kernkompetenz Verfügbarkeit",
+        "Know-how Qualität",
+        "Know-how Abhängigkeit",
+        "Know-how Datenschutz",
+        "Know-how Kapazität",
+        "Know-how Verfügbarkeit",
+        "Kerngeschäft Qualität",
+        "Kerngeschäft Abhängigkeit",
+        "Kerngeschäft Datenschutz",
+        "Kerngeschäft Kapazität",
+        "Kerngeschäft Verfügbarkeit",
+        "strategisch Qualität",
+        "strategisch Abhängigkeit",
+        "strategisch Datenschutz",
+        "strategisch Kapazität",
+        "strategisch Verfügbarkeit",
+        "Qualität Abhängigkeit",
+        "Qualität Datenschutz",
+        "Qualität Kapazität",
+        "Qualität Verfügbarkeit",
+        "Abhängigkeit Datenschutz",
+        "Abhängigkeit Kapazität",
+        "Abhängigkeit Verfügbarkeit",
+        "Datenschutz Kapazität",
+        "Datenschutz Verfügbarkeit",
+        "Kapazität Verfügbarkeit",
+        "billiger",
+        "teurer",
+        "Preis",
+        "Wirtschaftlichkeit",
+        "kostengünstiger",
+        "Fachwissen Sicherheit",
+        "Fachwissen Datenschutz",
+        "Fachwissen Qualität",
+        "Fachwissen Kapazität",
+        "Fachwissen Abhängigkeit",
+        "Know-how Sicherheit",
+        "Kernkompetenz Sicherheit",
+        "Kerngeschäft Personal",
+        "Kernkompetenz Personal",
+        "Fachwissen Personal",
+        "Kerngeschäft Fachkräfte"
+       ]
+      ]
+     },
+     {
+      "id": "p4",
+      "text": "zweites Kriterium (Kernkompetenz, Qualität, Abhängigkeit, Datenschutz, Kapazität)",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Kernkompetenz",
+        "strategisch",
+        "Know-how",
+        "Kerngeschäft",
+        "Qualität",
+        "Abhängigkeit",
+        "Datenschutz",
+        "Kapazität",
+        "Verfügbarkeit",
+        "Fachwissen",
+        "eigenes Personal",
+        "Fachpersonal",
+        "genug Personal",
+        "Fachkräfte",
+        "genug Leute",
+        "Sicherheit",
+        "sensible Daten",
+        "Kontrolle",
+        "Kernaufgabe",
+        "Kernaufgaben",
+        "Erfahrung",
+        "Kompetenz",
+        "Expertise",
+        "Flexibilität",
+        "Kapazitäten",
+        "abhängig",
+        "Wissen im Haus",
+        "selbst können"
+       ]
+      ]
+     }
+    ]
+   },
+   "erklaerungKurz": "Die Wertschöpfungskette beschreibt alle wertsteigernden Stufen von der Beschaffung bis zum Kunden (primäre und unterstützende Aktivitäten). Make-or-Buy-Kriterien: u. a. Kostenvergleich, Kernkompetenz, Qualität, Abhängigkeit, Datenschutz.",
+   "erklaerungLang": "In der AP1 wird die Wertschöpfungskette meist kaufmännisch gefragt.\n• Welche Stufen durchläuft eine Leistung?\n• Wo entsteht der Mehrwert?\n• Welche Stufen lohnen sich als Eigenleistung?\nMerke: Eine gute Antwort definiert den Begriff, trennt Kern- und Unterstützungsprozesse und verbindet ihn mit der Make-or-Buy-Entscheidung.",
+   "tipp": "Verfolge ein Produkt auf seinem Weg durch den Betrieb: Was geschieht dabei mit ihm? Für die Kriterien: Was fragst du dich vor jeder Auslagerung?",
+   "schluesselbegriffe": {
+    "pflicht": [
+     "Wertschöpfungskette",
+     [
+      "Kosten",
+      "günstiger",
+      "wirtschaftlich",
+      "Kernkompetenz",
+      "Kerngeschäft",
+      "Know-how",
+      "Qualität",
+      "Abhängigkeit",
+      "Datenschutz",
+      "Kapazität"
+     ]
+    ],
+    "kuer": [
+     "Make-or-Buy",
+     "Eigenleistung",
+     "Fremdleistung"
+    ]
+   }
+  },
+  "E38": {
+   "pruefungsteil": "AP2",
+   "wichtigkeit": {
+    "ap1": 0,
+    "ap2": 3,
+    "grund": "ZPA 2024: T2-WiSo-01.01/01.03"
+   },
+   "modul": "M08",
+   "thema": "Rechte & Pflichten",
+   "gebiet": "B3",
+   "typ": "freitext",
+   "schwierigkeit": 4,
+   "frage": "Eine Auszubildende zur Fachinformatikerin der Halstenbeker Systemhaus GmbH soll regelmäßig allein Pakete ausliefern (ausbildungsfremde Tätigkeit). Wie ist die Rechtslage? An wen kann sie sich wenden?",
+   "musterloesung": "Diese Tätigkeit ist unzulässig. Nach § 14 Abs. 3 BBiG dürfen dem Auszubildenden nur Verrichtungen übertragen werden, die dem Ausbildungszweck dienen und seinen Kräften angemessen sind. Ausbildungsfremde Tätigkeiten, die dem Ausbildungszweck nicht dienen (wie Paketauslieferung in einem IT-Systemhaus), sind nicht zulässig. Der Betrieb muss eine geordnete Berufsausbildung durchführen. Die Auszubildende kann sich an folgende Ansprechpartner wenden: (1) den Ausbilder oder die Betriebsleitung im Betrieb, (2) die Jugend- und Auszubildendenvertretung (JAV) oder den Betriebsrat, falls vorhanden, (3) die Ausbildungsberatung ihrer zuständigen Industrie- und Handelskammer, die als zuständige Stelle die Ausbildung überwacht (§ 76 BBiG). Die JAV und die IHK können vermittelnd eingreifen.",
+   "erklaerungKurz": "Ausbildungsfremde Tätigkeiten verstoßen gegen § 14 BBiG. Ansprechpartner sind der Ausbilder, die JAV und die IHK-Ausbildungsberatung.",
+   "erklaerungLang": "Ausbildungsfremde Tätigkeiten sind unzulässig – das ist ein Verstoß gegen § 14 BBiG.\n• Ausbildungsbetriebe sind rechtlich verpflichtet, ihre Auszubildenden fachgerecht auszubilden (BBiG = Berufsbildungsgesetz).\n• Tätigkeiten, die nicht zum Ausbildungsberuf gehören und nicht dem Lernzweck dienen, sind unzulässig.\n• Beschwerdeweg intern: über den Ausbilder.\n• Beschwerdeweg über betriebliche Gremien: JAV oder Betriebsrat (JAV = Jugend- und Auszubildendenvertretung).\n• Beschwerdeweg extern: über die IHK-Ausbildungsberatung; die IHK kann den Betrieb überprüfen, im Extremfall kann die zuständige Behörde ihm das Ausbilden untersagen (§ 33 BBiG) (IHK = Industrie- und Handelskammer).\nMerke: Das schützt die Ausbildungsqualität.",
+   "tipp": "Vergleiche die Aufgabe mit dem Ziel der Ausbildung. Welches Gesetz regelt das? Überlege dann, wer innerhalb und wer außerhalb des Betriebs helfen kann.",
+   "schluesselbegriffe": {
+    "pflicht": [
+     [
+      "unzulässig",
+      "nicht zulässig",
+      "nicht erlaubt",
+      "nicht gestattet",
+      "nicht rechtens",
+      "nicht okay",
+      "nicht in Ordnung",
+      "nicht rechtmäßig",
+      "rechtswidrig",
+      "verboten",
+      "darf nicht",
+      "dürfen nicht",
+      "darf sie nicht",
+      "darf der Betrieb nicht",
+      "darf die Firma nicht",
+      "darf man nicht",
+      "darf ihr nicht",
+      "nicht verlangen",
+      "nicht verlangt werden",
+      "muss sie nicht",
+      "nicht machen müssen",
+      "darf ablehnen",
+      "darf sie ablehnen",
+      "kann ablehnen",
+      "kann sie ablehnen",
+      "verweigern",
+      "Verstoß",
+      "verstößt",
+      "muss das nicht machen",
+      "muss das nicht tun"
+     ],
+     [
+      "§ 14",
+      "Ausbildungszweck",
+      "Ausbildungsziel",
+      "Ausbildungsplan",
+      "Ausbildungsrahmenplan",
+      "Ausbildungsordnung",
+      "Ausbildungsinhalt",
+      "Ausbildungsinhalte",
+      "nicht zur Ausbildung",
+      "nicht zu ihrer Ausbildung",
+      "nicht zum Beruf",
+      "nicht zum Ausbildungsberuf",
+      "gehört nicht zur",
+      "dient nicht der",
+      "der Ausbildung dienen",
+      "der Ausbildung dient",
+      "dem Lernen dienen",
+      "Ausbildung etwas zu tun",
+      "zum Lernen da",
+      "Ausbildung zu tun",
+      "Beruf zu tun",
+      "Lerneffekt",
+      "Beruf lernen",
+      "zur Ausbildung passen",
+      "zur Ausbildung passt",
+      "Ausbildung passen",
+      "billige Arbeitskraft",
+      "keine Ausbildungsinhalte"
+     ],
+     [
+      "IHK",
+      "Industrie- und Handelskammer",
+      "Handelskammer",
+      "Kammer",
+      "Betriebsrat",
+      "JAV",
+      "Jugend- und Auszubildendenvertretung",
+      "Jugendvertretung",
+      "Ausbilderin",
+      "Ausbildungsberater",
+      "Ausbildungsberaterin",
+      "Ausbildungsberatung",
+      "Gewerkschaft",
+      "Ausbildungsleitung",
+      "Ausbildungsleiter",
+      "Berufsschullehrer"
+     ]
+    ],
+    "kuer": [
+     "BBiG",
+     "Schlichtungsausschuss",
+     "angemessen",
+     "Verrichtungen",
+     "Weisung"
+    ]
+   }
+  },
+  "E39": {
+   "pruefungsteil": "AP1",
+   "wichtigkeit": {
+    "ap1": 3,
+    "ap2": 1,
+    "grund": "ZPA 2024: T1-03.03 Hardwareplanung"
+   },
+   "modul": "M03",
+   "thema": "Hardware-Komponenten",
+   "gebiet": "A2",
+   "tipp": "Prüfe jede Komponente beider Systeme gegen jede Anforderung, erst danach den Preis. Begründe deine Wahl mit beidem.",
+   "typ": "erklaeren",
+   "schwierigkeit": 3,
+   "frage": "Aufgabe 4 – Hardwareplanung und Leistungsbewertung (12 Punkte)\nEin Unternehmen möchte einen neuen Arbeitsplatz für einen Mitarbeiter der CAD- und 3D-Konstruktionsabteilung beschaffen. Das Budget beträgt 1.600 Euro.\nMindestanforderungen:\n• Verarbeitung großer CAD-Modelle\n• gleichzeitiger Betrieb mehrerer Anwendungen\n• flüssige 3D-Darstellung\n• schnelle Ladezeiten\n• Nutzung von zwei hochauflösenden Monitoren\n\nKomponente: System A | System B\nCPU: 6 Kerne / 12 Threads | 12 Kerne / 24 Threads\nRAM: 16 GB DDR4 | 32 GB DDR5\nSSD: 1 TB SATA | 1 TB NVMe\nGPU: 4 GB VRAM | 12 GB VRAM\nNetzteil: 400 Watt | 750 Watt\nPreis: 950 Euro | 1.850 Euro\n\n4.1 (4 Punkte: Bewertung A, Bewertung B, Entscheidung und Begründung je 1 Punkt)\nBewerten Sie beide Systeme anhand der Anforderungen und des Budgets. Treffen Sie eine begründete Kaufentscheidung.",
+   "musterloesung": "Erwartete Aussagen (je 1 Punkt):\n• Bewertung System A: liegt mit 950 Euro im Budget, erfüllt die Mindestanforderungen aber nicht – 16 GB RAM reichen für große CAD-Modelle und mehrere Anwendungen gleichzeitig kaum (Auslagerung), 4 GB VRAM sind für flüssige 3D-Darstellung auf zwei hochauflösenden Monitoren zu knapp, die SATA-SSD bremst die Ladezeiten.\n• Bewertung System B: erfüllt alle Anforderungen – 12 Kerne / 24 Threads für parallele Anwendungen, 32 GB DDR5 für große Modelle, NVMe-SSD für kurze Ladezeiten, 12 GB VRAM für 3D und zwei Monitore, 750-Watt-Netzteil mit Reserve –, überschreitet das Budget aber um 250 Euro (1.850 statt 1.600 Euro).\n• Entscheidung: System B, die Mehrkosten von 250 Euro bei der Geschäftsführung begründet freigeben lassen (Budgeterhöhung).\n• Begründung: Mindestanforderungen sind Musskriterien. System A wäre eine Fehlinvestition (Engpässe bei RAM, VRAM und Datenträger, baldige Aufrüstung oder Ersatz); 250 Euro (rund 16 %) sind gering gegenüber dem Produktivitätsverlust eines langsamen CAD-Arbeitsplatzes.\nEbenfalls vertretbar, wenn begründet: kein System unverändert kaufen, sondern ein angepasstes Angebot im Budget (z. B. 32 GB RAM, NVMe, Grafikkarte mit mehr VRAM). Gewertet wird die Begründung mit Anforderungen UND Budget.",
+   "punkteliste": {
+    "punkte": [
+     {
+      "id": "p1",
+      "text": "System A erfüllt die Anforderungen nicht (RAM, VRAM, SATA-SSD)",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "16 GB",
+        "4 GB",
+        "VRAM",
+        "zu knapp",
+        "erfüllt nicht",
+        "Engpass",
+        "viel zu schwach",
+        "zu schwach",
+        "A schwach",
+        "A zu langsam",
+        "zu wenig RAM",
+        "zu wenig Arbeitsspeicher",
+        "zu wenig Speicher",
+        "zu wenig Leistung",
+        "zu wenig Grafikspeicher",
+        "packt nicht",
+        "packt das nicht",
+        "schafft nicht",
+        "schafft das nicht",
+        "A ungeeignet",
+        "genügt nicht",
+        "A zu knapp",
+        "schwache Grafikkarte",
+        "A ruckelt",
+        "A überfordert",
+        "unterdimensioniert",
+        "reicht nicht",
+        "reichen nicht",
+        "nicht ausreichend",
+        "nicht geeignet",
+        "Anforderungen nicht",
+        "Modelle nicht",
+        "CAD nicht",
+        "A schafft kaum",
+        "für CAD zu wenig",
+        "zu lahm",
+        "wird langsam CAD",
+        "Speicher schnell voll"
+       ]
+      ]
+     },
+     {
+      "id": "p2",
+      "text": "System B erfüllt die Anforderungen, überschreitet aber das Budget",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "1.850",
+        "250 Euro",
+        "250 €",
+        "Budget überschritten",
+        "über dem Budget",
+        "überschreitet",
+        "Mehrkosten",
+        "32 GB",
+        "B zu teuer",
+        "aber zu teuer",
+        "B kann alles",
+        "teurer als erlaubt",
+        "mehr als erlaubt",
+        "mehr als Budget",
+        "über Budget",
+        "Budget überschreiten",
+        "sprengt Budget",
+        "sprengt das Budget",
+        "Euro drüber",
+        "Euro darüber",
+        "Euro zu viel",
+        "Euro mehr",
+        "B genug Leistung",
+        "schnell genug kostet mehr",
+        "B erfüllt alles",
+        "B erfüllt alle",
+        "B schafft alles",
+        "kostet mehr als",
+        "außerhalb Budget"
+       ]
+      ]
+     },
+     {
+      "id": "p3",
+      "text": "Entscheidung: System B, Mehrkosten freigeben lassen",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Budgeterhöhung",
+        "freigeben",
+        "Freigabe",
+        "nehme B",
+        "B nehmen",
+        "B kaufen",
+        "kaufe B",
+        "B empfehlen",
+        "B wählen",
+        "Kaufen zweiten",
+        "nehme zweiten",
+        "zweite System nehmen",
+        "zweiten PC nehmen",
+        "Aufpreis genehmigen",
+        "genehmigen",
+        "genehmigt",
+        "Chef mehr Geld",
+        "nach mehr Geld fragen",
+        "mehr Geld bitten",
+        "Budget erhöhen",
+        "Budget aufstocken",
+        "Budget anpassen",
+        "Budget nachverhandeln",
+        "angepasstes Angebot",
+        "Wahl B",
+        "Wahl fällt B",
+        "Chef genehmigen",
+        "Zustimmung vom Chef"
+       ]
+      ]
+     },
+     {
+      "id": "p4",
+      "text": "Begründung mit Anforderungen und Budget",
+      "punkte": 1,
+      "begriffe": [
+       [
+        "Mindestanforderungen",
+        "Anforderungen",
+        "Fehlinvestition",
+        "Produktivität",
+        "Muss-Kriterien",
+        "vernünftig arbeiten",
+        "flüssig arbeiten",
+        "gut arbeiten",
+        "ordentlich arbeiten",
+        "schneller arbeiten",
+        "bald austauschen",
+        "bald wieder austauschen",
+        "bald ersetzen",
+        "bald neu kaufen",
+        "bald aufrüsten",
+        "später aufrüsten",
+        "bald veraltet",
+        "zweimal kaufen",
+        "doppelt kaufen",
+        "zukunftssicher",
+        "langfristig günstiger",
+        "langfristig besser",
+        "lohnt sich langfristig",
+        "rausgeschmissenes Geld",
+        "Geld verschwendet",
+        "Fehlkauf",
+        "verliert Arbeitszeit",
+        "spart Arbeitszeit",
+        "unproduktiv",
+        "nicht vernünftig"
+       ]
+      ]
+     }
+    ]
+   },
+   "erklaerungKurz": "System A ist günstig, erfüllt aber die CAD-Anforderungen nicht (RAM, VRAM, SATA); System B erfüllt sie, liegt aber 250 Euro über dem Budget – begründete Entscheidung: B mit Budgetfreigabe.",
+   "erklaerungLang": "Bewertet wird in zwei Schritten: erst die Mindestanforderungen, dann das Budget.\n• System A: im Budget, aber 16 GB RAM, 4 GB VRAM und SATA-SSD sind für große CAD-Modelle und zwei hochauflösende Monitore zu schwach.\n• System B: erfüllt jede Anforderung, kostet aber 250 Euro mehr als vorgesehen.\n• Eine Entscheidung zählt nur mit Begründung – B mit Budgetfreigabe oder ein angepasstes Angebot im Budget.\nMerke: Erst Anforderungen, dann Budget – ein billiges System, das die Anforderungen verfehlt, ist eine Fehlinvestition.",
+   "schluesselbegriffe": {
+    "pflicht": [
+     [
+      "Budget",
+      "1.600",
+      "Mehrkosten",
+      "250 Euro",
+      "250 €"
+     ],
+     [
+      "Arbeitsspeicher",
+      "RAM",
+      "32 GB",
+      "16 GB"
+     ],
+     [
+      "Grafikspeicher",
+      "VRAM",
+      "Grafikkarte",
+      "GPU"
+     ],
+     [
+      "Anforderungen",
+      "Mindestanforderungen",
+      "Anforderung"
+     ]
+    ],
+    "kuer": [
+     "NVMe",
+     "Threads",
+     "Fehlinvestition",
+     "Budgeterhöhung"
+    ]
+   }
+  },
+  "E40": {
+   "pruefungsteil": "AP2",
+   "wichtigkeit": {
+    "ap1": 0,
+    "ap2": 2,
+    "grund": "nicht im Katalog: Kaufmannseigenschaft"
+   },
+   "modul": "M08",
+   "thema": "Kaufmannseigenschaft",
+   "gebiet": "B3",
+   "typ": "mc",
+   "schwierigkeit": 1,
+   "frage": "Nach § 1 HGB ist eine Person Istkaufmann, wenn sie:",
+   "optionen": [
+    "ein Handelsgewerbe betreibt, das nach Art und Umfang einen kaufmännischen Geschäftsbetrieb erfordert",
+    "sich freiwillig in das Handelsregister eintragen lässt und die Kammerbeiträge vollständig entrichtet hat",
+    "als Einzelunternehmer ein Gewerbe, gleich welcher Art und welchen Umfangs, beim Gewerbeamt angemeldet hat",
+    "eine Berechtigung der Handwerkskammer besitzt und in die Handwerksrolle eingetragen ist"
+   ],
+   "loesungIndex": 0,
+   "distraktorErklaerungen": [
+    "",
+    "Die freiwillige Eintragung macht ein Kleingewerbe zum Kannkaufmann (§ 2 HGB). Istkaufmann ist man auch ohne Eintrag.",
+    "Einzelunternehmer sind nicht automatisch Kaufleute — das kommt auf die Art des Gewerbes an.",
+    "Handwerkskammer-Berechtigung ist etwas anderes; Handwerker können Kaufleute sein, müssen aber nicht."
+   ],
+   "erklaerungKurz": "Ein Istkaufmann ist, wer kraft seines Handelsgewerbes einen kaufmännischen Betrieb führt (§ 1 HGB).",
+   "erklaerungLang": "Nach § 1 HGB ist Istkaufmann, wer ein Handelsgewerbe betreibt und dieses nach Art und Umfang einen kaufmännischen Geschäftsbetrieb erfordert. Es ist eine reine Tatsachenfrage, die unabhängig von einer Registereintragung besteht (wobei Kaufleute meist auch eintragen lassen)."
+  }
+ },
+ "aufloesung": "RTAxCU0wNi00MDIJRkVITEVSOiBaMDU0OiBMw7ZzdW5nIHN0aW1tdCwgRnJhZ2Ugd2FyIGJlaW0gU3RhbmRvcnQgbWVocmRldXRpZwpFMDIJTTAxLTczMwlndXQKRTAzCU0wNy03MDMJZ3V0CkUwNAlNMDQtOTg1CUZFSExFUjogWjAxMzogQW5nZXplaWd0ZSBMw7ZzdW5nIHN1Y2h0ZSBrbGVpbiDigJ5lcnJvcuKAnCB1bmQgaMOkdHRlIEVSUk9SIG5pY2h0IGdlZnVuZGVuOyBncmVwIC1pIGVyZ8Okbnp0CkUwNQlNMDgtMzQ1CWd1dApFMDYJTTAzLTg0MwlndXQKRTA3CU0wMi0yMDcJRkVITEVSOiBaMDI2OiBMw7ZzdW5nIHN0aW1tdDsg4oCeTMO2c3VuZ3NhbnNhdHrigJwsIOKAnlRhZ2Vzb3JkbnVuZ+KAnCwg4oCeQW5nZWJvdHN2YXJpYW50ZW7igJwgdS4gYS4gd3VyZGVuIGFiZ2VsZWhudCwgesOkaGxlbiBqZXR6dApFMDgJTTAxLTEwOQlndXQKRTA5CU0wNC0wMTIJRkVITEVSOiBaMDA5OiBFcmdlYm5pcyAxMiBzdGltbXQ7IEJld2VydHVuZyBsZWhudGUgcmljaHRpZ2UgVGFiZWxsZW4gYWIgdW5kIG5haG0gZGVuIEZyYWdldGV4dCBhbgpFMTAJTTAyLTExNglndXQKRTExCU0wNi05OTgJRkVITEVSOiBaMDU3OiBMw7ZzdW5nIHN0aW1tdDsgVlBOLCAyRkEsIFJlY2h0ZWtvbnplcHQgdW5kIFN0cm9tZ2VuZXJhdG9yIHd1cmRlbiBhYmdlbGVobnQKRTEyCU0wNS0zMTEJZ3V0CkUxMwlNMDItOTg0CWd1dApFMTQJTTA0LTExNAlGRUhMRVI6IFowMTA6IEdld8OkaHJsZWlzdHVuZyB1bmQgSGFmdHVuZyAoS3VycyA0LjMpIHrDpGhsZW4gamV0enQ7IEzDtnN1bmcgc3RpbW10CkUxNQlNMDctMzAyCUZFSExFUjogWjAxNjogTmljaHQgdmVybGFuZ3RlIEFiZ3Jlbnp1bmcgenUgV2Vyay0gdW5kIEthdWZ2ZXJ0cmFnIGdlc3RyaWNoZW47IEzDtnN1bmcgc3RpbW10CkUxNglNMDQtMTI5CUZFSExFUjogWjA0NTogTMO2c3VuZyBzdGltbXQsIE9wdGlvbmVuIG5hbm50ZW4gaWhyZW4gQXVzc2NobHVzc2dydW5kIHNlbGJzdApFMTcJTTAyLTkwMglndXQKRTE4CU0wOC02MTIJRkVITEVSOiBaMDY0OiBMw7ZzdW5nIHN0aW1tdDsgRXJrbMOkcnVuZyBuYW5udGUg4oCeVm9sbHplaXR1bnRlcnJpY2h04oCcIGRlciBCZXJ1ZnNzY2h1bGUsIHJpY2h0aWcgc2luZCBlaW56ZWxuZSBXb2NoZW50YWdlIG9kZXIgQmxvY2sKRTE5CU0wMy0yMjYJZ3V0CkUyMAlNMDgtMzY1CUZFSExFUjogWjAxODogTMO2c3VuZyBzdGltbXQ7IOKAnktsYXVzZWwgd2llIGZyZWlibGVpYmVuZOKAnCB1bmQg4oCebm9jaCBuYWNoIEphaHJlbiBhbm5laG1lbuKAnCB6w6RobGVuIGpldHp0CkUyMQlNMDYtMTE0CUZFSExFUjogWjAxNDogRGFzIFdvcnQgYXVzIGRlciBGcmFnZSBicmluZ3Qga2VpbmVuIFB1bmt0IG1laHIsIGRpZSBVbXNjaHJlaWJ1bmcgc2Nob24KRTIyCU0wNC0wMzAJRkVITEVSOiBaMDQzOiBMw7ZzdW5nIHN0aW1tdDsg4oCeQWJncmVuenVuZ+KAnCwg4oCeTmljaHQtWmllbGXigJwsIOKAnlBmbGljaHRhbmZvcmRlcnVuZ2Vu4oCcIHVuZCDigJ5LLi1vLi1Lcml0ZXJpZW7igJwgd3VyZGVuIGFiZ2VsZWhudCwgesOkaGxlbiBqZXR6dApFMjMJTTA2LTAxNwlGRUhMRVI6IFowMTQ6IFp3ZWkgb3JnYW5pc2F0b3Jpc2NoZSBNYcOfbmFobWVuIHrDpGhsZW4gamV0enQgdm9sbCwg4oCecmVnZWxtw6TDn2ln4oCcIHrDpGhsdCBuaWNodCBtZWhyIGFscyBSZWdlbApFMjQJTTA1LTcwNAlndXQKRTI1CU0wOC0zNjQJRkVITEVSOiBaMDE4OiBMw7ZzdW5nIHN0aW1tdDsg4oCed2lsbCBudXIgZWluIEFuZ2Vib3QgZWluaG9sZW7igJwgesOkaGx0IGpldHp0IGFscyBLYXVmaW50ZXJlc3NlIHVuZCBBbmdlYm90CkUyNglNMDMtNzczCWd1dApFMjcJTTAzLTQ2MQlGRUhMRVI6IFowMzM6IEzDtnN1bmcgc3RpbW10LCBXb3J0dGVpbGUgZGVyIEzDtnN1bmcgc3RhbmRlbiBpbSBGcmFnZXRleHQKRTI4CU0wNi05OTQJRkVITEVSOiBaMDU3OiAxLDE2IFRCIHN0aW1tdDsgV29jaGUgaW4gZWluZXIgWmVpbGUgZ2VyZWNobmV0IHZlcmxvciBlaW5lbiBQdW5rdApFMjkJTTAzLTAzNAlndXQKRTMwCU0wNi0wMjAJRkVITEVSOiBaMDE0OiBGcmlzdCDigJ4zIE1vbmF0ZeKAnCBvZGVyIOKAnjYgTW9uYXRl4oCcIGJla2FtIFB1bmt0ZSwgamV0enQgbnVyIG5vY2ggZWluIE1vbmF0CkUzMQlNMDQtMTE4CWd1dApFMzIJTTA2LTAzOAlndXQKRTMzCU0wNy00MTcJZ3V0CkUzNAlNMDgtMzM5CUZFSExFUjogWjAxODogTMO2c3VuZyBzdGltbXQ7IGRpZSBmYWxzY2hlIEFudHdvcnQg4oCeaGFmdGV0IG51ciBtaXQgZGVtIEdlc2Now6RmdHN2ZXJtw7ZnZW7igJwgYmVrYW0gdGVpbHdlaXNlLCBqZXR6dCBuaWNodCBtZWhyCkUzNQlNMDgtMzIyCWd1dApFMzYJTTA4LTYxMAlGRUhMRVI6IFowMTg6IFZlcmfDvHR1bmcgdW5kIFpldWduaXMgYnJhY2h0ZW4ga2VpbmUgUHVua3RlOyBmcmVpZXIgQXJiZWl0c3RhZyB2b3IgZGVyIHNjaHJpZnRsaWNoZW4gUHLDvGZ1bmcgZmVobHRlCkUzNwlNMDMtNzQzCWd1dApFMzgJTTA4LTAxNAlndXQKRTM5CU0wMy02MTcJRkVITEVSOiBaMDA4OiBFbnRzY2hlaWR1bmcg4oCeSWNoIGVudHNjaGVpZGUgbWljaCBmw7xyIFN5c3RlbSBC4oCcIHdpcmQgamV0enQgZXJrYW5udDsgTMO2c3VuZyBzdGltbXQKRTQwCU0wOC0zMjEJZ3V0"
+}

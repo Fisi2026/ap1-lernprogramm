@@ -1,0 +1,284 @@
+{
+ "M03-845": {
+  "blind": "Access ein VLAN ungetaggt; Trunk mehrere VLANs; Tag 4 Byte mit 12-Bit-ID; nativ ungetaggt auf dem Trunk; SVI Gateway je VLAN",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-855": {
+  "blind": "4 Byte; 12 Bit; 4094",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-900": {
+  "blind": "Option 1: Container teilen sich den Kernel des Hosts",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der Container startet auf dem Kernel des Hosts, die VM bringt ein vollständiges Gastsystem mit.",
+   "Falsch: Es gibt auch Windows-Container und Linux in virtuellen Maschinen.",
+   "Falsch: Der Hypervisor gehört zur virtuellen Maschine, Docker zum Container.",
+   "Falsch: Ein Container verliert ohne Volume seine Daten eher als eine VM mit virtueller Festplatte."
+  ],
+  "grund": ""
+ },
+ "M03-909": {
+  "blind": "Schritt 1: 100 m überschritten; Schritt 2: Zwischenverteiler mit Switch oder LWL",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-930": {
+  "blind": "wahr, wahr, falsch, wahr",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-931": {
+  "blind": "wahr, wahr, falsch, wahr",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-932": {
+  "blind": "IP L3; TCP L4; HTTP L7; UDP L4; DNS L7",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-960": {
+  "blind": "Anwendung, Transport, Internet, Netzzugang",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-972": {
+  "blind": "Bitübertragungsschicht",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-974": {
+  "blind": "Glasfaser (LWL)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-975": {
+  "blind": "SSD",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-976": {
+  "blind": "RAM",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-977": {
+  "blind": "Firewall",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-990": {
+  "blind": "1 Primär-, 2 Sekundär-, 3 Tertiärbereich",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-991": {
+  "blind": "Anschlussdose, Patchpanel, Switch",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-022": {
+  "blind": "Option 1: Nutzungsrecht, Urheberrecht bleibt",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der Kunde bekommt nur die Erlaubnis zur Nutzung im vereinbarten Umfang.",
+   "Falsch: Das Urheberrecht lässt sich in Deutschland unter Lebenden nicht übertragen.",
+   "Falsch: Bei proprietärer Software bleibt der Quellcode beim Hersteller, eine Herausgabepflicht gibt es nicht.",
+   "Falsch: Weiterverkauf der eigenen Lizenz ist möglich, beliebiges Vervielfältigen aber nicht."
+  ],
+  "grund": ""
+ },
+ "M04-024": {
+  "blind": "Option 1: von Hand mit Wertetabelle",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Man verfolgt die Variablenwerte ohne Rechner Schritt für Schritt in einer Tabelle.",
+   "Falsch: Das wäre ein automatischer Test in der Entwicklungsumgebung, also mit Rechner.",
+   "Falsch: Das ist die Abnahme am Ende des Projekts.",
+   "Falsch: Das betrifft den Arbeitsschutz und hat nur das Wort Schreibtisch gemeinsam."
+  ],
+  "grund": ""
+ },
+ "M04-026": {
+  "blind": "First: annehmen und Standardfälle; Second: tiefere Fachkenntnis; Third: Produktfehler",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-028": {
+  "blind": "Muss, Kann, Abgrenzung, Muss, Kann, Abgrenzung",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-029": {
+  "blind": "Bedarf, Lastenheft, Pflichtenheft, Freigabe, Umsetzung, Abnahme",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-035": {
+  "blind": "Wer: Authentifizierung; Rechte: Autorisierung; Aufzeichnen: Accounting, je zweimal",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-038": {
+  "blind": "Optionen 1, 2, 3",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Das Drucken des Bons ist eine Tätigkeit des Systems.",
+   "Richtig: Das automatische Ausbuchen aus dem Lager ist eine Funktion.",
+   "Richtig: Der Kassenabschluss ist ein Ergebnis, das das System liefern soll.",
+   "Falsch: Zwei Sekunden sind eine Vorgabe zur Antwortzeit.",
+   "Falsch: 99,5 % beschreiben die Verfügbarkeit.",
+   "Falsch: Kurze Einweisung beschreibt, wie leicht das System zu bedienen ist."
+  ],
+  "grund": ""
+ },
+ "M04-108": {
+  "blind": "int Ganzzahlen; float Kommazahlen; boolean true/false; char einzelne Zeichen; string Text",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-128": {
+  "blind": "Option 1: boolean",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Zwei Zustände entsprechen genau true und false.",
+   "Falsch: Nachkommastellen braucht eine Ja-Nein-Angabe nicht.",
+   "Falsch: Ein Zeichen wie J ginge, ließe aber auch jedes andere Zeichen zu.",
+   "Falsch: Text beliebiger Länge ist für zwei Zustände unnötig und fehleranfällig."
+  ],
+  "grund": ""
+ },
+ "M04-130": {
+  "blind": "Option 1: Raute",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Die Frage nach dem Kontostand führt in zwei Zweige, dafür steht die Raute.",
+   "Falsch: Das Rechteck hat nur einen Ausgang und steht für eine Tätigkeit.",
+   "Falsch: Hier wird nichts eingelesen oder ausgegeben, sondern verglichen.",
+   "Falsch: Grenzstellen markieren nur Anfang und Ende."
+  ],
+  "grund": ""
+ },
+ "M04-131": {
+  "blind": "Option 1: Rechteck",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Eine Berechnung mit Zuweisung ist eine Operation und kommt ins Rechteck.",
+   "Falsch: Es wird nichts entschieden, also keine Raute.",
+   "Falsch: Die Summe wird berechnet, nicht ein- oder ausgegeben.",
+   "Falsch: Die Rechnung liegt mitten im Ablauf, nicht an Start oder Ende."
+  ],
+  "grund": ""
+ },
+ "M04-132": {
+  "blind": "Option 1: Funktion",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der Bruttopreis kommt als Rückgabewert zurück, das macht die Funktion aus.",
+   "Falsch: Rechnen und Werte übernehmen können beide Arten, der Rückgabewert spricht gegen die Prozedur.",
+   "Falsch: Auch Prozeduren dürfen Parameter haben.",
+   "Falsch: Funktionen geben Werte zurück, die Aussage ist schlicht unwahr."
+  ],
+  "grund": ""
+ },
+ "M04-133": {
+  "blind": "Option 1: Prozedur",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der Lieferschein wird gedruckt, zurück kommt nichts.",
+   "Falsch: Ein Parameter macht ein Unterprogramm noch nicht zur Funktion.",
+   "Falsch: Beschreibt die Prozedur genau verkehrt herum.",
+   "Falsch: Beim Drucken wird hier ausdrücklich kein Wert geliefert."
+  ],
+  "grund": ""
+ },
+ "M04-200": {
+  "blind": "+ public; - private; # protected; ~ package",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-213": {
+  "blind": "Bash Linux/Unix; PowerShell Windows; Python universell; JavaScript Browser",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-216": {
+  "blind": "Linux und Unix; PowerShell; interpretiert",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-217": {
+  "blind": "Compiler übersetzt; Linker bindet; Interpreter führt aus; Debugger hält an",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-222": {
+  "blind": "Option 1: Ablauf gegen Objekte",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: C ordnet nach Abläufen, Java nach Objekten mit Attributen und Methoden.",
+   "Falsch: Beide Beschreibungen sind vertauscht.",
+   "Falsch: Variablen und Datentypen hat auch C.",
+   "Falsch: C wird kompiliert und ist prozedural, das widerlegt den Satz."
+  ],
+  "grund": ""
+ },
+ "M04-224": {
+  "blind": "Option 1: erst VPN, dann RDP",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der Tunnel bringt den Rechner ins Firmennetz, RDP ist von außen nicht sichtbar.",
+   "Falsch: Der offene Port 3389 bleibt Ziel automatischer Anmeldeversuche und von Lücken im Dienst.",
+   "Falsch: Ein Portscan findet den Dienst auch auf einem anderen Port.",
+   "Falsch: Ohne vorherige Anmeldung entsteht eine Sitzung schon für Unbekannte."
+  ],
+  "grund": ""
+ },
+ "M04-225": {
+  "blind": "Optionen 1, 2, 3",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Ohne eingeschalteten Remotedesktop nimmt der PC keine Verbindung an.",
+   "Richtig: Ohne Administratorrechte braucht ihr Konto die Mitgliedschaft in dieser Gruppe.",
+   "Richtig: So wird die Anmeldung geprüft, bevor eine Sitzung entsteht.",
+   "Falsch: Im Ruhezustand ist der PC aus und nicht erreichbar.",
+   "Falsch: Ein offener Port am Router macht den Dienst weltweit angreifbar."
+  ],
+  "grund": ""
+ },
+ "M04-226": {
+  "blind": "3389; SSH; 22",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-227": {
+  "blind": "Option 1: Auftragsverarbeitungsvertrag und Ort der Verarbeitung",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Vertrag und Verarbeitungsort entscheiden, ob Patientendaten dorthin dürfen.",
+   "Falsch: Das Abrechnungsmodell ist eine Kostenfrage.",
+   "Falsch: Weitere Funktionen haben mit Patientendaten nichts zu tun.",
+   "Falsch: Ergebnisse muss immer ein Mensch prüfen, das betrifft die Qualität und nicht die Zulässigkeit."
+  ],
+  "grund": ""
+ },
+ "M04-228": {
+  "blind": "Datenschutz: personenbezogene Daten; Vertraulichkeit: Training; Betriebsart: Cloud oder Haus; Kontrolle: Prüfung",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-230": {
+  "blind": "Option 1: Kurzname in der laufenden Sitzung",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Bis zum Ende der Sitzung führt ll den Befehl ls -l aus.",
+   "Falsch: Zum Umbenennen dient mv, alias berührt keine Dateien.",
+   "Falsch: Eine leere Datei entsteht mit touch.",
+   "Falsch: Beim Setzen wird nichts aufgelistet, und ll ist hier kein Verzeichnis."
+  ],
+  "grund": ""
+ }
+}

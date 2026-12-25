@@ -1,0 +1,551 @@
+{
+ "M01-604": {
+  "blind": "Moderierte Aussprache/Retrospektive, Rollen und Schnittstellen klären, Teamregeln und gemeinsame Ziele vereinbaren.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Moderierte Retrospektive, in der die Konflikte offen angesprochen und sachlich geklärt werden",
+     "Rollen und Verantwortlichkeiten zwischen Entwicklung und Anforderungsmanagement eindeutig festlegen, z. B. mit einer RACI-Matrix",
+     "Gemeinsame Teamregeln für die Zusammenarbeit und Kommunikation vereinbaren"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Sich zusammensetzen und in Ruhe über den Streit reden, wobei jemand Neutrales das Gespräch leitet",
+     "Aufschreiben, wer wofür zuständig ist",
+     "Ein Ziel festlegen, das alle gemeinsam erreichen wollen"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Mediation",
+     "Definition of Done gemeinsam festlegen",
+     "regelmäßige gemeinsame Anforderungsworkshops"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Konfliktgespräch mit Moderator",
+     "Mehr Druck machen",
+     "Abwarten"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Abwarten, bis sich die Konflikte von selbst lösen",
+     "Die Konflikte nicht ansprechen",
+     "Die beiden Gruppen strikt trennen, sodass sie nicht mehr miteinander reden"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Das Team sofort auflösen und neu zusammensetzen",
+     "Den Schuldigen öffentlich benennen",
+     "Den Termindruck erhöhen, damit keine Zeit für Streit bleibt"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Rollen bewusst unklar lassen",
+     "Teamregeln abschaffen",
+     "Ziele nur der Entwicklung vorgeben"
+    ],
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Definition of Done als Maßnahme ist zu speziell für einen Kernpunkt.",
+  "fragetext": 0
+ },
+ "M01-733": {
+  "blind": "Chancen: 24/7-Erreichbarkeit, Entlastung des Supports bei Standardfragen. Risiken: falsche Antworten (Halluzinationen), Datenschutz, Akzeptanz, komplexe Fälle nicht lösbar.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Chance: Rund um die Uhr erreichbar, Gäste und Mitarbeiter erhalten auch nachts sofort Hilfe",
+     "Chance: Entlastung der Support-Mitarbeiter, weil wiederkehrende Standardanfragen wie Passwort-Reset automatisch beantwortet werden",
+     "Risiko: Der Chatbot kann falsche Antworten erfinden (Halluzinationen), die Nutzer für richtig halten",
+     "Risiko: Datenschutz, weil personenbezogene Daten verarbeitet werden und ggf. an externe Anbieter gelangen (DSGVO)"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Man bekommt sofort eine Antwort und muss nicht in der Warteschlange hängen",
+     "Die Kollegen haben mehr Zeit für die schwierigen Probleme",
+     "Bei kniffligen oder ungewöhnlichen Problemen weiß der Computer nicht weiter",
+     "Manche Leute wollen lieber mit einem Menschen sprechen und sind genervt"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Skalierbarkeit: viele Anfragen gleichzeitig",
+     "gleichbleibende Dokumentation: automatische Ticketerfassung",
+     "hoher Einführungs- und Pflegeaufwand der Wissensbasis",
+     "fehlende Empathie bei verärgerten Kunden"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Chance: 24/7 Verfügbarkeit, sofortige Antworten",
+     "Chance: Entlastung der Mitarbeiter von Routinefragen",
+     "Risiko",
+     "Grenze"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Chance: Der Chatbot macht nie Fehler",
+     "Chance: Es braucht kein Personal im Support mehr",
+     "Risiko: Er ist nur zu Bürozeiten erreichbar",
+     "Risiko: Er ist zu schnell"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Chance: Halluzinationen erhöhen die Antwortqualität",
+     "Chance: Datenschutz ist automatisch gewährleistet",
+     "Risiko: Entlastung des Supports",
+     "Risiko: ständige Verfügbarkeit"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Der Chatbot speichert Daten ohne DSGVO, das ist eine Chance",
+     "Er ersetzt den Second-Level vollständig",
+     "Er hat keine Grenzen",
+     "Er lernt ohne Wissensbasis alles selbst richtig"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "Chancen und Risiken vertauscht: bekannte Grenze, die Seite prüft die App nicht.",
+  "fragetext": 0
+ },
+ "M01-773": {
+  "blind": "Aufnehmen (Ticket, Fragen: seit wann, was geändert, Fehlercode), Kategorisieren/Priorisieren, Ursache eingrenzen (Ereignisanzeige, Dump, RAM-Test, Treiber), Lösung umsetzen und testen, dokumentieren und Ticket nach Bestätigung schließen.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "1. Meldung im Ticketsystem aufnehmen und W-Fragen stellen: Seit wann, wie oft, welcher Stoppcode, was wurde geändert? 2. Priorität nach Auswirkung und Dringlichkeit festlegen. 3. Ursache eingrenzen: Ereignisanzeige und Minidump auswerten, Arbeitsspeicher testen, neue Treiber und Updates prüfen. 4. Maßnahme umsetzen, z. B. Treiber zurücksetzen, und testen. 5. Lösung dokumentieren, Rückmeldung des Anwenders einholen und Ticket schließen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Zuerst schreibe ich alles auf, was der Kollege erzählt, und frage nach, was sich gestern geändert hat. Dann schaue ich, wie schlimm es für die Fertigung ist. Danach suche ich die Ursache, indem ich die Protokolle anschaue und Teile nacheinander ausschließe. Dann behebe ich den Fehler und beobachte, ob der Rechner stabil läuft. Am Ende notiere ich, was geholfen hat, frage den Kollegen, ob alles passt, und mache den Fall zu.",
+    "punkte": 0.8
+   },
+   {
+    "art": "richtig",
+    "a": "Ticket anlegen; Informationen sammeln; Hypothesen bilden und prüfen (Temperatur, Festplatte SMART, RAM); Lösung anwenden und verifizieren; Wissensdatenbank-Eintrag und Abschluss.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Ich frage den Anwender, was passiert ist, und starte dann den Rechner neu. Wenn es geht, ist gut.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ticket sofort schließen und dem Mitarbeiter sagen, er soll den Rechner neu starten.",
+    "punkte": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": "Zuerst Windows neu installieren, danach fragen, was das Problem war, ohne etwas zu dokumentieren.",
+    "punkte": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": "Ticket anlegen und direkt schließen, dann die Priorität festlegen, die Ursache raten und die Hardware austauschen ohne Test.",
+    "punkte": 0.6
+   }
+  ],
+  "grund": "Falsche Reihenfolge und Raten mit richtigen Fachwörtern: bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M01-774": {
+  "blind": "Fehlerbilder: kein Strom/kein Lebenszeichen -> Netzkabel/Netzteil prüfen; Piepcodes, kein Bild -> RAM neu einsetzen/Piepcode nachschlagen; 'No boot device' -> Bootreihenfolge/Datenträger prüfen.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "PC reagiert gar nicht: Stromkabel, Steckdose und Netzteilschalter prüfen",
+     "Piepcodes beim POST: Code im Mainboard-Handbuch nachschlagen und RAM-Sitz prüfen",
+     "Meldung No bootable device: Bootreihenfolge im UEFI und Erkennung der SSD prüfen"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Bildschirm bleibt schwarz, Lüfter laufen: Monitorkabel und Eingang prüfen",
+     "Bluescreen beim Hochfahren: im abgesicherten Modus starten und Treiber prüfen",
+     "Uhrzeit ist nach jedem Start falsch mit CMOS-Fehlermeldung: CMOS-Batterie tauschen"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Gar nichts tut sich -> Netzteil mit Tester messen",
+     "Es piept mehrmals -> Arbeitsspeicher einzeln testen",
+     "Es startet in einer Endlosschleife -> Starthilfe von Windows ausführen"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "halb",
+    "a": [
+     "PC geht nicht an",
+     "Kein Bild",
+     "Piepton"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Drucker druckt nicht: Toner tauschen",
+     "Internet langsam: Router neu starten",
+     "Excel stürzt ab: Office reparieren"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "PC reagiert nicht: Festplatte defragmentieren",
+     "Piepcodes: Monitorkabel tauschen",
+     "No boot device: Arbeitsspeicher vergrößern"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Netzteil: Fehlerbild",
+     "RAM: POST",
+     "Bootreihenfolge: Bluescreen"
+    ],
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Endlosschleife mit Starthilfe ist richtig, aber selten; kein eigener Kernpunkt.",
+  "fragetext": 0
+ },
+ "M02-115": {
+  "blind": "Offene W-Fragen zu Nutzern, Volumen, Anforderungen.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Wer wird den Drucker hauptsächlich nutzen und wo soll er stehen?",
+     "Wie viele Seiten drucken Sie ungefähr im Monat?",
+     "Welche Funktionen benötigen Sie, zum Beispiel Scannen, Duplex oder vertrauliches Drucken?"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Wie arbeiten die Kollegen heute mit dem jetzigen Gerät?",
+     "Was stört Sie am bisherigen Drucker?",
+     "Welche Anforderungen haben Sie an den Datenschutz bei Ausdrucken?"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Erzählen Sie mir, wer das Gerät nutzt.",
+     "Beschreiben Sie bitte Ihr Druckaufkommen.",
+     "Worauf legen Sie besonderen Wert?"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Wer nutzt den Drucker?",
+     "Brauchen Sie Farbe?",
+     "Soll er WLAN haben?"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Brauchen Sie einen Laserdrucker?",
+     "Wollen Sie Farbe?",
+     "Ist Ihr Budget unter 500 Euro?"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Sie nehmen doch sicher unser Modell, oder?",
+     "Soll ich gleich bestellen?",
+     "Reicht Ihnen ein Tintendrucker?"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Wie ist das Wetter bei Ihnen?",
+     "Haben Sie Volumen?",
+     "Sind Sie der Nutzer?"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "",
+  "fragetext": 0.33
+ },
+ "M02-205": {
+  "blind": "Ohne genaue Bedarfserhebung passt das Angebot nicht; Fehlkäufe, Nacharbeit, Kosten; Kundenzufriedenheit. Fragekategorien: z. B. offene, geschlossene, Alternativfragen; oder technisch/organisatorisch/finanziell.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Nur wenn man den Bedarf genau kennt, kann man eine passende Lösung anbieten; Fehler in der Anfragephase führen später zu Nacharbeit, Mehrkosten und unzufriedenen Kunden. Fragekategorien: offene Fragen, geschlossene Fragen, Alternativfragen.",
+    "punkte": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": "Wenn man am Anfang nicht richtig nachfragt, verkauft man das Falsche, der Kunde ist sauer und man muss alles nochmal machen. Man kann nach der Technik, nach dem Geld und nach dem Termin fragen.",
+    "punkte": 0.33
+   },
+   {
+    "art": "richtig",
+    "a": "Passgenaues Angebot, weniger Reklamationen, Kundenbindung. Kategorien: Ist-Zustand, Soll-Zustand, Rahmenbedingungen.",
+    "punkte": 0.33
+   },
+   {
+    "art": "halb",
+    "a": "Damit man weiß, was der Kunde will. Offene Fragen.",
+    "punkte": 0.17
+   },
+   {
+    "art": "falsch",
+    "a": "Die Bedarfserhebung ist unwichtig, weil man den Kunden ohnehin das teuerste Produkt verkauft. Fragen: Farbe, Wetter, Name.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Eine sorgfältige Bedarfserhebung verursacht Nacharbeit und Mehrkosten und senkt die Wertschöpfung.",
+    "punkte": 0.17
+   },
+   {
+    "art": "falsch",
+    "a": "Offene Fragen kann man nur mit Ja oder Nein beantworten, geschlossene Fragen liefern ausführliche Antworten, Suggestivfragen ermitteln den Bedarf neutral.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Die Antworten nannten Fragearten (offen, geschlossen) oder Ist/Soll; die Frage verlangt jetzt ausdrücklich Themenbereiche.",
+  "fragetext": 0
+ },
+ "M02-305": {
+  "blind": "Teilnutzwert = Gewichtung x Punktwert je Kriterium und Alternative; Gesamtnutzwert = Summe aller Teilnutzwerte einer Alternative. Gewichtung bildet die Prioritäten ab und entscheidet über das Ergebnis.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Der Teilnutzwert ist das Produkt aus Gewichtung und Punktzahl eines Kriteriums. Der Gesamtnutzwert ist die Summe aller Teilnutzwerte einer Alternative. Die Gewichtung bildet ab, wie wichtig ein Kriterium ist, und beeinflusst damit maßgeblich, welche Alternative gewinnt.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Für jeden Punkt, den man bewertet, rechnet man Note mal Wichtigkeit, das ist der Teilwert. Zählt man alle zusammen, hat man den Gesamtwert für das Angebot. Die Wichtigkeit zählt, weil sonst Nebensachen genauso viel zählen wie Hauptsachen.",
+    "punkte": 0.8
+   },
+   {
+    "art": "richtig",
+    "a": "Teilnutzwert: Gewicht x Bewertung je Kriterium. Gesamtnutzwert: Summe. Gewichtung: Prioritäten, Ergebnis ändert sich.",
+    "punkte": 0.8
+   },
+   {
+    "art": "halb",
+    "a": "Der Gesamtnutzwert ist die Summe aller Teilnutzwerte.",
+    "punkte": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": "Der Teilnutzwert ist die Summe aller Gesamtnutzwerte. Die Gewichtung ist unwichtig.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Der Teilnutzwert ist Gewichtung plus Punktzahl, der Gesamtnutzwert der Durchschnitt. Die Gewichtung ist wichtig, weil sie nach der Bewertung so gewählt wird, dass der Favorit gewinnt.",
+    "punkte": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": "Der Gesamtnutzwert ist das Produkt aus Gewichtung und Punktwert eines Kriteriums, der Teilnutzwert ist die Summe über alle Kriterien.",
+    "punkte": 0.6
+   }
+  ],
+  "grund": "Definitionen vertauscht: bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M02-314": {
+  "blind": "Distributor: Großhändler zwischen Hersteller und Händler/Systemhaus, Lager, Logistik, Finanzierung, verkauft nicht an Endkunden. Systemintegrator: integriert Komponenten zu Lösung beim Endkunden, Beratung, Installation, Service.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ein Distributor kauft Hardware und Software in großen Mengen beim Hersteller, lagert sie und verkauft sie an Wiederverkäufer wie Systemhäuser, nicht an Endkunden. Ein Systemintegrator berät den Endkunden, plant eine Gesamtlösung aus verschiedenen Komponenten, installiert sie und betreut sie.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Der eine ist so etwas wie ein Großhändler, der die Sachen auf Lager hat und an andere Firmen weitergibt. Der andere baut beim Kunden alles zusammen, sodass es miteinander funktioniert, und kümmert sich danach darum.",
+    "punkte": 0.8
+   },
+   {
+    "art": "richtig",
+    "a": "Distributor: Großhandel, Logistik, Lager, Finanzierung für Reseller. Systemintegrator: Beratung, Konzeption, Integration, Support beim Endkunden.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Der Distributor verkauft Produkte, der Systemintegrator auch.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Der Distributor berät den Endkunden und installiert Gesamtlösungen, der Systemintegrator lagert große Mengen und beliefert Händler.",
+    "punkte": 0.8
+   },
+   {
+    "art": "falsch",
+    "a": "Der Distributor ist der Hersteller der Hardware, der Systemintegrator ist ein Endkunde.",
+    "punkte": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Distributor verteilt Software im Netzwerk, ein Systemintegrator programmiert Schnittstellen und hat mit Vertrieb nichts zu tun.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Rollen vertauscht: bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M02-750": {
+  "blind": "Sachohr: es funktioniert nichts/Ausfallzeit; Selbstoffenbarung: ich bin gestresst; Beziehung: ihr IT-ler seid unzuverlässig; Appell: behebt es schnell. Techniker hört mit dem Beziehungsohr. Sender-Empfänger: Botschaft wird anders dekodiert als encodiert (Störung). Aktives Zuhören: paraphrasieren, Gefühle spiegeln, nachfragen.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Sachinhalt: Die Software funktioniert nicht und die Maschine steht. Selbstoffenbarung: Ich bin gestresst und habe Angst um meine Aufträge. Beziehung: Ihr von der IT seid unzuverlässig. Appell: Bringt das schnell in Ordnung. Der Techniker hört auf dem Beziehungsohr und fühlt sich angegriffen. Im Sender-Empfänger-Modell hat der Empfänger die Nachricht anders dekodiert, als der Sender sie codiert hat. Reaktion: Ich verstehe, dass Sie verärgert sind, weil die Maschine steht. Habe ich richtig verstanden, dass das heute wieder passiert ist? Was genau war vorher los? Ich kümmere mich sofort darum.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Der Kunde sagt, dass nichts geht, dass er genervt ist, dass er die IT für schlecht hält und dass man ihm helfen soll. Der Techniker nimmt das persönlich. Die Nachricht kommt also falsch an. Besser: Das ist wirklich ärgerlich für Sie. Erzählen Sie mir, was passiert ist, dann kümmere ich mich.",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "Sache: Ausfall; Selbstkundgabe: Frust; Beziehung: Vorwurf; Appell: sofort helfen. Techniker: Beziehungsohr. Sender Kunde, Empfänger Techniker, Störung beim Dekodieren. Spiegeln, paraphrasieren, offen nachfragen, Blickkontakt.",
+    "punkte": 0.88
+   },
+   {
+    "art": "halb",
+    "a": "Der Techniker hört mit dem Beziehungsohr. Er sollte freundlicher sein.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Sachohr, Appellohr, Lautsprecher, Kanal. Der Techniker hört mit dem Sachohr. Er sollte sagen, dass die Mitarbeiter schuld sind.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Die Sachebene ist: Ihr seid unfähig. Der Appell ist: Es gibt Ausfallzeit. Der Techniker hört mit dem Appellohr. Aktives Zuhören heißt, schweigen und nicht reagieren.",
+    "punkte": 0.38
+   },
+   {
+    "art": "falsch",
+    "a": "Sachinhalt, Selbstoffenbarung, Beziehung, Appell. Der Techniker hört mit dem Sachohr. Der Sender ist der Techniker. Deeskalation: Beruhigen Sie sich, das ist Ihr Fehler.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Etiketten ohne Zuordnung: bekannte Grenze.",
+  "fragetext": 0.25
+ },
+ "M02-901": {
+  "blind": "1) Blinkt die Anzeige rot, muss der Akku innerhalb von 30 Tagen getauscht werden. 2) Tausch im laufenden Betrieb, Geräte werden aus dem Netz versorgt. 3) Alte Akkus nicht in den Hausmüll. 4) Nach Tausch mind. 8 Stunden laden vor Selbsttest.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Wenn die Akkuanzeige rot blinkt, muss der Akku innerhalb von 30 Tagen ersetzt werden. Der Tausch ist bei laufender USV möglich, die Geräte werden dabei weiter aus dem Stromnetz versorgt. Verbrauchte Akkus dürfen nicht in den Hausmüll. Nach dem Wechsel muss der Akku mindestens 8 Stunden laden, bevor man einen Selbsttest startet.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Leuchtet das Lämpchen rot auf und blinkt, hat man einen Monat Zeit für die neue Batterie. Man muss die USV nicht ausschalten, alles bekommt weiter Strom aus der Steckdose. Die alte Batterie gehört nicht in die normale Mülltonne. Die neue erst acht Stunden aufladen, dann testen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Tausch binnen 30 Tagen bei rotem Blinken; Hot-Swap möglich, Geräte bleiben am Netz; keine Entsorgung im Hausmüll; min. 8 h Ladezeit vor Selbsttest.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Der Akku muss innerhalb von 30 Tagen getauscht werden und darf nicht in den Hausmüll.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Der Akku muss sofort getauscht werden, dazu die USV ausschalten. Er kann in den Hausmüll. Nach dem Tausch 8 Minuten laden.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Der Akku muss nach 30 Tagen blinken, die Geräte werden vom Akku versorgt, die Batterie wird im Hausmüll entsorgt, Selbsttest vor dem Laden.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Innerhalb von 8 Tagen ersetzen; während des Tauschs sind die Geräte ohne Strom; Akkus gehören in den Restmüll; 30 Stunden laden nach dem Selbsttest.",
+    "punkte": 0.75
+   }
+  ],
+  "grund": "Zahl und Aussage in falschem Zusammenhang, „Restmüll“ ohne „nicht“: bekannte Grenze.",
+  "fragetext": 0
+ }
+}

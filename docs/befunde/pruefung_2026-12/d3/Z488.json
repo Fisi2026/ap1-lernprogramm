@@ -1,0 +1,1467 @@
+{
+ "M04-995": {
+  "blind": "Netz 172.16.8.0/22, Broadcast 172.16.11.255, Gateway 172.16.8.1, DNS-Port 53.",
+  "mangel": "Feld p (Port) hat art 'adresse'; der Port ist keine Adresse.",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "n": "172.16.8.0/22",
+     "b": "172.16.11.255",
+     "g": "172.16.8.1",
+     "p": "53"
+    },
+    "a": {
+     "n": "172.16.8.0 /22",
+     "b": "172.16.11.255 ",
+     "g": "172.16.8.1 ",
+     "p": "53 "
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "n": "172.16.8.0 /22",
+     "b": "172.16.11.255",
+     "g": "172.16.8.1",
+     "p": "Port 53"
+    },
+    "a": {
+     "n": "172.16.8.0/ 22",
+     "b": "172.16.11. 255",
+     "g": "172.16. 8.1",
+     "p": "Prot 53"
+    },
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "n": "172.16.8.0 mit /22",
+     "b": "die 172.16.11.255",
+     "g": "der Router, also 172.16.8.1",
+     "p": "53 (UDP/TCP)"
+    },
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "n": "172.16.8.0/24",
+     "b": "172.16.8.255",
+     "g": "172.16.8.1",
+     "p": "53"
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "n": "172.16.8.0/22",
+     "b": "172.16.11.255",
+     "g": "172.16.8.0",
+     "p": "67"
+    },
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Der Prüfling schreibt Wörter in die Felder („172.16.8.0 mit /22“, „53 (UDP/TCP)“). Die Adressfelder nehmen nur Adresse, Präfix und Portnummer; Leerzeichen kosten nichts."
+ },
+ "M05-001": {
+  "blind": "PDCA ist der Kreislauf Plan-Do-Check-Act zur kontinuierlichen Verbesserung: planen, im Kleinen umsetzen, Ergebnis prüfen, bei Erfolg standardisieren bzw. nachbessern und neu beginnen.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Der PDCA-Zyklus ist ein Kreislauf zur kontinuierlichen Verbesserung mit den Phasen Plan (Ist-Analyse und Planung), Do (Umsetzung im Kleinen), Check (Ergebnisse mit dem Ziel vergleichen) und Act (bewährte Lösung als Standard einführen oder nachbessern).",
+    "a": "Der PDCA-Zyklus ist ein Kreislauf zur kontinuirlichen Verbesserung mit den Phasen Plan (Ist-Analyse und Planung), Do (Umsetzung im kleinen), Check (Ergebnise mit dem Ziel vergleichen) und Act (bewärte Lösung als Standart einführen oder nachbessern).",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Plan, Do, Check, Act: Zuerst wird eine Verbesserung geplant, dann testweise umgesetzt, anschließend überprüft und schließlich dauerhaft übernommen oder angepasst. Danach beginnt der Zyklus von vorn (KVP).",
+    "a": "Plan, Do, Check, Act: Zuerst wird eine Verbeserung geplant, dan testweise umgesetzt, anschliesend überprüft und schlieslich dauerhaft übernomen oder angepast. Danach begint der Zyklus von vorn (KVP)",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Also so ein Kreis für immer besser werden. Plan: gucken was Problem ist und Ziel festlegen. Do: erstmal klein ausprobieren. Check: hats was gebracht, Soll Ist vergleichen. Act: wenn gut dann Standard für alle, sonst nachjustieren. Und dann wieder von vorne, never ending.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Der PDCA-Zyklus besteht aus Plan, Do, Check, Act: Man plant, setzt um, prüft und handelt. Er wird einmal am Anfang eines Projekts durchlaufen und ist danach abgeschlossen.",
+    "punkte": 0.83
+   },
+   {
+    "art": "aehnlich",
+    "a": "PDCA steht für Plan, Do, Control, Audit. Erst wird geplant, dann umgesetzt, dann kontrolliert und am Ende von einem externen Auditor zertifiziert.",
+    "punkte": 0.5
+   }
+  ]
+ },
+ "M05-005": {
+  "blind": "z. B. Hardware/Peripherie, Netzwerk, Anmeldung und Rechte, Software/Lizenzen/Updates/Virenschutz, Drucken.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Hardware vollständig und unbeschädigt laut Lieferschein",
+     "Netzwerkverbindung und IP-Konfiguration funktionieren",
+     "Benutzeranmeldung an der Domäne ist möglich",
+     "Drucken auf dem zugewiesenen Drucker funktioniert",
+     "Betriebssystem-Updates und Virenschutz sind aktuell"
+    ],
+    "a": [
+     "Hardware volständig und unbeschädigt laut Lieferschien",
+     "Netzwerkverbindung und IP-Konfiguartion funktionieren",
+     "Benutzeranmeldung an der Domaene ist moeglich",
+     "Drucken auf dem zugewisenen Drucker funktionirt",
+     "Betriebsystem-Updates und Virenschutz sind aktuel"
+    ],
+    "punkte": 0.8,
+    "punkteSauber": 0.8
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Monitor, Tastatur und Maus funktionieren",
+     "Zugriff auf die Netzlaufwerke mit richtigen Rechten",
+     "E-Mail-Versand und -Empfang funktionieren",
+     "Benötigte Anwendungssoftware ist installiert und lizenziert",
+     "Arbeitsplatz ergonomisch eingerichtet und Kabel sicher verlegt"
+    ],
+    "a": [
+     "Monitor, Tastatur und Maus funktionirn",
+     "Zugrif auf die Netzlaufwerke mit richtigen rechten",
+     "E-Mail Versand und -Empfang funktoinieren",
+     "Benötigte Anwendungsoftware ist instaliert und lizensiert",
+     "Arbeitsplatz ergonimisch eingerichtet und Kabel sicher verlgt"
+    ],
+    "punkte": 0.8,
+    "punkteSauber": 0.8
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "gucken ob PC bootet und kein Fehler kommt",
+     "Netz da? Ping auf Gateway und Server geht",
+     "User kann sich einloggen mit seinem Account",
+     "Office und so startet und ist aktiviert",
+     "Test-Page am Drucker kommt raus"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Anschaffungskosten der PCs",
+     "Name des Lieferanten",
+     "Lieferdatum der Hardware",
+     "Garantiedauer",
+     "Farbe der Gehäuse"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Alles funktioniert",
+     "PC ist in Ordnung",
+     "Netzwerk",
+     "Software",
+     "Mitarbeiter ist zufrieden"
+    ],
+    "punkte": 0.6
+   }
+  ]
+ },
+ "M05-109": {
+  "blind": "Act: da das Ziel noch nicht erreicht ist, Ursachen der Restfehler angehen und neuen Zyklus starten; z. B. Checkliste ergänzen, Mitarbeitende schulen.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Act (Handeln), danach beginnt ein neuer Zyklus",
+     "Verbleibende Fehlerursachen analysieren und die Checkliste um fehlende Punkte ergänzen",
+     "Die Mitarbeitenden im Umgang mit der Checkliste schulen"
+    ],
+    "a": [
+     "Act (Handlen), danach begint ein neuer Zyklus",
+     "Verbleibende Fehlerursachen analisieren und die Checklist um fehlende Punkte ergänzen",
+     "Die Mitarbeitenden im Umgang mit der Checkliste schuhlen"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Die Act-Phase",
+     "Checklisten-Punkte mit häufigen Fehlern genauer beschreiben, z. B. mit Screenshots",
+     "Ein Vier-Augen-Prinzip bei der Abnahme jedes Arbeitsplatzes einführen"
+    ],
+    "a": [
+     "Die Act Phase",
+     "Checklisten-Punkte mit häufigen Feheln genauer beschreiben, z.B. mit Screenshoots",
+     "Ein Vier-Augen-Prinzp bei der Abnahme jedes Arbeitsplatzs einführen"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "jetzt kommt Act, also nachbessern weil 2 % noch nicht da",
+     "schauen wo die restlichen Fehler herkommen und Checkliste updaten",
+     "kurzes Training für die Kollegen, damit die das Ding auch richtig abhaken"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Check",
+     "Fehlerquote erneut messen und mit dem Ziel vergleichen",
+     "Die Ergebnisse dokumentieren"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Act",
+     "Die Checkliste unverändert als endgültigen Standard festschreiben und das Projekt abschließen",
+     "Das Ziel von 2 % auf 4 % anheben"
+    ],
+    "punkte": 0.33
+   }
+  ]
+ },
+ "M05-110": {
+  "blind": "Ein Audit ist eine systematische, unabhängige und dokumentierte Überprüfung, ob Vorgaben (z. B. Normen) erfüllt werden; durchgeführt intern, von Kunden oder von Zertifizierungsstellen; Nutzen: Schwachstellen finden, Nachweis/Zertifikat, Verbesserung.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Ein Audit ist eine systematische, unabhängige und dokumentierte Prüfung, ob Prozesse die festgelegten Anforderungen erfüllen. Es kann intern durch eigene geschulte Mitarbeiter oder extern durch Kunden oder Zertifizierungsstellen erfolgen. Nutzen: Schwachstellen werden erkannt, Verbesserungen angestoßen und die Normkonformität nachgewiesen.",
+    "a": "Ein Audit ist eine systematische, unabhänige und dokumentirte Prüfung, ob Prozesse die festgelegten Anforderungen erfülen. Es kann intern durch eigene geschulte Mitarbeiter oder extern durch Kunden oder Zertifizirungsstellen erfolgen. Nutzen: Schwachstelen werden erkant, Verbesserungen angestosen und die Normkonformität nachgewisen.",
+    "punkte": 0.83,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Beim Audit wird geprüft, ob Vorgaben wie die ISO 9001 eingehalten werden. Durchführen können es interne Auditoren oder unabhängige externe Auditoren. Es deckt Abweichungen auf und kann zu einem Zertifikat führen, das das Vertrauen der Kunden stärkt.",
+    "a": "Beim Audit wird geprüft ob Vorgaben wie die ISO 9001 eingehalten werden. Durchfüren können es interne Auditoren oder unabhängige externe Auditorn. Es dekt Abweichungen auf und kann zu einem Zertifkat führen, dass das Vertrauen der Kunden stärkt.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Audit = so eine Art Check ob man sich an die Regeln hält, systematisch und mit Protokoll, von wem der nicht selber in dem Bereich arbeitet. Macht entweder wer aus der Firma, der Kunde oder TÜV und Co. Bringt: man sieht wo es hakt, kann besser werden, und gibt ggf. das Zertifikat.",
+    "punkte": 0.83
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein Audit ist die Endkontrolle eines Produkts, bei der jedes Stück auf Fehler getestet wird. Durchgeführt wird es vom Mitarbeiter, der das Produkt hergestellt hat. Nutzen: Fehlerhafte Ware wird aussortiert.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein Audit ist eine Überprüfung des QM-Systems. Es darf ausschließlich von externen Zertifizierern durchgeführt werden.",
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Drei Schreibfehler zusammen nehmen den Nutzen-Punkt (Nachweis und Vertrauen); das Wort steht im Satz nur am Rand. Nicht weiter gelockert."
+ },
+ "M05-113": {
+  "blind": "ISO 9000; ISO 9001; KVP (kontinuierlicher Verbesserungsprozess).",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "ISO 9000",
+     "ISO 9001",
+     "kontinuierlicher Verbesserungsprozess"
+    ],
+    "a": [
+     "ISO9000",
+     "ISO9001",
+     "kontinuirlicher Verbeserungsprozess"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "9000",
+     "9001",
+     "KVP"
+    ],
+    "a": [
+     " 9000",
+     "9001 ",
+     "kvp"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "DIN EN ISO 9000",
+     "die 9001",
+     "KVP-Prozess"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "ISO 9001",
+     "ISO 9000",
+     "KVP"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "ISO 9000",
+     "ISO 9001",
+     "PDCA-Zyklus"
+    ],
+    "punkte": 0.67
+   }
+  ]
+ },
+ "M05-114": {
+  "blind": "Fehlerverhütungskosten; Prüfkosten; interne Fehlerkosten; externe Fehlerkosten.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Fehlerverhütungskosten",
+     "Prüfkosten",
+     "interne Fehlerkosten",
+     "externe Fehlerkosten"
+    ],
+    "a": [
+     "Fehlerverhütungskostn",
+     "Prüfkosen",
+     "interne Fehlerkosen",
+     "externe Felerkosten"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Verhütungskosten",
+     "Prüfkosten",
+     "internen Fehlerkosten",
+     "externe Fehlerkosten"
+    ],
+    "a": [
+     "Verhütungskoten",
+     "Pruefkosten",
+     "intrenen Fehlerkosten",
+     "externe Fehlerkostn"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Präventionskosten",
+     "Kosten fürs Prüfen",
+     "Fehlerkosten intern",
+     "Fehlerkosten extern"
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Prüfkosten",
+     "Fehlerverhütungskosten",
+     "interne Fehlerkosten",
+     "externe Fehlerkosten"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Fehlerverhütungskosten",
+     "Prüfkosten",
+     "externe Fehlerkosten",
+     "interne Fehlerkosten"
+    ],
+    "punkte": 0.5
+   }
+  ]
+ },
+ "M05-306": {
+  "blind": "Nachweis/rechtliche Absicherung, vollständige einheitliche Prüfung, Nachvollziehbarkeit und Fehlerbehebung.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Nachweis: Das Protokoll belegt, dass jeder Arbeitsplatz geprüft wurde und bei Übergabe funktioniert hat, was bei Reklamationen und Gewährleistung schützt.",
+     "Vollständigkeit: Durch die feste Prüfliste wird kein Punkt vergessen und alle Arbeitsplätze werden nach dem gleichen Maßstab geprüft.",
+     "Fehlerverfolgung: Mängel werden schriftlich festgehalten, sodass sie gezielt behoben und nachgeprüft werden können."
+    ],
+    "a": [
+     "Nachweis: Das Protokol belegt, dass jeder Arbeitsplatz geprüft wurde und bei Übergabe funktioniert hat, was bei Reklamationnen und Gewärleistung schützt.",
+     "Volständigkeit: Durch die feste Prüfliste wird kein Punkt vergesen und alle Arbeitsplätze werden nach dem gleichen Masstab geprüft.",
+     "Fehlerverfolgng: Mängel werden schriflich festgehalten, sodass sie gezielt behobn und nachgeprüft werden können."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Rechtliche Absicherung: Mit Datum und Unterschrift von Prüfer und Kunde ist die Abnahme verbindlich dokumentiert.",
+     "Nachvollziehbarkeit: Bei späteren Störungen sieht der Support, welcher Stand bei der Übergabe vorlag.",
+     "Qualitätsverbesserung: Häufig auftretende Fehler lassen sich auswerten und künftig vermeiden."
+    ],
+    "a": [
+     "Rechtlich Absicherung: Mit Datum und Unterschrfit von Prüfer und Kunde ist die Abnahme verbindlcih dokumentiert.",
+     "Nachvollziebarkeit: Bei späteren Stoerungen sieht der Support, welcher Stand bei der Übergab vorlag.",
+     "Qualitätsverbeserung: Häufig auftrettende Fehler lassen sich auswerten und künfig vermeiden."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Beweis halt: wenn der Kunde später sagt, ging nie, kann man zeigen dass bei Abnahme alles lief.",
+     "Nichts vergessen: man hakt Liste ab, dann jeder PC gleich gecheckt, egal welcher Techniker.",
+     "Für später: Support sieht was getestet war und welche Mängel noch offen, die kann man dann fixen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Nachweis: Damit man ein Protokoll hat.",
+     "Pflicht: Weil Testprotokolle gemacht werden müssen.",
+     "Ordnung: Damit alles dokumentiert ist."
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Sie verhindern, dass an den PCs später Fehler auftreten.",
+     "Sie ersetzen die Gewährleistung, sodass das Systemhaus nach Unterschrift nicht mehr haftet.",
+     "Sie ersetzen den Funktionstest, weil nur noch das Formular ausgefüllt wird."
+    ],
+    "punkte": 0.67
+   }
+  ]
+ },
+ "M05-311": {
+  "blind": "Qualitätslenkung sind die operativen Tätigkeiten, mit denen während der Leistungserstellung die Einhaltung der Qualitätsanforderungen überwacht und gesteuert wird; bei Abweichungen Ursachen analysieren, Korrekturmaßnahmen einleiten, Wirksamkeit prüfen.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Qualitätslenkung umfasst alle Tätigkeiten, mit denen die Einhaltung der Qualitätsanforderungen überwacht und gesteuert wird. Sie findet laufend während der Leistungserstellung statt. Bei Abweichungen wird die Ursache ermittelt, eine Korrekturmaßnahme eingeleitet und deren Wirkung kontrolliert.",
+    "a": "Qualitätslenkung umfast alle Tätigkeiten, mit denen die Einhaltung der Qualitätsanforderungen überwacht und gesteurt wird. Sie findet laufent während der Leistungerstellung statt. Bei Abweichungen wird die Ursache ermitelt, eine Korrekturmasnahme eingeleitet und deren Wirkung kontrolirt.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Beim Quality Control werden während des Prozesses Ist-Werte mit den Sollwerten verglichen. Weichen sie ab, greift man korrigierend ein, beseitigt die Ursache und prüft erneut.",
+    "a": "Beim Quality Controll werden wärend des Prozeses Ist-Werte mit den Sollwerten verglichen. Weichen sie ab, greift man korigirend ein, beseitigt die Ursache und prüft erneut",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Das ist das Steuern im laufenden Betrieb: während man arbeitet, also z.B. beim Aufsetzen der Rechner, schaut man Soll vs Ist an. Wenn was nicht passt, nicht nur Fehler wegmachen sondern Ursache suchen, gegensteuern und nochmal checken ob's jetzt klappt.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Qualitätslenkung ist die Festlegung der Qualitätsziele und der dafür nötigen Abläufe. Sie findet vor Projektbeginn statt. Abweichungen werden vermieden, indem man sorgfältig plant.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Qualitätslenkung ist die Endprüfung nach Abschluss des Projekts. Abweichungen werden dabei nur im Abschlussbericht dokumentiert.",
+    "punkte": 0.25
+   }
+  ]
+ },
+ "M05-604": {
+  "blind": "Plan: Ist 12 h analysieren, Ursachen, Ziel 4 h, Maßnahmen; Do: Pilot; Check: Lösungszeit messen und vergleichen; Act: standardisieren oder nachbessern.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Plan: Ist-Zustand analysieren (12 h; Ticketdaten auswerten, Ursachen wie fehlende Priorisierung und fehlende Wissensdatenbank), Ziel 4 h festlegen und Maßnahmen planen. Do: Wissensdatenbank und Priorisierung zunächst in einem Pilotteam für vier Wochen einführen. Check: Die mittlere Lösungszeit messen und mit dem Ziel von 4 h vergleichen. Act: Bei Erfolg die Maßnahmen als Standard für das ganze Helpdesk einführen, sonst nachbessern und den Zyklus erneut starten.",
+    "a": "Plan: Ist-Zustand analisieren (12 h; Ticketdaten auswerten, Ursachen wie fehlende Priorisirung und fehlende Wissensdatenbank), Ziel 4 h festlegen und Maßnahmen planen. Do: Wissensdatenbank und Priorisierung zunaechst in einem Pilotteam für vier Wochen einführen. Check: Die mittlere Lösungszeit messen und mit dem Ziel von 4 h vergleichen. Act: Bei Erfolg die Maßnahmen als Standart für das ganze Helpdesk einführen, sonst nachbessern und den Zyklus erneut starten.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Plan: Tickets der letzten drei Monate auswerten, um Zeitfresser zu finden; Ziel: Lösungszeit von 12 auf 4 Stunden senken; Maßnahme: Eskalationsregeln und Lösungsvorlagen erstellen. Do: Die Regeln testweise bei einer Ticketkategorie anwenden. Check: Nach einem Monat die Lösungszeit mit dem Ausgangswert und dem Ziel vergleichen. Act: Erfolgreiche Regeln verbindlich für alle Kategorien übernehmen, bei Zielverfehlung neue Ursachen suchen.",
+    "a": "Plan: Tickets der letzten drei Monate auswertn, um Zeitfresser zu finden; Ziel: Lösungszeit von 12 auf 4 Stunden senken; Maßnahme: Eskalationregeln und Lösungsvorlagen erstellen. Do: Die Regeln testweisse bei einer Ticketkategorie anwenden. Check: Nach einem Monat die Lösungszeit mit dem Ausgangswert und dem Ziel vergleichen. Act: Erfolgreiche Regeln verbindlcih für alle Kategorien übernehmen, bei Zielverfehlung neue Ursachen suchen.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Plan: erstmal gucken warum Tickets 12h dauern, z.B. falsch zugewiesen, keine Doku. Ziel 4h. Überlegen: Ticket-Kategorien + KB-Artikel. Do: mit paar Leuten aus dem 1st Level ausprobieren, paar Wochen. Check: Zahlen aus Ticketsystem ziehen, sind wir bei 4h? Act: wenn ja rollout für alle und als Prozess festschreiben, wenn nein nochmal ran, neue Runde.",
+    "punkte": 0.83
+   },
+   {
+    "art": "aehnlich",
+    "a": "Plan: Neue Ticketsoftware sofort für alle einführen. Do: Mitarbeiter schulen. Check: Prüfen, ob alle die Software nutzen. Act: Abschlussbericht schreiben und das Projekt beenden.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "Plan: Ziel von 4 Stunden festlegen und Ursachen analysieren. Do: Wissensdatenbank im Pilotteam testen. Check: Die Maßnahmen für alle als Standard einführen. Act: Danach die Lösungszeit messen.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: bekannt (offen.md). Inhalt von Check und Act vertauscht, alle Fachwörter vorhanden."
+ },
+ "M05-952": {
+  "blind": "Plan; Check; KVP (kontinuierlicher Verbesserungsprozess).",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Plan",
+     "Check",
+     "KVP"
+    ],
+    "a": [
+     "Plna",
+     "Chek",
+     "kvp"
+    ],
+    "punkte": 0.67,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Planen",
+     "Prüfen",
+     "Kontinuierlicher Verbesserungsprozess"
+    ],
+    "a": [
+     "planen",
+     "Pruefen",
+     "Kontinuirlicher Verbeserungsprozess"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Plan (also Planen)",
+     "Check-Phase",
+     "KVP, so ständig besser werden halt"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Plan",
+     "Act",
+     "KVP"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Do",
+     "Check",
+     "Qualitätsmanagement"
+    ],
+    "punkte": 0.33
+   }
+  ],
+  "grund": "„Plna“ und „Chek“ sind zu kurz für die Tippfehler-Toleranz. Die App zeigt hier nur die Auswahl (Z484), getippt wird nicht."
+ },
+ "M06-007": {
+  "blind": "Pseudonymisierung ersetzt identifizierende Merkmale durch Kennzeichen; mit getrennt aufbewahrter Zusatzinformation ist die Zuordnung möglich, Daten bleiben personenbezogen. Anonymisierung entfernt den Personenbezug unumkehrbar, DSGVO gilt dann nicht.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Bei der Pseudonymisierung werden identifizierende Merkmale wie der Name durch ein Kennzeichen ersetzt. Mit einer getrennt aufbewahrten Zuordnungstabelle kann der Personenbezug wiederhergestellt werden. Bei der Anonymisierung ist der Personenbezug dauerhaft entfernt und nicht mehr herstellbar.",
+    "a": "Bei der Pseudonymisierng werden identifizierende Merkmale wie der Name durch ein Kenzeichen ersetzt. Mit einer getrennt aufbewarten Zuordnungstabele kann der Personenbezug wiederhergestellt werden. Bei der Anonymisierung ist der Personen bezug dauerhaft entfernt und nicht mehr herstellbar",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Pseudonymisierte Daten lassen sich nur mit Zusatzinformationen (Schlüssel), die separat und geschützt gespeichert werden, einer Person zuordnen; sie bleiben personenbezogen und die DSGVO gilt. Anonymisierte Daten kann man niemandem mehr zuordnen, daher gilt die DSGVO nicht.",
+    "a": "Pseudonymisirte Daten lassen sich nur mit Zusatzinformatinen (Schlüssel), die seperat und geschützt gespeichert werden, einer Person zuordnen; sie bleiben personenbezogen und die DSGVO gilt. anonymisierte Daten kann man niemanden mehr zuordnen, daher gilt die DSGVO nich.",
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "holprig",
+    "a": "Also Pseudonym = Name raus, dafür ID Nummer rein. Liste wer welche ID hat liegt extra, so kann mans wieder zurück mappen. Anonym dagegen: Personenbezug komplett weg, no way back, keiner kriegt raus wer das war.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Pseudonymisierung bedeutet, dass der Personenbezug unwiderruflich entfernt wird und niemand die Person mehr zuordnen kann. Bei der Anonymisierung wird nur der Name durch ein Kürzel ersetzt, das man mit einer Liste wieder auflösen kann.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Bei der Pseudonymisierung werden die Daten verschlüsselt, damit sie anonym sind und nicht mehr unter die DSGVO fallen. Die Anonymisierung ist im Grunde dasselbe, nur dass man den Namen löscht.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Grenze: bekannt (offen.md). Pseudonymisierung und Anonymisierung vertauscht, alle Fachwörter vorhanden."
+ },
+ "M06-016": {
+  "blind": "2FA: Anmeldung mit zwei Faktoren aus verschiedenen Kategorien: Wissen, Besitz, Sein (Biometrie). Nutzen: ein gestohlener Faktor allein reicht nicht.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Bei der 2FA muss man sich mit zwei Faktoren aus unterschiedlichen Kategorien anmelden: Wissen (z. B. Passwort), Besitz (z. B. Smartphone oder Token) und Sein (Biometrie, z. B. Fingerabdruck). Nutzen: Wird ein Faktor gestohlen, kommt der Angreifer trotzdem nicht ins Konto.",
+    "a": "Bei der 2FA muss man sich mit zwei Faktoren aus unterschidlichen Kategorien anmelden: Wissen (z.B. Paswort), Besitz (z.B. Smartphone oder Tocken) und Sein (Biometrie, z.B. Fingerabdruk). Nutzen: Wird ein Faktor gestolen, kommt der Angreifer trozdem nicht ins Konto.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Zwei-Faktor-Authentifizierung kombiniert zwei verschiedene Nachweise aus den Kategorien Wissen (PIN), Besitz (Chipkarte) und Inhärenz (Gesichtserkennung). Dadurch steigt die Sicherheit, weil ein erratenes oder gephishtes Passwort allein nicht ausreicht.",
+    "a": "Zwei-Faktor-Authentifizirung kombiniert zwei verschidene Nachweise aus den Kategorien wissen (PIN), Besitz (Chipkarte) und Inherenz (Gesichtserkenung). Dadurch steigt die Sicherheit, weil ein erratenes oder gephishtes Passwort alein nicht ausreicht",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "2FA heißt halt doppelt checken beim Login. Was du weißt, was du hast, was du bist, also Passwort, Handy, Finger. Zwei davon aus verschiedene Töpfe. Vorteil: Hacker hat nur Passwort geklaut, bringt ihm nix.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "2FA bedeutet, dass man zwei Passwörter nacheinander eingeben muss. Die drei Faktoren sind Wissen, Besitz und Biometrie. Das macht es sicherer.",
+    "punkte": 0.6
+   },
+   {
+    "art": "aehnlich",
+    "a": "2FA nutzt zwei Faktoren aus den Kategorien Vertraulichkeit, Integrität und Verfügbarkeit. Damit ist das Konto besser geschützt, wenn das Passwort gestohlen wird.",
+    "punkte": 0.4
+   }
+  ]
+ },
+ "M06-017": {
+  "blind": "Verletzt ist die Vertraulichkeit (Verfügbarkeit nur, falls keine Kopie existiert). Maßnahmen: Verschlüsselung des Sticks, Richtlinie/Verbot bzw. Sperren von USB-Speichern.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Verletzt ist die Vertraulichkeit, da Unbefugte die Kundendaten lesen können. Maßnahmen: 1. USB-Sticks verschlüsseln (z. B. BitLocker To Go). 2. Richtlinie, dass keine Kundendaten auf private oder unverschlüsselte USB-Sticks kopiert werden dürfen.",
+    "a": "Verletzt ist die Vertraulichkeit, da unbefugte die Kundendaten lesen könen. Maßnamen: 1. USB-Stiks verschlüseln (z.B. BitLocker To Go). 2. Richtlinie, das keine Kundendaten auf private oder unverschlüsselte USB Sticks kopiert werden dürfen.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Schutzziel Vertraulichkeit. Maßnahmen: USB-Ports per Gruppenrichtlinie für Wechseldatenträger sperren und die Mitarbeiter im Datenschutz schulen.",
+    "a": "Schutzziel Vertraulichkiet. Massnahmen: USB-Ports per Gruppenrichtline für Wechseldatenträger speren und die Mitarbeiter im Datenschuz schulen",
+    "punkte": 0.67,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Vertraulichkeit ist futsch, weil jeder Finder kann die Daten angucken. Dagegen: Stick mit Verschlüsselung (Hardware Encryption) und USB Ports dicht machen, nur noch Fileshare oder VPN nutzen.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Verletzt ist die Integrität, weil die Daten jetzt in fremde Hände gelangen können. Maßnahmen: Verschlüsselung der USB-Sticks und Mitarbeiterschulung.",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": "Verletzt ist die Verfügbarkeit, weil der Stick weg ist. Maßnahmen: regelmäßige Backups der Kundendaten und eine zweite Kopie auf einem Server.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Fünf Schreibfehler in einem Satz („Gruppenrichtline“, „speren“, „Datenschuz“) treffen beide Wörter einer Wortverbindung. Einzeln werden sie verziehen."
+ },
+ "M06-020": {
+  "blind": "Frist: unverzüglich, spätestens innerhalb eines Monats (bei Komplexität um zwei Monate verlängerbar). Angaben z. B. Verarbeitungszwecke, Datenkategorien, Empfänger, Speicherdauer.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Unverzüglich, spätestens innerhalb eines Monats nach Eingang des Antrags",
+     "Die Verarbeitungszwecke",
+     "Die Empfänger oder Kategorien von Empfängern der Daten"
+    ],
+    "a": [
+     "Unverzüglich, spätestens inerhalb eines Monats nach Eingang des Antrgas",
+     "die Verarbeitungszweke",
+     "Die Empfäger oder Kategorien von Empfängern der Daten"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "1 Monat (in komplexen Fällen um 2 weitere Monate verlängerbar)",
+     "Geplante Speicherdauer der Daten",
+     "Kategorien der verarbeiteten personenbezogenen Daten"
+    ],
+    "a": [
+     "1 Monat (in komplexen Fällen um 2 weitere Monate verlengerbar)",
+     "geplante Speicherdaur der Daten",
+     "Katgorien der verarbeiteten personenbezognen Daten"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "innerhalb 1 Monat muss Antwort raus, ASAP halt",
+     "wofür die Daten genutzt werden, also der Zweck",
+     "woher die Daten kommen, wenn nicht vom Kunden selber"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Innerhalb von 72 Stunden",
+     "Die Verarbeitungszwecke",
+     "Die Empfänger der Daten"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Innerhalb von 3 Monaten",
+     "Die Passwörter aller Mitarbeiter mit Zugriff",
+     "Den Zweck der Verarbeitung"
+    ],
+    "punkte": 0.25
+   }
+  ]
+ },
+ "M06-028": {
+  "blind": "RAID 5: (4-1)*2 = 6 TB; RAID 10: 4/2*2 = 4 TB.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "6",
+     "4"
+    ],
+    "a": [
+     "6 ",
+     "4 "
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "6,0",
+     "4,0"
+    ],
+    "a": [
+     "6,0 ",
+     "4 ,0"
+    ],
+    "punkte": 0.5,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "sechs",
+     "vier"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "4",
+     "6"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "8",
+     "4"
+    ],
+    "punkte": 0.5
+   }
+  ],
+  "grund": "„4 ,0“ hat ein Leerzeichen mitten in der Zahl. Zahlen bleiben streng."
+ },
+ "M06-045": {
+  "blind": "(6-2)*4 = 16 TB; 2 Platten.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "16",
+     "2"
+    ],
+    "a": [
+     "16 ",
+     " 2"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "16",
+     "zwei"
+    ],
+    "a": [
+     "16 ",
+     "zwie"
+    ],
+    "punkte": 0.5,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "sechzehn",
+     "bis zu zwei"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "20",
+     "1"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "12",
+     "2"
+    ],
+    "punkte": 0.5
+   }
+  ],
+  "grund": "„zwie“ ist zu kurz für die Tippfehler-Toleranz. „sechzehn“ und „bis zu zwei“ zählen jetzt."
+ },
+ "M06-060": {
+  "blind": "IDS (Intrusion Detection System); IPS (Intrusion Prevention System).",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "IDS",
+     "IPS"
+    ],
+    "a": [
+     "ids",
+     "ips"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Intrusion Detection System",
+     "Intrusion Prevention System"
+    ],
+    "a": [
+     "Intrusion Detektion System",
+     "Intrusion Prevension Sytem"
+    ],
+    "punkte": 0.5,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "IDS (Detection)",
+     "IPS, so ein Prevention-Teil"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "IPS",
+     "IDS"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Firewall",
+     "IPS"
+    ],
+    "punkte": 0.5
+   }
+  ],
+  "grund": "„Intrusion Prevension Sytem“ hat zwei Fehler, verziehen wird einer. „IDS (Detection)“ setzt eine Erklärung in die Lücke, „IDS“ allein zählt."
+ },
+ "M06-092": {
+  "blind": "RAID 5: 12/4+1 = 4 Platten; RAID 10: 12/4*2 = 6; 2 mehr; 240 EUR.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "4",
+     "6",
+     "2",
+     "240"
+    ],
+    "a": [
+     "4 ",
+     "6",
+     " 2",
+     "240 "
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "vier",
+     "sechs",
+     "zwei",
+     "240,00"
+    ],
+    "a": [
+     "vir",
+     "sechs",
+     "zwie",
+     "240,00 "
+    ],
+    "punkte": 0.5,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "4 Stück",
+     "6 Stück",
+     "2",
+     "240 Euro"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "3",
+     "6",
+     "3",
+     "360"
+    ],
+    "punkte": 0.25
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "4",
+     "8",
+     "4",
+     "480"
+    ],
+    "punkte": 0.25
+   }
+  ],
+  "grund": "„vir“ und „zwie“ sind zu kurz für die Tippfehler-Toleranz. „4 Stück“ wiederholt nur, was hinter der Lücke steht."
+ },
+ "M06-107": {
+  "blind": "Z. B. gefälschte Absenderadresse, Zeitdruck/Drohung, Link auf fremde Domain; jeweils mit Begründung.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Falsche Absenderadresse: Die Domain weicht vom echten Unternehmen ab, die Mail stammt also nicht von dort.",
+     "Zeitdruck und Drohungen: Das Opfer soll unüberlegt handeln, ohne die Mail zu prüfen.",
+     "Link führt auf eine andere Adresse als angezeigt: Dort werden auf einer gefälschten Seite Zugangsdaten abgegriffen."
+    ],
+    "a": [
+     "Falsche Absenderadrese: Die Domain weicht vom echten Unternemen ab, die Mail stamt also nicht von dort.",
+     "Zeitdruk und Drohungen: Das Opfer soll unüberlegt handlen, ohne die Mail zu prüfen",
+     "Link fürt auf eine andere Adresse als angezeigt: Dort werden auf einer gefälschten Seite Zugangsdaten abgegrifen."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Unpersönliche Anrede wie 'Sehr geehrter Kunde': Echte Anbieter kennen den Namen, Massenmails nicht.",
+     "Aufforderung zur Eingabe von Passwort oder TAN: Seriöse Firmen fragen solche Daten nie per Mail ab.",
+     "Unerwarteter Anhang: Er kann Schadsoftware enthalten, die beim Öffnen ausgeführt wird."
+    ],
+    "a": [
+     "Unpersöhnliche Anrede wie 'Sehr gehrter Kunde': Echte Anbieter kennen den Namen, Massenmails nicht",
+     "Aufforderung zur Eingabe von Paswort oder TAN: Seriöse Firmen fragen solche Daten nie per Mail ap.",
+     "Unerwarteter Anhang: Er kann Schadsoftwear enthalten, die beim öffnen ausgeführt wird."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Absender sieht fishy aus, komische Domain, also nicht die echte Firma",
+     "voll Stress machen, Konto wird gleich gesperrt und so, damit man nicht nachdenkt sondern klickt",
+     "Link beim Hovern zeigt ganz andere URL, führt auf Fake Seite wo die Login abgreifen"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Die Mail hat eine https-Verbindung im Link: Das zeigt, dass die Seite verschlüsselt und damit gefälscht ist.",
+     "Rechtschreibfehler: Sie zeigen, dass die Mail einen Virus enthält.",
+     "Persönliche Anrede mit Namen: Echte Firmen verwenden nie den Namen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Falsche Absenderadresse",
+     "Dringlichkeit",
+     "Verdächtiger Link"
+    ],
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: Richtige Merkmale mit falscher oder ohne Erklärung bekommen volle Punkte, weil die Punkteliste nur die Merkmale kennt."
+ },
+ "M06-113": {
+  "blind": "Eine CA ist eine vertrauenswürdige Stelle, die digitale Zertifikate ausstellt und damit einen öffentlichen Schlüssel an eine geprüfte Identität bindet; sie kann Zertifikate auch sperren.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Eine Zertifizierungsstelle ist eine vertrauenswürdige Instanz, die digitale Zertifikate ausstellt. Sie prüft die Identität des Antragstellers und bestätigt mit ihrer Signatur, dass ein öffentlicher Schlüssel zu ihm gehört.",
+    "a": "Eine Zertifizierungsstele ist eine vertrauenswürdige Instanz die digitale Zertifikate austellt. Sie prüft die Identität des Antragstelers und bestätigt mit ihrer Signatur, dass ein öffentlicher Schlüsel zu ihm gehört.",
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Die CA ist ein vertrauenswürdiger Dritter. Sie stellt Zertifikate aus, die einen Public Key an eine Person oder einen Server binden, signiert diese mit ihrem privaten Schlüssel und kann sie auch wieder sperren.",
+    "a": "Die CA ist ein vertrauenswurdiger dritter. Sie stellt Zertifkate aus, die einen Public Key an eine Persohn oder einen Server binden, signiert diese mit ihrem privaten Schlüssel und kann sie auch wider sperren.",
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "holprig",
+    "a": "Also CA ist so ne Stelle wo alle vertrauen. Die checkt erst ob du wirklich du bist und dann gibts ein Zertifikat, signed von der CA, wo drin steht: dieser Public Key gehört dem. Kann man auch revoken wenn was schief geht.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "Eine Zertifizierungsstelle erzeugt für die Nutzer die privaten Schlüssel und veröffentlicht diese in Zertifikaten, damit andere damit die Nachrichten prüfen können.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Eine CA ist ein Server, der die Daten zwischen Client und Webseite verschlüsselt und so dafür sorgt, dass die Verbindung sicher ist.",
+    "punkte": 0.25
+   }
+  ],
+  "grund": "Umgangssprache und Denglisch („signed“, „dem“). „signed“ verworfen, weil es „self-signed“ träfe; „signiert“ zählt."
+ },
+ "M06-114": {
+  "blind": "Ein ISMS ist die Gesamtheit aus Regeln, Verfahren, Verantwortlichkeiten und Maßnahmen, mit denen eine Organisation Informationssicherheit dauerhaft plant, steuert, kontrolliert und verbessert (z. B. ISO 27001, BSI-Grundschutz).",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Ein ISMS ist ein System aus Richtlinien, Prozessen und Verantwortlichkeiten, mit dem ein Unternehmen die Informationssicherheit dauerhaft plant, umsetzt, überprüft und verbessert, zum Beispiel nach ISO 27001.",
+    "a": "Ein ISMS ist ein Sytem aus Richtlinien, Prozesen und Verantwortlichkeiten, mit dem ein Unternehmen die Informationsicherheit dauerhaft plant, umsetzt, überprüft und verbesert, zum beispiel nach ISO 27001.",
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Das Informationssicherheits-Managementsystem umfasst alle Regeln und Verfahren, um Informationssicherheit in einer Organisation systematisch zu steuern. Die Leitung trägt die Verantwortung, und es wird fortlaufend verbessert (PDCA-Zyklus).",
+    "a": "Das Informationssicherheits Managementsystem umfast alle Regeln und Verfaren, um Informationssicherheit in einer Organisation systematisch zu steuern. Die Leitung trägt die verantwortung, und es wird fortlaufend verbessert (PDCA-Zyklus)",
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "holprig",
+    "a": "ISMS halt das ganze Management drumrum für Security. Regeln, wer ist zuständig, Prozesse und so, und das immer wieder prüfen und besser machen, nicht nur einmal. Chef ist verantwortlich. Z.B. ISO 27001 oder BSI Grundschutz.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein ISMS ist eine Software, die das Netzwerk überwacht, Angriffe erkennt und automatisch blockiert.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein ISMS ist ein einmaliges Projekt, bei dem der Datenschutzbeauftragte alle personenbezogenen Daten nach DSGVO erfasst und danach ist die Informationssicherheit dauerhaft erledigt.",
+    "punkte": 0.25
+   }
+  ],
+  "grund": "Die umständliche Antwort nennt Risiken gar nicht und Regeln nur als Einzelwort. „Security“ zählt jetzt, mehr verlangt eine klarere Aussage."
+ },
+ "M06-119": {
+  "blind": "Vertraulichkeit Hoch (Kundendaten, DSGVO bei Verlust/Diebstahl), Integrität Hoch (verfälschte Kundendaten führen zu Fehlentscheidungen/Schäden), Verfügbarkeit Normal (Ausfall überbrückbar durch Ersatzgerät und Server-Backup).",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Vertraulichkeit: Hoch, weil Kundendaten darauf zugänglich sind und ein Diebstahl zu DSGVO-Verstößen und Imageschaden führen kann. Integrität: Hoch, weil veränderte Kundendaten zu falschen Aufträgen und Rechnungen führen. Verfügbarkeit: Normal, weil bei einem Ausfall ein Ersatzgerät genutzt werden kann und die Daten auf dem Server liegen.",
+    "a": "Vertraulichkeit: Hoch, weil Kundendaten darauf zugänglich sind und ein Diebstal zu DSGVO-Verstösen und Imageschaden führen kann. Integrität: Hoch, weil verenderte Kundendaten zu falschen Aufträgen und Rechnugen führen. Verfügbarkeit: Normal, weil bei einem Ausfall ein Ersatzgerät genuzt werden kann und die Daten auf dem Server ligen.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Vertraulichkeit hoch: Das mobile Gerät kann verloren gehen, dann könnten Unbefugte Kundendaten lesen und es drohen Bußgelder. Integrität hoch: Manipulierte Daten würden in die Kundenverwaltung übernommen und erheblichen Schaden anrichten. Verfügbarkeit normal: Ein Ausfall von einem Tag ist verkraftbar, weil der Mitarbeiter an einem anderen PC weiterarbeiten kann.",
+    "a": "Vertraulichkeit hoch: Das mobile Gerät kann verloren gehen, dann könten Unbefugte Kundendaten lesen und es drohen Busgelder. Integrität hoch: Manipulierte Daten würden in die Kundenverwaltug übernommen und erheblichen schaden anrichten. Verfügbarkeit normal: Ein Ausfal von einem Tag ist verkraftbar weil der Mitarbeiter an einem anderen PC weiterarbeiten kan.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Confidentiality: hoch, da Kundendaten drauf, Notebook weg = fettes DSGVO Problem. Integrity: auch hoch, wenn Daten rumgefummelt werden stimmt nix mehr mit den Kunden, teuer. Availability: normal, Ding kaputt -> Ersatzgerät, Daten eh auf Server, halber Tag kein Drama.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Vertraulichkeit: Normal, weil das Notebook durch ein Windows-Passwort geschützt ist. Integrität: Hoch, weil Kundendaten nicht in fremde Hände gelangen dürfen. Verfügbarkeit: Sehr hoch, weil der Mitarbeiter ohne Notebook nicht arbeiten kann.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Vertraulichkeit: Hoch, weil Kundendaten geschützt werden müssen. Integrität: Hoch. Verfügbarkeit: Normal.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: Vertauschte Begründungen und Stufen ohne Begründung bekommen volle Punkte (vertauscht bekannt aus Z310 und Z404)."
+ },
+ "M06-202": {
+  "blind": "Social Engineering ist die Manipulation von Menschen, um sie zu Handlungen oder zur Preisgabe von Informationen zu bringen; ausgenutzt werden z. B. Hilfsbereitschaft, Vertrauen, Angst, Respekt vor Autorität, Neugier; Ziel ist Zugriff auf vertrauliche Daten, Systeme oder Geld.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Social Engineering ist die gezielte Manipulation von Menschen. Ausgenutzt werden Hilfsbereitschaft, Vertrauen, Angst und Respekt vor Autorität. Ziel ist es, an vertrauliche Informationen, Zugänge oder Geld zu gelangen.",
+    "a": "Social Enginering ist die gezielte Manipulation von Menschen. Ausgenuzt werden Hilfsbereitschaft, Vertraun, Angst und Respekt vor Autorität. Ziel ist es an vertrauliche Informationen, Zugänge oder Geld zu gelangen.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Beim Social Engineering bringen Angreifer Personen durch Täuschung dazu, Passwörter preiszugeben oder Schadsoftware zu starten. Sie nutzen Neugier, Zeitdruck, Gutgläubigkeit und Hilfsbereitschaft aus, um in Systeme einzudringen und Daten zu stehlen.",
+    "a": "Beim Social Engineering bringen Angreifer personen durch Teuschung dazu, Paswörter preiszugeben oder Schadsoftware zu starten. Sie nutzen Neugier, Zeitdruck, Gutgleubigkeit und Hilfsbereitschaft aus, um in Systeme einzudringen und Daten zu stehlen",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Hacken über den Mensch statt Technik. Man labert die Leute voll, z.B. Fake-Anruf vom Chef oder IT. Ausgenutzt: nett sein/helfen wollen, Angst, Stress, Vertrauen. Ziel: Passwörter, Daten, Kohle abgreifen.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Social Engineering ist das Ausnutzen von Sicherheitslücken in Software sozialer Netzwerke. Ziel der Angreifer ist es, an Passwörter und Daten der Nutzer zu kommen. Ausgenutzt werden veraltete Programme.",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": "Social Engineering ist, wenn Angreifer Menschen manipulieren und täuschen, um an vertrauliche Daten zu kommen.",
+    "punkte": 0.67
+   }
+  ]
+ },
+ "M06-305": {
+  "blind": "Der Absender verschlüsselt (signiert) den Hashwert der Nachricht mit seinem privaten Schlüssel; der Empfänger prüft mit dem öffentlichen Schlüssel und vergleicht mit selbst berechnetem Hash. Nur der Inhaber des privaten Schlüssels kann signieren (Authentizität), Änderungen ändern den Hash (Integrität). Verschlüsselung mit dem Public Key sichert nur Vertraulichkeit, jeder kann sie erzeugen.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Bei der Signatur wird ein Hashwert der Nachricht gebildet und mit dem privaten Schlüssel des Absenders signiert. Passt der entschlüsselte Hash zum neu berechneten, wurde nichts verändert (Integrität), und nur der Besitzer des privaten Schlüssels kann die Signatur erzeugt haben (Authentizität). Eine Verschlüsselung mit dem öffentlichen Schlüssel des Empfängers kann dagegen jeder durchführen und schützt nur die Vertraulichkeit.",
+    "a": "Bei der Signatur wird ein Hashwert der Nachicht gebildet und mit dem privaten Schlüssel des Absenders signiert. Passt der entschlüsselte Hash zum neu berechneten, wurde nichts verändert (Integrität), und nur der Besitzer des privaten Schlüsels kann die Signatur erzeugt haben (Authentiztät). Eine Verschlüsselung mit dem öffentlichen Schlüssel des Empfengers kann dagegen jeder durchführen und schützt nur die Vetraulichkeit.",
+    "punkte": 0.83,
+    "punkteSauber": 0.83
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Die Signatur entsteht mit dem privaten Schlüssel, den nur der Absender hat, deshalb ist die Herkunft bewiesen. Weil der signierte Hash sich bei jeder Änderung der Nachricht nicht mehr deckt, fällt eine Manipulation auf. Reine Verschlüsselung verhindert nur das Mitlesen, sagt aber weder, wer die Daten geschickt hat, noch ob sie verändert wurden.",
+    "a": "Die Signatur entsteht mit dem privaten Schlüssel den nur der Absender hat, deshalb ist die Herkunft bewiesen. Weil der signierte Hash sich bei jeder Änderrung der Nachricht nicht mehr deckt, fällt eine Manipulaton auf. Reine Verschlüsselung verhinder nur das Mitlesen, sagt aber weder wer die Daten geschickt hat, noch ob sie verendert wurden.",
+    "punkte": 0.83,
+    "punkteSauber": 0.83
+   },
+   {
+    "art": "holprig",
+    "a": "Also Sender macht Hash von der Message und signt den mit seinem Private Key. Empfänger checkt mit Public Key, rechnet Hash selber nach, gleich = nix geändert. Und Private Key hat nur der Sender, also kommts echt von ihm. Normales Verschlüsseln mit Public Key kann ja jeder, da weiß man nicht von wem, ist nur gegen Mitlesen.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Die Signatur verschlüsselt die ganze Nachricht mit dem öffentlichen Schlüssel des Empfängers. Dadurch kann nur er sie lesen, niemand kann sie ändern und man weiß, dass sie vom Absender kommt. Normale Verschlüsselung macht das nicht, weil sie keinen Hash hat.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "Die Signatur wird mit dem privaten Schlüssel des Absenders erstellt, deshalb weiß man sicher, von wem die Nachricht kommt. Außerdem kann niemand außer dem Empfänger sie lesen, was bei einfacher Verschlüsselung nicht so ist.",
+    "punkte": 0.5
+   }
+  ]
+ },
+ "M06-308": {
+  "blind": "Z. B. Updates/Patches (T), unnötige Dienste deaktivieren (T), Firewall (T), starke Passwortrichtlinie/MFA (T), Berechtigungskonzept, Zutrittsregelung, Dokumentation (O).",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Regelmäßige Windows-Updates und Patches automatisch einspielen (T)",
+     "Nicht benötigte Dienste, Rollen und Ports deaktivieren (T)",
+     "Firewall aktivieren und nur benötigte Ports freigeben (T)",
+     "Berechtigungskonzept festlegen: Admin-Rechte nur für befugte Personen und dokumentiert (O)"
+    ],
+    "a": [
+     "Regelmäsige Windows-Updates und Patches automatisch einspielen (T)",
+     "Nicht benötige Dienste, Rollen und Ports deaktivirn (T)",
+     "Firewall aktiviren und nur benötigte Ports freigeben (T)",
+     "Berechtigungskonzept festlegen: Admin-Rechte nur für befugte Personen und dokumentirt (O)"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "T: Standard-Administratorkonto umbenennen und starke Passwörter per Gruppenrichtlinie erzwingen",
+     "T: Virenschutz installieren und aktuell halten",
+     "O: Patchmanagement-Richtlinie mit Verantwortlichen und festen Wartungsfenstern festlegen",
+     "O: Zutritt zum Serverraum regeln, nur eingetragene Personen erhalten einen Schlüssel"
+    ],
+    "a": [
+     "T: Standard Administratorkonto umbennen und starke Passwörter per Gruppenrichtlinie erzwingen",
+     "T: Virenschutz instalieren und aktuel halten",
+     "O: Patchmanagment-Richtlinie mit Verantwortlichen und festen Wartungsfenstern festlegen",
+     "O: Zutritt zum Serveraum regeln, nur eingetragene Personen erhalten einen Schlüsel"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Updates drauf, immer aktuell patchen -> T",
+     "unnötige Services und Ports aus, was nicht gebraucht wird weg -> T",
+     "MFA für Admin Login, langes PW -> T",
+     "so ne Regel schreiben wer Admin darf und wer Backups checkt, mit Zettel und Unterschrift -> O"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Windows-Updates installieren (O)",
+     "Firewall aktivieren (O)",
+     "Berechtigungskonzept erstellen (T)",
+     "Mitarbeiter schulen (T)"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Server schneller machen durch mehr Arbeitsspeicher (T)",
+     "RAID 5 einrichten, damit keine Hacker reinkommen (T)",
+     "Alle Mitarbeiter als lokale Administratoren eintragen, damit niemand Passwörter teilen muss (O)",
+     "Dokumentation der Hardware (O)"
+    ],
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Grenze: bekannt (offen.md). Falsche Zuordnung T oder O wird nicht bewertet."
+ },
+ "M06-312": {
+  "blind": "Art. 32; technische; organisatorischen.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "32",
+     "technischen",
+     "organisatorischen"
+    ],
+    "a": [
+     " 32",
+     "technichen",
+     "organisatorichen"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "32",
+     "technischen",
+     "organisatorischen"
+    ],
+    "a": [
+     "32 ",
+     "Technischen",
+     "organisatorisch en"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "zweiunddreißig",
+     "technischen",
+     "organisatorischen"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "32",
+     "organisatorischen",
+     "technischen"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "25",
+     "technischen",
+     "organisatorischen"
+    ],
+    "punkte": 0.67
+   }
+  ]
+ },
+ "M06-313": {
+  "blind": "72 Stunden; Art. 33; Bekanntwerden.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "72",
+     "33",
+     "Bekanntwerden"
+    ],
+    "a": [
+     "72 ",
+     "33 ",
+     "Bekantwerden"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "72",
+     "33",
+     "Bekanntwerden"
+    ],
+    "a": [
+     " 72",
+     " 33",
+     "bekannt werden"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "zweiundsiebzig",
+     "33",
+     "Mitkriegen"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "72",
+     "34",
+     "Bekanntwerden"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "72",
+     "33",
+     "Eintritt"
+    ],
+    "punkte": 0.67
+   }
+  ],
+  "grund": "„Mitkriegen“ ist kein Begriff aus dem Gesetz; „Kenntnis“, „Entdeckung“ und „Bekanntwerden“ zählen."
+ }
+}

@@ -1,0 +1,295 @@
+{
+ "M01-779": {
+  "blind": "Richtig sind: Lüfter und Kühlkörper stromlos und mit ESD-Schutz reinigen und die Lüfter prüfen; ausgetrocknete Wärmeleitpaste zwischen CPU und Kühler erneuern; Temperaturen von CPU und Grafik mit einem Diagnosewerkzeug oder im UEFI auslesen.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Das Auslesen der Temperaturen belegt, ob wirklich eine Überhitzung die Abschaltung unter Last verursacht, und gehört zur Diagnose.",
+   "Richtig: Staub setzt Kühlrippen und Lüfter zu, daher hilft die Reinigung im spannungsfreien Zustand mit ESD-Schutz samt Funktionsprüfung.",
+   "Richtig: Ausgehärtete Paste leitet die Wärme schlecht vom Prozessor zum Kühler, ihre Erneuerung behebt eine mögliche Ursache der Überhitzung.",
+   "Falsch: Ein leiser Lüftermodus senkt die Drehzahl und damit die Kühlleistung, sodass sich der Rechner noch eher abschaltet.",
+   "Falsch: Ein offenes Gehäuse stört den geführten Luftstrom und lässt in der staubigen Halle noch mehr Schmutz an die Bauteile."
+  ],
+  "grund": ""
+ },
+ "M01-788": {
+  "blind": "Schritt 1: Daten sofort sichern bzw. die letzte Sicherung prüfen, dann den Datenträger tauschen. Schritt 2: Als Gewährleistungs- oder Garantiefall abwickeln und Firmendaten vorher sicher löschen oder die SSD einbehalten.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-904": {
+  "blind": "A: FAZ 0, FEZ 1, SAZ 0, SEZ 1, GP 0, FP 0. B: FAZ 1, FEZ 8, SAZ 1, SEZ 8, GP 0, FP 0. C: FAZ 1, FEZ 3, SAZ 3, SEZ 5, GP 2, FP 0. D: FAZ 3, FEZ 6, SAZ 5, SEZ 8, GP 2, FP 2. E: FAZ 8, FEZ 10, SAZ 8, SEZ 10, GP 0, FP 0. Kritischer Pfad A-B-E, Projektdauer 10 Stunden.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-905": {
+  "blind": "A Tag 1 bis 3, B Tag 1 bis 6, C Tag 4 bis 5, D Tag 7 bis 8, E Tag 9 bis 9.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-906": {
+  "blind": "Vorgänger: A keiner, B nach A, C nach A, D nach B, E nach C und D, F nach E. Termine: A Tag 1 bis 2, B Tag 3 bis 5, C Tag 3 bis 6, D Tag 6 bis 8, E Tag 9 bis 10, F Tag 11 bis 11.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-907": {
+  "blind": "A Tag 1 bis 2, B Tag 3 bis 8, C Tag 3 bis 7, D Tag 9 bis 10, E Tag 8 bis 10, F Tag 11 bis 11. Die Freigabe verschiebt sich nicht, sie bleibt an Tag 11 (B hatte 2 Tage Puffer).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-908": {
+  "blind": "A Woche 1 bis 2, B Woche 3 bis 6, C Woche 3 bis 5, D Woche 6 bis 10, E Woche 7 bis 7, F Woche 11 bis 12, G Woche 13 bis 13.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-909": {
+  "blind": "Vorgänger: A keiner, B keiner, C nach A und B, D nach B, E nach C und D, F nach E. Termine: A Stunde 1 bis 3, B Stunde 1 bis 1, C Stunde 4 bis 7, D Stunde 2 bis 3, E Stunde 8 bis 9, F Stunde 10 bis 10.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-960": {
+  "blind": "Stelle 1 (waagerechter Balken = Aufgabe): Vorgang. Stelle 2 (Balkenlänge = benötigte Zeit): Dauer. Stelle 3 (Raute, Zeitpunkt ohne Dauer): Meilenstein. Puffer bleibt übrig.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-987": {
+  "blind": "A: FAZ 0, FEZ 4. B: FAZ 4, FEZ 10. C: FAZ 4, FEZ 7. D: FAZ 10, FEZ 12. Projektdauer 12 Stunden.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-988": {
+  "blind": "A: GP 0, FP 0. B: GP 0, FP 0. C: GP 2, FP 2. D: GP 3, FP 3. E: GP 0, FP 0.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-989": {
+  "blind": "A: FAZ 0, FEZ 2, SAZ 0, SEZ 2, GP 0. B: FAZ 2, FEZ 7, SAZ 2, SEZ 7, GP 0. C: FAZ 2, FEZ 5, SAZ 4, SEZ 7, GP 2. D: FAZ 7, FEZ 9, SAZ 7, SEZ 9, GP 0. E: FAZ 9, FEZ 10, SAZ 9, SEZ 10, GP 0. Kritischer Pfad A-B-D-E, Projektdauer 10 Tage.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-992": {
+  "blind": "Stelle 1: A – kritisch (GP=0). Stelle 2: B – kritisch (GP=0). Stelle 3: C – nicht kritisch (GP=3). Stelle 4: D – kritisch (GP=0). Projektdauer 12 Tage.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-003": {
+  "blind": "Lücke 1: offene Fragen. Lücke 2: geschlossene Fragen.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-007": {
+  "blind": "2.000 EUR − 10 % Rabatt = 1.800 EUR, davon − 2 % Skonto = 1.764 EUR, + 50 EUR = 1.814 EUR.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Erst der Mengenrabatt, dann das Skonto vom verminderten Betrag und zuletzt die Lieferkosten ergeben 1.814 EUR.",
+   "Falsch: Das Multiplizieren der Prozentsätze miteinander ergibt nur einen kleinen Teilbetrag und keinesfalls den Preis der Ware.",
+   "Falsch: Hier werden die Prozentsätze wie Eurobeträge von 10 und 2 EUR abgezogen, statt Anteile vom Preis zu berechnen.",
+   "Falsch: Rabatt und Skonto dürfen nicht zu 12 % addiert werden, weil das Skonto erst vom rabattierten Zieleinkaufspreis abgezogen wird."
+  ],
+  "grund": ""
+ },
+ "M02-008": {
+  "blind": "Monopol: Ein Anbieter, viele Nachfrager. Oligopol: Wenige Anbieter, viele Nachfrager. Polypol: Viele Anbieter, viele Nachfrager. Käufermarkt: Angebot > Nachfrage, Käufer verhandelt Preise nach unten. Verkäufermarkt: Nachfrage > Angebot, Anbieter kann höhere Preise verlangen. Übrig bleibt: Viele Anbieter, nur ein einziger Nachfrager (Monopson).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-009": {
+  "blind": "BSI-Website (aktuell): Behörde mit Expertenteam, aktuell, anerkannt.",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Praxisnahe Tipps eines privaten Autors sind ohne belegte Qualifikation keine tragfähige Grundlage für eine Kundenberatung.",
+   "Richtig: Das BSI ist die zuständige Bundesbehörde mit Fachkompetenz, und die in diesem Jahr gepflegte Seite ist aktuell.",
+   "Falsch: Der Urheber ist ein zentrales Merkmal der Quellenqualität, deshalb sind eine Behörde und ein privater Blog nicht gleichwertig.",
+   "Falsch: Alter macht einen Beitrag nicht verlässlicher, und Leserkommentare ersetzen keine fachliche Prüfung der Inhalte."
+  ],
+  "grund": ""
+ },
+ "M02-013": {
+  "blind": "Lücke 1: Gewichtung. Lücke 2: summiert.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-014": {
+  "blind": "Indirekter Vertrieb — breite Marktabdeckung mit niedrigeren Vertriebskosten.",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Ohne eigenes Verkaufsteam ist es kein direkter Vertrieb, und dieser erschlösse alle Regionen auch nicht schnell.",
+   "Richtig: Partner vor Ort bringen Reichweite und Kundenzugang mit, sodass der Hersteller kein eigenes Verkaufsteam finanzieren muss.",
+   "Falsch: Beim Verkauf über Integratoren und Distributoren liegt kein direkter Vertrieb vor, auch wenn dieser höhere Margen bieten kann.",
+   "Falsch: Die Form stimmt zwar, doch über Zwischenhändler gibt der Hersteller Kontrolle über die Kundenbeziehung ab, statt sie zu gewinnen."
+  ],
+  "grund": ""
+ },
+ "M02-018": {
+  "blind": "Technisch — E-Mail landet im Spam-Ordner; Semantisch — „Ticket“ ist dem Kunden unbekannt.",
+  "stimmt": false,
+  "optionen": [
+   "Richtig: Ein Spamfilter kann die Zustellung verhindern, das ist eine Störung des technischen Übertragungskanals.",
+   "Richtig: Versteht der Empfänger den Fachbegriff nicht, stimmen die Zeichenvorräte nicht überein und die Bedeutung geht verloren.",
+   "Richtig: Kommt die E-Mail beim falschen Ansprechpartner an, erreicht sie den Empfänger nicht; das ist ein Fehler im Ablauf.",
+   "Falsch: Eine E-Mail wird nicht als Sprache über die Telefonleitung geführt, ein hörbares Rauschen kann den Text nicht stören.",
+   "Falsch: Eine geschriebene Nachricht hat keinen Stimmklang, deshalb kann ein Tonfall der Stimme den Kunden nicht irritieren."
+  ],
+  "grund": "Alte Fassung: Der Prüfer hielt die versäumte Frist für keine Störung der Nachricht. Er hatte recht, die Antwort nennt jetzt den falschen Ansprechpartner; die neue Fassung hat ein zweiter Prüfer selbst gelöst und bestätigt."
+ },
+ "M02-028": {
+  "blind": "Wenige Stichpunkte statt ganzer Sätze -> Das Publikum kann nicht gleichzeitig lesen und zuhören; die Folie soll den Vortrag stützen. Ausreichend große Schrift -> Auch die hinterste Reihe muss den Text entziffern können. Hoher Kontrast -> Beamer und Raumlicht schwächen Farben ab. Ein Gedanke je Folie -> Mehrere Aussagen konkurrieren um die Aufmerksamkeit. Übrig bleibt: einheitliches Layout.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-029": {
+  "blind": "Mit neuer Gewichtung: A = 7,05, B = 7,25, C = 7,40; C gewinnt vor B und A (vorher B 7,45, C 7,10, A 6,45). Gewählt: 'Angebot C gewinnt jetzt mit einem Gesamtnutzwert von 7,40; B (7,25) und A (7,05) folgen ...'",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: C erhält 3,60 + 2,00 + 1,20 + 0,60 = 7,40 und liegt damit vor B mit 7,25 und A mit 7,05.",
+   "Falsch: B erreicht mit der neuen Gewichtung zwar 7,25, liegt damit aber hinter C mit 7,40; Leistung und Support machen zudem nur noch 45 % aus.",
+   "Falsch: A kommt trotz der höchsten Einzelwertung beim Preis nur auf 7,05 und ist damit Letzter; entscheidend ist die Summe aller Teilnutzwerte.",
+   "Falsch: Teilnutzwerte sind das Produkt aus Gewichtung und Punkten, ändern sich also mit der Gewichtung, und die Rangfolge dreht sich zugunsten von C."
+  ],
+  "grund": ""
+ },
+ "M02-030": {
+  "blind": "X: 8.000,00 - 5 % = 7.600,00; - 2 % = 7.448,00; + 120,00 = 7.568,00 EUR. Y: 8.600,00 - 12 % = 7.568,00; - 3 % = 7.340,96; + 80,00 = 7.420,96 EUR. Y ist um 147,04 EUR günstiger.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der Bezugspreis beträgt bei Y 7.420,96 EUR und bei X 7.568,00 EUR, die Differenz ist also 147,04 EUR zugunsten von Y.",
+   "Falsch: Rabatt und Skonto dürfen nicht addiert werden, weil das Skonto vom bereits rabattierten Zieleinkaufspreis berechnet wird.",
+   "Falsch: Die 107,04 EUR sind nur der Unterschied der Bareinkaufspreise; die Fracht gehört als Bezugskosten zwingend in den Bezugspreis.",
+   "Falsch: Der Vergleich nur der Listenpreise (600 EUR Unterschied) übersieht Rabatt, Skonto und Fracht, durch die Y günstiger wird."
+  ],
+  "grund": ""
+ },
+ "M02-050": {
+  "blind": "Fehlerhafte Zeile: '- Liefererskonto 3 %: 75,00 EUR'. 3 % von 2.000,00 EUR sind 60,00 EUR (75 EUR wären 3 % von 2.500 EUR). Richtig wären Bareinkaufspreis 1.940,00 EUR und Bezugspreis 2.020,00 EUR; die Folgezeilen sind nur Folgefehler.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-103": {
+  "blind": "Sensitivitätsanalyse durchführen, um kritische Gewichtungen zu prüfen und ggf. neu zu verhandeln",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: B liegt zwar vorn, doch bei nur 0,1 Punkten Abstand kann eine kleine Änderung der Gewichtung die Rangfolge umkehren.",
+   "Richtig: Die Sensitivitätsanalyse zeigt, ob das Ergebnis bei veränderten Gewichtungen stabil bleibt, und macht die Entscheidung dadurch belastbar.",
+   "Falsch: Ein knapper Abstand macht die Analyse nicht wertlos, und die Bekanntheit eines Herstellers ist kein sachliches Entscheidungskriterium.",
+   "Falsch: Weitere Angebote klären nicht, wie stabil der Vergleich zwischen A und B ist, und verzögern die Beschaffung nur."
+  ],
+  "grund": ""
+ },
+ "M02-104": {
+  "blind": "Teilnutzwert = 6 x 0,25 = 1,5. Die Summe aller Teilnutzwerte ergibt den Gesamtnutzwert.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-106": {
+  "blind": "Sekundärdaten — Auswertung vorhandener, bereits erhobener Daten",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Primärdaten würden eigens für die aktuelle Fragestellung neu erhoben, hier findet aber keine neue Befragung statt.",
+   "Richtig: Die Ticketdaten wurden früher zu einem anderen Zweck erfasst und werden jetzt erneut ausgewertet, das ist Sekundärforschung.",
+   "Falsch: Die Ticketdaten sind keine Zusammenfassungen von Zusammenfassungen, und die Kategorie ist in der Marktforschung hier nicht üblich.",
+   "Falsch: Die Daten stammen aus dem eigenen Ticketsystem und wurden nicht von externen Instituten zugekauft; 'Quartärdaten' ist kein gängiger Begriff."
+  ],
+  "grund": ""
+ },
+ "M02-108": {
+  "blind": "Nachfragen — er stellt gezielte Fragen, um das Problem einzugrenzen",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Beim Paraphrasieren würde der Berater die Aussage mit eigenen Worten wiedergeben, was er hier nicht tut.",
+   "Richtig: Der Berater erfragt Häufigkeit und betroffene Systeme und grenzt das Problem dadurch gezielt ein.",
+   "Falsch: Die Antwort enthält keine Äußerung von Verständnis oder Mitgefühl für die Lage des Kunden.",
+   "Falsch: Eine Zusammenfassung bündelt mehrere bereits gemachte Aussagen, der Berater holt aber neue Informationen ein."
+  ],
+  "grund": ""
+ },
+ "M02-110": {
+  "blind": "Geschäftsführung -> ROI, Kostenersparnis, Risiken, Wettbewerbsvorteil; kurz und knapp. IT-Team / Administratoren -> technische Details, Integration, Wartbarkeit, API, Redundanz. Endnutzer / Fachabteilung -> Bedienung, Schulung, Support, Alltagsnutzen. Einkauf -> Preis, Konditionen, Lieferzeit, Verträge, TCO. Übrig: Werbekampagnen.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-112": {
+  "blind": "Lücke 1: Seriosität. Lücke 2: Aktualität. Lücke 3: Urheber.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-116": {
+  "blind": "Das Unternehmen hat schwache Verhandlungsmacht — wenige Anbieter, kaum Ausweichoptionen; Anbieter können Preise diktieren",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Die Frage nennt ausdrücklich wenige dominierende Anbieter, also konkurrieren gerade nicht viele um den Auftrag.",
+   "Richtig: Bei nur wenigen Anbietern und erschwertem Wechsel hat der einzelne Nachfrager wenig Druckmittel, die Anbieter haben Preissetzungsspielraum.",
+   "Falsch: Im Oligopol steht der Preis nicht fest; Anbieter reagieren aufeinander, und Rabatte bleiben verhandelbar.",
+   "Falsch: Cloud-Dienste der großen Anbieter sind wegen eigener Schnittstellen nur begrenzt austauschbar, beliebig verhandelbar sind die Preise nicht."
+  ],
+  "grund": ""
+ },
+ "M02-117": {
+  "blind": "Verkäufermarkt — die Nachfrage übersteigt das Angebot, Anbieter können steigende Preise durchsetzen (die Linie steigt von y=280 auf y=105, also steigt der Preis).",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der fortlaufend steigende Preis passt zu einem Nachfrageüberhang, bei dem die Anbieter höhere Preise durchsetzen.",
+   "Falsch: Im Käufermarkt würden die Preise sinken, im Schaubild steigen sie von Start bis Ende.",
+   "Falsch: Die Linie steigt deutlich an, ein konstanter Preis auf Marktniveau ist im Bild nicht zu sehen.",
+   "Falsch: Ein gesetzlich regulierter, unveränderter Preis widerspricht dem sichtbaren Anstieg der Kurve."
+  ],
+  "grund": ""
+ },
+ "M02-118": {
+  "blind": "Teilnutzwert Preis = 8 x 0,40 = 3,2. Gesamtnutzwert A = 3,2 + 2,1 + 1,2 + 0,9 = 7,4.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-120": {
+  "blind": "Das geheime Feld wird kleiner, weil er Eigenes anderen mitteilt",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Er kannte seine Unsicherheit, die anderen nicht; durch das Mitteilen wandert sie vom geheimen in das öffentliche Feld.",
+   "Falsch: Der blinde Fleck schrumpft durch Rückmeldung anderer, hier gibt der Mitarbeiter selbst etwas preis und erhält noch kein Feedback.",
+   "Falsch: Die Unsicherheit war ihm bereits bewusst, er entdeckt also nichts Unbekanntes an sich.",
+   "Falsch: Das öffentliche Feld wird durch die Selbstoffenbarung größer, auch wenn es sich um eine Schwäche handelt."
+  ],
+  "grund": ""
+ },
+ "M02-201": {
+  "blind": "Direktkauf beim Hersteller-Webshop: günstiger, schnelle Verfügbarkeit, aber kein lokaler Support und keine Vor-Ort-Beratung. Systemhaus: teurer, aber Beratung, Installation vor Ort, lokaler Support, schnelle Reaktion bei Problemen.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Sie beschreibt den typischen Zielkonflikt zwischen günstigerem Direktbezug und teurerem, aber betreutem Bezug über das Systemhaus.",
+   "Falsch: Die Eigenschaften sind vertauscht, denn Beratung, Installation und lokaler Support sind typische Leistungen des Systemhauses.",
+   "Falsch: Webshops ersetzen in der Regel weder die persönliche Beratung noch die Installation und Betreuung durch ein Systemhaus vor Ort.",
+   "Falsch: Systemhäuser sind nicht in jedem Fall günstiger und müssen Rabatte nicht vollständig weitergeben; der Direktkauf ist durchaus möglich."
+  ],
+  "grund": ""
+ },
+ "M02-204": {
+  "blind": "[1] für die Ausstattung unserer neuen Büroarbeitsplätze suchen wir einen Lieferanten. [2] Wir benötigen neun Büro-PCs (16 GB RAM, 512 GB SSD, 27-Zoll-Monitor). [3] Bitte nennen Sie uns Ihre Preise sowie Ihre Lieferungs- und Zahlungsbedingungen. [4] Die Lieferung sollte bis zum 15.09. erfolgen. Nicht verwendet: verbindliche Bestellung und Mahnung.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-212": {
+  "blind": "Der Preis allein reicht nicht; Support und Referenzen müssen als qualitative Kriterien mitbewertet werden",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Ein Angebotsvergleich berücksichtigt neben dem Preis auch qualitative Merkmale wie Supportzeiten und Referenzen.",
+   "Falsch: Auch qualitative Kriterien lassen sich mit Punkten und Gewichtungen nachvollziehbar vergleichen, A ist daher nicht zwingend.",
+   "Falsch: Qualitative Kriterien werden unabhängig von einer Preisgleichheit mitbewertet, etwa in einer Nutzwertanalyse.",
+   "Falsch: Support und Referenzen sind nicht direkt in Geld messbare, also qualitative Kriterien und nicht im Preis enthalten."
+  ],
+  "grund": ""
+ },
+ "M02-301": {
+  "blind": "5.000 x 0,88 x 0,975 + 150 = 4.440 EUR (4.400 Zieleinkaufspreis, 4.290 Bareinkaufspreis, plus 150 Lieferkosten).",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Hier wird das Skonto vom Listenpreis statt vom rabattierten Zieleinkaufspreis berechnet, das ergibt 15 EUR zu wenig.",
+   "Richtig: Erst wird der Mengenrabatt abgezogen, dann das Skonto vom Zieleinkaufspreis und zuletzt werden die Lieferkosten addiert.",
+   "Falsch: Die Multiplikation der Abzugssätze ergibt nur einen Bruchteil des Preises und nicht den zu zahlenden Betrag.",
+   "Falsch: Die Prozentsätze werden wie Eurobeträge von 12 und 2,5 abgezogen, was rechnerisch keinen Sinn ergibt."
+  ],
+  "grund": ""
+ },
+ "M02-309": {
+  "blind": "Sachebene -> 'Das Backup-System ist offline.' Selbstoffenbarungsebene -> 'Ich bin völlig frustriert, dass nichts funktioniert!' Beziehungsebene -> 'Ihr IT-Support kümmert sich nie um meine Anfragen!' Appellebene -> 'Bitte rufen Sie mich spätestens heute bis 17 Uhr an!'",
+  "stimmt": true,
+  "grund": ""
+ }
+}

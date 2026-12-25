@@ -1,0 +1,306 @@
+{
+ "M01-552": {
+  "blind": "Oben links (terminieren): Backup-Strategie (Element 2, noch 110 Tage, wichtig). Oben rechts (sofort selbst): Klimaausfall Serverraum (Element 3). Unten links (weglassen): Newsletter sortieren (Element 0). Unten rechts (delegieren): Tonerwechsel (Element 1). (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-553": {
+  "blind": "Oben links (hoch/unwahrscheinlich, absichern/übertragen): Brand Rechenzentrum (Element 3). Oben rechts (kritisch, vermeiden): Fernwirktechnik ohne Updates (Element 0). Unten links (akzeptieren): Ersatz-Notebook (Element 1). Unten rechts (vermindern): Zahlendreher, 30 x 8 = 240 Euro/Monat (Element 2). (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-601": {
+  "blind": "Option 1: Norming. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Norming ist richtig, weil Regeln vereinbart, Prozesse geklärt, Konflikte beigelegt werden und ein Wir-Gefühl entsteht.",
+   "Forming ist das höfliche Kennenlernen am Anfang; das Team ist mit Regeln und gelösten Konflikten darüber hinaus.",
+   "Storming ist durch offene Konflikte und Machtkämpfe geprägt; laut Sachverhalt sind die ersten Konflikte aber schon gelöst.",
+   "Performing wäre ein bereits eingespieltes, hochproduktives Team; hier werden Regeln und Prozesse erst aufgestellt und vereinbart."
+  ]
+ },
+ "M01-602": {
+  "blind": "Forming -> Kennenlernen/Orientierung (rechts 3); Storming -> Konflikte/Machtkämpfe (4); Norming -> Regeln etabliert (5); Performing -> hohe Produktivität (2); Adjourning -> Auflösung (0). Rechts 1 (Budget/Meilensteine) ist Distraktor.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-700": {
+  "blind": "Richtig: Optionen 2, 3, 5. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, weil die sequenzielle Abfolge mit Phasenabschluss vor Beginn der nächsten das Kernmerkmal des Wasserfalls ist.",
+   "Richtig, denn die Anforderungsphase mit Lastenheft und Pflichtenheft wird zu Beginn abgeschlossen und bildet die Basis aller Folgephasen.",
+   "Auslieferung nutzbarer Inkremente alle zwei bis vier Wochen ist ein Merkmal von Scrum, nicht des sequenziellen Modells.",
+   "Richtig im Sinne der Prüfungspraxis, weil festgeschriebene Anforderungen nur per Change Request angepasst werden; das reine Modell regelt dies nicht zwingend selbst.",
+   "Die Neuplanung der Reihenfolge je Abschnitt entspricht iterativem bzw. agilem Vorgehen (Sprint Planning), im Wasserfall ist der Ablauf vorab festgelegt.",
+   "Das Wasserfallmodell sieht Abnahmen und Meilensteine mit dem Auftraggeber vor; ein völliger Ausschluss zwischen Start und Ende ist überzogen."
+  ]
+ },
+ "M01-702": {
+  "blind": "Oben links (übertragen): Brand Gefahrstofflager (Element 0). Oben rechts (vermeiden): einziger Admin im Urlaub ohne Vertretung (Element 1). Unten links (akzeptieren): Testrechner (Element 3). Unten rechts (vermindern): Tippfehler, ca. 120 Minuten Aufwand (Element 2). (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-703": {
+  "blind": "Oben links (Prio 2): Sicherheitsupdate 900 Clients (Element 1, Frist 27 Tage). Oben rechts (Prio 1): Ausfall KIS (Element 0). Unten links (Prio 4): zweite Maus (Element 2). Unten rechts (Prio 3): Notebook Oberärztin (Element 3). (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-705": {
+  "blind": "Richtig: Optionen 1, 3, 4. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn die lückenlose Erfassung und Dokumentation jedes Vorgangs ist der Kernzweck eines Ticketsystems.",
+   "Richtig, da die Prioritätenmatrix aus Auswirkung und Dringlichkeit die Bearbeitungsreihenfolge festlegt.",
+   "Richtig, das beschreibt die funktionale Eskalation vom First- an den Second- oder Third-Level-Support.",
+   "Falsch, weil tiefe Analyse und Codeänderungen beim Second- bzw. Third-Level oder Hersteller liegen; der First-Level nimmt an und löst Standardfälle.",
+   "Falsch, weil die Bearbeitung nach Priorität aus Dringlichkeit und Auswirkung erfolgt und nicht streng nach Eingang (FIFO).",
+   "Falsch, weil gelöste Tickets geschlossen und archiviert werden und als Wissensbasis und Nachweis erhalten bleiben."
+  ]
+ },
+ "M01-732": {
+  "blind": "Option 2: untrainierte/untypische Fälle können falsch eingeordnet werden, kritische Tickets zusätzlich prüfen. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Falsch, weil ein Modell auch nach dem Training Fehlzuordnungen macht und durch Datendrift schlechter wird, sodass Stichproben nötig bleiben.",
+   "Falsch, weil die Klassifizierung eines Tickets nur Sekundenbruchteile bis Sekunden dauert und kein Verschieben in die Nacht begründet, das die Priorisierung gerade verzögern würde.",
+   "Richtig, weil ein auf historischen Daten trainiertes Modell unbekannte Störungsbilder schlecht verallgemeinert und menschliche Kontrolle das Risiko mindert.",
+   "Falsch, weil es kein generelles Verbot gibt; die DSGVO erlaubt die Verarbeitung mit Rechtsgrundlage, und Art. 22 betrifft nur Entscheidungen mit rechtlicher oder ähnlich erheblicher Wirkung für Personen."
+  ]
+ },
+ "M01-735": {
+  "blind": "Richtig: Optionen 1, 2, 3, 4. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, weil die KI ohne aktuelle Wissensdatenbank veraltete oder erfundene Lösungen vorschlagen würde.",
+   "Richtig, weil widersprüchliche oder fehlerhafte Quellen unmittelbar zu falschen Antworten und Klassifizierungen führen.",
+   "Richtig, weil unbekannte oder komplexe Fälle zuverlässig an Menschen übergeben werden müssen.",
+   "Richtig, weil Tickets personenbezogene Daten enthalten und bei externem Dienstleister Art. 28 DSGVO einen Auftragsverarbeitungsvertrag verlangt.",
+   "Falsch, weil eine KI nicht alle Störungen abschließend lösen kann, etwa Hardwaredefekte, und ohne Eskalation Fälle liegen blieben.",
+   "Falsch, weil öffentliche Forenbeiträge weder die eigene Systemlandschaft noch geprüfte Lösungen abbilden und eigene Tickets und Handbücher fehlen."
+  ]
+ },
+ "M01-770": {
+  "blind": "Option 3: Ohne Puffer auf dem kritischen Pfad verschiebt jede Verzögerung das Projektende; Lieferrisiko vorrangig überwachen und absichern. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, weil jede Verzögerung bei Gesamtpuffer 0 das Projektende verschiebt und Zweitlieferant oder Bestand das Risiko mindern.",
+   "Falsch, denn Gesamtpuffer 0 heißt gerade, dass nachfolgende Vorgänge nichts auffangen und der Endtermin sich verschiebt.",
+   "Falsch, weil Risiken laufend während des Projekts bewertet werden und eine späte Lieferung sofort die Terminlage trifft.",
+   "Falsch, denn eine verbindliche Terminierung beseitigt das Lieferrisiko nicht, und gerade pufferlose Vorgänge brauchen Überwachung."
+  ]
+ },
+ "M01-771": {
+  "blind": "Option 3: GP = SAZ - FAZ = 8 - 5 = 3 Tage; 4 Tage Verzögerung verschieben das Ende um 1 Tag. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, weil 8 minus 5 gleich 3 Tage Puffer ist und 4 Tage Verzögerung diesen um einen Tag überschreiten.",
+   "Falsch, denn der Gesamtpuffer ist die Differenz SAZ minus FAZ und nicht die Summe der beiden Zeitpunkte.",
+   "Falsch, denn der Puffer ergibt sich aus den Netzplanzeiten und nicht aus der Höhe der möglichen Verzögerung.",
+   "Falsch, weil SAZ aus der Rückwärtsrechnung den restlichen Netzplan schon berücksichtigt, sodass SAZ minus FAZ genügt."
+  ]
+ },
+ "M01-772": {
+  "blind": "Richtig: Optionen 1, 2 und 3 (großer Puffer mindert Terminrisiko; Stakeholder mit hohem Einfluss/Betroffenheit eng einbinden; kritischen Pfad bevorzugt betrachten). (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, weil auf dem kritischen Pfad jede Verzögerung unmittelbar das Projektende verschiebt.",
+   "Richtig, weil ein großer Gesamtpuffer Verzögerungen auffangen kann, bevor sich der Endtermin verschiebt.",
+   "Richtig, da die Einfluss-Betroffenheits-Matrix für das Feld hoch/hoch die enge Einbindung der Stakeholder vorsieht.",
+   "Falsch, denn Risikomanagement ist ein fortlaufender Prozess, bei dem Risiken regelmäßig neu erfasst und bewertet werden.",
+   "Falsch, denn die Pufferzeit bestimmt gerade, ob ein identifiziertes Risiko den Endtermin gefährden kann."
+  ]
+ },
+ "M01-777": {
+  "blind": "Option 1: sofort Daten sichern und Datenträgertausch planen. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, weil steigende neu zugewiesene Sektoren auf fortschreitenden Ausfall deuten und die Datensicherung Vorrang hat.",
+   "Falsch, denn Formatieren setzt die SMART-Zähler für neu zugewiesene Sektoren nicht zurück, behebt den Verschleiß nicht und vernichtet die Daten.",
+   "Falsch, weil chkdsk /r den angeschlagenen Datenträger stark belastet und die Sicherung vor jeder Prüfung erfolgen muss.",
+   "Falsch, denn neu zugewiesene Sektoren meldet der Laufwerkscontroller bei defekten Speicherzellen; mit dem RAM haben sie nichts zu tun."
+  ]
+ },
+ "M01-778": {
+  "blind": "Option 2: Arbeitsspeicher mit Memtest86 über mehrere Durchläufe testen. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, weil wechselnde Stop-Codes in verschiedenen Programmen typisch für fehlerhaften Arbeitsspeicher sind.",
+   "Falsch als erster Schritt, weil ein dauerhafter Standardtreiber ohne Verdacht auf die Grafik die Leistung einschränkt und nichts eingrenzt.",
+   "Falsch, denn Fragmentierung bremst höchstens das Laden, verursacht aber keine wechselnden Stop-Codes.",
+   "Falsch, denn defekte Hardware wie RAM löst sehr wohl Bluescreens aus, und ein neues Profil ändert am Kernel-Absturz nichts."
+  ]
+ },
+ "M01-780": {
+  "blind": "Option 2: abgesicherten Modus starten und Treiber-Rollback. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, weil der abgesicherte Modus ohne den Herstellertreiber startet und der Rollback die Ursache gezielt zurücknimmt.",
+   "Falsch, denn der zeitliche Zusammenhang mit dem Update spricht für einen Softwarefehler, und ein Bluescreen beweist keinen Hardwaredefekt.",
+   "Falsch, weil der Windows-Grafiktreiber auf dem Datenträger liegt und nicht im UEFI, ein Reset ändert ihn nicht.",
+   "Falsch, denn ein fehlerhafter Treiber wird durch zusätzlichen Arbeitsspeicher nicht korrigiert."
+  ]
+ },
+ "M01-783": {
+  "blind": "Option 2: Reaktion (Tätigwerden) binnen 1 h, Wiederherstellung binnen 8 h. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, weil die Reaktionszeit den Beginn der Bearbeitung und die Lösungszeit die Wiederherstellung des Service begrenzt.",
+   "Falsch, weil die Reaktionszeit nicht die Behebung meint und die Lösungszeit nichts mit der Dokumentation zu tun hat.",
+   "Falsch, denn Reaktionszeit verlangt weder eine Ersatzlösung, noch ist die Lösungszeit eine Frist für das Eintreffen vor Ort.",
+   "Falsch, denn eine überschrittene Lösungszeit ist eine SLA-Verletzung mit etwaigen Vertragsfolgen und beendet den Vertrag nicht automatisch."
+  ]
+ },
+ "M01-784": {
+  "blind": "Option 1: Jeder Ausfall ist ein Incident, die gemeinsame Ursache wird als Problem untersucht. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig, weil nach ITIL jede Unterbrechung ein Incident ist und wiederkehrende gleichartige Incidents ein Problem begründen.",
+   "Falsch, denn die Begriffe sind vertauscht: die Störung ist sofort ein Incident, das Problem ist ihre Ursache, auch wenn sie noch unbekannt ist.",
+   "Falsch, weil jeder Ausfall einzeln als Incident erfasst wird und die Häufung gerade eine Ursachenanalyse verlangt.",
+   "Falsch, denn ITIL trennt Incident (schnelle Wiederherstellung) und Problem (Ursache beseitigen) klar voneinander."
+  ]
+ },
+ "M01-787": {
+  "blind": "Schritt 1: Option 1 (Index 1) - hohe Priorität, Piepcode festhalten, Kabel/Monitor prüfen. Schritt 2: Option 1 (Index 1) - an 2nd Level eskalieren, Riegel mit ESD-Schutz neu stecken, einzeln testen, tauschen. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-900": {
+  "blind": "A: SAZ 0, SEZ 2, B: SAZ 4, SEZ 7, C: SAZ 2, SEZ 7, D: SAZ 7, SEZ 9, E: SAZ 9, SEZ 10",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-901": {
+  "blind": "GP/FP in Tagen: A 0/0; B 3/0; C 3/3; D 0/0; E 4/4; F 0/0. Kritischer Pfad A-D-F, Dauer 11.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-902": {
+  "blind": "FAZ/FEZ: A 0/10; B 0/2; C 0/4; D 10/11; E 11/13; F 13/14. Kritischer Pfad A-D-E-F, Projektdauer 14 Tage.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-903": {
+  "blind": "FAZ/FEZ/GP: A 0/2/0; B 2/6/1; C 2/8/0; D 6/9/1; E 8/10/0; F 10/11/0. Neuer kritischer Pfad A-C-E-F, Projektdauer 11 Tage (vorher 10 über A-B-D-F).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-950": {
+  "blind": "Oben links (hoch/selten): Hochwasser. Oben rechts (hoch/häufig): ungepatchte Shop-Software. Unten links (gering/selten): Etikettendrucker. Unten rechts (gering/häufig): WLAN Pausenküche. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-951": {
+  "blind": "Oben links (zufriedenstellen): Vorstand Mutterkonzern. Oben rechts (eng einbinden): Auftraggeberin. Unten links (geringer Aufwand): Kollegin Fuhrpark. Unten rechts (informiert halten): 60 Mitarbeiterinnen Kundenabrechnung. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-952": {
+  "blind": "Oben links (planen): Servermigration. Oben rechts (sofort selbst): Ausfall Produktivserver. Unten links (eliminieren): 2.300 alte E-Mails. Unten rechts (delegieren): Standardpasswort zurücksetzen. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-953": {
+  "blind": "Oben links (sofort umsetzen): stündliche Lagerbestandsübertragung. Oben rechts (Großprojekt): ERP-Einführung. Unten links (mitnehmen): Menüsortierung. Unten rechts (vermeiden): Zoll-Individualsoftware. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-954": {
+  "blind": "Feste sequenzielle Phasen: Wasserfall. Sprints mit Inkrementen: Scrum. Anforderungen zu Beginn vollständig festgelegt: Wasserfall. Daily Standup und Product Backlog: Scrum. Product Owner und Scrum Master: Scrum.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-956": {
+  "blind": "Schritt 1: Option 0 (höchste Priorität, Produktionsstillstand = hohe Auswirkung und Dringlichkeit). Schritt 2: Option 1 (an Second Level eskalieren und im Ticket dokumentieren). (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-984": {
+  "blind": "Balken (Start-Ende): A 1-3 und B 4-7 (gegeben); C 4-5; D 8-13; E 8-10; F 14-15; G 16-17. Projektende Tag 17.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-985": {
+  "blind": "Vorgänger: A keine; B: A; C: A; D: B und C; E: D. Termine: A Tag 1-3; B Tag 4-5; C Tag 4-7; D Tag 8-9; E Tag 10-10 (Projektdauer 10 Tage).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-986": {
+  "blind": "A Tag 1-2; B Tag 3-6; C Tag 3-5; D Tag 7-8; E Tag 9-9 (A gegeben; Projektdauer 9 Tage).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-990": {
+  "blind": "GP = SAZ - FAZ = 7 - 5 = 2 Tage, Zone 'GP = 2'.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M01-991": {
+  "blind": "SAZ = FAZ + GP = 8 + 3 = 11, Zone 'SAZ = 11'.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-001": {
+  "blind": "Polypol (Option 3): viele Anbieter, unterstellt viele Nachfrager. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Ein Monopol bedeutet genau einen Anbieter ohne Konkurrenz, der Integrator hat aber 150 Wettbewerber um dieselben Aufträge.",
+   "Ein Oligopol setzt wenige Anbieter mit spürbarer gegenseitiger Abhängigkeit voraus, 151 regionale Dienstleister sind dafür viel zu viele.",
+   "Richtig, denn 151 Anbieter treffen auf viele kleine Unternehmen als Nachfrager, keiner kann den Preis allein bestimmen.",
+   "Beim Käufermonopol (Monopson) steht ein einziger Nachfrager vielen Anbietern gegenüber; von nur einem Auftraggeber ist hier nicht die Rede."
+  ]
+ },
+ "M02-002": {
+  "blind": "Verkäufermarkt, Preise steigen (Option 0): Nachfrageüberhang. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Sinkende Preise im Käufermarkt entstehen bei Überangebot, beschrieben ist jedoch das Gegenteil, nämlich knappes Angebot.",
+   "Die Marktseite stimmt zwar, doch bei knappem Angebot und hoher Nachfrage sinken die Preise nicht, sondern steigen.",
+   "Richtig, weil die Nachfrage das knappe Angebot übersteigt, die Anbieter die stärkere Position haben und höhere Preise durchsetzen können.",
+   "Ein Käufermarkt setzt einen Angebotsüberschuss voraus, und stabile Preise passen nicht zu einem deutlichen Nachfrageüberhang."
+  ]
+ },
+ "M02-004": {
+  "blind": "Sachebene -> reine Informationen und Fakten; Selbstoffenbarungsebene -> was der Sender über sich verrät; Beziehungsebene -> wie der Sender zum Empfänger steht; Appellebene -> was der Sender vom Empfänger möchte (rechts-Indizes 3, 2, 1, 0).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-005": {
+  "blind": "Semantische Störung (Option 2): Fachbegriffe werden nicht verstanden. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Eine schlechte Verbindung wird nirgends erwähnt; der Kunde hört die Wörter offenbar, er versteht nur ihre Bedeutung nicht.",
+   "Richtig, da Sender und Empfänger keinen gemeinsamen Zeichenvorrat für Begriffe wie VLAN und QoS haben und die Bedeutung unklar bleibt.",
+   "Ein falscher Ansprechpartner wird nicht genannt; auch mit dem zuständigen Kunden bliebe unerklärtes Fachvokabular unverständlich.",
+   "Lampenfieber des Senders ist im Fall nicht beschrieben, das Problem entsteht durch die Wortwahl und nicht durch Nervosität."
+  ]
+ },
+ "M02-107": {
+  "blind": "Option 0: B2B-Entscheidungen dauern länger und mehrere Entscheider sind beteiligt (Buying Center). (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "B2B-Käufe folgen überwiegend rationalen Kriterien wie Wirtschaftlichkeit und Gesamtkosten, der Preis ist dabei keineswegs nebensächlich.",
+   "Richtig im Regelfall, weil im Buying Center Einkauf, Fachabteilung und Geschäftsführung mitwirken und formale Freigaben Zeit brauchen.",
+   "Geschäftskommunikation verlangt in der Regel einen sachlich-professionellen Ton, und die Beteiligten kennen sich nicht zwangsläufig persönlich.",
+   "Persönlicher Kontakt durch Außendienst, Vor-Ort-Termine und Messen ist im Geschäftskundenvertrieb weiterhin üblich und oft zentral."
+  ]
+ }
+}
