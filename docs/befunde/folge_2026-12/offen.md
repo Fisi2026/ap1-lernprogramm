@@ -12,3 +12,5 @@
 - U1: Stern, Notiz und Melden fehlen bei Fallaufgaben, weil sie an Fragen aus der Sammlung hängen. Empfehlung: Melden später ergänzen. Nicht gebaut.
 - S4, Annahme: Zufallsaufgaben zu Zahlensystemen zählen bei „Datenmengen & Präfixe“ (A2), weil der Pool kein eigenes Thema Zahlensysteme hat.
 - S4, Grenze: Ab drei beantworteten Pool-Fragen in einem Thema kommt die Quote der Bereitschaft nur aus diesen; Zufallsaufgaben erhöhen dann nur die Antwortzahl (bei Subnetting schon immer so). Sollen sie auch dort in die Quote? Nicht geändert.
+- U2, Annahme: Es bleibt nur die letzte Prüfung gespeichert (rund 100 KB), sie steht auch in der Sicherungsdatei. Ältere Prüfungen behalten wie bisher nur Punkte und Note.
+- U2: In den Übungsprüfungen stehen oft nur Fallaufgaben im Kasten, weil jede dort bis zu 12,5 Punkte trägt. „Üben“ führt dann zur Liste der Fälle, nicht direkt in den Fall. Empfehlung: später direkt öffnen. Nicht gebaut.

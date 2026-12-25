@@ -145,7 +145,7 @@ export function restZeit(lauf: Lauf, jetzt: number): number {
 }
 
 /** Anteile und Ergebnis zu den gegebenen Antworten – nach der Abgabe, einer Selbstbewertung oder einer Bestaetigung. */
-function neuBewertet(a: Pick<Auswertung, "fragen" | "antworten" | "punkte">, selbst: Selbst): Pick<Auswertung, "teil" | "erg"> {
+export function werteNeu(a: Pick<Auswertung, "fragen" | "antworten" | "punkte">, selbst: Selbst): Pick<Auswertung, "teil" | "erg"> {
   const teil = bewerte(a.fragen, a.antworten, selbst);
   const offen = offeneFragen(a.fragen, selbst, a.antworten).length > 0;
   return { teil, erg: { ...ergebnis(a.fragen, teil, a.punkte), ...(offen && { vorlaeufig: true }) } };
@@ -154,7 +154,7 @@ function neuBewertet(a: Pick<Auswertung, "fragen" | "antworten" | "punkte">, sel
 /** Rechnet die Auswertung mit einer neuen Selbstbewertung neu – Punkte, Prozent und Note ziehen mit. */
 export function mitSelbst(a: Auswertung, i: number, wert: SelbstWert): Auswertung {
   const selbst: Selbst = { ...a.selbst, [i]: wert };
-  return { ...a, selbst, ...neuBewertet(a, selbst) };
+  return { ...a, selbst, ...werteNeu(a, selbst) };
 }
 
 /** G2: uebernimmt aus `antwort` NUR `bestaetigt` und `fertig` in die gegebene Antwort von Frage `i` und rechnet neu.
@@ -166,12 +166,12 @@ export function mitBestaetigt(a: Auswertung, i: number, antwort: unknown): Auswe
   if (!f || !istObjekt(alt) || !offenNeu(f, alt)) return a;
   const n = leseAntwort(antwort);
   const antworten = { ...a.antworten, [i]: { ...alt, bestaetigt: n.bestaetigt, fertig: n.fertig } };
-  return { ...a, antworten, ...neuBewertet({ ...a, antworten }, a.selbst) };
+  return { ...a, antworten, ...werteNeu({ ...a, antworten }, a.selbst) };
 }
 
 /** Wertet den Lauf aus. Die benoetigte Zeit ist die Dauer minus die (nicht negative) Restzeit. */
 export function werteAus(lauf: Lauf, restSek: number): Auswertung {
-  const { teil, erg } = neuBewertet(lauf, {});
+  const { teil, erg } = werteNeu(lauf, {});
   const zeitSek = Math.max(0, lauf.dauerMin * 60 - Math.max(0, restSek));
   return { fragen: lauf.fragen, teil, selbst: {}, erg, punkte: lauf.punkte, zeitSek, antworten: lauf.antworten };
 }

@@ -25,7 +25,7 @@ import { Einzelfrage } from "@/schirme/Einzelfrage";
 import { Kopf } from "@/huelle/Kopf";
 import { Speicherwarnung } from "@/huelle/Speicherwarnung";
 import { Ueben } from "@/schirme/Ueben";
-import { Statistik } from "@/schirme/Statistik";
+import { Statistikbereich } from "@/schirme/Statistikbereich";
 import { Markiert } from "@/schirme/Markiert";
 import { browserAblage, netz, schlange, sendeAusstehende } from "@/kern/meldeversand";
 import { Tagesserie } from "@/schirme/Tagesserie";
@@ -42,7 +42,7 @@ import { PoolWartet, SchirmLaedt } from "@/huelle/Ladehuelle";
 import { usePoolNachschub, usePoolStatus } from "@/huelle/usePool";
 import { useRoute } from "@/huelle/useRoute";
 import { useSerienLauf } from "@/huelle/useSerienLauf";
-import { FRAGEN, frageMitId, nochmalPool } from "@/daten/laden";
+import { frageMitId, nochmalPool } from "@/daten/laden";
 import { kennzahlen } from "@/kern/kennzahlen";
 import type { Messwert } from "@/huelle/Kopf";
 
@@ -96,7 +96,7 @@ const SCHIRME: Record<Bereich, (k: SchirmKontext) => ReactNode> = {
   ueben: ({ lernstand, uebenLaeuft, starteUeben, zumEinstieg, geheZu }) => uebenLaeuft
     ? <Ueben lernstand={lernstand} aendereAuswahl={zumEinstieg} />
     : <Einstieg lernstand={lernstand} starte={starteUeben} zurSimulation={() => geheZu("sim")} zuFaellen={() => geheZu("faelle")} />,
-  stat: ({ lernstand, poolDa }) => <Statistik stand={lernstand.stand} fragen={poolDa ? FRAGEN : []} />,
+  stat: (k) => <Statistikbereich {...k} />,
   einst: ({ lernstand, geheZu }) => <Einstellungen lernstand={lernstand} oeffneMeldungen={() => geheZu("meldungen")} />,
   fd: ({ lernstand, geheZu }) => <Fehlerdeck lernstand={lernstand} oeffneFrage={(id) => geheZu("frage", id)} />,
   meldungen: ({ geheZu }) => <Meldungsliste oeffneFrage={(id) => geheZu("frage", id)} />,
@@ -113,7 +113,7 @@ const SCHIRME: Record<Bereich, (k: SchirmKontext) => ReactNode> = {
   serie: ({ lernstand, serienLauf, setSerienLauf, geheZu }) => serienLauf ? (
     <Tagesserie lernstand={lernstand} lauf={serienLauf} setzeLauf={setSerienLauf} zumUeben={() => geheZu("ueben")} />
   ) : null,
-  sim: ({ lernstand }) => <Simulation lernstand={lernstand} />,
+  sim: ({ lernstand, geheZu }) => <Simulation lernstand={lernstand} geheZu={geheZu} />,
   unterricht: ({ lernstand }) => <Klausurvorbereitung lernstand={lernstand} />,
 };
 

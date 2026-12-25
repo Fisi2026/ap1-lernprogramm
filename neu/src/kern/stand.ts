@@ -107,6 +107,9 @@ export interface Lernstand {
   genSerie: Record<string, number>;
   /** U1: Teil einer Fallaufgabe (`FALL-03-t1`) -> letztes Ergebnis beim Üben, 1 = richtig. Seit Fassung 6. */
   fallTeile: Record<string, 0 | 1>;
+  /** U2: die zuletzt abgegebene Pruefung samt Fragen und Antworten, zum Nacharbeiten. Genau eine; gelesen und geprueft in
+      `kern/letztepruefung.ts`. `null` = keine. Seit Fassung 6. */
+  letztePruefung: Record<string, unknown> | null;
   markiert: Record<string, unknown>;
   meldungen: Record<string, unknown>;
   /** „Kann ich schon“ (Nutzer-Wunsch 25.11.2026, kern/gekonnt.ts): Pool-Kennung -> Zeitpunkt in ms.
@@ -156,7 +159,7 @@ export function leererStand(): Lernstand {
     seenUnterricht: {},
     fehlerDeck: {}, notizen: {}, statistik: {}, dailyCounts: {},
     simHistorie: [],
-    themaLevel: {}, themaTrack: {}, themaVerlauf: {}, geprueft: {}, genSerie: {}, fallTeile: {},
+    themaLevel: {}, themaTrack: {}, themaVerlauf: {}, geprueft: {}, genSerie: {}, fallTeile: {}, letztePruefung: null,
     markiert: {}, meldungen: {}, gekonnt: {},
     uebenZaehler: 0, level: 1,
     levelModus: "auto",
@@ -179,13 +182,13 @@ export function leererStand(): Lernstand {
 }
 
 /** Die Art je Feld - die Grundlage von `pruefe`. */
-type Art = "objekt" | "liste" | "zahl" | "ganz" | "text" | "textOderNull" | "janein";
+type Art = "objekt" | "objektOderNull" | "liste" | "zahl" | "ganz" | "text" | "textOderNull" | "janein";
 
 export const SCHEMA: Record<keyof Lernstand, Art> = {
   seen: "objekt", lastShown: "liste", antworten: "liste", seenUnterricht: "objekt",
   fehlerDeck: "objekt", notizen: "objekt", statistik: "objekt", dailyCounts: "objekt",
   simHistorie: "liste", themaLevel: "objekt", themaTrack: "objekt", themaVerlauf: "objekt", geprueft: "objekt",
-  genSerie: "objekt", fallTeile: "objekt", markiert: "objekt",
+  genSerie: "objekt", fallTeile: "objekt", letztePruefung: "objektOderNull", markiert: "objekt",
   meldungen: "objekt", gekonnt: "objekt", uebenZaehler: "zahl", level: "zahl",
   levelModus: "text", module: "liste", tagesziel: "zahl", pruefungsdatum: "text",
   theme: "textOderNull", simAnzahl: "zahl", simUsedIds: "liste", serieDone: "text",
@@ -202,6 +205,7 @@ function istGanz(v: unknown): v is number { return passt("ganz", v); }
 function passt(art: Art, v: unknown): boolean {
   switch (art) {
     case "objekt": return istObjekt(v);
+    case "objektOderNull": return v === null || istObjekt(v);
     case "liste": return Array.isArray(v);
     case "zahl": return istEndlich(v);
     case "ganz": return typeof v === "number" && Number.isInteger(v) && v >= 0;
@@ -282,7 +286,7 @@ export type Migration = (s: Record<string, unknown>) => Record<string, unknown>;
     gesetzt (auch ein bewusst gewaehltes „beide“ oder „ap2“ – Nutzer-Entscheid F3); `pruefungsdatum` wird nur
     belegt, wenn es leer ist (ein selbst gesetztes Datum bleibt). Deck-Eintraege bleiben unveraendert.
     4 -> 5 (Runde 426 Weg B): das Feld `pruefungsform` (Schalter „Prüfungsform“), Vorgabe aus.
-    5 -> 6 (U1, 25.12.2026): das Feld `fallTeile` (Fallaufgaben einzeln üben). */
+    5 -> 6 (U1, 25.12.2026): die Felder `fallTeile` (Fallaufgaben einzeln üben) und `letztePruefung` (U2, Prüfung nacharbeiten). */
 export const MIGRATIONEN: Record<number, Migration> = {
   1: (s) => ({ ...s, gekonnt: istObjekt(s.gekonnt) ? s.gekonnt : {} }),
   2: (s) => ({ ...s, auswahlZeit: istEndlich(s.auswahlZeit) ? s.auswahlZeit : 0 }),
@@ -295,7 +299,7 @@ export const MIGRATIONEN: Record<number, Migration> = {
     pruefungsdatum: typeof s.pruefungsdatum === "string" && s.pruefungsdatum !== "" ? s.pruefungsdatum : VORGABE.pruefungsdatum,
   }),
   4: (s) => ({ ...s, pruefungsform: typeof s.pruefungsform === "boolean" ? s.pruefungsform : false }),
-  5: (s) => ({ ...s, fallTeile: istObjekt(s.fallTeile) ? s.fallTeile : {} }),
+  5: (s) => ({ ...s, fallTeile: istObjekt(s.fallTeile) ? s.fallTeile : {}, letztePruefung: istObjekt(s.letztePruefung) ? s.letztePruefung : null }),
 };
 
 export interface Wanderung {

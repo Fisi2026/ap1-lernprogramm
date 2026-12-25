@@ -48,7 +48,7 @@ describe("Das Schema (E25)", () => {
   it("die acht ungelesenen Felder der alten App sind weg", () => {
     const weg = ["m09Historie", "m09UsedIds", "fokusZu", "ap2Themen", "fokus", "farbsymbole", "onboardingDone", "schriftStufe"];
     for (const f of weg) expect(Object.keys(SCHEMA)).not.toContain(f);
-    expect(Object.keys(SCHEMA)).toHaveLength(46);   // 39 + gekonnt (25.11.2026) + auswahlZeit (07.12.2026) + themaVerlauf, geprueft, genSerie (A130) + pruefungsform (426) + fallTeile (U1)
+    expect(Object.keys(SCHEMA)).toHaveLength(47);   // 39 + gekonnt (25.11.2026) + auswahlZeit (07.12.2026) + themaVerlauf, geprueft, genSerie (A130) + pruefungsform (426) + fallTeile (U1) + letztePruefung (U2)
   });
   it("der leere Stand besteht die eigene Pruefung ohne Reparatur", () => {
     const p = pruefe(roh(leererStand()));
@@ -74,12 +74,12 @@ describe("Die Pruefung beim Laden (E25/E28)", () => {
   });
   it("jede Art weist Unsinn zurueck - an jedem Feld", () => {
     const UNSINN: Record<string, unknown> = {
-      objekt: [1], liste: "x", zahl: "1", ganz: 1.5, text: 5, textOderNull: 7, janein: "ja",
+      objekt: [1], objektOderNull: [1], liste: "x", zahl: "1", ganz: 1.5, text: 5, textOderNull: 7, janein: "ja",
     };
     const s: Record<string, unknown> = {};
     for (const [f, art] of Object.entries(SCHEMA)) s[f] = f === "version" ? 1 : UNSINN[art];
     const p = pruefe(s);
-    expect(p.reparaturen).toHaveLength(45);
+    expect(p.reparaturen).toHaveLength(46);
     expect(p.stand).toEqual(leererStand());
   });
   it("ein unbekanntes Feld wird verworfen und gemeldet, ein fehlendes gemeldet", () => {
@@ -92,7 +92,7 @@ describe("Die Pruefung beim Laden (E25/E28)", () => {
   it("mehrere fehlende Felder ergeben EINE Meldung", () => {
     const p = pruefe({ version: 1, level: 2 });
     expect(p.reparaturen).toHaveLength(1);
-    expect(p.reparaturen[0]).toMatch(/^44 Felder fehlten – Vorgabe gesetzt: seen, lastShown, /);
+    expect(p.reparaturen[0]).toMatch(/^45 Felder fehlten – Vorgabe gesetzt: seen, lastShown, /);
     expect(p.stand).toEqual({ ...leererStand(), level: 2 });
   });
   it("rev muss eine ganze Zahl ab 0 sein", () => {
@@ -135,7 +135,7 @@ describe("Die Kette der Migrationen", () => {
     expect(migriere({ version: 2, auswahlZeit: 5 }).stand.auswahlZeit).toBe(5);
   });
   it("3 -> 4: neue Felder leer, uebenAP auf ap1 (auch bei beide/ap2), Datum nur wenn leer; danach meldet pruefe nichts", () => {
-    const { themaVerlauf: _a, geprueft: _b, genSerie: _c, fallTeile: _d, ...alt } = leererStand();
+    const { themaVerlauf: _a, geprueft: _b, genSerie: _c, fallTeile: _d, letztePruefung: _e, ...alt } = leererStand();
     for (const ap of ["beide", "ap2", "ap1"]) {
       const w = migriere({ ...alt, version: 3, uebenAP: ap, pruefungsdatum: "" });
       expect(w.schritte).toEqual([3, 4, 5]);
@@ -150,7 +150,7 @@ describe("Die Kette der Migrationen", () => {
     expect(migriere({ ...alt, version: 3, themaVerlauf: { "M01|x": [1] } }).stand.themaVerlauf).toEqual({ "M01|x": [1] });
   });
   it("ein Stand der Fassung 3 laedt ueber lade() ohne Reparatur-Meldung", () => {
-    const { themaVerlauf: _a, geprueft: _b, genSerie: _c, fallTeile: _d, ...alt } = leererStand();
+    const { themaVerlauf: _a, geprueft: _b, genSerie: _c, fallTeile: _d, letztePruefung: _e, ...alt } = leererStand();
     const sp = new Map<string, string>();
     const speicher = { getItem: (k: string) => sp.get(k) ?? null, setItem: (k: string, v: string) => void sp.set(k, v) } as unknown as Storage;
     speicher.setItem(LS_SCHLUESSEL, JSON.stringify({ ...alt, version: 3, uebenAP: "beide", pruefungsdatum: "", level: 3 }));
@@ -195,7 +195,7 @@ describe("Die Kette der Migrationen", () => {
 describe("A130 F3/F4: Wanderung 3 -> 4 stellt um und sagt es", () => {
   const v3 = (teil: Record<string, unknown>) => {
     const s: Record<string, unknown> = { ...leererStand(), version: 3, ...teil };
-    delete s.themaVerlauf; delete s.geprueft; delete s.genSerie; delete s.fallTeile;
+    delete s.themaVerlauf; delete s.geprueft; delete s.genSerie; delete s.fallTeile; delete s.letztePruefung;
     return JSON.stringify(s);
   };
   it("„Beide“ wird „AP1“, leeres Datum wird belegt – beides gemeldet, aber KEINE Reparatur, keine Sicherung", () => {

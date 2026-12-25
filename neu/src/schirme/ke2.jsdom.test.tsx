@@ -280,7 +280,7 @@ describe("Prüfungssimulation", () => {
     expect(pruefung.filter((i) => i.textContent!.includes("Fallaufgabe")).length).toBeGreaterThan(3);
   });
 
-  it("EA4-10, EA4-14, EA4-16: Fokus aufs Ergebnis, Zeit in einem Absatz, Hinweis auf den Verlust; S1: vorläufig steht nicht im Verlauf", () => {
+  it("EA4-10, EA4-14, EA4-16: Fokus aufs Ergebnis, Zeit in einem Absatz, Hinweis auf das Nachholen (U2); S1: vorläufig steht nicht im Verlauf", () => {
     render(<><h1 tabIndex={-1}>Titel</h1><SimBuehne /></>);
     fireEvent.click(knopf("Übungsprüfung 1 starten"));
     /* Eine offene Aufgabe wartet nur, wenn etwas dasteht. */
@@ -291,7 +291,7 @@ describe("Prüfungssimulation", () => {
     expect(fokus()?.getAttribute("aria-label")).toBe("Ergebnis");
     expect(screen.queryByText(/automatisch abgegeben/)).toBeNull();
     expect(screen.getByText(/^Benötigte Zeit:/).tagName).toBe("P");
-    expect(screen.getByText(/bevor du die Seite schließt oder neu lädst/)).toBeTruthy();
+    expect(screen.getByText(/geht auch später: Die Auswertung bleibt in der Simulation und in der Statistik/)).toBeTruthy();
     fireEvent.click(knopf("Zurück zum Start"));
     expect(fokus()?.tagName).toBe("H1");
     expect(screen.getByText(/Eine Prüfung ist nicht fertig bewertet und zählt deshalb/)).toBeTruthy();

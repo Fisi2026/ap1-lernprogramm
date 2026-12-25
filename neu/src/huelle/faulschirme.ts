@@ -15,6 +15,9 @@
 import { faul, ladeAlle } from "./faul";
 
 export const Simulation = faul(() => import("@/schirme/Simulation").then((m) => m.Simulation));
+/* U2: die letzte Pruefung in der Statistik, mit den Bausteinen der Simulation. */
+export const LetztePruefung = faul(() => import("@/schirme/LetztePruefung").then((m) => m.LetztePruefung));
+export const Nacharbeitsrunde = faul(() => import("@/schirme/Nacharbeit").then((m) => m.Nacharbeitsrunde));
 export const Fallaufgaben = faul(() => import("@/schirme/Fallaufgaben").then((m) => m.Fallaufgaben));
 export const Gantt = faul(() => import("@/schirme/Gantt").then((m) => m.Gantt));
 export const Netzplan = faul(() => import("@/schirme/Netzplan").then((m) => m.Netzplan));

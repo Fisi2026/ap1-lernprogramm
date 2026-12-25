@@ -17,7 +17,7 @@
       die gewaehlte Fragenzahl, das Wiederholungs-Gedaechtnis, die Historie und
       die falsch beantworteten Fragen (Fehler-Deck).
    ============================================================================ */
-import { createElement, useEffect, useEffectEvent, useMemo, useReducer, useRef, useState, type Dispatch } from "react";
+import { createElement, useEffect, useEffectEvent, useMemo, useReducer, useRef, useState, type Dispatch, type ReactNode } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -38,15 +38,18 @@ import { instanziiere } from "@/kern/instanz";
 import type { StandHaken } from "@/huelle/useLernstand";
 import { istBestaetigt, type Lernstand } from "@/kern/stand";
 import {
-  AP1_AUFGABEN, aufgabeVon, punkteVerteilung, jeAufgabe, verbucheSimulation, verbucheSelbstbewertung, type DeckSpur,
-  verbucheBestaetigung, offeneFragen, selbstAnteil, wartet,
+  AP1_AUFGABEN, aufgabeVon, punkteVerteilung, jeAufgabe, verbucheSimulation, offeneFragen, selbstAnteil, wartet,
 } from "@/kern/simulation";
 import { bestaetigbar, istOffen, offenNeu, selbstFuerEingabe, type SelbstWert } from "@/kern/teilpunkte";
 import {
-  simSchritt, simStart, startAnzahl, bereiteLauf, restZeit, werteAus, mitSelbst, mitBestaetigt, type Lauf, type Auswertung, type SimAktion, type SimZustand,
+  simSchritt, simStart, startAnzahl, bereiteLauf, restZeit, werteAus, type Lauf, type Auswertung, type SimAktion, type SimZustand,
 } from "@/kern/simablauf";
 import { satzLauf, startbareSaetze, type Satzpruefung } from "@/kern/uebungssatz";
+import { liesLetzte, merkeLetzte } from "@/kern/letztepruefung";
+import type { RundenKarte } from "@/kern/uebungsrunde";
 import { Abgabe, VerwerfenFrage } from "./Abgabe";
+import { nachAbgabe } from "./nachAbgabe";
+import { Nacharbeit, Nacharbeitsrunde, type GeheZu } from "./Nacharbeit";
 import { einmal } from "./einmal";
 import { fokusAufTitel, fokussiere } from "./useFokus";
 import { uhrzeit } from "./uhrzeit";
@@ -56,10 +59,10 @@ import { beantwortet, hatEtwasEingetragen, liesAbgelaufen, liesAuswertung, liesL
 import { MischKontext } from "@/fragetypen/mischung";
 import { VorlaeufigKontext } from "@/fragetypen/vorlaeufig";
 
+const nirgends: GeheZu = () => {};
+
 /** U5: Ohne eine einzige Antwort gibt es nichts auszuwerten. */
 const auswertbar = (l: Lauf | null): boolean => l !== null && beantwortet(l) > 0;
-
-const ortVon = (a: Auswertung) => (a.platz === undefined ? undefined : { platz: a.platz, zeitSek: a.zeitSek });
 
 /** Meldet den anderen Tabs, dass hier eine Pruefung laeuft. */
 function useLaufmeldung(quelle: StandHaken["quelle"], laeuft: boolean) {
@@ -104,44 +107,20 @@ function useAngefangen(lauf: Lauf | null, schritt: Dispatch<SimAktion>) {
   return { angefangen, abgelaufen, setzeFort, vergiss, verwirf };
 }
 
-/** FB1: merkt die Auswertung beim Zeigen und bietet sie auf dem Startschirm wieder an (`liesAuswertung`). */
+/** FB1: merkt die Auswertung beim Zeigen und bietet sie auf dem Startschirm wieder an. U2: Sie steht im Lernstand und uebersteht das
+    Neuladen; aus dem Speicher der Seite kommt dann nur noch die Reihenfolge der Optionen. */
 function useLetzteAuswertung({ quelle, stand }: StandHaken, { lauf, fertig }: SimZustand, mischer: Mischer) {
   useEffect(() => { if (fertig) merkeAuswertung(quelle, { auswertung: fertig, mischer }); }, [fertig, mischer, quelle]);
-  return lauf || fertig ? null : liesAuswertung(quelle, stand);
+  const { letztePruefung, simHistorie } = stand;
+  const abgelegt = useMemo(() => liesLetzte({ letztePruefung, simHistorie }), [letztePruefung, simHistorie]);
+  if (lauf || fertig) return null;
+  const gemerkt = liesAuswertung(quelle, stand);
+  return abgelegt ? { auswertung: abgelegt, mischer: gemerkt?.mischer ?? neuerMischer() } : gemerkt;
 }
 
-/** Was nach der Abgabe noch gebucht wird: Selbstbewertung und Bestaetigung. */
-function nachAbgabe(lernstand: StandHaken, fertig: Auswertung | null, schritt: Dispatch<SimAktion>) {
-  /* V4: die Selbstbewertung einer offenen Aufgabe NACH der Abgabe – Punkte, Note und Historie ziehen mit. */
-  function bewerteSelbst(i: number, wert: SelbstWert) {
-    if (!fertig) return;
-    const neu = mitSelbst(fertig, i, wert);
-    const vorher = fertig.selbst[i];
-    const id = fertig.fragen[i]!.id;
-    let spur: DeckSpur | undefined;
-    lernstand.aendere((s) => {
-      const nach = verbucheSelbstbewertung(s, fertig.fragen[i]!, vorher, wert, neu.erg, Date.now(), ortVon(fertig), fertig.deckSpur?.[i]);
-      /* S4: nur der Klick, der die Frage ins Fehler-Deck bringt, wird gemerkt. Aus DIESER Buchung gelesen: Verwirft sie ein anderer Tab,
-         passt die Spur spaeter nicht, und dessen Karte bleibt. */
-      if (wert < 0.5 && (vorher === undefined || vorher >= 0.5)) spur = { davor: s.fehlerDeck[id] ?? null, danach: nach.fehlerDeck[id] ?? null };
-      return nach;
-    });
-    schritt({ art: "selbst", i, wert, spur });
-  }
-
-  /* G2: Bestaetigung NACH der Abgabe (neue Typen, Punkteliste). S1: Jede Entscheidung aendert das vorlaeufige Ergebnis. */
-  function bestaetige(i: number, antwort: unknown) {
-    const neu = fertig && mitBestaetigt(fertig, i, antwort);
-    if (!neu || neu === fertig) return;
-    lernstand.aendere((s) => verbucheBestaetigung(s, neu.fragen[i]!, fertig.antworten[i], neu.antworten[i], neu.teil[i] ?? 0, neu.erg, Date.now(), ortVon(fertig)));
-    schritt({ art: "bestaetigt", i, antwort });
-  }
-
-  return { bewerteSelbst, bestaetige };
-}
-
-export function Simulation({ lernstand, pool }: {
+export function Simulation({ lernstand, pool, geheZu = nirgends }: {
   lernstand: StandHaken;
+  geheZu?: GeheZu;
   /** ⚠️ Nur fuer Tests: ein gebauter Bestand. Ohne ihn zieht die Pruefung aus
       dem echten Pool — eine Bildfrage kaeme dort nur mit Glueck vor. */
   pool?: readonly Frage[];
@@ -163,6 +142,7 @@ export function Simulation({ lernstand, pool }: {
   const [rueckfrage, setzeRueckfrage] = useState<{ art: "start" | "weg"; tu: () => void } | null>(null);
   /* EP1-10: die Uhr hat abgegeben, nicht der Lerner. */
   const [zeitUm, setzeZeitUm] = useState(false);
+  const [runde, setzeRunde] = useState<RundenKarte[] | null>(null);
   const letzte = useLetzteAuswertung(lernstand, ablauf, mischer);
 
   /* Die Abgabe ist eine gewoehnliche Funktion fuer den Knopf; die Uhr ruft sie ueber ein Effekt-Ereignis
@@ -188,7 +168,7 @@ export function Simulation({ lernstand, pool }: {
     if (!l) return;
     setzeZeitUm(vonDerUhr);
     const a = werteAus(l, restZeit(l, Date.now()));   // CR3: `restSek` ist nach einem Ruhezustand der Stand des letzten Ticks
-    lernstand.aendere((s) => verbucheSimulation(s, a.fragen, a.teil, a.erg, a.zeitSek, Date.now(), {}, a.antworten, l.satz));
+    lernstand.aendere((s) => merkeLetzte(verbucheSimulation(s, a.fragen, a.teil, a.erg, a.zeitSek, Date.now(), {}, a.antworten, l.satz), a));
     vergissLauf();
     schritt({ art: "abgegeben", auswertung: { ...a, platz: lernstand.quelle.zustand().stand.simHistorie.length - 1 } });
   }
@@ -199,10 +179,12 @@ export function Simulation({ lernstand, pool }: {
   /* EA1: Ein Start ueberschreibt die angefangene Pruefung endgueltig – vorher nachfragen. U5: auch eine abgelaufene, die sich noch auswerten laesst. */
   const frage = (start: () => void) => { if ((angefangen && liesLauf(Date.now())) || auswertbar(liesAbgelaufen(Date.now()))) setzeRueckfrage({ art: "start", tu: start }); else start(); };
 
+  if (fertig && runde) return <Nacharbeitsrunde lernstand={lernstand} karten={runde} beenden={() => setzeRunde(null)} />;
   if (fertig) {
     return (
       <MischKontext.Provider value={mischer}>
-        <Auswertungsschirm a={fertig} zeitUm={zeitUm} ariaAltTexte={stand.ariaAltTexte} aufNeu={() => { schritt({ art: "neu" }); fokusAufTitel(); }} aufSelbst={bewerteSelbst} aufBestaetigt={bestaetige} />
+        <Auswertungsschirm a={fertig} zeitUm={zeitUm} ariaAltTexte={stand.ariaAltTexte} aufNeu={() => { schritt({ art: "neu" }); fokusAufTitel(); }} aufSelbst={bewerteSelbst} aufBestaetigt={bestaetige}
+          nacharbeit={<Nacharbeit a={fertig} stand={stand} geheZu={geheZu} starteRunde={setzeRunde} />} />
       </MischKontext.Provider>
     );
   }
@@ -256,7 +238,7 @@ function Startschirm({
   abgelaufen: Lauf | null;
   aufGelesen: () => void;
   aufAuswerten: () => void;
-  /** FB1: die zuletzt abgegebene Pruefung dieser Sitzung. */
+  /** FB1, U2: die zuletzt abgegebene Pruefung. */
   letzte: Auswertung | null;
   aufLetzte: () => void;
 }) {
@@ -369,7 +351,7 @@ function LetztesErgebnis({ a, oeffne }: { a: Auswertung; oeffne: () => void }) {
     <Card className="gap-3 px-5 py-4" data-teil="letztes-ergebnis">
       <p className="text-[0.9375rem] leading-relaxed">
         <b>Deine letzte Prüfung:</b> {punkteText(a.erg.punkte)} von {punkteText(a.erg.gesamt)} Punkten{offen > 0 && ` (vorläufig, ${offen} ${offen === 1 ? "Aufgabe ist" : "Aufgaben sind"} noch nicht bewertet)`}.
-        Die Auswertung bleibt, bis du die Seite schließt oder neu lädst.
+        Die Auswertung bleibt hier und in der Statistik, bis du die nächste Prüfung abgibst.
       </p>
       <div><Button variant="secondary" onClick={oeffne}>Auswertung öffnen</Button></div>
     </Card>
@@ -671,7 +653,8 @@ function Fragekarte({
 }
 
 /* -------------------------------------------------------------- Auswertung */
-function Auswertungsschirm({ a, zeitUm, ariaAltTexte, aufNeu, aufSelbst, aufBestaetigt }: {
+function Auswertungsschirm({ a, zeitUm, ariaAltTexte, aufNeu, aufSelbst, aufBestaetigt, nacharbeit }: {
+  nacharbeit: ReactNode;
   a: Auswertung; zeitUm: boolean; ariaAltTexte: boolean; aufNeu: () => void; aufSelbst: (i: number, w: SelbstWert) => void;
   aufBestaetigt: (i: number, antwort: unknown) => void;
 }) {
@@ -708,9 +691,11 @@ function Auswertungsschirm({ a, zeitUm, ariaAltTexte, aufNeu, aufSelbst, aufBest
             </b>
           )}
           {offen > 0 && (
-            <p>Erledige das, bevor du die Seite schließt oder neu lädst: Danach lässt sich diese Auswertung nicht mehr öffnen. Ein vorläufiges Ergebnis geht weder in den Verlauf noch in deine geschätzten Punkte ein.</p>
+            <p>Das geht auch später: Die Auswertung bleibt in der Simulation und in der Statistik, bis du die nächste Prüfung abgibst. Ein vorläufiges Ergebnis geht weder in den Verlauf noch in deine geschätzten Punkte ein.</p>
           )}
         </Card>
+
+        {nacharbeit}
 
         <JeAufgabe je={je} />
 
@@ -724,7 +709,7 @@ function Auswertungsschirm({ a, zeitUm, ariaAltTexte, aufNeu, aufSelbst, aufBest
   );
 }
 
-function Kennzahlen({ erg, vorlaeufig }: { erg: Auswertung["erg"]; vorlaeufig: boolean }) {
+export function Kennzahlen({ erg, vorlaeufig }: { erg: Auswertung["erg"]; vorlaeufig: boolean }) {
   return (
     <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
       <Kennzahl gross={punkteText(erg.punkte) + " / " + punkteText(erg.gesamt)} klein={vorlaeufig ? "Punkte (vorläufig)" : "Punkte"} />
@@ -741,7 +726,7 @@ function Kennzahlen({ erg, vorlaeufig }: { erg: Auswertung["erg"]; vorlaeufig: b
   );
 }
 
-function JeAufgabe({ je }: { je: ReturnType<typeof jeAufgabe> }) {
+export function JeAufgabe({ je }: { je: ReturnType<typeof jeAufgabe> }) {
   return (
     <Card className="px-5 py-4">
       <b className="mb-3 block text-xs font-medium tracking-wider text-muted-foreground uppercase">
@@ -764,7 +749,7 @@ function JeAufgabe({ je }: { je: ReturnType<typeof jeAufgabe> }) {
   );
 }
 
-function FragenUeberblick({ a, ariaAltTexte, aufSelbst, aufBestaetigt }: {
+export function FragenUeberblick({ a, ariaAltTexte, aufSelbst, aufBestaetigt }: {
   a: Auswertung; ariaAltTexte: boolean; aufSelbst: (i: number, w: SelbstWert) => void;
   aufBestaetigt: (i: number, antwort: unknown) => void;
 }) {

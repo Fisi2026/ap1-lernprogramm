@@ -9,7 +9,7 @@
       `bereitschaft` gar nicht auf; es steht dann als "noch nichts" da und
       bekommt KEINEN Balken auf 0 %. Ein Balken auf 0 saehe aus wie ein Ergebnis. */
 import { useJetzt } from "@/huelle/useTageswechsel";
-import { useMemo } from "react";
+import { useMemo, type ReactNode } from "react";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -40,7 +40,11 @@ const KOPF = "h-auto px-0 pb-2 text-xs font-medium tracking-wider text-muted-for
    Pool NICHT selbst (OHNE_POOL in App.tsx): die App reicht `fragen` herein, solange er nicht da ist leer – dann
    greift der Rueckfall in `bereitschaftsGewicht` (alte Relevanz im Teil des Gebiets). */
 const KEINE: readonly Frage[] = [];
-export function Statistik({ stand, fragen = KEINE }: { stand: Lernstand; fragen?: readonly Frage[] }) {
+export function Statistik({ stand, fragen = KEINE, letzte = null }: {
+  stand: Lernstand; fragen?: readonly Frage[];
+  /** U2: die letzte Prüfung zum Nacharbeiten (`Statistikbereich.tsx`). */
+  letzte?: ReactNode;
+}) {
   const jeTeil = bereitschaftJeTeil(stand, fragen);
   /* Teilfilter-Audit 07.12.2026: „faellig“ = was Ueben ziehen kann; ohne Pool (fragen leer) keine Zahl. */
   const nachId = useMemo(() => (fragen.length ? new Map(fragen.map((f) => [f.id, f])) : null), [fragen]);
@@ -70,6 +74,7 @@ export function Statistik({ stand, fragen = KEINE }: { stand: Lernstand; fragen?
                 fuss={k.quote === null ? "noch keine Quote" : `${k.quote} % richtig`} />
       </div>
 
+      {letzte}
       {themen && <Punkteschaetzung stand={stand} themen={themen} jetzt={jetzt} />}
       {themen && <Staerkenkarte themen={themen} />}
       <Verlauf stand={stand} themen={themen} jetzt={jetzt} />
