@@ -1,0 +1,1599 @@
+{
+ "M03-116": {
+  "blind": "Anzahl der Lese-/Schreiboperationen, die ein Speicher pro Sekunde ausführt; Maß für die Leistung vor allem bei vielen kleinen, zufälligen Zugriffen; abhängig von Blockgröße und Zugriffsmuster.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "IOPS gibt an, wie viele Ein- und Ausgabeoperationen, also Lese- und Schreibzugriffe, ein Datenträger pro Sekunde ausführen kann. Der Wert ist besonders wichtig bei vielen kleinen, zufälligen Zugriffen, zum Beispiel bei Datenbanken, und eine SSD erreicht viel höhere Werte als eine HDD.",
+    "a": "IOPS gibt an, wie viele Ein- und Ausgabeoperationen, also Lese- und Schriebzugriffe, ein Datenträgr pro Sekunde ausführen kann. Der Wert ist besonderss wichtig bei vielen kleinen, zufälligen Zugriffen, zum Beispiel bei datenbanken, und eine SSD erreicht viel höhere Werte als eine HDD.",
+    "punkte": 0.67,
+    "punkteSauber": 0.67
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Die Kennzahl IOPS beschreibt die Anzahl der Lese- und Schreibvorgänge, die ein Speichersystem innerhalb einer Sekunde verarbeitet. Sie misst damit die Geschwindigkeit bei Zugriffen und hängt von Blockgröße und Zugriffsart (sequenziell oder zufällig) ab.",
+    "a": "Die Kenzahl IOPS beschreibt die Anzahl der Lese- und Schreibvorgänge, die ein Speichersytem innerhalb einer Sekunde verarbeitet. Sie misst damit die Geschwindigkeit bei Zugriffen und hängt von Blockgrösse und Zugriffsart (sequenziell oder zufällig) ab.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Also das ist halt, wie oft die Platte pro Sekunde was lesen oder schreiben kann. So einzelne Zugriffe. Je mehr, desto flotter, vor allem bei lauter kleinem Kram random verteilt, SSD da mega viel besser als die alte Drehscheibe.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "IOPS gibt an, wie viele Megabyte ein Datenträger pro Sekunde lesen oder schreiben kann, also die Datentransferrate.",
+    "warum": "IOPS zählt Operationen pro Sekunde und nicht die übertragene Datenmenge in MB/s.",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": "IOPS ist die Zeit in Millisekunden, die ein Datenträger für eine einzelne Ein- oder Ausgabeoperation braucht; je höher der Wert, desto besser.",
+    "warum": "Das beschreibt die Latenz bzw. Zugriffszeit, IOPS ist dagegen die Anzahl der Operationen pro Sekunde.",
+    "punkte": 0.67
+   }
+  ]
+ },
+ "M03-117": {
+  "blind": "Höhenverstellbarkeit/Neigung; matte, flimmerfreie Anzeige mit Blaulichtfilter; Energieeffizienzklasse/geringer Verbrauch; Größe/Auflösung bzw. Prüfsiegel (TCO, GS)",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Der Monitor muss höhenverstellbar, neigbar und drehbar sein, damit er ergonomisch eingestellt werden kann.",
+     "Eine gute Energieeffizienzklasse und geringer Verbrauch im Betrieb und Standby senken die Stromkosten.",
+     "Ein mattes, entspiegeltes Display verhindert störende Reflexionen und schont die Augen.",
+     "Größe und Auflösung sollten passen, z. B. 24 Zoll mit Full HD, damit die Schrift gut lesbar ist."
+    ],
+    "a": [
+     "Der Monitor muss höhenvestellbar, neigbar und drehbar sein, damit er ergonomisch eingestellt werden kann.",
+     "Eine gute Energieefizienzklasse und geringer Verbrauch im Betrieb und Standby senken die Stromkosten.",
+     "Ein mattes, entspiegeltes Dispaly verhindert störende Reflexionen und schont die Augen.",
+     "Größe und Auflösung sollten passen, z. B. 24 Zoll mit Full HD, damit die Schrift gut lesbar ist."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Ergonomie: verstellbarer Standfuß, sodass die oberste Bildschirmzeile höchstens auf Augenhöhe liegt.",
+     "Energie: sparsames Gerät mit hoher Effizienzklasse laut EU-Energielabel.",
+     "Augenschonung: flimmerfreies Bild mit Blaulichtfilter.",
+     "Prüfsiegel wie TCO Certified oder GS als Nachweis für Sicherheit und Ergonomie."
+    ],
+    "a": [
+     "Ergonomie: verstellbarer Standfuss, sodass die oberste Bildschirmzeile höchstens auf Augenhöhe liegt.",
+     "Energie: sparsames Gerät mit hoher Effizienzklasse laut EU-Energielable.",
+     "Augenschonung: flimmerfreis Bild mit Blaulichtfilter.",
+     "Prüfsiegel wie TCO Certified oder GS als Nachweis für Sicherheit und Ergonomie."
+    ],
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Also man sollte den hoch und runter schieben und kippen können, dass keiner Nackenschmerzen kriegt.",
+     "Darf nicht viel Strom fressen, so ein gutes Label halt, auch im Standby fast nix.",
+     "Kein Spiegeln, also so matte Oberfläche, sonst sieht man die Lampen drin.",
+     "Nicht flackern und wenig blaues Licht, damit die Augen nach acht Stunden nicht brennen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Ein glänzendes Display ist ergonomisch am besten, weil die Farben kräftiger sind.",
+     "Der Monitor sollte fest und nicht verstellbar sein, damit niemand ihn falsch einstellt.",
+     "Energieeffizienzklasse G wählen, weil das die sparsamste ist.",
+     "Die Oberkante sollte deutlich über Augenhöhe liegen."
+    ],
+    "warum": "Alle vier Punkte sind verkehrt: Glanz spiegelt, der Monitor muss verstellbar sein, G ist die schlechteste Klasse und die Oberkante gehört höchstens auf Augenhöhe.",
+    "punkte": 0.25
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Hohe Bildwiederholrate von 240 Hz für die Callcenter-Arbeit.",
+     "Niedrige Reaktionszeit von 1 ms.",
+     "Möglichst hoher Stromverbrauch, weil das für helle Bilder und Effizienz spricht.",
+     "Schickes Design passend zur Einrichtung."
+    ],
+    "warum": "Gaming-Werte und Design sind keine Ergonomie- oder Effizienzkriterien, und hoher Stromverbrauch ist ineffizient.",
+    "punkte": 0.5
+   }
+  ]
+ },
+ "M03-120": {
+  "blind": "Restwert 360 €; Kauf 2.690 €, Leasing 2.400 € je Workstation; Ersparnis 15 x 290 € = 4.350 €.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Restwert je Workstation: 1.800 € x 20 % = 360 €",
+       "Betriebskosten Kauf: 250 € x 5 Jahre = 1.250 €",
+       "Kosten Kauf je Workstation: 1.800 € + 1.250 € - 360 € = 2.690 €",
+       "Kosten Leasing je Workstation: 40 € x 12 Monate x 5 Jahre = 2.400 €",
+       "Ersparnis je Workstation: 2.690 € - 2.400 € = 290 €",
+       "Ersparnis für alle 15: 290 € x 15 = 4.350 €"
+      ],
+      "ergebnis": "4.350 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Restwret je Workstation: 1.800 € x 20 % = 360 €",
+       "Betriebsksoten Kauf: 250 € x 5 Jahre = 1.250 €",
+       "Kosten Kauf je Workstation: 1.800 € + 1.250 € - 360 € = 2.690 €",
+       "Kosten Leasing je Workstation: 40 € x 12 Monate x 5 Jahre = 2.400 €",
+       "Ersparniss je Workstation: 2.690 € - 2.400 € = 290 €",
+       "Ersparnis für alle 15: 290 € x 15 = 4.350 €"
+      ],
+      "ergebnis": "4.350 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Restwert pro Rechner = 0,2 * 1.800 € = 360 €",
+       "Kauf pro Rechner = 1.800 € Anschaffung + 5 * 250 € laufende Kosten - 360 € Restwert = 2.690 €",
+       "Leasing pro Rechner = 60 Monate * 40 € = 2.400 €",
+       "Unterschied pro Rechner = 290 € zugunsten Leasing",
+       "Gesamt bei 15 Workstations = 15 * 290 € = 4.350 €"
+      ],
+      "ergebnis": "4.350 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Restwert pro Rechner = 0,2 * 1.800 € = 360 €",
+       "Kauf pro Rechner = 1.800 € Anschafung + 5 * 250 € Laufende Kosten - 360 € Restwert = 2.690 €",
+       "Leasing pro Rechner = 60 Monate * 40 € = 2.400 €",
+       "Unterschid pro Rechner = 290 € zu gunsten Leasing",
+       "Gesamt bei 15 Workstations = 15 * 290 € = 4.350 €"
+      ],
+      "ergebnis": "4.350 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "also Restwert sind 20 Prozent von 1800, macht 360 €",
+       "kaufen: 1800 plus 5 mal 250 is 3050, die 360 kriegt man ja wieder, bleibt 2690 €",
+       "leasen: 40 mal 60 Monate = 2400 €, da ist alles drin",
+       "leasing is also 290 € billiger pro Kiste",
+       "mal 15 Kisten = 4350 €"
+      ],
+      "ergebnis": "4.350 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Restwert: 1.800 € x 20 % = 360 €",
+       "Kauf je Workstation: 1.800 € + 1.250 € = 3.050 €",
+       "Leasing je Workstation: 40 € x 60 = 2.400 €",
+       "Ersparnis: (3.050 € - 2.400 €) x 15 = 9.750 €"
+      ],
+      "ergebnis": "9.750 €"
+     }
+    },
+    "warum": "Der Restwert wurde berechnet, aber nicht von den Kaufkosten abgezogen.",
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Restwert: 1.800 € x 20 % = 360 €",
+       "Kauf je Workstation: 1.800 € + 250 € - 360 € = 1.690 €",
+       "Leasing je Workstation: 40 € x 12 x 5 = 2.400 €",
+       "Differenz: (2.400 € - 1.690 €) x 15 = 10.650 €"
+      ],
+      "ergebnis": "10.650 €"
+     }
+    },
+    "warum": "Die Betriebskosten wurden nur für ein Jahr statt für fünf Jahre angesetzt, sodass fälschlich der Kauf günstiger erscheint.",
+    "punkte": 0.5
+   }
+  ]
+ },
+ "M03-226": {
+  "blind": "Zinsen 1.500 €, Restwert 2.500 €, Kauf 14.500 €, Leasing 15.120 €, Leasing 620 € teurer.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Zinsen: 12.500 € * 0,04 * 3 Jahre = 1.500 €",
+       "Restwert: 12.500 € * 0,20 = 2.500 €",
+       "Betriebskosten: 3 * 1.000 € = 3.000 €",
+       "Gesamtkosten Kauf: 12.500 + 1.500 + 3.000 - 2.500 = 14.500 €",
+       "Gesamtkosten Leasing: 420 € * 36 Monate = 15.120 €",
+       "Differenz: 15.120 € - 14.500 € = 620 €"
+      ],
+      "ergebnis": "620 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Zisnen: 12.500 € * 0,04 * 3 Jahre = 1.500 €",
+       "Restwert: 12.500 € * 0,20 = 2.500 €",
+       "Betriebskotsen: 3 * 1.000 € = 3.000 €",
+       "Gesamtkosten Kauf: 12.500 + 1.500 + 3.000 - 2.500 = 14.500 €",
+       "Gesamtkosten Leasing: 420 € * 36 Moante = 15.120 €",
+       "Diferenz: 15.120 € - 14.500 € = 620 €"
+      ],
+      "ergebnis": "620 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Kreditzinsen pro Jahr: 4 % von 12.500 € = 500 €, in 3 Jahren 1.500 €",
+       "Restwert nach Nutzung: 20 % von 12.500 € = 2.500 €",
+       "Kauf insgesamt: Anschaffung 12.500 € + Zinsen 1.500 € + Betrieb 3.000 € - Restwert 2.500 € = 14.500 €",
+       "Leasing insgesamt: 36 * 420 € = 15.120 €",
+       "Mehrkosten Leasing: 620 €"
+      ],
+      "ergebnis": "620 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Kreditzinzen pro Jahr: 4 % von 12.500 € = 500 €, in 3 Jahren 1.500 €",
+       "Restwert nach Nutzung: 20 % von 12.500 € = 2.500 €",
+       "Kauf insgesamt: Anschafung 12.500 € + Zinsen 1.500 € + Betrieb 3.000 € - Restwert 2.500 € = 14.500 €",
+       "Leasing ingsesamt: 36 * 420 € = 15.120 €",
+       "Mehrkotsen Leasing: 620 €"
+      ],
+      "ergebnis": "620 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Zins is 500 im Jahr, mal 3 macht 1500 €",
+       "Am Ende noch 2500 € wert (ein Fünftel)",
+       "Kauf: 12500 plus 1500 plus 3x1000, das Restwert-Geld wieder runter, also 14500 €",
+       "Leasing: 420 mal 36 Monate = 15120 €, da ist Betrieb schon drin",
+       "15120 minus 14500 = 620"
+      ],
+      "ergebnis": "620 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Zinsen: 12.500 € * 4 % * 3 = 1.500 €",
+       "Restwert: 20 % von 12.500 € = 2.500 €",
+       "Kauf: 12.500 + 1.500 + 3.000 = 17.000 €",
+       "Leasing: 420 € * 36 = 15.120 €",
+       "Differenz: 15.120 - 17.000 = -1.880 €, Leasing ist günstiger"
+      ],
+      "ergebnis": "-1880 €"
+     }
+    },
+    "warum": "Der Restwert wurde beim Kauf nicht abgezogen, dadurch ist das Ergebnis falsch.",
+    "punkte": 0.8
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Zinsen: 12.500 € * 4 % * 3 = 1.500 €",
+       "Restwert: 20 % von 12.500 € = 2.500 €",
+       "Kauf: 12.500 + 1.500 + 3.000 - 2.500 = 14.500 €",
+       "Leasing: 420 € * 36 + 3.000 € Betrieb = 18.120 €",
+       "Differenz: 18.120 - 14.500 = 3.620 €"
+      ],
+      "ergebnis": "3620 €"
+     }
+    },
+    "warum": "Die Betriebskosten sind in der Leasingrate bereits enthalten und wurden doppelt gerechnet.",
+    "punkte": 0.8
+   }
+  ]
+ },
+ "M03-311": {
+  "blind": "Beschaffung (Einkauf) → Produktion → Absatz; Unterstützung durch Querschnittsfunktionen (z. B. IT, Personal, Rechnungswesen)",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Beschaffung",
+     "Produktion",
+     "Absatz",
+     "Unterstützungsprozesse wie IT, Personal und Rechnungswesen"
+    ],
+    "a": [
+     "Beschafung",
+     "Produkton",
+     "Absatz",
+     "Unterstützungsprozesse wie IT, Personal und Rechnugswesen"
+    ],
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Einkauf",
+     "Fertigung",
+     "Vertrieb",
+     "Querschnittsfunktionen (Verwaltung, Controlling, IT)"
+    ],
+    "a": [
+     "Einkuaf",
+     "Fertigung",
+     "Vetrieb",
+     "Querschnitsfunktionen (Verwaltung, Controling, IT)"
+    ],
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "erst Material ranholen (Einkauf)",
+     "dann das Zeug herstellen",
+     "dann verkaufen und ausliefern",
+     "so Support-Abteilungen wie HR, IT und Buchhaltung"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Absatz",
+     "Produktion",
+     "Beschaffung",
+     "Unterstützungsprozesse wie IT und Personal"
+    ],
+    "warum": "Beschaffung und Absatz sind vertauscht.",
+    "punkte": 0.25
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Beschaffung",
+     "Produktion",
+     "Absatz",
+     "Kunden und Lieferanten als Kernprozesse"
+    ],
+    "warum": "Die vierte Lücke verlangt unterstützende Bereiche, Kunden und Lieferanten sind weder das noch Kernprozesse.",
+    "punkte": 0.75
+   }
+  ],
+  "grund": "Ganze Sätze in den Lücken zählen nicht; verlangt ist je Lücke ein Begriff."
+ },
+ "M03-317": {
+  "blind": "Vorleistungen 12.000 + 3.000 = 15.000 €; Wertschöpfung 22.000 - 15.000 = 7.000 €.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Vorleistungen = Hardware 12.000 € + Softwarelizenzen 3.000 € = 15.000 €",
+       "Wertschöpfung = Verkaufserlös 22.000 € - Vorleistungen 15.000 € = 7.000 €"
+      ],
+      "ergebnis": "7.000 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Vorleistugnen = Hardware 12.000 € + Softwarelizensen 3.000 € = 15.000 €",
+       "Wertschöpfung = Verkaufserlöß 22.000 € - Vorleistungen 15.000 € = 7.000 €"
+      ],
+      "ergebnis": "7.000 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Zugekaufte Vorleistungen: 12.000 € + 3.000 € = 15.000 €",
+       "Geschaffener Mehrwert (Wertschöpfung): 22.000 € - 15.000 € = 7.000 €"
+      ],
+      "ergebnis": "7.000 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Zugekauffte Vorleistungen: 12.000 € + 3.000 € = 15.000 €",
+       "Geschaffener Mehwert (Wertschöfpung): 22.000 € - 15.000 € = 7.000 €"
+      ],
+      "ergebnis": "7.000 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "eingekauft wurde für 12000 + 3000 = 15000 €, das sind die Vorleistungen",
+       "verkauft für 22000, also 22000 - 15000 = 7000 € selber draufgepackt"
+      ],
+      "ergebnis": "7.000 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Vorleistungen = 12.000 € (nur Hardware)",
+       "Wertschöpfung = 22.000 € - 12.000 € = 10.000 €"
+      ],
+      "ergebnis": "10.000 €"
+     }
+    },
+    "warum": "Die eingekauften Softwarelizenzen gehören ebenfalls zu den Vorleistungen.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Vorleistungen = 22.000 € - 15.000 € = 7.000 €",
+       "Wertschöpfung = 12.000 € + 3.000 € = 15.000 €"
+      ],
+      "ergebnis": "15.000 €"
+     }
+    },
+    "warum": "Vorleistungen und Wertschöpfung sind vertauscht.",
+    "punkte": 1
+   }
+  ],
+  "grund": "App-Fehler: Mit dem vertauschten Wert 7.000 € rechnet die App einen Folgefehler und schlägt für denselben Schritt zusätzlich 15.000 € als richtig vor (fuer_c.md, wie Z484)."
+ },
+ "M03-603": {
+  "blind": "Stärkere Isolation (eigener Kernel, Hypervisor), eigenes Betriebssystem/Kernel-Einstellungen frei wählbar, feste Ressourcenzuteilung, ausgereifte Verwaltung wie Snapshots und Live-Migration.",
+  "mangel": "Die Prämisse ist fachlich fragwürdig: hoher Durchsatz, Massendaten und tausende Prozesse sprechen wegen des geringeren Overheads eher für Container; für VMs sprechende Gründe (Isolation, eigener Kernel) folgen nicht aus den genannten Merkmalen.",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Bessere Isolation: Jede VM hat ein eigenes Betriebssystem mit eigenem Kernel, ein Absturz oder Angriff bleibt dadurch auf diese VM begrenzt.",
+     "Feste Ressourcen: Der Hypervisor weist jeder VM CPU, RAM und Speicher fest zu, sodass der Webserver bei hoher Last nicht von anderen Anwendungen ausgebremst wird."
+    ],
+    "a": [
+     "Bessere Isolatoin: Jede VM hat ein eigenes Betriebsystem mit eigenem Kernel, ein Absturz oder Angriff bleibt dadurch auf diese VM begrenzt.",
+     "Feste Resourcen: Der Hypervisor weist jeder VM CPU, RAM und Speicher fest zu, sodass der Webserver bei hoher Last nicht von anderen Anwendungen ausgebrmest wird."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Eigener Kernel: In einer VM kann man Betriebssystem und Kernelparameter, etwa für viele Prozesse und Netzwerkverbindungen, passend einstellen, ohne andere Systeme zu beeinflussen.",
+     "Sicherheit: Weil sich die VMs keinen gemeinsamen Kernel teilen wie Container, kann eine Schwachstelle nicht so leicht auf andere Dienste übergreifen."
+    ],
+    "a": [
+     "Eigener Kernel: In einer VM kann man Betriebssystem und Kernelparamter, etwa für viele Prozesse und Netzwerkverbindungen, passend einstellen, ohne andere Systeme zu beinflussen.",
+     "Sicherheit: Weil sich die VMs keinen gemeinsammen Kernel teilen wie Container, kann eine Schwachstele nicht so leicht auf andere Dienste übergreifen."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Die VM ist mehr so für sich abgeschottet, hat ihr eigenes OS komplett. Wenn da einer reinhackt oder was crasht, sind die Nachbarn nicht gleich mit dran, weil nix mit geteiltem Kernel.",
+     "Man kann in der VM am System rumschrauben wie man will, anderes OS, andere Kernel-Settings für die ganzen Prozesse, juckt den Host und die anderen nicht."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Container haben jeweils ein komplettes eigenes Betriebssystem mit Kernel und dadurch mehr Overhead, VMs teilen sich den Kernel des Hosts und sind deshalb schneller.",
+     "VMs sind besser isoliert, weil der Hypervisor jede VM voneinander trennt."
+    ],
+    "warum": "Container und VMs sind vertauscht: Container teilen den Host-Kernel, VMs haben ein eigenes Betriebssystem.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "VMs starten viel schneller als Container und können deshalb bei Lastspitzen sofort zugeschaltet werden.",
+     "VMs brauchen weniger RAM und CPU als Container, weil sie kein eigenes Betriebssystem mitbringen."
+    ],
+    "warum": "Beides ist falsch: VMs starten langsamer und verbrauchen wegen des eigenen Betriebssystems mehr Ressourcen als Container.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Grenze: Container und VM vertauscht, aber Fachwort „Kernel“ und die zweite Nennung passen."
+ },
+ "M03-608": {
+  "blind": "Partitionieren teilt den Datenträger in logische Bereiche (Partitionstabelle MBR/GPT), Formatieren legt in einer Partition ein Dateisystem an; z. B. neue Server-SSD: erst Partitionen für System und Daten, dann mit NTFS/ext4 formatieren.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Beim Partitionieren wird ein Datenträger in logisch getrennte Bereiche aufgeteilt, die in der Partitionstabelle (MBR oder GPT) stehen. Beim Formatieren wird auf einer Partition ein Dateisystem wie NTFS oder ext4 angelegt. Szenario: Ein Admin baut eine neue SSD in einen Server ein, legt zuerst eine System- und eine Datenpartition an und formatiert beide anschließend, damit Daten gespeichert werden können.",
+    "a": "Beim Partitonieren wird ein Datenträger in logisch getrennte Bereiche aufgeteilt, die in der Partitionstabelle (MBR oder GPT) stehen. Beim Formatieren wird auf einer Partition ein Dateisytem wie NTFS oder ext4 angelegt. Szenario: Ein Admin baut eine neue SSD in einen Server ein, legt zuerst eine System- und eine Datenpartition an und formatiert beide anschliesend, damit Daten gespeichert werden können.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Partitionieren bedeutet, die Festplatte in eigenständige Abschnitte zu unterteilen. Formatieren bedeutet, einen solchen Abschnitt mit einem Dateisystem zu versehen, damit das Betriebssystem Dateien ablegen kann. Beispiel: Bei der Installation eines Linux-Rechners mit fabrikneuer Festplatte werden erst Partitionen für /, /home und Swap erstellt und danach formatiert.",
+    "a": "Partitionieren bedeutet, die Festpaltte in eigenständige Abschnitte zu unterteilen. Formatieren bedeutet, einen solchen Abschnitt mit einem Dateisystem zu versehen, damit das Betriebsystem Dateien ablegen kann. Beispiel: Bei der Instalation eines Linux-Rechners mit fabrikneuer Festplatte werden erst Partitionen für /, /home und Swap erstellt und danach formatiert.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Partitionieren ist halt die Platte in Stücke schneiden, wie Schubladen. Formatieren dann: in die Schublade ein Ordnungssystem rein, NTFS oder so, vorher kann Windows da nix speichern. Beispiel: neue leere Platte im Fileserver, will Daten getrennt vom OS. Erst die Stücke machen, dann jedes formatten, sonst kein Laufwerk zum Draufschreiben.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Partitionieren legt das Dateisystem wie NTFS an, Formatieren teilt die Festplatte in mehrere Laufwerke auf. Bei einem neuen Server partitioniert man erst und formatiert danach.",
+    "warum": "Die beiden Begriffe sind vertauscht erklärt.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Partitionieren teilt die Platte in Bereiche, Formatieren löscht alle Daten physisch und unwiederbringlich. Wenn ein Admin eine alte Platte entsorgen will, partitioniert er sie zuerst und formatiert sie dann.",
+    "warum": "Formatieren legt ein Dateisystem an und löscht Daten nicht sicher unwiederbringlich.",
+    "punkte": 0.4
+   }
+  ],
+  "grund": "Grenze: vertauschte Seiten, bekannt aus Z309 und Z402."
+ },
+ "M03-612": {
+  "blind": "Screenreader/Vorlesefunktion, Bildschirmlupe bzw. großer Monitor mit Skalierung/Hochkontrast, Großschrifttastatur mit Fingerführraster, Anschlagverzögerung, Trackball/Joystick-Maus, Spracheingabe, Handballenauflage.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Bildschirmlupe bzw. Vergrößerungssoftware zusammen mit einem großen Monitor",
+     "Hochkontrastdarstellung mit großer Schrift und großem Mauszeiger",
+     "Tastatur mit Fingerführraster (Lochmaske) und großen, kontrastreichen Tasten",
+     "Anschlagverzögerung in den Eingabehilfen aktivieren, damit Zittern keine Mehrfacheingaben auslöst"
+    ],
+    "a": [
+     "Bildschirmlupe bzw. Vergrösserungssoftware zusammen mit einem großen Monitor",
+     "Hochkontrastdarstellung mit großer Schrift und großem Mauszieger",
+     "Tastatur mit Fingerführraster (Lochmaske) und großen, kontrastreichen Tasten",
+     "Anschlagverzögrung in den Eingabehilfen aktivieren, damit Zittern keine Mehrfacheingaben auslöst"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Screenreader mit Sprachausgabe, der Bildschirminhalte vorliest",
+     "Spracheingabe zur Diktier- und Rechnersteuerung, um Tippen und Klicken zu vermeiden",
+     "Trackball anstelle einer Maus, damit der Zeiger trotz Tremor ruhig positioniert werden kann",
+     "Handballen- und Unterarmauflage zum Stabilisieren der zitternden Hände"
+    ],
+    "a": [
+     "Screenraeder mit Sprachausgbae, der Bildschirminhalte vorliest",
+     "Spracheingabe zur Diktier- und Rechnersteuerung, um Tippen und Klicken zu vermeiden",
+     "Trakball anstelle einer Maus, damit der Zeiger trotz Tremor ruhig positioniert werden kann",
+     "Handballen- und Unterarmauflage zum Stabiliseren der zitternden Hände"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "so ne Lupe im Betriebssystem, die alles riesig macht",
+     "dass der PC einem alles vorquatscht, was auf dem Screen steht",
+     "Voice Control, also reinsprechen statt tippen",
+     "Tastatur wo so ne Platte mit Löchern drüber ist, da rutscht man nicht auf die falsche Taste"
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Monitorauflösung auf den höchsten Wert stellen, damit alles größer dargestellt wird",
+     "Screenreader einrichten",
+     "Trackball statt Maus",
+     "Tastatur mit Fingerführraster"
+    ],
+    "warum": "Eine höhere Auflösung verkleinert bei gleicher Skalierung die Darstellung, statt sie zu vergrößern.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Bildschirmlupe einsetzen",
+     "Mauszeigergeschwindigkeit stark erhöhen, damit kleine Handbewegungen reichen",
+     "Kleine kompakte Tastatur mit eng liegenden Tasten",
+     "Spracheingabe"
+    ],
+    "warum": "Schneller Mauszeiger und eng liegende Tasten verschlimmern die Folgen des Tremors.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: Maßnahme in die falsche Richtung (höhere Auflösung, schnellerer Zeiger, enge Tasten) nennt die richtigen Hilfsmittel."
+ },
+ "M03-616": {
+  "blind": "Ein AP: begrenzte Reichweite, Dämpfung durch Wände (bes. 5 GHz), alle Clients teilen die Bandbreite. Strategie: mindestens zwei APs verteilt, per LAN angebunden, gleiche SSID/Sicherheit für Roaming, überlappungsfreie Kanäle (1/6/11), leichte Zellüberlappung, Ausleuchtungsmessung, 2,4 GHz für Reichweite, 5 GHz für Tempo.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Ein einzelner Access Point reicht nicht, weil die dicken Mauern und Wände das Funksignal stark dämpfen, besonders bei 5 GHz, und so Funklöcher entstehen. Außerdem teilen sich alle Clients die Bandbreite. Ich würde mindestens zwei APs an gegenüberliegenden Gebäudeteilen montieren, per LAN-Kabel anbinden, gleiche SSID und Verschlüsselung für Roaming verwenden und benachbarte APs auf überlappungsfreie Kanäle wie 1, 6 und 11 legen. Eine Ausleuchtungsmessung bestimmt die Standorte.",
+    "a": "Ein einzelner Access Point reicht nicht, weil die dicken Mauern und Wände das Funksignal stark dämfpen, besonders bei 5 GHz, und so Funklöcher entstehen. Außerdem teilen sich alle Clients die Bandbriete. Ich würde mindestens zwei APs an gegenüberliegenden Gebäudeteilen montieren, per LAN-Kabel anbinden, gleiche SSID und Verschlüsslung für Roaming verwenden und benachbarte APs auf überlappungsfreie Kanäle wie 1, 6 und 11 legen. Eine Ausleuchtungsmesung bestimmt die Standorte.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Bei 50 m mal 30 m mit massiven Wänden kommt das Signal eines AP nicht in alle Räume, die Datenrate bricht an den Rändern ein. Sinnvoll sind zwei bis drei APs, gleichmäßig verteilt und verkabelt (z. B. mit PoE), mit leicht überlappenden Funkzellen, einheitlichem Netzwerknamen zum unterbrechungsfreien Wechseln und unterschiedlichen Kanälen gegen Störungen. 5 GHz für hohe Geschwindigkeit in der Nähe, 2,4 GHz für größere Reichweite.",
+    "a": "Bei 50 m mal 30 m mit masiven Wänden kommt das Signal eines AP nicht in alle Räume, die Datenrate bricht an den Rändern ein. Sinnvoll sind zwei bis drei APs, gleichmässig verteilt und verkabelt (z. B. mit PoE), mit leicht überlappenden Funkzelen, einheitlichem Netzwerknamen zum unterbrechungsfreien Wechseln und unterschiedlichen Kanälen gegen Störungen. 5 GHz für hohe Geschwindigkeit in der Nähe, 2,4 GHz für größere Reichwiete.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Ein AP allein, schafft das nicht. Dicke Mauern, da kommt hinten fast nix an, vor allem 5er Band. Also mehrere Dinger hinhängen, jeweils mit Kabel ans Netz, alle selber WLAN-Name und Passwort damit man beim Rumlaufen nicht rausfliegt. Zellen bisschen overlappen, nebeneinander aber nicht auf dem gleichen Channel funken, sonst stören die sich. Vorher einmal durchlaufen und messen wo schlecht ist.",
+    "punkte": 0.8
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein AP reicht nicht, weil die Wände das Signal dämpfen, vor allem bei 2,4 GHz, das eine geringere Reichweite als 5 GHz hat. Man stellt mindestens zwei APs mit gleicher SSID auf und legt alle auf denselben Kanal, damit das Roaming funktioniert.",
+    "warum": "5 GHz hat die geringere Reichweite, und benachbarte APs auf demselben Kanal stören sich gegenseitig.",
+    "punkte": 0.6
+   },
+   {
+    "art": "aehnlich",
+    "a": "Weil ein AP zu schwach ist, nimmt man mehrere APs. Jeder bekommt eine eigene SSID und wird als Repeater ohne Kabel möglichst weit außerhalb der Reichweite der anderen aufgestellt, damit sich nichts überlappt.",
+    "warum": "Ein Repeater außerhalb der Reichweite bekommt kein Signal, und ohne Überlappung sowie mit verschiedenen SSIDs ist kein Roaming möglich.",
+    "punkte": 0.8
+   }
+  ]
+ },
+ "M03-617": {
+  "blind": "A: günstig, im Budget, aber 16 GB, SATA und 4 GB VRAM zu schwach für CAD/3D; B: erfüllt alle Anforderungen, 250 € über Budget; Entscheidung B mit Budgeterhöhung (oder begründet konfiguriertes System).",
+  "mangel": "Keines der beiden Systeme erfüllt Anforderungen und Budget zugleich, die Aufgabe sagt nicht, ob eine Budgetüberschreitung zulässig ist.",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "System A liegt mit 950 Euro im Budget, ist aber mit 6 Kernen, 16 GB RAM, SATA-SSD und 4 GB VRAM für große CAD-Modelle und flüssiges 3D zu schwach. System B erfüllt mit 12 Kernen, 32 GB DDR5, NVMe-SSD und 12 GB VRAM alle Anforderungen, überschreitet das Budget aber um 250 Euro. Ich entscheide mich für System B und beantrage eine Budgeterhöhung, weil nur dieses die Mindestanforderungen sicher erfüllt und länger nutzbar ist.",
+    "a": "System A liegt mit 950 Euro im Budget, ist aber mit 6 Kernen, 16 GB RAM, SATA-SSD und 4 GB VRAM für grosse CAD-Modelle und flüssiges 3D zu schwach. System B erfüllt mit 12 Kernen, 32 GB DDR5, NVMe-SSD und 12 GB VRAM alle Anforderungen, überschreitet das Budegt aber um 250 Euro. Ich entscheide mich für System B und beantrage eine Budgeterhöhung, weil nur dieses die Mindestanforderungen sicher erfült und länger nutzbar ist.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Bewertung A: preiswert und unter 1.600 Euro, jedoch reichen Arbeitsspeicher und Grafikkarte für die Konstruktion nicht aus und die SATA-SSD lädt langsamer. Bewertung B: leistungsstark, genug Reserven für Multitasking, 3D und zwei Monitore, allerdings 1.850 Euro und damit 250 Euro zu teuer. Entscheidung: System B, die Mehrkosten sollten genehmigt werden, da ein zu langsamer Arbeitsplatz durch verlorene Arbeitszeit teurer wäre.",
+    "a": "Bewertung A: preiswert und unter 1.600 Euro, jedoch reichen Arbeitsspiecher und Grafikkarte für die Konstruktion nicht aus und die SATA-SSD lädt langsamer. Bewertung B: leistungstark, genug Reserven für Multitasking, 3D und zwei Monitore, allerdings 1.850 Euro und damit 250 Euro zu teuer. Entscheidung: System B, die Mehrkosten solten genehmigt werden, da ein zu langsamer Arbeitsplatz durch verlorene Arbeitszeit teurer wäre.",
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "holprig",
+    "a": "A ist billig, passt ins Geld, aber für CAD eher lahm, RAM knapp, Graka mit 4 Gig packt die dicken Modelle nicht, SSD auch nur SATA. B hat richtig Power, doppelt so viele Kerne, 32 Gig, NVMe, 12 Gig VRAM, kostet aber 1850, also 250 drüber. Würd trotzdem B nehmen und beim Chef mehr Kohle anfragen, weil mit A kann der Konstrukteur nicht vernünftig arbeiten, erfüllt halt die Mindestsachen nicht.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "System A ist mit 950 Euro im Budget und hat mit 16 GB RAM und 4 GB VRAM genug Leistung für CAD. System B ist mit 1.850 Euro zu teuer. Ich kaufe System A, weil man 650 Euro spart.",
+    "warum": "A wird fälschlich als ausreichend für große CAD-Modelle und 3D bewertet.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "System B ist leistungsstärker und liegt mit 1.850 Euro noch im Budget von 1.600 Euro. System A ist zu schwach. Deshalb kaufe ich System B.",
+    "warum": "1.850 Euro liegen über dem Budget von 1.600 Euro, die Bewertung ist also falsch.",
+    "punkte": 0.5
+   }
+  ]
+ },
+ "M03-618": {
+  "blind": "SATA: SATA-Schnittstelle (6 Gbit/s, ca. 550 MB/s), Protokoll AHCI (1 Queue, 32 Befehle). NVMe: über PCIe (meist M.2), NVMe-Protokoll mit bis zu 64k Queues, mehrere GB/s, geringere Latenz; Anwendungen: große CAD-Modelle, Videoschnitt, VMs, Datenbanken.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Eine SATA-SSD wird über die SATA-Schnittstelle angebunden und erreicht maximal etwa 550 bis 600 MB/s. Eine NVMe-SSD nutzt dagegen PCI-Express, meist im M.2-Steckplatz, und schafft mehrere Gigabyte pro Sekunde bei geringerer Latenz. SATA verwendet das Protokoll AHCI mit nur einer Warteschlange für 32 Befehle, NVMe ist für Flashspeicher entwickelt und unterstützt bis zu 64.000 Warteschlangen. Anwendungsfälle für NVMe sind große CAD-Baugruppen, Videoschnitt, virtuelle Maschinen und Datenbanken.",
+    "a": "Eine SATA-SSD wird über die SATA-Schnitstelle angebunden und erreicht maximal etwa 550 bis 600 MB/s. Eine NVMe-SSD nutzt dagegen PCI-Express, meist im M.2-Steckplatz, und schafft mehrere Gigabyte pro Sekunde bei geringerer Lantez. SATA verwendet das Protokoll AHCI mit nur einer Warteschlagne für 32 Befehle, NVMe ist für Flashspeicher entwickelt und unterstützt bis zu 64.000 Warteschlangen. Anwendungsfälle für NVMe sind große CAD-Baugruppen, Videoschnitt, virtuelle Maschinen und Datenbnaken.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Unterschied Anschluss: SATA-SSDs hängen am SATA-Controller (6 Gbit/s), NVMe-SSDs direkt an PCIe-Lanes. Leistung: NVMe ist um ein Vielfaches schneller, etwa 3.000 bis 7.000 MB/s statt rund 550 MB/s, und reagiert schneller. Protokoll: SATA nutzt das ältere AHCI, das für Festplatten gedacht war, NVMe erlaubt viele parallele Befehlswarteschlangen. Sinnvoll ist NVMe z. B. beim CAD, beim Rendern, beim Videoschnitt und bei Datenbankservern.",
+    "a": "Unterschied Anschluß: SATA-SSDs hängen am SATA-Controller (6 Gbit/s), NVMe-SSDs direkt an PCIe-Lanes. Leistung: NVMe ist um ein Vielfachse schneller, etwa 3.000 bis 7.000 MB/s statt rund 550 MB/s, und reagiert schneller. Protokoll: SATA nutzt das ältere AHCI, das für Festplatten gedacht war, NVMe erlaubt viele paralelle Befehlswarteschlangen. Sinnvoll ist NVMe z. B. beim CAD, beim rendern, beim Videoschnitt und bei Datenbankservern.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Also SATA ist der alte Anschluss, da ist bei so 550 MB pro Sekunde Schluss. NVMe geht über PCI Express, quasi Autobahn direkt zur CPU, locker paar tausend MB, auch weniger Delay. Bei der Sprache: SATA redet AHCI, eine Schlange, 32 Sachen. NVMe hat sein eigenes, mega viele Schlangen parallel. Braucht man für CAD, Videos schneiden, VMs, fette Datenbanken.",
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": "SATA-SSDs werden über SATA angeschlossen, NVMe-SSDs über PCIe. NVMe ist das physische Steckformat M.2, deshalb ist jede M.2-SSD automatisch eine NVMe-SSD und entsprechend schneller. Beide nutzen das Protokoll AHCI. Anwendungen: CAD, Videoschnitt.",
+    "warum": "NVMe ist ein Protokoll und kein Steckformat (M.2-SSDs können auch SATA sein), und NVMe-SSDs nutzen nicht AHCI.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "SATA-SSDs nutzen PCIe und das NVMe-Protokoll und sind für hohe Geschwindigkeiten bis 7.000 MB/s gedacht, NVMe-SSDs laufen über die SATA-Schnittstelle mit AHCI und erreichen etwa 550 MB/s. Anwendungen sind Archivierung, CAD und Office.",
+    "warum": "Die Eigenschaften von SATA und NVMe sind komplett vertauscht.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: SATA und NVMe vertauscht oder falsch verknüpft, bekannt aus Z309 und Z402."
+ },
+ "M03-619": {
+  "blind": "Ursache 1: zu wenig RAM, Auslagern auf Datenträger; Maßnahme: RAM erweitern. Ursache 2: langsame HDD bzw. schwache Grafikkarte/zu wenig VRAM; Maßnahme: SSD bzw. CAD-Grafikkarte.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Ursache: Zu wenig Arbeitsspeicher, das System lagert Daten auf den Datenträger aus. Maßnahme: RAM aufrüsten, zum Beispiel auf 64 GB.",
+     "Ursache: Die Projekte liegen auf einer langsamen HDD. Maßnahme: Eine schnelle NVMe-SSD einbauen."
+    ],
+    "a": [
+     "Ursache: Zu wenig Arbeitsspiecher, das System lagert Daten auf den Datenträger aus. Maßnahme: RAM aufürsten, zum Beispiel auf 64 GB.",
+     "Ursache: Die Projekte liegen auf einer langsammen HDD. Maßnahme: Eine schnelle NVMe-SSD einabuen."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Die Grafikkarte hat zu wenig Grafikspeicher für mehrere 3D-Modelle; deshalb eine professionelle CAD-Grafikkarte mit mehr VRAM einsetzen.",
+     "Der RAM ist voll und Windows muss ständig auslagern; Abhilfe schafft eine Erweiterung des Hauptspeichers."
+    ],
+    "a": [
+     "Die Grafikkarte hat zu wenig Grafikspiecher für mehrere 3D-Modelle; deshalb eine profesionelle CAD-Grafikkarte mit mehr VRAM einsetzen.",
+     "Der RAM ist voll und Windows muss stänidg auslagern; Abhilfe schafft eine Erweiterrung des Hauptspeichers."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "RAM läuft voll, dann swappt der alles auf die Platte und es ruckelt. Mehr Riegel reinstecken.",
+     "Graka ist zu lahm bzw. nur so eine onboard für die ganzen Modelle. Gescheite Workstation-Karte rein."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Ursache: Der Cache der CPU ist voll. Maßnahme: Den Arbeitsspeicher defragmentieren.",
+     "Ursache: Zu wenig Festplattenplatz für den RAM. Maßnahme: Eine größere HDD einbauen, damit mehr Arbeitsspeicher zur Verfügung steht."
+    ],
+    "warum": "Eine größere HDD vergrößert den Arbeitsspeicher nicht, und RAM-Defragmentierung behebt keinen Speichermangel.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Ursache: Zu wenig RAM. Maßnahme: Eine größere SSD einbauen, denn diese erhöht den Arbeitsspeicher.",
+     "Ursache: Die CPU ist zu schwach. Maßnahme: Ein stärkeres Netzteil einbauen, damit sie schneller rechnet."
+    ],
+    "warum": "Eine SSD erhöht den RAM nicht, und ein stärkeres Netzteil macht die laut Aufgabe schon leistungsstarke CPU nicht schneller.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "„Graka“ zählt jetzt; „Workstation-Karte rein“ bleibt ohne Punkt, weil der Begriff auch „Die Grafikkarte der Workstation ist in Ordnung“ träfe (Gegenprüfung)."
+ },
+ "M03-620": {
+  "blind": "Instabilität (Abstürze, Neustarts) unter Last; Überlastung/Überhitzung mit Abschaltung bzw. Schäden; ggf. startet der PC nicht.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Ein zu schwaches Netzteil kann die Komponenten bei hoher Last nicht ausreichend mit Strom versorgen. Dadurch kommt es zu plötzlichen Abstürzen oder Neustarts. Außerdem läuft das Netzteil dauerhaft an der Grenze, überhitzt und kann ausfallen.",
+    "a": "Ein zu schwaches Netzteil kann die Komponenten bei hoher Last nicht ausreichend mit Strom versorgen. Dadurch kommt es zu plötzlichen Abstürtzen oder Neustarts. Ausserdem läuft das Netzteil dauerhaft an der Grenze, überhizt und kann ausfallen.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Wenn CPU und Grafikkarte zusammen mehr Leistung ziehen, als das Netzteil liefern kann, bricht die Spannung ein. Problem 1: Der Rechner schaltet sich beim Rendern unerwartet ab und ungespeicherte Daten gehen verloren. Problem 2: Der PC startet unter Umständen gar nicht oder Hardware nimmt durch instabile Spannung Schaden.",
+    "a": "Wenn CPU und Grafikarte zusammen mehr Leistung ziehen, als das Netzteil liefern kann, bricht die Spanung ein. Problem 1: Der Rechner schaltet sich beim Rendern unerwartet ab und ungespeicherte Daten gehen verlohren. Problem 2: Der PC startet unter Umständen gar nicht oder Hardware nimmt durch instabile Spannung Schaden.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Wenn das Teil zu klein ist, kriegen die Sachen nicht genug Saft, grad wenn die Graka Vollgas macht. Dann Rechner einfach aus oder Reboot mitten in der Arbeit. Und das Netzteil selber wird mega heiß weil immer am Limit, geht irgendwann kaputt.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein zu schwaches Netzteil liefert zu viel Spannung an die Komponenten, die dadurch durchbrennen. Außerdem steigt die Taktfrequenz der CPU zu stark an.",
+    "warum": "Ein schwaches Netzteil liefert nicht zu viel Spannung und erhöht auch keinen Takt.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Das Netzteil speichert nicht genug Energie, deshalb wird der Arbeitsspeicher voll und die SSD langsamer. Dadurch dauern Ladezeiten länger.",
+    "warum": "Das Netzteil speichert keine Daten oder Energie für RAM und SSD, die genannten Folgen entstehen nicht daraus.",
+    "punkte": 0.5
+   }
+  ]
+ },
+ "M03-743": {
+  "blind": "Wertschöpfungskette: Abfolge der Tätigkeiten von Beschaffung über Leistungserstellung bis Absatz/Service, in der schrittweise Wert entsteht. Kriterien: Kosten, vorhandenes Know-how/Kapazität, Kernkompetenz, Abhängigkeit, Datenschutz, Verfügbarkeit.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Die Wertschöpfungskette ist die Abfolge aller Tätigkeiten eines Unternehmens von der Beschaffung über die Leistungserstellung bis zum Verkauf und Kundendienst, wobei jede Stufe den Wert des Produkts erhöht. Zwei Kriterien für Eigen- oder Fremdleistung sind die Kosten im Vergleich und das vorhandene Know-how der eigenen Mitarbeiter.",
+    "a": "Die Wertschöpfungskette ist die Abfloge aller Tätigkeiten eines Unternehmens von der Beschaffnug über die Leistungserstellung bis zum Verkauf und Kundendienst, wobei jede Stufe den Wert des Produkts erhöht. Zwei Kriterien für Eigen- oder Fremdleistung sind die Kosten im Vergleich und das vorhandene Know-how der eigenen Mitarbieter.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Unter einer Wertschöpfungskette versteht man die aufeinanderfolgenden Prozessschritte, in denen aus eingekauften Vorleistungen ein höherwertiges Produkt oder eine Dienstleistung für den Kunden entsteht. Brügge kann danach entscheiden, ob die IT-Leistung zur Kernkompetenz gehört und ob genügend Personalkapazität vorhanden ist.",
+    "a": "Unter einer Wertschöpfungskette versteht man die aufeinander folgenden Prozessschritte, in denen aus eingekauften Vorleistungen ein höherwertiges Produkt oder eine Dienstleisutng für den Kunden entsteht. Brügge kann danach entscheiden, ob die IT-Leistung zur Kernkompetentz gehört und ob genügend Personalkapazität vorhanden ist.",
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "holprig",
+    "a": "Das ist so die ganze Reihe von Schritten, vom Zeug einkaufen bis es beim Kunden ist, und bei jedem Schritt wird das Ganze bisschen mehr wert. Selber machen oder nicht: erstens was kommt billiger, zweitens haben wir überhaupt Leute, die das draufhaben und Zeit dafür.",
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": "Die Wertschöpfungskette ist die Lieferkette, bei der jeder Händler den Umsatz addiert; die Summe aller Verkaufspreise ist die Wertschöpfung. Kriterien: Kosten und Know-how.",
+    "warum": "Wertschöpfung ist nicht die Summe der Verkaufspreise, sondern der jeweils geschaffene Mehrwert abzüglich der Vorleistungen.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "Die Wertschöpfungskette beschreibt die Schritte von der Beschaffung bis zum Absatz, in denen Wert entsteht. Fremdleistung sollte man wählen, wenn es sich um die Kernkompetenz handelt, Eigenleistung, wenn intern das Know-how fehlt.",
+    "warum": "Die Kriterien sind vertauscht: Kernkompetenzen erbringt man selbst, fehlendes Know-how spricht für Fremdbezug.",
+    "punkte": 0.75
+   }
+  ]
+ },
+ "M03-750": {
+  "blind": "Schichten 1 bis 3 (und für den Zugriff per IP auch 4 und 7/HTTP) funktionieren; Störung auf Schicht 7: Namensauflösung DNS. Eingrenzen: ipconfig /all (DNS-Server), nslookup wiki.borkener.local, DNS-Server anpingen/Dienst prüfen, A-Record prüfen, hosts-Datei, ipconfig /flushdns, andere Clients testen.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Die Schichten 1 bis 4 funktionieren, weil Ping auf die IP klappt und sich die Seite per IP öffnet, auch HTTP auf Schicht 7 läuft. Die Störung liegt auf Schicht 7 bei der Namensauflösung, also DNS. Ich würde mit ipconfig /all den eingetragenen DNS-Server prüfen, mit nslookup wiki.borkener.local testen, den DNS-Dienst und den A-Record kontrollieren, den DNS-Cache mit ipconfig /flushdns leeren und in die hosts-Datei schauen.",
+    "a": "Die Schichten 1 bis 4 funktionierne, weil Ping auf die IP klappt und sich die Seite per IP öffnet, auch HTTP auf Schicht 7 läuft. Die Störung liegt auf Schicht 7 bei der Namensauflössung, also DNS. Ich würde mit ipconfig /all den eingetragenne DNS-Server prüfen, mit nslookup wiki.borkener.local testen, den DNS-Dienst und den A-Record kontrolieren, den DNS-Cache mit ipconfig /flushdns leeren und in die hosts-Datei schauen.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Bitübertragung, Sicherung, Vermittlung und Transport sind nachweislich in Ordnung, da der Browser über die IP-Adresse 10.20.30.40 die Seite lädt. Das Problem ist sehr wahrscheinlich in der Anwendungsschicht: DNS löst den Namen nicht auf. Zur Eingrenzung frage ich den DNS-Server mit nslookup ab, prüfe die DNS-Einstellung am Client, teste an einem zweiten Rechner und schaue auf dem DNS-Server, ob der Eintrag für das Wiki vorhanden ist.",
+    "a": "Bitübertragung, Sicherung, Vermitlung und Transport sind nachweislich in Ordnung, da der Browser über die IP-Adresse 10.20.30.40 die Seite lädt. Das Problem ist sehr warscheinlich in der Anwendungsschicht: DNS löst den Namen nicht auf. Zur Eingrenzung frage ich den DNS-Server mit nslookup ab, prüfe die DNS-Einstelung am Client, teste an einem zweiten Rechner und schaue auf dem DNS-Server, ob der Eintrag für das Wiki vorhanen ist.",
+    "punkte": 0.83,
+    "punkteSauber": 0.83
+   },
+   {
+    "art": "holprig",
+    "a": "Kabel, MAC, IP und TCP gehen ja offensichtlich, sonst würd die Seite über die IP nicht kommen. Also Layer 1-4 passt, und der Webserver selber auch. Kaputt ist das Übersetzen vom Namen in die IP, DNS halt, ganz oben Layer 7. Weiter checken: nslookup machen, gucken welcher DNS beim PC drinsteht, ob der überhaupt antwortet, obs bei Kollegen auch so ist, und am Server nach dem Record schauen.",
+    "punkte": 0.83
+   },
+   {
+    "art": "aehnlich",
+    "a": "Schicht 1 und 2 funktionieren, die Störung liegt auf Schicht 3, weil der Ping auf den Namen nicht geht und Ping zur Vermittlungsschicht gehört. Ich würde das Routing und das Standardgateway mit tracert prüfen.",
+    "warum": "Der Ping auf die IP beweist, dass Schicht 3 funktioniert; der Fehler liegt in der Namensauflösung.",
+    "punkte": 0.17
+   },
+   {
+    "art": "aehnlich",
+    "a": "Die Schichten 1 bis 4 funktionieren. Die Störung ist auf Schicht 2, weil der Name nicht per ARP in die IP-Adresse aufgelöst werden kann. Mit arp -a prüfe ich die Tabelle.",
+    "warum": "ARP löst IP- in MAC-Adressen auf, die Auflösung von Namen ist Aufgabe von DNS auf Schicht 7.",
+    "punkte": 0.67
+   }
+  ]
+ },
+ "M03-776": {
+  "blind": "Die USV ist ein Single Point of Failure: Die Redundanz der Core-Switches schützt nur vor Geräte-/Linkausfall, die gemeinsame Stromversorgung lässt beide gleichzeitig ausfallen.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Die beiden Core-Switches sind zwar redundant, sodass bei einem Gerätedefekt der andere übernehmen kann. Beide nutzen aber eine gemeinsame Stromversorgung über dieselbe USV. Diese ist damit ein Single Point of Failure: Fällt sie aus oder ist ihr Akku leer, fallen beide Switches gleichzeitig aus und die Redundanz hilft nicht.",
+    "a": "Die beiden Core-Switches sind zwar redundant, sodass bei einem Gerätedefekt der andere übernemen kann. Beide nutzen aber eine gemeinsame Stromversorgnug über dieselbe USV. Diese ist damit ein Single Point of Failiure: Fällt sie aus oder ist ihr Akku leer, fallen beide Switches gleichzeitig aus und die Redundanz hilft nicht.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Redundanz wirkt nur, wenn die doppelten Komponenten unabhängig voneinander sind. Hier hängen beide Core-Switches an einer einzigen USV. Diese gemeinsame Stromversorgung bildet einen Single Point of Failure, weil ihr Versagen das gesamte Netzwerk lahmlegt, obwohl die Switches doppelt vorhanden sind.",
+    "a": "Redundanz wirkt nur, wenn die doppelten Komponenten unabhängig voneinander sind. Hier hängen beide Core-Switches an einer einzigen USV. Diese gemeinsame Stromversorgung bildet einen Single Point of Faliure, weil ihr Versagen das gesammte Netzwerk lahmlegt, obwohl die Switches doppelt vorhanden sind.",
+    "punkte": 0.67,
+    "punkteSauber": 0.67
+   },
+   {
+    "art": "holprig",
+    "a": "Zwei Switches bringt nix wenn beide am selben Stromding hängen. Redundanz ist halt nur bei den Geräten, nicht beim Strom. Gemeinsame Stromversorgung also, die eine USV ist der Single Point of Failure, Akku leer und beide weg, ganzes Netz down.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Die Core-Switches sind der Single Point of Failure, weil sie redundant sind. Durch die gemeinsame Stromversorgung wird die Redundanz verdoppelt, aber zwei Switches reichen nicht, man braucht drei.",
+    "warum": "Der Single Point of Failure ist die gemeinsame USV, redundante Switches sind keiner.",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": "Redundanz bedeutet, dass die Daten gesichert sind. Weil die Sicherung fünf Tage alt ist, gibt es einen Single Point of Failure, und die gemeinsame Stromversorgung schützt die Switches eigentlich vor dem Ausfall.",
+    "warum": "Die Ursache des Netzausfalls ist nicht das Backup, und die gemeinsame Stromversorgung schützt nicht, sondern ist das Risiko.",
+    "punkte": 0.67
+   }
+  ]
+ },
+ "M03-777": {
+  "blind": "USV überbrückt Ausfälle und schützt vor Spannungsstörungen; Überbrückungszeit muss Herunterfahren mit Reserve abdecken (z. B. 15-30 min); automatisches Shutdown per USV-Software/Netzwerkkarte; zwei USVs an getrennten Stromkreisen, redundante Netzteile A/B.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Aufgabe der USV: Sie versorgt die Geräte bei Stromausfall sofort aus dem Akku und filtert Spannungsschwankungen, damit keine Daten verloren gehen. Überbrückungszeit: mindestens 20 Minuten, damit kurze Ausfälle überstanden werden und genug Reserve zum Herunterfahren bleibt. Automatisches Herunterfahren: USV per Netzwerkkarte oder Agent mit den Servern und dem NAS verbinden, damit diese bei niedrigem Akkustand geordnet herunterfahren und die Daten konsistent bleiben. Redundanz: zwei USVs an getrennten Stromkreisen, die Geräte mit doppelten Netzteilen an beide anschließen, damit es keinen Single Point of Failure gibt.",
+    "a": "Aufgabe der USV: Sie versorgt die Geräte bei Stromausfal sofort aus dem Akku und filtert Spannungsschwankungen, damit keine Daten verloren gehen. Überbrückunszeit: mindestens 20 Minuten, damit kurze Ausfälle überstanden werden und genug Reserve zum Herunterfaren bleibt. Automatisches Herunterfahren: USV per Netzwerkkarte oder Agent mit den Servern und dem NAS verbinden, damit diese bei niedrigem Akkustand geordnet herunterfahren und die Daten konsistent bleiben. Redundanz: zwei USVs an getrennten Stromkreisen, die Geräte mit doppelten Netzteielen an beide anschließen, damit es keinen Single Point of Failure gibt.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Eine USV soll Netzausfälle und Störungen überbrücken, um Hardware und Daten zu schützen. Die Akkulaufzeit wird nach der tatsächlichen Last ausgelegt, etwa 15 bis 30 Minuten, weil das Herunterfahren inklusive Puffer sicher hineinpassen muss. Eine Shutdown-Software muss die Server ab einem festgelegten Restwert automatisch beenden, da nachts niemand vor Ort ist. Zur redundanten Stromversorgung bekommt jeder Core-Switch und Server zwei Netzteile an zwei unabhängigen USVs, so legt ein Defekt nicht alles lahm.",
+    "a": "Eine USV soll Netzausfälle und Störugnen überbrücken, um Hardware und Daten zu schützen. Die Akkulaufzeit wird nach der tatsächlcihen Last ausgelegt, etwa 15 bis 30 Minuten, weil das Herunterfahren inklusive Puffer sicher hineinpassen muss. Eine Shutdown-Software muss die Server ab einem fest gelegten Restwert automatisch beenden, da nachts niemand vor Ort ist. Zur redundanten Stromversorgung bekommt jeder Core-Switch und Server zwei Netzteile an zwei unabhänigen USVs, so legt ein Defekt nicht alles lahm.",
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "holprig",
+    "a": "USV halt dafür da, dass wenn Strom weg ist, nicht gleich alles aus geht, Akku springt ein. Laufzeit so 20 Minuten, weil Server brauchen paar Minuten zum Runterfahren und bisschen Luft. Runterfahren: Tool auf den Servern, das von der USV Bescheid kriegt und dann selber sauber shutdown macht, sonst Daten kaputt. Und zweite USV, jedes Gerät zwei Netzteile, eins hier eins da, weil wenn eine abraucht läuft der Rest weiter.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Aufgabe: Die USV ersetzt bei Stromausfall dauerhaft das Stromnetz. Überbrückungszeit: 15 Minuten, da der Ausfall so lange war. Herunterfahren: per USV-Software automatisch, damit keine Daten verloren gehen. Redundanz: zwei USVs an getrennten Stromkreisen.",
+    "warum": "Eine USV ist nur für die zeitlich begrenzte Überbrückung gedacht und kein dauerhafter Netzersatz.",
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": "Die USV dient zur Überbrückung von Stromausfällen. Überbrückungszeit 20 Minuten als Reserve für den Shutdown. Die Server werden automatisch heruntergefahren, damit die Datensicherung aktuell bleibt. Redundanz: eine größere USV, an die beide Netzteile jedes Geräts angeschlossen werden.",
+    "warum": "Beide Netzteile an derselben USV schaffen keine Redundanz, und ein Shutdown hält keine Datensicherung aktuell.",
+    "punkte": 0.75
+   }
+  ]
+ },
+ "M03-778": {
+  "blind": "450+550+2*80+4*40+60+180 = 1560 W; *1,25 = 1950 W.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Server: 450 W + 550 W = 1000 W",
+       "Core-Switches: 2 * 80 W = 160 W",
+       "Access-Switches: 4 * 40 W = 160 W",
+       "Firewall und NAS: 60 W + 180 W = 240 W",
+       "Gesamtleistung: 1000 + 160 + 160 + 240 = 1560 W",
+       "Mindestleistung mit 25 % Reserve: 1560 W * 1,25 = 1950 W"
+      ],
+      "ergebnis": "1950 W"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Server: 450 W + 550 W = 1000 W",
+       "Core-Swicthes: 2 * 80 W = 160 W",
+       "Access-Switches: 4 * 40 W = 160 W",
+       "Firewal und NAS: 60 W + 180 W = 240 W",
+       "Gesammtleistung: 1000 + 160 + 160 + 240 = 1560 W",
+       "Mindestliestung mit 25 % Reserve: 1560 W * 1,25 = 1950 W"
+      ],
+      "ergebnis": "1950 W"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Leistungsaufnahme gesamt: 450 + 550 + 80 + 80 + 40 + 40 + 40 + 40 + 60 + 180 = 1560 W",
+       "Reserve: 25 % von 1560 W = 390 W",
+       "USV mindestens: 1560 W + 390 W = 1950 W"
+      ],
+      "ergebnis": "1950 W"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Leistungsaufname gesamt: 450 + 550 + 80 + 80 + 40 + 40 + 40 + 40 + 60 + 180 = 1560 W",
+       "Resrve: 25 % von 1560 W = 390 W",
+       "USV mindstens: 1560 W + 390 W = 1950 W"
+      ],
+      "ergebnis": "1950 W"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "alles zusammenzählen: 1000 die Server, 160 Core, 160 Access, 60 FW, 180 NAS -> 1560 W",
+       "noch ein Viertel obendrauf, also 390",
+       "macht 1950 W die die USV mindestens packen muss"
+      ],
+      "ergebnis": "1950 W"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "450 + 550 + 80 + 40 + 60 + 180 = 1360 W",
+       "1360 W * 1,25 = 1700 W"
+      ],
+      "ergebnis": "1700 W"
+     }
+    },
+    "warum": "Die Switches wurden nur einmal statt zweimal bzw. viermal gezählt.",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "450 + 550 + 160 + 160 + 60 + 180 = 1560 W",
+       "1560 W / 0,75 = 2080 W"
+      ],
+      "ergebnis": "2080 W"
+     }
+    },
+    "warum": "25 % Reserve bedeutet Aufschlag mit Faktor 1,25, nicht Division durch 0,75.",
+    "punkte": 0.33
+   }
+  ]
+ },
+ "M03-779": {
+  "blind": "Jeder Access-Switch mit je einem Uplink zu beiden Core-Switches; zweiter Core (mit redundanten Netzteilen); STP/RSTP oder MLAG/Stacking mit LACP, Gateway-Redundanz per VRRP/HSRP.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Jeder Access-Switch wird mit je einem Uplink an beide Core-Switches angeschlossen. Die Core-Switches sind redundant ausgelegt, mit doppelten Netzteilen und getrennter Stromversorgung. Die automatische Umschaltung übernimmt RSTP für die Verbindungen und VRRP für das Standardgateway.",
+    "a": "Jeder Access-Switch wird mit je einem Uplink an beide Core-Switches angeschlosen. Die Core-Switches sind redundant ausgelegt, mit doppelten Netzteilen und getrennter Stromversorgung. Die automatische Umschaltung übernimt RSTP für die Verbindungen und VRRP für das Standartgateway.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Physisch: doppelte Kabelwege, also von allen vier Access-Switches je eine Leitung zu Core 1 und Core 2. Komponenten: zwei gleichwertige Core-Switches, die auch untereinander verbunden sind. Umschaltung: MLAG mit LACP bündelt die Links, sodass bei Ausfall eines Cores der Verkehr automatisch über den anderen läuft.",
+    "a": "Physisch: doppelte Kabelwege, also von allen vier Access-Switches je eine Leitung zu Core 1 und Core 2. Komponenten: zwei gleichwertige Core-Switches, die auch untereinander verbunden sind. Umschaltung: MLAG mit LACP bündlt die Links, sodass bei Ausfall eines Cores der Verkehr autmoatisch über den anderen läuft.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Jeder Access bekommt zwei Kabel, eins zum ersten Core und eins zum zweiten, nicht nur eins wie jetzt. Die Cores halt doppelt da mit zwei Netzteilen. Und so ein Protokoll, Spanning Tree bzw. fürs Gateway HSRP, das merkt wenn einer tot ist und schwenkt von selber um, keiner muss umstecken.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Alle vier Access-Switches werden hintereinander an Core 1 angeschlossen, Core 2 steht als Ersatz im Schrank. Bei einem Ausfall steckt der Admin die Kabel um, das ist die automatische Umschaltung.",
+    "warum": "Ohne doppelte Anbindung und mit manuellem Umstecken gibt es keine automatische Umschaltung.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Jeder Access-Switch bekommt zwei Kabel zum selben Core-Switch und bündelt sie mit LACP. Dazu eine USV und DHCP als automatische Umschaltung.",
+    "warum": "Beide Links enden am selben Core und DHCP schaltet nichts um, der Ausfall wird nicht abgefangen.",
+    "punkte": 0.5
+   }
+  ]
+ },
+ "M03-780": {
+  "blind": "Nicht ausfallsicher: gemeinsame Stromversorgung ist Single Point of Failure, beide Cores fallen zugleich aus. Verbesserung: getrennte Stromkreise/USVs, redundante Netzteile an A- und B-Versorgung.",
+  "mangel": "Die zu bewertende Lösung wird nicht beschrieben (\"die folgende Lösung\", \"Bei der Umsetzung\"), genannt ist nur die gemeinsame Stromversorgung; die vorherige Teilaufgabe mit dem Lösungsvorschlag fehlt.",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Die Lösung ist nicht ausreichend ausfallsicher, weil die gemeinsame Stromversorgung ein Single Point of Failure ist und bei ihrem Ausfall beide Core-Switches gleichzeitig ausfallen. Verbesserung: Die Switches an getrennte Stromkreise mit jeweils eigener USV anschließen.",
+    "a": "Die Lösung ist nicht ausreichned ausfallsicher, weil die gemeinsmae Stromversorgung ein Single Point of Failure ist und bei ihrem Ausfall beide Core-Switches gleichzeitig ausfallen. Verbesserung: Die Switches an getrennte Stromkreisse mit jeweils eigener USV anschließen.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Bewertung: Die Redundanz der Core-Switches bringt wenig, da ein Stromproblem beide gemeinsam lahmlegt. Besser wäre es, jedem Switch zwei Netzteile zu geben und diese auf zwei unabhängige Versorgungen (A- und B-Feed mit separaten USVs) zu verteilen.",
+    "a": "Bewertung: Die Redunnadz der Core-Switches bringt wenig, da ein Stromproblem beide gemeinsam lahmlegt. Besser wäre es, jedem Switch zwei Netztiele zu geben und diese auf zwei unabhänige Versorgungen (A- und B-Feed mit separaten USVs) zu verteilen.",
+    "punkte": 0.5,
+    "punkteSauber": 0.5
+   },
+   {
+    "art": "holprig",
+    "a": "Bringt so nix, zwei Switches aber gleicher Strom, wenn der weg ist sind halt beide tot. Also lieber jeden an eigene Leitung plus eigene USV hängen.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Die Lösung ist ausfallsicher, weil zwei Core-Switches vorhanden sind und einer den anderen übernimmt. Verbesserung: zusätzlich einen dritten Core-Switch an dieselbe Stromversorgung anschließen.",
+    "warum": "Die gemeinsame Stromversorgung bleibt ein Single Point of Failure, den ein dritter Switch daran nicht beseitigt.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "Nicht ausfallsicher, da die gemeinsame Stromversorgung ein Single Point of Failure ist. Verbesserung: zwischen den beiden Core-Switches eine zweite Verbindung per Link Aggregation einrichten.",
+    "warum": "Link Aggregation sichert nur die Verbindung ab und hilft nicht gegen den Ausfall der Stromversorgung.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: „eine zweite Verbindung einrichten“ trifft „zweite Stromversorgung installieren“, weil „Stromversorgung“ im Satz davor steht. Ohne den Begriff verlöre eine richtige Antwort."
+ },
+ "M03-781": {
+  "blind": "Ohne Schleifenvermeidung kreisen Broadcasts endlos (Broadcaststurm), MAC-Tabellen werden instabil, Frames doppelt; Netz bricht zusammen. STP/RSTP (IEEE 802.1D/802.1w) baut schleifenfreie Baumtopologie, blockiert redundante Ports und aktiviert sie bei Ausfall.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Redundante Verbindungen bilden auf Schicht 2 Schleifen. Broadcasts werden dann endlos weitergeleitet, es entsteht ein Broadcaststurm, der das Netzwerk lahmlegt. Abhilfe schafft das Spanning Tree Protocol (STP): Es erkennt Schleifen, blockiert überzählige Ports und gibt sie frei, wenn eine aktive Verbindung ausfällt.",
+    "a": "Redundante Verbindugnen bilden auf Schicht 2 Schleifen. Broadcasts werden dann endlos weitergeleiet, es entsteht ein Broadcaststurm, der das Netzwerk lahmlegt. Abhilfe schafft das Spanning Tree Protocoll (STP): Es erkennt Schleifen, blokiert überzählige Ports und gibt sie frei, wenn eine aktive Verbindung ausfällt.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Weil Ethernet-Frames keine Lebenszeit haben, kreisen sie bei Schleifen ewig zwischen den Switches, vervielfachen sich und die MAC-Adresstabellen ändern sich ständig, bis das Netz zusammenbricht. RSTP baut eine schleifenfreie logische Baumstruktur auf, indem es eine Root Bridge wählt, redundante Wege deaktiviert und im Fehlerfall schnell auf sie umschaltet.",
+    "a": "Weil Ethernet-Frames keine Lebenzeit haben, kreisen sie bei Schleifen ewig zwischen den Switches, vervielfahcen sich und die MAC-Adresstabellen ändern sich ständig, bis das Netz zusammenbricht. RSTP baut eine schleifenfereie logische Baumstruktur auf, indem es eine Root Bridge wählt, redundante Wege deaktiviert und im Fehlerfall schnell auf sie umschlatet.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Wenn zwei Wege da sind und keiner regelt das, dann rennen die Broadcast-Pakete im Kreis, immer mehr, Switches komplett dicht und nix geht mehr. Dafür gibt's Spanning Tree. Der macht die doppelte Leitung erstmal zu, und falls die andere abraucht, macht er sie wieder auf.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ohne Schleifenvermeidung entstehen Broadcaststürme. Das Protokoll STP verteilt den Datenverkehr gleichmäßig auf alle redundanten Verbindungen, sodass alle Wege gleichzeitig genutzt werden.",
+    "warum": "STP verteilt keine Last, sondern blockiert redundante Ports.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "Bei Schleifen kreisen IP-Pakete endlos, weil es doppelte IP-Adressen gibt. Als Protokoll nimmt man VRRP, das die redundanten Ports blockiert.",
+    "warum": "Das Problem sind Schleifen auf Schicht 2 ohne doppelte IP-Adressen, und VRRP stellt ein redundantes Gateway bereit, blockiert aber keine Ports.",
+    "punkte": 0.5
+   }
+  ]
+ },
+ "M03-783": {
+  "blind": "1200 W; mit 25 % Reserve 1500 W; 1500/0,8 = 1875 VA",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Gesamtleistung: 2*350 + 2*75 + 4*30 + 50 + 180 = 1200 W",
+       "Mit 25 % Reserve: 1200 W * 1,25 = 1500 W",
+       "Scheinleistung: 1500 W / 0,8 = 1875 VA"
+      ],
+      "ergebnis": "1875 VA"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Gesamtleisung: 2*350 + 2*75 + 4*30 + 50 + 180 = 1200 W",
+       "Mit 25 % Resreve: 1200 W * 1,25 = 1500 W",
+       "Scheinleitsung: 1500 W / 0,8 = 1875 VA"
+      ],
+      "ergebnis": "1875 VA"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Server 700 W, Core-Switches 150 W, Access-Switches 120 W, Firewall 50 W, NAS 180 W",
+       "Summe der Leistungsaufnahme = 1200 W",
+       "Mindestleistung inklusive Reserve = 1200 + 300 = 1500 W",
+       "Benötigte Scheinleistung = 1500 / 0,8 = 1875 VA"
+      ],
+      "ergebnis": "1875 VA"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Server 700 W, Core-Swiches 150 W, Access-Switches 120 W, Firewal 50 W, NAS 180 W",
+       "Summe der Leistungsaufname = 1200 W",
+       "Mindestleistung inklusive Reserve = 1200 + 300 = 1500 W",
+       "Benötigte Scheinleistung = 1500 / 0,8 = 1875 VA"
+      ],
+      "ergebnis": "1875 VA"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "alles zusammen: 700+150+120+50+180 macht 1200 Watt",
+       "noch ein Viertel drauf, also 1500",
+       "geteilt durch 0,8 wegen dem Faktor = 1875"
+      ],
+      "ergebnis": "1875 VA"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Summe: 1200 W",
+       "Reserve: 1200 * 1,25 = 1500 W",
+       "Scheinleistung: 1500 * 0,8 = 1200 VA"
+      ],
+      "ergebnis": "1200 VA"
+     }
+    },
+    "warum": "Zur Scheinleistung muss durch den Leistungsfaktor geteilt statt mit ihm multipliziert werden.",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Summe: 350 + 75 + 30 + 50 + 180 = 685 W",
+       "Reserve: 685 * 1,25 = 856,25 W",
+       "Scheinleistung: 856,25 / 0,8 = 1070,31 VA"
+      ],
+      "ergebnis": "1070,31 VA"
+     }
+    },
+    "warum": "Die Stückzahlen der Server und Switches wurden nicht berücksichtigt.",
+    "punkte": 0.67
+   }
+  ]
+ },
+ "M03-840": {
+  "blind": "L2-Switch leitet nur anhand von MAC-Adressen innerhalb einer Broadcastdomäne/eines VLANs weiter; VLANs sind getrennte Netze mit eigenen Subnetzen, dafür ist Routing auf Layer 3 anhand der IP-Adresse nötig.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Ein Layer-2-Switch arbeitet nur mit MAC-Adressen und leitet Frames ausschließlich innerhalb desselben VLANs weiter. Jedes VLAN ist eine eigene Broadcastdomäne mit eigenem IP-Netz, und für den Wechsel zwischen Netzen muss anhand der IP-Adresse geroutet werden, was erst auf Schicht 3 möglich ist.",
+    "a": "Ein Layer-2-Switch arbeitet nur mit MAC-Adressen und leitet Frames ausschliesslich innerhalb desselben VLANs weiter. Jedes VLAN ist eine eigene Broadcastdomöne mit eigenem IP-Netz, und für den Wechsel zwischen Netzen muss anhand der IP-Adresse gerouted werden, was erst auf Schicht 3 möglich ist.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Layer-2-Switche werten keine IP-Adressen aus und besitzen keine Routingtabelle. Da die VLANs logisch getrennte Netze mit verschiedenen Subnetzen sind, braucht man eine Instanz auf der Vermittlungsschicht, die die Pakete von einem Subnetz ins andere weiterleitet.",
+    "a": "Layer-2-Switche werten keine IP-Adressen aus und besitzen keine Routingtabele. Da die VLANs logisch getrennte Netze mit verschiedneen Subnetzen sind, braucht man eine Instanz auf der Vermitlungsschicht, die die Pakete von einem Subnetz ins andere weiterleitet.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Der L2-Switch guckt nur auf die MACs, IP ist dem egal. VLANs sind wie extra Netze, ARP-Anfrage kommt da nicht rüber. Um von einem ins andere zu kommen muss was die IP anschauen und weiterschicken, kann der halt nicht.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein Layer-2-Switch arbeitet nur mit IP-Adressen und kennt keine MAC-Adressen, deshalb kann er Pakete nicht in ein anderes VLAN weiterleiten.",
+    "warum": "Ein Layer-2-Switch arbeitet gerade mit MAC-Adressen und nicht mit IP-Adressen.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein Layer-2-Switch kann das nicht, weil zwischen den VLANs kein Trunk eingerichtet ist. Sobald man einen Trunk konfiguriert, werden die Frames zwischen VLAN 10 und VLAN 20 vermittelt.",
+    "warum": "Ein Trunk transportiert nur mehrere VLANs getrennt über eine Leitung und ersetzt kein Routing.",
+    "punkte": 0
+   }
+  ]
+ },
+ "M03-841": {
+  "blind": "Access-Port: gehört genau einem VLAN, für Endgeräte, Frames ungetaggt. Trunk-Port: überträgt mehrere VLANs über eine Leitung, Frames nach IEEE 802.1Q getaggt, z. B. zwischen Switches.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Ein Access-Port ist genau einem VLAN zugeordnet und verbindet Endgeräte wie PCs oder Drucker, die Frames sind ungetaggt. Ein Trunk-Port überträgt mehrere VLANs über eine Leitung, meist zwischen Switches, und kennzeichnet die Frames mit einem 802.1Q-Tag.",
+    "a": "Ein Access-Port ist genau einem VLAN zugeordent und verbindet Endgeärte wie PCs oder Drucker, die Frames sind ungetaggt. Ein Trunk-Port übertrgät mehrere VLANs über eine Leitung, meist zwischen Switches, und kenzeichnet die Frames mit einem 802.1Q-Tag.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Am Access-Port hängt ein Endgerät, er gehört zu nur einem VLAN und das Gerät bekommt vom Tagging nichts mit. Der Trunk-Port transportiert den Verkehr vieler VLANs gleichzeitig, z. B. zu einem weiteren Switch oder Router; anhand der VLAN-ID im Tag werden die Frames unterschieden.",
+    "a": "Am Access-Port hängt ein Endgerät, er gehöhrt zu nur einem VLAN und das Gerät bekommt vom Tagging nichts mit. Der Trunk-Port transportiert den Verkehr vieler VLANs gliechzeitig, z. B. zu einem weiterren Switch oder Router; anhand der VLAN-ID im Tag werden die Frames unterschiden.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Access ist der normale Port für den Rechner, nur ein VLAN drauf, ohne Markierung. Trunk ist so die Sammelleitung zwischen den Switchen, da laufen 10, 20, 30 alle zusammen drüber und jedes Paket kriegt ein Zettelchen mit der VLAN-Nummer dran, damit drüben klar ist wohin.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein Access-Port überträgt mehrere VLANs mit Tags zu den Endgeräten, ein Trunk-Port gehört nur zu einem VLAN und verbindet Switches ohne Tagging.",
+    "warum": "Access- und Trunk-Port sind vertauscht.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Der Access-Port ist für Endgeräte in einem VLAN. Der Trunk-Port bündelt mehrere Kabel zu einer logischen Verbindung, um die Bandbreite zu erhöhen.",
+    "warum": "Das Bündeln von Kabeln ist Link Aggregation (LACP), ein Trunk-Port transportiert mehrere VLANs getaggt.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Grenze: Access und Trunk vertauscht, bekannt aus Z303 und Z408."
+ },
+ "M03-842": {
+  "blind": "Client erkennt fremdes Netz, sendet Frame an die MAC des Default-Gateways (SVI VLAN 10) mit Ziel-IP des Servers; L3-Switch routet nach VLAN 30 und setzt neue Quell-/Ziel-MAC (SVI VLAN 30 → Server); IP-Adressen bleiben gleich.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Der Client erkennt, dass der Server in einem anderen Subnetz liegt, und sendet den Frame an die MAC-Adresse seines Standardgateways, die er per ARP ermittelt. Die Quell- und Ziel-IP-Adresse (Client und Server) bleiben auf dem ganzen Weg gleich. Der Layer-3-Switch routet das Paket von VLAN 10 nach VLAN 30 und verpackt es in einen neuen Frame mit seiner MAC als Quelle und der MAC des Servers als Ziel.",
+    "a": "Der Client erkennt, dass der Server in einem anderen Subnetz liegt, und sendet den Frame an die MAC-Adrese seines Standartgateways, die er per ARP ermittelt. Die Quell- und Ziel-IP-Adresse (Client und Server) bleiben auf dem ganzen Weg gleich. Der Layer-3-Switch routet das Paket von VLAN 10 nach VLAN 30 und verpakt es in einen neuen Frame mit seiner MAC als Quelle und der MAC des Servers als Ziel.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "IP: Als Absender steht die Client-Adresse aus 192.168.10.0/24, als Empfänger die Serveradresse aus 192.168.30.0/24, beides ändert sich nicht. MAC: Zuerst geht der Rahmen vom Client an die Gateway-Schnittstelle im VLAN 10. Routing: Der L3-Switch schaut in seine Routingtabelle, findet das direkt verbundene Netz von VLAN 30 und leitet weiter, dabei werden die MAC-Adressen ersetzt durch die des Switches und des Servers.",
+    "a": "IP: Als Absender steht die Client-Adresse aus 192.168.10.0/24, als Empfänger die Serveradresse aus 192.168.30.0/24, beides ändert sich nicht. MAC: Zuerst geht der Rahmen vom Client an die Gateway-Schnitstelle im VLAN 10. Routing: Der L3-Switch schaut in seine Routingtabele, findet das direkt verbundene Netz von VLAN 30 und leitet weiter, dabei werden die MAC-Adressen erstezt durch die des Switches und des Servers.",
+    "punkte": 0.5,
+    "punkteSauber": 0.5
+   },
+   {
+    "art": "holprig",
+    "a": "Client checkt, Server ist nicht in meinem Netz, also erstmal ans Gateway, heißt Ziel-MAC ist die vom Switch (per ARP gefragt), aber Ziel-IP schon der Server. Switch macht das Routing rüber in VLAN 30, kennt er ja beide Netze. Dann klebt er neue MACs drauf, von sich und vom Server, die IPs fasst er nicht an.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Der Client sendet direkt an die MAC-Adresse des Servers. Die IP-Adressen werden vom Layer-3-Switch beim Routing ausgetauscht, die MAC-Adressen bleiben auf dem ganzen Weg gleich.",
+    "warum": "MAC und IP sind vertauscht: die MACs werden ersetzt, die IPs bleiben.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "Der Client schickt das Paket mit der IP-Adresse des Gateways als Ziel-IP an den Switch. Dieser ersetzt die Ziel-IP durch die des Servers und leitet es per VLAN-Tag ohne Routing weiter.",
+    "warum": "Die Ziel-IP ist von Anfang an die des Servers und zwischen VLANs muss geroutet werden.",
+    "punkte": 0
+   }
+  ]
+ },
+ "M03-843": {
+  "blind": "z. B. falsches/fehlendes Default-Gateway (ipconfig prüfen); Inter-VLAN-Routing/SVI nicht aktiv oder down (show ip interface brief, show ip route); ACL/Firewall blockiert (ACL prüfen); falsche Subnetzmaske (IP-Konfiguration prüfen).",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "1. Falsches oder fehlendes Standardgateway: mit ipconfig die eingetragene Adresse prüfen. 2. IP-Routing auf dem Layer-3-Switch nicht aktiviert: in der Konfiguration bzw. mit show ip route kontrollieren. 3. Eine ACL blockiert den Verkehr zwischen den VLANs: die Zugriffsregeln mit show access-lists überprüfen.",
+    "a": "1. Falsches oder fehlendes Standardgatway: mit ipconfig die eingetragene Adresse prüfen. 2. IP-Routing auf dem Layer-3-Switch nicht aktivert: in der Konfiguration bzw. mit show ip route kontrollieren. 3. Eine ACL blockiert den Verkehr zwischen den VLANs: die Zugrifsregeln mit show access-lists überprüfen.",
+    "punkte": 0.5,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Ursache: VLAN-Interface (SVI) des Switches ist abgeschaltet oder hat keine IP, Prüfung: show ip interface brief. Ursache: falsche Subnetzmaske am Client, Prüfung: IP-Einstellungen mit ipconfig /all vergleichen. Ursache: Firewall auf dem Zielrechner verwirft Anfragen aus fremden Netzen, Prüfung: Firewallregeln ansehen und Protokoll auswerten.",
+    "a": "Ursache: VLAN-Interface (SVI) des Switches ist abgeschalltet oder hat keine IP, Prüfung: show ip interface brief. Ursache: falsche Subnetzmakse am Client, Prüfung: IP-Einstellungen mit ipconfig /all vergleichen. Ursache: Firewall auf dem Zielrechner verwirft Anfragen aus fremden Netzen, Prüfung: Firewallregeln ansehen und Protokoll auswetrten.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Gateway am PC falsch oder leer, einfach ipconfig machen und gucken. Routing am L3-Switch gar nicht an, in die Config schauen ob ip routing drin steht. Oder irgendne ACL blockt das, dann die Regeln durchgehen.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "1. Netzwerkkabel defekt: Kabeltester. 2. Falsches Gateway: ipconfig. 3. Routing deaktiviert: show ip route.",
+    "warum": "Ein defektes Kabel kann nicht die Ursache sein, da die Kommunikation im eigenen VLAN funktioniert.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "1. DNS-Server falsch: nslookup. 2. Die beiden Rechner haben unterschiedliche VLAN-IDs: Portzuordnung prüfen. 3. STP blockiert den Port: show spanning-tree.",
+    "warum": "Die Rechner sind laut Aufgabe im selben VLAN und erreichen sich, sodass VLAN-Zuordnung und blockierter Port ausscheiden und DNS die Verbindung per IP nicht verhindert.",
+    "punkte": 0
+   }
+  ],
+  "grund": "„Standardgatway“ kostet einen Teil: In zusammengesetzten Wörtern gleicht die App keinen Tippfehler aus. Punkteliste mit drei Nennungen steht als Vorschlag in offen.md (Z303)."
+ },
+ "M03-911": {
+  "blind": "6 GB = 6000 MB = 48000 Mbit; 48000/250 = 192 s.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Datenmenge: 6 GB = 6000 MB",
+       "In Mbit: 6000 * 8 = 48000 Mbit",
+       "Übertragungsdauer: 48000 Mbit / 250 Mbit/s = 192 s"
+      ],
+      "ergebnis": "192 s"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Datenmnege: 6 GB = 6000 MB",
+       "In Mbit: 6000 * 8 = 48000 Mbit",
+       "Übertragunsdauer: 48000 Mbit / 250 Mbit/s = 192 s"
+      ],
+      "ergebnis": "192 s"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Umrechnung der Dateigröße: 6 * 1000 * 8 = 48000 Megabit",
+       "Zeit gleich Datenmenge durch Datenrate",
+       "48000 / 250 = 192 Sekunden"
+      ],
+      "ergebnis": "192 s"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Umrechung der Dateigrösse: 6 * 1000 * 8 = 48000 Megabit",
+       "Zeit gleich Datenmenge durch Datenrtae",
+       "48000 / 250 = 192 Sekudnen"
+      ],
+      "ergebnis": "192 s"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "6 Giga sind 6000 Mega Byte, mal 8 weil Bit: 48000",
+       "dann durch die 250er Leitung, kommt 192 raus, also gut 3 Minuten"
+      ],
+      "ergebnis": "192 s"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "6 GB = 6000 Mbit",
+       "6000 / 250 = 24 s"
+      ],
+      "ergebnis": "24 s"
+     }
+    },
+    "warum": "Die Umrechnung von Byte in Bit (mal 8) fehlt.",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "6 GB = 6 * 1024 * 8 = 49152 Mbit",
+       "49152 / 250 = 196,6 s"
+      ],
+      "ergebnis": "196,6 s"
+     }
+    },
+    "warum": "Verlangt sind dezimale Präfixe, also 1000 statt 1024.",
+    "punkte": 0.67
+   }
+  ]
+ }
+}

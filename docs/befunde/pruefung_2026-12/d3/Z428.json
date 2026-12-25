@@ -1,0 +1,337 @@
+{
+ "M03-771": {
+  "blind": "TCO A = 500+5*90 = 950 €, TCO B = 700+5*25 = 825 €; B ist über 5 Jahre um 125 € günstiger.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: 500 + 5 · 90 = 950 € und 700 + 5 · 25 = 825 €, B spart also 125 €.",
+   "Falsch: 450 € und 125 € sind nur die Energiekosten, der Kaufpreis fehlt.",
+   "Falsch: 500 € und 700 € sind nur die Kaufpreise, die Energie über fünf Jahre fehlt.",
+   "Falsch: 590 € und 725 € enthalten die Energie nur für ein einziges Jahr."
+  ]
+ },
+ "M03-772": {
+  "blind": "Zur TCO gehören Anschaffung mit Lizenzen, Energie, Wartung/Support/Ausfall und Entsorgung; nicht Herstellermarketing und nicht das Gehalt des Anwenders.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Hardware und benötigte Lizenzen sind die direkten Anschaffungskosten.",
+   "Richtig: Stromkosten über die Nutzungsdauer gehören zu den Betriebskosten.",
+   "Richtig: Wartung, Support und Ausfallzeiten sind laufende bzw. indirekte Kosten des Betriebs.",
+   "Richtig: Kosten für Entsorgung und Recycling fallen am Ende des Lebenszyklus beim Betreiber an.",
+   "Falsch: Das Marketing des Herstellers ist kein eigener Kostenposten des Betreibers, sondern höchstens im Kaufpreis einkalkuliert.",
+   "Falsch: Das Gehalt des Anwenders entsteht für seine Arbeitsleistung und wird nicht durch Beschaffung und Betrieb des PCs verursacht."
+  ]
+ },
+ "M03-773": {
+  "blind": "IP funktioniert, Name nicht: DNS-Namensauflösung (Anwendungsschicht, Schicht 7); Diagnose mit nslookup.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Nur die Übersetzung des Namens in die IP-Adresse scheitert, und nslookup prüft genau diese DNS-Abfrage.",
+   "Falsch: Ein Kabel- oder Steckerfehler auf Schicht 1 würde auch den Aufruf per IP-Adresse verhindern.",
+   "Falsch: Das Routing funktioniert offensichtlich, weil das Ziel über seine IP-Adresse erreicht wird.",
+   "Falsch: Da die Webseite per IP-Adresse erreichbar ist, funktionieren TCP-Ports und Verbindungsaufbau, und netstat prüft keine Namensauflösung."
+  ]
+ },
+ "M03-774": {
+  "blind": "APIPA-Adresse (169.254.0.0/16): Kein DHCP-Server erreicht; Verbindung prüfen und mit ipconfig /renew neue Lease anfordern.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Ohne Antwort eines DHCP-Servers weist sich der Rechner selbst eine APIPA-Adresse zu, und ipconfig /renew fordert erneut eine Lease an.",
+   "Falsch: 169.254.0.0/16 ist der Link-Local-Bereich und wird im Internet nicht geroutet.",
+   "Falsch: Die Adresse wird typischerweise automatisch vom Betriebssystem selbst vergeben, und ein Ping auf 169.254.0.1 belegt keine manuelle Vergabe.",
+   "Falsch: Der Loopback-Bereich ist 127.0.0.0/8 und nicht 169.254.0.0/16."
+  ]
+ },
+ "M03-775": {
+  "blind": "Korrekt: ipconfig zeigt/erneuert die IP-Konfiguration, tracert zeigt die Hops, ping prüft Erreichbarkeit per ICMP (Schicht 3), nslookup prüft DNS.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: ping testet mit ICMP über IP die Erreichbarkeit auf der Vermittlungsschicht.",
+   "Richtig: nslookup fragt DNS-Server ab und prüft so die Namensauflösung.",
+   "Richtig: tracert ermittelt über schrittweise erhöhte TTL-Werte die Router auf dem Weg zum Ziel.",
+   "Richtig: ipconfig zeigt die IP-Konfiguration an und erneuert DHCP-Leases mit dem Schalter /renew.",
+   "Falsch: ping sendet ICMP-Echo-Anfragen und erzeugt keine Zuordnung von Domainnamen zu MAC-Adressen, die zudem zu Schicht 2 gehören.",
+   "Falsch: ipconfig misst keine Paketlaufzeiten, denn das leisten ping und tracert."
+  ]
+ },
+ "M03-782": {
+  "blind": "Die einzige USV ist der Single Point of Failure, weil ihr Ausfall beide Core-Switches gleichzeitig abschaltet.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Beide redundanten Core-Switches hängen von derselben Stromversorgung ab, deren Ausfall sie gemeinsam trifft.",
+   "Falsch: Ein einzelner Core-Switch ist redundant, weil jeder Access-Switch auch eine Leitung zum zweiten Core-Switch hat.",
+   "Falsch: Frames werden auch ohne Management-VLAN weitergeleitet, da es nur der Verwaltung der Switches dient.",
+   "Falsch: Der Ausfall eines Access-Switches trennt nur die an ihm angeschlossenen Geräte und nicht das gesamte Netz."
+  ]
+ },
+ "M03-784": {
+  "blind": "Ins Konzept gehören: Überbrückungszeit passend zu Last und Shutdown-Dauer, Shutdown-Software mit USV-Meldung, zwei Netzteile an zwei getrennten USVs.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die Software reagiert auf die Meldung der USV und fährt die Server rechtzeitig vor Ende der Akkulaufzeit herunter.",
+   "Richtig: Die Akkulaufzeit muss bei der tatsächlichen Last länger sein als das geordnete Herunterfahren dauert.",
+   "Richtig: Redundante Netzteile an getrennten USVs verhindern, dass der Ausfall einer USV die Geräte abschaltet.",
+   "Falsch: Ein Notstromaggregat braucht eine Anlaufzeit und kann die USV deshalb nur ergänzen, aber nicht ersetzen.",
+   "Falsch: Akkus altern und müssen regelmäßig in deutlich kürzeren Abständen getestet werden, damit ein Defekt rechtzeitig auffällt.",
+   "Falsch: Zusätzliche Arbeitsplatzrechner erhöhen die Last der zentralen USV und verkürzen die Überbrückungszeit der Server."
+  ]
+ },
+ "M03-785": {
+  "blind": "Wirkleistung = 2000 VA * 0,8 = 1600 W; das ist weniger als 1950 W, die USV ist ungeeignet.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die nutzbare Wirkleistung ist Scheinleistung mal Leistungsfaktor, also 1600 W und damit kleiner als die Last von 1950 W.",
+   "Falsch: Voltampere bezeichnet die Scheinleistung und Watt die Wirkleistung, die sich um den Leistungsfaktor unterscheiden.",
+   "Falsch: Die Scheinleistung muss mit dem Leistungsfaktor multipliziert und darf nicht durch ihn geteilt werden.",
+   "Falsch: Es gibt keine grundsätzliche Grenze von halber Auslastung, sondern nur die Empfehlung einer angemessenen Reserve."
+  ]
+ },
+ "M03-786": {
+  "blind": "VFD: Last direkt am Netz, Umschaltung auf Akku bei Ausfall. VI: Netzbetrieb mit Spannungsregelung. VFI: Doppelwandler ohne Umschaltzeit. Notstromaggregat: Generator mit Anlaufzeit. Übrig bleibt der Überspannungsableiter.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-787": {
+  "blind": "STP schaltet nach dem Ausfall den bisher blockierten redundanten Uplink (zu Core-Switch 2) in den Weiterleitungszustand.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Spanning Tree berechnet den Baum neu und öffnet den bisher blockierten Weg über Core-Switch 2.",
+   "Falsch: Eine Schleife legt das Netz lahm, genau das verhindert Spanning Tree.",
+   "Falsch: VRRP sichert die Gateway-Adresse und verteilt keine MAC-Adressen an Access-Switches.",
+   "Falsch: Die USV hilft bei Stromausfall, nicht bei einem Switch, der in der Wartung ausfällt."
+  ]
+ },
+ "M03-788": {
+  "blind": "Je Core-Switch ein Netzteil an die bisherige USV und eines an eine zweite USV: Fällt eine USV aus, werden beide Switches weiter versorgt.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Zwei unabhängige USV-Pfade an getrennten Netzteilen sorgen dafür, dass beim Ausfall einer USV beide Switches weiterlaufen.",
+   "Falsch: Bei einer Reihenschaltung hängen beide Switches an der hinteren USV, deren Defekt alles abschaltet, und eine Kaskadierung von USVen wird nicht empfohlen.",
+   "Falsch: Der ungeschützte Core-Switch fällt bei jedem Stromausfall sofort aus und verliert jede Überbrückung.",
+   "Falsch: Eine stärkere USV bleibt ein einzelnes Gerät und damit weiterhin der Single Point of Failure."
+  ]
+ },
+ "M03-790": {
+  "blind": "STP/RSTP verhindert Schleifen durch Blockieren redundanter Ports; LACP bündelt Leitungen; Stacking macht aus mehreren Switches ein logisches Gerät; VRRP/HSRP stellt eine virtuelle Gateway-Adresse bereit; redundante Netzteile versorgen bei Ausfall weiter. Übrig bleibt die VLAN-Aussage.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-791": {
+  "blind": "Ein Gateway-Redundanzprotokoll wie VRRP: 192.168.10.1 wird virtuelle Adresse, die Core-Switch 2 beim Ausfall von Core-Switch 1 übernimmt.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: VRRP stellt eine virtuelle Gateway-Adresse bereit, die beim Ausfall des Masters vom Backup-Gerät übernommen wird.",
+   "Falsch: Ein Rechner wechselt nicht paketweise zwischen Standardgateways, und 192.168.10.2 ersetzt die ausgefallene Adresse nicht automatisch.",
+   "Falsch: Spanning Tree arbeitet auf Schicht 2 gegen Schleifen und überträgt keine IP-Adressen zwischen Geräten.",
+   "Falsch: DHCP kann nur eine konfigurierte Adresse verteilen, und eine kürzere Lease-Zeit macht Core-Switch 2 nicht zum Inhaber des Gateways."
+  ]
+ },
+ "M03-793": {
+  "blind": "Schritt 1: Beide Core-Switches hängen an derselben, einzigen USV; ist deren Akku leer, fallen beide aus (genau genommen war die Autonomiezeit von 15 min kürzer als der 20-minütige Stromausfall). Schritt 2: Zweite USV, je Core-Switch ein Netzteil an jeder USV (bei geteilter Last reicht dann auch die Laufzeit, sofern die USV gleich groß ist).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-794": {
+  "blind": "Schritt 1: Durch den zweiten Uplink ist ohne STP eine Schleife entstanden; Broadcasts kreisen und vervielfachen sich (Broadcaststurm). Schritt 2: Spanning Tree einschalten, ein Uplink wird blockiert und bei Ausfall freigegeben.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-844": {
+  "blind": "VLAN 20 und VLAN 40 sind getrennte Broadcastdomänen mit eigenen IP-Netzen; zwischen ihnen muss auf Schicht 3 (Core-Switch) geroutet werden.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Getrennte VLANs sind getrennte Broadcastdomänen und IP-Netze, deren Verbindung Routing auf Schicht 3 erfordert.",
+   "Falsch: Ein Netzwerkdrucker hat wie jede Ethernet-Schnittstelle eine eigene MAC-Adresse und sendet sie als Quelladresse.",
+   "Falsch: Die MAC-Adresstabelle enthält MAC-Adresse, Port und VLAN, und auch gespeicherte IP-Adressen würden aus einem Layer-2-Switch keinen Router machen.",
+   "Falsch: Frames zwischen Access-Ports desselben VLANs vermittelt der Switch lokal, ohne den Trunk zum Core zu benutzen."
+  ]
+ },
+ "M03-846": {
+  "blind": "PC prüft mit Subnetzmaske (Ziel fremd) - ARP nach Gateway-MAC - Frame an Gateway-MAC mit Ziel-IP NAS1 - Core findet 192.168.30.0/24 als direkt angeschlossen - ARP im VLAN 30 nach NAS1 - neuer Frame an NAS1.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-847": {
+  "blind": "In Frage kommen: VLAN 20 auf dem Trunk nicht erlaubt, SVI für VLAN 20 abgeschaltet, falsches Standardgateway auf den PCs. Nicht: 100-Mbit-Aushandlung und falscher DNS-Server (Test per IP).",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Mit falschem Standardgateway gehen Pakete für fremde Netze ins Leere, das eigene Netz bleibt erreichbar.",
+   "Richtig: Ohne aktive SVI für VLAN 20 fehlt den Rechnern das Gateway, sodass nichts aus dem VLAN heraus geroutet wird.",
+   "Richtig: Ist VLAN 20 auf dem Trunk nicht erlaubt, erreichen die Frames das Gateway auf dem Core-Switch nicht, während die Kommunikation im VLAN weiter funktionieren kann.",
+   "Falsch: Eine Aushandlung auf 100 Mbit/s verringert nur die Datenrate und unterbindet keine Verbindung in andere Netze.",
+   "Falsch: DNS dient der Namensauflösung und spielt bei einem ping auf die IP-Adresse keine Rolle."
+  ]
+ },
+ "M03-848": {
+  "blind": "Gateway am PC: ipconfig /all und Vergleich mit SVI-Adresse; SVI abgeschaltet: Status der VLAN-Schnittstellen; VLAN nicht erlaubt: Trunk-Übersicht; Zugriffsregel: ACL und Trefferzähler; Station unklar: tracert. Übrig: ping 127.0.0.1.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-849": {
+  "blind": "Schritt 1: An die MAC-Adresse der SVI für VLAN 10 (Standardgateway). Schritt 2: Der Core-Switch setzt neue Quell- und Ziel-MAC-Adressen; die IP-Adressen bleiben gleich.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-850": {
+  "blind": "Schritt 1: Fehler auf dem Weg vom Access-Switch zur SVI VLAN 40 (Index 0). Schritt 2: VLAN 40 auf dem Uplink-Trunk zusätzlich erlauben (Index 0).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-851": {
+  "blind": "Auf dem Trunk zur Fertigung ist nur 20 und 99 getaggt, VLAN 40 fehlt.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die Beschriftung am Uplink zur Fertigung nennt nur VLAN 20 und 99, sodass Frames aus VLAN 40 den Core-Switch nicht erreichen.",
+   "Falsch: Der Plan führt im Core-Switch eine SVI für VLAN 40 mit 192.168.40.1 auf.",
+   "Falsch: Laut Plan hängen die Mess-PCs an Access-Ports im VLAN 40.",
+   "Falsch: Der Layer-3-Switch kann zwischen VLAN 40 und VLAN 30 routen und DHCP-Anfragen per Relay weiterleiten."
+  ]
+ },
+ "M03-852": {
+  "blind": "Der Core-Switch routet intern; Inter-VLAN-Verkehr muss nicht über die eine Leitung zum Router.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Das Routing im Switch vermeidet den Engpass des einzelnen Router-Trunks.",
+   "Falsch: Auf Trunks zu anderen Switches werden die VLANs auch bei SVI-Routing durch 802.1Q-Tags unterschieden.",
+   "Falsch: Für Ziele in anderen Netzen brauchen die Clients weiterhin die SVI-Adresse als Standardgateway.",
+   "Falsch: Auch beim Router-on-a-Stick bleiben die VLANs auf Schicht 2 getrennt und sind nur über den Router verbunden."
+  ]
+ },
+ "M03-853": {
+  "blind": "Frames des nativen VLAN 1 werden ungetaggt übertragen und vom Empfänger seinem nativen VLAN zugeordnet.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Nach IEEE 802.1Q werden ungetaggte Frames dem nativen VLAN des empfangenden Ports zugewiesen.",
+   "Falsch: Das native VLAN wird im Standardverhalten gerade nicht mit seiner Nummer markiert.",
+   "Falsch: Das native VLAN ist eine Eigenschaft des Trunk-Ports und seine Frames laufen über den Trunk.",
+   "Falsch: Die VLAN-ID 0 ist für reine Prioritäts-Tags reserviert und kennzeichnet kein natives VLAN."
+  ]
+ },
+ "M03-854": {
+  "blind": "Hub L1; Switch L2; Router L3; Layer-3-Switch L2 und L3; ARP L2 (an der Grenze zu L3); Repeater L1; DHCP L7.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-856": {
+  "blind": "Quell- und Ziel-IP bleiben gleich; die MAC-Adressen werden je Abschnitt neu gesetzt.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Ohne NAT bleiben die IP-Adressen Ende zu Ende erhalten, während jeder Router einen neuen Frame bildet.",
+   "Falsch: MAC-Adressen gelten nur im lokalen Segment, und Router ersetzen nicht die IP-Adressen durch die des nächsten Hops.",
+   "Falsch: Router entfernen den ankommenden Frame und kapseln das Paket neu, außerdem verringern sie die TTL.",
+   "Falsch: Die Ziel-MAC ist auf jedem Abschnitt die des nächsten Empfängers und ändert sich daher."
+  ]
+ },
+ "M03-901": {
+  "blind": "1 falsch, 2 wahr, 3 wahr, 4 wahr.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-902": {
+  "blind": "Rechenzentrum/Server: IaaS, PaaS, SaaS. Betriebssystem: PaaS, SaaS. Laufzeit/Middleware: PaaS, SaaS. Anwendung: SaaS.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-903": {
+  "blind": "USB4 verlangt von Hosts nur mindestens 20 Gbit/s; 40 und 80 Gbit/s sind optional.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die USB4-Spezifikation schreibt Hosts 20 Gbit/s als Minimum vor, sodass das Notebook trotz 40-Gbit/s-Dock langsamer sein darf.",
+   "Falsch: USB4 erreicht je nach Version bis zu 40 oder 80 Gbit/s über ein einziges Kabel.",
+   "Falsch: Eine Zertifizierung bestätigt nur die jeweils unterstützte Leistungsklasse und garantiert Notebooks keine 40 Gbit/s.",
+   "Falsch: Die erreichbare Rate hängt von den Fähigkeiten von Host, Dock und Kabel ab und nicht allein von der Kabellänge."
+  ]
+ },
+ "M03-904": {
+  "blind": "Richtig: Basis USB4 2.0 (0), 80 Gbit/s bidirektional (2), Intel-Mindestanforderungen (4), bis 120 Gbit/s asymmetrisch (5).",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Im symmetrischen Betrieb stehen 80 Gbit/s je Richtung zur Verfügung.",
+   "Richtig: Bandwidth Boost verteilt die Leitungen so um, dass 120 Gbit/s in einer und 40 Gbit/s in der anderen Richtung möglich sind.",
+   "Richtig: Intel verlangt für die Zertifizierung festgelegte Mindestmerkmale, die über die optionalen Punkte von USB4 hinausgehen.",
+   "Richtig: Thunderbolt 5 nutzt die Signalisierung und Protokollbasis von USB4 Version 2.0.",
+   "Falsch: Thunderbolt 5 verwendet den USB-C-Stecker.",
+   "Falsch: Thunderbolt 5 sieht Laden per USB Power Delivery mit bis zu 240 W vor."
+  ]
+ },
+ "M03-905": {
+  "blind": "Neu bei Wi-Fi 7 ist Multi-Link Operation (MLO): gleichzeitige Nutzung mehrerer Bänder für dieselbe Verbindung.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Multi-Link Operation kam erst mit 802.11be.",
+   "Falsch: Das 5-GHz-Band nutzte schon 802.11a.",
+   "Falsch: MU-MIMO gibt es im Downlink seit Wi-Fi 5.",
+   "Falsch: Das 6-GHz-Band brachte bereits Wi-Fi 6E."
+  ]
+ },
+ "M03-906": {
+  "blind": "Wi-Fi 7: bis 320 MHz Kanalbreite, 2,4/5/6 GHz, MLO, 4096-QAM; weder 60 GHz noch 640 MHz.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: 802.11be verdoppelt die maximale Kanalbreite auf 320 MHz, nutzbar im 6-GHz-Band.",
+   "Richtig: Wi-Fi 7 erhöht die höchste Modulationsstufe von 1024-QAM auf 4096-QAM.",
+   "Richtig: Wi-Fi 7 arbeitet in den Bändern 2,4 GHz, 5 GHz und 6 GHz.",
+   "Richtig: Multi-Link Operation ist eine zentrale Neuerung von 802.11be.",
+   "Falsch: Die maximale Kanalbreite von 802.11be beträgt 320 MHz und nicht 640 MHz.",
+   "Falsch: Das 60-GHz-Band nutzen 802.11ad und 802.11ay (WiGig), nicht 802.11be."
+  ]
+ },
+ "M03-907": {
+  "blind": "Begründet sind: dedizierte Grafikkarte, RAM auf 32 GB, Netzteil mit Reserve, NVMe-SSD (sofern das Mainboard M.2/PCIe-NVMe unterstützt).",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Eine dedizierte Grafikkarte bringt eigenen Grafikspeicher und weit mehr 3D-Leistung als eine integrierte Grafikeinheit.",
+   "Richtig: Große Baugruppen belegen viel Arbeitsspeicher, und 32 GB vermeiden das bremsende Auslagern auf den Massenspeicher.",
+   "Richtig: SATA III liefert netto rund 600 MB/s, während NVMe über PCIe ein Mehrfaches erreicht und das Laden großer Modelle beschleunigen kann.",
+   "Falsch: Zwei gleiche Module im Dual-Channel-Betrieb liefern mehr Bandbreite als ein einzelnes Modul.",
+   "Richtig: Die zusätzliche Leistungsaufnahme der Grafikkarte verlangt ein Netzteil mit Reserve und passenden Stromanschlüssen.",
+   "Falsch: Übertakten ändert nur Taktfrequenzen und verschafft der integrierten Grafik keinen eigenen Grafikspeicher."
+  ]
+ },
+ "M03-908": {
+  "blind": "P_alt = anzahlAlt*wattAlt (W); P_neu = anzahlNeu*wattNeu (W); Energie = (P_alt-P_neu)/1000*8760 kWh; Ersparnis = Energie*preisCent/100 EUR; Amortisation = invest/Ersparnis Jahre, auf 1 Nachkommastelle. Beispiel Minimalwerte (8x200 W, 3x100 W, 0,22 EUR, 4000 EUR): 1600 W, 300 W, 11388.0 kWh, 2505.36 EUR, 1.6 Jahre.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-910": {
+  "blind": "Schritt 1: TCO über die Nutzungsdauer. Schritt 2: A = 12.400 + 3.600 = 16.000 EUR, B = 14.000 + 1.800 = 15.800 EUR; B ist 200 EUR günstiger.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-933": {
+  "blind": "Hub L1, Switch L2, Router L3, Repeater L1.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-940": {
+  "blind": "Wartung 1.500,00; Strom 900,00; TCO 8.400,00; pro Jahr 2.800,00 EUR.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-941": {
+  "blind": "Miete pro Jahr 1.800,00 EUR; Kauf 4 Jahre 5.600,00 EUR; Miete 4 Jahre 7.200,00 EUR.",
+  "stimmt": true,
+  "grund": ""
+ }
+}

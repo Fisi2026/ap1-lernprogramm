@@ -1,0 +1,2710 @@
+{
+ "hinweis": "Testsatz BW1 (22.12.2026), 40 andere Fragen als in bewertung_testsatz.json. Antworten: Subagent, der nur die Fragen sah. Urteile: zweiter Subagent, blind (Reihenfolge gemischt), Massstab BEWERTUNG.md. NICHT MEHR AENDERN und beim Ergaenzen von Begriffen nicht lesen. Schluessel wie im ersten Testsatz.",
+ "fragen": {
+  "M01-013": {
+   "r1": {
+    "text": "Lessons Learned bezeichnet die systematische Erfassung und Dokumentation der im Projekt gewonnenen Erfahrungen, also positiver wie negativer Erkenntnisse, meist zum Projektabschluss, damit diese in Folgeprojekten genutzt und Fehler vermieden werden können.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "r2": {
+    "text": "Man setzt sich am Ende zusammen und schreibt auf, was gut lief und was schiefging, damit man es beim nächsten Mal besser macht und nicht wieder in die gleiche Falle tappt.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "r3": {
+    "text": "- Erfahrungen aus Projekt sammeln\n- gut + schlecht\n- dokumentieren\n- für künftige Projekte nutzen",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "h1": {
+    "text": "Lessons Learned ist ein Treffen am Projektende, bei dem man die Fehler aufschreibt und die Schuldigen festlegt.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false
+    }
+   },
+   "f1": {
+    "text": "Lessons Learned ist die Schulung der Anwender nach dem Projektabschluss, in der die Mitarbeiter die neuen Systeme kennenlernen und das gelernte Wissen dokumentiert wird.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f2": {
+    "text": "Lessons Learned ist das formale Abnahmeprotokoll, in dem der Auftraggeber bestätigt, dass alle Projektziele erreicht wurden. Es wird vor dem Projektstart als Grundlage für die Planung erstellt.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "w1": {
+    "text": "Projektabschluss Erfahrung Dokumentation Retrospektive Wissen Stakeholder Meilenstein Review Qualität Prozess Team Lastenheft",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   }
+  },
+  "M01-106": {
+   "r1": {
+    "text": "Bis zum 31.03. wird die durchschnittliche Latenz im Büronetz von 40 ms auf unter 20 ms gesenkt, indem die IT-Abteilung die Access-Switches auf Gigabit umrüstet (Budget 5.000 €). S: Latenz im Büronetz, M: von 40 auf 20 ms, A: mit IT abgestimmt, R: durch Switch-Tausch mit Budget machbar, T: bis 31.03.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true
+    }
+   },
+   "r2": {
+    "text": "Bis Ende Juni soll das Kopieren einer 1-GB-Datei vom Server statt 3 Minuten nur noch 30 Sekunden dauern. Genau (S): Dateikopie vom Server. Messbar (M): Stoppuhr, 30 Sek. Gewollt (A): Chef und Team sind dafür. Machbar (R): neue Geräte sind bezahlbar. Termin (T): Ende Juni.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true
+    }
+   },
+   "r3": {
+    "text": "Ziel: bis 30.09. Datendurchsatz Verwaltung von 100 auf 900 Mbit/s\nS = Verwaltungsnetz, Durchsatz\nM = 900 Mbit/s per iperf\nA = von GL akzeptiert\nR = Gbit-Switches im Budget\nT = 30.09.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true
+    }
+   },
+   "h1": {
+    "text": "Wir wollen bis Ende des Jahres die Netzwerkperformance um 30 % verbessern. Messbar sind die 30 % und terminiert ist es durch Ende des Jahres.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": false,
+     "p2": true,
+     "p3": false,
+     "p4": false,
+     "p5": true
+    }
+   },
+   "f1": {
+    "text": "Wir wollen die Netzwerkperformance deutlich und schnellstmöglich verbessern. S: spezifisch, weil es um das Netzwerk geht. M: messbar, weil \"deutlich\" eine Steigerung ist. A: attraktiv, R: realistisch, T: terminiert durch \"schnellstmöglich\".",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f2": {
+    "text": "Bis 31.12. wird die Latenz auf 0 ms reduziert. S: simpel, M: motivierend durch die Zahl 0, A: aktuell, R: relevant, T: teamorientiert, da alle mitarbeiten.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": true
+    }
+   },
+   "w1": {
+    "text": "spezifisch messbar attraktiv realistisch terminiert Latenz Durchsatz Bandbreite Netzwerk Ziel Projekt Kriterium Mbit Frist",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   }
+  },
+  "M01-114": {
+   "r1": {
+    "text": "Ein Meilenstein ist ein definiertes, überprüfbares Zwischenereignis im Projekt mit festem Termin und der Dauer null, an dem der Fortschritt kontrolliert und über das weitere Vorgehen entschieden wird.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": false
+    }
+   },
+   "r2": {
+    "text": "Das ist ein wichtiger Zwischenpunkt im Projekt, z. B. 'Server steht'. Da schaut man, ob man im Zeitplan liegt und ob es so weitergehen kann.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": true,
+     "p4": true,
+     "p5": false
+    }
+   },
+   "r3": {
+    "text": "- wichtiges Zwischenziel\n- fester Termin\n- Dauer 0\n- Kontrolle Projektfortschritt",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": false
+    }
+   },
+   "h1": {
+    "text": "Ein Meilenstein ist ein großes Arbeitspaket im Projekt, das mehrere Wochen dauert und am Ende abgeschlossen wird.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f1": {
+    "text": "Ein Meilenstein ist die längste Vorgangskette im Netzplan ohne Pufferzeit. Verzögert sich der Meilenstein, verschiebt sich das gesamte Projektende.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f2": {
+    "text": "Ein Meilenstein ist die kleinste Einheit im Projektstrukturplan, die einer verantwortlichen Person zugeordnet wird und Aufwand und Dauer besitzt.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "w1": {
+    "text": "Meilenstein Termin Netzplan Gantt Puffer Arbeitspaket Fortschritt Kontrolle Projektphase kritischer Pfad Abnahme Planung",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   }
+  },
+  "M01-774": {
+   "r1": {
+    "text": "1. Kein POST, keine Bildausgabe, keine Lüfter: Netzteil und Stromversorgung mit Netzteiltester bzw. Multimeter prüfen. 2. Piepcodes beim POST: Codes im Mainboard-Handbuch nachschlagen, RAM neu stecken bzw. einzeln testen. 3. Meldung 'No bootable device': Bootreihenfolge im UEFI prüfen und Datenträger per SMART testen.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "r2": {
+    "text": "1. PC bleibt ganz tot: schauen ob Stecker drin und Netzteilschalter an ist. 2. Er piept nur und zeigt nix: Arbeitsspeicher raus und wieder rein. 3. Er findet Windows nicht: im Startmenü schauen ob die Festplatte erkannt wird und USB-Stick abziehen.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "r3": {
+    "text": "- kein Strom -> Kabel/Netzteil testen\n- schwarzer Bildschirm -> Monitorkabel/Eingang prüfen\n- Bluescreen beim Booten -> abgesicherter Modus, Treiber prüfen",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": false,
+     "p4": true,
+     "p5": false
+    }
+   },
+   "h1": {
+    "text": "Fehlerbilder: PC geht nicht an, Bildschirm bleibt schwarz, Bluescreen. Prüfung: Netzteil überprüfen.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f1": {
+    "text": "1. Piepcodes: deuten auf einen defekten Internetzugang hin, Prüfung per ping. 2. 'No boot device': RAM defekt, Memtest ausführen. 3. PC geht nicht an: Bootreihenfolge im BIOS ändern.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f2": {
+    "text": "1. Keine Stromversorgung: SMART-Werte der SSD auslesen. 2. Bluescreen: CMOS-Batterie tauschen, weil dort der Treiber gespeichert ist. 3. Schwarzes Bild nach POST: DHCP-Lease erneuern mit ipconfig /renew.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "w1": {
+    "text": "POST BIOS UEFI Netzteil RAM Piepcode Bootloader Bluescreen SMART Festplatte Monitor Treiber CMOS",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   }
+  },
+  "M02-012": {
+   "r1": {
+    "text": "Ein Käufermarkt liegt vor, wenn das Angebot die Nachfrage übersteigt (Angebotsüberhang). Die Nachfrager haben die stärkere Marktposition, die Preise sinken tendenziell und Anbieter müssen um Kunden werben.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "r2": {
+    "text": "Es gibt mehr Ware als Leute, die sie haben wollen. Deshalb kann der Kunde aussuchen und handeln, und die Verkäufer müssen sich anstrengen und die Preise runtersetzen.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "r3": {
+    "text": "- Angebot > Nachfrage\n- Käufer in stärkerer Position\n- Preise sinken\n- Anbieter konkurrieren",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "h1": {
+    "text": "Beim Käufermarkt haben die Käufer die Macht, weil die Nachfrage höher ist als das Angebot.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": false,
+     "p2": true,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f1": {
+    "text": "Ein Käufermarkt entsteht bei einem Nachfrageüberhang: Viele Käufer treffen auf wenige Güter, dadurch bestimmen die Käufer den Markt und die Preise steigen.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f2": {
+    "text": "Ein Käufermarkt ist ein Markt mit Angebotsüberhang, in dem die Verkäufer die stärkere Position haben, weil sie viel Ware vorrätig haben und damit die Preise diktieren können.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "w1": {
+    "text": "Angebot Nachfrage Preis Markt Verkäufer Käufer Gleichgewicht Überhang Konkurrenz Polypol Marktmacht Güter",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   }
+  },
+  "M02-016": {
+   "r1": {
+    "text": "Skonto ist ein Preisnachlass für vorzeitige Zahlung: Der Kunde spart 2 %, der Lieferant erhält früher Liquidität und verringert sein Ausfallrisiko. Effektivzins: 2/(100-2) * 360/(40-10) * 100 = 24,49 % p.a. Da dies weit über dem Kontokorrentzins liegt, lohnt sich Skontozahlung.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true,
+     "p6": true
+    }
+   },
+   "r2": {
+    "text": "Wer schnell zahlt, bekommt 2 % geschenkt. Verzichtet man drauf, bezahlt man die 2 % quasi dafür, 30 Tage länger das Geld behalten zu dürfen. Aufs Jahr sind das 12 mal 2 % von 98, also etwa 24,5 %. So teuer ist kein Bankkredit.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true,
+     "p6": true
+    }
+   },
+   "r3": {
+    "text": "- Ersparnis 2 %\n- Lieferant: früher Geld, weniger Risiko\n- Zins = 2/98 x 360/30 = 24,49 %\n- teurer als Dispo -> Skonto nutzen",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true,
+     "p6": true
+    }
+   },
+   "h1": {
+    "text": "Skonto lohnt sich, weil man weniger bezahlen muss. Zins: 2 % * 360/40 = 18 % im Jahr.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false
+    }
+   },
+   "f1": {
+    "text": "Skonto ist ein Anreiz, weil der Lieferant damit eine Mengenvergünstigung gewährt. Der effektive Jahreszins beträgt 2 % * 360/10 = 72 %, weshalb man erst nach 40 Tagen zahlen sollte, um den Zins zu sparen.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false
+    }
+   },
+   "f2": {
+    "text": "Der Skontosatz von 2 % ist gering: Effektivzins = 2 % * 30/360 = 0,17 % p.a. Deshalb ist der Lieferantenkredit sehr günstig und man sollte die Liquidität behalten und erst nach 40 Tagen netto zahlen.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false
+    }
+   },
+   "w1": {
+    "text": "Skonto Zahlungsziel Liquidität Lieferantenkredit Jahreszins netto brutto Rabatt Kontokorrent Fälligkeit 360 Tage",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false
+    }
+   }
+  },
+  "M02-305": {
+   "r1": {
+    "text": "Der Teilnutzwert ist das Produkt aus Gewichtung eines Kriteriums und der Punktbewertung einer Alternative in diesem Kriterium. Der Gesamtnutzwert ist die Summe aller Teilnutzwerte einer Alternative. Die Gewichtung bildet die Prioritäten ab und beeinflusst maßgeblich die Rangfolge.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true
+    }
+   },
+   "r2": {
+    "text": "Teilnutzwert ist die Note für einen Punkt, mal wie wichtig der Punkt ist. Alles zusammengezählt ist der Gesamtwert. Wie wichtig man was nimmt ist entscheidend, weil sonst Nebensachen genauso viel zählen wie Hauptsachen und dann gewinnt evtl. das falsche Angebot.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true
+    }
+   },
+   "r3": {
+    "text": "- Teilnutzwert = Gewicht x Punkte je Kriterium\n- Gesamtnutzwert = Summe Teilnutzwerte\n- Gewichtung: Prioritäten, ändert Ergebnis",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true
+    }
+   },
+   "h1": {
+    "text": "Der Teilnutzwert gilt für ein Kriterium, der Gesamtnutzwert ist die Summe aller Teilnutzwerte. Die Gewichtung ist wichtig, damit die Tabelle vollständig ist.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": false,
+     "p2": true,
+     "p3": true,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f1": {
+    "text": "Der Teilnutzwert ist die Summe aller Punkte eines Angebots, der Gesamtnutzwert entsteht durch Multiplikation der Teilnutzwerte mit der Gewichtung. Die Gewichtung macht die Analyse objektiv messbar.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f2": {
+    "text": "Der Teilnutzwert betrachtet nur die quantitativen Kriterien wie den Preis, der Gesamtnutzwert zusätzlich die qualitativen. Die Gewichtung ist wichtig, weil sie die subjektive Einschätzung vollständig ausschließt.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "w1": {
+    "text": "Nutzwertanalyse Gewichtung Kriterien Punkte Teilnutzwert Summe Alternative Entscheidung qualitativ Rangfolge Bewertung Matrix",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   }
+  },
+  "M03-010": {
+   "r1": {
+    "text": "1. Entspiegeltes, mattes Display: verhindert Reflexionen und Augenermüdung. 2. Höhenverstellbarkeit und Neigbarkeit: Oberkante auf oder unter Augenhöhe, entlastet Nacken. 3. Ausreichende Größe und Auflösung (z. B. 24 Zoll, WQHD): Zeichen scharf und gut lesbar ohne Vorbeugen.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false
+    }
+   },
+   "r2": {
+    "text": "Der Bildschirm sollte nicht spiegeln, sonst strengt man die Augen an. Man muss ihn hoch und runter stellen können, damit der Nacken nicht wehtut. Und er soll nicht flimmern, weil man davon Kopfweh bekommt.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": false,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "r3": {
+    "text": "- matt -> keine Blendung\n- höhenverstellbar -> Nackenschonung\n- Helligkeit/Kontrast einstellbar -> Anpassung an Raumlicht, Augen schonen",
+    "gesamt": "voll",
+    "kp": {
+     "p1": false,
+     "p2": true,
+     "p3": true,
+     "p4": false
+    }
+   },
+   "h1": {
+    "text": "Höhenverstellbar, entspiegelt, groß.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false
+    }
+   },
+   "f1": {
+    "text": "1. Glänzendes Display, weil die höheren Kontraste die Augen entlasten. 2. Oberkante deutlich über Augenhöhe, damit der Nacken gestreckt wird. 3. Niedrige Bildwiederholrate, damit weniger Flimmern entsteht.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f2": {
+    "text": "1. Hohe Reaktionszeit in ms für ein ruhiges Bild. 2. Maximale Helligkeit dauerhaft, unabhängig vom Umgebungslicht, da dies ergonomisch ist. 3. Energieeffizienzklasse, weil sie die Augen schont.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "w1": {
+    "text": "Ergonomie Monitor Blendung Kontrast Auflösung höhenverstellbar Pivot flimmerfrei Sehabstand Helligkeit DSE Bildschirmarbeitsverordnung",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   }
+  },
+  "M03-612": {
+   "r1": {
+    "text": "1. Großer Monitor (32 Zoll) mit Schwenkarm, um den Sehabstand zu verringern. 2. Bildschirmlupe bzw. Vergrößerungssoftware und Screenreader. 3. Anschlagverzögerung bzw. Filtertasten in den Bedienungshilfen gegen Tremor. 4. Tastatur mit Fingerführgitter und großen, kontrastreichen Tasten. 5. Trackball oder Spracheingabe.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false,
+     "p5": true,
+     "p6": true
+    }
+   },
+   "r2": {
+    "text": "Riesiger Bildschirm und alles vergrößert darstellen, ein Programm das Texte vorliest, eine Tastatur mit dicken großen Buchstaben, eine Kugelmaus die man nicht schieben muss und am PC einstellen, dass versehentliches Doppeltippen ignoriert wird.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": false,
+     "p4": false,
+     "p5": true,
+     "p6": true
+    }
+   },
+   "r3": {
+    "text": "- Vergrößerungssoftware\n- Kontrastdesign + große Schrift\n- Spracheingabe\n- Trackball\n- Handballenauflage\n- Tastenverzögerung",
+    "gesamt": "voll",
+    "kp": {
+     "p1": false,
+     "p2": true,
+     "p3": true,
+     "p4": false,
+     "p5": true,
+     "p6": true
+    }
+   },
+   "h1": {
+    "text": "Größerer Monitor, höhere Schriftgröße, Lupenfunktion und gute Beleuchtung am Arbeitsplatz.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": false,
+     "p2": true,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": true
+    }
+   },
+   "f1": {
+    "text": "1. Höchste Auflösung ohne Skalierung, damit mehr auf den Bildschirm passt. 2. Kleine kompakte Tastatur gegen den Tremor. 3. Maus mit sehr hoher DPI für weniger Handbewegung. 4. Entspiegelte Brille.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false
+    }
+   },
+   "f2": {
+    "text": "1. Braillezeile gegen den Tremor. 2. Gestensteuerung per Touchscreen, weil Zittern dort ausgeglichen wird. 3. Graustufen-Darstellung mit wenig Kontrast zur Schonung der Augen. 4. Doppelklickgeschwindigkeit auf maximal schnell.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false
+    }
+   },
+   "w1": {
+    "text": "Barrierefreiheit Screenreader Lupe Kontrast Trackball Spracheingabe Tremor Visus Tastatur Bedienungshilfen Ergonomie Braille",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false
+    }
+   }
+  },
+  "M03-619": {
+   "r1": {
+    "text": "Ursache 1: Zu wenig RAM, das System lagert auf die Auslagerungsdatei aus (Swapping) – Maßnahme: RAM erweitern. Ursache 2: Langsamer Massenspeicher (HDD) bremst Laden und Auslagern – Maßnahme: auf NVMe-SSD umrüsten.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": true,
+     "p4": false
+    }
+   },
+   "r2": {
+    "text": "Der Arbeitsspeicher ist voll, dann muss er ständig auf die Platte ausweichen. Mehr Speicher einbauen. Oder die CPU wird zu heiß und bremst sich selber, dann Staub rausmachen und Lüfter prüfen.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": false,
+     "p4": true
+    }
+   },
+   "r3": {
+    "text": "- RAM zu klein -> aufrüsten\n- schwache Grafikkarte / kein dedizierter Grafikspeicher -> CAD-taugliche GPU einbauen",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "h1": {
+    "text": "Ursache: zu wenig Arbeitsspeicher, Maßnahme: RAM aufrüsten. Zweite Ursache: CPU zu schwach, neue CPU kaufen.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f1": {
+    "text": "Ursache 1: Der ROM ist voll, weil die Projekte dort zwischengespeichert werden – ROM erweitern. Ursache 2: Der CPU-Cache ist zu klein für die Dateien – eine größere HDD als Cache einbauen.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f2": {
+    "text": "1. Zu viel RAM, dadurch dauert die Adressierung länger – Riegel entfernen. 2. SSD ist fragmentiert – regelmäßig defragmentieren, dann steigt die Geschwindigkeit deutlich.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "w1": {
+    "text": "RAM Swapping Auslagerungsdatei SSD GPU Thermal Throttling CPU Kerne Cache Treiber CAD Flaschenhals",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   }
+  },
+  "M03-776": {
+   "r1": {
+    "text": "Die Redundanz der Core-Switches schützt nur vor dem Ausfall eines einzelnen Geräts. Da beide an derselben USV hängen, stellt die gemeinsame Stromversorgung einen Single Point of Failure dar: Fällt die USV aus oder ist der Akku leer, verlieren beide gleichzeitig die Energie und das Netzwerk steht.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true
+    }
+   },
+   "r2": {
+    "text": "Zwei Switches bringen nichts, wenn beide am selben Stromkasten, also der einen USV, hängen. Die gemeinsame Stromversorgung ist die eine Stelle, an der alles hängt (Single Point of Failure). Geht die aus, sind beide weg, trotz doppelter Geräte (Redundanz).",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true
+    }
+   },
+   "r3": {
+    "text": "- Redundanz nur bei Geräten\n- gemeinsame Stromversorgung: eine USV\n- USV = Single Point of Failure\n- USV leer -> beide Switches aus",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true
+    }
+   },
+   "h1": {
+    "text": "Die Switches sind zwar redundant, aber bei einem Stromausfall funktionieren sie trotzdem nicht. Die USV war nach 15 Minuten leer.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false
+    }
+   },
+   "f1": {
+    "text": "Die Redundanz der Core-Switches ist selbst der Single Point of Failure, weil beide miteinander verbunden sind. Die gemeinsame Stromversorgung schützt dagegen vor Ausfällen, da die USV beide gleich versorgt.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false
+    }
+   },
+   "f2": {
+    "text": "Es besteht kein Single Point of Failure in der Stromversorgung, sondern in der Verbindung zwischen den Switches. Redundanz bedeutet hier, dass beide gleichzeitig laufen, daher ziehen sie doppelt Strom und überlasten die gemeinsame USV.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false
+    }
+   },
+   "w1": {
+    "text": "Single Point of Failure Redundanz USV Stromversorgung Core-Switch Ausfallsicherheit Netzteil Verfügbarkeit Akku Server Stromkreis",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false
+    }
+   }
+  },
+  "M03-777": {
+   "r1": {
+    "text": "Aufgabe USV: kurze Ausfälle und Spannungsschwankungen überbrücken, sauberes Herunterfahren ermöglichen. Überbrückungszeit: ca. 20–30 Min. nach Last dimensioniert, damit Shutdown sicher klappt. Autom. Shutdown: USV-Software per USB/SNMP fährt Server bei kritischem Akkustand herunter, verhindert Datenverlust. Redundanz: zweite USV an separatem Stromkreis, Geräte mit zwei Netzteilen auf A/B-Versorgung, kein SPoF.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "r2": {
+    "text": "Die USV ist ein Akku, der bei Stromausfall kurz weiterliefert, damit nichts kaputtgeht. Er sollte so ca. 30 Min halten, weil der Ausfall schon 15 Min war und noch Zeit zum Ausschalten bleiben muss. Die Server sollen sich selbst ausschalten, wenn der Akku knapp wird, weil nachts keiner da ist. Zwei Akkus, jeder Server an beide, falls einer streikt.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "r3": {
+    "text": "- USV: Überbrückung + Schutz vor Spannungsspitzen -> Datenverlust vermeiden\n- Zeit: 30 min, Reserve für Shutdown\n- Shutdown per Agent bei 30% Akku -> keine korrupten Daten\n- 2 USVs, 2 Netzteile -> kein SPoF",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "h1": {
+    "text": "Die USV soll den Strom bei Ausfall überbrücken. Sie sollte 30 Minuten halten. Die Server werden automatisch heruntergefahren. Man sollte noch eine zweite USV kaufen.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false
+    }
+   },
+   "f1": {
+    "text": "Die USV ersetzt das Stromnetz dauerhaft, daher sollte die Überbrückungszeit mehrere Tage betragen. Das automatische Herunterfahren startet sofort bei jedem Spannungsabfall, um den Akku zu schonen. Redundant wird es durch eine zweite Mehrfachsteckdose an derselben USV.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f2": {
+    "text": "Aufgabe der USV ist die Datensicherung bei Stromausfall. 5 Minuten Überbrückung reichen immer. Die Server fahren über Wake-on-LAN automatisch herunter. Redundante Stromversorgung: beide Netzteile eines Servers in dieselbe USV stecken, so fällt nie beides aus.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "w1": {
+    "text": "USV Überbrückungszeit Shutdown Netzteil redundant Akku Online-USV SNMP Stromkreis Last Autonomiezeit Server Spannung",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   }
+  },
+  "M03-840": {
+   "r1": {
+    "text": "Ein Layer-2-Switch leitet Frames nur anhand der MAC-Adressen innerhalb einer Broadcast-Domäne weiter. Jedes VLAN ist eine eigene Broadcast-Domäne mit eigenem IP-Subnetz. Für die Vermittlung zwischen Subnetzen muss auf Schicht 3 anhand der IP-Adresse geroutet werden, was er nicht kann.",
+    "gesamt": "voll"
+   },
+   "r2": {
+    "text": "Der einfache Switch kennt nur die Hardware-Adressen und schaut nicht auf die IP. Jedes VLAN ist wie ein eigenes getrenntes Netz. Um von einem ins andere zu kommen braucht man jemanden, der die IP liest und weiterschickt, also einen Router.",
+    "gesamt": "voll"
+   },
+   "r3": {
+    "text": "- L2 nur MAC-Adressen\n- VLAN = eigene Broadcast-Domäne / Subnetz\n- Inter-VLAN braucht Routing (IP, Layer 3)",
+    "gesamt": "voll"
+   },
+   "h1": {
+    "text": "Ein Layer-2-Switch kann nicht routen, deshalb kommen die VLANs nicht zueinander.",
+    "gesamt": "teilweise"
+   },
+   "f1": {
+    "text": "Ein Layer-2-Switch arbeitet nur mit IP-Adressen und kennt keine MAC-Adressen. Da jedes VLAN eigene MAC-Adressen verwendet, kann er die Pakete nicht zuordnen.",
+    "gesamt": "keine"
+   },
+   "f2": {
+    "text": "Der Layer-2-Switch kann nicht vermitteln, weil er keine VLAN-Tags nach 802.1Q lesen kann. Erst ein Layer-3-Switch versteht die Tags und leitet die Frames anhand der MAC-Adresse ins andere VLAN weiter.",
+    "gesamt": "keine"
+   },
+   "w1": {
+    "text": "Layer 2 MAC-Adresse Layer 3 IP Routing VLAN Broadcastdomäne Subnetz Gateway Frame Trunk 802.1Q",
+    "gesamt": "keine"
+   }
+  },
+  "M03-843": {
+   "r1": {
+    "text": "1. Falsches oder fehlendes Default-Gateway am Client – mit ipconfig /all prüfen. 2. Inter-VLAN-Routing am L3-Switch nicht aktiviert bzw. SVI down – mit show ip route / show ip interface brief prüfen. 3. ACL oder Firewallregel blockiert – show access-lists und Regelwerk kontrollieren.",
+    "gesamt": "voll"
+   },
+   "r2": {
+    "text": "1. Beim PC ist die Adresse vom Ausgang ins andere Netz falsch: in den Netzwerkeinstellungen nachschauen. 2. Der Switch leitet gar nicht zwischen den Netzen weiter: in seiner Konfiguration schauen ob das an ist. 3. Eine Sperrregel verbietet es: Regeln durchgehen.",
+    "gesamt": "voll"
+   },
+   "r3": {
+    "text": "- Gateway falsch -> ipconfig\n- SVI/VLAN-Interface fehlt oder down -> show ip int brief\n- ACL blockt -> show access-lists",
+    "gesamt": "voll"
+   },
+   "h1": {
+    "text": "Ursachen: falsches Gateway, Routing nicht aktiviert, Firewall. Prüfen kann man das mit ping.",
+    "gesamt": "teilweise"
+   },
+   "f1": {
+    "text": "1. Netzwerkkabel defekt – Kabeltester. 2. Rechner sind dem falschen Trunk-Protokoll zugeordnet, sodass ARP über VLAN-Grenzen blockiert wird – arp -a. 3. MAC-Tabelle des Switches voll, deshalb kein Routing – show mac address-table.",
+    "gesamt": "keine"
+   },
+   "f2": {
+    "text": "1. Der DNS-Server ist als Gateway nicht erforderlich, aber die Subnetzmaske ist bei beiden /24 statt /16 – Maske auf /16 ändern. 2. Spanning Tree routet die VLANs nicht – show spanning-tree. 3. Port im Access-Modus statt Trunk am PC – PC-Port als Trunk setzen.",
+    "gesamt": "keine"
+   },
+   "w1": {
+    "text": "Gateway Routing SVI ACL Firewall Subnetzmaske ipconfig ping tracert VLAN Trunk Layer-3 Interface",
+    "gesamt": "keine"
+   }
+  },
+  "M04-112": {
+   "r1": {
+    "text": "Ein VPN ist ein logisches privates Netz, das über ein öffentliches Netz wie das Internet aufgebaut wird. Durch Tunneling, Verschlüsselung und Authentifizierung (z. B. IPsec, TLS) werden Vertraulichkeit und Integrität gewährleistet, etwa für Homeoffice oder Standortkopplung.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "r2": {
+    "text": "Damit kann man von zuhause sicher ins Firmennetz, als säße man im Büro. Die Daten gehen übers normale Internet, sind aber wie in einem abgeschlossenen Rohr, sodass keiner mitlesen kann.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false
+    }
+   },
+   "r3": {
+    "text": "- virtuelles privates Netz über Internet\n- Tunnel\n- verschlüsselt\n- Authentifizierung\n- Remote-Zugriff / Site-to-Site",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false
+    }
+   },
+   "h1": {
+    "text": "Ein VPN ist eine Verbindung über das Internet, mit der man von außen auf das Firmennetz zugreifen kann.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": true,
+     "p4": false
+    }
+   },
+   "f1": {
+    "text": "Ein VPN ist ein physisch getrenntes, eigenes Leitungsnetz eines Unternehmens, das nicht über das Internet läuft und deshalb keine Verschlüsselung benötigt.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f2": {
+    "text": "Ein VPN unterteilt ein physisches Switch-Netz in mehrere logische Netze mittels Tagging nach 802.1Q. Dadurch werden Broadcast-Domänen getrennt und der Datenverkehr anonymisiert.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "w1": {
+    "text": "VPN Tunnel Verschlüsselung IPsec OpenVPN Remote Site-to-Site Authentifizierung Internet Gateway Protokoll Client",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   }
+  },
+  "M04-206": {
+   "r1": {
+    "text": "Entitäten: Mitarbeiter (MitarbeiterID PK, Name, Abteilung) und Gerät (GeräteID PK, Typ, Seriennummer, MitarbeiterID FK). Kardinalität 1:n, da ein Mitarbeiter mehrere Geräte nutzen kann, jedes Gerät aber genau einem Mitarbeiter gehört. Der Fremdschlüssel steht auf der n-Seite.",
+    "gesamt": "voll"
+   },
+   "r2": {
+    "text": "Es gibt die Leute und die Sachen. Leute: Nummer, Vorname, Nachname. Geräte: Nummer, Art, Kaufdatum. Einer kann viele Geräte haben, aber jedes Gerät nur einen Besitzer, also eins zu viele. Beim Gerät schreibt man die Nummer des Besitzers dazu.",
+    "gesamt": "voll"
+   },
+   "r3": {
+    "text": "- Mitarbeiter: MA_Nr (PK), Name, Telefon\n- Gerät: Inv_Nr (PK), Bezeichnung, MA_Nr (FK)\n- 1:n, ein MA viele Geräte, Gerät nur 1 MA",
+    "gesamt": "voll"
+   },
+   "h1": {
+    "text": "Entitäten: Mitarbeiter (Name, ID) und Gerät (Typ, ID). Kardinalität n:m, weil es viele Mitarbeiter und viele Geräte gibt.",
+    "gesamt": "teilweise"
+   },
+   "f1": {
+    "text": "Entitäten: Mitarbeiter (MA_ID, Name, GeräteID als FK) und Gerät (GeräteID, Typ). Kardinalität 1:n, deshalb steht der Fremdschlüssel beim Mitarbeiter, der auf alle seine Geräte verweist.",
+    "gesamt": "teilweise"
+   },
+   "f2": {
+    "text": "Entitäten: Name und Seriennummer, Attribute: Mitarbeiter, Gerät. Kardinalität n:1, weil ein Mitarbeiter genau ein Gerät besitzt und ein Gerät mehreren Mitarbeitern gehört.",
+    "gesamt": "keine"
+   },
+   "w1": {
+    "text": "Entität Attribut Primärschlüssel Fremdschlüssel Kardinalität Beziehung Mitarbeiter Gerät Datenbank Relation Tabelle Normalform",
+    "gesamt": "keine"
+   }
+  },
+  "M04-303": {
+   "r1": {
+    "text": "1. Ersteller: Lastenheft vom Auftraggeber, Pflichtenheft vom Auftragnehmer. 2. Inhalt: Lastenheft beschreibt Was und Wofür (Anforderungen), Pflichtenheft Wie und Womit (Umsetzung). 3. Zeitpunkt: Lastenheft zuerst als Grundlage der Ausschreibung, Pflichtenheft danach und wird vom Auftraggeber abgenommen.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": false
+    }
+   },
+   "r2": {
+    "text": "Das erste schreibt der Kunde, also was er haben will. Das zweite schreibt die Firma, die es baut, und erklärt wie sie das macht. Erst kommt die Wunschliste, dann der Bauplan.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": false
+    }
+   },
+   "r3": {
+    "text": "Lastenheft: Auftraggeber, was/wofür, vorher\nPflichtenheft: Auftragnehmer, wie/womit, danach auf Basis Lastenheft",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": false
+    }
+   },
+   "h1": {
+    "text": "Das Lastenheft wird vom Kunden geschrieben und das Pflichtenheft vom Auftragnehmer. Sonst sind beide ziemlich gleich.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": false
+    }
+   },
+   "f1": {
+    "text": "1. Das Lastenheft erstellt der Auftragnehmer, das Pflichtenheft der Auftraggeber. 2. Das Lastenheft beschreibt wie, das Pflichtenheft was umgesetzt wird. 3. Das Pflichtenheft entsteht zuerst und dient der Ausschreibung.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false
+    }
+   },
+   "f2": {
+    "text": "Das Lastenheft enthält die technischen Umsetzungsdetails, die der Kunde vorgibt, das Pflichtenheft die gesetzlichen Pflichten beider Seiten. Außerdem ist nur das Lastenheft vertraglich bindend und wird nach der Abnahme erstellt.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false
+    }
+   },
+   "w1": {
+    "text": "Lastenheft Pflichtenheft Auftraggeber Auftragnehmer Anforderungen Umsetzung Ausschreibung Vertrag Abnahme Spezifikation ERP",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false
+    }
+   }
+  },
+  "M04-316": {
+   "r1": {
+    "text": "Zero Trust folgt dem Prinzip 'never trust, always verify': Kein Gerät oder Nutzer wird aufgrund seines Netzstandorts als vertrauenswürdig eingestuft. Auch im WLAN oder VPN wird jeder Zugriff authentifiziert (802.1X, MFA), der Gerätestatus geprüft und nur minimal berechtigt (Least Privilege, Mikrosegmentierung).",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": false
+    }
+   },
+   "r2": {
+    "text": "Man traut erstmal niemandem, auch wenn er schon im Firmen-WLAN oder per VPN drin ist. Jeder muss bei jedem Zugriff zeigen, wer er ist und ob sein Gerät sauber ist, und darf nur an das, was er für seine Arbeit braucht.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": false
+    }
+   },
+   "r3": {
+    "text": "- kein Vertrauen nach Standort\n- jeder Zugriff geprüft (MFA, Gerät)\n- minimale Rechte\n- WLAN/VPN allein reichen nicht\n- Segmentierung",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": false
+    }
+   },
+   "h1": {
+    "text": "Zero Trust bedeutet, dass man sich beim VPN und WLAN mit Passwort und zweitem Faktor anmelden muss, dann gilt man als vertrauenswürdig und darf ins ganze Netz.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f1": {
+    "text": "Zero Trust bedeutet, dass nur dem internen Netz vertraut wird: Geräte im Firmen-WLAN brauchen keine Prüfung, während externe VPN-Verbindungen grundsätzlich nicht vertrauenswürdig sind und blockiert werden.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f2": {
+    "text": "Beim Zero-Trust-Netzwerk wird auf Verschlüsselung und Zertifikate verzichtet, weil man keinem Zertifikat vertraut. Stattdessen sichert der VPN-Tunnel das gesamte Netz einmalig ab, sodass im WLAN keine Authentifizierung mehr nötig ist.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "w1": {
+    "text": "Zero Trust Authentifizierung MFA 802.1X RADIUS VPN WLAN Least Privilege Segmentierung Zertifikat Verifizierung Perimeter",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   }
+  },
+  "M04-322": {
+   "r1": {
+    "text": "1. ipconfig /all (IP, Maske, Gateway prüfen), 2. ping 127.0.0.1 (TCP/IP-Stack), 3. ping eigene IP, 4. ping Default-Gateway, 5. ping 192.168.20.50, 6. tracert 192.168.20.50, um den Hop zu finden, an dem es hängt, ggf. nslookup bei Namensauflösung.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": true,
+     "p4": true,
+     "p5": true,
+     "p6": false
+    }
+   },
+   "r2": {
+    "text": "Erst schaue ich mit ipconfig welche Adresse mein PC hat. Dann pinge ich mich selbst, dann den Router und dann den Server. Wenn der nicht antwortet, schaue ich mit tracert, wo der Weg aufhört.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": true,
+     "p4": true,
+     "p5": false,
+     "p6": false
+    }
+   },
+   "r3": {
+    "text": "ipconfig -> ping 127.0.0.1 -> ping Gateway -> ping 192.168.20.50 -> tracert 192.168.20.50",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": true,
+     "p4": true,
+     "p5": false,
+     "p6": false
+    }
+   },
+   "h1": {
+    "text": "Man macht ping 192.168.20.50 und wenn das nicht geht tracert.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": true,
+     "p4": true,
+     "p5": false,
+     "p6": false
+    }
+   },
+   "f1": {
+    "text": "1. nslookup 192.168.20.50, um die Verbindung zu testen. 2. netstat zum Prüfen des Gateways. 3. ipconfig /release, um die Route zum Server anzuzeigen. 4. ping als letzter Schritt zur Namensauflösung.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false
+    }
+   },
+   "f2": {
+    "text": "Zuerst tracert zum Server, danach ipconfig /flushdns, um die IP-Adresse des Servers neu zu vergeben, dann arp -d zum Testen der physischen Verbindung und zuletzt ping 127.0.0.1, um den Server zu prüfen.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false
+    }
+   },
+   "w1": {
+    "text": "ping ipconfig tracert nslookup arp netstat Gateway Loopback DNS Subnetzmaske Firewall Route Hop",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false
+    }
+   }
+  },
+  "M04-568": {
+   "r1": {
+    "text": "Der Scope ist der zusammenhängende Pool, aus dem der DHCP-Server Adressen vergibt, hier .100–.199 mit 8 h Lease. Ein Ausschluss nimmt Adressen innerhalb des Bereichs von der Vergabe aus, z. B. .150–.160. Eine Reservierung bindet eine feste IP an die MAC eines Druckers, z. B. .110. DHCP-Optionen sind Zusatzparameter wie Option 003 Router 192.168.40.1.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "r2": {
+    "text": "Der Bereich sind die Nummern, die verteilt werden dürfen, also .100 bis .199. Ausschluss heißt, ein paar davon (z.B. .100-.105) werden nicht vergeben. Reservierung: der Drucker kriegt anhand seiner Hardwareadresse immer dieselbe Nummer. Option: was der PC noch mitgeteilt bekommt, z.B. dass das Gateway .1 ist.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "r3": {
+    "text": "Scope: .100-.199, Lease 8h\nAusschluss: z.B. .120-.125 nicht vergeben\nReservierung: Drucker-MAC -> feste IP .190\nOption: Gateway 192.168.40.1, DNS-Server",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "h1": {
+    "text": "Scope ist der Adressbereich .100 bis .199. Ausschluss sind Adressen die nicht vergeben werden. Reservierung ist, wenn man am Drucker die IP fest einstellt. Option weiß ich nicht.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f1": {
+    "text": "Scope ist die Lease-Dauer von 8 Stunden. Ein Ausschluss sperrt bestimmte MAC-Adressen vom Netz. Eine Reservierung hält den Bereich .100–.199 für das VLAN 40 frei. Die DHCP-Option legt fest, ob DHCP aktiviert ist.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f2": {
+    "text": "Der Scope umfasst das ganze Netz 192.168.40.0/24. Ausschluss bedeutet, dass der Drucker eine IP außerhalb per Hand bekommt, Reservierung sperrt Adressen für niemanden, und Option 003 verteilt die MAC-Adresse des Gateways an die Clients.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "w1": {
+    "text": "Scope Lease Reservierung Ausschluss DHCP-Option MAC-Adresse Gateway DNS DORA VLAN Pool Drucker",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   }
+  },
+  "M04-735": {
+   "r1": {
+    "text": "(1) Software-Ergonomie (Erwartungskonformität/Selbstbeschreibungsfähigkeit): Pflichtfelder mit Sternchen und Legende kennzeichnen. (2) Barrierefreiheit: Status zusätzlich als Text oder Icon, nicht nur Farbe. (3) Software-Ergonomie (Fehlertoleranz): Sicherheitsabfrage vor dem Verwerfen. (4) Corporate Identity: Firmenfarben und eigenes Logo gemäß Styleguide verwenden.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true,
+     "p6": true,
+     "p7": true,
+     "p8": true
+    }
+   },
+   "r2": {
+    "text": "1: Bedienbarkeit, man muss sehen was man ausfüllen muss, also ein Stern dran. 2: Barrierefreiheit, Farbenblinde sehen rot und grün nicht, also Wort \"offen\" oder \"erledigt\" dazuschreiben. 3: Bedienbarkeit, vor dem Löschen nochmal nachfragen. 4: Firmenauftritt, die eigenen Farben und das eigene Logo nehmen.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true,
+     "p6": true,
+     "p7": true,
+     "p8": true
+    }
+   },
+   "r3": {
+    "text": "1 Ergonomie - Sternchen an Pflichtfeld + Hinweis\n2 Barrierefreiheit - Text neben Punkt\n3 Ergonomie - Rückfrage \"wirklich verwerfen?\"\n4 Corporate Identity - CD Farben + Firmenlogo",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true,
+     "p6": true,
+     "p7": true,
+     "p8": true
+    }
+   },
+   "h1": {
+    "text": "Bei 1 und 3 ist die Software-Ergonomie verletzt, man sollte Sternchen an die Pflichtfelder machen und eine Rückfrage beim Abbrechen einbauen. 2 und 4 sind Corporate Identity, da sollte man die Farben der Firma nehmen und das Logo tauschen.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": false,
+     "p4": false,
+     "p5": true,
+     "p6": true,
+     "p7": true,
+     "p8": true
+    }
+   },
+   "f1": {
+    "text": "(1) Barrierefreiheit: Pflichtfelder komplett abschaffen. (2) Corporate Identity: Statuspunkte in den Firmenfarben darstellen. (3) Barrierefreiheit: Abbrechen-Button größer machen. (4) Software-Ergonomie: Logo ergonomisch links oben platzieren, die Farben können bleiben.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false,
+     "p7": false,
+     "p8": false
+    }
+   },
+   "f2": {
+    "text": "1 ist Corporate Identity, Lösung: Felder im CD rahmen. 2 ist Software-Ergonomie, da die Ampelfarben erwartungskonform sind, man sollte die Punkte nur vergrößern. 3 ist Fehlertoleranz und damit erfüllt, weil der Button sofort reagiert, also keine Rückfrage. 4 ist Barrierefreiheit, Kontrast erhöhen.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false,
+     "p7": false,
+     "p8": false
+    }
+   },
+   "w1": {
+    "text": "Software-Ergonomie Barrierefreiheit Corporate Identity Pflichtfeld Statusanzeige Farbkontrast Fehlertoleranz Dialog Button Logo Corporate Design Usability DIN 9241 Screenreader",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false,
+     "p7": false,
+     "p8": false
+    }
+   }
+  },
+  "M05-001": {
+   "r1": {
+    "text": "Der PDCA-Zyklus (Deming-Kreis) ist ein iteratives Vorgehensmodell zur kontinuierlichen Verbesserung mit den Phasen Plan (Ist-Analyse, Ziele, Maßnahmen planen), Do (im kleinen Rahmen umsetzen), Check (Soll-Ist-Vergleich) und Act (Standardisieren oder nachsteuern).",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true,
+     "p6": true
+    }
+   },
+   "r2": {
+    "text": "Ein Kreislauf um Dinge immer besser zu machen: erst überlegt man was man ändern will, dann probiert man es aus, dann schaut man ob es was gebracht hat, und wenn ja macht man es überall so, sonst passt man es an. Dann fängt man wieder von vorne an.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": false,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true,
+     "p6": true
+    }
+   },
+   "r3": {
+    "text": "PDCA = Plan Do Check Act\n- planen, umsetzen, prüfen, handeln/standardisieren\n- Kreislauf, kontinuierliche Verbesserung\n- Deming",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true,
+     "p6": true
+    }
+   },
+   "h1": {
+    "text": "PDCA steht für Plan, Do, Check, Act. Es ist ein Modell im Projektmanagement, bei dem die vier Phasen einmal nacheinander durchlaufen werden und das Projekt dann abgeschlossen ist.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false
+    }
+   },
+   "f1": {
+    "text": "Der PDCA-Zyklus ist ein kontinuierlicher Verbesserungsprozess: Plan (planen), Do (prüfen der Planung), Check (Umsetzung im gesamten Betrieb), Act (abschließende Bewertung). Er sorgt für nachhaltige Qualität.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": true
+    }
+   },
+   "f2": {
+    "text": "Der PDCA-Zyklus nach Deming ist ein lineares Wasserfallmodell: Plan, Design, Code, Accept. Jede Phase wird mit einem Meilenstein abgeschlossen und darf nicht erneut betreten werden, wodurch die Qualität gesichert ist.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false
+    }
+   },
+   "w1": {
+    "text": "Deming Plan Do Check Act Kreislauf KVP Qualitätsmanagement ISO 9001 Iteration Soll Ist Standardisierung Maßnahmen",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false
+    }
+   }
+  },
+  "M05-109": {
+   "r1": {
+    "text": "Jetzt folgt die Act-Phase: Der Erfolg der Checkliste wird standardisiert und die Abweichung zum Ziel erneut bearbeitet. Maßnahmen: 1. Checkliste verbindlich als Standard einführen. 2. Ursachenanalyse der restlichen Fehler (z. B. Ishikawa) und Checkliste entsprechend ergänzen; neuer PDCA-Durchlauf.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": false,
+     "p4": true
+    }
+   },
+   "r2": {
+    "text": "Jetzt kommt Act. Man behält die Liste weil sie hilft und schaut warum noch 4 von 100 schiefgehen. Dann 1. die Liste um die fehlenden Punkte erweitern und 2. den Leuten nochmal zeigen wie man sie richtig benutzt.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "r3": {
+    "text": "Phase: Act\n- Checkliste anpassen/ergänzen nach Ursachenanalyse\n- Mitarbeiter nachschulen\n- erneuter Zyklus bis 2 %",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "h1": {
+    "text": "Es folgt die Check-Phase, weil man prüfen muss ob das Ziel erreicht wurde. Maßnahmen: Mitarbeiter schulen und die Checkliste um häufige Fehlerquellen ergänzen.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": false,
+     "p2": true,
+     "p3": true,
+     "p4": false
+    }
+   },
+   "f1": {
+    "text": "Nun folgt die Plan-Phase, da das Ziel verfehlt wurde und die Act-Phase nur bei Zielerreichung durchgeführt wird. Maßnahmen: Checkliste verwerfen und das Qualitätsziel auf 4 % anpassen.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f2": {
+    "text": "Es folgt die Do-Phase: Da die Fehlerquote halbiert wurde, wird die Checkliste unverändert ausgerollt. 1. Keine Anpassungen, um die Messung nicht zu verfälschen. 2. Das Controlling stoppen, weil die Verbesserung nachgewiesen ist.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "w1": {
+    "text": "Act Check Fehlerquote Checkliste Soll-Ist-Vergleich Maßnahme Schulung Standard Ursachenanalyse Zyklus KVP Ziel",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   }
+  },
+  "M06-016": {
+   "r1": {
+    "text": "2FA ist ein Authentifizierungsverfahren, bei dem zwei Faktoren aus unterschiedlichen Kategorien (Wissen, Besitz, Biometrie) nachgewiesen werden müssen, z. B. Passwort und TOTP-Code aus einer App. Dadurch reicht ein kompromittiertes Passwort allein nicht zum Zugriff.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true
+    }
+   },
+   "r2": {
+    "text": "Beim Einloggen muss man sich auf zwei verschiedene Arten ausweisen, z.B. erst das Passwort und dann noch eine Zahl die aufs Handy kommt. Wenn jemand nur das Passwort klaut kommt er trotzdem nicht rein.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false,
+     "p5": true
+    }
+   },
+   "r3": {
+    "text": "- 2 Faktoren aus verschiedenen Kategorien\n- Wissen / Besitz / Sein\n- Bsp. PIN + Chipkarte\n- mehr Sicherheit",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": false
+    }
+   },
+   "h1": {
+    "text": "2FA bedeutet, dass man sich mit zwei Sachen anmelden muss, zum Beispiel mit einem Passwort und zusätzlich einer PIN. Das ist sicherer als nur ein Passwort.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f1": {
+    "text": "Bei der Zwei-Faktor-Authentifizierung werden zwei Faktoren derselben Kategorie abgefragt, etwa Passwort und Sicherheitsfrage. Durch die doppelte Wissensabfrage wird die Entropie erhöht und Phishing ausgeschlossen.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f2": {
+    "text": "2FA ist ein Verschlüsselungsverfahren mit zwei Schlüsseln, einem öffentlichen und einem privaten. Der Benutzer authentifiziert sich mit dem public key, der Server autorisiert ihn mit dem private key.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "w1": {
+    "text": "Authentifizierung Faktor Wissen Besitz Biometrie Token TOTP Passwort Login Smartphone Sicherheit MFA",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   }
+  },
+  "M06-107": {
+   "r1": {
+    "text": "1. Gefälschte Absenderdomain: die Adresse weicht von der echten Domain ab, der Absender ist also nicht der, der er vorgibt. 2. Link-Ziel passt nicht zum Linktext: führt auf eine fremde Seite zum Abgreifen von Zugangsdaten. 3. Zeitdruck/Drohung: Social Engineering, damit man unüberlegt handelt.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "r2": {
+    "text": "Komische Absenderadresse, weil dann wahrscheinlich gar nicht die Bank schreibt. Es wird gedrängelt wie \"sofort sonst Konto weg\", damit man nicht nachdenkt. Man wird nicht mit Namen angeredet, die schicken das nämlich an ganz viele und wissen nicht wer man ist.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": false,
+     "p4": false,
+     "p5": true
+    }
+   },
+   "r3": {
+    "text": "- falscher Absender -> fremde Person\n- Dringlichkeit -> Druck, nicht nachdenken\n- unerwarteter Anhang -> kann Schadsoftware enthalten",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "h1": {
+    "text": "Rechtschreibfehler, eine unpersönliche Anrede und ein Link. Das sind typische Merkmale bei Phishing, daran erkennt man die Mails.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": true,
+     "p5": true
+    }
+   },
+   "f1": {
+    "text": "1. Die Mail ist digital signiert, das deutet auf gefälschte Zertifikate hin. 2. Der Link beginnt mit https, also wird die Verbindung abgefangen. 3. Die persönliche Anrede zeigt, dass es eine Massenmail ist.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f2": {
+    "text": "Erstens ein seriöses Impressum, weil Phisher rechtlich dazu gezwungen sind. Zweitens die SPF-Prüfung schlägt nicht fehl. Drittens ein PDF-Anhang, der ist grundsätzlich immer Schadsoftware, weil PDF eine ausführbare Datei ist.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "w1": {
+    "text": "Phishing Absender Domain Link Anhang Dringlichkeit Social Engineering Anrede Rechtschreibfehler Malware Zugangsdaten Spoofing",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   }
+  },
+  "M06-113": {
+   "r1": {
+    "text": "Eine CA ist eine vertrauenswürdige Instanz in einer PKI, die digitale Zertifikate ausstellt und signiert. Sie prüft die Identität des Antragstellers und bestätigt damit die Zugehörigkeit eines öffentlichen Schlüssels zu dieser Identität; außerdem führt sie Sperrlisten.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false
+    }
+   },
+   "r2": {
+    "text": "Das ist eine Stelle der alle vertrauen. Sie prüft ob eine Firma oder Webseite wirklich die ist, die sie sagt, und stellt dafür eine Art digitalen Ausweis aus. So weiß der Browser dass er bei der richtigen Seite ist.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": false,
+     "p4": true
+    }
+   },
+   "r3": {
+    "text": "- vertrauenswürdige Instanz (PKI)\n- prüft Identität\n- stellt/signiert Zertifikate aus\n- bindet public key an Inhaber\n- Widerruf (CRL)",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false
+    }
+   },
+   "h1": {
+    "text": "Eine Certificate Authority stellt Zertifikate für Webseiten aus, damit diese HTTPS nutzen können. Die CA verschlüsselt dabei den gesamten Datenverkehr zwischen Browser und Server.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f1": {
+    "text": "Die CA ist eine vertrauenswürdige Stelle, die für Antragsteller den privaten Schlüssel erzeugt, ihn im Zertifikat veröffentlicht und mit dem public key des Antragstellers signiert. So kann jeder die Identität prüfen.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f2": {
+    "text": "Eine Zertifizierungsstelle prüft Unternehmen nach ISO 27001 und stellt ihnen ein Zertifikat aus, dass die IT-Sicherheit eingehalten wird. Bekannte CAs sind TÜV und das BSI mit dem Grundschutz-Audit.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "w1": {
+    "text": "Zertifikat PKI public key private key Signatur Root Intermediate Sperrliste OCSP X.509 TLS Vertrauenskette",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   }
+  },
+  "M06-308": {
+   "r1": {
+    "text": "1. Aktuelle Patches/Updates einspielen (T). 2. Nicht benötigte Rollen, Dienste und Ports deaktivieren (T). 3. Windows-Firewall restriktiv konfigurieren (T). 4. Passwort- und Berechtigungsrichtlinie nach Least Privilege festlegen (O). 5. Verantwortlichkeiten und Patchmanagement-Prozess dokumentieren (O).",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": false,
+     "p6": false,
+     "p7": false,
+     "p8": true
+    }
+   },
+   "r2": {
+    "text": "Updates drauf machen (T). Alles abschalten was man nicht braucht (T). Jeder bekommt nur die Rechte die er für die Arbeit braucht und das wird in einer Regel festgeschrieben (O). Den Serverraum abschließen und regeln wer den Schlüssel hat (O).",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": true,
+     "p4": true,
+     "p5": false,
+     "p6": false,
+     "p7": false,
+     "p8": true
+    }
+   },
+   "r3": {
+    "text": "- Updates (T)\n- unnötige Dienste aus (T)\n- Standard-Admin umbenennen, starke Passwörter (T)\n- Berechtigungskonzept (O)\n- Admin-Schulung (O)",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": true,
+     "p4": true,
+     "p5": false,
+     "p6": false,
+     "p7": false,
+     "p8": true
+    }
+   },
+   "h1": {
+    "text": "Maßnahmen: Virenscanner installieren, Firewall aktivieren, Updates einspielen, Backup einrichten. Alle sind technisch (T).",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false,
+     "p7": false,
+     "p8": true
+    }
+   },
+   "f1": {
+    "text": "1. Passwortrichtlinie per GPO erzwingen (O). 2. Mitarbeiterschulung (T). 3. RAID 5 einrichten, damit keine Angreifer an die Daten kommen (T). 4. Alle Dienste aktivieren, damit Sicherheitsfunktionen vollständig sind (T).",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false,
+     "p7": false,
+     "p8": true
+    }
+   },
+   "f2": {
+    "text": "Härtung: Firewall deaktivieren, weil die Hardwarefirewall reicht (O), Gastkonto aktivieren zur Trennung der Benutzer (T), RDP für alle freigeben für schnelle Wartung (T), automatische Updates abschalten wegen Stabilität (O).",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false,
+     "p7": false,
+     "p8": false
+    }
+   },
+   "w1": {
+    "text": "Härtung Patch Firewall Port Dienst GPO Least Privilege Admin Konto Virenscanner Richtlinie Dokumentation Schulung technisch organisatorisch",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false,
+     "p7": false,
+     "p8": false
+    }
+   }
+  },
+  "M06-543": {
+   "r1": {
+    "text": "RPO beschreibt den maximal tolerierbaren Datenverlust, gemessen als Zeitspanne zwischen letzter Sicherung und Ausfall. RTO ist die maximal zulässige Zeit bis zur Wiederherstellung des Betriebs. \"Höchstens Daten der letzten Stunde\" = RPO 1 h, \"innerhalb von vier Stunden verfügbar\" = RTO 4 h.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "r2": {
+    "text": "RPO sagt wie viel an Daten höchstens weg sein darf, also wie alt die letzte Sicherung sein kann. RTO sagt wie lange es dauern darf bis alles wieder läuft. Die eine Stunde gehört zu RPO, die vier Stunden zu RTO.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "r3": {
+    "text": "RPO: max. Datenverlust (Zeit) -> 1 Stunde\nRTO: max. Ausfall-/Wiederanlaufzeit -> 4 Stunden",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "h1": {
+    "text": "RPO ist die Zeit, in der das System wieder laufen muss, und RTO auch eine Zeit für die Daten. Die eine Stunde ist RPO, weil man nur Daten von einer Stunde verlieren darf. Die vier Stunden sind RTO.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "f1": {
+    "text": "Das Recovery Point Objective ist der Zeitpunkt, bis zu dem die Systeme wieder verfügbar sein müssen, das Recovery Time Objective ist der maximal tolerierbare Datenverlust in Zeit. Daher: eine Stunde Datenverlust = RTO, vier Stunden Verfügbarkeit = RPO.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f2": {
+    "text": "RPO gibt an, wie lange die Wiederherstellung vom Recovery Point dauern darf, also 1 Stunde für das Einspielen der Daten. RTO beschreibt das Backupintervall, hier muss alle vier Stunden gesichert werden.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "w1": {
+    "text": "RPO RTO Backup Datenverlust Wiederanlaufzeit Katastrophenfall Intervall USV Restore Notfallplan Verfügbarkeit Stunde",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   }
+  },
+  "M06-546": {
+   "r1": {
+    "text": "Ausfallsicherheit: RAID 5 verkraftet genau eine Platte, RAID 10 mindestens eine, bis zu zwei in verschiedenen Spiegelpaaren. Schreibleistung: RAID 10 höher, da RAID 5 Paritätsberechnung (Write Penalty 4 statt 2) hat. Rebuild: RAID 10 schneller, nur Spiegel kopieren; RAID 5 muss aus Daten und Parität aller Platten rekonstruieren.",
+    "gesamt": "voll"
+   },
+   "r2": {
+    "text": "Beim RAID 5 darf nur eine Platte kaputtgehen, beim RAID 10 auch mal zwei, wenn es nicht das gleiche Paar ist. Schreiben geht bei 10 schneller weil nichts extra ausgerechnet werden muss. Reparieren geht bei 10 auch schneller, man kopiert einfach die Zwillingsplatte.",
+    "gesamt": "voll"
+   },
+   "r3": {
+    "text": "Ausfall: R5 1 Platte / R10 bis 2 (je Spiegel 1)\nSchreiben: R5 langsam (Parität) / R10 schnell\nRebuild: R5 lang / R10 kurz",
+    "gesamt": "voll"
+   },
+   "h1": {
+    "text": "RAID 5 kann eine Festplatte verlieren, RAID 10 bis zu zwei. RAID 5 hat dafür mehr Speicherplatz, nämlich 12 TB statt 8 TB. Beim Schreiben ist RAID 5 schneller.",
+    "gesamt": "teilweise"
+   },
+   "f1": {
+    "text": "RAID 5 ist ausfallsicherer, da die verteilte Parität zwei Plattenausfälle kompensiert, RAID 10 nur einen. Die Schreibleistung ist bei RAID 5 höher durch Striping mit Parität. Der Rebuild dauert bei RAID 10 länger, weil gespiegelt werden muss.",
+    "gesamt": "keine"
+   },
+   "f2": {
+    "text": "RAID 10 verträgt beliebige zwei Plattenausfälle und ist damit immer sicher. Dafür ist die Schreibleistung schlechter, weil jeder Block doppelt geschrieben und zusätzlich Parität berechnet wird. Der Rebuild ist bei RAID 5 schneller, weil die Parität schon vorliegt.",
+    "gesamt": "keine"
+   },
+   "w1": {
+    "text": "RAID 5 RAID 10 Parität Spiegelung Striping Rebuild Write Penalty Hot Spare Ausfall Kapazität Controller",
+    "gesamt": "keine"
+   }
+  },
+  "M07-044": {
+   "r1": {
+    "text": "Selbstlernphase (E-Learning/LMS, zeitlich flexibel): Grundlagen, Oberfläche, Standardabläufe per Videos und Quiz. Präsenzphase (kleine Gruppen je Schicht und Standort): praktische Übungen an Testsystem, Sonderfälle, Fragen. Multiplikatoren je Standort und Schicht werden zuerst intensiv geschult, moderieren die Übungen, sind erste Ansprechpartner und melden Probleme zurück.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true,
+     "p6": true,
+     "p7": false
+    }
+   },
+   "r2": {
+    "text": "Zuerst guckt jeder wann er Zeit hat kurze Videos zu den Grundsachen am PC. Danach trifft man sich in kleinen Gruppen und übt echte Fälle und fragt nach. Ein paar Kollegen aus jeder Schicht lernen es vorher besonders gut und helfen dann den anderen im Alltag.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true,
+     "p6": true,
+     "p7": false
+    }
+   },
+   "r3": {
+    "text": "Selbstlernen: Login, Oberfläche, Grundfunktionen, Videos, Quiz\nPräsenz: Praxisübungen, Sonderfälle, Fragen, Kleingruppen je Schicht\nMultiplikatoren: vorab geschult, geben Wissen weiter, 1st-Level vor Ort",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true,
+     "p6": true,
+     "p7": false
+    }
+   },
+   "h1": {
+    "text": "In der Selbstlernphase schauen die Mitarbeiter Videos zu den Grundlagen der Software. In der Präsenzphase wird dann in Gruppen geübt. So müssen nicht alle gleichzeitig da sein.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false,
+     "p5": false,
+     "p6": false,
+     "p7": false
+    }
+   },
+   "f1": {
+    "text": "Selbstlernphase: komplexe Sonderfälle und praktische Übungen, da jeder in Ruhe probieren kann. Präsenzphase: Vermittlung der Theorie per Frontalvortrag. Multiplikatoren vervielfältigen die Lizenzen und Schulungsunterlagen für die Standorte.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false,
+     "p7": false
+    }
+   },
+   "f2": {
+    "text": "Blended Learning bedeutet, dass alle 300 parallel an einem Webinar teilnehmen (Selbstlernphase) und danach Handbücher zu Hause lesen (Präsenzphase). Multiplikatoren sind externe Trainer, die am Ende die Prüfung abnehmen und die Teilnahme kontrollieren.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false,
+     "p7": false
+    }
+   },
+   "w1": {
+    "text": "Blended Learning E-Learning Präsenz LMS Multiplikator Key User Schichtbetrieb Videos Übungen Standorte Testsystem Rollout",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false,
+     "p7": false
+    }
+   }
+  },
+  "M07-051": {
+   "r1": {
+    "text": "Eine Häufung von Bedienfehlern nach drei Wochen belegt noch keine mangelhafte Schulung; das ist in der Einführungsphase typisch (Vergessenskurve). Vorgehen: Tickets auswerten und clustern, Schulungsnachweis und Teilnahme prüfen, gezielte Nachschulung, Kurzanleitungen, Key User benennen, Ergebnisse mit der Geschäftsführung sachlich besprechen und Kosten gemäß Vertrag klären.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": true,
+     "p4": true,
+     "p5": true,
+     "p6": false
+    }
+   },
+   "r2": {
+    "text": "Dass Fehler passieren ist am Anfang normal, man vergisst viel wieder. Man sollte nicht gleich streiten, sondern schauen welche Fehler immer wieder kommen, ob alle bei der Einweisung dabei waren, und dann genau dazu nochmal kurz üben und Spickzettel verteilen.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": false,
+     "p4": true,
+     "p5": true,
+     "p6": false
+    }
+   },
+   "r3": {
+    "text": "- Vorwurf nicht automatisch berechtigt\n- Störungen analysieren\n- Teilnahme/Protokoll prüfen\n- Nachschulung gezielt\n- Kurzanleitung, Key User\n- Gespräch mit GF",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": true,
+     "p4": true,
+     "p5": true,
+     "p6": false
+    }
+   },
+   "h1": {
+    "text": "Das Systemhaus sollte eine Nachschulung anbieten, damit die Bedienfehler weniger werden. Außerdem kann man eine Anleitung verteilen.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": true,
+     "p6": false
+    }
+   },
+   "f1": {
+    "text": "Die Geschäftsführung hat recht: Treten Bedienfehler auf, liegt automatisch ein Sachmangel der Schulung nach Werkvertragsrecht vor. Das Systemhaus muss kostenlos die gesamte Schulung wiederholen und Schadensersatz leisten, eine Analyse ist nicht nötig.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false
+    }
+   },
+   "f2": {
+    "text": "Die Einweisung wurde abgenommen und das System läuft, damit sind Bedienfehler allein Sache des Kunden. Das Systemhaus sollte den Vorwurf schriftlich zurückweisen, die Störungsmeldungen als Fehlbedienung schließen und keine Nachschulung anbieten.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false
+    }
+   },
+   "w1": {
+    "text": "Schulung Bedienfehler Störungsmeldung Ticketanalyse Key User Nachschulung Abnahme Akzeptanz Dokumentation Vertrag Geschäftsführung",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false
+    }
+   }
+  },
+  "M07-112": {
+   "r1": {
+    "text": "Ein Multiplikator ist eine Person, die im Change-Prozess früh eingebunden und geschult wird und anschließend Wissen und Akzeptanz an Kolleginnen und Kollegen weitergibt. Er dient als Ansprechpartner, baut Widerstände ab und meldet Rückmeldungen an das Projektteam.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": false,
+     "p4": true,
+     "p5": false
+    }
+   },
+   "r2": {
+    "text": "Jemand aus der Belegschaft, der bei einer Neuerung zuerst alles gelernt bekommt und es dann den anderen erklärt. Er macht den Kollegen Mut und hört sich an, was sie stört.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": false,
+     "p4": true,
+     "p5": false
+    }
+   },
+   "r3": {
+    "text": "- früh geschulter Mitarbeiter\n- gibt Wissen weiter\n- fördert Akzeptanz, Vorbild\n- Ansprechpartner, Feedback",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": false,
+     "p4": true,
+     "p5": false
+    }
+   },
+   "h1": {
+    "text": "Ein Multiplikator ist ein Mitarbeiter, der besonders gut mit der neuen Software umgehen kann und sie deshalb bedient.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f1": {
+    "text": "Ein Multiplikator ist der externe Change Manager, der per Weisungsbefugnis die Veränderung durchsetzt, Widerstände sanktioniert und so den Effekt der Maßnahme vervielfacht.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f2": {
+    "text": "Als Multiplikator bezeichnet man im Change Management den Faktor, mit dem sich der Widerstand in der Belegschaft vervielfacht. Er wird in der Unfreezing-Phase berechnet, um den Schulungsaufwand zu bestimmen.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "w1": {
+    "text": "Multiplikator Change Management Akzeptanz Key User Wissenstransfer Widerstand Kommunikation Schulung Lewin Veränderung",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   }
+  },
+  "M07-403": {
+   "r1": {
+    "text": "Nein. Nach § 49 Abs. 1 HGB ermächtigt die Prokura zu allen Geschäften, die der Betrieb eines Handelsgewerbes mit sich bringt. Nach § 49 Abs. 2 darf der Prokurist Grundstücke jedoch nur veräußern oder belasten, wenn ihm diese Befugnis besonders erteilt ist. Ohne sie ist der Verkauf schwebend unwirksam, bis die eG genehmigt.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "r2": {
+    "text": "Nein, das geht so nicht. Ein Prokurist darf zwar fast alles für die Firma machen, aber Grundstücke verkaufen darf er nur wenn man ihm das extra erlaubt hat. Hat man nicht, also gilt der Verkauf erstmal nicht, außer die Genossenschaft sagt nachträglich ja.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "r3": {
+    "text": "- nicht wirksam (schwebend)\n- § 49 II HGB: Grundstücksveräußerung nur mit besonderer Befugnis\n- fehlt hier\n- Genehmigung möglich",
+    "gesamt": "voll",
+    "kp": {
+     "p1": false,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "h1": {
+    "text": "Das Geschäft ist nicht wirksam, weil ein Prokurist laut § 49 HGB nur gewöhnliche Geschäfte des eigenen Handelsgewerbes abschließen darf und so ein großes Geschäft nicht dazu gehört.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": true
+    }
+   },
+   "f1": {
+    "text": "Ja, das Geschäft ist wirksam. Nach § 49 HGB umfasst die Prokura alle gerichtlichen und außergerichtlichen Geschäfte, und Beschränkungen sind gegenüber Dritten nach § 50 unwirksam. Der Investor darf daher auf die Verfügung vertrauen.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f2": {
+    "text": "Nein, denn nach § 49 Abs. 2 HGB darf ein Prokurist Grundstücke weder kaufen noch verkaufen noch belasten, auch nicht mit besonderer Befugnis. Das bleibt allein dem Vorstand vorbehalten, das Geschäft ist von Anfang an nichtig.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "w1": {
+    "text": "Prokura § 49 HGB Grundstück Veräußerung Belastung besondere Befugnis Handelsgewerbe Vollmacht eG Vorstand Außenverhältnis",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   }
+  },
+  "M07-604": {
+   "r1": {
+    "text": "Leistungen: definierte SLAs (Reaktions- und Wiederherstellungszeiten), Patchmanagement, Monitoring, Helpdesk, Backup-Kontrolle, Reporting, Laufzeit und Vergütung. Vorteile: planbare wiederkehrende Einnahmen, bessere Ressourcenplanung, Kundenbindung, Chancen für Folgeaufträge und weniger Notfalleinsätze durch proaktive Wartung.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false,
+     "p5": true,
+     "p6": true,
+     "p7": true
+    }
+   },
+   "r2": {
+    "text": "Drin sein sollte: Updates einspielen, Hilfe per Telefon, regelmäßig schauen ob alles läuft und wie schnell man bei Problemen kommt. Für uns gut weil jeden Monat sicher Geld reinkommt, der Kunde bleibt bei uns und wir können die Arbeit besser einteilen.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false,
+     "p5": true,
+     "p6": true,
+     "p7": true
+    }
+   },
+   "r3": {
+    "text": "Leistungen: Updates, Support/Hotline, Monitoring, Reaktionszeit, Hardwaretausch\nVorteile: regelmäßiger Umsatz, Kundenbindung, Planbarkeit, Zusatzgeschäft",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": false,
+     "p4": true,
+     "p5": true,
+     "p6": true,
+     "p7": true
+    }
+   },
+   "h1": {
+    "text": "Der Vertrag sollte Updates, einen Support und feste Reaktionszeiten enthalten. Der Vorteil ist, dass der Kunde immer ein funktionierendes und sicheres System hat und weniger Ausfälle hat.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false,
+     "p7": false
+    }
+   },
+   "f1": {
+    "text": "Der Wartungsvertrag ist ein Werkvertrag, in dem ein Erfolg, nämlich 100 % Verfügbarkeit, garantiert wird. Er enthält die kostenlose Gewährleistung für die Migration. Wirtschaftlich lohnt er sich, weil die Einnahmen nur im Störungsfall nach Aufwand anfallen und damit keine Fixkosten entstehen.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false,
+     "p7": false
+    }
+   },
+   "f2": {
+    "text": "Enthalten sein sollte die gesetzliche Gewährleistung als kostenpflichtige Zusatzleistung sowie eine Migration auf neue Versionen ohne Berechnung und ohne Fristen. Vorteil: höhere variable Kosten und damit mehr Deckungsbeitrag, außerdem entfällt die Haftung.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false,
+     "p7": false
+    }
+   },
+   "w1": {
+    "text": "SLA Reaktionszeit Monitoring Patchmanagement Support Wartungsvertrag Kundenbindung Umsatz Planbarkeit Laufzeit Vergütung Helpdesk",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false,
+     "p7": false
+    }
+   }
+  },
+  "M07-966": {
+   "r1": {
+    "text": "Die Deckelung greift nicht, da 480 € (8 × 60 €) unter dem Höchstbetrag von 1.000 € liegen. Rechnerisch 1.000 / 60 = 16,67, somit wird der Deckel ab dem 17. Verzugstag wirksam. Bewertung: Das Risiko ist auf 5 % begrenzt und kalkulierbar, schmälert aber die Marge; ab Tag 17 wächst die Strafe nicht weiter.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true
+    }
+   },
+   "r2": {
+    "text": "Nein, noch nicht, weil 480 Euro weniger als 1000 sind. Pro Tag sind es 60 Euro, nach 16 Tagen wären es 960, am 17. Tag wäre man drüber und zahlt dann nur 1000. Für die Firma ist das okay, weil es eine Obergrenze gibt und sie weiß was schlimmstenfalls passiert.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true
+    }
+   },
+   "r3": {
+    "text": "- 60 €/Tag, 480 < 1000 -> kein Deckel\n- greift ab 17. Tag\n- gut: Risiko max. 1000 €\n- schlecht: Gewinn sinkt, Druck",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true
+    }
+   },
+   "h1": {
+    "text": "Die Deckelung greift nicht, weil 480 € kleiner als 1.000 € sind. Die Strafe ist für die Wittensee schlecht, weil sie Geld bezahlen muss.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": false
+    }
+   },
+   "f1": {
+    "text": "Die Deckelung greift nicht. Sie würde erst ab dem 16. Verzugstag greifen, da 1.000 / 60 abgerundet 16 ergibt. Aus Sicht von Wittensee ist die Konventionalstrafe vorteilhaft, weil sie als Schadensersatz steuerlich den Umsatz erhöht.",
+    "gesamt": "teilweise",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": false
+    }
+   },
+   "f2": {
+    "text": "Die Deckelung greift bereits, da 0,3 % × 8 = 2,4 % je Werktag über dem Verzugssatz liegen. Ab dem 5. Tag ist die 5-%-Grenze erreicht. Für Wittensee ist die Strafe unkritisch, da sie nur bei Vorsatz fällig wird.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false
+    }
+   },
+   "w1": {
+    "text": "Konventionalstrafe Verzug Werktag Deckelung Auftragssumme Höchstbetrag Risiko Marge Liefertermin Kalkulation Vertragsstrafe",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false
+    }
+   }
+  },
+  "M08-336": {
+   "r1": {
+    "text": "Die Firma unterliegt dem Grundsatz der Firmenwahrheit (§ 18 Abs. 2 HGB): Sie darf keine irreführenden Angaben enthalten. Der Zusatz \"AG\" täuscht eine Aktiengesellschaft mit 50.000 € Grundkapital und entsprechender Organstruktur vor. Der Rechtsformzusatz muss der tatsächlichen Rechtsform entsprechen.",
+    "gesamt": "voll"
+   },
+   "r2": {
+    "text": "Weil AG heißt, dass die Firma eine Aktiengesellschaft ist. Das ist sie aber nicht. Geschäftspartner würden getäuscht und denken da steckt viel mehr Geld und eine andere Haftung dahinter. Der Name darf nicht lügen, auch wenn er besser klingt.",
+    "gesamt": "voll"
+   },
+   "r3": {
+    "text": "- Firmenwahrheit\n- Irreführungsverbot\n- Zusatz AG nur für echte AG\n- Täuschung über Rechtsform/Haftung",
+    "gesamt": "voll"
+   },
+   "h1": {
+    "text": "Der Name ist nicht erlaubt, weil es wahrscheinlich schon eine andere Firma mit Stahl im Namen gibt und sich die Firma unterscheiden muss. Außerdem klingt AG zu groß.",
+    "gesamt": "keine"
+   },
+   "f1": {
+    "text": "Das verstößt gegen den Grundsatz der Firmenbeständigkeit: Eine einmal eingetragene Firma darf nie geändert oder ergänzt werden. Die Rechtsform AG wäre davon unabhängig frei wählbar, solange der Name unterscheidungskräftig ist.",
+    "gesamt": "keine"
+   },
+   "f2": {
+    "text": "Die Firmenwahrheit verbietet den Zusatz \"Stahl\" bei einem Metallunternehmen. Der Zusatz AG ist hingegen zulässig, da jedes im Handelsregister eingetragene Unternehmen mit ausreichendem Kapital ihn als Werbezusatz führen darf.",
+    "gesamt": "keine"
+   },
+   "w1": {
+    "text": "Firma Firmenwahrheit Rechtsformzusatz AG Handelsregister Irreführung § 18 HGB Aktiengesellschaft Täuschung Grundkapital",
+    "gesamt": "keine"
+   }
+  },
+  "M08-339": {
+   "r1": {
+    "text": "Der e.K. ist Einzelunternehmer; zwischen Unternehmen und Inhaber besteht keine rechtliche Trennung, es gibt keine juristische Person. Deshalb haftet Max Mustermann persönlich, unbeschränkt und unmittelbar mit seinem gesamten Geschäfts- und Privatvermögen für alle Verbindlichkeiten.",
+    "gesamt": "voll"
+   },
+   "r2": {
+    "text": "Weil die Firma und er selbst rechtlich dasselbe sind. Wenn das Geschäft Schulden hat, sind das seine Schulden. Er muss dann mit allem bezahlen was ihm gehört, auch mit privatem Geld, Auto oder Haus, nicht nur mit den Sachen vom Betrieb.",
+    "gesamt": "voll"
+   },
+   "r3": {
+    "text": "- keine eigene juristische Person\n- Inhaber = Schuldner\n- unbeschränkte Haftung\n- Geschäfts- + Privatvermögen",
+    "gesamt": "voll"
+   },
+   "h1": {
+    "text": "Max Mustermann haftet als eingetragener Kaufmann selbst für seine Firma, und zwar mit dem Geschäftsvermögen, das er im Handelsregister angemeldet hat.",
+    "gesamt": "teilweise"
+   },
+   "f1": {
+    "text": "Durch den Zusatz e.K. ist die Haftung auf das Betriebsvermögen beschränkt. Der Kaufmann haftet, weil er im Handelsregister steht, sein Privatvermögen ist durch die Eintragung geschützt.",
+    "gesamt": "keine"
+   },
+   "f2": {
+    "text": "Als e.K. haftet Max Mustermann nur subsidiär mit dem Privatvermögen, nachdem die juristische Person \"Firma\" erfolglos verklagt wurde. Zunächst ist nur die Einlage von 25.000 € betroffen.",
+    "gesamt": "keine"
+   },
+   "w1": {
+    "text": "e.K. Einzelkaufmann Haftung unbeschränkt Privatvermögen Geschäftsvermögen Handelsregister HGB Firma Gläubiger persönlich",
+    "gesamt": "keine"
+   }
+  },
+  "M08-345": {
+   "r1": {
+    "text": "Empfehlung: kooperativer bzw. delegativer Führungsstil (Management by Objectives). Begründung: Die Ingenieure haben hohen Reifegrad und Fachkompetenz und sollen selbstständig entwickeln. Eigenverantwortung und Entscheidungsspielraum fördern Motivation und Kreativität; der Leiter gibt Ziele vor und unterstützt bei Bedarf.",
+    "gesamt": "voll"
+   },
+   "r2": {
+    "text": "Ich würde sie viel selbst machen lassen und nur sagen, was am Ende rauskommen soll. Die kennen sich gut aus, und wenn man ihnen ständig reinredet, haben sie keine Lust mehr und kommen nicht auf neue Ideen. Der Chef ist da, wenn sie ihn brauchen.",
+    "gesamt": "voll"
+   },
+   "r3": {
+    "text": "- kooperativ / delegativ\n- erfahrene MA, hohe Kompetenz\n- selbstständiges Arbeiten\n- Motivation, Kreativität\n- Ziele statt Anweisungen",
+    "gesamt": "voll"
+   },
+   "h1": {
+    "text": "Ich empfehle den kooperativen Führungsstil, weil er am modernsten ist und in den meisten Firmen gut funktioniert.",
+    "gesamt": "teilweise"
+   },
+   "f1": {
+    "text": "Empfohlen wird der autoritäre Führungsstil, da erfahrene Ingenieure klare Vorgaben benötigen, um kreativ zu sein. Entscheidungen werden schnell getroffen und die Eigenverantwortung wird durch enge Kontrolle gestärkt.",
+    "gesamt": "keine"
+   },
+   "f2": {
+    "text": "Am besten ist der Laissez-faire-Stil, weil der Vorgesetzte dabei gemeinsam mit dem Team entscheidet, regelmäßig Feedback gibt und Ziele vereinbart. So werden unerfahrene Mitarbeiter eng begleitet.",
+    "gesamt": "keine"
+   },
+   "w1": {
+    "text": "Führungsstil kooperativ autoritär delegativ laissez-faire Motivation Eigenverantwortung Kompetenz Ziele Reifegrad Team Kreativität",
+    "gesamt": "keine"
+   }
+  },
+  "M08-604": {
+   "r1": {
+    "text": "Eine ordentliche Kündigung durch den Betrieb ist nach der Probezeit ausgeschlossen (§ 22 BBiG); möglich ist nur die fristlose Kündigung aus wichtigem Grund, schriftlich mit Begründung, binnen zwei Wochen nach Kenntnis. Vorher ist in der Regel eine Abmahnung nötig; so kurz vor Ende sind die Anforderungen sehr hoch. Betriebsrat/JAV anhören. Azubi: Schlichtungsausschuss bzw. Arbeitsgericht, Stellungnahme, Zeugnis.",
+    "gesamt": "voll"
+   },
+   "r2": {
+    "text": "So einfach geht das nicht. Nach der Probezeit kann man Azubis nur noch aus einem sehr schweren Grund rauswerfen, und kurz vor Schluss erst recht kaum. Erst muss man ihn schriftlich verwarnen und mit ihm reden. Wenn doch gekündigt wird, muss das auf Papier mit Grund sein und der Azubi kann sich dagegen wehren, z.B. bei der Kammer.",
+    "gesamt": "voll"
+   },
+   "r3": {
+    "text": "- ordentliche Kü. nein\n- nur fristlos aus wichtigem Grund\n- vorher Abmahnung\n- schriftlich + Gründe, 2 Wochen\n- BR anhören\n- Azubi: Schlichtung IHK, Klage",
+    "gesamt": "voll"
+   },
+   "h1": {
+    "text": "Der Betrieb darf erst kündigen, wenn er vorher abgemahnt hat. Die Kündigung muss schriftlich sein. Der Azubi kann dagegen klagen.",
+    "gesamt": "teilweise"
+   },
+   "f1": {
+    "text": "Ja, der Betrieb kann ordentlich mit vier Wochen Frist kündigen, da verhaltensbedingte Gründe vorliegen. Eine Abmahnung ist bei Azubis entbehrlich, die Kündigung kann auch mündlich erfolgen. Der Azubi hat lediglich Anspruch auf ein Zeugnis.",
+    "gesamt": "keine"
+   },
+   "f2": {
+    "text": "Nein, während der gesamten Ausbildung ist jede Kündigung durch den Betrieb nach § 22 BBiG ausgeschlossen, auch fristlos. Der Betrieb kann nur die Zulassung zur Abschlussprüfung verweigern. Der Azubi muss daher nichts unternehmen.",
+    "gesamt": "keine"
+   },
+   "w1": {
+    "text": "Kündigung Abmahnung BBiG § 22 wichtiger Grund fristlos Probezeit Schriftform Betriebsrat JAV Schlichtungsausschuss IHK Arbeitsgericht",
+    "gesamt": "keine"
+   }
+  },
+  "M08-614": {
+   "r1": {
+    "text": "Tarifautonomie (Art. 9 Abs. 3 GG) ist das Recht der Tarifparteien, Arbeitsbedingungen und Entgelte ohne staatliche Eingriffe in Tarifverträgen zu regeln. Friedenspflicht bedeutet, dass während der Laufzeit über die geregelten Gegenstände keine Arbeitskampfmaßnahmen zulässig sind. Zusammenhang: Die autonom geschlossenen Verträge schaffen für ihre Dauer verbindlichen Arbeitsfrieden.",
+    "gesamt": "voll"
+   },
+   "r2": {
+    "text": "Tarifautonomie heißt, Gewerkschaft und Arbeitgeber machen Löhne und so unter sich aus und der Staat mischt sich nicht ein. Friedenspflicht heißt, solange der Vertrag läuft, wird dafür nicht gestreikt. Sie dürfen also selber verhandeln, müssen sich dann aber auch an das Ergebnis halten.",
+    "gesamt": "voll"
+   },
+   "r3": {
+    "text": "Tarifautonomie: Tarifparteien verhandeln frei, ohne Staat (Art. 9 GG)\nFriedenspflicht: kein Streik/Aussperrung während Laufzeit\nZshg: Vertrag -> Planungssicherheit, Arbeitskampf erst nach Ablauf",
+    "gesamt": "voll"
+   },
+   "h1": {
+    "text": "Tarifautonomie bedeutet, dass Gewerkschaften und Arbeitgeber ohne den Staat über Löhne verhandeln können. Friedenspflicht bedeutet, dass man sich bei den Verhandlungen höflich und friedlich verhalten muss.",
+    "gesamt": "teilweise"
+   },
+   "f1": {
+    "text": "Tarifautonomie ist das Recht des Staates, Tarifverträge unabhängig von Gewerkschaften festzulegen. Die Friedenspflicht verbietet Streiks grundsätzlich auch nach Ablauf des Vertrags, bis der Gesetzgeber neue Löhne beschlossen hat.",
+    "gesamt": "keine"
+   },
+   "f2": {
+    "text": "Tarifautonomie bedeutet, dass Betriebsrat und Arbeitgeber eigenständig Tarife aushandeln. Die Friedenspflicht endet, sobald Verhandlungen beginnen, weshalb während der Laufzeit jederzeit Warnstreiks möglich sind. Beide Begriffe hängen über das BetrVG zusammen.",
+    "gesamt": "keine"
+   },
+   "w1": {
+    "text": "Tarifautonomie Friedenspflicht Gewerkschaft Arbeitgeberverband Tarifvertrag Streik Aussperrung Laufzeit Art. 9 Grundgesetz Schlichtung Arbeitskampf",
+    "gesamt": "keine"
+   }
+  }
+ }
+}

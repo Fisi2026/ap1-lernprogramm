@@ -1,0 +1,1774 @@
+{
+ "M07-115": {
+  "blind": "Termin: 1 Woche Verzug (verspätete Kundenanforderungen); Kosten: 2.000 EUR unter Plan (z. B. weniger Aufwand/günstigerer Einkauf). Gesamt: Kostenziel erreicht, Terminziel verfehlt, Ursache extern, überwiegend erfolgreich.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Erste Abweichung: Der Termin wurde um eine Woche überschritten, weil der Kunde seine Anforderungen zu spät geliefert hat. Zweite Abweichung: Die Kosten lagen 2.000 EUR unter Plan, vermutlich weil weniger Arbeitsstunden nötig waren als geschätzt. Insgesamt ist das Projekt überwiegend erfolgreich: Das Budget wurde eingehalten und die Verzögerung hat der Kunde verursacht.",
+    "a": "Erste Abweichung: Der Termin wurde um eine Woche überschriten, weil der Kunde seine Anfroderungen zu spät geliefert hat. Zweite Abweichung: Die Kosten lagen 2.000 EUR unter Plan, vermutlich weil weniger Arbeitsstunden nötig waren als geschätzt. insgesamt ist das Projekt überwiegend erfolgreich: Das Budget wurde eingehalten und die Verzögerung hat der Kunde verursacht",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Zeit: 7 statt 6 Wochen, also 1 Woche länger. Grund waren die verspäteten Anforderungen vom Kunden. Kosten: 48.000 statt 50.000 EUR, also 4 % günstiger, z. B. durch bessere Einkaufskonditionen bei der Hardware. Bewertung: gemischt bis gut, das Terminziel wurde verfehlt, aber nicht durch eigenes Verschulden, und das Kostenziel wurde sogar unterschritten.",
+    "a": "Zeit: 7 statt 6 Wochen, also 1 Woche länger. Grund waren die verspäteten Anforderungen vom Kunden. Kosten: 48.000 statt 50.000 EUR, also 4 % günstiger, z. B. durch bessere Einkaufskonditonen bei der Hardwear. Bewertung: gemischt bis gut, das Terminziel wurde verfehlt, aber nicht durch eigenes Verschulden, und das Kostenziel wurde sogar unterschriten.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Also Timing war nix, eine Woche drüber, weil Kunde hat Requirements zu spät rübergeschickt. Budget dafür 2k weniger verbraucht, wahrscheinlich Leute weniger Stunden gebraucht als gedacht. Gesamt so: eigentlich ganz okay Projekt, Geld top, Zeit nicht gehalten aber nicht unsere Schuld.",
+    "punkte": 0.83
+   },
+   {
+    "art": "aehnlich",
+    "a": "Abweichung 1: eine Woche Verzug wegen später Anforderungen des Kunden. Abweichung 2: 2.000 EUR Mehrkosten, weil das Projekt länger gedauert hat. Bewertung: Das Projekt ist gescheitert, da Zeit und Budget nicht eingehalten wurden.",
+    "warum": "Die Kosten lagen 2.000 EUR unter Plan und nicht darüber, daher ist auch die Bewertung falsch.",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": "Es gab eine Zeitabweichung von einer Woche und eine Kostenabweichung von 2.000 EUR. Ursache für beides kann vieles sein. Das Projekt war insgesamt erfolgreich, weil alles wie geplant lief.",
+    "warum": "Es werden keine konkreten Ursachen genannt und die Behauptung, alles sei nach Plan gelaufen, widerspricht der Verzögerung.",
+    "punkte": 0.33
+   }
+  ],
+  "grund": ""
+ },
+ "M07-215": {
+  "blind": "Aliud: es wird eine andere als die vereinbarte Sache geliefert (z. B. Drucker statt Monitor). Schlechtleistung: richtige Sache, aber mangelhafte Beschaffenheit. Rechtlich beides Sachmangel.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Bei einer Falschlieferung (aliud) wird eine ganz andere Sache geliefert als bestellt, z. B. ein Drucker statt eines Monitors. Bei der Schlechtleistung kommt zwar die richtige Sache an, aber sie hat einen Fehler, z. B. der Monitor hat ein gesprungenes Display.",
+    "a": "Bei einer Falschliefrung (aliud) wird eine ganz andere Sache geliefert als bestellt, z. B. ein Drucker statt eines Monitors. Bei der Schlechtleistung kommt zwar die richtige Sache an, aber sie hat einen Feler, z. B. der Monitor hat ein gesprungenes Dispaly.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Aliud heißt, der Verkäufer liefert etwas anderes als vereinbart (anderes Modell oder andere Ware). Davon abzugrenzen ist die Schlechtleistung: Hier stimmt der Liefergegenstand, nur die Qualität oder Beschaffenheit ist mangelhaft. Rechtlich gelten beide als Sachmangel.",
+    "a": "Aliud heisst, der Verkäufer liefert etwas anderes als vereinbart (anderes Modell oder andere Ware). Davon abzugrenzen ist die Schlechtleistung: Hier stimmt der Liefergegenstand, nur die Qualtät oder Beschaffenheit ist mangelhaft. Rechtlich gelten beide als Sachmangel",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Falschlieferung ist wenn komplett das falsche Zeug kommt, Switch bestellt, Router gekriegt. Schlechtleistung dagegen: schon der richtige Switch, aber halt defekt oder Ports tot.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "Eine Falschlieferung (aliud) liegt vor, wenn die bestellte Ware beschädigt ankommt. Bei der Schlechtleistung wird dagegen eine andere Ware als bestellt geliefert.",
+    "warum": "Die beiden Begriffe sind vertauscht.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Aliud bedeutet, dass zu wenig geliefert wird, z. B. 8 statt 10 PCs. Schlechtleistung heißt, dass die PCs defekt sind.",
+    "warum": "Eine zu geringe Menge ist eine Minderlieferung und keine Falschlieferung.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Vertauschte Begriffe: bekannte Grenze (Z310). „das falsche Zeug“ versucht und verworfen, weil auch „das falsche Datum“ zählte."
+ },
+ "M07-224": {
+  "blind": "ausdrückliche; konkludente (stillschweigende); fiktive Abnahme.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "ausdrückliche",
+     "konkludente",
+     "fiktive"
+    ],
+    "a": [
+     "ausdrükliche",
+     "konkuldente",
+     "fiktive"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "förmliche",
+     "stillschweigende",
+     "fingierte"
+    ],
+    "a": [
+     "förmlich",
+     "stilschweigende",
+     "fingirte"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "ganz offizielle, förmliche",
+     "schlüssige (also durch Verhalten)",
+     "fiktive (die sogenannte Abnahmefiktion)"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "förmliche",
+     "fiktive",
+     "konkludente"
+    ],
+    "warum": "Zweite und dritte Abnahmeart sind vertauscht.",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "ausdrückliche",
+     "konkludente",
+     "stillschweigende"
+    ],
+    "warum": "Bei Fristablauf heißt es fiktive Abnahme, stillschweigend bezeichnet die konkludente.",
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Der Prüfling setzt Erklärungen in Klammern in die Lücken; die Wörter „förmliche“, „schlüssige“ und „fiktive“ allein zählen."
+ },
+ "M07-302": {
+  "blind": "Mietvertrag (§ 535 BGB): Überlassung der VMs zum Gebrauch auf Zeit gegen monatliches Entgelt; 99,5 % beschreibt die Gebrauchstauglichkeit; kein Werkerfolg.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Es handelt sich um einen Mietvertrag. Der Anbieter überlässt die VMs auf Zeit zum Gebrauch und bekommt dafür eine monatliche Gebühr. Die Verfügbarkeit von 99,5 % beschreibt, dass die Mietsache nutzbar sein muss.",
+    "a": "Es handelt sich um einen Mietvetrag. Der Anbieter überlässt die VMs auf Zeit zum Gebrauch und bekommt dafür eine monatliche Gebür. Die Verfügbarkeit von 99,5 % beschreibt, das die Mietsache nutzbar sein muss.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Mietvertrag nach § 535 BGB: Die Hehlingen GmbH darf die virtuellen Maschinen dauerhaft während der Laufzeit nutzen und zahlt monatlich 2.000 EUR. Es wird kein bestimmtes Werk hergestellt, sondern Infrastruktur bereitgestellt.",
+    "a": "Mietvertrag nach § 535 BGB: die Hehlingen GmbH darf die virtuelen Maschinen dauerhaft während der Laufzeit nutzen und zahlt monatlich 2.000 EUR. Es wird kein bestimtes Werk hergestellt, sondern Infrastrucktur bereitgestellt",
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "holprig",
+    "a": "Ist ne Miete. Weil die Firma die VMs quasi nur benutzt und monatlich Geld abdrückt, gehören ihr ja nicht, as a Service halt. Anbieter muss gucken dass die zu 99,5 laufen, sonst Mietsache mangelhaft.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Es ist ein Werkvertrag, weil der Anbieter mit der Verfügbarkeit von 99,5 % einen bestimmten Erfolg schuldet und die VMs fertig konfiguriert liefern muss.",
+    "warum": "Geschuldet ist die zeitweise Gebrauchsüberlassung gegen Entgelt (Mietvertrag), kein abnahmefähiges Werk.",
+    "punkte": 0.25
+   },
+   {
+    "art": "aehnlich",
+    "a": "Das ist ein Leasingvertrag bzw. Pachtvertrag, weil monatlich gezahlt wird und die Firma damit Gewinne erwirtschaftet.",
+    "warum": "Die Vertragsart ist nicht eindeutig benannt und Pacht oder Leasing treffen nicht zu, richtig ist Mietvertrag.",
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M07-307": {
+  "blind": "Mit der Abnahme geht das Risiko des zufälligen Untergangs oder der zufälligen Verschlechterung vom Auftragnehmer auf den Auftraggeber über.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Gefahrenübergang bedeutet, dass mit der Abnahme das Risiko für zufälligen Untergang oder zufällige Verschlechterung der Leistung vom Auftragnehmer auf den Auftraggeber übergeht.",
+    "a": "Gefahrenübergang bedeutet, das mit der Abnahme das Risiko für zufäligen Untergang oder zufällige Verschlechterung der Leistung vom Auftragnehmer auf den Auftrageber übergeht",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Ab der Abnahme trägt der Kunde die Gefahr. Wird das Werk danach ohne Verschulden von jemandem beschädigt oder zerstört, z. B. durch Blitz oder Wasser, muss der Auftragnehmer es nicht kostenlos neu herstellen und bekommt trotzdem sein Geld.",
+    "a": "Ab der Abnahme trägt der Kunde die Gefahr. Wird das Werk danach ohne Verschulden von jemanden beschädigt oder zerstöhrt, z. B. durch Blitz oder Wasser, muss der Auftragnehmer es nicht kostenlos neu herstellen und bekomt trotzdem sein Geld.",
+    "punkte": 0.67,
+    "punkteSauber": 0.67
+   },
+   {
+    "art": "holprig",
+    "a": "Das ist so der Moment bei der Abnahme wo das Risiko rüberwandert. Vorher Pech für den Lieferant wenn das Ding zufällig kaputt geht, nachher Pech für den Kunde, muss trotzdem zahlen.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Gefahrenübergang heißt, dass mit der Abnahme das Risiko des zufälligen Untergangs vom Auftraggeber auf den Auftragnehmer übergeht.",
+    "warum": "Die Richtung ist vertauscht, die Gefahr geht vom Auftragnehmer auf den Auftraggeber über.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Beim Gefahrenübergang geht mit der Abnahme das Eigentum an der Leistung auf den Kunden über, sodass er jetzt der Eigentümer ist.",
+    "warum": "Gefahrenübergang betrifft das Risiko des zufälligen Untergangs und nicht den Eigentumsübergang.",
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Vertauschte Richtung: bekannte Grenze der Stichwortbewertung (Z311)."
+ },
+ "M07-310": {
+  "blind": "Gutschrift/Nachlass auf die Servicegebühr bei Verletzung der SLA-Werte; Ausgleich und Anreiz; vertraglich gestaffelt, meist gedeckelt.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Service-Credits sind Gutschriften, die der Kunde auf seine Servicegebühr bekommt, wenn der Anbieter die im SLA vereinbarten Werte nicht einhält. Sie sollen den Anbieter motivieren, die Zusagen einzuhalten.",
+    "a": "Service-Credits sind Gutschrifen, die der Kunde auf seine Servicegebühr bekommt, wenn der Anbeiter die im SLA vereinbarten Werte nicht einhält. Sie sollen den Anbieter motiveren, die Zusagen einzuhalten.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Das ist ein Preisnachlass bei SLA-Verletzung, zum Beispiel wenn die Verfügbarkeit unterschritten wird. Die Höhe wird im Vertrag gestaffelt festgelegt, meist als Prozentsatz der Monatsgebühr mit einer Obergrenze.",
+    "a": "das ist ein Preisnachlas bei SLA-Verletzung, zum Beispiel wenn die Verfügbarkeit unterschritten wird. Die Höhe wird im Vertrag gestafelt festgelegt, meist als Prozentsatz der Monatsgebür mit einer Obergrenze",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "also wenn der Provider sein SLA reißt, kriegt man halt so Credits, sprich Geld gutgeschrieben auf die nächste Rechnung. Quasi Entschädigung und damit die sich mehr anstrengen. Wie viel steht im Vertrag, je schlimmer desto mehr %.",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": "Service-Credits sind Guthabenstunden, die der Kunde im Voraus beim Anbieter kauft und dann bei Störungen für Supportleistungen verbraucht. Sie werden im SLA als Kontingent festgelegt und dienen der Planbarkeit.",
+    "warum": "Verwechselt Service-Credits mit einem vorab gekauften Supportkontingent statt einer Gutschrift bei SLA-Verletzung.",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": "Service-Credits sind Gutschriften, die der Anbieter erhält, wenn er die vereinbarten Werte im SLA übertrifft. Sie werden als Prozentsatz der Monatsgebühr zusätzlich berechnet und sollen gute Leistung belohnen.",
+    "warum": "Die Richtung ist vertauscht: Credits kommen dem Kunden bei Nichteinhaltung zugute, nicht dem Anbieter bei Übererfüllung.",
+    "punkte": 0.33
+   }
+  ],
+  "grund": "„SLA reißt“ versucht und verworfen: zählte auch, wenn der Kunde das SLA reißt."
+ },
+ "M07-314": {
+  "blind": "34.000 - 6.000 + 2.000 = 30.000 €; 30.000 / 40.000 = 75 %.",
+  "mangel": "'Davon entfallen 6.000 € Restarbeiten' ist missverständlich ('entfallen auf' oder 'fallen weg'); klarer: 'Davon fallen 6.000 € Restarbeiten weg'.",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Istkosten = 34.000 € - 6.000 € + 2.000 € = 30.000 €",
+       "Kostenerreichungsgrad = 30.000 € / 40.000 € * 100 = 75 %"
+      ],
+      "ergebnis": "75 %"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Istkostne = 34.000 € - 6.000 € + 2.000 € = 30.000 €",
+       "Kostenereichungsgrad = 30.000 € / 40.000 € * 100 = 75 %"
+      ],
+      "ergebnis": "75 %"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Tatsächliche Gesamtkosten: 34.000 - 6.000 (Restarbeiten fallen weg) + 2.000 (Nacharbeiten) = 30.000 €",
+       "Anteil am Plan: 30.000 / 40.000 = 0,75 = 75 %"
+      ],
+      "ergebnis": "30.000 € und 75 %"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Tatsächlihce Gesamtkosten: 34.000 - 6.000 (Restarbeiten fallen weg) + 2.000 (Nacharbieten) = 30.000 €",
+       "anteil am Plan: 30.000 / 40.000 = 0,75 = 75 %"
+      ],
+      "ergebnis": "30.000 € und 75 %"
+     }
+    },
+    "punkte": 0.33,
+    "punkteSauber": 0.33
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "erstmal die 6.000 runter weil macht ja jetzt das Script: 34.000 - 6.000 = 28.000, dann Nacharbeit drauf = 30.000 €",
+       "dann 30.000 durch 40.000 mal 100, sind 75 Prozent vom Budget verbraten"
+      ],
+      "ergebnis": "Ist 30.000 €, KEG 75 %"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Istkosten = 34.000 € + 2.000 € = 36.000 €",
+       "36.000 € / 40.000 € * 100 = 90 %"
+      ],
+      "ergebnis": "90 %"
+     }
+    },
+    "warum": "Die entfallenen Restarbeiten von 6.000 € wurden nicht abgezogen.",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Istkosten = 34.000 € - 6.000 € + 2.000 € = 30.000 €",
+       "40.000 € / 30.000 € * 100 = 133,33 %"
+      ],
+      "ergebnis": "133,33 %"
+     }
+    },
+    "warum": "Der Kostenerreichungsgrad ist verkehrt herum gerechnet (Plan durch Ist).",
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Das Ergebnisfeld nimmt nur die Zahl mit Einheit, nicht mehrere Werte oder Wörter darum; die Rechenzeilen zählen (App-Code, bekannt aus Z481, fuer_c.md)."
+ },
+ "M07-403": {
+  "blind": "Nicht wirksam: § 49 Abs. 2 HGB, Grundstücke veräußern/belasten nur mit besonderer Befugnis; ohne diese schwebend unwirksam, Genehmigung möglich (§ 177 BGB).",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Nein, das Geschäft ist nicht wirksam. Nach § 49 Abs. 2 HGB darf ein Prokurist Grundstücke nur veräußern oder belasten, wenn ihm diese Befugnis besonders erteilt wurde. Die fehlt hier, der Vertrag ist daher schwebend unwirksam.",
+    "a": "Nein, das Geschäft ist nicht wirksam. Nach § 49 Abs. 2 HGB darf ein Prokurrist Grundstücke nur veräusern oder belasten, wenn ihm diese Befugniss besonders erteilt wurde. Die fehlt hier, der Vertrag ist daher schwebend unwirksam.",
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Unwirksam, solange die eG nicht zustimmt. Die Prokura deckt zwar fast alle Geschäfte eines Handelsgewerbes ab, der Verkauf von Grundstücken ist aber laut § 49 HGB ausgenommen, außer es gibt eine zusätzliche Vollmacht.",
+    "a": "Unwirksam, solange die eG nicht zustimt. Die Prokura deckt zwar fast alle Geschäfte eines Handelsgewerbes ab, der Verkauf von Grundstücken ist aber laut § 49 HGB augenommen, ausser es gibt eine zusätzliche Volmacht.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Ne geht nicht. Prokura ist zwar mega weit, aber Grundstücke verkaufen ist halt raus laut 49 Absatz 2, dafür bräuchte der Baumann extra Erlaubnis. Hat er nicht, also Deal erstmal in der Schwebe bis die Genossenschaft nachträglich ok sagt oder nicht.",
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ja, das Geschäft ist wirksam, denn nach § 49 Abs. 1 HGB ermächtigt die Prokura zu allen Arten von Geschäften, die der Betrieb eines Handelsgewerbes mit sich bringt. Intern kann Baumann aber Ärger bekommen.",
+    "warum": "§ 49 Abs. 2 HGB nimmt die Veräußerung von Grundstücken ohne besondere Befugnis ausdrücklich aus.",
+    "punkte": 0.25
+   },
+   {
+    "art": "aehnlich",
+    "a": "Nein, unwirksam, weil ein Prokurist nach § 49 HGB weder Grundstücke kaufen noch verkaufen darf, auch nicht mit zusätzlicher Vollmacht.",
+    "warum": "Der Kauf ist erlaubt und der Verkauf ist mit besonderer Befugnis möglich.",
+    "punkte": 0.25
+   }
+  ],
+  "grund": ""
+ },
+ "M07-404": {
+  "blind": "Artvollmacht",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Artvollmacht"
+    ],
+    "a": [
+     "artvolmacht."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Artvollmacht (Teil der Handlungsvollmacht)"
+    ],
+    "a": [
+     "Artvollmcaht (Teil der Handlungsvolmacht)"
+    ],
+    "punkte": 0,
+    "punkteSauber": 0
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "so eine Art-Handlungsvollmacht, also Artvollmacht halt"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Spezialvollmacht"
+    ],
+    "warum": "Die Spezial- bzw. Einzelvollmacht gilt nur für ein einzelnes Geschäft, hier geht es um eine wiederkehrende Art von Geschäften.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Gesamtvollmacht"
+    ],
+    "warum": "Die Gesamtvollmacht (allgemeine Handlungsvollmacht) umfasst alle gewöhnlichen Geschäfte des Handelsgewerbes.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Ganzer Satz statt Fachwort in der Lücke; „Artvollmacht“ allein zählt."
+ },
+ "M07-408": {
+  "blind": "Formal richtig: Firma, eigener Name und Prokurazusatz ppa. (§ 51 HGB).",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Die Unterschrift ist formal korrekt. Ein Prokurist zeichnet mit der Firma, seinem Namen und einem Zusatz, der die Prokura andeutet, hier ppa. (per procura).",
+    "a": "Die Unterschrift ist formal korekt. Ein Prokurist zeichnet mit der Firma, seinem Namen und einem Zusatz, der die Prokrua andeutet, hier ppa. (per procura)",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Alles richtig so: Nach § 51 HGB muss der Prokurist der Firma seinen Namen mit einem Prokurazusatz hinzufügen. Meyer GmbH, ppa. und Schmidt sind alle vorhanden, also ist die Form erfüllt.",
+    "a": "Alles richtig so: Nach § 51 HGB muss der Prokurist der Firma seinen Namen mit einem Prokurazusatz hinzufügen. Meyer GmbH, ppa. und Schmidt sind alle vorhnaden, also ist die Form erfült.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Passt so. Firma steht da, sein Name auch und das ppa davor, das ist halt das Kürzel für Prokura. Mehr braucht es formmäßig nicht, also korrekt unterschrieben.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Die Unterschrift ist formal falsch, weil ein Prokurist mit dem Zusatz i. V. (in Vollmacht) unterschreiben muss und nicht mit ppa.",
+    "warum": "i. V. ist der Zusatz für Handlungsbevollmächtigte, ppa. ist für den Prokuristen richtig.",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": "Die Unterschrift ist nicht korrekt, da ein Prokurist wie ein Geschäftsführer nur mit seinem Namen ohne Zusatz unter der Firma zeichnet.",
+    "warum": "Der Prokurist muss nach § 51 HGB einen die Prokura andeutenden Zusatz verwenden.",
+    "punkte": 0.33
+   }
+  ],
+  "grund": ""
+ },
+ "M07-409": {
+  "blind": "Artvollmacht (Art der Handlungsvollmacht, § 54 HGB); erteilt vom Kaufmann/Geschäftsführer oder Prokuristen (auch übergeordnet Bevollmächtigte im Rahmen ihrer Vollmacht).",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Passend ist eine Artvollmacht, also eine Handlungsvollmacht für eine bestimmte, wiederkehrende Art von Geschäften, hier Einkäufe bis 500 EUR. Erteilen darf sie der Inhaber bzw. die Geschäftsführung oder ein Prokurist.",
+    "a": "Passend ist eine Artvollmacht, also eine Handlungsvolmacht für eine bestimmte, wiederkehrende Art von Geschäften, hier Einkäufe bis 500 EUR. Erteilen darf sie der Inhaber bzw. die Geschäftsfürhung oder ein Prokurrist.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Der Azubi bekommt eine Artvollmacht nach § 54 HGB, beschränkt auf Einkäufe bis 500 Euro. Sie kann vom Kaufmann selbst oder von einem Prokuristen erteilt werden.",
+    "a": "der Azubi bekommt eine Artvollmacht nach § 54 HGB, beschrenkt auf Einkäufe bis 500 Euro. Sie kann vom Kaufman selbst oder von einem Prokuristen ertielt werden",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Würd sagen Artvollmacht, weil der ja immer wieder so Kleinkram kaufen soll, nur diese eine Sorte Geschäft halt, mit Limit 500. Geben kann ihm das der Chef bzw. GF oder auch wer mit Prokura.",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": "Passend ist eine Einzelvollmacht, weil der Betrag auf 500 EUR begrenzt ist. Erteilen darf sie der Geschäftsführer oder ein Prokurist.",
+    "warum": "Eine Einzelvollmacht gilt nur für ein einmaliges Geschäft, hier geht es um wiederkehrende Einkäufe (Artvollmacht).",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": "Er braucht eine Prokura, die auf Einkäufe bis 500 EUR beschränkt wird. Erteilen darf sie nur der Inhaber bzw. Geschäftsführer.",
+    "warum": "Prokura ist weit umfassender und im Außenverhältnis nicht auf 500 EUR beschränkbar, passend ist eine Artvollmacht.",
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Der Oberbegriff „Handlungsvollmacht“ fehlt in der Antwort (bekannt aus Z404); der Lerner kann den Punkt selbst anhaken."
+ },
+ "M07-414": {
+  "blind": "Mehrliniensystem (Mehrfachunterstellung); Lösung: Einliniensystem oder Stabliniensystem, bzw. Matrix mit klar getrennten fachlichen und disziplinarischen Weisungsrechten.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Vermutlich liegt ein Mehrliniensystem vor, weil der Mitarbeiter von zwei Vorgesetzten Weisungen erhält. Lösung: Umstellung auf ein Einliniensystem, in dem jede Stelle nur einen weisungsbefugten Vorgesetzten hat.",
+    "a": "Vermutlich liegt ein Mehrliniensytem vor, weil der Mitarbeiter von zwei Vorgestzten Weisungen erhält. Lösung: Umstellung auf ein Einliniensystem, in dem jede Stelle nur einen weisungsbefugten Vorgesetzten hatt.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Es handelt sich wohl um eine Mehrfachunterstellung (Mehrlinien- bzw. Matrixorganisation). Man sollte die Kompetenzen klar regeln: Der Teamleiter ist disziplinarisch zuständig, die Fachabteilung darf nur fachlich anweisen, und bei Konflikten gibt es eine feste Vorrangregel.",
+    "a": "Es handelt sich wohl um eine Mehrfachunterstellung (Mehrlinien- bzw Matrixorganisation). Man sollte die Kompetenzen klar regeln: Der Teamleiter ist disziplinarisch zuständig, die Fachabteilung darf nur fachlich anweisen, und bei Konflickten gibt es eine feste vorrangregel.",
+    "punkte": 0.8,
+    "punkteSauber": 0.8
+   },
+   {
+    "art": "holprig",
+    "a": "Also da hat der halt zwei Chefs die ihm was sagen, das ist Mehrliniensystem. Fix: auf Einlinie gehen, ein Chef pro Mann, Anweisungen nur über den. Sonst clasht das immer.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Es liegt ein Einliniensystem vor, weil Anweisungen von Vorgesetzten kommen. Lösung wäre ein Mehrliniensystem, damit die Zuständigkeiten klarer sind.",
+    "warum": "Einlinien- und Mehrliniensystem sind vertauscht.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Es ist ein Stabliniensystem, denn die Fachabteilung ist eine Stabsstelle mit eigenem Weisungsrecht. Man sollte der Stabsstelle einfach mehr Befugnisse geben.",
+    "warum": "Stabsstellen haben kein Weisungsrecht und die widersprüchlichen Anweisungen deuten auf ein Mehrliniensystem.",
+    "punkte": 0.4
+   }
+  ],
+  "grund": "Vertauschte Systeme: bekannte Grenze der Stichwortbewertung (Z311)."
+ },
+ "M07-417": {
+  "blind": "1) Entscheidungskompetenzen an Support delegieren (weniger Rückfragen, kürzere Durchlaufzeit). 2) Klare Zuständigkeiten / kundenorientierte Teams bzw. First-/Second-Level (weniger Schnittstellen).",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Entscheidungsbefugnisse an die Supportmitarbeiter delegieren, z. B. Kulanz oder Ersatzteilbestellungen bis zu einem festen Betrag. Begründung: Es muss nicht mehr auf den Vorgesetzten gewartet werden und die Aufträge werden schneller fertig.",
+     "Den Support in Teams nach Kundengruppen gliedern, die alle nötigen Kompetenzen haben. Begründung: Weniger Schnittstellen und Übergaben, dadurch kürzere Durchlaufzeiten."
+    ],
+    "a": [
+     "Entscheidungsbefugnisse an die Suportmitarbeiter delegieren, z. B. Kulanz oder Ersatzteilbestellungen bis zu einem festen Betrag. Begründung: Es muss nicht mehr auf den Vorgestzten gewartet werden und die Aufträge werden schneller fertig",
+     "Den Support in Teams nach Kundengrupen gliedern, die alle nötigen Kompetenzen haben. Begründung: Weniger Schnitstellen und Übergaben, dadurch kürzere Durchlaufzeiten."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Eine Aufteilung in First- und Second-Level-Support mit klaren Stellenbeschreibungen einführen. So landet jedes Ticket gleich bei der richtigen Stelle und Spezialisten werden nicht mit einfachen Anfragen blockiert.",
+     "Die Hierarchie flacher machen, also eine Leitungsebene zwischen Support und Abteilungsleitung streichen. Dadurch sind die Dienstwege kürzer und Entscheidungen fallen schneller."
+    ],
+    "a": [
+     "Eine Aufteilung in First- und Second-Level-Suport mit klaren Stellenbeschreibungen einführen. So landet jedes Ticket gleich bei der richtigen Stelle und Spezialisten werden nicht mit einfachen Anfragen blokiert.",
+     "Die Hirarchie flacher machen, also eine Leitungsebene zwischen Support und Abteilungsleitung streichen. Dadurch sind die Dienstwege kürzer und Entscheidungen fallen schneler"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Klare Zuständigkeiten, wer macht was. Weil sonst Ticket liegt rum und jeder denkt der andere macht's, so gehts schneller zum Kunden.",
+     "Support-Leute mehr selber entscheiden lassen, nicht immer Chef fragen. Spart Wartezeit, Auftrag schneller done."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Die Supportmitarbeiter sollen Überstunden machen, weil dann mehr Aufträge pro Tag bearbeitet werden.",
+     "Ein neues Ticketsystem anschaffen, weil die Software schneller ist."
+    ],
+    "warum": "Beide Maßnahmen betreffen Arbeitszeit und Werkzeug, aber nicht die Aufbauorganisation.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Eine zusätzliche Hierarchieebene im Support einführen, damit jede Entscheidung erst geprüft wird, dadurch geht es schneller.",
+     "Alle Entscheidungen zentral bei der Geschäftsführung bündeln, weil diese den besten Überblick hat und so Zeit gespart wird."
+    ],
+    "warum": "Zusätzliche Ebenen und Zentralisierung verlängern die Entscheidungswege und verstärken die Verzögerung.",
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M07-418": {
+  "blind": "Aufbauorganisation; Organigramm; Ablauforganisation.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Aufbauorganisation",
+     "Organigramm",
+     "Ablauforganisation"
+    ],
+    "a": [
+     "Aufbauorganistion",
+     "Organigram",
+     "Ablauforganisation"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Aufbauorganisation",
+     "Organisationsplan (Organigramm)",
+     "Prozessorganisation"
+    ],
+    "a": [
+     "aufbauorganisation",
+     "Organisationsplan (Organigram)",
+     "Prozesorganisation"
+    ],
+    "punkte": 0.67,
+    "punkteSauber": 0.67
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Aufbauorga",
+     "Organigramm-Schaubild",
+     "Ablauforga"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Ablauforganisation",
+     "Organigramm",
+     "Aufbauorganisation"
+    ],
+    "warum": "Aufbau- und Ablauforganisation sind vertauscht.",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Aufbauorganisation",
+     "Flussdiagramm",
+     "Ablauforganisation"
+    ],
+    "warum": "Die Aufbauorganisation wird als Organigramm dargestellt, nicht als Flussdiagramm.",
+    "punkte": 0.67
+   }
+  ],
+  "grund": "„Aufbauorga“ und „Ablauforga“ sind keine Fachwörter, in der Lücke wird das Fachwort verlangt."
+ },
+ "M07-604": {
+  "blind": "Leistungen: Updates/Patches, Monitoring, Helpdesk mit Reaktionszeit, Backup-Prüfung, Hardwaretausch. Vorteile: planbare wiederkehrende Einnahmen, Kundenbindung, bessere Auslastung/Personalplanung, Folgeaufträge.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Leistungen: regelmäßige Updates und Sicherheitspatches, Monitoring der Systeme, Helpdesk mit festen Reaktionszeiten und Kontrolle der Datensicherung. Vorteile für uns: planbare monatliche Einnahmen, stärkere Kundenbindung und bessere Auslastung der Mitarbeiter.",
+    "a": "Leistungen: regelmäßige Updates und Sicherheitspaches, Monitoring der Systeme, Helpdesk mit festen Reaktionszeiten und Kontrole der Datensicherung. Vorteile für uns: planbare monatliche Einahmen, stärkere Kundenbindung und bessere Auslastung der Mitarbeiter.",
+    "punkte": 0.86,
+    "punkteSauber": 0.86
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Der Vertrag sollte enthalten: 1. Patchmanagement für Windows 11, 2. Störungsbehebung per Fernwartung oder vor Ort, 3. Austausch defekter Hardware, 4. eine jährliche Prüfung mit Bericht. Für die Firma bringt das einen dauerhaften Umsatz, Chancen auf Folgeaufträge und eine einfachere Ressourcenplanung.",
+    "a": "Der Vertrag sollte enthalten: 1. Patchmanagment für Windows 11, 2. Störungsbehebung per Fernwartung oder vor Ort, 3. Austausch defekter Hardwrae, 4. eine jährliche Prüfung mit Bericht. Für die Firma bringt das einen dauerhaften Umsatz, Chancen auf Folgeaufträge und eine einfachere Resourcenplanung.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Rein müsste: Updates fahren, Remote Support wenn was klemmt, Monitoring damit man Probleme früh sieht, Backup checken ob der Restore auch geht. Für uns gut weil: jeden Monat fix Kohle, Kunde bleibt bei uns und geht nicht zur Konkurrenz, und man kann ihm später leichter neue Sachen verkaufen (Upselling).",
+    "punkte": 0.57
+   },
+   {
+    "art": "aehnlich",
+    "a": "Leistungen: Updates, Monitoring, Helpdesk und Backup-Kontrolle. Vorteile für den Kunden: weniger Ausfälle, planbare Kosten und schnelle Hilfe bei Störungen.",
+    "warum": "Verlangt sind Vorteile für das eigene Unternehmen, genannt werden nur Vorteile für den Kunden.",
+    "punkte": 0.43
+   },
+   {
+    "art": "aehnlich",
+    "a": "Der Wartungsvertrag sollte Updates und eine Hotline enthalten. Vorteile: regelmäßige Einnahmen, Kundenbindung und bessere Planbarkeit.",
+    "warum": "Es werden nur zwei statt der geforderten vier Leistungen genannt.",
+    "punkte": 0.86
+   }
+  ],
+  "grund": "Zwei der drei genannten Vorteile (Kunde bleibt, Upselling) gehören zu einem Kernpunkt; „jeden Monat Kohle“ verworfen, weil auch Kosten damit zählten."
+ },
+ "M07-608": {
+  "blind": "Mission = Zweck heute, Vision = Zukunftsbild, Leitbild = Werte/Grundsätze; ein ökologisches und ein soziales Ziel messbar.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Mission: Wir verarbeiten Fisch aus verantwortungsvoller Fischerei zu hochwertigen Lebensmitteln für unsere Kunden. Vision: Bis 2035 wollen wir der nachhaltigste Fischverarbeiter im Norden sein. Leitbild: Wir handeln ehrlich, achten auf Qualität, gehen fair miteinander um und schonen die Meere. Ökologisches Ziel: Den Wasserverbrauch je Tonne Fisch bis 2028 um 20 % senken. Soziales Ziel: Die Zahl der Arbeitsunfälle bis 2027 halbieren.",
+    "a": "Mission: Wir verarbeiten Fisch aus verantwortungsvoller Fischerei zu hochwertigen Lebensmittlen für unsere Kunden. Vision: Bis 2035 wollen wir der nachhaltigste Fischverarbeiter im Norden sein. Leitbild: Wir handeln erhlich, achten auf Qualität, gehen fair miteinander um und schonen die Meere. Ökologisches Ziel: Den Wasserverbrauch je Tonne Fisch bis 2028 um 20 % senken. Soziales Ziel: Die Zahl der Arbeitsunfäle bis 2027 halbieren.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Unsere Mission (Auftrag heute) ist es, Menschen mit frischem und sicher verarbeitetem Fisch zu versorgen. Die Vision: eine Fischwirtschaft, in der die Bestände nicht überfischt werden und wir dabei Vorreiter sind. Im Leitbild stehen unsere Werte: Verantwortung, Qualität, Respekt und Transparenz. Ziele: bis 2030 nur noch MSC-zertifizierten Fisch einkaufen (ökologisch) und jedes Jahr mindestens fünf Ausbildungsplätze anbieten (sozial).",
+    "a": "Unsere Mission (Auftrag heute) ist es, Menschen mit frischem und sicher verarbeitetem Fisch zu versorgen. Die Vision: eine Fischwirtschaft, in der die Bestände nicht überfischt werden und wir dabei Vorreiter sind. Im Leitbild stehen unsere Werte: Verantwortung, Qualität, Respeckt und Transparenz. Ziele: bis 2030 nur noch MSC-zertifizierten Fisch einkaufen (ökologisch) und jedes Jahr mindestens fünf Ausbildungplätze anbieten (sozial)",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Mission so: wir machen guten Fisch für die Leute, jeden Tag. Vision: irgendwann DIE grüne Fischfabrik im Norden. Leitbild: fair zu Mitarbeitern, ehrlich zu Kunden, Meer nicht kaputt machen, Quality first. Öko-Ziel: 30 % weniger CO2 bis 2030. Social: alle Mitarbeiter mindestens Tariflohn ab 2026.",
+    "punkte": 0.8
+   },
+   {
+    "art": "aehnlich",
+    "a": "Mission: Wir wollen 2035 der nachhaltigste Fischverarbeiter sein. Vision: Wir verarbeiten täglich Fisch für unsere Kunden. Leitbild: Qualität, Fairness, Verantwortung. Ziele: 20 % weniger Wasserverbrauch bis 2028 und Arbeitsunfälle bis 2027 halbieren.",
+    "warum": "Mission und Vision sind vertauscht.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Mission: Fisch verarbeiten und liefern. Vision: nachhaltigster Betrieb der Region bis 2035. Leitbild: Qualität und Fairness. Nachhaltigkeitsziele: 20 % weniger Energieverbrauch bis 2028 und 10 % mehr Umsatz bis 2027.",
+    "warum": "Es fehlt das soziale Ziel, denn Umsatzsteigerung ist ein ökonomisches Ziel.",
+    "punkte": 0.8
+   }
+  ],
+  "grund": "Mission und Vision vertauscht, beide Überschriften stehen da: Grenze der Stichwortbewertung, neu gefunden."
+ },
+ "M07-932": {
+  "blind": "SLA; Reaktionszeit; Verfügbarkeit.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Service Level Agreement",
+     "Reaktionszeit",
+     "Verfügbarkeit"
+    ],
+    "a": [
+     "Service Level Agrement",
+     "Reaktionzeit",
+     "Verfügbarkiet"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "SLA (Service-Level-Agreement)",
+     "Reaktionszeit",
+     "Systemverfügbarkeit"
+    ],
+    "a": [
+     "SLA (Servise-Level-Agreement)",
+     "reaktionszeit",
+     "Systemverfügbarkiet"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "SLA-Vertrag",
+     "Response Time",
+     "Uptime bzw. Verfügbarkeitsquote"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "SLA",
+     "Wiederherstellungszeit",
+     "Verfügbarkeit"
+    ],
+    "warum": "Die Wiederherstellungszeit ist die Zeit bis zur Behebung, nicht bis zum Bearbeitungsbeginn.",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "SLA",
+     "Reaktionszeit",
+     "Zuverlässigkeit"
+    ],
+    "warum": "Die zugesicherte prozentuale Betriebsbereitschaft heißt Verfügbarkeit, Zuverlässigkeit ist eine andere Kenngröße.",
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Die App zeigt hier eine Auswahl, getippt wird nie (Z484, fuer_c.md)."
+ },
+ "M07-965": {
+  "blind": "Unwirtschaftlich: 4.320 € Aufwand bei 3.600 € Festpreis, 720 € (20 %) nicht gedeckt. Konsequenzen: Ursachenanalyse, realistischere Kalkulation mit Puffer / Change-Request-Regelung.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Das Projekt war nicht wirtschaftlich, denn bei 3.600 € Festpreis sind 4.320 € Aufwand entstanden, also 720 € bzw. 20 % mehr als geplant.",
+     "Die Ursachen für die 8 Mehrstunden in einer Nachkalkulation untersuchen.",
+     "Bei künftigen Angeboten den Aufwand realistischer schätzen und einen Risikopuffer einrechnen."
+    ],
+    "a": [
+     "Das Projekt war nicht wirtschaftlich, denn bei 3.600 € Festpreis sind 4.320 € Aufwand entstanden, also 720 € bzw. 20 % mehr als gepant",
+     "Die Ursachen für die 8 Mehrstunden in einer Nachkalkulation untersuhcen.",
+     "Bei künftigen Angeboten den Aufwand realistischer schetzen und einen Risikopuffer einrechnen"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Unwirtschaftlich: Der Kunde zahlt nur den Festpreis, die 8 zusätzlichen Stunden (720 €) kann die Firma nicht abrechnen und sie schmälern den Gewinn.",
+     "Den Leistungsumfang im Angebot genau festlegen und Zusatzwünsche als Change Request extra berechnen.",
+     "Während des Projekts die Stunden laufend mit dem Plan vergleichen, um früh gegenzusteuern."
+    ],
+    "a": [
+     "Unwirtschaftlich: Der Kunde zahlt nur den Festpreis, die 8 zusätzlichen Stunden (720 €) kann die Firma nicht abrechnen und sie schmälern den Gewin.",
+     "Den Leistungsumfang im Angebot genau festlegen und Zusatzwünsche als Change Reqeust extra berechnen.",
+     "Während des Projekts die Stunden laufend mit dem Plan vergleichen, um früh gegenzusteuren"
+    ],
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Lief schlecht fürs Geld, 48 statt 40 Stunden verballert, 720 Euro zahlt uns keiner weil Festpreis.",
+     "Mal gucken wieso so lange gedauert, Lessons Learned machen.",
+     "Nächstes Mal besser schätzen und bisschen Puffer draufhauen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Das Projekt war wirtschaftlich, da der Kostenerreichungsgrad von 120 % zeigt, dass 20 % mehr Gewinn gemacht wurde.",
+     "Die Kalkulation so beibehalten.",
+     "Künftig öfter Festpreise anbieten."
+    ],
+    "warum": "Ein Kostenerreichungsgrad von 120 % bedeutet 20 % höhere Kosten und nicht mehr Gewinn.",
+    "punkte": 0.25
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Das Projekt war unwirtschaftlich, weil 720 € Mehraufwand entstanden sind.",
+     "Dem Kunden die 4.320 € statt der 3.600 € nachträglich in Rechnung stellen.",
+     "Den Stundensatz beim laufenden Auftrag rückwirkend erhöhen."
+    ],
+    "warum": "Bei einem Festpreis dürfen Mehrstunden und höhere Sätze nicht nachträglich berechnet werden.",
+    "punkte": 0.75
+   }
+  ],
+  "grund": ""
+ },
+ "M07-966": {
+  "blind": "60 €/Tag, Deckel 1.000 € greift bei 480 € nicht; 16 Tage = 960 €, ab 17. Verzugstag gedeckelt; als Lieferant: Belastung 480 € (2,4 %), Risiko auf 1.000 € begrenzt und kalkulierbar.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Die Deckelung greift nicht, weil 480 € unter der Grenze von 1.000 € liegen. Pro Werktag fallen 60 € an, 1.000 / 60 = 16,67, also greift der Deckel ab dem 17. Verzugstag. Für Wittensee als Lieferant ist die Strafe mit 2,4 % vom Auftragswert verkraftbar und das Risiko ist durch die Obergrenze kalkulierbar.",
+    "a": "Die Deckelung greift nicht, weil 480 € unter der Grenze von 1.000 € liegen. Pro Werktag fallen 60 € an, 1.000 / 60 = 16,67, also greift der Deckel ab dem 17. Verzugstag. Für Wittensee als Liferant ist die Strafe mit 2,4 % vom Auftragswert verkraftbar und das Risko ist durch die Obergrenze kalkulierbahr.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Nein, der Deckel wird noch nicht erreicht (480 € < 1.000 €). Nach 16 Werktagen wären es erst 960 €, am 17. Tag würden es 1.020 € sein und dann wird auf 1.000 € begrenzt. Aus Sicht der Wittensee GmbH ist die Strafe ärgerlich, weil sie den Gewinn schmälert, aber die Begrenzung schützt sie vor unbegrenzten Kosten.",
+    "a": "nein, der Deckel wird noch nicht erreicht (480 € < 1.000 €). Nach 16 Werktagen wären es erst 960 €, am 17. Tag würden es 1.020 € sein und dann wird auf 1.000 € begrentz. Aus Sicht der Wittensee GmbH ist die Strafe ärgerlich, weil sie den Gewinn schmählert, aber die Begrenzung schützt sie vor unbegrenzten Kosten",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Cap greift noch nicht, sind ja erst 480 und Max wär 1000. Pro Tag 60 Euro, also ab Tag 17 ist Ende Gelände, mehr als 1000 gibts dann nicht. Für Wittensee: tut weh weil Marge weg, aber nicht so krass, und wegen dem Deckel weiß man worst case was kommt.",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": "Die Deckelung greift nicht, da 480 € kleiner als 1.000 € sind. Sie greift ab dem 16. Verzugstag (1.000 / 60 = 16). Für Wittensee ist die Strafe überschaubar und durch den Deckel begrenzt.",
+    "warum": "Am 16. Tag sind erst 960 € erreicht, der Deckel greift erst ab dem 17. Verzugstag.",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": "Die Deckelung greift nicht, weil 480 € unter 1.000 € liegen, erst ab dem 17. Werktag. Für die Wittensee GmbH ist die Strafe vorteilhaft, weil sie als Kundin bei Verzug Geld bekommt und so abgesichert ist.",
+    "warum": "Wittensee ist die Lieferantin und muss die Strafe zahlen, sie erhält sie nicht.",
+    "punkte": 0.67
+   }
+  ],
+  "grund": "„nicht so krass“ und „Marge weg“ verworfen: zählten auch bei falscher Aussage."
+ },
+ "M07-967": {
+  "blind": "Positiv: 10.000 € unter Plan (25 %), aber 6.000 € durch Sondereffekt (Automatisierung), 2.000 € Kunden-Nacharbeit; Planung prüfen. Lehren: Automatisierung früh einplanen; Kundenmitwirkung/Termine vertraglich regeln bzw. Puffer.",
+  "mangel": "Zahlen unklar: 34.000 € Hochrechnung minus 6.000 € plus 2.000 € ergibt 30.000 €; 'davon entfielen 6.000 € Restarbeiten' ist sprachlich missverständlich (gemeint: von der Hochrechnung entfielen).",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Das Projekt blieb mit 30.000 € um 10.000 € bzw. 25 % unter Plan. Das ist wirtschaftlich gut, aber ein großer Teil kommt von der nicht vorhersehbaren Automatisierung, und die Planung war wohl auch zu hoch angesetzt.",
+     "Lehre 1: Möglichkeiten zur Automatisierung schon bei der Planung prüfen.",
+     "Lehre 2: Mitwirkungspflichten und Termine des Kunden vertraglich festlegen, damit Verzögerungen nicht zu eigenen Lasten gehen."
+    ],
+    "a": [
+     "Das Projekt blieb mit 30.000 € um 10.000 € bzw. 25 % unter Plan. Das ist wirtschaftlich gut, aber ein großer Teil kommt von der nicht vorhersehbaren Automatisierung, und die Planung war wohl auch zu hoch angestzt.",
+     "Lehre 1: Möglichkeiten zur Automatiserung schon bei der Planung prüfen.",
+     "Lehre 2: Mitwirkungspflichten und Termine des Kunden vertraglich festlegen, damit Verzögerungen nicht zu eigenen lasten gehen"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Positiv, dass nur 75 % der Plankosten gebraucht wurden. Allerdings ist so eine große Abweichung auch ein Zeichen für ungenaue Schätzung, weil Geld und Kapazität unnötig gebunden waren.",
+     "Kostenschätzungen mit den Istwerten dieses Projekts verbessern.",
+     "Für Verzögerungen durch den Kunden einen Risikopuffer einplanen und früh nachhaken."
+    ],
+    "a": [
+     "Positiv, dass nur 75 % der Plankosten gebraucht wurden. Allerdings ist so eine große Abweichung auch ein Zeichen für ungenaue Schätzung, weil Geld und Kapazität unötig gebunden waren.",
+     "Kostenschätzungen mit den Istwerten diese Projekts verbessern.",
+     "Für Verzögerungen durch den Kunden einen Risikopuffer einplannen und früh nachhaken."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Ist erstmal nice, 10k gespart. Aber halt nicht nur eigene Leistung, die Automatisierung hat 6k gekillt und der Plan war eher zu fett.",
+     "Automatisieren vorher checken, nicht erst mittendrin.",
+     "Kunde bremst gern mal, also Puffer rein und Zulieferungen von ihm mit Deadline festmachen."
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Das Ergebnis ist schlecht, weil nur 75 % Kostenerreichung geschafft wurden und damit 25 % des Projektziels fehlen.",
+     "Künftig das Budget vollständig ausschöpfen.",
+     "Verzögerungen des Kunden vermeiden."
+    ],
+    "warum": "Ein Kostenerreichungsgrad unter 100 % bedeutet Kostenunterschreitung und keine verfehlte Leistung.",
+    "punkte": 0.25
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Sehr gut, die Einsparung von 10.000 € kommt allein durch effizientes Arbeiten des Teams zustande, die Planung war also richtig.",
+     "Die Planung genau so beibehalten.",
+     "Beim nächsten Projekt wieder so schnell arbeiten."
+    ],
+    "warum": "Die Einsparung stammt wesentlich aus dem Sondereffekt Automatisierung, nicht allein aus Effizienz, und die Planung war nicht treffend.",
+    "punkte": 0.75
+   }
+  ],
+  "grund": ""
+ },
+ "M07-981": {
+  "blind": "Abweichung 3.600 €; 3.600 / 24.000 x 100 = 15 %",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Absolute Abweichung: 27.600 € - 24.000 € = 3.600 €",
+       "Prozentuale Abweichung: 3.600 € / 24.000 € x 100 = 15 %"
+      ],
+      "ergebnis": "15 %"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Absolute Abweichnug: 27.600 € - 24.000 € = 3.600 €",
+       "prozentuale Abweichug: 3.600 € / 24.000 € x 100 = 15 %"
+      ],
+      "ergebnis": "15 %"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Ist minus Soll = 27.600 - 24.000 = 3.600 € Mehrkosten",
+       "Ist durch Soll: 27.600 / 24.000 = 1,15, also 15 % über den Sollkosten"
+      ],
+      "ergebnis": "15 %"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Ist minus Soll = 27.600 - 24.000 = 3.600 € Mehrkotsen",
+       "Ist durch Soll: 27.600 / 24.000 = 1,15, also 15 % über den Solkosten"
+      ],
+      "ergebnis": "15 %"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "sind 3600 € zu teuer geworden (27600 weg 24000)",
+       "10 % von 24000 = 2400, 5 % = 1200, zusammen 3600, also 15 Prozent drüber"
+      ],
+      "ergebnis": "15 %"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "27.600 € - 24.000 € = 3.600 €",
+       "3.600 € / 27.600 € x 100 = 13,04 %"
+      ],
+      "ergebnis": "13,04 %"
+     }
+    },
+    "warum": "Die Prozentabweichung wurde auf die Istkosten statt auf die Sollkosten bezogen.",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "27.600 € - 24.000 € = 3.600 €",
+       "27.600 € / 24.000 € x 100 = 115 %"
+      ],
+      "ergebnis": "115 %"
+     }
+    },
+    "warum": "115 % ist der Zielerreichungsgrad und nicht die prozentuale Abweichung.",
+    "punkte": 0.33
+   }
+  ],
+  "grund": ""
+ },
+ "M07-982": {
+  "blind": "30*24*60 = 43.200 min; 0,3 % = 129,6 min.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Gesamtminuten: 30 · 24 · 60 = 43.200 min",
+       "zulässiger Ausfall: 43.200 · 0,3 / 100 = 129,6 min"
+      ],
+      "ergebnis": "129,6 min"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Gesamtminutn: 30 · 24 · 60 = 43.200 min",
+       "zulässiger Ausfal: 43.200 · 0,3 / 100 = 129,6 min"
+      ],
+      "ergebnis": "129,6 min"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Der Monat hat 720 Stunden, also 720 · 60 = 43.200 Minuten",
+       "Ausfallzeit = 43.200 · (100 % - 99,7 %) = 129,6 Minuten"
+      ],
+      "ergebnis": "43.200 min gesamt, 129,6 min Ausfall erlaubt"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Der Monat hat 720 Stunden, also 720 · 60 = 43.200 Minutne",
+       "Ausfalzeit = 43.200 · (100 % - 99,7 %) = 129,6 Minuten"
+      ],
+      "ergebnis": "43.200 min gesamt, 129,6 min Ausfall erlabut"
+     }
+    },
+    "punkte": 0.5,
+    "punkteSauber": 0.5
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "erstmal alles in Minuten: 30 mal 24 mal 60, macht 43.200",
+       "davon 99,7 % sind 43.070,4 up, Rest ist down: 43.200 - 43.070,4 = 129,6"
+      ],
+      "ergebnis": "also max 129,6 Minuten Downtime, bei 43.200 gesamt"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30 · 24 · 60 = 43.200 min",
+       "43.200 · 0,03 = 1.296 min"
+      ],
+      "ergebnis": "1.296,0 min"
+     }
+    },
+    "warum": "0,3 % wurde als 0,03 (3 %) gerechnet.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30 · 24 · 60 = 43.200 min",
+       "43.200 · 0,997 = 43.070,4 min"
+      ],
+      "ergebnis": "43.070,4 min"
+     }
+    },
+    "warum": "Es wurde die Mindestverfügbarkeit statt der zulässigen Ausfallzeit angegeben.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Das Ergebnisfeld nimmt nur die Zahl mit Einheit, nicht mehrere Werte oder Wörter darum; die Rechenzeilen zählen (App-Code, bekannt aus Z481, fuer_c.md)."
+ },
+ "M07-983": {
+  "blind": "Soll 40 * 85 = 3.400 €; 12 Mehrstunden; 12 * 127,50 = 1.530 €; gesamt 4.930 €.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Sollkosten: 40 h * 85 € = 3.400 €",
+       "Mehrstunden: 52 h - 40 h = 12 h",
+       "Mehrstundenkosten: 12 h * 85 € * 1,5 = 1.530 €",
+       "Gesamt: 3.400 € + 1.530 € = 4.930 €"
+      ],
+      "ergebnis": "4.930 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Solkosten: 40 h * 85 € = 3.400 €",
+       "Mehrstudnen: 52 h - 40 h = 12 h",
+       "Mehrstundenkosten: 12 h * 85 € * 1,5 = 1.530 €",
+       "Gesammt: 3.400 € + 1.530 € = 4.930 €"
+      ],
+      "ergebnis": "4.930 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Geplante Stunden kosten 40 * 85 = 3.400 €",
+       "Überstunden 52 - 40 = 12, Satz dafür 85 * 1,5 = 127,50 €",
+       "12 * 127,50 = 1.530 €",
+       "Gesamtabrechnung 3.400 + 1.530 = 4.930 €"
+      ],
+      "ergebnis": "Der Kunde zahlt 4.930 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Geplnate Stunden kosten 40 * 85 = 3.400 €",
+       "Übertsunden 52 - 40 = 12, Satz dafür 85 * 1,5 = 127,50 €",
+       "12 * 127,50 = 1.530 €",
+       "Gesamtabrechung 3.400 + 1.530 = 4.930 €"
+      ],
+      "ergebnis": "Der Kunde zalt 4.930 €"
+     }
+    },
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "also normal wären 40x85 = 3.400 Euro",
+       "er hat aber 52 gebraucht, sind 12 drüber",
+       "die 12 mal 127,50 (weil anderthalbfach) macht 1.530",
+       "zusammengeknallt 4.930"
+      ],
+      "ergebnis": "4.930 Euronen"
+     }
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "40 * 85 = 3.400 €",
+       "52 - 40 = 12 h",
+       "12 * 85 = 1.020 €",
+       "3.400 + 1.020 = 4.420 €"
+      ],
+      "ergebnis": "4.420 €"
+     }
+    },
+    "warum": "Der 1,5-fache Satz für die Mehrstunden wurde vergessen.",
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "40 * 85 = 3.400 €",
+       "52 - 40 = 12 h",
+       "12 * 127,50 = 1.530 €",
+       "52 * 85 + 1.530 = 5.950 €"
+      ],
+      "ergebnis": "5.950 €"
+     }
+    },
+    "warum": "Die Mehrstunden werden in der Gesamtsumme doppelt berechnet.",
+    "punkte": 0.75
+   }
+  ],
+  "grund": ""
+ },
+ "M07-984": {
+  "blind": "8760 h; 26,28 h; 1576,8 min",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Gesamtstunden: 365 x 24 = 8.760 h",
+       "Ausfallzeit: 8.760 h x 0,003 = 26,28 h",
+       "In Minuten: 26,28 x 60 = 1.576,8 min"
+      ],
+      "ergebnis": "1.576,8 min"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Gesamtstudnen: 365 x 24 = 8.760 h",
+       "Ausfalzeit: 8.760 h x 0,003 = 26,28 h",
+       "in Minuten: 26,28 x 60 = 1.576,8 min"
+      ],
+      "ergebnis": "1.576,8 min"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Ein Jahr hat 365 Tage mal 24 Stunden, also 8.760 Stunden",
+       "Erlaubt sind 100 % - 99,7 % = 0,3 %, das sind 26,28 Stunden",
+       "Umgerechnet mal 60 ergibt das 1.576,8 Minuten"
+      ],
+      "ergebnis": "1.576,8 min"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Ein Jahr hat 365 Tage mal 24 Stunden, also 8.760 Stundne",
+       "Erlaubt sind 100 % - 99,7 % = 0,3 %, das sind 26,28 Stunden",
+       "Umgerechnet mal 60 ergibt das 1.576,8 Minutne"
+      ],
+      "ergebnis": "1.576,8 min"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Jahr = 8760 Std (365 mal 24)",
+       "Downtime darf 0,3 Prozent: 87,6 ist 1 %, mal 0,3 = 26,28 Std",
+       "mal 60 = 1576,8 Minuten max"
+      ],
+      "ergebnis": "1576,8 min"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "365 x 24 = 8.760 h",
+       "8.760 h x 0,03 = 262,80 h",
+       "262,80 x 60 = 15.768,0 min"
+      ],
+      "ergebnis": "15.768,0 min"
+     }
+    },
+    "warum": "0,3 % sind als Faktor 0,003 und nicht 0,03.",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "365 x 24 = 8.760 h",
+       "8.760 h x 0,003 = 26,28 h",
+       "26 h 28 min = 26 x 60 + 28 = 1.588,0 min"
+      ],
+      "ergebnis": "1.588,0 min"
+     }
+    },
+    "warum": "26,28 h sind nicht 26 h 28 min, richtig sind 1.576,8 min.",
+    "punkte": 0.67
+   }
+  ],
+  "grund": ""
+ },
+ "M07-985": {
+  "blind": "Abweichung 4.500 € (Überschreitung); Grad 110 %.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Abweichung: 49.500 € - 45.000 € = 4.500 € Mehrkosten",
+       "Kostenerreichungsgrad: 49.500 / 45.000 · 100 = 110 %"
+      ],
+      "ergebnis": "4.500 € Überschreitung, 110 %"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Abweichnug: 49.500 € - 45.000 € = 4.500 € Mehrkosten",
+       "Kostenerreichungsgrad: 49.500 / 45.000 · 100 = 110 %"
+      ],
+      "ergebnis": "4.500 € Überschreitugn, 110 %"
+     }
+    },
+    "punkte": 0.33,
+    "punkteSauber": 0.33
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Ist minus Plan = 49.500 - 45.000 = +4.500 €",
+       "Istkosten durch Plankosten mal 100 = 110 %, also 10 % über dem Plan"
+      ],
+      "ergebnis": "Abweichung +4.500 €, Erreichungsgrad 110 %"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Ist minus Plan = 49.500 - 45.000 = +4.500 €",
+       "Istkosten durch Plankosten mal 100 = 110 %, also 10 % über dem Paln"
+      ],
+      "ergebnis": "Abweichugn +4.500 €, Erreichungsgard 110 %"
+     }
+    },
+    "punkte": 0.33,
+    "punkteSauber": 0.33
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "sind 4.500 € drüber weil 49.500 weg minus 45.000",
+       "und 49.500 geteilt durch 45.000 gibt 1,1, mal 100"
+      ],
+      "ergebnis": "4.500 € zu teuer, Grad 110 Prozent"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "49.500 - 45.000 = 4.500 €",
+       "4.500 / 45.000 · 100 = 10 %"
+      ],
+      "ergebnis": "4.500 €, 10 %"
+     }
+    },
+    "warum": "10 % ist die prozentuale Abweichung, nicht der Kostenerreichungsgrad.",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "49.500 - 45.000 = 4.500 €",
+       "45.000 / 49.500 · 100 = 90,9 %"
+      ],
+      "ergebnis": "4.500 €, 90,9 %"
+     }
+    },
+    "warum": "Plan- und Istkosten wurden im Verhältnis vertauscht.",
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Das Ergebnisfeld nimmt nur die Zahl mit Einheit, nicht mehrere Werte oder Wörter darum; die Rechenzeilen zählen (App-Code, bekannt aus Z481, fuer_c.md)."
+ },
+ "M07-986": {
+  "blind": "365*24 = 8.760 h; 0,1 % = 8,76 h.",
+  "mangel": "keiner",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Gesamtstunden: 365 * 24 h = 8.760 h",
+       "Ausfallzeit: 8.760 h * 0,001 = 8,76 h"
+      ],
+      "ergebnis": "8,76 h"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Gesamtstudnen: 365 * 24 h = 8.760 h",
+       "Ausfalzeit: 8.760 h * 0,001 = 8,76 h"
+      ],
+      "ergebnis": "8,76 h"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Ein Jahr hat 365 Tage mal 24 Stunden, also 8.760 Stunden",
+       "100 % - 99,9 % = 0,1 % erlaubter Ausfall, 8.760 * 0,1 / 100 = 8,76 Stunden"
+      ],
+      "ergebnis": "höchstens 8,76 Stunden"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Ein Jahr hat 365 Tage mal 24 Stunden, also 8.760 Stundne",
+       "100 % - 99,9 % = 0,1 % erlaubter Ausfal, 8.760 * 0,1 / 100 = 8,76 Stunden"
+      ],
+      "ergebnis": "höchstens 8,76 Stunden"
+     }
+    },
+    "punkte": 0.5,
+    "punkteSauber": 0.5
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "365 mal 24 gibt 8.760 h insgesamt",
+       "davon darf 0,1 Prozent down sein, sind dann 8,76 h Downtime"
+      ],
+      "ergebnis": "so 8,76 h im Jahr, mehr is nich"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "365 * 24 = 8.760 h",
+       "8.760 * 0,01 = 87,6 h"
+      ],
+      "ergebnis": "87,6 h"
+     }
+    },
+    "warum": "Mit 1 % statt 0,1 % gerechnet.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "365 * 24 = 8.760 h",
+       "8.760 * 0,999 = 8.751,24 h"
+      ],
+      "ergebnis": "8.751,24 h"
+     }
+    },
+    "warum": "Das ist die zugesicherte Betriebszeit, nicht die erlaubte Ausfallzeit.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Das Ergebnisfeld nimmt nur die Zahl mit Einheit, nicht mehrere Werte oder Wörter darum; die Rechenzeilen zählen (App-Code, bekannt aus Z481, fuer_c.md)."
+ },
+ "M07-987": {
+  "blind": "2.400 €; 3.500 €; fällig 2.400 €",
+  "mangel": "Formulierung 'die Strafe nach Verzug' ist unklar (gemeint: Strafe nach 6 Wochen Verzug).",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Strafe: 6 Wochen x 400 € = 2.400 €",
+       "Obergrenze: 70.000 € x 5 % = 3.500 €",
+       "2.400 € liegt unter der Obergrenze, fällig sind 2.400 €"
+      ],
+      "ergebnis": "2.400 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Strafe: 6 Wochen x 400 € = 2.400 €",
+       "Obergrenze: 70.000 € x 5 % = 3.500 €",
+       "2.400 € liegt unter der Obergrenez, felig sind 2.400 €"
+      ],
+      "ergebnis": "2.400 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Deckel berechnen: 70.000 / 100 x 5 = 3.500 €",
+       "Vertragsstrafe bei 6 Wochen Verzug: 400 x 6 = 2.400 €",
+       "Der Deckel wird nicht erreicht, deshalb zahlt die Firma 2.400 €"
+      ],
+      "ergebnis": "2.400 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Deckel berchnen: 70.000 / 100 x 5 = 3.500 €",
+       "Vertragsstrafe bei 6 Wochen Verzug: 400 x 6 = 2.400 €",
+       "Der Deckel wird nicht ereicht, deshalb zahlt die Firma 2.400 €"
+      ],
+      "ergebnis": "2.400 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "6 mal 400 macht 2400 € Strafe",
+       "Max wäre 5 % von 70000 also 3500 €",
+       "2400 ist kleiner, Cap greift nicht, also 2400 € to pay"
+      ],
+      "ergebnis": "2400 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "6 x 400 € = 2.400 €",
+       "70.000 € x 5 % = 3.500 €",
+       "fällig ist die Obergrenze von 3.500 €"
+      ],
+      "ergebnis": "3.500 €"
+     }
+    },
+    "warum": "Die Obergrenze ist nur ein Höchstbetrag, fällig sind die niedrigeren 2.400 €.",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "10 Wochen x 400 € = 4.000 €",
+       "70.000 € x 5 % = 3.500 €",
+       "4.000 € übersteigt den Deckel, fällig 3.500 €"
+      ],
+      "ergebnis": "3.500 €"
+     }
+    },
+    "warum": "Es wurde mit der Lieferfrist von 10 Wochen statt mit 6 Wochen Verzug gerechnet.",
+    "punkte": 0.67
+   }
+  ],
+  "grund": ""
+ },
+ "M07-988": {
+  "blind": "240 € je Tag, 14 Tage = 3.360 €; Deckel 3.000 €; fällig 3.000 €.",
+  "mangel": "'je Werktag Verzug geregelt' ist etwas holprig formuliert, inhaltlich eindeutig.",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Strafe: 60.000 € · 0,4 % · 14 = 3.360 €",
+       "Deckel: 60.000 € · 5 % = 3.000 €, da 3.360 € höher ist, gilt die Obergrenze"
+      ],
+      "ergebnis": "fällig sind 3.000 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Strfae: 60.000 € · 0,4 % · 14 = 3.360 €",
+       "Deckel: 60.000 € · 5 % = 3.000 €, da 3.360 € höher ist, gilt die Obergrenez"
+      ],
+      "ergebnis": "fälig sind 3.000 €"
+     }
+    },
+    "punkte": 0.67,
+    "punkteSauber": 0.67
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Pro Werktag 240 €, mal 14 Werktage ergibt 3.360 € nach Verzug",
+       "Die Obergrenze liegt bei 3.000 €, also wird nur dieser Betrag fällig"
+      ],
+      "ergebnis": "Konventionalstrafe: 3.000 €"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Pro Werktag 240 €, mal 14 Werktage ergibt 3.360 € nach Verzgu",
+       "Die Obergrenze liegt bei 3.000 €, also wird nur dieser Betrga fällig"
+      ],
+      "ergebnis": "Konventionalstrafe: 3.000 €"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "0,4 % von 60.000 sind 240, das mal 14 Tage gibt 3.360 €",
+       "aber Cap ist 5 % also 3.000 €, mehr geht nicht"
+      ],
+      "ergebnis": "man zahlt dann halt 3.000 €"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "60.000 · 0,004 · 14 = 3.360 €",
+       "60.000 · 0,05 = 3.000 €"
+      ],
+      "ergebnis": "3.360 €"
+     }
+    },
+    "warum": "Die Deckelung wurde nicht angewendet.",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "60.000 · 0,004 · 14 = 3.360 €",
+       "60.000 · 0,05 = 3.000 €",
+       "3.360 - 3.000 = 360 €"
+      ],
+      "ergebnis": "360 €"
+     }
+    },
+    "warum": "Fällig ist der gedeckelte Betrag, nicht die Differenz zur Obergrenze.",
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Das Ergebnisfeld nimmt nur die Zahl mit Einheit, nicht mehrere Werte oder Wörter darum; die Rechenzeilen zählen (App-Code, bekannt aus Z481, fuer_c.md)."
+ }
+}

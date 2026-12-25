@@ -1,0 +1,637 @@
+{
+ "M03-776": {
+  "blind": "Die Switch-Redundanz deckt nur den Defekt eines Switches ab; beide hängen an einer USV, diese gemeinsame Stromversorgung ist ein Single Point of Failure und lässt beide gleichzeitig ausfallen.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Redundanz schützt nur dort, wo wirklich alles doppelt vorhanden ist. Die zwei Core-Switches sind zwar gedoppelt, ihre gemeinsame Stromversorgung über eine einzige USV ist aber ein Single Point of Failure: Fällt sie aus, sind beide Geräte gleichzeitig stromlos und das Netz steht.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Zwei Switches bringen nichts, wenn sie am selben Stecker hängen. Die eine USV ist der Single Point of Failure. Die Redundanz hilft nur, wenn ein Switch selbst kaputtgeht, bei der gemeinsamen Stromversorgung gehen beide auf einmal aus.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Redundanz nur auf Geräteebene (Switch doppelt); gemeinsame Stromversorgung = eine USV für beide; USV damit Single Point of Failure; bei deren Ausfall beide Core-Switches down, kein Netzwerk mehr.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Die Core-Switches sind doppelt vorhanden, also gibt es Redundanz. Ein Ausfall kann trotzdem immer passieren, weil Technik eben nicht perfekt ist.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Der Single Point of Failure sind hier die redundanten Core-Switches selbst. Die gemeinsame Stromversorgung über eine USV sorgt für Redundanz und hätte den Ausfall verhindern müssen, das Problem liegt nur daran, dass zwei Switches sich gegenseitig stören.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Eine gemeinsame Stromversorgung ist gerade das, was Redundanz ausmacht: Beide Switches bekommen denselben Strom und verhalten sich identisch, dadurch gibt es keinen Single Point of Failure. Ausgefallen ist das Netz, weil die Verbindung zwischen den Switches zu langsam war.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Single Point of Failure bedeutet, dass nur ein einzelner Switch ausfallen kann, nie zwei. Durch Redundanz und gemeinsame Stromversorgung ist das Netz also vollständig geschützt, der Ausfall kam von den Access-Switches.",
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Grenze: verdrehte Sätze ('gemeinsame Stromversorgung schützt', 'SPOF heißt nie zwei') behalten Teil- oder volle Punkte, weil die Stichwortbewertung die Aussage nicht prüft; richtige Verluste (0,67) sind in neu_1.json behoben.",
+  "fragetext": 0.33
+ },
+ "M03-777": {
+  "blind": "USV puffert Stromausfälle und filtert Störungen; Überbrückungszeit nach Last plus Reserve für das Herunterfahren; automatisches Shutdown über USV-Software/Netzwerkkarte bei niedrigem Akkustand; zweites Netzteil an zweiter USV/zweitem Stromkreis.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Aufgabe der USV: Netzausfälle und Spannungsschwankungen abfangen, damit Server und Netzwerk ohne Unterbrechung weiterlaufen und keine Daten beschädigt werden. Überbrückungszeit: ca. 30 Minuten, weil der Ausfall 15 Minuten dauerte und noch Zeit zum Herunterfahren bleiben muss. Automatisches Herunterfahren: USV-Software mit Netzwerkkarte fährt die Server bei niedrigem Akkustand kontrolliert herunter, so bleiben Dateisysteme und Datenbanken konsistent. Redundante Stromversorgung: zwei Netzteile je Gerät an zwei getrennten USVs und Stromkreisen, damit keine einzelne Quelle alles lahmlegt.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Die USV ist wie ein großer Akku, der einspringt, wenn der Strom weg ist, sonst gehen Daten kaputt. Ich würde sie so auslegen, dass sie 20 Minuten durchhält, das reicht für kurze Ausfälle und fürs saubere Beenden. Die Server sollen sich per Programm selber ausschalten, bevor der Akku leer ist, weil nachts niemand da ist. Außerdem eine zweite USV für das zweite Netzteil, damit beim Defekt der einen die andere weiterversorgt.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "USV-Aufgabe: Ausfall überbrücken, Schutz vor Überspannung -> keine Datenverluste; Laufzeit: 25 min, deckt Ausfall plus Shutdown ab; Shutdown: automatisch per USV-Agent über LAN, verhindert korrupte Daten ohne Admin vor Ort; Redundanz: A- und B-Feed, zweite USV, Doppelnetzteile, weil sonst Single Point of Failure.",
+    "punkte": 0.75
+   },
+   {
+    "art": "halb",
+    "a": "Eine USV überbrückt Stromausfälle und schützt so die Geräte vor Datenverlust. Die Überbrückungszeit sollte mindestens 30 Minuten sein, damit der letzte Ausfall abgedeckt wäre.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Aufgabe einer USV ist die regelmäßige Datensicherung der Server, damit nichts verloren geht. Die Überbrückungszeit spielt keine Rolle, weil der Akku unbegrenzt liefert. Automatisches Herunterfahren sollte man abschalten, damit die Server erreichbar bleiben. Redundante Stromversorgung heißt, beide Netzteile an dieselbe Steckdosenleiste zu stecken.",
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": "Die USV erzeugt bei Stromausfall dauerhaft Strom wie ein Kraftwerk, daher reicht als Überbrückungszeit 30 Sekunden, auch ohne Generator. Das automatische Herunterfahren startet die Server nach dem Ausfall neu. Redundante Stromversorgung bedeutet ein größeres Netzteil, weil es dann seltener kaputtgeht.",
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": "USV-Aufgabe ist es, die Netzwerkgeschwindigkeit stabil zu halten. Überbrückungszeit ist die Zeit, die der Server zum Booten braucht. Automatisches Herunterfahren passiert durch Ziehen des Steckers. Redundante Stromversorgung ist unnötig, sobald eine einzige große USV vorhanden ist.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Grenze: falsche Werte oder Aufgaben mit den richtigen Wörtern (Datensicherung als USV-Aufgabe, Überbrückungszeit 5 bzw. 30 Sekunden, beide Netzteile an einer Leiste) treffen; Zahlwerte und Verneinung sind nicht prüfbar, ein Streichen von 'Überbrückungszeit reicht' kostet richtige Antworten.",
+  "fragetext": 0
+ },
+ "M03-780": {
+  "blind": "Nicht ausfallsicher: gemeinsame Stromversorgung ist SPOF; Verbesserung: getrennte Stromkreise und USVs bzw. redundante Netzteile.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Bewertung: Die Lösung ist nicht ausreichend ausfallsicher, denn die gemeinsame Stromversorgung bildet einen Single Point of Failure und kann beide Core-Switches zugleich ausschalten. Verbesserung: Jeden Switch an einen eigenen Stromkreis mit eigener USV anschließen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Das taugt so nicht, weil beide Switches ausgehen, sobald der eine Strom weg ist. Besser: jedem Switch seine eigene Stromquelle geben, also zwei Sicherungen und zwei Akkus.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Keine echte Ausfallsicherheit (SPOF Strom); Abhilfe: redundante Netzteile, A/B-Versorgung über zwei getrennte USVs.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Die Lösung ist kritisch, weil die gemeinsame Stromversorgung ein Single Point of Failure ist.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Die Lösung ist vollständig ausfallsicher, weil zwei Core-Switches vorhanden sind. Als Verbesserung sollte man die getrennten USVs vermeiden und beide Netzteile an eine gemeinsame Stromversorgung hängen.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Die Ausfallsicherheit ist gut, denn eine gemeinsame Stromversorgung sorgt dafür, dass beide Switches synchron laufen. Ein Single Point of Failure liegt nicht vor, verbessern könnte man nur die Bandbreite.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Das Problem der Lösung ist, dass zwei Core-Switches eine Schleife bilden. Als Verbesserung schaltet man den zweiten Switch ab, dann gibt es keinen Single Point of Failure und der Strom reicht länger.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Grenze: je eine Hälfte trifft, wenn die Verneinung nachgestellt ist ('getrennte USVs vermeiden', 'SPOF liegt nicht vor'); volle Punkte gibt es nicht.",
+  "fragetext": 0
+ },
+ "M03-781": {
+  "blind": "Ohne Schleifenvermeidung kreisen Broadcast-Frames endlos (Broadcaststurm, instabile MAC-Tabellen, Netz lahm); STP/RSTP blockiert redundante Pfade und aktiviert sie bei Ausfall.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ethernet-Frames haben keine TTL, deshalb kreisen Broadcasts bei doppelten Wegen endlos, vervielfachen sich zu einem Broadcaststurm und die MAC-Tabellen werden instabil; das Netz bricht zusammen. Geeignet ist RSTP: Es wählt eine Root Bridge, blockiert überzählige Ports und gibt sie frei, wenn der aktive Pfad ausfällt.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Wenn es zwei Wege gibt, laufen die Datenpakete im Kreis und werden immer mehr, bis nichts mehr geht. Dagegen hilft das Spanning Tree Protocol. Das macht einen der Wege vorübergehend dicht und öffnet ihn wieder, wenn der andere kaputt ist.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Problem: Loop -> Broadcast Storm, MAC-Flapping, Netz überlastet. Protokoll: STP (802.1D). Aufgabe: schleifenfreie Baumtopologie, redundante Links blockieren, bei Ausfall aktivieren.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Redundante Verbindungen ohne Schutz erzeugen Schleifen. Man sollte deshalb STP einsetzen.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ohne Schleifenvermeidung entsteht kein Broadcaststurm, sondern die Pakete werden nur doppelt verschlüsselt. Spanning Tree hat die Aufgabe, alle redundanten Verbindungen gleichzeitig zu aktivieren und so die Bandbreite zu verdoppeln.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Schleifen sind ein Routing-Problem auf Schicht 3, weil die TTL im Ethernet-Frame fehlerhaft heruntergezählt wird. Als Protokoll eignet sich DHCP, dessen Aufgabe es ist, doppelte Pfade zu blockieren.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Spanning Tree erzeugt Schleifen im Netzwerk, damit Broadcasts sicher überall ankommen; ohne diese Schleife gäbe es Probleme mit der MAC-Tabelle. Es blockiert dabei die Root Bridge.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: 'Spanning Tree erzeugt Schleifen ... blockiert' enthält alle drei Pflichtgruppen und ist ohne Satzverständnis nicht abzufangen; der Verlust bei 'macht einen Weg dicht' ist in neu_1.json behoben.",
+  "fragetext": 0
+ },
+ "M03-841": {
+  "blind": "Access-Port gehört zu genau einem VLAN und überträgt ungetaggt an Endgeräte; Trunk-Port überträgt mehrere VLANs getaggt (802.1Q) zwischen Switches/Routern.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ein Access-Port ist genau einem VLAN zugeordnet und verbindet Endgeräte; die Frames verlassen ihn ohne Tag. Ein Trunk-Port transportiert mehrere VLANs über eine Leitung, etwa zwischen Switches, und markiert die Frames nach IEEE 802.1Q.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "An den Access-Port stecke ich zum Beispiel den PC in der Verwaltung, der merkt vom VLAN gar nichts. Der Trunk-Port ist die Sammelleitung zum nächsten Switch, da laufen alle VLANs drüber und jedes Paket bekommt ein Etikett mit der VLAN-Nummer.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Access: 1 VLAN, untagged, Client/Drucker. Trunk: viele VLANs, tagged (dot1q), Switch-Uplink oder Router.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Ein Access-Port ist für die Endgeräte da und gehört zu einem VLAN.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Access-Port überträgt mehrere VLANs getaggt nach 802.1Q zwischen Switches, ein Trunk-Port gehört zu genau einem VLAN und verbindet ungetaggt die Endgeräte.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Access-Port und Trunk-Port unterscheiden sich nur in der Geschwindigkeit: Der Trunk ist die schnellere Glasfaser für ein einzelnes VLAN, der Access-Port taggt jedes Frame für den PC mit allen VLANs.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Trunk-Port bündelt mehrere physische Kabel zu einer Leitung mit höherer Bandbreite (Link Aggregation), ein Access-Port ist der Port, über den sich der Administrator am Switch anmeldet.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Grenze: vertauschte Porttypen enthalten dieselben Wörter; ohne Punkteliste gibt es keine Zuordnung zur Seite.",
+  "fragetext": 0
+ },
+ "M03-843": {
+  "blind": "Ursachen: fehlendes/falsches Standardgateway (ipconfig), SVI/VLAN-Interface down oder falsche IP (show ip interface brief), Routing auf L3-Switch nicht aktiviert (show ip route), ACL/Firewall blockiert (show access-lists), falsche Subnetzmaske.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "1. Falsches oder fehlendes Standardgateway am Client – mit ipconfig /all kontrollieren. 2. Inter-VLAN-Routing auf dem Layer-3-Switch nicht eingeschaltet – mit show ip route nachsehen, ob die Netze in der Routingtabelle stehen. 3. Eine ACL sperrt den Verkehr zwischen den VLANs – show access-lists prüfen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Erstens hat der PC vielleicht die falsche Gateway-Adresse, das sieht man in den Netzwerkeinstellungen. Zweitens ist die virtuelle Schnittstelle vom VLAN am Switch aus, das prüfe ich mit show ip interface brief. Drittens kann eine Firewall-Regel blocken, da schaue ich ins Firewall-Log.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Gateway falsch -> ipconfig; SVI down/falsche IP -> show ip int brief; ip routing fehlt -> show running-config",
+    "punkte": 0.5
+   },
+   {
+    "art": "halb",
+    "a": "Vielleicht ist das Standardgateway falsch eingestellt, das kann man mit ipconfig prüfen.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "1. Das Netzwerkkabel der Rechner ist defekt – mit Kabeltester prüfen. 2. Die Netzwerkkarte ist ausgeschaltet – im Gerätemanager nachsehen. 3. Der DNS-Server antwortet nicht – mit nslookup testen.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "1. Die Rechner sind in unterschiedlichen VLANs – mit ping im selben VLAN prüfen. 2. Das Standardgateway darf bei VLANs nicht gesetzt sein – mit ipconfig prüfen, ob es entfernt ist. 3. Inter-VLAN-Routing ist aktiviert – mit show ip route abschalten.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Ursache ist, dass ein Layer-3-Switch nicht routen kann; Trunk-Port und Access-Port stören das Gateway grundsätzlich. Prüfmaßnahme: Spanning Tree deaktivieren, Kabel tauschen und den Rechner neu starten.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Grenze: verdrehte Antworten erreichen höchstens 0,5. Die Stichwortantwort mit 0,5 nennt SVI down und fehlendes IP-Routing, was die Musterlösung als EINE Ursache (Inter-VLAN-Routing fehlt) zählt; nicht geändert.",
+  "fragetext": 0
+ },
+ "M03-965": {
+  "blind": "Watt allein reicht nicht, weil Laufzeit, Scheinleistung (VA), Bauart usw. fehlen; Kriterien: Überbrückungszeit, Klassifizierung/Topologie, VA-Leistung, Anschlüsse, Management-Schnittstelle, Bauform, Erweiterbarkeit.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Die Wattzahl sagt nur, welche Last die USV tragen kann, nicht wie lange; die benötigte Überbrückungszeit muss zum Herunterfahren reichen.",
+     "USV-Topologie nach Klasse, z. B. Online-Doppelwandler (VFI) für Serverbetrieb.",
+     "Management-Schnittstelle mit Shutdown-Software, damit die Server automatisch herunterfahren können."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Nur weil sie 1.950 Watt schafft, weiß ich noch nicht, ob sie nach zwei Minuten leer ist. Also gucke ich auf die Laufzeit bei dieser Last.",
+     "Auch die Voltampere-Angabe muss passen, sonst ist das Gerät trotz genug Watt überlastet.",
+     "Passt das Ding in unseren 19-Zoll-Schrank und hat es genug passende Steckdosen?"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Leistung ≠ Laufzeit -> Autonomiezeit / Batteriekapazität",
+     "Scheinleistung in VA (Leistungsfaktor)",
+     "Erweiterbarkeit durch Zusatzakkus, Akkus im Betrieb tauschbar"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Die Leistung reicht nicht, weil man auch wissen muss, wie lange der Akku hält.",
+     "Die Farbe des Gehäuses.",
+     "Der Hersteller sollte bekannt sein."
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "1.950 W reichen allein schon völlig, weil die Überbrückungszeit automatisch aus der Leistung folgt.",
+     "Taktfrequenz der USV in GHz.",
+     "IP-Adressbereich der Core-Switches."
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Die Leistung reicht nicht, weil man die 25 % Reserve wieder abziehen muss, um die Überbrückungszeit zu bekommen.",
+     "Die Übertragungsrate der USV in Mbit/s.",
+     "Die Anzahl der VLANs, die die USV unterstützt."
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Watt sind irrelevant, entscheidend ist nur, dass die Topologie Offline (VFD) ist, weil diese für Server unterbrechungsfrei ist.",
+     "Kapazität der Festplatten im NAS zur Datensicherung.",
+     "Kühlleistung des Prozessors."
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "Die 0,33 bis 0,67 der falschen Antworten stammen aus richtig genannten Teilen; keine Auffälligkeit mit vollen Punkten.",
+  "fragetext": 0
+ },
+ "M04-005": {
+  "blind": "Die DHCP-Lease ist die zeitlich befristete Zuweisung einer IP-Adresse (samt Optionen) durch den DHCP-Server; der Client muss sie vor Ablauf erneuern.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Eine DHCP-Lease ist die befristete Überlassung einer IP-Konfiguration durch den DHCP-Server an einen Client. Nach der halben Laufzeit versucht der Client, sie zu verlängern; läuft sie ab, wird die Adresse wieder frei.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Das ist quasi eine Miete: Der Rechner bekommt seine IP-Adresse nur für eine bestimmte Zeit, zum Beispiel acht Tage, und muss dann nachfragen, ob er sie behalten darf.",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "Lease = Leihdauer einer dynamisch vergebenen IP-Adresse, vom DHCP-Server, zeitlich begrenzt, Erneuerung oder Rückgabe in den Pool.",
+    "punkte": 0.75
+   },
+   {
+    "art": "halb",
+    "a": "Die Lease ist die IP-Adresse, die ein DHCP-Server an einen Client vergibt.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Die DHCP-Lease ist die dauerhafte, unbefristete Zuweisung einer festen IP-Adresse, die der Administrator am Client von Hand einträgt, damit der DHCP-Server sie nie zurückbekommt.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Eine DHCP-Lease ist die Zeit, die der DNS-Server einen Namen zwischenspeichert, bevor er die IP-Adresse neu auflösen muss.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Bei der DHCP-Lease leiht sich der DHCP-Server vom Client eine IP-Adresse für eine bestimmte Zeit und gibt sie nach Ablauf an ihn zurück.",
+    "punkte": 0.75
+   }
+  ],
+  "grund": "Grenze: 'unbefristet' enthält den Begriff 'befristet' und die umgekehrte Leihrichtung enthält alle Wörter; Streichen von 'befristet' kostet richtige Antworten, volle Punkte gibt es nicht.",
+  "fragetext": 0
+ },
+ "M04-009": {
+  "blind": "Copyleft: Wer GPL-Software oder abgeleitete Werke weitergibt, muss sie wieder unter GPL stellen und den Quellcode verfügbar machen.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Copyleft ist die Pflicht der GPL, veränderte oder abgeleitete Programme bei der Weitergabe wieder unter dieselbe Lizenz zu stellen und den Quellcode mitzuliefern.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Man darf den Code nehmen und umbauen, aber wenn man das Ergebnis an andere gibt, muss es genauso frei bleiben, also mit Quelltext und unter GPL. Man kann daraus kein geheimes Verkaufsprodukt machen.",
+    "punkte": 0.6
+   },
+   {
+    "art": "richtig",
+    "a": "GPL: ändern erlaubt; Weitergabe nur unter gleicher Lizenz; Offenlegung Quellcode; Vererbung auf Derivate.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Copyleft bedeutet, dass man die Software frei nutzen und den Quellcode verändern darf.",
+    "punkte": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": "Copyleft bedeutet, dass abgeleitete Werke einer GPL-Software unter einer beliebigen proprietären Lizenz weitergegeben werden dürfen und der Quellcode geheim bleiben kann.",
+    "punkte": 0.8
+   },
+   {
+    "art": "falsch",
+    "a": "Copyleft ist das Gegenteil von Copyright: Der Urheber verzichtet auf alle Rechte, die Software ist gemeinfrei und ohne jede Bedingung nutzbar.",
+    "punkte": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": "Die GPL verpflichtet jeden, auch bei rein interner Nutzung, den Quellcode sofort zu veröffentlichen, die Weitergabe an Dritte unter gleicher Lizenz ist dagegen verboten.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: die Behauptung 'auch interne Nutzung muss veröffentlichen, Weitergabe verboten' enthält alle Wörter. Außerdem trifft 'Quellcode geheim halten' wegen überlesenem 'nicht' in 'nicht geheim (halten)'; Streichen würde richtige Antworten ('darf nicht geheim bleiben') kosten.",
+  "fragetext": 0.2
+ },
+ "M04-015": {
+  "blind": "Physische Verbindung (Kabel, Link-LED) prüfen; IP-Konfiguration mit ipconfig prüfen (APIPA?); Erreichbarkeit per ping auf Gateway, dann extern/DNS.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Zuerst Schicht 1: Sitzt das Patchkabel fest und leuchtet die Link-LED an Netzwerkkarte und Switch?",
+     "Dann mit ipconfig /all schauen, ob der PC eine gültige IP-Adresse hat oder nur 169.254.x.x.",
+     "Anschließend das Standardgateway anpingen, um die Verbindung zum Router zu testen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Ich gucke erst, ob das Kabel richtig drinsteckt und die Lämpchen blinken.",
+     "Danach schaue ich, welche IP der Rechner bekommen hat.",
+     "Zum Schluss probiere ich, ob ich den Router per Ping erreiche und danach eine Adresse im Internet wie 8.8.8.8."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Kabel/Link prüfen",
+     "IP-Konfiguration (DHCP, Gateway, DNS) prüfen",
+     "ping: Gateway, externe IP, Namensauflösung"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Stecker am PC ansehen",
+     "Den Computer einmal aus- und wieder einschalten",
+     "Toner und Papier im Drucker kontrollieren"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Zuerst den DNS-Server mit nslookup prüfen.",
+     "Dann den Browser neu installieren.",
+     "Zum Schluss erst nachsehen, ob das Netzwerkkabel steckt und die IP-Adresse stimmt."
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Die WLAN-Signalstärke am PC messen.",
+     "Den Druckertoner wechseln.",
+     "Die IP-Adresse 169.254.1.1 als gültig bestätigen und das Gateway löschen."
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Sofort Windows neu aufsetzen, dann ist die IP-Konfiguration frisch.",
+     "Das Netzwerkkabel abziehen, um den Ping zum Gateway zu testen.",
+     "Die Firewall des Routers komplett abschalten."
+    ],
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: Reihenfolge und Sinn der Schritte werden nicht geprüft ('Kabel abziehen', 'Router-Firewall abschalten' enthalten die Kernwörter).",
+  "fragetext": 0.33
+ },
+ "M04-114": {
+  "blind": "Open Source: Vorteile keine Lizenzgebühren, anpassbar, kein Vendor-Lock-in; Nachteile Know-how/Support, Anpassungsaufwand. Proprietär: Vorteile Herstellersupport, ausgereifte Funktionen/Compliance; Nachteile hohe Kosten, Abhängigkeit.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Keine Lizenzgebühren für die Community-Version",
+     "Quellcode offen, an die eigene Fertigung anpassbar",
+     "Support ist nicht garantiert, man braucht eigenes Fachwissen oder einen Dienstleister",
+     "Spezielle Industriefunktionen fehlen teils und müssen selbst entwickelt werden",
+     "Fester Herstellersupport mit SLA",
+     "Ausgereifter Funktionsumfang für die Industrie, viele zertifizierte Berater",
+     "Hohe Lizenz- und Wartungskosten",
+     "Vendor-Lock-in, Abhängigkeit vom Anbieter"
+    ],
+    "punkte": 0.88
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "kostet erstmal nix an Lizenz",
+     "man ist nicht an eine Firma gekettet",
+     "bei Problemen ist keiner richtig zuständig",
+     "die Mitarbeiter müssen viel selber einrichten",
+     "es gibt eine Hotline vom Hersteller",
+     "läuft erprobt bei vielen großen Firmen",
+     "sehr teuer",
+     "man darf und kann nichts am Code ändern"
+    ],
+    "punkte": 0.88
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "geringe Anschaffungskosten",
+     "kein Vendor-Lock-in",
+     "Haftung/Gewährleistung eingeschränkt",
+     "Schulungsaufwand, weniger Fachkräfte",
+     "regelmäßige Updates und Rechtsanpassungen vom Hersteller",
+     "viele Schnittstellen und Branchenmodule",
+     "hohe TCO",
+     "lange, aufwendige Einführung"
+    ],
+    "punkte": 0.88
+   },
+   {
+    "art": "halb",
+    "a": [
+     "keine Lizenzkosten",
+     "anpassbar",
+     "kein garantierter Support",
+     "",
+     "Support",
+     "",
+     "teuer",
+     ""
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "hohe Lizenzkosten",
+     "Vendor-Lock-in",
+     "Herstellersupport mit SLA",
+     "ausgereifter Funktionsumfang",
+     "keine Lizenzgebühren",
+     "Quellcode anpassbar",
+     "Support nicht garantiert",
+     "eigenes Know-how nötig"
+    ],
+    "punkte": 0.88
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Quellcode ist geheim und geschützt",
+     "garantierter Herstellersupport inklusive",
+     "hohe Lizenzgebühren pro Nutzer",
+     "Vendor-Lock-in",
+     "Quellcode frei anpassbar",
+     "keine Lizenzkosten",
+     "keine Updates möglich",
+     "keine Anbieterabhängigkeit"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Open Source ist immer komplett kostenlos, auch Betrieb und Schulung",
+     "Open Source darf nicht kommerziell genutzt werden",
+     "Quellcode darf nicht angepasst werden",
+     "Lizenzgebühren je Arbeitsplatz sehr hoch",
+     "SAP ist lizenzkostenfrei",
+     "SAP hat offenen Quellcode",
+     "SAP bietet keinen Support",
+     "SAP erzeugt nie Abhängigkeit"
+    ],
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Grenze: die acht Felder sind keiner Seite und keinem Vor-/Nachteil zugeordnet, vertauschte oder verneinte Aussagen mit denselben Wörtern treffen; richtige Verluste sind in neu_1.json auf 0,88 oder höher gebracht.",
+  "fragetext": 0.13
+ },
+ "M04-229": {
+  "blind": "Cloud: Vorteil geringe Anfangskosten, schnell, immer aktuell; Nachteil vertrauliche Daten beim Anbieter, laufende Kosten. Lokal: Vorteil Datenhoheit; Nachteil hohe Investition und Betreuung. Empfehlung wegen vertraulicher Kalkulationen: lokal.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Cloud-Abo: Vorteil ist der schnelle Start ohne eigene Hardware, Nachteil, dass die vertraulichen Kalkulationen an einen externen Anbieter übertragen werden. Eigenbetrieb: Vorteil ist die volle Datenhoheit, Nachteil sind hohe Anschaffungs- und Wartungskosten. Ich empfehle wegen der Vertraulichkeit die lokale Lösung.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Beim Mietdienst muss man nichts aufbauen und bekommt automatisch neue Versionen, aber die geheimen Zahlen liegen auf fremden Servern. Beim eigenen Server bleibt alles im Haus, dafür braucht man teure Grafikkarten und jemanden, der sich kümmert. Ich würde den eigenen Server nehmen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Cloud: + geringe Investition, skalierbar; - Datenabfluss, Abhängigkeit. On-Premises: + Daten bleiben intern; - Personalaufwand, Hardwarekosten. Empfehlung: On-Premises.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Cloud ist günstiger am Anfang, lokal ist sicherer. Ich würde lokal nehmen.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Cloud-Dienst: Vorteil ist, dass die vertraulichen Daten im eigenen Haus bleiben, Nachteil sind die hohen Investitionen in Hardware. Lokal: Vorteil ist der schnelle Start ohne Anschaffung, Nachteil, dass die Daten beim Anbieter liegen. Ich empfehle die Cloud wegen der Datenhoheit.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Cloud-Abo: Vorteil volle Datenhoheit, Nachteil keine Updates. Eigene Lösung: Vorteil keine Kosten und keine Wartung, Nachteil vertrauliche Daten verlassen die Firma. Empfehlung Eigenbetrieb.",
+    "punkte": 0.6
+   },
+   {
+    "art": "falsch",
+    "a": "In der Cloud gibt es wegen des Abos keine laufenden Kosten und wegen der DSGVO kann der Anbieter nie auf Daten zugreifen; lokal braucht man keine Wartung, hat aber keinen Datenschutz. Ich empfehle die Cloud.",
+    "punkte": 0.2
+   }
+  ],
+  "grund": "Grenze: vertauschte Vorteile/Nachteile beider Betriebsarten enthalten alle Wörter; die Punkteliste kennt keine Zuordnung zum Satzteil.",
+  "fragetext": 0.2
+ }
+}

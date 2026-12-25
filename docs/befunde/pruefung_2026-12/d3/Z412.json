@@ -1,0 +1,574 @@
+{
+ "M07-113": {
+  "blind": "Ein Wartungsvertrag ist ein auf Dauer angelegter Vertrag zur Instandhaltung von IT gegen laufende Vergütung. Geregelt sind Leistungsumfang, Reaktions- und Entstörzeiten, Servicezeiten, Vergütung, Laufzeit und Kündigung; anders als beim Einzelauftrag wird die Leistung nicht je Fall neu beauftragt.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ein Wartungsvertrag ist ein Dauerschuldverhältnis, in dem sich ein IT-Dienstleister verpflichtet, Systeme über die Vertragslaufzeit zu warten, also Inspektion, Wartung und Instandsetzung. Üblich geregelt sind Leistungsumfang, Reaktionszeiten, Servicezeiten, Vergütung als Pauschale, Laufzeit und Kündigungsfristen. Im Unterschied zum Einzelauftrag muss nicht jede Leistung neu beauftragt und abgerechnet werden.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Man zahlt einer Firma jeden Monat einen festen Betrag und dafür kümmern die sich laufend um die Rechner und Drucker, spielen Updates ein und reparieren Sachen. Drin steht, was alles dazugehört, wie schnell jemand kommt, was es kostet und wie lange das läuft und wann man kündigen kann. Bei einem einzelnen Auftrag ruft man nur an wenn was kaputt ist und bezahlt genau das eine Mal.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Wartungsvertrag: langfristig, wiederkehrende Pflege und Störungsbeseitigung an IT; geregelt: Umfang, Reaktionszeit, Erreichbarkeit, Entgelt, Laufzeit, Kündigung; Einzelauftrag: einmalig, gesondert beauftragt, Abrechnung nach Aufwand",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Ein Wartungsvertrag ist, wenn ein Dienstleister regelmäßig die Server wartet und dafür Geld bekommt.",
+    "punkte": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Wartungsvertrag ist ein einmaliger Auftrag, bei dem ein Dienstleister genau eine Störung behebt. Geregelt werden darin weder Reaktionszeiten noch Laufzeit oder Kündigung. Ein Einzelauftrag dagegen ist ein Dauerschuldverhältnis mit monatlicher Pauschale.",
+    "punkte": 0.8
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Wartungsvertrag ist die gesetzliche Gewährleistung, die der Händler zwei Jahre kostenlos schuldet. Leistungsumfang, Reaktionszeit und Vergütung müssen deshalb nicht geregelt werden, und vom Auftrag unterscheidet er sich nur dadurch, dass er nichts kostet.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Der Wartungsvertrag ist ein Kaufvertrag: Der Kunde erwirbt die Hardware einmalig, Laufzeit, Leistungsumfang und Reaktionszeit beziehen sich auf die Lieferung, und im Unterschied zum Einzelauftrag endet die Wartung mit der Bezahlung.",
+    "punkte": 0.4
+   }
+  ],
+  "grund": "Grenze: Die verdrehte Antwort (einmaliger Auftrag, 'weder Reaktionszeiten noch Laufzeit') enthält alle Fachwörter; 'weder ... noch' erkennt die App nicht als Verneinung.",
+  "fragetext": 0
+ },
+ "M07-115": {
+  "blind": "Terminabweichung +1 Woche (ca. 17 %) wegen verspäteter Kundenanforderungen; Kostenabweichung -2.000 EUR (4 %), z. B. durch günstigeren Einkauf oder effizientere Arbeit. Insgesamt weitgehend erfolgreich: Budget unterschritten, Termin verfehlt, aber nicht selbst verschuldet.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "1. Terminabweichung: eine Woche länger als geplant, Ursache sind die verspätet gelieferten Anforderungen des Kunden. 2. Kostenabweichung: 2.000 EUR unter Budget, mögliche Ursache: weniger Personalstunden als kalkuliert. Gesamtbewertung: Projekt überwiegend erfolgreich, da Kostenziel eingehalten und die Verzögerung extern verursacht wurde.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Wir haben eine Woche zu lange gebraucht, weil der Kunde seine Wünsche zu spät geschickt hat. Dafür haben wir 2000 Euro weniger ausgegeben, vielleicht weil die Hardware beim Händler billiger war. Ich finde das Projekt insgesamt ganz gut gelaufen, am Geld hat es nicht gelegen und an der Verspätung waren wir nicht schuld.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Zeit +1 Woche (Anforderungen zu spät); Kosten -2.000 € (Rabatt beim Lieferanten); Fazit: Erfolg mit Einschränkung beim Termin",
+    "punkte": 0.83
+   },
+   {
+    "art": "halb",
+    "a": "Die Zeit wurde um eine Woche überschritten, weil der Kunde die Anforderungen zu spät geliefert hat.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Terminabweichung: eine Woche früher fertig wegen verspäteter Anforderungen des Kunden. Kostenabweichung: 2.000 EUR über Budget durch Überstunden. Bewertung: Das Projekt ist gescheitert.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Die Kostenabweichung beträgt plus 2.000 EUR, Ursache sind die verspäteten Anforderungen. Die Terminabweichung beträgt minus eine Woche, Ursache ist ein günstiger Einkauf. Insgesamt wurden Budget und Termin eingehalten, also voll erfolgreich.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Abweichungen: Termin und Kosten. Ursache der Verzögerung ist schlechtes Controlling des Auftragnehmers, die Minderkosten sind ein Verlust. Das Projekt ist insgesamt ein Misserfolg, weil jede Abweichung vom Plan unabhängig von der Richtung schlecht ist und der Kunde keine Schuld trägt.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Grenze: Vertauschte Antwort (plus 2.000 EUR, minus eine Woche) enthält alle Zahlen und Ursachenwörter; Richtung und Zuordnung prüft die Stichwortbewertung nicht.",
+  "fragetext": 0.33
+ },
+ "M07-302": {
+  "blind": "Mietvertrag (§§ 535 ff. BGB): Virtuelle Rechenressourcen werden gegen monatliches Entgelt zum Gebrauch überlassen; die 99,5 % beschreiben die geschuldete Gebrauchstauglichkeit (SLA), kein Werk. Vertretbar auch typengemischter Vertrag mit mietrechtlichem Schwerpunkt.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Es handelt sich um einen Mietvertrag nach § 535 BGB. Der Anbieter überlässt der Kundin die virtuellen Maschinen zum Gebrauch für die Mietzeit und erhält dafür ein monatliches Entgelt. Die Verfügbarkeit von 99,5 % konkretisiert, dass die Mietsache im gebrauchstauglichen Zustand zu erhalten ist.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Die Firma mietet sozusagen Computer in der Cloud. Sie zahlt jeden Monat 2000 Euro und darf die VMs dafür benutzen, gehören tun sie ihr nicht. Der Anbieter muss dafür sorgen, dass sie fast immer laufen. Also Miete.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Mietvertrag; Gebrauchsüberlassung von IT-Ressourcen auf Zeit; monatliche Miete; Verfügbarkeit per SLA; kein Eigentumsübergang, kein einmaliges Werk",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Das ist ein Mietvertrag.",
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": "Es ist ein Werkvertrag, weil der Anbieter mit 99,5 % Verfügbarkeit einen Erfolg schuldet und die monatliche Gebühr die Vergütung nach Abnahme ist. Eine Gebrauchsüberlassung wie bei der Miete liegt nicht vor.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Kaufvertrag: Die Kundin erwirbt Eigentum an den drei VMs und bezahlt den Kaufpreis in monatlichen Raten von 2.000 EUR, die Verfügbarkeit ist die Garantie.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Es ist ein Dienstvertrag und kein Mietvertrag, weil der Anbieter nur sein Bemühen schuldet, die VMs werden der Kundin nicht zur Nutzung überlassen und für die Verfügbarkeit haftet er nicht.",
+    "punkte": 0.25
+   }
+  ],
+  "grund": "Grenze: 'Werkvertrag ... Gebrauchsüberlassung wie bei der Miete liegt nicht vor' trifft 'Mieten', die Verneinung steht nicht direkt davor; ohne Verlust richtiger Antworten nicht abfangbar.",
+  "fragetext": 0.5
+ },
+ "M07-408": {
+  "blind": "Formal korrekt: Nach § 51 HGB zeichnet der Prokurist mit der Firma, seinem Namen und einem die Prokura andeutenden Zusatz wie ppa.; alle drei Bestandteile liegen vor.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Die Unterschrift ist formal richtig. Gemäß § 51 HGB hat der Prokurist so zu zeichnen, dass er der Firma seinen Namen mit einem die Prokura andeutenden Zusatz beifügt. Firma Meyer GmbH, Zusatz ppa. und Name Schmidt sind vorhanden.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Ja, das passt so. Da steht der Name der Firma, dann ppa., woran man sieht, dass er Prokura hat, und dann sein Nachname. Mehr braucht es nicht.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "korrekt; Firmenname + Zusatz ppa. (per procura) + eigener Name, § 51 HGB erfüllt",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Die Unterschrift ist in Ordnung.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Die Unterschrift ist formal falsch, weil ein Prokurist nach § 51 HGB mit i. V. zeichnen muss; der Zusatz ppa. steht nur dem Geschäftsführer zu.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Formal fehlerhaft: Der Prokurist darf den Firmennamen nicht verwenden, sondern unterschreibt nur mit seinem Namen ohne Zusatz, die Prokura ergibt sich aus dem Handelsregister.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Nicht korrekt. ppa. bedeutet Handlungsvollmacht im Auftrag, deshalb ist die Prokura nach HGB nicht angedeutet und die Firma Meyer GmbH wird nicht wirksam vertreten.",
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Abgeschriebener Fragetext trifft „richtig“ in „Richtigkeit“; das Streichen kostet richtige Antworten.",
+  "fragetext": 0.67
+ },
+ "M07-608": {
+  "blind": "Mission = Zweck heute, Vision = angestrebter Zukunftszustand, Leitbild = Werte und Verhaltensgrundsätze. Ökologisches Ziel z. B. 20 % weniger Energie bis 2030, soziales z. B. Ausbildungsquote 8 % oder Unfälle halbieren.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Mission: Wir versorgen Menschen in Norddeutschland mit frischem, verantwortungsvoll gefangenem Fisch. Vision: Bis 2035 sind wir der nachhaltigste Fischverarbeiter an der Elbe. Leitbild: Wir handeln ehrlich, qualitätsbewusst und gehen respektvoll miteinander um. Ökologisches Ziel: Wasserverbrauch bis 2030 um 25 % senken. Soziales Ziel: bis 2028 jedes Jahr fünf Ausbildungsplätze anbieten.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Unsere Mission ist es, jeden Tag guten Fisch zu liefern, der bezahlbar ist. Die Vision: irgendwann soll kein Fisch mehr aus überfischten Meeren bei uns landen. Im Leitbild steht, dass wir fair zueinander sind, sauber arbeiten und die Umwelt schonen. Umwelt: in drei Jahren nur noch Verpackungen die man recyceln kann. Sozial: alle Mitarbeiter bekommen mindestens 15 Euro die Stunde.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Mission: hochwertige Fischprodukte für die Region. Vision: klimaneutraler Marktführer 2040. Leitbild: Qualität, Fairness, Verantwortung. Öko: CO2 -30 % bis 2030. Sozial: Arbeitsunfälle halbieren bis 2028.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Mission: Wir liefern frischen Fisch. Vision: Wir werden Marktführer. Umweltziel: weniger Plastik.",
+    "punkte": 0.6
+   },
+   {
+    "art": "falsch",
+    "a": "Mission ist der Zustand in zwanzig Jahren, Vision ist das, was wir heute täglich tun, das Leitbild ist das Firmenlogo. Ökologisches Ziel: Umsatz um 10 % steigern. Soziales Ziel: Gewinn verdoppeln.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Mission, Vision und Leitbild sind drei Wörter für den Jahresgewinn. Nachhaltigkeit heißt ökonomisch: ökologisches Ziel ist niedrigere Kosten, soziales Ziel ist mehr Werbung auf Social Media.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Die Vision ist der gesetzliche Unternehmenszweck im Handelsregister, die Mission die Quartalsplanung und das Leitbild die Arbeitsordnung. Ökologisches Ziel: Mitarbeiterfest. Soziales Ziel: Kühlanlage modernisieren.",
+    "punkte": 0.4
+   }
+  ],
+  "grund": "",
+  "fragetext": 0.4
+ },
+ "M07-965": {
+  "blind": "Unwirtschaftlich gegenüber Plan: 8 Mehrstunden (720 € bzw. 20 % über Kalkulation), beim Festpreis nicht abrechenbar, Wirtschaftlichkeit 3600/4320 = 0,83. Konsequenzen: Aufwandsschätzung verbessern, Change-Request-Verfahren bzw. Puffer.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Das Projekt war unwirtschaftlich: Bei einem Festpreis von 3.600 € stehen Kosten von 4.320 € gegenüber, die 720 € Mehraufwand kann man dem Kunden nicht berechnen.",
+     "Aufwandsschätzung verbessern und Erfahrungswerte aus der Nachkalkulation für künftige Angebote nutzen.",
+     "Zusatzwünsche über ein Change-Request-Verfahren gesondert vergüten lassen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Nicht gut gelaufen, wir haben 8 Stunden länger gebraucht und bekommen trotzdem nur die 3600 Euro, der Gewinn schrumpft also.",
+     "Beim nächsten Angebot einen Puffer draufschlagen.",
+     "Während des Projekts öfter die Stunden kontrollieren, damit man früher merkt wenn es zu viel wird."
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "unwirtschaftlich, 120 % Kosten, Wirtschaftlichkeit 0,83, 720 € nicht gedeckt",
+     "realistischere Kalkulation mit Risikozuschlag",
+     "Abrechnung nach Aufwand statt Festpreis bei unklaren Anforderungen"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Das Projekt war nicht wirtschaftlich, es kostet 720 € mehr als geplant.",
+     "",
+     ""
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Das Projekt war sehr wirtschaftlich, weil der Kostenerreichungsgrad mit 120 % über 100 % liegt, es wurden 720 € Gewinn zusätzlich erzielt.",
+     "Künftig die Aufwandsschätzung senken.",
+     "Den Puffer streichen."
+    ],
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Wirtschaftlich, denn die 4.320 € kann man beim Festpreis dem Kunden vollständig in Rechnung stellen.",
+     "Nachkalkulation abschaffen.",
+     "Change Requests kostenlos umsetzen."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Unwirtschaftlich, weil 8 Stunden weniger angefallen sind als beim Festpreis kalkuliert und deshalb 720 € Erlös fehlen.",
+     "Mehr Stunden anbieten ohne den Aufwand zu schätzen.",
+     "Festpreis bei unklarem Umfang noch niedriger ansetzen."
+    ],
+    "punkte": 0.75
+   }
+  ],
+  "grund": "Grenze: verdrehte Antworten (8 Stunden weniger; Festpreis nachberechnen) nutzen die richtigen Wörter.",
+  "fragetext": 0
+ },
+ "M07-966": {
+  "blind": "480 € liegen unter der Obergrenze von 1.000 €, die Deckelung greift nicht. Bei 60 € je Werktag wird sie am 17. Verzugstag erreicht (16 Tage = 960 €). Für Wittensee als Lieferantin ist die Strafe ein Gewinnverlust (2,4 % vom Auftrag), das Risiko ist aber auf 5 % begrenzt.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Die Deckelung greift nicht, da 480 € kleiner als 1.000 € sind. Pro Werktag fallen 60 € an; 1.000 / 60 = 16,67, also wird die Obergrenze ab dem 17. Werktag wirksam. Aus Sicht der Wittensee als Schuldnerin schmälert die Strafe von 2,4 % die Marge, das maximale Risiko ist durch den Deckel aber kalkulierbar.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Nein, noch nicht gedeckelt, weil wir erst bei 480 Euro sind und erst bei 1000 Schluss ist. Jeder Tag kostet 60 Euro, am siebzehnten Tag wären es 1020, da wird dann auf 1000 gekappt. Für uns als Lieferant ist das ärgerlich weil es vom Gewinn abgeht, aber immerhin kann es nie mehr als 1000 Euro werden.",
+    "punkte": 0.67
+   },
+   {
+    "art": "richtig",
+    "a": "Deckel greift nicht (480 < 1.000); 60 €/Tag; ab Tag 17; Bewertung: Verlust für Wittensee, aber Haftung begrenzt und planbar",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Die Deckelung greift nicht, weil 480 € unter 1.000 € liegen.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Die Deckelung greift bereits, weil 8 Werktage mehr als 5 sind. Ab dem 5. Verzugstag greift sie. Für Wittensee ist die Strafe ein Vorteil.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Die Deckelung greift nicht, ab dem 16. Verzugstag würde sie greifen, da 1.000 durch 60 gleich 16 ist. Für Wittensee ist die Konventionalstrafe eine zusätzliche Einnahme, die der Kunde zahlen muss.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Die Deckelung greift, da 480 € mehr als 5 % der Auftragssumme sind. Sie würde ab dem 8. Werktag greifen. Aus Sicht der Wittensee ist die Strafe unbegrenzt und ohne Risiko.",
+    "punkte": 0
+   }
+  ],
+  "grund": "„vom Gewinn ab“ allein ist mehrdeutig (0,67) und wurde nach der Gegenprüfung nur als „geht vom Gewinn ab“ aufgenommen.",
+  "fragetext": 0
+ },
+ "M07-967": {
+  "blind": "Ergebnis mit 10.000 € (25 %) unter Plan gut, aber differenziert: 6.000 € Einsparung durch Automatisierung, Kundenverzug kostete 2.000 €, und die Planung war offenbar zu hoch bzw. ungenau. Lehren: Automatisierung früh einplanen, Kundenmitwirkung und Puffer regeln, Schätzung verbessern.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Das Projekt blieb 10.000 € unter Budget, was positiv ist, allerdings zeigt die große Abweichung auch eine ungenaue Planung; 6.000 € stammen aus der Automatisierung.",
+     "Automatisierungspotenziale schon in der Planung prüfen und einrechnen.",
+     "Mitwirkungspflichten des Kunden mit Terminen vertraglich festhalten."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Eigentlich super, wir haben nur 30000 statt 40000 gebraucht. Aber so weit daneben heißt auch, dass wir schlecht geschätzt haben und das Geld woanders gefehlt hat.",
+     "Öfter schauen, was man per Skript automatisch machen kann.",
+     "Puffer einplanen, falls der Kunde wieder trödelt."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "positiv, 25 % Unterschreitung, aber Plan zu hoch; Kundenverzug 2.000 € Mehrkosten",
+     "Schätzung mit Ist-Werten aus Nachkalkulation verbessern",
+     "Kunden früh an Fristen erinnern, Risikomanagement"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Das Projekt war erfolgreich, weil es 10.000 € günstiger war als geplant.",
+     "",
+     ""
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Das Ergebnis ist schlecht, weil das Projekt 25 % teurer als geplant war und die Automatisierung 6.000 € Mehrkosten verursacht hat.",
+     "Künftig auf Automatisierung verzichten.",
+     "Den Kunden nicht mehr einbinden."
+    ],
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Perfekte Planung: 75 % Kostenerreichungsgrad bedeutet, dass 75 % der Leistung geliefert wurden und alles genau nach Plan lief.",
+     "Die Planung genauso wiederholen.",
+     "Puffer für Kundenverzögerungen streichen."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Das Ergebnis ist rein dem guten Projektcontrolling zu verdanken, die Verzögerung des Kunden hat 2.000 € gespart.",
+     "Restarbeiten immer streichen.",
+     "Nacharbeiten durch den Kunden verlängern, weil sie Kosten senken."
+    ],
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Auffällig nur gegen voll_1 bzw. durch generische Lehren; 0,5 bei verdrehter Bewertung mit zwei Lehren ist Teilpunkt.",
+  "fragetext": 0
+ },
+ "M08-011": {
+  "blind": "Die JAV ist die gewählte Interessenvertretung der jugendlichen Arbeitnehmer (unter 18) und der Auszubildenden im Betrieb nach BetrVG (§§ 60 ff.), möglich ab 5 Wahlberechtigten und bei bestehendem Betriebsrat; sie arbeitet über den Betriebsrat.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Die Jugend- und Auszubildendenvertretung ist eine nach §§ 60 ff. BetrVG gewählte Vertretung der jugendlichen Beschäftigten unter 18 Jahren und der Auszubildenden. Sie wird in Betrieben mit mindestens fünf solchen Arbeitnehmern für zwei Jahre gewählt und vertritt deren Belange gegenüber dem Betriebsrat.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Das sind gewählte Leute, die sich um die Azubis und die Jugendlichen in der Firma kümmern. Wenn es Probleme mit der Ausbildung gibt, geht man zu denen und die reden mit dem Betriebsrat, damit sich was ändert.",
+    "punkte": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": "JAV: Interessenvertretung Azubis + Minderjährige; BetrVG; Wahl alle 2 Jahre; überwacht Einhaltung von Gesetzen und Tarifverträgen; Anträge beim Betriebsrat; Übernahme",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Die JAV ist eine Vertretung für Azubis.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Die JAV wird vom Arbeitgeber ernannt und vertritt die Interessen der Geschäftsleitung gegenüber den Auszubildenden und Jugendlichen im Betrieb.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Die Jugend- und Auszubildendenvertretung ist eine Behörde der IHK, die die Abschlussprüfungen der Auszubildenden abnimmt und den Betriebsrat ersetzt.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Die JAV ist die Gewerkschaft der Rentner und leitenden Angestellten, sie verhandelt Tarifverträge und kann selbst Kündigungen aussprechen.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Grenze: 'vom Arbeitgeber ernannt, vertritt die Geschäftsleitung' enthält 'vertritt' und 'Auszubildende'; wem die Vertretung dient, sieht die Bewertung nicht.",
+  "fragetext": 0
+ },
+ "M08-012": {
+  "blind": "Berufsausbildung an zwei Lernorten: praktisch im Ausbildungsbetrieb (Ausbildungsvertrag, BBiG, Ausbildungsordnung) und theoretisch in der Berufsschule (Länder, Rahmenlehrplan), parallel.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Das duale System bezeichnet die Berufsausbildung an zwei Lernorten: Der Ausbildungsbetrieb vermittelt die praktischen Fertigkeiten nach der Ausbildungsordnung, die Berufsschule die fachtheoretischen und allgemeinbildenden Inhalte.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Man ist ein paar Tage in der Firma und lernt dort das Arbeiten und an den anderen Tagen oder im Block geht man zur Berufsschule für die Theorie. Beides läuft gleichzeitig.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "zwei Lernorte; Betrieb = Praxis, BBiG, Bund; Berufsschule = Theorie, Länder; Teilzeit oder Block; Kammerprüfung",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Beim dualen System lernt man im Betrieb.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Das duale System bedeutet, dass man zwei Berufe gleichzeitig lernt und am Ende zwei Abschlüsse erhält.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Im dualen System lernt der Auszubildende die Theorie im Betrieb und die Praxis in der Berufsschule; der Betrieb richtet sich nach dem Rahmenlehrplan der Länder.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Duales System heißt, die Ausbildung findet vollständig in der Berufsschule statt, der Betrieb bezahlt nur die Vergütung.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Grenze: Vertauschte Lernorte enthalten alle Begriffe; die Zuordnung Ort zu Inhalt prüft die Bewertung nicht.",
+  "fragetext": 0
+ },
+ "M08-014": {
+  "blind": "Unzulässig: Nach § 14 Abs. 3 BBiG dürfen nur Aufgaben übertragen werden, die dem Ausbildungszweck dienen (und körperlich angemessen sind). Sie kann sich an Ausbilder, Betriebsrat/JAV, IHK-Ausbildungsberater, notfalls Schlichtungsausschuss/Arbeitsgericht wenden.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Das ist nicht zulässig. Gemäß § 14 BBiG dürfen Auszubildenden nur Tätigkeiten übertragen werden, die dem Ausbildungszweck dienen; regelmäßiges Ausliefern von Paketen gehört nicht dazu. Ansprechpartner sind der Ausbilder, die JAV bzw. der Betriebsrat und die Ausbildungsberatung der IHK.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Die dürfen das so nicht, sie soll ja Fachinformatikerin lernen und keine Paketbotin. Sie kann erst mit ihrem Ausbilder reden, sonst geht sie zum Betriebsrat oder zur IHK.",
+    "punkte": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": "rechtswidrig, § 14 Abs. 3 BBiG, ausbildungsfremd; Hilfe: JAV, Betriebsrat, IHK, Gewerkschaft, Schlichtungsausschuss",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Das ist verboten.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Das ist erlaubt, denn nach dem BBiG muss die Auszubildende jede Weisung befolgen, auch ausbildungsfremde Tätigkeiten. Die IHK und der Betriebsrat sind dafür nicht zuständig.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Zulässig, solange die Ausbildungsvergütung nach § 14 BBiG gezahlt wird; regelmäßiges Ausliefern dient dem Ausbildungszweck. Beschwerden gehen nur an die Berufsschule.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Unzulässig ist nur das Ausliefern zu zweit, allein darf sie das laut Jugendarbeitsschutzgesetz regelmäßig. Sie muss sich an das Finanzamt wenden.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Weisungs-Irrtum bekommt 0,5, weil IHK und Ausbildungszweck richtig genannt sind; volle Punkte gibt es nicht.",
+  "fragetext": 0
+ },
+ "M08-110": {
+  "blind": "Zulässig: Für den Tag zwei Tage vorher besteht kein Anspruch. Freizustellen ist nach § 15 Abs. 1 Nr. 5 BBiG nur am Arbeitstag unmittelbar vor der schriftlichen Abschlussprüfung (bei Minderjährigen auch § 10 Abs. 1 Nr. 2 JArbSchG), sowie für die Prüfung selbst.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ja, das ist zulässig. Nach § 15 Abs. 1 BBiG besteht ein Freistellungsanspruch nur an dem Arbeitstag, der der schriftlichen Abschlussprüfung unmittelbar vorangeht, nicht zwei Tage vorher. Für Jugendliche gilt entsprechend § 10 JArbSchG.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Der Betrieb darf das. Frei bekommt man laut Berufsbildungsgesetz § 15 nur den Arbeitstag direkt vor der schriftlichen Prüfung und natürlich den Prüfungstag, zwei Tage davor muss man also normal arbeiten, außer man nimmt Urlaub.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "zulässig; § 15 BBiG: nur unmittelbar vorangehender Arbeitstag frei; § 10 JArbSchG unter 18; 2 Tage vorher kein Anspruch",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Das ist zulässig.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Nein, das ist unzulässig: Nach § 15 BBiG muss der Betrieb den Auszubildenden mindestens zwei Arbeitstage vor der schriftlichen Abschlussprüfung zum Lernen freistellen.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Zulässig, weil das BBiG in § 15 gar keine Freistellung vor der Abschlussprüfung kennt, auch nicht am Arbeitstag unmittelbar davor; nur das JArbSchG regelt das für Volljährige.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Nicht zulässig. § 10 JArbSchG und § 15 BBiG geben jedem Auszubildenden eine Lernwoche vor der AP1, und die Freistellung muss unbezahlt erfolgen.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Grenze: 'auch nicht am Arbeitstag unmittelbar davor' ist eine gezielte Verneinung mit Abstand zum Begriff; nicht abfangbar, ohne 'unmittelbar davor' zu verlieren.",
+  "fragetext": 0
+ }
+}

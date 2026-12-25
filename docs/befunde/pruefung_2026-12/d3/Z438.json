@@ -1,0 +1,344 @@
+{
+ "M06-747": {
+  "blind": "Ransomware verschlüsselt alles Erreichbare, also auch das eingebundene NAS – es fehlt eine Offline-Kopie",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, denn ein dauerhaft eingebundenes Netzlaufwerk ist für die Schadsoftware erreichbar und wird ohne getrennte Kopie mitverschlüsselt.",
+   "Falsch, weil ein NAS nur ein Speicherziel ist und die Sicherungsart von der Software abhängt, während hier jede Nacht alle Daten gesichert werden.",
+   "Falsch, denn die Dauer der Rücksicherung beeinflusst nur die Ausfallzeit und entscheidet nicht darüber, ob die Sicherung den Angriff übersteht.",
+   "Falsch, weil ein NAS keine grundsätzliche Größengrenze hat, die große Datenbanken von der nächtlichen Sicherung ausschließen würde."
+  ],
+  "grund": ""
+ },
+ "M06-750": {
+  "blind": "Durch die Exfiltration der Mandantenakten und Kundendaten ist die Vertraulichkeit verletzt, da Unbefugte Kenntnis von schützenswerten Informationen erlangt haben. | Durch die Manipulation der Rechnungsdatensätze ist die Integrität verletzt, da Daten unbemerkt und unautorisiert verändert wurden. | Durch die Verschlüsselung des Dateiservers ist die Verfügbarkeit verletzt, da autorisierte Nutzer nicht mehr in angemessener Zeit auf ihre Daten zugreifen können.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil Mandantenakten und Kundendaten auf einen fremden Server gelangt sind und Unbefugte sie damit zur Kenntnis nehmen können.",
+   "Richtig, denn die unbemerkt geänderten Rechnungsbeträge sind eine unautorisierte Veränderung und damit ein Bruch der Integrität.",
+   "Richtig, weil die verschlüsselten Dateien auf dem Dateiserver für berechtigte Nutzer nicht mehr nutzbar sind.",
+   "Falsch, denn die Priorität ergibt sich nicht automatisch, und vor dem Restore müssen der Angriff eingedämmt und die Sauberkeit des Backups geprüft werden.",
+   "Falsch, weil ein nach der Manipulation erstelltes Backup die veränderten Beträge bereits enthält und sie beim Restore zurückbringt."
+  ],
+  "grund": ""
+ },
+ "M06-752": {
+  "blind": "Security by Default, weil die Voreinstellungen ab Werk unsicher sind und erst geändert werden müssen",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil Standardkennwort und offener Fernzugriff unsichere Werkseinstellungen sind, die Security by Default gerade verbietet.",
+   "Falsch, denn der Sachverhalt beschreibt nur Voreinstellungen und sagt nicht, dass der Router ohne jede Sicherheitsfunktion entworfen wurde.",
+   "Falsch, weil im Sachverhalt keine Speicherung personenbezogener Daten beim Hersteller vorkommt, um die es bei Privacy by Design ginge.",
+   "Falsch, denn Need-to-know begrenzt den Zugang auf die Personen, die ihn benötigen, und verlangt nicht, dass alle das Kennwort kennen."
+  ],
+  "grund": ""
+ },
+ "M06-770": {
+  "blind": "Verfügbarkeit – nach Ausfall, Verlust oder Ransomware können die Daten wiederhergestellt werden.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil eine ausgelagerte tägliche Kopie die Wiederherstellung nach Ausfall, Verlust oder Verschlüsselung ermöglicht.",
+   "Falsch, denn die Auslagerung allein schützt nicht vor dem Lesen der Daten, dafür wären Verschlüsselung und Zugriffsschutz nötig.",
+   "Falsch, weil ein Backup Änderungen an den Produktivdaten nicht verhindert, sondern höchstens die Rückkehr zu einem früheren Stand erlaubt.",
+   "Falsch, denn eine außer Haus gelagerte Sicherung ändert nichts daran, wer die Produktivdaten lesen darf, und ist selbst ein weiteres Schutzobjekt."
+  ],
+  "grund": ""
+ },
+ "M06-771": {
+  "blind": "3-2-1-Regel: mindestens 3 Kopien, auf 2 verschiedenen Medien, 1 davon extern/offline. | Regelmäßiges Testen der Wiederherstellung (Restore-Test). | Redundante Hardware und eine USV gegen Stromausfall. | Eine Offline-/Air-Gap-Kopie als Schutz gegen Ransomware-Verschlüsselung.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil mehrere Kopien auf verschiedenen Medien mit einer externen Kopie den gleichzeitigen Verlust aller Stände unwahrscheinlich machen.",
+   "Richtig, denn nur ein geprobter Restore zeigt, dass die Daten im Ernstfall tatsächlich wiederhergestellt werden können.",
+   "Richtig, weil redundante Bauteile Hardwaredefekte abfangen und eine USV kurze Stromausfälle überbrückt.",
+   "Richtig, denn eine vom Netz getrennte Kopie kann von Ransomware nicht erreicht und verschlüsselt werden.",
+   "Falsch, weil bei einem Defekt, Brand oder Angriff auf den Server Original und Kopie gemeinsam verloren gehen.",
+   "Falsch, denn RAID 5 überbrückt nur den Ausfall einer Platte und schützt nicht vor Löschen, Verschlüsselung oder Standortverlust."
+  ],
+  "grund": ""
+ },
+ "M06-772": {
+  "blind": "Nur ein erfolgreich getesteter Restore beweist, dass die Sicherung im Ernstfall vollständig und unverfälscht, also integer, verfügbar ist.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil erst das erfolgreiche Zurückspielen belegt, dass die gesicherten Daten vollständig, lesbar und unverfälscht sind.",
+   "Falsch, denn ein Restore in einem abgetrennten Testnetz prüft die Wiederherstellbarkeit und erhöht nicht die Vertraulichkeit der Produktivdaten.",
+   "Falsch, weil Sicherungssysteme Sicherungen nach Aufbewahrungsregeln löschen und nicht deshalb, weil sie nie zurückgespielt wurden.",
+   "Falsch, denn die Verschlüsselung geschieht beim Erstellen oder Speichern der Sicherung und hat mit dem Restore-Test nichts zu tun."
+  ],
+  "grund": ""
+ },
+ "M06-773": {
+  "blind": "Art. 32 DSGVO verlangt geeignete TOM wie Verschlüsselung, Zugriffskontrolle oder Pseudonymisierung passend zum Risiko der Verarbeitung.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil Art. 32 DSGVO dem Risiko angemessene technische und organisatorische Maßnahmen fordert und Verschlüsselung sowie Pseudonymisierung nennt.",
+   "Falsch, denn die DSGVO ist technikneutral formuliert und schreibt weder ein Antivirenprodukt noch einen Hersteller vor.",
+   "Falsch, weil Art. 32 DSGVO die Maßnahmen verbindlich vorschreibt und Verstöße mit Bußgeldern geahndet werden können.",
+   "Falsch, denn eine Einwilligung ist nur die Rechtsgrundlage der Verarbeitung und entbindet nicht von der Pflicht zur Datensicherheit."
+  ],
+  "grund": ""
+ },
+ "M06-774": {
+  "blind": "Verschlüsselung personenbezogener Daten (gespeichert und bei der Übertragung). | Rollenbasierte Zugriffskontrolle nach dem Need-to-know-Prinzip. | Pseudonymisierung der Daten, wo dies möglich ist. | Protokollierung von Zugriffen zur Nachvollziehbarkeit.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil Verschlüsselung im Speicher und bei der Übertragung die Daten vor unbefugtem Lesen schützt und in Art. 32 genannt ist.",
+   "Richtig, denn eine rollenbasierte Berechtigung beschränkt den Zugriff auf die Personen, die die Daten für ihre Aufgabe brauchen.",
+   "Richtig, weil Pseudonymisierung den Personenbezug ohne Zusatzwissen aufhebt und in Art. 32 ausdrücklich als Maßnahme steht.",
+   "Richtig, denn Zugriffsprotokolle machen nachvollziehbar, wer auf Daten zugegriffen hat, und helfen, Missbrauch zu erkennen.",
+   "Falsch, weil ein Zugriff für alle Mitarbeiter dem Need-to-know-Prinzip widerspricht und das Risiko der Offenlegung erhöht.",
+   "Falsch, denn eine unbefristete Speicherung verstößt gegen die Speicherbegrenzung und ist keine Maßnahme zum Schutz der Daten."
+  ],
+  "grund": ""
+ },
+ "M06-940": {
+  "blind": "1 wahr ('Personenbezogen sind alle Informationen ...'); 2 falsch ('gilt ausschließlich für Unternehmen mit Sitz innerhalb der EU', Marktortprinzip); 3 wahr (Auskunftsrecht, Art. 15); 4 wahr (Rechtsgrundlage stets nötig, Art. 6)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-944": {
+  "blind": "Schritt 1: Nicht auf den Link klicken und die E-Mail der IT-Abteilung melden | Schritt 2: An gefälschter Absenderdomain, Drohkulisse und Aufforderung zur Passworteingabe",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-945": {
+  "blind": "Schritt 1: Den Vorfall an den Datenschutzbeauftragten/Vorgesetzten melden und dokumentieren. Schritt 2: Ohne unangemessene Verzögerung, möglichst binnen 72 Stunden.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-950": {
+  "blind": "Speicher-Cluster Patientenakten: Hohe Schadenshöhe, geringe Eintrittswahrscheinlichkeit. Phishing Personalabteilung: Hohe Schadenshöhe, hohe Eintrittswahrscheinlichkeit. Anmelde-Terminal Foyer: Geringe Schadenshöhe, geringe Eintrittswahrscheinlichkeit. Monitoring-Meldungen: Geringe Schadenshöhe, hohe Eintrittswahrscheinlichkeit.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-951": {
+  "blind": "Signaturschlüssel im HSM: Hohe Schadenshöhe, geringe Eintrittswahrscheinlichkeit. Verschlüsselungsversuche Kundendatenbank: Hohe Schadenshöhe, hohe Eintrittswahrscheinlichkeit. Entwicklungsserver Praktikanten: Geringe Schadenshöhe, geringe Eintrittswahrscheinlichkeit. Wiki-Server: Geringe Schadenshöhe, hohe Eintrittswahrscheinlichkeit.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-952": {
+  "blind": "47 Meldungen Massen-Mail: Hohe Dringlichkeit, geringes Risiko. Geschäftsführer hat Zugangsdaten eingegeben: Hohe Dringlichkeit, hohes Risiko (sofort eskalieren). Werbe-Mail im Spam: Geringe Dringlichkeit, geringes Risiko (ignorieren). BSI-Kampagnenwarnung: Geringe Dringlichkeit, hohes Risiko (beobachten).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-960": {
+  "blind": "1. Erkennen und Melden, 2. Eindämmen, 3. Beseitigen, 4. Wiederherstellen, 5. Nachbereiten (Lessons Learned).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-970": {
+  "blind": "Zone Fernwartung Telnet (Fernwartung: Telnet (Port 23) aktiviert).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-971": {
+  "blind": "Zone Regel 3 (ANY → ANY, ANY, Erlauben).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-972": {
+  "blind": "Zone Freigabeberechtigung Jeder (Freigabeberechtigung: Jeder – Vollzugriff).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-973": {
+  "blind": "Richtig: Lange Passphrasen zulassen und Mindestlänge anheben; Zweiter Faktor für alle Fernzugriffe (TOTP oder FIDO2); Hashwert mit individuellem Salt und Argon2/bcrypt; Prüfung gegen Liste kompromittierter Passwörter.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil eine größere Länge den Suchraum stärker vergrößert als erzwungene Zeichenklassen, die oft nur vorhersehbare Muster erzeugen.",
+   "Falsch, weil ein anlassloser Wechsel alle 30 Tage laut BSI und NIST zu schwächeren, nur hochgezählten Passwörtern führt.",
+   "Richtig, weil ein zweiter Faktor wie TOTP oder FIDO2 den Fernzugriff auch dann schützt, wenn das Passwort gestohlen wurde.",
+   "Richtig, weil ein individuelles Salt Rainbow-Tables nutzlos macht und Argon2 oder bcrypt das Durchprobieren stark verlangsamt.",
+   "Richtig, weil Angreifer beim Credential Stuffing und Password Spraying gezielt bereits bekannte, geleakte Passwörter ausprobieren.",
+   "Falsch, weil rückholbar gespeicherte Passwörter bei einem Datenabfluss im Klartext offenliegen können und niemand im Support sie kennen darf."
+  ],
+  "grund": ""
+ },
+ "M07-002": {
+  "blind": "Dienstvertrag",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil beim Dienstvertrag nach § 611 BGB die Beratungstätigkeit im vereinbarten Stundenumfang und kein bestimmter Erfolg geschuldet wird.",
+   "Falsch, weil ein Werkvertrag nach § 631 BGB ein abnahmefähiges Ergebnis schuldet, das bei laufender Beratung nach Stunden nicht vereinbart ist.",
+   "Falsch, weil ein Servicevertrag mit SLA messbare Leistungsgüten wie Verfügbarkeit oder Reaktionszeit festlegt, wovon hier nichts genannt ist.",
+   "Falsch, weil ein Lizenzvertrag Nutzungsrechte an Software oder anderen Werken einräumt und keine Beratungsleistung einer Person regelt."
+  ],
+  "grund": ""
+ },
+ "M07-005": {
+  "blind": "Gefahrenübergang, Beginn der Verjährungsfrist für Mängelansprüche, Fälligkeit der Rechnung",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, denn mit der Abnahme eines Werks geht die Gefahr über, die Mängelverjährung beginnt und die Vergütung wird fällig.",
+   "Falsch, weil das unterschriebene Abnahmeprotokoll die Abnahme erklärt und damit die Verjährungsfrist für Mängelansprüche gerade in Gang setzt.",
+   "Falsch, weil die Gewährleistungsfrist mit der Abnahme selbst beginnt und das Gesetz keine sechsmonatige Wartezeit kennt.",
+   "Falsch, weil die Abnahme unabhängig von der Zahlung wirkt und die Schlussrechnung erst durch sie überhaupt fällig wird."
+  ],
+  "grund": ""
+ },
+ "M07-006": {
+  "blind": "Lücke 1: Verfügbarkeit; Lücke 2: Lösungszeit",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-015": {
+  "blind": "Dienstvertrag – nur Tätigkeit geschuldet",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil nach Stunden vergütet und ausdrücklich nur ein Bemühen statt eines Erfolgs zugesagt wird, was § 611 BGB entspricht.",
+   "Falsch, weil ein Werkvertrag nach § 631 BGB eine funktionierende App als Erfolg schulden würde, der hier ausdrücklich nicht garantiert ist.",
+   "Falsch, weil keine fertige Standardsoftware gegen Kaufpreis überlassen wird, sondern eine App erst noch programmiert werden soll.",
+   "Falsch, weil ein Lizenzvertrag nur Nutzungsrechte an Software regelt und nicht die Entwicklungsarbeit nach Stunden beschreibt."
+  ],
+  "grund": ""
+ },
+ "M07-017": {
+  "blind": "Komplementäre Ziele – sie unterstützen sich gegenseitig",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil ein geringerer Energieverbrauch der IT die Stromkosten senkt und damit direkt zur Kostensenkung beiträgt.",
+   "Falsch, weil das Sparen von Energie die Kostensenkung nicht behindert, solange keine teuren Investitionen genannt werden.",
+   "Falsch, weil der Energieverbrauch die Stromkosten beeinflusst und die beiden Ziele deshalb nicht unabhängig voneinander sind.",
+   "Falsch, weil die Kosten auch ohne Energieeinsparung sinken können und 'abhängig' keine der üblichen Zielbeziehungen ist."
+  ],
+  "grund": ""
+ },
+ "M07-018": {
+  "blind": "Das vollständige Organigramm des Auftragnehmers mit allen Stellen",
+  "stimmt": true,
+  "optionen": [
+   "Richtig als Antwort, weil die innere Aufbauorganisation des Auftragnehmers für Rechte und Pflichten aus dem Servicevertrag unerheblich ist.",
+   "Falsch als Antwort, weil ohne Leistungsbeschreibung, Qualität und Abgrenzung nicht feststeht, was der Auftragnehmer überhaupt schuldet.",
+   "Falsch als Antwort, weil Termine und Verzugsregeln festlegen, wann geleistet werden muss und welche Folgen eine Verspätung hat.",
+   "Falsch als Antwort, weil Entgelt, Zahlungsbedingungen und Fälligkeit die Gegenleistung des Kunden verbindlich bestimmen."
+  ],
+  "grund": ""
+ },
+ "M07-023": {
+  "blind": "Schlechtleistung = Die Leistung wird erbracht, weist aber Mängel auf; Lieferverzug = Die Leistung wird nicht zum vereinbarten Termin erbracht; Annahmeverzug = Der Besteller nimmt die ordnungsgemäß angebotene Leistung nicht an; Zahlungsverzug = Der Besteller zahlt die fällige Rechnung nicht rechtzeitig (Widerruf bleibt übrig)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-024": {
+  "blind": "Nacherfüllung, also Beseitigung des Mangels oder Lieferung einer mangelfreien Sache",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil nach § 437 Nr. 1 und § 439 BGB zuerst die Nacherfüllung durch Nachbesserung oder Ersatzlieferung verlangt werden kann.",
+   "Falsch, weil ein Rücktritt in der Regel erst nach erfolglosem Ablauf einer Frist zur Nacherfüllung möglich ist.",
+   "Falsch, weil Schadensersatz statt der Leistung grundsätzlich eine Fristsetzung verlangt und nicht pauschal den Auftragswert umfasst.",
+   "Falsch, weil die Minderung wie der Rücktritt erst offensteht, wenn der Lieferant seine Gelegenheit zur Nacherfüllung nicht genutzt hat."
+  ],
+  "grund": ""
+ },
+ "M07-028": {
+  "blind": "Datum der Übergabe sowie Name und Unterschrift beider Seiten; Liste der übergebenen Geräte mit Seriennummern und der übergebenen Zugänge; Offene Punkte und bekannte Einschränkungen, die bei der Übergabe bereits bestehen",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil Datum, Namen und beide Unterschriften belegen, wann und zwischen wem die Übergabe stattgefunden hat.",
+   "Richtig, weil die Liste mit Seriennummern und Zugängen nachweist, was genau an den Kunden übergeben wurde.",
+   "Richtig, weil festgehaltene offene Punkte und Einschränkungen späteren Streit über den Zustand bei der Übergabe vermeiden.",
+   "Falsch, weil Einkaufspreise und Gewinnaufschlag internes Wissen des Auftragnehmers sind und mit der Übergabe nichts zu tun haben.",
+   "Falsch, weil Administrator-Kennwörter im Klartext nicht in ein weitergereichtes Dokument gehören, sondern getrennt und geschützt übergeben werden.",
+   "Falsch, weil eine Beurteilung der Mitarbeitenden des Kunden nicht zur Übergabe von Leistungen gehört und datenschutzrechtlich heikel wäre."
+  ],
+  "grund": ""
+ },
+ "M07-032": {
+  "blind": "Je Standort werden Multiplikatoren geschult, die anschließend ihre Kollegen vor Ort einweisen",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil Multiplikatoren bei 120 Personen an fünf Standorten Aufwand sparen und danach als Ansprechpartner vor Ort bleiben.",
+   "Falsch als beste Wahl, weil die persönliche Schulung aller 120 Anwender nacheinander durch das Systemhaus sehr lange dauert und teuer ist.",
+   "Falsch, weil eine bloß verteilte Dokumentation eine neue Warenwirtschaft nicht vermittelt und viele Anwender gar nicht nachfragen.",
+   "Falsch, weil die Geschäftsführung die tägliche Bedienung meist nicht ausführt und als Weitergeber für fünf Standorte ungeeignet ist."
+  ],
+  "grund": ""
+ },
+ "M07-033": {
+  "blind": "Der Kunde muss der Bildschirmübertragung vorher zustimmen, und die Sitzung ist zu verschlüsseln; Die Gruppe sollte kleiner sein als vor Ort, weil Rückfragen und Unsicherheiten schlechter erkennbar sind; Die Teilnehmer sollten selbst die Steuerung übernehmen, statt nur bei der Vorführung zuzusehen",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil eine Fernsitzung Einblick in fremde Systeme gibt und daher Einwilligung und verschlüsselte Übertragung braucht.",
+   "Richtig, weil der Schulende aus der Ferne Mimik und Probleme schlechter wahrnimmt und eine kleinere Gruppe das ausgleicht.",
+   "Richtig, weil eigenes Bedienen der Anwendung den Lernerfolg deutlich stärker fördert als das reine Zusehen bei einer Vorführung.",
+   "Falsch, weil die Fernwartung Vor-Ort-Termine nicht in jedem Fall ersetzt, etwa bei Hardware oder unsicheren Anwendern.",
+   "Falsch, weil für Übungen Test- oder anonymisierte Daten zu verwenden sind, um personenbezogene Echtdaten nicht unnötig zu verarbeiten.",
+   "Falsch, weil eine heimliche Aufzeichnung und Weitergabe Persönlichkeitsrechte verletzt und eine vorherige Einwilligung nötig ist."
+  ],
+  "grund": ""
+ },
+ "M07-034": {
+  "blind": "Die Teilnehmer erledigen die eingeübten Aufgaben danach im Alltag ohne Rückfrage zur Bedienung",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, denn selbstständiges Arbeiten ohne Rückfragen zur Bedienung zeigt, dass das Gelernte in den Alltag übertragen wurde.",
+   "Falsch, denn Unterschrift und Anwesenheit belegen nur die Teilnahme am Termin, nicht dass jemand das System bedienen kann.",
+   "Falsch, denn eine angenehme und verständliche Einweisung im Rückmeldebogen misst die Zufriedenheit, nicht das tatsächliche Können.",
+   "Falsch, denn vollständig behandelte Themen beschreiben nur, was vermittelt werden sollte, nicht was bei den Teilnehmern angekommen ist."
+  ],
+  "grund": ""
+ },
+ "M07-035": {
+  "blind": "Die Übergabe wird im Protokoll vermerkt, die Kennwörter gehen getrennt über einen sicheren Weg",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil das Protokoll die Übergabe nachweist, ohne die Kennwörter jedem Leser des Dokuments preiszugeben.",
+   "Falsch, weil ein Übergabeprotokoll kopiert und abgelegt wird und Kennwörter darin für Unbefugte lesbar wären.",
+   "Falsch, weil der Kunde als Betreiber des Servers die administrative Kontrolle braucht und nicht vom Auftragnehmer abhängig bleiben darf.",
+   "Falsch, weil eine ungesicherte E-Mail mitgelesen werden kann und in Postfächern dauerhaft mit den Kennwörtern liegen bleibt."
+  ],
+  "grund": ""
+ },
+ "M07-036": {
+  "blind": "Eine Teilnehmerin kommt beim Mitmachen deutlich langsamer mit als die übrigen -> Tempo anpassen und ihr im Anschluss eine kurze Einzelunterstützung anbieten; Ein Teilnehmer lehnt das neue System offen ab und stört wiederholt den Ablauf -> Den Einwand ernst nehmen, ihn außerhalb des Termins klären und die Führungskraft einbeziehen; Es kommen mehrfach Fragen zu einem Ablauf, der in der Unterlage bereits beschrieben ist -> Gemeinsam die Stelle aufschlagen und die Beschreibung anschließend verständlicher fassen; Eine Frage betrifft eine Funktion, die vertraglich gar nicht beauftragt wurde -> Sachlich auf den Leistungsumfang verweisen und ein Angebot für die Erweiterung anbieten",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-038": {
+  "blind": "Es ist eine neue, zu beauftragende Leistung – die Einweisung aus dem Projekt war erbracht",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, denn die geschuldete Einweisung wurde im Projekt erbracht, und eine neue Mitarbeiterin begründet einen zusätzlichen Bedarf, der gesondert zu beauftragen ist.",
+   "Falsch, denn die Gewährleistung deckt nur Mängel ab, die bei Übergabe angelegt waren, und nicht den Personalwechsel beim Kunden.",
+   "Falsch, denn eine Nebenpflicht, neue Beschäftigte während der Gewährleistungszeit kostenlos einzuweisen, besteht ohne Vereinbarung nicht.",
+   "Falsch, denn die damalige Einweisung war nicht mangelhaft, nur weil eine später eingestellte Person nicht daran teilnehmen konnte."
+  ],
+  "grund": ""
+ },
+ "M07-042": {
+  "blind": "Frühzeitig und offen über Ziel, Zeitplan und Auswirkungen des Vorhabens informieren | Betroffene an der Auswahl und an der Gestaltung der künftigen Abläufe beteiligen | Schulungen anbieten, bevor das neue System im Tagesgeschäft produktiv gehen soll",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil frühe und offene Information über Ziel, Zeitplan und Folgen Gerüchte verhindert und Widerstand verringert.",
+   "Richtig, weil beteiligte Beschäftigte ihr Praxiswissen einbringen und die neuen Abläufe eher als ihre eigenen annehmen.",
+   "Richtig, weil Schulungen vor dem Produktivstart Unsicherheit abbauen und Fehler in der Anfangszeit des Betriebs verringern.",
+   "Falsch, weil eine unangekündigte Umstellung die Beschäftigten überrumpelt und gerade dadurch Unruhe und Ablehnung erzeugt.",
+   "Falsch, weil unterdrückte Kritik Probleme verdeckt, die für die Nachbesserung und die Akzeptanz wichtig wären.",
+   "Falsch, weil auch gut bedienbare Software veränderte Abläufe mit sich bringt, bei denen die Belegschaft Begleitung braucht."
+  ],
+  "grund": ""
+ },
+ "M07-043": {
+  "blind": "Schlechtleistung -> Ein Switch ist der vertraglich vereinbarte, erreicht im Messprotokoll aber nur 1 Gbit/s statt der zugesagten 10 Gbit/s; Falschlieferung (aliud) -> Im Rack stehen Geräte eines anderen Herstellers als der im Auftrag namentlich genannte; Minderlieferung -> Von den zehn beauftragten Access Points sind bei der Begehung nur acht montiert und angeschlossen; Kein Mangel, sondern Änderungswunsch -> Die Projektleiterin möchte zusätzlich eine WLAN-Ausleuchtung des Außenlagers, die im Auftrag nicht steht",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-046": {
+  "blind": "Es handelt sich um Finanzierungsleasing: lange, unkündbare Grundmietzeit und Instandhaltung beim Leasingnehmer sind dafür typisch. | Die Praxis trägt die Sachgefahr; der Wasserschaden geht deshalb zu ihren Lasten und nicht zu denen des Leasinggebers. | Gegenüber einer Miete ist die Erhaltungspflicht auf die Praxis abgewälzt; deshalb ist Leasing hier keine schlichte Miete mit Service.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, denn unkündbare 48 Monate, Kaufoption und Instandhaltung durch die Praxis sind die typischen Merkmale des Finanzierungsleasings.",
+   "Richtig, denn beim Finanzierungsleasing geht die Sachgefahr üblicherweise auf den Leasingnehmer über, weshalb die Praxis den Wasserschaden trägt.",
+   "Falsch, denn Operating-Leasing ist kurzfristig oder kündbar und lässt das Investitionsrisiko beim Leasinggeber; das verbleibende Eigentum allein entscheidet nicht.",
+   "Falsch, denn ein Totalschaden befreit die Praxis nicht automatisch; der Leasinggeber kann weiterhin Ausgleich der noch offenen Raten verlangen, meist gedeckt durch die Versicherung.",
+   "Richtig, denn anders als der Vermieter nach § 535 BGB muss der Leasinggeber die Rechner hier nicht instand halten, diese Pflicht liegt bei der Praxis."
+  ],
+  "grund": ""
+ },
+ "M07-050": {
+  "blind": "Der Auftraggeber unterschreibt das Protokoll und vermerkt darin einen fehlenden Kabelkanal -> Abnahme wirksam, Gefahrenübergang tritt ein, der Anspruch auf Nachbesserung bleibt erhalten; Der Auftraggeber nutzt das Netz seit acht Wochen produktiv und hat nie etwas gerügt -> Stillschweigende Abnahme, Verjährungsfrist für Mängelansprüche läuft, für damals bekannte Mängel entfällt die Nacherfüllung; Der Auftragnehmer setzt eine Frist zur Abnahme, der Auftraggeber lässt sie kommentarlos verstreichen -> Abnahme gilt als erfolgt, die Vergütung wird fällig, ohne dass eine Erklärung abgegeben wurde; Die Hälfte der Anschlussdosen liefert kein Signal, der Auftraggeber verweigert die Unterschrift -> Abnahme zu Recht verweigert, keine Fälligkeit der Vergütung, der Auftragnehmer bleibt in der Leistungspflicht; Ein Mangel zeigt sich erst nach einem Jahr und war bei der Abnahme nicht erkennbar -> Gewährleistungsanspruch besteht weiter, die Beweislast liegt nun aber beim Auftraggeber",
+  "stimmt": true,
+  "grund": ""
+ }
+}

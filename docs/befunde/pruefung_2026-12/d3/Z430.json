@@ -1,0 +1,381 @@
+{
+ "M04-033": {
+  "blind": "1 freigegebenes Pflichtenheft massgeblich",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Mit der Freigabe hat der Auftraggeber die wöchentliche Sicherung als Vereinbarung akzeptiert.",
+   "Falsch: Die Anforderungsliste ist nur Ausgangspunkt und verdrängt die später bestätigte Umsetzung nicht.",
+   "Falsch: Ein Widerspruch zwischen zwei Projektdokumenten hebt eine Abnahme nicht automatisch auf.",
+   "Falsch: Eine tägliche Sicherung war nach der Freigabe nicht geschuldet, sie wäre eine Vertragsänderung."
+  ],
+  "grund": ""
+ },
+ "M04-034": {
+  "blind": "1 Enterprise mit RADIUS",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Jede Person hat eigene Zugangsdaten, die sich zentral und ohne Folgen für andere entziehen lassen.",
+   "Falsch: Auch mit dem neueren SAE-Verfahren bleibt es bei einem Kennwort, das alle gemeinsam nutzen.",
+   "Falsch: Eine Hardwareadresse ist leicht nachgeahmt und sagt nichts darüber, wer das Gerät bedient.",
+   "Falsch: Der Tunnel setzt erst nach dem WLAN-Beitritt an, das bekannte Kennwort öffnet das Funknetz weiter."
+  ],
+  "grund": ""
+ },
+ "M04-036": {
+  "blind": "1 10.20.30.64",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: 77 liegt im 32er-Block von 64 bis 95, dessen erste Adresse das Netz bezeichnet.",
+   "Falsch: Die Endung .0 gehört bei dieser Maske zum ersten Block, der schon bei 31 endet.",
+   "Falsch: Der Block ab 32 reicht nur bis 63 und enthält die Hostadresse 77 nicht.",
+   "Falsch: 95 hat alle Hostbits gesetzt und ist damit die Rundrufadresse dieses Blocks."
+  ],
+  "grund": ""
+ },
+ "M04-037": {
+  "blind": "1 Nein, verschiedene /26-Netze, Router",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Die 26er-Maske trennt die Werte 70 und 130 in zwei Blöcke, nur Routing verbindet sie.",
+   "Falsch: Ein gemeinsamer Switch und drei gleiche Oktette ersetzen nicht den Vergleich der Netzanteile.",
+   "Falsch: Ein Präfix von 26 Bit lässt 6 Hostbits, also 64 Adressen je Block statt 256.",
+   "Falsch: Das Ergebnis Nein stimmt, doch .130 ist eine gültige Hostadresse in ihrem eigenen Block."
+  ],
+  "grund": ""
+ },
+ "M04-039": {
+  "blind": "1 30 Nutzer, max. 2 s",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Lastbedingung und Höchstzeit sind genannt, ein Test kann eindeutig bestanden oder verfehlt werden.",
+   "Falsch: Gefühlswörter liefern keinen Grenzwert, über den sich bei der Abnahme entscheiden ließe.",
+   "Falsch: Ein Vergleich ohne Zahl lässt offen, wie groß der Zeitgewinn mindestens sein muss.",
+   "Falsch: Hier werden Fähigkeiten des Systems verlangt, das ist eine funktionale Anforderung."
+  ],
+  "grund": ""
+ },
+ "M04-040": {
+  "blind": "3 Site-to-Site plus End-to-Site",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Clients auf allen Filialrechnern sind unnötiger Installationsaufwand, den die IT vermeiden will.",
+   "Falsch: Ein einzelner mobiler Rechner ist kein Standortnetz, er wählt sich als Endgerät ein.",
+   "Richtig: Die Router koppeln die Standorte dauerhaft, nur die drei mobilen Geräte brauchen Software.",
+   "Falsch: VPNs können sehr wohl ganze Netze verbinden, genau das leistet die Standortkopplung."
+  ],
+  "grund": ""
+ },
+ "M04-041": {
+  "blind": "1,3,5",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Nach der einmaligen Prüfung am Zugang wird dem Dieb im Inneren pauschal vertraut.",
+   "Falsch: Das neue Konzept regelt Zugriffsrechte und hebt den Schutz der Übertragung nicht auf.",
+   "Richtig: Jede Anfrage an eine Ressource wird für sich auf Identität und Berechtigung geprüft.",
+   "Falsch: Ein verschlüsselter Weg beweist nicht, dass das Gerät an seinem Ende sauber oder bekannt ist.",
+   "Richtig: Kontextmerkmale fließen in die Entscheidung ein und machen Abweichungen vom Üblichen sichtbar.",
+   "Falsch: Freie Bahn nach einer einzigen Anmeldung ist genau das, was Zero-Trust abschaffen will."
+  ],
+  "grund": ""
+ },
+ "M04-042": {
+  "blind": "2 Enterprise mit RADIUS, Autorisierung",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Ein gemeinsames Kennwort sperrt niemanden einzeln und unterscheidet Gäste nicht von Personal.",
+   "Richtig: Eigene Konten erlauben gezieltes Sperren, zugewiesene Rechte halten Gäste vom Firmennetz fern.",
+   "Falsch: Wer jemand ist und was er darf, sind getrennte Schritte, die Anmeldung allein begrenzt nichts.",
+   "Falsch: Die Protokollierung zeichnet Sitzungen auf, sie entscheidet weder über Zutritt noch über Sperren."
+  ],
+  "grund": ""
+ },
+ "M04-043": {
+  "blind": "1,3,5",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Bei der Standortkopplung übernimmt der Router Ver- und Entschlüsselung für das Lagernetz.",
+   "Falsch: Die Strecke durchs Internet ist auch ohne Software am Arbeitsplatz zwischen den Routern geschützt.",
+   "Richtig: Das ursprüngliche Paket steckt verschlüsselt in einem neuen, außen sind nur die Tunnelenden lesbar.",
+   "Falsch: Die Stärke der Verschlüsselung hängt vom gewählten Verfahren ab, nicht von der VPN-Bauart.",
+   "Richtig: Entscheidend für die Bauart ist, ob ein Router oder ein einzelnes Gerät den Tunnel abschließt.",
+   "Falsch: Der Tunnel zwischen den Routern steht dauerhaft, am Lagerrechner ist keine Einwahl nötig."
+  ],
+  "grund": ""
+ },
+ "M04-044": {
+  "blind": "1 Schicht 1 pruefen",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Fehlender Link an nur einem Platz weist auf Kabel, Dose oder Port, dort beginnt die Suche.",
+   "Falsch: Der Adressdienst versorgt den Nachbarplatz sofort, ein Neustart träfe ein funktionierendes System.",
+   "Falsch: Ein Treiberschaden ist nicht belegt, und zwei Eingriffe zugleich verschleiern die Ursache.",
+   "Falsch: Namensauflösung setzt eine Verbindung voraus, die hier schon auf der untersten Ebene fehlt."
+  ],
+  "grund": ""
+ },
+ "M04-045": {
+  "blind": "1 (DNS auf DHCP, flushdns, nslookup)",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Nur der fest eingetragene DNS-Server weicht ab und lässt die Anfrage ins Leere laufen.",
+   "Falsch: Eine Adresse außerhalb des eigenen Netzes antwortet, also leitet das Gateway korrekt weiter.",
+   "Falsch: Über die Netzwerkkarte laufen die Pings erfolgreich, ein Hardwaredefekt scheidet damit aus.",
+   "Falsch: Gescheitert ist schon die DNS-Abfrage im lokalen Netz, und die Nachbarn haben das Problem nicht."
+  ],
+  "grund": ""
+ },
+ "M04-046": {
+  "blind": "1,2,3 (Dauerping, Logs/Jobs, Zeitvergleich)",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Eine Messung über Tage mit Uhrzeiten erfasst auch kurze Aussetzer, die selten auftreten.",
+   "Richtig: Protokolle und Auslastung zur Störzeit zeigen, ob ein Serverprozess als Auslöser in Frage kommt.",
+   "Richtig: Häufen sich die Meldungen bei hoher Last, grenzt das die Ursache auf einen Engpass ein.",
+   "Falsch: Eine einzelne Probe außerhalb des Störfensters sagt nichts über das Verhalten am Vormittag.",
+   "Falsch: Ein Tausch auf Verdacht und in einem Zug lässt offen, welches Teil überhaupt beteiligt war.",
+   "Falsch: Wenige Minuten Ausfall gehen in einem Mittelwert über lange Zeit praktisch unter."
+  ],
+  "grund": ""
+ },
+ "M04-047": {
+  "blind": "1 (Switch/Uplink Halle 2)",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Switch und Uplink sind das, was genau die betroffene Gruppe gemeinsam nutzt.",
+   "Falsch: Ein gleichzeitiger Ausfall vieler Karten ist unwahrscheinlich und erklärt das Bild schlecht.",
+   "Falsch: Ein Serverausfall träfe nicht nur eine Halle, die Störung liegt auf dem Weg dorthin.",
+   "Falsch: Auch der interne Serverzugriff fehlt, und das Büro kommt über denselben Anschluss ins Internet."
+  ],
+  "grund": ""
+ },
+ "M04-048": {
+  "blind": "1 (Webdienst lauscht nicht, Dienst prüfen)",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Ohne lauschenden Prozess auf Port 80 wird jede Verbindung abgewiesen, obwohl das Netz steht.",
+   "Falsch: Die Ausgabe von netstat auf dem Server hängt nicht von Filtern auf den Clients ab.",
+   "Falsch: Ein defektes Kabel würde auch die Freigaben und die Antworten auf ping verhindern.",
+   "Falsch: Beim Aufruf über die Adresse wird kein Name aufgelöst, der Fehler tritt dennoch auf."
+  ],
+  "grund": ""
+ },
+ "M04-050": {
+  "blind": "10:2,2,7; 5:1,3,2; 2:1,4,0; 1:0,4,0",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-051": {
+  "blind": "Zeile 5 (Division ohne Prüfung auf leere Liste)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-054": {
+  "blind": "1=WENN LAENGE=0 (3), 2=werte[i]>groesster (6), 3=groesster=werte[i] (8), 4=RÜCKGABE groesster (1)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-055": {
+  "blind": "1=an Gerät gebunden (4), 2=Rahmenvertrag (1), 3=Einzellizenz (2)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-056": {
+  "blind": "3 (mit /24 nicht möglich)",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Ein /27 bietet nur 30 nutzbare Hostadressen und ist für 40 Geräte zu klein.",
+   "Falsch: Aus einem /24 entstehen mit /25 bloß zwei Netze, also zu wenige für fünf Abteilungen.",
+   "Richtig: Fünf Netze mit je mindestens 40 Hosts brauchen mehr Adressen, als ein /24 hergibt.",
+   "Falsch: Zwei geliehene Bits ergeben beim /26 genau vier Netze und nicht fünf."
+  ],
+  "grund": ""
+ },
+ "M04-057": {
+  "blind": "1,2,3",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der Block umfasst 16 Adressen ab .96, die letzte davon ist für Broadcast reserviert.",
+   "Richtig: Ein /28 hat 14 vergebbare Adressen, und genau so viele Geräte sind vorhanden.",
+   "Richtig: Beide Adressen liegen innerhalb desselben Blocks von .96 bis .111.",
+   "Falsch: Die unterste Adresse des Blocks bezeichnet das Netz selbst und ist nicht vergebbar.",
+   "Falsch: Mit .112 beginnt bereits der nächste Block, das Gerät läge in einem anderen Subnetz.",
+   "Falsch: Von den 16 Adressen sind zwei reserviert, sodass nur 14 für Geräte bleiben."
+  ],
+  "grund": ""
+ },
+ "M04-059": {
+  "blind": "Netz 5 = .128; BC 3 = .95; .200 liegt in .192; letzter Host .32/27 = .62; Hosts 30",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-060": {
+  "blind": "1 (/26, 62 Hosts, Bedarf 34)",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: /26 liefert genau vier Netze, und 62 Adressen decken die künftigen 34 Geräte ab.",
+   "Falsch: 30 nutzbare Adressen liegen unter den 34 Geräten, die je Raum erwartet werden.",
+   "Falsch: Mit einem Bit entstehen nur zwei Netze, also zu wenige für vier getrennte Räume.",
+   "Falsch: Ein Netz mit 14 nutzbaren Adressen ist schon für die heutige Belegung viel zu klein."
+  ],
+  "grund": ""
+ },
+ "M04-061": {
+  "blind": "1 (.34-.46, GW .33, /28)",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Im Block .32 bis .47 erhält das Gateway .33 und DHCP den Rest bis .46.",
+   "Falsch: Diese Einstellung vergibt mit .32 und .47 die Netz- und die Broadcastadresse.",
+   "Falsch: Der Bereich reicht über den Broadcast .47 hinaus bis in das folgende Netz.",
+   "Falsch: Das genannte Gateway liegt außerhalb des Blocks und ist so nicht direkt erreichbar."
+  ],
+  "grund": ""
+ },
+ "M04-062": {
+  "blind": "2 (Anbieter A, Musskriterien)",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Ein niedriger Preis und Zusatzwünsche ersetzen keine zwingende Anforderung.",
+   "Richtig: Nur Anbieter A deckt sämtliche zwingenden Anforderungen des Auftraggebers ab.",
+   "Falsch: Bloßes Zählen erfüllter Punkte übergeht den Vorrang der Pflichtanforderungen.",
+   "Falsch: Wünsche dürfen im Lastenheft stehen bleiben, sie hindern die Annahme nicht."
+  ],
+  "grund": ""
+ },
+ "M04-063": {
+  "blind": "1, 2, 3",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Ohne Zahlenwert und Zeitfenster lässt sich die Verfügbarkeit nicht nachprüfen.",
+   "Richtig: Eine zwingende Anforderung muss fest zugesagt sein, nicht nur für später vorgesehen.",
+   "Richtig: Der Dateiexport steht unverändert als Leistung im Pflichtenheft.",
+   "Falsch: Einwände gehören vor die Freigabe, weil diese den Inhalt verbindlich macht.",
+   "Falsch: Nicht die Vorgabe wird angepasst, sondern der Auftragnehmer überarbeitet seine Antwort.",
+   "Falsch: Nach der Zustimmung sind Änderungen zu beantragen und können zusätzlich berechnet werden."
+  ],
+  "grund": ""
+ },
+ "M04-064": {
+  "blind": "Export fehlt = Muss nicht erfüllt; App = Kann ohne Zusage; Lohn = Abgrenzung; Englisch = Änderungsantrag",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-065": {
+  "blind": "4 (B streichen, 46.000 <= 51.000)",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Die Ersparnis von 6.000 EUR reicht nicht, um die nötigen 9.000 EUR aufzubringen.",
+   "Falsch: Damit entfiele eine zwingende Anforderung, was trotz Ersparnis nicht zulässig ist.",
+   "Falsch: Das Budget wird gehalten, doch die Smartphone-App ginge ohne Not verloren.",
+   "Richtig: Ein einziger Wunsch entfällt, und mit 46.000 EUR passt der Rest ins Budget."
+  ],
+  "grund": ""
+ },
+ "M04-101": {
+  "blind": "/27 (Option 3); 30 (Option 2)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-102": {
+  "blind": "1 (/25)",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Sieben Hostbits ergeben 126 nutzbare Adressen und damit das kleinste passende Netz.",
+   "Falsch: Sechs Hostbits ergeben nur 62 nutzbare Adressen und verfehlen die geforderten 100.",
+   "Falsch: Die 254 Adressen genügen zwar, ein halb so großes Netz reicht aber bereits.",
+   "Falsch: Vier Hostbits liefern lediglich 14 nutzbare Adressen."
+  ],
+  "grund": ""
+ },
+ "M04-103": {
+  "blind": "1 (.127)",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der Block beginnt bei .64 und endet unmittelbar vor .128, also bei .127.",
+   "Falsch: Mit .128 beginnt bereits der folgende 64er-Block.",
+   "Falsch: .63 schließt den Block davor ab, der bei .0 beginnt.",
+   "Falsch: .255 wäre nur beim ungeteilten /24 oder im letzten Teilnetz der Broadcast."
+  ],
+  "grund": ""
+ },
+ "M04-104": {
+  "blind": "128; fe80",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-105": {
+  "blind": "10/8=Klasse A 16.777.216; 172.16/12=Klasse B 1.048.576; 192.168/16=Klasse C 65.536; 169.254/16=automatisch bei fehlendem DHCP",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-107": {
+  "blind": "2 if-else-if-Kette",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Ein fester case je Stufe bildet Betragsspannen wie 100 bis 499 EUR nicht brauchbar ab.",
+   "Richtig: Absteigend geprüfte Grenzen ordnen jeden Betrag genau einer Rabattstufe zu.",
+   "Falsch: Den Betrag schrittweise zu verkleinern verfälscht den Wert, obwohl nur eine Auswahl nötig ist.",
+   "Falsch: Ein Durchlauf über alle Stufen ist Aufwand für eine Aufgabe, die eine einfache Verzweigung löst."
+  ],
+  "grund": ""
+ },
+ "M04-109": {
+  "blind": "1 leere Dreieckspfeilspitze",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Die Generalisierung endet mit einem unausgefüllten Dreieck an der Oberklasse Computer.",
+   "Falsch: Ein ausgemaltes Dreieck ist in der UML nicht das Zeichen der Generalisierung.",
+   "Falsch: Zwei parallele Striche haben als Beziehungsart im Klassendiagramm keine Bedeutung.",
+   "Falsch: Die Strichlinie mit uses drückt nur eine Nutzungsabhängigkeit zwischen Elementen aus."
+  ],
+  "grund": ""
+ },
+ "M04-110": {
+  "blind": "1; 0..1; *",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-115": {
+  "blind": "1 Prozess-, Speicher-, Datei-, Geräteverwaltung",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: CPU-Zeit, Arbeitsspeicher, Dateien und angeschlossene Geräte bilden die klassischen vier.",
+   "Falsch: Netzwerk und Datensicherung verdrängen hier die Datei- und die Geräteverwaltung.",
+   "Falsch: Virenprüfung leisten Zusatzprogramme, und die Geräteverwaltung fehlt in dieser Aufzählung.",
+   "Falsch: Archive zu packen ist Sache eines Hilfsprogramms und keine Kernaufgabe des Systems."
+  ],
+  "grund": ""
+ },
+ "M04-116": {
+  "blind": "1 Partitionieren, Formatieren, Installieren",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Erst entsteht der Bereich, darin das Dateisystem, und darauf werden die Dateien kopiert.",
+   "Falsch: Ohne vorbereitetes Dateisystem gibt es keinen Ort, an den das System geschrieben werden kann.",
+   "Falsch: Ein Dateisystem wird auf einer Partition angelegt, diese muss also vorher vorhanden sein.",
+   "Falsch: Jeder Schritt setzt das Ergebnis des vorigen voraus, parallel geht das nicht."
+  ],
+  "grund": ""
+ },
+ "M04-117": {
+  "blind": "1 Lastenheft, Pflichtenheft, Implementierung",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der Auftraggeber nennt den Bedarf, darauf antwortet der Auftragnehmer mit seiner Lösung.",
+   "Falsch: Die Lösung lässt sich nicht beschreiben, bevor die Anforderungen des Kunden vorliegen.",
+   "Falsch: Ohne Pflichtenheft bleibt offen, wie der Dienstleister die Anforderungen umsetzen will.",
+   "Falsch: Die Hefte haben verschiedene Verfasser und Inhalte und bauen zeitlich aufeinander auf."
+  ],
+  "grund": ""
+ },
+ "M04-119": {
+  "blind": "1 Aktivitätsdiagramm",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Startknoten, Aktionen, Entscheidungsraute und Endknoten zeigen einen Ablauf.",
+   "Falsch: Dafür fehlen Akteure als Strichfiguren und Anwendungsfälle als Ellipsen.",
+   "Falsch: Es gibt keine Kästen mit Klassenname, Attributen und Methoden und keine Beziehungen.",
+   "Falsch: Entitätstypen, Attribute und Kardinalitäten eines Datenmodells kommen nicht vor."
+  ],
+  "grund": ""
+ }
+}

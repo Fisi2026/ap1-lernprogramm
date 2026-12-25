@@ -1,0 +1,581 @@
+{
+ "M02-012": {
+  "blind": "Markt, in dem das Angebot größer als die Nachfrage ist; die Käufer haben die stärkere Position, können Preise drücken und wählen.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Von einem Käufermarkt spricht man bei einem Angebotsüberschuss: Die angebotene Menge übersteigt die nachgefragte, wodurch die Nachfrager die Marktmacht besitzen und die Preise tendenziell sinken.",
+    "punkte": 0.8
+   },
+   {
+    "art": "richtig",
+    "a": "Das ist, wenn es viel mehr Ware gibt als Leute, die sie haben wollen. Dann hat der Kunde das Sagen, weil die Händler um ihn buhlen müssen und oft billiger werden, zum Beispiel bei Fernsehern nach Weihnachten.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Käufermarkt: Angebot > Nachfrage; Käufer im Vorteil; Preisdruck nach unten; Anbieter konkurrieren mit Rabatten und Service.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Beim Käufermarkt sind die Käufer in der besseren Position.",
+    "punkte": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Käufermarkt liegt vor, wenn die Nachfrage das Angebot übersteigt. Die Verkäufer haben dann die Macht und die Preise steigen.",
+    "punkte": 0.6
+   },
+   {
+    "art": "falsch",
+    "a": "Käufermarkt heißt, dass es sehr viele Käufer gibt, die sich um wenige Waren streiten, deshalb nennt man ihn so.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Im Käufermarkt herrscht ein Angebotsüberschuss, weshalb die Anbieter die Marktmacht haben und die Preise gegenüber den Käufern anheben können.",
+    "punkte": 0.6
+   }
+  ],
+  "grund": "Grenze: Die vertauschten Antworten (0,6) treffen 'Angebot übersteigt' in 'Nachfrage das Angebot übersteigt' bzw. 'Angebotsüberschuss' plus 'Marktmacht'; die Wortstellung prüft der Abgleich nicht, und 'Käufer' steckt auch in 'Verkäufer'.",
+  "fragetext": 0
+ },
+ "M02-016": {
+  "blind": "Skonto ist ein Preisnachlass für frühe Zahlung; wer verzichtet, nimmt für 30 Tage einen teuren Lieferantenkredit. Effektivzins 2/98*360/30 = 24,49 % (Näherung 24 %).",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Skonto ist ein Abschlag auf den Rechnungsbetrag bei früher Zahlung. Wer ihn nicht nutzt, bezahlt für 30 Tage zusätzliches Zahlungsziel 2 % Aufpreis, also einen sehr teuren Lieferantenkredit. Effektivzins = 2/(100-2) x 360/(40-10) x 100 = 24,49 % pro Jahr, weit über dem Kontokorrentzins.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Wenn die Bäckerei früh zahlt, spart sie 2 Prozent. Lässt sie das sausen, bekommt sie nur 30 Tage mehr Zeit und das kostet aufs Jahr gerechnet rund 24 Prozent: 2 mal 360 durch 30. Da wäre ein Bankkredit viel billiger, also lohnt sich schnelles Bezahlen. Der Lieferant hat sein Geld auch früher.",
+    "punkte": 0.86
+   },
+   {
+    "art": "richtig",
+    "a": "Anreiz: 2 % Ersparnis bei Zahlung in 10 Tagen; Verzicht = teurer Lieferantenkredit für 30 Tage; Jahreszins: 2 % * 360 / 30 = 24 %; lohnt sich selbst mit Dispo.",
+    "punkte": 0.86
+   },
+   {
+    "art": "halb",
+    "a": "Der effektive Jahreszins beträgt 2 x 360 / 30 = 24 %.",
+    "punkte": 0.43
+   },
+   {
+    "art": "falsch",
+    "a": "Skonto lohnt sich kaum, denn 2 % auf 40 Tage ergeben nur einen Jahreszins von 2 x 360 / 40 = 18 %, das ist weniger als ein Lieferantenkredit kostet.",
+    "punkte": 0.14
+   },
+   {
+    "art": "falsch",
+    "a": "Der effektive Jahreszins ist 2 %, weil der Skontosatz schon der Zins ist. Deshalb sollte man lieber nach 40 Tagen zahlen und das Geld behalten.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Skonto ist ein Anreiz, weil der Lieferant bei später Zahlung Verzugszinsen verlangt. Der Jahreszins im Skontoverzicht ist 2 x 30 / 360 = 0,17 %.",
+    "punkte": 0.29
+   }
+  ],
+  "grund": "",
+  "fragetext": 0.29
+ },
+ "M02-114": {
+  "blind": "Ein Anbieter verkauft parallel über mehrere Vertriebskanäle (Filiale, Onlineshop, Katalog, Außendienst), die weitgehend unabhängig nebeneinander laufen; Ziel mehr Reichweite.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Beim Multi-Channel-Vertrieb nutzt ein Unternehmen mehrere Absatzkanäle gleichzeitig, etwa stationären Handel, Webshop und Außendienst, die meist getrennt voneinander geführt werden. Ziel ist eine größere Reichweite.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Man kann bei derselben Firma auf verschiedenen Wegen einkaufen, z. B. im Laden in der Stadt, per App oder über einen Bestellkatalog. So erwischt man mehr Kundschaft.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Mehrkanalvertrieb: mehrere Verkaufswege parallel (Filiale, Internet, Telefon); unabhängig nebeneinander; mehr Kunden erreichen; Risiko Kanalkonflikte.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Das bedeutet, dass eine Firma über das Internet verkauft.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Multi-Channel-Vertrieb bedeutet, dass ein Unternehmen sich auf genau einen Vertriebskanal spezialisiert und darüber mehrere Produkte verkauft.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Mehrkanal-Vertrieb heißt, dass die Ware über mehrere Zwischenhändler nacheinander läuft, also vom Hersteller zum Großhandel und dann zum Einzelhandel.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Beim Multi-Channel-Vertrieb verschmelzen alle Kanäle vollständig zu einem einzigen Kanal, sodass es nur noch den Onlineshop gibt und die Filialen geschlossen werden.",
+    "punkte": 0.25
+   }
+  ],
+  "grund": "Grenze: 'genau einen Vertriebskanal ... mehrere Produkte' (0,5) trifft 'mehrere Vertriebskanäle' verstreut; ohne diese Wendung gingen richtige Antworten verloren.",
+  "fragetext": 0
+ },
+ "M03-011": {
+  "blind": "Verhältnis von nutzbarer abgegebener zu zugeführter Leistung/Energie, η = P_ab/P_zu, immer kleiner 1 (100 %); Rest sind Verluste, meist Wärme.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Der Wirkungsgrad gibt das Verhältnis von abgegebener Nutzleistung zu aufgenommener Leistung an: η = Pab / Pzu. Er liegt stets unter 100 %, die Differenz geht als Verlustleistung, vor allem Wärme, verloren.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Er sagt, wie viel vom Strom, den ein Gerät zieht, wirklich sinnvoll ankommt. Ein Netzteil mit 90 Prozent nimmt 500 Watt aus der Dose und liefert 450 an den PC, der Rest heizt das Zimmer.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Wirkungsgrad = Nutzen / Aufwand; Output-Leistung durch Input-Leistung; dimensionslos, in %; immer < 1; Verluste als Wärme.",
+    "punkte": 0.75
+   },
+   {
+    "art": "halb",
+    "a": "Er zeigt halt, ob eine Maschine gut arbeitet.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Der Wirkungsgrad ist das Verhältnis von zugeführter Leistung zu abgegebener Nutzleistung, η = Pzu / Pab, und ist deshalb immer größer als 100 %.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Der Wirkungsgrad η gibt an, wie viel Leistung ein Gerät in Watt verbraucht. Je höher, desto mehr Strom zieht es.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Der Wirkungsgrad ist die Differenz aus zugeführter und abgegebener Leistung, also die Verlustwärme in Watt.",
+    "punkte": 0.75
+   }
+  ],
+  "grund": "Grenze: Vertauschter Bruch und 'Differenz' (je 0,5) nennen beide Leistungen und Prozent bzw. Wärme; die Reihenfolge ist für den Abgleich nicht prüfbar.",
+  "fragetext": 0
+ },
+ "M03-012": {
+  "blind": "Gesamtkosten über die ganze Nutzungsdauer: Anschaffung plus laufende Kosten (Betrieb, Strom, Wartung, Schulung, Support) und Entsorgung, direkte und indirekte.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "TCO bezeichnet die Gesamtbetriebskosten eines IT-Systems über den kompletten Lebenszyklus, bestehend aus direkten Kosten wie Anschaffung, Lizenzen und Wartung sowie indirekten Kosten wie Ausfallzeiten und Schulungsaufwand.",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "Damit schaut man nicht nur auf den Kaufpreis, sondern auf alles, was das Ding bis zum Wegwerfen kostet: Toner, Strom, Reparaturen, Admin-Stunden. Der billige Drucker kann so der teuerste werden.",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "TCO: Anschaffungskosten + Betriebskosten + Entsorgung; gesamte Nutzungsdauer; auch versteckte Kosten (Support, Ausfall); Vergleich von Angeboten.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "TCO sind die gesamten Kosten eines Geräts.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "TCO sind ausschließlich die einmaligen Anschaffungskosten eines Systems inklusive Lieferung und Installation, laufende Betriebskosten zählen nicht dazu.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Total Cost of Ownership sind nur die laufenden Betriebskosten pro Jahr wie Strom und Wartung; der Kaufpreis bleibt außen vor.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "TCO ist der Gewinn, den eine Investition über die gesamte Nutzungsdauer nach Abzug der Anschaffungskosten erwirtschaftet.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Grenze: 'ausschließlich Anschaffung, Betrieb zählt nicht', 'nur laufende Kosten' und 'Gewinn' (0,5) verneinen nachgestellt und nennen beide Kostenarten.",
+  "fragetext": 0
+ },
+ "M03-111": {
+  "blind": "z.B. Energieeffizienz (Verbrauch, Labels, PUE, Virtualisierung), Nutzungsdauer/Beschaffung (Umweltzeichen, Refurbished), Entsorgung/Recycling (ElektroG).",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Energieeffizienz: Server virtualisieren und konsolidieren, damit weniger physische Hosts Strom ziehen; der PUE-Wert des Serverraums sollte nahe 1 liegen.",
+     "Nachhaltige Beschaffung: Geräte mit Blauem Engel oder TCO Certified einkaufen, die reparierbar und aufrüstbar sind.",
+     "Entsorgung: Altgeräte nach ElektroG einem zertifizierten Recycler übergeben und Daten vorher sicher löschen, damit eine Wiederverwendung möglich ist."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Stromverbrauch: Schalten die Rechner abends wirklich aus oder gehen in den Ruhezustand? Das spart jede Nacht Energie.",
+     "Wie lange werden Laptops benutzt? Wenn man RAM und Akku tauscht statt neu zu kaufen, fällt weniger Elektroschrott an.",
+     "Papier: Wird doppelseitig gedruckt und viel digital erledigt, dann braucht man weniger Blätter und Toner."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Ökostrom - Bezug erneuerbarer Energie für das Rechenzentrum",
+     "Kühlung - Kalt-/Warmgang-Einhausung, freie Kühlung, weniger Klimaleistung",
+     "Lebenszyklus - Refurbished-Hardware, längere Nutzung, fachgerechtes Recycling"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Energieeffizienz: stromsparende Netzteile mit 80 PLUS einsetzen.",
+     "Wir finden Umweltschutz wichtig.",
+     "Das Unternehmen sollte grün sein."
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Energieeffizienz: Server nie virtualisieren, sondern je Dienst eine eigene Maschine betreiben, damit der Stromverbrauch steigt.",
+     "Nutzungsdauer: alle Geräte jährlich austauschen, weil neue Hardware immer nachhaltiger ist.",
+     "Entsorgung: alte Monitore und Akkus in den Restmüll geben, das ist laut ElektroG zulässig."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Green IT erkennt man an grünen Gehäusen der Server.",
+     "Ein hoher PUE-Wert von 3 zeigt ein sehr effizientes Rechenzentrum.",
+     "Je mehr Watt die Netzteile ziehen, desto besser ist die Ökobilanz."
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Datenschutz: Die Firma hält die DSGVO ein und verschlüsselt Festplatten.",
+     "Verfügbarkeit: redundante Server mit RAID und USV für hohe Uptime.",
+     "Performance: schnelle CPUs und SSDs, damit die Mitarbeiter nicht warten."
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "Grenze: Die absichtlich verdrehten Maßnahmen ('nie virtualisieren', 'Restmüll') enthalten je Feld den Kriteriumsbegriff; 'nie' und die Bewertung der Maßnahme sieht der Abgleich nicht.",
+  "fragetext": 0
+ },
+ "M03-116": {
+  "blind": "IOPS: Anzahl Lese-/Schreiboperationen pro Sekunde eines Datenträgers; Maß für die Leistung bei vielen kleinen, zufälligen Zugriffen; SSD viel höher als HDD.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "IOPS ist eine Kennzahl für Speichermedien und gibt an, wie viele Ein- und Ausgabeoperationen, also Lese- und Schreibzugriffe, pro Sekunde verarbeitet werden. Besonders relevant ist sie bei zufälligen Zugriffen kleiner Blöcke, etwa bei Datenbanken.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Das zählt, wie oft eine Platte in einer Sekunde etwas holen oder speichern kann. Eine NVMe-SSD schafft Hunderttausende davon, eine alte Festplatte nur um die hundert.",
+    "punkte": 0.67
+   },
+   {
+    "art": "richtig",
+    "a": "IOPS = Lese-/Schreibvorgänge je Sekunde; Performance von SSD/HDD/SAN; höher = schneller; abhängig von Blockgröße und Zugriffsmuster.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "IOPS sagt, wie schnell eine Festplatte ist.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "IOPS gibt die Datenmenge in Megabyte an, die ein Datenträger pro Sekunde sequenziell lesen oder schreiben kann.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "IOPS misst die Zeit in Millisekunden, die ein Laufwerk für eine einzelne Lese- oder Schreiboperation braucht; kleiner ist besser.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "IOPS ist die Anzahl der Rechenoperationen, die der Prozessor pro Sekunde bei der Ein- und Ausgabe ausführt.",
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Grenze: Die Alltagsantwort (0,67) nennt das Tempo nicht (Kernpunkt p4, sinnvoll zur Erklärung); 'Rechenoperationen des Prozessors' (0,67) ist eine absichtliche Themenverdrehung mit allen Wörtern.",
+  "fragetext": 0.33
+ },
+ "M03-117": {
+  "blind": "Kriterien: Höhenverstellbarkeit/Neigen/Drehen (Pivot), matte entspiegelte Anzeige, Größe/Auflösung, flimmerfrei/Blaulichtfilter; EU-Energielabel, Stromverbrauch, TCO Certified/Blauer Engel.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Ergonomie: höhenverstellbarer, neig- und drehbarer Standfuß, damit die Oberkante maximal auf Augenhöhe liegt.",
+     "Display: matte, entspiegelte Oberfläche gegen Reflexionen.",
+     "Energieeffizienz: möglichst gute Klasse im EU-Energielabel und unter 0,5 Watt im Standby.",
+     "Prüfsiegel: TCO Certified oder GS-Zeichen als Nachweis für Ergonomie und Umwelt."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Man muss den Bildschirm hoch und runter stellen können, sonst bekommt man Nackenschmerzen.",
+     "Er soll nicht flimmern und einen Blaulichtfilter haben, das schont die Augen bei Acht-Stunden-Schichten.",
+     "24 Zoll mit Full HD reicht, damit die Schrift scharf und groß genug ist.",
+     "Wenig Stromverbrauch, weil 25 Stück den ganzen Tag laufen und das auf der Rechnung auffällt."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Pivot- und Höhenverstellung",
+     "IPS-Panel, blickwinkelstabil, entspiegelt",
+     "Auflösung WQHD bei 27 Zoll",
+     "Blauer Engel, automatische Helligkeitsregelung, geringe Leistungsaufnahme"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Höhenverstellbar.",
+     "Entspiegelt.",
+     "Schickes Design.",
+     "Günstiger Preis."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Ergonomie: fester Standfuß ohne Höhenverstellung, damit niemand die ergonomische Position verstellt.",
+     "Display: stark spiegelnde Glasoberfläche für bessere Ergonomie.",
+     "Energieeffizienz: Energieklasse G wählen, das ist die sparsamste.",
+     "Helligkeit: immer auf Maximum fest einstellen."
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Möglichst hohe Wattzahl für gute Bildqualität.",
+     "Bildwiederholrate 30 Hz gegen Flimmern.",
+     "Kein Prüfsiegel nötig, TCO ist nur der Preis.",
+     "Der Monitor soll so hoch stehen, dass man nach oben schaut."
+    ],
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Reaktionszeit für Spiele",
+     "eingebaute RGB-Beleuchtung",
+     "Curved-Design als Blickfang",
+     "Marke mit dem höchsten Preis"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "Grenze: Die verneinten bzw. verdrehten Empfehlungen (0,75) nennen in jedem Feld das richtige Kriterium; nur die Richtung ist falsch.",
+  "fragetext": 0.25
+ },
+ "M03-617": {
+  "blind": "A liegt im Budget, erfüllt aber die Anforderungen nur unzureichend (16 GB, 4 GB VRAM, SATA, 6 Kerne). B erfüllt alle, überschreitet das Budget um 250 Euro. Empfehlung: B mit Budgeterhöhung begründen (oder B konfigurativ anpassen).",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "System A: mit 950 € im Budget, aber 6 Kerne, 16 GB RAM und 4 GB VRAM sind für CAD und 3D zu schwach. System B: erfüllt mit 12 Kernen, 32 GB DDR5, NVMe und 12 GB VRAM alle Anforderungen, kostet aber 250 € mehr als vorgesehen. Entscheidung: System B. Begründung: nur damit ist flüssiges Arbeiten möglich, die Mehrkosten amortisieren sich durch gesparte Arbeitszeit, daher Budgeterhöhung beantragen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Ich würde B nehmen und beim Chef mehr Geld anfragen. A ist zwar billig und passt ins Budget, ruckelt aber bei 3D-Modellen und hat zu wenig Arbeitsspeicher. B packt alles locker, ist nur 250 Euro drüber, und ein Konstrukteur, der warten muss, ist auf Dauer teurer.",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "A: günstig, Budget eingehalten, Anforderungen nicht erfüllt (RAM, GPU). B: Anforderungen erfüllt, Budget um 250 € überschritten. Kauf: B. Grund: zukunftssicher, CAD-tauglich, Nachbudget nötig.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Ich kaufe System B, weil es besser ist.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "System A erfüllt alle Anforderungen und liegt mit 950 € im Budget. System B ist für CAD überdimensioniert und zu teuer. Entscheidung: A, weil es das beste Preis-Leistungs-Verhältnis hat.",
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": "System B erfüllt die Anforderungen und bleibt mit 1.850 € innerhalb des Budgets von 1.600 €... es ist also günstiger als erlaubt, deshalb B.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "System A hat 12 Kerne, 32 GB RAM und 12 GB VRAM und ist damit stark genug, System B nur 6 Kerne und 16 GB. Ich entscheide mich für A, es liegt im Budget.",
+    "punkte": 0.25
+   }
+  ],
+  "grund": "Grenze: Die Wahl von System A (0,75) enthält 'zu teuer', 'Anforderungen erfüllt' und 'Entscheidung ... B' verstreut; welches System was erfüllt, kann der Abgleich nicht zuordnen.",
+  "fragetext": 0.25
+ },
+ "M03-620": {
+  "blind": "Netzteil liefert unter Last nicht genug Leistung: Abstürze/Neustarts/Abschaltungen, Instabilität; Überhitzung und Verschleiß/Hardwareschäden; keine Aufrüstreserven.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Reicht die Nennleistung nicht für die Lastspitzen von CPU und GPU, bricht die Spannungsversorgung ein. Problem 1: Der Rechner stürzt unter Last ab oder startet unvermittelt neu. Problem 2: Das Netzteil läuft dauerhaft am Limit, wird heiß und laut und altert schneller.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Wenn die Grafikkarte beim Rendern richtig Strom zieht und das Netzteil nicht mitkommt, geht der PC einfach aus. Außerdem kann man später keine stärkere Karte einbauen, weil keine Reserve da ist.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Zu wenig Watt -> Spannungseinbrüche: 1. spontane Neustarts / Bluescreens, 2. Überhitzung, Schutzabschaltung, mögliche Schäden an Komponenten.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Der PC kann dann abstürzen.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Ein zu schwaches Netzteil liefert zu viel Spannung an die Komponenten, weil es überfordert ist. Probleme: Die CPU wird übertaktet und die Festplatte läuft schneller.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Bei zu wenig Netzteilleistung drosselt das Netzteil nur den Monitor, deshalb wird das Bild dunkler und die Stromrechnung höher.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Probleme sind ein geringerer Arbeitsspeicher und eine langsamere Internetverbindung, weil das Netzteil die Daten nicht schnell genug liefert.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Grenze: 'drosselt nur den Monitor' und 'langsamere Internetverbindung' (0,5) nutzen die Wörter der gedrosselten Leistung mit falschem Objekt.",
+  "fragetext": 0
+ },
+ "M03-743": {
+  "blind": "Wertschöpfungskette: Abfolge der zusammenhängenden Tätigkeiten von Beschaffung über Leistungserstellung bis Absatz/Service, in denen Wert hinzugefügt wird. Kriterien: Kosten, Know-how, Kernkompetenz, Kapazität, Abhängigkeit, Datenschutz, Verfügbarkeit.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Die Wertschöpfungskette beschreibt die aufeinanderfolgenden Aktivitäten eines Unternehmens von der Beschaffung über Produktion und Vertrieb bis zum Kundendienst, wobei jede Stufe dem Produkt einen Wert hinzufügt. Kriterien für Make-or-Buy: die Kosten im Vergleich und das vorhandene Fachwissen im eigenen Haus.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Das ist der Weg, den eine Ware vom Einkauf bis zum Kunden durchläuft, und bei jedem Schritt wird sie mehr wert. Ob der Baumarkt etwas selbst macht: Gehört es zum Kerngeschäft? Haben wir genug Leute und Zeit dafür?",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "Wertschöpfungskette: Kette von Tätigkeiten (Eingangslogistik, Verkauf, Service), die Mehrwert schaffen. Kriterien: Datenschutz/Sicherheit, Abhängigkeit vom Dienstleister.",
+    "punkte": 0.75
+   },
+   {
+    "art": "halb",
+    "a": "Kriterien sind die Kosten und das Know-how.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Die Wertschöpfungskette ist die Liste aller Lieferanten, bei denen ein Unternehmen einkauft. Kriterien: die Farbe des Logos und die Entfernung zum Parkplatz.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Unter Wertschöpfungskette versteht man die Berechnung des Gewinns aus Umsatz minus Kosten. Kriterien für die Fremdleistung: Kosten spielen keine Rolle, und Fremdleistung wählt man nur bei Kernkompetenzen.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Die Wertschöpfungskette beschreibt, wie der Wert eines Geräts durch Abschreibung Jahr für Jahr sinkt. Eigenleistung wählt man, wenn kein Know-how und keine Kapazität vorhanden sind.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Grenze: Die verdrehte Antwort (0,5) enthält 'Kosten' und 'Kernkompetenz' mit ins Gegenteil gekehrter Aussage.",
+  "fragetext": 0
+ },
+ "M03-750": {
+  "blind": "Schichten 1 bis 4 (und HTTP per IP, also 7 grundsätzlich) funktionieren; Störung Schicht 7: DNS-Namensauflösung. Eingrenzen: nslookup/dig, DNS-Server-Konfiguration ipconfig /all, DNS-Cache leeren, hosts-Datei, Zone/A-Record prüfen.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Da Ping und Webseite über die IP funktionieren, sind die Schichten 1 bis 4 nachweislich in Ordnung, auch der Webserver antwortet. Die Störung liegt auf Schicht 7 bei der DNS-Namensauflösung. Eingrenzen: mit nslookup wiki.borkener.local den DNS-Server abfragen, per ipconfig /all die eingetragene DNS-Adresse prüfen, Cache mit ipconfig /flushdns leeren und den A-Record in der Zone kontrollieren.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Kabel, Netzwerk und TCP gehen ja offensichtlich (Schicht 1-4), sonst käme die Seite nicht. Nur der Name wird nicht übersetzt, also ein DNS-Problem in der Anwendungsschicht. Ich würde nslookup machen, in die hosts-Datei gucken und schauen, ob es bei den Kollegen auch so ist.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Schicht 1-4 ok (Ping, Browser per IP); Fehler Schicht 7 DNS; Prüfung: nslookup, DNS-Server erreichbar?, DNS-Cache, A-Eintrag.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Es liegt am DNS.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Die Schichten 1 bis 4 sind gestört, weil der Name nicht gefunden wird. Die Schicht 7 funktioniert nachweislich mit DNS. Ich würde das Netzwerkkabel tauschen.",
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": "Ping funktioniert, also sind alle sieben Schichten in Ordnung außer Schicht 3: Die IP-Adresse des Wikis ist falsch, man muss das Routing mit tracert prüfen.",
+    "punkte": 0.17
+   },
+   {
+    "art": "falsch",
+    "a": "Die Störung liegt auf Schicht 4, weil TCP den Hostnamen nicht in eine IP-Adresse auflösen kann; ich würde mit nslookup die Firewall-Ports testen.",
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Grenze: Vertauschte Schichten (0,67) mit DNS, TCP und nslookup; die Zuordnung Schicht-Aussage prüft der Stichwortabgleich nicht.",
+  "fragetext": 0
+ }
+}

@@ -1,0 +1,531 @@
+{
+ "M04-012": {
+  "blind": "Ablauf: i=1 Summe 2, i=2 Summe 6, i=3 Summe 12. Ausgabe 'Finale Summe: 12'.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ablauftabelle (Initialisierung Summe = 0, n = 3):\ni | i*2 | Summe | Ausgabe\n1 | 2 | 2 | 1, 2\n2 | 4 | 6 | 2, 6\n3 | 6 | 12 | 3, 12\nNach Verlassen der Zählschleife wird ausgegeben: Finale Summe: 12",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Am Anfang ist die Summe 0. Im ersten Durchlauf kommt 1 mal 2 dazu, also steht da 2 und es wird \"1, 2\" ausgegeben. Im zweiten kommen 4 dazu, macht 6, Ausgabe \"2, 6\". Im dritten kommen nochmal 6 dazu, macht 12, Ausgabe \"3, 12\". Am Ende kommt \"Finale Summe: 12\".",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Start Summe=0\ni=1: Summe=2, Ausgabe 1,2\ni=2: Summe=6, Ausgabe 2,6\ni=3: Summe=12, Ausgabe 3,12\nfinale Summe: 12",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Die finale Summe ist 12.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "i | Summe\n1 | 6\n2 | 10\n3 | 12\nAlso: i=1 Ausgabe 1,6; i=2 Ausgabe 2,10; i=3 Ausgabe 3,12, finale Summe 12",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "i=1: Summe=2\ni=2: Summe=6\nSchleife läuft nur bis vor n, also Ende. Finale Summe: 6",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Schreibtischtest mit Zählschleife, Akkumulator Summe wird in jeder Iteration überschrieben: i=1 Summe=2, i=2 Summe=4, i=3 Summe=6. Finale Summe: 6",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Grenze: Eine Tabelle mit falschen Zwischensummen (6, 10, 12) enthält zufällig die 6 und die 12. Falsche Endsumme 6 bekommt jetzt nur noch 0,5, der Fragetext nichts mehr.",
+  "fragetext": 0
+ },
+ "M04-106": {
+  "blind": "x wird 7, 4, 1 und jeweils ausgegeben; danach 'Finaler Wert: 1'.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Kopfgesteuerte Schleife: 1. Iteration Bedingung 10>2 wahr, x=7, Ausgabe 7; 2. Iteration 7>2, x=4, Ausgabe 4; 3. Iteration 4>2, x=1, Ausgabe 1; 1>2 ist falsch, Abbruch. Ausgabe: \"Finaler Wert: 1\".",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Man zieht immer 3 ab, solange x noch größer als 2 ist. Von 10 kommt man auf 7, dann 4, dann 1, und jede Zahl wird angezeigt. Bei 1 hört die Schleife auf und am Schluss steht da Finaler Wert: 1.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Ausgaben nacheinander: 7, 4, 1, \"Finaler Wert: 1\"",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Am Ende wird \"Finaler Wert: 1\" ausgegeben.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "10 7 4 1, danach Finaler Wert: 4, weil x beim Prüfen der Bedingung noch 4 ist",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "7, 4, 1, -2, Finaler Wert: -2 (die Schleife läuft noch einmal, bis x negativ ist)",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Die kopfgesteuerte Schleife prüft die Bedingung erst nach dem Durchlauf und bricht ab, sobald x > 2 ist. Deshalb nur ein Durchlauf: Ausgabe 7, Finaler Wert: 7",
+    "punkte": 0
+   }
+  ],
+  "grund": "Grenze: Wer einen Durchlauf zu viel rechnet (7, 4, 1, -2) oder die 1 ausgibt und 4 als Endwert nennt, schreibt alle richtigen Zahlen; die App prüft keine Reihenfolge. Typvorschlag Lückentext steht in typvorschlaege.md.",
+  "fragetext": 0
+ },
+ "M04-112": {
+  "blind": "Ein VPN ist ein logisches privates Netz über ein öffentliches Netz (Internet), in dem Daten durch einen verschlüsselten, authentifizierten Tunnel übertragen werden, z. B. zur Anbindung von Homeoffice oder Standorten.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ein VPN ist ein virtuelles privates Netzwerk, das über eine öffentliche Infrastruktur wie das Internet einen verschlüsselten Tunnel aufbaut. Durch Authentifizierung und Verschlüsselung (z. B. IPsec oder TLS) können entfernte Clients oder Standorte sicher auf das interne Netz zugreifen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Mit VPN kann ich von zu Hause übers Internet so ins Firmennetz, als säße ich im Büro. Alles, was dabei hin und her geht, ist verschlüsselt, sodass unterwegs keiner mitlesen kann.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "privates Netz virtuell über öffentliches Netz (Internet); Tunnel; verschlüsselt; Authentifizierung; Fernzugriff Homeoffice / Standortkopplung",
+    "punkte": 0.75
+   },
+   {
+    "art": "halb",
+    "a": "Ein VPN verbindet einen Rechner über das Internet mit einem anderen Netz, zum Beispiel dem in der Firma.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Ein VPN ist ein physisch eigenes Kabelnetz, das eine Firma zwischen ihren Standorten verlegt, damit nichts über das öffentliche Internet läuft.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Ein VPN ist ein Virenschutz, der den Rechner vor Schadsoftware aus dem Internet schützt und einen komplett anonym und unangreifbar macht.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein VPN baut einen Tunnel durch das Internet auf, in dem die Daten unverschlüsselt übertragen werden, weil der Tunnel selbst schon privat ist und niemand hineinsehen kann.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "„unverschlüsselt“ zählt wie „verschlüsselt“, daher 0,5 für die falsche Antwort. Bekannte Grenze (Z309), nie volle Punkte.",
+  "fragetext": 0
+ },
+ "M04-113": {
+  "blind": "Eine IDE ist eine Anwendung, die Werkzeuge zur Softwareentwicklung (Editor, Compiler/Interpreter, Debugger, Build-Tools, Autovervollständigung) unter einer Oberfläche bündelt.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Eine IDE ist eine Softwareanwendung, die Quelltexteditor, Compiler bzw. Interpreter, Debugger und Build-Werkzeuge in einer einheitlichen Oberfläche integriert und so die Softwareentwicklung effizienter macht, z. B. Visual Studio oder IntelliJ.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Das ist ein Programm zum Programmieren, wo alles in einem drin ist: man schreibt den Code, bekommt Vorschläge und farbige Markierungen, kann ihn direkt starten und Fehler Schritt für Schritt suchen. Beispiel Eclipse.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Entwicklungsumgebung; Editor + Compiler/Interpreter + Debugger in einer Oberfläche; Syntaxhighlighting, Autovervollständigung; z. B. VS, PyCharm",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Eine IDE ist ein Editor, in dem man Programmcode schreibt.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Eine IDE ist eine Programmiersprache, mit der man Anwendungen entwickelt, ähnlich wie Java oder Python.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Eine IDE ist der Compiler, der den Quellcode in Maschinencode übersetzt, mehr macht sie nicht.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Eine IDE ist eine integrierte Entwicklungsumgebung, also die Laufzeitumgebung auf dem Kundenrechner, die zwingend installiert sein muss, damit das fertige Programm mit Debugger und Compiler ausgeführt werden kann.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Die falsche Antwort nennt Entwicklungsumgebung, Debugger und Compiler richtig und irrt nur beim Zweck (Laufzeitumgebung): 0,5.",
+  "fragetext": 0
+ },
+ "M04-118": {
+  "blind": "/26 (255.255.255.192), 62 nutzbare Hosts je Subnetz; Netze .0 (BC .63), .64 (BC .127), .128 (BC .191), .192 (BC .255).",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "(1) Für 4 Subnetze werden 2 Bit geborgt: neues Präfix /26. (2) 6 Hostbits, 2^6-2 = 62 nutzbare Hosts. (3) 192.168.100.0 BC 192.168.100.63; 192.168.100.64 BC .127; 192.168.100.128 BC .191; 192.168.100.192 BC .255.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Ich teile die 256 Adressen in vier gleich große Stücke zu je 64. Die Maske wird dann /26. Pro Stück kann man 62 Geräte nehmen, weil die erste und letzte Adresse wegfallen. Maschinen: 192.168.100.0 bis .63, Büro: .64 bis .127, Drucker: .128 bis .191, Reserve: .192 bis .255. Die erste Zahl ist jeweils das Netz, die letzte der Broadcast.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "/26 = 255.255.255.192\n62 Hosts\nNetz/Broadcast: .0/.63, .64/.127, .128/.191, .192/.255 (192.168.100.x)",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Neues Präfix /26, pro Subnetz 62 nutzbare Hosts.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "/26, 62 Hosts. Netzadressen: 192.168.100.63, .127, .191, .255; Broadcastadressen: 192.168.100.0, .64, .128, .192",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "/28, weil 4 Subnetze 4 Bit brauchen. 14 Hosts je Netz. Netze .0 (BC .15), .16 (BC .31), .32 (BC .47), .48 (BC .63)",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Subnetzmaske /26, dabei 64 nutzbare Hosts je Subnetz. Netzadressen .0, .64, .128, .192 und Broadcastadressen .64, .128, .192, .256",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Grenze: Netz- und Broadcastadressen vertauscht, alle acht Zahlen kommen trotzdem vor. Bei 64 statt 62 Hosts sind 0,5 richtig, denn Präfix und Netzadressen stimmen.",
+  "fragetext": 0
+ },
+ "M04-206": {
+  "blind": "Entitäten Mitarbeiter (Personalnr, Name, Abteilung) und Gerät (Inventarnr, Typ, Anschaffungsdatum); Beziehung 1:n, weil ein Mitarbeiter mehrere Geräte nutzt und jedes Gerät genau einem Mitarbeiter gehört.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Entitäten: Mitarbeiter (MitarbeiterID als Primärschlüssel, Name, Abteilung) und Gerät (GeräteID als Primärschlüssel, Bezeichnung, Seriennummer). Kardinalität 1:n zwischen Mitarbeiter und Gerät, da ein Mitarbeiter mehrere Geräte nutzen kann, jedes Gerät aber genau einem Mitarbeiter zugeordnet ist. Im Relationenmodell steht die MitarbeiterID als Fremdschlüssel bei Gerät.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Es gibt einmal die Mitarbeiter mit Personalnummer, Vorname und Nachname und einmal die Geräte mit Inventarnummer, Art und Kaufdatum. Ein Mitarbeiter kann viele Geräte haben, aber jedes Gerät gehört nur einem. Darum ist das eine Eins-zu-viele-Beziehung.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Mitarbeiter: PersNr, Name, Telefon\nGerät: InvNr, Typ, Hersteller\n1 : n (1 MA - viele Geräte; Gerät genau 1 MA)",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Entitäten sind Mitarbeiter und Gerät. Die Beziehung ist 1:n, weil einer mehrere Geräte nutzen kann und ein Gerät nur einem gehört.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Mitarbeiter (PersNr, Name), Gerät (InvNr, Typ). Kardinalität n:1 von Mitarbeiter zu Gerät: ein Gerät kann mehreren Mitarbeitern gehören, jeder Mitarbeiter hat aber genau ein Gerät.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Entitäten Mitarbeiter (ID, Name) und Gerät (ID, Typ). Kardinalität n:m, weil es viele Mitarbeiter und viele Geräte gibt.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Entitäten: Personalnummer und Inventarnummer, Attribute: Mitarbeiter und Gerät. Beziehung 1:n, der Fremdschlüssel GeräteID steht in der Tabelle Mitarbeiter.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: „n:1“ in falscher Richtung und Entität gegen Attribut vertauscht. „n:1“ von Gerät zu Mitarbeiter ist richtig und darf nicht wegfallen.",
+  "fragetext": 0
+ },
+ "M04-212": {
+  "blind": "Beide sind Ganzes-Teil-Beziehungen mit Raute am Ganzen. Aggregation (leere Raute): Teile existieren unabhängig, z. B. Team-Spieler; Komposition (gefüllte Raute): Teile sind existenzabhängig und gehören nur einem Ganzen, z. B. Haus-Raum.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Beide sind spezielle Assoziationen, die eine Teil-Ganzes-Beziehung modellieren; die Raute sitzt jeweils beim Ganzen. Aggregation: leere Raute, die Teile sind auch ohne das Ganze existenzfähig (Beispiel Mannschaft und Spieler). Komposition: ausgefüllte Raute, existenzabhängige Teile, die genau einem Ganzen gehören und mit ihm gelöscht werden (Beispiel Gebäude und Raum).",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Bei beiden geht es darum, dass etwas aus Teilen besteht, und man malt eine Linie mit einer Raute an der Seite vom Ganzen. Ist die Raute weiß, können die Teile auch allein weiterleben, wie Autos in einem Fuhrpark, wenn der Fuhrpark aufgelöst wird. Ist sie schwarz, verschwinden die Teile mit dem Ganzen, wie die Positionen einer Rechnung, wenn man die Rechnung löscht.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "gemeinsam: Ganzes-Teile-Beziehung, Raute am Ganzen\nAggregation: leere Raute, Teil unabhängig, z.B. Verein - Mitglied\nKomposition: volle Raute, Teil existenzabhängig, z.B. Buch - Kapitel",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Beides sind Teil-Ganzes-Beziehungen. Aggregation hat eine leere Raute, Komposition eine ausgefüllte.",
+    "punkte": 0.14
+   },
+   {
+    "art": "falsch",
+    "a": "Beide sind Teil-Ganzes-Beziehungen mit Raute am Ganzen. Aggregation: ausgefüllte Raute, Teile hängen vom Ganzen ab (Haus-Raum). Komposition: leere Raute, Teile existieren selbstständig (Team-Spieler).",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Beide sind Formen der Vererbung und werden mit einem Dreieck gezeichnet. Aggregation heißt, die Unterklasse erbt teilweise, Komposition heißt, sie erbt alles. Beispiel Fahrzeug-Auto.",
+    "punkte": 0.14
+   },
+   {
+    "art": "falsch",
+    "a": "Aggregation und Komposition sind Teil-Ganzes-Assoziationen, die Raute wird an die Teilklasse gezeichnet; bei der Komposition bleiben die Teile nach Löschen des Ganzen bestehen (Rechnung-Position), bei der Aggregation nicht (Verein-Mitglied).",
+    "punkte": 0.43
+   }
+  ],
+  "grund": "Grenze: Rauten, Abhängigkeit und Beispiele komplett vertauscht, alle Fachwörter kommen vor.",
+  "fragetext": 0
+ },
+ "M04-235": {
+  "blind": "Individualsoftware: kein Programm am Markt kann die Messdaten des selbst entwickelten Verfahrens auswerten, und zwölf Monate reichen für eine Entwicklung. Nachteil: hohe Kosten bzw. Abhängigkeit vom Entwickler.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Individualsoftware. Begründung: Es handelt sich um ein selbst entwickeltes Messverfahren, für das am Markt keine Standardlösung existiert, und mit zwölf Monaten steht ausreichend Zeit für Entwicklung und Test zur Verfügung. Nachteil: höhere Entwicklungs- und Wartungskosten.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Ich würde die Software extra programmieren lassen. Es gibt ja nichts zu kaufen, was die Daten lesen kann, und man hat ein ganzes Jahr, das sollte zum Bauen reichen. Blöd ist, dass man dann ziemlich an der Firma hängt, die es programmiert hat.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Wahl: Individualsoftware\n- kein Marktprodukt kann die Messdaten auswerten\n- 12 Monate Zeit bis Einführung\nNachteil: teuer",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Ich nehme Individualsoftware, denn ein passendes Programm gibt es am Markt nicht.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Standardsoftware, weil man nur zwölf Monate Zeit hat und das Messverfahren selbst entwickelt wurde. Nachteil: muss angepasst werden.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Individualsoftware, weil sie billiger ist und sofort verfügbar. Nachteil: sie passt nicht genau auf die Anforderungen.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Individualsoftware, da sie bereits am Markt ausgereift und von vielen Anwendern getestet ist; Nachteil ist die fehlende Anpassbarkeit an das eigene Messverfahren.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Die Frage verlangt zwei Angaben aus dem Text, darum bringt Abschreiben 0,75; der Nachteil fehlt dann. Falsche Begründung mit richtiger Wahl und dem Wort Messverfahren: 0,5.",
+  "fragetext": 0.75
+ },
+ "M04-238": {
+  "blind": "Z. B. Benutzerfreundlichkeit, Schnittstellen zur Lohnabrechnung, Datenschutz/Zugriffsschutz, Support und Updates, laufende Kosten - je mit Bezug zur Zeiterfassung.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Usability: Die Pflegekräfte müssen Kommen und Gehen im Schichtbetrieb mit wenigen Klicks und ohne lange Schulung buchen können.",
+     "Schnittstellen: Die erfassten Arbeitszeiten sollen sich automatisch an die Lohnabrechnung exportieren lassen, damit nichts doppelt eingegeben wird.",
+     "Datenschutz: Die Zeiten sind personenbezogene Daten, deshalb muss das Programm ein Rechtekonzept haben, sodass nur Befugte die Buchungen sehen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Support: Wenn beim Schichtwechsel das Stempeln nicht geht, muss man beim Hersteller schnell jemanden erreichen, auch am Wochenende.",
+     "Folgekosten: Auch wenn der Kauf gleich viel kostet, kann die jährliche Wartung der Zeiterfassung bei einem Anbieter deutlich teurer sein.",
+     "Updates: Der Hersteller sollte das Programm weiter pflegen, damit zum Beispiel neue Regeln zur Arbeitszeiterfassung eingebaut werden."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Kompatibilität – die Zeiterfassung muss auf den vorhandenen Rechnern und Terminals im Heim laufen.",
+     "Schulungsaufwand – je schneller das Personal das Buchen lernt, desto weniger Arbeitszeit geht bei der Einführung verloren.",
+     "Skalierbarkeit – kommen neue Mitarbeiter oder eine Station dazu, muss man sie in der Zeiterfassung einfach ergänzen können."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Bedienbarkeit: Das Stempeln soll für die Pflegekräfte schnell und einfach gehen.",
+     "Support: Bei Störungen beim Buchen der Zeiten hilft der Hersteller zeitnah.",
+     ""
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Kaufpreis: Man nimmt die Zeiterfassung, die in der Anschaffung billiger ist.",
+     "Funktionsumfang: Man nimmt das Programm, das mehr Funktionen zur Zeiterfassung bietet.",
+     "Anschaffungskosten: Ein niedriger Preis spart dem Heim Geld."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Farbe des Logos: Ein schönes Logo zeigt, dass die Zeiterfassung gut programmiert ist.",
+     "Bekanntheit: Ein bekannter Name ist automatisch DSGVO-konform, das muss man bei der Zeiterfassung nicht prüfen.",
+     "Dateigröße: Je größer das Installationspaket, desto besser ist die Zeiterfassung."
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Datenschutz: Arbeitszeiten sind anonyme Daten, deshalb darf jeder Kollege die Buchungen aller anderen einsehen.",
+     "Skalierbarkeit: Das bedeutet, dass die Zeiterfassung keine weiteren Mitarbeiter aufnehmen muss, weil die Zahl fest bleibt.",
+     "Schnittstellen: Eine Schnittstelle zur Lohnabrechnung ist schlecht, weil man die Stunden sicherer von Hand abtippt."
+    ],
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: Kriterien richtig genannt, aber jede Erläuterung ins Gegenteil verdreht; gewertet wird das Kriterium.",
+  "fragetext": 0
+ },
+ "M06-016": {
+  "blind": "2FA verlangt zwei Nachweise aus verschiedenen Kategorien: Wissen (Passwort), Besitz (Smartphone/Token), Inhärenz/Biometrie (Fingerabdruck). Nutzen: ein gestohlener Faktor allein reicht nicht für den Zugriff.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Bei der 2FA erfolgt die Authentifizierung mit zwei Faktoren aus unterschiedlichen Kategorien: Wissen (z. B. PIN, Passwort), Besitz (z. B. Token, Chipkarte, Smartphone) und Inhärenz (biometrische Merkmale wie Fingerabdruck). Nutzen: Wird ein Faktor kompromittiert, bleibt der Zugang trotzdem geschützt.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Man muss sich beim Anmelden doppelt ausweisen, und zwar mit zwei verschiedenen Arten: etwas, das man weiß (Passwort), etwas, das man hat (Handy) oder etwas, das man ist (Gesicht). Wenn jemand nur mein Passwort klaut, kommt er trotzdem nicht rein.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "2 Faktoren aus verschiedenen Kategorien; Wissen / Besitz / Sein (Biometrie); Nutzen: höhere Sicherheit, Passwort allein reicht Angreifer nicht",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "2FA heißt, man braucht zum Anmelden neben dem Passwort noch einen zweiten Nachweis, zum Beispiel einen Code aufs Handy. Das ist sicherer.",
+    "punkte": 0.6
+   },
+   {
+    "art": "falsch",
+    "a": "2FA bedeutet, dass man zwei Passwörter nacheinander eingibt. Kategorien sind Buchstaben, Zahlen und Sonderzeichen. Nutzen: schwerer zu erraten.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Bei 2FA reicht einer von zwei Faktoren aus Wissen, Besitz oder Biometrie, damit man sich bequemer anmelden kann, falls man das Passwort vergisst.",
+    "punkte": 0.6
+   },
+   {
+    "art": "falsch",
+    "a": "Die Zwei-Faktor-Authentifizierung nutzt Wissen, Besitz und Inhärenz, wobei PIN und Passwort zusammen bereits zwei Faktoren sind; dadurch wird die Übertragung verschlüsselt.",
+    "punkte": 0.6
+   }
+  ],
+  "grund": "Die drei Faktoren sind in beiden falschen Antworten richtig genannt, falsch ist nur, wie viele nötig sind: 0,6.",
+  "fragetext": 0
+ },
+ "M06-107": {
+  "blind": "Z. B. gefälschte/abweichende Absenderadresse, Zeitdruck oder Drohung, Links auf fremde Domains; außerdem unpersönliche Anrede, unerwartete Anhänge, Abfrage von Zugangsdaten.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Absenderadresse mit abweichender Domain: Der Anzeigename wirkt seriös, die Domain gehört aber nicht zum Unternehmen, was auf Spoofing bzw. Identitätstäuschung hinweist.",
+     "Dringlichkeit oder Drohung: Durch Zeitdruck wie eine angekündigte Kontosperrung soll der Empfänger unüberlegt handeln (Social Engineering).",
+     "Manipulierte Links: Das Linkziel weicht vom angezeigten Text ab und führt auf eine gefälschte Login-Seite, die Zugangsdaten abgreift."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Komische Anrede wie \"Sehr geehrter Kunde\": Meine echte Bank kennt meinen Namen, die Betrüger schicken dasselbe an tausende Leute.",
+     "Man soll sein Passwort oder die TAN eingeben: Seriöse Firmen fragen so etwas nie per Mail ab, also will da jemand die Daten klauen.",
+     "Ein Anhang, den man nicht erwartet hat, z. B. eine Rechnung als ZIP: Darin kann Schadsoftware stecken, die beim Öffnen startet."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Rechtschreibfehler – deuten auf schlecht übersetzte, nicht vom echten Unternehmen stammende Texte hin.",
+     "Link zeigt beim Drüberfahren eine fremde Adresse – führt wahrscheinlich auf eine Fälschung.",
+     "Extremer Zeitdruck – man soll nicht nachdenken und nicht nachfragen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Falsche Absenderadresse: zeigt, dass die Mail nicht von der echten Firma kommt.",
+     "Zeitdruck: man soll unüberlegt klicken.",
+     ""
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Die Mail ist verschlüsselt: Verschlüsselung benutzen nur Angreifer.",
+     "Die Mail spricht mich mit vollem Namen an: Seriöse Firmen tun das nie.",
+     "Die Mail hat keinen Anhang: Echte Mails haben immer einen."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Absender wird mit dem richtigen Firmennamen angezeigt: daran sieht man sicher, dass sie echt ist, also kein Problem.",
+     "Firmenlogo vorhanden: Logos können nicht kopiert werden, fehlt es, ist es Phishing.",
+     "Link beginnt mit https: Das ist ein Warnsignal, weil https nur von Betrügern verwendet wird."
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Spoofing: Die Absenderadresse kann technisch nicht gefälscht werden, daher ist eine bekannte Adresse immer sicher.",
+     "Social Engineering: Zeitdruck zeigt, dass es ein wichtiges echtes Anliegen ist, dem man sofort folgen sollte.",
+     "TLS-Zertifikat: Hat die verlinkte Seite ein Schloss-Symbol, ist der Betreiber geprüft vertrauenswürdig und die Mail damit echt."
+    ],
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Zwei echte Merkmale genannt, aber falsch begründet: 0,67. Bekannte Grenze (Z310).",
+  "fragetext": 0
+ }
+}

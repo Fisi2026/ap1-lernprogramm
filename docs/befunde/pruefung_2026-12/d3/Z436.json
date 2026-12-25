@@ -1,0 +1,384 @@
+{
+ "M06-088": {
+  "blind": "RAID 6 mit 5 Platten liefert 12 TB netto und übersteht zwei beliebige Ausfälle; 4 Platten ergäben nur 8 TB.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Falsch: RAID 5 besitzt nur eine verteilte Parität und verliert beim zweiten gleichzeitigen Plattenausfall sämtliche Daten.",
+   "Richtig: (5 − 2) × 4 TB sind 12 TB, die doppelte Parität deckt jedes Ausfallpaar ab, und mit vier Platten wären es nur 8 TB.",
+   "Falsch: RAID 10 übersteht zwei Ausfälle nicht, wenn beide Platten desselben Spiegelpaares betroffen sind, und braucht zudem sechs Platten.",
+   "Falsch: Eine Hot Spare speichert keine Nutzdaten, daher bleibt es bei 8 TB netto und die Vorgabe von 10 TB wird verfehlt."
+  ]
+ },
+ "M06-089": {
+  "blind": "Der Rebuild startet automatisch auf der Hot Spare, netto sind es 24 TB, und bis zum Abschluss besteht keine Redundanz.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Vier Platten bilden das RAID 5, eine davon entspricht der Paritätskapazität, also bleiben 3 × 8 TB = 24 TB nutzbar.",
+   "Richtig: Eine Hot Spare übernimmt ohne manuellen Eingriff, sodass der Rebuild sofort beginnt und das Zeitfenster ohne Redundanz schrumpft.",
+   "Richtig: Im degradierten Zustand ist keine Parität mehr als Reserve vorhanden, ein weiterer Ausfall zerstört den gesamten Verbund.",
+   "Falsch: Die Hot Spare liegt bis zum Ausfall ungenutzt bereit und zählt nicht zur Nettokapazität, die nur 24 TB beträgt.",
+   "Falsch: Der Rebuild berechnet die fehlenden Blöcke aus Daten und Parität der übrigen Platten und benötigt dafür kein Backup.",
+   "Falsch: Die Hot Spare hilft erst nach abgeschlossenem Rebuild wieder, zwei gleichzeitige Ausfälle übersteht ein RAID 5 trotzdem nicht."
+  ]
+ },
+ "M06-090": {
+  "blind": "RAID 6: 16 TB, RAID 5 mit sechs Platten: 20 TB, gemischtes RAID 5: 4 TB, RAID 0: 24 TB, RAID 10: 12 TB.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-091": {
+  "blind": "Nur Server C bleibt intakt, weil A zwei Platten im RAID 5 und B ein komplettes Spiegelpaar verliert.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Falsch: Server B verliert mit Platte 1 und 2 beide Hälften eines Spiegelpaares, womit der gesamte Stripe-Verbund verloren ist.",
+   "Falsch: Eine Platte Redundanz reicht bei zwei gleichzeitigen Ausfällen nicht, deshalb sind die Daten auf Server A verloren.",
+   "Richtig: RAID 6 verkraftet zwei beliebige Ausfälle, während RAID 5 nur einen und RAID 10 nicht den Verlust eines ganzen Paares verträgt.",
+   "Falsch: Gerade Server B ist wegen des zerstörten Spiegelpaares verloren, und die doppelte Parität von RAID 6 genügt für zwei Ausfälle."
+  ]
+ },
+ "M06-093": {
+  "blind": "Aktuell sichern, die defekte Platte rasch tauschen und während des Rebuilds die Last gering halten.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Ohne Hot Spare beginnt der Rebuild erst nach dem Tausch, daher verkürzt ein rascher Ersatz die Zeit ohne Redundanz.",
+   "Richtig: Die letzte Sicherung ist drei Tage alt und ein zweiter Ausfall würde alles kosten, deshalb ist eine aktuelle Sicherung nötig.",
+   "Richtig: Der Rebuild liest alle verbliebenen Platten komplett, zusätzliche Last verlängert ihn und erhöht die Belastung der gleich alten Platten.",
+   "Falsch: Ein degradiertes RAID 5 verkraftet keinen weiteren Ausfall mehr, sodass Warten bis zum Wochenende das Risiko unnötig verlängert.",
+   "Falsch: RAID 0 bietet keinerlei Redundanz, und eine Umwandlung im degradierten Zustand belastet die Platten zusätzlich und gefährdet die Daten.",
+   "Falsch: RAID erhöht nur die Verfügbarkeit und schützt nicht vor Löschen, Schadsoftware oder Mehrfachausfall, also ersetzt es kein Backup."
+  ]
+ },
+ "M06-103": {
+  "blind": "Unbefugtes Lesen verletzt die Vertraulichkeit.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Vertraulichkeit bedeutet, dass nur Befugte Informationen zur Kenntnis nehmen dürfen, und genau das wird hier verletzt.",
+   "Falsch: Integrität wäre verletzt, wenn die Gehaltsdaten unbemerkt verändert würden, die Mitarbeiterin liest sie aber nur.",
+   "Falsch: Verfügbarkeit wäre verletzt, wenn Berechtigte nicht auf die Gehaltsliste zugreifen könnten, was hier nicht vorliegt.",
+   "Falsch: Authentizität betrifft die Echtheit einer Identität oder Herkunft, die durch das bloße Mitlesen nicht berührt wird."
+  ]
+ },
+ "M06-105": {
+  "blind": "Durch Kumulation vieler normaler Anwendungen kann der Schutzbedarf des Servers auf „hoch“ steigen.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Mehrere kleinere Schäden können sich auf einem Server addieren, sodass der Gesamtschutzbedarf auf „hoch“ steigen kann.",
+   "Falsch: Das Maximumprinzip allein ergäbe nur „normal“ und übersieht den gebündelten Schaden beim gleichzeitigen Ausfall von 30 Anwendungen.",
+   "Falsch: Der Verteilungseffekt greift, wenn eine Anwendung redundant auf mehrere Systeme verteilt ist, nicht bei vielen Anwendungen auf einem Server.",
+   "Falsch: Die Aussage schließt jede Höherstufung aus, obwohl der BSI-Grundschutz bei vielen Anwendungen die Kumulation prüfen lässt."
+  ]
+ },
+ "M06-106": {
+  "blind": "Die Forderung über einen bekannten zweiten Kanal verifizieren und die IT informieren.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die Rückfrage über einen unabhängigen Kanal deckt den CEO-Fraud auf, und die IT kann weitere Empfänger warnen.",
+   "Falsch: Ein Link in einer verdächtigen Nachricht kann Schadsoftware laden oder Zugangsdaten abgreifen und darf nicht angeklickt werden.",
+   "Falsch: Zeitdruck und ein angezeigter Name sind typische Merkmale von CEO-Fraud, der Absender lässt sich leicht fälschen.",
+   "Falsch: Stilles Löschen vernichtet Beweise und verhindert, dass die IT den Angriff erkennt und Kolleginnen und Kollegen warnt."
+  ]
+ },
+ "M06-108": {
+  "blind": "Die anonymisierte Statistik ist kein personenbezogenes Datum.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Aus der anonymisierten Zählung lässt sich keine Person mehr bestimmen, damit fällt sie nach Erwägungsgrund 26 nicht unter die DSGVO.",
+   "Falsch: Eine IP-Adresse mit Zeitstempel kann über den Provider einem Anschlussinhaber zugeordnet werden und gilt als personenbezogen.",
+   "Falsch: Über das Kennzeichen lässt sich der Halter ermitteln, sodass eine Person zumindest mittelbar identifizierbar ist.",
+   "Falsch: Die Adresse mit Vor- und Nachname identifiziert eine bestimmte Person und ist auch im dienstlichen Umfeld personenbezogen."
+  ]
+ },
+ "M06-109": {
+  "blind": "Erforderlich ist ein Auftragsverarbeitungsvertrag nach Art. 28 DSGVO.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Der Cloud-Anbieter verarbeitet die Kundendaten weisungsgebunden im Auftrag, dafür schreibt Art. 28 DSGVO einen Vertrag vor.",
+   "Falsch: Die Datenschutzerklärung informiert die Betroffenen nach Art. 13, regelt aber nicht das Verhältnis zum beauftragten Cloud-Anbieter.",
+   "Falsch: Eine Geheimhaltungsvereinbarung deckt nur die Verschwiegenheit ab und ersetzt die Mindestinhalte nach Art. 28 Abs. 3 nicht.",
+   "Falsch: Ein SLA vereinbart Leistungswerte wie die Verfügbarkeit und enthält nicht die datenschutzrechtlich vorgeschriebenen Pflichten."
+  ]
+ },
+ "M06-110": {
+  "blind": "Die Meldung an die Aufsichtsbehörde erfolgt unverzüglich und möglichst binnen 72 Stunden nach Bekanntwerden.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-111": {
+  "blind": "Gleiche Eingaben ergeben den gleichen SHA-256-Hash, eine um ein Byte geänderte Datei einen völlig anderen.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-112": {
+  "blind": "Signiert wird mit dem privaten Schlüssel des Absenders.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Nur der Absender besitzt seinen privaten Schlüssel, deshalb belegt die damit erzeugte Signatur Urheberschaft und Unverändertheit.",
+   "Falsch: Der öffentliche Schlüssel des Absenders dient dem Prüfen der Signatur und ist jedem bekannt, taugt also nicht zum Signieren.",
+   "Falsch: Den privaten Schlüssel des Empfängers kennt der Absender nicht; er wird beim Empfänger zum Entschlüsseln verwendet.",
+   "Falsch: Mit einem gemeinsamen Schlüssel entsteht höchstens ein MAC, der den Urheber gegenüber Dritten nicht nachweisen kann."
+  ]
+ },
+ "M06-116": {
+  "blind": "Deny by Default blockiert alles, was nicht ausdrücklich erlaubt ist.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Ohne passende Erlaubnisregel wird eine Verbindung verworfen, sodass nur ausdrücklich freigegebener Verkehr durchkommt.",
+   "Falsch: Standardmäßiges Erlauben mit Sperrliste ist das Gegenprinzip Allow by Default und damit genau die Umkehrung.",
+   "Falsch: Das Prinzip beruht auf fest definierten Regeln und nicht auf einer selbsttätigen Erkennung unsicherer Verbindungen durch die Firewall.",
+   "Falsch: Das Prinzip beschreibt die Standardaktion für Verbindungen und nicht, ob die Firewall bei Auslieferung eingeschaltet ist."
+  ]
+ },
+ "M06-118": {
+  "blind": "Benötigt werden die Vollsicherung vom Montag und danach alle inkrementellen Sicherungen von Dienstag bis Freitag in zeitlicher Reihenfolge.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Jede inkrementelle Sicherung baut auf der vorherigen auf, daher wird nach der Vollsicherung die ganze Kette in Reihenfolge eingespielt.",
+   "Falsch: Die Sicherung vom Freitag enthält nur die Änderungen seit Donnerstag und kann allein keinen vollständigen Datenbestand herstellen.",
+   "Falsch: Vollsicherung plus letzte Teilsicherung genügt nur beim differentiellen Verfahren, hier gingen die Änderungen von Dienstag bis Donnerstag verloren.",
+   "Falsch: Ohne die Vollsicherung fehlen alle seit Montag unveränderten Dateien, die in keiner inkrementellen Sicherung enthalten sind."
+  ]
+ },
+ "M06-120": {
+  "blind": "Dargestellt ist eine Hybridverschlüsselung aus AES für die Daten und RSA für den AES-Schlüssel.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die Daten werden symmetrisch mit einem Zufallsschlüssel verschlüsselt und dieser asymmetrisch mit RSA geschützt übertragen.",
+   "Falsch: AES allein erklärt nicht, warum der Sitzungsschlüssel zusätzlich mit RSA verschlüsselt und dem Paket beigelegt wird.",
+   "Falsch: RSA verschlüsselt im Schaubild nur den AES-Schlüssel, die Nutzdaten selbst werden mit AES-256 verschlüsselt.",
+   "Falsch: Eine Hashfunktion ist nicht umkehrbar, im Schaubild kann der Empfänger die Daten aber wieder entschlüsseln."
+  ]
+ },
+ "M06-200": {
+  "blind": "Schutzbedarf wird für Anwendungen, IT-Systeme, Räume und Kommunikationsverbindungen festgestellt.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Anwendungen wie die Warenwirtschaft werden zuerst bewertet, weil sie die Geschäftsprozesse und deren Daten tragen.",
+   "Richtig: IT-Systeme wie ein Dateiserver erhalten ihren Schutzbedarf abgeleitet aus den darauf laufenden Anwendungen.",
+   "Richtig: Räume wie der Serverraum sind Zielobjekte der Strukturanalyse und erben den Schutzbedarf der darin betriebenen Systeme.",
+   "Richtig: Kommunikationsverbindungen werden nach BSI-Standard 200-2 bewertet, um kritische Verbindungen wie eine Standleitung zu erkennen.",
+   "Falsch: Personen werden nicht nach Betriebszugehörigkeit mit einem Schutzbedarf eingestuft, das ist kein Zielobjekt dieser Feststellung.",
+   "Falsch: Lieferanten sind keine Zielobjekte der Schutzbedarfsfeststellung, sie werden über Anforderungen an Dienstleister und Verträge behandelt."
+  ]
+ },
+ "M06-201": {
+  "blind": "Spear-Phishing ist gezielt, Phishing massenhaft, CEO-Fraud der falsche Chef, Shoulder Surfing das Ausspähen und Tailgating das Hinterherschlüpfen.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-203": {
+  "blind": "Art. 32 ist risikobasiert, die Maßnahmen richten sich nach Risiko, Art der Verarbeitung, Stand der Technik und Kosten.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Art. 32 Abs. 1 verlangt Maßnahmen passend zum Risiko unter Berücksichtigung von Stand der Technik, Implementierungskosten und Verarbeitungszweck.",
+   "Falsch: Der Grund ist nicht fehlendes Personal der Behörden, und die Auswahl liegt beim Verantwortlichen statt beim Markt oder den Herstellern.",
+   "Falsch: Unternehmen müssen gerade nicht dieselben Maßnahmen ergreifen, und die Branche allein legt die Angemessenheit nicht fest.",
+   "Falsch: Art. 32 nennt ausdrücklich technische und organisatorische Maßnahmen, technische wie Verschlüsselung sind also keineswegs wirkungslos."
+  ]
+ },
+ "M06-205": {
+  "blind": "Das größte Risiko ist, dass durch Credential-Stuffing aus einem Leak alle Konten übernommen werden.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Angreifer testen geleakte Zugangsdaten automatisiert bei anderen Diensten, wogegen eindeutige Passwörter und 2FA schützen.",
+   "Falsch: Auch ein sehr langes Passwort ist nach einem Leak bekannt und öffnet bei Wiederverwendung weiterhin alle anderen Konten.",
+   "Falsch: Ein täglicher Wechsel eines überall gleichen Passworts beseitigt die Wiederverwendung nicht und wird vom BSI nicht empfohlen.",
+   "Falsch: Passwörter sind nicht grundsätzlich überholt, und Biometrie würde die wiederverwendeten Passwörter bei externen Diensten nicht ersetzen."
+  ]
+ },
+ "M06-206": {
+  "blind": "Die gemietete Standleitung ist in der Schutzbedarfsfeststellung eine Kommunikationsverbindung.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Eine Standleitung zwischen zwei Standorten ist eine Außenverbindung und wird nach BSI als Kommunikationsverbindung bewertet.",
+   "Falsch: Die Messdaten werden zwar von Anwendungen verarbeitet, gefragt ist aber nach der Leitung, die sie nur transportiert.",
+   "Falsch: IT-Systeme sind etwa Server, Clients oder Router; die Leitung selbst ist der Übertragungsweg zwischen solchen Systemen.",
+   "Falsch: Räume sind bauliche Zielobjekte wie Serverraum oder Büro, eine angemietete Datenleitung ist kein Raum."
+  ]
+ },
+ "M06-208": {
+  "blind": "Das BDSG ergänzt und konkretisiert die unmittelbar geltende DSGVO im Rahmen ihrer Öffnungsklauseln.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die DSGVO gilt unmittelbar und das BDSG füllt ihre Öffnungsklauseln aus, etwa beim Beschäftigtendatenschutz und beim Datenschutzbeauftragten.",
+   "Falsch: Die DSGVO bleibt für Unternehmen in Deutschland unmittelbar anwendbar und wird durch das BDSG nicht verdrängt.",
+   "Falsch: Beide Regelwerke gelten sowohl für öffentliche Stellen des Bundes als auch für private Unternehmen.",
+   "Falsch: Es gilt der Anwendungsvorrang des Unionsrechts, sodass eine EU-Verordnung entgegenstehendem nationalem Recht vorgeht."
+  ]
+ },
+ "M06-209": {
+  "blind": "Der Datenschutzbeauftragte überwacht den Schutz personenbezogener Daten, der IT-Sicherheitsbeauftragte die gesamte Informationssicherheit.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Der eine schützt Personen bei der Verarbeitung ihrer Daten, der andere sämtliche Informationen hinsichtlich der Schutzziele.",
+   "Falsch: Die Aufgaben sind hier vertauscht, denn DSGVO und BDSG sind das Arbeitsfeld des Datenschutzbeauftragten.",
+   "Falsch: Eine gesetzliche Personalunion gibt es nicht, und eine Zusammenlegung kann sogar zu einem Interessenkonflikt führen.",
+   "Falsch: Der Datenschutzbeauftragte ist unter den Voraussetzungen von Art. 37 DSGVO und § 38 BDSG Pflicht, ein IT-Sicherheitsbeauftragter nicht für jedes Unternehmen."
+  ]
+ },
+ "M06-214": {
+  "blind": "Eine Personal Firewall läuft auf dem einzelnen Rechner, kennt die Programme und sperrt sie über eine ausgehende Regel.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-218": {
+  "blind": "Den Zielobjekten werden nach der Schutzbedarfsfeststellung Bausteine des Kompendiums zugeordnet, der Büro-Rechner fällt unter IT-Systeme.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-220": {
+  "blind": "Zulässig sind ein leeres Kästchen, der Hinweis auf Zweck und Widerruf sowie die Protokollierung der Einwilligung.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Das selbst gesetzte Häkchen in einem leeren Kästchen ist eine eindeutige bestätigende Handlung der Kundin.",
+   "Richtig: Die Einwilligung muss informiert erfolgen, also den Zweck nennen und vorab auf das Widerrufsrecht hinweisen.",
+   "Richtig: Der Verantwortliche muss die Einwilligung nach Art. 7 Abs. 1 DSGVO nachweisen können, wofür Zeitpunkt und Weg gespeichert werden.",
+   "Falsch: Ein vorangekreuztes Kästchen ist keine eindeutige aktive Handlung und damit keine wirksame Einwilligung.",
+   "Falsch: Wird die Bestellung an die Werbezustimmung gekoppelt, ist die Einwilligung nach Art. 7 Abs. 4 DSGVO nicht freiwillig."
+  ]
+ },
+ "M06-221": {
+  "blind": "Die Einwilligung ist jederzeit mit Wirkung für die Zukunft widerrufbar, und den Nachweis führt der Verantwortliche.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-225": {
+  "blind": "Die Rietberger Fahrradhandel GmbH bleibt Verantwortliche, der Dienstleister handelt weisungsgebunden als Auftragsverarbeiter.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Bei der Auftragsverarbeitung nach Art. 28 DSGVO bleibt der Auftraggeber Verantwortlicher und der Dienstleister an Weisungen gebunden.",
+   "Falsch: Ein Auftragsverarbeitungsvertrag überträgt die Verantwortung nicht, auch wenn der Dienstleister die Daten technisch verarbeitet.",
+   "Falsch: Der Datenschutzbeauftragte berät und überwacht nur, die Verantwortung trägt das Unternehmen selbst.",
+   "Falsch: Eine gemeinsame Verantwortung liegt nicht vor, und eigene Zwecke darf ein Auftragsverarbeiter mit den Daten nicht verfolgen."
+  ]
+ },
+ "M06-227": {
+  "blind": "Ja, die Betroffenen sind unverzüglich zu benachrichtigen, weil unverschlüsselte Gesundheitsdaten ein hohes Risiko bedeuten.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Art. 34 DSGVO verlangt bei voraussichtlich hohem Risiko die unverzügliche Benachrichtigung, und eine Verschlüsselung als Ausnahme fehlt hier.",
+   "Falsch: Die Meldung nach Art. 33 und die Benachrichtigung nach Art. 34 DSGVO sind zwei eigenständige Pflichten.",
+   "Falsch: Die DSGVO kennt in Art. 34 eine ausdrückliche Benachrichtigungspflicht, die nicht von Nachfragen der Betroffenen abhängt.",
+   "Falsch: Eine Wartefrist von vier Wochen gibt es nicht, die Betroffenen müssen sich rasch schützen können."
+  ]
+ },
+ "M06-228": {
+  "blind": "Organisatorisch ist die verbindliche und jährlich geschulte Passwortrichtlinie.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Eine Richtlinie mit Schulung regelt das Verhalten der Beschäftigten und ist damit eine organisatorische Maßnahme.",
+   "Falsch: Die Verschlüsselung der Festplatten wirkt durch ein kryptografisches Verfahren und ist eine technische Maßnahme.",
+   "Falsch: Eine Personal Firewall ist Software auf dem Rechner und zählt auch bei zentraler Verwaltung zu den technischen Maßnahmen.",
+   "Falsch: Die tägliche Sicherung auf ein Bandlaufwerk ist eine technisch umgesetzte Maßnahme zur Wahrung der Verfügbarkeit."
+  ]
+ },
+ "M06-229": {
+  "blind": "Ja, nach § 38 BDSG ist bei in der Regel mindestens 20 ständig mit automatisierter Verarbeitung befassten Personen ein Datenschutzbeauftragter zu benennen.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: § 38 Abs. 1 BDSG ergänzt Art. 37 DSGVO und greift bei in der Regel mindestens 20 Personen, hier sind es 25.",
+   "Falsch: Der IT-Sicherheitsbeauftragte hat eine andere Rolle und wird nicht automatisch zum Datenschutzbeauftragten.",
+   "Falsch: Die Grenze von 250 Beschäftigten betrifft in Art. 30 Abs. 5 DSGVO das Verarbeitungsverzeichnis, nicht die Benennung.",
+   "Falsch: Die DSGVO gilt unmittelbar auch für kleine Betriebe, und das BDSG kennt den Datenschutzbeauftragten ausdrücklich in § 38."
+  ]
+ },
+ "M06-230": {
+  "blind": "Den PC vom Netz isolieren, aber eingeschaltet lassen, um flüchtige Spuren für die Analyse zu sichern.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die Netztrennung stoppt die Kommunikation mit dem Angreiferserver, und der laufende Rechner behält seine Spuren.",
+   "Falsch: Ein sofortiges Neuaufsetzen vernichtet die Spuren, sodass Angriffsweg und Ausbreitung ungeklärt bleiben.",
+   "Falsch: Der Alarm wurde als echt bestätigt, und eine Firewall verhindert keine von innen aufgebauten Verbindungen zwangsläufig.",
+   "Falsch: Beim Ausschalten gehen flüchtige Daten wie Arbeitsspeicherinhalt und laufende Prozesse für die Analyse verloren."
+  ]
+ },
+ "M06-231": {
+  "blind": "Web- und Mailserver gehören in die DMZ, der Dateiserver der Buchhaltung ins interne LAN.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die aus dem Internet erreichbaren Dienste stehen in der DMZ, der rein interne Dateiserver bleibt hinter der inneren Firewall.",
+   "Falsch: Der Dateiserver braucht keinen Zugriff aus dem Internet und wäre in der DMZ unnötig exponiert.",
+   "Falsch: Der Mailserver nimmt Verbindungen aus dem Internet an und gehört deshalb trotz vertraulicher Inhalte nicht direkt ins LAN.",
+   "Falsch: Öffentlich erreichbare Server im LAN würden einem Angreifer nach einer Übernahme direkten Zugang ins interne Netz geben."
+  ]
+ },
+ "M06-232": {
+  "blind": "Regel 1 erfasst 10.1.20.0/24 bereits und erlaubt den Verkehr, daher wird Regel 2 nie erreicht.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die allgemeine Erlaubnisregel steht vor der speziellen Sperre, deshalb muss die Sperre nach oben verschoben werden.",
+   "Falsch: Bei der Auswertung nach dem ersten Treffer hat die letzte Regel keinen Vorrang vor früheren Regeln.",
+   "Falsch: SMTP auf Port 25 nutzt TCP, sodass die Protokollangabe der Regel 2 nicht die Ursache sein kann.",
+   "Falsch: 10.1.20.0/24 liegt vollständig in 10.1.0.0/16, weil die ersten 16 Bit mit 10.1 übereinstimmen."
+  ]
+ },
+ "M06-233": {
+  "blind": "Firewall und Virenscanner ergänzen sich, weil sie unterschiedliche Aufgaben erfüllen.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die Firewall filtert Verbindungen nach Regeln, der Scanner erkennt Schadcode auch von USB-Sticks oder aus Anhängen.",
+   "Falsch: Eine klassische Firewall prüft nicht jede Datei, und lokale Wege wie USB-Sticks sieht sie überhaupt nicht.",
+   "Falsch: Ein Virenscanner untersucht Dateien und Prozesse und ersetzt nicht die Filterung des Netzverkehrs am Netzübergang.",
+   "Falsch: Verschlüsselung schützt die Vertraulichkeit gespeicherter Daten, erkennt aber weder Schadcode noch sperrt sie Verbindungen."
+  ]
+ },
+ "M06-234": {
+  "blind": "Eine zusätzliche Offline-Kopie, die für die Ransomware nicht erreichbar ist, hätte die Daten verfügbar gehalten.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Ein ausgeworfenes Band ist physisch getrennt und kann von der Schadsoftware weder verschlüsselt noch gelöscht werden.",
+   "Falsch: Ein zweites, ständig erreichbares NAS im selben Netz kann ebenso befallen werden oder erhält die verschlüsselten Daten gespiegelt.",
+   "Falsch: Snapshots auf dem befallenen Server selbst können von Ransomware mit erhöhten Rechten gelöscht werden.",
+   "Falsch: Bereits verschlüsselte Daten lassen sich durch Ransomware erneut verschlüsseln, die Verfügbarkeit wird so nicht geschützt."
+  ]
+ },
+ "M06-301": {
+  "blind": "Falsch ist die Aussage, der Passwort-Manager speichere das Master-Passwort in der Cloud, damit es nie verloren geht.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Diese Aussage ist nicht korrekt, denn seriöse Manager speichern das Master-Passwort nicht zur Wiederherstellung, und KeePass arbeitet lokal.",
+   "Falsch: Die Aussage trifft zu, weil der Manager lange Zufallspasswörter erzeugt, speichert und automatisch ausfüllt.",
+   "Falsch: Als Vorteil ist die Aussage vertretbar, weil man sich nur das Master-Passwort merken muss, auch wenn zusätzlich MFA ratsam ist.",
+   "Falsch: Die Aussage trifft zu, weil einzigartige Passwörter verhindern, dass ein Leck weitere Konten öffnet."
+  ]
+ },
+ "M06-302": {
+  "blind": "Mindestens zwei Faktoren; die drei Faktorarten sind Wissen, Besitz und Biometrie.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-303": {
+  "blind": "Chipkarte ist Besitz, SMS/App ist Besitz (Telefon), Fingerabdruck ist Biometrie, Passwort ist Wissen.",
+  "stimmt": true,
+  "grund": ""
+ }
+}

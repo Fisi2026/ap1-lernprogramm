@@ -1,0 +1,99 @@
+{
+ "M04-052": {
+  "blind": "ping 127.0.0.1; ping 192.168.10.1; nslookup www.example.com; tracert 8.8.8.8",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "ping localhost",
+     "ping -n 2 192.168.10.1",
+     "Resolve-DnsName www.example.com",
+     "Test-NetConnection 8.8.8.8 -TraceRoute"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "PING.EXE ::1",
+     "Test-Connection 192.168.10.1",
+     "NSLOOKUP.EXE www.example.com",
+     "TRACERT.EXE -d 8.8.8.8"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Test-NetConnection localhost",
+     "Test-NetConnection -ComputerName 192.168.10.1",
+     "Resolve-DnsName -Name www.example.com -Type A",
+     "tnc -TraceRoute -ComputerName 8.8.8.8"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ping -4 localhost",
+     "tnc 192.168.10.1",
+     "ping www.example.com",
+     "Test-Connection -TargetName 8.8.8.8 -Traceroute"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ping -t 127.0.0.1",
+     "tnc 192.168.10.1",
+     "nslookup www.example.com 8.8.8.8",
+     "pathping 8.8.8.8"
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ifconfig lo",
+     "ping 192.168.1.1",
+     "dig www.example.com",
+     "traceroute 8.8.8.8"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ipconfig /all",
+     "ipconfig 192.168.10.1",
+     "ipconfig /flushdns",
+     "route print"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ping 192.168.10.1",
+     "ping 8.8.8.8",
+     "nslookup 8.8.8.8",
+     "tracert www.example.com"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ping 127.0.0.0",
+     "arp -a",
+     "netstat -an",
+     "netsh trace start 8.8.8.8"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "„nslookup … 8.8.8.8“ und „Resolve-DnsName … -Server“ fragen bewusst einen anderen DNS-Server; das prüft nicht die eingestellte Namensauflösung. Bleibt falsch, zweiter Prüfer stimmt zu."
+ }
+}

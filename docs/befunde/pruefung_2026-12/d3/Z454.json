@@ -1,0 +1,346 @@
+{
+ "M06-307": {
+  "blind": "Option 1: Least Privilege",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der Dienst darf nur, was er für seine Arbeit braucht.",
+   "Falsch: Dafür müssten mehrere Schutzschichten beschrieben sein.",
+   "Falsch: Eine laufende Überprüfung jedes Zugriffs ist nicht genannt.",
+   "Falsch: Hier werden keine Aufgaben auf Personen verteilt."
+  ],
+  "grund": ""
+ },
+ "M06-309": {
+  "blind": "Option 1: Masse gegen gezielte Person",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Speer steht für das einzelne, vorher ausgekundschaftete Ziel.",
+   "Falsch: Auch die gezielte Form kommt meist per E-Mail; am Telefon heißt es Vishing.",
+   "Falsch: Auch hier ist der Absender in der Regel vorgetäuscht.",
+   "Falsch: Treffen kann es jede Person mit nützlichen Zugängen."
+  ],
+  "grund": ""
+ },
+ "M06-548": {
+  "blind": "RPO; RTO",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-558": {
+  "blind": "Option 1: täglich, wöchentlich, monatlich",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Sohn, Vater und Großvater stehen für Tag, Woche und Monat.",
+   "Falsch: Hier geht es um die Verteilung der Kopien, nicht um Generationen.",
+   "Falsch: Dann gäbe es immer nur eine Generation.",
+   "Falsch: Gespiegelte Platten sind keine Sicherung mit Vergangenheit."
+  ],
+  "grund": ""
+ },
+ "M06-560": {
+  "blind": "Band; NAS; Cloud; USB-Platte",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-621": {
+  "blind": "Regelwerk; Broadcastdomänen; Tunnel; meldet; verwirft",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-625": {
+  "blind": "SSH; HTTPS; SFTP; POP3S",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-629": {
+  "blind": "Option 1: Schlüssel gehört zum Server",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Die CA verbürgt sich mit ihrer Signatur für Name und Schlüssel.",
+   "Falsch: Ein Virenscan gehört nicht zur Ausstellung.",
+   "Falsch: Über das Tempo steht im Zertifikat nichts.",
+   "Falsch: Eine Zusage zur Erreichbarkeit gibt die CA nicht."
+  ],
+  "grund": ""
+ },
+ "M06-731": {
+  "blind": "Option 2: von Beginn an",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Nachbessern am Ende ist das Gegenteil.",
+   "Richtig: Sicherheit ist schon Teil des Entwurfs.",
+   "Falsch: Strenge Voreinstellungen ab Werk heißen by Default.",
+   "Falsch: Es geht nicht nur um Geräte und Diebstahl."
+  ],
+  "grund": ""
+ },
+ "M06-732": {
+  "blind": "Option 3: Gerätepasswort, Fernzugriff aus",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Hier muss der Kunde erst selbst tätig werden.",
+   "Falsch: Alles offen ist die unsicherste Voreinstellung.",
+   "Richtig: Schon beim Auspacken ist das Gerät vernünftig geschützt.",
+   "Falsch: Updates auf Anfrage lassen Lücken lange offen."
+  ],
+  "grund": ""
+ },
+ "M06-735": {
+  "blind": "Option 2: 72 Stunden",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: 24 Stunden verlangt die DSGVO nicht.",
+   "Richtig: Unverzüglich und möglichst binnen 72 Stunden steht im Gesetz.",
+   "Falsch: Sieben Werktage wären zu spät.",
+   "Falsch: Ein Jahresbericht ist keine Meldung."
+  ],
+  "grund": ""
+ },
+ "M06-737": {
+  "blind": "Option 1: Eingabeprüfung im Entwurf",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Die Prüfung ist schon beim Entwerfen vorgesehen.",
+   "Falsch: Ein Test am Ende findet Lücken, plant sie aber nicht weg.",
+   "Falsch: Volle Rechte vergrößern den Schaden im Angriffsfall.",
+   "Falsch: Wählbare Sicherheit ist nicht eingebaut."
+  ],
+  "grund": ""
+ },
+ "M06-742": {
+  "blind": "T, T, O, O, T, O",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-746": {
+  "blind": "Option 1: zentral, verfügbar, Backup-Ziel",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Alle greifen auf einen Speicher zu, auch für Sicherungen.",
+   "Falsch: Ein Speicher filtert keinen Verkehr.",
+   "Falsch: E-Mails verschlüsselt das Mailprogramm.",
+   "Falsch: Adressen und Namen liefern DHCP und DNS."
+  ],
+  "grund": ""
+ },
+ "M06-941": {
+  "blind": "wahr, falsch, wahr, wahr",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-942": {
+  "blind": "Vertraulichkeit; Verfügbarkeit; Integrität; Vertraulichkeit",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-961": {
+  "blind": "1 Vertraulichkeit; 2 Integrität; 3 Verfügbarkeit",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-001": {
+  "blind": "Option 1: Werkvertrag",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Geschuldet ist das fertige, abnahmefähige Ergebnis.",
+   "Falsch: Dort wird nur die Tätigkeit geschuldet, eine Abnahme gibt es nicht.",
+   "Falsch: Es wird nichts zum Gebrauch überlassen.",
+   "Falsch: Es geht nicht um ein Nutzungsrecht."
+  ],
+  "grund": ""
+ },
+ "M07-003": {
+  "blind": "Erfolg; Tätigkeit; Eigentum; Rate; Nutzungsrecht",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-004": {
+  "blind": "Qualität; etwas anderes; zu wenig",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-008": {
+  "blind": "Option 1: ökonomisch, ökologisch, sozial",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Wirtschaft, Umwelt und Menschen bilden das Modell.",
+   "Falsch: Das sind Bereiche im Betrieb.",
+   "Falsch: Alle drei gehören zur wirtschaftlichen Säule.",
+   "Falsch: Das sind Blickrichtungen des Vertriebs."
+  ],
+  "grund": ""
+ },
+ "M07-009": {
+  "blind": "Option 1: Matrixorganisation",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Fachbereich und Projekt kreuzen sich an jedem Mitarbeiter.",
+   "Falsch: Dort hätte jeder nur einen Vorgesetzten.",
+   "Falsch: Das trifft nur grob zu, die zweite Gliederung nach Projekten fehlt darin.",
+   "Falsch: Produktsparten sind im Bild nicht zu sehen."
+  ],
+  "grund": ""
+ },
+ "M07-012": {
+  "blind": "Tatsächliche; Geplante; wie geplant; unwirtschaftlicher",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-013": {
+  "blind": "Schlechtleistung; Falschlieferung",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-014": {
+  "blind": "Option 1: Onsite",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Die Platte muss jemand mit Fachkenntnis in die Hand nehmen.",
+   "Falsch: Über das Netz lässt sich keine Hardware wechseln.",
+   "Falsch: Beim Kunden gibt es niemanden, der den Tausch sicher ausführen kann.",
+   "Falsch: Eine Mail bewegt keine Festplatte."
+  ],
+  "grund": ""
+ },
+ "M07-019": {
+  "blind": "Option 1: Hardware oder keine Verbindung",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: In beiden Fällen kommt man aus der Ferne nicht ans Ziel.",
+   "Falsch: Genau dafür ist die Fernwartung gedacht.",
+   "Falsch: Auch ohne Klausel kann ein Besuch nötig sein.",
+   "Falsch: Eine Anfahrt kostet Zeit."
+  ],
+  "grund": ""
+ },
+ "M07-020": {
+  "blind": "Option 1: weiterer Auftrag aus einem abgeschlossenen",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Zum Beispiel Wartung nach einer Installation.",
+   "Falsch: Das käme von einem fremden Betrieb.",
+   "Falsch: Damit wird nur der alte Vertrag erfüllt.",
+   "Falsch: Ein neuer Termin macht keinen neuen Auftrag."
+  ],
+  "grund": ""
+ },
+ "M07-021": {
+  "blind": "Option 1: geplant gegen tatsächlich",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Verglichen wird derselbe Auftrag vorher und nachher.",
+   "Falsch: Das ist ein Angebotsvergleich.",
+   "Falsch: Das ist ein Vergleich zweier Zeiträume.",
+   "Falsch: Das ist ein Vergleich mit dem Markt."
+  ],
+  "grund": ""
+ },
+ "M07-022": {
+  "blind": "Aufwand unterschätzt; Preise; Zulieferung; zu großzügig",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-025": {
+  "blind": "Option 1: selbstständig nutzen",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Danach sollen sie ohne Hilfe arbeiten können.",
+   "Falsch: Es ist keine Werbeveranstaltung.",
+   "Falsch: Eine Teilnahme ersetzt keine Abnahme.",
+   "Falsch: Fristen ändern sich dadurch nicht."
+  ],
+  "grund": ""
+ },
+ "M07-026": {
+  "blind": "übergeben; Bedienung; Aufbau; Nachschlagen",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-027": {
+  "blind": "Option 1: selbst üben",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Wer es selbst tut, behält es am besten.",
+   "Falsch: Zuschauen allein reicht am nächsten Tag selten.",
+   "Falsch: Ein ganzes Handbuch vorab überfordert.",
+   "Falsch: Bei acht Personen geht beim Weitersagen unnötig etwas verloren."
+  ],
+  "grund": ""
+ },
+ "M07-029": {
+  "blind": "Option 1: offen sagen, notieren, nachreichen",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: So bekommt sie eine verlässliche Antwort.",
+   "Falsch: Geratenes als sicher auszugeben kann Schaden anrichten.",
+   "Falsch: Vielleicht steht es dort gar nicht.",
+   "Falsch: Ohne Notiz geht die Frage leicht verloren."
+  ],
+  "grund": ""
+ },
+ "M07-030": {
+  "blind": "Option 1: Arbeitsabläufe, durchsuchbar",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: So findet man schnell, wie eine Aufgabe geht.",
+   "Falsch: Eine Liste aller Menüs erklärt keinen Ablauf.",
+   "Falsch: Das Herstellerhandbuch kennt die eigene Einrichtung nicht.",
+   "Falsch: Das braucht die Administration."
+  ],
+  "grund": ""
+ },
+ "M07-031": {
+  "blind": "Zielgruppe; Lernziele; Unterlagen; Durchführung; Erfolg",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-037": {
+  "blind": "Option 1: Schritte mit Bildern",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Kurz, bebildert und zum Nachsehen geeignet.",
+   "Falsch: Das interessiert beim Einkauf.",
+   "Falsch: Nach der Übergabe ist der Plan erledigt.",
+   "Falsch: Das steht in der Systemdokumentation."
+  ],
+  "grund": ""
+ },
+ "M07-039": {
+  "blind": "Option 1: abnehmen mit Vorbehalt",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: So bleibt der Anspruch auf Beseitigung erhalten.",
+   "Falsch: Ein Kratzer ist dafür zu geringfügig.",
+   "Falsch: Ohne Vorbehalt gehen Rechte wegen des bekannten Mangels verloren.",
+   "Falsch: Mindern geht erst nach einer erfolglosen Frist."
+  ],
+  "grund": ""
+ },
+ "M07-040": {
+  "blind": "Unterschrift; Nutzung; Frist; trotz Mangel",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-041": {
+  "blind": "Option 1: zuhören",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Erst die Gründe kennen, dann handeln.",
+   "Falsch: Sinnvoll, aber erst als zweiter Schritt.",
+   "Falsch: Mehr Tempo verstärkt die Ablehnung.",
+   "Falsch: Das schiebt das Gespräch nur weg."
+  ],
+  "grund": ""
+ },
+ "M07-045": {
+  "blind": "Option 1: Ablauf sichtbar machen",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Jeder sieht, was wann auf ihn zukommt.",
+   "Falsch: Ein Bild ersetzt kein persönliches Gespräch.",
+   "Falsch: Druck über Termine ist nicht der Sinn.",
+   "Falsch: Zielgruppe sind die Beschäftigten, nicht die Leitung."
+  ],
+  "grund": ""
+ }
+}

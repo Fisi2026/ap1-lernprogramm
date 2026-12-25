@@ -1,0 +1,1267 @@
+{
+ "M03-922": {
+  "blind": "Zinsen 2.880 €, Ausgaben 18.880 €",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Zinsen 16.000 € · 6 % · 3 = 2.880 €, Gesamtausgaben 16.000 € + 2.880 € = 18.880 €"
+     ],
+     "ergebnis": "18.880 €"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Zinsen pro Jahr: 16.000 / 100 · 6 = 960 €",
+      "3 Jahre: 960 · 3 = 2.880 €",
+      "Tilgung am Ende 16.000 €",
+      "2.880 + 16.000 = 18.880"
+     ],
+     "ergebnis": "18.880"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Zinsen: 16000 x 0,06 x 3 = 2880 EUR",
+      "Ausgaben gesamt: 16000 + 2880 = 18880 EUR"
+     ],
+     "ergebnis": "18880 EUR"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "16.000 · 0,06 = 960 €",
+      "16.000 + 960 = 16.960 €"
+     ],
+     "ergebnis": "16.960 €"
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "16.000 · 1,06^3 = 19.056,26 €",
+      "Zinsen 3.056,26 €"
+     ],
+     "ergebnis": "19.056,26 €"
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": ""
+ },
+ "M03-923": {
+  "blind": "24 V: 0,42 A; 5 V: 2 A",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "I24 = 10 W / 24 V = 0,42 A; I5 = 10 W / 5 V = 2 A"
+     ],
+     "ergebnis": "2 A"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "P = U · I, also I = P / U",
+      "bei 5 V: 10 / 5 = 2,00 A",
+      "bei 24 V: 10 / 24 = 0,4167 A ≈ 0,42 A"
+     ],
+     "ergebnis": "2"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Stromstärke bei 24V: 10W : 24V = 0,42A",
+      "Stromstärke bei 5V: 10W : 5V = 2,0A"
+     ],
+     "ergebnis": "2,0A"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "10 · 24 = 240 A",
+      "10 · 5 = 50 A"
+     ],
+     "ergebnis": "50 A"
+    },
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "24 / 10 = 2,40 A",
+      "5 / 10 = 0,5 A"
+     ],
+     "ergebnis": "0,5 A"
+    },
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M03-924": {
+  "blind": "1.260 kWh, 453,60 €",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "1,4 kW · 4 h · 225 = 1.260 kWh; 1.260 kWh · 0,36 €/kWh = 453,60 €"
+     ],
+     "ergebnis": "453,60 €"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "pro Tag: 1.400 W · 4 h = 5.600 Wh = 5,6 kWh",
+      "Kosten pro Tag: 5,6 · 0,36 = 2,016 €",
+      "Jahr: 5,6 · 225 = 1.260 kWh",
+      "2,016 · 225 = 453,60 €"
+     ],
+     "ergebnis": "453,60"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Verbrauch: 1400 x 4 x 225 : 1000 = 1260 kWh",
+      "Kosten: 1260 x 0,36 = 453,6 Euro"
+     ],
+     "ergebnis": "453,6 Euro"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "1,4 kW · 4 h · 365 = 2.044 kWh",
+      "2.044 · 0,36 = 735,84 €"
+     ],
+     "ergebnis": "735,84 €"
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "1.400 · 4 · 225 = 1.260.000 kWh",
+      "1.260.000 · 0,36 = 453.600 €"
+     ],
+     "ergebnis": "453.600 €"
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": ""
+ },
+ "M03-945": {
+  "blind": "Unterschied 0,30 €, 18.000 Auswertungen",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Unterschied 0,35 € - 0,05 € = 0,30 €; 5.400 € / 0,30 € = 18.000 Auswertungen"
+     ],
+     "ergebnis": "18.000 Auswertungen"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "5.400 + 0,05x = 0,35x",
+      "5.400 = 0,30x",
+      "x = 18.000",
+      "Unterschied je Auswertung: 0,30 €"
+     ],
+     "ergebnis": "18.000"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Differenz pro Auswertung: 35 ct - 5 ct = 30 ct",
+      "Break-even: 5400 : 0,3 = 18000 Stück"
+     ],
+     "ergebnis": "18000"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "5.400 / 0,35 = 15.428,57"
+     ],
+     "ergebnis": "15.429 Auswertungen"
+    },
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "0,35 + 0,05 = 0,40 €",
+      "5.400 / 0,40 = 13.500"
+     ],
+     "ergebnis": "13.500"
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt."
+ },
+ "M03-946": {
+  "blind": "Vorleistungen 700.000 €, Wertschöpfung 550.000 €",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Vorleistungen 520.000 € + 180.000 € = 700.000 €; Wertschöpfung 1.250.000 € - 700.000 € = 550.000 €"
+     ],
+     "ergebnis": "550.000 €"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "1.250.000 - 520.000 = 730.000",
+      "730.000 - 180.000 = 550.000 (Wertschöpfung)",
+      "Vorleistungen: 1.250.000 - 550.000 = 700.000"
+     ],
+     "ergebnis": "550.000"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Vorleistungen = 520000 + 180000 = 700000 EUR",
+      "Wertschöpfung = 1250000 - 700000 = 550000 EUR"
+     ],
+     "ergebnis": "550000 EUR"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "1.250.000 - 520.000 = 730.000 €"
+     ],
+     "ergebnis": "730.000 €"
+    },
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "1.250.000 + 700.000 = 1.950.000 €"
+     ],
+     "ergebnis": "1.950.000 €"
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": ""
+ },
+ "M03-947": {
+  "blind": "750.000.000.000 Byte, 698,49 GiB",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "750 GB = 750.000.000.000 Byte; 750.000.000.000 / 1.024^3 = 698,49 GiB"
+     ],
+     "ergebnis": "698,49 GiB"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "750 · 10^9 = 750.000.000.000 B",
+      "/1024 = 732.421.875 KiB",
+      "/1024 = 715.255,74 MiB",
+      "/1024 = 698,49 GiB"
+     ],
+     "ergebnis": "698,49"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Byte: 750 * 1000 * 1000 * 1000 = 750000000000",
+      "GiB: 750000000000 : 1073741824 = 698,49"
+     ],
+     "ergebnis": "698,49 GiB"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "750.000.000.000 / 1.000^3 = 750 GiB"
+     ],
+     "ergebnis": "750,00 GiB"
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "750 · 1.024^3 = 805.306.368.000 Byte",
+      "/ 1.000^3 = 805,31"
+     ],
+     "ergebnis": "805,31 GiB"
+    },
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M03-948": {
+  "blind": "6.000.000.000.000 Byte, 5.587,9 GiB",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "6 TB = 6.000.000.000.000 Byte; 6.000.000.000.000 / 1.024^3 = 5.587,9 GiB"
+     ],
+     "ergebnis": "5.587,9 GiB"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "6 · 10^12 Byte = 6.000.000.000.000 Byte",
+      "/1024/1024/1024 = 5587,935 GiB",
+      "gerundet 5.587,9"
+     ],
+     "ergebnis": "5.587,9"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Byte-Zahl: 6 x 1000000000000 = 6000000000000",
+      "Anzeige: 6000000000000 : 1073741824 = 5587,9 GiB"
+     ],
+     "ergebnis": "5587,9"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "6.000.000.000.000 / 1.024^4 = 5,5"
+     ],
+     "ergebnis": "5,5 GiB"
+    },
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "6 · 1.000 = 6.000 GiB"
+     ],
+     "ergebnis": "6.000,0 GiB"
+    },
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M03-949": {
+  "blind": "640.000.000 Byte, 5.120.000.000 Bit, 5.120 Mbit",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "640.000.000 Byte · 8 = 5.120.000.000 Bit = 5.120 Mbit"
+     ],
+     "ergebnis": "5.120 Mbit"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "640 MB · 1.000 · 1.000 = 640.000.000 B",
+      "640.000.000 · 8 = 5.120.000.000 bit",
+      "5.120.000.000 : 1.000.000 = 5.120 Mbit"
+     ],
+     "ergebnis": "5.120"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Byte: 640 x 10^6 = 640000000",
+      "Bit: 640000000 x 8 = 5120000000",
+      "Mbit: 5120000000 / 10^6 = 5120"
+     ],
+     "ergebnis": "5120 MBit"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "640 / 8 = 80 Mbit"
+     ],
+     "ergebnis": "80 Mbit"
+    },
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "640 · 1.024 · 1.024 = 671.088.640 Byte",
+      "· 8 = 5.368.709.120 Bit",
+      "/ 1.000.000 = 5.368,71"
+     ],
+     "ergebnis": "5.368,71 Mbit"
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt."
+ },
+ "M03-954": {
+  "blind": "450.000.000 Byte, 3.600.000.000 Bit, 90 s",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "450.000.000 Byte · 8 = 3.600.000.000 Bit; / 40.000.000 Bit/s = 90 s"
+     ],
+     "ergebnis": "90 s"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "450 MB · 8 = 3.600 Mbit",
+      "3.600 Mbit : 40 Mbit/s = 90 s",
+      "Byte: 450.000.000",
+      "Bit: 3.600.000.000"
+     ],
+     "ergebnis": "90"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Byte = 450 x 1000000 = 450000000",
+      "Bit = 450000000 x 8 = 3600000000",
+      "t = 3600000000 : 40000000 = 90 Sekunden"
+     ],
+     "ergebnis": "90 Sekunden"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "450 / 40 = 11,25 s"
+     ],
+     "ergebnis": "11,25 s"
+    },
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "450 · 1.024 · 1.024 · 8 = 3.774.873.600 Bit",
+      "/ 40.000.000 = 94,37 s"
+     ],
+     "ergebnis": "94,37 s"
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": ""
+ },
+ "M03-955": {
+  "blind": "1.080.000 px, 17.280.000 Bit, 2.160.000 Byte, 2.160 KB",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "1.200 · 900 = 1.080.000 Pixel · 16 = 17.280.000 Bit / 8 = 2.160.000 Byte / 1.000 = 2.160 KB"
+     ],
+     "ergebnis": "2.160 KB"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Pixel: 1.200 · 900 = 1.080.000",
+      "16 Bit = 2 Byte, also 2.160.000 Byte",
+      "Bit: 2.160.000 · 8 = 17.280.000",
+      "KB: 2.160.000 : 1000 = 2.160"
+     ],
+     "ergebnis": "2.160"
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "1200x900=1080000 px",
+      "1080000x16=17280000 bit",
+      "17280000:8=2160000 B",
+      "= 2160 kB"
+     ],
+     "ergebnis": "2160 kB"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "1.080.000 · 16 = 17.280.000 Bit",
+      "/ 1.000 = 17.280 KB"
+     ],
+     "ergebnis": "17.280 KB"
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "2.160.000 / 1.024 = 2.109,38"
+     ],
+     "ergebnis": "2.109,38 KB"
+    },
+    "punkte": 0.25
+   }
+  ],
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt."
+ },
+ "M03-956": {
+  "blind": "12.600 Wh, 12,6 kWh, 4,28 €",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "900 W · 14 h = 12.600 Wh = 12,6 kWh; 12,6 kWh · 0,34 € = 4,28 €"
+     ],
+     "ergebnis": "4,28 €"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "0,9 kW · 14 h = 12,6 kWh",
+      "12,6 · 1.000 = 12.600 Wh",
+      "Kosten/Tag: 12,6 * 0,34 = 4,284 ≈ 4,28"
+     ],
+     "ergebnis": "4,28"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Verbrauch: 900 x 14 = 12600 Wh",
+      "12600 : 1000 = 12,6 kWh",
+      "Kosten: 12,6 x 0,34 = 4,28 EUR"
+     ],
+     "ergebnis": "4,28 EUR"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "900 · 14 = 12.600",
+      "12.600 · 0,34 = 4.284 €"
+     ],
+     "ergebnis": "4.284,00 €"
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "0,9 kW · 24 h = 21,6 kWh",
+      "21,6 · 0,34 = 7,34 €"
+     ],
+     "ergebnis": "7,34 €"
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": ""
+ },
+ "M03-957": {
+  "blind": "6.144 MiB, 6.291.456 KiB, 6.442.450.944 Byte, 51.539.607.552 Bit",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "6 · 1.024 = 6.144 MiB · 1.024 = 6.291.456 KiB · 1.024 = 6.442.450.944 Byte · 8 = 51.539.607.552 Bit"
+     ],
+     "ergebnis": "51.539.607.552 Bit"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "MiB: 6*1024 = 6.144",
+      "KiB: 6.144*1024 = 6.291.456",
+      "B: 6.291.456*1024 = 6.442.450.944",
+      "bit: 6.442.450.944*8 = 51.539.607.552"
+     ],
+     "ergebnis": "51.539.607.552"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "6 GiB = 6144 MiB",
+      "= 6291456 KiB",
+      "= 6442450944 Byte",
+      "x 8 = 51539607552 Bit"
+     ],
+     "ergebnis": "51539607552"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "6 · 1.000^3 = 6.000.000.000 Byte",
+      "· 8 = 48.000.000.000 Bit"
+     ],
+     "ergebnis": "48.000.000.000 Bit"
+    },
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "6 · 1.024^3 = 6.442.450.944 Byte",
+      "/ 8 = 805.306.368"
+     ],
+     "ergebnis": "805.306.368 Bit"
+    },
+    "punkte": 0.25
+   }
+  ],
+  "grund": ""
+ },
+ "M04-938": {
+  "blind": "18 h, 1.530 €",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "6 · 3 h = 18 Stunden; 18 h · 85 € = 1.530 €"
+     ],
+     "ergebnis": "1.530 €"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "je Arbeitsplatz: 3 · 85 = 255 €",
+      "6 · 255 = 1.530 €",
+      "Stunden: 6 · 3 = 18"
+     ],
+     "ergebnis": "1.530"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Zusatzstunden = 6 x 3 = 18 Std.",
+      "Mehrpreis = 18 x 85 = 1530 EUR"
+     ],
+     "ergebnis": "1530 EUR"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "46 · 3 = 138 h",
+      "138 · 85 = 11.730 €"
+     ],
+     "ergebnis": "11.730 €"
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "6 · 85 = 510 €"
+     ],
+     "ergebnis": "510 €"
+    },
+    "punkte": 0
+   }
+  ],
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt."
+ },
+ "M04-939": {
+  "blind": "Summe 78.000 €, Budget 64.000 €, Einsparung 14.000 €",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "30.000 + 26.000 + 12.000 + 10.000 = 78.000 €; Budget 80.000 · 0,8 = 64.000 €; 78.000 - 64.000 = 14.000 €"
+     ],
+     "ergebnis": "14.000 €"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "20 % von 80.000 = 16.000",
+      "80.000 - 16.000 = 64.000",
+      "Kosten gesamt: 30.000+26.000+12.000+10.000 = 78.000",
+      "78.000 - 64.000 = 14.000"
+     ],
+     "ergebnis": "14.000"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Neues Budget: 80000 : 100 x 80 = 64000 Euro",
+      "Kosten: 78000 Euro",
+      "Einsparen: 78000 - 64000 = 14000 Euro"
+     ],
+     "ergebnis": "14000 Euro"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "80.000 - 78.000 = 2.000 €"
+     ],
+     "ergebnis": "2.000 €"
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "Budget 64.000",
+      "Musskriterien 56.000",
+      "64.000 - 56.000 = 8.000"
+     ],
+     "ergebnis": "8.000 €"
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Alte Fassung: 0,67, weil die Gesamtkosten nicht verlangt waren. Frage ergänzt, Antwort nach der neuen Fassung neu geschrieben. Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt."
+ },
+ "M07-104": {
+  "blind": "Strafe 480 €, Deckel 1.000 €, fällig 480 €",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Strafe 20.000 · 0,3 % · 8 = 480 €, Obergrenze 20.000 · 5 % = 1.000 €, fällig 480 €"
+     ],
+     "ergebnis": "480 €"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Obergrenze: 20.000 / 100 · 5 = 1.000",
+      "je Werktag: 20.000 · 0,003 = 60",
+      "8 Tage: 8 · 60 = 480",
+      "480 < 1.000, also 480 fällig"
+     ],
+     "ergebnis": "480"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "pro Tag 60 EUR x 8 = 480 EUR",
+      "max. 0,05 x 20000 = 1000 EUR",
+      "zu zahlen: 480 EUR"
+     ],
+     "ergebnis": "480 EUR"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "5 % von 20.000 = 1.000 €"
+     ],
+     "ergebnis": "1.000 €"
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "20.000 · 0,03 · 8 = 4.800 €",
+      "Obergrenze 1.000 €"
+     ],
+     "ergebnis": "1.000 €"
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt."
+ },
+ "M07-981": {
+  "blind": "3.600 €, 15 %",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "27.600 € - 24.000 € = 3.600 €; 3.600 / 24.000 · 100 = 15 %"
+     ],
+     "ergebnis": "15 %"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "27.600 / 24.000 = 1,15",
+      "Abweichung 15 %",
+      "absolut: 24.000 · 0,15 = 3.600 €"
+     ],
+     "ergebnis": "15"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Abweichung: 27600 - 24000 = +3600 Euro",
+      "in Prozent: 3600 : 24000 = 0,15 = +15 Prozent"
+     ],
+     "ergebnis": "+15 Prozent"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "3.600 / 27.600 · 100 = 13,04 %"
+     ],
+     "ergebnis": "13,04 %"
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "27.600 / 24.000 · 100 = 115 %"
+     ],
+     "ergebnis": "115 %"
+    },
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M07-982": {
+  "blind": "43.200 min, 129,6 min",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "30 · 24 · 60 = 43.200 min; 43.200 · 0,3 % = 129,6 min"
+     ],
+     "ergebnis": "129,6 min"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "30 · 24 = 720 h",
+      "0,3 % von 720 h = 2,16 h",
+      "2,16 · 60 = 129,6 min",
+      "gesamt 720 · 60 = 43.200 min"
+     ],
+     "ergebnis": "129,6"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Gesamtminuten: 30x24x60 = 43200",
+      "verfügbar: 43200 x 0,997 = 43070,4",
+      "Ausfall: 43200 - 43070,4 = 129,6 Minuten"
+     ],
+     "ergebnis": "129,6 Minuten"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "43.200 · 0,997 = 43.070,4 min"
+     ],
+     "ergebnis": "43.070,4 min"
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "43.200 · 0,03 = 1.296 min"
+     ],
+     "ergebnis": "1.296,0 min"
+    },
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Falsche Antworten: richtige Zwischenschritte und Folgefehler bekommen Teilpunkte, das ist gewollt."
+ },
+ "M07-983": {
+  "blind": "4.930 € (3.400 + 12 h · 127,50 = 1.530)",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "40 · 85 = 3.400 €; 52 - 40 = 12 h; 12 · 85 · 1,5 = 1.530 €; 3.400 + 1.530 = 4.930 €"
+     ],
+     "ergebnis": "4.930 €"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Mehrstunden: 52 - 40 = 12",
+      "erhöhter Satz: 85 · 1,5 = 127,50 €",
+      "12 · 127,50 = 1.530 €",
+      "Soll: 40 · 85 = 3.400 €",
+      "1.530 + 3.400 = 4.930"
+     ],
+     "ergebnis": "4.930"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "zeilen": [
+      "Angebot 40h x 85 = 3400 EUR",
+      "Zusatz 12h x 127,5 = 1530 EUR",
+      "Summe 4930 EUR"
+     ],
+     "ergebnis": "4930 EUR"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "52 · 85 = 4.420 €"
+     ],
+     "ergebnis": "4.420 €"
+    },
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "zeilen": [
+      "52 · 85 · 1,5 = 6.630 €"
+     ],
+     "ergebnis": "6.630 €"
+    },
+    "punkte": 0
+   }
+  ],
+  "grund": "Alte Fassung: Rechnung in einer Zeile bekam 0,25, weil drei Zwischenwerte nicht verlangt waren. Frage ergänzt, Antwort nach der neuen Fassung neu geschrieben."
+ },
+ "M04-992": {
+  "blind": "2001:db8::a1 [0,2]; 00:1B:44:11:3A:B7 [0,2]",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "v6": "2001:db8::a1",
+     "m6": [
+      0,
+      2
+     ],
+     "mac": "00:1B:44:11:3A:B7",
+     "mm": [
+      0,
+      2
+     ]
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "v6": "2001:DB8::A1",
+     "m6": [
+      0,
+      2
+     ],
+     "mac": "00:1b:44:11:3a:b7",
+     "mm": [
+      0,
+      2
+     ]
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "v6": " 2001:db8:0:0:0:0:0:a1 ",
+     "m6": [
+      2,
+      0
+     ],
+     "mac": " 00:1B:44:11:3A:B7 ",
+     "mm": [
+      2,
+      0
+     ]
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "v6": "2001:db8::a1::",
+     "m6": [
+      1,
+      2
+     ],
+     "mac": "00-1B-44-11-3A-B7",
+     "mm": [
+      0,
+      1
+     ]
+    },
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "v6": "2001:db8::a100",
+     "m6": [
+      1
+     ],
+     "mac": "00:1B:44:11:3A:7B",
+     "mm": [
+      1
+     ]
+    },
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M04-995": {
+  "blind": "172.16.8.0/22; 172.16.11.255; 172.16.8.1; 53",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "n": "172.16.8.0/22",
+     "b": "172.16.11.255",
+     "g": "172.16.8.1",
+     "p": "53"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "n": "172.16.8.0 /22",
+     "b": " 172.16.11.255 ",
+     "g": "172.16.8.1",
+     "p": " 53 "
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "n": " 172.16.8.0/22 ",
+     "b": "172.16.11.255",
+     "g": " 172.16.8.1 ",
+     "p": "53"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "n": "172.16.8.0/24",
+     "b": "172.16.8.255",
+     "g": "172.16.8.254",
+     "p": "80"
+    },
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "n": "172.16.0.0/22",
+     "b": "172.16.255.255",
+     "g": "172.16.8.1",
+     "p": "67"
+    },
+    "punkte": 0.25
+   }
+  ],
+  "grund": ""
+ }
+}

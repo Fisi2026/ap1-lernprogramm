@@ -1,0 +1,496 @@
+{
+ "M07-307": {
+  "blind": "Mit der Abnahme geht die Gefahr des zufälligen Untergangs/der Verschlechterung vom Auftragnehmer auf den Auftraggeber über (§ 644 BGB).",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Der Gefahrenübergang bezeichnet den Zeitpunkt, an dem die Gefahr des zufälligen Untergangs oder der zufälligen Verschlechterung des Werks vom Auftragnehmer auf den Auftraggeber übergeht; beim Werkvertrag geschieht dies mit der Abnahme (§ 644 BGB).",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Solange der Kunde das Werk noch nicht abgenommen hat, hat der Dienstleister den Schaden, wenn ohne Schuld von jemandem etwas kaputtgeht oder wegkommt. Ab der Abnahme ist das Pech des Kunden.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Abnahme -> Risiko zufälliger Untergang / Verschlechterung wechselt: Auftragnehmer -> Auftraggeber",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Ab der Abnahme trägt der Kunde das Risiko.",
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": "Mit der Abnahme geht die Gefahr des zufälligen Untergangs vom Auftraggeber auf den Auftragnehmer über, der ab dann für Verlust und Beschädigung einstehen muss.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Gefahrenübergang heißt, dass mit der Abnahme die Gewährleistung endet und der Auftragnehmer für Mängel nicht mehr haftet.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Der Gefahrenübergang ist der Übergang des Eigentums am Werk auf den Auftraggeber, der erst mit der vollständigen Bezahlung der Rechnung eintritt.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Vertauschte oder verdrehte Aussage mit den richtigen Fachwörtern: bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M07-310": {
+  "blind": "Vertraglich vereinbarte Gutschriften/Preisnachlässe an den Kunden, wenn der Dienstleister SLA-Zielwerte nicht einhält.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Service-Credits sind im SLA vereinbarte Gutschriften, die der Dienstleister dem Kunden gewährt, wenn zugesicherte Service Levels (z. B. Verfügbarkeit oder Reaktionszeit) nicht eingehalten werden; sie werden meist mit der Servicevergütung verrechnet.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Wenn der IT-Anbieter sein Versprechen nicht hält, etwa der Server öfter ausfällt als erlaubt, bekommt der Kunde Geld auf die nächste Rechnung gutgeschrieben.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "SLA verletzt -> Gutschrift / Preisnachlass für Kunden, vertraglich festgelegt, Art Vertragsstrafe",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Das sind Gutschriften, die der Kunde vom Dienstleister bekommt.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Service-Credits sind Zusatzzahlungen, die der Kunde an den Dienstleister leistet, wenn dieser die vereinbarten Service Levels übertrifft.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Service-Credits sind ein vorab gekauftes Stundenkontingent, aus dem der Kunde Supportleistungen abrufen kann.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Service-Credits sind die im SLA definierten KPIs, mit denen die Verfügbarkeit und die Reaktionszeit des Dienstleisters gemessen werden.",
+    "punkte": 0
+   }
+  ],
+  "grund": "",
+  "fragetext": 0
+ },
+ "M07-403": {
+  "blind": "Nein. § 49 Abs. 2 HGB: Veräußerung und Belastung von Grundstücken nur mit besonderer Befugnis; Geschäft schwebend unwirksam, genehmigungsfähig.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Nein. Die Prokura ermächtigt nach § 49 Abs. 1 HGB zu allen gerichtlichen und außergerichtlichen Geschäften, die ein Handelsgewerbe mit sich bringt, nach Abs. 2 aber nicht zur Veräußerung oder Belastung von Grundstücken ohne besondere Befugnis. Der Verkauf ist daher (schwebend) unwirksam, sofern die eG ihn nicht genehmigt.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Das geht nicht. Ein Prokurist darf zwar fast alles für die Firma machen, aber Grundstücke verkaufen oder belasten darf er nur, wenn man ihm das extra erlaubt hat (§ 49 Abs. 2 HGB). Hatte er nicht, also ist der Verkauf nicht wirksam.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "nicht wirksam; § 49 II HGB; Grundstücksverkauf braucht besondere Befugnis; Prokura reicht nicht",
+    "punkte": 0.75
+   },
+   {
+    "art": "halb",
+    "a": "Nein, das Geschäft ist nicht wirksam, weil Baumann als Prokurist so etwas Großes nicht allein entscheiden darf.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Ja, es ist wirksam, denn nach § 49 Abs. 1 HGB darf der Prokurist alle gerichtlichen und außergerichtlichen Geschäfte vornehmen, dazu gehört auch der Verkauf des Grundstücks.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Nein, denn nach § 49 HGB darf ein Prokurist Grundstücke weder kaufen noch verkaufen, selbst mit einer besonderen Befugnis ist das ausgeschlossen.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Ja, die Beschränkung des § 49 Abs. 2 HGB gilt nur im Innenverhältnis, nach außen ist der Umfang der Prokura unbeschränkbar, daher ist der Investor geschützt.",
+    "punkte": 0.25
+   }
+  ],
+  "grund": "Vertauschte oder verdrehte Aussage mit den richtigen Fachwörtern: bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M07-409": {
+  "blind": "Handlungsvollmacht in Form der Artvollmacht (§ 54 HGB); Erteilung durch Kaufmann/gesetzliche Vertreter, Prokuristen oder entsprechend Bevollmächtigte im Rahmen ihrer Vollmacht.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Passend ist eine Artvollmacht als Form der Handlungsvollmacht (§ 54 HGB), betragsmäßig auf 500 EUR begrenzt. Erteilen kann sie der Kaufmann bzw. die gesetzliche Vertretung, ein Prokurist oder auch ein Handlungsbevollmächtigter mit weiter reichender Vollmacht (Untervollmacht).",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Der Azubi bekommt eine Handlungsvollmacht nur für eine bestimmte Sorte Geschäfte, also Artvollmacht für Einkäufe bis 500 Euro. Geben darf ihm die der Chef, ein Prokurist oder jemand, der selbst eine größere Vollmacht hat.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Artvollmacht (Handlungsvollmacht § 54 HGB), Limit 500 EUR; Erteilung: Inhaber/Geschäftsführer, Prokurist, höher Bevollmächtigte",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Eine Artvollmacht für die Einkäufe.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Passend ist die Prokura, weil der Azubi damit regelmäßig einkaufen kann; erteilen darf sie jeder Abteilungsleiter mündlich.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Es ist eine Handlungsvollmacht als Generalvollmacht nötig, die ausschließlich ein Prokurist erteilen darf und die ins Handelsregister eingetragen werden muss.",
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": "Eine Artvollmacht ist richtig, sie darf aber nur der Ausbilder erteilen, weil Azubis erst nach der Abschlussprüfung von der Geschäftsleitung bevollmächtigt werden können und bis dahin die Ausbildereignung entscheidet.",
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Vertauschte oder verdrehte Aussage mit den richtigen Fachwörtern: bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M07-414": {
+  "blind": "Mehrliniensystem (bzw. Matrix); Lösung: eindeutige Weisungswege (Ein-/Stabliniensystem) oder klare Kompetenzabgrenzung fachlich/disziplinarisch.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Es liegt vermutlich ein Mehrliniensystem (bzw. eine Matrixorganisation) vor, in dem eine Stelle von mehreren Instanzen Weisungen erhält. Lösung: Weisungsbefugnisse klar abgrenzen (fachlich vs. disziplinarisch, Vorrangregel) oder auf ein Einlinien- bzw. Stabliniensystem umstellen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Er hat anscheinend zwei Chefs, die ihm beide was sagen dürfen, also Mehrliniensystem. Man sollte festlegen, wer wofür das Sagen hat, oder dass er nur noch von einem Vorgesetzten Aufträge bekommt.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Mehrliniensystem / Matrix; Lösung: Einliniensystem oder Zuständigkeiten + Prioritätsregel festlegen, regelmäßige Abstimmung der Vorgesetzten",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Das ist ein Mehrliniensystem.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Es liegt ein Einliniensystem vor, bei dem jeder mehrere Vorgesetzte hat; die Lösung ist der Wechsel zum Mehrliniensystem.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Es handelt sich um ein Stabliniensystem, weil Stabsstellen volle Weisungsbefugnis haben; man sollte dem Teamleiter eine weitere Stabsstelle zuordnen.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Es liegt eine Matrixorganisation vor; diese hat nur einen Dienstweg, daher reicht es, den Mitarbeiter in Zeitmanagement zu schulen.",
+    "punkte": 0.4
+   }
+  ],
+  "grund": "Vertauschte oder verdrehte Aussage mit den richtigen Fachwörtern: bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M07-417": {
+  "blind": "Z. B. (1) Entscheidungskompetenzen an Support delegieren/Hierarchieebenen abbauen; (2) Stellen kunden-/objektorientiert zuschneiden bzw. Zuständigkeiten/Schnittstellen klären (Level-Struktur, SPoC).",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Delegation von Entscheidungskompetenzen an die Supportstellen bzw. Abflachen der Hierarchie: Entscheidungswege werden kürzer und Aufträge müssen nicht auf Freigaben warten.",
+     "Objektorientierte Gliederung in kundenbezogene Teams mit Gesamtverantwortung: weniger Schnittstellen und Übergaben, dadurch kürzere Durchlaufzeiten."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Die Leute im Support sollen mehr selbst entscheiden dürfen, weil dann nicht jedes Mal auf den Chef gewartet werden muss.",
+     "Eine feste Anlaufstelle (First Level) einrichten, die Anfragen annimmt und an die richtigen Spezialisten im Second Level gibt, weil so nichts liegen bleibt oder doppelt hin und her geschoben wird."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Hierarchieebene streichen: kürzere Dienstwege, schnellere Entscheidung",
+     "klare Zuständigkeiten je Stelle (Stellenbeschreibung): keine Rückfragen, keine liegengebliebenen Tickets"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Entscheidungsbefugnisse an die Supportmitarbeiter übertragen, weil dadurch Freigabeschleifen entfallen.",
+     "Die Mitarbeiter sollen schneller arbeiten."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Eine zusätzliche Hierarchieebene einführen, weil dadurch die Entscheidungswege kürzer werden.",
+     "Alle Entscheidungen beim Geschäftsführer zentralisieren, weil er so jeden Auftrag sofort bearbeiten kann."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Auf ein Mehrliniensystem mit möglichst vielen Weisungsgebern umstellen, weil dadurch eindeutige Zuständigkeiten entstehen.",
+     "Den Support streng funktional auf viele Abteilungen verteilen, weil so die Zahl der Schnittstellen sinkt."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Die Span of Control auf einen Mitarbeiter je Leiter senken, weil dadurch die Hierarchie flacher wird.",
+     "Stabsstellen mit Weisungsrecht schaffen, weil Stäbe die Wertschöpfung direkt am Kunden erbringen."
+    ],
+    "punkte": 1
+   }
+  ],
+  "grund": "Vertauschte oder verdrehte Aussage mit den richtigen Fachwörtern: bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M08-345": {
+  "blind": "Kooperativ bzw. delegativ (z. B. MbO), weil erfahrene, selbstständige Experten.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Empfohlen wird ein delegativer bzw. kooperativer Führungsstil, etwa kombiniert mit Management by Objectives: Die Ingenieure verfügen über hohe Fachkompetenz und Reife, Freiräume und Entscheidungsverantwortung fördern Motivation und Kreativität in der Entwicklung.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Ich würde kooperativ führen: Der Chef gibt die Ziele vor und lässt die Ingenieure mitreden und selbst machen. Die kennen sich aus, sind erfahren und bei Neuentwicklungen braucht man ihre Ideen, sonst sind sie frustriert.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "delegativ / kooperativ; Grund: erfahren, selbstständig, kreative Entwicklung -> Eigenverantwortung, Motivation",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Kooperativer Führungsstil, weil der gut für das Team ist.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Autoritärer Führungsstil, weil bei erfahrenen Ingenieuren klare Anweisungen ohne Mitsprache die Kreativität am stärksten fördern.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Kooperativer Führungsstil, bei dem der Abteilungsleiter alle Entscheidungen allein trifft und jeden Arbeitsschritt kontrolliert, weil die Ingenieure so selbstständig entwickeln können.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Management by Exception mit enger Vorgabe jeder Lösung, weil erfahrene Ingenieure unselbstständig sind und viel Anleitung brauchen.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Vertauschte oder verdrehte Aussage mit den richtigen Fachwörtern: bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M08-353": {
+  "blind": "Analyse: Gesamtaufgabe in Teil-/Elementaraufgaben zerlegen; Synthese: diese zu Stellen und Abteilungen zusammenfassen.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Bei der Aufgabenanalyse wird die Gesamtaufgabe der Sandersleber Werkstofftechnik GmbH (Werkstoffe herstellen und vertreiben) schrittweise in Teil- und Elementaraufgaben zerlegt, z. B. Einkauf in Angebote einholen, vergleichen, bestellen. Die Aufgabensynthese fasst diese Elementaraufgaben anschließend zu Stellen und Abteilungen zusammen, etwa zur Stelle Einkaufssachbearbeiter in der Abteilung Beschaffung.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Erst nimmt man bei der Werkstofftechnik-Firma die große Aufgabe auseinander in kleine Aufgaben, zum Beispiel Material prüfen: Probe nehmen, messen, Protokoll schreiben. Das ist die Analyse. Danach packt man passende Aufgaben wieder zusammen zu Stellen, etwa Werkstoffprüfer, und zu Abteilungen wie Qualitätssicherung. Das ist die Synthese.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Analyse = Zerlegen Gesamtaufgabe -> Teilaufgaben (z.B. Werkstoffprüfung: Probe, Messung, Bericht); Synthese = Bündeln zu Stellen/Abteilungen (z.B. Stelle Prüfer, Abt. QS)",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Bei der Aufgabenanalyse werden die Aufgaben der Firma in Teilaufgaben zerlegt.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Die Aufgabenanalyse fasst bei der Sandersleber Werkstofftechnik Teilaufgaben zu Stellen und Abteilungen zusammen, die Aufgabensynthese zerlegt die Gesamtaufgabe in Elementaraufgaben.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Die Aufgabenanalyse untersucht, wie lange ein Werkstoffprüfer für eine Messung braucht, die Aufgabensynthese legt die zeitliche und räumliche Reihenfolge der Arbeitsschritte fest.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Die Aufgabensynthese ist Teil der Ablauforganisation und zerlegt Stellen wie den Einkauf in Arbeitsgänge, während die Analyse die Ergebnisse der Werkstoffprüfung auswertet.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Vertauschte oder verdrehte Aussage mit den richtigen Fachwörtern: bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M08-604": {
+  "blind": "Ordentlich nein; nach Probezeit nur fristlos aus wichtigem Grund (§ 22 BBiG), in den letzten 6 Monaten sehr hohe Hürde; vorher Abmahnung, BR-Anhörung, schriftlich mit Gründen, binnen 2 Wochen; Azubi: Schlichtungsausschuss/Arbeitsgericht, Schadensersatz, Zeugnis.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Eine ordentliche Kündigung durch den Betrieb ist nach der Probezeit ausgeschlossen; möglich ist nur die fristlose Kündigung aus wichtigem Grund (§ 22 Abs. 2 Nr. 1 BBiG), an die kurz vor Ausbildungsende sehr hohe Anforderungen gestellt werden, sodass sie hier kaum durchgreift. Erforderlich sind vorherige einschlägige Abmahnung(en), Anhörung des Betriebsrats (§ 102 BetrVG), Schriftform mit Angabe der Gründe und Einhaltung der Zwei-Wochen-Frist; bei Minderjährigen Zugang an die gesetzlichen Vertreter. Der Azubi kann sich an die JAV und den Betriebsrat wenden, den Schlichtungsausschuss anrufen bzw. Kündigungsschutzklage erheben, ggf. Schadensersatz nach § 23 BBiG verlangen und hat Anspruch auf ein Zeugnis.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Einfach so mit Frist kündigen geht nicht, nur fristlos bei einem wirklich wichtigen Grund, und so kurz vor der Prüfung ist das sehr schwer. Zuerst muss man ihn abmahnen und ihm die Chance geben, sich zu bessern, den Betriebsrat anhören und die Kündigung schriftlich mit Begründung innerhalb von zwei Wochen aussprechen. Der Azubi darf sich äußern, zum Betriebsrat gehen, vor den Schlichtungsausschuss oder das Arbeitsgericht ziehen und bekommt ein Zeugnis.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "nur außerordentlich/fristlos aus wichtigem Grund (§ 22 BBiG), Ende der Ausbildung = strenge Prüfung; Schritte: Abmahnung, Anhörung BR, schriftlich + Gründe, 2 Wochen; Rechte: Anhörung, JAV/BR, Schlichtungsausschuss, Klage, Schadensersatz, Zeugnis",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Nur fristlos aus wichtigem Grund, vorher sollte man abmahnen.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Ja, der Betrieb kann nach dreimaligem Fehlen ordentlich mit vier Wochen Frist verhaltensbedingt kündigen; eine Abmahnung ist bei Azubis nicht nötig und der Azubi hat keine Möglichkeit dagegen vorzugehen.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Der Azubi kann vom Betrieb mit einer Frist von vier Wochen gekündigt werden, der Betrieb selbst hat dagegen kein Recht zur fristlosen Kündigung; die Kündigung kann mündlich erfolgen.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "In den letzten sechs Monaten ist die Hürde für eine fristlose Kündigung besonders niedrig, weil der Azubi es besser wissen muss; Abmahnung und Betriebsratsanhörung entfallen bei wichtigem Grund.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Vertauschte oder verdrehte Aussage mit den richtigen Fachwörtern: bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M08-606": {
+  "blind": "Nicht zulässig: Mitbestimmung § 87 Abs. 1 Nr. 2 und 3 BetrVG; ohne vorherige Zustimmung unwirksam; BR kann Unterlassung verlangen, Einigungsstelle; Mitarbeiter nicht verpflichtet.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Nein. Pausenregelung und vorübergehende Verlängerung der betriebsüblichen Arbeitszeit unterliegen der erzwingbaren Mitbestimmung (§ 87 Abs. 1 Nr. 2 und 3 BetrVG). Der Betriebsrat muss vorher zustimmen; eine nachträgliche Information genügt nicht. Folge: Die Anordnung ist unwirksam, die Beschäftigten müssen ihr nicht folgen, der Betriebsrat kann Unterlassung beim Arbeitsgericht verlangen; bei Nichteinigung entscheidet die Einigungsstelle.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Das darf er nicht. Bei Überstunden auf Zeit und bei den Pausen muss der Betriebsrat mitbestimmen, und zwar bevor es gilt, nicht erst nachdem es in der Zeitung stand. Deshalb gilt die neue Regel nicht, die Leute müssen sich nicht daran halten, der Betriebsrat kann das vor Gericht stoppen und man muss verhandeln, notfalls vor der Einigungsstelle.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "unzulässig; § 87 BetrVG Mitbestimmung (Arbeitszeit, Pausen); vorher Zustimmung nötig; Folge: unwirksam, Unterlassungsanspruch BR, Einigungsstelle",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Nein, das ist nicht zulässig, weil der Betriebsrat vorher hätte informiert werden müssen.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ja, das ist zulässig, denn Arbeitszeit und Pausen fallen unter das Direktionsrecht; der Betriebsrat hat nur ein Informationsrecht, das auch nachträglich erfüllt werden kann.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Nein, der Betriebsrat hat hier ein Anhörungsrecht nach § 102 BetrVG; er kann innerhalb einer Woche widersprechen, die Maßnahme gilt aber trotzdem ab April.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Es besteht Mitbestimmung nach § 87 BetrVG, weil diese aber nur dauerhafte Änderungen erfasst, darf die auf drei Monate befristete Erhöhung ohne Zustimmung umgesetzt werden.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Vertauschte oder verdrehte Aussage mit den richtigen Fachwörtern: bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M08-614": {
+  "blind": "Tarifautonomie: Recht der Tarifparteien, Arbeitsbedingungen ohne staatlichen Eingriff auszuhandeln (Art. 9 Abs. 3 GG); Friedenspflicht: während der Laufzeit keine Arbeitskämpfe über geregelte Inhalte; Zusammenhang: autonom geschlossener Vertrag bindet und befriedet.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Tarifautonomie ist das in Art. 9 Abs. 3 GG verankerte Recht von Gewerkschaften und Arbeitgebern bzw. Arbeitgeberverbänden, Löhne und Arbeitsbedingungen ohne staatliche Einmischung in Tarifverträgen zu regeln. Die Friedenspflicht verbietet während der Laufzeit eines Tarifvertrags Arbeitskämpfe über die darin geregelten Gegenstände. Zusammenhang: Weil die Parteien autonom verhandeln, sind sie an ihr Ergebnis gebunden; Streik und Aussperrung sind erst nach Ablauf wieder zulässig und sichern die Verhandlungsmacht.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Tarifautonomie heißt, Gewerkschaft und Arbeitgeber machen Lohn und Arbeitsbedingungen unter sich aus, der Staat redet nicht rein. Friedenspflicht heißt, solange der Vertrag läuft, wird wegen der Sachen darin nicht gestreikt und nicht ausgesperrt. Das gehört zusammen: Sie dürfen selbst verhandeln und auch kämpfen, müssen sich dann aber an das Vereinbarte halten.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Tarifautonomie: Art. 9 III GG, Tarifparteien verhandeln ohne Staat; Friedenspflicht: kein Streik/Aussperrung während Laufzeit; Zusammenhang: selbst ausgehandelter Vertrag -> Bindung, Arbeitskampf erst nach Ablauf",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Tarifautonomie bedeutet, dass Gewerkschaften und Arbeitgeber ohne den Staat über Löhne verhandeln.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Tarifautonomie ist das Recht des Staates, die Löhne festzulegen, und die Friedenspflicht verpflichtet die Gewerkschaften, diese ohne Verhandlung anzunehmen.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Tarifautonomie heißt, dass Tarifparteien ohne Staat verhandeln; die Friedenspflicht verbietet Streiks nach Ablauf des Tarifvertrags, solange neu verhandelt wird und auch noch während einer Urabstimmung, während sie in der Laufzeit erlaubt sind.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Die Friedenspflicht ist die Pflicht von Betriebsrat und Arbeitgeber zur vertrauensvollen Zusammenarbeit, und die Tarifautonomie erlaubt dem Betriebsrat, selbst Tarifverträge abzuschließen.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Vertauschte oder verdrehte Aussage mit den richtigen Fachwörtern: bekannte Grenze.",
+  "fragetext": 0
+ }
+}

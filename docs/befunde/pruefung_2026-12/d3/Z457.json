@@ -1,0 +1,925 @@
+{
+ "FALL-01a": {
+  "blind": "Eigenes Dokument = Lastenheft, Antwort des Dienstleisters = Pflichtenheft.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der Auftraggeber beschreibt im Lastenheft, was geleistet werden soll, der Auftragnehmer im Pflichtenheft, wie er es umsetzt.",
+   "Falsch: Die Begriffe sind genau vertauscht.",
+   "Falsch: Das Umsetzungsdokument des Dienstleisters gehört nicht zum Lastenheft, sondern ist das Pflichtenheft.",
+   "Falsch: Der Projektauftrag erteilt und legitimiert das Projekt und ist nicht die Anforderungsbeschreibung an den Dienstleister."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-01b": {
+  "blind": "Fremdschlüssel; 1:n",
+  "stimmt": true,
+  "optionen": [
+   "Lücke 1: GeraetNr in Ausleihe verweist auf den Primärschlüssel von Geraet und ist daher Fremdschlüssel.",
+   "Lücke 2: Ein Gerät hat im Zeitverlauf viele Ausleihen, jede Ausleihe genau ein Gerät, also von Geraet aus 1:n."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-01c": {
+  "blind": "Zuordnung wie angegeben; jede rechte Seite passt genau einmal.",
+  "stimmt": true,
+  "optionen": [
+   "Einzelplatzlizenz: erlaubt die Nutzung an einem Arbeitsplatz; die pauschale Nichtübertragbarkeit ist aber zu streng.",
+   "Concurrent-User-Lizenz: zählt die gleichzeitigen Nutzer, unabhängig von der Zahl der Installationen.",
+   "Subskription (SaaS): Nutzungsrecht nur gegen laufende Gebühr.",
+   "GPL: Copyleft verlangt bei Weitergabe geänderter Fassungen die Offenlegung unter der GPL.",
+   "OEM-Lizenz: wird zusammen mit Hardware vertrieben und nach den Herstellerbedingungen an sie gebunden."
+  ],
+  "antworten": [],
+  "grund": "Sachlich falsch bzw. zu pauschal in zwei rechten Texten: (1) OEM 'nur zusammen mit ihr weiterzugeben' widerspricht dem deutschen Recht (BGH, 06.07.2000, I ZR 244/97, OEM-Version: Weiterverkauf ohne Hardware zulässig, Erschöpfung). (2) Einzelplatzlizenz 'nicht auf andere Rechner übertragbar' beschreibt eine Node-Locked-Bindung; eine Einzelplatzlizenz darf je nach Bedingungen nach Deinstallation auf einen anderen Rechner umziehen. Die Zuordnung bleibt eindeutig."
+ },
+ "FALL-01d": {
+  "blind": "Nicht-funktional: Antwortzeit, Bedienbarkeit, Verschlüsselung, Lauffähigkeit ohne Zusatzlaufzeit.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Antwortzeit unter Last ist eine Leistungsanforderung.",
+   "Falsch: Ausleihe erfassen und speichern ist eine Funktion.",
+   "Richtig: Erlernbarkeit ohne Schulung ist eine Gebrauchstauglichkeitsanforderung.",
+   "Falsch: Einen Bericht als PDF ausgeben ist eine Funktion.",
+   "Richtig: Verschlüsselte Speicherung ist eine Sicherheitsanforderung (Qualitätsmerkmal nach ISO/IEC 25010).",
+   "Richtig: Lauffähigkeit auf vorhandener Umgebung ist eine Portabilitäts- bzw. Randbedingung."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-01e": {
+  "blind": "wahr, wahr, falsch, falsch, wahr",
+  "stimmt": true,
+  "optionen": [
+   "Wahr: Umfang und Bereinigung der Datenmigration werden vorab geplant.",
+   "Wahr: Schnittstellentests finden in der Durchführung vor der Abnahme statt.",
+   "Falsch: Die Sicherung muss vor der Umstellung erfolgen, damit ein Rückfall möglich ist.",
+   "Falsch: Eine ähnliche Oberfläche ersetzt keine Schulung zu neuen Abläufen.",
+   "Wahr: Dokumentation, Übergabe an einen Ansprechpartner und Retrospektive gehören zum Abschluss."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-02a": {
+  "blind": "Switch: Schicht 2, Entscheidung anhand der MAC-Adresse.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Ein Switch leitet Frames anhand der Ziel-MAC-Adresse gezielt an einen Port.",
+   "Falsch: Das beschreibt einen Hub, der nicht gezielt weiterleitet.",
+   "Falsch: Entscheidung nach IP-Adresse ist Routing und betrifft Pakete, nicht die gefragte Rahmenweiterleitung.",
+   "Falsch: Portnummern der Schicht 4 wählen Anwendungen, nicht den Switchport."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-02b": {
+  "blind": "936 kWh; rund 300 € (299,52 €)",
+  "stimmt": true,
+  "optionen": [
+   "Lücke 1: 12 x 65 W x 6 h x 200 = 936 kWh.",
+   "Lücke 2: 936 kWh x 0,32 €/kWh = 299,52 €, also rund 300 €."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-02c": {
+  "blind": "wahr, wahr, wahr, falsch, falsch",
+  "stimmt": true,
+  "optionen": [
+   "Wahr: TCO umfasst Anschaffung, Betrieb und Entsorgung.",
+   "Wahr: ArbSchG und ArbStättV (Anhang Nr. 6) verlangen ergonomische Bildschirmarbeitsplätze, und die Kosten dafür sind einzuplanen.",
+   "Wahr: Die AfA verteilt die Anschaffungskosten über die betriebsgewöhnliche Nutzungsdauer.",
+   "Falsch: Laufende Kosten gehören zur Wirtschaftlichkeitsbetrachtung.",
+   "Falsch: Höhere Betriebskosten können einen niedrigen Kaufpreis aufzehren."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-02d": {
+  "blind": "Planbare Rate, Liquiditätsschonung, Gerätewechsel ohne eigene Verwertung.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Feste Raten machen die Belastung planbar.",
+   "Falsch: Leasing ist über die Gesamtdauer wegen Zins und Marge in der Regel teurer.",
+   "Richtig: Ohne hohe Einmalzahlung bleibt Liquidität erhalten.",
+   "Falsch: Beim üblichen Leasing bilanziert der Leasinggeber, und eine Aktivierung wäre auch kein Vorteil.",
+   "Richtig: Rückgabe und Neugeräte am Laufzeitende ersparen die Verwertung.",
+   "Falsch: Umbauten und vorzeitige Rückgabe sind vertraglich beschränkt und brauchen Zustimmung."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-02e": {
+  "blind": "192.168.40.0/24",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: 192.168.0.0/16 ist privat nach RFC 1918 und ein /24 bietet 254 Hostadressen mit Reserve.",
+   "Falsch: Der private Block reicht nur von 172.16 bis 172.31, 172.32 ist öffentlich.",
+   "Falsch: 169.254.0.0/16 ist Link-Local (APIPA), nicht gerouteter Notbehelf und nicht zur Planung geeignet.",
+   "Falsch: 127.0.0.0/8 ist Loopback und verlässt den eigenen Rechner nicht."
+  ],
+  "antworten": [],
+  "grund": "Gering: Der Fragetext zählt 'den Verteiler' unter die anzuschließenden Teilnehmer mit Adressbedarf; ein Verteiler ist der Schrank (in a kommt das aktive Gerät erst 'in den Verteiler'), eine Adresse bekäme höchstens der Switch. Lösung unberührt."
+ },
+ "FALL-03a": {
+  "blind": "Vollverschlüsselung des Datenträgers",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, denn ohne Schlüssel bleiben die Daten auch nach Ausbau der Festplatte oder Start von einem Fremdsystem unlesbar.",
+   "Falsch, denn eine Sicherung erhält die Verfügbarkeit, schützt aber das verlorene Gerät nicht vor dem Auslesen.",
+   "Falsch, denn eine Protokollierung zeichnet Anmeldungen nur auf und verhindert das direkte Auslesen der Festplatte nicht.",
+   "Falsch, denn das Kontokennwort lässt sich bei unverschlüsselter Platte unabhängig von seiner Länge umgehen."
+  ],
+  "antworten": [],
+  "grund": "Lösung durch andere Teile verraten: b nennt 'Verschlüsselung der Datenträger aller mobilen Geräte' samt Ziel 'Unbefugte können die Daten nicht lesen', e Option 1 schlägt dieselbe Verschlüsselung vor (auch c Aussage 4 und d deuten darauf)."
+ },
+ "FALL-03b": {
+  "blind": "Verschlüsselung: Vertraulichkeit (nicht lesen); Prüfsummen: Integrität; Sicherung: Verfügbarkeit; Protokoll: Zurechenbarkeit; MFA: Vertraulichkeit (Kennwort allein genügt nicht)",
+  "stimmt": true,
+  "optionen": [
+   "Verschlüsselung verhindert das Lesen durch Unbefugte und dient damit der Vertraulichkeit.",
+   "Prüfsummen machen nachträgliche Änderungen erkennbar und dienen damit der Integrität.",
+   "Eine getrennte Sicherung stellt die Daten nach einem Ausfall wieder bereit und dient damit der Verfügbarkeit.",
+   "Ein Protokoll mit Name und Zeitstempel ordnet Handlungen Personen zu und dient damit der Zurechenbarkeit.",
+   "MFA sorgt dafür, dass ein gestohlenes Kennwort nicht genügt; fachlich ist das primär Authentizität, unter den angebotenen Zielen passt aber nur diese Zeile."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-03c": {
+  "blind": "wahr, wahr, falsch, wahr, falsch",
+  "stimmt": true,
+  "optionen": [
+   "Wahr, denn Art. 4 Nr. 12 DSGVO erfasst den Verlust und den möglichen unbefugten Zugang zu personenbezogenen Daten.",
+   "Wahr, denn das entspricht Art. 33 Abs. 1 DSGVO, wobei die Meldung bei voraussichtlich fehlendem Risiko entfällt.",
+   "Falsch, denn die Frist beginnt mit dem Bekanntwerden der Verletzung, und Angaben dürfen nach Art. 33 Abs. 4 nachgereicht werden.",
+   "Wahr, denn nach Art. 34 Abs. 3 Buchst. a kann die Benachrichtigung bei wirksamer Verschlüsselung entfallen.",
+   "Falsch, denn Art. 33 Abs. 5 verlangt die Dokumentation jeder Verletzung."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-03d": {
+  "blind": "AES; SHA-256",
+  "stimmt": true,
+  "optionen": [
+   "Lücke 1 ist AES, ein symmetrisches Blockverfahren für Datenträger, während RSA asymmetrisch ist und TLS und VPN keine solchen Verfahren sind.",
+   "Lücke 2 ist SHA-256, eine Hashfunktion, während AES-256 und RSA-4096 verschlüsseln und ECDSA ein Signaturverfahren ist."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-03e": {
+  "blind": "Verschlüsselung, Geräteliste, Unterweisung, Testdaten",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, denn die Verschlüsselung schließt die Ursache der Offenlegung.",
+   "Richtig, denn eine Geräteliste mit Verantwortlichen lässt Verluste schnell bemerken und zuordnen.",
+   "Falsch, denn ungeprüftes sofortiges Einspielen ist riskant und hat mit dem Vorfall nichts zu tun.",
+   "Richtig, denn die Unterweisung verringert, welche Daten überhaupt auf mobile Geräte gelangen.",
+   "Falsch, denn eine Obergrenze von acht Zeichen schwächt die Kennwörter.",
+   "Richtig, denn Testdaten setzen die Datenminimierung um und begrenzen den Schaden."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-04a": {
+  "blind": "Einmalig, befristet, Ziel, begrenzte Ressourcen, fachübergreifend",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, denn die genannten Merkmale entsprechen der üblichen Projektdefinition (DIN 69901).",
+   "Falsch, denn eine Mindestzahl von Arbeitsplätzen ist kein Projektmerkmal.",
+   "Falsch, denn Projekte können vollständig intern durchgeführt werden.",
+   "Falsch, denn auch Tagesgeschäft wird angeordnet, die Anordnung ist kein Merkmal."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-04b": {
+  "blind": "Dauer; kritischen Weg",
+  "stimmt": true,
+  "optionen": [
+   "Lücke 1 ist die Dauer, denn FEZ = FAZ + Dauer, während SAZ und die Puffer nicht addiert werden.",
+   "Lücke 2 ist der kritische Weg, denn Vorgänge ohne Gesamtpuffer verschieben bei Verzug das Projektende, was Meilenstein und Anfangs- oder Endknoten nicht beschreiben."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-04c": {
+  "blind": "Lieferverzug, Abnahmeverzug, ungeplante Lizenzkosten, Personalausfall",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, denn ein Lieferverzug ist ein unsicheres Ereignis, das den Termin gefährdet.",
+   "Richtig, denn die verzögerte Abnahme ist ein unsicheres Ereignis, das die Verkabelung blockiert.",
+   "Richtig, denn eine nicht eingeplante Lizenzform kann das Budget sprengen.",
+   "Richtig, denn ein Ausfall ohne Vertretung ist ein typisches Personalrisiko.",
+   "Falsch, denn die Einstufung als wichtig ist kein unsicheres Schadensereignis.",
+   "Falsch, denn der feste Termin ist eine bekannte Rahmenbedingung und kein Risiko."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-04d": {
+  "blind": "wahr, wahr, wahr, falsch, falsch",
+  "stimmt": true,
+  "optionen": [
+   "Wahr, denn das beschreibt das klassische sequenzielle Wasserfallmodell.",
+   "Wahr, denn Scrum liefert in Sprints nutzbare Inkremente.",
+   "Wahr, denn stabile Anforderungen und ein fester Termin erlauben ein klassisches Vorgehen.",
+   "Falsch, denn Scrum ist gerade für unklare und veränderliche Anforderungen gedacht.",
+   "Falsch, denn ein Wechsel ist aufwendig, und die Modelle haben keine identische Phasenstruktur."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-04e": {
+  "blind": "Termin, messbares Ergebnis und Budget",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, denn die Formulierung ist spezifisch, messbar, terminiert und mit dem Budget realistisch begrenzt.",
+   "Falsch, denn 'möglichst bald' und 'zeitgemäß' sind weder messbar noch terminiert.",
+   "Falsch, denn 'deutlich verbessert' und Zufriedenheit haben weder Messgröße noch Termin.",
+   "Falsch, denn 'so viele wie möglich' legt kein messbares Ziel und keinen Termin fest."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-05a": {
+  "blind": "Zieleinkaufspreis; Bareinkaufspreis",
+  "stimmt": true,
+  "optionen": [
+   "Lücke 1: Listeneinkaufspreis minus Rabatt ergibt den Zieleinkaufspreis; die anderen Begriffe stehen an späteren Stellen des Schemas oder gehören zur Verkaufskalkulation.",
+   "Lücke 2: Zieleinkaufspreis minus Skonto ergibt den Bareinkaufspreis; der Bezugspreis entsteht erst nach Addition der Bezugskosten."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-05b": {
+  "blind": "1.019,60 € (1.200 - 15 % = 1.020; - 2 % = 999,60; + 20 = 1.019,60)",
+  "stimmt": true,
+  "optionen": [
+   "1.019,60 € ist richtig, weil Rabatt, Skonto und Bezugskosten in der Reihenfolge des Schemas verrechnet sind.",
+   "999,60 € ist falsch, denn das ist der Bareinkaufspreis ohne die 20,00 € Bezugskosten.",
+   "1.040,00 € ist falsch, weil hier der Skonto fehlt.",
+   "996,00 € ist falsch, weil Rabatt und Skonto zu 17 % addiert und die Bezugskosten weggelassen wurden."
+  ],
+  "antworten": [],
+  "grund": "Lösung durch anderen Teil verraten: die Aussagen in c (Skonto vom rabattierten Betrag, Bezugskosten erhöhen den Bezugspreis, keine Addition der Sätze, kein Skonto auf Bezugskosten) geben den Rechenweg für b vor und schließen die Distraktoren aus."
+ },
+ "FALL-05c": {
+  "blind": "wahr, wahr, wahr, falsch, falsch",
+  "stimmt": true,
+  "optionen": [
+   "Wahr, weil Skonto auf den Zieleinkaufspreis nach Rabatt gerechnet wird.",
+   "Wahr, weil Skonto den Nachlass für fristgerechte bzw. vorzeitige Zahlung bezeichnet.",
+   "Wahr, weil Bezugskosten zum Bareinkaufspreis addiert werden.",
+   "Falsch, weil die Sätze nacheinander auf verschiedene Grundwerte wirken (16,7 % statt 17 %).",
+   "Falsch, weil Skonto im Schema nur auf den Warenwert gerechnet wird und die Bezugskosten danach hinzukommen."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-05d": {
+  "blind": "Optionen 1 bis 4",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil Kriterien und Gewichte vorab festgelegt werden, damit die Bewertung nicht nachträglich gesteuert wird.",
+   "Richtig, weil der Teilnutzwert das Produkt aus Gewichtung und Punktzahl ist.",
+   "Richtig, weil gerade qualitative Kriterien so vergleichbar werden.",
+   "Richtig, weil die höchste Summe der Teilnutzwerte nach der Methode den ersten Rang erhält.",
+   "Falsch, weil Gewichtung und Punktvergabe subjektiv sind und das Ergebnis davon abhängt.",
+   "Falsch, weil auch der Preis über eine Punkteskala als Kriterium eingehen kann."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-05e": {
+  "blind": "Mehrpreis 300 € den Ausfallkosten gegenüberstellen",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil 12 x 25 € = 300 € gegen den Nutzen kürzerer Ausfallzeiten abgewogen wird.",
+   "Falsch, weil der Einkauf auch Qualität, Service und Lieferzeit berücksichtigt.",
+   "Falsch, weil die Gewährleistung weder eine Reparaturfrist von wenigen Tagen noch einen Vor-Ort-Austausch zusichert.",
+   "Falsch, weil sich die Angebote beim Service unterscheiden und ein Los keine Begründung ist."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-06a": {
+  "blind": "Planen, im Kleinen umsetzen, Wirkung prüfen, als Standard festschreiben",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil dies die übliche Bedeutung der vier PDCA-Phasen ist.",
+   "Falsch, weil PDCA auf Prozessverbesserung und nicht auf Schuldzuweisung zielt.",
+   "Falsch, weil dies ein Beschaffungs- und Zahlungsablauf ist.",
+   "Falsch, weil die Phasen vertauscht sind."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-06b": {
+  "blind": "wahr, wahr, wahr, falsch, falsch",
+  "stimmt": true,
+  "optionen": [
+   "Wahr, weil das Protokoll Testfall, Ergebnis, Datum und Tester festhält.",
+   "Wahr im Sinne der Schulbuch-Testfalltabelle mit Soll- und Ist-Ergebnis, nach ISTQB gehört das tatsächliche Ergebnis aber ins Protokoll.",
+   "Wahr, weil auch bestandene Tests als Nachweis dienen.",
+   "Falsch, weil das Protokoll bei jeder Testdurchführung geführt wird.",
+   "Falsch, weil bestanden erst gilt, wenn das Ist-Ergebnis dem Soll-Ergebnis entspricht."
+  ],
+  "antworten": [],
+  "grund": "Aussage 2: nach ISTQB-Glossar umfasst ein Testfall Vorbedingungen, Eingaben, Aktionen, erwartete Ergebnisse und Nachbedingungen, nicht das tatsächliche Ergebnis (das steht im Testprotokoll); 'falsch' ist daher vertretbar."
+ },
+ "FALL-06c": {
+  "blind": "Schulung, Testfallsammlung, Funktionstests, Qualitätsplanung",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil Schulung zu den Fehlerverhütungskosten zählt.",
+   "Richtig, weil die Testfallsammlung Prüfplanung und damit Verhütungs- bzw. Prüfaufwand ist.",
+   "Richtig, weil Tests vor der Auslieferung Prüfkosten sind.",
+   "Falsch, weil Nacharbeit zu den Fehlerkosten gehört.",
+   "Richtig, weil Qualitätsplanung zu den Fehlerverhütungskosten zählt.",
+   "Falsch, weil eine Gutschrift für Ausfallzeit eine Fehlerfolgekosten-Position ist."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-06d": {
+  "blind": "KVP; Audit",
+  "stimmt": true,
+  "optionen": [
+   "Lücke 1: KVP ist die fortlaufende Verbesserung in kleinen Schritten mit den Mitarbeitenden, anders als Benchmarking, Reengineering oder Controlling.",
+   "Lücke 2: Das Audit ist die systematische, unabhängige Überprüfung der Anforderungen, anders als Review, Inventur oder Abnahme."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-06e": {
+  "blind": "Ursache ermitteln, Image korrigieren, Testfall in verbindliche Checkliste aufnehmen",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil die Ursache beseitigt und die Verbesserung als Standard verankert wird.",
+   "Falsch, weil nur Symptome behoben werden und die Ursache bleibt.",
+   "Falsch, weil der Verzicht auf das Image die Standardisierung aufgibt und neue Fehlerquellen schafft.",
+   "Falsch, weil Verstecken von Fehlern nichts verbessert."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-07a": {
+  "blind": "Installation Werkvertrag (§ 631 BGB), Betreuung Dienstvertrag (§ 611 BGB)",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil bei der Installation ein funktionierendes Ergebnis und bei der Betreuung laut Frage nur die Tätigkeit in vereinbarten Stunden geschuldet ist.",
+   "Falsch, weil der Dienstleister bei der Betreuung ausdrücklich nicht für einen Erfolg einsteht.",
+   "Falsch, weil bei der Installation ein abnahmefähiger Erfolg und nicht bloß Arbeitskraft geschuldet ist.",
+   "Falsch, weil die Installation über eine reine Hardwarelieferung hinausgeht und die erfolgsunabhängige Betreuung kein Werkvertrag ist."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-07b": {
+  "blind": "0,1 % von 8.760 h = 8,76 h, also rund 8,8 h pro Jahr",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil 8.760 h mal 0,001 gleich 8,76 h ist.",
+   "Falsch, weil 87,6 h einer Verfügbarkeit von 99 % entsprechen.",
+   "Falsch, weil rund 53 Minuten pro Jahr zu 99,99 % gehören.",
+   "Falsch, weil rund 44 Minuten die zulässige Ausfallzeit je Monat bei 99,9 % sind, nicht je Jahr."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-07c": {
+  "blind": "wahr, wahr, wahr, falsch, falsch",
+  "stimmt": true,
+  "optionen": [
+   "Wahr, weil die Reaktionszeit die Frist von der Meldung bis zum Beginn der Bearbeitung ist.",
+   "Wahr, weil die Wiederherstellungszeit die Frist bis zur Wiederverfügbarkeit des Betriebs festlegt.",
+   "Wahr, weil Vertragsstrafen oder Gutschriften für unterschrittene Werte frei vereinbart werden können.",
+   "Falsch, weil die Reaktionszeit nichts über den Zeitpunkt der Behebung aussagt.",
+   "Falsch, weil 0,1 % einer kürzeren Bezugszeit (Servicezeit rund 2.300 h) weniger Stunden sind als 0,1 % von 8.760 h."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-07d": {
+  "blind": "Fälligkeit der Vergütung, Gefahrübergang, Verjährungsbeginn, Beweislastumkehr",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil die Vergütung beim Werkvertrag nach § 641 BGB mit der Abnahme fällig wird.",
+   "Richtig, weil die Gefahr nach § 644 BGB mit der Abnahme auf den Besteller übergeht.",
+   "Richtig, weil die Verjährung der Mängelansprüche nach § 634a Abs. 2 BGB mit der Abnahme beginnt.",
+   "Richtig, weil nach der Abnahme der Besteller das Vorliegen eines Mangels beweisen muss.",
+   "Falsch, weil die Mängelrechte aus § 634 BGB fortbestehen und nur bei bekannten, nicht vorbehaltenen Mängeln teilweise entfallen (§ 640 Abs. 3 BGB).",
+   "Falsch, weil eine laufende Wartung gesondert vereinbart werden muss und nicht aus der Abnahme folgt."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-07e": {
+  "blind": "Mangel anzeigen und Frist zur Nacherfüllung setzen",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil die Nacherfüllung nach §§ 634, 635 BGB Vorrang hat und die weiteren Rechte in der Regel eine erfolglose Frist voraussetzen.",
+   "Falsch, weil die Selbstvornahme nach § 637 BGB erst nach erfolglosem Fristablauf zulässig ist.",
+   "Falsch, weil der Rücktritt grundsätzlich eine erfolglose Frist voraussetzt und bei unerheblichem Mangel ausgeschlossen ist.",
+   "Falsch, weil die Mängelansprüche mit der Abnahme nicht verbraucht sind, sondern ihre Verjährung erst beginnt."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-08a": {
+  "blind": "Kanäle 1, 6 und 11",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil diese Kanäle 25 MHz Mittenabstand haben und sich bei 20 MHz Breite nicht überlappen.",
+   "Falsch, weil benachbarte Kanalnummern nur 5 MHz auseinanderliegen und sich stark überlappen.",
+   "Falsch, weil gleiche Kanäle zu Gleichkanalstörungen und geteilter Sendezeit führen, nicht zu nützlicher Synchronisation.",
+   "Falsch, weil die Kanalplanung wesentlich ist und eine automatische Kanalwahl nicht bei jedem Gerät und nicht fortlaufend garantiert ist."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-08b": {
+  "blind": "IEEE 802.3at (PoE+)",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil 802.3at am Endgerät 25,5 W bereitstellt und damit rund 25 W abdeckt.",
+   "Falsch, weil 12,95 W am Endgerät für 25 W nicht reichen.",
+   "Falsch, weil 802.3bt Type 4 zwar ausreichen würde, aber nicht der mindestens erforderliche Standard ist.",
+   "Falsch, weil PoE+ die benötigte Leistung liefert und kein eigenes Netzteil nötig ist."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-08c": {
+  "blind": "wahr, wahr, wahr, falsch, falsch",
+  "stimmt": true,
+  "optionen": [
+   "Wahr, weil die niedrigere Frequenz weniger Freiraum- und Wanddämpfung erfährt.",
+   "Wahr, weil es bei 5 GHz deutlich mehr 20-MHz-Kanäle ohne Überlappung gibt als die drei bis vier bei 2,4 GHz.",
+   "Wahr, weil Wi-Fi 6E die Erweiterung von 802.11ax auf das 6-GHz-Band ist.",
+   "Falsch, weil zu hohe Sendeleistung die Zellüberlappung und Störungen vergrößert und das Roaming verschlechtert.",
+   "Falsch, weil Bluetooth und Mikrowellenherde ebenfalls im Bereich um 2,4 GHz arbeiten."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-08d": {
+  "blind": "Ausleuchtung, überlappungsfreie Kanäle, 5 GHz in dichten Bereichen, PoE-Switches mit ausreichendem Budget",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil Stahlregale und Maschinen die Ausbreitung so verändern, dass Standorte gemessen werden müssen.",
+   "Richtig, weil so die in der Ecke beschriebenen Störungen zwischen Funkzellen verringert werden.",
+   "Richtig, weil 5 GHz mehr Kanäle und damit mehr Kapazität für viele Tablets bietet.",
+   "Richtig im Sinne der Stromversorgung der Access Points, obwohl ein PoE-Switch selbst die Funkversorgung nicht verbessert.",
+   "Falsch, weil maximale Leistung auf demselben Kanal die Gleichkanalstörungen maximiert.",
+   "Falsch, weil 40 MHz bei 2,4 GHz nur Platz für einen überlappungsfreien Kanal lässt und die Störungen erhöht."
+  ],
+  "antworten": [],
+  "grund": "Option 3 (PoE-Switches mit Leistungsbudget) ist angreifbar: Die Frage verlangt Maßnahmen, die die WLAN-Versorgung verbessern; PoE sichert nur die Stromversorgung und ändert weder Abdeckung noch Störungen. Ein Ausbilder könnte sie daher als nicht richtig werten (nur über das Szenario 'Stromversorgung klären' gedeckt)."
+ },
+ "FALL-08e": {
+  "blind": "20.000 MB x 8 = 160.000 Mbit; /500 = 320 s, gut 5 Minuten",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil 320 s etwa 5 min 20 s sind.",
+   "Falsch, weil 40 s nur bei Verwechslung von Bit und Byte (20.000/500) herauskommen.",
+   "Falsch, weil rund 43 Minuten etwa das Achtfache des richtigen Werts sind.",
+   "Falsch, weil 2,7 Minuten (160 s) eine Datenrate von 1.000 Mbit/s voraussetzen."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-09a": {
+  "blind": "Ausgabe 6 (2 + 4)",
+  "stimmt": true,
+  "optionen": [
+   "6 ist richtig, weil nur die geraden Werte 2 und 4 addiert werden.",
+   "9 ist falsch, weil das die Summe der ungeraden Werte 1, 3 und 5 wäre.",
+   "15 ist falsch, weil das die Summe aller Werte ohne Beachtung der Bedingung wäre.",
+   "4 ist falsch, weil zaehler addiert und nicht bei jedem Treffer überschrieben wird."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-09b": {
+  "blind": "Fußgesteuerte Schleife",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil der Rumpf vor der ersten Prüfung der Bedingung ausgeführt wird.",
+   "Falsch, weil eine vorab geprüfte falsche Bedingung zu null Durchläufen führt.",
+   "Falsch, weil eine Zählschleife bei leerem Bereich (etwa 1 bis 0) nicht durchlaufen wird.",
+   "Falsch, weil kopfgesteuerte Schleifen auch null Durchläufe haben können."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-09c": {
+  "blind": "wahr, wahr, wahr, falsch, falsch",
+  "stimmt": true,
+  "optionen": [
+   "Wahr, denn eine Verzweigung wählt je nach Bedingung den Anweisungsblock.",
+   "Wahr, denn Modulo liefert den Divisionsrest.",
+   "Wahr im Prüfungssinn, denn der Datentyp bestimmt Wertebereich und Speicherbedarf (bei dynamischen Typen wie Zeichenketten variabel).",
+   "Falsch, denn eine Endlosschleife hängt von einer nie erfüllten Abbruchbedingung ab, nicht von der Zahl der Durchläufe.",
+   "Falsch, denn bei leerem Zählbereich gibt es keinen Durchlauf, auch wenn die Anzahl (null) vorher feststeht."
+  ],
+  "antworten": [],
+  "grund": "Lösung durch anderen Teil: b) fragt nach der einzigen Schleifenart mit mindestens einem Durchlauf (Einfachauswahl, Antwort fußgesteuert; Option 'Zählschleife, weil die Anzahl vorher feststeht' ist dort falsch) und verrät damit Aussage 5 als falsch."
+ },
+ "FALL-09d": {
+  "blind": "Sprechende Namen, Grenzfälle, Testfälle, Fehlerbehandlung",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil sprechende Namen die Lesbarkeit und Wartbarkeit erhöhen.",
+   "Richtig, weil eine leere Liste ein typischer Grenzfall ist, etwa bei Durchschnittsbildung.",
+   "Richtig, weil nur mit vorab festgelegtem Sollergebnis eine echte Prüfung möglich ist.",
+   "Richtig, weil robuste Programme fehlerhafte Daten abfangen und melden.",
+   "Falsch, weil Einzelbuchstaben den Code unverständlich machen.",
+   "Falsch, weil Dokumentation auch bei fehlerfreiem Code für Wartung und Übergabe nötig ist."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-09e": {
+  "blind": "Struktogramm; Schreibtischtest",
+  "stimmt": true,
+  "optionen": [
+   "Lücke 1 ist Struktogramm, weil nur das Nassi-Shneiderman-Diagramm den Ablauf in geschachtelten Blöcken darstellt.",
+   "Lücke 2 ist Schreibtischtest, weil er das manuelle Durchspielen mit Wertetabelle bezeichnet."
+  ],
+  "antworten": [],
+  "grund": "Lösung durch Wortlaut: a) nennt 'Führen Sie einen Schreibtischtest durch' (dazu das Szenario 'auf dem Papier durchspielen') und verrät Lücke 2."
+ },
+ "FALL-10a": {
+  "blind": "28.680,00 €",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, denn 28 € mal 20 Benutzer mal 48 Monate ergibt 26.880 €, plus 1.800 € Einrichtung 28.680 €.",
+   "Falsch, weil bei 26.880 € die Einrichtung fehlt.",
+   "Falsch, weil 34.080 € die Einrichtung viermal ansetzt (26.880 plus 7.200).",
+   "Falsch, weil 8.520 € nur ein Jahr plus Einrichtung ist (6.720 plus 1.800)."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-10b": {
+  "blind": "Vor Saison bereit, branchenübliche Abläufe, geringere Kosten",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil drei Wochen innerhalb der drei Monate liegen und neun Monate nicht.",
+   "Richtig, weil Standardsoftware gerade für übliche Abläufe gedacht ist.",
+   "Richtig, weil 28.680 € unter 48.000 € liegen.",
+   "Falsch, weil bei SaaS der Quellcode beim Anbieter bleibt.",
+   "Falsch, weil mit Vertragsende bei SaaS das Nutzungsrecht endet."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-10c": {
+  "blind": "wahr, wahr, falsch, wahr, falsch",
+  "stimmt": true,
+  "optionen": [
+   "Wahr, denn 45 € mal 8 Personen mal 8 Monate sind 2.880 €.",
+   "Wahr, denn ohne Internetverbindung im Büro sind die Cloud-Desktops von dort nicht erreichbar.",
+   "Falsch, denn zum Zugriff braucht man weiterhin ein Endgerät wie Thin Client, PC oder Notebook.",
+   "Wahr, denn bei monatlicher Kündbarkeit enden die Kosten mit der Kündigung.",
+   "Falsch, denn die Berechtigungen für Daten und Anwendungen legt weiterhin der Betrieb fest."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-10d": {
+  "blind": "Upgrade auf Windows 11 Pro",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, weil Windows 11 Home keinen Domänenbeitritt unterstützt und Pro ihn samt Gruppenrichtlinien bietet.",
+   "Falsch, weil Home im Gegensatz zu Pro keiner Domäne beitreten kann.",
+   "Falsch, weil Richtlinien von den Domänencontrollern kommen und Clients kein Serverbetriebssystem brauchen.",
+   "Falsch, weil eine Auftragsverwaltung keine Domänenanmeldung ersetzt."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-10e": {
+  "blind": "Auftragsverarbeitung; die Rhöntal Gartenbau GmbH; Datenexport",
+  "stimmt": true,
+  "optionen": [
+   "Lücke 1 ist Auftragsverarbeitung, weil Art. 28 DSGVO dafür einen Vertrag verlangt.",
+   "Lücke 2 ist die Rhöntal Gartenbau GmbH, weil sie als Verantwortliche über Zwecke und Mittel entscheidet.",
+   "Lücke 3 ist Datenexport, weil nur er die Übernahme der Daten bei einem Wechsel sichert."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-11a": {
+  "blind": "Verständnis zeigen und offen nach der letzten Änderung fragen.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Die Frage nimmt den Ärger auf und erfragt offen und verständlich die wahrscheinlichste Spur.",
+   "Falsch: Die Frage unterstellt Schuld, verschärft den Ärger und ist nicht vertretbar.",
+   "Falsch: Die Fachbegriffe kann eine Vertriebsmitarbeiterin nicht beantworten.",
+   "Falsch: Das vertröstet auf morgen und verfehlt Termin und SLA."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-11b": {
+  "blind": "Dringlichkeit hoch, Auswirkung gering, Beginn spätestens 9:10 Uhr.",
+  "stimmt": true,
+  "optionen": [
+   "Lücke 1: hoch, weil die Präsentation schon um 10:00 Uhr gebraucht wird.",
+   "Lücke 2: gering, weil nur ein Arbeitsplatz betroffen ist und die Kollegen normal arbeiten.",
+   "Lücke 3: 9:10 Uhr, denn 8:40 Uhr plus 30 Minuten Reaktionszeit; 8:55 ist zu früh gerechnet, 10:00 ist der Termin und 12:40 das Ende der Lösungszeit."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-11c": {
+  "blind": "Von Hand eingetragene Adresse aus einem fremden Netz (DHCP aus).",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: DHCP ist deaktiviert und 192.168.178.50 mit Gateway 192.168.178.1 liegt außerhalb von 10.20.30.0/24.",
+   "Falsch: Bei deaktiviertem DHCP fragt das Notebook gar keinen Server, und die Kollegen arbeiten normal.",
+   "Falsch: Ohne Kabel meldet ipconfig den Medienstatus als getrennt, und das erklärt weder DHCP Nein noch das fremde Netz.",
+   "Falsch: Adresse und Gateway sind falsch, deshalb geht auch das Internet nicht, nicht nur die Namensauflösung."
+  ],
+  "antworten": [],
+  "grund": "Lösung durch anderen Teil verraten (schwach): Der Stamm von e sagt, Frau Demir habe am Wochenende eine Einstellung am Notebook geändert, um zu Hause zu drucken; das bestätigt Option 0, falls e beim Lösen von c sichtbar ist."
+ },
+ "FALL-11d": {
+  "blind": "renew fordert an, all zeigt, ping prüft das Gateway, nslookup prüft die Namensauflösung.",
+  "stimmt": true,
+  "optionen": [
+   "ipconfig /renew: fordert die Adresse bzw. Lease beim DHCP-Server an.",
+   "ipconfig /all: zeigt die vollständige IP-Konfiguration einschließlich DHCP-Status.",
+   "ping 10.20.30.1: 10.20.30.1 ist laut Szenario das Gateway, der Ping prüft dessen Antwort.",
+   "nslookup srv-datei: fragt den DNS-Server nach der Adresse des Dateiservers."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-11e": {
+  "blind": "wahr, wahr, falsch, falsch, wahr.",
+  "stimmt": true,
+  "optionen": [
+   "Wahr: Die Anwenderin bestätigt vor dem Schließen, dass die Störung wirklich behoben ist.",
+   "Wahr: Von 8:40 bis 9:20 Uhr sind es 40 Minuten, weit unter 4 Stunden.",
+   "Falsch: Ein bloßes erledigt dokumentiert weder Ursache noch Lösung.",
+   "Falsch: Die alte Einstellung würde die Störung im Firmennetz erneut auslösen.",
+   "Wahr: Dokumentierte Ursache und Lösung dienen als Wissensbasis."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-12a": {
+  "blind": "Vertraulichkeit hoch, Verfügbarkeit normal, Maximumprinzip.",
+  "stimmt": true,
+  "optionen": [
+   "Lücke 1: hoch, weil der Schaden beim Bekanntwerden als beträchtlich eingeschätzt wird.",
+   "Lücke 2: normal, weil ein Tag Ausfall überbrückbar und der Schaden überschaubar ist.",
+   "Lücke 3: Maximumprinzip, weil der höchste Schutzbedarf der Anwendungen auf den PC übergeht."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-12b": {
+  "blind": "Eigene Konten ohne Adminrechte, Unnötiges entfernen, Bildschirmsperre, Updates.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Persönliche Konten ohne Administratorrechte setzen minimale Rechte um.",
+   "Richtig: Weniger Programme und Dienste verkleinern die Angriffsfläche.",
+   "Richtig: Die automatische Sperre verhindert Zugriff im Wartebereich und gehört zur sicheren Clientkonfiguration.",
+   "Richtig: Zeitnahe Updates schließen bekannte Schwachstellen.",
+   "Falsch: Das gemeinsame Administratorkonto bleibt mit allen Rechten und ohne Nachvollziehbarkeit bestehen.",
+   "Falsch: Alle Ports zu öffnen vergrößert die Angriffsfläche."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-12c": {
+  "blind": "4 x (240 + 6 x 6) GB = 1.104 GB.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Eine Woche braucht 276 GB, vier Wochen 1.104 GB.",
+   "Falsch: 276 GB ist nur eine Woche.",
+   "Falsch: 960 GB sind nur die vier Vollsicherungen ohne Inkremente.",
+   "Falsch: 1.464 GB ergäbe sich bei differenzieller Sicherung."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-12d": {
+  "blind": "wahr, wahr, falsch, falsch, wahr.",
+  "stimmt": true,
+  "optionen": [
+   "Wahr: Nötig sind die Vollsicherung vom Sonntag und die Inkremente von Montag, Dienstag und Mittwoch.",
+   "Wahr: Bei täglicher Sicherung um 22:00 Uhr fehlt höchstens knapp ein Tag.",
+   "Falsch: Ein dauerhaft angeschlossener Datenträger kann mitverschlüsselt werden.",
+   "Falsch: Es gibt nur zwei Kopien und keine außer Haus.",
+   "Wahr: Nur eine Rücksicherungsprobe belegt die Wiederherstellbarkeit."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-12e": {
+  "blind": "Brand: externe Kopie; Stromausfall: USV; Diebstahl: Verschlüsselung; Anruf: Schulung.",
+  "stimmt": true,
+  "optionen": [
+   "Brand: Nur eine Kopie an einem anderen Ort übersteht das Ereignis.",
+   "Stromausfall: Eine USV überbrückt fünf Minuten.",
+   "Diebstahl: Verschlüsselung schützt die Vertraulichkeit der entwendeten Daten.",
+   "Anruf: Gegen Social Engineering hilft die Schulung."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-13a": {
+  "blind": "Promotor, Unterstützer, Skeptiker, Widerständler",
+  "stimmt": true,
+  "optionen": [
+   "Wer aktiv testet und andere mitzieht, ist Promotor.",
+   "Wer zustimmt, aber abwartet, ist Unterstützer.",
+   "Wer einen sachlichen Vorbehalt äußert und bei Klärung mitmacht, ist Skeptiker.",
+   "Wer die Nutzung offen verweigert, ist Widerständler."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-13b": {
+  "blind": "Termine aufgerundet je Standort: 3+2+2=7, mal 1,5 h = 10,5 h",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: ceil(20/8)+ceil(15/8)+ceil(10/8)=7 Termine zu 90 Minuten ergeben 10,5 Stunden.",
+   "Falsch: 9,0 Stunden sind 6 Termine, also ceil(45/8) ohne die Trennung nach Standorten.",
+   "Falsch: 4,5 Stunden wären nur 3 Termine, also einer je Standort ohne Beachtung der Obergrenze.",
+   "Falsch: 67,5 Stunden wären 45 Einzeleinweisungen."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-13c": {
+  "blind": "Key-User, Termine für beide Schichten, Übungen, Kurzanleitung",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Eine vertieft geschulte Person je Standort sichert Hilfe vor Ort.",
+   "Richtig: So erreichen die Termine beide Schichten während der Arbeitszeit.",
+   "Richtig: Selbst ausgeführte Buchungen festigen die Bedienung.",
+   "Richtig: Eine bebilderte Kurzanleitung unterstützt beim Nachschlagen.",
+   "Falsch: Die vollständige technische Dokumentation überfordert Anwender und gibt unnötig Einstellungen preis.",
+   "Falsch: Reines Vorführen ohne eigenes Üben führt nicht zu sicherer Bedienung."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-13d": {
+  "blind": "Mängel mit Frist im Protokoll festhalten, beide unterschreiben",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der Mangelvorbehalt mit Frist dokumentiert die Schäden und sichert die Ansprüche beider Seiten.",
+   "Falsch: Eine Abnahme ohne Vermerk gefährdet Rechte und die mündliche Zusage ist nicht belegbar.",
+   "Falsch: Wochenlanges Abwarten verzögert die Übergabe und verwischt die Schadensursache.",
+   "Falsch: Die vereinbarte Menge von zwölf Geräten darf nicht einseitig auf zehn geändert werden."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-13e": {
+  "blind": "wahr, falsch, wahr, falsch, wahr",
+  "stimmt": true,
+  "optionen": [
+   "Wahr: Selbstständiges Buchen ist das Ziel der Einweisung.",
+   "Falsch: Die Liste belegt nur die Teilnahme, nicht das Können.",
+   "Wahr: Wiederkehrende Fragen zeigen eine Lücke in der Unterlage.",
+   "Falsch: Vertraglich ist nur je eine Einweisung für die 45 Beschäftigten geschuldet.",
+   "Wahr: Zuerst wird die Ursache eingegrenzt, bevor man Maßnahmen wählt."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-14a": {
+  "blind": "AiO, Thin Client, Notebook, Grafik-PC",
+  "stimmt": true,
+  "optionen": [
+   "Der All-in-One-PC spart Platz und Kabel am Tresen.",
+   "Thin Clients passen zu zentral auf dem Terminalserver laufenden Programmen.",
+   "Das Notebook erlaubt das Arbeiten an Angeboten unterwegs.",
+   "Rechenintensive Software braucht einen Desktop-PC mit starker Grafikkarte."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-14b": {
+  "blind": "12*80 W*1760 h = 1689,6 kWh *0,35 = 591,36 €",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: 960 W Ersparnis mal 1760 h ergibt 1689,6 kWh und damit 591,36 €.",
+   "Falsch: 49,28 € ist die Ersparnis nur eines einzigen Arbeitsplatzes.",
+   "Falsch: 665,28 € sind die Kosten der zwölf 90-W-PCs ohne Abzug der neuen Geräte.",
+   "Falsch: 1.689,60 ist die eingesparte Energie in kWh und kein Eurobetrag."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-14c": {
+  "blind": "Blick parallel zum Fenster, 50-70 cm, Oberkante höchstens Augenhöhe, höhenverstellbare Tische",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Die seitliche Aufstellung vermeidet Blendung und Spiegelungen.",
+   "Richtig: 50 bis 70 cm sind ein übliches Maß für den Sehabstand.",
+   "Richtig: So bleibt der Blick leicht abgesenkt und der Nacken entspannt.",
+   "Richtig: Der Wechsel zwischen Sitzen und Stehen entlastet den Körper.",
+   "Falsch: Spiegelnde Oberflächen erzeugen störende Reflexionen, besonders an einer Fensterfront.",
+   "Falsch: Mit dem Fenster im Rücken spiegelt es sich im Bildschirm."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-14d": {
+  "blind": "wahr, wahr, falsch, wahr, falsch",
+  "stimmt": true,
+  "optionen": [
+   "Wahr: § 164 Abs. 4 SGB IX verlangt die behinderungsgerechte Einrichtung, soweit zumutbar.",
+   "Wahr: In Terminalserver-Umgebungen muss die Kompatibilität des Screenreaders geprüft werden.",
+   "Falsch: Ein größerer Monitor allein garantiert keine Barrierefreiheit.",
+   "Wahr: Gängige Betriebssysteme bringen Lupe und Kontrastmodus mit.",
+   "Falsch: Die BITV gilt für öffentliche Stellen des Bundes, maßgeblich sind hier SGB IX und ArbStättV."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-14e": {
+  "blind": "180 W, 20 W, Blauer Engel",
+  "stimmt": true,
+  "optionen": [
+   "Lücke 1: 90 % von 200 W Aufnahme sind 180 W an die Bauteile.",
+   "Lücke 2: Die Differenz 200 W minus 180 W ergibt 20 W Wärmeverlust im Netzteil.",
+   "Lücke 3: Der Blaue Engel ist das deutsche Umweltzeichen, während 80 PLUS, CE und Energy Star es nicht sind."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-15a": {
+  "blind": "4.950,00 €, +450,00 €, +10,0 %",
+  "stimmt": true,
+  "optionen": [
+   "Lücke 1: 46*80 + 9*110 + 280 ergibt 4.950,00 € tatsächliche Kosten.",
+   "Lücke 2: 4.950 minus die geplanten 4.500 ergibt +450,00 €.",
+   "Lücke 3: 450 geteilt durch 4.500 ergibt +10,0 %."
+  ],
+  "antworten": [],
+  "grund": "Die Optionen von Teil b (Gewinn sinkt von 900,00 € auf 450,00 €) legen die Abweichung von 450 € und damit die tatsächlichen Kosten von 4.950 € nahe, sofern a und b gleichzeitig sichtbar sind."
+ },
+ "FALL-15b": {
+  "blind": "Gewinn sinkt von 900 € auf 450 €, der Festpreis bleibt",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: 5.400-4.500=900 € geplant und 5.400-4.950=450 € tatsächlich.",
+   "Falsch: Beim Festpreis trägt das Systemhaus die Mehrkosten selbst.",
+   "Falsch: Die Kosten von 4.950 € liegen unter dem Preis, es entsteht also kein Verlust.",
+   "Falsch: Mehr Stunden erhöhen beim Festpreis nur die Kosten und nicht den Erlös."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-15c": {
+  "blind": "Besichtigen, Stückliste abgleichen, Ansprechpartner benennen, Vorlage übernehmen",
+  "stimmt": true,
+  "optionen": [
+   "Eine Besichtigung vorab deckt fehlende Netzwerkdosen auf.",
+   "Der Abgleich mit der Stückliste verhindert fehlendes Material.",
+   "Benannte Ansprechpartner samt Vertretung sichern die Freigabe.",
+   "Eine bewährte Checkliste wird als Vorlage weiterverwendet."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-15d": {
+  "blind": "Angebot vorbereiten und durch die Geschäftsführung freigeben lassen",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: 3.800 € übersteigen die Vollmacht, daher muss die Geschäftsführung freigeben.",
+   "Falsch: ppa. steht für Prokura, die Frau Kern nicht hat.",
+   "Falsch: Eine künstliche Aufteilung umgeht die Wertgrenze und ist unzulässig.",
+   "Falsch: Der Zusatz i. A. erweitert die Vollmacht nicht."
+  ],
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-15e": {
+  "blind": "wahr, wahr, falsch, falsch, wahr",
+  "stimmt": true,
+  "optionen": [
+   "Wahr: Der Wartungsvertrag schließt als Folgeleistung an den Auftrag an.",
+   "Wahr: Eine ergänzende andere Leistung ist Cross-Selling.",
+   "Falsch: Up-Selling bietet eine höherwertige Leistung an und verteuert nicht dieselbe.",
+   "Falsch: Ein neuer Auftrag braucht eine neue Preisvereinbarung, das alte Angebot gilt nicht automatisch.",
+   "Wahr: Mit Zustimmung des Kunden ist die Nennung als Referenz zulässig."
+  ],
+  "antworten": [],
+  "grund": ""
+ }
+}

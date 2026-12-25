@@ -1,0 +1,295 @@
+{
+ "M07-405": {
+  "blind": "Schritt 1: Nein, die Aufnahme eines Darlehens braucht nach § 54 Abs. 2 HGB eine besondere Befugnis, die auch die Generalhandlungsvollmacht nicht von selbst enthält. Schritt 2: Der Vertrag ist wirksam mit besonderer Befugnis für Kredite oder durch nachträgliche Genehmigung der Geschäftsführung (§ 177 BGB).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-406": {
+  "blind": "Schritt 1: Ja, die Prokura ist jederzeit und formfrei widerruflich (§ 52 Abs. 1 HGB). Schritt 2: Nein, solange das Erlöschen nicht eingetragen und bekannt gemacht ist, ist der gutgläubige Dritte geschützt (§ 15 Abs. 1 HGB).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-410": {
+  "blind": "Die Stabsstelle ist \"Recht & Controlling\" (seitlich an der Geschäftsführung, gestrichelt, ohne Weisungsbefugnis).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-411": {
+  "blind": "Mitarbeiter M., da er sowohl mit dem Fachvorgesetzten Technik als auch mit dem Fachvorgesetzten Vertrieb verbunden ist.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-413": {
+  "blind": "[1] Geschäftsführung, [2] Abteilungsleitung Produktion, [3] Stabsstelle Controlling, [4] Maschinenbediener; Aufsichtsrat und Hauptversammlung bleiben übrig.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-441": {
+  "blind": "1. Übergabe, 2. Prüfung, 3. Abnahme oder Mängelrüge, 4. Nachbesserung (falls nötig), 5. Nachprüfung.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-442": {
+  "blind": "1. Change-Antrag und Analyse, 2. Change-Bewilligung (CAB), 3. Change-Umsetzung, 4. Statusbericht und Monitoring, 5. Dokumentation und Review.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-461": {
+  "blind": "Lücke 1: Leistungsstandards, Lücke 2: Verfügbarkeit, Lücke 3: RPO (Recovery Point Objective).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-488": {
+  "blind": "Vertriebsleiter, die einzige Stelle direkt unter der Geschäftsführung.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Falsch: Innendienst-Leiter, weil der Innendienst erst unterhalb des Vertriebsleiters steht.",
+   "Richtig: Vertriebsleiter, weil er als einzige Stelle unmittelbar unter der Geschäftsführung steht.",
+   "Falsch: Sachbearbeiter, weil diese Stelle auf der untersten Ebene unter dem Innendienst steht.",
+   "Falsch: Buchhalter, weil diese Stelle im Organigramm gar nicht vorkommt."
+  ]
+ },
+ "M07-536": {
+  "blind": "365 × 24 = 8760 h; Ausfallanteil = 100 % − Verfügbarkeit; Stunden = 8760 × Anteil / 100; Minuten = Stunden × 60. Beispiel 99,95 %: 0,05 %, 4,38 h, 262,8 min (bei 99,50 %: 43,8 h, 2628 min).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-537": {
+  "blind": "Sollkosten = soll × satz; Mehrstunden = ist − soll (stets positiv); Überstundenkosten = Mehrstunden × satz × 1,5; Gesamtabrechnung = Sollkosten + Überstundenkosten (z. B. 30 h, 70 EUR, 65 h: 2100 + 35 × 105 = 5775 EUR).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-543": {
+  "blind": "43.200 Minuten; Ausfallprozentsatz = ausfallH/100 (0,1 bis 0,5 %); maximale Ausfallzeit 43,2 / 86,4 / 129,6 / 172,8 / 216,0 Minuten bei 99,90 bis 99,50 %.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-601": {
+  "blind": "Remote ist sinnvoll, weil ein Konfigurationsfehler ohne Anfahrt schneller und günstiger behoben werden kann; vor Ort nur, wenn kein Netzwerkzugriff möglich ist oder Hardware getauscht werden muss (3. Option).",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: weil Remote Zeit und Kosten spart und Onsite nur bei fehlendem Zugriff oder Hardwaretausch erforderlich ist.",
+   "Falsch: weil für reine Konfigurationsfehler kein Sichten der Hardware nötig ist.",
+   "Falsch: weil ein zusätzlicher Vor-Ort-Einsatz den Vorteil des Remote-Supports aufhebt und hier nicht nötig ist.",
+   "Falsch: weil gerade Konfigurationsfehler gut aus der Ferne behoben werden, Hardwarefehler dagegen oft nicht."
+  ]
+ },
+ "M07-602": {
+  "blind": "Cross-Selling = Zusatzprodukte aus anderem Bereich; Up-Selling = Upgrade zum höherwertigen Produkt; Folgeprojekt = Erweiterung in neuem Projekt; Wartungsvertrag = Leistungspaket mit SLA; der Preisnachlass für Neukunden bleibt übrig.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-603": {
+  "blind": "(1) Service Level, (2) Wartungsplan, (3) Service-Credits, (4) Kündigungsklausel.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-605": {
+  "blind": "Konkurrierend: Das Gewinnplus soll laut Text durch höhere Produktionsmenge entstehen, die mehr CO2 verursacht und damit dem Reduktionsziel entgegenwirkt (2. Option).",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: weil mehr Produktion bei unveränderter Technik mehr Emissionen erzeugt und so das CO2-Ziel behindert.",
+   "Falsch: weil die Maßnahme Mehrproduktion das CO2-Ziel nicht fördert.",
+   "Falsch: weil die höhere Produktionsmenge die Emissionen beeinflusst.",
+   "Falsch: weil der Text mit der höheren Produktionsmenge den entscheidenden Zusammenhang nennt; vertretbar nur, wenn man Angaben zur Emissionsintensität verlangt."
+  ]
+ },
+ "M07-701": {
+  "blind": "1 = Geschäftsleitung (oberste Instanz), 2 = Stabsstelle, 3 = Instanz mit Leitungsbefugnis (Abteilungsleitung IT), 4 = ausführende Stelle (IT-Administrator); Externer Dienstleister und Kunde bleiben übrig.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-702": {
+  "blind": "1. Ware unverzüglich prüfen, 2. Mangel unverzüglich rügen, 3. Nacherfüllung verlangen, 4. angemessene Frist setzen, 5. nach erfolglosem Fristablauf Rücktritt, Minderung oder Schadensersatz.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-703": {
+  "blind": "Richtig sind: Reaktions- und Wiederherstellungszeiten je Priorität, Servicezeiten und Wartungsfenster, zugesicherte Verfügbarkeit, Vertragsstrafen.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: weil die Verfügbarkeit die typische Kennzahl eines SLA ist.",
+   "Richtig: weil Reaktions- und Wiederherstellungszeiten Kerninhalte eines SLA sind.",
+   "Falsch: weil ein SLA Dienstleistungsqualität regelt und nicht die Überlassung von Quellcode.",
+   "Richtig: weil Servicezeiten und Wartungsfenster festlegen, wann die Leistung geschuldet ist.",
+   "Richtig: weil Sanktionen bei Nichteinhaltung üblicherweise vereinbart werden.",
+   "Falsch: weil eine Übereignung von Servern Gegenstand eines Kaufvertrags wäre."
+  ]
+ },
+ "M07-707": {
+  "blind": "Mitarbeiter unterstehen zwei Weisungslinien, der Fachabteilung und der Projekt- bzw. Produktleitung (3. Option).",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: weil sich zwei Leitungsdimensionen überschneiden.",
+   "Falsch: weil genau ein Vorgesetzter das Einliniensystem kennzeichnet.",
+   "Falsch: weil die Matrixleitungen Weisungsrecht haben und nicht nur beraten.",
+   "Falsch: weil die Matrixorganisation gerade auf dauerhaften Fachabteilungen aufbaut."
+  ]
+ },
+ "M07-709": {
+  "blind": "Matrixorganisation: fachliche Linie (IT-Leitung) wird zeitweise von der Projektlinie überlagert (Matrix-Projektorganisation).",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Matrixorganisation, weil sich dauerhafte Fachlinie und Projektverantwortung kreuzen.",
+   "Falsch: Einlinienorganisation kennt nur eine Weisungsbeziehung je Stelle.",
+   "Falsch: Mehrlinienorganisation ist zwar der Oberbegriff (zwei Weisungsgeber), trifft aber die Kombination Fachfunktion und Projekt weniger genau.",
+   "Falsch: Beim Stabliniensystem beraten Stäbe ohne Weisungsrecht, eine zweite Unterstellung gibt es nicht."
+  ]
+ },
+ "M07-713": {
+  "blind": "Nach § 54 Abs. 1 HGB zu allen Geschäften und Rechtshandlungen, die der Betrieb eines derartigen Handelsgewerbes gewöhnlich mit sich bringt.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Entspricht dem Wortlaut von § 54 Abs. 1 HGB (gewöhnliche Geschäfte eines derartigen Handelsgewerbes).",
+   "Falsch: Alle Geschäfte irgendeines Handelsgewerbes beschreibt den Umfang der Prokura (§ 49 HGB), dort 'der Betrieb eines Handelsgewerbes mit sich bringt'.",
+   "Falsch: Die Vollmacht ist nicht auf Arbeitsverträge beschränkt.",
+   "Falsch: Einzelne schriftliche Genehmigungen sind gerade keine allgemeine Vollmacht; Schriftform ist nicht vorgesehen."
+  ]
+ },
+ "M07-714": {
+  "blind": "Besondere Befugnis nötig für: Wechselverbindlichkeiten eingehen, Grundstücke veräußern oder belasten, Prozesse führen, Darlehen aufnehmen.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Veräußerung und Belastung von Grundstücken sind in Abs. 2 genannt.",
+   "Richtig: Wechselverbindlichkeiten sind in § 54 Abs. 2 HGB ausdrücklich genannt.",
+   "Richtig: Die Aufnahme von Darlehen ist in Abs. 2 genannt.",
+   "Richtig: Die Prozessführung ist in Abs. 2 genannt.",
+   "Falsch: Warenbestellungen des üblichen Sortiments sind gewöhnliche Geschäfte nach Abs. 1.",
+   "Falsch: Kundenanfragen zu beantworten ist gewöhnliches Geschäft."
+  ]
+ },
+ "M07-715": {
+  "blind": "Umfang der Prokura ist gesetzlich festgelegt (§§ 49, 50 HGB) und sie ist zum Handelsregister anzumelden (§ 53); die Handlungsvollmacht ist im Umfang gestaltbar und wird nicht eingetragen.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: §§ 49, 50 und 53 HGB legen Umfang und Anmeldepflicht der Prokura fest, für die Handlungsvollmacht gilt beides nicht in gleicher Weise.",
+   "Falsch: Die Handlungsvollmacht wird nicht ins Handelsregister eingetragen.",
+   "Falsch: Die Prokura reicht weiter als die Handlungsvollmacht.",
+   "Falsch: Die Prokura muss ausdrücklich erteilt werden (§ 48 HGB), die Handlungsvollmacht ist formlos möglich."
+  ]
+ },
+ "M07-717": {
+  "blind": "Der Vermieter, weil er nach § 535 Abs. 1 S. 2 BGB die Mietsache während der Mietzeit in vertragsgemäßem Zustand erhalten muss.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Erhaltungspflicht aus § 535 Abs. 1 S. 2 BGB.",
+   "Falsch: Vertragsgemäßer Verschleiß geht nicht zu Lasten des Mieters (§ 538 BGB).",
+   "Falsch: Eine Sechs-Monats-Grenze für das Erlöschen der Ansprüche gibt es im Mietrecht nicht.",
+   "Falsch: Zwischen Hersteller und Mieter entsteht durch die Übergabe kein Kaufvertrag."
+  ]
+ },
+ "M07-750": {
+  "blind": "Sinnvoll: Service-Credits/Vertragsstrafen, Eskalations- bzw. Prioritätsstufen mit eigenen Zeiten, getrennte Reaktions- und Wiederherstellungszeit, abgegrenzte Wartungsfenster außerhalb der Produktion. Nicht sinnvoll: pauschale 99 % und die Bagatellgrenze von vier Stunden.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Reaktions- und Wiederherstellungszeit messen verschiedene Phasen.",
+   "Richtig: Die Priorisierung nach Kritikalität mit eigenen Zeiten ist üblich und nötig.",
+   "Richtig: Abgegrenzte Wartungsfenster außerhalb der Produktion sind üblicher SLA-Bestandteil.",
+   "Richtig: Service-Credits schaffen einen Anreiz zur Einhaltung der Werte.",
+   "Falsch: 99 % im Jahresmittel erlaubt rund 87,6 Stunden Ausfall, auch am Stück und in der Produktionszeit.",
+   "Falsch: Ausfälle bis vier Stunden unerfasst zu lassen verdeckt Produktionsstillstände."
+  ]
+ },
+ "M07-770": {
+  "blind": "Dienstvertrag (§ 611 BGB), weil Betrieb und Support als Tätigkeit ohne Erfolg geschuldet sind; das SLA regelt Reaktions- und Verfügbarkeitszeiten, z. B. 99,5 %.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Geschuldet ist das Tätigwerden, und das SLA legt messbare Reaktions- und Verfügbarkeitswerte fest.",
+   "Falsch: Laufender Support schuldet keinen einmaligen abnahmefähigen Erfolg.",
+   "Falsch: Betrieb und Support sind keine Übereignung bzw. Überlassung gegen Kaufpreis.",
+   "Falsch: SLAs gelten nicht kraft Gesetzes, sie müssen vereinbart werden."
+  ]
+ },
+ "M07-771": {
+  "blind": "Korrekt: Dienstvertrag schuldet Tätigwerden; SLA konkretisiert messbare Servicegüte; Werkvertrag schuldet abnahmefähigen Erfolg; Konventionalstrafen sind vereinbar.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Der Werkvertrag schuldet den Erfolg (§ 631 BGB).",
+   "Richtig: Der Dienstvertrag schuldet die Tätigkeit (§ 611 BGB).",
+   "Richtig: Ein SLA definiert messbare Werte wie Verfügbarkeit und Reaktionszeit.",
+   "Richtig: Vertragsstrafen können vereinbart werden (§§ 339 ff. BGB).",
+   "Falsch: Ein SLA ergänzt den Vertrag und ersetzt weder Vertragsart noch BGB.",
+   "Falsch: Eine Abnahme gibt es beim Werkvertrag (§ 640 BGB), nicht beim Dienstvertrag."
+  ]
+ },
+ "M07-921": {
+  "blind": "Abweichung = 55.000 - 50.000 = +5.000 EUR (Überschreitung); Kostenerreichungsgrad = 55.000 / 50.000 x 100 = 110 %.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-922": {
+  "blind": "Abweichung = 63.000 - 60.000 = +3.000 EUR (Überschreitung); Kostenerreichungsgrad = 63.000 / 60.000 x 100 = 105 %.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-930": {
+  "blind": "1 wahr (99,9 % erlaubt ca. 8,76 h, 99,99 % nur ca. 52,6 min Ausfall pro Jahr), 2 falsch, 3 falsch, 4 wahr.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-931": {
+  "blind": "Lieferung von 10 Notebooks: Kaufvertrag; Individualsoftware zum Festpreis mit Abnahme: Werkvertrag; laufende IT-Betreuung nach Stunden: Dienstvertrag; Druckerreparatur mit garantierter Funktion: Werkvertrag.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-933": {
+  "blind": "Schritt 1: Mängel mit Fotos dokumentieren und dem Lieferanten unverzüglich anzeigen. Schritt 2: Nacherfüllung (Reparatur oder mangelfreier Ersatz).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-940": {
+  "blind": "Abweichungen: Personal +800,00, Material -200,00, Sonstige 0,00; Summe Soll 11.000,00, Ist 11.600,00, Abweichung +600,00 EUR.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-941": {
+  "blind": "Abweichung +1.500,00 EUR, Abweichungsquote 7,5 %.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-942": {
+  "blind": "Istkosten gesamt 12.000,00 EUR, Ist-Gewinn 3.000,00 EUR.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-960": {
+  "blind": "1 Werkvertrag, 2 Dienstvertrag, 3 Kaufvertrag (Mietvertrag bleibt übrig).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M08-003": {
+  "blind": "Kündigung mit vier Wochen Frist, schriftlich und unter Angabe des Grundes (§ 22 Abs. 2 Nr. 2 und Abs. 3 BBiG).",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: weil § 22 BBiG nach der Probezeit bei Berufswechsel vier Wochen Frist, Schriftform und Angabe der Gründe verlangt.",
+   "Falsch: weil die Frist vier Wochen beträgt und es keinen Termin zum Wochenende gibt.",
+   "Falsch: weil eine fristlose Kündigung einen wichtigen Grund braucht, der auch anzugeben ist.",
+   "Falsch: weil die Bindung an den 15. oder das Monatsende aus § 622 BGB für Arbeitsverhältnisse stammt und in der Ausbildung nicht gilt."
+  ]
+ },
+ "M08-013": {
+  "blind": "Der Arbeitgeber ist verantwortlich (Gefährdungsbeurteilung, Schutzausrüstung, Unterweisung); die Beschäftigten müssen die Schutzmaßnahmen befolgen und Gefahren melden.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: weil §§ 3, 5 und 12 ArbSchG die Arbeitgeberpflichten und §§ 15 und 16 die Befolgungs- und Meldepflichten der Beschäftigten regeln.",
+   "Falsch: weil der Arbeitgeber nach § 3 ArbSchG verantwortlich bleibt und mehr schuldet als das Bereitstellen der Ausrüstung.",
+   "Falsch: weil die Berufsgenossenschaft Unfallversicherungsträger ist, berät und überwacht, aber nicht die betriebliche Verantwortung trägt und nicht täglich kontrolliert.",
+   "Falsch: weil der Betriebsrat mitbestimmt und überwacht, aber weder die Verantwortung trägt noch für Arbeitsunfälle haftet."
+  ]
+ }
+}

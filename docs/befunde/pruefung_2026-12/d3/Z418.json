@@ -1,0 +1,1083 @@
+{
+ "M04-975": {
+  "blind": "ipconfig /all | ping -n 4 8.8.8.8 | tracert www.example.de (Windows-Standardbefehle zur Basisdiagnose)",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "ipconfig -all",
+     "ping 8.8.8.8",
+     "tracert -d www.example.de"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Get-NetIPConfiguration -Detailed",
+     "ping 8.8.8.8 -n 4",
+     "Test-NetConnection www.example.de -TraceRoute"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "netsh interface ip show config",
+     "Test-Connection -ComputerName 8.8.8.8 -Count 4",
+     "pathping www.example.de"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Get-NetIPConfiguration",
+     "ping /n 4 8.8.8.8",
+     "tracert /d www.example.de"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ipconfig",
+     "ping -c 4 8.8.8.8",
+     "traceroute www.example.de"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ifconfig -a",
+     "ping -t 8.8.8.8",
+     "route print www.example.de"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "Drei Antworten nutzen PowerShell oder netsh; die Frage verlangt die Eingabeaufforderung, dort laufen die Cmdlets nicht. netsh zeigt nicht die vollständige Konfiguration."
+ },
+ "M04-976": {
+  "blind": "nslookup www.example.de | netstat -an | arp -a",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Resolve-DnsName www.example.de",
+     "netstat -ano",
+     "arp -g"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Resolve-DnsName -Name www.example.de",
+     "netstat -a -n",
+     "Get-NetNeighbor"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "nslookup -type=A www.example.de",
+     "netstat -n -a -o",
+     "Get-NetNeighbor -AddressFamily IPv4"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "nslookup.exe www.example.de",
+     "Get-NetTCPConnection",
+     "netsh interface ip show neighbors"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ipconfig /flushdns",
+     "netstat -r",
+     "arp -d"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "dig www.example.de",
+     "ss -tuln",
+     "getmac"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M04-977": {
+  "blind": "route print | getmac (alternativ ipconfig /all) | nbtstat -a PC01 (-a = Name, -A = IP)",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "netstat -r",
+     "getmac /v",
+     "nbtstat -a pc01"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Get-NetRoute",
+     "Get-NetAdapter",
+     "nbtstat.exe -a PC01"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "netstat -rn",
+     "ipconfig /all",
+     "NBTSTAT -a PC01"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "route PRINT",
+     "getmac /v /fo list",
+     "nbtstat -a PC01"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ip route show",
+     "arp -a",
+     "nbtstat -A PC01"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "route add",
+     "ipconfig",
+     "nbtstat -n"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M04-978": {
+  "blind": "tasklist | taskkill /PID 4532 /F | systeminfo",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "tasklist /v",
+     "taskkill /F /PID 4532",
+     "systeminfo /fo list"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Get-Process",
+     "Stop-Process -Id 4532 -Force",
+     "Get-ComputerInfo"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "tasklist /svc",
+     "taskkill /PID 4532 /T /F",
+     "systeminfo.exe"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ps",
+     "kill -Id 4532 -Force",
+     "systeminfo | more"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ps aux",
+     "kill -9 4532",
+     "uname -a"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "taskmgr",
+     "taskkill /PID 4532",
+     "ver"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "Get-Process, Stop-Process und Get-ComputerInfo laufen nicht in der Eingabeaufforderung, die der Fragetext vorgibt."
+ },
+ "M04-979": {
+  "blind": "sfc /scannow | chkdsk C: /f | gpupdate /force",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "sfc.exe /scannow",
+     "chkdsk C: /r",
+     "gpupdate.exe /force"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "SFC /SCANNOW",
+     "chkdsk /f C:",
+     "gpupdate /target:computer /force && gpupdate /target:user /force"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "sfc /SCANNOW",
+     "chkdsk C: /f /r",
+     "Invoke-GPUpdate -Force -RandomDelayInMinutes 0"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "sfc /scannow",
+     "Repair-Volume -DriveLetter C -OfflineScanAndFix",
+     "GPUPDATE /FORCE"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "sfc /verify",
+     "chkdsk c: /scannow",
+     "gpresult /force"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "sfc /repair",
+     "chkdsk d: /f",
+     "gpupdate /now"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "Invoke-GPUpdate braucht nachinstallierte Verwaltungswerkzeuge; zwei mit && verkettete gpupdate-Aufrufe schreibt kaum jemand."
+ },
+ "M04-980": {
+  "blind": "ip addr show | ip route show | ping -c 4 8.8.8.8",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "ip a",
+     "ip r",
+     "ping 8.8.8.8 -c 4"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ip address show",
+     "ip route",
+     "ping -c4 8.8.8.8"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ip -br addr",
+     "ip route list",
+     "ping -4 -c 4 8.8.8.8"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ip addr list",
+     "ip -4 route show",
+     "ping -n -c 4 8.8.8.8"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ifconfig /all",
+     "route print",
+     "ping -n 4 8.8.8.8"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ip link show",
+     "netstat -tuln",
+     "ping 8.8.8.8"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M04-981": {
+  "blind": "sudo ss -tulpn | traceroute www.example.de | dig www.example.de",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "sudo ss -tulnp",
+     "tracepath www.example.de",
+     "dig A www.example.de"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ss -plunt",
+     "sudo traceroute -I www.example.de",
+     "dig www.example.de A"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ss -t -u -l -p -n",
+     "mtr -r www.example.de",
+     "dig +short www.example.de"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ss --tcp --udp --listening --processes --numeric",
+     "traceroute -n www.example.de",
+     "dig -t A www.example.de"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "netstat -ano",
+     "tracert www.example.de",
+     "nslookup www.example.de"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ss -a",
+     "ping www.example.de",
+     "dig -x www.example.de"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "traceroute -I nicht aufgenommen: Die App überliest Groß und Klein, -i ist ein anderer Schalter."
+ },
+ "M04-982": {
+  "blind": "nmcli device status | nmcli connection show | nmcli device show eth0",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "nmcli dev status",
+     "nmcli con show",
+     "nmcli dev show eth0"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "nmcli device",
+     "nmcli connection",
+     "nmcli d show eth0"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "nmcli d s",
+     "nmcli c s",
+     "nmcli -p device show eth0"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "nmcli d",
+     "nmcli c show",
+     "nmcli d sh eth0"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "nmcli show status",
+     "nmcli device list",
+     "nmcli show eth0"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ip link show",
+     "nmcli device status",
+     "ifconfig eth0"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "nmcli d s: Welche Aktion die Abkürzung wählt, war nicht belegbar; steht in offen.md."
+ },
+ "M04-983": {
+  "blind": "pwd | cd /var/log | ls -l",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "pwd -P",
+     "cd /var/log/",
+     "ls -la"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "/bin/pwd",
+     "cd -- /var/log",
+     "ls -lah"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "echo $PWD",
+     "pushd /var/log",
+     "ls --format=long"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "echo \"$PWD\"",
+     "cd \"/var/log\"",
+     "ls -al ."
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "cwd",
+     "cd var/log",
+     "ls"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "whoami",
+     "dir \\var\\log",
+     "ls -a"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "/bin/pwd und cd -- sind richtig, aber ungewöhnlich. echo \"$PWD\" bleibt draußen (Z421: sonst zählte auch die Fassung mit einfachen Anführungszeichen)."
+ },
+ "M04-984": {
+  "blind": "chmod 750 backup.sh | chown svc-user:svc-group backup.sh | cp -r /daten /daten_sicherung",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "chmod 0750 backup.sh",
+     "sudo chown svc-user:svc-group backup.sh",
+     "cp -R /daten /daten_sicherung"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "sudo chmod 750 backup.sh",
+     "chown -v svc-user:svc-group ./backup.sh",
+     "cp -a /daten /daten_sicherung"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "chmod -v 750 ./backup.sh",
+     "chown svc-user backup.sh && chgrp svc-group backup.sh",
+     "cp --recursive /daten /daten_sicherung"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "chmod 750 ./backup.sh",
+     "sudo chown -v svc-user:svc-group backup.sh",
+     "rsync -a /daten/ /daten_sicherung/"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "chmod 057 backup.sh",
+     "chown svc-group:svc-user backup.sh",
+     "cp /daten /daten_sicherung"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "chmod 777 backup.sh",
+     "chmod svc-user:svc-group backup.sh",
+     "cp -r /daten_sicherung /daten"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "rsync -a: Die App überliest den Schrägstrich am Ende, ohne ihn entsteht aber /daten_sicherung/daten."
+ },
+ "M04-985": {
+  "blind": "mkdir -p /home/user/projekt; mv bericht.txt /home/user/projekt/; grep \"ERROR\" /var/log/syslog. -p legt Eltern an.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "mkdir --parents /home/user/projekt",
+     "mv ./bericht.txt /home/user/projekt/",
+     "grep 'ERROR' /var/log/syslog"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "sudo mkdir -p /home/user/projekt/",
+     "mv -v bericht.txt /home/user/projekt",
+     "grep -n \"ERROR\" /var/log/syslog"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "mkdir -pv /home/user/projekt",
+     "mv -t /home/user/projekt/ bericht.txt",
+     "cat /var/log/syslog | grep ERROR"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "mkdir -v -p /home/user/projekt",
+     "sudo mv -i bericht.txt /home/user/projekt/bericht.txt",
+     "sudo grep -F ERROR /var/log/syslog"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "mkdir /home/user/projekt",
+     "cp bericht.txt /home/user/projekt/",
+     "find /var/log/syslog -name ERROR"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "mkdir -r /home/user/projekt",
+     "mv /home/user/projekt/ bericht.txt",
+     "grep /var/log/syslog ERROR"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "mv -t und grep -F: Mit -T und -f gibt es andere Schalter, die sonst mitzählten."
+ },
+ "M04-986": {
+  "blind": "cat /etc/hosts; find /var/log -type f -name \"*.log\"; rm -r /tmp/altdaten (rekursiv).",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "cat /etc/hosts",
+     "find /var/log -name '*.log'",
+     "rm -rf /tmp/altdaten"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "less /etc/hosts",
+     "find /var/log -type f -name \"*.log\"",
+     "rm -r /tmp/altdaten/"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "sudo cat /etc/hosts",
+     "sudo find /var/log/ -name \\*.log -type f",
+     "rm --recursive --force /tmp/altdaten"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "more /etc/hosts",
+     "find /var/log -type f -iname \"*.log\"",
+     "sudo rm -fr /tmp/altdaten"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ls /etc/hosts",
+     "grep \".log\" /var/log",
+     "rmdir /tmp/altdaten"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "cd /etc/hosts",
+     "find -name /var/log .log",
+     "rm /tmp/altdaten"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "find -iname fand der Subagent gleichwertig, es findet aber auch .LOG; bleibt falsch."
+ },
+ "M04-987": {
+  "blind": "ps aux (alle Benutzer, ausführlich); kill -9 4532; systemctl status ssh (bzw. sshd).",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "ps -eF",
+     "kill -s SIGKILL 4532",
+     "sudo systemctl status ssh.service"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ps -e -f",
+     "sudo kill -SIGKILL 4532",
+     "systemctl status sshd.service"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ps auxww",
+     "kill -s 9 4532",
+     "systemctl -l status ssh"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ps",
+     "kill -15 4532",
+     "systemctl start ssh"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ls -la",
+     "kill -9 ssh",
+     "systemctl enable ssh"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M04-989": {
+  "blind": "SELECT Standort, COUNT(*) AS Anzahl\nFROM Ticket\nWHERE Status = 'offen'\nGROUP BY Standort;",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "SELECT Standort, COUNT(*) AS Anzahl\nFROM Ticket\nWHERE Status = 'offen'\nGROUP BY Standort;",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "SELECT t.Standort, COUNT(t.TicketNr) AS AnzahlOffen\nFROM Ticket AS t\nWHERE t.Status = 'offen'\nGROUP BY t.Standort\nORDER BY t.Standort;",
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": "select Standort, count(TicketNr) offene from Ticket where Status like 'offen' group by Standort",
+    "punkte": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": "SELECT Standort, SUM(CASE WHEN Status = 'offen' THEN 1 ELSE 0 END) AS Anzahl\nFROM Ticket\nGROUP BY Standort\nHAVING SUM(CASE WHEN Status = 'offen' THEN 1 ELSE 0 END) > 0;",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "SELECT Standort, COUNT(*) FROM Ticket GROUP BY Status;",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "SELECT Standort, SUM(TicketNr) FROM Ticket WHERE COUNT(*) = 'offen';",
+    "punkte": 0.17
+   }
+  ],
+  "grund": "SQL-Fassungen mit Tabellenkürzel, LIKE oder SUM(CASE …) erkennt die App nicht; der Lerner bestätigt selbst neben der Musterlösung. GROUP BY Status bekommt nur Teilpunkte für richtige Klauseln."
+ },
+ "M04-990": {
+  "blind": "Bedingung i <= n statt i < n; i = i + 1 in der Schleife ergänzen.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "summe = 0\ni = 1\nwhile i <= n\n  summe = summe + i\n  i = i + 1\nend while\nprint summe",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "summe = 0\ni = 1\nwhile i < n + 1\n  summe = summe + i\n  i++\nend while\nprint summe",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "summe = 0\ni = 1\nwhile not (i > n)\n  summe += i\n  i += 1\nend while\nprint summe",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "summe = 0\ni = 1\nwhile n >= i\n  summe = summe + i\n  i = i + 1\nend while\nprint summe",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "summe = 0\ni = 1\nwhile i > n\n  summe = summe + i\nend while\ni = i + 1\nprint summe",
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": "summe = 0\ni = 1\nwhile i < n\n  summe = summe + 1\nend while\nprint summe",
+    "punkte": 0
+   }
+  ],
+  "grund": "i = i + 1 hinter der Schleife bekommt den Punkt der Zeile, weil die Stelle nicht zählt (bekannt, offen.md CR2); keine vollen Punkte."
+ },
+ "M05-114": {
+  "blind": "Präventions-(Fehlerverhütungs-)kosten; Prüfkosten; interne Fehlerkosten; externe Fehlerkosten.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Fehlerverhütungskosten",
+     "Prüfkosten",
+     "interne Fehlerkosten",
+     "externe Fehlerkosten"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Präventionskosten",
+     "Prüf- und Bewertungskosten",
+     "interne Fehlerkosten",
+     "externe Fehlerkosten"
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Verhütungskosten",
+     "Prüfungskosten",
+     "innerbetriebliche Fehlerkosten",
+     "außerbetriebliche Fehlerkosten"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Vorbeugungskosten",
+     "Bewertungskosten",
+     "interne Fehlerbehebungskosten",
+     "externe Fehlerfolgekosten"
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Prüfkosten",
+     "Fehlerverhütungskosten",
+     "externe Fehlerkosten",
+     "interne Fehlerkosten"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "externe Fehlerkosten",
+     "interne Fehlerkosten",
+     "Prüfkosten",
+     "Präventionskosten"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "Bewertungskosten für die Prüfkosten nicht belegt, steht in offen.md."
+ },
+ "M06-045": {
+  "blind": "(6-2)*4 TB = 16 TB; 2 Platten.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "16 TB",
+     "max. 2"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "16,0",
+     "maximal zwei"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "sechzehn",
+     "zwei beliebigen"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "20 TB",
+     "maximal 1"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "24 TB",
+     "max. 3"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M06-092": {
+  "blind": "RAID 5: (n-1)*4>=12 -> 4; RAID 10: n/2*4>=12 -> 6; Differenz 2; 2*120=240 EUR.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "falsch",
+    "a": [
+     "3",
+     "8",
+     "5",
+     "600"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "5",
+     "3",
+     "1",
+     "120"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "4 Stück",
+     "6 Stück",
+     "2 Stück",
+     "240 €"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "vier",
+     "6 Stück",
+     "zwei",
+     "240,00"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "4 Stück",
+     "sechs",
+     "2",
+     "240 EUR"
+    ],
+    "punkte": 1
+   }
+  ],
+  "grund": ""
+ },
+ "M06-312": {
+  "blind": "Art. 32; technische; organisatorische.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "falsch",
+    "a": [
+     "5",
+     "organisatorischen",
+     "technischen"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "17",
+     "physischen",
+     "personellen"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "32 Abs. 1",
+     "technischen",
+     "organisatorische"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "32 Absatz 1",
+     "technische",
+     "organisatorischen"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "zweiunddreißig",
+     "technisch",
+     "organisatorischen"
+    ],
+    "punkte": 1
+   }
+  ],
+  "grund": ""
+ }
+}

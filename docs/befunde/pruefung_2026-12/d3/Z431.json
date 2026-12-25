@@ -1,0 +1,375 @@
+{
+ "M04-120": {
+  "blind": "Lizenzen an Nutzer gebunden, LibreOffice unter MPL/LGPL frei nutzbar",
+  "optionen": [
+   "Richtig: Abo endet mit Laufzeit, Nutzung von LibreOffice ohne Offenlegung.",
+   "Falsch: M365 ist ein Abonnement, kein Dauerkauf.",
+   "Falsch: LibreOffice ist gewerblich kostenfrei.",
+   "Falsch: kein Wechselverbot."
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-122": {
+  "blind": "Lastenheft was, Pflichtenheft wie",
+  "optionen": [
+   "Richtig: Der Kunde schreibt die Forderungen auf, der Dienstleister die Umsetzung, die mit der Freigabe gilt.",
+   "Falsch: Verfasser und Inhalt der beiden Hefte sind vertauscht.",
+   "Falsch: Forderung und Lösung sind verschiedene Inhalte, die Unterschrift ist nicht der Unterschied.",
+   "Falsch: Die Architektur steht im Pflichtenheft, und dieses ist das verbindliche."
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-123": {
+  "blind": "Antwort 2: Die interne Änderung löst keine Pflicht aus; bei Weitergabe muss der Empfänger den Quellcode unter der GPL erhalten.",
+  "optionen": [
+   "Richtig, weil erst die Weitergabe die Pflicht auslöst, den Quellcode unter der GPL bereitzustellen.",
+   "Falsch, weil die rein interne Anpassung keine Veröffentlichungspflicht begründet.",
+   "Falsch, weil die GPL das Ändern und die eigene Nutzung ausdrücklich erlaubt.",
+   "Falsch, weil das Copyleft das gesamte abgeleitete Werk erfasst, also auch eigene Erweiterungen."
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-124": {
+  "blind": "3 Bits, /19",
+  "optionen": [
+   "Richtig: 2^3=8.",
+   "Falsch: Präfix wird größer.",
+   "Falsch: /24 ergäbe 256 Netze.",
+   "Falsch: alle Subnetze nutzbar."
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-125": {
+  "blind": "Antwort 2: /26 hat 6 Hostbits, 64 Adressen, davon 62 nutzbar; 70 Geräte passen nicht.",
+  "optionen": [
+   "Richtig, weil 2^6 - 2 = 62 kleiner als 70 ist.",
+   "Falsch, weil Netz- und Broadcastadresse nicht an Geräte vergeben werden, sodass 8 statt 6 Adressen fehlen.",
+   "Falsch, weil die Anzahl der Adressen aus den 6 Hostbits folgt und nicht aus den 26 Netzbits.",
+   "Falsch, weil die Maske .192 im letzten Oktett nur 6 Hostbits übrig lässt und nicht 254 Hosts erlaubt."
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-126": {
+  "blind": "Antwort 2: Die GPL erlaubt den Verkauf; die Freiheiten und das Copyleft gelten beim Empfänger weiter.",
+  "optionen": [
+   "Richtig, weil 'frei' Freiheit und nicht Gratis meint und geänderte Fassungen bei Weitergabe unter der GPL bleiben.",
+   "Falsch, weil die GPL das Verlangen eines Entgelts ausdrücklich erlaubt.",
+   "Falsch, weil ein Verzicht auf den Quellcode der GPL widerspricht und nicht verlangt werden darf.",
+   "Falsch, weil die Pflicht zur Bereitstellung des Quellcodes unabhängig vom Preis gilt."
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-127": {
+  "blind": "Speicherverwaltung",
+  "optionen": [
+   "Richtig: Speicherschutz.",
+   "Falsch: CPU-Zuteilung.",
+   "Falsch: steuert Geräte.",
+   "Falsch: Dateien auf Datenträgern."
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-129": {
+  "blind": "Antwort 1: Nachkommastellen und Rechnen verlangen einen Gleitkommatyp.",
+  "optionen": [
+   "Richtig, weil float und double Zahlen mit Nachkommastellen speichern und verrechnen.",
+   "Falsch, weil integer die Nachkommastellen von 21,75 nicht speichern kann.",
+   "Falsch, weil boolean nur wahr oder falsch speichert.",
+   "Falsch, weil man mit einer Zeichenkette nicht direkt rechnen kann."
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-134": {
+  "blind": "Antwort 1: Bei SLAAC liefert das RA das Präfix, die Interface-ID erzeugt der Client selbst (EUI-64 oder zufällig/stabil).",
+  "optionen": [
+   "Richtig, weil der Host das angekündigte /64-Präfix mit einer selbst erzeugten Interface-ID ergänzt.",
+   "Falsch, weil der Router nur Präfix und Parameter ankündigt und keine vollständige Adresse zuweist.",
+   "Falsch, weil SLAAC ohne DHCPv6-Server auskommt und IPv6 keinen Broadcast kennt.",
+   "Falsch, weil gleiche Interface-IDs zu Adresskonflikten führen würden und jeder Client eine eigene bildet."
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-201": {
+  "blind": "Pflichtenheft vom Auftragnehmer",
+  "optionen": [
+   "Falsch: Es enthält Anforderungen, nicht die vereinbarte Lösung.",
+   "Richtig: Es beschreibt die Lösung, stammt vom Auftragnehmer und wird mit der Freigabe verbindlich.",
+   "Falsch: Die Hefte haben verschiedene Aufgaben, eine Regel „das jüngere gilt“ gibt es nicht.",
+   "Falsch: Das freigegebene Pflichtenheft ist gerade die schriftliche Grundlage."
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-202": {
+  "blind": "Lastenheft, Auftraggeber, Pflichtenheft",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-203": {
+  "blind": "DNS",
+  "optionen": [
+   "Richtig: Die Adresse antwortet, der Name wird nicht gefunden; nslookup fragt genau das ab.",
+   "Falsch: Eine Sperre der Webseite führt nicht zur Meldung, der Host sei unbekannt; tracert braucht den Namen selbst.",
+   "Falsch: Ohne gültige IP-Adresse käme von 8.8.8.8 keine Antwort.",
+   "Falsch: Pakete zu 8.8.8.8 laufen über das Gateway, es arbeitet also."
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-204": {
+  "blind": "Alle sechs Paare blind zugeordnet, einzeln mit dem Pool verglichen: gleich.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-205": {
+  "blind": "Ein Primärschlüssel ist je Zeile eindeutig und NOT NULL.",
+  "optionen": [
+   "Richtig: Eindeutigkeit und NOT NULL sind die beiden definierenden Eigenschaften.",
+   "Falsch: NULL ist in einem Primärschlüssel nicht erlaubt.",
+   "Falsch: Der Schlüsselwert als Ganzes darf nie mehrfach vorkommen; nur einzelne Teile eines zusammengesetzten Schlüssels dürfen sich wiederholen.",
+   "Falsch: Ein Primärschlüssel kann auch ein natürlicher Wert oder aus mehreren Feldern zusammengesetzt sein."
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-207": {
+  "blind": "DHCP liefert typischerweise IP-Adresse, Subnetzmaske, Standardgateway und DNS-Server.",
+  "optionen": [
+   "Richtig: Das sind die vier Standardangaben für den IP-Betrieb eines Clients.",
+   "Falsch: Passwörter verteilt DHCP nicht, und die MAC-Adresse ist am Client fest vorhanden.",
+   "Falsch: Die MAC-Adresse bringt der Client selbst mit, sie wird nicht vom DHCP-Server vergeben.",
+   "Falsch: Druckerport und Betriebssystem gehören nicht zur DHCP-Konfiguration."
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-208": {
+  "blind": "Die Teile überleben das Ganze: Aggregation, leere Raute an der Klasse Team.",
+  "optionen": [
+   "Richtig: Die leere Raute am Ganzen (Team) steht für Aggregation, die Spieler existieren unabhängig weiter.",
+   "Falsch: Die ausgefüllte Raute steht für Komposition, dabei würden die Spieler mit dem Team gelöscht.",
+   "Falsch: Die leere Dreiecksspitze bedeutet Vererbung, ein Spieler ist aber kein Team.",
+   "Falsch: Gestrichelt mit leerer Spitze ist die Realisierung einer Schnittstelle."
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-209": {
+  "blind": "Abstrakte Klassen können nicht instanziiert werden und dienen als Oberklasse.",
+  "optionen": [
+   "Richtig: Von einer abstrakten Klasse gibt es keine direkten Objekte, nur von konkreten Unterklassen.",
+   "Falsch: Genau ein Objekt beschreibt das Singleton-Muster, nicht eine abstrakte Klasse.",
+   "Falsch: Abstraktheit sagt nichts über die Sichtbarkeit der Attribute und Methoden aus.",
+   "Falsch: Abstrakte Klassen dürfen Attribute besitzen; die Beschreibung passt eher zu Schnittstellen."
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-210": {
+  "blind": "Attribut: Sichtbarkeit Name : Typ {Zusatz}; Methode: Sichtbarkeit Name(Parameter : Typ) : Rückgabetyp; die Angaben in geschweiften Klammern sind Eigenschaften.",
+  "stimmt": true,
+  "grund": "{static, final} folgt dem Prüfungskatalog, streng nach UML hieße es {readOnly}; nicht geändert."
+ },
+ "M04-211": {
+  "blind": "Realisierung gestrichelt, hohles Dreieck",
+  "optionen": [
+   "Richtig: Die Implementierung wird gestrichelt gezeichnet, die leere Spitze haben beide.",
+   "Falsch: Durchgezogen ist die Vererbung, gefüllt ist die Spitze bei keiner von beiden.",
+   "Falsch: Die Raute steht für Teil und Ganzes, nicht für Schnittstellen.",
+   "Falsch: Die Linienart ist verschieden, die Richtung gleich."
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-214": {
+  "blind": "zur Laufzeit interpretiert",
+  "optionen": [
+   "Richtig: Der Interpreter arbeitet das Skript beim Start ab, im Lehrbuch als zeilenweise beschrieben.",
+   "Falsch: Maschinencode vorab erzeugt der Compiler bei C++.",
+   "Falsch: Python hat if, for und while.",
+   "Falsch: Dasselbe Skript läuft überall, wo ein Interpreter vorhanden ist."
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-215": {
+  "blind": "PowerShell",
+  "optionen": [
+   "Richtig: PowerShell gehört zu Windows und ist für solche Wartung gedacht.",
+   "Falsch: Bash müsste unter Windows erst nachgerüstet werden, das ist ausgeschlossen.",
+   "Falsch: C++ verlangt Übersetzen und Verteilen, zu viel Aufwand für ein Aufräumskript.",
+   "Falsch: SQL arbeitet auf Datenbanken und löscht keine Dateien im Dateisystem."
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-218": {
+  "blind": "Es fehlt das Binden: Der Linker fügt die Objektdateien der drei Quelldateien und die Mathematikbibliothek zur ausführbaren Datei zusammen.",
+  "optionen": [
+   "Richtig, denn erst der Linker verbindet Objektdateien und Bibliothek zu einem ausführbaren Programm.",
+   "Ein erneutes Übersetzen ändert nichts, weil der Compiler bereits fehlerfrei war und nur Objektdateien liefert.",
+   "C wird kompiliert, ein zeilenweise ausführender Interpreter erzeugt keine ausführbare Datei.",
+   "Ein Haltepunkt dient der Fehlersuche in einem bereits lauffähigen Programm und erzeugt keine Datei."
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-219": {
+  "blind": "Framework gibt Aufbau vor",
+  "optionen": [
+   "Richtig: Das Framework ruft den eigenen Code auf und bestimmt so den Aufbau.",
+   "Falsch: Auch Bibliotheken liefern fertige Funktionen, oft schon übersetzt.",
+   "Falsch: Beide gibt es für Server und Client.",
+   "Falsch: Auch Frameworks hängen an einer Sprache oder Plattform, Django etwa an Python."
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-220": {
+  "blind": "(1) Bibliothek, (2) Framework, (3) Binden (Linken).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-221": {
+  "blind": "Software-Ergonomie",
+  "optionen": [
+   "Richtig: Fehlende Gliederung und verlorener Überblick betreffen die Bedienbarkeit.",
+   "Falsch: Zum Erscheinungsbild des Unternehmens sagt der Text nichts.",
+   "Falsch: Schrift und Kontrast sind laut Text gut erkennbar.",
+   "Falsch: Laut Text werden alle Felder gebraucht."
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-223": {
+  "blind": "Richtig sind: Fokus auf den Objekten statt auf dem Ablauf; Modularität und Wiederverwendung verbessern die Wartbarkeit; Klasse mit Attributen und Methoden, Objekt als Instanz.",
+  "optionen": [
+   "Richtig, weil dies die übliche Definition von Klasse und Objekt ist.",
+   "Richtig, weil die Objektorientierung vom Modell der Objekte ausgeht und nicht vom schrittweisen Ablauf.",
+   "Richtig, weil gekapselte Klassen wiederverwendbar sind und Änderungen lokal bleiben.",
+   "Falsch, weil dies die prozedurale Herangehensweise beschreibt.",
+   "Falsch, weil C, Pascal und Bash typischerweise prozedural verwendet werden.",
+   "Falsch, weil Objektorientierung Daten in Objekten kapselt und globale Variablen vermeidet."
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-232": {
+  "blind": "alias unter Linux, doskey unter Windows (cmd), dauerhaft unter Linux in ~/.bashrc.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-239": {
+  "blind": "Windows",
+  "optionen": [
+   "Falsch: macOS darf nur auf Apple-Geräten laufen, die zehn PCs scheiden aus.",
+   "Falsch: Windows-Programme laufen unter Linux nicht unverändert.",
+   "Richtig: Programm, PCs und Gruppenrichtlinien passen alle zu Windows.",
+   "Falsch: Kosten und PCs stimmen, das Schneideprogramm fehlt aber für Linux."
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-240": {
+  "blind": "Webserver ohne GUI und Lizenzkosten: Linux; Domänen-PCs mit Gruppenrichtlinien: Windows 11 Pro; iPhone-Entwicklung mit Xcode: macOS; Lagerscanner verschiedener Hersteller mit Touch: Android.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-241": {
+  "blind": "Aufwand, Fachprogramme, Treiber",
+  "optionen": [
+   "Richtig: Ohne Fachprogramm oder Ersatz kann der Betrieb nicht arbeiten.",
+   "Falsch: Die Nutzung von Linux hat keine Folgen für eigene Dokumente.",
+   "Richtig: Ohne Treiber fallen Drucker oder Scanner aus.",
+   "Falsch: Die Domain hängt nicht am Betriebssystem der Büro-PCs.",
+   "Richtig: Schulung und Betreuung können die Ersparnis aufzehren.",
+   "Falsch: Eine Windows-Lizenz verbietet kein anderes System auf dem PC, zu prüfen ist da nichts."
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-300": {
+  "blind": "Offer ist nur Angebot",
+  "optionen": [
+   "Richtig: Nach dem Offer fehlen Request und Acknowledge, die Adresse gilt noch nicht.",
+   "Falsch: Das Offer bindet nicht, erst das Acknowledge teilt die Adresse zu.",
+   "Falsch: Eine Antwort des Servers zeigt nur, dass er erreichbar ist.",
+   "Falsch: Der Ablauf hat vier Schritte, und das Offer gehört dazu."
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-302": {
+  "blind": "Lastenheft: Auftraggeber, beantwortet WAS (und wofür). Pflichtenheft: Auftragnehmer, beschreibt die technische Umsetzung.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-304": {
+  "blind": "Alle sechs Paare blind zugeordnet, einzeln mit dem Pool verglichen: gleich.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-305": {
+  "blind": "Dokumentieren, informieren, genehmigen",
+  "optionen": [
+   "Richtig: Der Kunde erfährt die Abweichung und entscheidet, alles ist nachweisbar.",
+   "Falsch: Der Kunde würde die Lücke erst bei der Abnahme bemerken.",
+   "Falsch: Das Lastenheft gehört dem Auftraggeber, der Dienstleister ändert es nicht selbst.",
+   "Falsch: Ein Telefonat lässt sich später nicht belegen, die Genehmigung fehlt."
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-307": {
+  "blind": "Primärschlüssel, Fremdschlüssel, 1:n",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-308": {
+  "blind": "Eine m:n-Beziehung wird über eine Zwischentabelle mit zwei Fremdschlüsseln aufgelöst.",
+  "optionen": [
+   "Richtig, denn die Zwischentabelle zerlegt m:n in zwei 1:n-Beziehungen.",
+   "Falsch, denn ein Fremdschlüssel in der Produkttabelle erlaubt je Produkt nur eine Bestellung.",
+   "Falsch, denn eine Tabelle hat nur einen (ggf. zusammengesetzten) Primärschlüssel, und dieser allein verknüpft nichts.",
+   "Falsch, denn eine Sicht ist nur eine gespeicherte Abfrage und speichert keine Beziehung."
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-310": {
+  "blind": "Die GPL ist eine Copyleft-Lizenz: Weitergegebene abgeleitete Werke müssen unter der GPL stehen.",
+  "optionen": [
+   "Richtig, denn das Copyleft verlangt bei Weitergabe abgeleiteter Werke dieselbe Lizenz.",
+   "Falsch, denn Verkauf ist zwar erlaubt, der Quellcode muss dabei aber mitgegeben oder angeboten werden.",
+   "Falsch, denn MIT ist permissiv und enthält kein Copyleft.",
+   "Falsch, denn die GPL erlaubt das Verändern ausdrücklich."
+  ],
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-311": {
+  "blind": "GPL = Copyleft, MIT = permissiv, proprietär = Quellcode geheim, Freeware = kostenlos, aber meist proprietär, Open Source = Quellcode verfügbar.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-312": {
+  "blind": "GPL-Weitergabe",
+  "optionen": [
+   "Richtig: Nutzen ist frei, bei geänderter Weitergabe gehört der Quellcode dazu.",
+   "Falsch: Eigener Code wird durch den bloßen Einsatz von Linux nicht berührt.",
+   "Falsch: Eine Gebühr ab zehn Systemen gibt es nicht, bezahlt wird nur freiwillige Unterstützung.",
+   "Falsch: Freie Lizenzen verlangen keine Anmeldung beim Rechteinhaber."
+  ],
+  "stimmt": true,
+  "grund": ""
+ }
+}

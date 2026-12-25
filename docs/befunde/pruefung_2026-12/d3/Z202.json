@@ -1,0 +1,296 @@
+{
+ "M04-805": {
+  "blind": "max = w[0]; Vergleich w[i] > max",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "max = w[0]\nfor i = 0 to n - 1\n  if w[i] > max then\n    max = w[i]\n  end if\nend for\nprint max"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "MAX = W[0]\nFOR i = 1 TO n-1\n  IF (W[i] >= MAX) THEN\n    MAX = W[i]\n  END IF\nEND FOR\nPRINT MAX"
+    },
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "max=w[0]\nfor i=0 to n-1\nif max < w[i] then\nmax=w[i]\nendif\nendfor\nprint(max)"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": "max = 0\nfor i = 0 to n - 1\n  if w[i] > max then\n    max = w[i]\n  end if\nend for\nprint max"
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": "max = w[0]\nfor i = 0 to n - 1\n  if w[i] < max then\n    max = w[i]\n  end if\nend for\nprint max"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": "max = w[0]\nfor i = 0 to n - 1\n  if max > w[i] then\n    max = w[i]\n  end if\nend for\nprint max"
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Richtige Antworten mit 0: Der Subagent schrieb alle Variablennamen um („MAX“ statt „max“); die Vorgabe steht aber schon im Feld, und der Bewerter unterscheidet Namen absichtlich. Nicht erkannte Zeilen gelten als unsicher, der Lerner bestätigt sie. Falsche ab 0,5: eine der beiden Korrekturen stimmt wirklich, oder die Zeile steht im falschen Block; dann zeigt die App „prüfe den Ablauf“ und bucht nichts von selbst (KX7)."
+ },
+ "M04-806": {
+  "blind": "betrag >= 500; rabatt = betrag * 10 / 100",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "rabatt = 0\nif betrag >= 500 then\n  rabatt = betrag * 10 / 100\nend if\nendbetrag = betrag - rabatt\nprint endbetrag"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "Rabatt = 0\nIF (Betrag >= 500) THEN\n  Rabatt = Betrag * 0.1\nEND IF\nEndbetrag = Betrag - Rabatt\nPRINT Endbetrag"
+    },
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "rabatt=0\nif 499.99 < betrag then\nrabatt=(betrag/100)*10\nendif\nendbetrag=betrag-rabatt\nprint(endbetrag)"
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": "rabatt = 0\nif betrag > 500 then\n  rabatt = betrag * 0.1\nend if\nendbetrag = betrag - rabatt\nprint endbetrag"
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": "rabatt = 0\nif betrag >= 500 then\n  rabatt = betrag * 10\nend if\nendbetrag = betrag - rabatt\nprint endbetrag"
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": "rabatt = 0\nif betrag >= 500 then\n  rabatt = betrag * 0.9\nend if\nendbetrag = betrag - rabatt\nprint endbetrag"
+    },
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Richtige Antworten mit 0: Der Subagent schrieb alle Variablennamen um („MAX“ statt „max“); die Vorgabe steht aber schon im Feld, und der Bewerter unterscheidet Namen absichtlich. Nicht erkannte Zeilen gelten als unsicher, der Lerner bestätigt sie. Falsche ab 0,5: eine der beiden Korrekturen stimmt wirklich, oder die Zeile steht im falschen Block; dann zeigt die App „prüfe den Ablauf“ und bucht nichts von selbst (KX7)."
+ },
+ "M04-807": {
+  "blind": "while versuche < 3 and ok == false; versuche = versuche + 1 in der Schleife ergänzen",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "versuche = 0\nok = false\nwhile versuche < 3 and ok == false\n  read pin\n  versuche = versuche + 1\n  if pin == gespeichert then\n    ok = true\n  end if\nend while\nprint ok"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "Versuche = 0\nOK = FALSE\nWHILE (Versuche <= 2) AND (NOT OK)\n  READ pin\n  IF (pin == gespeichert) THEN\n    OK = TRUE\n  END IF\n  Versuche++\nEND WHILE\nPRINT OK"
+    },
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "versuche=0\nok=false\nwhile ok != true && versuche < 3\nread pin\nif pin==gespeichert then\nok=true\nendif\nversuche += 1\nendwhile\nprint(ok)"
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": "versuche = 0\nok = false\nwhile versuche < 3 and ok == false\n  read pin\n  if pin == gespeichert then\n    ok = true\n  end if\nend while\nprint ok"
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": "versuche = 0\nok = false\nwhile versuche < 3 or ok == false\n  read pin\n  versuche = versuche + 1\n  if pin == gespeichert then\n    ok = true\n  end if\nend while\nprint ok"
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": "versuche = 0\nok = false\nwhile versuche < 3 and ok == false\n  read pin\n  if pin == gespeichert then\n    ok = true\n    versuche = versuche + 1\n  end if\nend while\nprint ok"
+    },
+    "punkte": 1
+   }
+  ],
+  "grund": "Richtige Antworten mit 0: Der Subagent schrieb alle Variablennamen um („MAX“ statt „max“); die Vorgabe steht aber schon im Feld, und der Bewerter unterscheidet Namen absichtlich. Nicht erkannte Zeilen gelten als unsicher, der Lerner bestätigt sie. Falsche ab 0,5: eine der beiden Korrekturen stimmt wirklich, oder die Zeile steht im falschen Block; dann zeigt die App „prüfe den Ablauf“ und bucht nichts von selbst (KX7)."
+ },
+ "M04-808": {
+  "blind": "anzahl = anzahl + 1 im if ergänzen; print summe / anzahl",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "summe = 0\nanzahl = 0\nfor i = 0 to n - 1\n  if m[i] >= 0 then\n    summe = summe + m[i]\n    anzahl = anzahl + 1\n  end if\nend for\nprint summe / anzahl"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "Summe = 0\nAnzahl = 0\nFOR i = 0 TO n-1\n  IF (M[i] >= 0) THEN\n    Anzahl++\n    Summe += M[i]\n  END IF\nEND FOR\nPRINT (Summe / Anzahl)"
+    },
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "summe=0\nanzahl=0\nfor i=0 to n-1\nif not (m[i] < 0) then\nsumme=m[i]+summe\nanzahl+=1\nendif\nendfor\nprint(summe/anzahl)"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": "summe = 0\nanzahl = 0\nfor i = 0 to n - 1\n  if m[i] >= 0 then\n    summe = summe + m[i]\n  end if\n  anzahl = anzahl + 1\nend for\nprint summe / anzahl"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": "summe = 0\nanzahl = 0\nfor i = 0 to n - 1\n  if m[i] >= 0 then\n    summe = summe + m[i]\n    anzahl = anzahl + 1\n  end if\nend for\nprint summe / n"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": "summe = 0\nanzahl = 0\nfor i = 0 to n - 1\n  if m[i] >= 0 then\n    summe = summe + m[i]\n  end if\nend for\nprint summe / anzahl"
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Richtige Antworten mit 0: Der Subagent schrieb alle Variablennamen um („MAX“ statt „max“); die Vorgabe steht aber schon im Feld, und der Bewerter unterscheidet Namen absichtlich. Nicht erkannte Zeilen gelten als unsicher, der Lerner bestätigt sie. Falsche ab 0,5: eine der beiden Korrekturen stimmt wirklich, oder die Zeile steht im falschen Block; dann zeigt die App „prüfe den Ablauf“ und bucht nichts von selbst (KX7)."
+ },
+ "M04-809": {
+  "blind": "position = -1; while i < n and position == -1",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "position = -1\ni = 0\nwhile i < n and position == -1\n  if nr[i] == gesucht then\n    position = i\n  end if\n  i = i + 1\nend while\nprint position"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "Position = -1\ni = 0\nWHILE (i <= n - 1) AND (Position == -1)\n  IF (Nr[i] == gesucht) THEN\n    Position = i\n  END IF\n  i++\nEND WHILE\nPRINT Position"
+    },
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "position=-1\ni=0\nwhile position = -1 && n > i\nif gesucht==nr[i] then\nposition=i\nendif\ni+=1\nendwhile\nprint(position)"
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": "position = -1\ni = 0\nwhile i <= n and position == -1\n  if nr[i] == gesucht then\n    position = i\n  end if\n  i = i + 1\nend while\nprint position"
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": "position = 0\ni = 0\nwhile i < n and position == -1\n  if nr[i] == gesucht then\n    position = i\n  end if\n  i = i + 1\nend while\nprint position"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": "position = -1\ni = 0\nwhile i < n - 1 and position == -1\n  if nr[i] == gesucht then\n    position = i\n  end if\n  i = i + 1\nend while\nprint position"
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Richtige Antworten mit 0: Der Subagent schrieb alle Variablennamen um („MAX“ statt „max“); die Vorgabe steht aber schon im Feld, und der Bewerter unterscheidet Namen absichtlich. Nicht erkannte Zeilen gelten als unsicher, der Lerner bestätigt sie. Falsche ab 0,5: eine der beiden Korrekturen stimmt wirklich, oder die Zeile steht im falschen Block; dann zeigt die App „prüfe den Ablauf“ und bucht nichts von selbst (KX7)."
+ },
+ "M04-990": {
+  "blind": "while i <= n; i = i + 1 in der Schleife nach der Addition ergänzen",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "summe = 0\ni = 1\nwhile i <= n\n  summe = summe + i\n  i = i + 1\nend while\nprint summe"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "Summe = 0\nI = 1\nWHILE (I < n + 1)\n  Summe += I\n  I++\nEND WHILE\nPRINT Summe"
+    },
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "summe=0\ni=1\nwhile n >= i\nsumme=i+summe\ni+=1\nendwhile\nprint(summe)"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": "summe = 0\ni = 1\nwhile i <= n\n  summe = summe + i\nend while\nprint summe"
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": "summe = 0\ni = 1\nwhile i < n\n  summe = summe + i\n  i = i + 1\nend while\nprint summe"
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": "summe = 0\ni = 1\nwhile i <= n\n  i = i + 1\n  summe = summe + i\nend while\nprint summe"
+    },
+    "punkte": 1
+   }
+  ],
+  "grund": "Richtige Antworten mit 0: Der Subagent schrieb alle Variablennamen um („MAX“ statt „max“); die Vorgabe steht aber schon im Feld, und der Bewerter unterscheidet Namen absichtlich. Nicht erkannte Zeilen gelten als unsicher, der Lerner bestätigt sie. Falsche ab 0,5: eine der beiden Korrekturen stimmt wirklich, oder die Zeile steht im falschen Block; dann zeigt die App „prüfe den Ablauf“ und bucht nichts von selbst (KX7)."
+ }
+}

@@ -1,0 +1,268 @@
+{
+ "M04-301": {
+  "blind": "Option 2: Das Pflichtenheft (nach Abnahme durch den Auftraggeber verbindliche Grundlage der Umsetzung). (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Das Pflichtenheft des Auftragnehmers beschreibt Wie und Womit und wird nach Freigabe durch den Auftraggeber verbindlich umgesetzt.",
+   "Das Lastenheft beschreibt die Anforderungen des Auftraggebers (Was und Wofür); umgesetzt wird nach dessen Konkretisierung im Pflichtenheft.",
+   "Eine Projektübersicht fasst das Vorhaben nur informativ zusammen und enthält keine vertraglich prüfbaren Leistungspflichten.",
+   "Eine Marktstudie analysiert Markt und Bedarf vor dem Projekt und legt keine geschuldete Leistung des Auftragnehmers fest."
+  ]
+ },
+ "M04-306": {
+  "blind": "Option 1: Ein Datensatz der einen Tabelle ist mit mehreren Datensätzen der anderen Tabelle verbunden. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Bei 1:n kann ein Datensatz der 1-Seite mehrere auf der n-Seite haben, während jeder n-Datensatz höchstens zu einem gehört.",
+   "Genau ein Partner auf beiden Seiten beschreibt die Kardinalität 1:1 und nicht die Kardinalität 1:n.",
+   "Mehrere Partner in beide Richtungen beschreiben die Kardinalität m:n, die eine Zwischentabelle benötigt.",
+   "Eine Beziehung verknüpft nur Datensätze mit passenden Schlüsselwerten, nie automatisch alle Datensätze miteinander."
+  ]
+ },
+ "M04-317": {
+  "blind": "Option 0: Die MAC-Adresse der Netzwerkkarte wird nicht vom DHCP-Server vergeben. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Die MAC-Adresse ist vom Hersteller bzw. lokal an der Netzwerkkarte festgelegt; DHCP liest sie nur zur Identifikation des Clients.",
+   "IP-Adresse, Subnetzmaske, Gateway und DNS-Server sind die typischen Konfigurationswerte, die DHCP automatisch verteilt.",
+   "Die Lease-Zeit wird vom Server festgelegt und dem Client mit Option 51 im Offer und Ack mitgeteilt.",
+   "Eine NTP-Serveradresse kann der DHCP-Server über Option 42 an den Client verteilen, sofern sie konfiguriert ist."
+  ]
+ },
+ "M04-437": {
+  "blind": "Discover, Offer, Request, Acknowledge (Indizes in gemischter Liste: 2, 1, 3, 0).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-501": {
+  "blind": "Zeile 1 (Index 0): 'if (zaehler = 5) {' weist zu statt zu vergleichen; richtig 'if (zaehler == 5) {'.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-502": {
+  "blind": "Zeile 2 (Index 1): 'SOLANGE i < 10 TUE' gibt nur 1 bis 9 aus; richtig 'i <= 10'.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-512": {
+  "blind": "Zeile 2 (Index 1): 'index = 3' liefert das vierte Element (40); richtig 'index = 2' (30).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-513": {
+  "blind": "Zeile 4 (Index 3): 'ifconfig -a' ist ein Unix/Linux-Befehl und in der Windows-CMD standardmäßig nicht vorhanden.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-563": {
+  "blind": "1 = Klassenname, 2 = Attribute, 3 = Methoden (Operationen); 'Objekt' bleibt übrig.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-569": {
+  "blind": "Option 2: UDP, Server Port 67, Client Port 68. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "DHCPv4 verwendet UDP mit Port 67 beim Server beziehungsweise Relay und Port 68 beim Client.",
+   "Die Portnummern 67 und 68 stimmen, aber DHCP nutzt UDP, da der Client ohne IP-Adresse per Broadcast keine TCP-Verbindung aufbauen kann.",
+   "Port 53 gehört zu DNS, und 1024 ist kein für DHCP festgelegter Client-Port.",
+   "546 und 547 sind die Ports von DHCPv6, und auch dieses nutzt UDP statt TCP."
+  ]
+ },
+ "M04-571": {
+  "blind": "Option 003 = Router (Standardgateway) 192.168.40.1; 006 = DNS-Server 192.168.30.10; 015 = DNS-Domänenname firma.local; 051 = Lease-Zeit in Sekunden (28800). WINS (044) und NTP (042) bleiben übrig.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-572": {
+  "blind": "Um 14:00 Uhr (T2 = 87,5 % von 8 h = 7 h nach 07:00), Index 0: Rebinding per Broadcast. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: T2 liegt standardmäßig bei 87,5 % der Lease, also 7 Stunden nach 07:00, und erst dann wird der Request per Broadcast gesendet.",
+   "Falsch: 11:00 ist T1, dort wendet sich der Client nur per Unicast an den ursprünglichen Server, nicht an beliebige Server.",
+   "Falsch: Um 15:00 läuft die Lease ab, dann muss der Client die Adresse aufgeben und mit DISCOVER neu beginnen.",
+   "Falsch: Der Client bemerkt den Ausfall um 08:00 nicht, weil er bis T1 gar keine DHCP-Nachricht sendet."
+  ]
+ },
+ "M04-576": {
+  "blind": "Reservierung: 192.168.20.150 an die MAC-Adresse des Druckers binden, Index 2. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die Reservierung ordnet der MAC-Adresse des Druckers dauerhaft diese IP zu, die Verwaltung bleibt zentral am Server.",
+   "Falsch: Ein Ausschluss verhindert, dass der DHCP-Server die Adresse überhaupt vergibt, also erhält auch der Drucker sie nicht per DHCP.",
+   "Falsch: Eine unbegrenzte Lease für den Bereich legt nicht fest, welche Adresse welches Gerät bekommt, und .150 könnte an ein anderes Gerät gehen.",
+   "Falsch: Option 003 verteilt das Standardgateway an die Clients, der Drucker-Adresse wird damit nichts zugeordnet."
+  ]
+ },
+ "M04-581": {
+  "blind": "DHCP-Server: statisch konfiguriert (kann sich nicht selbst eine Adresse vergeben). Netzwerkdrucker VLAN 40: DHCP-Reservierung. Büro-Rechner: dynamisch .100–.199. Gateway 192.168.20.1: statisch, Clients müssen es unter fester Adresse finden. APIPA bleibt übrig.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-584": {
+  "blind": "Clients überbrücken einen Serverausfall länger, Änderungen (Optionen wie DNS/Gateway) erreichen sie später, Index 1. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die längere Lease gilt bei Ausfall länger weiter, neue Optionswerte kommen aber erst bei der späteren Erneuerung an.",
+   "Falsch: Beim Raum- oder Netzwechsel fordert der Client unabhängig von der Lease-Dauer eine Adresse an; eine längere Lease beschleunigt nichts.",
+   "Falsch: Bei 8 Tagen bleiben Adressen abwesender Geräte länger belegt, der Bereich läuft eher voll statt seltener.",
+   "Falsch: T1 verschiebt sich von 4 Stunden auf 4 Tage, die Erneuerungen und der DHCP-Verkehr werden also seltener."
+  ]
+ },
+ "M04-589": {
+  "blind": "Um 12:00 Uhr (T1 = 50 % von 08:00–16:00), Index 1. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Bei T1, der halben Laufzeit von 8 Stunden, sendet der Client einen Unicast-Request an seinen Server.",
+   "Falsch: 15:00 entspricht T2 (87,5 %), dem späteren Rebinding per Broadcast und nicht dem ersten Versuch.",
+   "Falsch: Um 16:00 endet die Lease; der Client wartet nicht bis dahin, sondern erneuert schon bei der Hälfte.",
+   "Falsch: Die Lease ist dann längst abgelaufen und die Erneuerung hängt nicht erst von einem Neustart am Folgetag ab."
+  ]
+ },
+ "M04-702": {
+  "blind": "1 Bootreihenfolge im UEFI/BIOS einstellen; 2 Datenträger partitionieren und formatieren; 3 Betriebssystem installieren; 4 Treiber und Updates; 5 Anwendungssoftware und Benutzerkonto; 6 Funktionstest und Dokumentation.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-734": {
+  "blind": "Rückgängig/Tempo = Steuerbarkeit; OK-Button gleiche Position = Erwartungskonformität; Formathinweis = Selbstbeschreibungsfähigkeit; korrigierbare Meldung = Fehlertoleranz; Tastenkürzel = Individualisierbarkeit.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-871": {
+  "blind": "Ergänzen: Anwendungsfälle 'Medium zurückgeben', 'Leserausweis prüfen', 'Gebühren verwalten'; Akteur 'Bibliothekar'. Assoziation Leser–Medium zurückgeben; include von 'Medium ausleihen' und von 'Medium zurückgeben' jeweils auf 'Leserausweis prüfen'; Generalisierung Bibliothekar -> Leser (Pfeilspitze am Leser); Assoziation Bibliothekar–Gebühren verwalten.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-903": {
+  "blind": "Durchlauf 1: 2; Durchlauf 2: 4; Durchlauf 3: 6.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-904": {
+  "blind": "Option 0: 32 Bit, vier Dezimalzahlen 0-255 mit Punkten. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: IPv4 hat 32 Bit, also vier Oktette, die dezimal 0 bis 255 und durch Punkte getrennt notiert werden.",
+   "Falsch: 48 Bit in sechs Hex-Paaren beschreibt eine MAC-Adresse der Schicht 2, keine IPv4-Adresse.",
+   "Falsch: IPv4 ist nicht 64 Bit lang, und ein Oktett kann höchstens 255 darstellen, nicht 999.",
+   "Falsch: 128 Bit in acht Hex-Gruppen zu 16 Bit ist der Aufbau einer IPv6-Adresse."
+  ]
+ },
+ "M04-905": {
+  "blind": "Option 1: 192.168.10.5 (192.168.0.0/16). (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: 192.168.10.5 liegt im privaten Bereich 192.168.0.0/16 nach RFC 1918.",
+   "Falsch: 8.8.8.8 ist der öffentlich geroutete DNS-Resolver von Google.",
+   "Falsch: 203.0.113.7 gehört zum Dokumentationsnetz TEST-NET-3 (RFC 5737), das nicht Teil von RFC 1918 ist.",
+   "Falsch: 1.1.1.1 ist eine öffentliche Adresse, bekannt als DNS-Resolver von Cloudflare."
+  ]
+ },
+ "M04-920": {
+  "blind": "wahr, wahr, falsch (Lease ist befristet und wird erneuert, typisch nach 50 % der Zeit), wahr (Port 53 UDP/TCP).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-921": {
+  "blind": "GPL: Open-Source/frei; Microsoft Windows: proprietär/kommerziell; Apache 2.0: Open-Source/frei; Adobe Photoshop (Abo): proprietär/kommerziell.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-923": {
+  "blind": "Schritt 1: Option 2 (Fehler reproduzieren und Schritte protokollieren). Schritt 2: Option 0 (Eingabevalidierung für leere/ungültige Mengen). (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-925": {
+  "blind": "Option 1: 128 Bit, acht Gruppen zu je vier Hexziffern, durch Doppelpunkte getrennt. (Nummern der gemischten Blind-Datei, ab 0)",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: 128 Bit, aufgeteilt in acht 16-Bit-Gruppen mit je vier Hexziffern, getrennt durch Doppelpunkte.",
+   "Falsch: 64 Bit ist nur die übliche Länge von Präfix oder Interface-ID, und Dezimalzahlen mit Punkten sind IPv4-Notation.",
+   "Falsch: Die Länge stimmt, aber sechzehn Dezimalzahlen mit Punkten ist nicht die Standardnotation nach RFC 4291/5952.",
+   "Falsch: IPv6 hat 128 statt 256 Bit und wird hexadezimal, nicht in Dezimalgruppen notiert."
+  ]
+ },
+ "M04-927": {
+  "blind": "Lücke 1: 128. Lücke 2: höchstens einmal.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-940": {
+  "blind": "Zeilen (i | summe | Ausgabe): 1 | 1 | 1; 2 | 3 | 3; 3 | 6 | 6; 4 | 10 | 10; 5 | 15 | 15",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-942": {
+  "blind": "Zeilen (n Bedingung | Ausgabe | n neu): 5 | 5 | 4; 4 | 4 | 3; 3 | 3 | 2; 2 | 2 | 1; 1 | 1 | 0",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-949": {
+  "blind": "Zeilen (i | ergebnis | Ausgabe): 1 | 2 | 2; 2 | 4 | 4; 3 | 8 | 8; 4 | 16 | 16; 5 | 32 | 32; 6 | 64 | 64",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-954": {
+  "blind": "Zeilen (i | zeichen | laenge | Ausgabe): 1 | H | 1 | 1; 2 | A | 2 | 2; 3 | L | 3 | 3; 4 | L | 4 | 4; 5 | O | 5 | 5",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-956": {
+  "blind": "Zeilen (i | i*i | summe | Ausgabe): 1 | 1 | 1 | 1; 2 | 4 | 5 | 5; 3 | 9 | 14 | 14; 4 | 16 | 30 | 30",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-957": {
+  "blind": "Entität Leser (Ausweisnummer als PK, Nachname); Entität Ausleihe (Ausleihnummer als PK, Datum); Beziehung 'tätigt' zwischen Leser und Ausleihe mit Kardinalität 1 (Leser) : n (Ausleihe). Im ER-Modell kein Fremdschlüsselattribut.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-961": {
+  "blind": "[1] SOLANGE; [2] zaehler = zaehler + 1. Alle übrigen Kombinationen scheitern (WIEDERHOLE passt nicht als Schleifenkopf mit Bedingung, n = n + 1 endet nie, zaehler - 1 zählt negativ).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-962": {
+  "blind": "[1] WIEDERHOLE; [2] BIS. SOLANGE als Fußbedingung würde bei positiver Zahl wiederholen; FÜR und WENN ergeben keine Schleife dieser Form.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-963": {
+  "blind": "[1] WENN; [2] SONST. SONST WENN ohne Bedingung und SOLANGE mit DANN sind syntaktisch falsch, ENDE WENN an Stelle 2 ließe 'ungerade' außerhalb des Zweigs.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-966": {
+  "blind": "[1] FUNKTION; [2] RÜCKGABE. Keine zweite richtige Kombination.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-967": {
+  "blind": "[1] PROZEDUR; [2] Ausgabe. Keine zweite richtige Kombination.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-968": {
+  "blind": "[1] summe; [2] zahlen[i]. Andere Kombinationen liefern falsche Summe; zahlen[i-1] greift bei i = 0 außerhalb des Feldes zu.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-969": {
+  "blind": "[1] anzahl = anzahl + 1; [2] Ausgabe. anzahl = i + 1 liefert die Position des letzten positiven Elements, nicht die Anzahl.",
+  "stimmt": true,
+  "grund": ""
+ }
+}

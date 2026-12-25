@@ -1,0 +1,387 @@
+{
+ "M03-016": {
+  "blind": "Lücke 1: 600 (150 W x 16 h x 250 Tage = 600 kWh)",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-017": {
+  "blind": "Ethernet/Switch->Schicht 2; Glasfaser-Kabel->Schicht 1; IP->Schicht 3; TCP->Schicht 4; DNS->Schicht 7",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-019": {
+  "blind": "Router",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Der Switch verbindet Geräte innerhalb desselben LAN anhand von MAC-Adressen und leitet nicht zwischen Netzen weiter.",
+   "Falsch: Der Server stellt Dienste im LAN bereit und hängt hier nur am Switch, ohne Verbindung zum Internet.",
+   "Richtig: Der Router verbindet verschiedene IP-Netze und liegt hier als einziges Gerät zwischen dem LAN und dem Internet.",
+   "Falsch: Ein PC ist ein Endgerät, das das Netz nutzt, und verbindet in dieser Topologie keine zwei Netze miteinander."
+  ],
+  "grund": ""
+ },
+ "M03-020": {
+  "blind": "BITV",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Die DSGVO schützt personenbezogene Daten und ist eine Verordnung zum Datenschutz, nicht zur Barrierefreiheit.",
+   "Richtig: Die Barrierefreie-Informationstechnik-Verordnung (BITV 2.0) regelt die barrierefreie Gestaltung von Informationstechnik.",
+   "Falsch: Die Preisangabenverordnung legt fest, wie Preise gegenüber Verbrauchern anzugeben sind, und betrifft keine Barrierefreiheit.",
+   "Falsch: Die Betriebssicherheitsverordnung regelt die sichere Verwendung von Arbeitsmitteln und nicht die Barrierefreiheit."
+  ],
+  "grund": ""
+ },
+ "M03-033": {
+  "blind": "10",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Bei Vollvermaschung gilt n(n-1)/2, also 5 mal 4 geteilt durch 2 und damit 10 Verbindungen.",
+   "Falsch: 20 ist 5 mal 4 und zählt jede Verbindung zweimal, weil die Halbierung der Formel n(n-1)/2 fehlt.",
+   "Falsch: 5 Verbindungen reichen nur für einen Ring, in dem nicht jeder Router jeden anderen direkt erreicht.",
+   "Falsch: 25 ist 5 mal 5 und zählt auch Verbindungen eines Routers zu sich selbst sowie jede Strecke doppelt."
+  ],
+  "grund": ""
+ },
+ "M03-034": {
+  "blind": "Nur die Geräte der 2. Etage verlieren die Verbindung",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Im Baum betrifft der Ausfall eines Knotens nur den darunterliegenden Zweig, hier also die 2. Etage.",
+   "Falsch: Die anderen Etagen hängen über eigene Switches am Kern-Switch und sind vom Ausfall in der 2. Etage nicht betroffen.",
+   "Falsch: Der Etagen-Switch ist nicht der Internetzugang, und die an ihm hängenden Geräte verlieren auch das interne Netz.",
+   "Falsch: Die Endgeräte sind nur mit ihrem Etagen-Switch verkabelt und haben keinen zweiten Weg zum Kern-Switch."
+  ],
+  "grund": ""
+ },
+ "M03-035": {
+  "blind": "Primär->verbindet die Gebäude eines Geländes; Tertiär->Etagenverteiler mit Anschlussdosen; Sekundär->Gebäudeverteiler mit Etagenverteilern",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-038": {
+  "blind": "Lücke 1: Stern; Lücke 2: Bus",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-041": {
+  "blind": "Patchkabel->Nur dieser Arbeitsplatz ist offline; Router->Das LAN arbeitet intern weiter, Internet fehlt; Drucker-NIC->Nur der Drucker ist nicht erreichbar; Switch ohne Strom->Kein Gerät im LAN erreicht ein anderes",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-044": {
+  "blind": "An das Standardgateway 192.168.10.1; die Ziel-IP-Adresse im Paket bleibt 192.168.20.5.",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Bei /24 liegen 192.168.10.x und 192.168.20.x in verschiedenen Netzen, die privaten Adressen ändern daran nichts.",
+   "Richtig: Das Ziel liegt außerhalb von 192.168.10.0/24, daher geht der Frame an die Gateway-MAC bei gleicher Ziel-IP.",
+   "Falsch: Der PC ersetzt nur die Ziel-MAC durch die des Gateways, die Ziel-IP-Adresse des Pakets bleibt unverändert.",
+   "Falsch: Ein Broadcast endet am Router und erreicht den Server im anderen Subnetz nicht; Unicast-Pakete gehen ans Gateway."
+  ],
+  "grund": ""
+ },
+ "M03-045": {
+  "blind": "Lücke1: eine gemeinsame Kollisionsdomäne; Lücke2: eine eigene Kollisionsdomäne; Lücke3: Router",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-046": {
+  "blind": "An 192.168.10.253, weil 10.20.0.0/16 der spezifischste passende Eintrag ist.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Das Präfix /16 passt auf 10.20.30.40 und ist länger als /8 und /0, also gilt dieser Eintrag.",
+   "Falsch: Die Reihenfolge der Einträge ist unerheblich, beim Routing gewinnt der längste passende Präfix.",
+   "Falsch: Die Standardroute greift nur, wenn kein spezifischerer Eintrag passt, auch bei privaten Zielen.",
+   "Falsch: 10.20.30.40 liegt nicht in 192.168.10.0/24 und ist damit nicht direkt an eth0 erreichbar."
+  ],
+  "grund": ""
+ },
+ "M03-048": {
+  "blind": "Ein Router oder Layer-3-Switch, der zwischen den beiden VLANs routet.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: VLANs sind getrennte Netze auf Schicht 2, Verkehr dazwischen muss auf Schicht 3 geroutet werden.",
+   "Falsch: VLANs trennen die Ports logisch, auch wenn alle Geräte am selben physischen Switch hängen.",
+   "Falsch: Ein zusätzlicher Switch arbeitet auf Schicht 2 und hebt die Trennung zwischen VLANs nicht auf.",
+   "Falsch: Ein Hub verbindet nur auf Schicht 1 und ersetzt kein Routing zwischen getrennten IP-Netzen."
+  ],
+  "grund": ""
+ },
+ "M03-052": {
+  "blind": "Switch",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-057": {
+  "blind": "Der Router trägt jede Verbindung mit ihrer Portnummer in die Übersetzungstabelle ein und ordnet die Antworten darüber dem richtigen PC zu.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: PAT merkt sich je Verbindung interne Adresse und Port und ordnet Antworten über den Port zu.",
+   "Falsch: MAC-Adressen gelten nur im lokalen Netz und werden nicht über Router hinweg aus dem Internet mitgeführt.",
+   "Falsch: Es gibt nur eine öffentliche Adresse, daher kann nicht jeder PC eine eigene öffentliche erhalten.",
+   "Falsch: Ein NAT-Router leitet jede Antwort gezielt an einen Host weiter und flutet sie nicht an alle PCs."
+  ],
+  "grund": ""
+ },
+ "M03-059": {
+  "blind": "Liegt sie über der Nutzungsdauer, holt die Investition ihre Kosten nicht wieder herein. | Je kürzer sie ist, desto geringer ist das Risiko, das eingesetzte Geld nicht zurückzuerhalten. | Sie ergibt sich aus den Investitionskosten geteilt durch die jährlichen Rückflüsse.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Bei gleichbleibenden Rückflüssen ist die Zeit gleich Investitionssumme geteilt durch Jahresrückfluss.",
+   "Richtig: Endet die Nutzung vor der Amortisation, ist das eingesetzte Kapital nicht vollständig zurückgeflossen.",
+   "Richtig: Bei kurzer Amortisationszeit ist das Kapital früh zurück, was das Verlustrisiko verringert.",
+   "Falsch: Die Amortisationsrechnung nennt nur die Rückflussdauer, nicht den Gewinn der gesamten Nutzungszeit.",
+   "Falsch: TCO ist eine Kostensumme in Euro, die Amortisationszeit dagegen eine Zeitspanne in Jahren."
+  ],
+  "grund": ""
+ },
+ "M03-060": {
+  "blind": "Nach der MAC-Adresse des Standardgateways 192.168.10.1, weil der Server in einem fremden Netz liegt.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: 10.0.5.8 liegt außerhalb von 192.168.10.0/24, daher geht der Frame zuerst an das Gateway.",
+   "Falsch: MAC-Adressen gelten nur im eigenen Netzsegment, der entfernte Server ist per ARP nicht erreichbar.",
+   "Falsch: Für fremde Netze geht der Frame per Unicast an das Gateway, nicht an die Broadcast-MAC-Adresse.",
+   "Falsch: DNS löst Namen in IP-Adressen auf und liefert keine MAC-Adressen für bereits bekannte IP-Ziele."
+  ],
+  "grund": ""
+ },
+ "M03-061": {
+  "blind": "Eine Portweiterleitung am Router, die Anfragen an Port 443 an den Server 192.168.1.20 weitergibt.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Eingehende Verbindungen haben keinen PAT-Eintrag, erst die Weiterleitung führt Port 443 zum Server.",
+   "Falsch: Es gibt nur eine öffentliche Adresse, die der Router nutzt, der Server kann keine weitere erhalten.",
+   "Falsch: ARP ordnet nur im LAN IP zu MAC zu und ändert nichts an der Übersetzung eingehender Anfragen.",
+   "Falsch: Eine Reservierung hält nur die interne Adresse fest und öffnet keinen Weg aus dem Internet."
+  ],
+  "grund": ""
+ },
+ "M03-063": {
+  "blind": "Auf dem Trunk tragen sie ein VLAN-Tag nach IEEE 802.1Q, zum PC gehen sie ungetaggt",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der Trunk kennzeichnet Frames mit 802.1Q, am Access-Port entfernt der Switch das Tag wieder.",
+   "Falsch: Es ist genau umgekehrt, der Access-Port liefert ungetaggt und der Trunk transportiert die Tags.",
+   "Falsch: Auf dem Trunk muss ein Tag die VLANs unterscheiden, IP-Adressen wertet ein Layer-2-Switch dafür nicht aus.",
+   "Falsch: Endgeräte an Access-Ports müssen ihr VLAN nicht kennen, die Zuordnung erfolgt am Switch-Port."
+  ],
+  "grund": ""
+ },
+ "M03-067": {
+  "blind": "PC an Port 3 und Server an Port 20 erreichen sich nur über einen Router oder Layer-3-Switch. | Die Frames zwischen den Access-Ports und den angeschlossenen Endgeräten tragen kein VLAN-Tag. | Der Switch bildet drei Broadcastdomänen; ein Broadcast von Port 3 erreicht nur die Ports 1–2 und 4–8.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Drei VLANs ergeben drei Broadcastdomänen, der Broadcast bleibt in VLAN 10 auf den Ports 1 bis 8.",
+   "Falsch: Der Switch leitet Frames nur innerhalb eines VLANs weiter, auch wenn er die MAC-Adresse kennt.",
+   "Richtig: Port 3 liegt in VLAN 10 und Port 20 in VLAN 30, dazwischen ist Routing auf Schicht 3 nötig.",
+   "Falsch: Beim Switch ist jeder Port eine eigene Kollisionsdomäne, VLANs bilden Broadcastdomänen.",
+   "Richtig: An Access-Ports werden Frames ungetaggt übertragen, die VLAN-Zuordnung bleibt im Switch."
+  ],
+  "grund": ""
+ },
+ "M03-068": {
+  "blind": "Ein Access-Port gehört zu genau einem VLAN und überträgt nur dessen Frames; beide Enden des Kabels müssen als Trunk-Port mit VLAN-Tag für VLAN 10 und 20 eingerichtet werden.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Ein Access-Port führt nur ein VLAN; erst ein beidseitiger Trunk mit Tags transportiert VLAN 10 und VLAN 20 über das Kabel.",
+   "Falsch: Die Rechner und der Server liegen in VLAN 20; das Problem besteht auf Schicht 2, ein weiteres Gateway am Switch ändert daran nichts.",
+   "Falsch: Fluten unbekannter Ziele bleibt immer innerhalb des VLANs; das Lernen einer MAC-Adresse öffnet keinen Port eines anderen VLANs.",
+   "Falsch: Ein Access-Port in VLAN 20 überträgt nur VLAN 20; VLAN 10 ginge dann nicht mehr über das Kabel zu Switch 2."
+  ],
+  "grund": ""
+ },
+ "M03-069": {
+  "blind": "172.16.5.200 an 10.0.0.4, weil der /25-Eintrag diese Adresse enthält; 172.16.5.50 an 10.0.0.3, weil sie nicht im /25-Netz, aber im /24-Netz liegt.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Longest Prefix Match wählt für .200 das /25-Netz und für .50 das /24-Netz, weil .50 außerhalb von .128 bis .255 liegt.",
+   "Falsch: Der Router prüft alle passenden Einträge und nimmt den längsten Präfix, für 172.16.5.200 also den /25-Eintrag.",
+   "Falsch: Für .50 passt noch 172.16.5.0/24 und geht der Standardroute vor.",
+   "Falsch: Die Reihenfolge in der Tabelle entscheidet nicht; der /16-Eintrag verliert gegen die genaueren Einträge mit längerem Präfix."
+  ],
+  "grund": ""
+ },
+ "M03-070": {
+  "blind": "Den Drucker erreicht der PC direkt, weil 192.168.10.140 im eigenen Netz 192.168.10.128/25 liegt; ins Internet kommt er nicht, weil das Standardgateway außerhalb dieses Netzes liegt.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: PC und Drucker liegen in 192.168.10.128/25, das Gateway .1 liegt in 192.168.10.0/25 und ist damit nicht direkt erreichbar.",
+   "Falsch: Die Maske bestimmt auch am PC, was lokal ist; mit 255.255.255.128 liegt 192.168.10.1 in einem anderen Teilnetz.",
+   "Falsch: Der PC kann weiterhin Frames senden; Ziele in seinem Netz 192.168.10.128/25 wie der Drucker sind direkt erreichbar.",
+   "Falsch: Der Drucker .140 liegt wie der PC .130 im Netz .128/25 und wird direkt erreicht; das Gateway .1 liegt dagegen außerhalb."
+  ],
+  "grund": ""
+ },
+ "M03-071": {
+  "blind": "Ein Router oder Layer-3-Switch, der die drei VLANs verbindet, denn Geräte verschiedener VLANs erreichen sich nur über die Weiterleitung nach IP-Adresse.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Zwischen VLANs muss auf Schicht 3 geroutet werden; das leistet ein Router oder Layer-3-Switch, die Broadcastdomänen bleiben getrennt.",
+   "Falsch: Ein Layer-2-Switch leitet Frames nur innerhalb eines VLANs weiter, auch ein zweiter Switch verbindet die VLANs nicht.",
+   "Falsch: Eine Firewall-Regel erlaubt nur Verkehr, sie leitet keine Pakete zwischen getrennten VLANs weiter.",
+   "Falsch: Ein reiner Layer-2-Switch routet nicht; ein dort eingetragenes Gateway dient nur seiner eigenen Verwaltung."
+  ],
+  "grund": ""
+ },
+ "M03-072": {
+  "blind": "(1) nur Port 1, weil A bekannt ist; (2) nur Port 3, weil C durch Frame (1) gelernt wurde; (3) Ports 1, 2 und 3, weil E unbekannt ist und der Eingangsport 4 ausgelassen wird.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: A und C sind zum jeweiligen Zeitpunkt gelernt, E ist unbekannt und wird an alle Ports außer dem Eingangsport 4 geflutet.",
+   "Falsch: Für Frame (1) zählt die Zieladresse MAC-A, die an Port 1 gelernt ist; dass C Absender ist, führt nicht zum Fluten.",
+   "Falsch: Der Switch lernt die Absenderadresse schon beim ersten Frame, C ist also seit Frame (1) an Port 3 bekannt.",
+   "Falsch: Ein Switch verwirft Frames an unbekannte Zieladressen nicht, sondern flutet sie an alle Ports außer dem Eingangsport."
+  ],
+  "grund": ""
+ },
+ "M03-073": {
+  "blind": "Vor dem Absenden fragt der PC per ARP-Request als Broadcast nach der MAC-Adresse zur IP-Adresse 192.168.10.1. | Die Ziel-IP-Adresse im Paket bleibt 192.168.20.5, die Adresse des Servers. | Die Ziel-MAC-Adresse im Frame ist MAC-R, die Adresse des Standardgateways.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Das Ziel liegt in einem fremden Netz, daher ermittelt der PC per ARP-Broadcast die MAC-Adresse seines Gateways 192.168.10.1.",
+   "Falsch: ARP-Broadcasts gehen nicht über Router; für ein fremdes Netz fragt der PC nach der MAC-Adresse des Gateways.",
+   "Richtig: Der Frame geht im lokalen Netz an den Router, deshalb steht MAC-R als Ziel-MAC-Adresse darin.",
+   "Falsch: Die Ziel-IP-Adresse bleibt die des Servers; an den Router wird nur der Frame auf Schicht 2 adressiert.",
+   "Richtig: Die IP-Adressen bleiben beim Routing ohne NAT von Ende zu Ende gleich, Ziel ist also 192.168.20.5."
+  ],
+  "grund": ""
+ },
+ "M03-074": {
+  "blind": "Gerät B mit 1.198,04 EUR gegenüber 1.292,92 EUR bei Gerät A, weil über die Nutzungsdauer die geringeren Stromkosten und der Restwert den höheren Kaufpreis mehr als ausgleichen.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: B kostet 940 + 183,04 + 150 + 25 - 100 = 1.198,04 EUR, A dagegen 780 + 337,92 + 150 + 25 = 1.292,92 EUR.",
+   "Falsch: Restwert und Entsorgung gehören zur TCO, denn sie fallen innerhalb des Lebenszyklus der Geräte an.",
+   "Falsch: Der Kaufpreis allein entscheidet nicht; der höhere Verbrauch und der fehlende Restwert machen Gerät A über 5 Jahre teurer.",
+   "Falsch: Die Entsorgung gehört zu den Gesamtkosten; ohne sie stimmt zwar die Rangfolge, aber nicht die Höhe der TCO."
+  ],
+  "grund": ""
+ },
+ "M03-075": {
+  "blind": "Der jährliche Rückfluss beträgt 18.000,00 EUR; die Amortisationszeit liegt bei 2 Jahren, also 24 Monaten. | Verkürzte sich die Amortisationszeit durch höhere Einsparungen auf 18 Monate, sänke das Risiko, weil weniger von unsicheren Zukunftszahlen abhängt. | Die Amortisationszeit liegt unter der Nutzungsdauer von 4 Jahren; die Software hat sich vor ihrem Ersatz bezahlt gemacht.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: 21.000 minus 3.000 ergibt 18.000 EUR Rückfluss, 36.000 geteilt durch 18.000 sind 2 Jahre.",
+   "Falsch: Von der Einsparung müssen erst die 3.000 EUR Mehrkosten abgezogen werden, sonst ist der Rückfluss zu hoch angesetzt.",
+   "Richtig: Die Amortisation nach 2 Jahren liegt innerhalb der Nutzungsdauer von 4 Jahren, die Investition ist vorher zurückgeflossen.",
+   "Falsch: Die Amortisationszeit sagt nur, wann das Geld zurück ist, nicht wie hoch Gewinn oder Rentabilität am Ende sind.",
+   "Richtig: Je kürzer die Amortisationszeit, desto früher ist das Kapital zurück und desto weniger zählen unsichere Prognosen."
+  ],
+  "grund": ""
+ },
+ "M03-076": {
+  "blind": "Kauf (14.400,00 EUR), Operating-Leasing L1 (15.840,00 EUR), Finanzierungsleasing L2 (17.280,00 EUR); beim Leasing zählen Raten und verbleibende Betriebskosten, beim Kauf mindert der Restwert die Kosten.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Kauf 12.000 + 5.400 - 3.000 = 14.400 EUR, L1 14.040 + 1.800 = 15.840 EUR, L2 11.880 + 5.400 = 17.280 EUR.",
+   "Falsch: Betriebskosten und Restwert gehören zum Vergleich der Gesamtkosten, Raten und Kaufpreis allein genügen nicht.",
+   "Falsch: Die Stromkosten von 600 EUR im Jahr zahlt das Möbelhaus auch bei L1 selbst, sie kommen zu den Raten hinzu.",
+   "Falsch: Der Restwert von 3.000 EUR steht dem Käufer zu und mindert die Kosten des Kaufs auf 14.400 EUR."
+  ],
+  "grund": ""
+ },
+ "M03-077": {
+  "blind": "Empfang: All-in-One-Rechner, weil Rechner und Bildschirm in einem Gehäuse Platz sparen und nur Strom- und Netzwerkkabel nötig sind. | Schulungsraum: Thin Client, weil er nur das Bild anzeigt, zentral verwaltet wird und keine Daten auf dem Gerät hält. | Konstruktion: Desktop-Rechner, weil er sich gut aufrüsten und reparieren lässt und viel Leistung am Arbeitsplatz bietet.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Ein All-in-One vereint Rechner und Bildschirm, das spart am Empfang Platz und Kabel.",
+   "Richtig: Ein Desktop bietet Platz und Kühlung für starke Komponenten und lässt sich gut nachrüsten und reparieren.",
+   "Richtig: Ein Thin Client zeigt die Sitzung des Terminalservers an, speichert keine Nutzdaten und ist zentral verwaltbar.",
+   "Falsch: All-in-One-Geräte lassen sich wegen des kompakten Gehäuses nur eingeschränkt nachrüsten.",
+   "Falsch: Beim Terminalserver laufen die Programme zentral und es sollen keine Daten lokal liegen, ein Desktop mit lokaler Haltung widerspricht dem."
+  ],
+  "grund": ""
+ },
+ "M03-078": {
+  "blind": "Nach rund 14 Monaten: Netzteil A nimmt rund 529 Watt auf, Netzteil B 500 Watt; die Differenz von rund 29 Watt kostet im Jahr etwa 77 EUR Strom.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: 450/0,85 minus 450/0,90 ergibt rund 29,4 W, also etwa 77 EUR im Jahr und damit rund 14 Monate Amortisation.",
+   "Falsch: Die 5 Prozentpunkte auf die Ausgangsleistung zu beziehen unterschätzt die Differenz; maßgeblich ist Ausgang geteilt durch Wirkungsgrad.",
+   "Falsch: Wirkungsgrade darf man nicht als Differenz auf eine Eingangsleistung anwenden; jedes Netzteil hat seine eigene Aufnahme.",
+   "Falsch: Eine gleich große Kühlersparnis ist in der Aufgabe nicht vorgegeben, das Verdoppeln der Differenz ist frei erfunden."
+  ],
+  "grund": ""
+ },
+ "M03-082": {
+  "blind": "28 Verbindungen (8 × 7 ÷ 2), also 42.000 EUR im Jahr. Eine Teilvermaschung mit Ersatzwegen nur für die wichtigen Knoten spart Leitungen, weil nicht jeder Standort zu jedem anderen eine Direktleitung braucht.",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: 8 mal 7 zählt jede Verbindung doppelt, denn eine Leitung verbindet beide Standorte gleichzeitig.",
+   "Falsch: n mal (n plus 1) durch 2 ist die falsche Formel, und eine Teilvermaschung ist sehr wohl möglich.",
+   "Falsch: Eine Leitung je Standort zu einem zentralen Knoten beschreibt einen Stern, nicht die Vollvermaschung.",
+   "Richtig: Acht Knoten brauchen 8 mal 7 durch 2 gleich 28 Leitungen, das sind 42.000 EUR im Jahr."
+  ],
+  "grund": ""
+ },
+ "M03-083": {
+  "blind": "Ein zweiter Kern-Switch mit redundanten Leitungen zu den Etagen-Switches würde den Single Point of Failure an der Wurzel beseitigen. | Fällt der Kern-Switch aus, erreicht kein Arbeitsplatz mehr den Server, und die Etagen können einander nicht mehr erreichen. | Fällt das Patchkabel eines einzelnen Arbeitsplatzes aus, ist nur dieser eine Arbeitsplatz betroffen. | Fällt der Etagen-Switch der 2. Etage aus, sind die 24 Arbeitsplätze dieser Etage getrennt; die Etagen 1 und 3 erreichen weiter den Server.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Nur die am ausgefallenen Switch angeschlossenen Geräte sind getrennt, die anderen Zweige arbeiten weiter.",
+   "Richtig: Der Kern-Switch ist die einzige Verbindung zwischen den Etagen und zum Server, sein Ausfall trennt beides.",
+   "Richtig: Ein Patchkabel verbindet nur einen Arbeitsplatz mit dem Switch, sein Ausfall trifft daher nur diesen.",
+   "Falsch: Die anderen Etagen hängen direkt am Kern-Switch und laufen nicht über den Switch der 2. Etage.",
+   "Falsch: Zwischen den Etagen-Switches gibt es keine Leitung, also kann kein Ersatzweg geschaltet werden.",
+   "Richtig: Mit eigenen Leitungen auch zum Server übernimmt der zweite Kern-Switch die Aufgabe des ersten."
+  ],
+  "grund": ""
+ },
+ "M03-084": {
+  "blind": "Vorher war das Netz physisch ein Stern und logisch ein Bus, weil der Hub jedes Signal an alle Ports weitergibt. Nachher bleibt es physisch ein Stern, und die Rechner teilen sich kein Medium mehr, weil der Switch Frames gezielt weiterleitet.",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Die Rechner hängen schon vorher mit eigenen Kabeln sternförmig am Hub, physisch liegt also kein Bus vor.",
+   "Falsch: Ein Switch verbindet die Rechner nicht direkt miteinander, die Verkabelung bleibt ein Stern und wird kein Mesh.",
+   "Falsch: Hub und Switch unterscheiden sich gerade in der Weiterleitung, deshalb ist das Netz am Hub logisch ein Bus.",
+   "Richtig: Der Hub verteilt jedes Signal an alle Ports, der Switch leitet Frames gezielt weiter; die Verkabelung bleibt ein Stern."
+  ],
+  "grund": ""
+ },
+ "M03-085": {
+  "blind": "Die Verbindung zwischen den drei Etagen im Verwaltungsgebäude ist der Sekundärbereich, auch Steigbereich genannt, und läuft über den Gebäudeverteiler. | Die Strecke vom Etagenverteiler bis zur Anschlussdose am Arbeitsplatz gehört zum Tertiärbereich. | Die Strecke zwischen Lagerhalle und Verwaltungsgebäude gehört zum Primärbereich; sie geht vom Standortverteiler aus und wird in der Regel mit Glasfaser verlegt.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Die Strecke zwischen Gebäuden ist der Primärbereich ab Standortverteiler, meist in Glasfaser ausgeführt.",
+   "Richtig: Die Verkabelung zwischen Gebäudeverteiler und Etagenverteilern ist der Sekundär- oder Steigbereich.",
+   "Richtig: Vom Etagenverteiler bis zur Anschlussdose reicht die horizontale Verkabelung, also der Tertiärbereich.",
+   "Falsch: Ein Patchpanel ist ein passives Anschlussfeld und trifft keine Entscheidung über den Datenweg.",
+   "Falsch: Die Verkabelung zwischen Gebäuden ist der Primärbereich und umfasst gerade die längsten Strecken.",
+   "Falsch: Der Primärbereich verbindet Gebäude untereinander, die Etagen eines Gebäudes gehören zum Sekundärbereich."
+  ],
+  "grund": ""
+ },
+ "M03-086": {
+  "blind": "Die Maßnahmen lohnen sich, denn der Ausfallschaden beträgt 30 × 3 h × 45 EUR = 4.050 EUR je Ausfall, 8.100 EUR im Jahr, gegen einmalig 1.050 EUR. Der zweite Switch steht als Ersatz bereit und verkürzt den Ausfall, die USV überbrückt den Stromausfall.",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Es fallen 30 Mitarbeiter gleichzeitig aus, der Schaden je Ausfall ist also 4.050 EUR statt 135 EUR.",
+   "Falsch: Ein Router verbindet Netze und ersetzt nicht den Switch, der die Rechner innerhalb des LAN verbindet.",
+   "Falsch: Zweite Patchkabel führen wieder zum selben ausgefallenen Switch und schaffen keinen unabhängigen Weg.",
+   "Richtig: 30 mal 3 h mal 45 EUR ergibt 4.050 EUR je Ausfall, das übersteigt die einmaligen 1.050 EUR deutlich."
+  ],
+  "grund": ""
+ },
+ "M03-087": {
+  "blind": "Im einfachen Ring ist das Netz nach dem Kabelbruch unterbrochen, weil die Daten nur in eine Richtung laufen. Ein zweiter Ring in Gegenrichtung, also ein Doppelring, leitet den Verkehr an der Bruchstelle um, sodass alle Gebäude erreichbar bleiben.",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Ein einfacher Ring hat in Senderichtung nur einen Weg und ist nicht vermascht wie ein Mesh.",
+   "Falsch: Ein durchtrennter Bus zerfällt in zwei getrennte Teile, und die offenen Enden stören zusätzlich die Signale.",
+   "Richtig: Der gegenläufige zweite Ring erlaubt das Umlenken an der Bruchstelle, sodass alle vier Gebäude erreichbar bleiben.",
+   "Falsch: In einem einfachen gerichteten Ring unterbricht der Bruch den Umlauf, und ein Doppelring hilft auch bei Kabelbruch."
+  ],
+  "grund": ""
+ },
+ "M03-088": {
+  "blind": "Auf Schicht 4 (Transport), weil die Schichten 1 bis 3 durch LED, Konfiguration und ping belegt sind und nur der TCP-Port 443 nicht erreichbar ist.",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Link-LED und beantworteter ping belegen, dass Kabel und Stecker die Bits übertragen.",
+   "Falsch: Der ping auf 10.1.1.20 wird beantwortet, die Vermittlung zum Server funktioniert also.",
+   "Richtig: Die unteren Schichten sind nachgewiesen, nur die TCP-Verbindung auf Port 443 kommt nicht zustande.",
+   "Falsch: Ein Zertifikat wird erst nach dem TCP-Aufbau geprüft, der auf Port 443 schon scheitert."
+  ],
+  "grund": ""
+ }
+}

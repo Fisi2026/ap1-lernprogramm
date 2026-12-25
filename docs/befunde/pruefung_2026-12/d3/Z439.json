@@ -1,0 +1,332 @@
+{
+ "M07-052": {
+  "blind": "Erfolg schulden Werkvertrag und auch Kaufvertrag (mangelfreie Sache); Abnahme und Fälligkeit mit Abnahme gehören zum Werkvertrag; bloßes Tätigwerden ist Dienstvertrag; Haftung nach § 437 ist Kaufvertrag.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-053": {
+  "blind": "Es ist eine Schlechtleistung (Sachmangel: 16 statt 32 GB); der Auftraggeber muss zuerst Nacherfüllung verlangen und dem Auftragnehmer Gelegenheit zum Nachrüsten geben.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-101": {
+  "blind": "0,5 % von 720 h sind 3,6 h, also 3 Stunden 36 Minuten erlaubte Ausfallzeit.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Bei 99,5 % Verfügbarkeit bleiben 0,5 % Ausfall, also 720 × 0,005 = 3,6 Stunden oder 3 Stunden 36 Minuten.",
+   "Falsch: 7 Stunden 12 Minuten sind 1 % von 720 Stunden und entsprächen nur einer Verfügbarkeit von 99,0 %.",
+   "Falsch: 1 Stunde 48 Minuten sind 0,25 % von 720 Stunden und entsprächen einer strengeren Verfügbarkeit von 99,75 %.",
+   "Falsch: 5 Stunden wären rund 0,69 % von 720 Stunden; die Verfügbarkeit läge dann nur bei etwa 99,31 %."
+  ]
+ },
+ "M07-102": {
+  "blind": "Maximal 43,2 Minuten Ausfall, gerechnet 720 × 60 × 0,001.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-103": {
+  "blind": "15 × 500 EUR = 7.500 EUR, gedeckelt auf 5 % von 100.000 EUR, also 5.000 EUR.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: 15 Werktage zu je 500 EUR ergäben 7.500 EUR, die Obergrenze von 5 % begrenzt die Strafe jedoch auf 5.000 EUR.",
+   "Falsch: 500 EUR ist nur die Strafe für einen einzigen Werktag Verzug, nämlich 0,5 % von 100.000 EUR.",
+   "Falsch: 7.500 EUR ist der rechnerische Wert für 15 Werktage, übersieht aber die vereinbarte Obergrenze von 5.000 EUR.",
+   "Falsch: 375 EUR entsteht durch keine korrekte Anwendung der Klausel; allein ein Verzugstag kostet bereits 500 EUR."
+  ]
+ },
+ "M07-107": {
+  "blind": "Durch den Vorbehalt bleiben die Mängelrechte für den notierten Mangel trotz Abnahme erhalten (§ 640 Abs. 3 BGB).",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Der erklärte Vorbehalt erhält nach § 640 Abs. 3 BGB die Rechte wegen dieses Mangels, wobei deren jeweilige Voraussetzungen weiterhin gelten.",
+   "Falsch: Rechte gehen nur bei vorbehaltloser Abnahme trotz Kenntnis verloren; hier wurde der Mangel ausdrücklich im Protokoll vorbehalten.",
+   "Falsch: Der Vorbehalt schließt die Nachbesserung nicht aus; sie ist vielmehr der vorrangige Anspruch, bevor gemindert werden kann.",
+   "Falsch: Ein bei der Abnahme erklärter Vorbehalt ist gerade rechtlich wirksam und verhindert, dass die Rechte wegen des bekannten Mangels verloren gehen."
+  ]
+ },
+ "M07-110": {
+  "blind": "Handlungsvollmacht: einfache bzw. gewöhnliche Geschäfte; Prokura: umfassende Vollmacht nach §§ 48 ff. HGB; Einzelvollmacht: ein einzelnes bestimmtes Geschäft.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-111": {
+  "blind": "Erwartet wird Zielkonkurrenz, weil mehr Serverleistung meist mehr Energie kostet; zwingend ist das aber nicht.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Mehr Leistung für rechenintensive Anwendungen erhöht üblicherweise den Strombedarf und erschwert damit die angestrebte Senkung um 20 %.",
+   "Falsch: Mehr Rechenleistung senkt den Verbrauch nicht von selbst; eine gegenseitige Unterstützung bräuchte zusätzliche Angaben wie effizientere Hardware.",
+   "Falsch: Serverleistung und Energieverbrauch der IT hängen technisch zusammen, sodass die beiden Ziele sich in der Regel beeinflussen.",
+   "Falsch: Keines der beiden Ziele setzt voraus, dass das andere vorher erreicht ist; eine solche Reihenfolge nennt der Fall nicht."
+  ]
+ },
+ "M07-114": {
+  "blind": "Es ist Cross-Selling: Dem Netzwerkkunden wird zusätzlich eine andere, ergänzende Sicherheitsleistung angeboten.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Cross-Selling bietet Bestandskunden ergänzende andere Leistungen an, hier Sicherheitsleistungen zusätzlich zum abgeschlossenen Netzwerkprojekt.",
+   "Falsch: Up-Selling wäre eine größere oder höherwertige Variante der gekauften Leistung, etwa leistungsstärkere Switches anstelle der bisherigen.",
+   "Falsch: Ein Wartungsvertrag regelt die laufende Betreuung des Netzwerks, ein Audit mit WAF-Einführung ist dagegen eine neue Projektleistung.",
+   "Falsch: Kundenbindung kann ein Nebeneffekt sein, doch der Fall nennt weder eine Wechselabsicht noch Maßnahmen gegen eine Abwanderung."
+  ]
+ },
+ "M07-118": {
+  "blind": "Rücktritt nach erfolgloser Nachfrist, dazu 4 × 500 = 2.000 EUR Vertragsstrafe (unter der Deckelung von 4.000 EUR) und Schadensersatz bei Verschulden.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Nach erfolgloser Frist ist Rücktritt möglich; vier Wochen ergeben 2.000 EUR Strafe, Schadensersatz setzt Verschulden voraus und wird verrechnet.",
+   "Falsch: Die Deckelung von 5 % begrenzt nur die Höhe der Vertragsstrafe und schließt das gesetzliche Rücktrittsrecht nach erfolgloser Nachfrist nicht aus.",
+   "Falsch: Eine bloße Erklärung des Kunden lässt eine bereits verwirkte Vertragsstrafe nicht automatisch rückwirkend entfallen, und weitere Rechte bestehen ebenfalls.",
+   "Falsch: Eine gesetzliche oder allgemein branchenübliche Toleranz von sechs Wochen gibt es nicht; maßgeblich ist die vereinbarte Lieferfrist."
+  ]
+ },
+ "M07-201": {
+  "blind": "Die widerspruchslose produktive Nutzung kann als konkludente (stillschweigende) Abnahme gelten, mit der die Verjährungsfrist für Mängelansprüche beginnt.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Wer das Werk ohne Rüge produktiv nutzt, billigt es nach angemessener Prüfzeit durch schlüssiges Verhalten; damit beginnt die Verjährungsfrist für Mängelansprüche.",
+   "Falsch: Eine Abnahme braucht keine besondere Form; sie kann auch durch schlüssiges Verhalten oder durch Ablauf einer gesetzten Frist eintreten.",
+   "Falsch: Der Auftragnehmer kann nach Fertigstellung eine angemessene Frist zur Abnahme setzen; verstreicht sie ohne Verweigerung mit Mangelangabe, gilt das Werk als abgenommen.",
+   "Falsch: Tägliche produktive Nutzung spricht gerade für eine Billigung der Leistung; eine Ablehnung oder automatische Rückabwicklung des Vertrags folgt daraus keinesfalls."
+  ]
+ },
+ "M07-202": {
+  "blind": "Mit der Abnahme beginnt die Verjährungsfrist für Mängelansprüche, und die Vergütungsansprüche werden fällig.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-203": {
+  "blind": "Zuerst informieren (Kick-off), dann mit einer Testgruppe pilotieren, danach schulen und ausrollen und zuletzt Feedback und Lessons Learned auswerten.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Frühe Information schafft Akzeptanz, der Pilot deckt Probleme im Kleinen auf, danach folgen Schulung mit Rollout und abschließend die Auswertung.",
+   "Falsch: Eine Schulung erst nach den Störungsmeldungen kommt zu spät; die Beschäftigten müssen die Software bedienen können, bevor sie damit arbeiten.",
+   "Falsch: Ohne Information und Pilotphase treffen Fehler sofort die ganze Belegschaft, was den Betrieb stört und die Akzeptanz der Software gefährdet.",
+   "Falsch: Vor dem Rollout fehlen Erfahrungen aus der Nutzung, und Kick-off, Pilot und Schulung in einem Schritt nehmen dem Pilot seinen Zweck."
+  ]
+ },
+ "M07-204": {
+  "blind": "Promotor als überzeugten Multiplikator einsetzen, Skeptiker mit Evidenz und Tests gewinnen, Bremser mit Verständnis und Sicherheit ansprechen, mit dem Widerständler Einzelgespräche führen.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-205": {
+  "blind": "Das Switch-Upgrade ist Up-Selling (höherwertige Variante), die Backup-Lösung ist Cross-Selling (ergänzendes Angebot).",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Schnellere Switches sind eine höherwertige Ausführung der vorhandenen Technik, die Backup-Lösung ergänzt das Netzwerk um eine zusätzliche Leistung.",
+   "Falsch: Die Zuordnung ist vertauscht, denn das Switch-Upgrade ist die höherwertige Variante und die Backup-Lösung das ergänzende Produkt.",
+   "Falsch: Die bestehende Kundenbeziehung nutzen beide Strategien; Up-Selling verlangt eine höherwertige Variante, was auf die Backup-Lösung nicht zutrifft.",
+   "Falsch: Über den Auftrag hinaus gehen beide, doch bessere Switches ersetzen Vorhandenes durch Höherwertiges und sind deshalb kein ergänzendes Zusatzprodukt."
+  ]
+ },
+ "M07-210": {
+  "blind": "Zutreffend sind Minderung nach erfolgloser Nacherfüllung, Rücktritt bei nicht unerheblichem Mangel und der Anspruch auf Nacherfüllung.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die Nacherfüllung ist das vorrangige Recht; der Auftragnehmer erhält Gelegenheit, den Mangel zu beseitigen oder die Leistung neu zu erbringen.",
+   "Richtig: Bleibt die Nacherfüllung trotz Frist erfolglos, darf der Auftraggeber durch Erklärung die Vergütung im Verhältnis zum Minderwert herabsetzen.",
+   "Richtig: Bei einem nicht nur unerheblichen Mangel ist der Rücktritt möglich, regelmäßig erst nachdem eine Frist zur Nacherfüllung erfolglos abgelaufen ist.",
+   "Falsch: Sofort kürzen geht nicht; die Minderung setzt in der Regel eine erfolglose Frist zur Nacherfüllung voraus.",
+   "Falsch: Schadensersatz statt der Leistung verlangt grundsätzlich eine Fristsetzung und ersetzt nur den entstandenen Schaden, nicht pauschal den gesamten Auftragswert."
+  ]
+ },
+ "M07-213": {
+  "blind": "Es liegt Nicht-Leistung (bei Fälligkeit Lieferverzug) vor, weil gar nichts erbracht wurde, während bei einer Minderlieferung ein Teil geliefert wird.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Bis zum Fälligkeitstag wurde keine Lizenz bereitgestellt, also fehlt die gesamte Leistung, während bei einer Minderlieferung ein Teil ankommt.",
+   "Falsch: Eine Minderlieferung setzt voraus, dass überhaupt ein Teil geliefert wurde; bei null Stück fehlt die Leistung insgesamt.",
+   "Falsch: Schlechtleistung bedeutet, dass mangelhaft geleistet wurde; ohne jede Lieferung gibt es noch nichts, dessen Qualität zu beanstanden wäre.",
+   "Falsch: Eine Falschlieferung liegt vor, wenn etwas anderes als das Bestellte geliefert wird; hier wurde jedoch gar nichts geliefert."
+  ]
+ },
+ "M07-216": {
+  "blind": "Die Vorgabe zum deutschen Rechenzentrum ist am ehesten eine technische Voraussetzung an den Betrieb der Lösung (rechtlich bzw. datenschutzlich motiviert).",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die Vorgabe legt eine Bedingung für den Betrieb der Lösung fest, die bei Architektur und Auswahl des Rechenzentrums eingehalten werden muss.",
+   "Falsch: Erfüllungsort ist der Ort, an dem der Schuldner seine Leistung zu erbringen hat; der Standort der Server legt diesen nicht fest.",
+   "Falsch: Der Satz nennt weder ein Datum noch eine Frist für die Inbetriebnahme, sondern ausschließlich den Ort, an dem die Lösung laufen soll.",
+   "Falsch: Der Kunde nennt keinen Geldbetrag und keine Kostengrenze; mögliche Mehrkosten eines deutschen Standorts machen die Anforderung nicht zur Budgetvorgabe."
+  ]
+ },
+ "M07-218": {
+  "blind": "Wahr sind die Aussagen zur Anwenderdokumentation, zur Systemdokumentation und zur Schlüsselperson je Standort; falsch sind Protokoll als Ersatz der Schulungsunterlage und größere Online-Gruppen.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-219": {
+  "blind": "Unterschrift und beste Beweisbarkeit gehören zur ausdrücklichen, schlüssiges Verhalten zur konkludenten, Fristablauf und Verweigerung mit Mangelangabe zur fiktiven Abnahme.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-220": {
+  "blind": "Zeile 4 ist falsch: Wer einen Mangel bei der Abnahme kennt und sich die Rechte nicht vorbehält, verliert beim Werkvertrag Nacherfüllung, Selbstvornahme, Rücktritt und Minderung (§ 640 Abs. 3 BGB).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-221": {
+  "blind": "Zeile 4 ist falsch: Auch online ist die Gruppengröße didaktisch begrenzt, weil bei 30 Personen Üben, Rückfragen und Betreuung am System kaum möglich sind.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-222": {
+  "blind": "Offene, aktive Ablehnung entspricht dem Typ Widerständler; angezeigt ist das Einzelgespräch, um Gründe zu klären und Unterstützung anzubieten.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-223": {
+  "blind": "Abnahme unter Vorbehalt mit Vermerk des fehlenden Monitors und Nachbesserungsfrist; ohne Vorbehalt verliert die Kanzlei für diesen bekannten Mangel Nacherfüllung, Selbstvornahme, Minderung und Rücktritt.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-227": {
+  "blind": "Die Ursache ist die persönliche Historie; es helfen Vertrauen durch offene Kommunikation und frühe Erfolge; die Kollegin hat eine Wissenslücke.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-230": {
+  "blind": "Die Aussage ist falsch: Eine Garantie ist eine freiwillige Zusage und tritt neben die gesetzliche Gewährleistung des Verkäufers, sie ersetzt diese nicht.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die Garantie ist eine freiwillige Zusatzleistung, die die gesetzliche Gewährleistung von grundsätzlich zwei Jahren weder ersetzt noch verkürzen darf.",
+   "Falsch: Eine Herstellergarantie ersetzt die gesetzliche Gewährleistung nie, sondern begründet zusätzliche Ansprüche gegen den Garantiegeber neben den Rechten gegenüber dem Verkäufer.",
+   "Falsch: Die Gewährleistung folgt unmittelbar aus dem Gesetz und gilt auch ohne jede Vertragsklausel; beim Verbrauchsgüterkauf kann sie nicht einfach ausgeschlossen werden.",
+   "Falsch: Die gesetzliche Gewährleistung schuldet der Verkäufer als Vertragspartner, also der Händler; der Hersteller haftet nur aus einer eigenen Garantiezusage."
+  ]
+ },
+ "M07-233": {
+  "blind": "Zuerst die Störungsmeldungen auswerten und den Fehlertyp bestimmen (Bedienfehler, Softwaremangel oder unzureichende Einweisung), bevor über Nachschulung oder Nachbesserung entschieden wird.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Erst die Auswertung zeigt, ob Bedienfehler, Softwarefehler oder Konfigurationsprobleme vorliegen, und davon hängen Kostentragung und passende Maßnahme ab.",
+   "Falsch: Eine sofortige kostenlose Nachschulung verschenkt Leistung, ohne zu wissen, ob Bedienfehler, Softwaremangel oder andere Ursachen hinter den Meldungen stecken.",
+   "Falsch: Die Pauschalaussage trifft nicht zu, denn eine vertraglich geschuldete Einweisung kann selbst mangelhaft sein; zudem fehlt hier noch jede Ursachenprüfung.",
+   "Falsch: Ob die Software überhaupt mangelhaft ist, steht noch nicht fest; eine Nachbesserung ohne Analyse setzt eine ungeprüfte Ursache voraus."
+  ]
+ },
+ "M07-237": {
+  "blind": "Die monatliche Betreuung mit Monitoring, Patches und zugesicherter Reaktionszeit ist ein Servicevertrag mit SLA.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Wiederkehrende Betreuung mit Monitoring, Patchmanagement und zugesicherter Reaktionszeit ist eine Dauerleistung mit messbaren Servicezusagen, also ein Servicevertrag mit SLA.",
+   "Falsch: Die kostenlose Mangelbeseitigung ist Nacherfüllung aus dem bestehenden Vertrag und damit Pflicht des Auftragnehmers, kein neuer vergüteter Auftrag.",
+   "Falsch: Schlussrechnung, Abnahmeprotokoll und Dokumentation gehören zum Abschluss des bereits erteilten Projekts und begründen keinen neuen Auftrag mit laufender Leistung.",
+   "Falsch: Der einmalige Verkauf samt Einbau einer Firewall kann ein Folgeauftrag sein, ist aber kein Dauerschuldverhältnis mit vereinbarten Servicelevels."
+  ]
+ },
+ "M07-301": {
+  "blind": "Es ist ein Kaufvertrag (§ 433 BGB): Sachen werden gegen Geld übergeben und übereignet, mit zwei Jahren Gewährleistung.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Beim Kaufvertrag nach § 433 BGB werden Sachen gegen Kaufpreis übergeben und übereignet, und der Verkäufer haftet für Sachmängel.",
+   "Falsch: Ein Werkvertrag schuldet einen herbeizuführenden Erfolg, etwa eine Einrichtung oder Programmierung; die reine Lieferung fertiger Monitore ist das nicht.",
+   "Falsch: Ein Lizenzvertrag räumt Nutzungsrechte an immateriellen Gütern wie Software ein, nicht das Eigentum an körperlichen Gegenständen wie Monitoren.",
+   "Falsch: Ein Mietvertrag überlässt eine Sache nur zeitweise zum Gebrauch gegen Entgelt; das Eigentum bleibt dabei beim Vermieter und geht nicht über."
+  ]
+ },
+ "M07-303": {
+  "blind": "Falschlieferung (aliud).",
+  "stimmt": true,
+  "grund": "Der erste Blindlöser wählte Falschlieferung, hielt aber Schlechtleistung für ebenso vertretbar; Fall deshalb auf Lizenzen umgestellt. Lösung hier vom zweiten Blindlöser zur neuen Fassung.",
+  "optionen": [
+   "Richtig: Zwei Lizenzen gelten für ein anderes Produkt als bestellt; Windows 10 Pro ist nicht Windows 11 Pro, also Falschlieferung.",
+   "Falsch: Schlechtleistung beträfe das richtige Produkt in schlechter Güte, etwa Lizenzen für Windows 11 Pro, die sich nicht aktivieren lassen.",
+   "Falsch: Es kamen insgesamt fünf Lizenzen an, die bestellte Stückzahl stimmt; eine Minderlieferung wären drei gelieferte Lizenzen ohne Ersatzprodukt.",
+   "Falsch: Garantiemangel ist keine Störungsart; eine Garantie ist eine freiwillige Zusage und sagt nichts über die gelieferte Ware."
+  ]
+ },
+ "M07-304": {
+  "blind": "Der Auftraggeber hat zuerst Anspruch auf Nachbesserung; danach kann er mindern oder zurücktreten. Die Gewährleistung beginnt mit der Abnahme und dauert typisch zwei Jahre.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-305": {
+  "blind": "Ja, eine konkludente Abnahme liegt nahe, weil der Kunde selbst getestet und die Anlage drei Wochen ohne Beanstandung produktiv genutzt hat (sofern keine förmliche Abnahme vereinbart ist).",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Eigene Tests und dreiwöchige beanstandungsfreie Produktivnutzung zeigen, dass der Auftraggeber die Leistung als im Wesentlichen vertragsgemäß billigt.",
+   "Falsch: Das BGB schreibt für die Abnahme keine Schriftform vor; ein Protokoll ist nur zwingend, wenn die Parteien eine förmliche Abnahme vereinbart haben.",
+   "Falsch: Die restliche Vertragslaufzeit spielt für die Abnahme keine Rolle; entscheidend ist, ob das Verhalten des Bestellers eine Billigung des Werks erkennen lässt.",
+   "Falsch: Die Abnahme erklärt der Auftraggeber als Besteller des Werks, nicht der Auftragnehmer, der seine eigene Leistung nicht selbst abnehmen kann."
+  ]
+ },
+ "M07-306": {
+  "blind": "Mit der Abnahme geht die Gefahr über, die Vergütung wird fällig, die Verjährung beginnt, die Beweislast kehrt sich um und bei bekannten, nicht vorbehaltenen Mängeln entfallen bestimmte Rechte.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-308": {
+  "blind": "99,0 % Verfügbarkeit erlauben 1 % von 744 Stunden Ausfall, also 7,44 Stunden.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: 31 Tage sind 744 Stunden; 1 % zulässige Nichtverfügbarkeit davon ergibt genau 7,44 Stunden Ausfall im Monat.",
+   "Falsch: 14,88 Stunden sind 2 % von 744 Stunden und entsprächen nur einer zugesicherten Verfügbarkeit von 98,0 %.",
+   "Falsch: 3,72 Stunden sind 0,5 % von 744 Stunden und gehörten zu einer zugesicherten Verfügbarkeit von 99,5 %.",
+   "Falsch: 1,86 Stunden sind 0,25 % von 744 Stunden und entsprächen einer deutlich strengeren Zusage von 99,75 % Verfügbarkeit."
+  ]
+ },
+ "M07-309": {
+  "blind": "Die Reaktionszeit ist typisch kürzer, die Lösungszeit typisch länger.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M07-311": {
+  "blind": "Bei mehreren Weisungsgebern drohen Kompetenzkonflikte, weil widersprüchliche oder konkurrierende Weisungen ohne geregelten Vorrang auf dieselbe Stelle treffen.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Mehrere gleichrangige Fachvorgesetzte können konkurrierende Aufträge erteilen, etwa bei Zeitmangel, ohne dass die Struktur selbst den Vorrang festlegt.",
+   "Falsch: Die Mehrlinienorganisation verkürzt die Wege, weil Fachvorgesetzte direkt anweisen; ein Umweg über die Geschäftsführung ist nicht vorgesehen.",
+   "Falsch: Beratende Stäbe ohne Weisungsrecht kennzeichnen die Stablinienorganisation, und auch dort bleiben weisungsbefugte Linienvorgesetzte bestehen.",
+   "Falsch: Die Mitarbeiterin ist mehreren Vorgesetzten unmittelbar unterstellt, die jeweils für ihr Fachgebiet Weisung und Aufsicht ausüben."
+  ]
+ },
+ "M07-313": {
+  "blind": "Kostenerreichungsgrad = Ist / Soll = 63.000 / 60.000 = 105 %, also 5 % Überschreitung.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: 63.000 EUR Istkosten geteilt durch 60.000 EUR Plankosten ergeben 1,05, also 105 % und damit 5 % Überschreitung.",
+   "Falsch: Die Mehrkosten betragen 3.000 EUR, das sind bezogen auf 60.000 EUR Plan 5 % und nicht 3 %.",
+   "Falsch: 110 % entsprächen Istkosten von 66.000 EUR; tatsächlich sind nur 63.000 EUR angefallen, also 3.000 EUR weniger.",
+   "Falsch: Die Istkosten liegen über dem Plan, es gibt keine Ersparnis; ein Wert unter 100 % wäre hier rechnerisch nicht begründbar."
+  ]
+ },
+ "M07-401": {
+  "blind": "In Vertrag und Leistungsbeschreibung gehören SLA, Messgrößen, Leistungsbeschreibung und Preismodell, nicht aber Eigentumsübergang der Dienstleisterhardware oder die interne Kalkulation.",
+  "stimmt": true,
+  "grund": "",
+  "optionen": [
+   "Richtig: Die Leistungsbeschreibung grenzt ab, welche Services geschuldet sind und welche als Zusatzleistung gesondert beauftragt werden müssen.",
+   "Richtig: Das SLA legt messbar fest, welche Verfügbarkeit der Dienstleister schuldet, und bildet die Grundlage für Folgen bei Nichteinhaltung.",
+   "Falsch: Die interne Kalkulation ist Geschäftsgeheimnis des Dienstleisters; der Kunde braucht nur die vereinbarten Preise und Abrechnungsregeln.",
+   "Richtig: Ohne definierte Messgrößen wie Reaktions- und Lösungszeit lässt sich nicht prüfen, ob die vereinbarte Leistungsgüte erreicht wurde.",
+   "Richtig: Preismodell und Abrechnungsmodus regeln die Gegenleistung und verhindern Streit darüber, was wann und in welcher Höhe zu zahlen ist.",
+   "Falsch: Ein Servicevertrag schuldet Dienstleistungen; die Hardware des Dienstleisters bleibt sein Eigentum, ein Eigentumsübergang wäre eine gesonderte Kaufvereinbarung."
+  ]
+ },
+ "M07-402": {
+  "blind": "Gewöhnliche Geschäfte decken beide Vollmachten, außergewöhnliche Geschäfte und Darlehen nur die Prokura, Grundstücksveräußerung/-belastung und Grundlagengeschäfte keine.",
+  "stimmt": true,
+  "grund": ""
+ }
+}

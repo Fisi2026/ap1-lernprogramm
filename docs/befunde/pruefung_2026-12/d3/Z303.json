@@ -1,0 +1,602 @@
+{
+ "M03-750": {
+  "blind": "Schichten 1-4 (und HTTP selbst) funktionieren, da Ping und Aufruf per IP klappen. Störung auf Schicht 7: DNS-Namensauflösung. Eingrenzen mit nslookup, ipconfig /all (DNS-Server), Ping auf DNS-Server, hosts-Datei/Cache, A-Record und DNS-Dienst prüfen.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Schicht 1 bis 3 sind durch den erfolgreichen ICMP-Ping auf 10.20.30.40 nachgewiesen, durch den HTTP-Zugriff per IP zusätzlich Schicht 4 (TCP Port 80) bis 7 für HTTP. Die Störung liegt auf Schicht 7 bei der DNS-Namensauflösung. Eingrenzung: ipconfig /all zur Kontrolle des eingetragenen DNS-Servers, nslookup wiki.borkener.local, Ping auf den DNS-Server, ipconfig /flushdns, hosts-Datei prüfen und auf dem DNS-Server den A-Record und den Dienst kontrollieren.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Kabel, Netzwerkkarte, Switches, Wegfindung und die Verbindung zum Webserver sind offensichtlich in Ordnung, weil die Seite über die Zahlenadresse aufgeht, also die unteren Schichten bis zum Transport laufen. Kaputt ist ganz oben in der Anwendungsschicht das Übersetzen des Namens in die Adresse. Ich würde nachsehen, welchen Server der PC dafür fragt, diesen direkt mit nslookup nach dem Wiki fragen, prüfen ob er erreichbar ist, den Zwischenspeicher leeren und schauen, ob dort der Eintrag für das Wiki noch stimmt. Außerdem am zweiten PC testen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Funktioniert: Schicht 1, 2, 3, 4 (Ping IP, HTTP über IP). Störung: Schicht 7, DNS. Prüfen: ipconfig /all, DNS-Server anpingen, nslookup, flushdns, hosts-Datei, A-Record im DNS.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Das Problem liegt an der Namensauflösung, also DNS auf der Anwendungsschicht. Ich würde nslookup ausführen.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Die Anwendungsschicht und DNS funktionieren, weil die Webseite angezeigt wird. Die Störung liegt auf Schicht 1 bis 3, weil der Ping auf den Namen fehlschlägt. Also Kabel tauschen, Switchport und Routing prüfen.",
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": "Der Webserver ist abgestürzt bzw. der HTTP-Dienst läuft nicht richtig, deshalb liegt der Fehler auf Schicht 7 beim Webserver. Ich würde den Webserverdienst neu starten und die Firewall für Port 80 freischalten.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "DNS arbeitet auf Schicht 3 des OSI-Modells zusammen mit IP, deshalb ist die Vermittlungsschicht gestört, während Schicht 7 mit HTTP einwandfrei ist. Eingrenzen per ARP-Tabelle und traceroute, um das fehlerhafte Routing zu finden.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Falsch 0,5 bis 0,67: Die falschen Antworten nennen dieselben Schichten und DNS mit verdrehter Aussage; bekannte Grenze der Stichwortbewertung. „Ping“ allein und „Seite über die IP“ geben keinen Punkt mehr, weil beides im Fragetext steht.",
+  "fragetext": 0
+ },
+ "M03-776": {
+  "blind": "Die Core-Switches sind zwar redundant gegen den Ausfall eines Geräts, hängen aber an derselben USV. Diese gemeinsame Stromversorgung ist ein Single Point of Failure; fällt sie aus, fallen beide gleichzeitig aus.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Die Redundanz besteht nur auf Geräteebene: Fällt ein Core-Switch durch einen Defekt aus, übernimmt der andere. Beide nutzen jedoch eine gemeinsame Stromversorgung über dieselbe USV, die damit einen Single Point of Failure darstellt. Ist deren Akku leer oder die USV defekt, fallen beide Switches gleichzeitig aus und die Redundanz ist wirkungslos.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Man hat zwar alles doppelt, also eine Reserve (Redundanz), falls ein Switch kaputtgeht, aber der Saft kommt für beide aus demselben Kasten. Diese gemeinsame Stromversorgung ist die eine Stelle, an der alles hängt (Single Point of Failure): Geht dort das Licht aus, sind beide Geräte im selben Moment weg und keiner kann einspringen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Redundanz nur bei Switches, nicht beim Strom; gemeinsame Stromversorgung über eine USV = Single Point of Failure; USV leer/defekt -> beide Core-Switches gleichzeitig aus -> Totalausfall.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Es gibt nur eine USV, die ist ein Single Point of Failure.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Die USV ist redundant und deshalb kein Problem. Der Single Point of Failure sind die zwei Core-Switches, weil sie miteinander verbunden sind; fällt einer aus, reißt er trotz gemeinsamer Stromversorgung den anderen mit.",
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": "Die Switches sind ausgefallen, weil kein Spanning Tree konfiguriert war. Dadurch entstand eine Schleife, die die Redundanz aufgehoben hat.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Durch die gemeinsame Stromversorgung wird die Redundanz erhöht, da beide Switches gleich abgesichert sind. Ein Single Point of Failure ist damit ausgeschlossen, der Ausfall lag an der fehlenden Datensicherung.",
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Falsch 0,67: Die Frage schreibt die drei Begriffe vor und nennt gemeinsame USV und Ausfall selbst; Abschreiben gab vorher 1,0. Mehr ließe sich nur durch Verlust richtiger Antworten sperren.",
+  "fragetext": 0.33
+ },
+ "M03-777": {
+  "blind": "USV überbrückt Stromausfälle und filtert Spannungsstörungen; Überbrückungszeit so bemessen, dass Server sicher herunterfahren (bzw. bis Netzersatz); automatisches Herunterfahren per USV-Software/Netzwerksignal gegen Datenverlust; redundante Versorgung über zwei Netzteile an getrennten USVs/Stromkreisen gegen SPOF.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Aufgabe: Die USV überbrückt Netzausfälle unterbrechungsfrei und schützt vor Spannungsschwankungen (Online/VFI-USV), damit keine Hardware- oder Datenschäden entstehen. Überbrückungszeit: ausreichend für Shutdown plus Reserve, z. B. 20 bis 30 Minuten, da der Ausfall 15 Minuten dauerte. Automatischer Shutdown: USV-Management-Software per Netzwerk/SNMP fährt die Server bei niedrigem Akkustand geordnet herunter, um Datenverlust und inkonsistente Dateisysteme zu vermeiden, auch ohne Personal. Redundante Stromversorgung: zwei Netzteile je Gerät an zwei getrennten USVs und Stromkreisen, um den Single Point of Failure zu beseitigen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Der Akkukasten soll bei Stromausfall sofort einspringen, damit nichts abrupt ausgeht und Daten heil bleiben. Er muss so lange durchhalten, dass alle Rechner in Ruhe ausgeschaltet werden können, mit etwas Puffer, etwa eine halbe Stunde. Die Server sollen das von selbst tun, sobald der Kasten meldet, dass die Batterie zur Neige geht, denn nachts ist niemand da, der es per Hand macht. Und jedes Gerät bekommt zwei Stecker an zwei unabhängigen Quellen, damit beim Ausfall einer die andere weiterliefert.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "USV-Aufgabe: Strom puffern, Spannung filtern -> Schutz vor Datenverlust/Schäden. Überbrückungszeit: ca. 30 min, reicht für Shutdown + Reserve. Auto-Shutdown: USV-Software, Signal per LAN -> sauberes Beenden ohne Admin. Redundanz: 2 Netzteile, 2 USVs, 2 Stromkreise -> kein SPOF.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Die USV überbrückt Stromausfälle, damit keine Daten verloren gehen. Sie sollte mindestens 30 Minuten halten, damit genug Zeit zum Reagieren bleibt.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Aufgabe der USV ist die regelmäßige Datensicherung der Server, damit nichts verloren geht. Die Überbrückungszeit ist der Abstand zwischen zwei Backups. Automatisches Herunterfahren brauchen wir nicht, redundant heißt RAID im NAS.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Die USV soll den Serverraum dauerhaft mit Strom versorgen, also mehrere Tage, so dass die Server nie heruntergefahren werden müssen. Automatisches Herunterfahren ist deshalb abzuschalten, und eine größere einzelne USV genügt als redundante Versorgung.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Die USV dient dem Überspannungsschutz bei Netzwerkschleifen. Die Überbrückungszeit sollte 5 Sekunden betragen, der Shutdown wird über STP ausgelöst und redundante Stromversorgung erreicht man, indem beide Netzteile in dieselbe Steckdosenleiste kommen, weil das Lastverteilung bringt.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Falsch 0,5: „Shutdown über STP“ nennt richtige Fachwörter mit falscher Aussage; bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M03-780": {
+  "blind": "Die Lösung ist nicht ausfallsicher, weil die gemeinsame Stromversorgung ein Single Point of Failure ist. Verbesserung: getrennte Stromkreise/USVs bzw. redundante Netzteile an getrennten Quellen.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Bewertung: unzureichend, da die gemeinsame Stromversorgung einen Single Point of Failure bildet und die Switch-Redundanz bei deren Ausfall wirkungslos ist. Verbesserung: redundante Netzteile je Core-Switch an getrennte Stromkreise (A/B) mit jeweils eigener USV.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Das ist nicht wirklich sicher: Fällt die eine Stromquelle weg, gehen beide Geräte gemeinsam aus und die doppelte Anschaffung bringt nichts. Besser wäre es, jedem Switch seinen eigenen Stromweg mit eigenem Akkupuffer zu geben.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Nicht ausfallsicher, SPOF Strom; Lösung: zwei USVs, getrennte Stromkreise, redundante Netzteile.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Das ist nicht ausfallsicher, weil die Stromversorgung ein Single Point of Failure ist.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Die Lösung ist gut und ausfallsicher, weil zwei Switches vorhanden sind. Eine gemeinsame Stromversorgung ist sogar sinnvoll, damit beide synchron laufen; verbessern muss man nichts.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Die Ausfallsicherheit ist schlecht, weil die Switches nur zwei sind. Ein dritter Core-Switch an derselben Stromversorgung löst das Problem.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Die gemeinsame Stromversorgung stellt Redundanz her und ist kein Single Point of Failure; das Risiko liegt in Schleifen, daher sollte man RSTP aktivieren.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Falsch 0,5: ein richtiger Teil (Bewertung „schlecht“) mit falschem Vorschlag bzw. verneinter Fachausdruck; bekannte Grenze. Vorher 1,0.",
+  "fragetext": 0
+ },
+ "M03-781": {
+  "blind": "Redundante Pfade erzeugen Schleifen; Broadcasts kreisen endlos (Ethernet hat kein TTL), es entstehen Broadcast-Sturm, instabile MAC-Tabellen und Mehrfachframes. STP/RSTP blockiert redundante Ports, baut eine schleifenfreie Baumtopologie auf und aktiviert sie bei Ausfall.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ohne Schleifenvermeidung kreisen Broadcasts endlos, weil Ethernet-Frames keine TTL besitzen. Es entstehen Broadcast-Stürme, MAC-Flapping und doppelte Frames, das Netz wird lahmgelegt. Protokoll: (Rapid) Spanning Tree Protocol, IEEE 802.1D/w. Es wählt eine Root Bridge, berechnet eine schleifenfreie Baumtopologie, blockiert überzählige Ports und gibt sie beim Ausfall des aktiven Pfads frei.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Wenn es zwei Wege zwischen den Verteilern gibt, laufen Rundrufe an alle immer wieder im Kreis, vermehren sich und verstopfen alles, und die Switches kommen durcheinander, an welchem Anschluss ein Gerät hängt. Abhilfe ist STP: Es legt den Zweitweg vorübergehend still und schaltet ihn wieder ein, wenn der Hauptweg wegbricht.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Schleife -> Broadcaststurm, MAC-Tabelle instabil, Netz überlastet. Protokoll: RSTP. Aufgabe: redundante Ports blockieren, schleifenfreie Topologie, bei Ausfall aktivieren.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Es entstehen Broadcast-Stürme, die das Netzwerk überlasten.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ohne Schleifenvermeidung werden redundante Leitungen blockiert und es fließt gar kein Verkehr. Das Protokoll VRRP hebt die Blockade auf, indem es alle Wege gleichzeitig für Broadcasts öffnet.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Das Problem sind doppelte IP-Adressen durch zwei Wege. Als Protokoll verwendet man DHCP, das jedem Gerät eine eindeutige Adresse gibt und so Schleifen verhindert.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "STP sorgt für Lastverteilung, indem es alle redundanten Links gleichzeitig aktiv nutzt. Broadcast-Stürme entstehen dadurch, dass die TTL der Frames zu schnell abläuft.",
+    "punkte": 0
+   }
+  ],
+  "grund": "",
+  "fragetext": 0
+ },
+ "M03-841": {
+  "blind": "Ein Access-Port gehört genau einem VLAN und verbindet Endgeräte (untagged). Ein Trunk-Port transportiert mehrere VLANs, meist zwischen Switches, mit 802.1Q-Tags.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ein Access-Port ist genau einem VLAN zugeordnet, überträgt Frames untagged und dient dem Anschluss von Endgeräten. Ein Trunk-Port transportiert mehrere VLANs über eine Leitung, kennzeichnet die Frames per IEEE 802.1Q-Tag und verbindet Switches, Router oder Server.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "An die eine Buchsenart steckt man ganz normal den PC, der dann nur in seiner einen Abteilungsgruppe ist und davon nichts merkt. Die andere Art ist die Sammelleitung zwischen Verteilern, über die alle Gruppen gemeinsam laufen; damit man sie auseinanderhalten kann, bekommt jedes Paket einen Zettel mit der Gruppennummer.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Access: 1 VLAN, untagged, Endgerät. Trunk: mehrere VLANs, tagged 802.1Q, Switch-Switch/Router.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Ein Access-Port gehört zu genau einem VLAN und dort wird zum Beispiel der PC angeschlossen.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Access-Port überträgt mehrere VLANs mit Tags zwischen Switches, ein Trunk-Port gehört zu nur einem VLAN und ist für die Endgeräte da.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Access-Ports sind für Administratoren mit Zugriffsrechten, Trunk-Ports für normale Benutzer. Der Unterschied ist vor allem die Geschwindigkeit, Trunk ist schneller.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Trunk-Port bündelt mehrere physische Leitungen per Link Aggregation zu mehr Bandbreite, ein Access-Port taggt die Frames mit 802.1Q für alle VLANs.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Falsch bis 1,0: Access und Trunk vertauscht bzw. Bündelung mit allen Fachwörtern; die Bewertung kennt keine Reihenfolge. Der bloße Name der Ports gibt dafür nichts mehr.",
+  "fragetext": 0
+ },
+ "M03-843": {
+  "blind": "Ursachen z. B.: Inter-VLAN-Routing (ip routing / SVI) nicht aktiviert oder SVI down (Prüfen: Konfiguration, show ip interface brief, show ip route); falsches oder fehlendes Standardgateway bzw. Subnetzmaske am Client (ipconfig, Ping aufs Gateway); ACL oder Host-Firewall blockiert (show access-lists, Firewallregeln prüfen).",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "1. Inter-VLAN-Routing auf dem L3-Switch nicht aktiviert – Prüfung: in der Running-Config nach 'ip routing' schauen und mit 'show ip route' die direkt verbundenen Netze kontrollieren. 2. Falsches Default-Gateway am Client – Prüfung: ipconfig /all und mit der SVI-Adresse des VLANs vergleichen. 3. ACL filtert den Verkehr zwischen den VLANs – Prüfung: show access-lists und Zuordnung an den VLAN-Interfaces ansehen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Vielleicht weiß der PC gar nicht, wohin er Pakete für fremde Netze schicken soll, weil die Adresse dafür falsch eingetragen ist, das sieht man nach, indem man sich die Netzwerkeinstellungen am Rechner anzeigen lässt. Oder die virtuelle Schnittstelle vom Netz auf dem Switch ist ausgeschaltet bzw. hat keine IP, da schaut man auf dem Switch in der Übersicht der Schnittstellen, ob sie oben ist. Oder eine Sperrregel verbietet den Verkehr, dann geht man die Regelliste auf dem Switch durch.",
+    "punkte": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": "Gateway falsch/fehlt -> ipconfig, Ping aufs Gateway; SVI down oder ohne IP -> show ip interface brief; ACL blockt -> show access-lists",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Das Standardgateway am Client ist falsch, prüfen mit ipconfig. Außerdem könnte das Routing auf dem Layer-3-Switch nicht aktiviert sein.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "1. Netzwerkkabel am PC defekt – prüfen mit ipconfig /all. 2. Falsches Gateway – prüfen mit einem Kabeltester. 3. Der PC ist ausgeschaltet – prüfen mit show access-lists.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Die beiden VLANs haben unterschiedliche Netzadressen, das darf nicht sein, also alle in 192.168.10.0/24 packen und mit ipconfig prüfen. Der DNS-Server geht nicht, prüfen mit nslookup. Der Switch kann als Switch nicht routen, man sieht das am Gehäuse.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Der Trunk-Port ist als Access-Port für das Inter-VLAN-Routing nötig, weil Layer-2 das Routing zwischen den Subnetzen übernimmt; ARP löst die MAC-Adressen der Rechner im anderen VLAN direkt auf, daher mit arp -a prüfen. STP blockiert immer den Verkehr zwischen VLANs.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Richtig 0,5: Die Antwort nennt das Gateway nur als „Adresse dafür“, ein Prüfer könnte das ebenso kürzen. Falsch 0,5: richtige Fachwörter mit falscher Aussage.",
+  "fragetext": 0
+ },
+ "M03-965": {
+  "blind": "Die Wirkleistung allein sagt nichts über Überbrückungszeit, Scheinleistung/Leistungsfaktor und Bauart. Weitere Kriterien: benötigte Autonomiezeit (Akkukapazität), USV-Typ (VFI/Online, VI, VFD), Scheinleistung in VA, Schnittstelle/Shutdown-Software, Anschlüsse, Bauform, Erweiterbarkeit.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Überbrückungszeit: Die Watt-Angabe sagt nichts über die Akkukapazität und damit die Autonomiezeit bei 1.950 W.",
+     "USV-Klassifizierung: Für Server ist eine Online-USV (VFI) sinnvoll, die auch Spannungs- und Frequenzstörungen ausregelt.",
+     "Management-Schnittstelle mit Shutdown-Software (USB/SNMP), damit Server und NAS geordnet heruntergefahren werden."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Man muss wissen, wie lange das Ding bei Stromausfall durchhalten soll, denn viel Leistung heißt nicht, dass der Akku lange reicht.",
+     "Es muss den Servern selbst Bescheid geben können, dass sie sich sauber ausschalten sollen.",
+     "Es braucht genug und passende Steckdosen für alle Geräte."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Watt sagt nichts über Laufzeit -> Autonomiezeit",
+     "Typ: Online / Line-Interactive / Offline",
+     "Scheinleistung VA bzw. Leistungsfaktor"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Die Leistung sagt nichts darüber aus, wie lange überbrückt wird, also Überbrückungszeit.",
+     "Der Preis.",
+     ""
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Die Reserve müsste abgezogen werden, weil eine USV nie voll belastet wird.",
+     "Farbe des Gehäuses",
+     "Übertragungsrate der USV in Gbit/s"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Die Leistung reicht, man muss nur noch VA gleich Watt setzen.",
+     "RAID-Level der USV",
+     "Anzahl der VLANs"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Die Autonomiezeit ergibt sich direkt aus der Wattzahl, eine höhere Leistung bedeutet immer längere Laufzeit.",
+     "Eine Offline-USV (VFD) bietet die beste Spannungsfilterung für Server.",
+     "Der Leistungsfaktor gibt an, wie viele Minuten die Batterie hält."
+    ],
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Falsch 0,67: Autonomiezeit und Leistungsfaktor mit verdrehter Aussage; bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M04-005": {
+  "blind": "DHCP-Lease ist die zeitlich befristete Zuteilung einer IP-Adresse (samt Konfiguration) durch den DHCP-Server an einen Client; vor Ablauf muss er sie verlängern (ab 50 % der Zeit), sonst wird die Adresse wieder frei.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Die DHCP-Lease ist die zeitlich begrenzte Vergabe einer IP-Konfiguration durch den DHCP-Server an einen Client. Nach Ablauf der Lease-Time muss sie erneuert werden, sonst fällt die Adresse zurück in den Pool.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Ein Gerät bekommt seine Netzwerkadresse nur geliehen, für eine bestimmte Dauer. Wenn es sie nicht rechtzeitig verlängert, darf der Server sie jemand anderem geben.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "IP-Adresse auf Zeit, vom DHCP-Server vergeben, Ablauf -> Verlängerung oder Freigabe",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Das ist die IP-Adresse, die ein Client vom DHCP-Server bekommt.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Der Client vermietet seine feste IP-Adresse an den DHCP-Server, damit dieser sie speichert.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Eine DHCP-Lease ist eine dauerhaft fest reservierte IP-Adresse, die nie abläuft und von Hand am PC eingetragen wird.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Die Lease ist die TTL, mit der der DNS-Server Namen in IP-Adressen auflöst und im Cache hält.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Falsch 0,5: Client und Server vertauscht („Client vermietet“); bekannte Grenze.",
+  "fragetext": 0
+ },
+ "M04-009": {
+  "blind": "Copyleft (z. B. GPL): Software darf frei genutzt, verändert und weitergegeben werden, aber weitergegebene abgeleitete Werke müssen unter derselben Lizenz inklusive Quellcode stehen.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Copyleft ist eine Lizenzklausel, nach der abgeleitete Werke bei Weitergabe wieder unter derselben freien Lizenz (GPL) stehen müssen, inklusive Offenlegung des Quellcodes.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Man darf das Programm nehmen, umbauen und verteilen, aber wer seine Version an andere rausgibt, muss ihnen die gleichen Freiheiten lassen und den Programmtext mitliefern.",
+    "punkte": 0.8
+   },
+   {
+    "art": "richtig",
+    "a": "GPL: nutzen/ändern/weitergeben erlaubt; Weitergabe nur unter gleicher Lizenz; Quellcode offen",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Die Software ist Open Source, man darf den Code ansehen und ändern.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Copyleft heißt, dass das Urheberrecht komplett entfällt und jeder mit dem Code machen darf, was er will, auch ihn in proprietäre Software einbauen.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Das ist ein Kopierschutz, der das Vervielfältigen der Software verbietet.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Die GPL ist eine permissive Lizenz wie MIT: abgeleitete Werke dürfen closed source vertrieben werden, der Quellcode muss nie offengelegt werden.",
+    "punkte": 0.8
+   }
+  ],
+  "grund": "Falsch 0,8: „muss nie offengelegt werden“ mit allen Fachwörtern; „nie“ zählt nicht als Verneinung; bekannte Grenze.",
+  "fragetext": 0.2
+ },
+ "M04-015": {
+  "blind": "Von unten nach oben: 1. Physik prüfen (Kabel, Link-LED, Switchport); 2. IP-Konfiguration mit ipconfig /all (APIPA, Gateway, DNS); 3. Ping auf Gateway, dann externe IP und Namen (DNS).",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Physische Verbindung prüfen: LAN-Kabel eingesteckt, Link-LED an NIC und Switchport aktiv.",
+     "IP-Konfiguration mit ipconfig /all prüfen (keine APIPA-Adresse, Gateway und DNS korrekt).",
+     "Ping auf das Standardgateway, um die Erreichbarkeit im lokalen Netz zu testen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Zuerst schauen, ob der Stecker richtig drin ist und die Lämpchen an der Buchse blinken.",
+     "Dann nachsehen, welche Adresse der Rechner bekommen hat und ob sie ins Firmennetz passt.",
+     "Danach testen, ob der Router antwortet."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Kabel + Link-LED",
+     "ipconfig",
+     "Ping Gateway"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Kabel prüfen",
+     "Rechner neu starten",
+     "Drucker neu installieren"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "nslookup auf die Webseite und DNS-Server wechseln",
+     "Ping ins Internet auf 8.8.8.8",
+     "Zuletzt das Kabel ansehen"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Betriebssystem neu installieren",
+     "Druckertreiber aktualisieren",
+     "Browser-Cache leeren"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Mit ipconfig die MAC-Adresse des Druckers ändern.",
+     "Per tracert das LAN-Kabel auf Kabelbruch testen.",
+     "Den DHCP-Server durch ARP-Spoofing neu starten."
+    ],
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Falsch 0,67: Falsche Reihenfolge und falscher Zweck der Befehle; die Bewertung prüft Nennungen, keine Reihenfolge.",
+  "fragetext": 0.33
+ },
+ "M04-303": {
+  "blind": "Lastenheft: vom Auftraggeber, beschreibt Was und Wofür (Anforderungen), steht zuerst als Grundlage der Ausschreibung. Pflichtenheft: vom Auftragnehmer, beschreibt Wie und Womit (Umsetzung), folgt auf das Lastenheft, ist nach Abnahme durch den AG verbindliche Vertragsgrundlage.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Ersteller: Das Lastenheft erstellt der Auftraggeber, das Pflichtenheft der Auftragnehmer.",
+     "Inhalt: Lastenheft beschreibt Was und Wofür, Pflichtenheft Wie und Womit umgesetzt wird.",
+     "Zeitpunkt: Zuerst das Lastenheft als Ausschreibungsgrundlage, danach darauf aufbauend das Pflichtenheft."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Das eine schreibt der Kunde, also die Reinigungsfirma, das andere der Softwareanbieter.",
+     "Im ersten stehen die Wünsche, was das Programm können soll, im zweiten der Plan, auf welche Weise man das baut.",
+     "Erst kommt der Wunschzettel, später als Antwort darauf die ausgearbeitete Beschreibung, die viel detaillierter ist."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Wer: AG / AN",
+     "Was: was+wofür / wie+womit",
+     "Reihenfolge: zuerst LH / danach PH"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Lastenheft vom Auftraggeber, Pflichtenheft vom Auftragnehmer",
+     "Das Pflichtenheft ist dicker",
+     ""
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Das Lastenheft schreibt der Auftragnehmer, das Pflichtenheft der Auftraggeber.",
+     "Das Lastenheft beschreibt das Wie, das Pflichtenheft das Was.",
+     "Das Pflichtenheft entsteht zuerst, danach das Lastenheft."
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Lastenheft ist für Hardware, Pflichtenheft für Software.",
+     "Lastenheft listet die Kosten, Pflichtenheft die Arbeitszeiten der Mitarbeiter.",
+     "Beide schreibt der Betriebsrat."
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Das Lastenheft enthält die technische Umsetzung mit Datenbankschema des Auftragnehmers.",
+     "Das Pflichtenheft ist die unverbindliche Ausschreibung des Auftraggebers.",
+     "Die Abnahme erfolgt vor dem Lastenheft anhand des Pflichtenhefts."
+    ],
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Falsch 0,67: Lastenheft und Pflichtenheft vertauscht; die Bewertung kennt keine Zuordnung innerhalb einer Nennung.",
+  "fragetext": 0
+ }
+}

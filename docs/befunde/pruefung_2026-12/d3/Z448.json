@@ -1,0 +1,347 @@
+{
+ "M02-731": {
+  "blind": "A: Backup der aktuellen Konfiguration (Before installing ... create a backup).",
+  "stimmt": true,
+  "optionen": [
+   "Richtig, denn \"Before installing the update, create a backup\" nennt die Konfigurationssicherung als einzigen Schritt vor der Installation.",
+   "Falsch, weil der Switch laut \"will reboot automatically after the installation\" erst danach und von selbst neu startet.",
+   "Falsch: Das Update schließt die Lücke in der Web-Oberfläche, eine Abschaltung dieser Oberfläche verlangt der Text nirgends.",
+   "Falsch, da \"approximately five minutes\" eine Ausfallzeit von rund fünf Minuten ankündigt und keine fünf Stunden."
+  ],
+  "grund": ""
+ },
+ "M02-733": {
+  "blind": "Garantie / Rechnung / Arbeitstage (warranty, invoice, business days).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-735": {
+  "blind": "DHCP / Standardpasswort / vom Strom getrennt.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M02-950": {
+  "blind": "A: zwei Wochen später als geplant (delayed by two weeks).",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: \"delayed by two weeks\" verschiebt den ursprünglich geplanten Liefertermin um zwei Wochen nach hinten.",
+   "Falsch, weil \"immediately\" nur die Benachrichtigung beim Verlassen des Lagers betrifft und nicht die Ankunft der Ware.",
+   "Falsch: Eine Laufzeit von 48 Stunden ab Versandmeldung wird in der E-Mail an keiner Stelle zugesagt.",
+   "Falsch, denn der Lieferant bittet lediglich um Geduld und macht die Lieferung von keiner Bestätigung des Kunden abhängig."
+  ],
+  "grund": ""
+ },
+ "M02-958": {
+  "blind": "A: End of Sale 31.03.2027, Sicherheitsupdates bis 31.03.2030.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: End of Sale am 31.03.2027 stoppt den Verkauf, die Sicherheitsupdates laufen bis zum End of Support am 31.03.2030.",
+   "Falsch, weil am 31.03.2027 nur der Verkauf endet und \"Security updates will continue until 31 March 2030\" gilt.",
+   "Falsch: Der Verkauf endet schon 2027, und 2030 ist das Ende des Supports statt dessen Beginn.",
+   "Falsch, denn \"before the End of Support date\" empfiehlt den Umstieg vor dem 31.03.2030, solange noch Patches kommen."
+  ],
+  "grund": ""
+ },
+ "M02-960": {
+  "blind": "A: Frist 15.08.2026 12:00, 90 Tage gültig, EUR ohne USt.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Frist 15.08.2026 12:00, \"valid for 90 days\" und \"excluding VAT\" stehen genau so in der Anfrage.",
+   "Falsch, weil \"excluding VAT\" Nettopreise ohne Umsatzsteuer verlangt und die Bindefrist 90 statt 30 Tage beträgt.",
+   "Falsch: \"Late submissions will not be considered\" schließt verspätete Angebote ganz aus, auch eine nachrangige Wertung.",
+   "Falsch, da \"no later than 30 September 2026\" den spätesten Liefertermin setzt und eine frühere Lieferung erlaubt."
+  ],
+  "grund": ""
+ },
+ "M03-001": {
+  "blind": "Schicht 7, DNS ist Anwendungsprotokoll.",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Die Sicherungsschicht überträgt Frames mit MAC-Adressen und kennt keine Domainnamen.",
+   "Falsch, weil Schicht 3 Pakete anhand von IP-Adressen routet, während DNS diese Adressen nur als Nutzdaten liefert.",
+   "Falsch: Schicht 4 stellt mit UDP und TCP den Transport über Port 53 bereit, DNS selbst setzt darauf auf.",
+   "Richtig, denn DNS ist ein Anwendungsprotokoll, das auf UDP oder TCP aufbaut und Namen in IP-Adressen auflöst."
+  ],
+  "grund": ""
+ },
+ "M03-003": {
+  "blind": "C: Verbindung mehrerer Geräte im LAN über MAC-Adressen.",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Netze wie LAN und Internet verbindet ein Router, der anhand von IP-Adressen weiterleitet.",
+   "Falsch, weil die drahtlose Anbindung von Geräten die Aufgabe eines WLAN-Access-Points ist.",
+   "Richtig: Der Switch lernt an seinen Ports die MAC-Adressen und leitet Frames im LAN gezielt weiter.",
+   "Falsch: Die Umsetzung zwischen unterschiedlichen Protokollen übernimmt ein Gateway, ein Switch reicht Ethernet-Frames weiter."
+  ],
+  "grund": ""
+ },
+ "M03-008": {
+  "blind": "Energy Star=internat. Stromeffizienz Computerhardware; Blauer Engel=deutsches Gütesiegel; EPEAT=Assessment Tool; 80 PLUS Gold=Netzteile; BITV=Verordnung; CE-Text bleibt als Distraktor.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-015": {
+  "blind": "B: läuft über Internet ohne Installation, Updates automatisch.",
+  "stimmt": true,
+  "optionen": [
+   "Falsch, weil lokal installierte und selbst gepflegte Programme klassische On-Premises-Software sind.",
+   "Richtig: Der Anbieter betreibt und aktualisiert die Anwendung, der Kunde nutzt sie über das Internet, meist im Browser.",
+   "Falsch: Server und Datenbanken betreibt bei SaaS vollständig der Anbieter, der Kunde verwaltet nur Nutzung und Einstellungen.",
+   "Falsch, da Abonnements je Benutzer auch für kleine Betriebe ohne eigene IT-Abteilung geeignet sind."
+  ],
+  "grund": ""
+ },
+ "M03-018": {
+  "blind": "CPU.",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Der Arbeitsspeicher hält Daten und Befehle bereit, besitzt aber weder Rechenwerk noch Steuerwerk.",
+   "Falsch, weil die Hauptplatine die Bauteile nur elektrisch verbindet und nach Chipsatz und Steckplätzen beurteilt wird.",
+   "Richtig: Rechenwerk und Steuerwerk bilden den Kern der CPU, die man nach Takt, Kernzahl und Cache vergleicht.",
+   "Falsch: Eine SSD speichert Daten dauerhaft und wird nach Kapazität, Datenrate und IOPS bewertet."
+  ],
+  "grund": ""
+ },
+ "M03-021": {
+  "blind": "IaaS=Rechenleistung/Speicher/Netz; PaaS=Laufzeitumgebung; SaaS=fertige Anwendung; 'nur Räume' ist Distraktor (Colocation).",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-022": {
+  "blind": "A: softwarenachgebildeter Rechner.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der Hypervisor bildet Hardware nach, sodass mehrere Gastsysteme denselben physischen Server nutzen.",
+   "Falsch, weil eine virtuelle Maschine gerade kein eigenes Blech ist, sondern per Software auf einem Host läuft.",
+   "Falsch: Sicherungskopien erstellt eine Backup- oder Imaging-Software, sie bildet keinen Rechner nach.",
+   "Falsch, denn die verschlüsselte Standortkopplung ist die Aufgabe eines VPN-Gateways."
+  ],
+  "grund": ""
+ },
+ "M03-023": {
+  "blind": "NTFS Windows; FAT32 alt 4 GB; exFAT große Wechselmedien; ext4 Linux; APFS Distraktor.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-024": {
+  "blind": "A.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Betriebssystem und Treiber machen den Rechner nutzbar, Anwendungen erledigen die fachliche Arbeit darauf.",
+   "Falsch, weil der Preis kein Merkmal ist: Es gibt freie Betriebssysteme und kostenpflichtige Anwendungen.",
+   "Falsch: Die Rollen sind vertauscht, Textverarbeitung ist Anwendungssoftware und die Hardwaresteuerung gehört zum System.",
+   "Falsch, denn der Betriebssystemkern ist Systemsoftware und Büroprogramme zählen zu den Anwendungen."
+  ],
+  "grund": ""
+ },
+ "M03-026": {
+  "blind": "NIC=MAC; Patchkabel=Dose/Switch; Patchfeld=feste Leitungen; AP=drahtlos; USV=Strom; Router Distraktor.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-027": {
+  "blind": "Sieben, unterste Bitübertragung.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Das OSI-Referenzmodell zählt sieben Schichten und beginnt unten mit der Bitübertragung als Schicht 1.",
+   "Falsch, weil vier Schichten mit Netzzugang das TCP/IP-Modell beschreiben und nicht OSI.",
+   "Falsch: Fünf Schichten nennt nur ein hybrides Lehrmodell, und die Sicherung ist im OSI-Modell Schicht 2.",
+   "Falsch, denn die Anwendungsschicht ist mit Nummer 7 die oberste Schicht und nicht die unterste."
+  ],
+  "grund": ""
+ },
+ "M03-028": {
+  "blind": "DNS Namen; DHCP vergibt; HTTPS Webseiten verschlüsselt; SMTP versendet; ICMP Status.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-029": {
+  "blind": "Bus.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Alle Stationen teilen eine Leitung, ein Bruch trennt das Segment und zerstört den Abschluss durch Terminatoren.",
+   "Falsch, weil beim Stern ein defektes Kabel nur das eine daran angeschlossene Gerät abschneidet.",
+   "Falsch: Im vermaschten Netz leiten alternative Wege den Verkehr um die Bruchstelle herum.",
+   "Falsch, denn im Baum wird nur der Teilzweig unterhalb der defekten Leitung abgetrennt."
+  ],
+  "grund": ""
+ },
+ "M03-030": {
+  "blind": "Stern zentral; Bus Leitung; Ring Kreis; Vermascht mehrere Wege; Baum hierarchische Sterne.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-031": {
+  "blind": "A: tatsächlicher Datenweg.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Die logische Topologie beschreibt, wie die Daten tatsächlich fließen, unabhängig von der Verkabelung.",
+   "Falsch, weil die Verlegung der Kabel die physische und nicht die logische Topologie beschreibt.",
+   "Falsch: Wo die Geräte räumlich stehen, betrifft den Aufbau vor Ort und sagt nichts über den Datenfluss.",
+   "Falsch, denn die Verteilung von IP-Adressen auf Abteilungen ist Adress- und Subnetzplanung."
+  ],
+  "grund": ""
+ },
+ "M03-032": {
+  "blind": "PAN wenige Meter; LAN Gebäude; MAN Stadt; WAN Länder; GAN weltweit.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-037": {
+  "blind": "A: Doppelring.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Beim Doppelring schließen die Nachbarstationen den Ring über die gegenläufige Leitung wieder.",
+   "Falsch, weil damit die Ring-Topologie aufgegeben wird und der Hub als zentrale Stelle alles lahmlegen kann.",
+   "Falsch: Auch ein kurzes Kabel kann brechen, und der einfache Ring ist danach genauso offen.",
+   "Falsch, denn eine höhere Datenrate schafft keinen zweiten Weg um die unterbrochene Leitung."
+  ],
+  "grund": ""
+ },
+ "M03-042": {
+  "blind": "A: Fluten.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Bei unbekanntem Unicast-Ziel flutet der Switch den Frame, damit er den Empfänger sicher erreicht.",
+   "Falsch, weil ein Switch unbekannte Ziele nicht verwirft und auf Schicht 2 keine Fehlermeldung zurückschickt.",
+   "Falsch: Ein Router ermittelt keine MAC-Adressen für den Switch, er verbindet unterschiedliche IP-Netze.",
+   "Falsch, denn Geräte melden sich nicht beim Switch an, er lernt Adressen nur aus Quellfeldern eingehender Frames."
+  ],
+  "grund": ""
+ },
+ "M03-043": {
+  "blind": "MAC-Tabelle=Switch Port; Routingtabelle=Next Hop; Gateway=Router für fremde Netze; Broadcastdomäne=Router begrenzt; Distraktoren Kollisionsdomäne, ARP.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-049": {
+  "blind": "A: ARP-Request Broadcast, Reply Unicast.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: ARP fragt per Broadcast nach der zur IP gehörenden MAC-Adresse, und der Inhaber antwortet per Unicast.",
+   "Falsch, weil das Standardgateway nur bei Zielen außerhalb des eigenen Subnetzes beteiligt ist.",
+   "Falsch: Ein Reply ist die Antwort, nicht die Frage, und ein Unicast erreicht nicht alle Geräte.",
+   "Falsch, denn ein Ethernet-Frame braucht eine Ziel-MAC-Adresse, die erst durch die Auflösung mit ARP bekannt wird."
+  ],
+  "grund": ""
+ },
+ "M03-058": {
+  "blind": "24000/9600=2,5 Jahre.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: 24.000 EUR geteilt durch 9.600 EUR je Jahr ergibt 2,5 Jahre, also 30 Monate.",
+   "Falsch, weil 0,4 aus 9.600 ÷ 24.000 entsteht und den jährlichen Rückflussanteil statt der Dauer angibt.",
+   "Falsch: Drei Jahre sind die Nutzungsdauer, die Kosten sind schon nach zweieinhalb Jahren zurückgeflossen.",
+   "Falsch, denn 7,5 ergibt sich nur, wenn die Investition unzulässig mit 3 Jahren multipliziert wird."
+  ],
+  "grund": ""
+ },
+ "M03-062": {
+  "blind": "A: Ziel nicht im Segment des Absenders (unbekannte Ziele/Broadcast werden ebenfalls weitergeleitet).",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Die Bridge filtert nach MAC-Adresse und reicht nur Frames weiter, deren Ziel nicht auf der Absenderseite liegt.",
+   "Falsch, weil blindes Verstärken ohne Adressauswertung das Verhalten eines Repeaters oder Hubs ist.",
+   "Falsch: IP-Adressen und Routingtabellen wertet ein Router aus, die Bridge arbeitet auf Schicht 2.",
+   "Falsch, denn Unicasts an Stationen im anderen Segment müssen die Bridge passieren, sonst wären diese unerreichbar."
+  ],
+  "grund": ""
+ },
+ "M03-064": {
+  "blind": "A: blockiert Ports.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: STP setzt überzählige Ports in den Blockierzustand und aktiviert sie beim Ausfall eines Wegs.",
+   "Falsch, weil Lastverteilung über parallele Leitungen die Aufgabe einer Link Aggregation ist, nicht von STP.",
+   "Falsch: STP tauscht nur BPDUs zur Baumberechnung aus und verschlüsselt keinerlei Nutzdaten.",
+   "Falsch, denn getrennte Broadcastdomänen auf einem Switch entstehen durch VLANs."
+  ],
+  "grund": ""
+ },
+ "M03-065": {
+  "blind": "Bit, Frame, Paket, Segment; Daten Distraktor.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-114": {
+  "blind": "B: zentraler Server.",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Gleichberechtigte Rechner ohne zentrale Verwaltung kennzeichnen ein Peer-to-Peer-Netz.",
+   "Richtig: Beim Client-Server-Modell bietet der Server Dienste an und regelt Rechte, die Clients fordern sie an.",
+   "Falsch, weil die Doppelrolle jedes Rechners Peer-to-Peer beschreibt, während hier Server und Client getrennt sind.",
+   "Falsch, denn es gibt auch Anwendungs- und Druckserver, ein Server ist nicht auf Dateiablage beschränkt."
+  ],
+  "grund": ""
+ },
+ "M03-121": {
+  "blind": "A: schwerste Komponente, tiefer Schwerpunkt.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Die Akkus machen die USV sehr schwer, unten eingebaut senkt sie den Schwerpunkt des Racks.",
+   "Falsch, weil die Einbauhöhe nach dem Gewicht gewählt wird und die Überbrückungszeit nicht an den untersten Platz gebunden ist.",
+   "Falsch: Die Entfernung zum Patchpanel ist kein Auswahlkriterium, maßgeblich sind Gewicht und Standsicherheit.",
+   "Falsch, denn IEC 60297 normiert die 19-Zoll-Maße und schreibt keinem Gerät eine Höheneinheit vor."
+  ],
+  "grund": ""
+ },
+ "M03-122": {
+  "blind": "A: 240/0,8=300 W, normal.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Bei 80 % Wirkungsgrad braucht eine Abgabe von 240 W eine Aufnahme von 300 W.",
+   "Falsch, weil jedes reale Netzteil Verluste hat und deshalb nie nur so viel aufnimmt, wie es abgibt.",
+   "Falsch: Die 240 W sind die Abgabe, die Aufnahme muss wegen der Verlustwärme darüber liegen.",
+   "Falsch, denn ein Netzteil sammelt keine Energiereserve an, die 60 W werden dauerhaft zu Wärme."
+  ],
+  "grund": ""
+ },
+ "M03-123": {
+  "blind": "A: 45/50=90 %, 5 W Wärme.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: 45 W geteilt durch 50 W ergibt 0,9, und die fehlenden 5 W sind Verlustwärme.",
+   "Falsch, weil 111 % aus 50 ÷ 45 stammt und ein Wirkungsgrad über 100 % nicht möglich ist.",
+   "Falsch: Die 90 % stimmen, doch die 5 W werden im Netzteil zu Wärme und nicht zurückgespeist.",
+   "Falsch, denn nur 5 W gehen verloren, 45 W erreichen als Nutzleistung den Router."
+  ],
+  "grund": ""
+ },
+ "M03-124": {
+  "blind": "A: Router.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der Router koppelt das LAN an das fremde Netz des Providers und leitet Pakete dorthin weiter.",
+   "Falsch, weil ein weiterer Switch nur das eigene Netz vergrößert und nicht zwischen IP-Netzen vermittelt.",
+   "Falsch: Ein Hub vervielfältigt lediglich Signale und wertet keine IP-Adressen für den Weg ins Internet aus.",
+   "Falsch, denn ein Repeater frischt nur das Signal auf, ein Übergang in ein anderes Netz entsteht nicht."
+  ],
+  "grund": ""
+ },
+ "M03-125": {
+  "blind": "A: Ziel-IP und Routingtabelle.",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der Router vergleicht die Ziel-IP-Adresse mit seiner Routingtabelle und wählt den Ausgang.",
+   "Falsch, weil die Entscheidung anhand der MAC-Adresstabelle die Arbeitsweise eines Switches ist.",
+   "Falsch: Portnummern dienen Firewallfiltern und der Dienstzuordnung, die Wegewahl erfolgt nach der IP-Adresse.",
+   "Falsch, denn unterschiedslos an alle Anschlüsse sendet ein Hub, ein Router leitet gezielt."
+  ],
+  "grund": ""
+ },
+ "M03-200": {
+  "blind": "ERP integriert; SCM Lieferkette; CRM Kunden; Systemsoftware BS/Treiber/Firmware; Office ist Distraktor.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-210": {
+  "blind": "Enterprise Resource Planning / Supply Chain Management / Customer Relationship Management.",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M03-213": {
+  "blind": "Videokonferenz=Zoom; Collaboration=Mattermost; Social Media=LinkedIn; Client-Server=zentraler Server.",
+  "stimmt": true,
+  "grund": ""
+ }
+}

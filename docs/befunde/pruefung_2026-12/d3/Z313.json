@@ -1,0 +1,1426 @@
+{
+ "M03-925": {
+  "blind": "Pin 652,17 W; Verlust 52,17 W",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Pin = Pout / η = 600 W / 0,92 = 652,17 W",
+       "Pv = 652,17 W - 600 W = 52,17 W"
+      ],
+      "ergebnis": "52,17 W"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Pv = 600/0,92 - 600 = 52,17 W; Pin = 652,17 W"
+      ],
+      "ergebnis": "Eingangsleistung 652,17 W, Verlustleistung 52,17 W"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "600 * 100 / 92 = 652,17",
+       "652,17 - 600 = 52,17"
+      ],
+      "ergebnis": "Pv = 0,05217 kW"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "600 * 0,92 = 552 W",
+       "600 - 552 = 48 W"
+      ],
+      "ergebnis": "48 W"
+     }
+    },
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "600 * 1,08 = 648 W",
+       "648 - 600 = 48 W"
+      ],
+      "ergebnis": "48 W"
+     }
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": "0,67: Pin nur in gemeinsamer Zeile bzw. beide Werte im Ergebnisfeld; Parsergrenze"
+ },
+ "M03-926": {
+  "blind": "56000 Mbit; 140 s",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "7 GB * 8 = 56 Gbit = 56000 Mbit",
+       "56000 Mbit / 400 Mbit/s = 140 s"
+      ],
+      "ergebnis": "140 s"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "t = 7*8*1000/400 = 140 s (56.000 Mbit)"
+      ],
+      "ergebnis": "140 Sekunden"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "400 Mbit/s = 50 MB/s",
+       "7000 MB / 50 MB/s = 140 s",
+       "7000 MB * 8 = 56000 Mbit"
+      ],
+      "ergebnis": "2 min 20 s"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "7000 MB / 400 = 17,5 s"
+      ],
+      "ergebnis": "17,5 s"
+     }
+    },
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "7*1024*8 = 57344 Mbit",
+       "57344/400 = 143,36 s"
+      ],
+      "ergebnis": "143,36 s"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "richtig 0,33: Ergebnis als '2 min 20 s' trotz verlangter Sekunden; falsch 0,67: Folgefehlerpunkte"
+ },
+ "M03-927": {
+  "blind": "1050 GB; 1,05 TB",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "14 GB * 75 = 1050 GB",
+       "1050 GB / 1000 = 1,05 TB"
+      ],
+      "ergebnis": "1,05 TB"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "75*14 = 1.050 GB = 1,05 TB"
+      ],
+      "ergebnis": "1,05 TB"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "0,014 TB * 75 = 1,05 TB",
+       "1,05 TB * 1000 = 1050 GB"
+      ],
+      "ergebnis": "1050 GB bzw. 1,05 TB"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "14*75 = 1050 GB",
+       "1050/1024 = 1,03 TB"
+      ],
+      "ergebnis": "1,03 TB"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "14*75 = 1050 GB",
+       "1050/100 = 10,5 TB"
+      ],
+      "ergebnis": "10,5 TB"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "richtig 0,67: beide Werte im Ergebnisfeld; falsch 0,67: Zwischenwert GB ist richtig (2 von 3 Punkten)"
+ },
+ "M03-928": {
+  "blind": "7680 Mbit; 2,13 Mbit/s",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "80 * 12 MB = 960 MB",
+       "960 MB * 8 = 7680 Mbit",
+       "7680 Mbit / 3600 s = 2,13 Mbit/s"
+      ],
+      "ergebnis": "2,13 Mbit/s"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "80*12*8/3600 = 2,13 Mbit/s bei 7.680 Mbit je Stunde"
+      ],
+      "ergebnis": "2,13 Mbit/s"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "12 MB*8 = 96 Mbit",
+       "96/3600 = 0,02667 Mbit/s",
+       "0,02667*80 = 2,13",
+       "96*80 = 7680 Mbit"
+      ],
+      "ergebnis": "ca. 2,13 Mbit/s"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "80*12 = 960 MB",
+       "960/3600 = 0,27"
+      ],
+      "ergebnis": "0,27 Mbit/s"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "7680 Mbit / 60 = 128 Mbit/s"
+      ],
+      "ergebnis": "128 Mbit/s"
+     }
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": "0,33: 'ca.' im Ergebnisfeld wird nicht gelesen; falsch 0,67: Folgefehlerpunkte"
+ },
+ "M03-929": {
+  "blind": "12 kWh; 4380 kWh; 1357,80 EUR",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "750 W * 16 h = 12000 Wh = 12 kWh",
+       "12 kWh * 365 = 4380 kWh",
+       "4380 kWh * 0,31 €/kWh = 1357,80 €"
+      ],
+      "ergebnis": "1.357,80 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "0,75*16*365*0,31 = 1357,80 € (12 kWh/Tag, 4380 kWh/Jahr)"
+      ],
+      "ergebnis": "1357,8 Euro"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "0,75 kW * 16 h = 12 kWh",
+       "365 * 12 = 4.380 kWh",
+       "0,31 * 4380 = 1.357,80"
+      ],
+      "ergebnis": "135780 ct"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "0,75*24*365 = 6570 kWh",
+       "6570*0,31 = 2036,70 €"
+      ],
+      "ergebnis": "2036,70 €"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "750*16 = 12000 kWh",
+       "12000*365 = 4380000",
+       "*0,31 = 1357800"
+      ],
+      "ergebnis": "1.357.800 €"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "richtig 0,67: Ergebnis in ct; falsch 0,67: Folgefehlerpunkte"
+ },
+ "M03-934": {
+  "blind": "TCP, UDP, DHCP",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Transmission Control Protocol",
+     "User Datagram Protocol",
+     "Dynamic Host Configuration Protocol"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "tcp",
+     "udp",
+     "DHCP-Server"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "TCP-Protokoll",
+     "UDP",
+     "DHCP-Dienst"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "UDP",
+     "TCP",
+     "DNS"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "IP",
+     "ICMP",
+     "ARP"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M03-935": {
+  "blind": "14400 Mbit; 240 s; 4 min",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "1,8 GB * 8000 = 14400 Mbit",
+       "14400 / 60 = 240 s",
+       "240 s / 60 = 4 min"
+      ],
+      "ergebnis": "4 min"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "1,8*1000*8/60/60 = 4 min (14.400 Mbit, 240 s)"
+      ],
+      "ergebnis": "4 Minuten"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "60 Mbit/s = 7,5 MB/s",
+       "1800 MB / 7,5 = 240 s = 4 min",
+       "1800*8 = 14400 Mbit"
+      ],
+      "ergebnis": "4:00 min"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "1800/60 = 30 s",
+       "30/60 = 0,5 min"
+      ],
+      "ergebnis": "0,5 min"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "1,8*1024*8 = 14745,6 Mbit",
+       "/60 = 245,76 s",
+       "= 4,1 min"
+      ],
+      "ergebnis": "4,1 min"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "richtig 0,33/0,67: '4:00 min' bzw. Zeilenkette; falsch 0,67: Folgefehlerpunkte"
+ },
+ "M03-936": {
+  "blind": "270 MB; 16200 MB; 16,2 GB",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "90 MB * 3 = 270 MB",
+       "270 MB * 60 = 16200 MB",
+       "16200 / 1000 = 16,2 GB"
+      ],
+      "ergebnis": "16,2 GB"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "90*3*60/1000 = 16,2 GB (270 MB täglich, 16.200 MB)"
+      ],
+      "ergebnis": "16,2 GB"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "90*60 = 5400 MB",
+       "5400*3 = 16200 MB",
+       "90*3 = 270 MB",
+       "= 16,2 GB"
+      ],
+      "ergebnis": "16,20 GB"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "90*60 = 5400 MB = 5,4 GB"
+      ],
+      "ergebnis": "5,4 GB"
+     }
+    },
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "270*60 = 16200 MB",
+       "16200/1024 = 15,82 GB"
+      ],
+      "ergebnis": "15,82 GB"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "falsch 0,67: Folgefehlerpunkte"
+ },
+ "M03-937": {
+  "blind": "37500; 92500; TCO 83500 EUR",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "7500 € * 5 = 37500 €",
+       "55000 + 37500 = 92500 €",
+       "92500 - 9000 = 83500 €"
+      ],
+      "ergebnis": "83.500 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "TCO = 55000 + 5*7500 - 9000 = 83500 € (Betrieb 37500, brutto 92500)"
+      ],
+      "ergebnis": "83500 EUR"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "5 * 7.500 = 37.500",
+       "37.500 + 55.000 = 92.500",
+       "55.000 - 9.000 + 37.500 = 83.500"
+      ],
+      "ergebnis": "83,5 T€"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "55000+37500+9000 = 101500"
+      ],
+      "ergebnis": "101.500 €"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "55000+7500-9000 = 53500"
+      ],
+      "ergebnis": "53.500 €"
+     }
+    },
+    "punkte": 0
+   }
+  ],
+  "grund": "richtig 0,67: Ergebnis als '83,5 T€'"
+ },
+ "M03-938": {
+  "blind": "572 W; 78 W; 12 %",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Paus = 650 W * 0,88 = 572 W",
+       "Pv = 650 - 572 = 78 W",
+       "78/650 * 100 = 12 %"
+      ],
+      "ergebnis": "12 %"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "650*0,88=572 W; 650-572=78 W; 100%-88%=12%"
+      ],
+      "ergebnis": "12 Prozent"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Anteil = 100 - 88 = 12 %",
+       "Pv = 650*0,12 = 78 W",
+       "Paus = 650-78 = 572 W"
+      ],
+      "ergebnis": "0,12"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "650/0,88 = 738,64 W",
+       "738,64-650 = 88,64 W",
+       "88,64/650 = 13,64 %"
+      ],
+      "ergebnis": "13,64 %"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "650*0,88 = 572",
+       "78/572 = 13,64 %"
+      ],
+      "ergebnis": "13,64 %"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "richtig 0,67: Ergebnis als 0,12; falsch 0,67: Folgefehlerpunkte"
+ },
+ "M03-939": {
+  "blind": "13.194.139.533.312 ist 11 TiB (nicht gefragt); A = 12.000.000.000.000 Byte, 10,91 TiB, Vorsprung 0,59 TiB",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "12 TB = 12 * 10^12 Byte = 12.000.000.000.000 Byte",
+       "12.000.000.000.000 / 1024^4 = 10,91 TiB",
+       "11,5 TiB - 10,91 TiB = 0,59 TiB"
+      ],
+      "ergebnis": "0,59 TiB"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "11,5 - 12*10^12/2^40 = 11,5 - 10,91 = 0,59"
+      ],
+      "ergebnis": "0,59"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "B in Byte: 11,5 * 2^40 = 12644383719424 Byte",
+       "A: 12 * 1000^4 = 12000000000000 Byte",
+       "Differenz 644383719424 Byte / 2^40 = 0,586 TiB, A = 10,914 TiB"
+      ],
+      "ergebnis": "0,59 TiB"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "12 TB = 12000000000000 Byte",
+       "A = 12 TiB",
+       "12 - 11,5 = 0,5 TiB"
+      ],
+      "ergebnis": "0,5 TiB"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "12 * 1024^4 = 13194139533312 Byte",
+       "13194139533312 / 1024^4 = 12 TiB",
+       "11,5 - 12 = -0,5"
+      ],
+      "ergebnis": "-0,5 TiB"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Lösung stimmt; Punktverlust durch Schreibweise/fehlenden Byte-Wert und Folgefehlerwertung."
+ },
+ "M03-994": {
+  "blind": "belegt 11 HE, frei 31 HE",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "belegt: 2 + 2*1 + 4 + 3 = 11 HE",
+       "frei: 42 - 11 = 31 HE"
+      ],
+      "ergebnis": "31 HE"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "42 - (2+1+1+4+3) = 42 - 11 = 31"
+      ],
+      "ergebnis": "31"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "3 HE USV + 4 HE Server + 2x1 HE Switch + 2 HE Panel = 11 HE",
+       "42 HE - 11 HE = 31 HE frei"
+      ],
+      "ergebnis": "belegt 11 HE, frei 31 HE"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "2+1+4+3 = 10 HE",
+       "42 - 10 = 32 HE"
+      ],
+      "ergebnis": "32 HE"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "2+2+4+3 = 11"
+      ],
+      "ergebnis": "11 HE"
+     }
+    },
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Lösung stimmt; zwei Werte im Ergebnisfeld bzw. Folgefehlerwertung."
+ },
+ "M03-995": {
+  "blind": "13500; 7200; 20700; 25200; 4500 EUR; eindeutig",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Anschaffung: 15*900 = 13500 €",
+       "Wartung: 15*120*4 = 7200 €",
+       "Kauf: 13500+7200 = 20700 €",
+       "Miete: 15*35*48 = 25200 €",
+       "Ersparnis: 25200-20700 = 4500 €"
+      ],
+      "ergebnis": "4500 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "je Gerät: 900 + 4*120 = 1380, Miete 35*48 = 1680",
+       "Anschaffung 900*15=13.500, Wartung 480*15=7.200",
+       "Kauf 1380*15=20.700, Miete 1680*15=25.200",
+       "Differenz je Gerät 300, *15 = 4.500"
+      ],
+      "ergebnis": "4.500 Euro"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Miete = 35 x 12 x 4 x 15 = 25.200 €",
+       "Anschaffung = 15 x 900 = 13.500 €",
+       "Wartung = 15 x 4 x 120 = 7.200 €",
+       "Kauf = 20.700 €, also 4.500 € günstiger"
+      ],
+      "ergebnis": "4500€"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "15*900=13500",
+       "15*120=1800",
+       "Kauf 15300",
+       "Miete 15*35*48=25200",
+       "25200-15300=9900"
+      ],
+      "ergebnis": "9900 €"
+     }
+    },
+    "punkte": 0.8
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Anschaffung 13500",
+       "Wartung 7200",
+       "Kauf 20700",
+       "Miete 15*35*12=6300",
+       "20700-6300=14400"
+      ],
+      "ergebnis": "14400 €"
+     }
+    },
+    "punkte": 0.6
+   }
+  ],
+  "grund": "falsch: Punkte für richtig gerechnete Zwischenwerte (Folgefehler), das Ergebnis selbst zählt nicht"
+ },
+ "M03-996": {
+  "blind": "24000000 Pixel; 72000000 Byte; 68,66 MiB; eindeutig",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Pixel: 6000*4000 = 24.000.000",
+       "Byte: 24.000.000*24/8 = 72.000.000 Byte",
+       "MiB: 72.000.000/1024/1024 = 68,66 MiB"
+      ],
+      "ergebnis": "68,66 MiB"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "6000 x 4000 = 24000000 Bildpunkte; x 3 Byte = 72000000 Byte; : 1048576 = 68,66 MiB"
+      ],
+      "ergebnis": "68,66 MiB"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "24 Bit = 3 Byte",
+       "6.000*4.000=24 Mio. Pixel",
+       "24000000*24=576000000 Bit",
+       "576000000/8=72000000 B",
+       "72000000/1024=70312,5 KiB",
+       "70312,5/1024=68,66 MiB"
+      ],
+      "ergebnis": "68.66 MiB"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "6000*4000=24000000",
+       "24000000*24=576000000 Byte",
+       "576000000/1048576=549,32"
+      ],
+      "ergebnis": "549,32 MiB"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "6000*4000=24000000",
+       "*3=72000000 Byte",
+       "/1000000=72"
+      ],
+      "ergebnis": "72 MiB"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "falsch: Punkte für richtig gerechnete Zwischenwerte (Folgefehler), das Ergebnis selbst zählt nicht"
+ },
+ "M03-997": {
+  "blind": "8760 h; 1051,2 kWh; 336,38 EUR; eindeutig",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Stunden: 24*365 = 8760 h",
+       "Energie: 120 W*8760 h = 1051200 Wh = 1051,2 kWh",
+       "Kosten: 1051,2*0,32 = 336,38 €"
+      ],
+      "ergebnis": "336,38 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "0,12 kW * 24 h * 365 = 1.051,2 kWh (8.760 h)",
+       "1.051,2 kWh * 0,32 €/kWh = 336,384 € ≈ 336,38 €"
+      ],
+      "ergebnis": "336,38 Euro"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "365 x 24 = 8.760 Betriebsstunden",
+       "120/1000 = 0,12 kW",
+       "0,12 x 8760 = 1051,2 kWh",
+       "1051,2 x 0,32 = 336,38"
+      ],
+      "ergebnis": "336,38€"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "24*365=8760",
+       "120*8760=1051200 kWh",
+       "*0,32=336384"
+      ],
+      "ergebnis": "336384 €"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "365 h",
+       "0,12*365=43,8 kWh",
+       "43,8*0,32=14,02"
+      ],
+      "ergebnis": "14,02 €"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "falsch: Punkte für richtig gerechnete Zwischenwerte (Folgefehler), das Ergebnis selbst zählt nicht"
+ },
+ "M03-998": {
+  "blind": "360000 Mbit; 3600 s; 60 min; eindeutig",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "45 GB = 45000 MB",
+       "45000*8 = 360000 Mbit",
+       "360000/100 = 3600 s",
+       "3600/60 = 60 min"
+      ],
+      "ergebnis": "60 min"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "45*1000*8 = 360.000 Mbit; : 100 Mbit/s = 3.600 s = 60 min"
+      ],
+      "ergebnis": "60 Minuten"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "100 Mbit/s = 12,5 MB/s",
+       "45000 MB / 12,5 = 3600 s = 60 min",
+       "Datenmenge 45000*8=360000 Mbit"
+      ],
+      "ergebnis": "60 min"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "45000 Mbit",
+       "45000/100=450 s",
+       "450/60=7,5 min"
+      ],
+      "ergebnis": "7,5 min"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "45*1024*8=368640 Mbit",
+       "3686,4 s",
+       "61,44 min"
+      ],
+      "ergebnis": "61,44 min"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "richtig 0,67: Zeile mit Kette „… = 3600 s = 60 min“, Parsergrenze; falsch: Punkte für richtig gerechnete Zwischenwerte (Folgefehler), das Ergebnis selbst zählt nicht"
+ },
+ "M06-990": {
+  "blind": "Di 15, Mi 30, Do 45, Fr 60, Summe 150 GB (bei Annahme: nicht überlappend); eindeutig",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Di: 15 GB",
+       "Mi: 15+15 = 30 GB",
+       "Do: 30+15 = 45 GB",
+       "Fr: 45+15 = 60 GB",
+       "zusammen: 15+30+45+60 = 150 GB"
+      ],
+      "ergebnis": "150 GB"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "differenziell = alles seit Montag",
+       "Di 1*15=15, Mi 2*15=30, Do 3*15=45, Fr 4*15=60",
+       "Summe 150 GB"
+      ],
+      "ergebnis": "150 GB"
+     }
+    },
+    "punkte": 0.8
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "15 / 30 / 45 / 60 GB (Di-Fr)",
+       "Gesamt: (1+2+3+4)*15 = 150 GB"
+      ],
+      "ergebnis": "150GB"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Di 15",
+       "Mi 15",
+       "Do 15",
+       "Fr 15",
+       "Summe 60"
+      ],
+      "ergebnis": "60 GB"
+     }
+    },
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Di 15, Mi 30, Do 45, Fr 60",
+       "180+150=330 GB"
+      ],
+      "ergebnis": "330 GB"
+     }
+    },
+    "punkte": 0.8
+   }
+  ],
+  "grund": "falsch: Punkte für richtig gerechnete Zwischenwerte (Folgefehler), das Ergebnis selbst zählt nicht"
+ },
+ "M07-010": {
+  "blind": "Istkosten 4320 €; Kostenerreichungsgrad 120 %",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Istkosten: 48 h * 90 €/h = 4.320 €",
+       "4.320 / 3.600 * 100 = 120 %"
+      ],
+      "ergebnis": "120 %"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "48*90/3600*100 = 120"
+      ],
+      "ergebnis": "120"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "48 h / 40 h = 1,2 = 120 % (gleicher Stundensatz)",
+       "Ist = 3600 € * 1,2 = 4320 €"
+      ],
+      "ergebnis": "120,00 %"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "48*90 = 4320",
+       "3600/4320*100 = 83,33"
+      ],
+      "ergebnis": "83,33 %"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "48*90 = 4320",
+       "(4320-3600)/3600 = 20"
+      ],
+      "ergebnis": "20 %"
+     }
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Lösung stimmt; Einzeiler ohne Istkosten."
+ },
+ "M04-121": {
+  "blind": "Netzanteil; Hostanteil; CIDR; 10.0.0.0",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Netzanteil",
+     "Hostanteil",
+     "CIDR",
+     "10.0.0.0"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Netzwerkteil",
+     "Geräteteil",
+     "Präfix",
+     "10.0.0.0/8"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Netz-ID",
+     "Host-ID",
+     "Slash",
+     "10.0.0.0"
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Hostanteil",
+     "Netzanteil",
+     "CIDR",
+     "10.0.0.0"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Netzanteil",
+     "Hostanteil",
+     "Dezimal",
+     "192.168.0.0"
+    ],
+    "punkte": 0.5
+   }
+  ],
+  "grund": "zwei von vier Lücken richtig ergibt 0,5; „Slash“ ist kein üblicher Name der Notation"
+ },
+ "M06-312": {
+  "blind": "32; technischen; organisatorischen",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "32",
+     "technischen",
+     "organisatorischen"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "32 Abs. 1",
+     "technische",
+     "organisatorische"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "32",
+     "IT-technischen",
+     "organisationsbezogenen"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "32",
+     "organisatorischen",
+     "technischen"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "25",
+     "physischen",
+     "logischen"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "richtig 0,33: „IT-technischen“ und „organisationsbezogenen“ sind nicht die Begriffe des Gesetzes"
+ }
+}

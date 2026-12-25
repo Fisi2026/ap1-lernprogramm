@@ -1,0 +1,212 @@
+{
+ "hinweis": "Texte und Zuordnung für freigabe_bau.py. Nach X19: 'x19' füllen, Ampel anpassen, neu bauen. 'zeilen' = Zeilennummern in offen.md.",
+ "x19": "",
+ "ampel": {
+  "gesamt": [
+   "gelb",
+   "Höchstens Gelb, solange der letzte Prüflauf aussteht."
+  ],
+  "bereiche": [
+   [
+    "Fragen und Lösungen",
+    "gelb",
+    "Keine Lösung ist als falsch bekannt. Rund dreißig kleine Ungenauigkeiten in Fragen und Erklärungen sind notiert, aber nicht berichtigt (Entscheid 5). Die Prüfer übersahen zuerst 6 von 20 versteckten Fehlern, nach geschärftem Auftrag noch 2 von 14 und 1 von 15.",
+    "Blind gelöst: 60 von 60 (Z316) und 175 von 175 (EA3); EF1, Z300, Z320"
+   ],
+   [
+    "Kurs, Kurzseiten, Lexikon",
+    "gelb",
+    "Frische Prüfer fanden keinen schweren Fehler. Ein Teil der Gesetze und Normen ist nur aus Fachwissen geprüft, nicht am Wortlaut (Entscheid 8).",
+    "EA3; quellen_gelesen.txt"
+   ],
+   [
+    "Bewertung deiner Antworten",
+    "gelb",
+    "Richtige Antworten in eigenen Worten werden viel seltener abgelehnt. Vertauschte oder verneinte Aussagen erkennt die App bei offenen Fragen weiter schlecht; darum bestätigst du jeden Punkt einzeln.",
+    "BR9, KE2; bekannte Grenzen unten"
+   ],
+   [
+    "App und Bedienung",
+    "gelb",
+    "Alles durchgespielt am PC und in nachgebildeter Handygröße, beide Abbruchgründe behoben. Offen: Bei 200 % Schrift ragen auf einigen Seiten Teile über den Rand. Nicht gemessen: ein echtes Handy und ein echtes Vorleseprogramm.",
+    "EP1, EP2, KE2"
+   ],
+   [
+    "Lernstand",
+    "gruen",
+    "Kein Verlust, weder beim Umstieg noch beim Weg zurück: 21 verglichene Felder gleich.",
+    "LG1, EV1"
+   ],
+   [
+    "Code und Tests",
+    "gelb",
+    "Voller Prüflauf mit 5039 Tests grün, Rauchtest und Barrierefreiheit im echten Browser grün. Es fehlt nur noch der letzte Lauf (X19). Der Mutationstest läuft erst nach dem Livegang.",
+    "KE2, LG1"
+   ],
+   [
+    "Sicherheit",
+    "gelb",
+    "Auf dem Zweig ist keine offene Lücke bekannt, im Verlauf liegt kein Schlüssel. Zwei geringe Funde zu privaten Daten im Verlauf sind noch nicht entschieden. Die Einzelheiten stehen nur in der Sitzung zu SI4; frag die Leitung vor dem Livegang danach.",
+    "SI1 bis SI4, EA2, Semgrep 0 Funde"
+   ],
+   [
+    "Livegang und Rückweg",
+    "gelb",
+    "Lokal geprobt: kein Konflikt mit der heutigen Fassung, Lernstand übersteht Hin- und Rückweg. Zurück geht nur alles zusammen, nicht eine einzelne Funktion. Die echte Auslieferung bei Cloudflare und der Befehl für den Rückweg wurden nicht ausgeführt.",
+    "LG1, livegang.md"
+   ]
+  ],
+  "empfehlung": "Live gehen, sobald der letzte Prüflauf (X19) grün ist. Die offenen Punkte unten verhindern den Livegang nicht. Vorher brauchst du nur Entscheid 1, 2 und 14, alles andere kann danach kommen."
+ },
+ "themen": [
+  {
+   "titel": "Soll die neue Fassung live gehen, und als Version 2.15.0?",
+   "empfehlung": "Ja, sobald der letzte Prüflauf grün ist, an einem Tag mit Zeit zum Nachsehen und nicht in den zwei Wochen vor der Prüfung.",
+   "grund": "Die lokale Probe war grün. Es geht in drei Schritten; Fragen, Kurs und App kommen zusammen im dritten und lassen sich auch nur zusammen zurücknehmen.",
+   "ohne": "Die heutige Fassung bleibt live.",
+   "zeilen": "290-291"
+  },
+  {
+   "titel": "Neue Fragen, neue Fälle und drei Übungsprüfungen freigeben?",
+   "empfehlung": "Ja, alle. Lies vorher ein paar davon unten im Teil „Neue Fragen“.",
+   "grund": "53 neue Fragen, 6 Fälle mit 30 Teilaufgaben und drei Übungsprüfungen aus vorhandenen Fragen. Alle wurden unabhängig blind gelöst, alle Lösungen stimmten.",
+   "ohne": "Sie gehen nicht live. Einzelne vorher herauszunehmen kostet Arbeit, weil die Übungsprüfungen auf einige davon zeigen.",
+   "zeilen": "29-30,32-35,113"
+  },
+  {
+   "titel": "Punkte in der Prüfungssimulation anders zählen?",
+   "empfehlung": "Zwei Änderungen: Bis zu deiner Bestätigung zählen die vorgeschlagenen Punkte vorläufig mit. Später sollen Folgefehler auch in Kalkulation und Schreibtischtest nur einmal kosten. Alles andere so lassen.",
+   "grund": "Die App nennt das Ergebnis heute schon „vorläufig“, rechnet offene Aufgaben aber mit 0. So fehlen bis zu 17,5 Punkte. Die Folgefehler sind Handarbeit an 47 Fragen. Raten strenger zu bestrafen träfe auch einzelne Fehler. Ob halbe Punkte gerundet werden, weiß nur deine IHK.",
+   "ohne": "Es bleibt wie heute.",
+   "zeilen": "61-65,116,124"
+  },
+  {
+   "titel": "Bekannte Grenzen der Bewertung hinnehmen?",
+   "empfehlung": "Ja, so lassen.",
+   "grund": "Die App vergleicht Wörter, nicht den Sinn. Wer zwei Seiten vertauscht, bekommt bei den aufgezählten Fragen trotzdem Punkte vorgeschlagen. Strengere Regeln lehnten mehr Richtiges ab. Seit der neuen Bestätigung hakst du jeden Punkt einzeln neben der Musterlösung an.",
+   "ohne": "Es bleibt so.",
+   "zeilen": "121,123,153-154,164-166,181-183,185,187-188,190-193,196,198-199,201,203,206,208-215,217,219-222,224,226-231,236,238-240,242-247,249-250,252-253,257-259,286,289"
+  },
+  {
+   "titel": "Kleine Ungenauigkeiten in Fragen und Erklärungen berichtigen?",
+   "empfehlung": "Ja, alle nach der Empfehlung in der jeweiligen Zeile, gleich nach dem Livegang.",
+   "grund": "Es sind fast immer einzelne Wörter und Nebensätze, etwa „Access Control“ bei der Zugangskontrolle oder „häufigster Angriffsweg“ ohne Quelle. Zwei gehen weiter: Bei M07-304 wird eine falsche Antwort ausgetauscht, bei M08-613 ändern sich die Beträge und damit die Rechnung.",
+   "ohne": "Die Stellen bleiben, wie sie sind.",
+   "zeilen": "28,51,151,158,180,202,218,223,225,232,234,260-263,265-266,268-275,278,281-284"
+  },
+  {
+   "titel": "Einzelne Fragen und den Rechen-Generator umbauen?",
+   "empfehlung": "Ja, aber erst nach dem Livegang: zwei Fragetypen wechseln (M04-106, M06-543), M03-843 und M08-610 auf eine Punkteliste umstellen, M01-115 zusammenfassen, vier Fälle umschreiben, die ihre Lösung verraten, im Rechen-Generator zwei Sätze klarer fassen und die Hostzahlen 15, 31, 63 und 127 aufnehmen, im Zwei-Schritt-Typ Schritt 2 erst nach Schritt 1 zeigen. So lassen: Stufe von M06-033, M03-909 und die Anrede „Sie“ und „du“.",
+   "grund": "Dort lehnt die Bewertung Richtiges ab, erkennt Falsches an, der Text ist zweideutig oder verrät die Lösung. Bei M06-033 gilt dein früherer Entscheid. Die Hinweise aus der Eichung nur prüfen, wenn Zeit bleibt.",
+   "ohne": "Es bleibt wie heute.",
+   "zeilen": "21,114-115,138-140,162-163,186,197,204,233,248"
+  },
+  {
+   "titel": "Sätze in Kurs und Erklärungen ergänzen?",
+   "empfehlung": "Ja: DANGER als höchste Warnstufe, Klagefrist für Auszubildende, Gewinnverteilung der OHG, dazu die neuen Namen aus ISO 9241-110 in den Erklärungen von M04-731 und M04-734. Der Rest ist Zusatzwissen und kann wegbleiben.",
+   "grund": "Der Kurs ist an diesen Stellen richtig, nur knapp. Zum Prüfungstag gilt immer deine Einladung, zum Bestehen von Teil 1 muss jemand die Verordnung lesen.",
+   "ohne": "Nichts wird ergänzt.",
+   "zeilen": "73,76,80,89,92,94,97-98,159"
+  },
+  {
+   "titel": "Aussagen ohne gelesene Quelle stehen lassen?",
+   "empfehlung": "Ja, und bei Gelegenheit nachlesen.",
+   "grund": "Diese Sätze stützen sich auf Fachwissen und einen zweiten Prüfer. Der Wortlaut der Gesetze und Normen war hier oft nicht erreichbar. Keiner ist als falsch bekannt.",
+   "ohne": "Sie bleiben stehen.",
+   "zeilen": "14,23,74,82,96,194,216,241,254-256,267,279"
+  },
+  {
+   "titel": "Gesetzesänderungen beobachten?",
+   "empfehlung": "Ja, einmal vor deiner Prüfung nachsehen.",
+   "grund": "Im Gespräch sind die 20-Personen-Grenze beim Datenschutz, die Arbeitszeit und das Datenabkommen mit den USA. Laut den Suchtreffern ist davon noch nichts in Kraft.",
+   "ohne": "Nichts ändert sich, die App zeigt den heutigen Stand.",
+   "zeilen": "26-27,135,200,285"
+  },
+  {
+   "titel": "KI als Prüfer für offene Antworten?",
+   "empfehlung": "Erst messen: 50 bis 100 echte Antworten, beurteilt von einem echten Prüfer. Danach entscheiden.",
+   "grund": "In den Tests erkannte ein kleines Modell falsche Aussagen viel besser (2 statt 28 % durchgelassen). Das ist die Obergrenze, denn Antworten und Urteile stammten selbst von einer KI. Es braucht Netz, Geld und eine Einwilligung.",
+   "ohne": "Nichts wird gebaut.",
+   "zeilen": "5"
+  },
+  {
+   "titel": "Was zählt in der Statistik?",
+   "empfehlung": "„Kann ich schon“ und Antworten nach einem Tipp zählen weiter wie heute. Ändern: Tempo mit den wirklichen Übungstagen rechnen, Zufallsaufgaben im Prüfungsgebiet mitzählen, Karte nach Fehlklick wieder entfernen. Wiederholte Übungsprüfungen nur mit dem ersten Durchgang in die Schätzung nehmen.",
+   "grund": "Heute sagt der Plan manchen Lernenden zu lange, ihr Tempo reiche. Wer sehr oft „Kann ich schon“ drückt, sieht eine zu gute Quote; das hattest du so entschieden.",
+   "ohne": "Es bleibt wie heute.",
+   "zeilen": "90,129,131,145,157,160,288"
+  },
+  {
+   "titel": "Welche Fragen kommen dran?",
+   "empfehlung": "Zwei leichte Fragen zu Subnetting schreiben, in der Simulation zuerst die Zahl je Thema festlegen, Pseudocode-Fragen aufnehmen.",
+   "grund": "Subnetting kommt beim automatischen Üben nie, weil es keine Frage auf Stufe 1 hat. In der Simulation verschwinden kleine Themen nach etwa 13 Prüfungen.",
+   "ohne": "Es bleibt wie heute.",
+   "zeilen": "22,24,105-106,280"
+  },
+  {
+   "titel": "Bedienung nach dem Livegang weiter verbessern?",
+   "empfehlung": "Ja: abgelaufene Prüfung noch auswerten lassen, Komma im Taschenrechner, dann die Vorschläge „Fallaufgaben einzeln üben“, „Prüfung nacharbeiten“ und „Zeit je Aufgabe“. Bitte einmal selbst am iPhone öffnen.",
+   "grund": "Das sind Wünsche und Kleinigkeiten, keine Fehler, die den Livegang aufhalten.",
+   "ohne": "Nichts davon wird gebaut.",
+   "zeilen": "136,147-148,161,207,287"
+  },
+  {
+   "titel": "Datenschutzhinweis bestätigen und Gerätekennung früher löschen?",
+   "empfehlung": "Ja zu beidem. Zwei Sätze nennen jetzt, was die App wirklich speichert und schickt.",
+   "grund": "Den alten Wortlaut hattest du selbst freigegeben. Die Gerätekennung wird nur eine Stunde gebraucht und bleibt heute bis zu einem Jahr liegen.",
+   "ohne": "Der neue Text geht mit live, die Kennung bleibt wie bisher liegen. Willst du den Text nicht, sag es vor dem Livegang.",
+   "zeilen": "133-134"
+  },
+  {
+   "titel": "Aufräumen in Werkzeugen, Regeln und Updates?",
+   "empfehlung": "Ja, nach dem Livegang: ungenutzte Dateien löschen, veraltete Anleitungen berichtigen, Fragendateien zusammenlegen, Zeitgrenze in der CI, Updates einspielen. Drei Punkte bitte einzeln nennen, wenn du sie willst: die Dateien aus deinem Entscheid E043 löschen, die Commit-Regel in CLAUDE.md ändern, die Probe-Sammlung bauen.",
+   "grund": "Lernende merken davon nichts. Vor dem Livegang würde es die Prüfung nur verwackeln. Beim Löschen steht in der README des Archivs „NICHT LÖSCHEN“; die Dateien blieben im Git-Verlauf.",
+   "ohne": "Es bleibt liegen, ohne Schaden.",
+   "zeilen": "19-20,68-69,100-104,107-108,142-144,146"
+  }
+ ],
+ "erledigt": "6-13,15-18,25,31,36-50,52-60,66-67,70-72,75,77-79,81,83-88,91,93,95,99,109-112,117-120,122,125-128,130,132,137,141,149-150,152,155-156,167-179,184,189,195,205,235,237,251,264,276-277",
+ "erledigt_grund": "Erledigt oder geklärt, auch wo die Zeile selbst es nicht sagt: 47 EA3, 67 Z400, 71 Z442 (Zeile 216), 86 Z434 (237), 117 bis 128 Z318 oder spätere Z-Pakete, 130 KX7, 235 EA3 (Kurs 04 Zeile 843).",
+ "bilder": [
+  [
+   "start_390",
+   "Startseite",
+   "Neu: Kurzübung und Plan für heute."
+  ],
+  [
+   "fd_390",
+   "Fehler-Deck",
+   "Neu: ein ganzes Thema am Stück wiederholen."
+  ],
+  [
+   "stat_390",
+   "Statistik",
+   "Neu: grobe Schätzung der Punkte, Stärken und Schwächen."
+  ],
+  [
+   "offen_390",
+   "Offene Frage bestätigen",
+   "Neu: jeder Punkt einzeln, „trifft zu“ oder „trifft nicht zu“."
+  ],
+  [
+   "satz_390",
+   "Prüfungssimulation",
+   "Neu: drei feste Übungsprüfungen."
+  ],
+  [
+   "kurz_390",
+   "Kurzseiten",
+   "Neuer Bereich, vorher gab es ihn nicht."
+  ],
+  [
+   "suche_390",
+   "Suche",
+   "Neuer Bereich, vorher gab es ihn nicht."
+  ],
+  [
+   "start_1280",
+   "Startseite am PC",
+   "Breite 1280 Pixel."
+  ]
+ ]
+}

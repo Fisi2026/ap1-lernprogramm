@@ -1,0 +1,2955 @@
+{
+ "hinweis": "Testsatz B2 (21.12.2026). Antworten: Subagent, der nur die Fragen sah. Urteile: zweiter Subagent, blind (Reihenfolge gemischt), Massstab BEWERTUNG.md. NICHT MEHR AENDERN und beim Ergaenzen von Begriffen nicht lesen, sonst misst er nichts. Schluessel r1-r3 richtig gedacht (r2 Alltagssprache, r3 Stichworte), h1 halb, f1-f2 falsch, w1 Wortsalat.",
+ "fragen": {
+  "M01-052": {
+   "r1": {
+    "text": "Ich kommuniziere dem Kunden früh und offen, dass allein das Material mit 60.000 Euro schon das Budget von 45.000 Euro übersteigt und die 40 Personentage noch dazukommen. Nach dem magischen Dreieck kann bei festem Termin und Budget nur der Leistungsumfang angepasst werden. Deshalb schlage ich Varianten vor, z. B. eine Umsetzung in Stufen mit den kritischen Komponenten zuerst oder günstigere Hardware, alternativ mehr Budget oder Leasing. Die gewählte Lösung wird schriftlich vereinbart, bevor das Projekt startet.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false,
+     "p5": true
+    }
+   },
+   "r2": {
+    "text": "So wie gewünscht geht das nicht, denn schon die Geräte kosten mehr, als er insgesamt ausgeben will, und die Arbeit ist da noch nicht mal drin. Das sage ich ihm ehrlich und gleich am Anfang, statt es einfach anzunehmen. Dann frage ich, was ihm am wichtigsten ist, und biete an, jetzt nur das Dringendste in den acht Wochen zu machen und den Rest später, oder er legt Geld drauf. Was wir ausmachen, halten wir auf Papier fest.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": true,
+     "p4": false,
+     "p5": true
+    }
+   },
+   "r3": {
+    "text": "Budget reicht nicht (Matrial allein 60k > 45k + 40 PT Arbeit). Kunde sofort informieren, nichts versprechen. Alternativen: Umfang reduzieren/ Phasenplan, günstigere Komponeten, Budget erhöhen. Entscheidung schriftlich festhalten.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": true,
+     "p4": false,
+     "p5": true
+    }
+   },
+   "h1": {
+    "text": "Ich sage dem Kunden, dass es etwas teuer wird, und versuche beim Material günstigere Geräte zu finden. Den Auftrag nehme ich erstmal an und wir fangen an, damit der Termin in acht Wochen gehalten wird.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f1": {
+    "text": "Da das Budget fest ist, nehme ich den Auftrag zu 45.000 Euro an und gleiche die Differenz über Nachträge während des Projekts aus. So bleibt das magische Dreieck stabil, weil der Kunde die Mehrkosten erst später sieht.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f2": {
+    "text": "Die 40 Personentage sind der Kostentreiber, also setze ich doppelt so viele Mitarbeiter ein, dann halbieren sich Aufwand und Kosten und das Budget passt. Der Termin lässt sich so auch auf vier Wochen verkürzen, ohne dass der Kunde informiert werden muss.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "w1": {
+    "text": "Magisches Dreieck Budget Termin Leistung Personentage Scope Kunde Angebot Nachtrag Priorisierung Lastenheft Stakeholder Risiko",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   }
+  },
+  "M01-115": {
+   "r1": {
+    "text": "Ein Sprint ist in Scrum ein fester Zeitabschnitt von maximal einem Monat, meist zwei Wochen, in dem das Entwicklungsteam die ausgewählten Einträge aus dem Product Backlog umsetzt. Am Ende steht ein nutzbares Produktinkrement, danach folgen Review und Retrospektive.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false,
+     "p5": true
+    }
+   },
+   "r2": {
+    "text": "Das ist eine immer gleich lange Arbeitsrunde von ein bis vier Wochen. Das Team nimmt sich vorher bestimmte Aufgaben vor und liefert am Schluss ein fertiges, benutzbares Stück des Produkts ab. Danach beginnt gleich die nächste Runde.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": false
+    }
+   },
+   "r3": {
+    "text": "Timebox 1-4 Wochen, feste länge; Team setzt geplante Backlog-Items um -> am Ende nutzbares Inkrment, dann direkt nächster Sprint",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": false
+    }
+   },
+   "h1": {
+    "text": "Ein Sprint ist ein Zeitraum in Scrum, in dem besonders schnell gearbeitet wird, damit man Rückstände aufholt.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f1": {
+    "text": "Ein Sprint ist das tägliche 15-minütige Meeting, in dem sich das Scrum-Team über den Stand austauscht.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f2": {
+    "text": "Ein Sprint ist die gesamte Projektlaufzeit, die erst endet, wenn alle Einträge im Product Backlog abgearbeitet sind. Seine Dauer legt der Scrum Master nach Bedarf fest.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "w1": {
+    "text": "Scrum Backlog Inkrement Timebox Daily Review Retrospektive Product Owner Planning Velocity Burndown",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   }
+  },
+  "M01-604": {
+   "r1": {
+    "text": [
+     "Ein moderiertes Konfliktgespräch mit beiden Gruppen führen, in dem die Ursachen offen benannt und gemeinsam Lösungen vereinbart werden.",
+     "Rollen und Verantwortlichkeiten zwischen Entwicklung und Anforderungsmanagement klar festlegen, z. B. mit einer RACI-Matrix.",
+     "Gemeinsam verbindliche Teamregeln aufstellen, etwa für die Übergabe und Änderung von Anforderungen."
+    ],
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false
+    }
+   },
+   "r2": {
+    "text": [
+     "Alle an einen Tisch holen und mit jemand Neutralem darüber reden, was gerade nervt, und wie man es besser machen kann.",
+     "Aufschreiben, wer wofür zuständig ist und wer am Ende was entscheiden darf, damit sich keiner mehr in die Quere kommt.",
+     "Feste kurze Treffen jede Woche, bei denen beide Seiten sich absprechen und zusammen die Wünsche des Kunden durchgehen."
+    ],
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "r3": {
+    "text": [
+     "moderierter Konfliktworkshop",
+     "Rollen + Zustädnigkeiten klären",
+     "gemeinsame Teamregeln / Definition of Ready vereinbahren"
+    ],
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false
+    }
+   },
+   "h1": {
+    "text": [
+     "Konfliktgespräch mit Moderator führen",
+     "Abwarten, das legt sich von allein",
+     ""
+    ],
+    "gesamt": "teil",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f1": {
+    "text": [
+     "Die Storming-Phase durch straffe Anweisungen der Projektleitung beenden und Diskussionen im Team verbieten.",
+     "Entwicklung und Anforderungsmanagement räumlich und organisatorisch trennen, damit in der Norming-Phase kein Austausch mehr nötig ist.",
+     "Das Team auflösen und neu zusammenstellen, weil dann sofort die Performing-Phase beginnt."
+    ],
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f2": {
+    "text": [
+     "Die Konflikte ignorieren, da Storming automatisch in Norming übergeht und jedes Eingreifen die Teamentwicklung zurückwirft.",
+     "Den Projektstrukturplan neu erstellen und den kritischen Pfad kürzen, damit der Druck das Team zusammenschweißt.",
+     "Ein Adjourning-Meeting durchführen, um das Team in die Forming-Phase zu verabschieden."
+    ],
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "w1": {
+    "text": [
+     "Storming Norming Forming Performing Tuckman Moderation",
+     "Konflikt Teamregeln Rollen Retrospektive Stakeholder",
+     "Kommunikation Feedback Workshop Anforderungen Entwicklung Projektleiter"
+    ],
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   }
+  },
+  "M01-996": {
+   "r1": {
+    "text": [
+     "Ein Projekt ist zeitlich befristet, hat also einen festen Anfang und ein festes Ende.",
+     "Es gibt eine klare, vorab definierte Zielvorgabe.",
+     "Es ist einmalig und neuartig, also keine Routineaufgabe."
+    ],
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false
+    }
+   },
+   "r2": {
+    "text": [
+     "Es gibt einen Startpunkt und einen Termin, bis wann alles fertig sein muss.",
+     "Man hat nur begrenzt Geld und Leute dafür zur Verfügung.",
+     "So etwas hat man in dieser Form vorher noch nicht gemacht."
+    ],
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": false,
+     "p4": true
+    }
+   },
+   "r3": {
+    "text": [
+     "befristet (Start + Ende)",
+     "klares Ziel definirt",
+     "einmalig, keine Routiene"
+    ],
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false
+    }
+   },
+   "h1": {
+    "text": [
+     "Es hat einen festen Anfang und ein festes Ende.",
+     "Es wiederholt sich jeden Tag in gleicher Form.",
+     ""
+    ],
+    "gesamt": "teil",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f1": {
+    "text": [
+     "Ein Projekt ist eine Daueraufgabe ohne Endtermin.",
+     "Es läuft nach einem standardisierten Routineprozess ab.",
+     "Die Ressourcen und das Budget sind unbegrenzt."
+    ],
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f2": {
+    "text": [
+     "Es wird regelmäßig wiederholt, wie der monatliche Backup-Lauf.",
+     "Die Ziele werden bewusst offen gelassen und nie festgelegt.",
+     "Es wird immer von einer einzelnen Abteilung im Tagesgeschäft abgearbeitet."
+    ],
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "w1": {
+    "text": [
+     "Meilenstein Budget Lastenheft",
+     "Projektleiter Gantt Netzplan Ressourcen",
+     "Stakeholder Kickoff Phasen Pflichtenheft Team"
+    ],
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   }
+  },
+  "M02-011": {
+   "r1": {
+    "text": "Die Nutzwertanalyse ist ein Verfahren zum Vergleich mehrerer Alternativen anhand auch nicht-monetärer Kriterien. Man legt Kriterien fest, gewichtet sie, vergibt je Alternative Punkte und multipliziert diese mit der Gewichtung. Die Summe ergibt den Nutzwert, die Alternative mit dem höchsten Wert wird gewählt.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true
+    }
+   },
+   "r2": {
+    "text": "Das ist eine Methode, um zwischen mehreren Möglichkeiten zu entscheiden, wenn nicht nur der Preis zählt. Man schreibt auf, worauf es ankommt, sagt, wie wichtig jeder Punkt ist, und gibt jeder Möglichkeit Noten. Note mal Wichtigkeit, alles zusammenzählen, und wer am meisten hat, gewinnt.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true
+    }
+   },
+   "r3": {
+    "text": "Entscheidungshilfe f. mehrere Alternativen, qualitative Kriterien: Kriterien festlegen, gewichten (zus. 100%), Punkte vergebn, Gewicht x Punkte, addieren -> höchster Nutzwert gewint",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true
+    }
+   },
+   "h1": {
+    "text": "Bei der Nutzwertanalyse vergleicht man Angebote und nimmt das, was am Ende die niedrigsten Kosten hat.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f1": {
+    "text": "Die Nutzwertanalyse berechnet, nach wie vielen Jahren sich eine Investition amortisiert, indem man den Nutzen in Euro durch die Anschaffungskosten teilt.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f2": {
+    "text": "Eine Nutzwertanalyse ist die Gegenüberstellung von fixen und variablen Kosten, um den Break-even-Point zu ermitteln, ab dem die Alternative wirtschaftlich ist.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "w1": {
+    "text": "Gewichtung Kriterien Alternativen Punkte Summe Entscheidung qualitativ Matrix Bewertung Nutzen Angebotsvergleich Skala",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   }
+  },
+  "M02-202": {
+   "r1": {
+    "text": "Beim Direktvertrieb verkauft der Hersteller seine Produkte ohne Zwischenhändler direkt an den Endkunden, zum Beispiel über den eigenen Online-Shop, Werksverkauf oder eigene Außendienstmitarbeiter.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "r2": {
+    "text": "Die Firma, die etwas herstellt, verkauft es selbst an die Leute, die es benutzen. Kein Laden oder Großhändler dazwischen, der auch noch etwas daran verdient.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "r3": {
+    "text": "Hersteller -> Endkunde, ohne Zwischnhandel; z.B. eigener Webshop, Vertreter, Werksverkauf",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "h1": {
+    "text": "Direktvertrieb bedeutet, dass Produkte verkauft werden, zum Beispiel über Großhändler und Einzelhändler direkt in die Regale.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f1": {
+    "text": "Direktvertrieb ist, wenn der Hersteller seine Ware an einen Großhändler liefert, der sie dann direkt an die Einzelhändler weiterverkauft.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f2": {
+    "text": "Beim Direktvertrieb übernehmen selbstständige Fachhändler als Absatzmittler den Verkauf, sodass der Hersteller keinen eigenen Kundenkontakt hat.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "w1": {
+    "text": "Absatzweg Handel Hersteller Kunde Onlineshop Außendienst Marge Distribution Franchise Großhandel Vertriebskanal",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   }
+  },
+  "M02-314": {
+   "r1": {
+    "text": "Ein IT-Distributor ist ein Großhändler, der Hard- und Software von Herstellern einkauft, lagert und an Händler und Systemhäuser weiterverkauft, meist nicht an Endkunden. Ein Systemintegrator plant beim Endkunden eine Gesamtlösung, fügt Komponenten verschiedener Hersteller zusammen, installiert, konfiguriert und betreut sie. Im Vertrieb ist der Distributor also die Zwischenstufe zwischen Hersteller und Wiederverkäufer, der Integrator die Schnittstelle zum Endkunden mit Beratung und Verkauf.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true
+    }
+   },
+   "r2": {
+    "text": "Der eine ist sozusagen der Großhändler: Er holt große Mengen von den Herstellern, hat ein Lager und beliefert andere Firmen, die weiterverkaufen. Der andere geht direkt zum Kunden, schaut, was er braucht, baut aus verschiedenen Teilen eine funktionierende Lösung zusammen und kümmert sich danach darum. Die Kette ist also: Hersteller, Großhändler, Lösungsanbieter, Kunde.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true
+    }
+   },
+   "r3": {
+    "text": "Distributor: Großhandel, Lager, Logisitk, verkauft an Reseller/Systemhäuser (B2B), Bindeglied Hersteller-Handel. Systemintegrator: Beratung, Planung, Installtion, Gesamtlösung beim Endkunden, Support.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true
+    }
+   },
+   "h1": {
+    "text": "Der Distributor verkauft in großen Mengen Hardware weiter. Der Systemintegrator macht auch Vertrieb und verkauft ebenfalls Hardware, nur eben in kleineren Mengen.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f1": {
+    "text": "Der Distributor berät den Endkunden und integriert die Systeme vor Ort, während der Systemintegrator als Großhändler die Ware lagert und an die Distributoren liefert.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f2": {
+    "text": "Beide sind Hersteller: Der Distributor entwickelt die Hardware und der Systemintegrator programmiert die Treiber dazu. Im Vertriebsprozess verkaufen beide ausschließlich direkt an Privatkunden.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "w1": {
+    "text": "Distributor Systemintegrator Reseller Hersteller Channel Lager Endkunde Beratung Installation Lizenz Marge Logistik Support",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   }
+  },
+  "M03-115": {
+   "r1": {
+    "text": "Eine Domäne ist ein logischer Verbund von Computern, Benutzern und Gruppen, die zentral in einer gemeinsamen Active-Directory-Datenbank verwaltet werden. Domänencontroller übernehmen die Authentifizierung, und über Gruppenrichtlinien lassen sich Einstellungen zentral verteilen.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": false
+    }
+   },
+   "r2": {
+    "text": "Das ist ein Zusammenschluss von Rechnern und Benutzerkonten in einer Firma, die an einer Stelle gemeinsam verwaltet werden. Man meldet sich einmal an einem zentralen Server an und kann dann an jedem angeschlossenen PC arbeiten; Regeln gibt man dort für alle vor.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": true,
+     "p4": true,
+     "p5": false
+    }
+   },
+   "r3": {
+    "text": "zentral verwalteter Verbund v. Usern, PCs, Gruppen; gemeinsame AD-Datenbank auf Domaincontroller, zentrale Anmeldng + GPOs",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": false
+    }
+   },
+   "h1": {
+    "text": "Eine Domäne ist eine Gruppe von Computern im selben Netzwerk, bei der jeder PC seine Benutzerkonten selbst lokal verwaltet.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f1": {
+    "text": "Eine Domäne ist der Internetname wie firma.de, den man bei einem Registrar kauft, damit die Webseite erreichbar ist.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f2": {
+    "text": "Eine Domäne ist ein physisches Netzwerksegment, das durch Router begrenzt wird. Alle Geräte darin teilen sich denselben IP-Adressbereich und dieselbe Broadcastdomäne.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "w1": {
+    "text": "Active Directory Domaincontroller Forest Tree OU Kerberos LDAP GPO Vertrauensstellung DNS Objekt Schema",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   }
+  },
+  "M03-117": {
+   "r1": {
+    "text": [
+     "Ergonomie: höhenverstellbarer, neig- und drehbarer Standfuß, damit die Oberkante des Bildschirms maximal auf Augenhöhe liegt.",
+     "Matte, entspiegelte Oberfläche, um Reflexionen und Blendung zu vermeiden.",
+     "Flimmerfreie Hintergrundbeleuchtung mit Blaulichtfilter, Helligkeit und Kontrast einstellbar.",
+     "Energieeffizienz: gute EU-Energieeffizienzklasse und geringer Verbrauch im Betrieb und Standby, z. B. mit Energy Star oder TCO-Siegel."
+    ],
+    "gesamt": "voll",
+    "kp": {
+     "p1": false,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true
+    }
+   },
+   "r2": {
+    "text": [
+     "Der Bildschirm soll sich in der Höhe verstellen und kippen lassen, damit niemand Nackenschmerzen bekommt.",
+     "Die Oberfläche darf nicht spiegeln, sonst sieht man Fenster und Lampen darin.",
+     "Er sollte wenig Strom ziehen, vor allem auch dann, wenn er nur wartet; darauf achtet man beim Etikett mit den Buchstaben.",
+     "Das Bild soll scharf und groß genug sein, etwa 24 Zoll mit Full HD oder mehr, und nicht flackern."
+    ],
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": false
+    }
+   },
+   "r3": {
+    "text": [
+     "höhenverstellbar + neigbar",
+     "mattes Display, keine Spiegelungn",
+     "flimmerfrei, Low Blue Light",
+     "niedriger Stromverbauch (gute Energieklasse, Standby <0,5 W)"
+    ],
+    "gesamt": "voll",
+    "kp": {
+     "p1": false,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true
+    }
+   },
+   "h1": {
+    "text": [
+     "höhenverstellbarer Standfuß",
+     "entspiegeltes Display",
+     "",
+     ""
+    ],
+    "gesamt": "teil",
+    "kp": {
+     "p1": false,
+     "p2": true,
+     "p3": true,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f1": {
+    "text": [
+     "Glänzendes Display, weil die Spiegelung den Kontrast erhöht und die Augen entlastet.",
+     "Fest montierter Standfuß, damit die Mitarbeiter die ergonomische Höhe nicht verstellen können.",
+     "Maximale Helligkeit dauerhaft einstellen, um die Energieeffizienzklasse zu verbessern.",
+     "Möglichst hohe Leistungsaufnahme in Watt, weil das für eine stabile Bildwiederholrate spricht."
+    ],
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f2": {
+    "text": [
+     "Monitor-Oberkante deutlich über Augenhöhe, damit der Nacken gestreckt wird.",
+     "Sehabstand etwa 20 cm, damit man alles gut lesen kann.",
+     "Röhrenmonitore wählen, da sie weniger Strom brauchen als LED.",
+     "60 Hz mit PWM-Dimmung, weil das Flimmern die Augen wach hält."
+    ],
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "w1": {
+    "text": [
+     "Ergonomie TCO Energieklasse Pivot",
+     "Panel IPS Auflösung Zoll Pixeldichte",
+     "Blendung Kontrast Helligkeit Standby Watt",
+     "Bildschirmarbeitsverordnung HDMI DisplayPort VESA Flimmern"
+    ],
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   }
+  },
+  "M03-617": {
+   "r1": {
+    "text": "System A kostet 950 Euro und liegt im Budget, erfüllt die Anforderungen aber nicht: 16 GB RAM und 4 GB VRAM sind für große CAD-Modelle und zwei hochauflösende Monitore zu knapp, die SATA-SSD ist langsamer. System B erfüllt mit 12 Kernen, 32 GB DDR5, NVMe und 12 GB VRAM alle Anforderungen, überschreitet das Budget mit 1.850 Euro aber um 250 Euro. Ich entscheide mich für System B und würde die Budgeterhöhung beantragen, weil System A die tägliche Arbeit ausbremsen und früh ersetzt werden müsste.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "r2": {
+    "text": "A ist billig genug, aber für diese Arbeit zu schwach: wenig Arbeitsspeicher, schwache Grafikkarte und langsameres Laufwerk, da ruckelt die 3D-Ansicht. B kann alles, was gefordert ist, ist schnell und hat Reserven, kostet aber 250 Euro mehr als erlaubt. Ich würde trotzdem B nehmen und beim Chef das zusätzliche Geld anfragen, weil man mit A nicht vernünftig konstruieren kann und am Ende doppelt zahlt.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "r3": {
+    "text": "A: 950€, im Budegt, aber 16GB/4GB VRAM/SATA -> reicht nicht für CAD. B: erfüllt alles (12 Kerne, 32GB, 12GB VRAM, NVMe), aber 250€ drüber. Entscheidung: B, Mehrkosten begründen/Budget erhöhn, da A Anforderungen nicht erfült",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "h1": {
+    "text": "System B ist in allen Punkten stärker und deshalb die richtige Wahl für CAD. Ich kaufe System B.",
+    "gesamt": "teil",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f1": {
+    "text": "System A ist die beste Wahl, weil 6 Kerne für CAD völlig ausreichen und das 400-Watt-Netzteil effizienter ist. 4 GB VRAM genügen für zwei Monitore, da die Darstellung von der CPU berechnet wird, und das Budget wird eingehalten.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f2": {
+    "text": "System B liegt mit 1.850 Euro noch im Budget und ist wegen des 750-Watt-Netzteils schneller beim Laden. System A ist schlechter, weil eine SATA-SSD weniger VRAM liefert.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "w1": {
+    "text": "CPU Kerne Threads RAM DDR5 NVMe VRAM GPU Netzteil Budget CAD Rendering Monitore Ladezeiten Preis-Leistung",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   }
+  },
+  "M03-750": {
+   "r1": {
+    "text": "Schicht 1 bis 3 funktionieren, da der Ping auf die IP klappt; da die Seite über die IP lädt, funktionieren auch Transport (TCP) und der Webserver. Die Störung liegt auf der Anwendungsschicht (7), nämlich bei der DNS-Namensauflösung. Eingrenzen würde ich mit nslookup wiki.borkener.local, ipconfig /all zur Prüfung des eingetragenen DNS-Servers, ipconfig /flushdns und einem Blick auf den A-Record am DNS-Server.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true
+    }
+   },
+   "r2": {
+    "text": "Kabel, Netzwerkkarte, Adressierung und Weiterleitung gehen offensichtlich, und auch die Webseite selbst wird ausgeliefert, sonst käme beim Eintippen der Zahlenadresse nichts. Kaputt ist ganz oben das Übersetzen des Namens in die Nummer. Ich würde schauen, welcher Namensserver beim Rechner eingestellt ist, ob der antwortet, ob dort der Eintrag für das Wiki existiert und ob eine alte Antwort zwischengespeichert ist oder die hosts-Datei dazwischenfunkt.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true
+    }
+   },
+   "r3": {
+    "text": "OSI 1-4 ok (ping IP + Seite per IP) ; Fehler Schicht 7 = DNS / Namensauflösng; prüfen: nslookup, ipconfig /all (DNS-Server), flushdns, A-Record + hosts Datei",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true
+    }
+   },
+   "h1": {
+    "text": "Schicht 1 bis 3 funktionieren, weil der Ping auf die IP geht. Das Problem liegt vermutlich auf Schicht 3, weil der Host nicht gefunden wird. Ich würde den Router neu starten.",
+    "gesamt": "teil",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f1": {
+    "text": "Da der Ping auf den Namen fehlschlägt, liegt die Störung auf Schicht 3, das Routing zum Wiki ist defekt. Schicht 7 läuft nachweislich nicht. Mit tracert zur IP würde ich den ausgefallenen Hop suchen.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f2": {
+    "text": "Die Störung liegt auf Schicht 2, weil der Switch die MAC-Adresse zum Hostnamen nicht mehr kennt. ARP funktioniert also nicht. Man sollte das Patchkabel tauschen und den Switchport neu konfigurieren.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "w1": {
+    "text": "OSI Schicht DNS Ping ICMP nslookup ARP TCP Port 80 Gateway A-Record hosts Cache Anwendungsschicht",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   }
+  },
+  "M03-780": {
+   "r1": {
+    "text": "Die zwei Core-Switches bringen nur scheinbar Redundanz, weil die gemeinsame Stromversorgung ein Single Point of Failure ist: Fällt sie aus, sind beide gleichzeitig weg. Verbesserung: die Switches an getrennte Stromkreise mit jeweils eigener USV anschließen, idealerweise mit redundanten Netzteilen.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true
+    }
+   },
+   "r2": {
+    "text": "Das reicht nicht, denn wenn der Strom an dieser einen Stelle weg ist, gehen beide Geräte zusammen aus und der zweite nützt gar nichts. Besser wäre, jedes Gerät aus einer anderen Leitung zu speisen, jede mit eigenem Akkupuffer.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true
+    }
+   },
+   "r3": {
+    "text": "nicht ausfallsicher, gemeinsame Stromversorgung = SPOF. Lösung: getrente Stromkreise, je eigne USV, redundante Netzteile (A/B Feed)",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true
+    }
+   },
+   "h1": {
+    "text": "Die Lösung ist schon ausfallsicher, weil zwei Core-Switches vorhanden sind. Man könnte zusätzlich eine zweite USV mit eigenem Stromkreis einbauen.",
+    "gesamt": "teil",
+    "kp": {
+     "p1": false,
+     "p2": true
+    }
+   },
+   "f1": {
+    "text": "Die Lösung ist vollständig redundant, da bei Ausfall eines Core-Switches der andere übernimmt und die Stromversorgung davon unabhängig ist. Als Verbesserung reicht es, STP zu deaktivieren.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false
+    }
+   },
+   "f2": {
+    "text": "Die gemeinsame Stromversorgung erhöht die Ausfallsicherheit, weil beide Switches synchron laufen. Verbessern könnte man das durch Link Aggregation zwischen den Core-Switches, das gleicht einen Stromausfall aus.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false
+    }
+   },
+   "w1": {
+    "text": "Redundanz SPOF USV Netzteil Stromkreis Core-Switch HSRP Failover Verfügbarkeit Stacking STP PDU",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false
+    }
+   }
+  },
+  "M03-841": {
+   "r1": {
+    "text": "Ein Access-Port gehört genau einem VLAN an und dient zum Anschluss von Endgeräten; die Frames werden ohne VLAN-Tag übertragen. Ein Trunk-Port transportiert mehrere VLANs über eine Leitung, z. B. zwischen Switches, und kennzeichnet die Frames nach IEEE 802.1Q mit der VLAN-ID.",
+    "gesamt": "voll"
+   },
+   "r2": {
+    "text": "An einen Access-Anschluss steckt man einen normalen PC oder Drucker, er ist fest einem Teilnetz zugeteilt und das Gerät merkt nichts davon. Über den Trunk laufen die Daten vieler solcher Teilnetze gemeinsam, meist zwischen zwei Switches, und jedes Paket bekommt ein Etikett, damit man weiß, wohin es gehört.",
+    "gesamt": "voll"
+   },
+   "r3": {
+    "text": "Access: 1 VLAN, untagged, für Endgeräte. Trunk: mehrer VLANs, getaggt (802.1Q), Verbindung Switch-Swtich/Router",
+    "gesamt": "voll"
+   },
+   "h1": {
+    "text": "Ein Access-Port ist für Endgeräte wie PCs gedacht. Ein Trunk-Port ist einfach ein schnellerer Port zwischen Switches mit höherer Bandbreite.",
+    "gesamt": "teil"
+   },
+   "f1": {
+    "text": "Ein Access-Port überträgt alle VLANs getaggt an die Endgeräte, während ein Trunk-Port nur ein einziges VLAN ohne Tag zum nächsten Switch weiterleitet.",
+    "gesamt": "keine"
+   },
+   "f2": {
+    "text": "Ein Trunk-Port bündelt mehrere physische Leitungen per Link Aggregation zu einer. Ein Access-Port ist der Port, über den der Administrator auf die Switch-Konfiguration zugreift.",
+    "gesamt": "keine"
+   },
+   "w1": {
+    "text": "VLAN Access Trunk Tagging 802.1Q untagged PVID Native-VLAN Frame Switch Layer 3 Broadcastdomäne",
+    "gesamt": "keine"
+   }
+  },
+  "M03-965": {
+   "r1": {
+    "text": [
+     "Die Überbrückungszeit (Autonomiezeit) muss reichen, um bei der berechneten Last die Server und das NAS sauber herunterzufahren.",
+     "Der USV-Typ bzw. die Klassifizierung, z. B. Online-USV (VFI) als Doppelwandler für Serverbetrieb.",
+     "Eine Management-Schnittstelle (Netzwerkkarte/SNMP/USB) mit Software, die bei Stromausfall ein automatisches Shutdown auslöst."
+    ],
+    "gesamt": "voll",
+    "kp": {
+     "p1": false,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "r2": {
+    "text": [
+     "Wie lange der Akku bei unserem Verbrauch durchhält, denn die Watt-Zahl sagt darüber nichts aus.",
+     "Ob das Gerät den Server von allein ordentlich ausschalten kann, also sich per Kabel oder Netz mit ihm verständigt.",
+     "Ob genug und die richtigen Steckdosen hinten dran sind, damit alle Geräte angeschlossen werden können."
+    ],
+    "gesamt": "voll",
+    "kp": {
+     "p1": false,
+     "p2": true,
+     "p3": false,
+     "p4": true
+    }
+   },
+   "r3": {
+    "text": [
+     "Autonomiezeit / Batteriekapazität",
+     "USV Topologie (online/ line-interaktiv)",
+     "Shutdwon-Software + Netzwerkmanagment"
+    ],
+    "gesamt": "voll",
+    "kp": {
+     "p1": false,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "h1": {
+    "text": [
+     "Die Überbrückungszeit des Akkus",
+     "Der Preis",
+     ""
+    ],
+    "gesamt": "teil",
+    "kp": {
+     "p1": false,
+     "p2": true,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f1": {
+    "text": [
+     "Die Scheinleistung muss kleiner sein als die Wirkleistung, damit die USV nicht überlastet.",
+     "Die Farbe der Front-LEDs und die Taktfrequenz der USV in GHz.",
+     "Die USV muss denselben RAID-Level wie das NAS unterstützen."
+    ],
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f2": {
+    "text": [
+     "Die Übertragungsrate der USV in Gbit/s, damit die Core-Switches nicht ausgebremst werden.",
+     "Die IP-Schutzklasse der VLANs, die über die USV laufen.",
+     "Die Anzahl der Datensicherungen, die die USV intern speichern kann."
+    ],
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "w1": {
+    "text": [
+     "Autonomiezeit VFI",
+     "Watt VA Leistungsfaktor Online Offline",
+     "Akku Shutdown SNMP Steckplätze Rack Bypass"
+    ],
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   }
+  },
+  "M04-009": {
+   "r1": {
+    "text": "Copyleft bedeutet, dass abgeleitete Werke einer unter der GPL stehenden Software bei Weitergabe wieder unter derselben Lizenz veröffentlicht werden müssen, inklusive Quellcode. So bleiben die Freiheiten zum Nutzen, Ändern und Verbreiten erhalten.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "r2": {
+    "text": "Wer so ein freies Programm verändert und anderen weitergibt, muss seine Version zu denselben Bedingungen rausgeben und den Programmtext mitliefern. Man darf daraus also kein geschlossenes Produkt machen.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": false,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "r3": {
+    "text": "veränderte Versionen bei Weitergbe wieder unter GPL + Quellcode offenlegen; Freiheit bleibt erhalten (\"virale\" Lizenz)",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "h1": {
+    "text": "Copyleft heißt, dass die Software kostenlos ist, man sie frei nutzen und den Quellcode ansehen und ändern darf.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f1": {
+    "text": "Copyleft bedeutet, dass auf das Urheberrecht komplett verzichtet wird. Die Software ist gemeinfrei und darf auch in proprietäre Produkte eingebaut werden, ohne den Code offenzulegen.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f2": {
+    "text": "Copyleft nach GPL verbietet jede kommerzielle Nutzung und jede Veränderung des Quellcodes. Nur der ursprüngliche Autor darf neue Versionen verteilen.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "w1": {
+    "text": "GPL Open Source Lizenz Quellcode Urheberrecht Weitergabe MIT BSD proprietär Freeware Derivat LGPL",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   }
+  },
+  "M04-012": {
+   "r1": {
+    "text": "Ablauf: i=1: Summe = 0 + 2 = 2, Ausgabe 1, 2. i=2: Summe = 2 + 4 = 6, Ausgabe 2, 6. i=3: Summe = 6 + 6 = 12, Ausgabe 3, 12. Die finale Ausgabe lautet \"Finale Summe: 12\".",
+    "gesamt": "voll"
+   },
+   "r2": {
+    "text": "Tabelle (Durchlauf | Zähler i | dazugerechnet | neuer Stand):\n1 | 1 | 2 | 2\n2 | 2 | 4 | 6\n3 | 3 | 6 | 12\nAm Anfang steht der Stand bei null, nach drei Runden kommt am Ende zwölf heraus.",
+    "gesamt": "voll"
+   },
+   "r3": {
+    "text": "i / Summe: 1/2, 2/6, 3/12 -> Finale Sume: 12",
+    "gesamt": "voll"
+   },
+   "h1": {
+    "text": "i=1: Summe 2, i=2: Summe 4, i=3: Summe 6. Die finale Summe ist 6.",
+    "gesamt": "keine"
+   },
+   "f1": {
+    "text": "i=1: Summe 1, i=2: Summe 3, i=3: Summe 6. Die Schleife addiert i auf, also wird als finale Summe 6 ausgegeben.",
+    "gesamt": "keine"
+   },
+   "f2": {
+    "text": "Da die Schleife nur bis vor n läuft, gibt es die Zeilen i=1 mit Summe 3 und i=2 mit Summe 7. Die finale Summe ist 7.",
+    "gesamt": "keine"
+   },
+   "w1": {
+    "text": "Schleife Variable Summe Iteration Zähler Ausgabe Initialisierung Pseudocode Tabelle FÜR Durchlauf Wert",
+    "gesamt": "keine"
+   }
+  },
+  "M04-114": {
+   "r1": {
+    "text": [
+     "Open Source: keine bzw. geringe Lizenzkosten",
+     "Open Source: Quellcode offen, dadurch flexibel anpassbar und weniger Herstellerabhängigkeit",
+     "Open Source: kein garantierter Herstellersupport, man ist auf Community oder Dienstleister angewiesen",
+     "Open Source: eigenes Know-how für Anpassung, Wartung und Updates nötig",
+     "Proprietär: professioneller Herstellersupport mit SLAs",
+     "Proprietär: ausgereifte, umfangreiche Standardprozesse für die Fertigung mit regelmäßigen Updates",
+     "Proprietär: hohe Lizenz- und Wartungskosten",
+     "Proprietär: starker Vendor-Lock-in"
+    ],
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true,
+     "p6": true,
+     "p7": true,
+     "p8": true
+    }
+   },
+   "r2": {
+    "text": [
+     "Bei Odoo muss man nichts oder wenig für die Nutzungsrechte zahlen",
+     "Man kann in das Programm reinschauen und es selbst auf die Firma zuschneiden",
+     "Wenn etwas klemmt, gibt es niemanden, der zwingend helfen muss",
+     "Die eigenen Leute müssen sich viel selbst beibringen und pflegen",
+     "Bei SAP gibt es eine feste Anlaufstelle beim Anbieter, die bei Problemen hilft",
+     "SAP ist weit verbreitet und erprobt, viele Abläufe sind schon fertig eingebaut",
+     "SAP ist sehr teuer in der Anschaffung und im laufenden Betrieb",
+     "Man hängt am Anbieter und kommt nur schwer wieder weg"
+    ],
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true,
+     "p6": true,
+     "p7": true,
+     "p8": true
+    }
+   },
+   "r3": {
+    "text": [
+     "keine Lizenzkosen",
+     "anpassbar (Quellcode)",
+     "kein garant. Support",
+     "hoher Eigenaufwand/Know-how",
+     "Herstellersuport + SLA",
+     "ausgereift, viele Module",
+     "teure Lizenzen",
+     "Vendor Lock-in"
+    ],
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true,
+     "p6": true,
+     "p7": true,
+     "p8": true
+    }
+   },
+   "h1": {
+    "text": [
+     "Keine Lizenzkosten",
+     "Quellcode anpassbar",
+     "",
+     "",
+     "Guter Support vom Hersteller",
+     "",
+     "Hohe Kosten",
+     ""
+    ],
+    "gesamt": "teil",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": true,
+     "p7": true,
+     "p8": false
+    }
+   },
+   "f1": {
+    "text": [
+     "Open Source ist komplett kostenlos, auch Einführung, Schulung und Betrieb",
+     "Open Source wird immer vom Hersteller mit garantierter Reaktionszeit betreut",
+     "Open Source darf in Firmen nicht kommerziell genutzt werden",
+     "Open Source lässt sich nicht anpassen, weil der Quellcode geheim ist",
+     "Proprietär: der Quellcode kann frei verändert und weitergegeben werden",
+     "Proprietär: es fallen keine Lizenzgebühren an",
+     "Proprietär: es gibt keinerlei Support vom Hersteller",
+     "Proprietär: man kann jederzeit ohne Aufwand den Anbieter des Quellcodes wechseln"
+    ],
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false,
+     "p7": false,
+     "p8": false
+    }
+   },
+   "f2": {
+    "text": [
+     "Open Source hat den Vorteil eines festen Vendor-Lock-ins",
+     "Open Source braucht nie Updates",
+     "Open Source läuft nur auf Windows-Servern",
+     "Open Source ist grundsätzlich unsicher, weil niemand Fehler beheben darf",
+     "Proprietäre Software ist lizenzfrei nach der GPL",
+     "Proprietäre Software erlaubt volle Einsicht in den Code",
+     "Proprietäre Software ist nur für Privatanwender gedacht",
+     "Proprietäre Software kann nicht mit Datenbanken arbeiten"
+    ],
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false,
+     "p7": false,
+     "p8": false
+    }
+   },
+   "w1": {
+    "text": [
+     "Lizenzkosten",
+     "Quellcode",
+     "Community",
+     "Vendor Lock-in",
+     "Support SLA",
+     "Customizing",
+     "TCO Schulung",
+     "Module Updates"
+    ],
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false,
+     "p7": false,
+     "p8": false
+    }
+   }
+  },
+  "M04-212": {
+   "r1": {
+    "text": "Beides sind Teil-Ganzes-Beziehungen. Bei der Aggregation (leere Raute) können die Teile auch ohne das Ganze existieren, z. B. Mannschaft und Spieler. Bei der Komposition (ausgefüllte Raute) sind die Teile existenzabhängig vom Ganzen und werden mit ihm gelöscht, z. B. Haus und Raum.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true,
+     "p6": false
+    }
+   },
+   "r2": {
+    "text": "In beiden Fällen gehört etwas zu einem größeren Ganzen. Beim ersten ist es eine lose Zugehörigkeit: Löst sich der Verein auf, gibt es die Mitglieder trotzdem noch. Das zeichnet man mit einem hohlen Viereck auf der Spitze. Beim zweiten hängt das Teil fest dran: Wirft man das Buch weg, sind auch seine Seiten weg. Da ist das Viereck schwarz ausgemalt.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true,
+     "p6": false
+    }
+   },
+   "r3": {
+    "text": "Aggregation: leere Raute, Teil überlebt ohne Ganzes (Abteilung-Mitarbeiter). Kompositon: volle Raute, Teil existenzabhäning (Rechnung-Rechnungsposition)",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true,
+     "p6": false
+    }
+   },
+   "h1": {
+    "text": "Die Aggregation ist eine lose Ganzes-Teil-Beziehung, die Komposition eine starke. Beispiel für Aggregation: Auto und Reifen.",
+    "gesamt": "teil",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": true,
+     "p4": false,
+     "p5": false,
+     "p6": false
+    }
+   },
+   "f1": {
+    "text": "Bei der Aggregation (ausgefüllte Raute) werden die Teile mit dem Ganzen gelöscht, z. B. Haus und Raum. Bei der Komposition (leere Raute) bestehen sie weiter, z. B. Team und Spieler.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false
+    }
+   },
+   "f2": {
+    "text": "Aggregation ist die Vererbung von Attributen, z. B. erbt Hund von Tier. Komposition bedeutet, dass zwei Klassen dieselben Methoden überschreiben, z. B. Kreis und Quadrat.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false
+    }
+   },
+   "w1": {
+    "text": "UML Klassendiagramm Raute Assoziation Teil Ganzes Existenz Multiplizität Vererbung Objekt Lebensdauer Beziehung",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false
+    }
+   }
+  },
+  "M04-564": {
+   "r1": {
+    "text": "Der DHCP-Discover wird als Broadcast gesendet, und Router bzw. Layer-3-Switches leiten Broadcasts nicht in andere VLANs weiter, daher erreicht er den Server in VLAN 30 nicht. Mit ip helper-address arbeitet der Core-Switch als DHCP-Relay-Agent: Er nimmt den Broadcast an und leitet ihn als Unicast an 192.168.30.10 weiter. Dabei trägt er seine Adresse 192.168.10.1 als Gateway-Adresse (giaddr) ein, sodass der Server den passenden Bereich für VLAN 10 wählt.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "r2": {
+    "text": "Ein neuer PC ruft erst einmal in die Runde, weil er noch keine Adresse und keinen Server kennt. Dieser Rundruf bleibt aber in seinem eigenen Teilnetz hängen. Durch die Einstellung fängt der Core-Switch den Ruf auf und schickt ihn gezielt an den Server weiter. Er schreibt dazu, aus welchem Netz die Anfrage kam, damit der Server eine passende Adresse aus 192.168.10.x vergibt und die Antwort zurückfindet.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "r3": {
+    "text": "DHCP Discover = Broadcast; wird nicht über VLAN-Grenze geroutet; helper-address -> Switch = Relay, leitet als Unicats an 192.168.30.10; setzt giaddr 192.168.10.1 -> Server nimmt richtigen Scope",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "h1": {
+    "text": "Die Clients bekommen keine Adresse, weil der Server in einem anderen VLAN steht. Die helper-address gibt dem Switch an, wo der DHCP-Server ist.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f1": {
+    "text": "Die Clients erhalten keine Adresse, weil zwischen VLAN 10 und VLAN 30 kein Trunk zu den PCs besteht. Mit ip helper-address wird der Switch selbst zum DHCP-Server und vergibt Adressen aus dem Netz 192.168.30.0.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f2": {
+    "text": "DHCP nutzt Unicast an eine fest eingestellte Serveradresse, die den Clients fehlt. Die helper-address wird per ARP an alle PCs verteilt, damit sie den Server direkt ansprechen können und VLAN 10 und 30 auf Layer 2 verbunden werden.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "w1": {
+    "text": "DHCP Broadcast Relay Discover Offer Request Acknowledge VLAN Scope giaddr Unicast Gateway Lease",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   }
+  },
+  "M04-567": {
+   "r1": {
+    "text": "Die Adresse 169.254.71.12 ist eine APIPA-Adresse: Der Client ist auf DHCP eingestellt, hat aber keinen DHCP-Server erreicht und sich selbst eine Adresse gegeben. Ohne Gateway ist nur Kommunikation im lokalen Segment möglich, kein Zugriff in andere Netze. Mit ipconfig /release wird die aktuelle Konfiguration freigegeben, mit ipconfig /renew eine neue Adresse beim DHCP-Server angefordert. Kommt wieder eine 169.254er-Adresse, muss man Kabel, VLAN-Zuordnung des Ports, DHCP-Relay und Server prüfen.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "r2": {
+    "text": "Der Rechner sollte seine Adresse automatisch bekommen, aber niemand hat ihm geantwortet, deshalb hat er sich eine Notfalladresse selbst ausgedacht. Weil auch der Weg nach draußen fehlt, kommt er nicht aus seinem eigenen Bereich heraus. Ich gebe erst die alte Einstellung mit ipconfig /release ab und frage dann mit ipconfig /renew neu nach. Klappt das wieder nicht, liegt der Fehler eher auf der Strecke oder beim verteilenden Server.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "r3": {
+    "text": "169.254.x = APIPA, DHCP Server nicht erreicht. kein Gateway -> nur lokales Netz. /release = alte Konfig freigben, /renew = neu anfordern (DORA), danach prüfen, sonst Kabel/VLAN/Relay checken",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "h1": {
+    "text": "Der Rechner hat eine APIPA-Adresse, weil er keinen DHCP-Server erreicht hat. Man sollte ihm dann von Hand eine feste IP-Adresse geben.",
+    "gesamt": "teil",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f1": {
+    "text": "169.254.71.12 ist eine gültige vom DHCP-Server vergebene private Adresse, nur das Gateway wurde vergessen. Mit ipconfig /release wird das Gateway nachgeladen und ipconfig /renew löscht den DNS-Cache.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f2": {
+    "text": "Die Ausgabe zeigt eine statisch konfigurierte öffentliche Adresse mit falscher Subnetzmaske. Mit ipconfig /release startet man den DHCP-Server neu und mit /renew wird das VLAN 40 neu angelegt.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "w1": {
+    "text": "APIPA DHCP Lease Gateway release renew VLAN Relay Discover Offer Subnetzmaske Link-Local Broadcast",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   }
+  },
+  "M05-005": {
+   "r1": {
+    "text": [
+     "Netzwerkverbindung: Rechner erhält eine gültige IP-Adresse und erreicht Server und Internet",
+     "Anmeldung mit Domänenkonto funktioniert inkl. Gruppenrichtlinien",
+     "Netzlaufwerke und Netzwerkdrucker sind verbunden, Testseite wird gedruckt",
+     "Betriebssystem-Updates und Virenschutz sind aktuell und aktiv",
+     "Alle benötigten Anwendungen sind installiert, lizenziert und starten fehlerfrei"
+    ],
+    "gesamt": "voll",
+    "kp": {
+     "p1": false,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": false
+    }
+   },
+   "r2": {
+    "text": [
+     "Gehen PC und Bildschirme an und zeigen ein ordentliches Bild?",
+     "Kommt man ins Internet und an die Firmenserver?",
+     "Kann sich der Mitarbeiter mit seinem Namen und Passwort einloggen?",
+     "Kommt beim Ausdrucken auch wirklich ein Blatt aus dem Drucker?",
+     "Funktionieren Maus, Tastatur, Ton und Kamera?"
+    ],
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "r3": {
+    "text": [
+     "Netzwerk/IP ok",
+     "Domänenanmeldng",
+     "Drucktest",
+     "Virenscaner + Updates aktuell",
+     "Software+Lizensen vorhanden"
+    ],
+    "gesamt": "voll",
+    "kp": {
+     "p1": false,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": false
+    }
+   },
+   "h1": {
+    "text": [
+     "Internetverbindung funktioniert",
+     "Drucker druckt Testseite",
+     "",
+     "",
+     ""
+    ],
+    "gesamt": "teil",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": true,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f1": {
+    "text": [
+     "Die Farbe der Rechnergehäuse passt zum Büro",
+     "Der Quellcode von Windows wurde kompiliert",
+     "Die MAC-Adresse wurde per DHCP neu vergeben",
+     "Der Arbeitsplatz hat eine öffentliche IPv4-Adresse direkt am Internet",
+     "Die Firewall des PCs ist zur Abnahme dauerhaft deaktiviert"
+    ],
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f2": {
+    "text": [
+     "Das Lastenheft wurde vom Drucker gegengezeichnet",
+     "Die RAM-Riegel laufen im RAID 1",
+     "Der DNS-Server ist auf jedem Client installiert",
+     "Alle Benutzer haben lokale Administratorrechte",
+     "Die Netzwerkkabel sind als Crossover zum Switch verlegt"
+    ],
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "w1": {
+    "text": [
+     "Testprotokoll Abnahme Soll Ist",
+     "IP-Adresse DHCP DNS",
+     "Anmeldung Domäne Rechte",
+     "Drucker Updates Virenscanner",
+     "Lizenz Unterschrift Monitor"
+    ],
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   }
+  },
+  "M05-110": {
+   "r1": {
+    "text": "Ein Audit ist eine systematische, unabhängige und dokumentierte Überprüfung, ob Prozesse, Systeme oder Organisationen festgelegte Anforderungen wie Normen, Gesetze oder interne Richtlinien erfüllen, z. B. ein ISO-27001-Audit. Die Ergebnisse stehen in einem Bericht mit Abweichungen und Maßnahmen.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": false,
+     "p4": true,
+     "p5": false
+    }
+   },
+   "r2": {
+    "text": "Dabei schaut jemand Unabhängiges planmäßig nach, ob in einer Firma wirklich so gearbeitet wird, wie es die Regeln vorschreiben. Was nicht passt, wird aufgeschrieben, damit man es verbessern kann.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": false,
+     "p4": true,
+     "p5": false
+    }
+   },
+   "r3": {
+    "text": "systematische Prüfung, ob Vorgaben/Normen eingehaltn werden (intern od. extern), Ergebniss = Bericht + Verbesserungen",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": false,
+     "p4": true,
+     "p5": false
+    }
+   },
+   "h1": {
+    "text": "Ein Audit ist eine Besprechung, bei der die Mitarbeiter über Verbesserungen ihrer Arbeit reden.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f1": {
+    "text": "Ein Audit ist ein automatischer Virenscan, der Schadsoftware auf den Firmenrechnern erkennt und sofort entfernt.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f2": {
+    "text": "Ein Audit ist eine Schulung, nach der die Mitarbeiter ein Zertifikat erhalten und selbstständig neue Sicherheitsrichtlinien festlegen dürfen.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "w1": {
+    "text": "ISO 27001 Zertifizierung Revision Compliance Norm Bericht Auditor Abweichung Maßnahmen ISMS Checkliste",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   }
+  },
+  "M06-007": {
+   "r1": {
+    "text": "Bei der Pseudonymisierung werden identifizierende Merkmale wie der Name durch ein Kennzeichen ersetzt, sodass die Daten ohne zusätzliche Informationen keiner Person mehr zugeordnet werden können. Diese Zuordnungstabelle wird getrennt und geschützt aufbewahrt. Die Daten bleiben personenbezogen im Sinne der DSGVO.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false
+    }
+   },
+   "r2": {
+    "text": "Man tauscht zum Beispiel Namen gegen eine Nummer aus. Wer nur die Liste sieht, weiß nicht, um wen es geht. Es gibt aber einen extra gesicherten Schlüssel, mit dem man die Person wieder herausfinden kann.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false
+    }
+   },
+   "r3": {
+    "text": "Name etc durch Pseudonym/ID ersetzt; Rückschluss nur mit separat gespeichrter Zuordnungstabelle möglich (umkehrbar)",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false
+    }
+   },
+   "h1": {
+    "text": "Pseudonymisierung bedeutet, dass Namen in Daten durch Nummern ersetzt werden, damit man die Person nicht sofort erkennt.",
+    "gesamt": "teil",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f1": {
+    "text": "Bei der Pseudonymisierung werden alle Personenmerkmale so gelöscht, dass ein Rückschluss auf die Person dauerhaft unmöglich ist. Die DSGVO gilt dann nicht mehr.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f2": {
+    "text": "Pseudonymisierung heißt, dass die Daten mit einem Hash verschlüsselt an Dritte verkauft werden dürfen, weil sie dadurch automatisch anonym und nicht mehr personenbezogen sind.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "w1": {
+    "text": "DSGVO personenbezogen Anonymisierung Schlüssel Zuordnung Art. 4 Kennung Datenschutz TOM Hash Token",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   }
+  },
+  "M06-020": {
+   "r1": {
+    "text": [
+     "Unverzüglich, spätestens innerhalb eines Monats nach Eingang (verlängerbar um zwei Monate)",
+     "Die Verarbeitungszwecke",
+     "Die Empfänger oder Kategorien von Empfängern der Daten"
+    ],
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false,
+     "p5": false,
+     "p6": false
+    }
+   },
+   "r2": {
+    "text": [
+     "Innerhalb von vier Wochen bzw. einem Monat, so schnell wie möglich",
+     "Wie lange die Firma die Angaben noch aufbewahrt",
+     "Woher die Firma die Angaben hat, falls nicht vom Kunden selbst"
+    ],
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": false,
+     "p4": true,
+     "p5": true,
+     "p6": false
+    }
+   },
+   "r3": {
+    "text": [
+     "1 Monat (max +2)",
+     "Speicherdaur",
+     "Kategorien der Daten"
+    ],
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": false,
+     "p4": true,
+     "p5": true,
+     "p6": false
+    }
+   },
+   "h1": {
+    "text": [
+     "innerhalb von 14 Tagen",
+     "Verarbeitungszweck",
+     "Speicherdauer"
+    ],
+    "gesamt": "teil",
+    "kp": {
+     "p1": false,
+     "p2": true,
+     "p3": false,
+     "p4": true,
+     "p5": false,
+     "p6": false
+    }
+   },
+   "f1": {
+    "text": [
+     "innerhalb von 72 Stunden",
+     "Die Passwörter aller Mitarbeiter mit Zugriff",
+     "Der Quellcode der verarbeitenden Software"
+    ],
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false
+    }
+   },
+   "f2": {
+    "text": [
+     "innerhalb von sechs Monaten",
+     "Die Daten aller anderen Kunden aus derselben Datenbank",
+     "Die Höhe des Umsatzes der Versandapotheke"
+    ],
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false
+    }
+   },
+   "w1": {
+    "text": [
+     "Frist Monat Art. 15 Auskunft",
+     "Zweck Empfänger Speicherdauer Herkunft",
+     "Betroffenenrechte DSGVO Verantwortlicher Löschung"
+    ],
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false
+    }
+   }
+  },
+  "M06-114": {
+   "r1": {
+    "text": "Ein ISMS ist ein systematischer Ansatz mit Richtlinien, Prozessen, Verantwortlichkeiten und Maßnahmen, um die Informationssicherheit in einem Unternehmen dauerhaft zu planen, umzusetzen, zu überprüfen und zu verbessern (PDCA). Ziel sind Vertraulichkeit, Integrität und Verfügbarkeit, Grundlage ist z. B. ISO 27001 oder der BSI-Grundschutz.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "r2": {
+    "text": "Das ist ein festes Regelwerk samt Abläufen, mit dem eine Firma dafür sorgt, dass ihre Informationen geschützt sind: nur Befugte sehen sie, nichts wird unbemerkt verändert und man kommt dran, wenn man sie braucht. Die Chefetage ist verantwortlich, Gefahren werden eingeschätzt, und das Ganze wird immer wieder kontrolliert und nachgebessert.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "r3": {
+    "text": "Managmentsystem f. Infosicherheit: Regeln, Prozesse, Verantwortlichkeiten, Risikoanalyse; Schutzziele CIA; PDCA-Zyklus; ISO 27001 / BSI Grundschuz",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "h1": {
+    "text": "Ein ISMS ist eine Software wie Firewall und Virenscanner, die die IT vor Angriffen schützt und nach ISO 27001 benannt ist.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f1": {
+    "text": "Ein ISMS ist ein Gerät im Netzwerk, das den Datenverkehr überwacht und bei Angriffen automatisch Ports sperrt, ähnlich wie ein IDS.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f2": {
+    "text": "Das ISMS ist die gesetzlich vorgeschriebene Meldestelle beim BSI, an die Unternehmen ihre Datenschutzverletzungen innerhalb von 72 Stunden schicken, um die DSGVO zu erfüllen.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "w1": {
+    "text": "ISO27001 BSI Grundschutz PDCA Risiko Vertraulichkeit Integrität Verfügbarkeit Richtlinie Audit ISB Zertifizierung",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   }
+  },
+  "M06-305": {
+   "r1": {
+    "text": "Der Absender bildet einen Hashwert der Nachricht und verschlüsselt ihn mit seinem privaten Schlüssel. Der Empfänger entschlüsselt mit dem öffentlichen Schlüssel und vergleicht mit dem selbst berechneten Hash: Stimmen sie überein, wurde nichts verändert (Integrität), und nur der Besitzer des privaten Schlüssels kann die Signatur erzeugt haben (Authentizität). Eine reine Verschlüsselung mit dem öffentlichen Schlüssel des Empfängers sichert nur die Vertraulichkeit, da jeder sie erzeugen kann.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true,
+     "p6": true
+    }
+   },
+   "r2": {
+    "text": "Von der Nachricht wird eine Art Fingerabdruck berechnet, den nur der Absender mit seinem geheimen Schlüssel versiegeln kann. Passt beim Empfänger der neu berechnete Abdruck dazu, ist am Text nichts gedreht worden, und er kommt sicher von diesem Absender. Normales Verschlüsseln sorgt bloß dafür, dass niemand mitlesen kann; wer es geschickt hat und ob etwas verfälscht wurde, zeigt es nicht.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": false,
+     "p4": true,
+     "p5": true,
+     "p6": true
+    }
+   },
+   "r3": {
+    "text": "Hash + priv. Key des Senders; Prüfung mit public key; Hashvergleich -> unverändrt (Integrität), nur Sender hat priv key -> Authentizität. Verschlüssleung nur Vertraulichkeit, public key kennt jeder",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true,
+     "p6": true
+    }
+   },
+   "h1": {
+    "text": "Die digitale Signatur wird mit dem privaten Schlüssel des Absenders erstellt, deshalb weiß man, von wem die Nachricht kommt. Eine Verschlüsselung macht die Nachricht nur unlesbar.",
+    "gesamt": "teil",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": true,
+     "p5": false,
+     "p6": true
+    }
+   },
+   "f1": {
+    "text": "Die Signatur verschlüsselt die ganze Nachricht mit dem öffentlichen Schlüssel des Empfängers. Dadurch kann nur er sie lesen, und damit sind Echtheit und Unverändertheit garantiert.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false
+    }
+   },
+   "f2": {
+    "text": "Bei der digitalen Signatur nutzen beide Seiten denselben symmetrischen Schlüssel, und der Hash wird damit entschlüsselt, um den Klartext zurückzugewinnen. Einfache Verschlüsselung hat keinen Schlüssel und ist daher unsicher.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false
+    }
+   },
+   "w1": {
+    "text": "Hashwert privater Schlüssel öffentlicher Schlüssel Zertifikat PKI Integrität Authentizität RSA SHA-256 Vertraulichkeit CA",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false
+    }
+   }
+  },
+  "M06-547": {
+   "r1": {
+    "text": "Nein. RAID 0+1 spiegelt zwei Stripesets, RAID 10 striped über zwei Spiegelpaare. Beide bieten bei 4 x 4 TB netto 8 TB, aber bei RAID 10 darf nach dem ersten Ausfall noch eine Platte des anderen Paares ausfallen (2 von 3 Fällen gehen gut). Bei RAID 0+1 fällt mit einer Platte das ganze Stripeset weg, sodass nur noch ein Ausfall in diesem Set unkritisch ist (1 von 3). RAID 10 ist daher ausfallsicherer und schneller im Rebuild.",
+    "gesamt": "voll"
+   },
+   "r2": {
+    "text": "Sie sind nicht dasselbe, nur die Reihenfolge ist vertauscht. Bei der einen Variante werden erst je zwei Platten doppelt geführt und dann die Daten auf beide Pärchen verteilt. Bei der anderen wird erst verteilt und dann der ganze Verbund kopiert. Geht dort eine Platte kaputt, ist die komplette Hälfte unbrauchbar, und jeder weitere Defekt auf der anderen Seite ist tödlich. Die erste Variante übersteht mehr Kombinationen und muss beim Wiederherstellen nur eine Platte nachkopieren.",
+    "gesamt": "voll"
+   },
+   "r3": {
+    "text": "nein! RAID10 = erst Spiegeln dann Stripen, 0+1 = erst Stripen dann spiegeln. Kapazität gleich (8TB), aber RAID 10 verkraftet 2. Ausfal in mehr Fällen + kürzerer Rebuild",
+    "gesamt": "voll"
+   },
+   "h1": {
+    "text": "Nein, sie sind nicht gleich, weil die Reihenfolge von Spiegeln und Stripen unterschiedlich ist. Bei der Ausfallsicherheit gibt es aber keinen Unterschied.",
+    "gesamt": "teil"
+   },
+   "f1": {
+    "text": "Ja, das ist das Gleiche, nur eine andere Schreibweise. Beide kombinieren Striping und Mirroring und überstehen deshalb immer den Ausfall von zwei beliebigen Platten.",
+    "gesamt": "keine"
+   },
+   "f2": {
+    "text": "Nein. RAID 10 arbeitet mit zehn Paritätsblöcken und bietet 12 TB netto, während RAID 0+1 nur ein Stripeset ohne Redundanz mit 16 TB ist.",
+    "gesamt": "teil"
+   },
+   "w1": {
+    "text": "RAID Striping Mirroring Parität Rebuild Stripeset Spiegelpaar Redundanz Kapazität Hot-Spare Controller Ausfall",
+    "gesamt": "keine"
+   }
+  },
+  "M06-751": {
+   "r1": {
+    "text": "(a) Es handelt sich um Auftragsverarbeitung, dafür ist ein Auftragsverarbeitungsvertrag nach Art. 28 DSGVO zwingend. (b) Die USA sind ein Drittland; die Übermittlung ist nur mit Angemessenheitsbeschluss (EU-US Data Privacy Framework, wenn der Anbieter zertifiziert ist) oder Garantien wie Standardvertragsklauseln mit zusätzlichen Schutzmaßnahmen zulässig. (c) Rechtsgrundlage kann eine Einwilligung oder das berechtigte Interesse nach Art. 6 Abs. 1 f sein. Die Kunden haben ein Widerspruchsrecht gegen Direktwerbung bzw. können die Einwilligung widerrufen und haben Rechte auf Auskunft, Berichtigung und Löschung.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true,
+     "p6": true,
+     "p7": true
+    }
+   },
+   "r2": {
+    "text": "(a) Die Firma lässt eine andere Firma in ihrem Namen und nach ihren Vorgaben mit den Daten arbeiten; dafür braucht es schriftlich den Vertrag zur Verarbeitung im Auftrag. (b) Die Daten verlassen die EU in ein Land, in dem US-Behörden reinschauen könnten. Das geht nur, wenn der Anbieter beim Datenschutzabkommen EU–USA mitmacht oder man die von der EU vorgegebenen Vertragsklauseln unterschreibt und z. B. verschlüsselt. (c) Entweder die Kunden stimmen vorher zu, oder die Firma hat ein nachvollziehbares eigenes Interesse, das nicht schwerer wiegt als das der Kunden. Die Kunden dürfen jederzeit Nein sagen, erfahren, was gespeichert ist, und Löschung verlangen.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true,
+     "p6": true,
+     "p7": true
+    }
+   },
+   "r3": {
+    "text": "a) Auftragsverarbeitung -> AVV Art 28. b) Drittlandtransfer USA: Data Privacy Framwork od. Standardvertragsklauseln. c) Einwiligung Art 6 I a oder berecht. Interesse f; Widerspruch/Widerruf, Auskunft, Löschung",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true,
+     "p6": true,
+     "p7": true
+    }
+   },
+   "h1": {
+    "text": "(a) Auftragsverarbeitung, es braucht einen AVV. (b) Die Server stehen in den USA, deshalb muss man die Daten verschlüsseln. (c) Die Verarbeitung ist erlaubt, wenn die Kunden eingewilligt haben.",
+    "gesamt": "teil",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": false,
+     "p4": false,
+     "p5": true,
+     "p6": false,
+     "p7": false
+    }
+   },
+   "f1": {
+    "text": "(a) Es ist eine Funktionsübertragung, ein SLA reicht als Vertrag. (b) Da der Anbieter nur nach Weisung arbeitet, ist der Standort USA rechtlich wie ein EU-Standort zu behandeln. (c) Marketing ist durch die Vertragserfüllung gedeckt, Kunden haben dabei kein Widerspruchsrecht.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false,
+     "p7": false
+    }
+   },
+   "f2": {
+    "text": "(a) Gemeinsame Verantwortlichkeit, dafür braucht es einen NDA. (b) In den USA gilt automatisch die DSGVO, das Problem ist nur die höhere Latenz, lösbar durch ein CDN. (c) Rechtsgrundlage ist die rechtliche Verpflichtung; die Kunden können nur Schadensersatz verlangen.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false,
+     "p7": false
+    }
+   },
+   "w1": {
+    "text": "Auftragsverarbeitung AVV Art28 Drittland SCC Data Privacy Framework Einwilligung berechtigtes Interesse Widerspruch Auskunft Löschung DSGVO",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false,
+     "p6": false,
+     "p7": false
+    }
+   }
+  },
+  "M07-016": {
+   "r1": {
+    "text": "Lessons Learned sind die am Projektende gemeinsam gesammelten und dokumentierten Erfahrungen: Was lief gut, was schlecht und was sollte man künftig anders machen. Sie dienen dazu, dass Folgeprojekte davon profitieren und Fehler nicht wiederholt werden.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false
+    }
+   },
+   "r2": {
+    "text": "Nach Abschluss setzt sich das Team zusammen und schaut zurück, was geklappt hat und wo es gehakt hat. Das wird aufgeschrieben, damit man beim nächsten Vorhaben nicht wieder in dieselben Fallen tappt.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false
+    }
+   },
+   "r3": {
+    "text": "Erfahrungen am Projektende dokumentiern (gut / schlecht / Verbesserung) -> Wissen für künftige Projekte",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false
+    }
+   },
+   "h1": {
+    "text": "Lessons Learned ist ein Treffen am Ende des Projekts, bei dem das Team noch einmal über das Projekt spricht und den Abschluss feiert.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f1": {
+    "text": "Lessons Learned ist die Schulung der Anwender, die am Projektende das neue System erklärt bekommen und dies per Unterschrift bestätigen.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f2": {
+    "text": "Lessons Learned ist das Abnahmeprotokoll, in dem der Kunde festhält, ob die Anforderungen des Lastenhefts erfüllt wurden, damit die Schlussrechnung gestellt werden kann.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "w1": {
+    "text": "Retrospektive Projektabschluss Dokumentation Abnahme Wissensmanagement Abschlussbericht Team Verbesserung Meilenstein Nachkalkulation",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   }
+  },
+  "M07-113": {
+   "r1": {
+    "text": "Ein Wartungsvertrag ist eine vertragliche Vereinbarung zwischen IT-Dienstleister und Kunde über die regelmäßige Wartung, Instandhaltung und Störungsbeseitigung von Hard- oder Software gegen ein laufendes Entgelt. Darin werden Leistungsumfang, Reaktions- und Wiederherstellungszeiten, Servicezeiten, Laufzeit und Kosten geregelt.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": false
+    }
+   },
+   "r2": {
+    "text": "Der Kunde zahlt regelmäßig einen festen Betrag, und dafür kümmert sich die IT-Firma darum, dass die Geräte und Programme in Schuss bleiben: Updates einspielen, vorbeugend nachsehen und helfen, wenn etwas kaputtgeht. Aufgeschrieben wird auch, was genau dazugehört, wie schnell jemand kommen muss und wie lange das Ganze gilt.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": false
+    }
+   },
+   "r3": {
+    "text": "Vertrag Dienstleiser-Kunde, regelm. Wartung/Updates/Entstörung, pauschale Vergütung, Reaktonszeiten, Umfang, Laufzeit, oft mit SLA",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": false
+    }
+   },
+   "h1": {
+    "text": "Ein Wartungsvertrag regelt, dass der Dienstleister bei Störungen kommt und den Fehler repariert. Bezahlt wird jeweils einzeln nach Stunden.",
+    "gesamt": "teil",
+    "kp": {
+     "p1": false,
+     "p2": true,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f1": {
+    "text": "Ein Wartungsvertrag ist die gesetzliche Gewährleistung, die zwei Jahre lang kostenlos alle Fehler und Updates abdeckt und nicht extra abgeschlossen werden muss.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f2": {
+    "text": "Ein Wartungsvertrag ist ein Mietvertrag, bei dem der Kunde die Hardware vom Dienstleister least und nach Ablauf zurückgibt; Störungen muss er selbst beheben.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "w1": {
+    "text": "SLA Reaktionszeit Pauschale Updates Instandhaltung Störung Laufzeit Verfügbarkeit Support Hotline Kündigungsfrist",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   }
+  },
+  "M07-302": {
+   "r1": {
+    "text": "Es handelt sich um einen Mietvertrag nach § 535 BGB (bzw. Cloud-/IaaS-Vertrag mit mietrechtlichem Schwerpunkt). Der Anbieter überlässt die VMs zur Nutzung auf Zeit gegen monatliches Entgelt und muss sie im vertragsgemäßen Zustand halten, was die zugesagte Verfügbarkeit von 99,5 % beschreibt. Ein Erfolg wie beim Werkvertrag wird nicht geschuldet.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "r2": {
+    "text": "Das ist im Kern wie Mieten: Die Firma darf die virtuellen Rechner benutzen, solange sie jeden Monat zahlt, sie gehören ihr aber nicht. Der Anbieter muss dafür sorgen, dass sie fast immer nutzbar sind. Er baut kein einmaliges Ergebnis und verkauft auch nichts.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "r3": {
+    "text": "Mietvertrg (§535 BGB): Gebrauchsüberlassung auf Zeit gegen mtl. Entgelt, Anbieter muss gebrauchstauglich halten (99,5% SLA)",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false
+    }
+   },
+   "h1": {
+    "text": "Es ist ein Mietvertrag, weil jeden Monat Geld bezahlt wird.",
+    "gesamt": "teil",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f1": {
+    "text": "Es ist ein Werkvertrag, weil der Anbieter mit den 99,5 % Verfügbarkeit einen bestimmten Erfolg schuldet und die VMs nach der Konfiguration abgenommen werden.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f2": {
+    "text": "Es handelt sich um einen Kaufvertrag, da die Hehlingen Cloudservice GmbH die drei VMs erwirbt und damit Eigentum daran erhält; die 2.000 EUR sind Ratenzahlungen.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "w1": {
+    "text": "Mietvertrag Werkvertrag Dienstvertrag SLA Verfügbarkeit BGB Entgelt IaaS Abnahme Gewährleistung Leasing",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   }
+  },
+  "M07-408": {
+   "r1": {
+    "text": "Die Unterschrift ist formal richtig. Ein Prokurist zeichnet mit der Firma, seinem Namen und einem die Prokura andeutenden Zusatz, üblicherweise ppa. (§ 51 HGB). Alle Bestandteile sind hier vorhanden.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "r2": {
+    "text": "Das passt so. Wer diese weitreichende Vollmacht hat, muss beim Unterschreiben den Firmennamen, seinen eigenen Namen und ein Kürzel angeben, das zeigt, dass er als bevollmächtigter Vertreter handelt. ppa. ist genau dieses Kürzel.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "r3": {
+    "text": "korrekt: Firma + ppa. + Name, § 51 HGB, Prokurazusatz erforderlch u. vorhanden",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "h1": {
+    "text": "Die Unterschrift ist falsch, weil ein Prokurist mit ‚i. V.‘ unterschreiben muss. Firma und Name sind aber richtig angegeben.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f1": {
+    "text": "Die Unterschrift ist formal falsch, denn ppa. steht für Handlungsvollmacht; ein Prokurist muss mit i. A. zeichnen.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f2": {
+    "text": "Nicht korrekt, da ein Prokurist wie der Geschäftsführer nur mit seinem Namen ohne Zusatz unterschreiben darf; das ppa. macht die Erklärung unwirksam.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "w1": {
+    "text": "Prokura ppa. HGB Vollmacht Firma Zusatz i.V. i.A. Handelsregister Zeichnung Vertretung",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   }
+  },
+  "M07-608": {
+   "r1": {
+    "text": "Mission: Wir verarbeiten Fisch in hoher Qualität und versorgen unsere Kunden zuverlässig mit gesunden Lebensmitteln. Vision: Bis 2035 sind wir der nachhaltigste Fischverarbeiter Norddeutschlands. Leitbild: Wir handeln verantwortungsvoll, fair und qualitätsbewusst gegenüber Kunden, Mitarbeitern und Umwelt. Ökologisches Ziel: bis 2030 nur noch MSC/ASC-zertifizierter Fisch und 30 % weniger CO2. Soziales Ziel: Ausbildungsquote von 8 % und 20 % weniger Arbeitsunfälle bis 2028.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true
+    }
+   },
+   "r2": {
+    "text": "Wofür wir da sind: Wir machen aus frischem Fang gutes Essen, dem die Leute vertrauen können. Wo wir hinwollen: In zehn Jahren soll man an uns denken, wenn es um Fisch ohne schlechtes Gewissen geht. Wie wir miteinander umgehen: ehrlich, mit Respekt und sorgsam mit dem Meer. Umweltziel: bis 2029 ein Viertel weniger Wasserverbrauch in der Produktion. Ziel für die Menschen: bis 2027 bekommt jeder Beschäftigte drei Weiterbildungstage im Jahr und mindestens Tariflohn.",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true
+    }
+   },
+   "r3": {
+    "text": "Mission: hochwertger Fisch für die Region. Vision: bis 2035 klimaneutrale Fischverarbeitung. Leitbild: Qualität, Fairnes, Verantwortung. Öko: -30% Plastikverpackung bis 2028. Sozial: Arbeitsunfälle halbieren bis 2027",
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": true,
+     "p5": true
+    }
+   },
+   "h1": {
+    "text": "Mission: Wir liefern frischen Fisch. Vision: Wir wollen Marktführer werden. Leitbild: Qualität zählt. Nachhaltigkeitsziel: Wir wollen umweltfreundlicher werden.",
+    "gesamt": "teil",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f1": {
+    "text": "Mission: Im nächsten Quartal 5 % mehr Umsatz. Vision: die monatliche Gewinn- und Verlustrechnung. Leitbild: die Stellenbeschreibung der Geschäftsführung. Ökologisches Ziel: höhere Eigenkapitalrendite; soziales Ziel: niedrigere Personalkosten.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "f2": {
+    "text": "Die Mission ist der Zustand, den man in ferner Zukunft erträumt, die Vision der heutige Auftrag, und das Leitbild ist das Firmenlogo. Als Nachhaltigkeitsziele nehme ich Gewinnmaximierung ökologisch und Überstunden sozial.",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   },
+   "w1": {
+    "text": "Mission Vision Leitbild Nachhaltigkeit Ökologie Soziales MSC CO2 Werte Stakeholder SMART CSR Unternehmenskultur",
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false,
+     "p5": false
+    }
+   }
+  },
+  "M07-965": {
+   "r1": {
+    "text": [
+     "Das Projekt ist unwirtschaftlich: Die Kosten von 4.320 € übersteigen den Festpreis von 3.600 € um 720 € (Verlust, Wirtschaftlichkeit ca. 0,83).",
+     "Nachkalkulation durchführen und die Ursachen der 8 Mehrstunden analysieren.",
+     "Künftige Aufwandsschätzungen anpassen und einen Risikopuffer einplanen."
+    ],
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "r2": {
+    "text": [
+     "Es hat sich nicht gelohnt, wir haben 720 € draufgezahlt, weil wir 8 Stunden länger gebraucht haben als bezahlt werden.",
+     "Nachschauen, warum es so lange gedauert hat, und daraus für das nächste Mal lernen.",
+     "Zusatzwünsche des Kunden künftig schriftlich festhalten und extra abrechnen."
+    ],
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": true,
+     "p3": true,
+     "p4": false
+    }
+   },
+   "r3": {
+    "text": [
+     "unwirtschaftlich, -720€ (W = 0,83 < 1)",
+     "Ursachenanlyse / Nachkalkulation",
+     "Puffer bei Angebotn einplanen"
+    ],
+    "gesamt": "voll",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": true,
+     "p4": true
+    }
+   },
+   "h1": {
+    "text": [
+     "Das Projekt ist unwirtschaftlich, weil 720 € Verlust entstanden sind.",
+     "Dem Kunden die 720 € nachträglich in Rechnung stellen.",
+     ""
+    ],
+    "gesamt": "teil",
+    "kp": {
+     "p1": true,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f1": {
+    "text": [
+     "Das Projekt ist sehr wirtschaftlich, weil 120 % Kostenerreichungsgrad 20 % Gewinn bedeuten.",
+     "Die Schätzmethode unverändert beibehalten, da sie Gewinn bringt.",
+     "Den Stundensatz senken, um noch mehr solche Aufträge zu bekommen."
+    ],
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "f2": {
+    "text": [
+     "Wirtschaftlich, da mehr Stunden bei Festpreis automatisch mehr Erlös bedeuten, nämlich 4.320 €.",
+     "Die 48 Stunden dem Kunden regulär abrechnen, weil beim Festpreis der Aufwand zählt.",
+     "Künftig die Projekte länger laufen lassen, damit der Umsatz steigt."
+    ],
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   },
+   "w1": {
+    "text": [
+     "Festpreis Verlust Nachkalkulation",
+     "Kostenerreichungsgrad Wirtschaftlichkeit Aufwand",
+     "Puffer Schätzung Stundensatz Change Request"
+    ],
+    "gesamt": "keine",
+    "kp": {
+     "p1": false,
+     "p2": false,
+     "p3": false,
+     "p4": false
+    }
+   }
+  },
+  "M08-012": {
+   "r1": {
+    "text": "Das Duale System der Berufsausbildung bedeutet, dass an zwei Lernorten ausgebildet wird: im Betrieb die praktischen Fertigkeiten und in der Berufsschule die theoretischen Kenntnisse. Grundlage sind das Berufsbildungsgesetz für den Betrieb und die Schulgesetze der Länder.",
+    "gesamt": "voll"
+   },
+   "r2": {
+    "text": "So heißt die Art der Lehre in Deutschland, bei der man an zwei Orten lernt. Die meiste Zeit arbeitet man in der Firma und lernt dort das Handwerkliche, an einigen Tagen oder in Blöcken sitzt man in der Schule und bekommt das Hintergrundwissen.",
+    "gesamt": "voll"
+   },
+   "r3": {
+    "text": "Berufsausbilung an 2 Lernorten: Betrieb (Praxis, Ausbildungsvetrag) + Berufsschule (Theorie)",
+    "gesamt": "voll"
+   },
+   "h1": {
+    "text": "Das Duale System ist die Ausbildung in Deutschland, bei der man im Betrieb einen Beruf praktisch lernt und am Ende eine Prüfung bei der IHK macht.",
+    "gesamt": "teil"
+   },
+   "f1": {
+    "text": "Das Duale System ist ein Studium, bei dem man sich zwischen Universität oder Betrieb entscheidet; wer in den Betrieb geht, besucht keine Schule mehr.",
+    "gesamt": "keine"
+   },
+   "f2": {
+    "text": "Das Duale System bezeichnet die Aufteilung der Sozialversicherung in Arbeitgeber- und Arbeitnehmeranteil, die je zur Hälfte gezahlt werden.",
+    "gesamt": "keine"
+   },
+   "w1": {
+    "text": "Betrieb Berufsschule Ausbildung BBiG IHK Theorie Praxis Lernorte Ausbildungsordnung Rahmenlehrplan Azubi",
+    "gesamt": "keine"
+   }
+  },
+  "M08-112": {
+   "r1": {
+    "text": "Das Günstigkeitsprinzip besagt, dass von einem Tarifvertrag abweichende Regelungen, etwa im Arbeitsvertrag, nur dann gelten, wenn sie für den Arbeitnehmer günstiger sind (§ 4 Abs. 3 TVG).",
+    "gesamt": "voll"
+   },
+   "r2": {
+    "text": "Gibt es zwei sich widersprechende Regeln, etwa im Branchenvertrag und im eigenen Vertrag, zählt das, was für den Beschäftigten besser ist. Schlechter als tariflich vereinbart darf man ihn nicht stellen, besser schon.",
+    "gesamt": "voll"
+   },
+   "r3": {
+    "text": "Abweichung vom Tarifvertrg nur zugunsten des AN erlaubt -> günstigere Regelung gilt",
+    "gesamt": "voll"
+   },
+   "h1": {
+    "text": "Das Günstigkeitsprinzip besagt, dass immer die günstigere Regelung gilt, egal für wen, also die, die weniger kostet.",
+    "gesamt": "keine"
+   },
+   "f1": {
+    "text": "Nach dem Günstigkeitsprinzip darf der Arbeitgeber im Arbeitsvertrag unter den Tariflohn gehen, wenn das für den Betrieb wirtschaftlich günstiger ist und Arbeitsplätze sichert.",
+    "gesamt": "keine"
+   },
+   "f2": {
+    "text": "Das Günstigkeitsprinzip bedeutet, dass der Tarifvertrag als höherrangige Norm immer vorgeht, selbst wenn der Arbeitsvertrag dem Arbeitnehmer mehr Urlaub zusagt.",
+    "gesamt": "keine"
+   },
+   "w1": {
+    "text": "Tarifvertrag Arbeitsvertrag Betriebsvereinbarung Rangprinzip TVG Gewerkschaft Arbeitgeberverband Öffnungsklausel Arbeitnehmer Mindestlohn",
+    "gesamt": "keine"
+   }
+  },
+  "M08-325": {
+   "r1": {
+    "text": "Hoffmann ist grundsätzlich kein Kaufmann. Er betreibt zwar ein Gewerbe, aber nach § 1 Abs. 2 HGB liegt kein Handelsgewerbe vor, weil sein Betrieb nach Art und Umfang keinen in kaufmännischer Weise eingerichteten Geschäftsbetrieb erfordert. Er ist Kleingewerbetreibender und wäre nur Kaufmann, wenn er sich freiwillig ins Handelsregister eintragen ließe (Kannkaufmann, § 2 HGB).",
+    "gesamt": "voll"
+   },
+   "r2": {
+    "text": "Nein. Sein Laden ist so klein und überschaubar, dass er keine Buchhaltung wie ein richtiger Kaufmann braucht: keine Leute, kein Lager. Damit gilt für ihn das Handelsgesetzbuch nicht, sondern das normale bürgerliche Recht. Anders wäre es nur, wenn er sich selbst freiwillig in das amtliche Firmenverzeichnis eintragen lässt.",
+    "gesamt": "voll"
+   },
+   "r3": {
+    "text": "kein Kaufmann: Kleingewerbe, kein in kaufm. Weise eingerichteter Geschäftsbetreib nötig (§1 II HGB). Ausnahme: freiwillige HR-Eintragung -> Kannkaufman §2",
+    "gesamt": "voll"
+   },
+   "h1": {
+    "text": "Hoffmann ist kein Kaufmann, weil er keine Mitarbeiter hat.",
+    "gesamt": "teil"
+   },
+   "f1": {
+    "text": "Hoffmann ist Istkaufmann nach § 1 HGB, weil jeder, der selbstständig ein Gewerbe seit Jahren betreibt, automatisch Kaufmann ist, auch ohne Handelsregistereintrag.",
+    "gesamt": "keine"
+   },
+   "f2": {
+    "text": "Hoffmann ist Formkaufmann, da Handwerker durch die Eintragung in die Handwerksrolle kraft Rechtsform Kaufmann werden und buchführungspflichtig sind.",
+    "gesamt": "keine"
+   },
+   "w1": {
+    "text": "Istkaufmann Kannkaufmann Formkaufmann Handelsregister Gewerbe Kleingewerbe HGB Buchführung Handwerksrolle Firma",
+    "gesamt": "keine"
+   }
+  },
+  "M08-338": {
+   "r1": {
+    "text": "Das Registergericht kann die Firma ablehnen, weil \"Billig-IT\" irreführend bzw. reklamehaft sein kann (§ 18 Abs. 2 HGB) und eher eine Werbeaussage als ein unterscheidungskräftiger Name ist; außerdem fehlt der Rechtsformzusatz (§ 19 HGB). Alternativen: \"Mustermann IT-Systeme e.K.\" oder \"MuTech Solutions e.K.\"",
+    "gesamt": "voll"
+   },
+   "r2": {
+    "text": "Der Name klingt wie Reklame und verspricht niedrige Preise, was Kunden täuschen könnte, wenn es gar nicht stimmt. Außerdem sieht man nicht, was für eine Art Unternehmen dahintersteckt. Besser wäre zum Beispiel \"Mustermann Computerservice e. Kfm.\" oder ein Fantasiename wie \"Nordbit GmbH\".",
+    "gesamt": "voll"
+   },
+   "r3": {
+    "text": "\"Billig\" = irreführnde Werbeaussage (§18 II HGB), Rechtsformzusatz fehlt. Alternativ: Mustermann IT e.K. ; MusterNet IT-Service GmbH",
+    "gesamt": "voll"
+   },
+   "h1": {
+    "text": "Die Firmierung ist problematisch, weil \"Billig\" irreführend sein kann. Alternative: Billigst-IT Mustermann.",
+    "gesamt": "teil"
+   },
+   "f1": {
+    "text": "Das Gericht lehnt ab, weil eine Firma ausschließlich aus dem Familiennamen bestehen muss und Zusätze wie IT verboten sind. Alternativen: \"Mustermann\" oder \"Max Mustermann\".",
+    "gesamt": "keine"
+   },
+   "f2": {
+    "text": "Die Firmierung ist unzulässig, weil Sachfirmen nur Aktiengesellschaften erlaubt sind und der Name schon als Marke beim Finanzamt eingetragen werden muss. Alternativen: \"IT\" oder \"Computer\".",
+    "gesamt": "keine"
+   },
+   "w1": {
+    "text": "Firma HGB Handelsregister Irreführung Rechtsformzusatz e.K. GmbH Personenfirma Sachfirma Fantasiefirma Firmenwahrheit Unterscheidungskraft",
+    "gesamt": "keine"
+   }
+  },
+  "M08-364": {
+   "r1": {
+    "text": "Eine Anfrage ist rechtlich unverbindlich. Sie dient nur dazu, Informationen zu Preisen und Konditionen einzuholen, und ist keine Willenserklärung zum Vertragsschluss. Der Kunde ist daher nicht zur Bestellung verpflichtet.",
+    "gesamt": "voll"
+   },
+   "r2": {
+    "text": "Mit so einer Nachfrage legt sich der Kunde auf gar nichts fest. Er will nur wissen, was das Ganze kosten würde und ob bis dahin geliefert werden kann. Er darf danach auch woanders kaufen oder es ganz lassen, selbst wenn Mengen und Termine drinstehen.",
+    "gesamt": "voll"
+   },
+   "r3": {
+    "text": "Anfrage = unverbindlch, kein Antrag auf Vertragsschluss, keine Bestellpflich. Kunde kann mehrere Anbieter anfragen",
+    "gesamt": "voll"
+   },
+   "h1": {
+    "text": "Die Anfrage ist der erste Schritt zum Kaufvertrag. Weil Mengen und Liefertermine genannt sind, muss der Kunde bestellen, wenn das Angebot diese genau erfüllt.",
+    "gesamt": "keine"
+   },
+   "f1": {
+    "text": "Die Anfrage ist ein verbindlicher Antrag im Sinne des BGB. Nimmt die Stahlhandel Werratal GmbH sie an, ist der Kaufvertrag zustande gekommen und der Kunde muss abnehmen.",
+    "gesamt": "keine"
+   },
+   "f2": {
+    "text": "Durch die Anfrage entsteht ein Vorvertrag: Der Kunde ist zur Bestellung verpflichtet, der Lieferant aber nicht zum Angebot.",
+    "gesamt": "keine"
+   },
+   "w1": {
+    "text": "Anfrage Angebot Bestellung Antrag Annahme unverbindlich Willenserklärung Kaufvertrag BGB Lieferant Freizeichnungsklausel",
+    "gesamt": "keine"
+   }
+  },
+  "M08-610": {
+   "r1": {
+    "text": "Der Ausbildende muss 1. die berufliche Handlungsfähigkeit planmäßig vermitteln, damit das Ausbildungsziel erreicht wird; 2. Ausbildungsmittel kostenlos stellen, damit niemand aus Geldgründen benachteiligt ist; 3. den Azubi für die Berufsschule und Prüfungen freistellen, weil Theorie und Prüfung Teil der Ausbildung sind; 4. eine angemessene Vergütung zahlen, die den Lebensunterhalt stützt; 5. ein Zeugnis ausstellen, das für Bewerbungen wichtig ist.",
+    "gesamt": "voll"
+   },
+   "r2": {
+    "text": "Der Betrieb muss einem alles beibringen, was man für den Beruf braucht, sonst schafft man den Abschluss nicht. Werkzeug und Material gibt es umsonst, damit die Lehre nicht am eigenen Geldbeutel scheitert. Für den Unterricht in der Schule bekommt man frei, weil man dort das Hintergrundwissen lernt. Aufgaben dürfen nur dem Lernen dienen und nicht überfordern, damit man nicht als billige Hilfskraft missbraucht wird. Am Ende gibt es eine schriftliche Beurteilung, die bei der Jobsuche hilft.",
+    "gesamt": "voll"
+   },
+   "r3": {
+    "text": "- Ausbildungsinhalte vermitteln (Ziel erreichen)\n- Arbeitsmitel kostenlos (keine Kosten für Azubi)\n- Freistellung Berufsschule/Prüfung (Lernen)\n- Zeugnis (Bewerbung)\n- Vergütung zahlen (Lebensunterhlat)",
+    "gesamt": "voll"
+   },
+   "h1": {
+    "text": "Der Betrieb muss eine Vergütung zahlen und den Azubi für die Berufsschule freistellen.",
+    "gesamt": "teil"
+   },
+   "f1": {
+    "text": "Der Ausbildende muss den Azubi nach der Prüfung unbefristet übernehmen, die Berufsschulzeit nacharbeiten lassen, die Fachbücher in Rechnung stellen und das Berichtsheft selbst schreiben.",
+    "gesamt": "keine"
+   },
+   "f2": {
+    "text": "Nach BBiG muss der Betrieb die Weisungen der Berufsschule befolgen, der Azubi muss die Ausbildungsmittel selbst bezahlen und darf zu beliebigen Nebentätigkeiten eingesetzt werden; Vergütung ist freiwillig und ein Zeugnis gibt es nur auf Gerichtsbeschluss.",
+    "gesamt": "keine"
+   },
+   "w1": {
+    "text": "BBiG Ausbildender Vergütung Berufsschule Freistellung Zeugnis Ausbildungsmittel Fürsorgepflicht Berichtsheft Probezeit Kammer",
+    "gesamt": "keine"
+   }
+  }
+ }
+}

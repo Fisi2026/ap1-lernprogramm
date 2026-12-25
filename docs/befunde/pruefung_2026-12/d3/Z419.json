@@ -1,0 +1,2740 @@
+{
+ "M06-313": {
+  "blind": "72 Stunden; Art. 33 DSGVO; Frist ab Bekanntwerden (Kenntnisnahme) der Verletzung durch den Verantwortlichen.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "72",
+     "33 Abs. 1",
+     "Kenntnis"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "72",
+     "dreiunddreißig",
+     "Kenntnisnahme"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "72",
+     "33",
+     "Bemerken"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "72 h",
+     "33",
+     "Entdecken"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "72",
+     "33 (1)",
+     "Feststellen"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "48",
+     "33",
+     "Bekanntwerden"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "24",
+     "32",
+     "Bekanntwerden"
+    ],
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Falsche Antworten: Nur einzelne Lücken sind falsch, die richtigen Lücken bekommen ihre Punkte."
+ },
+ "M06-552": {
+  "blind": "RAID0: 6*3=18; RAID5: (6-1)*3=15; RAID6: (6-2)*3=12; RAID10: 6/2*3=9.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "18.0",
+     "15.0",
+     "12.0",
+     "9.0"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "achtzehn",
+     "fünfzehn",
+     "zwölf",
+     "neun"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "6*3=18",
+     "5*3=15",
+     "4*3=12",
+     "3*3=9"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "18,00",
+     "15,00",
+     "12,00",
+     "9,00"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "18",
+     "12",
+     "15",
+     "9"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "15",
+     "12",
+     "9",
+     "9"
+    ],
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "18",
+     "15",
+     "12",
+     "6"
+    ],
+    "punkte": 0.75
+   }
+  ],
+  "grund": "Ausgeschriebene Zahlwörter und eine ganze Rechnung in der Lücke nimmt die App nicht an, gefragt ist eine Zahl in TB. Falsche Antworten bekommen nur die Punkte der richtigen Lücken."
+ },
+ "M06-943": {
+  "blind": "Zwei-Faktor-Authentifizierung (Multi-Faktor); Passwörter als (gesalzener) Hash(wert); der Zufallswert heißt Salt (Salz).",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Multi-Faktor",
+     "Hashwert",
+     "Salt"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "2-Faktor",
+     "Hash",
+     "Salz"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Mehrfaktor",
+     "Hashwerte",
+     "Salt-Wert"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "MFA",
+     "gesalzener Hash",
+     "Salt"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "2FA",
+     "Hash-Wert",
+     "salt"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Multifaktor",
+     "Hashes",
+     "Saltwert"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Single-Sign-On",
+     "Hash",
+     "Salt"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Zwei-Faktor",
+     "Verschlüsselung",
+     "Salt"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Zwei-Faktor",
+     "Hash",
+     "Pepper"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Zwei-Faktor",
+     "Salt",
+     "Hash"
+    ],
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Falsche Antworten haben zwei von drei Lücken richtig und bekommen dafür Teilpunkte."
+ },
+ "M06-989": {
+  "blind": "28 Tage = 4 Wochen. Voll: 4*500=2000 MB. Diff: 4*5=20 Sicherungen, 20*120=2400 MB. Summe 4400 MB = 4,4 GB.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "28 Tage / 7 = 4 Wochen",
+       "Voll: 4 x 500 MB = 2000 MB",
+       "Diff: 4 x 5 = 20 Sicherungen",
+       "20 x 120 MB = 2400 MB",
+       "2000 + 2400 = 4400 MB"
+      ],
+      "ergebnis": "4,4 GB"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "pro Woche 500 + 5*120 = 1100 MB",
+       "1100 * 4 = 4400 MB"
+      ],
+      "ergebnis": "4.4 GB"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "4*500=2.000",
+       "5*4=20",
+       "20*120=2.400",
+       "(2.000+2.400)/1.000"
+      ],
+      "ergebnis": "4,40 GB"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Woche: 0,5 GB + 5 * 0,12 GB = 1,1 GB",
+       "4 Wochen: 4 * 1,1 GB"
+      ],
+      "ergebnis": "4,4 Gigabyte"
+     }
+    },
+    "punkte": 0.25
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "4 Vollbackups = 2 GB",
+       "20 Differenzbackups = 2,4 GB"
+      ],
+      "ergebnis": "Speicherbedarf: 4,4 GB"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "voll 2000MB",
+       "anzahl diff 20",
+       "diff 2400MB",
+       "gesamt 4400MB"
+      ],
+      "ergebnis": "4400 MB = 4,4 GB"
+     }
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "500 + 5*120 = 1100 MB"
+      ],
+      "ergebnis": "1,1 GB"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "4*500=2000",
+       "4*6=24",
+       "24*120=2880",
+       "2000+2880=4880"
+      ],
+      "ergebnis": "4,88 GB"
+     }
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "4*500=2000",
+       "20 Diff, kumuliert je Woche 120+240+360+480+600=1800",
+       "4*1800=7200",
+       "2000+7200=9200"
+      ],
+      "ergebnis": "9,2 GB"
+     }
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "4*500=2000 MB",
+       "4*5=20",
+       "20*120=2400 MB",
+       "2000+2400=4400 MB"
+      ],
+      "ergebnis": "44 GB"
+     }
+    },
+    "punkte": 0.75
+   }
+  ],
+  "grund": "Die Antwort in GB je Woche nennt nicht alle verlangten Werte; die Frage nennt sie seit Z419 einzeln. Falsche Ergebnisse bekommen nur die Punkte richtiger Zwischenschritte."
+ },
+ "M06-990": {
+  "blind": "Differenziell gegen Montag, Annahme: die täglichen 15 GB sind jeweils andere Daten: Di 15, Mi 30, Do 45, Fr 60 GB; Summe 150 GB.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Di 15 GB",
+       "Mi 15+15 = 30 GB",
+       "Do 45 GB",
+       "Fr 60 GB",
+       "15+30+45+60 = 150 GB"
+      ],
+      "ergebnis": "150 GB"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Dienstag: 1*15=15",
+       "Mittwoch: 2*15=30",
+       "Donnerstag: 3*15=45",
+       "Freitag: 4*15=60",
+       "Summe: (1+2+3+4)*15"
+      ],
+      "ergebnis": "150,0 GB"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Di=15; Mi=30; Do=45; Fr=60",
+       "(15+60)*4/2 = 150"
+      ],
+      "ergebnis": "150GB"
+     }
+    },
+    "punkte": 0.8
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "15 GB, 30 GB, 45 GB, 60 GB"
+      ],
+      "ergebnis": "0,15 TB"
+     }
+    },
+    "punkte": 0.8
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Di 15.000 MB",
+       "Mi 30.000 MB",
+       "Do 45.000 MB",
+       "Fr 60.000 MB"
+      ],
+      "ergebnis": "150.000 MB"
+     }
+    },
+    "punkte": 0.6
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "15 | 30 | 45 | 60",
+       "10 * 15 GB"
+      ],
+      "ergebnis": "zusammen 150 Gigabyte"
+     }
+    },
+    "punkte": 0.8
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Di 15, Mi 15, Do 15, Fr 15",
+       "4*15=60"
+      ],
+      "ergebnis": "60 GB"
+     }
+    },
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Di 195, Mi 210, Do 225, Fr 240"
+      ],
+      "ergebnis": "870 GB"
+     }
+    },
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "15, 30, 45, 60",
+       "180+15+30+45+60=330"
+      ],
+      "ergebnis": "330 GB"
+     }
+    },
+    "punkte": 0.8
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Di 15",
+       "Mi 30",
+       "Do 45",
+       "Fr 60",
+       "15+30+45+60"
+      ],
+      "ergebnis": "135 GB"
+     }
+    },
+    "punkte": 0.8
+   }
+  ],
+  "grund": "Die Tageswerte in MB liest die App nicht alle (Zeilenerkennung, App-Code). Falsche Endergebnisse: Die vier Tageswerte stimmen und zählen."
+ },
+ "M06-994": {
+  "blind": "Inkrementell je Woche 6*15=90 GB; Woche 200+90=290 GB; 4 Wochen 1160 GB = 1,16 TB.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "6 x 15 GB = 90 GB",
+       "200 + 90 = 290 GB",
+       "290 x 4 = 1160 GB"
+      ],
+      "ergebnis": "1,16 TB"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Voll: 4*200=800 GB",
+       "Inkr: 24*15=360 GB",
+       "800+360=1.160 GB"
+      ],
+      "ergebnis": "1.16 TB"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "0,2 TB + 6*0,015 TB = 0,29 TB",
+       "*4"
+      ],
+      "ergebnis": "1,160 TB"
+     }
+    },
+    "punkte": 0.25
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "inkr 90",
+       "woche 290",
+       "gesamt 1160"
+      ],
+      "ergebnis": "1160 GB = 1,16 TB"
+     }
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "(200+6*15)*4 = 1160"
+      ],
+      "ergebnis": "1,16 Terabyte"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "pro Woche inkrementell: 90GB",
+       "pro Woche gesamt: 290GB",
+       "4 Wochen: 1.160GB",
+       "/1000"
+      ],
+      "ergebnis": "ca. 1,16TB"
+     }
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "7*15=105",
+       "200+105=305",
+       "305*4=1220"
+      ],
+      "ergebnis": "1,22 TB"
+     }
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "200+90=290 GB"
+      ],
+      "ergebnis": "0,29 TB"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "4*200=800",
+       "6*15=90",
+       "800+90=890"
+      ],
+      "ergebnis": "0,89 TB"
+     }
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "6*15=90",
+       "200+90=290",
+       "290*4=1160 GB"
+      ],
+      "ergebnis": "11,6 TB"
+     }
+    },
+    "punkte": 0.75
+   }
+  ],
+  "grund": "Rechnung in TB und alles in einer Zeile nennen die Zwischenwerte nicht; die Frage verlangt sie seit Z419 ausdrücklich. Falsche Ergebnisse bekommen nur Zwischenschritte."
+ },
+ "M06-997": {
+  "blind": "Zwei von: Vollsicherung (alle Dateien), inkrementell (Änderungen seit der letzten Sicherung), differenziell (Änderungen seit der letzten Vollsicherung).",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "inkrementelle Sicherung",
+        "1": 1
+       },
+       {
+        "0": "differenzielle Sicherung",
+        "1": 2
+       }
+      ]
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Differentielles Backup",
+        "1": 2
+       },
+       {
+        "0": "Full Backup",
+        "1": 0
+       }
+      ]
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Inkrementalbackup",
+        "1": 1
+       },
+       {
+        "0": "Komplettsicherung",
+        "1": 0
+       }
+      ]
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Differenzsicherung",
+        "1": 2
+       },
+       {
+        "0": "Zuwachssicherung",
+        "1": 1
+       }
+      ]
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Vollbackup",
+        "1": 0
+       },
+       {
+        "0": "incremental",
+        "1": 1
+       }
+      ]
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Gesamtsicherung",
+        "1": 0
+       },
+       {
+        "0": "differential backup",
+        "1": 2
+       }
+      ]
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "inkrementelle Sicherung",
+        "1": 2
+       },
+       {
+        "0": "differenzielle Sicherung",
+        "1": 1
+       }
+      ]
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Vollsicherung",
+        "1": 0
+       },
+       {
+        "0": "inkrementell",
+        "1": 2
+       }
+      ]
+     }
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Vollsicherung",
+        "1": 0
+       },
+       {
+        "0": "RAID 1",
+        "1": 0
+       }
+      ]
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       {
+        "0": "Spiegelung",
+        "1": 0
+       },
+       {
+        "0": "Snapshot",
+        "1": 1
+       }
+      ]
+     }
+    },
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Falsche Antworten: Name und Auswahl zählen einzeln, die richtigen Hälften bekommen Punkte."
+ },
+ "M06-998": {
+  "blind": "Mitlesen: Vertraulichkeit, Maßnahme Verschlüsselung (z.B. TLS) / Zugriffskontrolle. Stromausfall: Verfügbarkeit, Maßnahme USV / Notstromaggregat.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "s1": 0,
+      "m1": "Transportverschlüsselung mit TLS",
+      "s2": 2,
+      "m2": "USV einsetzen"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "s1": 0,
+      "m1": "Zugriffsrechte nach Need-to-know vergeben",
+      "s2": 2,
+      "m2": "unterbrechungsfreie Stromversorgung"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "s1": 0,
+      "m1": "Daten verschlüsseln",
+      "s2": 2,
+      "m2": "Notstromaggregat"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "s1": 0,
+      "m1": "VPN nutzen",
+      "s2": 2,
+      "m2": "redundanter Standort mit eigener Stromversorgung"
+     }
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "s1": 0,
+      "m1": "Ende-zu-Ende-Verschlüsselung",
+      "s2": 2,
+      "m2": "Notstromdiesel installieren"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "s1": 0,
+      "m1": "Zugriffskontrolle mit Zwei-Faktor-Authentifizierung",
+      "s2": 2,
+      "m2": "UPS (uninterruptible power supply)"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "s1": 1,
+      "m1": "Verschlüsselung",
+      "s2": 2,
+      "m2": "USV"
+     }
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "s1": 0,
+      "m1": "Backup",
+      "s2": 2,
+      "m2": "USV"
+     }
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "s1": 0,
+      "m1": "Verschlüsselung",
+      "s2": 2,
+      "m2": "RAID 5"
+     }
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "s1": 0,
+      "m1": "Hashwerte bilden",
+      "s2": 2,
+      "m2": "Firewall"
+     }
+    },
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Falsche Antworten haben nur ein falsches Feld, die übrigen Felder zählen. „Redundanter Standort“ allein löst den Stromausfall nicht eindeutig."
+ },
+ "M06-999": {
+  "blind": "RAID 5: (4-1)*2=6 TB, eine Platte, verteilte einfache Parität. RAID 6: (4-2)*2=4 TB, zwei Platten, doppelte verteilte Parität.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "k5": "6",
+      "a5": 1,
+      "p5": "verteilte Parität",
+      "k6": "4",
+      "a6": 2,
+      "p6": "doppelte Parität"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "k5": "6,0",
+      "a5": 1,
+      "p5": "Striping mit verteilten Paritätsinformationen",
+      "k6": "4,0",
+      "a6": 2,
+      "p6": "zwei unabhängige Paritäten"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "k5": "6 TB",
+      "a5": 1,
+      "p5": "XOR-Parität über alle Platten verteilt",
+      "k6": "4 TB",
+      "a6": 2,
+      "p6": "doppelt verteilte Parität"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "k5": "6.0",
+      "a5": 1,
+      "p5": "Paritätsbits, rotierend auf allen Platten",
+      "k6": "4.0",
+      "a6": 2,
+      "p6": "2-fache Parität"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "k5": "6",
+      "a5": 1,
+      "p5": "Parity (einfach)",
+      "k6": "4",
+      "a6": 2,
+      "p6": "Dual Parity"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "k5": "6",
+      "a5": 1,
+      "p5": "Prüfsummen (Parität) verteilt",
+      "k6": "4",
+      "a6": 2,
+      "p6": "P+Q-Parität verteilt"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "k5": "8",
+      "a5": 1,
+      "p5": "Parität",
+      "k6": "6",
+      "a6": 2,
+      "p6": "doppelte Parität"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "k5": "6",
+      "a5": 1,
+      "p5": "Spiegelung",
+      "k6": "4",
+      "a6": 2,
+      "p6": "doppelte Spiegelung"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "k5": "6",
+      "a5": 1,
+      "p5": "Parität auf einer eigenen Platte",
+      "k6": "4",
+      "a6": 2,
+      "p6": "Parität auf zwei eigenen Platten"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "k5": "4",
+      "a5": 2,
+      "p5": "doppelte Parität",
+      "k6": "6",
+      "a6": 1,
+      "p6": "einfache Parität"
+     }
+    },
+    "punkte": 0.17
+   }
+  ],
+  "grund": "Grenze: „Parität auf einer eigenen Platte“ (RAID 4) zählt voll. „Parität“ allein ist auf die Frage nach dem Prinzip richtig, „verteilt“ zu verlangen würde richtige Antworten ablehnen."
+ },
+ "M07-010": {
+  "blind": "Istkosten 48*90=4320 €; 4320/3600*100=120 %.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "48 * 90 € = 4320 €",
+       "4320 / 3600 * 100 = 120"
+      ],
+      "ergebnis": "120 %"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Ist: 4.320,00 €",
+       "4.320/3.600 = 1,2"
+      ],
+      "ergebnis": "120,0 %"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Istkosten = 48h x 90€/h = 4.320€",
+       "Grad = 48/40*100"
+      ],
+      "ergebnis": "120%"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "8 h Mehraufwand * 90 = 720",
+       "3600+720=4320",
+       "720/3600 = 20 % Überschreitung, also 100+20"
+      ],
+      "ergebnis": "120 Prozent"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "4320 EUR",
+       "(4320*100)/3600"
+      ],
+      "ergebnis": "120,00 %"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "K_ist = 4320 €",
+       "Erreichungsgrad = Ist/Angebot x 100 %"
+      ],
+      "ergebnis": "Kostenerreichungsgrad: 120 v. H."
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "48*90=4320",
+       "3600/4320*100"
+      ],
+      "ergebnis": "83,33 %"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "48*90=4320",
+       "(4320-3600)/3600*100"
+      ],
+      "ergebnis": "20 %"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "48*90=4320",
+       "4320-3600=720"
+      ],
+      "ergebnis": "720 %"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "48*90=4320 €",
+       "4320/3600=1,2"
+      ],
+      "ergebnis": "1,2 %"
+     }
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Das Ergebnisfeld liest „v. H.“ und Wörter vor der Zahl nicht (App-Code, fuer_c.md)."
+ },
+ "M07-314": {
+  "blind": "Ist = 34.000 - 6.000 + 2.000 = 30.000 €; Grad = 30.000 / 40.000 * 100 = 75 %",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "34000-6000+2000=30000 €",
+       "30000/40000*100=75"
+      ],
+      "ergebnis": "75 Prozent"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Istkosten: 34.000 € + 2.000 € - 6.000 € = 30.000,00 €",
+       "KEG = 30.000,00 € : 40.000,00 € = 0,75 = 75,00 %"
+      ],
+      "ergebnis": "75,00 %"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Saldo Änderungen: -6000 + 2000 = -4000",
+       "tats. Kosten 34000 - 4000 = 30000 EUR",
+       "30000 * 100 / 40000 = 75"
+      ],
+      "ergebnis": "75%"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "in T€: 34 - 6 + 2 = 30 T€",
+       "30 / 40 = 3/4"
+      ],
+      "ergebnis": "3/4 = 75 %"
+     }
+    },
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Gesamtkosten = 30 000 Euro",
+       "Einsparung zum Plan 10 000 Euro = 25 %",
+       "100 % - 25 % = 75 %"
+      ],
+      "ergebnis": "75 v. H."
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "34.000 - 6.000 = 28.000",
+       "28.000 + 2.000 = 30.000 €",
+       "40.000 € = 100 %, 1 % = 400 €",
+       "30.000 / 400 = 75"
+      ],
+      "ergebnis": "Kostenerreichungsgrad 75 %"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "34000-6000+2000=30000 €",
+       "40000/30000*100=133,33"
+      ],
+      "ergebnis": "133,33 %"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "34000+6000-2000=38000 €",
+       "38000/40000*100=95"
+      ],
+      "ergebnis": "95 %"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "34000-6000=28000 €",
+       "28000/40000*100=70"
+      ],
+      "ergebnis": "70 %"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "34000-6000+2000=30000 €",
+       "30000/40000*100=75",
+       "Abweichung 100-75=25"
+      ],
+      "ergebnis": "25 %"
+     }
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": "„T€“, „v. H.“, Bruch und Wörter im Ergebnisfeld liest die App nicht (App-Code, fuer_c.md). Falsche Ergebnisse: Folgefehlerpunkte."
+ },
+ "M07-984": {
+  "blind": "365*24 = 8.760 h; 0,3 % von 8.760 = 26,28 h; 26,28*60 = 1.576,8 min",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "365*24=8760 h",
+       "8760*0,003=26,28 h",
+       "26,28*60=1576,8"
+      ],
+      "ergebnis": "1576,8 Minuten"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Gesamtstunden: 8.760",
+       "Ausfall: 8.760 h * (100 % - 99,7 %) = 26,28 h",
+       "= 1.576,80 min"
+      ],
+      "ergebnis": "1.576,8 min"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "8760 h Jahr",
+       "99,7 % davon = 8733,72 h",
+       "8760 - 8733,72 = 26,28 h",
+       "26,28 h x 60 = 1576,8 min"
+      ],
+      "ergebnis": "1576.8 min"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "365 d x 1440 min = 525600 min",
+       "525600 x 0,3/100 = 1576,8 min",
+       "1576,8/60 = 26,28 h",
+       "525600/60 = 8760 h gesamt"
+      ],
+      "ergebnis": "1 576,8 min"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "24h x 365 = 8760h",
+       "1% = 87,6h",
+       "0,3% = 26,28h",
+       "26h = 1560 min, 0,28h = 16,8 min"
+      ],
+      "ergebnis": "1560 + 16,8 = 1576,8 min"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "8760 Std.",
+       "8760*3/1000 = 26,28 Std.",
+       "26,28 Std. = 26 Std. 16 Min. 48 Sek."
+      ],
+      "ergebnis": "1576,8 Min. (26,28 h)"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "365*24=8760 h",
+       "8760*0,003=26,28 h",
+       "26,28 h = 26 h 28 min = 1588 min"
+      ],
+      "ergebnis": "1588,0 min"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "365*24=8760 h",
+       "8760*0,03=262,8 h",
+       "262,8*60=15768"
+      ],
+      "ergebnis": "15768 min"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "365*24=8760 h",
+       "8760*0,003=26,28 h",
+       "26,28*60=1576,8"
+      ],
+      "ergebnis": "26,28 min"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "366*24=8784 h",
+       "8784*0,003=26,35 h",
+       "26,35*60=1581,1"
+      ],
+      "ergebnis": "1581,1 min"
+     }
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Eine Summe im Ergebnisfeld liest die App nicht. Falsche Ergebnisse: Jahresstunden und Ausfallstunden stimmen und zählen."
+ },
+ "M07-985": {
+  "blind": "Abweichung = 49.500 - 45.000 = +4.500 € (Mehrkosten); Grad = 49.500/45.000*100 = 110 %",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "49500-45000=4500 €",
+       "49500/45000*100=110"
+      ],
+      "ergebnis": "110 Prozent"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Kostenabweichung: +4.500,00 € (Mehrkosten)",
+       "KEG: 49.500 : 45.000 = 1,1 = 110,00 %"
+      ],
+      "ergebnis": "110,00 %"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Ist - Plan = 4.500 EUR Überschreitung",
+       "4500/45000 = 10 %",
+       "100 % + 10 % = 110 %"
+      ],
+      "ergebnis": "110%"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Abweichung 4,5 T€",
+       "49,5/45 = 1,1"
+      ],
+      "ergebnis": "Faktor 1,1 = 110 %"
+     }
+    },
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "45000 € = 100 %",
+       "1 % = 450 €",
+       "49500/450 = 110",
+       "Mehrkosten = 4500 €"
+      ],
+      "ergebnis": "Kostenerreichungsgrad: 110 %"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Abw. = 49 500 - 45 000 = 4 500 Euro",
+       "49 500 * 100 / 45 000 = 110"
+      ],
+      "ergebnis": "110 v.H."
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "49500-45000=4500 €",
+       "45000/49500*100=90,91"
+      ],
+      "ergebnis": "90,91 %"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "49500-45000=4500 €",
+       "4500/45000*100=10"
+      ],
+      "ergebnis": "10 %"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "49500-45000=4500 €",
+       "4500/49500*100=9,09",
+       "100+9,09"
+      ],
+      "ergebnis": "109,09 %"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "49500-45000=4500 €",
+       "49500/45000*100=110"
+      ],
+      "ergebnis": "11 %"
+     }
+    },
+    "punkte": 0.33
+   }
+  ],
+  "grund": "„4,5 T€“, „Faktor 1,1 = 110 %“ und „v.H.“ liest das Ergebnisfeld nicht (App-Code, fuer_c.md)."
+ },
+ "M07-986": {
+  "blind": "365*24 = 8.760 h; 0,1 % = 8,76 h",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "365*24=8760 h",
+       "8760*0,001=8,76"
+      ],
+      "ergebnis": "8,76 Stunden"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Jahr: 8.760 Stunden",
+       "99,9 % = 8.751,24 h",
+       "8.760 - 8.751,24 = 8,76 h"
+      ],
+      "ergebnis": "8.76 h"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "8760 h gesamt",
+       "100-99,9=0,1 %",
+       "8760/1000 = 8,76"
+      ],
+      "ergebnis": "8,76h"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "365 x 24 h = 8 760 h",
+       "0,1 % davon = 8,76 h = 8 h 45 min 36 s"
+      ],
+      "ergebnis": "8 h 45 min 36 s"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "24*365=8760",
+       "1 % = 87,6 h",
+       "0,1 % = 8,76 h"
+      ],
+      "ergebnis": "max. 8,76 Std."
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Gesamtstunden = 8760",
+       "Ausfall = 8760 * (1 - 0,999) = 8,760 h"
+      ],
+      "ergebnis": "8,760 h"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "365*24=8760 h",
+       "8760*0,01=87,6"
+      ],
+      "ergebnis": "87,6 h"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "365*24=8760 h",
+       "8760*0,999=8751,24"
+      ],
+      "ergebnis": "8751,24 h"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "365*24=8760 h",
+       "8760*0,001=8,76"
+      ],
+      "ergebnis": "8 h 76 min"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "365*24=8760 h",
+       "8760*0,001=8,76",
+       "8,76*60=525,6"
+      ],
+      "ergebnis": "525,6 h"
+     }
+    },
+    "punkte": 0.5
+   }
+  ],
+  "grund": "„8 h 45 min 36 s“ und „max.“ liest das Ergebnisfeld nicht (App-Code, fuer_c.md). Falsche Ergebnisse: Der Punkt gilt den richtigen Jahresstunden."
+ },
+ "M07-987": {
+  "blind": "6*400 = 2.400 €; 5 % von 70.000 = 3.500 €; 2.400 < 3.500, fällig 2.400 €",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "6*400=2400 €",
+       "70000*0,05=3500 €",
+       "2400<3500"
+      ],
+      "ergebnis": "2400 Euro"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Strafe: 6 Wochen x 400,00 € = 2.400,00 €",
+       "Deckel: 5 % v. 70.000,00 € = 3.500,00 €",
+       "Deckel nicht erreicht"
+      ],
+      "ergebnis": "2.400,00 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "70000/100*5 = 3500 EUR max.",
+       "400+400+400+400+400+400 = 2400 EUR"
+      ],
+      "ergebnis": "2400 EUR"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Obergrenze 3,5 T€",
+       "Verzugsstrafe 2,4 T€"
+      ],
+      "ergebnis": "2,4 T€"
+     }
+    },
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Strafe = 2 400 €",
+       "Höchstbetrag = 70 000 €/20 = 3 500 €",
+       "min(2400; 3500)"
+      ],
+      "ergebnis": "fällig: 2 400 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "3500 € Grenze entspricht 8,75 Wochen",
+       "6 Wochen < 8,75, also 6*400 = 2400",
+       "Strafe nach Verzug 2400 €, Obergrenze 3500 €"
+      ],
+      "ergebnis": "€ 2.400,-"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "6*400=2400 €",
+       "70000*0,05=3500 €",
+       "höchstens 5 % = 3500"
+      ],
+      "ergebnis": "3500 €"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "10*400=4000 €",
+       "70000*0,05=3500 €",
+       "gedeckelt"
+      ],
+      "ergebnis": "3500 €"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "6*400=2400 €",
+       "70000*0,05=3500 €",
+       "3500-2400=1100"
+      ],
+      "ergebnis": "1100 €"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "6*400=2400 €",
+       "70000*0,05=3500 €",
+       "2400<3500"
+      ],
+      "ergebnis": "5900 €"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "„2,4 T€“ und „€ 2.400,-“ liest das Ergebnisfeld nicht (App-Code, fuer_c.md). Falsche Ergebnisse: Strafe oder Obergrenze stimmen und zählen."
+ },
+ "M07-988": {
+  "blind": "0,4 % von 60.000 = 240 € je Werktag; *14 = 3.360 €; 5 % = 3.000 €; fällig 3.000 €",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "60000*0,004=240 €",
+       "240*14=3360 €",
+       "60000*0,05=3000 €",
+       "3360>3000"
+      ],
+      "ergebnis": "3000 Euro"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "14 x 0,4 % = 5,6 % = 3.360,00 €",
+       "max. 5 % = 3.000,00 €",
+       "Deckel greift"
+      ],
+      "ergebnis": "3.000,00 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Tagessatz 240 EUR, Strafe 3360 EUR",
+       "Obergrenze 3000 EUR",
+       "min(3360;3000)=3000"
+      ],
+      "ergebnis": "3000 EUR"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Strafe 3,36 T€",
+       "Grenze 3 T€"
+      ],
+      "ergebnis": "3 T€"
+     }
+    },
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Deckel 60 000/20 = 3 000 €",
+       "Deckel erreicht nach 12,5 Werktagen",
+       "rechnerisch 14*240 = 3 360 €"
+      ],
+      "ergebnis": "fällig: 3 000 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "1 % = 600 €",
+       "0,4 % = 240 €, 14 Tage = 3360 €",
+       "5 % = 3000 €"
+      ],
+      "ergebnis": "nur 3000 € (gedeckelt)"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "60000*0,004=240 €",
+       "240*14=3360 €",
+       "60000*0,05=3000 €"
+      ],
+      "ergebnis": "3360 €"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "60000*0,004=240 €",
+       "240*10=2400 €",
+       "60000*0,05=3000 €",
+       "2400<3000"
+      ],
+      "ergebnis": "2400 €"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "60000*0,04=2400 €",
+       "2400*14=33600 €",
+       "60000*0,05=3000 €"
+      ],
+      "ergebnis": "33600 €"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "60000*0,004=240 €",
+       "240*14=3360 €",
+       "60000*0,05=3000 €",
+       "3360-3000=360"
+      ],
+      "ergebnis": "360 €"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "„3 T€“ und „nur … (gedeckelt)“ liest das Ergebnisfeld nicht (App-Code, fuer_c.md). Falsche Ergebnisse: richtige Zwischenwerte zählen."
+ },
+ "M07-989": {
+  "blind": "30*24*60 = 43.200 min; 0,05 % = 21,6 min",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30*24*60=43200 min",
+       "43200*0,0005=21,6"
+      ],
+      "ergebnis": "21,6 Minuten"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Monat: 43.200 Minuten",
+       "99,95 % = 43.178,4 min",
+       "43.200 - 43.178,4 = 21,6 min"
+      ],
+      "ergebnis": "21.6 min"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "720 h * 60 = 43200",
+       "0,05 % = 43200*5/10000 = 21,60"
+      ],
+      "ergebnis": "21,60 min"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30 d x 1440 min/d = 43 200 min",
+       "100 % - 99,95 % = 0,05 %",
+       "= 21,6 min = 21 min 36 s"
+      ],
+      "ergebnis": "21 min 36 s"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "43200 min",
+       "1 % = 432 min",
+       "0,05 % = 432/20 = 21,6"
+      ],
+      "ergebnis": "max. 21,6 Min."
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30*24=720 h = 43200 min",
+       "720*0,0005 = 0,36 h",
+       "0,36*60 = 21,6 min"
+      ],
+      "ergebnis": "21,6min"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30*24*60=43200 min",
+       "43200*0,005=216"
+      ],
+      "ergebnis": "216 min"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30*24=720 h",
+       "720*0,0005=0,36"
+      ],
+      "ergebnis": "0,36 min"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30*24*60=43200 min",
+       "43200*0,0005=21,6"
+      ],
+      "ergebnis": "21 min 6 s"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "31*24*60=44640 min",
+       "44640*0,0005=22,32"
+      ],
+      "ergebnis": "22,32 min"
+     }
+    },
+    "punkte": 0.5
+   }
+  ],
+  "grund": "„21 min 36 s“ und „max.“ liest das Ergebnisfeld nicht (App-Code, fuer_c.md). Falsche Ergebnisse: Der Punkt gilt den Gesamtminuten."
+ },
+ "M07-990": {
+  "blind": "30*24 = 720 h; 0,2 % = 1,44 h; 1,44*60 = 86,4 min",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30*24=720 h",
+       "720*0,002=1,44 h",
+       "1,44*60=86,4"
+      ],
+      "ergebnis": "86,4 Minuten"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Gesamt: 720 Std.",
+       "99,8 % = 718,56 h",
+       "720 - 718,56 = 1,44 h = 86,40 min"
+      ],
+      "ergebnis": "86,40 min"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "43200 min / 60 = 720 h",
+       "43200*0,2/100 = 86,4 min",
+       "86,4/60 = 1,44 h"
+      ],
+      "ergebnis": "86.4 min"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "720 h",
+       "1,44 h = 1 h 26 min 24 s"
+      ],
+      "ergebnis": "86 min 24 s"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "24h x 30 = 720h",
+       "1 % = 7,2 h",
+       "0,2 % = 1,44 h",
+       "1 h = 60 min, 0,44 h = 26,4 min"
+      ],
+      "ergebnis": "60 + 26,4 = 86,4 min"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "720 h Monat",
+       "720/500 = 1,44 h",
+       "x60"
+      ],
+      "ergebnis": "86,4min (1,44 h)"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30*24=720 h",
+       "720*0,002=1,44 h",
+       "1,44 h = 1 h 44 min = 104 min"
+      ],
+      "ergebnis": "104 min"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30*24=720 h",
+       "720*0,02=14,4 h",
+       "14,4*60=864"
+      ],
+      "ergebnis": "864 min"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30*24=720 h",
+       "720*0,002=1,44 h",
+       "1,44*60=86,4"
+      ],
+      "ergebnis": "1,44 min"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "31*24=744 h",
+       "744*0,002=1,488 h",
+       "1,488*60=89,28"
+      ],
+      "ergebnis": "89,28 min"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "„86 min 24 s“ und eine Summe liest das Ergebnisfeld nicht (App-Code, fuer_c.md). Falsche Ergebnisse: 720 h und 1,44 h zählen."
+ },
+ "M07-997": {
+  "blind": "30*24 = 720 h; 0,5 % = 3,6 h = 216 min; Ausfall 5 h = 300 min; Überschreitung 300 - 216 = 84 min",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30*24=720 h",
+       "720*0,005=3,6 h",
+       "3,6*60=216 min",
+       "5*60=300; 300-216=84"
+      ],
+      "ergebnis": "84 Minuten"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Monat 720 Std.",
+       "zulässig: 3,60 h = 216,0 min",
+       "5 h - 3,6 h = 1,4 h",
+       "1,4 * 60 = 84 min"
+      ],
+      "ergebnis": "84,0 min"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "720 h; 99,5 % = 716,4 h",
+       "zulässig 3,6 h (216 min)",
+       "tatsächlich 300 min"
+      ],
+      "ergebnis": "um 84 min überschritten"
+     }
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "43200 min = 720 h",
+       "43200*0,005 = 216 min = 3,6 h",
+       "300 - 216 = 84"
+      ],
+      "ergebnis": "84min"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "720 h",
+       "3 h 36 min erlaubt = 216 min",
+       "5 h - 3 h 36 min = 1 h 24 min"
+      ],
+      "ergebnis": "1 h 24 min (= 84 min)"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "24*30=720",
+       "5/720 = 0,694 % Ausfall",
+       "zulässig 0,5 % = 3,6 h = 216 min",
+       "300-216"
+      ],
+      "ergebnis": "+84 min"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30*24=720 h",
+       "720*0,005=3,6 h",
+       "3,6*60=216 min",
+       "5 h = 500 min; 500-216=284"
+      ],
+      "ergebnis": "284 min"
+     }
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30*24=720 h",
+       "720*0,005=3,6 h",
+       "3,6*60=216 min",
+       "300-216=84"
+      ],
+      "ergebnis": "1,4 min"
+     }
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30*24=720 h",
+       "720*0,005=3,6 h",
+       "3,6 h = 360 min",
+       "360-300=60"
+      ],
+      "ergebnis": "60 min"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30*24=720 h",
+       "720*0,005=3,6 h",
+       "3,6*60=216 min",
+       "300-216=84"
+      ],
+      "ergebnis": "216 min"
+     }
+    },
+    "punkte": 0.75
+   }
+  ],
+  "grund": "„1 h 24 min“ und „3 h 36 min“ liest die App nicht (App-Code, fuer_c.md). Falsche Ergebnisse: Alle drei Zwischenwerte stimmen und zählen."
+ },
+ "M07-998": {
+  "blind": "3*8 = 24 h; 24*60 = 1.440 € netto; 1.440*1,19 = 1.713,60 € brutto",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "3*8=24 h",
+       "24*60=1440 €",
+       "1440*1,19=1713,6"
+      ],
+      "ergebnis": "1713,60 Euro"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Stunden: 24",
+       "Netto: 1.440,00 €",
+       "USt 19 %: 273,60 €",
+       "Brutto: 1.440,00 + 273,60"
+      ],
+      "ergebnis": "1.713,60 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "pro Tag 8*60 = 480 €",
+       "3 Tage = 1440 € (24 h)",
+       "1440 + 19 % = 1713,60"
+      ],
+      "ergebnis": "1713.60 EUR"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "60*1,19 = 71,40 € brutto je h",
+       "24 h * 71,40 = 1713,60",
+       "netto 24*60 = 1440"
+      ],
+      "ergebnis": "1 713,60 €"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "24 Std; 1440 netto",
+       "10 % = 144; 9 % = 129,60",
+       "1440+144+129,60"
+      ],
+      "ergebnis": "1713,6€"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "8+8+8 = 24 h",
+       "24 x 60,- = 1.440,- €",
+       "MwSt = 273,60 €"
+      ],
+      "ergebnis": "Rechnungsbetrag brutto: € 1.713,60"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "3*8=24 h",
+       "24*60=1440 €",
+       "1440*0,19=273,6"
+      ],
+      "ergebnis": "273,60 €"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "3*8=24 h",
+       "24*60=1440 €",
+       "1440/1,19=1210,08"
+      ],
+      "ergebnis": "1210,08 €"
+     }
+    },
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "8*60=480 €",
+       "480*1,19=571,2"
+      ],
+      "ergebnis": "571,20 €"
+     }
+    },
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "3*8=24 h",
+       "24*60=1440 €",
+       "1440*1,19=1713,6"
+      ],
+      "ergebnis": "1731,60 €"
+     }
+    },
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Wörter und „€“ vor dem Betrag liest das Ergebnisfeld nicht (App-Code, fuer_c.md). Falsche Ergebnisse: Stunden und Netto stimmen und zählen."
+ }
+}

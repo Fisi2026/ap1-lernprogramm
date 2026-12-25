@@ -1,0 +1,327 @@
+{
+ "M04-971": {
+  "blind": "temp; b",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-973": {
+  "blind": "Eingabe n; i := 1; solange i <= n: summieren, i erhöhen; Ausgabe",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M04-996": {
+  "blind": "unterer Bereich",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M05-002": {
+  "blind": "Plan: Ziel; Do: umsetzen; Check: messen; Act: standardisieren",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M05-003": {
+  "blind": "QM Rahmen; QS Prüfen; KVP kleine Verbesserungen; Zertifizierung externe Bestätigung",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M05-004": {
+  "blind": "Option 1: 9001 zertifizierbar, 3 Jahre",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Die 9001 ist die Anforderungsnorm, das Zertifikat läuft drei Jahre mit jährlicher Überwachung.",
+   "Falsch: Die 9000 beschreibt Grundlagen und Begriffe, nach ihr gibt es kein Zertifikat.",
+   "Falsch: Es sind zwei verschiedene Normen, und automatisch verlängert sich nichts.",
+   "Falsch: Die Rollen der beiden Normen sind vertauscht."
+  ],
+  "grund": ""
+ },
+ "M05-007": {
+  "blind": "ISO 9000; ISO 9001; 3; Überwachungsaudits",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M05-009": {
+  "blind": "Do",
+  "stimmt": true,
+  "optionen": [
+   "Falsch: Der Vergleich mit dem Ziel ist Check und kommt nach der gesuchten Phase.",
+   "Richtig: Zwischen Plan und Check werden die Maßnahmen in die Tat umgesetzt.",
+   "Falsch: Einen Standard macht man in Act aus dem, was sich bewährt hat.",
+   "Falsch: Ziele und Auswahl der Maßnahmen gehören an den Anfang, in Plan."
+  ],
+  "grund": ""
+ },
+ "M05-011": {
+  "blind": "Option 1: QS ist Teil des QM",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Prüfen und Messen ist ein Teil des ganzen Managementsystems.",
+   "Falsch: Die Begriffe sind nicht gleich, der eine umfasst den anderen.",
+   "Falsch: Eine Mindestgröße für Qualitätsmanagement gibt es nicht.",
+   "Falsch: Hier sind Rahmen und Prüftätigkeit vertauscht."
+  ],
+  "grund": ""
+ },
+ "M05-012": {
+  "blind": "Option 1: Nachweis, Nachvollziehbarkeit, Audit",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Es belegt die Prüfungen und hilft bei Reklamation und Audit.",
+   "Falsch: Gerade nach Abschluss wird es als Nachweis gebraucht.",
+   "Falsch: Auch ohne Zertifikat ist ein schriftlicher Prüfnachweis sinnvoll.",
+   "Falsch: Die Ergebnisse werden ausgewertet, um Fehler zu finden und abzustellen."
+  ],
+  "grund": ""
+ },
+ "M05-013": {
+  "blind": "Verhütung; Prüfung; intern; extern",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M05-014": {
+  "blind": "Option 1: je Phase das Zehnfache",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Je später der Fehler auffällt, desto teurer, etwa mal zehn je Phase.",
+   "Falsch: Das erinnert an Pareto und sagt nichts über Phasen.",
+   "Falsch: Eine erlaubte Fehlerzahl nennt die Regel nicht.",
+   "Falsch: Ein Verhältnis zum Auftragswert kommt in der Regel nicht vor."
+  ],
+  "grund": ""
+ },
+ "M05-101": {
+  "blind": "Option 1: Anforderungen erfüllt",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Maßstab ist, ob die Anforderungen und Erwartungen erfüllt sind.",
+   "Falsch: Ein hoher Preis belegt keine erfüllten Anforderungen.",
+   "Falsch: Haltbarkeit zählt nur, soweit sie gefordert ist.",
+   "Falsch: An festgelegten Anforderungen lässt sich Qualität messen."
+  ],
+  "grund": ""
+ },
+ "M05-108": {
+  "blind": "Planung: Ziele; Lenkung: steuern; Sicherung: prüfen; Verbesserung: optimieren",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M05-120": {
+  "blind": "Option 1: Verifizierung bestanden, Validierung gescheitert",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Alles Vereinbarte ist da, für den Alltag an der Kasse reicht es nicht.",
+   "Falsch: Das Terminal war nicht vereinbart, daher scheitert nicht die Verifizierung.",
+   "Falsch: Das Protokoll weist nur das Lastenheft nach, nicht den Zweck.",
+   "Falsch: Auch eine erfüllte Spezifikation kann am Bedarf vorbeigehen."
+  ],
+  "grund": ""
+ },
+ "M05-124": {
+  "blind": "Option 1: Act",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Der Befund liegt vor, die Lösung wird dauerhaft festgeschrieben.",
+   "Falsch: Das Zählen der sechs Fehler war Check, die Ergänzung ist die Folge daraus.",
+   "Falsch: Nicht jede Änderung an einer Liste ist Planung, hier wird ein Ergebnis verankert.",
+   "Falsch: Die Ergänzung beruht gerade auf den Testprotokollen."
+  ],
+  "grund": ""
+ },
+ "M05-203": {
+  "blind": "Qualitätsplanung; Qualitätslenkung",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M05-301": {
+  "blind": "Option 1: Check",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Hier werden Messwerte neben die Ziele gelegt.",
+   "Falsch: Plan setzt Ziele, zum Vergleichen fehlen noch Messwerte.",
+   "Falsch: Do führt aus, ausgewertet wird danach.",
+   "Falsch: Act baut auf den schon erkannten Abweichungen auf."
+  ],
+  "grund": ""
+ },
+ "M05-302": {
+  "blind": "Plan: Ziel 8 %; Do: Prüfliste einführen; Check: 9 % gemessen; Act: Standard",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M05-307": {
+  "blind": "Option 1: Schulung, Checkliste, Anweisungen",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Alle drei Ausgaben fallen an, bevor ein Fehler entsteht.",
+   "Falsch: Kontrollen am fertigen Arbeitsplatz sind Prüfkosten.",
+   "Falsch: Reklamationen beim Kunden sind externe Fehlerkosten.",
+   "Falsch: Nacharbeit im Haus gehört zu den internen Fehlerkosten."
+  ],
+  "grund": ""
+ },
+ "M05-401": {
+  "blind": "Optionen 1, 2, 3, 5",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Das ist die Phase Plan.",
+   "Richtig: Das ist die Phase Do, zunächst als Versuch.",
+   "Richtig: Das ist die Phase Check.",
+   "Falsch: Ablage ist Verwaltung und keine der vier Phasen.",
+   "Richtig: Das ist die Phase Act mit neuem Durchlauf.",
+   "Falsch: Der Bericht an die Leitung begleitet den Zyklus nur."
+  ],
+  "grund": ""
+ },
+ "M05-440": {
+  "blind": "analysieren und planen; testen; prüfen; standardisieren",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M05-501": {
+  "blind": "Zeile 4",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M05-602": {
+  "blind": "Planung: 99,5 %; Lenkung: täglich prüfen; Sicherung: Audit; Verbesserung: Verschlüsselung",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M05-603": {
+  "blind": "Check; Plan; Act; Do",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M05-700": {
+  "blind": "Optionen 1, 2, 3",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Geprüft wird, wie der Betrieb arbeitet, nicht ein Gerät.",
+   "Richtig: Maßstab ist das Vereinbarte.",
+   "Richtig: Das Zertifikat belegt es gegenüber Kunden.",
+   "Falsch: Die Wahl der Werkzeuge überlässt die Norm dem Betrieb.",
+   "Falsch: Mehr als vereinbart ist nicht automatisch bessere Qualität.",
+   "Falsch: Auch zertifizierte Betriebe machen Fehler."
+  ],
+  "grund": ""
+ },
+ "M05-703": {
+  "blind": "Testfall; Umgebung; Durchführung; Vergleich; Fehler melden",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M05-705": {
+  "blind": "Optionen 1, 2, 3",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Dafür ist eine Verfahrensanweisung da.",
+   "Richtig: Ohne Zuständigen kümmert sich niemand um den Prozess.",
+   "Richtig: Erst an Zahlen sieht man, ob das Ziel erreicht ist.",
+   "Falsch: Ohne Dokumentation ist der Ablauf nicht nachvollziehbar.",
+   "Falsch: Kundenmeinungen zeigen Schwächen auch in internen Abläufen.",
+   "Falsch: Beschreibungen müssen bei Änderungen angepasst werden."
+  ],
+  "grund": ""
+ },
+ "M05-706": {
+  "blind": "Optionen 1, 2, 3",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Eigene Leute ohne Verantwortung für den Bereich sind der übliche Weg.",
+   "Richtig: Ohne Maßnahme, Zuständigen und Termin bliebe die Abweichung folgenlos.",
+   "Richtig: Verglichen wird das Festgelegte mit dem Gelebten.",
+   "Falsch: Ein Zertifikat vergibt nur die externe Stelle.",
+   "Falsch: Keine Abweichung ist ein gutes Ergebnis.",
+   "Falsch: Die Fachbereiche brauchen den Bericht, um Mängel zu beheben."
+  ],
+  "grund": ""
+ },
+ "M05-707": {
+  "blind": "Optionen 1, 2, 3",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Check stellt Messwerte und Ziel gegenüber.",
+   "Richtig: Was wirkt, wird in Act verbindlich.",
+   "Richtig: Nach Act folgt der nächste Durchlauf.",
+   "Falsch: Ohne Ziel gibt es nichts zu vergleichen.",
+   "Falsch: Vorschläge kommen von allen Beschäftigten.",
+   "Falsch: Unwirksames wird verworfen oder angepasst."
+  ],
+  "grund": ""
+ },
+ "M05-951": {
+  "blind": "Quick Win; strategisch; optional; vermeiden",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-001": {
+  "blind": "Option 1: Vertraulichkeit",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Es geht um das Lesen durch Unbefugte.",
+   "Falsch: Hier geht es um unbemerkte Veränderung.",
+   "Falsch: Hier geht es darum, dass Daten erreichbar sind.",
+   "Falsch: Hier geht es um die Echtheit der Herkunft."
+  ],
+  "grund": ""
+ },
+ "M06-002": {
+  "blind": "Option 1: Hashwert und Signatur",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Ein abweichender Hashwert zeigt jede Veränderung.",
+   "Falsch: Verschlüsseln verhindert vor allem das Mitlesen.",
+   "Falsch: Kopien und doppelte Systeme dienen der Verfügbarkeit.",
+   "Falsch: Sie erschwert Änderungen, weist sie aber nicht nach."
+  ],
+  "grund": ""
+ },
+ "M06-003": {
+  "blind": "Option 1: Art. 32 DSGVO",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Dort steht die Pflicht zu angemessenen Maßnahmen.",
+   "Falsch: Der Paragraf betrifft die Benennung von Datenschutzbeauftragten.",
+   "Falsch: Eine Norm ist freiwillig und kein Gesetz.",
+   "Falsch: Der Grundschutz ist eine Hilfe zur Umsetzung, kein Gesetz."
+  ],
+  "grund": ""
+ },
+ "M06-006": {
+  "blind": "Option 1: 1 Monat",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Ein Monat ab Eingang ist die Regelfrist.",
+   "Falsch: Eine Frist von zwei Wochen nennt das Gesetz nicht.",
+   "Falsch: Drei Monate sind nur mit begründeter Verlängerung möglich.",
+   "Falsch: Ein Jahr überschreitet auch die verlängerte Frist weit."
+  ],
+  "grund": ""
+ },
+ "M06-009": {
+  "blind": "differenziellen",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-012": {
+  "blind": "Verschlüsselung; Hashwert; Backup; Signatur",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-015": {
+  "blind": "Vertraulichkeit; Integrität; Verfügbarkeit",
+  "stimmt": true,
+  "grund": ""
+ },
+ "M06-021": {
+  "blind": "Option 1: nur nötige Rechte",
+  "stimmt": true,
+  "optionen": [
+   "Richtig: Die Aufgabe bestimmt den Umfang der Rechte.",
+   "Falsch: Gleiche Rechte für alle geben Einzelnen zu viel.",
+   "Falsch: Es beginnt mit nichts und nicht mit allem.",
+   "Falsch: Dann könnte niemand sonst arbeiten."
+  ],
+  "grund": ""
+ }
+}
