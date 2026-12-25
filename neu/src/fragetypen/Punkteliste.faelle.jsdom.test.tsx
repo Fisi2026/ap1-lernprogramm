@@ -56,7 +56,7 @@ describe("Freitext mit Punkteliste", () => {
     expect(screen.getByRole("textbox", { name: "Deine Antwort" })).toBeTruthy();
     expect(screen.queryByLabelText("Nennung 1")).toBeNull();
   });
-  it("nach dem Pruefen: Kernpunkte statt drei Knoepfe; Vorschlaege uebernehmen und abschliessen setzt selbst = true", async () => {
+  it("nach dem Pruefen: Kernpunkte statt drei Knoepfe; Vorschlaege einzeln bestaetigen und abschliessen setzt selbst = true", async () => {
     const n = userEvent.setup({ delay: null });
     render(<Stand gesperrt start={{ text: "Plattenausfall\nschneller", nennungen: ["Plattenausfall", "schneller"] }} />);
     expect(screen.queryByRole("button", { name: /^Wusste ich/ })).toBeNull();
@@ -65,11 +65,11 @@ describe("Freitext mit Punkteliste", () => {
     expect(status()).toBe("0 von 3 Punkten");
     expect(screen.getByText("erkannt in Nennung 1")).toBeTruthy();
     expect(screen.getByText("Lösung: Kapazität halbiert sich")).toBeTruthy();
-    await n.click(screen.getByRole("button", { name: "Vorschläge übernehmen" }));
+    for (const k of screen.getAllByRole("button", { name: /: trifft zu$/ })) await n.click(k);
     expect(status()).toBe("3 von 3 Punkten");
     await n.click(screen.getByRole("button", { name: "Bewertung abschließen" }));
     expect(letzte).toEqual({ text: "Plattenausfall\nschneller", nennungen: ["Plattenausfall", "schneller"],
-      bestaetigt: { p1: true, p2: true, p3: false }, fertig: true, selbst: true });
+      bestaetigt: { p1: true, p2: true }, fertig: true, selbst: true });
     expect(screen.queryByRole("checkbox")).toBeNull();
   });
   it("Teilpunkte: 2 von 3 → Mitte (null), 1 von 3 → false; gedrehter Kernpunkt zaehlt", async () => {
@@ -91,7 +91,7 @@ describe("Freitext mit Punkteliste", () => {
       const { unmount } = render(<Stand gesperrt start={start} />);
       expect(status()).toBe("0 von 3 Punkten");
       expect(screen.queryByRole("checkbox")).toBeNull();
-      expect(screen.queryByRole("button", { name: "Vorschläge übernehmen" })).toBeNull();
+      expect(screen.queryByRole("button", { name: /trifft/ })).toBeNull();
       await n.click(screen.getByRole("button", { name: "Bewertung abschließen" }));
       expect(letzte).toMatchObject({ fertig: true, selbst: false });
       expect(screen.queryByRole("button", { name: "Bewertung abschließen" })).toBeNull();
@@ -102,15 +102,15 @@ describe("Freitext mit Punkteliste", () => {
     const kaputt: FrageVon<"freitext"> = { ...FRAGE, punkteliste: { nennungen: 2, punkte: [PUNKTE[0], { ...PUNKTE[1], begriffe: [] }, PUNKTE[2]] } };
     const vorher = JSON.stringify(kaputt);
     render(<Stand gesperrt frage={kaputt} start={{ text: "x", nennungen: ["Plattenausfall", "Kapazität"] }} />);
-    expect(screen.getByText(/^Kernpunkt 2 /).textContent).toContain("Vorschlag: richtig");
+    expect(screen.getByText(/^Kernpunkt 2 /).textContent).toContain("Wörter erkannt, prüfe selbst");
     expect(screen.queryByText(/^Kernpunkt 3 /)).toBeNull();
-    await userEvent.setup({ delay: null }).click(screen.getByRole("button", { name: "Vorschläge übernehmen" }));
+    await userEvent.setup({ delay: null }).click(screen.getByRole("button", { name: "Kernpunkt 2: trifft zu" }));
     expect(JSON.stringify(kaputt)).toBe(vorher);
   });
   it("ohne nennungen: der Text wird gegen alle Kernpunkte gelesen (Maximum 4)", () => {
     render(<Stand gesperrt frage={FREI} start={{ text: "Plattenausfall, schneller und weniger Kapazität" }} />);
     expect(status()).toBe("0 von 4 Punkten");
-    expect(screen.getAllByText(/Vorschlag: richtig/)).toHaveLength(3);
+    expect(screen.getAllByText(/Wörter erkannt, prüfe selbst/)).toHaveLength(3);
   });
   it("eine abgeschlossene Bewertung bleibt beim erneuten Zeichnen stehen", () => {
     render(<Stand gesperrt start={{ text: "x", nennungen: ["Plattenausfall", ""], bestaetigt: { p1: true, p9: "ja" }, fertig: true, selbst: true }} />);

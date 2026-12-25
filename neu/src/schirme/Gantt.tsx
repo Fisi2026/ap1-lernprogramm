@@ -5,43 +5,40 @@
    Endtag eintragen. Nach dem Pruefen steht der BALKENPLAN da — vorher nicht, denn
    er ist die Loesung.
 
-   ⛔ Gerechnet wird in logik.js (`L.genGantt` / `L.ganttBerechne`), geordnet in
-      `kern/gantt.ts`. Hier wird nur gezeichnet und geklickt.
+   ⛔ Gerechnet wird in `kern/generatoren.ts`, geordnet in `kern/gantt.ts`. Hier wird nur gezeichnet und geklickt.
    ⚠️ Verbucht wird wie auf dem Generator-Schirm: `GEN:gantt` und der Tageszaehler,
       kein Modul. Richtig ab 80 % der Felder — die Regel steht im Kern.
    ============================================================================ */
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { ChevronRight } from "lucide-react";
 import { cn } from "cn";
 import {
   neueAufgabe, pruefe, istRichtig, verbucheGantt, loesungsweg, zelle, BESTEHENSGRENZE,
 } from "@/kern/gantt";
 import type { GanttAufgabe, Eingaben, Feld } from "@/kern/gantt";
 import type { StandHaken } from "@/huelle/useLernstand";
+import { hatGeantwortet } from "@/fragetypen/vertrag";
+import { Szenariokarte } from "./Szenariokarte";
+import { Loesungsweg, Trainingsergebnis } from "./Trainingsergebnis";
 
 /* N25 P6b: das Feld ist shadcn `Input`; hier steht nur, was davon abweicht (schmal,
    zentriert, Monoschrift). ⚠️ `md:text-…` mit, sonst gewinnt ab md das `md:text-sm` des Bausteins. */
 const FELD =
-  "h-8 w-16 rounded-md px-2 py-0 text-center font-mono text-[0.8125rem] md:text-[0.8125rem] " +
+  "h-8 w-12 rounded-md px-2 sm:w-16 py-0 text-center font-mono text-[0.8125rem] md:text-[0.8125rem] " +
   "disabled:opacity-80";
 /* Kopf und Zellen der Planungstabelle: die Abstaende von vorher, nicht die des Bausteins. */
-const KOPF = "h-auto py-2 pr-4 pl-0 font-medium text-muted-foreground";
-const ZELLE = "py-2 pr-4 pl-0";
-const AUSLOESER =
-  "inline-flex cursor-pointer items-center gap-1 rounded-sm text-[0.9375rem] font-medium " +
-  "focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none";
+const KOPF = "h-auto py-2 pr-2 pl-0 sm:pr-4 font-medium text-muted-foreground";
+const ZELLE = "py-2 pr-2 pl-0 sm:pr-4";
 
 export function Gantt({ lernstand }: { lernstand: StandHaken }) {
   const [aufgabe, setAufgabe] = useState<GanttAufgabe>(() => neueAufgabe());
   const [eingaben, setEingaben] = useState<Eingaben>({});
   const [geprueft, setGeprueft] = useState(false);
 
+  const seite = useRef<HTMLDivElement>(null);
   const daten = aufgabe.daten;
   const ergebnis = pruefe(daten, eingaben);
 
@@ -64,41 +61,27 @@ export function Gantt({ lernstand }: { lernstand: StandHaken }) {
     setAufgabe(neueAufgabe());
     setEingaben({});
     setGeprueft(false);
+    seite.current?.focus();   // der Knopf verschwindet; die neue Aufgabe beginnt oben
   }
 
   return (
-    <div className="min-h-0 overflow-auto px-6 pt-4 pb-6">
+    <div ref={seite} tabIndex={-1} className="min-h-0 overflow-auto px-6 pt-4 pb-6 outline-none">
       <div className="flex flex-col gap-4">
-        <Szenario aufgabe={aufgabe} />
+        <Szenariokarte szenario={aufgabe.szenario} lesehilfe="Ende-Start-Beziehung · Tag 1 = Projektstart" />
 
         {/* N25 P6b: `Table` bringt den Rollbereich selbst mit (table-container). */}
         <Planungstabelle daten={daten} eingaben={eingaben} geprueft={geprueft} setze={setze} />
 
         {!geprueft ? (
           <div>
-            <Button onClick={aufPruefen}>Planung prüfen</Button>
+            {/* EA4-13: leer geprueft zaehlte fuers Tagesziel – gesperrt wie in Ueben. */}
+            <Button disabled={!hatGeantwortet(eingaben)} onClick={aufPruefen}>Planung prüfen</Button>
           </div>
         ) : (
           <Auswertung aufgabe={aufgabe} ergebnis={ergebnis} aufNeu={aufNeu} />
         )}
       </div>
     </div>
-  );
-}
-
-function Szenario({ aufgabe }: { aufgabe: GanttAufgabe }) {
-  return (
-    <Card className="px-5 py-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <Badge className="font-normal">{aufgabe.szenario.titel}</Badge>
-        <span className="text-[0.8125rem] text-muted-foreground">
-          Ende-Start-Beziehung · Tag 1 = Projektstart
-        </span>
-      </div>
-      <p className="mt-2 max-w-[80ch] text-[0.9375rem] leading-relaxed">
-        {aufgabe.szenario.text}
-      </p>
-    </Card>
   );
 }
 
@@ -112,7 +95,7 @@ function Planungstabelle({
   setze: (id: string, feld: Feld, wert: string) => void;
 }) {
   return (
-    <Card className="px-5 py-4">
+    <Card className="px-3 py-4 sm:px-5">
       <Table className="text-[0.8125rem]">
         <TableHeader>
           <TableRow className="hover:bg-transparent">
@@ -126,14 +109,14 @@ function Planungstabelle({
         <TableBody>
           {daten.vorgaenge.map((v) => (
             <TableRow key={v.id} className="hover:bg-transparent">
-              <TableCell className={ZELLE}>{v.id} – {v.name}</TableCell>
+              <TableCell className={cn(ZELLE, "hyphens-auto wrap-anywhere whitespace-normal")}>{v.id} – {v.name}</TableCell>
               <TableCell className={cn(ZELLE, "tabular-nums")}>{v.dauer}</TableCell>
               <TableCell className={ZELLE}>{v.vorgaenger.join(", ") || "–"}</TableCell>
               {(["start", "ende"] as Feld[]).map((feld) => {
                 const ok = istRichtig(v, feld, eingaben[v.id]?.[feld]);
                 return (
                   <TableCell key={feld} className={ZELLE}>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                       <Input
                         type="text"
                         inputMode="numeric"
@@ -145,7 +128,7 @@ function Planungstabelle({
                         className={cn(FELD, geprueft && (ok ? "border-chart-1/60" : "border-destructive"))}
                       />
                       {geprueft && !ok && (
-                        <span className="font-mono text-[0.75rem] text-muted-foreground">
+                        <span className="font-mono text-[0.75rem] text-muted-foreground max-sm:w-12 max-sm:text-[0.6875rem] max-sm:whitespace-normal">
                           richtig: {feld === "start" ? v.start : v.ende}
                         </span>
                       )}
@@ -172,11 +155,7 @@ function Auswertung({
   const daten = aufgabe.daten;
   return (
     <>
-      <Card className={cn("px-5 py-4",
-        ergebnis.quote >= BESTEHENSGRENZE ? "border-chart-1/40" : "border-destructive/50")}>
-        <b className="text-[0.9375rem]">
-          {ergebnis.richtig} von {ergebnis.gesamt} Feldern richtig ({ergebnis.quote} %).
-        </b>
+      <Trainingsergebnis ergebnis={ergebnis} bestanden={ergebnis.quote >= BESTEHENSGRENZE}>
         <p className="mt-2 text-[0.8125rem] leading-relaxed text-muted-foreground">
           Projektdauer: <b className="text-foreground">{daten.projektdauer} Tage</b>. Kritischer
           Pfad (Puffer = 0): <b className="text-foreground">{daten.kritisch.join(" → ")}</b>.
@@ -190,22 +169,13 @@ function Auswertung({
             );
           })()}
         </p>
-      </Card>
+      </Trainingsergebnis>
 
       <Balkenplan aufgabe={aufgabe} />
 
       {/* N25 P6b: `<details>` → `Collapsible`, zu wie vorher. ⚠️ Zugeklappt steht der
           Weg NICHT im DOM (anders als `<details>`). */}
-      <Collapsible className="group/weg rounded-lg border px-5 py-4" data-teil="loesungsweg">
-        <CollapsibleTrigger className={AUSLOESER}>
-          <ChevronRight className="size-4 transition-transform group-data-[state=open]/weg:rotate-90" aria-hidden />
-          Kompletter Lösungsweg
-        </CollapsibleTrigger>
-        <CollapsibleContent className="mt-2 flex flex-col gap-1 font-mono text-[0.8125rem] leading-relaxed text-muted-foreground">
-          {/* oxlint-disable-next-line react/no-array-index-key -- Loesungsweg, feste Zeilen */}
-          {loesungsweg(daten).map((z, i) => <span key={i}>{z}</span>)}
-        </CollapsibleContent>
-      </Collapsible>
+      <Loesungsweg zeilen={loesungsweg(daten)} abstand="gap-1" />
 
       <div>
         <Button onClick={aufNeu}>Neue Aufgabe →</Button>
@@ -260,7 +230,7 @@ function Balkenplan({ aufgabe }: { aufgabe: GanttAufgabe }) {
         </TableBody>
       </Table>
       <p className="mt-2 text-[0.75rem] text-muted-foreground">
-        Rot = kritischer Weg (Puffer 0) · Blau = Balken mit Puffer · Grau = der Puffer selbst.
+        Rot = kritischer Weg (Puffer 0) · Hell = Balken mit Puffer · Dunkelgrau = der Puffer selbst.
       </p>
     </Card>
   );

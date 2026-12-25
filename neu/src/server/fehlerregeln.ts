@@ -10,7 +10,7 @@
    ►► Deshalb wird SCHWARZ GEMACHT, und zwar ZWEIMAL: das Gerät vor dem Senden
       und der Server vor dem Speichern (ein alter oder fremder Absender hält
       sich nicht an die erste Stelle).
-   ⚠️ Diese Datei importiert NICHTS Großes (nicht die 1131 Kennungen) – das Gerät
+   ⚠️ Diese Datei importiert NICHTS Großes (nicht die Kennungen) – das Gerät
       bindet sie mit ein. Nur relative Importe (wrangler bündelt ohne `@`).
    ============================================================================ */
 import { BEREICHE } from "../kern/route";
@@ -26,14 +26,17 @@ export const FEHLER_GRENZEN = {
 } as const;
 
 const GERAET = /^[A-Za-z0-9-]{16,64}$/;
+/** Leer oder 1.2.3, wie `appversion.config.ts` sie setzt: Freitext gehört nicht in dieses Feld (E30). */
+const VERSION = /^(?:\d+\.\d+\.\d+)?$/;
 
-/** Entfernt, was eine Route oder eine Frage verrät: Frage-Kennungen (`M03-907`)
+/** Entfernt, was eine Route oder eine Frage verrät: Frage-Kennungen (`M03-907`, `FALL-01c`)
     und Query/Hash in Adressen (`…/v2/#frage=…`). */
 export function schwaerze(s: string): string {
   return s
     .replace(/(https?:\/\/[^\s?#)]*)[?#][^\s)]*/g, "$1")
     .replace(/#frage=[^\s)]*/g, "#frage=…")
-    .replace(/\bM\d{2}-\d{2,4}\b/g, "M??-???");
+    .replace(/\bM\d{2}-\d{2,4}\b/g, "M??-???")
+    .replace(/\bFALL-\d+(?:-t\d+|[a-z])?/g, "FALL-??");
 }
 
 /** Erste Zeilen des Stacks, geschwärzt und auf die Grenze gekürzt. */
@@ -69,13 +72,17 @@ function pruefeKopf(f: Gelesen): string | { bereich: string; meldung: string } {
   return { bereich, meldung };
 }
 
+function pruefeVersion(version: string): string | null {
+  if (version.length > FEHLER_GRENZEN.version) return "Version zu lang";
+  return VERSION.test(version) ? null : "Version ungültig";
+}
+
 function pruefeRest(f: Gelesen, o: Felder): string | { geraet: string } {
   const { stack, geraet, version } = f;
   if (typeof o.stack !== "undefined" && typeof o.stack !== "string") return "Stack ist kein Text";
   if (stack.length > FEHLER_GRENZEN.stack) return "Stack zu lang";
   if (!geraet || !GERAET.test(geraet)) return "Gerätekennung ungültig";
-  if (version.length > FEHLER_GRENZEN.version) return "Version zu lang";
-  return { geraet };
+  return pruefeVersion(version) ?? { geraet };
 }
 
 export function pruefeFehler(roh: unknown): FehlerPruefung {

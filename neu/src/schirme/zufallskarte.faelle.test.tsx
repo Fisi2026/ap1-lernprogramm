@@ -20,9 +20,10 @@ const nutzer = () => userEvent.setup({ delay: null });
 
 describe("Zufallskarte: Aufbau", () => {
   it("zeigt Kopf, Etiketten, Frage und den Hinweis zum Wuerfeln", () => {
-    render(<Zufallskarte aufgabe={BASIS} nummer={5} />);
+    render(<Zufallskarte aufgabe={BASIS} />);
     expect(screen.getByText("GEN-test")).toBeTruthy();
-    expect(screen.getByText("Karte 5")).toBeTruthy();
+    /* EA4-7 (24.12.2026): keine Kartennummer mehr – gezeigt wurde der Ziehungszaehler, nicht die Stelle der Karte. */
+    expect(screen.queryByText(/^Karte/)).toBeNull();
     expect(screen.getByText("Zufallsaufgabe")).toBeTruthy();
     expect(screen.getByText("M03")).toBeTruthy();
     expect(screen.getByText("Was ist 6 mal 7?")).toBeTruthy();
@@ -34,7 +35,7 @@ describe("Zufallskarte: Aufbau", () => {
 describe("Zufallskarte: Lösung prüfen erst, wenn etwas dasteht", () => {
   it("leer und nur Leerzeichen: gesperrt; mit Text: frei", async () => {
     const n = nutzer();
-    render(<Zufallskarte aufgabe={BASIS} nummer={1} />);
+    render(<Zufallskarte aufgabe={BASIS} />);
     expect(pruefen().disabled).toBe(true);
     await n.type(screen.getByRole("textbox", { name: "Antwort" }), "   ");
     expect(pruefen().disabled).toBe(true);
@@ -44,14 +45,14 @@ describe("Zufallskarte: Lösung prüfen erst, wenn etwas dasteht", () => {
 
   it("bei zwei Feldern genügt EIN ausgefülltes (das andere bleibt leer)", async () => {
     const n = nutzer();
-    render(<Zufallskarte aufgabe={ZWEI} nummer={1} />);
+    render(<Zufallskarte aufgabe={ZWEI} />);
     expect(pruefen().disabled).toBe(true);
     await n.type(screen.getByRole("textbox", { name: "Antwort 2" }), "4");
     expect(pruefen().disabled).toBe(false);
   });
 
   it("Aufgeben ist von Anfang an frei", () => {
-    render(<Zufallskarte aufgabe={BASIS} nummer={1} />);
+    render(<Zufallskarte aufgabe={BASIS} />);
     expect((screen.getByRole("button", { name: "Aufgeben" }) as HTMLButtonElement).disabled).toBe(false);
   });
 });
@@ -60,7 +61,7 @@ describe("Zufallskarte: was gebucht wird", () => {
   it("richtige Antwort: buche(true), Urteil und Lösungsweg stehen da, die Knöpfe sind weg", async () => {
     const buche = vi.fn();
     const n = nutzer();
-    render(<Zufallskarte aufgabe={BASIS} nummer={1} buche={buche} />);
+    render(<Zufallskarte aufgabe={BASIS} buche={buche} />);
     await n.type(screen.getByRole("textbox", { name: "Antwort" }), "42");
     await n.click(pruefen());
     expect(buche).toHaveBeenCalledTimes(1);
@@ -75,7 +76,7 @@ describe("Zufallskarte: was gebucht wird", () => {
   it("falsche Antwort: buche(false), 'Nicht richtig.' und die richtige Zahl", async () => {
     const buche = vi.fn();
     const n = nutzer();
-    render(<Zufallskarte aufgabe={BASIS} nummer={1} buche={buche} />);
+    render(<Zufallskarte aufgabe={BASIS} buche={buche} />);
     await n.type(screen.getByRole("textbox", { name: "Antwort" }), "41");
     await n.click(pruefen());
     expect(buche).toHaveBeenCalledWith(false);
@@ -86,14 +87,14 @@ describe("Zufallskarte: was gebucht wird", () => {
   it("zwei Felder, nur eines richtig: buche(false); beide richtig: buche(true)", async () => {
     const buche = vi.fn();
     const n = nutzer();
-    render(<Zufallskarte aufgabe={ZWEI} nummer={1} buche={buche} />);
+    render(<Zufallskarte aufgabe={ZWEI} buche={buche} />);
     await n.type(screen.getByRole("textbox", { name: "Antwort 1" }), "3");
     await n.type(screen.getByRole("textbox", { name: "Antwort 2" }), "9");
     await n.click(pruefen());
     expect(buche).toHaveBeenLastCalledWith(false);
     cleanup();
     const buche2 = vi.fn();
-    render(<Zufallskarte aufgabe={ZWEI} nummer={1} buche={buche2} />);
+    render(<Zufallskarte aufgabe={ZWEI} buche={buche2} />);
     await n.type(screen.getByRole("textbox", { name: "Antwort 1" }), "3");
     await n.type(screen.getByRole("textbox", { name: "Antwort 2" }), "4");
     await n.click(pruefen());
@@ -102,7 +103,7 @@ describe("Zufallskarte: was gebucht wird", () => {
 
   it("Aufgeben ohne Eingabe: buche(false) und der Lösungsweg erscheint", async () => {
     const buche = vi.fn();
-    render(<Zufallskarte aufgabe={BASIS} nummer={1} buche={buche} />);
+    render(<Zufallskarte aufgabe={BASIS} buche={buche} />);
     await nutzer().click(screen.getByRole("button", { name: "Aufgeben" }));
     expect(buche).toHaveBeenCalledTimes(1);
     expect(buche).toHaveBeenCalledWith(false);
@@ -111,12 +112,12 @@ describe("Zufallskarte: was gebucht wird", () => {
 
   it("ohne buche geht Prüfen und Aufgeben ohne Fehler", async () => {
     const n = nutzer();
-    render(<Zufallskarte aufgabe={BASIS} nummer={1} />);
+    render(<Zufallskarte aufgabe={BASIS} />);
     await n.type(screen.getByRole("textbox", { name: "Antwort" }), "42");
     await n.click(pruefen());
     expect(screen.getByText("Richtig.")).toBeTruthy();
     cleanup();
-    render(<Zufallskarte aufgabe={BASIS} nummer={1} />);
+    render(<Zufallskarte aufgabe={BASIS} />);
     await n.click(screen.getByRole("button", { name: "Aufgeben" }));
     expect(screen.getByText("Nicht richtig.")).toBeTruthy();
   });

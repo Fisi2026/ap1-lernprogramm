@@ -7,7 +7,7 @@ Kern bewusst verschieden pruefen, haelt `neu/src/daten/schema.deckung.test.ts` f
 menschenlesbare Referenz – **bei Widerspruch gilt das Schema**. Der Pool liegt in `pool/pool_m*.json` (Arrays von Frage-Objekten) und wird ueber
 `tools/pool_laden.js` gelesen und geprueft (seit N29 Teil 2; `fragen.js`/`build_fragen.py` entfielen).
 
-Prüfen: `node tools/validate_pool.js` (ganzer Pool) · `node tools/pool_query.js idcheck` (IDs) ·
+Prüfen: `node tools/fragenwerkstatt.js --batch <batch.json>` (neue Fragen, alle Regeln in einem Aufruf) · `node tools/validate_pool.js` (ganzer Pool) · `node tools/pool_query.js idcheck` (IDs) ·
 `node tools/validate_batch.js <batch.json>` (neuer Batch gegen Bestand) ·
 `node tools/validate_schema.js` (#22: deklaratives JSON-Schema, s. u.).
 
@@ -22,45 +22,66 @@ in `.tooling/` (gitignored, wie jsdom). Bei Schema-Regeländerung: build_schema.
 | Feld | Typ | Regel |
 |---|---|---|
 | `id` | String | Format `M0X-NNN` (z. B. `M03-742`); eindeutig; Präfix == `modul`. |
-| `modul` | String | `M01`…`M08`. |
-| `thema` | String | Muss ein **kanonisches Thema** sein (Key von `L.THEMA_RELEVANZ`). |
-| `typ` | String | Einer aus `L.TYPEN` (s. u.). |
-| `schwierigkeit` | Integer | 1–4 (1 = Anfänger … 4 = Transfer). |
-| `pruefungsteil` | String | `AP1` oder `AP2` (AP2 = Zusatzstoff, z. B. Subnetting/ER-Modell/WiSo). |
+| `modul` | String | `M01`…`M08` (`M09` = Unterricht, eigener Bestand). |
+| `thema` | String | **Kanonisches Thema**: Schlüssel von `THEMA_RELEVANZ` in `neu/src/kern/tabellen/gebiete.ts`. |
+| `gebiet` | String | `A1`…`A5`, `B1`…`B3`, `M9`; ergibt sich aus `THEMA_GEBIET` (gleiche Datei). |
+| `typ` | String | Einer der 28 Typen unten. |
+| `schwierigkeit` | Integer | 1 Begriff erkennen · 2 verstehen oder ein Rechenschritt · 3 auf einen Fall anwenden · 4 mehrere Angaben abwägen oder mehrschrittig rechnen. |
+| `pruefungsteil` | String | `AP1` oder `AP2`, siehe „AP1 oder AP2“. |
 | `frage` | String | Aufgabentext. Bei `lueckentext`/`dropdown`: enthält `___`-Platzhalter. |
+| `erklaerungKurz` | String | Lösung und Grund in einem bis zwei Sätzen. |
 
-## Typen (`L.TYPEN`) und ihre typspezifischen Felder
-- **mc**: `optionen` (≥2 Strings), `loesungIndex` (0-basiert). Optional `distraktorErklaerungen[]`.
-- **mehrfach**: `optionen`, `loesungIndizes[]` (≥1).
-- **dropdown**: `luecken[]` je mit `optionen` (≥2) + `loesung` (Index); Anzahl `___` == Anzahl luecken.
-- **lueckentext**: `loesung` (akzeptierte Eingaben); `___` im Fragetext.
-- **zuordnung**: `paare[]` (je `[links, rechts]`, ≥3). Bewertung TEXTBASIERT (many-to-one möglich).
-- **reihenfolge**: `schritte[]` (≥3, in korrekter Reihenfolge).
-- **hotspot**: `svg` (mit `viewBox`), `zonen[]` mit `{x,y,w,h,richtig}` – **genau 1** `richtig:true`, Zonen im viewBox.
-- **freitext / erklaeren**: `musterloesung` (String). Optional `schluesselbegriffe:{pflicht:[…], kuer:[…]}` (#76,
-  gewichtete Teilpunkte). `erklaeren` speist zusätzlich das Glossar (kurze Begriffe).
-- **bild**: `svg` + `unterTyp` (rendert wie der jeweilige Basistyp über der Grafik).
-- **matrix / beschriftung / trace / konsole / kalkulation / baukasten / fehlersuche /
-  generator**: interaktive Sonderformen mit eigenen Feldern (Details: `L.validateFragen` + jeweiliger
-  `grade…`-Aufruf in `logik.js`).
-- **rechenassistent**: `schritte[]` mit `{text, einheit?}`. Es gibt ZWEI Bauformen, das Schema erzwingt
-  per `oneOf` genau eine:
-  - *klassisch*: je Schritt `loesung: […]` (akzeptierte Schreibweisen), optional feste `varianten`.
-  - *randomisiert* (#35, G2.6): die Frage trägt `variablen: {name:{min,max,schritt}}`, je Schritt eine
-    `formel` (Operatoren `+ - * / ( )`, Variablennamen und `s1..sN` = Ergebnisse der Vorgängerschritte),
-    optional `dezimalen` (Default 2). Musterlösung und Anzeigewerte entstehen zur Laufzeit in
-    `L.instanziiere`/`L.rechneAufgabe`; geprüft wird numerisch mit Toleranz (`L.toleranzFuer`).
-    In `frage`, `schritte[].text` und den Erklärungen sind Platzhalter erlaubt: `{variable}`,
-    `{ausdruck}` (volle Formelsyntax) und `{ausdruck|N}` für feste Nachkommastellen, z. B.
-    `{preisCent/100|2}` für einen ganzzahlig gezogenen Cent-Betrag. Variablennamen dürfen NICHT
-    `s1`, `s2`, … heißen. Der Validator prüft zusätzlich, dass alle Extremkombinationen der
-    Wertebereiche rechenbar sind (keine Division durch 0).
+Neue Fragen brauchen zusätzlich `wichtigkeit`, `wissenspunkt`, `erklaerungLang` und `verweis` (`tools/fragenwerkstatt.js` prüft, was sich prüfen lässt).
 
-## Optionale Felder (alle Typen)
-`erklaerungKurz`, `erklaerungLang`, `verweis` (Quelle/Theorie-Fundstelle), `antwort2` (Zahlen-Varianten für
-parametrisierte Fragen), `hinweisFD`/`hinweisSerie` (Laufzeit-Badges, nicht im Pool setzen).
+## Typen und ihre Felder
+Kurzfassung von `tools/schema/frage.schema.json` (Stand 23.12.2026), `?` = freiwillig. Bewertet wird in `neu/src/kern/bewertung.ts` und `neu/src/kern/neutypen/`.
 
-## Invarianten
-- Kein `el("<tr>/<td>")` im Renderer (HTML-Parser verwirft Tabellenzeilen ohne `<table>`).
-- `thema` streng aus der kanonischen Liste – neue Themen zuerst in `L.THEMA_RELEVANZ` aufnehmen.
-- AP1-Abgrenzung: Subnetting/ER-Modell/M08-WiSo = `pruefungsteil:"AP2"`, Rest `AP1`.
+| Typ | Felder |
+|---|---|
+| `mc` | `optionen` (genau 4), `loesungIndex` (ab 0), `distraktorErklaerungen` (4, `""` bei der richtigen) |
+| `mehrfach` | `optionen` (Vorgabe 4–6), `loesungIndizes` (2–4), `distraktorErklaerungen`? (bei neuen Fragen Pflicht) |
+| `mtf` | `aussagen[]` {`text`, `wahr`}, ab 3 |
+| `kreuztabelle` | `zeilen`, `spalten` (je ab 2), `loesung` (Wahrheitswerte je Zeile und Spalte) |
+| `szenario2` | `schritt1`, `schritt2` je {`frage`, `optionen`, `loesungIndex`}, `feedback1` |
+| `dropdown` | `luecken[]` {`optionen`, `loesung` (Index), `akzeptiert`?}, `freitext`?; so viele `___` wie Lücken |
+| `lueckentext` | `luecken[]`, je Lücke die Liste akzeptierter Eingaben; so viele `___` wie Lücken |
+| `zuordnung` | `paare[]` [links, rechts], ab 3, `extra`? (überzählige rechte Seiten); bewertet wird der Text, rechts darf doppelt sein |
+| `reihenfolge` | `schritte[]` in richtiger Folge, ab 3 |
+| `hotspot` | `svg` mit `viewBox`, `zonen[]` {`x`,`y`,`w`,`h`,`richtig`?,`label`?}, genau eine richtig; Zonen liegen im `viewBox` und genau auf einem gezeichneten Rechteck |
+| `beschriftung` | `svg`, `ziele[]` {`loesung`}, `labels` |
+| `bild` | `svg`, `unterTyp` `mc`, `dropdown` oder `lueckentext` mit dessen Feldern |
+| `matrix` | `quadranten` (4), `elemente[]` {`text`, `quadrant`}, `xAchse`?, `yAchse`? |
+| `fehlersuche` | `zeilen` (ab 2), `fehlerZeile` (Index) |
+| `trace` | `code`, `spalten`, `zeilen` |
+| `konsole` | `aufgaben[]` {`prompt`, `akzeptiert[]`} |
+| `baukasten` | `geruest`, `ziele[]` {`loesung`}, `bausteine` |
+| `kalkulation` | `kopf`, `zeilen` |
+| `rechenassistent` | `schritte[]`, siehe unten |
+| `rechenweg` | `zwischen[]` und `ergebnis` {`id`, `wert`, `punkte`, `toleranz`?, `folge`?}, `einheit`?, `wege`? (weitere richtige Wege), `musterweg`? |
+| `freitext`, `erklaeren` | `musterloesung`, `punkteliste`? {`punkte[]` {`id`, `text`, `punkte`, `begriffe`}, `nennungen`?}, `schluesselbegriffe`? {`pflicht`, `kuer`?}; neue Fragen brauchen `punkteliste`. `erklaeren` speist auch das Glossar |
+| `felder` | `spalten`, `zeilen[]` aus Zellen (`fest` oder eine Eingabe mit `art` und `punkte`), `zeilenFrei`? mit `nennungen` |
+| `netzplan` | `vorgaenge[]` {`id`, `dauer`, `vorgaenger`}, `abfrage`, `gewichte`, `gegeben`? |
+| `gantt` | `zeitachse`, `vorgaenge[]`, `abfrage`, `gewichte`, `gegeben`? |
+| `code` | `sprache` `sql` (mit `sql.elemente`) oder `pseudocode` (mit `zeilen`), `musterloesung`, `vorgabe`? |
+| `struktogramm` | `bausteine`, `soll`, `alternativ`?, `vorgabe`? |
+| `diagramm` | `palette` `er`, `usecase`, `aktivitaet` oder `klasse`, `soll` {`knoten`, `kanten`}, `vorgabe`?, `sammel`? |
+
+**`rechenassistent`**, zwei Bauformen, das Schema erzwingt genau eine:
+- Mindestens zwei Schritte, je Schritt freiwillig `einheit` (steht neben dem Feld).
+- *klassisch*: je Schritt {`text`, `loesung[]`} (akzeptierte Schreibweisen).
+- *mit wechselnden Zahlen*: die Frage trägt `variablen: {name:{min,max,schritt}}`, je Schritt {`text`, `formel`, `dezimalen`?}. In der Formel gelten `+ - * / ( )`, Variablennamen und `s1..sN` (frühere Ergebnisse).
+  Ohne `dezimalen` gelten zwei Nachkommastellen; rundet ein Schritt, muss sein Text das sagen. Gerechnet und mit Toleranz geprüft wird in `neu/src/kern/rechenaufgabe.ts` und `bewertung.ts`.
+  Platzhalter in `frage`, `text` und Erklärungen: `{variable}`, `{ausdruck}`, `{ausdruck|N}` für feste Nachkommastellen, z. B. `{preisCent/100|2}`. Variablen dürfen nicht `s1`, `s2`, … heißen.
+
+## Freiwillige Felder (alle Typen)
+`erklaerungLang` (Kernsatz, mindestens zwei Zeilen mit „• “, letzte Zeile „Merke: …“) · `verweis` (Fundstelle im Kurs) · `wichtigkeit` {`ap1`, `ap2` je 0–3, `grund`} · `wissenspunkt` {`id`, `naehe` `kern`/`rand`} · `varianten` · `rechner` ·
+`tipp` (höchstens 160 Zeichen, Denkweg oder Formel, nie die Lösung; Regeln und Prüfer: `tools/tipp_regeln.js`; nicht in Fällen).
+
+## AP1 oder AP2
+**Nicht AP1:** RAID, SQL, ER-Modell und Datenbanken, Normalformen, Netzwerktopologien (dazu VLAN, NAT/PAT, STP, DHCPv6), IDS/IPS, Netz-Firewall-Regelwerk und DMZ, Primär-, Sekundär- und Tertiärbereich,
+Vertragsanbahnung, Struktogramm und PAP, ganz M08. **AP1 ist** dagegen Subnetting (Entscheid 17.12.2026), ebenso Personal Firewall, Patchpanel und Kabellängen.
+Bestandsfragen behalten ihren Teil. `wichtigkeit.ap1` ab 1 nur, wenn der Prüfungskatalog genau diesen Stoff nennt (E087); weitere Entscheide: E091, E092.
+
+## Fest vereinbart
+- `thema` streng aus der Liste; ein neues Thema zuerst in `THEMA_RELEVANZ` und `THEMA_GEBIET` aufnehmen.
+- Schreibregeln und bekannte Fehler: `regeln/pool.md` Abschnitt 9. Vor dem Eintragen: `node tools/fragenwerkstatt.js --batch <datei>`.

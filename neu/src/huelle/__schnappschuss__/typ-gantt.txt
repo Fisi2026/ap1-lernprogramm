@@ -1,3 +1,4 @@
+button "Zum Inhalt springen"
 navigation "Bereiche"
   button "Startseite"
   button "Üben"
@@ -9,8 +10,10 @@ navigation "Bereiche"
   button "Rechen-Generator"
   button "Netzplan"
   button "Gantt"
+  button "Suche"
   button "Glossar"
   button "Spickzettel"
+  button "Kurzseiten"
   button "Kurs"
   button "Statistik"
   button "Einstellungen"
@@ -18,8 +21,9 @@ main
   banner
     heading "Einzelne Frage" [Ebene 1]
   heading "Einzelne Frage" [Ebene 2]
-  img "Schwierigkeit 3 von 4"
+  img "Schwierigkeit 2 von 4"
   button "Zum gezielten Wiederholen markieren"
+  button "Eigene Notiz"
   button "⚑ Frage melden"
   checkbox "Diese Bedienhilfe nicht mehr zeigen" [checked=false]
   figure
@@ -30,58 +34,46 @@ main
       columnheader "Vorgänger"
       columnheader "Start"
       columnheader "Ende"
-    row "A Anforderungen 3 – 1 3"
-      cell "A Anforderungen"
+    row "A Räume streichen 3 –"
+      cell "A Räume streichen"
       cell "3"
       cell "–"
-      cell "1"
-      cell "3"
-    row "B Oberfläche entwerfen 4 A 4 7"
-      cell "B Oberfläche entwerfen"
-      cell "4"
-      cell "A"
-      cell "4"
-      cell "7"
-    row "C Datenbank anlegen 2 A"
-      cell "C Datenbank anlegen"
+      cell
+        textbox "Start, Zeile 1"
+      cell
+        textbox "Ende, Zeile 1"
+    row "B Möbel bestellen und liefern 6 –"
+      cell "B Möbel bestellen und liefern"
+      cell "6"
+      cell "–"
+      cell
+        textbox "Start, Zeile 2"
+      cell
+        textbox "Ende, Zeile 2"
+    row "C Kabel verlegen 2 A"
+      cell "C Kabel verlegen"
       cell "2"
       cell "A"
       cell
         textbox "Start, Zeile 3"
       cell
         textbox "Ende, Zeile 3"
-    row "D Programmieren 6 B, C"
-      cell "D Programmieren"
-      cell "6"
+    row "D Möbel aufbauen 2 B, C"
+      cell "D Möbel aufbauen"
+      cell "2"
       cell "B, C"
       cell
         textbox "Start, Zeile 4"
       cell
         textbox "Ende, Zeile 4"
-    row "E Handbuch schreiben 3 B"
-      cell "E Handbuch schreiben"
-      cell "3"
-      cell "B"
+    row "E Rechner aufstellen 1 D"
+      cell "E Rechner aufstellen"
+      cell "1"
+      cell "D"
       cell
         textbox "Start, Zeile 5"
       cell
         textbox "Ende, Zeile 5"
-    row "F Testen 2 D"
-      cell "F Testen"
-      cell "2"
-      cell "D"
-      cell
-        textbox "Start, Zeile 6"
-      cell
-        textbox "Ende, Zeile 6"
-    row "G Schulung 2 E, F"
-      cell "G Schulung"
-      cell "2"
-      cell "E, F"
-      cell
-        textbox "Start, Zeile 7"
-      cell
-        textbox "Ende, Zeile 7"
   button "Antwort prüfen" [gesperrt]
   button "Aufgeben"
   button "Zur Startseite"

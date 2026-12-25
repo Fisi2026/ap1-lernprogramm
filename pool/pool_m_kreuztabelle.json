@@ -73,10 +73,10 @@
     "gebiet": "A2",
     "typ": "kreuztabelle",
     "schwierigkeit": 2,
-    "frage": "Auf welcher OSI-Schicht arbeitet die jeweilige Netzwerkkomponente? Kreuze an.",
+    "frage": "Auf welcher OSI-Schicht arbeitet die jeweilige Netzwerkkomponente? Kreuze je Zeile genau eine Schicht an.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.2 – Netzwerkkomponenten und ihre OSI-Schichten",
     "erklaerungKurz": "Hub und Repeater arbeiten auf Schicht 1 (Bitübertragung), der Switch auf Schicht 2 (MAC-Adressen), der Router auf Schicht 3 (IP-Adressen).",
-    "erklaerungLang": "Netzwerkkomponenten lassen sich danach einordnen, WORAUF sie beim Weiterleiten schauen.\n• Hub und Repeater auf Schicht 1: Sie verstärken und verteilen Signale, ohne den Inhalt zu lesen. Ein Hub schickt jedes Signal an alle Ports – daher Kollisionen und geteilte Bandbreite.\n• Switch auf Schicht 2: Er liest MAC-Adressen, führt eine Adresstabelle und leitet gezielt an den richtigen Port weiter. Das trennt Kollisionsdomänen und gibt jedem Port die volle Bandbreite.\n• Router auf Schicht 3: Er liest IP-Adressen und verbindet verschiedene NETZE. Er trennt damit auch Broadcast-Domänen, was der Switch nicht tut.\n• Die Faustregel: Schicht 1 verstärkt, Schicht 2 verteilt innerhalb eines Netzes, Schicht 3 verbindet Netze.\nMerke: Signal ohne Adresse ist L1, MAC-Adresse ist L2, IP-Adresse ist L3.",
+    "erklaerungLang": "Netzwerkkomponenten lassen sich danach einordnen, WORAUF sie beim Weiterleiten schauen.\n• Hub und Repeater auf Schicht 1: Sie verstärken und verteilen Signale, ohne den Inhalt zu lesen. Ein Hub schickt jedes Signal an alle Ports – daher Kollisionen und geteilte Bandbreite.\n• Switch auf Schicht 2: Er liest MAC-Adressen, führt eine Adresstabelle und leitet gezielt an den richtigen Port weiter. Das trennt Kollisionsdomänen und gibt jedem Port die volle Bandbreite.\n• Router auf Schicht 3: Er liest IP-Adressen und verbindet verschiedene NETZE. Er trennt damit auch Broadcastdomänen, was der Switch nicht tut.\n• Die Faustregel: Schicht 1 verstärkt, Schicht 2 verteilt innerhalb eines Netzes, Schicht 3 verbindet Netze.\nMerke: Signal ohne Adresse ist L1, MAC-Adresse ist L2, IP-Adresse ist L3.",
     "zeilen": [
       "Hub",
       "Switch",
@@ -191,10 +191,11 @@
     "erklaerungKurz": "Kaufvertrag = Übereignung einer Sache; Werkvertrag = geschuldeter Erfolg (lauffähige Software, funktionierende Reparatur); Dienstvertrag = Tätigkeit nach Aufwand ohne Erfolgsgarantie.",
     "erklaerungLang": "Die Vertragsart entscheidet sich an einer einzigen Frage: Was ist geschuldet – eine Sache, ein Erfolg oder eine Tätigkeit?\n• Kaufvertrag (§ 433 BGB): Geschuldet ist die Übereignung einer Sache. Die Lieferung von 10 Notebooks ist der Standardfall – der Verkäufer muss übergeben und Eigentum verschaffen.\n• Werkvertrag (§ 631 BGB): Geschuldet ist ein ERFOLG. Die Individualsoftware muss lauffähig sein, der Drucker nach der Reparatur funktionieren. Bleibt der Erfolg aus, gibt es keinen Vergütungsanspruch – und es folgt eine Abnahme.\n• Dienstvertrag (§ 611 BGB): Geschuldet ist die TÄTIGKEIT, nicht ihr Ergebnis. Laufende IT-Betreuung nach Aufwand wird bezahlt, auch wenn eine Störung nicht behoben werden konnte.\n• Der praktische Unterschied liegt im Risiko: Beim Werkvertrag trägt es der Auftragnehmer, beim Dienstvertrag der Auftraggeber. Deshalb ist die Einordnung im Streitfall die erste Frage.\n• Prüfsatz für die Klausur: Steht im Sachverhalt „garantiert“, „funktionsfähig“ oder „fertiggestellt“, ist es Werkvertrag; steht dort „nach Aufwand“ oder „laufende Betreuung“, ist es Dienstvertrag.\nMerke: Sache = Kauf, Erfolg = Werk, Tätigkeit = Dienst.",
     "verweis": "Modul 07, Abschnitt 7.1 – Übersichtstabelle aller Vertragsarten",
+    "tipp": "Frage bei jedem Fall: Bekommt der Kunde eine Sache, ein fertiges Ergebnis oder Arbeitszeit?",
     "zeilen": [
       "Lieferung von 10 Notebooks",
-      "Erstellung einer lauffähigen Individualsoftware (Erfolg geschuldet)",
-      "Laufende IT-Betreuung nach Aufwand (kein Erfolg geschuldet)",
+      "Erstellung einer lauffähigen Individualsoftware zum Festpreis mit Abnahme",
+      "Laufende IT-Betreuung, abgerechnet nach Stundenaufwand",
       "Reparatur eines Druckers mit garantierter Funktion"
     ],
     "spalten": [
@@ -244,8 +245,8 @@
     "schwierigkeit": 2,
     "frage": "Ordne jedes Merkmal dem passenden Vorgehensmodell zu.",
     "erklaerungKurz": "Wasserfall arbeitet in festen, aufeinanderfolgenden Phasen mit vorab vollständig fixierten Anforderungen; Scrum liefert inkrementell in Sprints mit Rollen wie Product Owner und Scrum Master.",
-    "erklaerungLang": "Die Tabelle trennt zwei Grundhaltungen: Wasserfall plant vorab vollständig, Scrum lernt unterwegs.\n• Feste, sequenzielle Phasen sind das Kennzeichen des Wasserfalls: Analyse, Entwurf, Umsetzung, Test, Abnahme – jede Phase endet mit einem Dokument, erst danach beginnt die nächste.\n• Anforderungen vorab vollständig festgelegt: ebenfalls Wasserfall. Das funktioniert, wenn das Ziel stabil ist (Bauprojekt, Zertifizierung), und scheitert, wenn sich Anforderungen während der Laufzeit ändern.\n• Sprints mit inkrementellen Ergebnissen sind Scrum: Nach jedem Sprint von zwei bis vier Wochen steht etwas Benutzbares, an dem sich die weitere Planung ausrichtet.\n• Daily Standup und Product Backlog sind Scrum-Artefakte beziehungsweise -Termine; das Backlog wird laufend neu priorisiert statt einmal festgeschrieben.\n• Product Owner und Scrum Master sind Scrum-Rollen: Der Product Owner verantwortet das WAS und die Priorisierung, der Scrum Master das WIE des Prozesses. Einen Projektleiter im klassischen Sinn gibt es in Scrum nicht.\nMerke: Wasserfall legt am Anfang alles fest, Scrum legt am Anfang nur die nächsten Wochen fest.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Wasserfallmodell vs. SCRUM",
+    "erklaerungLang": "Die Tabelle trennt zwei Grundhaltungen: Wasserfall plant vorab vollständig, Scrum lernt unterwegs.\n• Feste, sequenzielle Phasen sind das Kennzeichen des Wasserfalls: Analyse, Entwurf, Umsetzung, Test, Abnahme – jede Phase endet mit einem Dokument, erst danach beginnt die nächste.\n• Anforderungen vorab vollständig festgelegt: ebenfalls Wasserfall. Das funktioniert, wenn das Ziel stabil ist (Bauprojekt, Zertifizierung), und scheitert, wenn sich Anforderungen während der Laufzeit ändern.\n• Sprints mit inkrementellen Ergebnissen sind Scrum: Nach jedem Sprint (höchstens ein Monat, üblich sind ein bis vier Wochen) steht etwas Benutzbares, an dem sich die weitere Planung ausrichtet.\n• Der Daily Standup (Daily Scrum) ist ein Scrum-Termin, das Product Backlog ein Scrum-Artefakt; das Backlog wird laufend neu priorisiert statt einmal festgeschrieben.\n• Product Owner und Scrum Master sind Scrum-Rollen: Der Product Owner verantwortet das WAS und die Priorisierung, der Scrum Master das WIE des Prozesses. Einen Projektleiter im klassischen Sinn gibt es in Scrum nicht.\nMerke: Wasserfall legt am Anfang alles fest, Scrum legt am Anfang nur die nächsten Wochen fest.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Wasserfallmodell vs. Scrum",
     "zeilen": [
       "Feste, sequenzielle Phasen",
       "Sprints mit inkrementellen Ergebnissen",

@@ -6,7 +6,7 @@
       2. Tastatur und Handy bekommen ohne Zutun das Richtige.
       3. Es ist pruefbar, ohne einen Popover in jsdom nachzustellen.
       Seit N25 P3 ist es shadcns NativeSelect: dasselbe <select>, nur im Stil
-      der Bausteine. Der Name bleibt „Lücke i“ (Vertrag eingabe.test.tsx). */
+      der Bausteine. Der Name bleibt „Lücke i“ (Vertrag testhilfe/eingabe.treiber.ts). */
 import { useId } from "react";
 import { cn } from "cn";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
@@ -16,6 +16,7 @@ import { istZahl, listeVon, oderNull } from "@/kern/pruefe";
 import { bleibtGeordnet, inReihenfolge, zahlenReihenfolge } from "@/kern/anzeige";
 import { useMischer } from "./mischung";
 import { RichtigWaere } from "./RichtigWaere";
+import { VolleWahl } from "./VolleWahl";
 
 interface Luecke {
   optionen: string[];
@@ -60,12 +61,13 @@ export function Dropdown({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<
               <NativeSelectOption key={k} value={k}>{o}</NativeSelectOption>
             ))}
           </NativeSelect>
+          <VolleWahl text={l.optionen[stand[i] ?? -1]} />
         </Field>
       ))}
       {/* N47 B: nach dem Pruefen die Loesung je Luecke (Lerner-Meldung 5, M01-486). */}
       {gesperrt && (
         <RichtigWaere zeilen={luecken.map((l, i) =>
-          `${luecken.length > 1 ? `Lücke ${i + 1}: ` : ""}${l.optionen[l.loesung] ?? "–"}`)} />
+          `${luecken.length > 1 ? (l.text ? `${l.text.replace(/:\s*$/, "")}: ` : `Lücke ${i + 1}: `) : ""}${l.optionen[l.loesung] ?? "–"}`)} />
       )}
     </div>
   );

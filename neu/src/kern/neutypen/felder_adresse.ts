@@ -65,9 +65,10 @@ function mac(s: string): string | null {
   return ok ? (t.replace(/[^0-9a-f]/g, "").match(/../g) ?? []).join(":") : null;
 }
 
-/** 0–65535, nur Ziffern („443“, auch „0443“). */
+/** 0–65535 („443“, auch „0443“); „Port 53“ und das Protokoll dahinter („53/UDP“) aendern die Nummer nicht (KE2, EP1-16). */
 function port(s: string): string | null {
-  return /^\d{1,5}$/.test(s) && Number(s) <= 65535 ? String(Number(s)) : null;
+  const nr = /^(?:port:?)?(\d{1,5})(?:\/?(?:tcp|udp))?$/i.exec(s)?.[1];
+  return nr !== undefined && Number(nr) <= 65535 ? String(Number(nr)) : null;
 }
 
 const FORM: Readonly<Record<Adressformat, (s: string) => string | null>> = { ipv4, ipv6, cidr, mac, port };

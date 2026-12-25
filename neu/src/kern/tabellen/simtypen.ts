@@ -18,7 +18,8 @@ import { SIM_TYPEN } from "./fragetypen.ts";
    · NEUE IHK-TYPEN (Runde 424, 16.12.2026, F4: ab 3 Pool-Fragen): felder (6), rechenweg, netzplan, gantt, struktogramm,
      diagramm (je 3). ⛔ `code` nicht: 2 der 3 Fragen sind SQL (Nutzer-Vorgabe „außer SQL“), ohne SQL bleibt 1 Frage. */
 /* FQ-1 (Nutzer-Entscheid 18.12.2026): `struktogramm` wieder heraus – Entscheid F6 (PLAN_IHK_TYPEN) wollte es nie in der
-   AP1-Simulation; der Katalog (2. Aufl.) hat Struktogramm/PAP fuer AP1 gestrichen, die 6 Pool-Fragen stehen jetzt in AP2. */
+   AP1-Simulation; der Katalog (2. Aufl.) hat Struktogramm/PAP fuer AP1 gestrichen. Zweiter Entscheid dazu: Die 6 Pool-Fragen bleiben AP1 (`wichtigkeit.ap1` 1),
+   nur die Simulation zieht sie nicht. */
 export const SIM_ZUSATZ: string[] = ["rechenassistent", "kalkulation", "konsole", "freitext", "erklaeren",
   "felder", "rechenweg", "netzplan", "gantt", "diagramm"];
 /** Die offenen Typen: keine Maschinen-Wertung, Selbstbewertung nach der Abgabe. */

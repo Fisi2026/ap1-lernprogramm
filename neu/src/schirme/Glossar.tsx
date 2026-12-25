@@ -1,56 +1,51 @@
 /* ============================================================================
    DAS GLOSSAR (Bereich `glossar`) — Begriffslexikon und Abkuerzungen
 
-   Zwei Reiter, genau wie `sGlossar` in app_pages2.js. ⛔ Der zweite ist VERSPERRT,
+   Drei Reiter: Begriffe, Abkuerzungen und seit UE2 (22.12.2026) „Trainieren“ (`Abkuerzungstraining.tsx`). ⛔ Der zweite und dritte sind VERSPERRT,
    solange nicht mehr als `CONFIG.gate` Fragen beantwortet sind — und das Tor
    sagt, wie viele noch fehlen, statt bloss zu fehlen.
 
    ⚠️ Der Modul-Tag zeigt die KENNUNG (M01, M09), nicht den langen Modulnamen wie
-      die alte App: `modulName` wohnt in app_pool.js ohne Export, und der Neubau
-      zeigt ueberall sonst ebenfalls die Kennung (Karteikarte, Zufallskarte). Das
+      die alte App (wie Karteikarte und Zufallskarte). Das
       ist Darstellung, keine Regel — hier steht es, damit es niemand fuer ein
       Versehen haelt.
    ============================================================================ */
 import { FRAGEN } from "@/daten/laden";
 import { useMemo, useState } from "react";
-import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
-import { SearchIcon } from "lucide-react";
 import {
-  begriffe, abkuerzungen, abkuerzungenFrei, nochBisFrei, passendeBegriffe, passendeAbk,
+  begriffe, abkuerzungen, abkuerzungenFrei, torHinweis, passendeBegriffe, passendeAbk,
 } from "@/kern/glossar";
 import type { Lernstand } from "@/kern/stand";
+import type { StandHaken } from "@/huelle/useLernstand";
+import { Abkuerzungstraining } from "./Abkuerzungstraining";
+import { KeinTreffer } from "./Nichtgefunden";
+import { Suchfeld } from "./Suchfeld";
 
-type Reiter = "begriffe" | "abk";
+type Reiter = "begriffe" | "abk" | "training";
 
-export function Glossar({ stand }: { stand: Lernstand }) {
+export function Glossar({ lernstand }: { lernstand: StandHaken }) {
+  const { stand } = lernstand;
   /* Beide Listen entstehen einmal — der Bestand aendert sich im Betrieb nicht. */
   const BEGRIFFE = useMemo(() => begriffe(FRAGEN), []);
   const ABK = useMemo(() => abkuerzungen(), []);
-  const [reiter, setReiter] = useState<Reiter>("begriffe");
+  const [offen, setOffen] = useState<Reiter>("begriffe");
   const [suche, setSuche] = useState("");
   /* Welche Begriffe aufgeklappt sind. ⚠️ Beim `<details open={suche !== ""}>` von N14 hielt der
      Browser den Zustand; das Accordion braucht ihn hier. Gesetzt wird er an den zwei Stellen,
      die ihn frueher auch gesetzt haben: beim Tippen (alle Treffer auf) und beim Reiterwechsel. */
   const [offeneBegriffe, setOffeneBegriffe] = useState<string[]>([]);
 
-  /* ⛔ HIER STAND `reiter === "abk" && !frei ? "begriffe" : reiter` — EINE SPERRE
-     GEGEN EINEN ZUSTAND, DEN ES NICHT GIBT, und die Sabotage hat es gezeigt: sie
-     entfernen liess **null** Tests fallen. Bei geschlossenem Tor gibt es den
-     Abk-Knopf gar nicht, `reiter` kann also nie auf "abk" stehen — und das Tor
-     geht im Betrieb nur auf, nie zu (beantwortete Fragen werden nicht weniger).
-     ►► Was den versperrten Reiter verhindert, ist der fehlende Knopf, und DAS ist
-        gemessen ("bleibt zu und sagt, wie viele Fragen noch fehlen"). */
-  const offen: Reiter = reiter;
+  /* ⛔ Keine Sperre gegen „Abkürzungen ohne Tor“: bei geschlossenem Tor fehlen die Knöpfe, und das Tor geht im Betrieb nur
+     auf, nie zu. Eine Sperre hier stand schon einmal da; sie zu entfernen ließ keinen Test fallen. */
   /* N38 Q1: zwei Listen statt einer Union, die unten per Umwandlung wieder getrennt wurde. */
   const begriffTreffer = offen === "begriffe" ? passendeBegriffe(BEGRIFFE, suche) : [];
-  const abkTreffer = offen === "begriffe" ? [] : passendeAbk(ABK, suche);
+  const abkTreffer = offen === "abk" ? passendeAbk(ABK, suche) : [];
 
   function wechsle(r: Reiter) {
-    setReiter(r);
+    setOffen(r);
     setSuche("");
     setOffeneBegriffe([]);
   }
@@ -69,32 +64,26 @@ export function Glossar({ stand }: { stand: Lernstand }) {
           stand={stand} offen={offen} begriffeZahl={BEGRIFFE.length} abkZahl={ABK.length}
           wechsle={wechsle}
         />
-        {/* Dasselbe Suchfeld wie im Spickzettel (P6: InputGroup mit Lupe). */}
-        <InputGroup className="h-9 bg-card">
-          <InputGroupAddon><SearchIcon aria-hidden="true" /></InputGroupAddon>
-          <InputGroupInput
-            type="search"
-            value={suche}
-            onChange={(e) => sucheAendern(e.target.value)}
-            aria-label={offen === "begriffe" ? "Begriff suchen" : "Abkürzung suchen"}
-            placeholder={offen === "begriffe"
-              ? "Begriff oder Definition durchsuchen …"
-              : "Kürzel, Langform, Definition oder Kategorie durchsuchen …"}
-          />
-        </InputGroup>
+        {offen !== "training" && (
+          <Suchfeld wert={suche} setze={sucheAendern}
+                    name={offen === "begriffe" ? "Begriff suchen" : "Abkürzung suchen"}
+                    platzhalter={offen === "begriffe"
+                      ? "Begriff oder Definition durchsuchen …"
+                      : "Kürzel, Langform, Definition oder Kategorie durchsuchen …"} />
+        )}
       </div>
 
       <div className="min-h-0 overflow-auto">
-        <Trefferliste
+        {offen === "training" ? <Abkuerzungstraining lernstand={lernstand} liste={ABK} /> : <Trefferliste
           offen={offen} begriffTreffer={begriffTreffer} abkTreffer={abkTreffer}
           offeneBegriffe={offeneBegriffe} setOffeneBegriffe={setOffeneBegriffe}
-        />
+        />}
       </div>
     </div>
   );
 }
 
-/** Die zwei Reiter — bei geschlossenem Tor statt des zweiten die fehlende Zahl. */
+/** Die Reiter — bei geschlossenem Tor nur der erste, dazu die fehlende Zahl. */
 function ReiterWahl({
   stand, offen, begriffeZahl, abkZahl, wechsle,
 }: {
@@ -112,16 +101,21 @@ function ReiterWahl({
         Begriffe ({begriffeZahl})
       </Button>
       {frei ? (
-        <Button size="sm" variant={offen === "abk" ? "default" : "outline"}
-                onClick={() => wechsle("abk")}>
-          Abkürzungen ({abkZahl})
-        </Button>
+        <>
+          <Button size="sm" variant={offen === "abk" ? "default" : "outline"}
+                  onClick={() => wechsle("abk")}>
+            Abkürzungen ({abkZahl})
+          </Button>
+          <Button size="sm" variant={offen === "training" ? "default" : "outline"}
+                  onClick={() => wechsle("training")}>
+            Abkürzungen trainieren
+          </Button>
+        </>
       ) : (
         /* ⚠️ Das Tor sagt die ZAHL. "Noch nicht freigeschaltet" allein waere
            eine Wand ohne Klinke. */
         <span className="text-[0.8125rem] text-muted-foreground">
-          Abkürzungen: noch {nochBisFrei(stand)}{" "}
-          {nochBisFrei(stand) === 1 ? "Frage" : "Fragen"} bis zur Freischaltung
+          {torHinweis(stand)}
         </span>
       )}
     </fieldset>
@@ -141,9 +135,7 @@ function Trefferliste({
   return (
     <>
       {trefferZahl === 0 ? (
-        <Card className="grid place-items-center px-8 py-10 text-center text-sm text-muted-foreground">
-          Dazu steht hier nichts. Andere Schreibweise versuchen?
-        </Card>
+        <KeinTreffer>Dazu steht hier nichts. Andere Schreibweise versuchen?</KeinTreffer>
       ) : offen === "begriffe" ? (
         /* Aufklappbar, und bei aktiver Suche offen — wie in der alten App.
            ⚠️ Anders als `<details>` haengt das Accordion den Inhalt AUS, solange

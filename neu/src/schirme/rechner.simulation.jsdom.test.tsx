@@ -37,11 +37,11 @@ vi.mock("@/kern/simulation", async (original) => {
 
 describe("Prüfungssimulation", () => {
   it("zeigt bei einer Rechenfrage KEINE Rechner-Klappe - auf keiner Seite", async () => {
-    localStorage.clear(); cleanup(); history.replaceState(null, "", "#ueben");
+    localStorage.clear(); sessionStorage.clear(); cleanup(); history.replaceState(null, "", "#ueben");
     const nutzer = userEvent.setup({ delay: null });
     render(<App />);
     await nutzer.click(screen.getByRole("button", { name: "Prüfungssimulation" }));
-    const feld = screen.getByLabelText("Aufgaben insgesamt");
+    const feld = screen.getByLabelText("Fragen insgesamt");
     await nutzer.clear(feld);
     await nutzer.type(feld, "12");
     await nutzer.click(screen.getByRole("button", { name: "Prüfung starten" }));

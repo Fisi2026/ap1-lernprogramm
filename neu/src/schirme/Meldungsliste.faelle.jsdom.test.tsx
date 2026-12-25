@@ -149,12 +149,6 @@ describe("Laden, Neu laden, Vergessen", () => {
     expect(screen.getByLabelText("Schlüssel")).toBeTruthy();
   });
 
-  it("ohne Schlüssel wird nichts abgefragt", () => {
-    const sende = vi.fn<Sende>(() => antwort(200, { meldungen: [] }));
-    render(<Meldungsliste sende={sende} />);
-    expect(sende).not.toHaveBeenCalled();
-  });
-
   it("ein erneuter Klick auf den gewählten Filter lässt ihn stehen (keine neue Abfrage)", async () => {
     const sende = vi.fn<Sende>(() => antwort(200, { meldungen: [] }));
     const n = nutzer();

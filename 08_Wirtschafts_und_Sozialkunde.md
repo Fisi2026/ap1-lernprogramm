@@ -72,7 +72,7 @@ Der Berufsausbildungsvertrag wird zwischen dem **Ausbildenden** (Betrieb) und de
 
 **Vergütung und Geltungsbereich:** Der Ausbildende muss eine **angemessene Vergütung** zahlen (§ 17 BBiG, Einzelheiten in Abschnitt 8.2). Sie ist keine freiwillige Leistung. Das BBiG gilt **unabhängig vom Alter** der Auszubildenden, bei Minderjährigen kommt zusätzlich das Jugendarbeitsschutzgesetz hinzu.
 
-**Nichtige Vereinbarungen (§ 12 BBiG):** Unwirksam sind u. a. Abreden, die den Auszubildenden für die Zeit nach der Ausbildung in der Berufsausübung beschränken (Ausnahme: Übernahmeabrede in den letzten sechs Monaten), Vertragsstrafen und pauschalierter Schadensersatz.
+**Nichtige (von Anfang an unwirksame) Vereinbarungen (§ 12 BBiG):** Dazu gehören u. a. Abreden, die den Auszubildenden für die Zeit nach der Ausbildung in der Berufsausübung beschränken (Ausnahme: Übernahmeabrede in den letzten sechs Monaten), Vertragsstrafen und pauschalierter Schadensersatz (ein vorab festgelegter Betrag, egal wie hoch der Schaden wirklich ist).
 
 **Eintragung:** Der Ausbildende reicht den Vertrag bei der Kammer ein, die ihn in das **Verzeichnis der Berufsausbildungsverhältnisse** einträgt (§ 34 BBiG). Das ist keine Aufgabe der Agentur für Arbeit und nicht das Handelsregister. Die Eintragung ist eine **Voraussetzung für die Zulassung zur Abschlussprüfung** (§ 43 BBiG).
 
@@ -81,31 +81,33 @@ Das Berufsausbildungsverhältnis beginnt mit der Probezeit. Sie muss **mindesten
 
 Während der Probezeit kann **jede Seite jederzeit ohne Frist und ohne Angabe von Gründen** kündigen (§ 22 Abs. 1 BBiG). Das gilt für Betrieb und Auszubildenden gleichermaßen. Nach der Probezeit gilt das strengere Recht aus Abschnitt 8.4.
 
+⚠️ **Typische Falle:** Die Probezeit der **Ausbildung** (1 bis 4 Monate) ist nicht die Probezeit im **Arbeitsverhältnis** (höchstens 6 Monate, Frist zwei Wochen, Abschnitt 8.4). Antworten mit sechs Monaten oder zwei Wochen gehören zum Arbeitsverhältnis.
+
 ### Berufsschule, Freistellung und Anrechnung (§ 15 BBiG)
 Der Ausbildende muss den Auszubildenden für die Berufsschule und für Prüfungen **freistellen** (bezahlt) und diese Zeiten **auf die Ausbildungszeit anrechnen**. Der Stand seit 1.8.2024:
 
 - **Anrechnung der Berufsschulzeit:** Angerechnet werden die Unterrichtszeit **einschließlich der Pausen** und die **notwendigen Wegezeiten** zwischen Berufsschule und Ausbildungsstätte (§ 15 Abs. 2 Nr. 1 BBiG). Die Wegezeit ist neu seit 1.8.2024.
-- **Langer Berufsschultag:** Hat ein Berufsschultag **mehr als fünf Unterrichtsstunden von mindestens je 45 Minuten**, wird er **einmal pro Woche** mit der **durchschnittlichen täglichen Ausbildungszeit** angerechnet. An diesem Tag muss der Auszubildende nicht mehr in den Betrieb. Ein zweiter langer Berufsschultag in derselben Woche zählt nur mit der tatsächlichen Unterrichtszeit samt Pausen.
+- **Langer Berufsschultag:** Hat ein Berufsschultag **mehr als fünf Unterrichtsstunden von mindestens je 45 Minuten**, wird er **einmal pro Woche** mit der **durchschnittlichen täglichen Ausbildungszeit** angerechnet. An diesem Tag muss der Auszubildende nicht mehr in den Betrieb. Ein zweiter langer Berufsschultag in derselben Woche zählt nur mit der tatsächlichen Unterrichtszeit samt Pausen und notwendiger Wegezeit.
 - **Blockunterricht:** In Berufsschulwochen mit mindestens 25 Unterrichtsstunden an mindestens fünf Tagen wird die Woche mit der durchschnittlichen wöchentlichen Ausbildungszeit angerechnet.
 - **Prüfungen:** Für die Teilnahme an Zwischen- und Abschlussprüfungen (bei der gestreckten Prüfung auch Teil 1) und an Ausbildungsmaßnahmen außerhalb der Ausbildungsstätte wird bezahlt freigestellt.
-- **Arbeitstag vor der schriftlichen Abschlussprüfung:** Seit der Novelle zum 1.1.2020 hat **jeder** Auszubildende, nicht nur Jugendliche unter 18, an dem Arbeitstag frei, der der **schriftlichen** Abschlussprüfung unmittelbar vorangeht (§ 15 Abs. 1 Satz 2 Nr. 5 BBiG). Das gilt bei der gestreckten Prüfung auch vor dem schriftlichen Teil 1. Maßgeblich ist der letzte Arbeitstag unmittelbar vor der Prüfung (bei einer Montagsprüfung also in der Regel der Freitag); fällt dieser Tag auf einen Berufsschultag, ist der Auszubildende ohnehin freigestellt. Für Jugendliche gelten daneben die §§ 9 und 10 JArbSchG.
+- **Arbeitstag vor der schriftlichen Abschlussprüfung:** Seit der Gesetzesänderung (Novelle) zum 1.1.2020 hat **jeder** Auszubildende, nicht nur Jugendliche unter 18, an dem Arbeitstag frei, der der **schriftlichen** Abschlussprüfung unmittelbar vorangeht (§ 15 Abs. 1 Satz 2 Nr. 5 BBiG). Das gilt bei der gestreckten Prüfung auch vor dem schriftlichen Teil 1. Der Tag direkt vor der Prüfung muss aber ein Arbeitstag sein: Bei einer Prüfung am Montag nach einem arbeitsfreien Wochenende, nach einem Feiertag oder nach einem Berufsschultag gibt es nach Auslegung mehrerer IHKs keinen zusätzlichen freien Tag. Für Jugendliche gelten daneben die §§ 9 und 10 JArbSchG.
 - **Kein allgemeiner Lerntag:** Einen gesetzlichen Anspruch auf mehrere Lerntage vor der Prüfung gibt es **nicht**. Tarifvertrag, Betriebsvereinbarung oder Ausbildungsvertrag können mehr gewähren.
 
 **Rechenbeispiel (40-Stunden-Woche an 5 Tagen, durchschnittliche tägliche Ausbildungszeit 8 Stunden):**
 - Montag: 6 Unterrichtsstunden, also ein langer Berufsschultag, angerechnet mit 8 Stunden, kein Betrieb.
-- Dienstag: 3 Unterrichtsstunden einschließlich Pausen plus 1 Stunde notwendiger Weg zum Betrieb, angerechnet mit 4 Stunden, danach 4 Stunden im Betrieb.
+- Dienstag: 3 Zeitstunden Unterricht einschließlich Pausen plus 1 Stunde notwendiger Weg zum Betrieb, angerechnet mit 4 Stunden, danach 4 Stunden im Betrieb.
 - Mittwoch bis Freitag: je 8 Stunden im Betrieb.
-- Im Betrieb bleiben 40 − 8 − 4 = **28 Stunden**.
+- Im Betrieb bleiben 40 − 8 − 4 = **28 Stunden**. Probe: Dienstag 4 + Mittwoch bis Freitag 3 × 8 = 4 + 24 = 28.
 
 ### Gestreckte Abschlussprüfung
-Bei Fachinformatikern ist die Abschlussprüfung **gestreckt** (§ 5 Abs. 2 BBiG, § 44 BBiG und Ausbildungsordnung): Sie besteht aus **Teil 1** (AP1) und **Teil 2** (AP2). Teil 1 findet im vierten Ausbildungshalbjahr statt (etwa Mitte des zweiten Ausbildungsjahres) und **ersetzt die Zwischenprüfung**, ist aber schon ein Teil der Abschlussprüfung.
+Bei Fachinformatikern ist die Abschlussprüfung **gestreckt** (§ 5 Abs. 2 BBiG, § 44 BBiG und Ausbildungsordnung): Sie besteht aus **Teil 1** (AP1) und **Teil 2** (AP2). Teil 1 findet im vierten Ausbildungshalbjahr statt (zweite Hälfte des zweiten Ausbildungsjahres) und **ersetzt die Zwischenprüfung**, ist aber schon ein Teil der Abschlussprüfung.
 - **Gewichtung:** Teil 1 zählt mit **20 %**, Teil 2 mit **80 %** zum Gesamtergebnis. Die Gewichtung der Prüfungsbereiche innerhalb von Teil 2 regelt die Ausbildungsordnung.
 - Die **Berufsschulnoten** fließen nicht in das Prüfungsergebnis ein.
 - Die Zulassung zur Abschlussprüfung setzt u. a. die zurückgelegte Ausbildungszeit, vorgelegte Ausbildungsnachweise (Berichtsheft, Abschnitt 8.2) und die Eintragung im Verzeichnis voraus (§ 43 BBiG).
 - Das Ausbildungsverhältnis endet mit Ablauf der Ausbildungsdauer, bei vorzeitigem Bestehen mit Bekanntgabe des Ergebnisses durch den Prüfungsausschuss. Besteht der Auszubildende nicht, kann er die Verlängerung bis zur nächstmöglichen Wiederholungsprüfung verlangen, höchstens um ein Jahr (§ 21 BBiG). Es braucht dafür keine Kündigung.
 
 ### Praxisbeispiel
-Eine Auszubildende zur Fachinformatikerin für Systemintegration startet am 1. August in einem Systemhaus. Der Betrieb schickt ihr Mitte Juli den Vertrag als PDF per E-Mail und dokumentiert den Eingang (Textform, § 11 BBiG, rechtzeitig vor Beginn). Die Probezeit beträgt vier Monate. Die Kammer trägt den Vertrag in das Verzeichnis der Berufsausbildungsverhältnisse ein. Berufsschule ist montags (6 Unterrichtsstunden, langer Berufsschultag, angerechnet mit der durchschnittlichen täglichen Ausbildungszeit) und dienstags (3 Stunden plus 1 Stunde Fahrt in den Betrieb, angerechnet mit 4 Stunden). Am Arbeitstag vor der schriftlichen AP1 ist sie freigestellt, weil das seit 2020 für alle Auszubildenden gilt. Wollte sie zwei Lerntage haben, müsste das Tarifvertrag oder Ausbildungsvertrag vorsehen.
+Eine Auszubildende zur Fachinformatikerin für Systemintegration startet am 1. August in einem Systemhaus. Der Betrieb schickt ihr Mitte Juli den Vertrag als PDF per E-Mail und dokumentiert den Eingang (Textform, § 11 BBiG, rechtzeitig vor Beginn). Die Probezeit beträgt vier Monate. Die Kammer trägt den Vertrag in das Verzeichnis der Berufsausbildungsverhältnisse ein. Berufsschule ist montags (6 Unterrichtsstunden, langer Berufsschultag, angerechnet mit der durchschnittlichen täglichen Ausbildungszeit) und dienstags (3 Stunden plus 1 Stunde Fahrt in den Betrieb, angerechnet mit 4 Stunden). Am Arbeitstag vor der schriftlichen AP1 ist sie freigestellt, weil das seit 2020 für alle Auszubildenden gilt. Zwei zusätzliche Lerntage bekäme sie nur, wenn Tarifvertrag, Betriebsvereinbarung oder Ausbildungsvertrag das vorsehen.
 
 ### Typische IHK-Aufgabenstellungen
 - Ordnen Sie Betrieb, Berufsschule, Kammer und Prüfungsausschuss ihre Aufgaben im dualen System zu.
@@ -120,7 +122,7 @@ Eine Auszubildende zur Fachinformatikerin für Systemintegration startet am 1. A
 - **Dual = Betrieb (Praxis) + Berufsschule (Theorie), Kammer überwacht und prüft.** Die Kammer genehmigt keine Ausbildungspläne.
 - **Vertrag in Textform, spätestens vor Ausbildungsbeginn.** Eintragung bei der Kammer, nicht bei der Agentur für Arbeit.
 - **Probezeit 1 bis 4 Monate, in dieser Zeit fristlos und ohne Grund kündbar.**
-- **Berufsschule zählt mit Pausen und Wegezeit, der lange Berufsschultag (über 5 Stunden) einmal pro Woche mit dem Tagesdurchschnitt.**
+- **Berufsschule zählt mit Pausen und Wegezeit, der lange Berufsschultag (mehr als 5 Unterrichtsstunden) einmal pro Woche mit dem Tagesdurchschnitt.**
 - **Freier Arbeitstag vor der schriftlichen Abschlussprüfung für alle, aber kein gesetzlicher Anspruch auf mehrere Lerntage.**
 - **Gestreckte Prüfung: AP1 20 %, AP2 80 %.**
 
@@ -189,7 +191,7 @@ Der **Ausbildende** ist der Betrieb. Er bildet selbst aus oder beauftragt ausdr�
 | **Eignung** | Wer ausbildet, braucht persönliche und fachliche Eignung | §§ 28–30 BBiG |
 | **Vertrag abfassen** | Wesentlichen Inhalt in Textform vor Beginn | § 11 BBiG |
 
-**Vergütung:** Eurobeträge der Mindestvergütung ändern sich jährlich und werden hier nicht gelernt. Wichtig sind die Regeln: **angemessen**, **jährlich steigend** und **nicht unter der gesetzlichen Mindestausbildungsvergütung** (§ 17 BBiG). Sie wird auch bei Freistellung und bei Krankheit fortgezahlt (§ 19 BBiG, Entgeltfortzahlung nach dem EFZG).
+**Vergütung:** Eurobeträge der Mindestvergütung ändern sich jährlich und werden hier nicht gelernt. Wichtig sind die Regeln: **angemessen**, **jährlich steigend** und **nicht unter der gesetzlichen Mindestausbildungsvergütung** (§ 17 BBiG). Sie wird auch bei Freistellung fortgezahlt (§ 19 BBiG), ebenso bei Krankheit, dann bis zu sechs Wochen (Entgeltfortzahlungsgesetz, EFZG).
 
 ### Das Berichtsheft (Ausbildungsnachweis)
 - **Pflicht des Auszubildenden:** Er führt den Ausbildungsnachweis schriftlich oder elektronisch (§ 13 Satz 2 Nr. 7 BBiG). Üblich ist wöchentlich oder täglich.
@@ -202,7 +204,7 @@ Dem Auszubildenden dürfen nur Aufgaben übertragen werden, die dem **Ausbildung
 - Aufträge für **private Kunden** des Ausbilders,
 - dauerhaft berufsfremde Arbeiten, z. B. regelmäßig **Pakete ausliefern** in einem IT-Systemhaus.
 
-**Grenzfälle:** Aufträge des regulären Geschäftsbetriebs sind zulässig, soweit sie für den Ausbildungsberuf relevant sind. Eine kurzzeitige, gelegentliche Mithilfe (Aufräumen nach dem Projekt) ist nicht ausgeschlossen, wenn sie das Ausbildungsziel nicht gefährdet. Reine Hilfsarbeiten als Dauerzustand sind es.
+**Grenzfälle:** Aufträge des regulären Geschäftsbetriebs sind zulässig, soweit sie für den Ausbildungsberuf relevant sind. Eine kurzzeitige, gelegentliche Mithilfe (Aufräumen nach dem Projekt) ist nicht ausgeschlossen, wenn sie das Ausbildungsziel nicht gefährdet. Reine Hilfsarbeiten als Dauerzustand sind dagegen unzulässig.
 
 **Was der Auszubildende tun kann:**
 - die Tätigkeit **ablehnen**, soweit sie ausbildungsfremd ist, und sich beschweren,
@@ -210,15 +212,17 @@ Dem Auszubildenden dürfen nur Aufgaben übertragen werden, die dem **Ausbildung
 - sich an die **Jugend- und Auszubildendenvertretung (JAV)** oder den **Betriebsrat** wenden, sofern vorhanden (Abschnitt 8.5),
 - die **Ausbildungsberatung der Kammer** einschalten, die die Ausbildung überwacht und beraten muss (§ 76 BBiG).
 
-Der Verstoß gegen § 14 BBiG kann als **Ordnungswidrigkeit** verfolgt werden (§ 101 BBiG); im Extremfall kann die Eignung zum Ausbilden entzogen werden.
+Der Verstoß gegen § 14 BBiG kann als **Ordnungswidrigkeit** verfolgt werden (§ 101 BBiG); im Extremfall kann die zuständige Behörde dem Betrieb das Ausbilden untersagen (§ 33 BBiG).
 
 ### Überstunden und Mehrarbeit
 - Überstunden sind in der Ausbildung **unüblich** und nur im Ausnahmefall zulässig, wenn sie dem Ausbildungszweck dienen. Ein Auszubildender ist keine billige Arbeitskraft.
 - **Ausgleich:** Eine Beschäftigung über die vereinbarte regelmäßige tägliche Ausbildungszeit hinaus ist **besonders zu vergüten oder durch entsprechende Freizeit auszugleichen** (§ 17 Abs. 7 BBiG). Das Gesetz nennt keinen festen Zuschlag, Tarifverträge können Zuschläge vorsehen.
-- **Jugendliche unter 18:** Es gelten zusätzlich die Grenzen des JArbSchG (höchstens 8 Stunden täglich, 40 Stunden wöchentlich, § 8 JArbSchG). Mehrarbeit ist nur in engen Ausnahmen zulässig und binnen drei Wochen durch Freizeit auszugleichen (§ 21 JArbSchG). Siehe Abschnitt 8.3.
+- **Jugendliche unter 18:** Es gelten zusätzlich die Grenzen des JArbSchG (in der Regel höchstens 8 Stunden täglich, 40 Stunden wöchentlich, § 8 JArbSchG). Mehrarbeit ist nur in engen Ausnahmen zulässig und binnen drei Wochen durch Freizeit auszugleichen (§ 21 JArbSchG). Siehe Abschnitt 8.3.
+
+⚠️ **Typische Falle:** **Ausbildender** und **Ausbilder** sind nicht dasselbe. Der Ausbildende ist der Betrieb als Vertragspartner, der Ausbilder ist die Person, die im Auftrag des Betriebs ausbildet. Die Pflichten aus dem Vertrag treffen den Ausbildenden.
 
 ### Praxisbeispiel
-Ein Systemhaus setzt eine Auszubildende zur Fachinformatikerin wöchentlich mehrere Stunden als Botin ein, sie soll Pakete zu Kunden bringen. Das dient dem Ausbildungsziel nicht und verstößt gegen § 14 Abs. 3 BBiG. Sie spricht zuerst mit dem Ausbilder, bleibt das folgenlos, wendet sie sich an die JAV oder den Betriebsrat und an die Ausbildungsberatung der Kammer. Ein anderer Fall: Der Ausbilder lässt am Freitag vor der Prüfung einen Auszubildenden für sich einkaufen und einen privaten Kundenauftrag bearbeiten. Beides ist ausbildungsfremd, und zusätzlich steht dem Auszubildenden an diesem Tag die Freistellung vor der schriftlichen Prüfung zu (Abschnitt 8.1). Bleibt ein Auszubildender wegen eines dringenden Kundentermins zwei Stunden länger, muss der Betrieb das vergüten oder durch Freizeit ausgleichen.
+Ein Systemhaus setzt eine Auszubildende zur Fachinformatikerin wöchentlich mehrere Stunden als Botin ein, sie soll Pakete zu Kunden bringen. Das dient dem Ausbildungsziel nicht und verstößt gegen § 14 Abs. 3 BBiG. Sie spricht zuerst mit dem Ausbilder, bleibt das folgenlos, wendet sie sich an die JAV oder den Betriebsrat und an die Ausbildungsberatung der Kammer. Ein anderer Fall: Der Ausbilder lässt am Montag, dem Arbeitstag vor der schriftlichen Prüfung am Dienstag, einen Auszubildenden für sich einkaufen und einen privaten Kundenauftrag bearbeiten. Beides ist ausbildungsfremd, und zusätzlich steht dem Auszubildenden an diesem Tag die Freistellung vor der schriftlichen Prüfung zu (Abschnitt 8.1). Bleibt ein Auszubildender wegen eines dringenden Kundentermins zwei Stunden länger, muss der Betrieb das vergüten oder durch Freizeit ausgleichen.
 
 ### Typische IHK-Aufgabenstellungen
 - Ordnen Sie Rechte und Pflichten dem Auszubildenden oder dem Ausbildungsbetrieb zu.
@@ -292,7 +296,7 @@ Das JArbSchG gilt für **Jugendliche**, das sind Personen ab 15 und unter 18 Jah
 
 | Thema | Regel | Norm |
 |---|---|---|
-| **Tägliche und wöchentliche Arbeitszeit** | höchstens **8 Stunden täglich** und **40 Stunden wöchentlich** | § 8 JArbSchG |
+| **Tägliche und wöchentliche Arbeitszeit** | höchstens **8 Stunden täglich** und **40 Stunden wöchentlich**; bis 8,5 Stunden am Tag, wenn an anderen Tagen derselben Woche weniger als 8 Stunden gearbeitet wird (Abs. 2a) | § 8 JArbSchG |
 | **Fünf-Tage-Woche** | Jugendliche dürfen nur an fünf Tagen in der Woche beschäftigt werden | § 15 JArbSchG |
 | **Ruhepausen** | mind. 30 Minuten bei mehr als 4,5 bis 6 Stunden, mind. 60 Minuten bei mehr als 6 Stunden | § 11 JArbSchG |
 | **Tägliche Freizeit (Ruhezeit)** | mind. **12 Stunden** zwischen zwei Arbeitstagen | § 13 JArbSchG |
@@ -302,10 +306,10 @@ Das JArbSchG gilt für **Jugendliche**, das sind Personen ab 15 und unter 18 Jah
 | **Untersuchungen** | Erstuntersuchung **vor** Beginn der Beschäftigung, Nachuntersuchung nach einem Jahr | §§ 32, 33 JArbSchG |
 | **Urlaub** | gestaffelt nach Alter (unten) | § 19 JArbSchG |
 
-Nachtarbeit ist für typische Ausbildungen **nicht** erlaubt, die Ausnahmen betreffen bestimmte Branchen und Altersgruppen. Der pauschale Satz Jugendliche dürfen nur 4 Stunden täglich arbeiten ist falsch.
+Nachtarbeit ist für typische Ausbildungen **nicht** erlaubt, die Ausnahmen betreffen bestimmte Branchen und Altersgruppen. Falsch ist auch die pauschale Aussage: „Jugendliche dürfen nur 4 Stunden täglich arbeiten.“
 
 ### Arbeitszeitgesetz (ArbZG) für Erwachsene
-- **Tägliche Arbeitszeit:** höchstens **8 Stunden werktäglich** (§ 3 ArbZG). Werktage sind Montag bis Samstag, daher bis zu 48 Stunden in der Woche. Sie darf auf **bis zu 10 Stunden** verlängert werden, wenn innerhalb von **sechs Kalendermonaten oder 24 Wochen** im Durchschnitt 8 Stunden werktäglich nicht überschritten werden.
+- **Tägliche Arbeitszeit:** höchstens **8 Stunden werktäglich** (§ 3 ArbZG). Werktage sind Montag bis Samstag, daher bis zu 48 Stunden in der Woche. Sie darf auf **bis zu 10 Stunden** verlängert werden, wenn innerhalb von **sechs Kalendermonaten oder 24 Wochen** im Durchschnitt 8 Stunden werktäglich nicht überschritten werden. Beispiel: Wer in einer Woche an sechs Werktagen je 10 Stunden arbeitet (60 Stunden), braucht zum Ausgleich etwa eine Woche mit 36 Stunden, denn (60 + 36) : 2 = 48.
 - **Ruhepausen** (§ 4 ArbZG): bei **mehr als 6 bis 9 Stunden** Arbeitszeit mindestens **30 Minuten**, bei **mehr als 9 Stunden** mindestens **45 Minuten**. Nach höchstens sechs Stunden ohne Pause ist eine Pause fällig. Exakt 6 Stunden lösen noch keinen Anspruch aus.
 - **Ruhezeit** (§ 5 ArbZG): nach Arbeitsende mindestens **11 Stunden** ununterbrochen, **nicht 8**. Das ist die am häufigsten verwechselte Zahl.
 - **Sonn- und Feiertage:** grundsätzlich Beschäftigungsverbot mit Ausnahmen (§ 9 ArbZG).
@@ -314,7 +318,7 @@ Nachtarbeit ist für typische Ausbildungen **nicht** erlaubt, die Ausnahmen betr
 
 | | Erwachsene (ArbZG) | Jugendliche unter 18 (JArbSchG) |
 |---|---|---|
-| Täglich | 8 Std., auf 10 Std. verlängerbar bei Durchschnitt 8 | 8 Std. |
+| Täglich | 8 Std., auf 10 Std. verlängerbar bei Durchschnitt 8 | 8 Std. (ausnahmsweise 8,5) |
 | Wöchentlich | bis 48 Std. (6 Werktage) | 40 Std. (5-Tage-Woche) |
 | Pausen | 30 Min. (über 6 bis 9 Std.), 45 Min. (über 9 Std.) | 30 Min. (über 4,5 bis 6 Std.), 60 Min. (über 6 Std.) |
 | Ruhezeit | 11 Std. | 12 Std. |
@@ -324,14 +328,15 @@ Nachtarbeit ist für typische Ausbildungen **nicht** erlaubt, die Ausnahmen betr
 - **Erwachsene (BUrlG):** gesetzlicher Mindesturlaub **24 Werktage** bei einer Sechstagewoche (§ 3 BUrlG). Bei einer **Fünftagewoche** sind das **20 Arbeitstage**, in beiden Fällen **vier Wochen**. Urlaub von nur 10 Tagen für alle ist falsch.
 - **Jugendliche (JArbSchG § 19):** nach Alter **zu Beginn des Kalenderjahres** gestaffelt, mindestens **30 Werktage** (unter 16), **27 Werktage** (unter 17), **25 Werktage** (unter 18). Es gilt der bessere Schutz des JArbSchG, nicht allein das BUrlG.
 - Urlaub ist **zusammenhängend** zu gewähren; eine Teilung ist nur bei dringenden betrieblichen oder in der Person liegenden Gründen zulässig, ein Teil muss mindestens 12 Werktage umfassen (§ 7 Abs. 2 BUrlG).
+- ⚠️ **Typische Falle:** **Werktage** sind Montag bis Samstag (6 je Woche), **Arbeitstage** nur die Tage, an denen wirklich gearbeitet wird. Umrechnen: Werktage × Arbeitstage je Woche : 6, also 24 × 5 : 6 = 20.
 - Der volle Urlaubsanspruch entsteht erstmals nach **sechs Monaten** Bestehen des Arbeitsverhältnisses (Wartezeit, § 4 BUrlG).
 - **Tarifverträge** gewähren oft mehr, häufig 30 Arbeitstage.
 
 ### Fürsorgepflicht
-Der Arbeitgeber ist verpflichtet, Leben und Gesundheit der Beschäftigten zu schützen (Fürsorgepflicht, vgl. §§ 241, 618 BGB). Arbeitsschutz, Unterweisung, Jugendschutz und Arbeitszeitgrenzen sind ihre Ausformungen.
+Der Arbeitgeber ist verpflichtet, Leben und Gesundheit der Beschäftigten zu schützen (Fürsorgepflicht, vgl. §§ 241, 618 BGB). Arbeitsschutz, Unterweisung, Jugendschutz und Arbeitszeitgrenzen setzen diese Pflicht um.
 
 ### Praxisbeispiel
-Ein Azubi im Systemhaus, der am 1.1. des Jahres 17 Jahre alt ist, beginnt zum 1.8. Vor der ersten Tätigkeit im Serverraum wird er unterwiesen (Brandschutz, Elektrosicherheit, Erste Hilfe), die Unterweisung wird dokumentiert und nach spätestens sechs Monaten wiederholt (§ 29 JArbSchG), bei den erwachsenen Kollegen reicht ein Jahr. Er darf höchstens 8 Stunden am Tag und 40 Stunden in der Woche arbeiten, braucht ab einer Arbeitszeit über 6 Stunden eine Stunde Pause und zwischen zwei Arbeitstagen 12 Stunden Freizeit. Eine Nachtschicht um 22 Uhr ist nicht zulässig. Er hat im Vollurlaubsjahr Anspruch auf mindestens 25 Werktage Urlaub (unter 18; im Eintrittsjahr nur anteilig, 1/12 je vollem Monat, § 5 BUrlG), ein 30-jähriger Kollege auf 24 Werktage bei Sechstagewoche (bei Fünftagewoche 20 Arbeitstage), tarifvertraglich oft mehr.
+Ein Azubi im Systemhaus, der am 1.1. des Jahres 17 Jahre alt ist, beginnt zum 1.8. Vor der ersten Tätigkeit im Serverraum wird er unterwiesen (Brandschutz, Elektrosicherheit, Erste Hilfe), die Unterweisung wird dokumentiert und nach spätestens sechs Monaten wiederholt (§ 29 JArbSchG), bei den erwachsenen Kollegen reicht ein Jahr. Bis zu seinem 18. Geburtstag darf er in der Regel höchstens 8 Stunden am Tag und 40 Stunden in der Woche arbeiten, braucht ab einer Arbeitszeit über 6 Stunden eine Stunde Pause und zwischen zwei Arbeitstagen 12 Stunden Freizeit. Eine Nachtschicht um 22 Uhr ist nicht zulässig. Sein Jahresurlaub richtet sich nach dem Alter am 1.1.: 17 Jahre, also unter 18, das sind mindestens 25 Werktage. Im Eintrittsjahr bekommt er davon nur den Anteil für fünf volle Monate (August bis Dezember): 25 × 5 / 12 = rund 10,4 Werktage (§ 5 BUrlG). Am nächsten 1.1. ist er schon 18, dann gelten wie beim 30-jährigen Kollegen 24 Werktage bei Sechstagewoche (bei Fünftagewoche 20 Arbeitstage), tarifvertraglich oft mehr.
 
 ### Typische IHK-Aufgabenstellungen
 - Wann und wie oft muss der Arbeitgeber in Arbeitssicherheit unterweisen (Erwachsene, Jugendliche)?
@@ -361,7 +366,7 @@ Der Arbeitgeber (Gefährdungsbeurteilung, Schutzausrüstung, Unterweisung). Die 
 
 <details>
 <summary>Frage 3: Ein 17-jähriger Azubi soll 9 Stunden pro Tag und bis 22 Uhr arbeiten. Zulässig?</summary>
-Nein. Jugendliche dürfen höchstens 8 Stunden täglich und 40 Stunden wöchentlich arbeiten (§ 8 JArbSchG) und nur zwischen 6 und 20 Uhr beschäftigt werden (§ 14 JArbSchG, Ausnahmen für einzelne Branchen und Altersgruppen). Typisch für eine Ausbildung zum Fachinformatiker greift keine Ausnahme.
+Nein. Jugendliche dürfen höchstens 8 Stunden (bei Ausgleich in derselben Woche 8,5 Stunden) täglich und 40 Stunden wöchentlich arbeiten (§ 8 JArbSchG) und nur zwischen 6 und 20 Uhr beschäftigt werden (§ 14 JArbSchG, Ausnahmen für einzelne Branchen und Altersgruppen). Typisch für eine Ausbildung zum Fachinformatiker greift keine Ausnahme.
 </details>
 
 <details>
@@ -401,10 +406,10 @@ Im **Ausbildungsverhältnis** ist die ordentliche Kündigung durch den Betrieb n
 | **Nach der Probezeit**, Berufsaufgabe oder -wechsel (§ 22 Abs. 2 Nr. 2) | **nur der Auszubildende** | **vier Wochen Frist**, ohne festen Endtermin (anders als § 622 BGB), Grund muss angegeben werden |
 
 **Form und Frist (§ 22 Abs. 3 und 4 BBiG):**
-- Die Kündigung muss **schriftlich** erfolgen, die elektronische Form ist ausgeschlossen. Nach der Probezeit sind die **Kündigungsgründe anzugeben**. Schlagworte genügen nicht, nicht genannte Gründe lassen sich nicht nachschieben.
-- Eine Kündigung aus wichtigem Grund ist **unwirksam**, wenn die zugrunde liegenden Tatsachen dem Kündigungsberechtigten **länger als zwei Wochen bekannt** sind (§ 22 Abs. 4 BBiG, ebenso § 626 Abs. 2 BGB). Ein vorgesehenes Güteverfahren vor einer Schlichtungsstelle hemmt die Frist.
+- Die Kündigung muss **schriftlich** erfolgen, die elektronische Form ist ausgeschlossen. Nach der Probezeit sind die **Kündigungsgründe anzugeben**. Schlagworte genügen nicht. Gründe, die im Schreiben fehlen, lassen sich später nicht nachreichen.
+- Eine Kündigung aus wichtigem Grund ist **unwirksam**, wenn die zugrunde liegenden Tatsachen dem Kündigungsberechtigten **länger als zwei Wochen bekannt** sind (§ 22 Abs. 4 BBiG, ebenso § 626 Abs. 2 BGB). Ist ein Güteverfahren (ein Einigungsversuch vor einer Schlichtungsstelle) eingeleitet, ruht die Frist bis zu dessen Ende.
 
-**Beispiel Sparziel:** Ein Betrieb kündigt nach der Probezeit mit der Begründung, man müsse Geld sparen. Das ist **kein wichtiger Grund**, die Kündigung ist unwirksam. Betriebswirtschaftliche Gründe rechtfertigen im Ausbildungsverhältnis keine Kündigung.
+**Beispiel Sparziel:** Ein Betrieb kündigt nach der Probezeit mit der Begründung, man müsse Geld sparen. Das ist **kein wichtiger Grund**, die Kündigung ist unwirksam. Betriebswirtschaftliche Gründe rechtfertigen im Ausbildungsverhältnis in der Regel keine Kündigung. Eine Ausnahme kann die Stilllegung des Betriebs sein.
 
 **Beispiele für einen wichtigen Grund:** Diebstahl oder Unterschlagung, Weitergabe von Betriebsgeheimnissen, Gewalt, schwere Sicherheitsverstöße, beharrliche Arbeitsverweigerung, wiederholtes unentschuldigtes Fehlen nach Abmahnung.
 
@@ -417,16 +422,18 @@ Im **Ausbildungsverhältnis** ist die ordentliche Kündigung durch den Betrieb n
 - Der **Arbeitnehmer** behält auch nach 20 Jahren die Grundfrist von vier Wochen. Für ihn darf keine längere Frist vereinbart werden als für den Arbeitgeber (Abs. 6).
 - **Probezeit im Arbeitsverhältnis:** bei vereinbarter Probezeit (höchstens sechs Monate) gilt eine Frist von **zwei Wochen** (Abs. 3). Das ist nicht die Probezeit der Ausbildung.
 
+⚠️ **Typische Falle: vier Wochen sind nicht ein Monat.** Die Grundfrist beträgt 28 Tage zum 15. oder Monatsende. Erst ab zwei Jahren Betriebszugehörigkeit gilt für den Arbeitgeber **ein Monat zum Monatsende**.
+
 **Außerordentliche Kündigung (§ 626 BGB):**
-- Sie setzt einen **wichtigen Grund** voraus: Tatsachen, aufgrund derer die Fortsetzung bis zum Ablauf der Frist **unzumutbar** ist, nach Abwägung der Interessen beider Seiten (Abs. 1).
-- Sie muss **innerhalb von zwei Wochen** ab Kenntnis der maßgebenden Tatsachen erklärt werden (Abs. 2). Der Grund ist dem anderen Teil auf Verlangen unverzüglich schriftlich mitzuteilen.
+- Sie setzt einen **wichtigen Grund** voraus: Es liegen Tatsachen vor, die eine Fortsetzung bis zum Ablauf der Kündigungsfrist **unzumutbar** machen. Dabei werden die Interessen beider Seiten abgewogen (Abs. 1).
+- Sie muss **innerhalb von zwei Wochen** ab Kenntnis der maßgebenden Tatsachen erklärt werden (Abs. 2). Das ist eine Frist zum **Erklären**, keine Kündigungsfrist: Die Kündigung wirkt sofort mit dem Zugang. Der Grund ist dem anderen Teil auf Verlangen unverzüglich schriftlich mitzuteilen.
 
 **Kündigungsschutzgesetz (KSchG), Grundzüge:**
 - gilt für Arbeitsverhältnisse, die länger als **sechs Monate** bestehen (§ 1 Abs. 1), in Betrieben mit **mehr als zehn Arbeitnehmern** (§ 23 Abs. 1, Auszubildende zählen nicht mit),
-- die Kündigung muss **sozial gerechtfertigt** sein: **personenbedingt** (z. B. dauernde Krankheit), **verhaltensbedingt** (Pflichtverletzung, in der Regel nach Abmahnung) oder **betriebsbedingt** (dringende betriebliche Erfordernisse, mit sozialer Auswahl) (§ 1 Abs. 2),
+- die Kündigung muss **sozial gerechtfertigt** sein, also auf einem von drei anerkannten Gründen beruhen: **personenbedingt** (z. B. dauernde Krankheit), **verhaltensbedingt** (Pflichtverletzung, in der Regel nach Abmahnung) oder **betriebsbedingt** (dringende betriebliche Erfordernisse, mit sozialer Auswahl nach Betriebszugehörigkeit, Alter, Unterhaltspflichten und Schwerbehinderung) (§ 1 Abs. 2 und 3),
 - Klage gegen die Kündigung binnen **drei Wochen** nach Zugang (§ 4 KSchG).
 
-Das KSchG gilt **nicht für das Berufsausbildungsverhältnis**, dort schützt § 22 BBiG.
+Dieser allgemeine Kündigungsschutz (§ 1 KSchG) gilt **nicht für das Berufsausbildungsverhältnis**, dort schützt § 22 BBiG.
 
 **Betriebsrat und Sonderkündigungsschutz:** Besteht ein Betriebsrat, muss er **vor jeder Kündigung angehört** werden, sonst ist sie unwirksam (§ 102 BetrVG, Abschnitt 8.5). Besonderen Schutz haben u. a. Schwangere, Schwerbehinderte, Betriebsratsmitglieder und Beschäftigte in Elternzeit.
 
@@ -446,7 +453,7 @@ Das KSchG gilt **nicht für das Berufsausbildungsverhältnis**, dort schützt §
 
 **Beispiel Unpünktlichkeit:** Ein Auszubildender kommt in zwei Monaten dreimal 15 Minuten zu spät. Ohne vorherige Abmahnung ist eine fristlose Kündigung in der Regel unwirksam. Eine ordentliche Kündigung mit zwei Wochen Frist steht dem Betrieb nach der Probezeit gar nicht offen.
 
-**Beispiel dreimal unentschuldigt gefehlt plus Widerspruch gegen Anweisungen:** Zuerst Abmahnung mit konkreter Beschreibung des Verhaltens und Warnung. Wiederholt sich das Verhalten, kann der Betrieb schriftlich unter Angabe der Gründe außerordentlich kündigen, innerhalb der Zwei-Wochen-Frist ab Kenntnis. Der Auszubildende kann sich bei JAV, Betriebsrat und Ausbildungsberatung beraten lassen, vor einer Klage gegebenenfalls den Schlichtungsausschuss anrufen und die Abmahnung inhaltlich angreifen (z. B. weil die Fehlzeiten krankheitsbedingt und attestiert waren).
+**Beispiel dreimal unentschuldigt gefehlt und Anweisungen nicht befolgt:** Zuerst mahnt der Betrieb ab: Er beschreibt das Verhalten konkret und warnt vor der Kündigung. Wiederholt sich das Verhalten, kann der Betrieb schriftlich unter Angabe der Gründe außerordentlich kündigen, innerhalb der Zwei-Wochen-Frist ab Kenntnis. Der Auszubildende kann sich bei JAV, Betriebsrat und Ausbildungsberatung beraten lassen, vor einer Klage gegebenenfalls den Schlichtungsausschuss anrufen und die Abmahnung inhaltlich angreifen (z. B. weil die Fehlzeiten krankheitsbedingt und attestiert waren).
 
 ### Praxisbeispiel
 Ein Auszubildender will nach acht Monaten (die Probezeit ist vorbei) in einen anderen Beruf wechseln. Er kündigt schriftlich, unterschrieben, mit vier Wochen Frist und Angabe des Grundes (Wechsel des Berufs). Einen festen Termin wie den 15. oder das Monatsende braucht er nicht. Der Betrieb hätte nur bei einem wichtigen Grund kündigen können. Ein Kollege im Arbeitsverhältnis, sechs Jahre im Betrieb, kündigt mit der Grundfrist von vier Wochen zum 15. oder Monatsende, sein Arbeitgeber müsste ihm dagegen mit zwei Monaten Frist zum Monatsende kündigen. Eine Mitarbeiterin, die Konstruktionspläne an einen Konkurrenten weitergibt, wird mündlich entlassen und bekommt danach eine E-Mail. Beides ist unwirksam, nötig ist ein unterschriebenes Kündigungsschreiben.
@@ -527,7 +534,7 @@ AP2 / WiSo, für AP1 nicht prüfungsrelevant. Fragenkomplex 08 (Katalogstelle T2
 - **Wer wählt, wer ist wählbar?** Wahlberechtigt sind Arbeitnehmer ab 16 Jahren (§ 7 BetrVG, seit dem Betriebsrätemodernisierungsgesetz 2021). Wählbar sind Wahlberechtigte ab 18 Jahren, die dem Betrieb seit sechs Monaten angehören (§ 8 BetrVG).
 - **Amtszeit:** vier Jahre (§ 21 BetrVG); die regulären Wahlen finden alle vier Jahre zwischen dem 1. März und dem 31. Mai statt (§ 13 BetrVG). 2026 war ein solches Wahljahr.
 - **Zahl der Mitglieder** steigt mit der Belegschaftsgröße (§ 9 BetrVG): Bei 5 bis 20 Wahlberechtigten besteht der Betriebsrat aus einer Person, bei 21 bis 50 aus drei.
-- **Abgrenzung:** Der Betriebsrat vertritt **alle** Arbeitnehmer des Betriebs. Er ist **kein** Verhandlungspartner für Tarifverträge (das sind Gewerkschaft und Arbeitgeber, siehe 8.6), sondern schließt **Betriebsvereinbarungen** mit dem Arbeitgeber (§ 77 BetrVG).
+- **Abgrenzung:** Der Betriebsrat vertritt **alle** Arbeitnehmer des Betriebs, auch die Auszubildenden (nicht aber leitende Angestellte, § 5 Abs. 3 BetrVG). Er ist **kein** Verhandlungspartner für Tarifverträge (das sind Gewerkschaft und Arbeitgeber, siehe 8.6), sondern schließt **Betriebsvereinbarungen** mit dem Arbeitgeber (§ 77 BetrVG).
 
 ### Die JAV: Gründung, Wahl, Amtszeit
 
@@ -541,9 +548,9 @@ AP2 / WiSo, für AP1 nicht prüfungsrelevant. Fragenkomplex 08 (Katalogstelle T2
 
 - Die JAV vertritt die besonderen Belange der jungen Beschäftigten, vor allem Fragen der Berufsbildung, der Übernahme nach der Ausbildung und des Jugendarbeitsschutzes (§ 70 BetrVG).
 - **Sie hat keine eigenen Mitbestimmungsrechte.** Sie beantragt Maßnahmen **beim Betriebsrat**, überwacht die Einhaltung von Gesetzen und Verträgen zugunsten der jungen Beschäftigten und gibt Anregungen. Sie kann daher auch **keine Betriebsvereinbarungen** abschließen; das tut der Betriebsrat.
-- Die JAV kann an den Sitzungen des Betriebsrats teilnehmen (§ 67 BetrVG). Betrifft ein Beschluss überwiegend junge Beschäftigte, haben die JAV-Vertreter dort Stimmrecht.
-- Das Beratungs- und Mitwirkungsrecht bei der betrieblichen Berufsbildung, etwa zu Ausbildungsinhalten und zur Eignung von Ausbildern, liegt **beim Betriebsrat** (§§ 96 bis 98 BetrVG); die JAV wirkt über ihn mit. Die JAV greift das Thema auf (Ausbildungsinhalte, Qualifikation der Ausbilder), das Recht dazu übt aber der Betriebsrat aus; die Aussage, die JAV berate selbst mit dem Arbeitgeber darüber, ist deshalb falsch.
-- **Freistellung:** Betriebsrat und JAV üben ihr Amt als Ehrenamt aus. Notwendige Gremienarbeit in der Arbeitszeit ist ohne Minderung des Entgelts zu ermöglichen (§ 37 BetrVG, für die JAV über § 65 BetrVG). Eine dauerhafte Vollfreistellung kennt nur der Betriebsrat (§ 38 BetrVG, ab größeren Belegschaften).
+- Die JAV kann zu allen Sitzungen des Betriebsrats einen Vertreter entsenden. Geht es besonders um junge Beschäftigte, darf zu diesem Punkt die ganze JAV teilnehmen (§ 67 BetrVG). Betrifft ein Beschluss überwiegend junge Beschäftigte, haben die JAV-Vertreter dort Stimmrecht.
+- Das Beratungs- und Mitwirkungsrecht bei der betrieblichen Berufsbildung, etwa zu Ausbildungsinhalten und zur Eignung von Ausbildern, liegt **beim Betriebsrat** (§§ 96 bis 98 BetrVG); die JAV wirkt über ihn mit. Die JAV greift das Thema auf (Ausbildungsinhalte, Qualifikation der Ausbilder). Das Recht dazu übt aber der Betriebsrat aus. Falsch ist deshalb die Aussage, die JAV berate selbst mit dem Arbeitgeber darüber.
+- **Freistellung:** Betriebsrat und JAV üben ihr Amt als Ehrenamt aus. Notwendige Gremienarbeit in der Arbeitszeit ist ohne Minderung des Entgelts zu ermöglichen (§ 37 BetrVG, für die JAV über § 65 BetrVG). Eine dauerhafte Vollfreistellung kennt nur der Betriebsrat (§ 38 BetrVG, in der Regel ab 200 Arbeitnehmern).
 - **Schutz:** Mitglieder beider Gremien dürfen wegen ihrer Tätigkeit nicht benachteiligt werden (§ 78 BetrVG). JAV-Mitglieder können nach der Ausbildung unter bestimmten Voraussetzungen die Weiterbeschäftigung verlangen (§ 78a BetrVG).
 
 | Merkmal | Betriebsrat | JAV |
@@ -561,11 +568,13 @@ Das Gesetz kennt nicht nur eine Mitbestimmung, sondern abgestufte Rechte:
 
 1. **Echte Mitbestimmung (soziale Angelegenheiten, § 87 BetrVG).** Der Arbeitgeber kann nicht allein entscheiden; es ist eine Einigung nötig. Typische Felder: Beginn und Ende der täglichen Arbeitszeit **einschließlich der Pausen** und Verteilung auf die Wochentage (Nr. 2), die **vorübergehende** Verkürzung oder Verlängerung der betriebsüblichen Arbeitszeit (Nr. 3), technische Einrichtungen zur Leistungs- und Verhaltenskontrolle (Nr. 6), Regelungen zur Unfallverhütung und zum Gesundheitsschutz (Nr. 7), Fragen der betrieblichen Lohngestaltung (Nr. 10). Gilt für die Frage schon eine gesetzliche oder tarifliche Regelung, bleibt für die Mitbestimmung kein Raum.
    - Kommt keine Einigung zustande, entscheidet die **Einigungsstelle** (§ 76 BetrVG): gleich viele Beisitzer beider Seiten und ein unparteiischer Vorsitzender. Ihr Spruch ersetzt die Einigung (§ 87 Abs. 2 BetrVG).
-   - **Folge bei Verstoß:** Eine Maßnahme, die der Arbeitgeber ohne die erforderliche Beteiligung einseitig anordnet, ist unwirksam (Theorie der Wirksamkeitsvoraussetzung). Die bisherigen Bedingungen gelten weiter.
-2. **Anhörung vor jeder Kündigung (§ 102 BetrVG).** Der Betriebsrat muss vor **jeder** Kündigung angehört werden; auch bei Auszubildenden und in der Probezeit. Eine Kündigung ohne ordnungsgemäße Anhörung ist unwirksam. Der Betriebsrat kann Bedenken oder Widerspruch äußern; ein echtes Vetorecht, das die Kündigung allein verhindert, hat er damit nicht.
-3. **Information und Beratung bei wirtschaftlichen Angelegenheiten.** Bei Investitionen, Betriebsänderungen und geplanten Schließungen wird der Betriebsrat (bei Unternehmen mit mehr als 100 ständig Beschäftigten über den Wirtschaftsausschuss, § 106 BetrVG) unterrichtet und beraten; bei Betriebsänderungen gilt das in Unternehmen mit mehr als 20 wahlberechtigten Arbeitnehmern (§ 111 BetrVG). Einen **Interessenausgleich** kann er nicht erzwingen; einen **Sozialplan** zum Ausgleich wirtschaftlicher Nachteile schon (§ 112 BetrVG).
+   - **Folge bei Verstoß:** Eine Maßnahme, die der Arbeitgeber ohne die erforderliche Beteiligung einseitig anordnet, ist gegenüber den Beschäftigten unwirksam, denn die Beteiligung ist Voraussetzung für die Wirksamkeit (Fachausdruck: Theorie der Wirksamkeitsvoraussetzung). Die bisherigen Bedingungen gelten weiter.
+2. **Anhörung vor jeder Kündigung (§ 102 BetrVG).** Der Betriebsrat muss vor **jeder** Kündigung angehört werden; auch bei Auszubildenden und in der Probezeit. Eine Kündigung ohne ordnungsgemäße Anhörung ist unwirksam. Der Betriebsrat kann Bedenken oder Widerspruch äußern; ein Vetorecht (Recht, die Kündigung allein zu verhindern) hat er damit nicht.
+3. **Information und Beratung bei wirtschaftlichen Angelegenheiten.** Der Arbeitgeber muss informieren und sich beraten, entscheidet aber selbst. Bei **Betriebsänderungen**, etwa einer Schließung, gilt das gegenüber dem Betriebsrat in Unternehmen mit mehr als 20 wahlberechtigten Arbeitnehmern (§ 111 BetrVG). Über die **wirtschaftliche Lage und Investitionen** unterrichtet der Unternehmer in Unternehmen mit mehr als 100 ständig Beschäftigten den Wirtschaftsausschuss, dessen Mitglieder der Betriebsrat bestimmt (§§ 106, 107 BetrVG). Einen **Interessenausgleich** (Einigung, ob, wann und wie die Änderung kommt) kann er nicht erzwingen. Einen **Sozialplan** (Ausgleich der Nachteile, z. B. Abfindungen) kann er in der Regel erzwingen (§ 112 BetrVG).
 
-**Wichtig – was in der Mitte liegt:** Bei **Einstellungen und Versetzungen** (in Unternehmen mit mehr als 20 wahlberechtigten Arbeitnehmern, § 99 BetrVG) kann der Betriebsrat die Zustimmung aus bestimmten gesetzlichen Gründen verweigern; der Arbeitgeber muss sie dann gerichtlich ersetzen lassen. Der Betriebsrat entscheidet aber **nicht allein** über Einstellungen und schon gar nicht über Gehälter im Einzelfall; die Entscheidung bleibt Arbeitgebersache, das Recht ist ein Zustimmungsverweigerungsrecht.
+**Wichtig – was in der Mitte liegt:** Bei **Einstellungen und Versetzungen** (in Unternehmen mit mehr als 20 wahlberechtigten Arbeitnehmern, § 99 BetrVG) kann der Betriebsrat die Zustimmung aus bestimmten gesetzlichen Gründen verweigern; der Arbeitgeber muss die Zustimmung dann beim Arbeitsgericht ersetzen lassen, wenn er bei seinem Plan bleibt. Der Betriebsrat entscheidet aber **nicht allein** über Einstellungen und schon gar nicht über Gehälter im Einzelfall; die Entscheidung bleibt Arbeitgebersache, das Recht ist ein Zustimmungsverweigerungsrecht.
+
+⚠️ **Typische Falle bei den Zahlen:** **5** Arbeitnehmer reichen für die Wahl des Betriebsrats, **mehr als 20** braucht es für die Zustimmung bei Einstellungen (§ 99) und die Beratung bei Betriebsänderungen (§ 111), **mehr als 100** für den Wirtschaftsausschuss (§ 106). Die Anhörung vor Kündigungen (§ 102) gilt in jedem Betrieb mit Betriebsrat.
 
 ### Praxisbeispiel
 
@@ -592,7 +601,7 @@ Zweites Beispiel (Bramstedter Fördertechnik GmbH, 60 Personen, davon 12 Auszubi
 - **Betriebsrat: alle, 4 Jahre, im Frühjahr. JAV: die Jungen, 2 Jahre, im Herbst.**
 - **Die JAV wird gewählt, nicht ernannt – und sie hat keine eigene Mitbestimmung.** Sie geht über den Betriebsrat.
 - **Betriebsvereinbarung = Betriebsrat. Tarifvertrag = Gewerkschaft.**
-- **Mitbestimmung (§ 87) > Anhörung (§ 102) > Information.** Ohne Anhörung ist die Kündigung unwirksam.
+- **Vom stärksten zum schwächsten Recht: Mitbestimmung (§ 87), Anhörung (§ 102), Information.** Ohne Anhörung ist die Kündigung unwirksam.
 - **Pausen und Lage der Arbeitszeit sind echte Mitbestimmung; die Betriebszeitung ersetzt keine Einigung.**
 
 ### Selbsttest
@@ -609,7 +618,7 @@ Wahlberechtigt sind die Arbeitnehmer unter 18 und alle Auszubildenden (ohne Alte
 
 <details>
 <summary>Frage 3: Darf die JAV allein eine Betriebsvereinbarung mit dem Arbeitgeber schließen? Was kann sie stattdessen tun?</summary>
-Nein. Sie hat keine eigenen Mitbestimmungsrechte. Sie beantragt Maßnahmen beim Betriebsrat, überwacht Schutzvorschriften, nimmt an dessen Sitzungen teil und hat Stimmrecht, wenn ein Beschluss überwiegend junge Beschäftigte betrifft (§§ 67, 70 BetrVG). Betriebsvereinbarungen schließt der Betriebsrat (§ 77 BetrVG).
+Nein. Sie hat keine eigenen Mitbestimmungsrechte. Sie beantragt Maßnahmen beim Betriebsrat, überwacht Schutzvorschriften, entsendet einen Vertreter in dessen Sitzungen (bei Punkten, die besonders junge Beschäftigte betreffen, nimmt die ganze JAV teil) und hat Stimmrecht, wenn ein Beschluss überwiegend junge Beschäftigte betrifft (§§ 67, 70 BetrVG). Betriebsvereinbarungen schließt der Betriebsrat (§ 77 BetrVG).
 </details>
 
 <details>
@@ -637,9 +646,9 @@ AP2 / WiSo, für AP1 nicht prüfungsrelevant. Fragenkomplex 08 (Katalogstelle T2
 ### Tarifautonomie und Tarifvertragsparteien
 
 - **Tarifautonomie** heißt: Gewerkschaften und Arbeitgeber(verbände) regeln Löhne und Arbeitsbedingungen **selbst**, ohne dass der Staat sie festlegt. Verfassungsgrundlage ist die Koalitionsfreiheit in Art. 9 Abs. 3 GG: das Recht, zur Wahrung und Förderung der Arbeits- und Wirtschaftsbedingungen Vereinigungen zu bilden.
-- Der Staat setzt nur Untergrenzen, zum Beispiel den gesetzlichen Mindestlohn (MiLoG), Höchstgrenzen der Arbeitszeit (ArbZG) und die Mindestausbildungsvergütung (§ 17 BBiG).
+- Der Staat setzt nur einen Mindestschutz: den gesetzlichen Mindestlohn (MiLoG), die Höchstgrenzen der Arbeitszeit (ArbZG) und die Mindestausbildungsvergütung (§ 17 BBiG).
 - **Tarifvertragsparteien** sind Gewerkschaften, einzelne Arbeitgeber und Vereinigungen von Arbeitgebern (§ 2 TVG). Der **Betriebsrat ist keine Tarifpartei.** Er verhandelt nicht über Tarifverträge, sondern schließt Betriebsvereinbarungen (8.5).
-- Ein Tarifvertrag ist eine schriftliche Vereinbarung (§ 1 TVG). Sein **normativer Teil** enthält Rechtsnormen über Inhalt, Abschluss und Beendigung von Arbeitsverhältnissen, der **schuldrechtliche Teil** Pflichten der Parteien untereinander, zum Beispiel die Friedenspflicht.
+- Ein Tarifvertrag ist eine schriftliche Vereinbarung (§ 1 TVG). Sein **normativer Teil** wirkt wie ein Gesetz für die einzelnen Arbeitsverhältnisse (Inhalt, Abschluss, Beendigung). Der **schuldrechtliche Teil** regelt die Pflichten der Vertragsparteien untereinander, zum Beispiel die Friedenspflicht.
 
 ### Arten und Inhalte
 
@@ -658,33 +667,35 @@ Nach Gegenstand unterscheidet man **Manteltarifvertrag** (allgemeine Arbeitsbedi
 Der Tarifvertrag gilt **nicht für alle** Beschäftigten oder Betriebe einer Branche, sondern für die **tarifgebundenen**:
 
 - **Tarifgebunden** sind die Mitglieder der Tarifvertragsparteien und der Arbeitgeber, der selbst Partei eines Haustarifvertrags ist (§ 3 Abs. 1 TVG). Der Tarifvertrag wirkt dann **unmittelbar und zwingend** (§ 4 Abs. 1 TVG): Er gilt direkt für das Arbeitsverhältnis, ohne dass der Arbeitsvertrag ihn erwähnen muss.
-- Beide Seiten müssen gebunden sein: der Betrieb über die Verbandsmitgliedschaft **und** der Beschäftigte über die Gewerkschaftsmitgliedschaft. Fehlt eine Seite, besteht keine unmittelbare Tarifwirkung.
-- **Allgemeinverbindlicherklärung (AVE, § 5 TVG):** Auf gemeinsamen Antrag der Tarifvertragsparteien kann das Bundesarbeitsministerium im Einvernehmen mit dem Tarifausschuss, wenn es im öffentlichen Interesse geboten erscheint, einen Tarifvertrag für allgemeinverbindlich erklären; er erfasst dann auch Außenseiter im Geltungsbereich. Das ist die Ausnahme, nicht die Regel.
+- Beide Seiten müssen gebunden sein: der Betrieb über die Verbandsmitgliedschaft (oder als Partei eines Haustarifvertrags) **und** der Beschäftigte über die Gewerkschaftsmitgliedschaft. Fehlt eine Seite, besteht keine unmittelbare Tarifwirkung.
+- **Allgemeinverbindlicherklärung (AVE, § 5 TVG):** Das Bundesarbeitsministerium kann einen Tarifvertrag für allgemeinverbindlich erklären. Dafür müssen die Tarifvertragsparteien es gemeinsam beantragen, der Tarifausschuss muss zustimmen (Einvernehmen), und es muss im öffentlichen Interesse geboten sein. Der Tarifvertrag gilt dann im Geltungsbereich auch für Außenseiter, also für nicht gebundene Betriebe und Beschäftigte. Das ist die Ausnahme, nicht die Regel.
 - **Weitere Wege zum Tarif:** Der Arbeitsvertrag kann auf den Tarifvertrag verweisen (Bezugnahmeklausel); viele tarifgebundene Betriebe wenden ihn so auch auf Nichtmitglieder an. Dann gilt er kraft Vertrag, nicht kraft Gesetzes.
-- **Austritt aus dem Verband** befreit nicht von einem laufenden Tarifvertrag: Die Bindung bleibt bis zu dessen Ende bestehen (§ 3 Abs. 3 TVG). Danach wirken die Tarifnormen nach, bis eine andere Abmachung sie ersetzt (§ 4 Abs. 5 TVG, Nachwirkung).
+- **Austritt aus dem Verband** befreit nicht von einem laufenden Tarifvertrag: Die Bindung bleibt bis zu dessen Ende bestehen (§ 3 Abs. 3 TVG). Danach gelten die Tarifregeln weiter, bis eine andere Abmachung sie ersetzt (§ 4 Abs. 5 TVG, Nachwirkung).
 - **Ohne Tarifbindung** gilt der Einzelvertrag. Er darf aber nie die gesetzlichen Untergrenzen unterschreiten, etwa Mindestausbildungsvergütung (§ 17 BBiG), Mindestlohn oder gesetzlichen Mindesturlaub. Für Auszubildende gilt zusätzlich: Unterschreitet die Vergütung den einschlägigen Tarif um mehr als 20 Prozent, ist sie in der Regel nicht angemessen (§ 17 Abs. 4 BBiG), auch wenn der Betrieb nicht tarifgebunden ist. Ein Betrieb ohne Tarifbindung ist daher **nicht völlig frei**, aber auch nicht an die höheren Tarifwerte gebunden.
 
 ### Günstigkeitsprinzip: der Tarifvertrag als Untergrenze
 
 - **Abweichungen vom Tarifvertrag sind nur zulässig, wenn sie den Arbeitnehmer besserstellen** oder der Tarifvertrag sie ausdrücklich gestattet (§ 4 Abs. 3 TVG).
-- **Praktisch:** Der Tarifvertrag ist ein Mindeststandard, **keine Obergrenze.** Nach oben darf abgewichen werden, nach unten nicht. Eine ungünstigere Klausel im Arbeitsvertrag ist insoweit unwirksam; der Rest des Vertrags bleibt bestehen.
+- **Praktisch:** Der Tarifvertrag ist ein Mindeststandard, **keine Obergrenze.** Nach oben darf abgewichen werden, nach unten nur, wenn der Tarifvertrag das selbst erlaubt (Öffnungsklausel). Eine nicht erlaubte ungünstigere Klausel im Arbeitsvertrag ist insoweit unwirksam; der Rest des Vertrags bleibt bestehen.
 - **Beispiel:** Tarifvertrag 30 Urlaubstage, Arbeitsvertrag 26 Tage, beide Seiten tarifgebunden → es gelten 30 Tage. Stünden im Arbeitsvertrag 32 Tage, gälten 32. Der gesetzliche Mindesturlaub wäre nur die Untergrenze und spielt hier keine Rolle. Ein Mittelwert oder der Vorrang der jüngeren Vereinbarung gilt im Tarifrecht nicht.
 - **Rangfolge im Überblick:** Gesetz (Mindeststandard) → Tarifvertrag → Betriebsvereinbarung → Arbeitsvertrag; jeweils darf zugunsten der Beschäftigten abgewichen werden. Betriebsvereinbarungen über Entgelt und andere üblicherweise tariflich geregelte Arbeitsbedingungen sind allerdings grundsätzlich ausgeschlossen, wenn ein Tarifvertrag besteht oder üblich ist (Tarifvorrang, § 77 Abs. 3 BetrVG).
+
+⚠️ **Typische Falle:** Erst die **Tarifbindung** prüfen, dann die **Günstigkeit**. Ist nur eine Seite gebunden und gibt es weder AVE noch Bezugnahmeklausel, gilt der Tarifvertrag für das Arbeitsverhältnis nicht, auch wenn er günstiger wäre (Ausnahme: betriebliche Regelungen, § 3 Abs. 2 TVG).
 
 ### Friedenspflicht und Arbeitskampf
 
 - **Friedenspflicht:** Solange ein Tarifvertrag gilt, darf über die darin geregelten Gegenstände **nicht gestreikt** werden, und der Arbeitgeber darf nicht aussperren. Das ist die **relative** Friedenspflicht; sie ist jedem Tarifvertrag eigen. Eine **absolute** Friedenspflicht, die jeden Arbeitskampf ausschließt, müsste ausdrücklich vereinbart werden.
 - **Ende der Friedenspflicht:** Sie endet mit dem Ablauf des Tarifvertrags. In den anschließenden Verhandlungen sind Warnstreiks und weitere Arbeitskämpfe zulässig, soweit das Kampfziel tariflich regelbar ist und die Maßnahmen verhältnismäßig bleiben.
-- **Arbeitskampfmittel:** Streik der Arbeitnehmerseite, Aussperrung der Arbeitgeberseite (als Abwehr, die das Arbeitsverhältnis meist nur suspendiert). Ein Streik wird in der Regel von einer Gewerkschaft getragen; ob eine **Urabstimmung** nötig ist, regelt deren Satzung. Warnstreiks sind kurze, befristete Arbeitsniederlegungen während der Verhandlungen.
-- **Zusammenhang mit der Autonomie:** Mitsprache (Tarifautonomie) wird gegen Planungssicherheit (Friedenspflicht) getauscht: Beschäftigte handeln echte Bedingungen aus, Betriebe können während der Laufzeit mit festen Kosten kalkulieren.
+- **Arbeitskampfmittel:** Streik der Arbeitnehmerseite, Aussperrung der Arbeitgeberseite (meist als Abwehr; das Arbeitsverhältnis ruht dann in der Regel nur, es endet nicht). Ein Streik wird in der Regel von einer Gewerkschaft getragen; ob eine **Urabstimmung** (Abstimmung der Mitglieder über den Streik) nötig ist, regelt deren Satzung. Warnstreiks sind kurze, befristete Arbeitsniederlegungen während der Verhandlungen.
+- **Zusammenhang mit der Autonomie:** Beide Seiten tauschen Mitsprache (Tarifautonomie) gegen Planungssicherheit (Friedenspflicht). Die Gewerkschaft handelt für die Beschäftigten die Bedingungen aus, die Betriebe rechnen während der Laufzeit mit festen Kosten.
 
 ### Praxisbeispiel
 
 Ein Flächentarifvertrag der Metall- und Elektroindustrie sieht 30 Urlaubstage und 2.800 Euro Vergütung für Auszubildende im dritten Ausbildungsjahr vor. Die Kaltenweider Metallbau GmbH ist kein Verbandsmitglied und zahlt 2.500 Euro bei 20 Urlaubstagen. Der Tarifvertrag ist **nicht** für allgemeinverbindlich erklärt.
 
 - Ohne Verbandsmitgliedschaft und ohne AVE besteht keine Tarifbindung. Es gilt der Einzelvertrag.
-- Er darf aber die gesetzlichen Untergrenzen nicht unterschreiten (§ 17 BBiG; gesetzlicher Mindesturlaub). Innerhalb dieser Grenzen sind 2.500 Euro und 20 Tage zulässig; 2.500 Euro liegen weniger als 20 Prozent unter 2.800 Euro (Grenze 2.240 Euro).
-- Wäre der Tarifvertrag für allgemeinverbindlich erklärt oder der Betrieb im Verband, müsste er 30 Tage und 2.800 Euro gewähren.
+- Er darf aber die gesetzlichen Untergrenzen nicht unterschreiten (§ 17 BBiG; gesetzlicher Mindesturlaub). Innerhalb dieser Grenzen sind 2.500 Euro zulässig: Die Grenze liegt bei 80 Prozent des Tarifs, also 2.800 × 0,8 = 2.240 Euro. 20 Tage sind bei Volljährigen mit Fünftagewoche zulässig; Jugendliche haben mehr Urlaub (Abschnitt 8.3).
+- Wäre der Tarifvertrag für allgemeinverbindlich erklärt, müsste der Betrieb 30 Tage und 2.800 Euro gewähren. Wäre der Betrieb nur im Verband, gälte das unmittelbar allein für Auszubildende, die Mitglied der Gewerkschaft sind; für die anderen nur, wenn ihr Vertrag auf den Tarif verweist.
 - **Gegenfall:** Ein IT-Systemhaus im Arbeitgeberverband und eine gewerkschaftlich organisierte Fachkraft mit 26 Urlaubstagen im Vertrag trotz tariflicher 30 Tage → Günstigkeitsprinzip, es gelten 30 Tage.
 
 ### Typische IHK-Aufgabenstellungen
@@ -699,7 +710,7 @@ Ein Flächentarifvertrag der Metall- und Elektroindustrie sieht 30 Urlaubstage u
 
 - **Tarifautonomie: Die Sozialpartner regeln es, nicht der Staat** (Art. 9 Abs. 3 GG).
 - **Tarifbindung braucht Mitgliedschaft auf beiden Seiten, oder AVE – nicht: gilt automatisch.**
-- **Günstiger geht immer, schlechter nie** (§ 4 Abs. 3 TVG).
+- **Günstiger geht immer, schlechter nur, wenn der Tarifvertrag es selbst erlaubt** (§ 4 Abs. 3 TVG).
 - **Friedenspflicht: Solange der Vertrag läuft, kein Streik um seine Inhalte.**
 - **Betriebsrat ≠ Tarifpartei.** Tarifvertrag = Gewerkschaft; Betriebsvereinbarung = Betriebsrat.
 - **Flächentarifvertrag: Verband, Branche. Haustarifvertrag: ein Unternehmen.**
@@ -714,7 +725,7 @@ Ein Flächentarifvertrag der Metall- und Elektroindustrie sieht 30 Urlaubstage u
 
 <details>
 <summary>Frage 2: Gilt ein nicht allgemeinverbindlicher Flächentarifvertrag für einen Betrieb, der nicht im Arbeitgeberverband ist?</summary>
-Nein, es besteht keine Tarifbindung (§§ 3, 4, 5 TVG). Es gilt der Einzelvertrag, begrenzt durch die gesetzlichen Untergrenzen (zum Beispiel Mindestausbildungsvergütung, Mindesturlaub; bei Auszubildenden höchstens 20 Prozent unter Tarif, § 17 Abs. 4 BBiG). Der Betrieb kann den Tarifvertrag freiwillig oder per Bezugnahme anwenden.
+Nein, es besteht keine Tarifbindung (§§ 3, 4, 5 TVG). Es gilt der Einzelvertrag, begrenzt durch die gesetzlichen Untergrenzen (zum Beispiel Mindestausbildungsvergütung, Mindesturlaub; bei Auszubildenden in der Regel höchstens 20 Prozent unter Tarif, § 17 Abs. 4 BBiG). Der Betrieb kann den Tarifvertrag freiwillig oder per Bezugnahme anwenden.
 </details>
 
 <details>
@@ -748,7 +759,7 @@ Taxonomiestufe 1–3 (Begriffe zuordnen, Fälle prüfen, Namen beurteilen). Die 
 ### Kaufmann, Gewerbebetrieb und Kleingewerbe
 
 Das HGB kennt den **Kaufmann** als Träger besonderer Rechte und Pflichten (Buchführung, Firma, Handelsregister, Prokura möglich,
-strengere Regeln bei Rügepflicht und Form). Kaufmann ist nach § 1 Abs. 1 HGB, wer ein **Handelsgewerbe** betreibt.
+strengere Regeln bei der Rügepflicht, § 377 HGB, dafür weniger Formvorschriften, z. B. ist seine Bürgschaft auch mündlich wirksam, § 350 HGB). Kaufmann ist nach § 1 Abs. 1 HGB, wer ein **Handelsgewerbe** betreibt.
 
 Ein **Gewerbebetrieb** liegt vor, wenn die Tätigkeit
 - **selbstständig** ausgeübt wird (nicht als Arbeitnehmer),
@@ -759,7 +770,7 @@ Ein **Gewerbebetrieb** liegt vor, wenn die Tätigkeit
 
 Nach § 1 Abs. 2 HGB gilt jeder Gewerbebetrieb als Handelsgewerbe – **außer** er erfordert nach Art oder Umfang keinen
 kaufmännisch eingerichteten Geschäftsbetrieb. Solche Betriebe heißen **Kleingewerbe**. Die Vermutung spricht also für den Kaufmann;
-wer sich auf das Kleingewerbe beruft, muss es darlegen.
+wer sich auf das Kleingewerbe beruft, muss das begründen und beweisen.
 
 ### Der Istkaufmann (§ 1 HGB)
 
@@ -770,14 +781,14 @@ Handelsregister anzumelden (§ 29 HGB).
 ### Kaufmännisch eingerichteter Geschäftsbetrieb – Gesamtbetrachtung
 
 Ob ein **kaufmännisch eingerichteter Geschäftsbetrieb** erforderlich ist, entscheidet eine **Gesamtbetrachtung von Art und Umfang**.
-Das HGB nennt **keine festen Schwellenwerte** – weder für Umsatz noch für Mitarbeiter. Typische **Indizien**:
+Das HGB nennt **keine festen Schwellenwerte** – weder für Umsatz noch für Mitarbeiter. Typische **Indizien** (Anzeichen, die zusammen ein Bild ergeben):
 
 | Indiz | spricht für kaufmännische Einrichtung | spricht für Kleingewerbe |
 |---|---|---|
 | Geschäftsvorfälle | viele, vielfältig, laufend | wenige, einfach |
 | Buchführungsbedarf | geordnete Buchführung mit Bilanz nötig | Kassenbuch reicht |
 | Organisation | Verwaltung, Ablage, Schriftverkehr, Personal | Inhaber erledigt alles allein |
-| Lager und Kredit | Lagerhaltung, Kreditgeschäfte, Debitoren | keine |
+| Lager und Kredit | Lagerhaltung, Kreditgeschäfte, Debitoren (Kunden mit offenen Rechnungen) | keine |
 | Größe | hoher Umsatz, mehrere Mitarbeiter, mehrere Standorte | kleiner Umsatz, keine Mitarbeiter |
 
 ⚠️ **Typischer Fehler in der Klausur:** eine Umsatz- oder Mitarbeitergrenze nennen. Die Größe ist ein Indiz unter mehreren,
@@ -791,7 +802,7 @@ Firma ins Handelsregister eintragen. **Erst durch die Eintragung** ist er Kaufma
 (rechtsbegründend). Ohne Eintragung bleibt er **Nichtkaufmann** und unterliegt den Sonderregeln des HGB nicht.
 Für Land- und Forstwirtschaft gibt es eine ähnliche Wahlmöglichkeit (§ 3 HGB).
 
-Wer als Kleingewerbetreibender eingetragen ist, wird nach § 5 HGB als Kaufmann behandelt; auch das beruht auf der Eintragung.
+Ist die Firma eines Gewerbes eingetragen, zählt der Einwand nicht mehr, es sei nur ein Kleingewerbe: Wer sich auf die Eintragung beruft, darf den Inhaber als Kaufmann behandeln (§ 5 HGB).
 
 ### Der Formkaufmann (§ 6 HGB)
 
@@ -830,7 +841,7 @@ bürgerlichen Namen.
 | Firmenart | Bildung | Beispiel |
 |---|---|---|
 | **Personenfirma** | Name eines oder mehrerer Inhaber | Hilde Brandt e.K. |
-| **Sachfirma** | Gegenstand des Unternehmens | Nordlicht Netzwerktechnik GmbH |
+| **Sachfirma** | Gegenstand des Unternehmens | Kieler Netzwerktechnik GmbH |
 | **Fantasiefirma** | frei erfundener Name | Lumavio GmbH |
 | **Mischfirma** | Kombination daraus | Brandt Systemhaus GmbH (Name + Gegenstand) |
 
@@ -879,7 +890,7 @@ eintragungsfähig.
 - **Fehlender Zusatz:** Ein Name ohne Rechtsformzusatz ist für keine Rechtsform eintragungsfähig.
 
 Zwei **Gestaltungsalternativen** für einen Einzelkaufmann Mustermann im IT-Service: Personenfirma mit sachlichem Zusatz
-(Mustermann IT-Service e.K.) oder Sach-/Fantasiefirma ohne wertende Aussage (Mustermann Systemhaus e.K.).
+(Mustermann IT-Service e.K.) oder Fantasiefirma ohne wertende Aussage (NordIT e.K.).
 
 ### Das Handelsregister und der Registerauszug
 
@@ -896,6 +907,8 @@ Das Register ist in zwei Abteilungen gegliedert:
 
 Am Kürzel der Nummer erkennt man die Abteilung und damit die Rechtsformgruppe (Personenunternehmen oder Kapitalgesellschaft); welche
 Rechtsform es genau ist, zeigt die Firma mit ihrem Zusatz.
+
+⚠️ **Typische Falle:** Die **GmbH & Co. KG** steht in Abteilung **A**, denn sie ist eine KG. Ihre Komplementärin, die GmbH, hat zusätzlich einen eigenen Eintrag in Abteilung **B**.
 
 **Inhalt eines Registerauszugs** (Beispiel, frei erfunden):
 
@@ -920,7 +933,7 @@ Aus dem Auszug liest man:
 ### Haftung des e.K.
 
 Der eingetragene Kaufmann ist **keine juristische Person**, sondern eine **natürliche Person**. Die Firma (z. B. Hilde Brandt e.K.)
-ist nur ihr Handelsname und **kein eigenes Rechtssubjekt und kein Haftungsschild**. Verpflichtungen aus dem Betrieb treffen
+ist nur ihr Handelsname und **kein eigenes Rechtssubjekt** (sie kann selbst nichts besitzen oder schulden) **und kein Haftungsschild**. Verpflichtungen aus dem Betrieb treffen
 daher den Inhaber persönlich:
 
 - **unbeschränkt** (der Höhe nach unbegrenzt) und **unmittelbar** (kein Gesellschaftsvermögen, das vorher haften müsste),
@@ -937,7 +950,7 @@ bei Firmenkunden gewinnen will, meldet sie ihre Firma zur Eintragung an (Voss IT
 **Kannkaufmann** – die Eintragung ist konstitutiv. Drei Jahre später beschäftigt sie acht Mitarbeitende, handelt mit
 Lizenzen und braucht Buchführung mit Bilanz: Sie ist jetzt **Istkauffrau** nach § 1 HGB, und die Eintragung wirkt nur noch
 feststellend. Gründet sie später die Voss IT Solutions GmbH, ist die GmbH **Formkaufmann** (Handelsregister **HRB**), und
-Voss haftet mit der GmbH nicht mehr mit dem Privatvermögen.
+für neue Schulden der GmbH haftet nur das Gesellschaftsvermögen. Für ihre alten Schulden als e.K. haftet Voss weiter persönlich.
 
 ### Typische IHK-Aufgabenstellungen
 
@@ -1016,8 +1029,9 @@ Taxonomiestufe 1–4 (Merkmale zuordnen, Rechtsformen vergleichen und für einen
 Die **Rechtsform** legt fest, **wer das Unternehmen trägt, wer haftet, wer leitet und wie viel Kapital nötig ist**.
 Man unterscheidet:
 
-- **Personenunternehmen** (e.K., OHG, KG): keine juristische Person (Ausnahme: OHG und KG sind rechtsfähig, aber ihre
-  persönlich haftenden Gesellschafter haften mit); persönliche Haftung; kein Mindestkapital.
+- **Personenunternehmen** (e.K., OHG, KG): keine juristische Person; mindestens eine Person haftet persönlich; kein
+  Mindestkapital. OHG und KG können zwar selbst Verträge schließen und klagen (sie sind rechtsfähig), ihre persönlich haftenden
+  Gesellschafter haften aber mit.
 - **Kapitalgesellschaften** (GmbH, UG, AG): **juristische Person** mit eigenem Vermögen; Haftung nur mit dem
   **Gesellschaftsvermögen**; Mindestkapital.
 
@@ -1037,7 +1051,8 @@ Einlage (§ 13 Abs. 2 GmbHG). Bei OHG und KG gilt § 126 HGB (OHG) bzw. § 171 H
 
 Die **offene Handelsgesellschaft (OHG)** ist eine Gesellschaft von **mindestens zwei Gesellschaftern**, die ein Handelsgewerbe
 unter gemeinsamer Firma betreiben. **Alle** Gesellschafter haften den Gläubigern **unbeschränkt, persönlich und gesamtschuldnerisch**
-(§ 126 HGB). Alle sind grundsätzlich gleichberechtigt zur Geschäftsführung und Vertretung berufen.
+(§ 126 HGB). Gesamtschuldnerisch (auch: solidarisch) heißt: Der Gläubiger darf die ganze Summe von einem einzigen Gesellschafter
+verlangen; dieser holt sich den Anteil der anderen intern zurück. Alle sind grundsätzlich gleichberechtigt zur Geschäftsführung und Vertretung berufen.
 
 Die **Kommanditgesellschaft (KG)** hat zwei Arten von Gesellschaftern (§ 161 HGB): mindestens einen **Komplementär**
 (Vollhafter) und mindestens einen **Kommanditisten** (Teilhafter).
@@ -1048,12 +1063,12 @@ Leitgedanke: **Wer das Risiko trägt, entscheidet – wer nur Geld gibt, kontrol
 
 | | **Komplementär** | **Kommanditist** |
 |---|---|---|
-| **Haftung** | unbeschränkt, unmittelbar, mit Privatvermögen | nur bis zur im Register eingetragenen **Hafteinlage** (§ 171 HGB); nach voller Leistung keine weitere Haftung |
+| **Haftung** | unbeschränkt, unmittelbar, mit Privatvermögen | nur bis zur im Register eingetragenen **Hafteinlage** (§ 171 HGB); hat er sie voll eingezahlt und nicht zurückbekommen, haftet er nicht weiter (§ 172 Abs. 4 HGB). Beispiel: 10.000 EUR eingetragen, 6.000 EUR eingezahlt, also noch 4.000 EUR persönliche Haftung |
 | **Geschäftsführung** | ja | **ausgeschlossen** (§ 164 HGB) |
 | **Vertretung nach außen** | ja – nur er kann die KG verpflichten | **keine Vertretungsmacht** |
-| **Rechte trotzdem** | – | **Widerspruchsrecht** bei außergewöhnlichen Geschäften, **Kontrollrecht** (Einsicht in den Jahresabschluss, § 166 HGB), Mitwirkung bei Grundlagengeschäften |
+| **Rechte trotzdem** | – | **Zustimmungsrecht** bei außergewöhnlichen Geschäften (§§ 164, 116 Abs. 2 HGB), **Kontrollrecht** (Einsicht in den Jahresabschluss, § 166 HGB), Mitwirkung bei Grundlagengeschäften |
 
-**Einsatzfall:** Ein unternehmerisch führender Gesellschafter will Kapital aufnehmen, ohne Mitsprache und Mithaftung abzugeben.
+**Einsatzfall:** Ein unternehmerisch führender Gesellschafter will Kapital aufnehmen, ohne dass die Geldgeber die Geschäfte führen oder unbeschränkt mithaften.
 Bei der **GmbH & Co. KG** ist eine GmbH Komplementärin; formal haftet der Komplementär weiter unbeschränkt – aber nur mit dem
 Gesellschaftsvermögen der GmbH.
 
@@ -1073,6 +1088,8 @@ Die **GmbH** (Gesellschaft mit beschränkter Haftung) ist eine **juristische Per
   **Unternehmensregister** (DiRUG); kleine
   Gesellschaften dürfen erleichterte Angaben machen.
 
+⚠️ **Typische Falle:** **Stammkapital** (GmbH, UG) und **Grundkapital** (AG) nicht vertauschen. Und: 12.500 EUR ist nur die Mindest**einzahlung** bei der Anmeldung, das Stammkapital bleibt 25.000 EUR. Den Rest schulden die Gesellschafter der GmbH.
+
 ### Ein-Personen-GmbH
 
 Eine GmbH kann auch von **nur einer Person** gegründet werden (§ 1 GmbHG). Dann ist sie einziger Gesellschafter, haftet aber
@@ -1087,8 +1104,9 @@ Gründer mit wenig Kapital:
 
 - **Stammkapital ab 1 EUR**, aber unter 25.000 EUR; Haftung wie bei der GmbH auf das Gesellschaftsvermögen beschränkt.
 - **Vollständige Bareinzahlung vor der Anmeldung; Sacheinlagen sind ausgeschlossen.**
-- **Gesetzliche Rücklage:** Jährlich ist **ein Viertel (25 %) des Jahresüberschusses** zurückzulegen, bis das Stammkapital von
-  25.000 EUR erreicht ist (**Thesaurierungspflicht**).
+- **Gesetzliche Rücklage:** Jährlich ist **ein Viertel (25 %) des Jahresüberschusses** zurückzulegen (**Thesaurierungspflicht**, Pflicht zum
+  Ansparen). Ein Verlust aus dem Vorjahr wird vorher abgezogen. Die Pflicht endet erst, wenn das Stammkapital auf mindestens 25.000 EUR
+  **erhöht** ist; eine Rücklage in dieser Höhe allein genügt nicht. Beispiel: 20.000 EUR Jahresüberschuss, also 5.000 EUR Rücklage.
 - **Firma:** Zusatz **UG (haftungsbeschränkt)** (oder Unternehmergesellschaft (haftungsbeschränkt)); als GmbH darf sie sich
   erst nach Kapitalerhöhung auf mindestens 25.000 EUR bezeichnen. Eine **Zwangsumwandlung** nach einem Jahr gibt es nicht.
 - Vereinfachte Gründung per **Musterprotokoll** bei höchstens drei Gesellschaftern und einem Geschäftsführer (§ 2 Abs. 1a GmbHG).
@@ -1096,7 +1114,7 @@ Gründer mit wenig Kapital:
 **Beurteilung:** Die UG passt bei **wenig Startkapital** und gewünschter **Haftungsbeschränkung**. Nachteile: Rücklagenbindung,
 geringe Kapitalausstattung wirkt auf Banken und Lieferanten, voller Buchführungs- und Offenlegungsaufwand einer
 Kapitalgesellschaft. Pauschalaussagen wie immer die beste Rechtsform sind falsch; bei viel Kapital passt die GmbH, bei zwei
-Partnern ohne Haftungsbeschränkung die GbR oder OHG, und wer einen Geldgeber ohne Geschäftsführung will, wählt die KG (der Kommanditist steht im Handelsregister und haftet nach außen
+Partnern ohne Haftungsbeschränkung die GbR oder OHG. Wer einen Geldgeber ohne Geschäftsführung will, wählt die KG (der Kommanditist steht im Handelsregister und haftet nach außen
 bis zur Hafteinlage; die stille Gesellschaft ist etwas anderes).
 
 ### AG
@@ -1120,12 +1138,12 @@ Der Gewinn wird als **Dividende je Aktie** ausgeschüttet; über die Verwendung 
 
 Die Ausgabe neuer Aktien ist eine **Kapitalerhöhung** und damit **Eigenfinanzierung (Beteiligungsfinanzierung)** von außen:
 
-1. **Beschluss der Hauptversammlung** mit mindestens **Dreiviertelmehrheit des vertretenen Grundkapitals** (§ 182 AktG; die
+1. **Beschluss der Hauptversammlung** mit mindestens **Dreiviertelmehrheit des vertretenen Grundkapitals** (der Aktien, die bei der Abstimmung vertreten sind; § 182 AktG; die
    Satzung kann etwas anderes bestimmen).
 2. **Zeichnung** der neuen Aktien und **Einzahlung** (§ 185 AktG).
 3. **Anmeldung und Eintragung** ins Handelsregister; mit der Eintragung ist das Grundkapital erhöht (§§ 188, 189 AktG).
 
-Den Altaktionären steht ein **Bezugsrecht** zu (§ 186 AktG), damit ihr Anteil nicht ungewollt verwässert wird.
+Den Altaktionären steht ein **Bezugsrecht** zu (§ 186 AktG), damit ihr Anteil am Unternehmen nicht ungewollt kleiner wird (Verwässerung).
 
 **Vorteile gegenüber dem Bankkredit:** Es fließt **Eigenkapital statt Fremdkapital** zu – **keine Zinsen, keine Tilgung, keine
 Sicherheiten**, unbefristet verfügbar; die **Eigenkapitalquote steigt**, was spätere Kredite erleichtert. **Nachteile:**
@@ -1138,7 +1156,7 @@ Eigenkapital kostet Einfluss.
 |---|---|---|
 | **e.K.** | zu 100 % an den Inhaber | unbeschränkt, privat |
 | **OHG** | unter den Gesellschaftern nach Vertrag, sonst nach gesetzlicher Regel | alle persönlich |
-| **KG** | Verteilung nach Vertrag; Kommanditist erhält seinen vertraglichen Anteil | Komplementär persönlich, Kommanditist nur mit Einlage |
+| **KG** | Verteilung nach Vertrag; Kommanditist erhält seinen vertraglichen Anteil | Komplementär persönlich, Kommanditist nur bis zur Hafteinlage |
 | **GmbH** | Ausschüttung an die Gesellschafter (§ 29 GmbHG) | nicht persönlich |
 | **AG** | **Dividende je Aktie** | nicht persönlich |
 
@@ -1148,9 +1166,9 @@ Zu **jedem** Kriterium nennt man beide Seiten **und die praktische Folge**:
 
 | Kriterium | Einzelunternehmen | GmbH | Folge für den Gründer |
 |---|---|---|---|
-| **Haftung** | unbeschränkt mit Geschäfts- und Privatvermögen | nur Gesellschaftsvermögen (eigene juristische Person) | Existenzrisiko gegen begrenzten Verlust |
+| **Haftung** | unbeschränkt mit Geschäfts- und Privatvermögen | nur Gesellschaftsvermögen (eigene juristische Person) | Existenzrisiko gegen begrenzten Verlust; Banken verlangen vom GmbH-Gründer aber oft eine private Bürgschaft |
 | **Mindestkapital** | keines | 25.000 EUR, bei Gründung mind. 12.500 EUR eingezahlt | schnelle, billige Gründung gegen gebundenes Kapital, Notar- und Registerkosten |
-| **Publizität** | keine Offenlegung des Jahresabschlusses; als Kleingewerbe nicht einmal Buchführungspflicht nach HGB | Offenlegung des Jahresabschlusses (§ 325 HGB; früher Bundesanzeiger, heute Unternehmensregister; erleichtert für kleine Gesellschaften) | Diskretion gegen Vertrauensvorschuss bei Banken und Großkunden |
+| **Publizität** (Pflicht, Zahlen zu veröffentlichen) | keine Offenlegung des Jahresabschlusses; als Kleingewerbe nicht einmal Buchführungspflicht nach HGB | Offenlegung des Jahresabschlusses (§ 325 HGB; früher Bundesanzeiger, heute Unternehmensregister; erleichtert für kleine Gesellschaften) | Diskretion gegen Vertrauensvorschuss bei Banken und Großkunden |
 
 Ergänzend nennbar: Firma (e.K. gegen GmbH), Gründungsaufwand (Gewerbeanmeldung gegen Notar und Handelsregister), Besteuerung
 (Einkommensteuer gegen Körperschaftsteuer). ⚠️ Die GmbH gilt nicht deshalb als seriöser, weil sie beschränkt haftet, sondern
@@ -1174,7 +1192,7 @@ Frau Keller und Herr Bosch wollen mit **15.000 EUR Startkapital** eine Konstrukt
 Einlage beschränken. Eine **GmbH** ginge nur mit 25.000 EUR Stammkapital, von dem bei der Anmeldung mindestens 12.500 EUR eingezahlt
 sein müssen (§ 7 Abs. 2 GmbHG); den Rest schulden sie der Gesellschaft – bei 15.000 EUR Kapital ist das knapp und riskant. **GbR und OHG** scheiden aus (unbeschränkte persönliche Haftung).
 Naheliegend ist die **UG (haftungsbeschränkt)**: ab 1 EUR gründbar, Haftung auf das Gesellschaftsvermögen. Dafür müssen sie jährlich
-**25 % des Jahresüberschusses** als Rücklage bilden, bis 25.000 EUR erreicht sind, und im Außenverkehr den Zusatz
+**25 % des Jahresüberschusses** als Rücklage bilden, bis das Stammkapital auf mindestens 25.000 EUR erhöht ist, und im Außenverkehr den Zusatz
 **UG (haftungsbeschränkt)** führen. Wächst die Firma, können sie das Stammkapital erhöhen und als GmbH firmieren.
 
 ### Typische IHK-Aufgabenstellungen
@@ -1189,14 +1207,14 @@ Naheliegend ist die **UG (haftungsbeschränkt)**: ab 1 EUR gründbar, Haftung au
 
 ### Merksätze
 
-- **e.K. und OHG: alle persönlich. KG: Komplementär voll, Kommanditist nur mit Einlage.**
+- **e.K. und OHG: alle persönlich. KG: Komplementär voll, Kommanditist nur bis zur Hafteinlage.**
 - **GmbH 25.000 EUR, AG 50.000 EUR, UG ab 1 EUR** – GmbH, UG und AG sind juristische Personen.
 - **OHG und KG brauchen mindestens zwei Gründer; e.K., GmbH, UG und AG gehen auch allein.**
 - **UG: 25 % des Jahresüberschusses in die Rücklage, nur Bareinlagen, Zusatz UG (haftungsbeschränkt).**
 - **Allein gründen ≠ unbeschränkt haften** (Ein-Personen-GmbH).
 - **AG: Vorstand leitet, Aufsichtsrat überwacht, Hauptversammlung der Aktionäre.**
 - **Kapitalerhöhung = Eigenkapital: kein Zins, keine Tilgung – kostet aber Gewinn und Einfluss.**
-- **Bei Rechtsformfragen ist immer oder nie ein Zeichen für eine falsche Antwort.**
+- **Bei Rechtsformfragen immer oder nie genau prüfen: Meist hängt die Antwort vom Einzelfall ab.**
 
 ### Selbsttest
 
@@ -1208,13 +1226,13 @@ GmbH · AG · KG · e.K. (Einzelunternehmer, volle persönliche Haftung).
 <details>
 <summary>Frage 2: Wie haften der Komplementär und der Kommanditist, und wer führt die Geschäfte?</summary>
 Der **Komplementär** haftet unbeschränkt und persönlich und führt die Geschäfte; der **Kommanditist** haftet nur bis zur
-eingetragenen Hafteinlage, ist von Geschäftsführung und Vertretung ausgeschlossen, hat aber Widerspruchs- und Kontrollrechte.
+eingetragenen Hafteinlage, ist von Geschäftsführung und Vertretung ausgeschlossen, hat aber Zustimmungs- und Kontrollrechte.
 </details>
 
 <details>
 <summary>Frage 3: Eine Gründerin hat 4.000 EUR Startkapital und will beschränkt haften. Welche Rechtsform, und was muss sie beachten?</summary>
 **UG (haftungsbeschränkt)** (§ 5a GmbHG): ab 1 EUR, nur Bareinlage, Zusatz im Firmennamen, jährlich **25 % des Jahresüberschusses**
-in die Rücklage, bis 25.000 EUR erreicht sind. Eine Pflicht zur Umwandlung nach einem Jahr gibt es nicht.
+in die Rücklage, bis das Stammkapital auf mindestens 25.000 EUR erhöht ist. Eine Pflicht zur Umwandlung nach einem Jahr gibt es nicht.
 </details>
 
 <details>
@@ -1262,8 +1280,8 @@ Situationen die beste Wahl** – bei Krisen kann Autorität nötig sein.
 
 ### Führungsstil für ein erfahrenes Team
 
-Ein Team **erfahrener Ingenieure**, das **selbstständig** Bauteile entwickeln soll, wird **kooperativ** geführt (bei sehr hohem Reifegrad
-mit Delegation): Die Fachleute werden beteiligt, ihr Wissen und ihre Motivation werden genutzt. **Autoritär** wäre ungeeignet,
+Ein Team **erfahrener Ingenieure**, das **selbstständig** Bauteile entwickeln soll, wird **kooperativ** geführt (bei sehr hohem Reifegrad, also
+viel Können und Wollen, mit Delegation): Die Fachleute werden beteiligt, ihr Wissen und ihre Motivation werden genutzt. **Autoritär** wäre ungeeignet,
 weil es Eigenständigkeit bremst und Kompetenz ungenutzt lässt. **Laissez-faire** birgt bei gemeinsamen Projektzielen die Gefahr
 unkoordinierter Arbeit.
 
@@ -1325,7 +1343,7 @@ Abschnitt 7.4**. Ergänzend gilt für die Vertiefung:
 2. **Aufgabenanalyse:** Zerlegung in Teilaufgaben (Anfrage, Angebot, Produktion, Lieferung).
 3. Weiterzerlegung in **Elementaraufgaben** (Mail schreiben, Preis kalkulieren, Termin prüfen).
 4. **Aufgabensynthese:** Bündelung zu **Stellen** (Sachbearbeiter, Kalkulator, Logistiker).
-5. Ergebnis: **Organigramm** mit Instanzen, Abteilungen und Aufgabenzuordnung.
+5. Ergebnis: **Organigramm** mit Instanzen (Stellen mit Weisungsrecht), Abteilungen und Aufgabenzuordnung.
 
 Die Analyse läuft **top-down** (vom Ganzen zum Einzelnen), die Synthese **bottom-up**. Eine Synthese ohne vorherige Analyse hätte
 keine Aufgaben, die man bündeln könnte; die umgekehrte Reihenfolge ist daher falsch.
@@ -1350,15 +1368,15 @@ Die **Anfrage** des Kunden (z. B. nach Stahlträgern mit Menge und Termin) ist *
 eines Angebots **nicht bestellen**. Ein Vertrag kommt erst durch **Angebot und Annahme** zustande.
 
 Auch **Kataloge, Preislisten, Schaufenster, Webshop-Anzeigen mit Preis** und die **Bitte um ein Angebot** sind nur
-**Aufforderungen zur Angebotsabgabe**. Wer sich unbegrenzt binden würde, müsste auch liefern, wenn der Vorrat erschöpft ist.
+**Aufforderungen zur Angebotsabgabe**. Der Grund: Wäre schon die Anzeige bindend, müsste der Händler jedem Besteller liefern, auch wenn der Vorrat erschöpft ist.
 
 ### Das Angebot als Antrag
 
-Das **Angebot** ist rechtlich ein **Antrag** (§ 145 BGB): eine empfangsbedürftige Willenserklärung, die den Anbieter **bindet**.
+Das **Angebot** ist rechtlich ein **Antrag** (§ 145 BGB): eine Willenserklärung, die erst wirkt, wenn sie beim Empfänger ankommt (empfangsbedürftig), und die den Anbieter **bindet**.
 Es gilt als Antrag, wenn es
 1. an eine **bestimmte Person** gerichtet ist,
 2. dieser **zugegangen** ist und
-3. **vollständig** und ohne Freizeichnung verbindlich ist (Inhalt bestimmt, keine Freizeichnungsklauseln wie freibleibend).
+3. **vollständig** (Ware, Menge und Preis stehen fest) und **verbindlich** ist (keine Freizeichnungsklausel wie „freibleibend“).
 
 Dann ist der Anbieter an sein Angebot gebunden. Die Bindung ist durch Klauseln ausschließbar (siehe nächster Abschnitt).
 
@@ -1378,7 +1396,7 @@ Dann ist der Anbieter an sein Angebot gebunden. Die Bindung ist durch Klauseln a
 verbindlich. Auch zzgl. MwSt. betrifft nur den Preis (Nettobetrag), nicht die Bindung, und eine Lieferfrist von vier Wochen
 regelt die Leistungszeit, nicht die Annahmefrist.
 
-⚠️ **Folge von freibleibend:** Die Rollen kehren sich um. Das Angebot ist unverbindlich, die **Bestellung des Kunden** wird zum
+⚠️ **Typische Falle, Folge von freibleibend:** Die Rollen kehren sich um. Das Angebot ist unverbindlich, die **Bestellung des Kunden** wird zum
 Antrag, den der Anbieter erst noch **annehmen** muss.
 
 ### Bindefrist und Annahme
@@ -1395,7 +1413,8 @@ Wie lange der Antrag gilt, regeln §§ 147, 148 BGB:
 seine Ware verfügen könnte.
 
 Die **Annahme** ist die zustimmende Willenserklärung des Kunden: **fristgerecht und unverändert**. Wer das Angebot mit
-Änderungen annimmt, **lehnt es ab und macht ein neues Angebot** (§ 150 Abs. 2 BGB). Mit der fristgerechten, unveränderten
+Änderungen annimmt, **lehnt es ab und macht ein neues Angebot** (§ 150 Abs. 2 BGB). Auch eine **verspätete** Annahme gilt als neues
+Angebot (§ 150 Abs. 1 BGB); der Anbieter kann es annehmen, muss es aber nicht. Mit der fristgerechten, unveränderten
 Annahme ist der **Vertrag** (Kaufvertrag) zustande gekommen.
 
 ### Praxisbeispiel
@@ -1422,13 +1441,13 @@ sich aus Verantwortung sucht, bekommt eine Aufgabe **delegiert**.
 
 - **Kooperativ motiviert, braucht aber Zeit; autoritär ist schnell, aber demotivierend; situativ ist das Ideal.**
 - **Team-Stil (9,9) ist der Idealfall im Verhaltensgitter; Aufgabe und Mensch sind kein Gegensatz.**
-- **Kann das Können oder das Wollen fehlen? Erst messen, dann führen:** eng führen · qualifizieren · motivieren · delegieren.
+- **Wie steht es um Können und Wollen? Erst klären, dann führen:** eng führen · qualifizieren · motivieren · delegieren.
 - **MbO = Ziele vereinbaren, MbE = nur bei Abweichung, MbD = Aufgabe, Kompetenz und Verantwortung übertragen.**
 - **Erst Analyse, dann Synthese.** Kosiol: Verrichtung, Objekt, Rang, Phase, Zweckbeziehung – nicht der Marktpreis.
 - **Die Anfrage bindet niemanden. Bindung entsteht durch das Angebot (Antrag) und die Annahme.**
 - **Freibleibend, unverbindlich, solange der Vorrat reicht = Freizeichnung; Liefer- und Zahlungsbedingungen binden weiter.**
 - **Bindefrist: Anwesende sofort, Brief etwa eine Woche, gesetzte Frist bis zum Fristablauf.**
-- **Annahme mit Änderung = neues Angebot.**
+- **Annahme mit Änderung oder zu spät = neues Angebot.**
 
 ### Selbsttest
 
@@ -1474,7 +1493,7 @@ Die ersten drei. Lieferung frei Haus (Lieferbedingung) sowie Zahlungsziel und Sk
 <details>
 <summary>Frage 8: Welche Bindefristen gelten, und warum braucht ein Angebot eine Annahmefrist?</summary>
 Unter Anwesenden nur sofort, per Brief etwa eine Woche, mit gesetzter Frist bis zum Fristablauf. Ohne Frist wäre der Anbieter unbegrenzt gebunden und
-könnte nicht anderweitig disponieren.
+könnte die Ware nicht anderweitig verkaufen.
 </details>
 
 ---
@@ -1486,7 +1505,7 @@ könnte nicht anderweitig disponieren.
 | Duales System | Betrieb (Praxis), Berufsschule (Theorie), Kammer überwacht, führt Verzeichnis und errichtet Prüfungsausschüsse; keine Genehmigung von Ausbildungsplänen | Dual = Betrieb plus Schule, Kammer überwacht |
 | Ausbildungsvertrag | Wesentlicher Inhalt in Textform (seit 1.8.2024) spätestens vor Beginn; Eintragung im Verzeichnis der Kammer | Textform, vor Beginn, Kammer |
 | Probezeit | 1 bis 4 Monate (§ 20 BBiG); jederzeit fristlos ohne Grund kündbar | 1 bis 4, fristlos |
-| Berufsschule und Prüfung | Unterricht mit Pausen und Wegezeit angerechnet; langer Berufsschultag (über 5 Std.) einmal pro Woche mit Tagesdurchschnitt; freier Tag vor der schriftlichen Prüfung für alle, kein Lerntage-Anspruch | Pause und Weg zählen, ein Tag vor der Prüfung |
+| Berufsschule und Prüfung | Unterricht mit Pausen und Wegezeit angerechnet; langer Berufsschultag (mehr als 5 Unterrichtsstunden) einmal pro Woche mit Tagesdurchschnitt; freier Tag vor der schriftlichen Prüfung für alle, kein Lerntage-Anspruch | Pause und Weg zählen, ein Tag vor der Prüfung |
 | Gestreckte Prüfung | AP1 20 %, AP2 80 %; Teil 1 ersetzt die Zwischenprüfung | 20 zu 80 |
 | Rechte und Pflichten | Azubi: lernen, Weisungen im Ausbildungsrahmen, Berichtsheft, Geheimhaltung; Betrieb: ausbilden, Mittel kostenlos, freistellen, angemessen vergüten | Nur Aufgaben mit Ausbildungszweck |
 | Berichtsheft | Azubi führt es, Betrieb gibt Zeit und sieht es durch; Zulassungsvoraussetzung zur Abschlussprüfung | Pflicht, nicht freiwillig |
@@ -1500,7 +1519,7 @@ könnte nicht anderweitig disponieren.
 | Betriebsrat (8.5) | Wahl ab 5 ständigen wahlberechtigten Arbeitnehmern (3 wählbar), nicht Pflicht; Amtszeit 4 Jahre; Rechte gestuft: Mitbestimmung (§ 87), Anhörung (§ 102), Information | Betriebsrat: alle, 4 Jahre; Pausen und Arbeitszeitlage = echte Mitbestimmung |
 | JAV (8.5) | Ab 5 Arbeitnehmern unter 18 / Azubis jeden Alters (Grenze 25 für Azubis 2021 gestrichen), setzt Betriebsrat voraus; von den Betroffenen gewählt; 2 Jahre; keine eigene Mitbestimmung, Antrag über den Betriebsrat | JAV: die Jungen, 2 Jahre, gewählt, nie ernannt |
 | Tarifvertrag (8.6) | Tarifautonomie (Art. 9 Abs. 3 GG); Parteien: Gewerkschaft und Arbeitgeber(verband); Flächen- und Haustarif; Bindung für Tarifgebundene oder per AVE | Tarifbindung braucht Mitgliedschaft auf beiden Seiten, sonst gilt der Einzelvertrag |
-| Günstigkeit und Friedenspflicht (8.6) | Abweichung nur zugunsten des Beschäftigten (§ 4 Abs. 3 TVG); relative Friedenspflicht bis Vertragsende, danach Warnstreik möglich | Günstiger geht immer, schlechter nie; Friedenspflicht = Planungssicherheit |
+| Günstigkeit und Friedenspflicht (8.6) | Abweichung nur zugunsten des Beschäftigten oder wenn der Tarifvertrag sie erlaubt (§ 4 Abs. 3 TVG); relative Friedenspflicht bis Vertragsende, danach Warnstreik möglich | Günstiger geht immer, schlechter nur mit Erlaubnis des Tarifvertrags; Friedenspflicht = Planungssicherheit |
 | 8.7 Kaufmann, Firma, Handelsregister | Ist-/Kann-/Formkaufmann; Firma = Handelsname mit Rechtsformzusatz; HRA/HRB | Istkaufmann: Eintragung deklaratorisch, Kannkaufmann: konstitutiv; keine festen Schwellenwerte |
 | 8.8 Rechtsformen | e.K./OHG/KG persönlich, GmbH/UG/AG beschränkt; 25.000 / ab 1 / 50.000 EUR | Wer Risiko trägt, entscheidet; allein gründen ≠ unbeschränkt haften |
 | 8.9 Führung, Organisation, Vertragsanbahnung | Führungsstile, Will-Skill, MbO/MbE/MbD; Kosiol; Anfrage bindet nicht, Antrag bindet | Erst Analyse, dann Synthese; Freibleibend = unverbindlich |

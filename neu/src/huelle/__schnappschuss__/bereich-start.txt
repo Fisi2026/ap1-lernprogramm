@@ -1,3 +1,4 @@
+button "Zum Inhalt springen"
 navigation "Bereiche"
   button "Startseite" [current=page]
   button "Üben"
@@ -9,8 +10,10 @@ navigation "Bereiche"
   button "Rechen-Generator"
   button "Netzplan"
   button "Gantt"
+  button "Suche"
   button "Glossar"
   button "Spickzettel"
+  button "Kurzseiten"
   button "Kurs"
   button "Statistik"
   button "Einstellungen"
@@ -18,6 +21,17 @@ main
   banner
     heading "Start" [Ebene 1]
   button "Jetzt üben: A1"
+  button "Kurzübung (5 Minuten)"
+  heading "Dein Plan für heute (AP1): noch 20 Fragen bis zum Tagesziel" [Ebene 2]
+  list "Schritte für heute"
+    listitem
+      button "Üben: 1 Frage aus dem Fehler-Deck"
+    listitem
+      button "Üben: 3 Fragen zu Lastenheft & Pflichtenheft (M04)"
+    listitem
+      button "Üben: 3 Fragen zu Lizenzen & Urheberrecht (M04)"
+  button "Noch einen Schritt zeigen"
+  status
   heading "1. Welcher Prüfungsteil?" [Ebene 2]
   group "Prüfungsteil"
     button "AP1" [pressed=true]
@@ -26,16 +40,16 @@ main
   heading "2. Was willst du heute lernen?" [Ebene 2]
   searchbox "Gebiet oder Thema suchen"
   group "Gebiete"
-    button "A1Kundenbedarfe ermitteln187"
-    button "A2Hard- und Software auswählen & beschaffen326"
-    button "A3IT-Arbeitsplatz konfigurieren, testen & absichern537"
+    button "A1Kundenbedarfe ermitteln197"
+    button "A2Hard- und Software auswählen & beschaffen343"
+    button "A3IT-Arbeitsplatz konfigurieren, testen & absichern546"
     button "A4Kunden und Kundinnen einweisen72"
-    button "A5Leistungserbringung kontrollieren & protokollieren244"
-    button "Wirtschaft (AP1)274"
+    button "A5Leistungserbringung kontrollieren & protokollieren257"
+    button "Wirtschaft (AP1)281"
   button "Themen in A1 Kundenbedarfe ermitteln"
   button "Themen in A2 Hard- und Software auswählen & beschaffen"
   button "Themen in A3 IT-Arbeitsplatz konfigurieren, testen & absichern"
   button "Themen in A4 Kunden und Kundinnen einweisen"
   button "Themen in A5 Leistungserbringung kontrollieren & protokollieren"
-  button "Start – alles im Teil (1366 Fragen)"
-  button "Alles im Teil (1366)"
+  button "Start – alles im Teil (1415 Fragen)"
+  button "Alles im Teil (1415)"

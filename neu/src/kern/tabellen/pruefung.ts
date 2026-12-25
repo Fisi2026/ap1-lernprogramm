@@ -11,7 +11,7 @@
 
 export const AP1_AUFGABEN = [
   { nr: 1, titel: "Auftrag, Kundenberatung & kaufmännische Prozesse", punkte: 25, module: ["M01", "M02"] },
-  { nr: 2, titel: "Softwarelösung: Lasten-/Pflichtenheft, UML, Datenmodell & Programmierung", punkte: 25, module: ["M04-sw"] },
+  { nr: 2, titel: "Softwarelösung: Lasten-/Pflichtenheft, UML & Programmierung", punkte: 25, module: ["M04-sw"] },
   { nr: 3, titel: "IT-Systeme, Hardware & Netzwerk", punkte: 26, module: ["M03", "M04-netz"] },
   { nr: 4, titel: "Qualität, IT-Sicherheit, Datenschutz & Auftragsabschluss", punkte: 24, module: ["M05", "M06", "M07"] }
 ];

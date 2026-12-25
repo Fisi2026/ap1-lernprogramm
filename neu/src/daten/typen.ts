@@ -68,7 +68,7 @@ type FrageZusatz = {
 export type Frage = FrageRoh & FrageZusatz;
 
 /** N38 (30.09.2026): eine Karte der Pruefungssimulation – eine Pool-Frage ODER die Teilaufgabe einer
-    Fallaufgabe (`fallFuerSim`). ⛔ Gemessen: die 45 Teilaufgaben der 9 Faelle tragen KEIN `gebiet` – das
+    Fallaufgabe (`fallFuerSim`). ⛔ Gemessen: die 75 Teilaufgaben der 15 Faelle tragen KEIN `gebiet` – das
     Pflichtfeld von `Frage`. Bis hier behauptete `baueAP1Pruefung` sie per `as T[]` zu Fragen. Die
     Simulation liest `gebiet` nirgends; deshalb ist ihr Typ die Frage OHNE `gebiet` (je `typ`, damit das
     Eingrenzen ueber `typ` erhalten bleibt). Jede `Frage` passt hinein. */

@@ -24,7 +24,7 @@ function haken(teil: Partial<Lernstand> = {}, mehr: Partial<StandHaken> = {}) {
   const aendere = vi.fn<(fn: (s: Lernstand) => Lernstand) => void>((fn) => { ergebnisse.set(aendere, fn(stand)); });
   const h = {
     stand, aendere, befund: "gelesen", speicherFehler: false, buche: vi.fn(), zeige: vi.fn(), rolle: "eigen",
-    reparaturen: [], umgestellt: [], gesichert: false, konflikte: 0, dauerhaft: "unbekannt", lauf: null, quelle: {},
+    reparaturen: [], umgestellt: [], gesichert: false, konflikte: 0, dauerhaft: "unbekannt", lauf: null, quelle: { zustand: () => ({ konflikte: 0, speicherFehler: false }) },
     ...mehr,
   } as unknown as StandHaken;
   return { h, aendere, stand };
@@ -203,13 +203,18 @@ describe("Speicher", () => {
     }
   });
 
-  it("Reparaturen: ohne → „Ohne Reparatur.“; eine/mehrere mit Liste; „gesichert“ ändert den Schluss", () => {
+  it("Reparaturen: ohne → „Nichts musste repariert werden.“; eine/mehrere mit Liste; „gesichert“ ändert den Schluss", () => {
     render(<Einstellungen lernstand={haken().h} />);
-    expect(screen.getByText("Ohne Reparatur.")).toBeTruthy();
+    expect(screen.getByText("Nichts musste repariert werden.")).toBeTruthy();
+    cleanup();
+    /* A8: ein unlesbarer Stand hat keine Reparaturen – das ist kein „in Ordnung“ */
+    render(<Einstellungen lernstand={haken({}, { befund: "unlesbar" }).h} />);
+    expect(screen.getByText("Der gespeicherte Lernstand war nicht lesbar.")).toBeTruthy();
+    expect(screen.queryByText("Nichts musste repariert werden.")).toBeNull();
     cleanup();
     render(<Einstellungen lernstand={haken({}, { reparaturen: ["tagesziel"], gesichert: true }).h} />);
     expect(abschnitt("speicher").textContent).toContain("Eine Stelle repariert – das Original ist auf diesem Gerät gesichert.");
-    expect(screen.queryByText("Ohne Reparatur.")).toBeNull();
+    expect(screen.queryByText("Nichts musste repariert werden.")).toBeNull();
     expect(within(abschnitt("speicher")).getAllByRole("listitem").map((l) => l.textContent)).toEqual(["tagesziel"]);
     cleanup();
     render(<Einstellungen lernstand={haken({}, { reparaturen: ["a", "b", "c"], gesichert: false }).h} />);
@@ -281,7 +286,7 @@ describe("Lernstand als Datei", () => {
     const grenze = datei("kein json");
     Object.defineProperty(grenze, "size", { value: DATEI_GRENZE });
     fireEvent.change(wahl(), { target: { files: [grenze] } });
-    await waitFor(() => expect(meldungAus()?.textContent).toBe("Die Datei ist kein gültiges JSON."));
+    await waitFor(() => expect(meldungAus()?.textContent).toBe("Die Datei ist beschädigt oder keine Lernstand-Datei."));
   });
 
   it("falsche Datei: ihr Fehlersatz; ohne Auswahl bleibt alles beim Alten und eine offene Rückfrage verschwindet", async () => {

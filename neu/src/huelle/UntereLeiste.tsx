@@ -45,9 +45,13 @@ export function UntereLeiste({ aktiv, aufBereich }: { aktiv: Bereich; aufBereich
   const gewechselt = useRef(false);
   const alle = BLOECKE.flat().filter((e) => !(ohneKlausur && e.id === "unterricht"));
   const haupt = HAUPT.map((id) => alle.find((e) => e.id === id)).filter((e): e is Eintrag => !!e);
-  const rest = alle.filter((e) => !HAUPT.includes(e.id));
+  /* HA1: „Suche“ zuerst – sie führt in alle übrigen Bereiche und stand in der dritten Zeile (Fund SN1). */
+  const uebrig = alle.filter((e) => !HAUPT.includes(e.id));
+  const rest = [...uebrig.filter((e) => e.id === "suche"), ...uebrig.filter((e) => e.id !== "suche")];
   const imRest = !HAUPT.includes(aktiv);
-  const geh = (b: Bereich) => { gewechselt.current = offen; setOffen(false); aufBereich(b); };
+  /* EA1: Derselbe Bereich nochmal ist kein Wechsel. Kurs, Kurzseiten und Spickzettel springen dabei selbst an ihr Ziel. */
+  const springt = (b: Bereich) => b === "kurs" || b === "kurz" || b === "spickzettel";
+  const geh = (b: Bereich) => { gewechselt.current = offen && (b !== aktiv || springt(b)); setOffen(false); aufBereich(b); };
   return (
     <nav aria-label="Bereiche"
          className="grid grid-cols-5 border-t bg-sidebar pb-[env(safe-area-inset-bottom)]">

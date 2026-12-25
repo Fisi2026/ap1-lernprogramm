@@ -1,47 +1,32 @@
-# Agent-Vorlage: Fragen-Batch erstellen (für Haiku/Sonnet-Subagenten)
+# Agent-Vorlage: neue Fragen schreiben
 
-Der Hauptprompt an den Agenten lautet nur noch:
-> Lies /tmp/prompts/fragen_batch.md und erstelle danach: [ANZAHL] Fragen vom Typ [TYP]
-> zu [MODUL/THEMEN], IDs ab [ID-START], Ausgabe nach /tmp/[DATEI].json.
-(Vorher nach /tmp kopieren: prompts/fragen_batch.md, ARCHITECTURE.md, eine Beispiel-Pooldatei,
-logik.js, fragen.js UND tools/ – sonst scheitert die Selbstvalidierung in Regel 8.)
+Auftrag an den Agenten:
+> Lies `prompts/fragen_batch.md` und schreibe danach [ANZAHL] Fragen vom Typ [TYP] zu [THEMA], IDs ab [ID], Prüfungsteil [AP1/AP2], als Array nach [DATEI].json.
 
-## Regeln (gelten immer)
-1. Firmenkontext: Rhaus-Metall-GmbH (mittelständischer Metallbau, eigene IT). Szenarien dort ansiedeln,
-   wo es passt; keine erfundenen Produkte/Personen nötig.
-2. Schema: exakt wie die Beispiel-Pooldatei in /tmp bzw. Abschnitt „Fragen-Schema" in
-   /tmp/ARCHITECTURE.md. Pflicht: id, pruefungsteil, modul, thema, typ, schwierigkeit,
-   frage, erklaerungKurz, erklaerungLang, verweis + typspezifische Felder.
-3. thema MUSS kanonisch sein (Liste = Keys von L.THEMA_RELEVANZ in /tmp/logik.js).
-4. pruefungsteil-Regel: IP-Subnetting-RECHNUNGEN, ER-Modell, M08-WiSo = "AP2"; alles andere "AP1".
-5. Niveau: IHK-AP1 (Fachinformatiker Teil 1). Eindeutig lösbar, keine Antwort-Leaks im Fragetext,
-   Distraktoren fachlich plausibel aber klar falsch.
-6. mc: genau 1 richtige (loesungIndex) + distraktorErklaerungen (Array == Optionenlänge, "" bei richtig).
-   mehrfach: loesungIndizes + distraktorErklaerungen. Rechenaufgaben: Werte selbst nachrechnen und
-   den Rechenweg in erklaerungLang zeigen.
-   ⚠️ mehrfach-GRENZEN (seit FB-R2b.3 von validate_batch.js HART geprüft, nicht mehr nur Bitte):
-   4–6 Optionen, 2–4 richtige, mindestens 1 Distraktor. Der leere String in distraktorErklaerungen
-   muss GENAU an den richtigen Optionen stehen – sonst erklärt die App eine richtige Antwort als
-   Fehler. Wenn ein Auftrag eine engere Vorgabe nennt (z. B. „2–3 richtige"), gilt die Vorgabe.
-11. ⚠️ **RECHTS- UND NORMFRAGEN: KEINE ZAHL, FRIST ODER SCHWELLE AUS DEM GEDÄCHTNIS.** Anlass
-   (2026-07-21): Ein Batch meldete „Unsicherheiten: keine" und enthielt vier belegbar falsche
-   Rechtsaussagen – erfundene Ausbildungsdauer, erfundene Bindung der Kündigungsfrist ans
-   Monatsende, Tarifbindung angeblich für alle Beschäftigten, Betriebsrat angeblich nicht ab fünf
-   Arbeitnehmern. Alle vier sahen plausibel aus. Regel: Entweder du kennst die Fundstelle sicher,
-   oder du formulierst die Frage so um, dass sie ohne die Zahl auskommt. Erfinde NICHTS.
-12. ⚠️ **KEINE ZWEI OPTIONEN, DIE SICH GEGENSEITIG AUSSCHLIESSEN UND BEIDE ALS FALSCH GELTEN.**
-   Im selben Batch waren „nach der Abnahme sind keine Mängel mehr reklamierbar" und „ein nicht
-   protokollierter Mangel kann später geltend gemacht werden" beide als falsch markiert – logisch
-   unmöglich. Lies deine Optionen am Ende paarweise gegen.
-13. ⚠️ **KEINE WERTAUSSAGEN ALS RICHTIG/FALSCH.** Formulierungen mit „ist ideal", „ist sinnvoll",
-   „lohnt sich" sind Meinungen und taugen weder als Lösung noch als Distraktor. Prüfbare Aussagen
-   verwenden.
-7. hotspot/beschriftung (SVG): viewBox setzen; Zonen-/Ziel-Koordinaten EXAKT == rect-Koordinaten;
-   bei hotspot GENAU eine Zone richtig:true; markierter Fehler wirklich falsch, ALLE anderen Werte korrekt.
-8. SELBSTVALIDIERUNG (Pflicht, Token-Sparregel 5): Nach dem Schreiben
-   `node /tmp/tools/validate_batch.js /tmp/[DATEI].json` ausführen (liegt in /tmp; prüft Schema via
-   L.validateFragen, ID-Duplikate gegen fragen.js, thema-Kanonik, Zonen==viewBox) und iterieren, bis 0 Fehler.
-9. Antwort an das Hauptmodell: NUR Anzahl, ID-Liste, Validierungsergebnis, offene Annahmen (max. 10 Zeilen).
+Gearbeitet wird im Repo, Fragen kommen in eine eigene Datei, nie direkt nach `pool/`. Braucht ein Agent Shell für die Selbstprüfung und hat keine, fährt die Leitung Schritt 5.
 
-## Was das Hauptmodell danach selbst prüft (nicht deine Aufgabe)
-Fachliche Einzelprüfung, Einpflege nach pool/, build_fragen.py, check.sh.
+## Vorgehen
+1. Lesen: `regeln/pool.md` Abschnitt 9 (Regeln und Fehler, die schon vorkamen), `SCHEMA.md` (Felder), der Kursabschnitt zum Thema.
+2. `node tools/pool_query.js suche <Motiv>`: Gibt es die Frage schon? Zwei vorhandene Fragen desselben Typs als Muster ansehen.
+3. Schreiben, Rechnungen mit einem Skript nachrechnen. Englische Texte wie deutsche prüfen; Zitate in der Erklärung stehen wörtlich im Text.
+4. Selbst gegenlesen: Frage ohne Lösung lösen, Optionen ohne Frage lesen, jede falsche Option einzeln als Aussage prüfen, Optionen paarweise auf Widerspruch.
+5. `node tools/fragenwerkstatt.js --batch [DATEI].json` (bei AP2 `--teil AP2`): kein FEHLER; zu jedem LESEN ein Satz, warum es bleibt.
+6. Antworten: Anzahl, IDs, Ergebnis der Prüfung, offene Annahmen, höchstens 10 Zeilen.
+
+## Regeln
+- **Firma:** eine zur Aufgabe passende, erfundene Firma mit Umlauten; keine echten Personen, Produkte nur, wenn sie der Stoff sind.
+- **Teil:** Was nicht zur AP1 gehört, steht in `SCHEMA.md` unter „AP1 oder AP2“. `wichtigkeit` {ap1, ap2, grund}: AP1-Fragen brauchen `ap1` ab 1 und im `grund` die Katalogstelle (Beginn „ZPA 2024: T1-“ und die Nummer, Muster in vorhandenen Fragen zum selben Stoff); ohne diese Stelle die Frage nicht schreiben, sondern melden. AP2-Fragen haben `ap1` 0.
+- **Wissenspunkt:** `wissenspunkt` {id, naehe}, die `id` aus `pool/wissenspunkte/`.
+- **Erklärung lang:** erste Zeile Kernsatz, dann mindestens zwei Zeilen mit „• “, letzte Zeile „Merke: …“, sonst nichts dazwischen.
+- **Thema:** ein Schlüssel von `THEMA_RELEVANZ` in `neu/src/kern/tabellen/gebiete.ts`; `gebiet` nach `THEMA_GEBIET` dort, nie raten.
+- **mc:** genau 4 Optionen, eine richtig, jede falsche mit Erklärung, `""` an der Stelle der richtigen. Längen: `regeln/pool.md` Abschnitt 3.
+- **mehrfach:** 4 bis 6 Optionen, 2 bis 4 richtige; möglichst nicht genau eine falsche von fünf; auch hier jede falsche mit Erklärung, `""` bei den richtigen.
+- **Offene Antwort:** immer `punkteliste`; drei richtige Antworten in eigenen Worten und zwei falsche durch die Bewertung schicken.
+- **Recht, Norm, Zahl, Frist, Version:** nie aus dem Gedächtnis. Fundstelle nachschlagen und nennen, sonst die Frage ohne die Zahl stellen. (21.07.2026: vier erfundene Rechtsaussagen in einem Stapel, gemeldet war „Unsicherheiten: keine“.)
+- **Keine zwei Optionen, die sich ausschließen und beide als falsch gelten.** Eine von beiden wäre dann richtig.
+- **Keine Meinung als richtig oder falsch** („ist ideal“, „lohnt sich“), nur prüfbare Aussagen.
+- **Bild:** Zonen genau auf den gezeichneten Kästen, für alle Kästen eine Zone, eine davon richtig; danach rendern und ansehen (`python3 tools/svg_bilder.py --id <ID>` nach dem Eintragen).
+- **Tipp** ab Stufe 3: Denkweg oder Formel, höchstens 160 Zeichen, nie die Lösung (die Werkstatt prüft ihn mit).
+
+## Danach macht die Leitung
+Ein zweiter Agent löst jede Frage, ohne Lösung und Erklärung zu sehen. Dann fachlich prüfen, als Textblock eintragen (`regeln/pool.md` Abschnitt 9), Suiten und `check.sh`.

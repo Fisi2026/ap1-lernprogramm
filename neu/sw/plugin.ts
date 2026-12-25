@@ -40,17 +40,21 @@ export function vorabListe(dateien: readonly string[]): string[] {
   return ["./", ...rest]
 }
 
-/** Stempel der VORAB-Liste (sortiert) – dieselbe Liste ergibt denselben Stempel. */
-export function stempelFuer(dateien: readonly string[]): string {
-  return createHash("sha256").update(vorabListe(dateien).join("\n")).digest("hex").slice(0, 8)
+/** Stempel der VORAB-Liste (sortiert) – dieselbe Liste ergibt denselben Stempel.
+    KE2 (EA2): `inhalte` = was keine Pruefsumme im Namen traegt (Startseite, Manifest, Symbole, Koepfe). Ohne sie blieb `app-sw.js` gleich,
+    wenn sich nur die Startseite oder die CSP aenderte, und Geraete behielten die alte Huelle. */
+export function stempelFuer(dateien: readonly string[], inhalte: ReadonlyArray<string | Uint8Array> = []): string {
+  const h = createHash("sha256").update(vorabListe(dateien).join("\n"))
+  for (const i of inhalte) h.update("\n").update(createHash("sha256").update(i).digest("hex"))
+  return h.digest("hex").slice(0, 8)
 }
 
-export function swQuelltext(vorlage: string, version: string, dateien: readonly string[]): string {
+export function swQuelltext(vorlage: string, version: string, dateien: readonly string[], inhalte: ReadonlyArray<string | Uint8Array> = []): string {
   if (!vorlage.includes('"__CACHE__"') || !vorlage.includes("__DATEIEN__")) {
     throw new Error("sw/vorlage.js: Platzhalter __CACHE__ oder __DATEIEN__ fehlt")
   }
   return vorlage
-    .replace('"__CACHE__"', JSON.stringify(cacheName(version, stempelFuer(dateien))))
+    .replace('"__CACHE__"', JSON.stringify(cacheName(version, stempelFuer(dateien, inhalte))))
     .replace("__DATEIEN__", JSON.stringify(vorabListe(dateien), null, 2))
 }
 
@@ -93,6 +97,8 @@ export function sicherheitsKoepfe(): string {
     "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()",
     "  Cross-Origin-Opener-Policy: same-origin",
     "  Content-Security-Policy: " + CSP,
+    /* ⛔ A7 (23.12.2026): KEIN langes Cache-Control fuer /assets/*. Der Kopf gilt auch fuer 404 (mit `wrangler dev` gemessen): Fehlt
+       eine Datei nur waehrend eines Deploys, bliebe sie im Browser ein Jahr lang „nicht gefunden“. */
     /* N46-10 (A75, 04.12.2026): Zeichensatz auch im Kopf, nicht nur per <meta> (ASVS 4.1.1). */
     "/",
     "  Content-Type: text/html; charset=utf-8",
@@ -146,7 +152,10 @@ export function serviceWorker(wurzel: string, version: string, orte: SwOrte): Pl
       if (!dateien.includes("index.html")) throw new Error("sw: index.html fehlt im Buendel")
       if (!dateien.some((d) => /pooldaten-.*\.js$/.test(d))) throw new Error("sw: Pool-Chunk fehlt im Buendel")
       const vorlage = fs.readFileSync(orte.vorlage, "utf8")
-      this.emitFile({ type: "asset", fileName: APP_SW, source: swQuelltext(vorlage, version, [...new Set(dateien)]) })
+      const start = buendel["index.html"]
+      if (start?.type !== "asset") throw new Error("sw: index.html ohne Inhalt im Buendel")
+      const inhalte = [start.source, manifestText(), sicherheitsKoepfe(), ...ICONS.map((d) => fs.readFileSync(path.join(wurzel, d)))]
+      this.emitFile({ type: "asset", fileName: APP_SW, source: swQuelltext(vorlage, version, [...new Set(dateien)], inhalte) })
     } },
   }
 }

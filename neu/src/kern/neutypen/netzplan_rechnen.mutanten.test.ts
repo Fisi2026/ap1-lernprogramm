@@ -7,9 +7,9 @@ import {
 /* A166: `netzplan_rechnen.ts` mit werfender Rechnung. ⛔ HIER laden, nicht im Test: sonst laufen alle nachgeladenen Module IN einem
    Test, und Stryker zaehlt ihre statischen Mutanten als „ueberlebt“ statt „ignoriert“ (`vitest.stryker.config.ts`). */
 vi.resetModules();
-vi.doMock("../generatoren.ts", () => ({ netzplanBerechne: () => { throw new Error("kaputt"); } }));
+vi.doMock("../terminplan.ts", () => ({ netzplanBerechne: () => { throw new Error("kaputt"); } }));
 const kaputt = await import("./netzplan_rechnen.ts");
-vi.doUnmock("../generatoren.ts");
+vi.doUnmock("../terminplan.ts");
 vi.resetModules();
 
 const v = (id: string, dauer: number, ...vorgaenger: string[]) => ({ id, dauer, vorgaenger });

@@ -22,8 +22,12 @@ interface KantenArt {
   kard: boolean;
   /** So heisst die Kardinalitaet hier (Klasse: Multiplizitaet). Vorgabe „Kardinalität“. */
   kardTitel?: string;
+  /** UML-Schreibweise: „*“ heisst dasselbe wie „0..*“. */
+  umlKard?: boolean;
   /** So heisst der Name der Kante hier (Aktivitaet: Bedingung). Vorgabe „Name der Verbindung“. */
   nameTitel?: string;
+  /** Hinweis unter der Zeile, wenn „von“ und „nach“ eine feste Bedeutung haben. */
+  richtung?: string;
   /** Welche Knotenarten sie verbindet: [von, nach]. Ungerichtete Kanten nennen beide Reihenfolgen. */
   erlaubt: ReadonlyArray<readonly [string, string]>;
 }
@@ -51,7 +55,7 @@ const AKTIVITAET_KNOTEN = new Map<string, KnotenArt>([
 const AKTIVITAET_FLUSS = [...AKTIVITAET_KNOTEN.keys()].flatMap((von) => [...AKTIVITAET_KNOTEN.keys()]
   .filter((nach) => von !== "ende" && von !== "ablaufende" && nach !== "start").map((nach) => [von, nach] as const));
 
-const KLASSE_BEZIEHUNG = { gerichtet: true, kard: true, kardTitel: "Multiplizität", erlaubt: [["klasse", "klasse"]] } as const;
+const KLASSE_BEZIEHUNG = { gerichtet: true, kard: true, kardTitel: "Multiplizität", umlKard: true, erlaubt: [["klasse", "klasse"]] } as const;
 
 const PALETTEN: ReadonlyMap<unknown, Palette> = new Map<unknown, Palette>([
   ["er", {
@@ -90,10 +94,10 @@ const PALETTEN: ReadonlyMap<unknown, Palette> = new Map<unknown, Palette>([
     kanten: new Map([
       ["assoziation", { ...KLASSE_BEZIEHUNG, titel: "Assoziation", gerichtet: false }],
       /* von = das Teil, nach = das Ganze (dort sitzt die Raute). */
-      ["aggregation", { ...KLASSE_BEZIEHUNG, titel: "Aggregation" }],
-      ["komposition", { ...KLASSE_BEZIEHUNG, titel: "Komposition" }],
+      ["aggregation", { ...KLASSE_BEZIEHUNG, titel: "Aggregation", richtung: "von = Teil, nach = Ganzes (Raute)" }],
+      ["komposition", { ...KLASSE_BEZIEHUNG, titel: "Komposition", richtung: "von = Teil, nach = Ganzes (Raute)" }],
       /* von = die Unterklasse, nach = die Oberklasse (Pfeil mit Dreieck). */
-      ["vererbung", { titel: "Vererbung", gerichtet: true, kard: false, erlaubt: [["klasse", "klasse"]] }],
+      ["vererbung", { titel: "Vererbung", gerichtet: true, kard: false, richtung: "von = Unterklasse, nach = Oberklasse (Pfeil)", erlaubt: [["klasse", "klasse"]] }],
     ]),
   }],
 ]);

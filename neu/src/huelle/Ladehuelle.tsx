@@ -18,7 +18,7 @@ export function PoolWartet({ status, nochmal }: { status: Exclude<PoolStatus, "d
   );
 }
 
-/** N38 P3: solange der Chunk eines faulen Schirms laedt (`huelle/faulschirme.tsx`). */
+/** N38 P3: solange der Chunk eines faulen Schirms laedt (`huelle/faulschirme.ts`). */
 export function SchirmLaedt() {
   return (
     <div className="grid min-h-0 place-items-center p-10 text-sm text-muted-foreground">

@@ -7,7 +7,8 @@
    Treffer = alle `begriffe` (Regel von `gradeTeilpunkte`, `begriffe.ts`). Jedes Element ist unsicher, sobald eine
    Nennung nicht leer ist; sonst sicher ✗ (Abschnitt 14 Nr. 9).
    ============================================================================ */
-import { istObjekt, istText, istZahl } from "../pruefe.ts";
+import { istGanz, istGefuellt, istObjekt, istText, istZahl, texteAus } from "../pruefe.ts";
+import { istWortsalat } from "../wortsalat.ts";
 import { istBegriffe, trifftBegriffe, type Begriffe } from "./begriffe.ts";
 import type { ElementUrteil, Need } from "./vertrag.ts";
 
@@ -27,12 +28,12 @@ function kernpunkte(liste: unknown): Kernpunkt[] {
 /** `nennungen` der Liste, wenn gueltig gesetzt – sonst `undefined` (freier Text). */
 function anzahl(liste: unknown): number | undefined {
   const n = istObjekt(liste) ? liste.nennungen : undefined;
-  return istZahl(n) && Number.isInteger(n) && n >= 1 ? n : undefined;
+  return istGanz(n) && n >= 1 ? n : undefined;
 }
 /** Das Muster der Verneinungsregel: Musterloesung UND die Kernpunkt-Texte (sie sind Musternennungen). So rechnen Bewerter
     und Pruefer gleich – sonst traefe ein verneint formulierter Kernpunkt („kein Datenverlust“) im Pruefer, im Bewerter nicht. */
 const musterAus = (muster: unknown, texte: readonly unknown[]): string =>
-  [istText(muster) ? muster : "", ...texte.filter((t) => istText(t))].join("\n");
+  [istText(muster) ? muster : "", ...texteAus(texte)].join("\n");
 
 /** Die punktstaerksten zuerst; bei Gleichstand bleibt die Reihenfolge der Liste. */
 const staerkste = (kp: readonly Kernpunkt[]): Kernpunkt[] => [...kp].sort((a, b) => b.punkte - a.punkte);
@@ -41,6 +42,31 @@ const staerkste = (kp: readonly Kernpunkt[]): Kernpunkt[] => [...kp].sort((a, b)
 function nennungenAus(eingabe: unknown): string[] {
   if (Array.isArray(eingabe)) return eingabe.map((x) => (istText(x) ? x : ""));
   return istText(eingabe) ? eingabe.split("\n") : [];
+}
+
+/** Einen laengeren Satz zitiert die App nicht: abgeschnitten koennte er das Gegenteil sagen. */
+const MAX_ZITAT = 300;
+/** Satzende = Satzzeichen, dann Leerraum und ein Grossbuchstabe. Kein Ende: nach Ziffer oder Einzelbuchstabe („10. Mai“, „z. B.“) und nach
+    diesen Abkuerzungen. Eine Zeile trennt nur vor einem Aufzaehlungszeichen. Im Zweifel bleibt zusammen, was zusammengehoert. */
+const ABKUERZUNG = /(?:^|[\s(])(?:\p{L}|\d+|abs|allg|art|bspw|bzgl|bzw|ca|dt|engl|etc|evtl|gem|ggf|ggfs|inkl|insb|lt|max|min|mind|mio|mrd|mtl|nr|sog|std|tel|ugs|usw|vgl|zzgl)\.$/iu;
+function saetzeAus(text: string): string[] {
+  const aus: string[] = [];
+  for (const zeile of text.split(/\n(?=\s*(?:[-–•*]|\d+[.)])\s)/)) {
+    let satz = "";
+    for (const teil of zeile.split(/(?<=[.!?][)“"]?)\s+(?=[„"(]?\p{Lu})/u)) {
+      satz = satz === "" ? teil : `${satz} ${teil}`;
+      if (!ABKUERZUNG.test(satz)) { aus.push(satz); satz = ""; }
+    }
+    aus.push(satz);
+  }
+  return aus.map((s) => s.trim()).filter((s) => s !== "");
+}
+/** BR6 (22.12.2026): der eigene Satz, in dem die Begriffe stehen. Der Abgleich zaehlt Woerter; ob die Aussage stimmt (gemessen: 31 % der
+    falschen kommen durch), sieht nur der Lerner. Ein einziger Satz oder ueber Saetze verteilte Begriffe: keine Fundstelle. */
+function fundstelle(text: string, begriffe: Begriffe, muster: string): string | undefined {
+  const saetze = saetzeAus(text);
+  const satz = saetze.length > 1 ? saetze.find((s) => trifftBegriffe(s, begriffe, muster)) : undefined;
+  return satz === undefined || satz.length > MAX_ZITAT ? undefined : `gefunden in: „${satz}“`;
 }
 
 /** Hoechstgewichtige Zuordnung Nennung ↔ Kernpunkt. Kernpunkte nach Punkten absteigend, je einer ueber einen
@@ -72,11 +98,17 @@ export const PUNKTELISTE = {
     const alle = nennungenAus(eingabe);
     /* Mit `nennungen`: nur die ersten n Felder; ohne: der ganze Text ist EINE Nennung, die jeden Kernpunkt treffen darf. */
     const zaehlend = n === undefined ? [alle.join("\n")] : alle.slice(0, n);
-    const leer = zaehlend.every((t) => t.trim() === "");
+    const leer = !zaehlend.some(istGefuellt);
     if (leer) return kp.map((p) => ({ id: p.id, punkte: p.punkte, vorschlag: false, sicher: true }));
-    const treffer = kp.map((p) => zaehlend.map((t) => t.trim() !== "" && trifftBegriffe(t, p.begriffe, m)));
+    /* B3 (22.12.2026): eine Reihe Fachwoerter ohne Aussage trifft nichts. Sie bleibt unsicher: der Lerner darf anhaken. */
+    const treffer = kp.map((p) => zaehlend.map((t) => istGefuellt(t) && !istWortsalat(t) && trifftBegriffe(t, p.begriffe, m)));
     if (n === undefined) {
-      return kp.map((p, k) => ({ id: p.id, punkte: p.punkte, vorschlag: treffer[k]?.[0] === true, sicher: false }));
+      return kp.map((p, k) => {
+        const u: ElementUrteil = { id: p.id, punkte: p.punkte, vorschlag: treffer[k]?.[0] === true, sicher: false };
+        const grund = u.vorschlag ? fundstelle(zaehlend[0] ?? "", p.begriffe, m) : undefined;
+        if (grund !== undefined) u.grund = grund;
+        return u;
+      });
     }
     const reihenfolge = staerkste(kp).map((p) => kp.indexOf(p));
     const von = zuordnen(treffer, reihenfolge, zaehlend.length);
@@ -95,7 +127,7 @@ export const PUNKTELISTE = {
   /** Wie viele Kernpunkte hoechstens zaehlen: je AUSGEFUELLTER Nennung einer (4.1), ohne `nennungen` alle. */
   hoechstens(liste: unknown, eingabe: unknown): number {
     const n = anzahl(liste);
-    return n === undefined ? kernpunkte(liste).length : nennungenAus(eingabe).slice(0, n).filter((t) => t.trim() !== "").length;
+    return n === undefined ? kernpunkte(liste).length : nennungenAus(eingabe).slice(0, n).filter(istGefuellt).length;
   },
   /** Die Nennungen der Musterantwort: die Texte der n punktstaerksten Kernpunkte (ohne `nennungen`: aller). */
   loesung(liste: unknown): string[] {
@@ -119,16 +151,16 @@ export function pruefePunkteliste(liste: unknown, need: Need, muster?: unknown):
   const ids = punkte.map((p) => p.id);
   need("punkteliste.punkte (nicht leer)", punkte.length > 0);
   need("punkteliste.id (Text, eindeutig)", ids.every((id) => istText(id) && id !== "") && new Set(ids).size === ids.length);
-  need("punkteliste.text", punkte.every((p) => istText(p.text) && p.text.trim() !== ""));
+  need("punkteliste.text", punkte.every((p) => istGefuellt(p.text)));
   need("punkteliste.punkte (> 0, Vielfaches von 0,5)", punkte.every((p) => istHalbePunkte(p.punkte)));
   need("punkteliste.begriffe (nicht leer)", punkte.every((p) => istBegriffe(p.begriffe)));
   /* T1: der Text eines Kernpunkts ist seine Musternennung – er muss die eigenen Begriffe treffen, sonst erreicht die
      Musterantwort das Maximum nicht (wie `text` in `felder`). */
   const m = musterAus(muster, punkte.map((p) => p.text));
   need("punkteliste.text (trifft die eigenen begriffe)",
-    punkte.every((p) => !istText(p.text) || p.text.trim() === "" || !istBegriffe(p.begriffe) ||
+    punkte.every((p) => !istGefuellt(p.text) || !istBegriffe(p.begriffe) ||
       trifftBegriffe(p.text, p.begriffe, m)));
   const n = l.nennungen;
   need("punkteliste.nennungen (ganze Zahl ab 1, hoechstens die Zahl der Kernpunkte)",
-    n === undefined || (istZahl(n) && Number.isInteger(n) && n >= 1 && n <= punkte.length));
+    n === undefined || (istGanz(n) && n >= 1 && n <= punkte.length));
 }

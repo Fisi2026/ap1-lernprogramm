@@ -1,3 +1,4 @@
+button "Zum Inhalt springen"
 navigation "Bereiche"
   button "Startseite"
   button "Üben"
@@ -9,13 +10,22 @@ navigation "Bereiche"
   button "Rechen-Generator"
   button "Netzplan"
   button "Gantt"
+  button "Suche"
   button "Glossar"
   button "Spickzettel"
+  button "Kurzseiten"
   button "Kurs"
   button "Statistik"
   button "Einstellungen"
 main
   banner
     heading "Prüfungssimulation" [Ebene 1]
-  spinbutton "Aufgaben insgesamt"
+  spinbutton "Fragen insgesamt"
   button "Prüfung starten"
+  list
+    listitem
+      button "Übungsprüfung 1 starten"
+    listitem
+      button "Übungsprüfung 2 starten"
+    listitem
+      button "Übungsprüfung 3 starten"

@@ -18,7 +18,8 @@
 import { genNetzplan } from "./generatoren.ts";
 import type { Lernstand } from "./stand";
 import { jsonKopie } from "./kopie.ts";
-import { dayKey } from "./lernen.ts";
+import { zaehleAntwort, zaehleHeute } from "./zaehlen.ts";
+import { ohneTage } from "./zahlen.ts";
 
 export interface NetzplanVorgang {
   id: string;
@@ -66,7 +67,7 @@ export function neueAufgabe(): NetzplanAufgabe {
 const NACHKOMMA_NULLEN = /\.0+$/;
 
 export function normZahl(s: string | undefined): string {
-  return (s ?? "").trim().replace(",", ".").replace(NACHKOMMA_NULLEN, "");
+  return ohneTage((s ?? "").trim()).replace(",", ".").replace(NACHKOMMA_NULLEN, "");
 }
 
 export function istRichtig(v: NetzplanVorgang, feld: Feld, eingabe: string | undefined): boolean {
@@ -101,13 +102,8 @@ export function verbucheNetzplan(
   stand: Lernstand, quote: number, jetzt: number = Date.now(),
 ): Lernstand {
   const s = jsonKopie(stand);
-  const st = s.statistik;
-  const e = (st["GEN:netzplan"] ??= { richtig: 0, gesamt: 0 });
-  e.gesamt++;
-  if (quote >= BESTEHENSGRENZE) e.richtig++;
-  const tag = dayKey(jetzt);
-  const tage = s.dailyCounts;
-  tage[tag] = (tage[tag] ?? 0) + 1;
+  zaehleAntwort(s, "GEN:netzplan", quote >= BESTEHENSGRENZE);
+  zaehleHeute(s, jetzt);
   return s;
 }
 

@@ -21,16 +21,17 @@ const legeStand = (extra: Record<string, unknown> = {}) =>
 const nutzer = (zeit = false) =>
   userEvent.setup(zeit ? { delay: null, advanceTimers: vi.advanceTimersByTime } : { delay: null });
 const hat = (e: Element, k: string) => e.classList.contains(k);
-const nav = () => screen.getAllByRole("button", { name: /^Frage \d+$/ });
+/* EF1 (24.12.2026): der Name nennt jetzt auch den Zustand („Frage 3, beantwortet“). */
+const nav = () => screen.getAllByRole("button", { name: /^Frage \d+(,|$)/ });
 const frageZeile = () => screen.getByText(/^Frage \d+ \/ \d+$/).textContent;
 async function starte(n: ReturnType<typeof nutzer>, anzahl = "12") {
-  const feld = screen.getByLabelText("Aufgaben insgesamt");
+  const feld = screen.getByLabelText("Fragen insgesamt");
   await n.clear(feld);
   await n.type(feld, anzahl);
   await n.click(screen.getByRole("button", { name: "Prüfung starten" }));
 }
 
-beforeEach(() => { localStorage.clear(); legeStand(); });
+beforeEach(() => { localStorage.clear(); sessionStorage.clear(); legeStand(); });
 afterEach(() => { vi.useRealTimers(); cleanup(); });
 
 describe("Startschirm", () => {
@@ -152,6 +153,7 @@ describe("Lauf", () => {
     await starte(n);
     await screen.findByLabelText("Restzeit");
     await vi.advanceTimersByTimeAsync(59000);
+    await new Promise((r) => { setTimeout(r, 0); });   // React zeichnet den letzten Takt erst im naechsten Durchgang (setTimeout ist echt)
     expect(screen.getByLabelText("Restzeit").textContent).toBe("0:01");
     expect(screen.queryByText("Ergebnis je Aufgabe")).toBeNull();
     await vi.advanceTimersByTimeAsync(1000);
@@ -166,6 +168,7 @@ describe("Auswertung (nichts beantwortet)", () => {
     await starte(n);
     const anzahl = nav().length;
     await n.click(screen.getByRole("button", { name: "Abgeben" }));
+    await n.click(screen.getByRole("button", { name: "Jetzt abgeben" }));
     return { n, anzahl };
   }
 
@@ -197,12 +200,12 @@ describe("Auswertung (nichts beantwortet)", () => {
     }
   });
 
-  it("Ueberblick: jede Frage 'falsch' mit Nummer und Thema", async () => {
+  it("Ueberblick: jede Frage 'nicht beantwortet' (FB1, vorher 'falsch') mit Nummer und Thema", async () => {
     const { anzahl } = await gebeAb();
     const punkte = [...document.querySelectorAll('[data-slot="accordion-trigger"]')] as HTMLElement[];
     expect(punkte).toHaveLength(anzahl);
     punkte.forEach((p, i) => {
-      expect(p.textContent).toMatch(new RegExp(`^(falsch|offen – bewerten)Frage ${i + 1} — `));
+      expect(p.textContent).toMatch(new RegExp(`^(nicht beantwortet|offen – bewerten)Frage ${i + 1} — `));
       expect(p.querySelector('[data-slot="badge"]')!.getAttribute("data-variant")).toBe("destructive");
     });
   });
@@ -222,6 +225,7 @@ describe("Auswertung (nichts beantwortet)", () => {
     render(<Buehne pool={pool} />);
     await starte(n);
     await n.click(screen.getByRole("button", { name: "Abgeben" }));
+    await n.click(screen.getByRole("button", { name: "Jetzt abgeben" }));
     for (const t of [...document.querySelectorAll('[data-slot="accordion-trigger"]')]) await n.click(t);
     const inhalte = [...document.querySelectorAll('[data-slot="accordion-content"]')].filter((e) => (e.textContent ?? "").trim() !== "");
     const nachText = new Map(pool.map((f) => [f.frage as string, f]));
@@ -258,6 +262,7 @@ describe("Offene Aufgaben (Selbstbewertung)", () => {
     render(<Buehne pool={offenPool()} />);
     await starte(n);
     await n.click(screen.getByRole("button", { name: "Abgeben" }));
+    await n.click(screen.getByRole("button", { name: "Jetzt abgeben" }));
     expect(screen.getByText(/offene Aufgaben warten auf deine Selbstbewertung/)).toBeTruthy();
     expect(screen.getByText("Punkte (vorläufig)")).toBeTruthy();
     /* Zugprobe P3-Rest2: auch Note und „bestanden“ sind bis zur Selbstbewertung vorläufig. */

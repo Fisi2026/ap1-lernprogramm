@@ -4,14 +4,18 @@
    die Liste der Kategorien, nicht die der Aussagen — und Mehrfachnennung ist
    ausdruecklich erlaubt.
    N25 P3: die Auswahl ist shadcns NativeSelect (Grund wie in Dropdown.tsx). */
-import { useMemo } from "react";
+import { useId, useMemo } from "react";
 import { cn } from "cn";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
+import { FalschMarke } from "./FalschMarke";
 import type { EingabeProps } from "./vertrag";
 import { istText, istZahl, listeVon, tabelleVon } from "@/kern/pruefe";
 import { inReihenfolge } from "@/kern/anzeige";
 import { useMischer } from "./mischung";
 import { RichtigWaere } from "./RichtigWaere";
+import { mitStelle } from "./stelle";
+import { VolleWahl } from "./VolleWahl";
+import { wahlRaster } from "./wahlraster";
 
 const istPaar = (x: unknown): x is [string, string] =>
   Array.isArray(x) && x.length === 2 && istText(x[0]) && istText(x[1]);
@@ -20,7 +24,7 @@ export function Zuordnung({ frage, antwort, aufAntwort, gesperrt }: EingabeProps
   /* N32: useMemo, weil das Feld sonst bei jedem Zeichnen neu entsteht und das useMemo darunter
      wirkungslos machte (oxlint exhaustive-deps). */
   const paare = useMemo(
-    () => listeVon(frage.paare, istPaar) ?? [],   // N38 Q1: gemessen – alle 104 Zuordnungen im Bestand bestehen
+    () => listeVon(frage.paare, istPaar) ?? [],   // N38 Q1: gemessen – alle Zuordnungen im Bestand bestehen
     [frage.paare],
   );
   const stand: Record<number, number> = tabelleVon(antwort, istZahl);   // N38 Q1: vorher behauptet
@@ -47,31 +51,32 @@ export function Zuordnung({ frage, antwort, aufAntwort, gesperrt }: EingabeProps
   const anzeigeFuer = (zeile: number) =>
     inReihenfolge(kategorien, mischer.reihenfolge(frage.id + ":kategorien:" + zeile, kategorien.length));
 
-  function setze(links: number, rechts: number | null) {
-    const neu = { ...stand };
-    if (rechts === null) delete neu[links];
-    else neu[links] = rechts;
-    aufAntwort(neu);
-  }
+  const basis = useId();
+  /* EA4-17: nach dem Text der Kategorie verglichen, wie `gradeZuordnung`. */
+  const falsch = (i: number) => gesperrt && paare[stand[i] ?? -1]?.[1] !== paare[i]?.[1];
+  const raster = wahlRaster(kategorien.map((k) => k.text));
 
   return (
-    <div className="flex flex-col gap-2.5">
+    <div className="flex flex-col gap-3.5">
       {paare.map(([links], i) => (
         // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
-        <div key={i} className="grid grid-cols-[minmax(0,1fr)_minmax(0,14rem)] items-center gap-3">
-          <span className="text-[0.9375rem] leading-snug">{links}</span>
+        <div key={i} className={raster}>
+          <span id={`${basis}-${i}`} className="text-[0.9375rem] leading-snug">{links}</span>
           <NativeSelect
             aria-label={`Zuordnung ${i + 1}`}
+            aria-describedby={cn(`${basis}-${i}`, falsch(i) && `${basis}-${i}-falsch`)}   /* EA4-21: der Name ist Vertrag */
             disabled={gesperrt}
             value={stand[i] ?? ""}
-            onChange={(e) => setze(i, e.target.value === "" ? null : Number(e.target.value))}
-            className={cn("w-full", stand[i] == null && "text-muted-foreground")}
+            onChange={(e) => aufAntwort(mitStelle(stand, i, e.target.value === "" ? undefined : Number(e.target.value)))}
+            className={cn("w-full", stand[i] == null && "text-muted-foreground", falsch(i) && "[&>select]:border-destructive")}
           >
             <NativeSelectOption value="">— zuordnen —</NativeSelectOption>
             {anzeigeFuer(i).map(({ wert: k }) => (
               <NativeSelectOption key={k.index} value={k.index}>{k.text}</NativeSelectOption>
             ))}
           </NativeSelect>
+          <VolleWahl text={kategorien.find((k) => k.index === stand[i])?.text} />
+          {falsch(i) && <FalschMarke id={`${basis}-${i}-falsch`} className="px-2.5 sm:col-start-[-2]" />}
         </div>
       ))}
       {/* N47 B: nach dem Pruefen die richtige Zuordnung je Aussage. */}

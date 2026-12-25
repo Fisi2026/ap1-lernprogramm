@@ -812,7 +812,7 @@ describe("Bildflaeche (Nachmessung)", () => {
     await userEvent.click(knoepfe[0]);
     const dialog = await screen.findByRole("dialog");
     expect(within(dialog).getAllByRole("button")).toHaveLength(1);
-    expect(within(dialog).queryByRole("button", { name: "Close" })).toBeNull();
+    expect(within(dialog).getAllByRole("button", { name: "Schließen" })).toHaveLength(1);
     const flaeche = dialog.querySelector("#kreis")!.closest("div") as HTMLElement;
     expect(flaeche.style.background).not.toBe("");
   });

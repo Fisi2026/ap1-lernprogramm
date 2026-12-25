@@ -17,6 +17,7 @@ import { altQuelle } from "../testhilfe/altquelle";
 import { FRAGEN } from "@/daten/laden";
 import * as rechen from "./rechenaufgabe.ts";
 import * as gen from "./generatoren.ts";
+import * as plan from "./terminplan.ts";
 
 const hier = path.dirname(fileURLToPath(import.meta.url));
 const WURZEL = path.resolve(hier, "../../..");
@@ -27,8 +28,10 @@ const QUELLEN: Array<[string, Lx]> = [
   ["referenz/logik.js", req(altQuelle(WURZEL, "logik.js")) as Lx],
 ];
 const RECHEN = ["FORMEL_TOKEN", "evalFormel", "zieheWert", "tausender", "formatZahl", "fuelleText", "rechneAufgabe", "loesungsSchreibweisen", "instanziiere"];
-const GEN = ["genUebertragung", "genRaid", "genSubnetting", "netzplanBerechne", "genNetzplan", "ganttBerechne", "genGantt", "zahlNach",
+const GEN = ["genUebertragung", "genRaid", "genSubnetting", "genNetzplan", "genGantt", "zahlNach",
   "genZahlensysteme", "genDatenmengen", "GENERATOREN"];
+/** Seit CK1 (23.12.2026) in `terminplan.ts`. */
+const PLAN = ["netzplanBerechne", "ganttBerechne"];
 const GEN_FN = ["genUebertragung", "genRaid", "genSubnetting", "genNetzplan", "genGantt", "genZahlensysteme", "genDatenmengen"];
 /** K3 (24.11.2026): Exporte, die es nur in der neuen App gibt – ohne Gegenstueck in logik.js (eigene Tests in generatoren.k3.test.ts). */
 const NEU_K3 = ["genRaidK3", "genUsv", "genDhcpBereich", "genNetzteil", "RAID_K3", "NETZTEIL_GROESSEN", "K3_ARTEN"];
@@ -43,7 +46,7 @@ function lauf(f: () => unknown): unknown {
   try { return { ok: f() }; } catch (e) { return { wirft: (e as Error).constructor.name + ": " + (e as Error).message }; }
 }
 const R = rechen as unknown as Record<string, Fn>;
-const G = gen as unknown as Record<string, Fn>;
+const G = { ...gen, ...plan } as unknown as Record<string, Fn>;
 const MIT_FORMEL = FRAGEN.filter((f) => Array.isArray((f as { schritte?: unknown }).schritte));
 const VERAENDERLICH = FRAGEN.filter((f) => (f as { variablen?: unknown }).variablen || (f as { varianten?: unknown }).varianten);
 const FORMELN = [...new Set(MIT_FORMEL.flatMap((f) => ((f as unknown as { schritte: Array<{ formel?: unknown }> }).schritte).map((s) => s.formel)).filter((x) => typeof x === "string"))] as string[];
@@ -53,6 +56,7 @@ const DEZ = [undefined, 0, 1, 2, 3, 6, 7, 2.7, "2", -1, null];
 it("die Exportmenge ist genau die gepruefte Liste", () => {
   expect(Object.keys(rechen).sort()).toEqual([...RECHEN].sort());
   expect(Object.keys(gen).sort()).toEqual([...GEN, ...NEU_K3].sort());
+  expect(Object.keys(plan).sort()).toEqual([...PLAN].sort());
   expect(MIT_FORMEL.length).toBeGreaterThan(20);
   expect(VERAENDERLICH.length).toBeGreaterThan(20);
   expect(FORMELN.length).toBeGreaterThan(40);
@@ -60,7 +64,7 @@ it("die Exportmenge ist genau die gepruefte Liste", () => {
 
 describe.each(QUELLEN)("gleich %s", (_name, L) => {
   it("jede Funktion hat ihr Gegenstueck in L, FORMEL_TOKEN ist dieselbe Regex", () => {
-    for (const n of [...RECHEN, ...GEN]) expect(L[n], n).toBeDefined();
+    for (const n of [...RECHEN, ...GEN, ...PLAN]) expect(L[n], n).toBeDefined();
     expect(String(rechen.FORMEL_TOKEN)).toBe(String(L.FORMEL_TOKEN));
   });
 

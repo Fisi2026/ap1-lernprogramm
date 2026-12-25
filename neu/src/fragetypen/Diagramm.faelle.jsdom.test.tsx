@@ -107,4 +107,15 @@ describe("Diagramm: Paletten (T8b)", () => {
     expect(screen.getByLabelText("Assoziation 1: Multiplizität bei „von“")).toBeTruthy();
     expect(letzte).toEqual({ werte: { knoten: [{ id: "n1", art: "klasse", name: "Fahrzeug", methoden: [{ name: "mietpreisBerechnen()" }] }], kanten: [] } });
   });
+  it("Klasse: bei Komposition und Vererbung steht, was „von“ und „nach“ bedeuten", async () => {
+    const n = userEvent.setup({ delay: null });
+    render(<Stand frage={UK!} />);
+    expect(screen.queryByText(/von = /)).toBeNull();
+    await n.type(screen.getByLabelText("Klasse 1: Name"), "Motor");
+    await n.selectOptions(screen.getByLabelText("Assoziation 1: von"), "Motor");
+    await n.selectOptions(screen.getByLabelText("Assoziation 1: Art"), "Komposition");
+    expect(screen.getByText("von = Teil, nach = Ganzes (Raute)")).toBeTruthy();
+    await n.selectOptions(screen.getByLabelText("Komposition 1: Art"), "Vererbung");
+    expect(screen.getByText("von = Unterklasse, nach = Oberklasse (Pfeil)")).toBeTruthy();
+  });
 });

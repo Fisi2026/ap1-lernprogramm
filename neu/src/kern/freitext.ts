@@ -11,7 +11,7 @@
       FB-R2a-Korrektur wurden ueber Wochen an echten Antworten gemessen. Deshalb gilt
       hier: **nichts verbessern, nichts aufraeumen, nichts vereinfachen.** Die
       Gleichheit mit dem Original wird von `freitext.gleichheit.test.ts` erzwungen —
-      ueber alle 123 Freitext-Fragen und beide Messgleise aus tools/mess_freitext.js.
+      ueber alle Freitext-Fragen und beide Messgleise aus tools/mess_freitext.js.
 
    ⚠️ `normText` HIER IST NICHT `L.normText`. Diese Fassung schreibt Umlaute aus
       (ae/oe/ue/ss), die in logik.js behaelt sie. Gleicher Name, anderes Verhalten —
@@ -20,6 +20,9 @@
 import { TIPP_MINLAENGE } from "./tabellen/konfig.ts";
 import { distanzEins } from "./bewertung.ts";
 import { SYN_MAP } from "./freitext-synonyme.ts";
+import { ohneUmlaute } from "./umlaute.ts";
+import { enthaeltTippfehler, istAnderesFachwort, istTippfehler, istVerneinungstippfehler, schreibregel } from "./tippfehler.ts";
+import { istWortsalat } from "./wortsalat.ts";
 
 /** Schwellen aus app_state.js APP_CONFIG. Gemessen, nicht gesetzt. */
 const TEILPUNKTE_RICHTIG = 0.65;
@@ -43,10 +46,10 @@ const STOPWORTE: Record<string, 1> = {
 /** Normalisierung inkl. Umlaut-/ss-Varianten: "Verschlüsselung" und "Verschluesselung"
     werden identisch behandelt. ⚠️ NICHT L.normText — siehe Kopf dieser Datei.
     @public – genutzt von tools/mess_freitext.js und tools/trennschaerfe.js ueber tools/kern.js (knip sieht tools/ nicht, N44 C2). */
+/** KZ3 (Z401): „Punkte × Gewichtung“ als „mal“ lesen, sonst traefe der Begriff auch „Punkte plus Gewichtung“. */
+const malWort = (s: string): string => (schreibregel.an ? s.replace(/(\p{L})(?:\s*×\s*|\s[·*]\s)(?=\p{L})/gu, "$1 mal ").replace(/lizens/g, "lizenz") : s);   // „Lizenskosten“ (Z409)
 export function normFreitext(s: unknown): string {
-  return String(s ?? "")
-    .toLowerCase()
-    .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+  return ohneUmlaute(malWort(String(s ?? "").toLowerCase()))
     .replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
 }
 
@@ -67,10 +70,27 @@ function tippbar(v: string, tol: Toleranz): boolean {
     die Vertraulichkeit ist egal" galt als richtig. Bewusst nur das EINE Wort davor. */
 const VERNEINUNG: Record<string, 1> = { kein:1, keine:1, keinen:1, keinem:1, keiner:1, keines:1, nicht:1, ohne:1 };
 
-/** Schalter: aus waehrend der Kuer-Begriffe (siehe gradeTeilpunkte) und im Gleichheitstest gegen das Original.
-    @public – nur gradeTeilpunkte und freitext.gleichheit.test.ts rufen ihn (knip). */
+/** Schalter: aus in ohneVerneinung (Kuer-Begriffe, siehe gradeTeilpunkte) und im Gleichheitstest gegen das Original.
+    @public – nur ohneVerneinung und freitext.gleichheit.test.ts rufen ihn (knip). */
 let verneinungAn = true;
 export function schalteVerneinung(an: boolean): boolean { const vorher = verneinungAn; verneinungAn = an; return vorher; }
+
+/* Z480 (23.12.2026): Buchstabendreher, Fehler in Beugung und Zusammensetzung und in Wortgruppen kosten nichts mehr; echte andere
+   Woerter („Wartung“/„Warnung“) und verschriebene Verneinungen („nciht“) zaehlen dafuer nicht mehr mit. Regeln: `tippfehler.ts`.
+   Bewusste Abweichung vom Original, darum im Gleichheitstest AUS – wie die Verneinung.
+   Schalter: `schalteSchreibregel` in tippfehler.ts. */
+
+/** Fuehrt `f` ohne Verneinungsregel aus; der Schalter steht danach auch bei einem Fehler wieder wie vorher. */
+function ohneVerneinung<T>(f: () => T): T {
+  const vorher = schalteVerneinung(false);
+  try { return f(); } finally { schalteVerneinung(vorher); }
+}
+
+/** Der Text fuer den Vergleich, mit einer Trennmarke nach „nicht“ am Ende eines Satzes oder Teilsatzes: „Sonst klappt es nicht. Werkzeug
+    zahlt der Betrieb“ verneint das Werkzeug nicht (Z413). Nur „nicht“: in Stichworten wie „Zinsen: keine, Tilgung: keine“ gehoert „keine“ oft zum naechsten Wort. */
+function vergleichsText(s: string): string {
+  return " " + normFreitext(verneinungAn && schreibregel.an ? s.replace(/(\bnicht)[.,;!?]+(?=\s)/gi, "$1 xq") : s) + " ";
+}
 
 /** idx = Stelle des ersten Zeichens des Treffers in `text` (der mit einem Leerzeichen beginnt). */
 function unverneint(text: string, idx: number): boolean {
@@ -78,30 +98,69 @@ function unverneint(text: string, idx: number): boolean {
   const s = text.lastIndexOf(" ", idx);          /* Leerzeichen vor dem Wort, das den Treffer enthaelt */
   if (s <= 0) return true;
   const p = text.lastIndexOf(" ", s - 1);
-  return !VERNEINUNG[text.slice(p + 1, s)];
+  const davor = text.slice(p + 1, s);
+  return !VERNEINUNG[davor] && !(schreibregel.an && istVerneinungstippfehler(davor));
+}
+
+/** Steht an dieser Stelle ein Wort, das nur aehnlich beginnt oder endet („HTTP“ fuer „HTTPS“)? */
+function istAnderesWort(begriff: string, text: string, idx: number): boolean {
+  const ende = text.indexOf(" ", idx);
+  return istAnderesFachwort(begriff, text.slice(text.lastIndexOf(" ", idx) + 1, ende < 0 ? undefined : ende));
 }
 
 /** Kommt `nadel` irgendwo vor, ohne dass das Wort davor verneint? `versatz` = Zeichen der Nadel bis zum ersten Buchstaben. */
-function kommtVor(text: string, nadel: string, versatz: number): boolean {
+function kommtVor(text: string, nadel: string, versatz: number, begriff: string): boolean {
   for (let i = text.indexOf(nadel); i >= 0; i = text.indexOf(nadel, i + 1)) {
-    if (unverneint(text, i + versatz)) return true;
+    if (unverneint(text, i + versatz) && !(schreibregel.an && istAnderesWort(begriff, text, i + versatz))) return true;
   }
   return false;
 }
 
+/** Steht die Wortgruppe `v` da, mit hoechstens einem Schreibfehler je Wort? */
+function gruppeMitTippfehler(woerter: readonly string[], v: string, antTextNorm: string): boolean {
+  const soll = v.split(" ");
+  if (!soll.some((s) => s.length >= 5)) return false;
+  let pos = 0;
+  return woerter.some((w, i) => {
+    const hier = pos;
+    pos += w.length + 1;
+    return soll.every((s, k) => woerter[i + k] === s || istTippfehler(s, woerter[i + k] ?? "")) && unverneint(antTextNorm, hier);
+  });
+}
+
+/** Dieselbe Antwort wird gegen Hunderte Begriffe gelesen: nur einmal zerlegen. */
+let zerlegt: { text: string; woerter: string[] } = { text: "", woerter: [""] };
+function woerterVon(text: string): readonly string[] {
+  if (zerlegt.text !== text) zerlegt = { text, woerter: text.split(" ") };
+  return zerlegt.woerter;
+}
+
+function mitTippfehler(antTextNorm: string, v: string, tol: Toleranz): boolean {
+  if (!tol) return false;
+  const woerter = woerterVon(antTextNorm);
+  if (v.includes(" ")) return gruppeMitTippfehler(woerter, v, antTextNorm);
+  let pos = 0;
+  return woerter.some((w) => {
+    const hier = pos;
+    pos += w.length + 1;
+    return enthaeltTippfehler(v, w) && unverneint(antTextNorm, hier);
+  });
+}
+
 function variantenTreffer(antTextNorm: string, v: string, tol: Toleranz): boolean {
   if (!v) return false;
-  if (v.length <= KURZ_MAX) return kommtVor(antTextNorm, " " + v + " ", 1);
-  if (kommtVor(antTextNorm, v, 0)) return true;
+  if (v.length <= KURZ_MAX) return kommtVor(antTextNorm, " " + v + " ", 1, v);
+  if (kommtVor(antTextNorm, v, 0, v)) return true;
+  if (schreibregel.an && mitTippfehler(antTextNorm, v, tol)) return true;
   /* Flexions-/Schreibvarianten-Toleranz NUR bei Einwort-Varianten. Auf einer
      Mehrwort-Phrase wuerde der Stem den letzten Bestandteil abschneiden und genau
      die Unterscheidung tilgen, auf die es ankommt ("monitor b" -> "monito"). */
   if (v.indexOf(" ") >= 0) return false;
   const stem = v.slice(0, Math.max(4, v.length - 3));
-  if (stem.length >= 4 && kommtVor(antTextNorm, " " + stem, 1)) return true;
+  if (stem.length >= 4 && kommtVor(antTextNorm, " " + stem, 1, v)) return true;
   /* Der Stem faengt den Tippfehler am WORTENDE; die Distanz-1-Pruefung den am Anfang
      (gemeldeter Fall: "ufgabenanalyse"). */
-  if (!tippbar(v, tol)) return false;
+  if (schreibregel.an || !tippbar(v, tol)) return false;
   let pos = 0;
   for (const w of antTextNorm.split(" ")) {
     if (w.length >= 4 && distanzEins(v, w) && unverneint(antTextNorm, pos)) return true;
@@ -245,10 +304,7 @@ export interface Schluesselbegriffe {
    wird dann ohne Verneinungsregel gelesen. Je ALTERNATIVE entschieden (M08-325: „§ 1 HGB“ steht unverneint in der
    Musterloesung, „Istkaufmann“ nur verneint). Alles andere bleibt FT V1 („Keine Verschluesselung …“ zaehlt nicht). */
 function trefferOhneVerneinung(text: string, x: string, tol: Toleranz): boolean {
-  const v = schalteVerneinung(false);
-  const hit = begriffTreffer(text, x, tol);
-  schalteVerneinung(v);
-  return hit;
+  return ohneVerneinung(() => begriffTreffer(text, x, tol));
 }
 function pflichtPruefer(antTextNorm: string, muster: string, tol: Toleranz): (b: Begriff) => boolean {
   return (b) => {
@@ -274,7 +330,7 @@ export function gradeTeilpunkte(
   const sb = f.schluesselbegriffe ?? {};
   const pflicht = Array.isArray(sb.pflicht) ? sb.pflicht : [];
   const kuer = Array.isArray(sb.kuer) ? sb.kuer : [];
-  const antTextNorm = " " + normFreitext(antwort) + " ";
+  const antTextNorm = vergleichsText(String(antwort ?? ""));
   const tol = toleranzFreigabe(pflicht, kuer);
   /* A130 FT V1: die Verneinung gilt fuer PFLICHT-Begriffe. Kuer-Begriffe werden ohne sie gelesen: „ohne
      Kapitalbindung" ist dort oft die richtige Aussage (Musterloesungen M03-120, M07-302, M08-614 messen es). */
@@ -284,16 +340,15 @@ export function gradeTeilpunkte(
   const gefunden: string[] = [];
   const fehlendPflicht: string[] = [];
 
-  const pflichtTreffer = pflichtPruefer(antTextNorm, typeof f.musterloesung === "string" ? " " + normFreitext(f.musterloesung) + " " : "", tol);
+  const pflichtTreffer = pflichtPruefer(antTextNorm, typeof f.musterloesung === "string" ? vergleichsText(f.musterloesung) : "", tol);
   for (const b of pflicht) {
     if (pflichtTreffer(b)) { pTreffer++; gefunden.push(begriffLabel(b)); }
     else fehlendPflicht.push(begriffLabel(b));
   }
-  const vorher = schalteVerneinung(false);
-  for (const b of kuer) {
-    if (begriffErfuellt(antTextNorm, b, tol)) { kTreffer++; gefunden.push(begriffLabel(b)); }
+  for (const b of ohneVerneinung(() => kuer.filter((k) => begriffErfuellt(antTextNorm, k, tol)))) {
+    kTreffer++;
+    gefunden.push(begriffLabel(b));
   }
-  schalteVerneinung(vorher);
 
   const gesamtGewicht = 2 * pflicht.length + 1 * kuer.length;
   const trefferGewicht = 2 * pTreffer + 1 * kTreffer;
@@ -327,7 +382,8 @@ export function einschaetzen(
   antwort: unknown,
   f: { schluesselbegriffe?: Schluesselbegriffe; musterloesung?: unknown },
 ): AutoBefund | TeilpunkteBefund {
-  return f.schluesselbegriffe
-    ? gradeTeilpunkte(antwort, f)
-    : autoCheckText(antwort, f.musterloesung);
+  const befund = f.schluesselbegriffe ? gradeTeilpunkte(antwort, f) : autoCheckText(antwort, f.musterloesung);
+  /* B3 (22.12.2026): Fachwoerter ohne Aussage bekommen keinen Vorschlag. Nur hier, nicht in `gradeTeilpunkte` – die
+     bleibt der reine Begriffs-Abgleich (Gleichheitstest, Pruefer der Pool-Begriffe). */
+  return istWortsalat(antwort) ? { ...befund, stufe: "unklar" } : befund;
 }

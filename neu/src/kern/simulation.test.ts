@@ -267,12 +267,12 @@ describe("Das Verbuchen am Ende", () => {
 });
 
 /* N38 (30.09.2026): die Grenze `istSimKarte` – die Teilaufgaben der Faelle sind keine `Frage`
-   (kein `gebiet`), aber jede muss als Karte taugen. Bekannte Antwort: 9 Faelle, 45 Teile, alle bestehen. */
+   (kein `gebiet`), aber jede muss als Karte taugen. Bekannte Antwort: 15 Faelle, 75 Teile, alle bestehen. */
 describe("istSimKarte", () => {
   const teile = FAELLE.flatMap((f) => fallFuerSim([f], {})?.teile.map((t) => ({ t })) ?? []);
   it("alle Teilaufgaben aller Faelle bestehen (und keine traegt ein gebiet)", () => {
-    expect(FAELLE.length).toBe(9);
-    expect(teile.length).toBe(45);
+    expect(FAELLE.length).toBe(15);
+    expect(teile.length).toBe(75);
     expect(teile.filter(({ t }) => !istSimKarte(t)).map(({ t }) => t.id)).toEqual([]);
     expect(teile.filter(({ t }) => "gebiet" in t)).toEqual([]);
   });

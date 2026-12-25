@@ -93,8 +93,8 @@
     "typ": "mtf",
     "schwierigkeit": 2,
     "frage": "Bewerte die folgenden Aussagen zu DHCP und DNS jeweils als wahr oder falsch.",
-    "erklaerungKurz": "DHCP vergibt IP-Adresse, Subnetzmaske und Gateway; DNS löst Namen zu IP-Adressen auf (Port 53). Ein DHCP-Lease hat eine begrenzte Laufzeit und wird erneuert.",
-    "erklaerungLang": "Die drei richtigen Aussagen beschreiben Aufgabe und Port der beiden Dienste, die falsche behauptet ein unbefristetes Lease.\n• DHCP vergibt automatisch IP-Adresse, Subnetzmaske, Standardgateway und meist auch die DNS-Server. Ohne DHCP müsste jedes Gerät von Hand konfiguriert werden.\n• DNS löst Namen zu IP-Adressen auf – ohne diesen Dienst müsste man Adressen statt Namen eintippen. Standard-Port ist 53, für Anfragen üblicherweise über UDP, für Zonentransfers und große Antworten über TCP.\n• Ein DHCP-Lease ist immer BEFRISTET. Der Client erneuert es üblicherweise nach der Hälfte der Laufzeit (T1) und versucht es spätestens bei 87,5 Prozent bei einem beliebigen Server (T2). Der Grund: Adressen von Geräten, die das Netz verlassen haben, müssen zurück in den Pool.\n• Praktische Folge: Ein zu langes Lease lässt den Pool volllaufen, ein zu kurzes erzeugt unnötig viel Erneuerungsverkehr.\nMerke: DHCP verleiht Adressen auf Zeit, DNS übersetzt Namen – und 53 ist der Port, den man auswendig kennt.",
+    "erklaerungKurz": "DHCP vergibt IP-Adresse, Subnetzmaske und Gateway; DNS löst Namen zu IP-Adressen auf (Port 53). Ein DHCP-Lease hat in der Regel eine begrenzte Laufzeit und wird erneuert.",
+    "erklaerungLang": "Die drei richtigen Aussagen beschreiben Aufgabe und Port der beiden Dienste, die falsche behauptet ein unbefristetes Lease.\n• DHCP vergibt automatisch IP-Adresse, Subnetzmaske, Standardgateway und meist auch die DNS-Server. Ohne DHCP müsste jedes Gerät von Hand konfiguriert werden.\n• DNS löst Namen zu IP-Adressen auf – ohne diesen Dienst müsste man Adressen statt Namen eintippen. Standard-Port ist 53, für Anfragen üblicherweise über UDP, für Zonentransfers und große Antworten über TCP.\n• Ein DHCP-Lease ist in der Regel BEFRISTET, unbegrenzt nur, wenn der Administrator das ausdrücklich einstellt. Der Client erneuert es üblicherweise nach der Hälfte der Laufzeit (T1) und versucht es spätestens bei 87,5 Prozent bei einem beliebigen Server (T2). Der Grund: Adressen von Geräten, die das Netz verlassen haben, müssen zurück in den Pool.\n• Praktische Folge: Ein zu langes Lease lässt den Pool volllaufen, ein zu kurzes erzeugt unnötig viel Erneuerungsverkehr.\nMerke: DHCP verleiht Adressen auf Zeit, DNS übersetzt Namen – und 53 ist der Port, den man auswendig kennt.",
     "verweis": "Modul 04, Abschnitt 4.5: DHCP-DORA-Ablauf und Lease-Management",
     "aussagen": [
       {
@@ -106,7 +106,7 @@
         "wahr": true
       },
       {
-        "text": "Ein per DHCP vergebenes Lease ist zeitlich unbegrenzt gültig und muss nie erneuert werden.",
+        "text": "Jedes per DHCP vergebene Lease ist zeitlich unbegrenzt gültig und muss nie erneuert werden.",
         "wahr": false
       },
       {
@@ -137,9 +137,10 @@
     "typ": "mtf",
     "schwierigkeit": 3,
     "frage": "Bewerte die folgenden Aussagen zur Datenschutz-Grundverordnung (DSGVO) jeweils als wahr oder falsch.",
-    "erklaerungKurz": "Personenbezogen ist jede Information zu einer identifizierten oder identifizierbaren natürlichen Person (Art. 4 Nr. 1). Nach dem Marktortprinzip (Art. 3) gilt die DSGVO auch für Stellen außerhalb der EU, die EU-Betroffene verarbeiten. Auskunftsrecht (Art. 15) und Rechtsgrundlage (Art. 6) sind Pflicht.",
-    "erklaerungLang": "Drei Aussagen treffen zu, die falsche schränkt den Geltungsbereich zu Unrecht auf die EU ein.\n• Personenbezug (Art. 4 Nr. 1): Personenbezogen sind alle Informationen, die sich auf eine identifizierte oder identifizierbare natürliche Person beziehen – auch wenn die Person erst über Zusatzwissen bestimmbar ist (z. B. Kundennummer, IP-Adresse).\n• Marktortprinzip (Art. 3): Die DSGVO gilt auch für Verantwortliche OHNE Sitz in der EU, sobald sie Daten von Personen in der EU verarbeiten, um ihnen Waren oder Dienste anzubieten oder ihr Verhalten zu beobachten. Genau deshalb betrifft sie außereuropäische Anbieter.\n• Auskunftsrecht (Art. 15): Betroffene können erfahren, welche Daten zu ihnen gespeichert sind, woher sie kommen und an wen sie weitergegeben werden.\n• Rechtsgrundlage (Art. 6): Jede Verarbeitung braucht einen Erlaubnistatbestand – Einwilligung, Vertragserfüllung, rechtliche Verpflichtung, berechtigtes Interesse und weitere. Ohne Rechtsgrundlage ist die Verarbeitung verboten, auch wenn niemand widerspricht.\nMerke: Die DSGVO folgt dem Markt, nicht dem Firmensitz – und ohne Rechtsgrundlage geht gar nichts.",
+    "erklaerungKurz": "Personenbezogen ist jede Information zu einer identifizierten oder identifizierbaren natürlichen Person (Art. 4 Nr. 1). Nach dem Marktortprinzip (Art. 3) gilt die DSGVO auch für Stellen außerhalb der EU, wenn sie Personen in der EU Waren oder Dienste anbieten oder ihr Verhalten beobachten. Auskunftsrecht (Art. 15) und Rechtsgrundlage (Art. 6) sind Pflicht.",
+    "erklaerungLang": "Drei Aussagen treffen zu, die falsche schränkt den Geltungsbereich zu Unrecht auf die EU ein.\n• Personenbezug (Art. 4 Nr. 1): Personenbezogen sind alle Informationen, die sich auf eine identifizierte oder identifizierbare natürliche Person beziehen – auch wenn die Person erst über Zusatzwissen bestimmbar ist (z. B. Kundennummer, IP-Adresse).\n• Marktortprinzip (Art. 3): Die DSGVO gilt auch für Verantwortliche OHNE Sitz in der EU, sobald sie Daten von Personen in der EU verarbeiten, um ihnen Waren oder Dienste anzubieten oder ihr Verhalten zu beobachten. Genau deshalb betrifft sie außereuropäische Anbieter.\n• Auskunftsrecht (Art. 15): Betroffene können erfahren, welche Daten zu ihnen gespeichert sind, woher sie kommen und an wen sie weitergegeben werden.\n• Rechtsgrundlage (Art. 6): Jede Verarbeitung braucht einen Erlaubnistatbestand – Einwilligung, Vertragserfüllung, rechtliche Verpflichtung, berechtigtes Interesse und weitere. Ohne Rechtsgrundlage ist die Verarbeitung verboten, auch wenn niemand widerspricht.\nMerke: Die DSGVO gilt nach Firmensitz und nach Markt – und ohne Rechtsgrundlage geht gar nichts.",
     "verweis": "Modul 06, Abschnitt 6.1 – Datenschutzgesetze: DSGVO und BDSG",
+    "tipp": "Prüfe jede Aussage an den Grundlagen: Begriffsdefinition, räumlicher Geltungsbereich, Rechte Betroffener, Erlaubnis zur Verarbeitung.",
     "aussagen": [
       {
         "text": "Personenbezogen sind alle Informationen, die sich auf eine identifizierte oder identifizierbare natürliche Person beziehen.",
@@ -218,8 +219,9 @@
     "schwierigkeit": 3,
     "frage": "Bewerte die folgenden Aussagen zu Service-Level-Agreements (SLA) jeweils als wahr oder falsch.",
     "erklaerungKurz": "SLAs definieren messbare Kennzahlen (z. B. Verfügbarkeit, Reaktionszeit). 99,9 % erlaubt mehr Ausfallzeit pro Jahr als 99,99 %. Reaktions- und Wiederherstellungszeit sind verschieden, und das SLA ist Bestandteil des schriftlichen Vertrags.",
-    "erklaerungLang": "Zwei Aussagen treffen zu, zwei nicht – und die Verfügbarkeitsrechnung ist die, die in Prüfungen am häufigsten kippt.\n• Ein SLA hält MESSBARE Zusagen fest: Verfügbarkeit in Prozent, Reaktionszeit, Wiederherstellungszeit, Servicezeiten und die Folgen einer Verletzung. Unmessbare Formulierungen wie „schnellstmöglich“ sind kein Service Level.\n• Verfügbarkeit: 99,9 Prozent erlauben rund 8 Stunden 46 Minuten Ausfall pro Jahr, 99,99 Prozent nur etwa 53 Minuten. Je mehr Neunen, desto WENIGER Ausfallzeit – und desto teurer der Betrieb.\n• Reaktionszeit ist die Frist, bis der Dienstleister mit der Bearbeitung BEGINNT. Wiederherstellungszeit ist die Frist, bis die Störung BEHOBEN ist. Beide werden getrennt vereinbart, weil ein Dienstleister den Beginn zusagen kann, das Ende aber von der Ursache abhängt.\n• Ein SLA ist Vertragsbestandteil und gehört schriftlich in den Servicevertrag – sonst ist im Streitfall nichts nachweisbar.\nMerke: Mehr Neunen heißt weniger Ausfall, und Reaktion ist der Beginn, nicht das Ende.",
+    "erklaerungLang": "Zwei Aussagen treffen zu, zwei nicht – und die Verfügbarkeitsrechnung ist die, die in Prüfungen am häufigsten kippt.\n• Ein SLA hält MESSBARE Zusagen fest: Verfügbarkeit in Prozent, Reaktionszeit, Wiederherstellungszeit, Servicezeiten und die Folgen einer Verletzung. Unmessbare Formulierungen wie „schnellstmöglich“ sind kein Service Level.\n• Verfügbarkeit: 99,9 Prozent erlauben rund 8 Stunden 46 Minuten Ausfall pro Jahr, 99,99 Prozent nur etwa 53 Minuten. Je mehr Neunen, desto WENIGER Ausfallzeit – und desto teurer der Betrieb.\n• Reaktionszeit ist die Frist, bis der Dienstleister mit der Bearbeitung BEGINNT. Wiederherstellungszeit ist die Frist, bis die Störung BEHOBEN ist. Beide werden getrennt vereinbart, weil ein Dienstleister den Beginn zusagen kann, das Ende aber von der Ursache abhängt.\n• Ein SLA ist verbindlicher Vertragsbestandteil und gehört schriftlich in den Servicevertrag – sonst ist im Streitfall nichts nachweisbar.\nMerke: Mehr Neunen heißt weniger Ausfall, und Reaktion ist der Beginn, nicht das Ende.",
     "verweis": "Modul 07, Abschnitt 7.1 SLA & Servicevertrag",
+    "tipp": "Überlege, wozu Kunde und Dienstleister ein SLA brauchen und was jede genannte Größe misst. Rechne bei Prozenten mit dem Rest bis 100 %.",
     "aussagen": [
       {
         "text": "Ein SLA legt messbare Kennzahlen wie Verfügbarkeit oder Reaktionszeit fest.",
@@ -230,11 +232,11 @@
         "wahr": true
       },
       {
-        "text": "Reaktionszeit und Wiederherstellungszeit bezeichnen im SLA stets exakt denselben Zeitwert.",
+        "text": "Reaktionszeit und Wiederherstellungszeit bezeichnen im SLA denselben Zeitraum.",
         "wahr": false
       },
       {
-        "text": "SLAs werden ausschließlich mündlich vereinbart und sind nicht Bestandteil des schriftlichen Vertrags.",
+        "text": "Ein SLA ist eine unverbindliche Absichtserklärung und gehört nicht zum Servicevertrag.",
         "wahr": false
       }
     ]

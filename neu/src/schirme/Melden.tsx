@@ -15,7 +15,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Textarea } from "@/components/ui/textarea";
 import { MELDE_GRUENDE, meldungFuer, setzeMeldung, entferneMeldung } from "@/kern/markiert";
-import { vormerken, zuruecknehmen, versandstand, sendeAusstehende } from "@/kern/meldeversand";
+import { browserAblage, netz, vormerken, zuruecknehmen, versandstand, sendeAusstehende } from "@/kern/meldeversand";
 import type { Ablage, Sende } from "@/kern/meldeversand";
 import type { Lernstand } from "@/kern/stand";
 import type { StandHaken } from "@/huelle/useLernstand";
@@ -25,13 +25,14 @@ export interface MerkHaken {
   aendere: StandHaken["aendere"];
 }
 
+/** EF1: so viel nimmt der Server an (`GRENZEN.text` in `server/regeln.ts`); Laengeres wies er ab. */
+const MELDUNG_LAENGE = 1000;
+
 const VERSAND_TEXT = {
   gesendet: "an den Betreiber übermittelt",
   wartet: "wartet auf Verbindung – wird automatisch nachgeschickt",
   abgewiesen: "vom Server abgewiesen – bitte über den Export melden",
 } as const;
-
-const netz: Sende = (url, init) => fetch(url, init);
 
 /** Zustand und Versand einer Meldung; gezeichnet wird in `Melden`. */
 function useMeldung(id: string, merk: MerkHaken, ablage: Ablage, sende: Sende) {
@@ -47,6 +48,8 @@ function useMeldung(id: string, merk: MerkHaken, ablage: Ablage, sende: Sende) {
 
   function melde() {
     const datum = Date.now();
+    /* CR3: der zweite Klick eines Doppelklicks schickte dieselbe Meldung noch einmal. */
+    if (vorhanden && datum - vorhanden.datum < 2000 && vorhanden.grund === (grund || "Sonstiges") && vorhanden.text === text.trim()) return;
     merk.aendere((s) => setzeMeldung(s, id, grund, text, datum));
     vormerken(ablage, { frageId: id, grund: grund || "Sonstiges", text: text.trim(), datum });
     neuZeichnen((n) => n + 1);
@@ -92,7 +95,7 @@ function GrundWahl({ grund, setGrund }: { grund: string; setGrund: (g: string) =
   );
 }
 
-export function Melden({ id, merk, ablage = localStorage, sende = netz }: {
+export function Melden({ id, merk, ablage = browserAblage(), sende = netz }: {
   id: string;
   merk: MerkHaken;
   /** Für Tests austauschbar; in der App der Browser-Speicher und `fetch`. */
@@ -114,7 +117,7 @@ export function Melden({ id, merk, ablage = localStorage, sende = netz }: {
       <CollapsibleContent className="mt-2 flex flex-col gap-2">
         {vorhanden && <MeldeStatus vorhanden={vorhanden} versand={versand} />}
         <GrundWahl grund={grund} setGrund={setGrund} />
-        <Textarea aria-label="Details zur Meldung" placeholder="Details (optional) …" value={text}
+        <Textarea aria-label="Details zur Meldung" placeholder="Details (optional) …" maxLength={MELDUNG_LAENGE} value={text}
                   onChange={(e) => setText(e.target.value)} className="min-h-12" />
         <div className="flex gap-2">
           <Button size="sm" onClick={melde}>

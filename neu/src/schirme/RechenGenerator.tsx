@@ -3,30 +3,33 @@
 
    Beim Ueben streut die Ziehung jede vierte Runde eine Zufallsaufgabe ein — die
    Art wuerfelt sie. Hier WAEHLT der Lerner: eine Art anklicken, rechnen,
-   Loesungsweg lesen, naechste Aufgabe. Dieselben Generatoren aus `L.GENERATOREN`,
+   Loesungsweg lesen, naechste Aufgabe. Dieselben Generatoren (`kern/generatoren.ts`),
    dieselbe Pruefung mit `gradeLuecke`, dieselbe Karte.
 
    ⛔ GEBUCHT WIRD HIER ANDERS: nur die `GEN:`-Zeile und der Tageszaehler, kein
       Modul und kein Thema (`verbucheAufGeneratorschirm`, Herleitung dort). Wer
       sich die Art aussuchen darf, darf damit nicht seine Trefferquote faerben.
    ⚠️ `netzplan` fehlt in der Liste — genau wie in der alten App (`sGenerator`
-      filtert ihn heraus): die Aufgabe braucht ein eigenes Zeichenwerk. Die alte
-      App setzt daneben einen Knopf ins Netzplan-Training; der Bereich `netzplan`
-      ist im Neubau noch nicht gebaut und sagt das selbst, deshalb steht hier
-      kein Knopf, der ins Leere zeigt.
+      filtert ihn heraus): die Aufgabe braucht ein eigenes Zeichenwerk und
+      hat den eigenen Bereich `netzplan` (`Netzplan.tsx`).
    ============================================================================ */
 import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Generator } from "@/fragetypen/Generator";
 import { arten, artName, aufgabeDerArt, alleRichtig, verbucheAufGeneratorschirm } from "@/kern/generator";
 import type { Zufallsaufgabe } from "@/kern/generator";
 import type { StandHaken } from "@/huelle/useLernstand";
 import { pick } from "@/kern/zufall";
 import { istText, listeVon } from "@/kern/pruefe";
+import { Rechenkarte } from "./Rechenkarte";
 
-export function RechenGenerator({ lernstand }: { lernstand: StandHaken }) {
+export function RechenGenerator({ lernstand, zurAuswahl, zuEinstellungen }: {
+  lernstand: StandHaken;
+  /** FB1: der Weg aus dem leeren Schirm. */
+  zurAuswahl?: () => void;
+  zuEinstellungen?: () => void;
+}) {
   const moeglich = arten(lernstand.stand);
   const [aufgabe, setAufgabe] = useState<Zufallsaufgabe | null>(null);
   const [antwort, setAntwort] = useState<unknown>(undefined);
@@ -40,9 +43,6 @@ export function RechenGenerator({ lernstand }: { lernstand: StandHaken }) {
     setGeprueft(false);
   }
 
-  const eingaben = listeVon(antwort, istText) ?? [];
-  const etwasDa = eingaben.some((x) => (x ?? "").trim() !== "");
-
   /* ⛔ HIER STAND EINE SPERRE `if (geprueft) return`, UND SIE IST RAUS — gemessen,
      nicht vermutet: die Sabotage, die sie entfernt, liess **null** Tests fallen.
      Kein Pfad erreicht sie, denn nach dem Pruefen ist der Pruefknopf weg und an
@@ -55,7 +55,7 @@ export function RechenGenerator({ lernstand }: { lernstand: StandHaken }) {
   function pruefe() {
     if (!aufgabe) return;
     setGeprueft(true);
-    lernstand.aendere((s) => verbucheAufGeneratorschirm(s, aufgabe, alleRichtig(aufgabe, eingaben)));
+    lernstand.aendere((s) => verbucheAufGeneratorschirm(s, aufgabe, alleRichtig(aufgabe, listeVon(antwort, istText) ?? [])));
   }
 
   return (
@@ -65,7 +65,7 @@ export function RechenGenerator({ lernstand }: { lernstand: StandHaken }) {
           ein Vorleseprogramm sagen, welcher Knopf eine AUFGABENART ist. */}
       <fieldset aria-label="Aufgabenarten" className="min-w-0 flex flex-wrap items-center gap-2">
         {moeglich.map((a) => (
-          <Button key={a} variant="outline" size="sm" onClick={() => stelle(a)}>
+          <Button key={a} variant="outline" size="sm" className="h-auto min-h-7 max-w-full whitespace-normal" onClick={() => stelle(a)}>
             {artName(a)}
           </Button>
         ))}
@@ -83,73 +83,46 @@ export function RechenGenerator({ lernstand }: { lernstand: StandHaken }) {
         <Card className="grid place-items-center px-8 text-center text-sm text-muted-foreground">
           {moeglich.length
             ? "Wähle eine Aufgabenart — die Werte werden bei jedem Klick frisch gewürfelt."
-            : "Zu deiner Auswahl (Prüfungsteil, Gebiete) passt keine Aufgabenart. Ändere sie in den Einstellungen."}
+            : (
+              <div className="grid justify-items-center gap-3">
+                <p>Zu deiner Auswahl (Prüfungsteil, Gebiete) passt keine Aufgabenart. Ändere den Prüfungsteil in den Einstellungen oder die Gebiete auf der Startseite.</p>
+                <div className="flex flex-wrap justify-center gap-2">
+                  {zurAuswahl && <Button size="sm" variant="secondary" onClick={zurAuswahl}>Gebiete ändern</Button>}
+                  {zuEinstellungen && <Button size="sm" variant="outline" onClick={zuEinstellungen}>Prüfungsteil ändern</Button>}
+                </div>
+              </div>
+            )}
         </Card>
       ) : (
-        <AufgabenKarte
-          aufgabe={aufgabe} antwort={antwort} setAntwort={setAntwort} geprueft={geprueft}
-          etwasDa={etwasDa} pruefe={pruefe} stelle={stelle}
+        <Rechenkarte
+          aufgabe={aufgabe} antwort={antwort} aufAntwort={setAntwort} geprueft={geprueft} pruefe={pruefe}
+          kopf={<Aufgabenkopf aufgabe={aufgabe} />}
+          marken={<Badge className="font-normal">{artName(aufgabe.generatorArt)}</Badge>}
+          /* ⚠️ Dieselbe Zusage wie auf der Uebungskarte, und sie gilt hier
+             noch staerker: was hier gerechnet wird, faerbt keine Statistik. */
+          hinweis="Zählt für dein Tagesziel, aber nicht für die Trefferquote. Ins Fehler-Deck kommt die Aufgabe nie."
+          nachPruefen={
+            <div>
+              <Button size="sm" onClick={() => stelle(aufgabe.generatorArt)}>
+                Neue Aufgabe →
+              </Button>
+            </div>
+          }
         />
       )}
     </div>
   );
 }
 
-/** Die gestellte Aufgabe: Kopfzeile, Frage links, Eingabe und Knoepfe rechts. */
-function AufgabenKarte({
-  aufgabe, antwort, setAntwort, geprueft, etwasDa, pruefe, stelle,
-}: {
-  aufgabe: Zufallsaufgabe;
-  antwort: unknown;
-  setAntwort: (a: unknown) => void;
-  geprueft: boolean;
-  etwasDa: boolean;
-  pruefe: () => void;
-  stelle: (art: string) => void;
-}) {
+/** Die Kopfzeile: anders als beim Üben ohne Stufe und Kartennummer. */
+function Aufgabenkopf({ aufgabe }: { aufgabe: Zufallsaufgabe }) {
   return (
-    <Card className="grid min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-0 overflow-hidden py-0">
-      <div className="flex items-center justify-between gap-4 border-b px-5 py-3 text-[0.8125rem] text-muted-foreground">
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="font-mono text-foreground">{aufgabe.id}</span>
-          <span className="truncate">{aufgabe.thema}</span>
-        </div>
-        <Badge variant="secondary" className="font-normal">{aufgabe.modul}</Badge>
+    <div className="flex items-center justify-between gap-4 border-b px-5 py-3 text-[0.8125rem] text-muted-foreground">
+      <div className="flex min-w-0 items-center gap-3">
+        <span className="font-mono text-foreground">{aufgabe.id}</span>
+        <span className="truncate">{aufgabe.thema}</span>
       </div>
-
-      <div className="grid min-h-0 grid-cols-1 max-md:overflow-auto md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-        <div className="grid md:min-h-0 grid-rows-[auto_auto_auto] border-b p-6 md:grid-rows-[auto_minmax(0,1fr)_auto] md:overflow-auto md:border-r md:border-b-0">
-          <div className="mb-4 flex flex-wrap gap-1.5">
-            <Badge className="font-normal">{artName(aufgabe.generatorArt)}</Badge>
-          </div>
-          <p className="max-w-[62ch] text-[1.0625rem] leading-relaxed whitespace-pre-wrap">
-            {aufgabe.frage}
-          </p>
-          {/* ⚠️ Dieselbe Zusage wie auf der Uebungskarte, und sie gilt hier
-              noch staerker: was hier gerechnet wird, faerbt keine Statistik. */}
-          <div className="max-w-[56ch] border-t pt-3.5 text-[0.8125rem] leading-relaxed text-muted-foreground">
-            Zählt auf deinen Tagesstand, aber nicht auf die Trefferquote eines Moduls —
-            und nie ins Fehler-Deck.
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-4 p-6 md:min-h-0 md:overflow-auto">
-          <Generator frage={aufgabe} antwort={antwort} gesperrt={geprueft}
-                     aufAntwort={setAntwort} />
-          {geprueft ? (
-            <div>
-              <Button size="sm" onClick={() => stelle(aufgabe.generatorArt)}>
-                Neue Aufgabe →
-              </Button>
-            </div>
-          ) : (
-            <div className="flex flex-wrap items-center gap-2">
-              <Button disabled={!etwasDa} onClick={pruefe}>Lösung prüfen</Button>
-              <Button variant="secondary" onClick={pruefe}>Aufgeben</Button>
-            </div>
-          )}
-        </div>
-      </div>
-    </Card>
+      <Badge variant="secondary" className="font-normal">{aufgabe.modul}</Badge>
+    </div>
   );
 }

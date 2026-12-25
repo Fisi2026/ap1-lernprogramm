@@ -7,9 +7,9 @@
       Rechner noch nicht; er dient nur als Grundlinie fuer doc/raus (Klappe zu). */
 const { chromium } = require("playwright-core");
 const fs = require("fs"), path = require("path");
+const { STAENDE, neueSeite } = require("./seite.js");
 const ids = JSON.parse(fs.readFileSync(path.join(__dirname, "ids.json"), "utf8"));
 const AUS = path.join(__dirname, "../../_to_delete/helfer/sicht4");
-const STAENDE = { alt: "http://127.0.0.1:8766/v2/", neu: "http://127.0.0.1:8765/v2/" };
 const TYPEN = ["rechenassistent", "kalkulation"];
 
 (async () => {
@@ -18,12 +18,7 @@ const TYPEN = ["rechenassistent", "kalkulation"];
   const zeilen = [];
   for (const w of [1280, 390]) for (const typ of TYPEN) for (const [stand, url] of Object.entries(STAENDE)) {
     for (const auf of stand === "alt" ? [false] : [false, true]) {
-      const ctx = await b.newContext({ viewport: { width: w, height: 900 } });
-      const p = await ctx.newPage();
-      /** @type {string[]} */
-      const fehler = [];
-      p.on("console", (m) => { if (m.type() === "error") fehler.push(m.text().slice(0, 120)); });
-      p.on("pageerror", (e) => fehler.push("PAGEERROR " + String(e).slice(0, 120)));
+      const { ctx, p, fehler } = await neueSeite(b, w);
       await p.goto(url + "#frage=" + ids[typ], { waitUntil: "networkidle" });
       await p.waitForTimeout(400);
       if (auf) { try { await p.getByRole("button", { name: "Taschenrechner" }).click(); } catch (e) { fehler.push("KLICK " + /** @type {Error} */ (e).message.slice(0, 80)); } }

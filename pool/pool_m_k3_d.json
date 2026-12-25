@@ -14,6 +14,7 @@
     "thema": "Ticketsystem & Support-Level",
     "gebiet": "A5",
     "verweis": "Modul 01, Abschnitt 1.3 – Hardwarefehler im Support: Fehlerbilder und Ablauf",
+    "tipp": "Denke in der Reihenfolge eines Tickets: von der ersten Rückfrage bis zum letzten Eintrag. „Seit gestern“ ist ein wichtiger Hinweis.",
     "id": "M01-773",
     "typ": "erklaeren",
     "schwierigkeit": 3,
@@ -32,7 +33,27 @@
               "erfassen",
               "Stop-Code",
               "Fehlerbild",
-              "letzte Änderungen"
+              "letzte Änderungen",
+              "aufschreiben und nachfragen",
+              "Ticket erstellen",
+              "Ticket eröffnen",
+              "Ticket aufmachen",
+              "Störung aufnehmen",
+              "nehme auf",
+              "aufgenommen",
+              "nachfragen",
+              "erfragen",
+              "erfrage",
+              "seit wann",
+              "Fehlermeldung",
+              "Fehlercode",
+              "was geändert",
+              "was Neues installiert",
+              "was wurde verändert",
+              "Vorgang anlegen",
+              "ins Ticket",
+              "registrieren",
+              "Störung erfassen"
             ]
           ]
         },
@@ -47,7 +68,24 @@
               "Ereignisanzeige",
               "Dump",
               "Speicherabbild",
-              "Hypothese"
+              "Hypothese",
+              "Protokolle",
+              "Ereignisprotokoll",
+              "Ereignisprotokolle",
+              "Logs",
+              "Logdateien",
+              "Logfiles",
+              "Eventlog",
+              "Speicherabbilder",
+              "einzugrenzen",
+              "nachstellen",
+              "Hardware oder Software",
+              "Muster erkennen",
+              "Fehler grenze",
+              "Systemprotokoll",
+              "Stopcode",
+              "Minidump",
+              "Absturzberichte"
             ]
           ]
         },
@@ -62,7 +100,22 @@
               "Rollback",
               "SMART",
               "Arbeitsspeicher",
-              "RAM"
+              "RAM",
+              "Vermutungen",
+              "einzeln testen",
+              "eins nach dem anderen",
+              "nacheinander prüfen",
+              "ausprobieren",
+              "durchprobieren",
+              "Speichertest",
+              "Festplattentest",
+              "Festplatte prüfen",
+              "SSD prüfen",
+              "Temperatur",
+              "Ausschlussverfahren",
+              "durchtesten",
+              "ausschließen",
+              "nach der anderen"
             ]
           ]
         },
@@ -77,7 +130,28 @@
               "Funktionsprüfung",
               "getestet",
               "Lösung umsetzen",
-              "beseitigen"
+              "beseitigen",
+              "umsetzen",
+              "setze um",
+              "umgesetzt",
+              "behoben",
+              "behebe",
+              "repariert",
+              "reparieren",
+              "austauschen",
+              "Lösung testen",
+              "gemeinsam testen",
+              "läuft wieder",
+              "wieder läuft",
+              "stabil",
+              "ob es läuft",
+              "Nutzer bestätigt",
+              "bestätigt",
+              "Kollegen fragen",
+              "Nutzer fragen",
+              "Fehler weg",
+              "geht wieder",
+              "beobachten"
             ]
           ]
         },
@@ -92,7 +166,19 @@
               "Wissensdatenbank",
               "Ticket schließen",
               "schließen",
-              "festhalten"
+              "festhalten",
+              "aufschreiben was es war",
+              "Ticket zumachen",
+              "Ticket abschließen",
+              "Ticket abgeschlossen",
+              "Lösung aufschreiben",
+              "Ursache aufschreiben",
+              "Lösung eintragen",
+              "Lösung notieren",
+              "mache Ticket zu",
+              "Lösung auf",
+              "Ticket erledigt",
+              "Ticketabschluss"
             ]
           ]
         }
@@ -155,8 +241,8 @@
     "id": "M01-774",
     "typ": "erklaeren",
     "schwierigkeit": 2,
-    "frage": "Hollmann Gerätebau GmbH: Beim Einschalten von Arbeitsplatz-PCs treten unterschiedliche Fehler auf.\n(6 Punkte, je Fehlerbild und je Prüfmaßnahme 1 Punkt)\nNennen Sie drei typische Fehlerbilder beim Start eines PCs und je eine passende Prüfmaßnahme.",
-    "musterloesung": "Erwartete Aussagen (drei Paare):\n• Keine Reaktion (keine LED, kein Lüfter) → Stromversorgung prüfen: Kabel, Steckdose, Schalter, Netzteil testen oder tauschen.\n• Pieptöne und kein Bild, der POST (Power-On Self-Test) bricht ab → Piepcode im Mainboard-Handbuch nachschlagen; meist Arbeitsspeicher oder Grafik: RAM neu stecken, Riegel einzeln testen.\n• Meldung „No bootable device“ → Bootreihenfolge im UEFI prüfen, SMART-Werte des Datenträgers auslesen, Kabel/Steckplatz prüfen.\n• Bluescreen beim Start nach einem Treiber-Update → im abgesicherten Modus starten, Treiber zurücksetzen (Rollback), Stop-Code auswerten.\n• PC schaltet nach kurzer Zeit wieder ab → Überhitzung oder Netzteil: Temperaturen auslesen, Kühler und Lüfter reinigen, Netzteil prüfen.",
+    "frage": "Hollmann Gerätebau GmbH: Beim Einschalten von Arbeitsplatz-PCs treten unterschiedliche Fehler auf.\n(6 Punkte, je Fehlerbild mit passender Prüfmaßnahme 2 Punkte)\nNennen Sie drei typische Fehlerbilder beim Start eines PCs und je eine passende Prüfmaßnahme.",
+    "musterloesung": "Erwartete Aussagen (drei Paare):\n• Keine Reaktion (keine LED, kein Lüfter) → Stromversorgung prüfen: Kabel, Steckdose, Schalter, Netzteil testen oder tauschen.\n• Pieptöne und kein Bild, der POST (Power-On Self-Test) bricht ab → Piepcode im Mainboard-Handbuch nachschlagen; meist Arbeitsspeicher oder Grafik: RAM neu stecken, Riegel einzeln testen.\n• Meldung „No bootable device“ → Bootreihenfolge im UEFI prüfen, SMART-Werte des Datenträgers auslesen, Kabel/Steckplatz prüfen.\n• Bluescreen beim Start nach einem Treiber-Update → im abgesicherten Modus starten, Treiber zurücksetzen (Rollback), Stop-Code auswerten.\n• PC schaltet nach kurzer Zeit wieder ab → Überhitzung oder Netzteil: Temperaturen auslesen, Kühler und Lüfter reinigen, Netzteil prüfen.\n• Uhrzeit falsch oder BIOS-Einstellungen nach jedem Ausschalten weg → BIOS-Batterie (CMOS-Batterie) tauschen.",
     "punkteliste": {
       "nennungen": 3,
       "punkte": [
@@ -171,13 +257,40 @@
               "keine LED",
               "geht nicht an",
               "startet nicht",
-              "tot"
+              "tot",
+              "tut sich nichts",
+              "tut sich nix",
+              "tut sich gar nichts",
+              "tut sich gar nix",
+              "passiert nichts",
+              "passiert gar nichts",
+              "nichts passiert",
+              "bleibt aus",
+              "bleibt tot",
+              "geht gar nicht an",
+              "kein Strom",
+              "reagiert nicht",
+              "keine Lampe",
+              "kein Lebenszeichen",
+              "springt nicht an",
+              "lässt sich nicht einschalten",
+              "reagiert gar nicht",
+              "ohne Lebenszeichen",
+              "bleibt stumm"
             ],
             [
               "Netzteil",
               "Stromversorgung",
               "Kabel",
-              "Steckdose"
+              "Steckdose",
+              "Stromkabel",
+              "Stecker",
+              "Netzschalter",
+              "Strom ankommt",
+              "Strom prüfen",
+              "Strom da",
+              "Steckerleiste",
+              "Stromzufuhr"
             ]
           ]
         },
@@ -191,14 +304,44 @@
               "Pieptöne",
               "Piepcode",
               "POST",
-              "kein Bild"
+              "kein Bild",
+              "piept",
+              "piepen",
+              "piepst",
+              "Piepsen",
+              "Beep",
+              "Beepcode",
+              "Bildschirm schwarz",
+              "schwarzer Bildschirm",
+              "Monitor schwarz",
+              "bleibt schwarz",
+              "bleibt dunkel",
+              "kein Signal",
+              "zeigt nichts an",
+              "Signalton",
+              "Signaltöne",
+              "Black Screen",
+              "Blackscreen"
             ],
             [
               "RAM",
               "Arbeitsspeicher",
               "Handbuch",
               "neu stecken",
-              "Riegel"
+              "Riegel",
+              "Grafikkarte",
+              "Monitorkabel",
+              "Speicherriegel",
+              "Speichermodul",
+              "anderen Monitor",
+              "anderen Bildschirm",
+              "Monitor prüfen",
+              "Bildschirmkabel",
+              "Videokabel",
+              "Beepcode nachschlagen",
+              "Piepcode nachschlagen",
+              "nachschlagen",
+              "Grafik prüfen"
             ]
           ]
         },
@@ -212,15 +355,37 @@
               "Bootmedium",
               "kein Bootgerät",
               "bootet nicht",
-              "Betriebssystem nicht gefunden"
+              "Betriebssystem nicht gefunden",
+              "kein Betriebssystem",
+              "Betriebssystem fehlt",
+              "kein Betriebssystem gefunden",
+              "Operating System not found",
+              "findet keine Festplatte",
+              "Festplatte nicht erkannt",
+              "nicht erkannt",
+              "Windows startet nicht",
+              "fährt nicht hoch",
+              "Windows lädt nicht",
+              "boot device",
+              "kein Startlaufwerk",
+              "Betriebssystem nicht geladen"
             ],
             [
               "Bootreihenfolge",
               "UEFI",
               "BIOS",
               "SMART",
-              "Kabel",
-              "Datenträger"
+              "Datenträger",
+              "Festplatte prüfen",
+              "Festplatte",
+              "SSD",
+              "Laufwerk",
+              "Datenkabel",
+              "SATA",
+              "Kabel der Festplatte",
+              "Bootmenü",
+              "Startreihenfolge",
+              "USB-Stick"
             ]
           ]
         },
@@ -232,14 +397,37 @@
             [
               "Bluescreen",
               "BSOD",
-              "Absturz"
+              "Absturz",
+              "blauer Bildschirm",
+              "blauen Bildschirm",
+              "Stopfehler",
+              "stürzt ab",
+              "Windows hängt",
+              "startet immer wieder neu",
+              "Boot-Loop",
+              "Bootschleife",
+              "Endlosschleife"
             ],
             [
               "abgesicherter Modus",
               "abgesicherten Modus",
               "Treiber",
               "Rollback",
-              "Stop-Code"
+              "Stop-Code",
+              "Fehlercode",
+              "Safe Mode",
+              "Wiederherstellungspunkt",
+              "Systemwiederherstellung",
+              "letztes Update",
+              "Update deinstallieren",
+              "Startreparatur",
+              "Memtest",
+              "Speichertest",
+              "RAM testen",
+              "Minidump",
+              "Speicherabbild",
+              "Starthilfe",
+              "Dump"
             ]
           ]
         },
@@ -253,14 +441,54 @@
               "Überhitzung",
               "heiß",
               "schaltet sich aus",
-              "Abschaltung"
+              "Abschaltung",
+              "geht wieder aus",
+              "geht aus",
+              "von selbst aus",
+              "von alleine aus",
+              "schaltet sich wieder aus",
+              "schaltet sich kurz",
+              "schaltet sich ab",
+              "schaltet aus",
+              "zu warm",
+              "überhitzt",
+              "wird warm",
+              "fährt wieder herunter"
             ],
             [
               "Temperatur",
               "Lüfter",
               "Kühler",
               "reinigen",
-              "Netzteil"
+              "Netzteil",
+              "Kühlung",
+              "Staub",
+              "entstauben",
+              "Wärmeleitpaste",
+              "CPU-Kühler",
+              "säubern",
+              "sauber machen",
+              "CPU-Fan"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Uhrzeit falsch oder BIOS-Einstellungen weg, BIOS-Batterie tauschen",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Uhrzeit",
+              "Datum falsch",
+              "CMOS",
+              "BIOS-Einstellungen weg",
+              "BIOS-Einstellungen verloren",
+              "BIOS vergisst"
+            ],
+            [
+              "Batterie",
+              "Knopfzelle",
+              "CR2032"
             ]
           ]
         }
@@ -315,10 +543,10 @@
     "id": "M01-775",
     "typ": "zuordnung",
     "schwierigkeit": 2,
-    "frage": "Ordne jedem Fehlerbild die Baugruppe zu, die zuerst zu prüfen ist.",
+    "frage": "Ordne jedem Fehlerbild zu, was zuerst zu prüfen ist.",
     "paare": [
       [
-        "Piepcode laut Mainboard-Handbuch: Speicherfehler, kein Bild",
+        "Mehrere Pieptöne beim Start, kein Bild; gestern wurde ein weiterer Riegel eingesetzt",
         "Arbeitsspeicher (RAM)"
       ],
       [
@@ -342,8 +570,8 @@
         "Arbeitsspeicher (RAM)"
       ]
     ],
-    "erklaerungKurz": "Piepcode und Memtest-Fehler → RAM, SMART-Warnung → Datenträger, Abschalten unter Last → Kühlung, Bluescreen nach Update → Treiber, keine Reaktion → Netzteil.",
-    "erklaerungLang": "Jedes Fehlerbild hat einen typischen ersten Verdacht.\n• RAM: Speicher-Piepcode im POST, Fehler im Speichertest.\n• Datenträger: SMART-Warnungen wie neu zugewiesene Sektoren.\n• Kühlung: Abschalten unter Last, laute Lüfter.\n• Treiber: Bluescreen direkt nach einem Update; Netzteil: gar keine Reaktion.\nMerke: erst die wahrscheinlichste Baugruppe prüfen, dann die nächste."
+    "erklaerungKurz": "Pieptöne nach dem Einbau eines Riegels und Memtest-Fehler → RAM, SMART-Warnung → Datenträger, Abschalten unter Last → Kühlung, Bluescreen nach Update → Treiber, keine Reaktion → Netzteil.",
+    "erklaerungLang": "Jedes Fehlerbild hat einen typischen ersten Verdacht.\n• RAM: Pieptöne beim Selbsttest (POST) nach einem RAM-Einbau, Fehler im Speichertest.\n• Datenträger: SMART-Warnungen wie neu zugewiesene Sektoren.\n• Kühlung: Abschalten unter Last, laute Lüfter.\n• Treiber: Bluescreen direkt nach einem Update; Netzteil: gar keine Reaktion.\nMerke: erst die wahrscheinlichste Baugruppe prüfen, dann die nächste."
   },
   {
     "pruefungsteil": "AP1",
@@ -395,6 +623,7 @@
     "thema": "Ticketsystem & Support-Level",
     "gebiet": "A5",
     "verweis": "Modul 01, Abschnitt 1.3 – Hardwarefehler im Support: Fehlerbilder und Ablauf",
+    "tipp": "Was sagt eine steigende Zahl neu zugewiesener Sektoren über die SSD aus, und was kann deshalb nicht warten?",
     "id": "M01-777",
     "typ": "mc",
     "schwierigkeit": 3,
@@ -435,8 +664,8 @@
     "schwierigkeit": 2,
     "frage": "Ein Arbeitsplatzrechner stürzt unregelmäßig mit wechselnden Bluescreens ab – in unterschiedlichen Programmen und ohne erkennbaren Auslöser. Welche Prüfung liegt zuerst nahe?",
     "optionen": [
-      "Den Arbeitsspeicher mit einem Speichertest (z. B. Memtest86) über mehrere Durchläufe prüfen",
-      "Den Grafiktreiber vollständig deinstallieren und dauerhaft mit dem Standardtreiber weiterarbeiten",
+      "Den Arbeitsspeicher mit einem Speichertest wie Memtest86 über mehrere Durchläufe prüfen",
+      "Den Grafiktreiber deinstallieren und dauerhaft mit dem Standardtreiber (Windows) arbeiten",
       "Die Festplatte defragmentieren, weil fragmentierte Systemdateien wechselnde Stop-Codes auslösen",
       "Nur das Benutzerprofil neu anlegen, weil Hardwarefehler grundsätzlich keine Bluescreens auslösen"
     ],
@@ -471,7 +700,7 @@
     "frage": "Ein Messrechner in der staubigen Fertigungshalle der Hollmann Gerätebau GmbH schaltet sich unter Last ab, die Lüfter sind laut. Welche Maßnahmen sind sinnvoll? (Mehrere Antworten richtig)",
     "optionen": [
       "Temperaturen von CPU und Grafik mit einem Diagnosewerkzeug oder im UEFI auslesen",
-      "Lüfter und Kühlkörper reinigen (Strom getrennt, ESD-Schutz) und die Lüfter prüfen",
+      "Lüfter und Kühlkörper stromlos und mit ESD-Schutz reinigen und die Lüfter prüfen",
       "Ausgetrocknete Wärmeleitpaste zwischen CPU und Kühler erneuern",
       "Die Lüftersteuerung im UEFI auf den leisesten Modus stellen, damit die Lüfter länger halten",
       "Das Gehäuse dauerhaft offen betreiben, weil das die Kühlung immer verbessert"
@@ -506,15 +735,16 @@
     "thema": "Ticketsystem & Support-Level",
     "gebiet": "A5",
     "verweis": "Modul 01, Abschnitt 1.3 – Hardwarefehler im Support: Fehlerbilder und Ablauf",
+    "tipp": "Was hat sich geändert, kurz bevor der Fehler auftrat? Welche Maßnahme setzt genau dort an und ist leicht umkehrbar?",
     "id": "M01-780",
     "typ": "mc",
     "schwierigkeit": 3,
     "frage": "Seit einem Treiber-Update der Grafikkarte zeigt ein CAD-Arbeitsplatz beim Start einen Bluescreen. Welche Maßnahme ist zuerst sinnvoll?",
     "optionen": [
-      "Im abgesicherten Modus starten und den vorherigen Treiber wiederherstellen (Rollback)",
+      "Im abgesicherten Modus starten und den vorherigen Treiber per Rollback wiederherstellen",
       "Die Grafikkarte sofort tauschen, weil ein Bluescreen immer einen Hardwaredefekt bedeutet",
-      "Das UEFI auf Werkseinstellungen zurücksetzen, weil der Grafiktreiber dort gespeichert ist",
-      "Den Arbeitsspeicher aufrüsten, weil ein neuer Treiber grundsätzlich mehr RAM verbraucht"
+      "Das UEFI auf Standard (Werkseinstellung) zurücksetzen, weil der Grafiktreiber dort gespeichert ist",
+      "Den Arbeitsspeicher aufrüsten und dem neuen Treiber so mehr RAM zur Verfügung stellen"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -615,6 +845,7 @@
     "thema": "Ticketsystem & Support-Level",
     "gebiet": "A5",
     "verweis": "Modul 01, Abschnitt 1.3 – Hardwarefehler im Support: Fehlerbilder und Ablauf",
+    "tipp": "Reagieren und lösen sind zwei verschiedene Dinge. Was erwartet der Kunde am Ende der einen, was am Ende der anderen Frist?",
     "id": "M01-783",
     "typ": "mc",
     "schwierigkeit": 3,
@@ -653,7 +884,7 @@
     "id": "M01-784",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "An drei Mess-PCs der Fertigung fällt im Monat mehrfach dieselbe Netzwerkkarte aus; der Helpdesk startet die PCs jeweils neu, dann geht es wieder. Was ist richtig?",
+    "frage": "An drei Mess-PCs der Fertigung fällt im Monat mehrfach die Netzwerkkarte aus, in allen drei PCs steckt dasselbe Modell. Der Helpdesk startet die PCs jeweils neu, dann geht es wieder. Was ist richtig?",
     "optionen": [
       "Jeder Ausfall ist ein Incident; die gemeinsame Ursache wird als Problem untersucht und beseitigt",
       "Jeder Ausfall ist ein Problem; ein Incident entsteht erst dann, wenn die gemeinsame Ursache bekannt ist",
@@ -761,6 +992,7 @@
     "thema": "Ticketsystem & Support-Level",
     "gebiet": "A5",
     "verweis": "Modul 01, Abschnitt 1.3 – Hardwarefehler im Support: Fehlerbilder und Ablauf",
+    "tipp": "Überlege: Wie dringend ist der Fall, was gehört zur Aufgabe des 1st Level, und was sagt das Handbuch zu den Tönen?",
     "id": "M01-787",
     "typ": "szenario2",
     "schwierigkeit": 3,
@@ -768,16 +1000,16 @@
     "schritt1": {
       "frage": "Wie gehst du als 1st Level vor?",
       "optionen": [
-        "Ticket mit hoher Priorität anlegen, Piepcode festhalten und Standardprüfungen (Kabel, Monitor) machen",
-        "Ticket mit niedriger Priorität anlegen, weil nur ein einzelner PC in der Fertigung betroffen ist",
+        "Ticket mit hoher Priorität anlegen, Piepcode festhalten und Standardprüfungen an Kabel und Monitor machen",
+        "Ticket mit niedriger Priorität anlegen und den einzelnen PC beim nächsten Rundgang ansehen",
         "Sofort ein neues Mainboard bestellen, weil Pieptöne beim Start in jedem Fall ein defektes Mainboard bedeuten"
       ],
       "loesungIndex": 0
     },
     "schritt2": {
-      "frage": "Kabel und Monitor sind in Ordnung; das Mainboard-Handbuch nennt für drei kurze Töne einen Speicherfehler. Was folgt?",
+      "frage": "Das Mainboard-Handbuch nennt für drei kurze Töne einen Speicherfehler. Was folgt?",
       "optionen": [
-        "An den 2nd Level eskalieren: Arbeitsspeicher mit ESD-Schutz neu stecken, Riegel einzeln testen und tauschen",
+        "An den 2nd Level eskalieren, damit er die Speicherriegel mit ESD-Schutz neu steckt, einzeln testet und tauscht",
         "Das Mainboard sofort über den Hersteller tauschen lassen, weil drei Töne auf einen defekten Speichercontroller deuten",
         "Das Betriebssystem neu installieren, weil der Speicherfehler vom Betriebssystem verursacht wird"
       ],
@@ -806,6 +1038,7 @@
     "thema": "Ticketsystem & Support-Level",
     "gebiet": "A5",
     "verweis": "Modul 01, Abschnitt 1.3 – Hardwarefehler im Support: Fehlerbilder und Ablauf",
+    "tipp": "Was ist unersetzlich: das Gerät oder sein Inhalt? Denke daran auch, bevor etwas das Haus verlässt.",
     "id": "M01-788",
     "typ": "szenario2",
     "schwierigkeit": 3,
@@ -823,7 +1056,7 @@
       "frage": "Die defekte SSD soll zurück an den Händler. Was ist zu beachten?",
       "optionen": [
         "Als Gewährleistungs- oder Garantiefall abwickeln und Firmendaten vorher sicher löschen oder die SSD einbehalten",
-        "Ohne Rücksicht auf die Daten einsenden, weil defekte SSDs grundsätzlich nicht mehr auslesbar sind",
+        "Ohne Rücksicht auf die Daten einsenden; defekte SSDs sind grundsätzlich nicht mehr auslesbar",
         "Die SSD vor dem Einsenden mit einem Schnellformat leeren, weil das die Firmendaten sicher entfernt"
       ],
       "loesungIndex": 0
@@ -847,11 +1080,12 @@
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
     "verweis": "Modul 03, Abschnitt 3.3 – Hardwareplanung: SATA vs. NVMe, Engpässe, Netzteil",
+    "tipp": "Prüfe jede Komponente beider Systeme gegen jede Anforderung, erst danach den Preis. Begründe deine Wahl mit beidem.",
     "id": "M03-617",
     "typ": "erklaeren",
     "schwierigkeit": 3,
     "frage": "Aufgabe 4 – Hardwareplanung und Leistungsbewertung (12 Punkte)\nEin Unternehmen möchte einen neuen Arbeitsplatz für einen Mitarbeiter der CAD- und 3D-Konstruktionsabteilung beschaffen. Das Budget beträgt 1.600 Euro.\nMindestanforderungen:\n• Verarbeitung großer CAD-Modelle\n• gleichzeitiger Betrieb mehrerer Anwendungen\n• flüssige 3D-Darstellung\n• schnelle Ladezeiten\n• Nutzung von zwei hochauflösenden Monitoren\n\nKomponente: System A | System B\nCPU: 6 Kerne / 12 Threads | 12 Kerne / 24 Threads\nRAM: 16 GB DDR4 | 32 GB DDR5\nSSD: 1 TB SATA | 1 TB NVMe\nGPU: 4 GB VRAM | 12 GB VRAM\nNetzteil: 400 Watt | 750 Watt\nPreis: 950 Euro | 1.850 Euro\n\n4.1 (4 Punkte: Bewertung A, Bewertung B, Entscheidung und Begründung je 1 Punkt)\nBewerten Sie beide Systeme anhand der Anforderungen und des Budgets. Treffen Sie eine begründete Kaufentscheidung.",
-    "musterloesung": "Erwartete Aussagen (je 1 Punkt):\n• Bewertung System A: liegt mit 950 Euro im Budget, erfüllt die Mindestanforderungen aber nicht – 16 GB RAM reichen für große CAD-Modelle und mehrere Anwendungen gleichzeitig kaum (Auslagerung), 4 GB VRAM sind für flüssige 3D-Darstellung auf zwei hochauflösenden Monitoren zu knapp, die SATA-SSD bremst die Ladezeiten.\n• Bewertung System B: erfüllt alle Anforderungen – 12 Kerne / 24 Threads für parallele Anwendungen, 32 GB DDR5 für große Modelle, NVMe-SSD für kurze Ladezeiten, 12 GB VRAM für 3D und zwei Monitore, 750-Watt-Netzteil mit Reserve –, überschreitet das Budget aber um 250 Euro (1.850 statt 1.600 Euro).\n• Entscheidung: System B, die Mehrkosten von 250 Euro bei der Geschäftsführung begründet freigeben lassen (Budgeterhöhung).\n• Begründung: Mindestanforderungen sind Muss-Kriterien. System A wäre eine Fehlinvestition (Engpässe bei RAM, VRAM und Datenträger, baldige Aufrüstung oder Ersatz); 250 Euro (rund 16 %) sind gering gegenüber dem Produktivitätsverlust eines langsamen CAD-Arbeitsplatzes.\nEbenfalls vertretbar, wenn begründet: kein System unverändert kaufen, sondern ein angepasstes Angebot im Budget (z. B. 32 GB RAM, NVMe, Grafikkarte mit mehr VRAM). Gewertet wird die Begründung mit Anforderungen UND Budget.",
+    "musterloesung": "Erwartete Aussagen (je 1 Punkt):\n• Bewertung System A: liegt mit 950 Euro im Budget, erfüllt die Mindestanforderungen aber nicht – 16 GB RAM reichen für große CAD-Modelle und mehrere Anwendungen gleichzeitig kaum (Auslagerung), 4 GB VRAM sind für flüssige 3D-Darstellung auf zwei hochauflösenden Monitoren zu knapp, die SATA-SSD bremst die Ladezeiten.\n• Bewertung System B: erfüllt alle Anforderungen – 12 Kerne / 24 Threads für parallele Anwendungen, 32 GB DDR5 für große Modelle, NVMe-SSD für kurze Ladezeiten, 12 GB VRAM für 3D und zwei Monitore, 750-Watt-Netzteil mit Reserve –, überschreitet das Budget aber um 250 Euro (1.850 statt 1.600 Euro).\n• Entscheidung: System B, die Mehrkosten von 250 Euro bei der Geschäftsführung begründet freigeben lassen (Budgeterhöhung).\n• Begründung: Mindestanforderungen sind Musskriterien. System A wäre eine Fehlinvestition (Engpässe bei RAM, VRAM und Datenträger, baldige Aufrüstung oder Ersatz); 250 Euro (rund 16 %) sind gering gegenüber dem Produktivitätsverlust eines langsamen CAD-Arbeitsplatzes.\nEbenfalls vertretbar, wenn begründet: kein System unverändert kaufen, sondern ein angepasstes Angebot im Budget (z. B. 32 GB RAM, NVMe, Grafikkarte mit mehr VRAM). Gewertet wird die Begründung mit Anforderungen UND Budget.",
     "punkteliste": {
       "punkte": [
         {
@@ -860,13 +1094,43 @@
           "punkte": 1,
           "begriffe": [
             [
-              "16 GB",
-              "4 GB",
-              "VRAM",
-              "SATA",
               "zu knapp",
               "erfüllt nicht",
-              "Engpass"
+              "Engpass",
+              "viel zu schwach",
+              "zu schwach",
+              "A schwach",
+              "A zu langsam",
+              "zu wenig RAM",
+              "zu wenig Arbeitsspeicher",
+              "zu wenig Speicher",
+              "zu wenig Leistung",
+              "zu wenig Grafikspeicher",
+              "packt nicht",
+              "packt das nicht",
+              "schafft nicht",
+              "schafft das nicht",
+              "A ungeeignet",
+              "genügt nicht",
+              "A zu knapp",
+              "schwache Grafikkarte",
+              "A ruckelt",
+              "A überfordert",
+              "unterdimensioniert",
+              "reicht nicht",
+              "reichen nicht",
+              "nicht ausreichend",
+              "nicht geeignet",
+              "Anforderungen nicht",
+              "Modelle nicht",
+              "CAD nicht",
+              "A schafft kaum",
+              "für CAD zu wenig",
+              "zu lahm",
+              "wird langsam CAD",
+              "Speicher schnell voll",
+              "GB zu wenig",
+              "VRAM zu wenig"
             ]
           ]
         },
@@ -876,15 +1140,36 @@
           "punkte": 1,
           "begriffe": [
             [
-              "1.850",
               "250 Euro",
               "250 €",
               "Budget überschritten",
               "über dem Budget",
               "überschreitet",
               "Mehrkosten",
-              "32 GB",
-              "NVMe"
+              "B zu teuer",
+              "aber zu teuer",
+              "B kann alles",
+              "teurer als erlaubt",
+              "mehr als erlaubt",
+              "mehr als Budget",
+              "über Budget",
+              "Budget überschreiten",
+              "sprengt Budget",
+              "sprengt das Budget",
+              "Euro drüber",
+              "Euro darüber",
+              "Euro zu viel",
+              "Euro mehr",
+              "B genug Leistung",
+              "schnell genug kostet mehr",
+              "B erfüllt alles",
+              "B erfüllt alle",
+              "B schafft alles",
+              "kostet mehr als",
+              "außerhalb Budget",
+              "1.850 statt",
+              "statt 1.600",
+              "1850 statt"
             ]
           ]
         },
@@ -894,25 +1179,78 @@
           "punkte": 1,
           "begriffe": [
             [
-              "System B",
               "Budgeterhöhung",
               "freigeben",
               "Freigabe",
-              "Entscheidung für B"
+              "nehme B",
+              "B nehmen",
+              "B kaufen",
+              "kaufe B",
+              "B empfehlen",
+              "B wählen",
+              "Kaufen zweiten",
+              "nehme zweiten",
+              "zweite System nehmen",
+              "zweiten PC nehmen",
+              "Aufpreis genehmigen",
+              "genehmigen",
+              "genehmigt",
+              "Chef mehr Geld",
+              "nach mehr Geld fragen",
+              "mehr Geld bitten",
+              "Budget erhöhen",
+              "Budget aufstocken",
+              "Budget anpassen",
+              "Budget nachverhandeln",
+              "angepasstes Angebot",
+              "Wahl B",
+              "Wahl fällt B",
+              "Chef genehmigen",
+              "Zustimmung vom Chef",
+              "entscheide B",
+              "entscheiden B",
+              "Entscheidung B",
+              "B gekauft",
+              "B anschaffen",
+              "B angeschafft",
+              "B beschafft"
             ]
           ]
         },
         {
           "id": "p4",
-          "text": "Begründung mit Anforderungen und Budget",
+          "text": "Begründung: Anforderungen erfüllt oder nicht, dazu das Budget",
           "punkte": 1,
           "begriffe": [
             [
-              "Mindestanforderungen",
-              "Anforderungen",
               "Fehlinvestition",
               "Produktivität",
-              "Muss-Kriterien"
+              "Muss-Kriterien",
+              "vernünftig arbeiten",
+              "gut arbeiten",
+              "ordentlich arbeiten",
+              "bald austauschen",
+              "bald wieder austauschen",
+              "bald ersetzen",
+              "bald neu kaufen",
+              "bald aufrüsten",
+              "später aufrüsten",
+              "bald veraltet",
+              "doppelt kaufen",
+              "zukunftssicher",
+              "langfristig günstiger",
+              "langfristig besser",
+              "lohnt sich langfristig",
+              "rausgeschmissenes Geld",
+              "Geld verschwendet",
+              "Fehlkauf",
+              "verliert Arbeitszeit",
+              "spart Arbeitszeit",
+              "unproduktiv",
+              "nicht vernünftig",
+              "Anforderungen erfüllt",
+              "Anforderungen nicht",
+              "damit flüssig gearbeitet"
             ]
           ]
         }
@@ -973,7 +1311,7 @@
     "id": "M03-618",
     "typ": "erklaeren",
     "schwierigkeit": 2,
-    "frage": "Aufgabe 4 (Fortsetzung) – CAD-Arbeitsplatz, Budget 1.600 Euro: System A hat eine 1-TB-SATA-SSD, System B eine 1-TB-NVMe-SSD.\n\n4.2 (2 Punkte: Schnittstelle 1 Punkt, Leistungsfähigkeit 1 Punkt)\nErklären Sie den Unterschied zwischen einer SATA-SSD und einer NVMe-SSD hinsichtlich Schnittstelle und Leistungsfähigkeit.\nZusatz: Erläutern Sie auch das Protokoll und nennen Sie mehrere Anwendungsfälle.",
+    "frage": "Aufgabe 4 (Fortsetzung) – CAD-Arbeitsplatz, Budget 1.600 Euro: System A hat eine 1-TB-SATA-SSD, System B eine 1-TB-NVMe-SSD.\n\n4.2 (2 Punkte: Schnittstelle 1 Punkt, Leistungsfähigkeit 1 Punkt)\nErklären Sie den Unterschied zwischen einer SATA-SSD und einer NVMe-SSD hinsichtlich Schnittstelle und Leistungsfähigkeit.\nZusatz (2 Punkte extra): Erläutern Sie auch das Protokoll (1 Punkt) und nennen Sie mehrere Anwendungsfälle (zusammen 1 Punkt).",
     "musterloesung": "Erwartete Aussagen:\n• Schnittstelle: Die SATA-SSD hängt am SATA-III-Anschluss (6 Gbit/s), der für Festplatten gebaut wurde. Die NVMe-SSD hängt direkt an PCI Express (PCIe, meist 4 Lanes, oft M.2).\n• Leistung: SATA schafft höchstens ca. 550–600 MB/s. NVMe schafft ca. 3.500 MB/s (PCIe 3.0) bis 7.000 MB/s (PCIe 4.0), dazu mehr IOPS und weniger Latenz.\n• Protokoll: SATA nutzt AHCI (Advanced Host Controller Interface): 1 Warteschlange mit 32 Befehlen. NVMe ist für Flash gebaut: sehr viele Warteschlangen gleichzeitig.\n• Anwendungsfälle: NVMe für CAD, Videoschnitt, Datenbank- und Virtualisierungsserver. SATA für Büro-PCs, ältere Rechner ohne M.2-Steckplatz und günstigen Datenspeicher.",
     "punkteliste": {
       "punkte": [
@@ -986,8 +1324,15 @@
               "PCIe",
               "PCI Express",
               "M.2",
-              "SATA III",
-              "SATA-III"
+              "direkt auf Mainboard",
+              "direkt aufs Mainboard",
+              "direkt am Mainboard",
+              "direkt ins Mainboard",
+              "direkt aufs Board",
+              "M2-Steckplatz",
+              "M2-Slot",
+              "direkt mit der CPU",
+              "direkt an die CPU"
             ]
           ]
         },
@@ -1003,7 +1348,18 @@
               "Latenz",
               "IOPS",
               "Geschwindigkeit",
-              "Durchsatz"
+              "Durchsatz",
+              "langsamer",
+              "Tempo",
+              "Übertragungsrate",
+              "Datenrate",
+              "Übertragungsraten",
+              "Lesegeschwindigkeit",
+              "bremst",
+              "ausgebremst",
+              "Ladezeiten",
+              "flotter",
+              "schafft mehr"
             ]
           ]
         },
@@ -1016,30 +1372,69 @@
               "AHCI",
               "Warteschlange",
               "Warteschlangen",
-              "Protokoll"
+              "Befehle gleichzeitig",
+              "viele Befehle",
+              "mehrere Befehle",
+              "Queues",
+              "Queue",
+              "Befehlswarteschlangen",
+              "für Festplatten entwickelt",
+              "für Festplatten gemacht",
+              "für Flash entwickelt",
+              "für Flashspeicher",
+              "für SSDs entwickelt",
+              "für SSDs gemacht",
+              "speziell für SSDs",
+              "Protokoll NVMe"
             ]
           ]
         },
         {
           "id": "p4",
-          "text": "Anwendungsfälle",
+          "text": "Anwendungsfälle, z. B. NVMe für CAD und Videoschnitt, SATA für den Büro-PC",
           "punkte": 1,
           "begriffe": [
             [
-              "CAD",
               "Videoschnitt",
               "Datenbank",
               "Virtualisierung",
               "Büro",
-              "Anwendungsfall",
-              "Server"
+              "Server",
+              "Gaming",
+              "Spiele",
+              "Videobearbeitung",
+              "Videos schneiden",
+              "Videos bearbeiten",
+              "Rendern",
+              "Rendering",
+              "große Dateien",
+              "Office",
+              "Bürorechner",
+              "Büro-PC",
+              "virtuelle Maschinen",
+              "VMs",
+              "Datenspeicher",
+              "Backup",
+              "Backups",
+              "Archiv",
+              "ältere PCs",
+              "ältere Rechner",
+              "alte Rechner",
+              "alte PCs",
+              "Bildbearbeitung",
+              "Videoproduktion",
+              "CAD-Workstation",
+              "CAD und Videoschnitt",
+              "für CAD",
+              "CAD-Programme",
+              "CAD-Rechner"
             ]
           ]
         }
       ]
     },
     "erklaerungKurz": "SATA-SSD: SATA III mit AHCI, höchstens ca. 600 MB/s. NVMe-SSD: PCIe mit NVMe, mehrere tausend MB/s.",
-    "erklaerungLang": "Der Unterschied liegt im Anschluss, nicht im Speicher.\n• SATA III + AHCI: für Festplatten gebaut, ca. 600 MB/s.\n• PCIe + NVMe: für Flash gebaut, mehrere tausend MB/s, mehr IOPS, weniger Latenz.\n• M.2 ist nur die Bauform: M.2-SSDs gibt es mit SATA und mit NVMe.\nMerke: SATA = Festplatten-Anschluss, NVMe = schnelles PCIe.",
+    "erklaerungLang": "Der Unterschied liegt im Anschluss, nicht im Speicher.\n• SATA III + AHCI: für Festplatten gebaut, ca. 600 MB/s.\n• PCIe + NVMe: für Flash gebaut, mehrere tausend MB/s, mehr IOPS, weniger Latenz.\n• M.2 ist nur die Bauform: M.2-SSDs gibt es mit SATA und mit NVMe.\nMerke: SATA = Anschluss für Festplatten, NVMe = Protokoll für Flash über PCIe.",
     "schluesselbegriffe": {
       "pflicht": [
         [
@@ -1078,6 +1473,7 @@
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
     "verweis": "Modul 03, Abschnitt 3.3 – Hardwareplanung: SATA vs. NVMe, Engpässe, Netzteil",
+    "tipp": "Die CPU ist stark, also bremst etwas anderes. Überlege, welche Bauteile jedes weitere offene Projekt zusätzlich belegt, und nimm dir zwei davon vor.",
     "id": "M03-619",
     "typ": "erklaeren",
     "schwierigkeit": 3,
@@ -1094,16 +1490,37 @@
             [
               "RAM",
               "Arbeitsspeicher",
-              "Speicher",
               "Auslagerung",
-              "Swapping"
+              "Swapping",
+              "Hauptspeicher",
+              "Auslagerungsdatei",
+              "lagert aus",
+              "ausgelagert",
+              "zu wenig Speicher"
             ],
             [
               "aufrüsten",
               "erweitern",
               "mehr RAM",
               "mehr Arbeitsspeicher",
-              "Aufrüstung"
+              "Aufrüstung",
+              "nachrüsten",
+              "vergrößern",
+              "erhöhen",
+              "verdoppeln",
+              "Riegel",
+              "größeren RAM",
+              "32 GB",
+              "64 GB",
+              "mehr Speicher",
+              "einbauen",
+              "nachkaufen",
+              "ergänzen",
+              "Projekte schließen",
+              "Programme schließen",
+              "dazustecken",
+              "reinstecken",
+              "einbaut"
             ]
           ]
         },
@@ -1116,7 +1533,10 @@
               "VRAM",
               "Grafikspeicher",
               "Grafikkarte",
-              "GPU"
+              "GPU",
+              "Grafik",
+              "Grafikleistung",
+              "Graka"
             ],
             [
               "mehr VRAM",
@@ -1124,7 +1544,22 @@
               "aufrüsten",
               "größere Grafikkarte",
               "ersetzen",
-              "tauschen"
+              "tauschen",
+              "bessere Grafikkarte",
+              "stärkere Grafikkarte",
+              "neue Grafikkarte",
+              "leistungsstärkere",
+              "leistungsfähigere",
+              "schnellere Grafikkarte",
+              "mehr Grafikspeicher",
+              "einbauen",
+              "einbaut",
+              "austauschen",
+              "stärkere GPU",
+              "bessere GPU",
+              "nachrüsten",
+              "größerem Grafikspeicher",
+              "größerem VRAM"
             ]
           ]
         },
@@ -1139,15 +1574,93 @@
               "HDD",
               "SATA",
               "Datenträger",
-              "SSD"
+              "SSD",
+              "Laufwerk",
+              "Platte"
             ],
             [
               "NVMe",
               "schnellere SSD",
-              "SSD",
               "ersetzen",
               "tauschen",
-              "aufrüsten"
+              "aufrüsten",
+              "austauschen",
+              "wechseln",
+              "schnellere Festplatte",
+              "umsteigen",
+              "M.2",
+              "umziehen",
+              "SSD einbauen",
+              "auf SSD",
+              "SSD nachrüsten",
+              "durch SSD",
+              "durch eine SSD",
+              "SSD verwenden",
+              "SSD nehmen"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Ursache Überhitzung, Maßnahme Kühlung verbessern",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Überhitzung",
+              "überhitzt",
+              "zu heiß",
+              "drosselt",
+              "Throttling",
+              "heiß",
+              "Hitze",
+              "Temperatur",
+              "zu warm",
+              "taktet runter",
+              "taktet herunter",
+              "überhitzen",
+              "schlechte Kühlung",
+              "Thermal"
+            ],
+            [
+              "Kühlung",
+              "Kühler",
+              "Lüfter",
+              "Wärmeleitpaste",
+              "reinigen",
+              "Staub",
+              "säubern",
+              "kühlen",
+              "Kühlsystem",
+              "Gehäuselüfter",
+              "Wasserkühlung",
+              "Luftstrom",
+              "sauber machen",
+              "entstauben",
+              "sauber"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Ursache Hintergrundprogramme belegen Leistung, Maßnahme unnötige Programme beenden",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "Hintergrundprogramme",
+              "Hintergrundprozesse",
+              "im Hintergrund",
+              "Virenscanner",
+              "Autostart",
+              "andere Programme",
+              "unnötige Programme"
+            ],
+            [
+              "schließen",
+              "beenden",
+              "deaktivieren",
+              "abschalten",
+              "ausschalten",
+              "reduzieren"
             ]
           ]
         }
@@ -1208,7 +1721,7 @@
       "punkte": [
         {
           "id": "p1",
-          "text": "Problem: Instabilität (Abstürze, Neustarts, Abschalten unter Last)",
+          "text": "erstes Problem, z. B. Instabilität (Abstürze, Neustarts, Abschalten unter Last)",
           "punkte": 1,
           "begriffe": [
             [
@@ -1220,13 +1733,71 @@
               "schaltet ab",
               "instabil",
               "Instabilität",
-              "Bluescreen"
+              "Bluescreen",
+              "stürzt ab",
+              "stürzt einfach ab",
+              "abstürzen",
+              "abstürzt",
+              "geht aus",
+              "geht einfach aus",
+              "schaltet sich aus",
+              "schaltet sich ab",
+              "ausgehen",
+              "plötzlich aus",
+              "startet neu",
+              "neu startet",
+              "hängt sich auf",
+              "friert ein",
+              "einfrieren",
+              "startet nicht",
+              "startet gar nicht",
+              "fährt nicht hoch",
+              "bootet nicht",
+              "Ausfall",
+              "Ausfälle",
+              "ausschalten",
+              "schaltet aus",
+              "unerwartet aus",
+              "von selbst aus",
+              "einfach ausgeht",
+              "Überhitzung nachrüsten",
+              "Überhitzung aufrüsten",
+              "überhitzt nachrüsten",
+              "überhitzt aufrüsten",
+              "Überhitzung drosselt",
+              "Überhitzung langsamer",
+              "überhitzt drosselt",
+              "überhitzt langsamer",
+              "Lebensdauer nachrüsten",
+              "Lebensdauer aufrüsten",
+              "Datenverlust nachrüsten",
+              "Datenverlust aufrüsten",
+              "defekt nachrüsten",
+              "defekt aufrüsten",
+              "Lebensdauer drosselt",
+              "Lebensdauer langsamer",
+              "Datenverlust drosselt",
+              "Datenverlust langsamer",
+              "defekt drosselt",
+              "defekt langsamer",
+              "nachrüsten drosselt",
+              "nachrüsten langsamer",
+              "aufrüsten drosselt",
+              "aufrüsten langsamer",
+              "Spannungsschwankungen",
+              "Spannung bricht",
+              "Spannungseinbruch",
+              "schwarzer Bildschirm",
+              "Bildschirm schwarz",
+              "Bildfehler",
+              "Systemfehler",
+              "friert"
             ]
           ]
         },
         {
           "id": "p2",
-          "text": "Problem: Überhitzung, Verschleiß, Datenverlust oder keine Nachrüstung möglich",
+          "text": "zweites Problem, z. B. Überhitzung, Verschleiß, Datenverlust, gedrosselte Leistung oder keine Nachrüstung möglich",
           "punkte": 1,
           "begriffe": [
             [
@@ -1237,7 +1808,39 @@
               "heiß",
               "Datenverlust",
               "gedrosselt",
-              "Lüfter"
+              "Lüfter",
+              "Überhitzung",
+              "überhitzen",
+              "überhitzt",
+              "zu warm",
+              "kaputt",
+              "kaputtgehen",
+              "Verschleiß",
+              "Defekt",
+              "Defekte",
+              "Schaden",
+              "Schäden",
+              "beschädigt",
+              "beschädigen",
+              "Daten verloren",
+              "Daten weg",
+              "Daten kaputt",
+              "langsamer",
+              "weniger Leistung",
+              "volle Leistung",
+              "drosselt",
+              "aufrüsten",
+              "erweitern",
+              "Erweiterung",
+              "altert",
+              "Brandgefahr",
+              "nicht aufrüsten",
+              "keine Nachrüstung",
+              "nicht nachrüsten",
+              "nicht erweitern",
+              "stärkere Karte",
+              "keine Reserve",
+              "keine stärkere"
             ]
           ]
         }
@@ -1293,6 +1896,7 @@
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
     "verweis": "Modul 03, Abschnitt 3.3 – Hardwareplanung: SATA vs. NVMe, Engpässe, Netzteil",
+    "tipp": "Überlege, welche Bauteile bei großen 3D-Modellen zuerst knapp werden. Vergleiche die Systeme genau dort, zuletzt den Preis.",
     "id": "M03-621",
     "typ": "mc",
     "schwierigkeit": 3,
@@ -1300,14 +1904,14 @@
     "optionen": [
       "System X, weil RAM, VRAM und NVMe-SSD die CAD-Anforderungen decken und es im Budget bleibt",
       "System Y, weil die doppelte Kernzahl jede CAD-Anwendung am stärksten beschleunigt und es billiger ist",
-      "System Y, weil eine größere SSD für CAD wichtiger ist als Arbeitsspeicher und Grafikspeicher",
+      "System X, weil das Netzteil mit 650 W die 3D-Darstellung schneller berechnet als eines mit 500 W",
       "System Y, weil 16 Kerne und die größere SSD bei mehreren Anwendungen mehr bringen als VRAM"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
       "Falsch: Mehr Kerne helfen nur, wenn die Arbeit parallel läuft. Mit 16 GB RAM und 4 GB VRAM bleiben Speicher und Grafik der Engpass.",
-      "Falsch: Die Kapazität der SSD entscheidet nicht über flüssige 3D-Darstellung; 16 GB RAM und 4 GB VRAM sind für große Baugruppen zu knapp.",
+      "Falsch: Ein Netzteil liefert nur den Strom und rechnet nichts. Für System X sprechen RAM, Grafikspeicher und NVMe-SSD.",
       "Bei großen 3D-Baugruppen begrenzen RAM und VRAM; 16 GB RAM und 4 GB VRAM reichen hier nicht."
     ],
     "erklaerungKurz": "System X erfüllt die Engpass-Komponenten für CAD (32 GB RAM, 12 GB VRAM, NVMe) und bleibt mit 1.540 Euro im Budget; System Y hat zwar mehr Kerne, aber zu wenig RAM und VRAM.",
@@ -1328,10 +1932,11 @@
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
     "verweis": "Modul 03, Abschnitt 3.3 – Hardwareplanung: SATA vs. NVMe, Engpässe, Netzteil",
+    "tipp": "Vergleiche jede Angabe getrennt mit dem Bedarf und mit dem Budget. Rechne Abweichungen vom Budget nach.",
     "id": "M03-622",
     "typ": "mtf",
-    "schwierigkeit": 2,
-    "frage": "CAD-Arbeitsplatz mit Budget 1.600 Euro. System A: 6 Kerne / 12 Threads, 16 GB RAM, 1-TB-SSD mit rund 550 MB/s, 4 GB Grafikspeicher, 400 W, 950 Euro. System B: 12 Kerne / 24 Threads, 32 GB RAM, 1-TB-NVMe-SSD, 12 GB Grafikspeicher, 750 W, 1.850 Euro. Bewerte die Aussagen jeweils als wahr oder falsch.",
+    "schwierigkeit": 3,
+    "frage": "CAD-Arbeitsplatz mit Budget 1.600 Euro (große CAD-Modelle, mehrere Anwendungen gleichzeitig, zwei hochauflösende Monitore). System A: 6 Kerne / 12 Threads, 16 GB RAM, 1-TB-SSD mit rund 550 MB/s, 4 GB Grafikspeicher, 400 W, 950 Euro. System B: 12 Kerne / 24 Threads, 32 GB RAM, 1-TB-NVMe-SSD, 12 GB Grafikspeicher, 750 W, 1.850 Euro. Bewerte die Aussagen jeweils als wahr oder falsch.",
     "aussagen": [
       {
         "text": "System A liegt im Budget, deckt aber die Anforderung „große CAD-Modelle und mehrere Anwendungen gleichzeitig“ mit 16 GB RAM nur unzureichend ab.",
@@ -1416,6 +2021,7 @@
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
     "verweis": "Modul 03, Abschnitt 3.3 – Hardwareplanung: SATA vs. NVMe, Engpässe, Netzteil",
+    "tipp": "Schnellerer Speicher hilft nur, wenn auf ihn gewartet wird. Überlege in jedem Fall, wie stark die Platte im Alltag belastet ist.",
     "id": "M03-624",
     "typ": "mc",
     "schwierigkeit": 3,
@@ -1434,7 +2040,7 @@
       "Falsch: Bei selten gelesenen Archivdaten zählt der Preis je Terabyte – hier ist SATA (oder HDD) wirtschaftlicher."
     ],
     "erklaerungKurz": "NVMe spielt seine Stärke bei vielen parallelen Zugriffen (viele Warteschlangen, hohe IOPS) aus – typisch für Virtualisierungs- und Datenbankserver sowie CAD.",
-    "erklaerungLang": "Der Vorteil von NVMe zeigt sich nur, wenn der Datenträger der Engpass ist.\n• Viele VMs greifen gleichzeitig zu – NVMe bedient sie über viele Warteschlangen mit hohen IOPS.\n• Büro-PC und Archiv lasten den Datenträger kaum aus bzw. zählen den Preis je Terabyte.\n• Ohne M.2- oder PCIe-Steckplatz ist NVMe gar nicht einsetzbar.\nMerke: NVMe dort, wo viele parallele Zugriffe oder große Dateien den Takt vorgeben.",
+    "erklaerungLang": "Der Vorteil von NVMe zeigt sich nur, wenn der Datenträger der Engpass ist.\n• Viele VMs greifen gleichzeitig zu – NVMe bedient sie über viele Warteschlangen mit hohen IOPS.\n• Beim Büro-PC ist der Datenträger kaum ausgelastet, beim Archiv zählt vor allem der Preis je Terabyte.\n• Ohne M.2- oder PCIe-Steckplatz ist NVMe gar nicht einsetzbar.\nMerke: NVMe dort, wo viele parallele Zugriffe oder große Dateien den Takt vorgeben.",
     "wissenspunkt": {
       "id": "M03-massenspeicher",
       "naehe": "kern"
@@ -1451,13 +2057,14 @@
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
     "verweis": "Modul 03, Abschnitt 3.3 – Hardwareplanung: SATA vs. NVMe, Engpässe, Netzteil",
+    "tipp": "Lies die Messwerte: Welche Komponente läuft an ihrer Grenze, welche hat noch Luft? Prüfe dann, wo jede Maßnahme ansetzt.",
     "id": "M03-625",
     "typ": "mehrfach",
     "schwierigkeit": 3,
-    "frage": "Bei der Hollmann Gerätebau GmbH wird ein CAD-Arbeitsplatz der Entwicklung (16 Kerne, 16 GB RAM, SSD mit rund 550 MB/s, Grafikkarte mit 4 GB Grafikspeicher) sehr langsam, sobald drei Baugruppen gleichzeitig geöffnet sind. Der Task-Manager zeigt: CPU 35 %, Arbeitsspeicher 97 %, Datenträger 100 %, GPU-Speicher 3,9 von 4 GB. Welche Maßnahmen beheben einen Engpass? (Mehrere Antworten richtig)",
+    "frage": "Bei der Hollmann Gerätebau GmbH wird ein CAD-Arbeitsplatz der Entwicklung (16 Kerne, 16 GB RAM, SSD mit rund 550 MB/s, Grafikkarte mit 4 GB Grafikspeicher) sehr langsam, sobald drei Baugruppen gleichzeitig geöffnet sind. Der Task-Manager zeigt: CPU 35 %, Arbeitsspeicher 97 %, Datenträger 100 %, GPU-Speicher 3,9 von 4 GB. Welche Maßnahmen entlasten eine Komponente, die laut Messwerten an ihrer Grenze läuft, ohne einen anderen Engpass zu verschärfen? (Mehrere Antworten richtig)",
     "optionen": [
       "Arbeitsspeicher auf 32 GB oder mehr erweitern, damit nicht mehr ausgelagert wird",
-      "Grafikkarte mit mehr Grafikspeicher (VRAM) einsetzen, weil der VRAM voll ist",
+      "Grafikkarte mit mehr Grafikspeicher einsetzen, weil der vorhandene voll ist",
       "SATA-SSD durch eine NVMe-SSD ersetzen, weil der Datenträger bei 100 % steht",
       "Die CPU höher takten, damit sie die Auslagerung auf die SSD schneller abarbeitet",
       "Die Auslagerungsdatei abschalten, damit die SSD nicht mehr belastet wird"
@@ -1517,7 +2124,7 @@
       "Falsch: Die Nennleistung ist die Obergrenze der Ausgangsleistung; darüber schaltet der Schutz ab oder die Spannung bricht ein."
     ],
     "erklaerungKurz": "Bedarf rund 500 W gegen 450 W Nennleistung: unter Last Abschalten, Neustarts und Abstürze, dazu Hitze und schnellere Alterung des Netzteils.",
-    "erklaerungLang": "Rechnung: 300 W + 200 W = 500 W Bedarf, das Netzteil liefert höchstens 450 W.\n• In Lastspitzen bricht die Spannung ein oder der Überlastschutz schaltet ab.\n• Betrieb an der Grenze erzeugt Hitze und verkürzt die Lebensdauer.\n• Richtig wäre: 500 W + 20–30 % Reserve → mindestens ein 650-W-Netzteil.\nMerke: Das Netzteil muss den Lastfall tragen, nicht den Leerlauf.",
+    "erklaerungLang": "Rechnung: 300 W + 200 W = 500 W Bedarf, das Netzteil liefert höchstens 450 W.\n• In Lastspitzen bricht die Spannung ein oder der Überlastschutz schaltet ab.\n• Betrieb an der Grenze erzeugt Hitze und verkürzt die Lebensdauer.\n• Richtig wäre: 500 W + 20–30 % Reserve → ein Netzteil mit etwa 600 bis 650 W, z. B. 650 W.\nMerke: Das Netzteil muss den Lastfall tragen, nicht den Leerlauf.",
     "wissenspunkt": {
       "id": "M03-leistungsbewertung",
       "naehe": "kern"
@@ -1534,6 +2141,7 @@
     "thema": "Hardware-Komponenten",
     "gebiet": "A2",
     "verweis": "Modul 03, Abschnitt 3.3 – Hardwareplanung: SATA vs. NVMe, Engpässe, Netzteil",
+    "tipp": "Vergleiche jedes Angebot Punkt für Punkt mit dem Bedarf im Text. Überlege im zweiten Schritt, welche Lücke zuerst zu schließen ist.",
     "id": "M03-627",
     "typ": "szenario2",
     "schwierigkeit": 3,
@@ -1548,21 +2156,21 @@
       "loesungIndex": 0
     },
     "schritt2": {
-      "frage": "Die IT-Leitung gibt nur 1.600 Euro frei; Angebot 1 soll aufgerüstet werden. Welche Aufrüstung hat Vorrang?",
+      "frage": "Angenommen, ein Rechner wie Angebot 1 ist schon im Haus und soll für diesen Bedarf aufgerüstet werden. Welche Aufrüstung hat Vorrang?",
       "optionen": [
         "Arbeitsspeicher auf 32 GB und eine Grafikkarte mit mehr VRAM – samt passend größerem Netzteil",
         "Nur eine CPU mit mehr Kernen, weil sie die Engpässe bei Arbeitsspeicher und Grafik vollständig ausgleicht",
-        "Nur eine NVMe-SSD, weil das Auslagern dann so schnell ist, dass 16 GB Arbeitsspeicher ausreichen"
+        "Nur eine NVMe-SSD; das Auslagern ist dann so schnell, dass 16 GB Arbeitsspeicher ausreichen"
       ],
       "loesungIndex": 0
     },
     "feedback1": [
-      "Richtig: Mindestanforderungen sind Muss-Kriterien; Mehrkosten werden begründet freigegeben.",
+      "Richtig: Mindestanforderungen sind Musskriterien; Mehrkosten werden begründet freigegeben.",
       "Ein System im Budget, das die Anforderungen verfehlt, ist eine Fehlinvestition.",
       "Eine SSD ersetzt weder Arbeitsspeicher noch Grafikspeicher – Angebot 1 erfüllt die CAD-Anforderungen nicht."
     ],
-    "erklaerungKurz": "Angebot 1 verfehlt die CAD-Anforderungen (RAM, VRAM, SATA), Angebot 2 liegt 250 Euro über dem Budget. Ohne Freigabe wird Angebot 1 gezielt bei RAM und VRAM aufgerüstet – mit Blick auf das Netzteil.",
-    "erklaerungLang": "Erst Anforderungen, dann Budget.\n• Angebot 1 ist bei Arbeitsspeicher, Grafikspeicher und Datenträger zu schwach; Angebot 2 erfüllt alles, kostet aber 250 Euro mehr – das wird begründet zur Freigabe vorgelegt.\n• Bleibt es bei 1.600 Euro, wird Angebot 1 dort aufgerüstet, wo die Engpässe liegen: RAM auf 32 GB und eine Grafikkarte mit mehr VRAM; die stärkere Grafikkarte verlangt ein größeres Netzteil.\n• Mehr Kerne oder ein dritter Monitor beheben keinen dieser Engpässe.\nMerke: Aufrüsten dort, wo der Engpass liegt – und das Netzteil mitdenken.",
+    "erklaerungKurz": "Angebot 1 verfehlt die CAD-Anforderungen (RAM, VRAM, SATA), Angebot 2 liegt 250 Euro über dem Budget. Ein Rechner wie Angebot 1 wird gezielt bei RAM und VRAM aufgerüstet – mit Blick auf das Netzteil.",
+    "erklaerungLang": "Erst Anforderungen, dann Budget.\n• Angebot 1 ist bei Arbeitsspeicher, Grafikspeicher und Datenträger zu schwach; Angebot 2 erfüllt alles, kostet aber 250 Euro mehr – das wird begründet zur Freigabe vorgelegt.\n• Ein Rechner wie Angebot 1 wird dort aufgerüstet, wo die Engpässe liegen: RAM auf 32 GB und eine Grafikkarte mit mehr VRAM; die stärkere Grafikkarte verlangt ein größeres Netzteil.\n• Mehr Kerne oder nur eine schnellere SSD beheben diese beiden Engpässe nicht.\nMerke: Aufrüsten dort, wo der Engpass liegt – und das Netzteil mitdenken.",
     "wissenspunkt": {
       "id": "M03-leistungsbewertung",
       "naehe": "kern"
@@ -1579,6 +2187,7 @@
     "thema": "Berechnungen: Energie",
     "gebiet": "A2",
     "verweis": "Modul 03, Abschnitt 3.3 – Hardwareplanung: SATA vs. NVMe, Engpässe, Netzteil",
+    "tipp": "Addiere alle Verbraucher, schlage die Reserve auf und runde zur nächsten Größe auf. Beim Siegel: Kläre, was 80 PLUS misst.",
     "id": "M03-628",
     "typ": "szenario2",
     "schwierigkeit": 3,
@@ -1594,10 +2203,10 @@
       "loesungIndex": 0
     },
     "schritt2": {
-      "frage": "Zur Wahl stehen zwei 650-W-Netzteile: 80 PLUS Bronze und 80 PLUS Gold. Was sagt das Siegel aus?",
+      "frage": "Zur Wahl stehen zwei Netzteile gleicher Nennleistung: 80 PLUS Bronze und 80 PLUS Gold. Was sagt das Siegel aus?",
       "optionen": [
-        "Gold hat den höheren Wirkungsgrad: weniger Abwärme und geringere Stromkosten bei gleicher Leistung",
-        "Gold liefert mehr Ausgangsleistung als Bronze, obwohl beide Netzteile mit jeweils 650 W angegeben werden",
+        "Gold hat den höheren Wirkungsgrad, also weniger Abwärme und geringere Stromkosten bei gleicher Leistung",
+        "Gold liefert unter Last mehr Ausgangsleistung als Bronze, auch wenn auf beiden Typenschildern derselbe Wert steht",
         "Gold steht für eine längere Herstellergarantie und eine höhere Lebensdauer der Bauteile"
       ],
       "loesungIndex": 0
@@ -1625,6 +2234,7 @@
     "thema": "Berechnungen: Energie",
     "gebiet": "A2",
     "verweis": "Modul 03, Abschnitt 3.3 – Hardwareplanung: SATA vs. NVMe, Engpässe, Netzteil",
+    "tipp": "Addiere alle Verbraucher und beachte dabei Stückzahlen. Schlage die Reserve auf die Summe auf und runde zur nächsten Netzteilgröße auf.",
     "id": "M03-629",
     "typ": "mc",
     "schwierigkeit": 3,
@@ -1664,11 +2274,11 @@
     "id": "M03-630",
     "typ": "dropdown",
     "schwierigkeit": 2,
-    "frage": "System B hat eine CPU mit 12 Kernen und 24 Threads. Die doppelte Zahl an Threads entsteht durch ___. Sie hilft vor allem, wenn ___.",
+    "frage": "Ein Rechner hat eine CPU mit 12 Kernen, das Betriebssystem zeigt aber 24 logische Prozessoren an. Die doppelte Zahl entsteht durch ___. Das hilft vor allem, wenn ___.",
     "luecken": [
       {
         "optionen": [
-          "Simultaneous Multithreading (bei Intel: Hyper-Threading)",
+          "Simultaneous Multithreading (bei Intel: Hyperthreading)",
           "eine höhere Taktfrequenz",
           "einen größeren L3-Cache",
           "DDR5-Arbeitsspeicher"
@@ -1685,8 +2295,8 @@
         "loesung": 0
       }
     ],
-    "erklaerungKurz": "Simultaneous Multithreading (Hyper-Threading) lässt jeden Kern zwei Threads bearbeiten: 12 Kerne → 24 Threads. Das nützt bei paralleler Arbeit, nicht bei einem Programm, das nur einen Kern nutzt.",
-    "erklaerungLang": "Kerne sind physische Recheneinheiten, Threads logische.\n• Mit Simultaneous Multithreading (Intel: Hyper-Threading) bearbeitet ein Kern zwei Threads abwechselnd und nutzt Wartezeiten.\n• Davon profitieren mehrere Anwendungen gleichzeitig oder Programme, die parallel rechnen (z. B. Rendern).\n• Ein Programm, das nur einen Kern nutzt, wird dadurch nicht schneller.\nMerke: Threads ≠ Kerne – ein Thread ist kein zweiter vollwertiger Kern.",
+    "erklaerungKurz": "Simultaneous Multithreading (Hyperthreading) lässt jeden Kern zwei Threads bearbeiten: 12 Kerne → 24 Threads. Das nützt bei paralleler Arbeit, nicht bei einem Programm, das nur einen Kern nutzt.",
+    "erklaerungLang": "Kerne sind physische Recheneinheiten, Threads logische.\n• Mit Simultaneous Multithreading (Intel: Hyperthreading) bearbeitet ein Kern zwei Threads gleichzeitig: Wartet der eine auf Daten, nutzt der andere die freien Rechenwerke.\n• Davon profitieren mehrere Anwendungen gleichzeitig oder Programme, die parallel rechnen (z. B. Rendern).\n• Ein Programm, das nur einen Kern nutzt, wird dadurch nicht schneller.\nMerke: Threads ≠ Kerne – ein Thread ist kein zweiter vollwertiger Kern.",
     "wissenspunkt": {
       "id": "M03-pc-komponenten",
       "naehe": "kern"
@@ -1761,7 +2371,7 @@
     "distraktorErklaerungen": [
       "",
       "Falsch: Der Preis sagt nichts darüber, welche Komponente das System bremst.",
-      "Falsch: Eine hohe Taktfrequenz macht eine Komponente schnell; sie bremst das System gerade nicht.",
+      "Falsch: Die Taktfrequenz allein sagt nicht, welche Komponente zuerst an ihre Grenze kommt; auch eine hoch getaktete kann der Engpass sein.",
       "Falsch: Engpässe gibt es auch im PC selbst – etwa RAM, VRAM oder Datenträger."
     ],
     "erklaerungKurz": "Der Engpass ist die Komponente, die als erste voll ausgelastet ist; sie bestimmt die Leistung des ganzen Systems, egal wie stark die übrigen Teile sind.",

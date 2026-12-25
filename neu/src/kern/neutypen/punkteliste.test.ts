@@ -96,6 +96,38 @@ describe("Punkteliste – Bewerter", () => {
   });
 });
 
+describe("Punkteliste – Fundstelle im freien Text (BR6)", () => {
+  const FREI = { punkte: LISTE.punkte };
+  const gruende = (e: string) => bewerte(e, FREI).map((u) => u.grund);
+  it("nennt je erkanntem Kernpunkt den eigenen Satz, auch wenn die Aussage falsch ist", () => {
+    expect(gruende("RAID 1 spiegelt z. B. zwei Platten. Bei einem Plattenausfall ist alles weg! Lesen geht schneller"))
+      .toEqual(["gefunden in: „Bei einem Plattenausfall ist alles weg!“", "gefunden in: „Lesen geht schneller“", undefined]);
+  });
+  it("Zeilen trennen, Abkuerzungen und Zahlen nicht", () => {
+    expect(gruende("Spiegelung\n- ab 1.000 Euro, d. h. teuer, aber schneller")[1]).toBe("gefunden in: „- ab 1.000 Euro, d. h. teuer, aber schneller“");
+  });
+  it("ein einziger Satz oder ueber Saetze verteilte Begriffe: keine Fundstelle", () => {
+    expect(gruende("Bei Plattenausfall bleibt alles da.")).toEqual([undefined, undefined, undefined]);
+    const zwei = { punkte: [{ id: "a", text: "Ausfall und Tempo", punkte: 1, begriffe: ["Ausfall", "Tempo"] }] };
+    expect(bewerte("Der Ausfall schadet nicht. Das Tempo steigt.", zwei)).toEqual([{ id: "a", punkte: 1, vorschlag: true, sicher: false }]);
+  });
+  it("trennt nur im klaren Fall: ein zerschnittener Satz koennte das Gegenteil sagen (Gegenpruefung BR6)", () => {
+    const b = { punkte: [{ id: "a", text: "Backup und Haftung", punkte: 1, begriffe: [["Backup", "Haftung", "Viren"]] }] };
+    const zitat = (e: string) => bewerte(e, b)[0]?.grund;
+    for (const satz of ["Das gilt ggf. nicht für die Haftung.", "Sie schützt nicht vor inkl. Viren.", "Das LAN ist sicher bzw. Backup bremst nur.",
+      "Ab 5 Mio. Euro und am 10. Mai greift die Haftung.", "Nach § 5 Abs. 2 Nr. 1 greift die Haftung."]) {
+      expect(zitat(satz), satz).toBeUndefined();
+      expect(zitat(`Kurz gesagt. ${satz} Das war es.`), satz).toBe(`gefunden in: „${satz}“`);
+    }
+    expect(zitat("Kurz gesagt. Ich mache kein\nBackup. Ein Backup ist trotzdem Pflicht.")).toBe("gefunden in: „Ein Backup ist trotzdem Pflicht.“");
+    expect(zitat("(Das ist klar.) Ein Backup fehlt.")).toBe("gefunden in: „Ein Backup fehlt.“");
+    expect(zitat("Punkte:\n1. Strom\n2. Backup fehlt")).toBe("gefunden in: „2. Backup fehlt“");
+  });
+  it("sehr lange Saetze: lieber keine Fundstelle als eine abgeschnittene", () => {
+    expect(gruende("Kurz. Schneller " + "x".repeat(300))).toEqual([undefined, undefined, undefined]);
+  });
+});
+
 describe("Punkteliste – Pruefer", () => {
   it("meldet Kernpunkt-Texte, die ihre eigenen Begriffe nicht treffen", () => {
     expect(befunde({ punkte: [{ id: "a", text: "Etwas anderes", punkte: 1, begriffe: ["Redundanz"] }] }))

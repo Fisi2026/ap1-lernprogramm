@@ -191,7 +191,7 @@ const SCHWELLE_GEBIET_MIN = 4.8;
       test_abk an zwei Stellen nachgezogen). „IT" war mit 72 Treffern der groesste Einzelposten;
       der Istwert faellt damit von 196 auf **124 Treffer in 41 Kuerzeln**. Naechste Kandidaten
       nach Haeufigkeit: PC 13 · AG 12 · GP 11 · FAZ 11 · SAZ 7 · FEZ 6 · ER 6 · TOM 6. */
-const SCHWELLE_ABK = 124;
+const SCHWELLE_ABK = 50; // KX1 22.12.2026: 124 -> 50, 80 Abkuerzungen aus AB1 im Lexikon
 
 /* 5) mc-Fragen, in denen ein DISTRAKTOR mehr als MAX_FAKTOR mal so lang ist wie die richtige
       Antwort. ⚠️ NACHGERUESTET AM 28.07.2026 – DIE GEGENRICHTUNG VON WAECHTER 1.
@@ -259,7 +259,7 @@ function laengsteQuote(pool) {
    tools/item_flaws.js maß 30 von 36 Schritten (schritt1/schritt2) als Treffer, Zufall 11,9. Der Wächter 1
    prüft nur typ mc. RATSCHE: SZENARIO2_LAENGSTE_MAX steht auf dem Istwert und darf nur SINKEN.
    Gleiche Regel wie Wächter 1 (Gleichstand zählt, Mindestlänge MIN_OPTIONSLAENGE, alle gleich lang = nicht gemessen). */
-const SZENARIO2_LAENGSTE_MAX = 26;   /* 24.11.2026 N3: 30 -> 26 (Ablenker in szenario2-Schritten ersetzt, BUILD_LOG 259) */
+const SZENARIO2_LAENGSTE_MAX = 23;   /* 24.11.2026 N3: 30 -> 26 (Ablenker in szenario2-Schritten ersetzt, BUILD_LOG 259) */
 function szenario2Laengste(pool) {
   let gesamt = 0;
   const auffaellig = [];
@@ -290,7 +290,7 @@ function szenario2Laengste(pool) {
    ⚠️ Bei mehrfach liegt der Wert nahe an der Zufallserwartung (viele Optionen sind richtig, 90 gegen 85 am
    03.12.) - die Ratsche haelt den Stand, sie behauptet nicht, jeder Treffer sei ein Fehler
    (tools/item_flaws_befund.md, Abschnitt 3). */
-const TYP_LAENGSTE_MAX = { dropdown: 15, mehrfach: 89, bild: 5 };   /* bild 6->5: M04-119 faellt unter min_optionslaenge (Zugprobe Pool D, 10.12.2026) */
+const TYP_LAENGSTE_MAX = { dropdown: 14, mehrfach: 82, bild: 5 };   /* mehrfach 88->82: zweite falsche Option ergaenzt (MU1b, 22.12.2026) · mehrfach 89->88: Fälle FALL-04 bis FALL-09 (große Prüfung C2/C3, 22.12.2026) · bild 6->5: M04-119 faellt unter min_optionslaenge (Zugprobe Pool D, 10.12.2026) · dropdown 15->14: M06-461 (große Prüfung F085, 22.12.2026) */
 const TYP_GRUNDMENGE_MIN = { dropdown: 30, mehrfach: 100, bild: 10 };   /* Riegel gegen eine leer laufende Messung */
 function typLaengste(pool, typ) {
   let gesamt = 0;
@@ -531,9 +531,9 @@ function rang2Verstoss(verteilung, maxProzent, fertig) {
    Muster, die die Loesung verraten (befund_P1), Sprache und Aufbau (P4/P5), Diagrammschrift.
    Alle Werte = Istwert vom 11.12.2026 (aufgerundet auf 0,1), duerfen NUR SINKEN. Ziele stehen dahinter.
    Die Untergrenzen verhindern das Gegenmuster (regeln/messen.md, „einseitiger Waechter"). */
-const KLAMMER_MAX = 85.0;          /* mc mit genau EINER Klammer-Option: Anteil, in dem sie richtig ist. Ziel <= 40 */
-const ABSOLUT_DIFF_MAX = 15.5;     /* Absolutwoerter: Anteil in falschen minus richtigen mc-Optionen (Punkte). Ziel <= 5 */
-const BEGRUENDUNG_DIFF_MAX = 15.0; /* Begruendungswoerter, ebenso. Ziel <= 5 */
+const KLAMMER_MAX = 40.0;          /* mc mit genau EINER Klammer-Option: Anteil, in dem sie richtig ist. Ziel <= 40 erreicht (MU1, 22.12.2026: 33 %) */
+const ABSOLUT_DIFF_MAX = 13.5;     /* 15.5->13.5 (MU1b, 22.12.2026: 13,1). Absolutwoerter: Anteil in falschen minus richtigen mc-Optionen (Punkte). Ziel <= 5 */
+const BEGRUENDUNG_DIFF_MAX = 10.5; /* 15.0->10.5 (MU1b, 22.12.2026: 10,2). Begruendungswoerter, ebenso. Ziel <= 5 */
 const ZAHL_MITTE_MAX = 86.5;       /* vier Zahlen: richtige ist 2./3. nach Wert. Ziel <= 60 */
 const MTF_WAHR_MAX = 63.0;         /* mtf: Anteil wahrer Aussagen. Ziel 40-60 */
 const MEHRFACH_K_MAX = 68.4;       /* mehrfach: Anteil der haeufigsten Anzahl richtiger Optionen. Ziel <= 50 */

@@ -10,6 +10,7 @@
    ⛔ Importiert wird relativ mit Endung `.ts`, nie ueber `@/` (E49).
    ============================================================================ */
 import { da } from "./da.ts";
+import { mitKomma } from "./zahlform.ts";
 import { rundeAuf, runde2 } from "./zahlen.ts";
 import { pick, type Zufall } from "./zufall.ts";
 
@@ -95,8 +96,7 @@ export function zieheWert(def: VariablenDef, rng?: Zufall): number {
 }
 
 /* Platzhalter {name} im Text durch die gezogenen Werte ersetzen (deutsche Schreibweise). */
-/* Deutsche Schreibweise: Tausenderpunkte ab 5 Stellen vor dem Komma (1000 bleibt "1000",
-   10000 wird "10.000") – so schreiben es auch die Aufgabentexte. Komma als Dezimaltrenner. */
+/* Deutsche Schreibweise: Tausenderpunkte ab 4 Stellen vor dem Komma (1000 wird "1.000") – so schreiben es auch die Aufgabentexte. Komma als Dezimaltrenner. */
 export function tausender(s: string): string {
   const neg = s.charAt(0) === "-"; if (neg) s = s.slice(1);
   const teile = s.split(",");
@@ -110,7 +110,7 @@ export function formatZahl(v: unknown, dezimalen?: unknown): string {
   }
   const r = runde2(v);
   const ganz = Math.abs(r % 1) < 1e-9;
-  return tausender(ganz ? String(Math.round(r)) : String(r).replace(".", ","));
+  return tausender(ganz ? String(Math.round(r)) : mitKomma(r));
 }
 /* Platzhalter: {name}, {ausdruck} (voller Formelsyntax) und {ausdruck|2} für feste
    Nachkommastellen – z. B. "{preisCent/100|2} EUR" bei ganzzahlig gezogenen Cent-Werten.

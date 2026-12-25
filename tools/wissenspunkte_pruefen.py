@@ -35,6 +35,8 @@ import re
 import statistics
 import sys
 
+from wichtigkeit import pool_fragen
+
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -47,16 +49,6 @@ NAEHE = {"kern": 1.0, "rand": 0.5}
 
 
 # ------------------------------------------------------------------ Laden
-def pool_fragen():
-    alle = []
-    for p in sorted(glob.glob(os.path.join(POOL, "pool_m*.json"))):
-        with open(p, encoding="utf-8") as h:
-            roh = json.load(h)
-        liste = roh if isinstance(roh, list) else roh.get("fragen", roh.get("items", []))
-        alle.extend(x for x in liste if isinstance(x, dict))
-    return alle
-
-
 def punkt_listen():
     """{Modul: (objekt | None, fehlertext | None)} je Datei pool/wissenspunkte/<Modul>.json."""
     raus = {}
@@ -180,10 +172,6 @@ def thema_fehlend(fragen, tp, vorgabe):
         if schlecht:
             raus.append(schlecht)
     return sorted(raus)
-
-
-def gutschrift(punkte_typ, frage):
-    return punkte_typ * NAEHE[frage["wissenspunkt"]["naehe"]]
 
 
 def punkt_mass(eintraege):

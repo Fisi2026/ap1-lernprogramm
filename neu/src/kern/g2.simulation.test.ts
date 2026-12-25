@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { bestaetigbar, istOffen, offenNeu, teilPunkte } from "./teilpunkte.ts";
 import { neuLoesung } from "./neutypen/register.ts";
 import { bewerte, ergebnis, offeneFragen, verbucheBestaetigung, verbucheSimulation, wartet } from "./simulation.ts";
-import { mitBestaetigt, simSchritt, werteAus, type Lauf } from "./simablauf.ts";
+import { mitBestaetigt, mitSelbst, simSchritt, werteAus, type Lauf } from "./simablauf.ts";
 import { leererStand, type Lernstand } from "./stand";
 import type { SimKarte } from "@/daten/typen";
 
@@ -126,9 +126,27 @@ describe("teilPunkte: fuenf alte Typen (PLAN 6 Nr. 3)", () => {
   });
   it("reihenfolge je richtig platziertem Schritt; falsche Laenge = 0", () => {
     const f = { typ: "reihenfolge", schritte: ["a", "b", "c", "d"] };
-    expect(teilPunkte(f, [0, 1, 3, 2])).toBe(0.5);
     expect(teilPunkte(f, [0, 1, 2, 3])).toBe(1);
     expect(teilPunkte(f, [0, 1, 2])).toBe(0);
+    expect(teilPunkte(f, [3, 1, 2, 0])).toBe(0.5);
+    expect(teilPunkte(f, [3, 2, 1, 0])).toBe(0);
+  });
+  /* BR3 (22.12.2026): vorher 0 bzw. 0,5 – ein verrutschter Schritt nahm alle folgenden mit. */
+  it("reihenfolge: ein einzelner verrutschter Schritt kostet genau einen Schritt", () => {
+    const f = { typ: "reihenfolge", schritte: ["a", "b", "c", "d", "e"] };
+    expect(teilPunkte(f, [1, 2, 3, 4, 0])).toBe(0.8);
+    expect(teilPunkte(f, [4, 0, 1, 2, 3])).toBe(0.8);
+    expect(teilPunkte(f, [0, 1, 2, 4, 3])).toBe(0.8);
+    expect(teilPunkte(f, [1, 0, 2, 4, 3])).toBe(0.2);
+    expect(teilPunkte({ typ: "reihenfolge", schritte: ["a", "b", "c"] }, [1, 2, 0])).toBe(0);   // bei drei Schritten waere fast alles „ein Schritt“
+  });
+  it("reihenfolge: doppelte oder fremde Nummern geben nichts", () => {
+    const f = { typ: "reihenfolge", schritte: ["a", "b", "c", "d"] };
+    expect(teilPunkte(f, [0, 1, 1, 2])).toBe(0);
+    expect(teilPunkte(f, [1, 2, 3, 9])).toBe(0);
+    expect(teilPunkte(f, [-1, 0, 1, 2])).toBe(0);
+    expect(teilPunkte(f, [0.5, 1, 2, 3])).toBe(0);
+    expect(teilPunkte(f, ["0", "1", "2", "3"])).toBe(0);
   });
   it("nicht ganz richtig bleibt unter 1 (Kappung)", () => {
     const f = { typ: "matrix", elemente: Array.from({ length: 200 }, () => ({ quadrant: 0 })) };
@@ -200,6 +218,15 @@ describe("simablauf: Aktion `bestaetigt`", () => {
     expect(mitBestaetigt(fertig, 0, { bestaetigt: {}, fertig: false })).toBe(fertig);   // eingefroren
     expect(mitBestaetigt(a, 1, { bestaetigt: {}, fertig: true })).toBe(a);              // alter Typ
     expect(mitBestaetigt(a, 9, {})).toBe(a);                                            // keine Frage
+  });
+
+  it("EF1: eine Selbstbewertung bleibt erhalten, wenn danach eine andere Frage bestaetigt wird", () => {
+    const offen = karte({ id: "O1", typ: "erklaeren", frage: "Erklaere.", thema: "T", modul: "M01", musterloesung: "…" });
+    const a = mitSelbst(werteAus({ ...lauf(), fragen: [karte(FELDER), offen], antworten: { 0: { werte: muster() }, 1: "Text" } }, 0), 1, 1);
+    expect(a.teil).toEqual([0.5, 1]);
+    const b = mitBestaetigt(a, 0, { bestaetigt: { t: true }, fertig: true });
+    expect(b.teil).toEqual([1, 1]);
+    expect(b.erg.punkte).toBeGreaterThan(a.erg.punkte);
   });
 
   it("simSchritt: `bestaetigt` aendert die Auswertung; ohne Auswertung nichts", () => {

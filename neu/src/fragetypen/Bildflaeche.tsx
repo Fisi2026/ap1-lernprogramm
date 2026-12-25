@@ -1,6 +1,6 @@
 /* Die Zeichenflaeche fuer alle SVG-Fragen.
 
-   ⛔ GEMESSEN AM 11.09.2026: 96 Fragen tragen ein SVG (bild, hotspot, beschriftung)
+   ⛔ GEMESSEN AM 11.09.2026: Rund 90 Fragen tragen ein SVG (bild, hotspot, beschriftung)
       mit **1762 fest verdrahteten Farbangaben und 0 ueber Token** — die Palette ist
       fuer hellen Grund gezeichnet (#2A2F39 dunkle Linien 486x, #fff Fuellungen 310x).
       Auf dem dunklen Grund waeren die Linien praktisch unsichtbar.
@@ -21,6 +21,7 @@ import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from "
 import { Maximize2, X } from "lucide-react";
 import { cn } from "cn";
 import { svgInhalt } from "@/lib/vertrauen";
+import { useRollbar } from "@/lib/useRollbar";
 
 /** Der Wert aus styles.css:209 — dieselbe Flaeche wie in der alten App. */
 export const BILDGRUND = "#eef1f5";
@@ -34,14 +35,14 @@ export const BILDGRUND = "#eef1f5";
       von dort, statt sie — wie die alte App — von Hand nachzubauen.
    N25 P4: seit dem shadcn-Baustein `Dialog` (statt Radix direkt). Sein Inhalt ist
       ein zentriertes Kästchen; hier wird er zur Vollfläche mit dunklem Grund, und
-      der eingebaute Schließknopf („Close") weicht dem deutschen „Schließen". */
+      der eingebaute Schließknopf weicht dem eigenen auf heller Fläche. */
 export function Lupe({ svg, beschriftung, tap = true }: { svg: string; beschriftung: string; tap?: boolean }) {
   const [offen, setOffen] = useState(false);
   return (
     <Dialog open={offen} onOpenChange={setOffen}>
       <DialogTrigger asChild>
         <Button type="button" variant="outline" size="icon" title="Vergrößern" aria-label={`${beschriftung} vergrößern`}
-                className="absolute top-1.5 right-1.5 z-10 bg-background/85 text-foreground opacity-80 hover:opacity-100">
+                className="absolute top-1.5 right-1.5 z-10 bg-background/85 text-foreground hover:bg-background dark:bg-background/85 dark:hover:bg-background">
           <Maximize2 className="size-4" strokeWidth={1.75} aria-hidden />
         </Button>
       </DialogTrigger>
@@ -64,10 +65,9 @@ export function Lupe({ svg, beschriftung, tap = true }: { svg: string; beschrift
             (Kaestchen 24x24 = nur das Polster, SVG 0x0). ►► Der Kasten bekommt
             eine FESTE Breite, das SVG fuellt sie: `w-full`, Hoehe nach Seitenverhaeltnis.
             ⚠️ Der Fehler war seit N23 drin und von keinem Test bemerkt — der Test
-            fragte, OB der Dialog aufgeht, nicht, ob etwas darin steht. */}
-        <div style={{ background: BILDGRUND }}
-             className="max-h-[92vh] w-[92vw] max-w-[92vw] overflow-auto rounded-md p-3 [&_svg]:h-auto [&_svg]:w-full"
-             dangerouslySetInnerHTML={svgInhalt(svg)} />
+            fragte, OB der Dialog aufgeht, nicht, ob etwas darin steht.
+            HA1 (X08): am Handy mindestens 40rem breit, seitlich schiebbar – 92 % von 390 px vergroesserten kaum. */}
+        <Zoombild svg={svg} />
         <DialogClose asChild>
           <Button type="button" variant="outline" size="icon-lg" aria-label="Schließen"
                   className="fixed top-3.5 right-4 bg-background/70 text-foreground">
@@ -76,6 +76,16 @@ export function Lupe({ svg, beschriftung, tap = true }: { svg: string; beschrift
         </DialogClose>
       </DialogContent>
     </Dialog>
+  );
+}
+
+/** Das vergroesserte Bild; wo es rollt, per Tastatur (A5). */
+function Zoombild({ svg }: { svg: string }) {
+  const { ref, attribute } = useRollbar<HTMLDivElement>("Vergrößerte Zeichnung, seitlich rollbar");
+  return (
+    <div ref={ref} {...attribute} style={{ background: BILDGRUND }}
+         className="max-h-[92vh] w-[92vw] max-w-[92vw] overflow-auto rounded-md p-3 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none [&_svg]:h-auto [&_svg]:w-full max-md:[&_svg]:min-w-[40rem]"
+         dangerouslySetInnerHTML={svgInhalt(svg)} />
   );
 }
 
@@ -95,7 +105,8 @@ export function Bildflaeche({
         role="img"
         aria-label={beschriftung}
         style={{ background: BILDGRUND }}
-        className="overflow-x-auto rounded-md border border-border p-2"
+        /* A4: am Handy Platz fuer den Knopf ueber der Zeichnung – er lag in 18 von 93 Bildern auf Text. */
+        className="overflow-x-auto rounded-md border border-border p-2 max-sm:pt-10"
         dangerouslySetInnerHTML={svgInhalt(svg)}
       />
       {zoom && <Lupe svg={svg} beschriftung={beschriftung} />}

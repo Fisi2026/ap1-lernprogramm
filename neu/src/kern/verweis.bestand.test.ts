@@ -35,8 +35,8 @@ describe("Verweise im Pool gegen die Kursdateien", () => {
   const alle = verweise();
   const kurs = abschnitteDerKurse();
 
-  it("Pool und Kurs gelesen (Sollwerte gemessen 17.12.2026, R426 +80 Fragen)", () => {
-    expect(alle.length).toBe(1668);
+  it("Pool und Kurs gelesen (Sollwerte gemessen 17.12.2026, R426 +80 Fragen; 22.12.2026 vier doppelte gelöscht, 53 neue Fragen und 30 Teilaufgaben)", () => {
+    expect(alle.length).toBe(1747);
     expect(kurs.size).toBe(42);
   });
   it("jeder Verweis beginnt mit einem verstandenen Ziel", () => {
@@ -56,7 +56,7 @@ describe("Verweise im Pool gegen die Kursdateien", () => {
           if (!kurs.has(`${t.modul}/${t.abschnitt}`)) tot.push(`${v} → ${t.modul}/${t.abschnitt}`);
         }
     expect(tot).toEqual([]);
-    expect(anzahl).toBe(1729);
+    expect(anzahl).toBe(1808);
   });
 });
 
@@ -64,7 +64,7 @@ describe("Verweise im Pool gegen die Kursdateien", () => {
    Gemessen 11.12.2026: weder tools/validate_pool.js noch e3_gegenprobe.py prüfen ihn (nur die Nummer bzw. Stichwörter).
    Gefunden heißt: der Name steht (ganz) in der Abschnittsüberschrift, einer Unterüberschrift oder einer Fettzeile
    desselben Abschnitts. Die meisten Namen sind heute freie Umschreibungen, daher eine RATSCHE: nur senken. */
-const NAME_FEHLT_MAX = 793;
+const NAME_FEHLT_MAX = 787;   // KX1 22.12.2026: vorher 793
 const glatt = (s: string) => s.toLowerCase().replace(/[*_`„“”"'()]/g, "").replace(/[–—-]/g, " ").replace(/\s+/g, " ").trim();
 
 function ueberschriften(): Map<string, string[]> {
@@ -90,7 +90,7 @@ function nameFehlt(verweis: string, kopf: Map<string, string[]>): boolean {
 
 describe("Verweise: der Unterabschnittsname steht im Kurs (Ratsche)", () => {
   const kopf = ueberschriften();
-  it("Verweise ohne passende Überschrift/Fettzeile: höchstens der Stand vom 11.12.2026", () => {
+  it("Verweise ohne passende Überschrift/Fettzeile: höchstens der Stand vom 22.12.2026", () => {
     const fehlt = verweise().filter((v) => nameFehlt(v, kopf));
     expect(fehlt.length).toBeLessThanOrEqual(NAME_FEHLT_MAX);
   });

@@ -66,14 +66,13 @@ class RechnerFehler extends Error {
 
 const istZiffer = (c: string) => c >= "0" && c <= "9";
 const istBuchstabe = (c: string) => (c >= "a" && c <= "z") || (c >= "A" && c <= "Z");
-const EINZEL: Record<string, EinfachArt> = {   // N38 Q1: nur die Arten, die allein ein Token sind
-  "×": "stern", "*": "stern", "÷": "slash", "/": "slash",
-  "−": "minus", "–": "minus", "—": "minus", "-": "minus",
-  "+": "plus", "^": "dach", "%": "prozent", "(": "klauf", ")": "klzu",
+/** N38 Q1: nur die Arten, die allein ein Token sind. Die Tastenzeichen (×, ÷, √ …) hat `normalisiere` vorher ersetzt. */
+const EINZEL: Record<string, EinfachArt> = {
+  "*": "stern", "/": "slash", "-": "minus", "+": "plus", "^": "dach", "%": "prozent", "(": "klauf", ")": "klzu",
 };
 
-/** Ergebnis eines Lesevorgangs: gelesene Tokens und die Position dahinter. */
-interface Gelesen { tokens: Token[]; i: number }
+/** Ergebnis eines Lesevorgangs: das gelesene Token und die Position dahinter. */
+interface Gelesen { token: Token; i: number }
 
 function istLeerzeichen(c: string): boolean { return c === " " || c === "\t" || c === "\n" || c === "\r"; }
 
@@ -90,7 +89,7 @@ function leseZahl(s: string, i0: number): Gelesen {
   const roh = s.slice(i0, i).replace(",", ".");
   const wert = Number(roh);
   if (roh === "" || Number.isNaN(wert)) throw new RechnerFehler(FEHLER.zahl);
-  return { tokens: [{ art: "zahl", wert }], i };
+  return { token: { art: "zahl", wert }, i };
 }
 
 /** Liest einen Namen (`pi` oder eine bekannte Funktion) ab Position `i0`. */
@@ -98,18 +97,17 @@ function leseName(s: string, i0: number): Gelesen {
   let i = i0;
   while (i < s.length && istBuchstabe(s.charAt(i))) i++;
   const name = s.slice(i0, i).toLowerCase();
-  if (name === "pi") return { tokens: [{ art: "zahl", wert: Math.PI }], i };
+  if (name === "pi") return { token: { art: "zahl", wert: Math.PI }, i };
   const fn = FUNKTIONEN.find((x) => x === name);   // N38 Q1: find statt includes + Umwandlung
-  if (fn !== undefined) return { tokens: [{ art: "funktion", name: fn }], i };
+  if (fn !== undefined) return { token: { art: "funktion", name: fn }, i };
   throw new RechnerFehler(FEHLER.zeichen + name);
 }
 
-/** Liest ein einzelnes Zeichen (Wurzelzeichen oder Operator/Klammer) an Position `i`. */
+/** Liest einen Operator oder eine Klammer an Position `i`. */
 function leseZeichen(s: string, i: number): Gelesen {
   const c = s.charAt(i);
-  if (c === "√") return { tokens: [{ art: "funktion", name: "sqrt" }], i: i + 1 };
   const art = EINZEL[c];
-  if (art) return { tokens: [{ art }], i: i + 1 };
+  if (art) return { token: { art }, i: i + 1 };
   throw new RechnerFehler(FEHLER.zeichen + c);
 }
 
@@ -122,7 +120,7 @@ function zerlege(s: string): Token[] {
     const g = istZiffer(c) || ((c === "." || c === ",") && istZiffer(s.charAt(i + 1))) ? leseZahl(s, i)
       : istBuchstabe(c) ? leseName(s, i)
       : leseZeichen(s, i);
-    tokens.push(...g.tokens);
+    tokens.push(g.token);
     i = g.i;
   }
   tokens.push({ art: "ende" });

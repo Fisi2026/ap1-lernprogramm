@@ -3,11 +3,12 @@
    ⛔ Ein Ziel, das es nicht gibt, sagt es selbst (Lehre N8) und faellt NICHT still auf die Startseite.
    ⚠️ Die Ueberschrift des Ziels bekommt den Fokus (Bildschirmleser); `App.tsx` laesst dafuer die h1 aus.
    ============================================================================ */
-import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { abschnitte } from "@/kern/kursmd";
 import { KursAbschnitte } from "./KursAbschnitte";
 import { KURS, modulText } from "./kursmodul";
+import { ZielFehlt } from "./Nichtgefunden";
+import { springeZu, useSprung } from "./useSprung";
 import { zurueck } from "@/huelle/useRoute";
 
 type GeheZu = (b: "kurs" | "start", frageId?: string | null, ziel?: string) => void;
@@ -23,22 +24,6 @@ function modulTitel(md: string): string {
 function lese(ziel: string): { modul: string; id: string } | null {
   const m = /^(\d)\.(\d)$/.exec(ziel);
   return m ? { modul: `0${m[1]}`, id: `kurs-${m[1]}-${m[2]}` } : null;
-}
-
-/* Sprung: nach dem Zeichnen zur Ueberschrift, Fokus, Ring 2,5 s; ohne weiches Scrollen bei `prefers-reduced-motion`. */
-function useSprung(zid: string | null, da: boolean): void {
-  useEffect(() => {
-    if (!zid || !da) return undefined;
-    const el = document.getElementById(zid);
-    if (!el) return undefined;
-    const ruhig = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollIntoView?.({ behavior: ruhig ? "auto" : "smooth", block: "start" });
-    el.focus({ preventScroll: true });
-    const ring = ["ring-2", "ring-primary", "rounded", "outline-none"];
-    el.classList.add(...ring);
-    const t = window.setTimeout(() => el.classList.remove(...ring), 2500);
-    return () => { window.clearTimeout(t); el.classList.remove(...ring); };
-  }, [zid, da]);
 }
 
 function Uebersicht({ onSprung }: { onSprung: (a: string) => void }) {
@@ -70,7 +55,8 @@ export function Kurs({ ziel, geheZu }: { ziel: string | null; geheZu: GeheZu }) 
 
   useSprung(zid, da);
 
-  const springe = (a: string) => geheZu("kurs", null, a);
+  /* Derselbe Abschnitt noch einmal: die Adresse bleibt gleich, also hier springen (CR3, wie in `Kurzseiten`). */
+  const springe = (a: string) => { if (a === ziel && zid) springeZu(zid); else geheZu("kurs", null, a); };
 
   return (
     <div className="min-h-0 overflow-y-auto p-5" data-teil="kurs">
@@ -80,9 +66,7 @@ export function Kurs({ ziel, geheZu }: { ziel: string | null; geheZu: GeheZu }) 
           {ziel !== null && <Button type="button" variant="outline" size="sm" onClick={() => geheZu("kurs")}>Alle Module</Button>}
         </div>
         {ziel !== null && !da && (
-          <p role="alert" className="rounded-lg border border-destructive/50 bg-destructive/10 px-3 py-2 text-sm text-foreground">
-            Abschnitt {ziel} gibt es nicht.
-          </p>
+          <ZielFehlt>Abschnitt {ziel} gibt es nicht.</ZielFehlt>
         )}
         {z && da
           ? <KursAbschnitte modul={z.modul} onSprung={springe} />

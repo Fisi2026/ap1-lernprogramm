@@ -41,7 +41,7 @@ function kernFehler(q: Q, s: number): string {
     die Art des Werts (`liste`/`objekt`/`zahl`/`text`). Erst diese Feinheit macht die Menge scharf: ein Schema,
     das `gebiet` nur noch als Pflicht, nicht mehr als Enum prueft, verliert `*.gebiet:"x"`, nicht `*.gebiet:weg`. */
 /** Grundfelder, die bei JEDEM Typ gleich geprueft werden – in der Menge als `*.` zusammengefasst. */
-const GRUND = ["erklaerungLang", "gebiet", "id", "modul", "thema", "verweis", "rechner", "wichtigkeit", "wissenspunkt"];   // rechner: K3-E65 / P7, 24.11.2026; wichtigkeit: A27; wissenspunkt: E3 08.12.2026
+const GRUND = ["erklaerungLang", "gebiet", "id", "modul", "thema", "verweis", "rechner", "wichtigkeit", "wissenspunkt", "tipp"];   // tipp: TI0 22.12.2026; rechner: K3-E65 / P7, 24.11.2026; wichtigkeit: A27; wissenspunkt: E3 08.12.2026
 
 function wertArt(w: unknown): string {
   if (w === undefined) return "weg";
@@ -58,6 +58,8 @@ const NUR_SCHEMA = [
   /* E3 (08.12.2026): `wissenspunkt` prueft nur das Schema (und tools/wissenspunkte_pruefen.py), der Kern liest es nur. */
   "*.wissenspunkt:\"\"", "*.wissenspunkt:\"x\"", "*.wissenspunkt:-1", "*.wissenspunkt:0", "*.wissenspunkt:[]",
   "*.wissenspunkt:null", "*.wissenspunkt:objekt", "*.wissenspunkt:true", "*.wissenspunkt:{}",
+  /* TI0 (22.12.2026): `tipp` prueft das Schema (und tools/tipp_regeln.js), der Kern liest ihn nicht. */
+  "*.tipp:\"\"", "*.tipp:-1", "*.tipp:0", "*.tipp:[]", "*.tipp:null", "*.tipp:true", "*.tipp:{}",
   "bild.distraktorErklaerungen:\"\"", "bild.distraktorErklaerungen:\"x\"", "bild.distraktorErklaerungen:-1",
   "bild.distraktorErklaerungen:0", "bild.distraktorErklaerungen:[]", "bild.distraktorErklaerungen:liste",
   "bild.distraktorErklaerungen:null", "bild.distraktorErklaerungen:true", "bild.distraktorErklaerungen:{}",
@@ -110,9 +112,16 @@ const NUR_KERN = [
   "lueckentext.luecken:liste | frage (Lücken)", "mehrfach.optionen:liste | loesungIndizes",
   "rechenassistent.schritte:liste | formeln rechenbar (Formel: unbekannte Variable ",
   "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN|N})",
-  /* A30 (30.11.2026, BUILD_LOG 329): mit M02-534 fiel die Stichprobe ({sN|N},{sN|N}); M03-541 rueckt in die ersten 12
-     rechenassistent-Fragen nach und bringt dieselbe Regel mit ({sN},{sN/jahre|N}). */
-  "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN},{sN/jahre|N})",
+  /* Große Prüfung, KX1 (22.12.2026): Die neuen Rechen- und Netzplanfragen rücken in die ersten 12 je Typ. Es sind dieselben
+     Querregeln mit anderen Platzhaltern bzw. Vorgängen; dafür entfiel ({sN},{sN/jahre|N}) von M03-541. */
+  "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN|N},{sN|N})",
+  "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN|N},{sN|N},{sN|N})",
+  "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN|N},{sN|N},{sN|N},{sN+sN*N.N|N})",
+  "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN},{sN},{sN|N})",
+  "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN},{sN},{sN})",
+  "netzplan.gewichte:objekt | gewichte.vorgangSonst (> N, Vielfaches von N,N; fuer A, B, C, D, E)",
+  "netzplan.gewichte:objekt | gewichte.vorgangSonst (> N, Vielfaches von N,N; fuer A, B, C, D, E, F)",
+  "netzplan.vorgaenge:liste | gegeben.B (passt zur Loesung)",
   "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN})",
   "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN},{sN|N})",
   "rechenassistent.schritte:liste | platzhalter aufloesbar ({sN},{sN})",
@@ -168,6 +177,11 @@ const NUR_KERN = [
   "rechenweg.wege:liste | bar.folge (ziel*N.N ergibt mit den Soll-Werten -N,N, nicht N,N)",
   "rechenweg.wege:liste | bar.folge (ziel*N.N ergibt mit den Soll-Werten N,N, nicht N.N,N)",
   "rechenweg.wege:liste | e.folge (bar*N+N ergibt mit den Soll-Werten N, nicht N.N,N)",
+  "rechenweg.wege:liste | e.folge (nwb-nwa ergibt mit den Soll-Werten -N, nicht N)",
+  "rechenweg.wege:liste | e.folge (nwb-nwa ergibt mit den Soll-Werten -N,N, nicht N)",
+  "rechenweg.wege:liste | e.folge (nwb-nwa ergibt mit den Soll-Werten N, nicht N)",
+  "rechenweg.wege:liste | e.folge (nwb-nwa ergibt mit den Soll-Werten N, nicht N,N)",
+  "rechenweg.wege:liste | e.folge (nwb-nwa ergibt mit den Soll-Werten N,N, nicht N)",
   "rechenweg.wege:liste | e.folge (bar+N ergibt mit den Soll-Werten N,N, nicht N.N,N)",
   "rechenweg.wege:liste | ziel.folge (liste*N.N ergibt mit den Soll-Werten -N,N, nicht N)",
   "rechenweg.wege:liste | ziel.folge (liste*N.N ergibt mit den Soll-Werten N, nicht N.N)",
@@ -234,7 +248,8 @@ it("der ganze Pool ist fuer BEIDE gueltig", () => {
 
 it("Schema und Kern weichen GENAU in den bekannten Faellen ab – nicht mehr, nicht weniger", () => {
   const jeTyp = new Map<string, Q[]>();
-  for (const f of FRAGEN as unknown as Q[]) { const l = jeTyp.get(String(f.typ)) ?? []; if (l.length < 12) l.push(f); jeTyp.set(String(f.typ), l); }
+  /* Der Tipp kommt hier dazu, damit die Menge nicht davon abhaengt, welche Fragen schon einen haben (TI0). */
+  for (const f of FRAGEN as unknown as Q[]) { const l = jeTyp.get(String(f.typ)) ?? []; if (l.length < 12) l.push({ ...f, tipp: "Gehe Schritt für Schritt vor." }); jeTyp.set(String(f.typ), l); }
   expect(jeTyp.size).toBeGreaterThan(18);
   const nurSchema = new Set<string>(); const nurKern = new Set<string>(); let n = 0; let s = 0;
   for (const l of jeTyp.values()) for (const f of l) for (const v0 of varianten(f)) {

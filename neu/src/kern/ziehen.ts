@@ -32,7 +32,7 @@ import { CONFIG } from "./tabellen/konfig.ts";
 import type { Lernstand } from "./stand";
 import { jsonKopie } from "./kopie.ts";
 import type { Frage } from "@/daten/typen";
-import { kandidatenMitTypWechsel, pruefformTeil, typVon } from "./auswahl";
+import { kandidaten, kandidatenMitTypWechsel, pruefformTeil, typVon } from "./auswahl";
 import { deckPick, gewichteFrage } from "./lernen.ts";
 import { pick } from "./zufall.ts";
 import { istGekonnt } from "./gekonnt.ts";
@@ -162,12 +162,11 @@ export interface Ziehkontext {
   heute: number;
   /** Zufall — als Parameter, damit ein Test denselben Zug zweimal fahren kann. */
   rng?: () => number;
-  /** Darf eine Generator-Aufgabe kommen? Solange die neue Oberflaeche keine
-      zeichnet, steht das auf false — und der Zweig wird uebersprungen statt
-      eine Frage zu liefern, die niemand anzeigen kann. */
+  /** Darf eine Generator-Aufgabe kommen? Üben setzt true; Klausur und
+      Übungsrunden nicht — dort wird der Zweig uebersprungen. */
   generatorMoeglich?: boolean;
-  /** E3 (08.12.2026, PLAN_E3 §4, pruefer Fund 1): Fehler-Deck nach Wissenspunkt ziehen. Setzt ALLEIN
-      Üben (`Ueben.tsx` `zieheImUeben`); Klausur und alle anderen ziehen wie bisher das Original. */
+  /** E3 (08.12.2026, PLAN_E3 §4, pruefer Fund 1): Fehler-Deck nach Wissenspunkt ziehen. Setzen
+      Üben (`Ueben.tsx` `zieheImUeben`) und die Übungsrunden (`uebungsrunde.ts`); Klausur und alle anderen ziehen wie bisher das Original. */
   punktDeck?: boolean;
   /** E3: die Fragen eines Wissenspunkts (`daten/laden.ts` `nachPunkt`). Ohne sie gibt es keine Gegenstuecke. */
   nachPunkt?: (punkt: string) => readonly Frage[];
@@ -314,16 +313,21 @@ function regelZug(k: Ziehkontext, rng: () => number): Zug {
   const teil = pruefformTeil(k.stand, basis, k.nachId);
   const ids = teil ?? basis;
   const ctx = gewichtsKontext(k.stand, k.letzteThemen);
-  const r = deckPick(
-    ids, k.stand.seen, k.stand.lastShown, null, rng,
-    (id) => {
-      const f = k.nachId(id);
-      return f ? gewichteFrage(f, ctx) : 1;
-    },
-  );
-  /* pruefer F1: ist das Teil-Deck erschoepft, wird NUR es neu gemischt – das ganze `seen` zu leeren hiesse, die
-     uebrigen Fragen schlossen nie eine Runde ab. */
-  const seen = teil && r.deckReset ? ohneIds(k.stand.seen, teil) : r.seen;
+  const zieheAus = (aus: readonly string[]) => deckPick(aus, k.stand.seen, k.stand.lastShown, null, rng, (id) => {
+    const f = k.nachId(id);
+    return f ? gewichteFrage(f, ctx) : 1;
+  });
+  let r = zieheAus(ids);
+  let gemischt: readonly string[] = ids;
+  /* CR2 (23.12.2026): Hat nur der Typ-Wechsel das Ungesehene herausgenommen, geht es vor – erst danach wird neu gemischt. */
+  if (!teil && r.deckReset) {
+    gemischt = kandidaten(k.stand, k.alle);
+    const ohneWechsel = zieheAus(gemischt);
+    if (!ohneWechsel.deckReset) r = ohneWechsel;
+  }
+  /* pruefer F1, seit CR2 fuer jede Auswahl: ist sie erschoepft, wird NUR sie neu gemischt – das ganze `seen` zu leeren hiesse,
+     die uebrigen Fragen (anderes Thema, andere Stufe) schlossen nie eine Runde ab. */
+  const seen = r.deckReset ? ohneIds(k.stand.seen, gemischt) : r.seen;
   return { id: r.id ?? null, herkunft: "deck", deckNeu: r.deckReset && !teil, seen };
 }
 

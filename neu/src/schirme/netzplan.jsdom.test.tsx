@@ -28,6 +28,13 @@ async function zumNetzplan(nutzer: ReturnType<typeof userEvent.setup>) {
 const felder = () => screen.getAllByLabelText(/^(FAZ|FEZ|SAZ|SEZ|GP) für Vorgang /) as HTMLInputElement[];
 const knoten = () => Array.from(document.querySelectorAll("[data-kritisch]"));
 
+/* EA4-13 (24.12.2026): leer ist der Knopf gesperrt – ein falscher Wert im ersten Feld oeffnet ihn, die Trefferzahl bleibt gleich. */
+async function pruefe(nutzer: ReturnType<typeof userEvent.setup>) {
+  const knopf = screen.getByRole("button", { name: "Netzplan prüfen" }) as HTMLButtonElement;
+  if (knopf.disabled) await nutzer.type(felder()[0], "x");
+  await nutzer.click(knopf);
+}
+
 describe("Das Netzplan-Training ist über die Schiene erreichbar", () => {
   it("zeigt je Vorgang fuenf Eingabefelder — die Dauer steht fest", async () => {
     const nutzer = userEvent.setup({ delay: null });
@@ -48,7 +55,7 @@ describe("Das Netzplan-Training ist über die Schiene erreichbar", () => {
     expect(knoten().every((k) => k.getAttribute("data-kritisch") === "nein")).toBe(true);
     expect(screen.queryByText(/Kritischer Pfad:/)).toBeNull();
 
-    await nutzer.click(screen.getByRole("button", { name: "Netzplan prüfen" }));
+    await pruefe(nutzer);
     expect(knoten().some((k) => k.getAttribute("data-kritisch") === "ja")).toBe(true);
     expect(screen.getByText(/Kritischer Pfad:/)).toBeTruthy();
   });
@@ -58,7 +65,7 @@ describe("Das Netzplan-Training ist über die Schiene erreichbar", () => {
     render(<App />);
     await zumNetzplan(nutzer);
     const anzahl = felder().length;
-    await nutzer.click(screen.getByRole("button", { name: "Netzplan prüfen" }));
+    await pruefe(nutzer);
 
     expect(screen.getByText("0 von " + anzahl + " Feldern richtig (0 %).")).toBeTruthy();
     expect(screen.getByText(/Kompletter Lösungsweg/)).toBeTruthy();
@@ -78,7 +85,7 @@ describe("Das Netzplan-Training ist über die Schiene erreichbar", () => {
     /* FAZ des ersten Vorgangs ohne Vorgaenger ist 0 — das sichert die
        Vorwaertsrechnung zu, und der Kern-Test misst es. */
     await nutzer.type(felder()[0], "0");
-    await nutzer.click(screen.getByRole("button", { name: "Netzplan prüfen" }));
+    await pruefe(nutzer);
     const quote = Math.round((1 / anzahl) * 100);
     expect(screen.getByText("1 von " + anzahl + " Feldern richtig (" + quote + " %).")).toBeTruthy();
   });
@@ -87,7 +94,7 @@ describe("Das Netzplan-Training ist über die Schiene erreichbar", () => {
     const nutzer = userEvent.setup({ delay: null });
     render(<App />);
     await zumNetzplan(nutzer);
-    await nutzer.click(screen.getByRole("button", { name: "Netzplan prüfen" }));
+    await pruefe(nutzer);
 
     const s = gespeichert()!;
     const st = s.statistik as Record<string, { richtig: number; gesamt: number }>;
@@ -101,7 +108,7 @@ describe("Das Netzplan-Training ist über die Schiene erreichbar", () => {
     const nutzer = userEvent.setup({ delay: null });
     render(<App />);
     await zumNetzplan(nutzer);
-    await nutzer.click(screen.getByRole("button", { name: "Netzplan prüfen" }));
+    await pruefe(nutzer);
     expect(screen.queryByRole("button", { name: "Netzplan prüfen" })).toBeNull();
     const st = gespeichert()!.statistik as Record<string, { gesamt: number }>;
     expect(st["GEN:netzplan"].gesamt).toBe(1);
@@ -112,7 +119,7 @@ describe("Das Netzplan-Training ist über die Schiene erreichbar", () => {
     render(<App />);
     await zumNetzplan(nutzer);
     await nutzer.type(felder()[0], "9");
-    await nutzer.click(screen.getByRole("button", { name: "Netzplan prüfen" }));
+    await pruefe(nutzer);
     await nutzer.click(screen.getByRole("button", { name: "Neue Aufgabe →" }));
 
     expect(felder().every((f) => f.value === "")).toBe(true);

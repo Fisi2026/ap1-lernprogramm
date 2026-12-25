@@ -9,7 +9,7 @@
    ⛔ Node laedt beide Dateien NATIV (E49) – eigener Prozess im letzten Block.
    ============================================================================ */
 import { BESTAETIGUNG } from "./typdaten";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
@@ -20,8 +20,15 @@ import type { Frage } from "@/daten/typen";
 import { instanziiere } from "./instanz";
 import { richtigeAntwort, falscheAntwort } from "./antwortform";
 import * as bewertung from "./bewertung.ts";
+import { normBefehl } from "./befehl.ts";
 import * as zahlen from "./zahlen.ts";
+import { schalteSchreibregel } from "./tippfehler.ts";
 import { TYPEN } from "./tabellen/fragetypen.ts";
+
+/* Z480: Tippfehler-Regeln kennt das Original nicht; hier aus, geprueft in tippfehler.test.ts. */
+let vorher = true;
+beforeAll(() => { vorher = schalteSchreibregel(false); });
+afterAll(() => { schalteSchreibregel(vorher); });
 
 const hier = path.dirname(fileURLToPath(import.meta.url));
 const WURZEL = path.resolve(hier, "../../..");
@@ -36,15 +43,18 @@ const FUNKTIONEN = [
   "gradeMC", "normAntwort", "gradeLuecke", "distanzEins", "gradeLueckeTolerant", "gradeLueckentext",
   "gradeZuordnung", "gradeMehrfach", "gradeReihenfolge", "gradeDropdown", "dropdownAkzeptiert",
   "gradeDropdownText", "gradeHotspot", "gradeFehlersuche", "gradeRechenassistent", "gradeMatrix",
-  "gradeBeschriftung", "gradeTrace", "normBefehl", "gradeKonsole", "gradeKalkulation", "gradeBaukasten",
+  "gradeBeschriftung", "gradeTrace", "gradeKonsole", "gradeKalkulation", "gradeBaukasten",
   "gradeMtf", "mtfTreffer", "gradeSzenario2", "szenario2Treffer", "gradeKreuztabelle", "kreuztabelleTreffer",
   "grade", "gradeSim",
 ];
 const ZAHLEN = ["rundeAuf", "runde2", "toleranzFuer", "zahlAusText"];
 /* A130 Teil B (09.12.2026): neue Exporte, die L nicht kennt – Regeln FT V5/V8/V9, geprueft in bewertung.a130.test.ts */
-const NEU_A130 = ["befehlSchluessel", "konsoleZeilen", "lueckenSchluessel"];
+/* `normBefehl` und `befehlSchluessel` stehen seit CK1 (23.12.2026) in `befehl.ts`; der Vergleich mit L.normBefehl steht unten. */
+const NEU_A130 = ["konsoleZeilen", "lueckenSchluessel"];
 /* Zugprobe P3 (10.12.2026): Zahl mit/ohne Tausenderpunkt und Einheit, Vorzeichen – geprueft in bewertung.zugprobe.test.ts */
 const NEU_ZUGPROBE = ["normVorzeichen", "zahlMitEinheit"];
+/* BR4 (22.12.2026): „= 1.250“ und „1.000 W“ im Rechenschritt, auch fuer Zahlfeld und Folgefehler – geprueft in bewertung.br4.test.ts */
+const NEU_BR4 = ["ohneGleich", "schrittZahl"];
 
 /** Ergebnis ODER Wurf – beides muss gleich sein. */
 function lauf(fn: Fn, args: unknown[]): unknown {
@@ -85,8 +95,8 @@ function variantenFuer(f: Frage): unknown[] {
 }
 
 it("die Exportmenge ist genau die gepruefte Liste", () => {
-  expect(Object.keys(bewertung).sort()).toEqual([...FUNKTIONEN, "BEWERTER", "TYP", "istAutomatischBewertbar", ...NEU_A130, ...NEU_ZUGPROBE].sort());
-  expect(Object.keys(zahlen).sort()).toEqual([...ZAHLEN, "zahlFuerSoll"].sort());
+  expect(Object.keys(bewertung).sort()).toEqual([...FUNKTIONEN, "BEWERTER", "TYP", "istAutomatischBewertbar", ...NEU_A130, ...NEU_ZUGPROBE, ...NEU_BR4, "kalkulationsZelle"].sort());   // kalkulationsZelle: KE2, Markierung je Zelle
+  expect(Object.keys(zahlen).sort()).toEqual([...ZAHLEN, "zahlFuerSoll", "ZEITEN", "ohneTage"].sort());   // ZEITEN: EA1, ohneTage: KE2, bewusst neu
 });
 
 /* N34 T6b (27.09.2026): `istAutomatischBewertbar` zog aus `kern/logik.ts` hierher. L kennt sie nicht –
@@ -231,7 +241,7 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
       "Größe", "  a   b  ", null, undefined, 0, 12.0, "7,1", "Stufe 1", "ISO 9001", "ls -l | grep x", "cd  /  tmp", "3.000,50 €", "1 234", "-1.234.567", "abc", "12EUR", "1e3"];
     for (const t of texte) {
       expect(bewertung.normAntwort(t), String(t)).toBe((L.normAntwort as Fn)(t));
-      expect(bewertung.normBefehl(t), String(t)).toBe((L.normBefehl as Fn)(t));
+      expect(normBefehl(t), String(t)).toBe((L.normBefehl as Fn)(t));
       expect(Object.is(zahlen.zahlAusText(t), (L.zahlAusText as Fn)(t)), String(t)).toBe(true);
     }
     const woerter = ["netzwerk", "netzwerke", "netzwerx", "etzwerk", "abc", "abd", "sez", "saz", "", "wartung", "warnung"];

@@ -9,12 +9,13 @@
    ⚠️ VERBUCHT WIRD WIE AUF DEM GENERATOR-SCHIRM, mit einem Unterschied, der im
       Verhalten steckt: **richtig ist der Durchgang ab 80 % der Felder**, nicht
       erst bei allen. So macht es `sGantt` in app_pages2.js, und das ist auch
-      vernuenftig: 14 Zahlenfelder, ein Tippfehler soll nicht alles verwerfen.
+      vernuenftig: 10 Zahlenfelder, ein Tippfehler soll nicht alles verwerfen.
    ============================================================================ */
 import { genGantt } from "./generatoren.ts";
 import type { Lernstand } from "./stand";
 import { jsonKopie } from "./kopie.ts";
-import { dayKey } from "./lernen.ts";
+import { zaehleAntwort, zaehleHeute } from "./zaehlen.ts";
+import { ohneTage } from "./zahlen.ts";
 
 export interface GanttVorgang {
   id: string;
@@ -53,11 +54,10 @@ export type Feld = "start" | "ende";
 /** Die Eingaben, nach Vorgangskennung und Feld. */
 export type Eingaben = Record<string, { start?: string; ende?: string }>;
 
-/* ⛔ DIESELBE NORMALISIERUNG WIE IN DER ALTEN APP, Zeichen fuer Zeichen:
-   trimmen und das ERSTE Komma zu einem Punkt. Nicht mehr — "3 Tage" bleibt
-   falsch, und das soll es auch. */
+/* Wie in der alten App: trimmen und das ERSTE Komma zu einem Punkt. Bewusste Abweichung seit KE2 (24.12.2026, EP1-2):
+   „Tag 4“ und „3 Tage“ sind richtige Antworten und zaehlen wie die Zahl. */
 export function normZahl(s: string | undefined): string {
-  return (s ?? "").trim().replace(",", ".");
+  return ohneTage((s ?? "").trim()).replace(",", ".");
 }
 
 export function istRichtig(v: GanttVorgang, feld: Feld, eingabe: string | undefined): boolean {
@@ -93,13 +93,8 @@ export const BESTEHENSGRENZE = 80;
     kein Thema, kein Fehler-Deck. ⚠️ `richtig` haengt an der 80-Prozent-Grenze. */
 export function verbucheGantt(stand: Lernstand, quote: number, jetzt: number = Date.now()): Lernstand {
   const s = jsonKopie(stand);
-  const st = s.statistik;
-  const e = (st["GEN:gantt"] ??= { richtig: 0, gesamt: 0 });
-  e.gesamt++;
-  if (quote >= BESTEHENSGRENZE) e.richtig++;
-  const tag = dayKey(jetzt);
-  const tage = s.dailyCounts;
-  tage[tag] = (tage[tag] ?? 0) + 1;
+  zaehleAntwort(s, "GEN:gantt", quote >= BESTEHENSGRENZE);
+  zaehleHeute(s, jetzt);
   return s;
 }
 
@@ -116,7 +111,7 @@ export function loesungsweg(daten: GanttDaten): string[] {
 
 /** Wie eine Zelle des Balkenplans aussieht: Balken, Puffer oder leer.
     ⛔ Die drei Faelle stehen hier, nicht im Schirm: sie sind die Aussage des
-       Bildes (rot = kritisch, blau = Balken mit Puffer, grau = der Puffer). */
+       Bildes (rot = kritisch, hell = Balken mit Puffer, dunkelgrau = der Puffer). */
 export type Zelle = "kritisch" | "balken" | "puffer" | "leer";
 
 export function zelle(v: GanttVorgang, tag: number): Zelle {

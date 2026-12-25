@@ -70,7 +70,7 @@ describe("Felder T2", () => {
     expect(screen.getByRole("status").textContent).toBe("1 von 4 Punkten");
     expect(screen.getAllByText("zu deiner Zeile 1")).toHaveLength(2);
     expect(screen.getByText("Lösung: 443")).toBeTruthy();
-    expect(screen.getByLabelText("Dienst, Lösung 3 (1 P.) – Vorschlag: richtig")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Dienst, Lösung 3: trifft zu" })).toBeTruthy();
     expect(screen.getByText("✗ Dienst, Lösung 1 (1 P.) – nicht richtig")).toBeTruthy();
   });
 });

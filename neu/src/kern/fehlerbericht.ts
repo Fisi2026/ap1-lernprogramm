@@ -35,6 +35,12 @@ export function baueBericht(bereich: Bereich, wurf: unknown, geraet: string, ver
 }
 
 export type Berichtstand = "sendet" | "gesendet" | "nicht gesendet";
+/** Was der Kasten nach einem Absturz sagt (`Bereichsgrenze`, `Wurzelgrenze`). */
+export const BERICHT_TEXT: Record<Berichtstand, string> = {
+  sendet: "Ein Fehlerbericht wird gesendet – ohne Lernstand, ohne Person …",
+  gesendet: "Ein Fehlerbericht wurde gesendet – ohne Lernstand, ohne Person.",
+  "nicht gesendet": "Der Fehlerbericht konnte nicht gesendet werden (kein Netz?). Dein Lernstand ist davon nicht berührt.",
+};
 
 /** Schickt den Bericht einmal. Liefert, ob der Server ihn angenommen hat (201). */
 export async function sendeFehlerbericht(

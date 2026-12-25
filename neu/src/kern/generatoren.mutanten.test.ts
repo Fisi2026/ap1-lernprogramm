@@ -414,7 +414,8 @@ describe("A20: deutsche Dezimalschreibweise bei usv/netzteil", () => {
 
 describe("Gantt arbeitet auf Kopien", () => {
   it("die Vorgaengerlisten im Ergebnis sind nicht die der Eingabe", async () => {
-    const g = await frisch();
+    vi.resetModules();
+    const g = await import("./terminplan.ts");
     const ein = [{ id: "A", name: "a", dauer: 2, vorgaenger: [] as string[] }, { id: "B", name: "b", dauer: 3, vorgaenger: ["A"] }];
     const aus = g.ganttBerechne(ein);
     aus.vorgaenge[1]!.vorgaenger.push("X");

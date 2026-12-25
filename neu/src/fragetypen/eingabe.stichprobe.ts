@@ -1,5 +1,5 @@
 /* ============================================================================
-   N51 A7 (E075, 11.10.2026): FESTE Stichprobe fuer `eingabe.test.tsx`.
+   N51 A7 (E075, 11.10.2026): FESTE Stichprobe fuer `eingabe.1` bis `.4.test.tsx`.
 
    Vorher zog der Test „jede n-te Frage“ je Typ. Jede neue Frage im Pool
    verschob damit die ganze Auswahl – zweimal wurde der Test am 10.10. rot an
@@ -41,7 +41,7 @@ export const STICHPROBE: { [T in Fragetyp]?: readonly string[] } = {
   ],
   hotspot: [
     "M01-471", "M01-483", "M01-701", "M01-970", "M01-991", "M03-051", "M03-471", "M03-472",
-    "M03-702", "M03-704", "M03-970", "M03-972", "M03-973", "M03-975", "M03-976", "M03-980",
+    "M03-702", "M03-704", "M03-970", "M03-972", "M03-975", "M03-976", "M03-980",
     "M03-981", "M03-992", "M04-996", "M04-997", "M04-999", "M05-701", "M06-970", "M06-971",
     "M07-410",
   ],

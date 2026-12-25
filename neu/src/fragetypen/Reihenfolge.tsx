@@ -10,9 +10,10 @@
       Griff zieht (`touch-none`), der Rest der Zeile scrollt auf dem Handy wie gewohnt. Der
       Griff ist aria-hidden: wer nicht zeigen kann, hat die Knoepfe – kein zweiter Tastaturweg.
    N25 P3: die zwei Knoepfe sind eine ButtonGroup aus shadcn-Buttons; ihre Namen
-   („Schritt n nach oben|unten“) sind Vertrag (eingabe.test.tsx). */
+   („Schritt n nach oben|unten“) sind Vertrag (testhilfe/eingabe.treiber.ts). */
 import { useRef, useState } from "react";
-import type { PointerEvent, ReactNode } from "react";
+import type { MouseEvent, PointerEvent, ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { ChevronDown, ChevronUp, GripVertical } from "lucide-react";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
@@ -156,8 +157,13 @@ function Pfeil({
   aufKlick: () => void;
 }) {
   const Symbol = richtung === "hoch" ? ChevronUp : ChevronDown;
+  /* EA4-11: am Rand wird der gedrueckte Knopf gesperrt und verloere den Fokus – er geht auf den Gegenknopf derselben Zeile. */
+  function klick({ currentTarget: knopf }: MouseEvent<HTMLButtonElement>) {
+    flushSync(aufKlick);
+    if (knopf.disabled) knopf.parentElement?.querySelector<HTMLButtonElement>("button:enabled")?.focus();
+  }
   return (
-    <Button type="button" variant="outline" size="icon-sm" disabled={aus} onClick={aufKlick}
+    <Button type="button" variant="outline" size="icon-sm" disabled={aus} onClick={klick}
             aria-label={`Schritt ${platz + 1} nach ${richtung === "hoch" ? "oben" : "unten"}`}>
       <Symbol strokeWidth={1.75} aria-hidden />
     </Button>

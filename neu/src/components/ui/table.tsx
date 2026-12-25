@@ -1,13 +1,17 @@
 import * as React from "react"
 import { cn } from "cn"
+import { useRollbar } from "@/lib/useRollbar"
 
-/* `rahmen`: Attribute fuer den rollenden Kasten (N46-20: per Tastatur erreichbar, wo er rollt). */
+/* `rahmen`: eigene Attribute fuer den rollenden Kasten (N46-20). Ohne sie macht `useRollbar` ihn erreichbar, sobald er rollt (A5). */
 function Table({ className, rahmen, ...props }: React.ComponentProps<"table"> & { rahmen?: React.ComponentProps<"div"> }) {
+  const { ref, attribute } = useRollbar<HTMLDivElement>("Tabelle, seitlich rollbar")
   return (
     <div
+      ref={ref}
+      {...attribute}
       {...rahmen}
       data-slot="table-container"
-      className="relative w-full overflow-x-auto"
+      className="relative w-full overflow-x-auto focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none focus-visible:ring-inset"
     >
       <table
         data-slot="table"

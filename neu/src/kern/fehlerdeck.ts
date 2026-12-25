@@ -6,11 +6,12 @@
       Diese Datei ordnet nur, was dort schon entschieden ist.
 
    ⚠️ Eine Kennung im Deck, zu der es keine Frage (mehr) gibt, wird NICHT
-      verschwiegen: die alte App raeumt so etwas in `sanitizeState` auf, und bis
-      das auch hier passiert, soll man es sehen statt es zu verlieren. */
+      verschwiegen: die alte App raeumt so etwas in `sanitizeState` auf, hier
+      raeumt erst ein Klick auf (`raeumeVerwaiste`), damit man es sieht statt es zu verlieren. */
 import { CONFIG } from "./tabellen/konfig.ts";
 import type { Lernstand } from "./stand";
 import { jsonKopie } from "./kopie.ts";
+import { istEndlich } from "./pruefe.ts";
 import type { Frage } from "@/daten/typen";
 import { fdDue } from "./lernen.ts";
 import { uebenPasst } from "./auswahl";
@@ -124,7 +125,7 @@ export function deckStand(
     const eintrag: DeckEintrag = { id, frage, streak: e.streak ?? 0, faelligAb: e.due ?? 0, faellig: faelligeIds.has(id) };
     /* `gut` ist optional im Eintrag (Plan Abschnitt 3): fehlt es, ist die Gutschrift 0. */
     if (p && frage) {
-      const gut = typeof e.gut === "number" && Number.isFinite(e.gut) ? e.gut : 0;
+      const gut = istEndlich(e.gut) ? e.gut : 0;
       eintrag.punkt = { id: p.id, titel: punktTitel(p.id) ?? p.id, gut, ziel: punktZiel(frage) };
     }
     return eintrag;
@@ -165,10 +166,17 @@ function zaehleNachpruefungen(
   return { faellig, spaeter };
 }
 
-/** "heute", "morgen", "in 3 Tagen" — grob genug, um nicht zu luegen. */
+/** Kalendertage von `von` bis `bis` nach Ortszeit (23 Uhr bis 10 Uhr = 1), auch über die Zeitumstellung. */
+export function kalenderTage(von: number, bis: number): number {
+  const tagNr = (ts: number) => { const d = new Date(ts); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000; };
+  return tagNr(bis) - tagNr(von);
+}
+
+/** "jetzt", "heute, 14:30" (FB1: am Morgen stand dort nur „heute“, faellig war nichts), "morgen", "in 3 Tagen" — in Kalendertagen, nicht in 24-Stunden-Schritten (CR2, 23.12.2026). */
 export function wannWieder(faelligAb: number, jetzt: number = Date.now()): string {
-  const tage = Math.ceil((faelligAb - jetzt) / 86400000);
-  if (tage <= 0) return "jetzt";
+  if (faelligAb <= jetzt) return "jetzt";
+  const tage = kalenderTage(jetzt, faelligAb);
+  if (tage === 0) return `heute, ${new Date(faelligAb).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })}`;
   if (tage === 1) return "morgen";
   return `in ${tage} Tagen`;
 }
@@ -181,8 +189,7 @@ export function wannWieder(faelligAb: number, jetzt: number = Date.now()): strin
        oeffnet. Der Schirm zeigt, was verwaist ist; weg ist es erst, wenn jemand
        darauf geklickt hat.
     ⚠️ Angefasst wird NUR das Fehler-Deck. `markiert` und `seenUnterricht` raeumt
-       die alte App mit auf — das gehoert zu den Schirmen, die es hier noch nicht
-       gibt, und wird dort gemacht, nicht heimlich hier. */
+       die alte App mit auf; `markiert` raeumt hier der Schirm `Markiert.tsx` auf Klick. */
 export function raeumeVerwaiste(
   stand: Lernstand,
   nachId: (id: string) => Frage | undefined,

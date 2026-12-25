@@ -8,6 +8,7 @@ import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
 import { istText, istZahl } from "@/kern/pruefe";
+import { VolleWahl } from "./VolleWahl";
 import { feldName, istFeld, type Feld, type FeldWert, type Zelle } from "./feldzelle";
 
 const FORMAT_HINWEIS: Readonly<Record<string, string>> = { ipv4: "IPv4", ipv6: "IPv6", cidr: "Netz/Präfix", mac: "MAC", port: "Port" };
@@ -64,7 +65,7 @@ function Mehrfachfeld({ optionen, name, wert, gesperrt, aufWert }: {
   return (
     <fieldset aria-label={name} className="flex min-w-32 flex-col gap-1 px-1 py-1">
       {optionen.map((o, i) => (
-        <label key={o} className="flex items-center gap-2 text-[0.8125rem]">
+        <label key={o} className="flex min-h-6 items-center gap-2 text-[0.8125rem]">
           <Checkbox checked={an.includes(i)} disabled={gesperrt} onCheckedChange={(c) => kipp(i, c === true)} />
           {o}
         </label>
@@ -83,11 +84,14 @@ function EinFeld({ feld, name, wert, gesperrt, aufWert }: {
   if (feld.art === "mehrfach") return <Mehrfachfeld optionen={feld.optionen} name={name} wert={wert} gesperrt={gesperrt} aufWert={aufWert} />;
   if (feld.art === "auswahl") {
     return (
-      <NativeSelect aria-label={name} disabled={gesperrt} value={istZahl(wert) ? wert : ""} className="w-full min-w-32"
-                    onChange={(e) => aufWert(e.target.value === "" ? undefined : Number(e.target.value))}>
-        <NativeSelectOption value="">— bitte wählen —</NativeSelectOption>
-        {feld.optionen.map((o, i) => <NativeSelectOption key={o} value={i}>{o}</NativeSelectOption>)}
-      </NativeSelect>
+      <>
+        <NativeSelect aria-label={name} disabled={gesperrt} value={istZahl(wert) ? wert : ""} className="w-full min-w-32"
+                      onChange={(e) => aufWert(e.target.value === "" ? undefined : Number(e.target.value))}>
+          <NativeSelectOption value="">— wählen —</NativeSelectOption>
+          {feld.optionen.map((o, i) => <NativeSelectOption key={o} value={i}>{o}</NativeSelectOption>)}
+        </NativeSelect>
+        <VolleWahl text={istZahl(wert) ? feld.optionen[wert] : undefined} />
+      </>
     );
   }
   const text = istText(wert) ? wert : "";

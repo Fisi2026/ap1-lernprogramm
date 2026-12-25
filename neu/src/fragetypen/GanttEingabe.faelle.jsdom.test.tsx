@@ -87,9 +87,15 @@ describe("GanttEingabe", () => {
   });
   it("nur Anzeige und aufgegeben: keine Haken in der Bewertung", () => {
     render(<Stand gesperrt nurAnzeige start={RICHTIG} />);
-    expect(screen.queryByRole("button", { name: "Vorschläge übernehmen" })).toBeNull();
+    expect(screen.queryByRole("button", { name: /trifft/ })).toBeNull();
     cleanup();
     render(<Stand gesperrt aufgegeben start={RICHTIG} />);
     expect(screen.getByRole("status").textContent).toContain("Aufgegeben");
+  });
+  it("die Bildunterschrift zaehlt in der Einheit der Achse (Wochen, nicht „Tag 1“)", () => {
+    render(<Stand gesperrt start={RICHTIG} frage={{ ...FRAGE, zeitachse: { von: 1, bis: 8, einheit: "Woche" } }} />);
+    const alle = [...document.querySelectorAll("figcaption")].map((x) => x.textContent).join(" ");
+    expect(alle).toContain("Woche 1 = Projektstart");
+    expect(alle).not.toContain("Tag 1");
   });
 });

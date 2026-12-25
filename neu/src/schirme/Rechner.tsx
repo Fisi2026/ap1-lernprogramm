@@ -33,6 +33,12 @@ import { RECHNER_TEXTE, TASTEN, TASTATUR, zurueck, rechnerOffen, setzeRechnerOff
 import type { MerkHaken } from "./Melden";
 import type { Aktion, Taste } from "@/kern/rechnertasten";
 
+/** CR3: sehr kleine Ergebnisse ohne Exponent – „1e-7“ konnte der Rechner selbst nicht weiterrechnen. */
+const alsEingabe = (n: number): string => {
+  const text = formatiere(n);
+  return text.includes("e-") ? n.toFixed(9).replace(/0+$/, "") : text;
+};
+
 /** Rechenzustand (Anzeige, Meldung, Speicher) samt Tasten- und Tastaturbehandlung. */
 function useRechner() {
   const [ausdruck, setAusdruck] = useState("");
@@ -47,7 +53,7 @@ function useRechner() {
       case "gleich": {
         const r = rechne(ausdruck);
         if (!r.ok) { melde(r.fehler, true); return; }
-        const text = formatiere(r.wert);
+        const text = alsEingabe(r.wert);
         melde("= " + text);
         setAusdruck(text);                      // Weiterrechnen mit dem Ergebnis, wie alt
         return;
@@ -55,13 +61,13 @@ function useRechner() {
       case "loeschen": setAusdruck(""); melde(""); return;
       case "zurueck": setAusdruck((a) => zurueck(a)); return;
       case "mc": setSpeicher(0); melde(RECHNER_TEXTE.speicherGeloescht); return;
-      case "mr": setAusdruck((a) => a + formatiere(speicher)); return;
+      case "mr": setAusdruck((a) => a + alsEingabe(speicher)); return;
       case "mplus": {
         const r = rechne(ausdruck);
         if (!r.ok) { melde(r.fehler, true); return; }
         const neu = speicher + r.wert;
         setSpeicher(neu);
-        melde(RECHNER_TEXTE.imSpeicher + formatiere(neu));
+        melde(RECHNER_TEXTE.imSpeicher + alsEingabe(neu));
         break;
       }
       case undefined: break;   // Tasten mit `einfuegen` sind oben schon erledigt

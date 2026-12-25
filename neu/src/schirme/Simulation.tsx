@@ -12,22 +12,26 @@
    ⚠️ DIE UHR LAEUFT NACH DER WANDUHR, nicht nach gezaehlten Ticks: ein
       gedrosselter Hintergrund-Tab wuerde die Pruefungszeit sonst verlaengern.
       Dieselbe Begruendung steht in app_sim.js (R3).
-   ⚠️ Der Lauf lebt NUR im Schirm. Nur was bleiben soll, geht in den Lernstand:
+   ⚠️ Der Lauf lebt im Schirm; eine Kopie fuer Neuladen und Bereichswechsel haelt `kern/simmerker.ts` (nur dieser
+      Tab, BR7). Nur was bleiben soll, geht in den Lernstand:
       die gewaehlte Fragenzahl, das Wiederholungs-Gedaechtnis, die Historie und
       die falsch beantworteten Fragen (Fehler-Deck).
    ============================================================================ */
-import { createElement, useEffect, useEffectEvent, useMemo, useReducer, useState } from "react";
+import { createElement, useEffect, useEffectEvent, useMemo, useReducer, useRef, useState, type Dispatch } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { ChevronRight, Flag } from "lucide-react";
 import { cn } from "cn";
+import { istSchmal, useSchmal } from "@/huelle/useSchmal";
 import type { Frage, SimKarte } from "@/daten/typen";
 import { FRAGEN } from "@/daten/laden";
 import { FAELLE } from "@/daten/faelle";
-import { eingabeFuer, wirkTyp, ZEICHNUNG_IST_EINGABE } from "@/fragetypen/register";
+import { eingabeFuer, wirkTyp, FRAGETEXT_IST_EINGABE, ZEICHNUNG_IST_EINGABE } from "@/fragetypen/register";
 import { Bildflaeche } from "@/fragetypen/Bildflaeche";
 import { bildBeschriftung } from "@/kern/schalter";
 import { instanziiere } from "@/kern/instanz";
@@ -39,11 +43,90 @@ import {
 } from "@/kern/simulation";
 import { bestaetigbar, istOffen, offenNeu, selbstFuerEingabe, type SelbstWert } from "@/kern/teilpunkte";
 import {
-  simSchritt, simStart, bereiteLauf, restZeit, werteAus, mitSelbst, mitBestaetigt, type Lauf, type Auswertung,
+  simSchritt, simStart, startAnzahl, bereiteLauf, restZeit, werteAus, mitSelbst, mitBestaetigt, type Lauf, type Auswertung, type SimAktion, type SimZustand,
 } from "@/kern/simablauf";
+import { satzLauf, startbareSaetze, type Satzpruefung } from "@/kern/uebungssatz";
+import { Abgabe, VerwerfenFrage } from "./Abgabe";
+import { einmal } from "./einmal";
+import { fokusAufTitel, fokussiere } from "./useFokus";
 import { uhrzeit } from "./uhrzeit";
-import { neuerMischer } from "@/kern/anzeige";
+import { punkteText } from "@/lib/punktetext";
+import { neuerMischer, type Mischer } from "@/kern/anzeige";
+import { beantwortet, hatEtwasEingetragen, istAbgelaufen, liesAuswertung, liesLauf, merkeAuswertung, merkeLauf, vergissLauf } from "@/kern/simmerker";
 import { MischKontext } from "@/fragetypen/mischung";
+
+const ortVon = (a: Auswertung) => (a.platz === undefined ? undefined : { platz: a.platz, zeitSek: a.zeitSek });
+
+/** Meldet den anderen Tabs, dass hier eine Pruefung laeuft. */
+function useLaufmeldung(quelle: StandHaken["quelle"], laeuft: boolean) {
+  useEffect(() => {
+    quelle.setzeLauf("simulation", laeuft);
+    return () => quelle.setzeLauf("simulation", false);
+  }, [quelle, laeuft]);
+}
+
+/** Die Uhr. ⚠️ Haengt NUR am Beginn des Laufs. EA1: Am ganzen Lauf haengend begann der Takt bei jedem Tastendruck neu; wer ohne
+    Pause tippte, sah die Zeit stehen und schrieb nach ihrem Ende weiter. */
+function useUhr(lauf: Lauf | null, schritt: Dispatch<SimAktion>, abgeben: () => void) {
+  const takt = useEffectEvent(() => {
+    const jetzt = Date.now();
+    schritt({ art: "tick", jetzt });
+    if (lauf && restZeit(lauf, jetzt) <= 0) abgeben();
+  });
+  const beginn = lauf?.startTs;
+  useEffect(() => {
+    if (beginn === undefined) return undefined;
+    const t = setInterval(() => takt(), 1000);
+    return () => clearInterval(t);
+  }, [beginn]);
+}
+
+/** BR7: Neuladen oder ein anderer Bereich warf die Pruefung ohne Rueckfrage weg. Hier haengt die Kopie (`simmerker.ts`) am Lauf. */
+function useAngefangen(lauf: Lauf | null, schritt: Dispatch<SimAktion>) {
+  const [angefangen, setzeAngefangen] = useState(() => liesLauf(Date.now()));
+  /* EP1-9: war die Zeit um, verschwand die Pruefung ohne ein Wort. */
+  const [abgelaufen, setzeAbgelaufen] = useState(() => istAbgelaufen(Date.now()));
+  useEffect(() => { if (lauf) merkeLauf(lauf); }, [lauf]);
+  const vergiss = () => { setzeAngefangen(null); setzeAbgelaufen(false); };
+  function setzeFort() {
+    const l = liesLauf(Date.now());   // neu lesen: Die Zeit kann inzwischen um sein
+    vergiss();
+    setzeAbgelaufen(istAbgelaufen(Date.now()));
+    if (!l) { fokusAufTitel(); return; }
+    schritt({ art: "gestartet", lauf: l });
+    schritt({ art: "tick", jetzt: Date.now() });   // sonst stuende bis zum ersten Tick die volle Zeit da
+  }
+  const verwirf = () => { vergissLauf(); vergiss(); };
+  return { angefangen, abgelaufen, setzeFort, vergiss, verwirf };
+}
+
+/** FB1: merkt die Auswertung beim Zeigen und bietet sie auf dem Startschirm wieder an (`liesAuswertung`). */
+function useLetzteAuswertung({ quelle, stand }: StandHaken, { lauf, fertig }: SimZustand, mischer: Mischer) {
+  useEffect(() => { if (fertig) merkeAuswertung(quelle, { auswertung: fertig, mischer }); }, [fertig, mischer, quelle]);
+  return lauf || fertig ? null : liesAuswertung(quelle, stand);
+}
+
+/** Was nach der Abgabe noch gebucht wird: Selbstbewertung und Bestaetigung. */
+function nachAbgabe(lernstand: StandHaken, fertig: Auswertung | null, schritt: Dispatch<SimAktion>) {
+  /* V4: die Selbstbewertung einer offenen Aufgabe NACH der Abgabe – Punkte, Note und Historie ziehen mit. */
+  function bewerteSelbst(i: number, wert: SelbstWert) {
+    if (!fertig) return;
+    const neu = mitSelbst(fertig, i, wert);
+    const vorher = fertig.selbst[i];
+    lernstand.aendere((s) => verbucheSelbstbewertung(s, fertig.fragen[i]!, vorher, wert, neu.erg, Date.now(), ortVon(fertig)));
+    schritt({ art: "selbst", i, wert });
+  }
+
+  /* G2: Bestaetigung NACH der Abgabe (neue Typen, Punkteliste) – gebucht wird einmal, beim Abschluss. */
+  function bestaetige(i: number, antwort: unknown) {
+    const neu = fertig && mitBestaetigt(fertig, i, antwort);
+    if (!neu || neu === fertig) return;
+    if (!offenNeu(neu.fragen[i]!, neu.antworten[i])) lernstand.aendere((s) => verbucheBestaetigung(s, neu.fragen[i]!, fertig.antworten[i], neu.antworten[i], neu.teil[i] ?? 0, neu.erg, Date.now(), ortVon(fertig)));
+    schritt({ art: "bestaetigt", i, antwort });
+  }
+
+  return { bewerteSelbst, bestaetige };
+}
 
 export function Simulation({ lernstand, pool }: {
   lernstand: StandHaken;
@@ -57,75 +140,57 @@ export function Simulation({ lernstand, pool }: {
   const [ablauf, schritt] = useReducer(simSchritt, stand, simStart);
   const { lauf, fertig, anzahl, restSek } = ablauf;
   /* N31/E27: eine laufende Pruefung ist ein Grund fuer die Rueckfrage im anderen Tab. */
-  const laeuft = lauf !== null;
-  const quelle = lernstand.quelle;
-  useEffect(() => {
-    quelle.setzeLauf("simulation", laeuft);
-    return () => quelle.setzeLauf("simulation", false);
-  }, [quelle, laeuft]);
+  useLaufmeldung(lernstand.quelle, lauf !== null);
   /* Die Punkteverteilung wird beim Betreten gewuerfelt und beim Start
      EINGEFROREN — Vorschau und Pruefung zeigen garantiert dieselben Werte. */
   const vorschau = useMemo(() => punkteVerteilung(), []);
   /* N47 A: EIN Mischer je Pruefung – die Eingabe wird je Blaettern neu eingehaengt
      (`key: lauf.idx`), die Reihenfolge der Optionen muss aber bleiben, auch in der Auswertung. */
   const [mischer, setzeMischer] = useState(() => neuerMischer());
+  const { angefangen, abgelaufen, setzeFort, vergiss, verwirf } = useAngefangen(lauf, schritt);
+  const [rueckfrage, setzeRueckfrage] = useState<{ art: "start" | "weg"; tu: () => void } | null>(null);
+  /* EP1-10: die Uhr hat abgegeben, nicht der Lerner. */
+  const [zeitUm, setzeZeitUm] = useState(false);
+  const letzte = useLetzteAuswertung(lernstand, ablauf, mischer);
 
-  /* ⛔ Die Abgabe haengt an der Uhr, und die Uhr laeuft in einem Effekt. Damit der
-     Effekt nicht bei jeder Antwort neu aufgesetzt wird, liegt die Abgabe in einem
-     Ref — sonst startete die Uhr bei jedem Tastendruck von vorn.
-     N32: der Ref wurde im Zeichnen beschrieben (oxlint refs). Jetzt ist die Abgabe eine
-     gewoehnliche Funktion fuer den Knopf, und die Uhr ruft sie ueber ein Effekt-Ereignis
-     (React 19.2) - es sieht immer den neuesten Lauf und ist keine Abhaengigkeit. */
+  /* Die Abgabe ist eine gewoehnliche Funktion fuer den Knopf; die Uhr ruft sie ueber ein Effekt-Ereignis
+     (`useUhr`, React 19.2) - es sieht immer den neuesten Lauf und ist keine Abhaengigkeit. */
 
   function starte() {
     const b = bereiteLauf(stand, anzahl, vorschau, pool ?? FRAGEN, FAELLE, Date.now());
     if (!b) return;
     lernstand.aendere((s) => ({ ...s, simAnzahl: b.n, simUsedIds: b.benutzt }));
     setzeMischer(neuerMischer());
+    vergiss();
     schritt({ art: "gestartet", lauf: b.lauf });
   }
 
-  function abgeben() {
+  /* PA1: eine feste Uebungspruefung. Weder die gewaehlte Fragenzahl noch das Gedaechtnis der gezogenen Pruefungen aendern sich. */
+  function starteSatz(s: Satzpruefung) {
+    setzeMischer(neuerMischer());
+    vergiss();
+    schritt({ art: "gestartet", lauf: satzLauf(s, Date.now()) });
+  }
+
+  function abgeben(vonDerUhr: boolean) {
     if (!lauf) return;
-    const a = werteAus(lauf, restSek);
+    setzeZeitUm(vonDerUhr);
+    const a = werteAus(lauf, restZeit(lauf, Date.now()));   // CR3: `restSek` ist nach einem Ruhezustand der Stand des letzten Ticks
     lernstand.aendere((s) => verbucheSimulation(s, a.fragen, a.teil, a.erg, a.zeitSek, Date.now(), {}, a.antworten));
-    schritt({ art: "abgegeben", auswertung: a });
+    vergissLauf();
+    schritt({ art: "abgegeben", auswertung: { ...a, platz: lernstand.quelle.zustand().stand.simHistorie.length - 1 } });
   }
-  const abgabeDerUhr = useEffectEvent(abgeben);
+  useUhr(lauf, schritt, () => abgeben(true));
 
-  /* V4: die Selbstbewertung einer offenen Aufgabe NACH der Abgabe – Punkte, Note und Historie ziehen mit. */
-  function bewerteSelbst(i: number, wert: SelbstWert) {
-    if (!fertig) return;
-    const neu = mitSelbst(fertig, i, wert);
-    const vorher = fertig.selbst[i];
-    lernstand.aendere((s) => verbucheSelbstbewertung(s, fertig.fragen[i]!, vorher, wert, neu.erg));
-    schritt({ art: "selbst", i, wert });
-  }
+  const { bewerteSelbst, bestaetige } = nachAbgabe(lernstand, fertig, schritt);
 
-  /* G2: Bestaetigung NACH der Abgabe (neue Typen, Punkteliste) – gebucht wird einmal, beim Abschluss. */
-  function bestaetige(i: number, antwort: unknown) {
-    const neu = fertig && mitBestaetigt(fertig, i, antwort);
-    if (!neu || neu === fertig) return;
-    if (!offenNeu(neu.fragen[i]!, neu.antworten[i])) lernstand.aendere((s) => verbucheBestaetigung(s, neu.fragen[i]!, fertig.antworten[i], neu.antworten[i], neu.teil[i] ?? 0, neu.erg));
-    schritt({ art: "bestaetigt", i, antwort });
-  }
-
-  /* Die Uhr. ⚠️ Haengt NUR am Start des Laufs — nicht an der Restzeit, sonst
-     baute sich der Intervall jede Sekunde neu auf. */
-  useEffect(() => {
-    if (!lauf) return undefined;
-    const t = setInterval(() => {
-      const jetzt = Date.now();
-      schritt({ art: "tick", jetzt });
-      if (restZeit(lauf, jetzt) <= 0) abgabeDerUhr();
-    }, 1000);
-    return () => clearInterval(t);
-  }, [lauf]);
+  /* EA1: Ein Start ueberschreibt die angefangene Pruefung endgueltig – vorher nachfragen. */
+  const frage = (start: () => void) => { if (angefangen && liesLauf(Date.now())) setzeRueckfrage({ art: "start", tu: start }); else start(); };
 
   if (fertig) {
     return (
       <MischKontext.Provider value={mischer}>
-        <Auswertungsschirm a={fertig} ariaAltTexte={stand.ariaAltTexte} aufNeu={() => schritt({ art: "neu" })} aufSelbst={bewerteSelbst} aufBestaetigt={bestaetige} />
+        <Auswertungsschirm a={fertig} zeitUm={zeitUm} ariaAltTexte={stand.ariaAltTexte} aufNeu={() => { schritt({ art: "neu" }); fokusAufTitel(); }} aufSelbst={bewerteSelbst} aufBestaetigt={bestaetige} />
       </MischKontext.Provider>
     );
   }
@@ -139,28 +204,47 @@ export function Simulation({ lernstand, pool }: {
         aufAntwort={(i, a) => schritt({ art: "antwort", i, antwort: a })}
         aufSprung={(i) => schritt({ art: "sprung", i })}
         aufMarke={() => schritt({ art: "marke" })}
-        aufAbgabe={abgeben}
+        aufAbgabe={() => abgeben(false)}
       />
       </MischKontext.Provider>
     );
   }
   return (
+    <>
     <Startschirm
       stand={stand} anzahl={anzahl} setAnzahl={(n) => schritt({ art: "anzahl", anzahl: n })}
-      vorschau={vorschau} aufStart={starte}
+      vorschau={vorschau} aufStart={() => frage(starte)} pool={pool ?? FRAGEN} aufSatz={(s) => frage(() => starteSatz(s))}
+      angefangen={angefangen} aufWeiter={setzeFort} aufVerwerfen={() => setzeRueckfrage({ art: "weg", tu: verwirf })}
+      abgelaufen={abgelaufen} aufGelesen={() => { verwirf(); fokusAufTitel(); }}
+      letzte={letzte?.auswertung ?? null}
+      aufLetzte={() => { if (letzte) { setzeZeitUm(false); setzeMischer(letzte.mischer); schritt({ art: "abgegeben", auswertung: letzte.auswertung }); } }}
     />
+    {rueckfrage && <VerwerfenFrage art={rueckfrage.art} aufNein={() => setzeRueckfrage(null)} aufJa={() => { setzeRueckfrage(null); rueckfrage.tu(); }} />}
+    </>
   );
 }
 
 /* ------------------------------------------------------------------ Start */
 function Startschirm({
-  stand, anzahl, setAnzahl, vorschau, aufStart,
+  stand, anzahl, setAnzahl, vorschau, aufStart, pool, aufSatz, angefangen, aufWeiter, aufVerwerfen, abgelaufen, aufGelesen, letzte, aufLetzte,
 }: {
   stand: Lernstand;
   anzahl: number;
   setAnzahl: (n: number) => void;
   vorschau: number[];
   aufStart: () => void;
+  pool: readonly Frage[];
+  aufSatz: (s: Satzpruefung) => void;
+  /** BR7: eine Pruefung aus diesem Tab, die noch laeuft. */
+  angefangen: Lauf | null;
+  aufWeiter: () => void;
+  aufVerwerfen: () => void;
+  /** EP1-9: eine angefangene Pruefung, deren Zeit inzwischen um ist. */
+  abgelaufen: boolean;
+  aufGelesen: () => void;
+  /** FB1: die zuletzt abgegebene Pruefung dieser Sitzung. */
+  letzte: Auswertung | null;
+  aufLetzte: () => void;
 }) {
   const historie = stand.simHistorie || [];
   const dauer = stand.simDauerMin > 0
@@ -169,9 +253,31 @@ function Startschirm({
   return (
     <div className="min-h-0 overflow-auto px-6 pt-4 pb-6">
       <div className="flex flex-col gap-4">
+        {angefangen && (
+          <Card className="gap-3 px-5 py-4">
+            <p className="text-[0.9375rem] leading-relaxed">
+              <b>Du hast eine Prüfung angefangen.</b> {beantwortet(angefangen)} von {angefangen.fragen.length} Fragen sind
+              beantwortet. Die Uhr läuft weiter bis {new Date(angefangen.startTs + angefangen.dauerMin * 60_000)
+                .toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <Button onClick={aufWeiter}>Weitermachen</Button>
+              <Button variant="outline" onClick={aufVerwerfen}>Verwerfen</Button>
+            </div>
+          </Card>
+        )}
+        {abgelaufen && (
+          <Card className="gap-3 px-5 py-4" data-teil="abgelaufen">
+            <p className="text-[0.9375rem] leading-relaxed">
+              <b>Die Zeit deiner angefangenen Prüfung ist um.</b> Sie wurde nicht gewertet und steht nicht unter den früheren Durchgängen.
+            </p>
+            <div><Button variant="outline" onClick={aufGelesen}>Hinweis schließen</Button></div>
+          </Card>
+        )}
+        {letzte && <LetztesErgebnis a={letzte} oeffne={aufLetzte} />}
         <Card className="px-5 py-4">
           <p className="max-w-[80ch] text-[0.9375rem] leading-relaxed">
-            Vier Aufgaben, 100 Punkte, eine Zeit. Die Fragen kommen einzeln aus dem Pool, dazu höchstens eine
+            Vier Aufgaben, 100 Punkte, eine Zeit. Die Fragen kommen einzeln aus der Fragensammlung, dazu höchstens eine
             Fallaufgabe mit gemeinsamer Ausgangssituation — in der echten AP1 hat jede Aufgabe eine.
             Rechnen und Befehle sind dabei; offene Aufgaben („Erklären Sie …“) bewertest du nach der Abgabe selbst
             gegen die Musterlösung. Zeit: <b>{dauer}</b>. Während des Laufs wird nichts bewertet und nichts verraten.
@@ -191,32 +297,85 @@ function Startschirm({
           </p>
         </Card>
 
-        <Card className="flex flex-wrap items-center gap-3 px-5 py-4">
-          {/* N25 P6b: `Field` waagerecht mit `FieldLabel` + `Input`. */}
-          <Field orientation="horizontal" className="w-auto">
-          <FieldLabel htmlFor="sim-anzahl" className="text-[0.8125rem] font-normal">Aufgaben insgesamt:</FieldLabel>
-          <Input
-            id="sim-anzahl"
-            type="number"
-            min={12}
-            max={80}
-            step={4}
-            value={anzahl}
-            onChange={(e) => setAnzahl(Number(e.target.value))}
-            aria-label="Aufgaben insgesamt"
-            className="h-9 w-24 px-3 text-[0.875rem] md:text-[0.875rem]"
-          />
-          </Field>
-          <Button onClick={aufStart}>Prüfung starten</Button>
-        </Card>
+        <Anzahlwahl anzahl={anzahl} setAnzahl={setAnzahl} aufStart={aufStart} />
 
-        {historie.length > 0 && <Historie historie={historie} />}
+        <Uebungspruefungen pool={pool} aufSatz={aufSatz} />
+
+        {historie.length > 0 && <Historie historie={historie} vorlaeufig={letzte && offeneFragen(letzte.fragen, letzte.selbst, letzte.antworten).length > 0 ? letzte.platz : undefined} />}
       </div>
     </div>
   );
 }
 
-function Historie({ historie }: { historie: NonNullable<Lernstand["simHistorie"]> }) {
+function Anzahlwahl({ anzahl, setAnzahl, aufStart }: { anzahl: number; setAnzahl: (n: number) => void; aufStart: () => void }) {
+  return (
+    <Card className="flex flex-wrap items-center gap-3 px-5 py-4">
+      {/* N25 P6b: `Field` waagerecht mit `FieldLabel` + `Input`. */}
+      <Field orientation="horizontal" className="w-auto">
+      <FieldLabel htmlFor="sim-anzahl" className="text-[0.8125rem] font-normal">Fragen insgesamt:</FieldLabel>
+      <Input
+        id="sim-anzahl"
+        type="number"
+        min={12}
+        max={80}
+        step={4}
+        value={anzahl}
+        onChange={(e) => setAnzahl(Number(e.target.value))}
+        aria-label="Fragen insgesamt"
+        className="h-9 w-24 px-3 text-[0.875rem] md:text-[0.875rem]"
+      />
+      </Field>
+      <Button onClick={aufStart}>Prüfung starten</Button>
+      {startAnzahl(anzahl) !== anzahl && (
+        <output className="basis-full text-[0.8125rem] text-muted-foreground">
+          Möglich sind 12 bis 80 Fragen. Die Prüfung startet mit etwa {startAnzahl(anzahl)} Fragen.
+        </output>
+      )}
+    </Card>
+  );
+}
+
+function LetztesErgebnis({ a, oeffne }: { a: Auswertung; oeffne: () => void }) {
+  const offen = offeneFragen(a.fragen, a.selbst, a.antworten).length;
+  return (
+    <Card className="gap-3 px-5 py-4" data-teil="letztes-ergebnis">
+      <p className="text-[0.9375rem] leading-relaxed">
+        <b>Deine letzte Prüfung:</b> {punkteText(a.erg.punkte)} von {punkteText(a.erg.gesamt)} Punkten{offen > 0 && ` (vorläufig, ${offen} ${offen === 1 ? "Aufgabe ist" : "Aufgaben sind"} noch nicht bewertet)`}.
+        Die Auswertung bleibt, bis du die Seite schließt oder neu lädst.
+      </p>
+      <div><Button variant="secondary" onClick={oeffne}>Auswertung öffnen</Button></div>
+    </Card>
+  );
+}
+
+/** PA1: die festen Pruefungen aus `pool/sets/uebung_*.json`. */
+function Uebungspruefungen({ pool, aufSatz }: { pool: readonly Frage[]; aufSatz: (s: Satzpruefung) => void }) {
+  const saetze = useMemo(() => startbareSaetze(pool, FAELLE), [pool]);
+  if (!saetze.length) return null;
+  return (
+    <Card className="gap-3 px-5 py-4">
+      <b className="block text-xs font-medium tracking-wider text-muted-foreground uppercase">Übungsprüfungen</b>
+      <p className="max-w-[80ch] text-[0.8125rem] leading-relaxed">
+        Fertig zusammengestellte Prüfungen: immer dieselben Fragen, jede Aufgabe beginnt mit einer Ausgangssituation.
+        Die Zeit beträgt immer 90 Minuten. Wer eine wiederholt, kennt die Fragen schon – das Ergebnis fällt dann besser aus.
+      </p>
+      <ul className="flex flex-col gap-2">
+        {saetze.map((s) => (
+          <li key={s.name} className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <Button variant="outline" onClick={() => aufSatz(s)}>{s.name} starten</Button>
+            <span className="text-[0.8125rem] text-muted-foreground tabular-nums">{s.fragen.length} Fragen, 100 Punkte</span>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
+}
+
+function Historie({ historie, vorlaeufig }: {
+  historie: NonNullable<Lernstand["simHistorie"]>;
+  /** EA4-16: der Platz der letzten Pruefung, solange dort Bewertungen fehlen. */
+  vorlaeufig: number | undefined;
+}) {
   return (
     <Card className="px-5 py-4">
       <b className="mb-3 block text-xs font-medium tracking-wider text-muted-foreground uppercase">
@@ -233,14 +392,14 @@ function Historie({ historie }: { historie: NonNullable<Lernstand["simHistorie"]
             <div
               className="w-full rounded-t-[2px] bg-chart-1"
               style={{ height: Math.max(3, e.prozent * 0.7) }}
-              title={String(e.datum) + ": " + e.prozent + " %"}
+              title={String(e.datum) + ": " + punkteText(e.prozent) + " %"}
             />
           </div>
         ))}
       </div>
       <p className="mt-3 text-[0.8125rem] text-muted-foreground">
-        {historie.slice(-5).reverse()
-          .map((e) => String(e.datum) + ": " + e.prozent + " % (Note " + String(e.note) + ")")
+        {historie.map((e, i) => String(e.datum) + ": " + punkteText(e.prozent) + " % (Note " + String(e.note) + (i === vorlaeufig ? ", vorläufig)" : ")"))
+          .slice(-5).reverse()
           .join(" · ")}
       </p>
     </Card>
@@ -265,29 +424,23 @@ function Laufschirm({
      Der Schluessel ist die Frage selbst, damit sie nicht unter der Eingabe neu
      wuerfelt, wenn man blaettert. */
   const frage = useMemo(() => instanziiere(roh), [roh]);
+  const { rollbereich, frageRef } = useAnfangJeFrage(lauf.idx);
 
   return (
-    <div className="min-h-0 overflow-auto px-6 pt-4 pb-6">
+    <div ref={rollbereich} className="min-h-0 overflow-auto px-6 pt-4 pb-6">
       <div className="flex flex-col gap-4">
         <Laufkopf lauf={lauf} frage={frage} restSek={restSek} />
 
         <Navigation lauf={lauf} aufSprung={aufSprung} />
 
-        {typeof frage.fallSzenario === "string" && (
-          <Card className="border-l-4 border-l-chart-4 px-5 py-4">
-            <div className="text-[0.75rem] font-medium tracking-wider text-muted-foreground uppercase">
-              Fallaufgabe
-            </div>
-            <div className="text-[0.9375rem] font-medium">{String(frage.fallTitel)}</div>
-            <p className="mt-1 max-w-[80ch] text-[0.8125rem] leading-relaxed text-muted-foreground">
-              {frage.fallSzenario}
-            </p>
-          </Card>
-        )}
+        <Fallkarte frage={frage} />
 
-        <Fragekarte
-          lauf={lauf} frage={frage} ariaAltTexte={ariaAltTexte} aufAntwort={aufAntwort}
-        />
+        {/* EA4-10, EA4-19: der neuen Frage den Fokus. Gerollt wird dabei nicht, das regelt `useAnfangJeFrage`. */}
+        <section ref={frageRef} tabIndex={-1} aria-label={`Frage ${lauf.idx + 1} von ${lauf.fragen.length}`} className="rounded-xl">
+          <Fragekarte
+            lauf={lauf} frage={frage} ariaAltTexte={ariaAltTexte} aufAntwort={aufAntwort}
+          />
+        </section>
 
         <div className="flex flex-wrap items-center gap-2">
           <Button variant="outline" size="sm" disabled={lauf.idx === 0}
@@ -296,12 +449,48 @@ function Laufschirm({
             {lauf.markiert[lauf.idx] ? "Markierung entfernen" : "Später prüfen"}
           </Button>
           <Button variant="outline" size="sm" disabled={lauf.idx === lauf.fragen.length - 1}
-                  onClick={() => aufSprung(lauf.idx + 1)}>Weiter →</Button>
-          <Button size="sm" className="ml-auto" onClick={aufAbgabe}>Abgeben</Button>
+                  onClick={einmal(() => aufSprung(lauf.idx + 1))}>Weiter →</Button>
+          <Abgabe lauf={lauf} aufAbgabe={aufAbgabe} />
         </div>
       </div>
     </div>
   );
+}
+
+/** Die Ausgangssituation einer Teilaufgabe – im Lauf und in der Auswertung (EA4-3). */
+function Fallkarte({ frage }: { frage: SimKarte }) {
+  if (typeof frage.fallSzenario !== "string") return null;
+  return (
+    <Card className="border-l-4 border-l-chart-4 px-5 py-4">
+      <div className="text-[0.75rem] font-medium tracking-wider text-muted-foreground uppercase">
+        Fallaufgabe
+      </div>
+      <div className="text-[0.9375rem] font-medium">{String(frage.fallTitel)}</div>
+      <p className="mt-1 max-w-[80ch] text-[0.8125rem] leading-relaxed whitespace-pre-line text-muted-foreground">
+        {frage.fallSzenario}
+      </p>
+    </Card>
+  );
+}
+
+/** Das Bild zur Frage – im Lauf und in der Auswertung (EA4-3). */
+function Fragebild({ frage, ariaAltTexte }: { frage: SimKarte; ariaAltTexte: boolean }) {
+  if (!("svg" in frage) || typeof frage.svg !== "string" || ZEICHNUNG_IST_EINGABE.has(wirkTyp(frage))) return null;
+  return <Bildflaeche svg={frage.svg} klasse="mb-4 max-w-[80ch]" beschriftung={bildBeschriftung(frage, ariaAltTexte)} />;
+}
+
+/** HA1: am Handy beginnt jede Frage oben. „Weiter“ steht unter der Antwort – ohne das Rollen stand man nach dem Blättern
+    mitten in der nächsten Frage. Breit bleibt die Stelle, dort sieht man Übersicht und Frage zugleich. */
+function useAnfangJeFrage(idx: number) {
+  const rollbereich = useRef<HTMLDivElement>(null);
+  const frageRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (istSchmal() && rollbereich.current) rollbereich.current.scrollTop = 0;
+    rollbereich.current?.scrollIntoView?.({ block: "start" });   // EA4-1: ist der Platz zu niedrig, rollt `main` statt dieses Bereichs
+    frageRef.current?.focus({ preventScroll: true });
+  // oxlint-disable-next-line react/exhaustive-effect-dependencies -- `idx` ist der Ausloeser: gerollt wird je Frage
+  }, [idx]);
+  return { rollbereich, frageRef };
 }
 
 /** Uhr, Fragenzaehler und die laufende Aufgabe. */
@@ -331,10 +520,36 @@ function Laufkopf({ lauf, frage, restSek }: { lauf: Lauf; frage: SimKarte; restS
   );
 }
 
-/* Die Navigation zeigt je Aufgabe, was beantwortet und was markiert ist. */
+/** HA1: am Handy ist die Übersicht zugeklappt. Gemessen bei 390 px: 40 Knöpfe nahmen 417 px, jede Frage begann erst am
+    unteren Bildrand. Breit bleibt sie offen wie bisher. */
 function Navigation({ lauf, aufSprung }: { lauf: Lauf; aufSprung: (i: number) => void }) {
+  const schmal = useSchmal();
+  const [offen, setOffen] = useState(false);
+  const schalter = useRef<HTMLButtonElement>(null);
+  if (!schmal) return <Card className="px-5 py-4"><Fragenknoepfe lauf={lauf} aufSprung={aufSprung} /></Card>;
+  const markiert = lauf.fragen.filter((_, i) => lauf.markiert[i]).length;
   return (
-    <Card className="px-5 py-4">
+    <Card className="gap-0 px-5 py-1.5">
+      <Collapsible open={offen} onOpenChange={setOffen} className="group/uebersicht">
+        <CollapsibleTrigger ref={schalter} className="flex min-h-9 w-full cursor-pointer items-center gap-2 rounded-sm text-left text-[0.8125rem] focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none">
+          <span className="min-w-0 flex-1">
+            Alle Fragen
+            <span className="text-muted-foreground"> · {beantwortet(lauf)} von {lauf.fragen.length} beantwortet{markiert > 0 && `, ${markiert} markiert`}</span>
+          </span>
+          <ChevronRight className="size-3.5 shrink-0 transition-transform group-data-[state=open]/uebersicht:rotate-90" aria-hidden />
+        </CollapsibleTrigger>
+        <CollapsibleContent className="pt-2 pb-2.5">
+          <Fragenknoepfe lauf={lauf} aufSprung={(i) => { setOffen(false); schalter.current?.focus(); aufSprung(i); }} />
+        </CollapsibleContent>
+      </Collapsible>
+    </Card>
+  );
+}
+
+/* Zeigt je Aufgabe, was beantwortet und was markiert ist. */
+function Fragenknoepfe({ lauf, aufSprung }: { lauf: Lauf; aufSprung: (i: number) => void }) {
+  return (
+    <>
       {AP1_AUFGABEN.map((a, b) => {
         const idxs = lauf.fragen
           .map((f, i) => (aufgabeVon(f) === b ? i : -1))
@@ -354,24 +569,29 @@ function Navigation({ lauf, aufSprung }: { lauf: Lauf; aufSprung: (i: number) =>
                   variant="outline"
                   size="icon-sm"
                   onClick={() => aufSprung(i)}
-                  aria-label={"Frage " + (i + 1)}
-                  data-beantwortet={lauf.antworten[i] != null ? "ja" : "nein"}
+                  /* EF1: Farbe, Ring und Fahne auch als Wort. */
+                  aria-label={"Frage " + (i + 1) + (hatEtwasEingetragen(lauf.antworten[i]) ? ", beantwortet" : "") + (lauf.markiert[i] ? ", später prüfen" : "")}
+                  aria-current={i === lauf.idx ? "step" : undefined}
+                  data-beantwortet={hatEtwasEingetragen(lauf.antworten[i]) ? "ja" : "nein"}
                   data-markiert={lauf.markiert[i] ? "ja" : "nein"}
+                  title={lauf.markiert[i] ? "Später prüfen" : undefined}
                   className={cn(
-                    "rounded-md text-[0.75rem] font-normal tabular-nums",
-                    lauf.antworten[i] != null && "bg-chart-1/20 dark:bg-chart-1/20",
+                    "relative rounded-md text-[0.75rem] font-normal tabular-nums",
+                    hatEtwasEingetragen(lauf.antworten[i]) && "bg-chart-1/20 dark:bg-chart-1/20",
                     lauf.markiert[i] && "border-chart-4 dark:border-chart-4",
                     i === lauf.idx && "ring-2 ring-ring",
                   )}
                 >
                   {i + 1}
+                  {/* FB1: der dunkle Rand allein war kaum zu sehen. */}
+                  {lauf.markiert[i] && <Flag className="absolute -top-1.5 -right-1.5 size-3.5 fill-current text-foreground" aria-hidden />}
                 </Button>
               ))}
             </div>
           </div>
         );
       })}
-    </Card>
+    </>
   );
 }
 
@@ -387,13 +607,14 @@ function Fragekarte({
   const bildtext = bildBeschriftung(frage, ariaAltTexte);
   return (
     <Card className="px-5 py-4">
-      <p className="mb-4 max-w-[80ch] text-[1.0625rem] leading-relaxed">{frage.frage}</p>
+      {/* CR3: beim Lückentext traegt die Eingabe den Fragetext – hier stand er sonst doppelt. */}
+      {!FRAGETEXT_IST_EINGABE.has(wirkTyp(frage)) && (
+        <p className="mb-4 max-w-[80ch] text-[1.0625rem] leading-relaxed whitespace-pre-wrap">{frage.frage}</p>
+      )}
       {/* ⛔ N23: die Zeichnung fehlte hier GANZ — `bild` ist simAuto, also kommen
           Bildfragen in der Pruefung vor und liefen ohne ihr Bild (derselbe Fehler
           wie im Uebungsschirm vor N19). Tooltips gibt es hier bewusst nicht. */}
-      {"svg" in frage && typeof frage.svg === "string" && !ZEICHNUNG_IST_EINGABE.has(wirkTyp(frage)) && (
-        <Bildflaeche svg={frage.svg} klasse="mb-4 max-w-[80ch]" beschriftung={bildtext} />
-      )}
+      <Fragebild frage={frage} ariaAltTexte={ariaAltTexte} />
       {Eingabe ? (
         /* ⛔ `gesperrt` ist IMMER falsch: in der Pruefung darf man bis zur
            Abgabe jede Antwort aendern. Und es wird nichts bewertet. */
@@ -403,6 +624,7 @@ function Fragekarte({
           frage,
           antwort: lauf.antworten[lauf.idx],
           gesperrt: false,
+          teilpunkte: true,
           bildtext,
           aufAntwort: (a: unknown) => aufAntwort(lauf.idx, a),
         })
@@ -416,8 +638,8 @@ function Fragekarte({
 }
 
 /* -------------------------------------------------------------- Auswertung */
-function Auswertungsschirm({ a, ariaAltTexte, aufNeu, aufSelbst, aufBestaetigt }: {
-  a: Auswertung; ariaAltTexte: boolean; aufNeu: () => void; aufSelbst: (i: number, w: SelbstWert) => void;
+function Auswertungsschirm({ a, zeitUm, ariaAltTexte, aufNeu, aufSelbst, aufBestaetigt }: {
+  a: Auswertung; zeitUm: boolean; ariaAltTexte: boolean; aufNeu: () => void; aufSelbst: (i: number, w: SelbstWert) => void;
   aufBestaetigt: (i: number, antwort: unknown) => void;
 }) {
   const je = jeAufgabe(a.fragen, a.teil, a.punkte);
@@ -428,22 +650,18 @@ function Auswertungsschirm({ a, ariaAltTexte, aufNeu, aufSelbst, aufBestaetigt }
   return (
     <div className="min-h-0 overflow-auto px-6 pt-4 pb-6">
       <div className="flex flex-col gap-4">
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-          <Kennzahl gross={a.erg.punkte + " / " + a.erg.gesamt} klein={offen ? "Punkte (vorläufig)" : "Punkte"} />
-          <Kennzahl gross={a.erg.prozent + " %"} klein="Ergebnis" />
-          {/* Zugprobe P3-Rest2 (10.12.2026): solange Selbstbewertungen fehlen, zaehlen offene Aufgaben 0 – Note und
-              „bestanden“ koennen noch kippen (gemessen 11 von 300 Laeufen bei 70 % richtig). Also auch hier „vorläufig“. */}
-          <Kennzahl gross={"Note " + a.erg.note.note} klein={offen ? a.erg.note.text + " (vorläufig)" : a.erg.note.text} />
-          <Kennzahl
-            gross={a.erg.note.bestanden ? "Bestanden" : "Nicht bestanden"}
-            klein={offen ? "bestanden ab 50 % (vorläufig)" : "bestanden ab 50 %"}
-            gut={a.erg.note.bestanden}
-          />
-        </div>
+        {/* EA4-10: der Knopf „Jetzt abgeben“ ist weg, der Fokus geht aufs Ergebnis. */}
+        <section ref={fokussiere} tabIndex={-1} aria-label="Ergebnis" className="flex flex-col gap-3">
+        {zeitUm && <output className="text-[0.9375rem] font-medium">Die Zeit ist um. Deine Prüfung wurde automatisch abgegeben.</output>}
+        <Kennzahlen erg={a.erg} vorlaeufig={offen > 0} />
+        </section>
 
-        <Card className="px-5 py-4 text-[0.8125rem] text-muted-foreground">
-          Benötigte Zeit: <b className="text-foreground">{uhrzeit(a.zeitSek)}</b> Minuten.
-          Fragen unter der Hälfte der Punkte sind ins Fehler-Deck gewandert.
+        <Card className="gap-1 px-5 py-4 text-[0.8125rem] text-muted-foreground">
+          {/* EA4-14: ohne den Absatz machte die Karte aus Text, Zeit und Text drei Zeilen. */}
+          <p>
+            Benötigte Zeit: <b className="text-foreground">{uhrzeit(a.zeitSek)}</b> Minuten.
+            Fragen mit weniger als der Hälfte der Punkte liegen jetzt im Fehler-Deck, Teilaufgaben einer Fallaufgabe nicht.
+          </p>
           {selbstOffen > 0 && (
             <b className="mt-1 block text-foreground" data-teil="offene-hinweis">
               {selbstOffen} offene {selbstOffen === 1 ? "Aufgabe wartet" : "Aufgaben warten"} auf deine Selbstbewertung —
@@ -456,6 +674,9 @@ function Auswertungsschirm({ a, ariaAltTexte, aufNeu, aufSelbst, aufBestaetigt }
               unbestätigte Punkte zählen bis dahin nicht. Klappe die Frage unten auf.
             </b>
           )}
+          {offen > 0 && (
+            <p>Erledige das, bevor du die Seite schließt oder neu lädst: Danach lässt sich diese Auswertung nicht mehr öffnen, und das vorläufige Ergebnis bleibt stehen.</p>
+          )}
         </Card>
 
         <JeAufgabe je={je} />
@@ -466,6 +687,23 @@ function Auswertungsschirm({ a, ariaAltTexte, aufNeu, aufSelbst, aufBestaetigt }
           <Button onClick={aufNeu}>Zurück zum Start</Button>
         </div>
       </div>
+    </div>
+  );
+}
+
+function Kennzahlen({ erg, vorlaeufig }: { erg: Auswertung["erg"]; vorlaeufig: boolean }) {
+  return (
+    <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      <Kennzahl gross={punkteText(erg.punkte) + " / " + punkteText(erg.gesamt)} klein={vorlaeufig ? "Punkte (vorläufig)" : "Punkte"} />
+      <Kennzahl gross={punkteText(erg.prozent) + " %"} klein="Ergebnis" />
+      {/* Zugprobe P3-Rest2 (10.12.2026): solange Selbstbewertungen fehlen, zaehlen offene Aufgaben 0 – Note und
+          „bestanden“ koennen noch kippen (gemessen 11 von 300 Laeufen bei 70 % richtig). Also auch hier „vorläufig“. */}
+      <Kennzahl gross={"Note " + erg.note.note} klein={vorlaeufig ? erg.note.text + " (vorläufig)" : erg.note.text} />
+      <Kennzahl
+        gross={erg.note.bestanden ? "Bestanden" : "Nicht bestanden"}
+        klein={vorlaeufig ? "bestanden ab 50 % (vorläufig)" : "bestanden ab 50 %"}
+        gut={erg.note.bestanden}
+      />
     </div>
   );
 }
@@ -482,7 +720,7 @@ function JeAufgabe({ je }: { je: ReturnType<typeof jeAufgabe> }) {
             <b>{e.aufgabe.nr}. Aufgabe</b> — {e.aufgabe.titel}
           </div>
           <div className="text-[0.8125rem] text-muted-foreground tabular-nums">
-            {e.richtig} von {e.gesamt} Fragen voll richtig · {e.punkte} / {e.maxPunkte} Punkte ({e.quote} %)
+            {e.richtig} von {e.gesamt} Fragen voll richtig · {punkteText(e.punkte)} / {punkteText(e.maxPunkte)} Punkte ({e.quote} %)
           </div>
           <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-muted">
             <div className="h-full rounded-full bg-chart-1" style={{ width: e.quote + "%" }} />
@@ -506,19 +744,19 @@ function FragenUeberblick({ a, ariaAltTexte, aufSelbst, aufBestaetigt }: {
           ⚠️ Zugeklappt steht die Erklaerung NICHT im DOM (anders als `<details>`). */}
       <Accordion type="multiple" className="flex flex-col gap-2">
         {a.fragen.map((f, i) => (
-          // oxlint-disable-next-line react/no-array-index-key -- Balken ohne Zustand; das Fenster der letzten 12 verschiebt sich, der Index genuegt
+          // oxlint-disable-next-line react/no-array-index-key -- die Fragen einer Auswertung wechseln ihre Reihenfolge nie
           <AccordionItem key={f.id + "-" + i} value={f.id + "-" + i} className="rounded-lg border px-4">
             <AccordionTrigger className="py-2.5 text-[0.875rem] font-normal">
               <span>
               <Badge variant={(a.teil[i] ?? 0) >= 1 ? "secondary" : (a.teil[i] ?? 0) >= 0.5 ? "outline" : "destructive"}
                      className="mr-2 font-normal">
-                {abzeichen(f, a.teil[i] ?? 0, wartet(f, i, a.selbst, a.antworten))}
+                {abzeichen(f, a.teil[i] ?? 0, wartet(f, i, a.selbst, a.antworten), a.selbst[i] !== undefined || hatEtwasEingetragen(a.antworten[i]))}
               </Badge>
               Frage {i + 1} — {f.thema}
               </span>
             </AccordionTrigger>
             <AccordionContent>
-            <p className="mt-2 max-w-[80ch] text-[0.875rem] leading-relaxed">{f.frage}</p>
+            <Fragestellung roh={f} ariaAltTexte={ariaAltTexte} />
             {/* ⚠️ KEINE "Deine Antwort / Richtig"-Zeile: die alte App baut sie
                 fuer genau fuenf Typen aus typspezifischen Feldern zusammen und
                 laesst sie bei allen anderen weg. Diese Zeile hier nachzubauen
@@ -526,11 +764,6 @@ function FragenUeberblick({ a, ariaAltTexte, aufSelbst, aufBestaetigt }: {
                 steht schon in kern/antwortform.ts. Die Erklaerung sagt, worauf
                 es ankommt, und die falschen Fragen kommen ueber das Fehler-Deck
                 ohnehin wieder. */}
-            <p className="mt-2 max-w-[80ch] text-[0.8125rem] leading-relaxed text-muted-foreground">
-              {typeof f.erklaerungKurz === "string" && f.erklaerungKurz
-                ? f.erklaerungKurz
-                : "Zu dieser Frage ist keine Erklärung hinterlegt."}
-            </p>
             <AuswertungsEingabe
               roh={f} antwort={a.antworten[i]} ariaAltTexte={ariaAltTexte}
               selbst={a.selbst[i]} aufSelbst={(w) => aufSelbst(i, w)} aufBestaetigt={(n) => aufBestaetigt(i, n)}
@@ -540,6 +773,23 @@ function FragenUeberblick({ a, ariaAltTexte, aufSelbst, aufBestaetigt }: {
         ))}
       </Accordion>
     </Card>
+  );
+}
+
+/** EA4-3: die Frage, wie sie im Lauf stand – mit Ausgangssituation, Bild und den eingesetzten Zahlen. */
+function Fragestellung({ roh, ariaAltTexte }: { roh: SimKarte; ariaAltTexte: boolean }) {
+  const frage = useMemo(() => instanziiere(roh), [roh]);
+  return (
+    <div className="mt-2 flex flex-col gap-2">
+      <Fallkarte frage={frage} />
+      <p className="max-w-[80ch] text-[0.875rem] leading-relaxed whitespace-pre-wrap">{frage.frage}</p>
+      <Fragebild frage={frage} ariaAltTexte={ariaAltTexte} />
+      <p className="max-w-[80ch] text-[0.8125rem] leading-relaxed text-muted-foreground">
+        {typeof frage.erklaerungKurz === "string" && frage.erklaerungKurz
+          ? frage.erklaerungKurz
+          : "Zu dieser Frage ist keine Erklärung hinterlegt."}
+      </p>
+    </div>
   );
 }
 
@@ -566,7 +816,7 @@ function AuswertungsEingabe({ roh, antwort, ariaAltTexte, selbst, aufSelbst, auf
         antwort: offen
           ? { ...(antwort && typeof antwort === "object" ? antwort : { text: "" }), selbst: selbstFuerEingabe(selbst) }
           : antwort,
-        gesperrt: true, nurAnzeige: !offenNeu(roh, antwort), bildtext: bildBeschriftung(frage, ariaAltTexte),
+        gesperrt: true, teilpunkte: true, nurAnzeige: !offen && !offenNeu(roh, antwort), bildtext: bildBeschriftung(frage, ariaAltTexte),
         aufAntwort: offen
           ? (neu: unknown) => { const w = selbstAnteil(neu); if (w !== undefined) aufSelbst(w); }
           : bestaetigen ? aufBestaetigt : () => {},
@@ -576,11 +826,11 @@ function AuswertungsEingabe({ roh, antwort, ariaAltTexte, selbst, aufSelbst, auf
 }
 
 /** Das Abzeichen einer Frage in der Auswertung: ganz, teilweise, nicht oder (offen) noch zu bewerten bzw. zu bestaetigen. */
-function abzeichen(f: SimKarte, teil: number, wartend: boolean): string {
+function abzeichen(f: SimKarte, teil: number, wartend: boolean, gegeben: boolean): string {
   if (wartend) return bestaetigbar(f) ? "offen – bestätigen" : "offen – bewerten";
   if (teil >= 1) return "richtig";
   if (teil > 0) return "teilweise (" + Math.round(teil * 100) + " %)";
-  return "falsch";
+  return gegeben ? "falsch" : "nicht beantwortet";
 }
 
 function Kennzahl({ gross, klein, gut }: { gross: string; klein: string; gut?: boolean }) {

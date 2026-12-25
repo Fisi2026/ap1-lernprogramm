@@ -5,7 +5,7 @@ import { GRENZEN, gleicherSchluessel, pruefeEingang } from "./regeln";
 import { FRAGE_IDS } from "./fragen-ids";
 
 const GERAET = "geraet-aaaaaaaaaaaaaaaa";
-const fehler = { bereich: "ueben", meldung: "kaputt", stack: "a\nb", geraet: GERAET, version: "1.0" };
+const fehler = { bereich: "ueben", meldung: "kaputt", stack: "a\nb", geraet: GERAET, version: "1.39.0" };
 const eingang = { frageId: FRAGE_IDS[0] as string, grund: "Tippfehler", text: " hallo ", geraet: GERAET, version: "1.0" };
 const grund = (r: ReturnType<typeof pruefeFehler>) => (r.ok ? "ok" : r.fehler);
 
@@ -13,7 +13,7 @@ describe("pruefeFehler", () => {
   it("liefert den geprüften Wert: Meldung gestutzt und geschwärzt, Stack gekürzt", () => {
     expect(pruefeFehler({ ...fehler, meldung: "  Frage M03-907 kaputt  ", stack: "x M03-907" })).toEqual({
       ok: true,
-      wert: { bereich: "ueben", meldung: "Frage M??-??? kaputt", stack: "x M??-???", geraet: GERAET, version: "1.0" },
+      wert: { bereich: "ueben", meldung: "Frage M??-??? kaputt", stack: "x M??-???", geraet: GERAET, version: "1.39.0" },
     });
   });
   it("Stack und Version sind frei wählbar (fehlen → leer)", () => {
@@ -38,12 +38,25 @@ describe("pruefeFehler", () => {
     expect(grund(pruefeFehler({ ...fehler, meldung: "m".repeat(FEHLER_GRENZEN.meldung + 1) }))).toBe("Meldung zu lang");
     expect(grund(pruefeFehler({ ...fehler, stack: "s".repeat(FEHLER_GRENZEN.stack) }))).toBe("ok");
     expect(grund(pruefeFehler({ ...fehler, stack: "s".repeat(FEHLER_GRENZEN.stack + 1) }))).toBe("Stack zu lang");
-    expect(grund(pruefeFehler({ ...fehler, version: "v".repeat(FEHLER_GRENZEN.version) }))).toBe("ok");
-    expect(grund(pruefeFehler({ ...fehler, version: "v".repeat(FEHLER_GRENZEN.version + 1) }))).toBe("Version zu lang");
+    const genau = "1.2." + "3".repeat(FEHLER_GRENZEN.version - 4);
+    expect(grund(pruefeFehler({ ...fehler, version: genau }))).toBe("ok");
+    expect(grund(pruefeFehler({ ...fehler, version: genau + "3" }))).toBe("Version zu lang");
+  });
+  it("KE1: Version nur leer oder in der Form 1.2.3, kein freier Text", () => {
+    for (const v of ["", "1.2.3", "10.20.30", __APP_VERSION__]) {
+      expect(grund(pruefeFehler({ ...fehler, version: v })), v).toBe("ok");
+    }
+    for (const v of ["1.0", "1.2.3.4", "v1.2.3", "1.2.3-beta", " 1.2.3", "1.2.3\n", "1..3", "1.2.", "1a2b3", "Max Muster"]) {
+      expect(grund(pruefeFehler({ ...fehler, version: v })), JSON.stringify(v)).toBe("Version ungültig");
+    }
   });
 });
 
 describe("schwaerze", () => {
+  it("SI1: auch Kennungen von Fällen, als Teilaufgabe und wie in der Simulation (E30)", () => {
+    expect(schwaerze("Karte FALL-01-t2, FALL-12c und FALL-07 kaputt")).toBe("Karte FALL-??, FALL-?? und FALL-?? kaputt");
+    expect(schwaerze("FALLBACK-01 und Fall 3")).toBe("FALLBACK-01 und Fall 3");
+  });
   it("kappt Query und Hash an http und https, lässt den Rest stehen", () => {
     expect(schwaerze("at http://h/a.js?v=1 (x)")).toBe("at http://h/a.js (x)");
     expect(schwaerze("at https://h/a.js#x=1:2")).toBe("at https://h/a.js");

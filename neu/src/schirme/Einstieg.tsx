@@ -2,16 +2,18 @@
    die neue Startseite und der Klick auf „Üben“. Schritt 1 Prüfungsteil, Schritt 2 Gebiete und/oder Themen
    (Mehrfachwahl, Suchfeld), dann „Start“. ⛔ Gerechnet wird in `kern/einstieg.ts` und `kern/auswahl.ts`;
    hier wird nur gezeichnet. Der Entwurf lebt lokal und geht erst mit „Start“ in den Stand. */
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { ChevronRight } from "lucide-react";
 import { cn } from "cn";
-import { FRAGEN } from "@/daten/laden";
+import { FRAGEN, frageMitId, nachPunkt } from "@/daten/laden";
+import { GEBIETE } from "@/daten/typen";
 import type { StandHaken } from "@/huelle/useLernstand";
 import { useSchmal } from "@/huelle/useSchmal";
+import { useTageswechsel } from "@/huelle/useTageswechsel";
 import { uebenBestand, uebenUndAuswahl } from "@/kern/auswahl";
 import { istGekonnt } from "@/kern/gekonnt";
 import { alsNaechstes, naechstesTeile } from "@/kern/startseite";
@@ -20,6 +22,9 @@ import {
   type Auswahl, type Vorschlag,
 } from "@/kern/einstieg";
 import type { Teil } from "@/kern/wichtigkeit";
+import { baueKurzuebung, type RundenKarte } from "@/kern/uebungsrunde";
+import { Lernplan } from "./Lernplan";
+import { Rundenlauf } from "./Rundenlauf";
 
 const TEILE: Array<{ wert: Teil; name: string }> = [
   { wert: "ap1", name: "AP1" }, { wert: "ap2", name: "AP2" }, { wert: "beide", name: "Beide" },
@@ -38,9 +43,26 @@ type Setze = (a: Auswahl) => void;
 type ZahlFn = (art: Vorschlag["art"], key: string) => number;
 type Bestand = ReturnType<typeof uebenBestand>;
 
-export function Einstieg({ lernstand, starte, jetzt = Date.now }: { lernstand: StandHaken; starte: () => void; jetzt?: () => number }) {
+type Runde = { art: "kurz" | "plan"; karten: RundenKarte[] };
+
+export function Einstieg({ lernstand, starte, zurSimulation, jetzt = Date.now }: {
+  lernstand: StandHaken; starte: () => void; zurSimulation: () => void; jetzt?: () => number;
+}) {
   const { stand, aendere } = lernstand;
   const [a, setA] = useState<Auswahl>(() => auswahlAus(stand));
+  const [runde, setRunde] = useState<Runde | null>(null);
+  /* Zeitpunkt des letzten Betretens oder Rundenendes (Date.now() im Rendern ist unrein – oxlint react/purity). */
+  const [planZeit, setPlanZeit] = useState(jetzt);
+  /* EP1-21: Auch ohne Verlassen des Tabs – nach Mitternacht zeigte der Kopf den neuen Tag, die Karten den alten. */
+  const tag = useTageswechsel();
+  const [planTag, setPlanTag] = useState(tag);
+  if (planTag !== tag) { setPlanTag(tag); setPlanZeit(jetzt()); }
+  /* Die App bleibt am Handy ueber Nacht offen: beim Zurueckkommen gilt der neue Tag. */
+  useEffect(() => {
+    const neu = () => { if (document.visibilityState === "visible") setPlanZeit(jetzt()); };
+    document.addEventListener("visibilitychange", neu);
+    return () => document.removeEventListener("visibilitychange", neu);
+  }, [jetzt]);
   const gekonnt = stand.gekonnt;
   const bestand = useMemo(() => uebenBestand({ uebenAP: a.teil, gekonnt }, FRAGEN), [a.teil, gekonnt]);
   const zahl: ZahlFn = (art, key) =>
@@ -55,21 +77,24 @@ export function Einstieg({ lernstand, starte, jetzt = Date.now }: { lernstand: S
   }
 
   const naechstes = useMemo(
-    () => alsNaechstes({ ...stand, uebenAP: a.teil }, FRAGEN, jetzt()), [stand, a.teil, jetzt]);
+    () => alsNaechstes({ ...stand, uebenAP: a.teil }, FRAGEN, planZeit), [stand, a.teil, planZeit]);
+
+  if (runde) {
+    const name = runde.art === "kurz" ? "Kurzübung" : "Lernplan";
+    return <Rundenlauf lernstand={lernstand} karten={runde.karten} name={`${name}: Frage`} weiterText="Nächste Frage" merkeGezeigt
+                       beenden={() => { setPlanZeit(jetzt()); setRunde(null); }}
+                       fertigText={(r, n) => `${runde.art === "kurz" ? "Kurzübung" : "Schritt"} fertig – ${r} von ${n} richtig.`} />;
+  }
 
   return (
     <div className="grid min-h-0 auto-rows-max gap-5 overflow-auto p-6 pb-28" data-teil="einstieg">
       <Naechstes n={naechstes} a={a} los={los} />
-      <Card className="gap-3 p-5">
-        <h2 className="text-[0.9375rem] font-semibold">1. Welcher Prüfungsteil?</h2>
-        <fieldset aria-label="Prüfungsteil" className={cn(GRUPPE, "flex flex-wrap gap-2")}>
-          {TEILE.map((t) => (
-            <Button key={t.wert} type="button" size="sm" aria-pressed={a.teil === t.wert}
-                    variant={a.teil === t.wert ? "default" : "outline"}
-                    onClick={() => setA({ ...a, teil: t.wert })}>{t.name}</Button>
-          ))}
-        </fieldset>
-      </Card>
+      <Kurzuebung moeglich={bestand.gesamt > 0} los={() => setRunde({ art: "kurz", karten: baueKurzuebung({
+        stand: { ...stand, uebenAP: a.teil }, alle: FRAGEN, nachId: frageMitId, nachPunkt, heute: jetzt(),
+      }).karten })} />
+      <Lernplan stand={stand} nurAp2={a.teil === "ap2"} jetzt={planZeit} zurSimulation={zurSimulation}
+                starte={(karten) => setRunde({ art: "plan", karten })} />
+      <Teilwahl a={a} setA={setA} />
 
       <Card className="gap-4 p-5">
         <h2 className="text-[0.9375rem] font-semibold">2. Was willst du heute lernen?</h2>
@@ -78,6 +103,21 @@ export function Einstieg({ lernstand, starte, jetzt = Date.now }: { lernstand: S
 
       <Startleiste a={a} summe={summe} gesamt={bestand.gesamt} los={los} />
     </div>
+  );
+}
+
+function Teilwahl({ a, setA }: { a: Auswahl; setA: Setze }) {
+  return (
+    <Card className="gap-3 p-5">
+      <h2 className="text-[0.9375rem] font-semibold">1. Welcher Prüfungsteil?</h2>
+      <fieldset aria-label="Prüfungsteil" className={cn(GRUPPE, "flex flex-wrap gap-2")}>
+        {TEILE.map((t) => (
+          <Button key={t.wert} type="button" size="sm" aria-pressed={a.teil === t.wert}
+                  variant={a.teil === t.wert ? "default" : "outline"}
+                  onClick={() => setA({ ...a, teil: t.wert })}>{t.name}</Button>
+        ))}
+      </fieldset>
+    </Card>
   );
 }
 
@@ -119,13 +159,23 @@ function Naechstes({ n, a, los }: { n: ReturnType<typeof alsNaechstes>; a: Auswa
   if (teile.length === 0 && !n.gebiet) return null;
   return (
     <Card className="flex-row flex-wrap items-center gap-3 p-4" data-teil="naechstes">
-      <p className="min-w-0 flex-1 text-[0.875rem]"><strong>Als Nächstes:</strong> {teile.join(" · ")}</p>
+      <p className="min-w-0 flex-1 basis-64 text-[0.875rem]"><strong>Als Nächstes:</strong> {teile.join(" · ")}</p>
       {n.gebiet && (
         <Button type="button" size="sm" data-teil="naechstes-los"
                 onClick={() => los({ ...a, gebiete: [n.gebiet!.code], themen: [], wirtschaft: false })}>
           Jetzt üben: {n.gebiet.code}
         </Button>
       )}
+    </Card>
+  );
+}
+
+/** UE2 (22.12.2026): fünf Minuten nach den Richtzeiten je Fragetyp, quer durch den gewählten Prüfungsteil. */
+function Kurzuebung({ moeglich, los }: { moeglich: boolean; los: () => void }) {
+  return (
+    <Card className="flex-row flex-wrap items-center gap-3 p-4" data-teil="kurzuebung">
+      <p className="min-w-0 flex-1 basis-64 text-[0.875rem]"><strong>Wenig Zeit?</strong> Ein paar kurze Fragen quer durch den Prüfungsteil.</p>
+      <Button type="button" size="sm" variant="outline" disabled={!moeglich} onClick={los}>Kurzübung (5 Minuten)</Button>
     </Card>
   );
 }
@@ -182,17 +232,25 @@ function GebietWahl({ a, setA, bestand }: { a: Auswahl; setA: Setze; bestand: Be
   );
 }
 
-/** Je Gebiet ein aufklappbarer Block mit seinen Themen; gewählte Themen stehen darunter als Chips. */
+/** Je Gebiet ein aufklappbarer Block mit seinen Themen; gewählte Themen stehen darunter als Chips. Dort stehen auch gewählte
+    Gebiete, die der Teil oben nicht anbietet (CR3): sie begrenzen die Ziehung weiter und müssen abwählbar bleiben. */
 function ThemenWahl({ a, setA, bestand }: { a: Auswahl; setA: Setze; bestand: Bestand }) {
   const themen = useMemo(() => themenJeGebiet(), []);
   const themaName = (key: string) => key.slice(key.indexOf("|") + 1);
+  const angeboten = new Set<string>(gebieteImTeil(a.teil).map((g) => g.id));
+  const chips: Array<{ art: Vorschlag["art"]; key: string; name: string }> = [
+    ...a.gebiete.filter((id) => !angeboten.has(id))
+      .map((id) => ({ art: "gebiet" as const, key: id, name: `${id} ${GEBIETE.find((g) => g.id === id)?.name ?? ""}`.trim() })),
+    ...(a.wirtschaft && a.teil === "ap2" ? [{ art: "wirtschaft" as const, key: "wirtschaft", name: "Wirtschaft (AP1)" }] : []),
+    ...a.themen.map((k) => ({ art: "thema" as const, key: k, name: themaName(k) })),
+  ];
   return (
     <>
       <div className="flex flex-col gap-1">
         {gebieteImTeil(a.teil).map((g) => (
           /* `Collapsible` statt `<details>` (Rohe-Elemente-Wächter); zugeklappt steht der Inhalt nicht im DOM. */
           <Collapsible key={g.id} className="group/thema text-[0.8125rem]">
-            <CollapsibleTrigger className="inline-flex cursor-pointer items-center gap-1 rounded-sm text-left text-muted-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none">
+            <CollapsibleTrigger className="inline-flex min-h-6 cursor-pointer items-center gap-1 rounded-sm text-left text-muted-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none">
               <ChevronRight className="size-3.5 transition-transform group-data-[state=open]/thema:rotate-90" aria-hidden />
               Themen in {g.id} {g.name}
             </CollapsibleTrigger>
@@ -212,12 +270,12 @@ function ThemenWahl({ a, setA, bestand }: { a: Auswahl; setA: Setze; bestand: Be
           </Collapsible>
         ))}
       </div>
-      {a.themen.length > 0 && (
-        <fieldset aria-label="Gewählte Themen" className={cn(GRUPPE, "flex flex-wrap gap-1.5")}>
-          {a.themen.map((k) => (
-            <Button key={k} type="button" size="sm" variant="secondary" aria-label={`${themaName(k)} abwählen`}
-                    onClick={() => setA(umschalten(a, "thema", k))}>
-              {themaName(k)} ✕
+      {chips.length > 0 && (
+        <fieldset aria-label={chips.length > a.themen.length ? "Gewählte Gebiete und Themen" : "Gewählte Themen"} className={cn(GRUPPE, "flex flex-wrap gap-1.5")}>
+          {chips.map((c) => (
+            <Button key={c.art + c.key} type="button" size="sm" variant="secondary" aria-label={`${c.name} abwählen`}
+                    onClick={() => setA(umschalten(a, c.art, c.key))}>
+              {c.name} ✕
             </Button>
           ))}
         </fieldset>

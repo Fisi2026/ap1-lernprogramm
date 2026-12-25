@@ -2,7 +2,8 @@
    Die Faelle stammen aus der Probe-Tabelle des Berichts docs/bewertung/2026-12-09_fragetypen.md. */
 import { describe, it, expect } from "vitest";
 import { gradeTeilpunkte, autoCheckText } from "./freitext";
-import { gradeKonsole, konsoleZeilen, gradeLuecke, gradeLueckentext, gradeRechenassistent, befehlSchluessel } from "./bewertung";
+import { gradeKonsole, konsoleZeilen, gradeLuecke, gradeLueckentext, gradeRechenassistent } from "./bewertung";
+import { befehlSchluessel } from "./befehl";
 import { zahlAusText, zahlFuerSoll } from "./zahlen";
 
 const sb = (pflicht: string[], kuer: string[] = []) => ({ schluesselbegriffe: { pflicht, kuer } });

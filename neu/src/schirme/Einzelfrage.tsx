@@ -38,11 +38,11 @@ export function Einzelfrage({
     );
   }
   return (
-    <div className="grid min-h-0 grid-rows-[auto_minmax(0,1fr)_auto] gap-3 px-6 pt-4 pb-6">
+    <div className="grid min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto] gap-3 px-6 pt-4 pb-6">
       <div data-teil="einzelfrage-kopf">
         <h2 className="text-[0.9375rem] font-semibold">Einzelne Frage</h2>
         <p className="text-[0.8125rem] text-muted-foreground">
-          {modulName(f.modul)} · {f.thema} · {f.id}
+          {modulName(f.modul)} · {f.thema} <span className="whitespace-nowrap">· {f.id}</span>
         </p>
       </div>
       <Karteikarte key={f.id} frage={f} nummer={1} merk={lernstand} />
@@ -50,7 +50,7 @@ export function Einzelfrage({
         <span className="text-[0.8125rem] text-muted-foreground">
           Direkt aufgerufene Fragen zählen nicht für Statistik und Fehler-Deck.
         </span>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button variant="secondary" onClick={() => geheZu("start")}>Zur Startseite</Button>
           <Button onClick={() => geheZu("ueben")}>Normal weiterüben</Button>
         </div>

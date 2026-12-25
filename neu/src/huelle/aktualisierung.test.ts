@@ -32,6 +32,14 @@ function welt(mitSteuerung: boolean, wartet: Arbeiter | null = null, allein?: ()
 }
 
 describe("Update-Ablauf", () => {
+  it("CR3: installiert der SW schon, wenn die Registrierung zurueckkommt, folgt der Hinweis trotzdem", async () => {
+    const w = welt(true)
+    const neu = new Arbeiter()
+    w.reg.installing = neu
+    await w.a.registriere("/v2/sw.js", "/v2/")
+    neu.werde("installed")
+    expect(w.a.zustand()).toBe("bereit")
+  })
   it("ohne Umgebung (Test, file://) tut nichts", async () => {
     const a = erzeugeAktualisierung(null)
     await a.registriere("/v2/sw.js", "/v2/")

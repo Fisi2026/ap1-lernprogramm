@@ -12,6 +12,8 @@ export default defineConfig({
       "@pool": path.resolve(WURZEL, "pool"),
     },
   },
+  /* KS5: `schirme/kurzmodul.ts` liest `kurz/*.md` aus der Wurzel; wie in `vite.config.ts`, sonst „Denied ID“. */
+  server: { fs: { allow: [import.meta.dirname, WURZEL] } },
   test: {
     /* GEMESSEN AM 11.09.2026: mit jsdom als Vorgabe brauchte der Lauf 68 s, davon
        84 % allein fuer das Aufbauen der Umgebung — fuer zwei Dateien, die gar kein

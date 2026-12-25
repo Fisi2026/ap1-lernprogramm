@@ -16,7 +16,7 @@
     "frage": "Im TCP/IP-Modell überträgt das Protokoll ___ verbindungsorientiert und bestätigt zugestellte Segmente, während ___ verbindungslos und ohne Empfangsbestätigung arbeitet. Die automatische Vergabe von IP-Adressen im lokalen Netz übernimmt der Dienst ___.",
     "verweis": "Modul 03, Abschnitt 3.2 – Netzwerkprotokolle und OSI-Modell",
     "erklaerungKurz": "TCP ist verbindungsorientiert mit Empfangsbestätigung, UDP verbindungslos ohne Bestätigung; DHCP vergibt IP-Adressen automatisch.",
-    "erklaerungLang": "Die drei Lücken decken die zwei Transportprotokolle und einen Netzdienst ab.\n• TCP ist verbindungsorientiert: Drei-Wege-Handshake, Segmentnummern, Empfangsbestätigungen und Neuübertragung bei Verlust. Es garantiert Vollständigkeit und Reihenfolge – auf Kosten von Verzögerung.\n• UDP ist verbindungslos und bestätigt nichts. Das ist kein Mangel, sondern Absicht: Bei Sprache, Video oder DNS-Anfragen ist ein zu spät nachgeliefertes Paket wertloser als ein fehlendes.\n• ICMP ist der Distraktor bei der ersten Lücke – es transportiert keine Nutzdaten, sondern Steuer- und Fehlermeldungen (ping, Traceroute, „Ziel nicht erreichbar“).\n• DHCP vergibt IP-Adressen automatisch. Zur Abgrenzung der Distraktoren: DNS löst NAMEN auf, NAT übersetzt Adressen zwischen privatem und öffentlichem Netz, ARP ermittelt zu einer IP-Adresse die MAC-Adresse.\nMerke: TCP bestätigt, UDP nicht – und Adressen vergibt DHCP, Namen löst DNS.",
+    "erklaerungLang": "Die drei Lücken decken die zwei Transportprotokolle und einen Netzdienst ab.\n• TCP ist verbindungsorientiert: Drei-Wege-Handshake, Sequenznummern, Empfangsbestätigungen und Neuübertragung bei Verlust. Es garantiert Vollständigkeit und Reihenfolge – auf Kosten von Verzögerung.\n• UDP ist verbindungslos und bestätigt nichts. Das ist kein Mangel, sondern Absicht: Bei Sprache und Video nützt ein zu spät nachgeliefertes Paket nichts mehr, und eine kurze DNS-Anfrage wird ohne Verbindungsaufbau schneller beantwortet.\n• ICMP ist der Distraktor bei der ersten Lücke – es transportiert keine Nutzdaten, sondern Steuer- und Fehlermeldungen (ping, Traceroute, „Ziel nicht erreichbar“).\n• DHCP vergibt IP-Adressen automatisch. Zur Abgrenzung der Distraktoren: DNS löst NAMEN auf, NAT übersetzt Adressen zwischen privatem und öffentlichem Netz, ARP ermittelt zu einer IP-Adresse die MAC-Adresse.\nMerke: TCP bestätigt, UDP nicht – und Adressen vergibt DHCP, Namen löst DNS.",
     "luecken": [
       {
         "optionen": [
@@ -25,7 +25,13 @@
           "ICMP",
           "IP"
         ],
-        "loesung": 0
+        "loesung": 0,
+        "akzeptiert": [
+          "Transmission Control Protocol",
+          "TCP (Transmission Control Protocol)",
+          "Transmission Control Protocol (TCP)",
+          "TCP-Protokoll"
+        ]
       },
       {
         "optionen": [
@@ -34,7 +40,13 @@
           "ARP",
           "HTTP"
         ],
-        "loesung": 0
+        "loesung": 0,
+        "akzeptiert": [
+          "User Datagram Protocol",
+          "UDP (User Datagram Protocol)",
+          "User Datagram Protocol (UDP)",
+          "UDP-Protokoll"
+        ]
       },
       {
         "optionen": [
@@ -43,7 +55,15 @@
           "NAT",
           "ARP"
         ],
-        "loesung": 0
+        "loesung": 0,
+        "akzeptiert": [
+          "Dynamic Host Configuration Protocol",
+          "DHCP (Dynamic Host Configuration Protocol)",
+          "Dynamic Host Configuration Protocol (DHCP)",
+          "DHCP-Server",
+          "DHCP-Dienst",
+          "DHCPv4"
+        ]
       }
     ],
     "wissenspunkt": {
@@ -71,21 +91,25 @@
     "freitext": true,
     "frage": "Bei der ___-Authentifizierung sind mindestens zwei unabhängige Faktoren nötig, etwa Wissen und Besitz. Passwörter sollten nicht im Klartext, sondern als ___ gespeichert werden. Ein zufälliger Wert, der vor dem Hashen angehängt wird, heißt ___.",
     "erklaerungKurz": "Zwei-Faktor-Authentifizierung kombiniert zwei unabhängige Faktoren; Passwörter werden als Hashwert gespeichert, ein Salt schützt zusätzlich gegen Rainbow-Table-Angriffe.",
-    "erklaerungLang": "Die drei Lücken beschreiben, wie eine Anmeldung nach heutigem Stand gesichert wird.\n• Zwei-Faktor-Authentifizierung: zwei Faktoren aus VERSCHIEDENEN Kategorien – Wissen (Passwort), Besitz (Token, Smartphone), Sein (Fingerabdruck). Ein-Faktor ist der Normalfall mit Passwort allein; Single-Sign-on ist etwas anderes, nämlich eine Anmeldung für mehrere Dienste.\n• Hashwert statt Klartext: Ein Hash ist eine Einwegfunktion – aus dem Hash lässt sich das Passwort nicht zurückrechnen. Wird die Datenbank gestohlen, sind die Passwörter nicht unmittelbar verwertbar.\n• Salt: ein pro Passwort neuer Zufallswert, der vor dem Hashen angehängt wird. Er macht Rainbow Tables wertlos, weil derselbe Klartext bei jedem Nutzer einen anderen Hash ergibt.\n• Zur Abgrenzung: Ein Pepper ist ein GEHEIMER, für alle Passwörter gleicher Zusatzwert, der getrennt von der Datenbank liegt – eine ergänzende Maßnahme, nicht das Gefragte. Ein Token ist ein Besitzfaktor.\nMerke: Zwei Kategorien beim Faktor, Einwegfunktion beim Speichern, Zufallswert pro Nutzer beim Salt.",
+    "erklaerungLang": "Die drei Lücken beschreiben, wie eine Anmeldung nach heutigem Stand gesichert wird.\n• Zwei-Faktor-Authentifizierung: zwei Faktoren aus VERSCHIEDENEN Kategorien – Wissen (Passwort), Besitz (Token, Smartphone), Sein (Fingerabdruck). Ein-Faktor ist der Normalfall mit Passwort allein; Single Sign-On ist etwas anderes, nämlich eine Anmeldung für mehrere Dienste.\n• Hashwert statt Klartext: Ein Hash ist eine Einwegfunktion – aus dem Hash lässt sich das Passwort nicht zurückrechnen. Wird die Datenbank gestohlen, sind die Passwörter nicht unmittelbar verwertbar.\n• Salt: ein pro Passwort neuer Zufallswert, der vor dem Hashen angehängt wird. Er macht Rainbow Tables wertlos, weil derselbe Klartext bei jedem Nutzer einen anderen Hash ergibt.\n• Zur Abgrenzung: Ein Pepper ist ein GEHEIMER, für alle Passwörter gleicher Zusatzwert, der getrennt von der Datenbank liegt – eine ergänzende Maßnahme, nicht das Gefragte. Ein Token ist ein Besitzfaktor.\nMerke: Zwei Kategorien beim Faktor, Einwegfunktion beim Speichern, Zufallswert pro Nutzer beim Salt.",
     "verweis": "Modul 06, Abschnitt 6.1 und 6.4 – IT-Sicherheitsrichtlinien und Authentifizierung",
     "luecken": [
       {
         "optionen": [
           "Zwei-Faktor",
           "Ein-Faktor",
-          "Single-Sign-on",
+          "Single Sign-On",
           "Zwei-Passwort"
         ],
         "loesung": 0,
         "akzeptiert": [
           "Mehr-Faktor",
           "Multi-Faktor",
-          "2FA"
+          "2FA",
+          "2-Faktor",
+          "2 Faktor",
+          "MFA",
+          "Multi-Factor"
         ]
       },
       {
@@ -97,7 +121,13 @@
         ],
         "loesung": 0,
         "akzeptiert": [
-          "Hash"
+          "Hash",
+          "Hashwerte",
+          "Hashes",
+          "gehashter Wert",
+          "Hash-Wert",
+          "gesalzener Hash",
+          "Passwort-Hash"
         ]
       },
       {
@@ -109,7 +139,9 @@
         ],
         "loesung": 0,
         "akzeptiert": [
-          "Salz"
+          "Salz",
+          "Salt-Wert",
+          "Saltwert"
         ]
       }
     ]
@@ -142,7 +174,13 @@
         ],
         "loesung": 0,
         "akzeptiert": [
-          "Wiederholung"
+          "Wiederholung",
+          "while-Schleife",
+          "kopfgesteuerte Schleife",
+          "Programmschleife",
+          "Wiederholungsschleife",
+          "Wiederholungsstruktur",
+          "Iteration"
         ]
       },
       {
@@ -152,7 +190,12 @@
           "do-while",
           "if"
         ],
-        "loesung": 0
+        "loesung": 0,
+        "akzeptiert": [
+          "for-Schleife",
+          "'for'",
+          "\"for\""
+        ]
       },
       {
         "optionen": [
@@ -164,7 +207,12 @@
         "loesung": 0,
         "akzeptiert": [
           "Selektion",
-          "if-Anweisung"
+          "if-Anweisung",
+          "Fallunterscheidung",
+          "bedingte Anweisung",
+          "bedingte Verzweigung",
+          "if-Verzweigung",
+          "Alternative"
         ]
       }
     ],
@@ -189,7 +237,7 @@
     "thema": "Netzplan & Puffer",
     "gebiet": "A5",
     "typ": "dropdown",
-    "schwierigkeit": 3,
+    "schwierigkeit": 1,
     "freitext": true,
     "frage": "Im Netzplan heißt die längste Kette von Vorgängen, die keine Verzögerung verträgt, der ___ Pfad. Der Spielraum, um den ein Vorgang verschoben werden kann, ohne das Projektende zu gefährden, ist der ___. Er ergibt sich als Differenz aus spätester und frühester ___.",
     "erklaerungKurz": "Der kritische Pfad hat keinen Puffer; der Gesamtpuffer ist der Verschiebespielraum eines Vorgangs und ergibt sich aus der Differenz von spätester und frühester Lage (SAZ − FAZ).",
@@ -218,7 +266,14 @@
         "loesung": 0,
         "akzeptiert": [
           "Gesamtpuffer",
-          "Zeitpuffer"
+          "Zeitpuffer",
+          "Pufferzeit",
+          "Gesamtpufferzeit",
+          "GP",
+          "Schlupf",
+          "Slack",
+          "Zeitreserve",
+          "gesamte Puffer"
         ]
       },
       {
@@ -231,7 +286,28 @@
         "loesung": 0,
         "akzeptiert": [
           "Anfangslage",
-          "Anfangszeit"
+          "Anfangszeit",
+          "Anfangszeitpunkt",
+          "Startzeit",
+          "Startzeitpunkt",
+          "Anfang",
+          "Endlage",
+          "Endzeit",
+          "Endzeitpunkt",
+          "Ende",
+          "Zeitpunkt",
+          "Zeit",
+          "Termin",
+          "Starttermin",
+          "Anfangstermin",
+          "Endtermin",
+          "Beginn",
+          "Start",
+          "Startpunkt",
+          "Anfangspunkt",
+          "Endpunkt",
+          "Fertigstellung",
+          "Fertigstellungszeitpunkt"
         ]
       }
     ]
@@ -268,7 +344,11 @@
         ],
         "loesung": 0,
         "akzeptiert": [
-          "Service Level Agreement"
+          "Service Level Agreement",
+          "SLA (Service Level Agreement)",
+          "Service Level Agreement (SLA)",
+          "Service-Level-Vereinbarung",
+          "Dienstgütevereinbarung"
         ]
       },
       {
@@ -278,7 +358,12 @@
           "Betriebszeit",
           "Laufzeit"
         ],
-        "loesung": 0
+        "loesung": 0,
+        "akzeptiert": [
+          "Response Time",
+          "maximale Reaktionszeit",
+          "Reaktionsfrist"
+        ]
       },
       {
         "optionen": [
@@ -287,7 +372,12 @@
           "Auslastung",
           "Bandbreite"
         ],
-        "loesung": 0
+        "loesung": 0,
+        "akzeptiert": [
+          "Availability",
+          "Systemverfügbarkeit",
+          "Verfügbarkeitsquote"
+        ]
       }
     ]
   },
@@ -324,7 +414,9 @@
         ],
         "loesung": 0,
         "akzeptiert": [
-          "Planen"
+          "Planen",
+          "Planung",
+          "Planungsphase"
         ]
       },
       {
@@ -338,7 +430,11 @@
         "loesung": 0,
         "akzeptiert": [
           "Prüfen",
-          "Überprüfen"
+          "Überprüfen",
+          "Überprüfung",
+          "Kontrollieren",
+          "Kontrolle",
+          "Checken"
         ]
       },
       {
@@ -352,7 +448,10 @@
         "loesung": 0,
         "akzeptiert": [
           "kontinuierlicher Verbesserungsprozess",
-          "Kaizen"
+          "Kaizen",
+          "KVP (Kaizen)",
+          "CIP",
+          "kontinuierliche Verbesserung"
         ]
       }
     ]

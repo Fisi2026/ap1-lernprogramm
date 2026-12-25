@@ -43,8 +43,11 @@ def gh(pfad):
     if not programm:
         raise Stumm("gh fehlt im PATH")
     # feste Argumentliste, ohne Shell; pfad entsteht nur hier im Skript aus REPO und GitHub-IDs
-    r = subprocess.run([programm, "api", "--method", "GET", pfad],
-                       capture_output=True, text=True, encoding="utf-8", timeout=60, check=False)
+    try:
+        r = subprocess.run([programm, "api", "--method", "GET", pfad],
+                           capture_output=True, text=True, encoding="utf-8", timeout=60, check=False)
+    except subprocess.TimeoutExpired as e:
+        raise Stumm(f"gh api {pfad}: keine Antwort nach 60 s") from e
     if r.returncode != 0:
         raise Stumm(f"gh api {pfad}: {r.stderr.strip()[:200]}")
     return json.loads(r.stdout)

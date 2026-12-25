@@ -38,9 +38,13 @@ describe("bucheMitPunkt (WP V5)", () => {
     expect(h.stand().fehlerDeck["M05-112"]).toEqual({ streak: 0, due: 5, seit: 1, gut: 1, gez: ["M05-011"] });
   });
 
-  it("Tagesserie, Markiert und Ueben buchen ueber `bucheMitPunkt`, kein Schirm reicht `lernstand.buche` roh durch", () => {
+  it("Tagesserie, Rundenlauf (Markiert, Fehler-Deck, Kurzübung) und Ueben buchen ueber `bucheMitPunkt`, kein Schirm reicht `lernstand.buche` roh durch", () => {
     const lies = (d: string) => readFileSync(path.resolve(__dirname, d), "utf8");
-    for (const d of ["Tagesserie.tsx", "Markiert.tsx", "Ueben.tsx"]) {
+    for (const d of ["Markiert.tsx", "Fehlerdeck.tsx", "Einstieg.tsx"]) {
+      expect(lies(d), d).toMatch(/<Rundenlauf lernstand=/);
+      expect(lies(d), d).not.toMatch(/lernstand\.buche/);
+    }
+    for (const d of ["Tagesserie.tsx", "Rundenlauf.tsx", "Ueben.tsx"]) {
       expect(lies(d), d).toMatch(/bucheMitPunkt\(lernstand\.buche/);
       expect(lies(d), d).not.toMatch(/buche=\{lernstand\.buche\}/);
     }

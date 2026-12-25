@@ -7,94 +7,81 @@
       auf Klick entfernt, nicht still übergangen (Lehre N10).
    25.11.2026 (Nutzer-Entscheid): darunter „Übersprungen“ – die per „Kann ich schon“ ausgeblendeten
    Fragen (kern/gekonnt.ts), je Frage und alle auf einmal zurückholbar. */
-import { useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
+import { useState, type ReactNode } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item";
 import { frageMitId } from "@/daten/laden";
-import { bucheMitPunkt } from "./bucheMitPunkt";
-import { markierteIds, verwaisteMarkierungen, entferneMarkierung, modulName } from "@/kern/markiert";
+import { istMarkiert, markierteIds, verwaisteMarkierungen, entferneMarkierung, modulName } from "@/kern/markiert";
 import { teilAus } from "@/kern/wichtigkeit";
+import { notizFuer, notizIds, setzeNotiz } from "@/kern/notiz";
 
-const TEIL_NAME = { ap1: "AP1", ap2: "AP2", beide: "AP1 + AP2" } as const;
 import { gekonnteIds, gekonnteArten, genSchluessel, verwaisteGekonnte, holeZurueck, holeAlleZurueck } from "@/kern/gekonnt";
 import { artName } from "@/kern/generator";
 import type { StandHaken } from "@/huelle/useLernstand";
-import { Karteikarte } from "./Karteikarte";
+import { Rundenlauf } from "./Rundenlauf";
 import { Kennung } from "./Kennung";
+import { VerwaisteKennungen } from "./VerwaisteKennungen";
 import { shuffle } from "@/kern/zufall";
 
+const TEIL_NAME = { ap1: "AP1", ap2: "AP2", beide: "AP1 + AP2" } as const;
 const nachId = (id: string) => frageMitId(id);
 const mische = shuffle as (a: string[]) => string[];
 
-interface Runde { reihe: string[]; pos: number; beantwortet: boolean }
+type Oeffne = ((id: string) => void) | undefined;
 
-function Uebungsrunde({ lernstand, runde, setRunde }: {
-  lernstand: StandHaken; runde: Runde; setRunde: Dispatch<SetStateAction<Runde | null>>;
-}) {
-  const id = runde.reihe[runde.pos];
-  if (id === undefined) {
-    return (
-      <div className="grid place-items-center p-10 text-center">
-        <div className="flex flex-col items-center gap-3">
-          <p className="text-[0.9375rem]">Fertig – alle markierten Fragen dieser Runde sind durch.</p>
-          <Button variant="secondary" onClick={() => setRunde(null)}>Zur Übersicht</Button>
-        </div>
-      </div>
-    );
-  }
-  const weiter = () => setRunde((r) => (r ? { ...r, pos: r.pos + 1, beantwortet: false } : r));
+/** Kennung, Modul und Thema einer Frage als Titel einer Zeile. Ohne Frage im Bestand kommt nur unter „Eigene Notizen“ vor:
+    `markierteIds` und `gekonnteIds` lassen nur Fragen aus dem Pool durch. */
+function Fragentitel({ id, oeffneFrage }: { id: string; oeffneFrage: Oeffne }) {
+  const f = frageMitId(id);
   return (
-    <div className="grid min-h-0 grid-rows-[minmax(0,1fr)_auto] gap-3 px-6 pt-4 pb-6">
-      <Karteikarte key={`${id}-${runde.pos}`} frage={frageMitId(id)!} /* markierteIds laesst nur Fragen aus dem Pool durch */ nummer={runde.pos + 1}
-                   buche={bucheMitPunkt(lernstand.buche)} merk={lernstand} abruf={lernstand.stand.abrufAn}
-                   aufErgebnis={() => setRunde((r) => (r ? { ...r, beantwortet: true } : r))}
-                   ueberspringen={weiter} />
-      <div className="flex items-center justify-between gap-3 text-[0.8125rem] text-muted-foreground">
-        <span className="tabular-nums">Markierte Frage {runde.pos + 1} von {runde.reihe.length}</span>
-        <div className="flex gap-2">
-          <Button variant="secondary" onClick={() => setRunde(null)}>Runde beenden</Button>
-          <Button disabled={!runde.beantwortet} onClick={weiter}>
-            Nächste markierte Frage
-          </Button>
-        </div>
-      </div>
-    </div>
+    <>
+      <Kennung id={id} oeffne={f ? oeffneFrage : undefined} className="text-[0.8125rem] text-muted-foreground" />
+      <span className="truncate">{f ? `${modulName(f.modul)} · ${f.thema}` : "Ohne Frage im Bestand"}</span>
+    </>
+  );
+}
+/** Anfang der Frage; ein Schnitt endet sichtbar mit „…“ (A3: vorher brach der Satz mitten im Wort ab). */
+const fragenanfang = (id: string): string => {
+  const text = frageMitId(id)?.frage ?? "";
+  return text.length > 160 ? `${text.slice(0, 160).trimEnd()}…` : text;
+};
+
+/** Eine Zeile der Listen „Übersicht“ und „Übersprungen“ mit einem Knopf rechts; `art` nur bei einer Rechenart. */
+function Zeile({ art, titel, beschreibung, knopf, label, aufKlick }: {
+  art?: string; titel: ReactNode; beschreibung: string; knopf: string; label: string; aufKlick: () => void;
+}) {
+  return (
+    <Item asChild variant="outline" size="sm">
+      <li data-art={art}>
+      <ItemContent className="min-w-0">
+        <ItemTitle className="w-full min-w-0">{titel}</ItemTitle>
+        <ItemDescription className="truncate">{beschreibung}</ItemDescription>
+      </ItemContent>
+      <ItemActions>
+        <Button size="sm" variant="secondary" aria-label={label} onClick={aufKlick}>
+          {knopf}
+        </Button>
+      </ItemActions>
+      </li>
+    </Item>
   );
 }
 
 function Uebersicht({ ids, aendere, oeffneFrage }: {
-  ids: string[]; aendere: StandHaken["aendere"]; oeffneFrage?: ((id: string) => void) | undefined;
+  ids: string[]; aendere: StandHaken["aendere"]; oeffneFrage: Oeffne;
 }) {
   return (
     <Card className="gap-2 p-5">
       <h2 className="text-[0.9375rem] font-semibold">Übersicht</h2>
       {/* Item-Liste (N25 P5): ItemGroup traegt `list`, jedes Item `listitem`. */}
       <ItemGroup className="gap-2" data-teil="markiert-liste">
-        {ids.map((id) => {
-          const f = frageMitId(id)!; // markierteIds laesst nur Fragen aus dem Pool durch
-          return (
-            <Item key={id} asChild variant="outline" size="sm">
-              <li>
-              <ItemContent className="min-w-0">
-                <ItemTitle className="w-full min-w-0">
-                  <Kennung id={id} oeffne={oeffneFrage} className="text-[0.8125rem] text-muted-foreground" />
-                  <span className="truncate">{modulName(f.modul)} · {f.thema}</span>
-                </ItemTitle>
-                <ItemDescription className="truncate">{(f.frage ?? "").slice(0, 80)}</ItemDescription>
-              </ItemContent>
-              <ItemActions>
-                <Button size="sm" variant="secondary" aria-label={`Markierung ${id} entfernen`}
-                        onClick={() => aendere((s) => entferneMarkierung(s, id))}>
-                  Entfernen
-                </Button>
-              </ItemActions>
-              </li>
-            </Item>
-          );
-        })}
+        {ids.map((id) => (
+          <Zeile key={id} titel={<Fragentitel id={id} oeffneFrage={oeffneFrage} />} beschreibung={fragenanfang(id)}
+                 knopf="Entfernen" label={`Markierung ${id} entfernen`}
+                 aufKlick={() => aendere((s) => entferneMarkierung(s, id))} />
+        ))}
       </ItemGroup>
     </Card>
   );
@@ -104,11 +91,17 @@ export function Markiert({ lernstand, oeffneFrage }: { lernstand: StandHaken; oe
   const { stand, aendere } = lernstand;
   const ids = markierteIds(stand, nachId);
   const verwaist = verwaisteMarkierungen(stand, nachId);
+  /* CR3: „Noch nichts markiert.“ stimmte nicht, wenn die Markierungen im anderen Teil liegen. */
+  const andere = Object.keys(stand.markiert ?? {}).filter((id) => istMarkiert(stand, id) && nachId(id)).length - ids.length;
   /* Die Übungsrunde: feste Reihenfolge beim Start, danach unabhängig davon,
      ob in der Runde Markierungen entfernt werden. */
-  const [runde, setRunde] = useState<Runde | null>(null);
+  const [runde, setRunde] = useState<string[] | null>(null);
 
-  if (runde) return <Uebungsrunde lernstand={lernstand} runde={runde} setRunde={setRunde} />;
+  if (runde) {
+    return <Rundenlauf lernstand={lernstand} karten={runde.map((id) => ({ id }))} name="Markierte Frage"
+                       weiterText="Nächste markierte Frage" beenden={() => setRunde(null)}
+                       fertigText={() => "Fertig – alle markierten Fragen dieser Runde sind durch."} />;
+  }
 
   return (
     <div className="grid min-h-0 auto-rows-max content-start gap-5 overflow-auto p-6">
@@ -120,16 +113,22 @@ export function Markiert({ lernstand, oeffneFrage }: { lernstand: StandHaken; oe
         <p className="text-[0.8125rem]">
           Markiert (im eingestellten Prüfungsteil {TEIL_NAME[teilAus(stand.uebenAP)]}): <b className="tabular-nums">{ids.length}</b>
         </p>
+        {andere > 0 && (
+          <p className="text-[0.8125rem] text-muted-foreground" data-teil="markiert-andere">
+            {andere === 1 ? "Eine weitere markierte Frage gehört" : `${andere} weitere markierte Fragen gehören`} zum anderen
+            Prüfungsteil. Du siehst sie, wenn du den Prüfungsteil in den Einstellungen umstellst.
+          </p>
+        )}
         {ids.length === 0 ? (
           <Empty className="border p-6">
             <EmptyHeader>
-              <EmptyTitle>Noch nichts markiert.</EmptyTitle>
+              <EmptyTitle>{andere > 0 ? "In diesem Prüfungsteil ist nichts markiert." : "Noch nichts markiert."}</EmptyTitle>
               <EmptyDescription>Der ★ steht oben rechts auf jeder Karteikarte.</EmptyDescription>
             </EmptyHeader>
           </Empty>
         ) : (
           <Button className="self-start"
-                  onClick={() => setRunde({ reihe: mische(ids.slice()), pos: 0, beantwortet: false })}>
+                  onClick={() => setRunde(mische(ids.slice()))}>
             Markierte üben ({ids.length})
           </Button>
         )}
@@ -137,78 +136,81 @@ export function Markiert({ lernstand, oeffneFrage }: { lernstand: StandHaken; oe
 
       {ids.length > 0 && <Uebersicht ids={ids} aendere={aendere} oeffneFrage={oeffneFrage} />}
 
+      <Notizen lernstand={lernstand} oeffneFrage={oeffneFrage} />
+
       <Uebersprungen lernstand={lernstand} oeffneFrage={oeffneFrage} />
 
       {verwaist.length > 0 && (
-        <Card className="gap-3 border-destructive/50 p-5">
-          <h2 className="text-[0.9375rem] font-semibold text-destructive">Ohne Frage im Bestand ({verwaist.length})</h2>
-          <div className="flex flex-wrap gap-1.5 font-mono text-[0.8125rem]">
-            {verwaist.map((id) => <Badge key={id} variant="outline">{id}</Badge>)}
-          </div>
-          <Button variant="secondary" size="sm" className="self-start"
-                  onClick={() => aendere((s) => verwaist.reduce((acc, id) => entferneMarkierung(acc, id), s))}>
-            {verwaist.length === 1 ? "Diese Kennung entfernen" : `Diese ${verwaist.length} Kennungen entfernen`}
-          </Button>
-        </Card>
+        <VerwaisteKennungen ids={verwaist}
+                            entferne={() => aendere((s) => verwaist.reduce((acc, id) => entferneMarkierung(acc, id), s))} />
       )}
     </div>
   );
 }
 
-/** Eine Zeile unter „Übersprungen“ – für eine Rechenart (`art`) wie für eine einzelne Frage. */
-function UebersprungenZeile({ art, titel, beschreibung, label, zurueck }: {
-  art?: string; titel: ReactNode; beschreibung: string; label: string; zurueck: () => void;
-}) {
+/** SN1: alle Fragen mit eigener Notiz, unabhängig vom Prüfungsteil. Ohne Notiz bleibt der Abschnitt weg. */
+function Notizen({ lernstand, oeffneFrage }: { lernstand: StandHaken; oeffneFrage: Oeffne }) {
+  const { stand, aendere } = lernstand;
+  const ids = notizIds(stand);
+  if (ids.length === 0) return null;
   return (
-    <Item asChild variant="outline" size="sm">
-      <li data-art={art}>
-      <ItemContent className="min-w-0">
-        <ItemTitle className="w-full min-w-0">{titel}</ItemTitle>
-        <ItemDescription className="truncate">{beschreibung}</ItemDescription>
-      </ItemContent>
-      <ItemActions>
-        <Button size="sm" variant="secondary" aria-label={label} onClick={zurueck}>
-          Zurückholen
-        </Button>
-      </ItemActions>
-      </li>
-    </Item>
+    <Card className="gap-3 p-5" data-teil="notizen">
+      <h2 className="text-[0.9375rem] font-semibold">Eigene Notizen ({ids.length})</h2>
+      <ItemGroup className="gap-2">
+        {ids.map((id) => {
+          const f = frageMitId(id);
+          return (
+            <Item key={id} asChild variant="outline" size="sm">
+              <li>
+                <ItemContent className="min-w-0">
+                  <ItemTitle className="w-full min-w-0">
+                    <Fragentitel id={id} oeffneFrage={oeffneFrage} />
+                  </ItemTitle>
+                  <p className="text-[0.8125rem] leading-relaxed whitespace-pre-line [overflow-wrap:anywhere]">{notizFuer(stand, id)}</p>
+                </ItemContent>
+                {/* Nur ohne Frage: sonst löscht man die Notiz an der Karte selbst. */}
+                {!f && (
+                  <ItemActions>
+                    <Button size="sm" variant="secondary" aria-label={`Notiz zu ${id} löschen`}
+                            onClick={() => aendere((s) => setzeNotiz(s, id, ""))}>
+                      Löschen
+                    </Button>
+                  </ItemActions>
+                )}
+              </li>
+            </Item>
+          );
+        })}
+      </ItemGroup>
+    </Card>
   );
 }
 
 /** Erst die ausgeblendeten Rechenarten, dann die einzelnen Fragen. */
 function UebersprungenListe({ ids, artenAus, aendere, oeffneFrage }: {
   ids: string[]; artenAus: ReturnType<typeof gekonnteArten>;
-  aendere: StandHaken["aendere"]; oeffneFrage?: ((id: string) => void) | undefined;
+  aendere: StandHaken["aendere"]; oeffneFrage: Oeffne;
 }) {
   return (
     <ItemGroup className="gap-2" data-teil="uebersprungen-liste">
       {artenAus.map((art) => (
-        <UebersprungenZeile key={"art-" + art} art={art}
-          titel={<span className="truncate">Rechenaufgabe: {artName(art)}</span>}
-          beschreibung="Mit Zufallswerten – die ganze Art ist ausgeblendet."
-          label={`Rechenaufgabe ${artName(art)} zurückholen`}
-          zurueck={() => aendere((s) => holeZurueck(s, genSchluessel(art)))} />
+        <Zeile key={"art-" + art} art={art}
+               titel={<span className="truncate">Rechenaufgabe: {artName(art)}</span>}
+               beschreibung="Mit Zufallswerten – die ganze Art ist ausgeblendet."
+               knopf="Zurückholen" label={`Rechenaufgabe ${artName(art)} zurückholen`}
+               aufKlick={() => aendere((s) => holeZurueck(s, genSchluessel(art)))} />
       ))}
-      {ids.map((id) => {
-        const f = frageMitId(id)!; // gekonnteIds laesst nur Fragen aus dem Pool durch
-        return (
-          <UebersprungenZeile key={id}
-            titel={<>
-              <Kennung id={id} oeffne={oeffneFrage} className="text-[0.8125rem] text-muted-foreground" />
-              <span className="truncate">{modulName(f.modul)} · {f.thema}</span>
-            </>}
-            beschreibung={(f.frage ?? "").slice(0, 80)}
-            label={`${id} zurückholen`}
-            zurueck={() => aendere((s) => holeZurueck(s, id))} />
-        );
-      })}
+      {ids.map((id) => (
+        <Zeile key={id} titel={<Fragentitel id={id} oeffneFrage={oeffneFrage} />} beschreibung={fragenanfang(id)}
+               knopf="Zurückholen" label={`${id} zurückholen`}
+               aufKlick={() => aendere((s) => holeZurueck(s, id))} />
+      ))}
     </ItemGroup>
   );
 }
 
 /** Die per „Kann ich schon“ ausgeblendeten Fragen (25.11.2026). */
-function Uebersprungen({ lernstand, oeffneFrage }: { lernstand: StandHaken; oeffneFrage?: ((id: string) => void) | undefined }) {
+function Uebersprungen({ lernstand, oeffneFrage }: { lernstand: StandHaken; oeffneFrage: Oeffne }) {
   const { stand, aendere } = lernstand;
   const ids = gekonnteIds(stand, nachId);
   const ohne = verwaisteGekonnte(stand, nachId);
@@ -220,7 +222,7 @@ function Uebersprungen({ lernstand, oeffneFrage }: { lernstand: StandHaken; oeff
       <p className="text-[0.8125rem] leading-relaxed text-muted-foreground">
         Per „Kann ich schon“ ausgeblendet: diese Fragen kommen beim Üben, in der Tagesserie und aus dem
         Fehler-Deck nicht mehr. Ausgeblendete Arten von Rechenaufgaben kommen in Üben und
-        Klausurvorbereitung nicht mehr. Die Prüfungssimulation stellt alles weiter.
+        Klausurvorbereitung nicht mehr. In der Prüfungssimulation kommen sie trotzdem.
       </p>
       {n === 0 ? (
         <p className="text-[0.8125rem]">Noch nichts übersprungen.</p>

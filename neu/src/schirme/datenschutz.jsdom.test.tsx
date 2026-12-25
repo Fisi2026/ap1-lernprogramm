@@ -35,6 +35,11 @@ describe("Datenschutzhinweis", () => {
     expect(s).toContain(`nach ${AUFBEWAHRUNG.erledigtTage} Tagen`);
     expect(s).toContain(`nach ${AUFBEWAHRUNG.fehlerTage} Tagen`);
   });
+  it("SI1: nennt alles, was der Absturzbericht schickt, und die eigenen Notizen auf dem Gerät", () => {
+    render(<App />);
+    expect(teil("datenschutz").textContent).toContain("Lernstand, eigene Notizen und Einstellungen liegen nur im Speicher dieses Browsers");
+    expect(teil("datenschutz-server").textContent).toContain("Fehlermeldung und Stelle im Programm");
+  });
   it("N46-13: nennt die Frist offener Meldungen und die Wiederherstellung über D1 Time Travel", () => {
     render(<App />);
     const s = teil("datenschutz-server").textContent ?? "";

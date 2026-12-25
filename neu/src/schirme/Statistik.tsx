@@ -1,14 +1,15 @@
 /* Der Statistik-Schirm: wie weit bin ich, je Pruefungsgebiet?
 
-   ⛔ GERECHNET WIRD IN logik.js (`L.bereitschaft`), nicht hier. Die Gewichtung
+   ⛔ GERECHNET WIRD IN `kern/bereitschaft.ts`, nicht hier. Die Gewichtung
       nach IHK-Relevanz, die Ampelgrenzen und der Ausschluss von M09 sind
       fachliche Entscheidungen und stehen dort — ein zweiter Rechenweg hier waere
       eine zweite Wahrheit.
 
    ⛔ KEINE ZAHL OHNE GRUNDLAGE. Ein Gebiet ohne beantwortete Frage taucht in
-      `L.bereitschaft` gar nicht auf; es steht dann als "noch nichts" da und
+      `bereitschaft` gar nicht auf; es steht dann als "noch nichts" da und
       bekommt KEINEN Balken auf 0 %. Ein Balken auf 0 saehe aus wie ein Ergebnis. */
-import { useMemo, useState } from "react";
+import { useJetzt } from "@/huelle/useTageswechsel";
+import { useMemo } from "react";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -19,9 +20,11 @@ import { bereitschaftJeTeil, kennzahlen, type Bereitschaft } from "@/kern/kennza
 import type { Frage } from "@/daten/typen";
 import { aktivitaet, simVerlauf } from "@/kern/bereitschaft";
 import { teilDesGebiets } from "@/kern/wichtigkeit";
+import { planThemen, type PlanThema } from "@/kern/lernplan";
 import type { Lernstand } from "@/kern/stand";
+import { Punkteschaetzung, Staerkenkarte, Wochenverlauf } from "./Fortschritt";
 
-/** Die Ampel aus logik.js in eine Farbe uebersetzt — die Namen kommen von dort. */
+/** Die Ampel aus `kern/bereitschaft.ts` in eine Farbe uebersetzt — die Namen kommen von dort. */
 /* Proben 18.12.2026 (Nutzer-Entscheid „echte Ampelfarben"): vorher gruen = chart-1 (hellgrau) und gelb = chart-4
    (oklch 0.371, auf der Karte 1,7 : 1 – wirkte ausgegraut). Kontrast je Farbe auf `--card` im Browser gemessen (BUILD_LOG 435). */
 const AMPELFARBE: Record<string, string> = {
@@ -42,6 +45,9 @@ export function Statistik({ stand, fragen = KEINE }: { stand: Lernstand; fragen?
   /* Teilfilter-Audit 07.12.2026: „faellig“ = was Ueben ziehen kann; ohne Pool (fragen leer) keine Zahl. */
   const nachId = useMemo(() => (fragen.length ? new Map(fragen.map((f) => [f.id, f])) : null), [fragen]);
   const k = kennzahlen(stand, undefined, nachId ? (id) => nachId.get(id) : null);
+  /* LP2: ohne Pool kein Themengewicht, dann fehlen Schaetzung, Staerken und Wochenverlauf, bis er da ist. */
+  const themen = useMemo(() => (fragen.length ? planThemen(stand, fragen) : null), [stand, fragen]);
+  const jetzt = useJetzt();   // Zeitpunkt beim Oeffnen (Date.now() im Rendern ist unrein – oxlint react/purity, wie Einstellungen)
   const nachCode = new Map([
     ...jeTeil.ap1.gebiete.filter((g) => teilDesGebiets(g.code) === "ap1"),
     ...jeTeil.ap2.gebiete.filter((g) => teilDesGebiets(g.code) === "ap2"),
@@ -52,7 +58,7 @@ export function Statistik({ stand, fragen = KEINE }: { stand: Lernstand; fragen?
        ohne tabIndex kaeme die Tastatur nicht hinein (axe `scrollable-region-focusable`, 390 px). */
     // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- scrollbarer Bereich muss per Tastatur erreichbar sein (axe scrollable-region-focusable)
     <section className="grid min-h-0 auto-rows-max gap-5 overflow-auto p-6" tabIndex={0} aria-label="Statistik">
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(13rem,1fr))] gap-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fit,minmax(13rem,1fr))] sm:gap-4">
         <BereitschaftKachel titel="Bereitschaft AP1" b={jeTeil.ap1} />
         <BereitschaftKachel titel="Bereitschaft AP2" b={jeTeil.ap2} />
         <Kachel titel="Heute" wert={`${k.heute} / ${k.tagesziel}`}
@@ -64,17 +70,18 @@ export function Statistik({ stand, fragen = KEINE }: { stand: Lernstand; fragen?
                 fuss={k.quote === null ? "noch keine Quote" : `${k.quote} % richtig`} />
       </div>
 
-      <Verlauf stand={stand} />
+      {themen && <Punkteschaetzung stand={stand} themen={themen} jetzt={jetzt} />}
+      {themen && <Staerkenkarte themen={themen} />}
+      <Verlauf stand={stand} themen={themen} jetzt={jetzt} />
 
       <Card className="p-5">
         <h2 className="mb-4 text-[0.9375rem] font-semibold">Je Prüfungsgebiet</h2>
         <Gebietstabelle nachCode={nachCode} />
         <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-          Die Bereitschaft rechnet jetzt mit Abdeckung: Jedes Feinthema des Prüfungsteils zählt nach
-          Wichtigkeit mit, ein noch nicht geübtes Thema mit 0 %, ein Thema mit weniger als drei
-          Antworten nur anteilig. Die Quote eines Themas stammt aus den letzten zehn Antworten. Die
-          Klausurvorbereitung (M09) zählt bewusst nicht mit. Gebiete ohne Antwort bleiben leer,
-          statt als 0 % zu erscheinen.
+          So entsteht die Bereitschaft: Jedes Thema des Prüfungsteils zählt mit, wichtige stärker. Es gelten
+          deine letzten zehn Antworten je Thema. Ein Thema, das du noch nicht geübt hast, zählt 0 %, eines mit
+          weniger als drei Antworten nur anteilig. Deshalb steigt der Wert auch durch richtige Antworten in neuen Themen.
+          Gebiete ganz ohne Antwort bleiben leer. Die Klausurvorbereitung (M09) zählt nicht mit.
         </p>
       </Card>
     </section>
@@ -97,7 +104,8 @@ function Gebietstabelle({ nachCode }: { nachCode: Map<string, Bereitschaft["gebi
           <TableHead className={cn(KOPF, "w-12")}>Code</TableHead>
           <TableHead className={cn(KOPF, "w-[14rem]")}>Gebiet</TableHead>
           <TableHead className={KOPF}>Bereitschaft</TableHead>
-          <TableHead className={cn(KOPF, "w-36 text-right")}>Quote · Antworten</TableHead>
+          {/* EP1-12: hier steht die Bereitschaft (mit Abdeckung), nicht der Anteil richtiger Antworten – „Quote“ war falsch. */}
+          <TableHead className={cn(KOPF, "w-36 text-right")}>Wert · Antworten</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -109,7 +117,7 @@ function Gebietstabelle({ nachCode }: { nachCode: Map<string, Bereitschaft["gebi
             <TableCell className="truncate py-1.5 pr-4 pl-0 text-[0.875rem]" title={f.name}>{GEBIET_KURZ[f.id]}</TableCell>
             <TableCell className="py-1.5 pr-4 pl-0">
             {g ? (
-              <Progress value={g.score ?? 0} className="h-2" />
+              <Progress value={g.score ?? 0} className="h-2" aria-label={`Bereitschaft ${GEBIET_KURZ[f.id]}`} />
             ) : (
               /* ⛔ Kein Balken auf 0 — das saehe aus wie ein Ergebnis. */
               <span className="text-[0.8125rem] text-muted-foreground">noch nichts geübt</span>
@@ -165,9 +173,8 @@ function BereitschaftKachel({ titel, b }: { titel: string; b: Bereitschaft }) {
 
 /* LS V6: Simulationsverlauf (letzte Noten) und Aktivität der letzten 14 Tage. Ohne Daten steht „noch keine“ da,
    kein erfundener Balken. */
-function Verlauf({ stand }: { stand: Lernstand }) {
+function Verlauf({ stand, themen, jetzt }: { stand: Lernstand; themen: readonly PlanThema[] | null; jetzt: number }) {
   const sims = simVerlauf(stand.simHistorie);
-  const [jetzt] = useState(Date.now);   // Zeitpunkt beim Oeffnen (Date.now() im Rendern ist unrein – oxlint react/purity, wie Einstellungen)
   const tage = aktivitaet(stand.dailyCounts, jetzt);
   const max = Math.max(1, ...tage.map((t) => t.n));
   return (
@@ -196,6 +203,7 @@ function Verlauf({ stand }: { stand: Lernstand }) {
           ))}
         </div>
       </div>
+      {themen && <Wochenverlauf stand={stand} themen={themen} jetzt={jetzt} />}
     </Card>
   );
 }

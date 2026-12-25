@@ -55,7 +55,8 @@
     ],
     "erklaerungKurz": "Der Gesamtpuffer ergibt sich aus GP = SAZ − FAZ = 7 − 5 = 2 Tage.",
     "erklaerungLang": "Der Gesamtpuffer (GP) eines Vorgangs berechnet sich als GP = SAZ − FAZ = 7 − 5 = 2 Tage. Zur Kontrolle: FEZ = FAZ + Dauer = 5 + 4 = 9, SEZ = SAZ + Dauer = 7 + 4 = 11, also GP = SEZ − FEZ = 11 − 9 = 2 Tage (beide Rechenwege liefern denselben Wert). Der Gesamtpuffer gibt an, um wie viele Tage sich ein Vorgang verschieben darf, ohne den Projektendtermin zu gefährden.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Pufferberechnung"
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Pufferberechnung",
+    "tipp": "Der Gesamtpuffer ist der Abstand zwischen spätestem und frühestem Anfang. Die Dauer brauchst du dafür nicht."
   },
   {
     "id": "M01-991",
@@ -113,7 +114,8 @@
     ],
     "erklaerungKurz": "SAZ = FAZ + GP = 8 + 3 = 11 Tage.",
     "erklaerungLang": "Aus der Definition des Gesamtpuffers GP = SAZ − FAZ folgt umgestellt SAZ = FAZ + GP = 8 + 3 = 11 Tage. Zur Kontrolle: FEZ = FAZ + Dauer = 8 + 6 = 14, SEZ = SAZ + Dauer = 11 + 6 = 17, also GP = SEZ − FEZ = 17 − 14 = 3 Tage – stimmt mit der Vorgabe überein.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Pufferberechnung"
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Pufferberechnung",
+    "tipp": "Spätester Anfang = frühester Anfang plus Gesamtpuffer. Die Dauer gehört erst zum Ende, nicht zum Anfang."
   },
   {
     "id": "M01-992",
@@ -160,12 +162,13 @@
       "D – kritisch (GP=0)",
       "B – nicht kritisch (GP=2)",
       "A – nicht kritisch (GP=1)",
-      "C – kritisch (GP=1)",
+      "C – kritisch (GP=0)",
       "D – nicht kritisch (GP=2)"
     ],
     "erklaerungKurz": "Kritischer Pfad A-B-D (GP=0 bei allen dreien); Vorgang C hat einen Gesamtpuffer von 3 Tagen und ist nicht kritisch.",
     "erklaerungLang": "Vorwärtsrechnung: FAZ_A=0, FEZ_A=0+4=4. FAZ_B=4 (nach A), FEZ_B=4+6=10. FAZ_C=4 (nach A), FEZ_C=4+3=7. FAZ_D=max(FEZ_B,FEZ_C)=max(10,7)=10, FEZ_D=10+2=12 (Projektdauer). Rückwärtsrechnung: SEZ_D=12, SAZ_D=12−2=10. SEZ_B=SAZ_D=10, SAZ_B=10−6=4. SEZ_C=SAZ_D=10, SAZ_C=10−3=7. SEZ_A=min(SAZ_B,SAZ_C)=min(4,7)=4, SAZ_A=4−4=0. Gesamtpuffer: GP_A=SAZ_A−FAZ_A=0, GP_B=SAZ_B−FAZ_B=4−4=0, GP_C=SAZ_C−FAZ_C=7−4=3, GP_D=SAZ_D−FAZ_D=10−10=0. Der kritische Pfad A-B-D hat GP=0 und bestimmt mit 4+6+2=12 Tagen die Projektdauer; C liegt mit 3 Tagen Puffer nicht auf dem kritischen Pfad.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Vorwärts-/Rückwärtsrechnung und kritischer Pfad"
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Vorwärts-/Rückwärtsrechnung und kritischer Pfad",
+    "tipp": "Es gibt zwei Wege von A nach D. Rechne beide aus; der Unterschied ist der Puffer des Vorgangs auf dem kürzeren Weg."
   },
   {
     "id": "M03-990",
@@ -268,8 +271,8 @@
     "gebiet": "A2",
     "typ": "hotspot",
     "schwierigkeit": 2,
-    "frage": "Zwei Gebäude auf dem Werksgelände der Rauschenberger Industriepark GmbH sollen über eine Strecke von 250 Metern verbunden werden. Welches Übertragungsmedium muss eingesetzt werden?",
-    "svg": "<svg viewBox='0 0 300 150' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='11'><text x='150' y='25' text-anchor='middle'>Strecke: 250 m zwischen zwei Gebäudeverteilern</text><rect x='10' y='60' width='65' height='50' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='42' y='90' text-anchor='middle'>Cat 6a UTP</text><rect x='85' y='60' width='65' height='50' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='117' y='90' text-anchor='middle'>Cat 5e UTP</text><rect x='160' y='60' width='65' height='50' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='192' y='90' text-anchor='middle'>Koaxial</text><rect x='235' y='60' width='65' height='50' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='267' y='90' text-anchor='middle'>LWL</text></svg>",
+    "frage": "Zwei Gebäude auf dem Werksgelände der Rauschenberger Industriepark GmbH sollen über eine Strecke von 250 Metern nach den Regeln der strukturierten Verkabelung verbunden werden. Welches Übertragungsmedium muss eingesetzt werden?",
+    "svg": "<svg viewBox='0 0 310 150' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='11'><text x='150' y='25' text-anchor='middle'>Strecke: 250 m zwischen zwei Gebäudeverteilern</text><rect x='10' y='60' width='65' height='50' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='42' y='90' text-anchor='middle'>Cat 6a UTP</text><rect x='85' y='60' width='65' height='50' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='117' y='90' text-anchor='middle'>Cat 5e UTP</text><rect x='160' y='60' width='65' height='50' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='192' y='90' text-anchor='middle'>Koaxial</text><rect x='235' y='60' width='65' height='50' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='267' y='90' text-anchor='middle'>LWL</text></svg>",
     "zonen": [
       {
         "x": 10,
@@ -305,7 +308,7 @@
       }
     ],
     "erklaerungKurz": "Twisted-Pair-Kupferkabel (Cat 5e/6a) sind auf max. 100 m Segmentlänge begrenzt, Koaxialkabel ist in der strukturierten Verkabelung nicht mehr vorgesehen. Bei 250 m ist ein Lichtwellenleiter (LWL) erforderlich.",
-    "erklaerungLang": "Twisted-Pair-Verkabelung (Cat 5e/6a) ist nach Norm auf eine maximale Segmentlänge von 100 m begrenzt (90 m festverlegt + 10 m Patchkabel), da die Signaldämpfung darüber zu hoch wird. Koaxialkabel ist in der modernen strukturierten Verkabelung nicht mehr vorgesehen. Für die geforderte Strecke von 250 m zwischen zwei Verteilern muss daher ein Lichtwellenleiter (LWL) eingesetzt werden, der je nach Fasertyp (Multimode/Singlemode) Reichweiten von mehreren hundert Metern bis zu vielen Kilometern erlaubt und zudem unempfindlich gegen elektromagnetische Störungen ist – auf einem Werksgelände mit Metallverarbeitung ein zusätzlicher Vorteil.",
+    "erklaerungLang": "Twisted-Pair-Verkabelung (Cat 5e/6a) ist nach Norm auf eine maximale Segmentlänge von 100 m begrenzt (90 m festverlegt + 10 m Patchkabel), da die Signaldämpfung darüber zu hoch wird. Koaxialkabel ist in der modernen strukturierten Verkabelung nicht mehr vorgesehen. Für die geforderte Strecke von 250 m zwischen zwei Verteilern muss daher ein Lichtwellenleiter (LWL) eingesetzt werden, der je nach Fasertyp (Multimode/Singlemode) Reichweiten von mehreren hundert Metern bis zu vielen Kilometern erlaubt und zudem unempfindlich gegen elektromagnetische Störungen ist – auf einem Werksgelände ein zusätzlicher Vorteil.",
     "verweis": "Modul 03, Abschnitt 3.1 und 3.3 – Strukturierte Verkabelung, Übertragungsmedien und Reichweiten",
     "wissenspunkt": {
       "id": "M03-medien-kabel",
@@ -325,8 +328,8 @@
     "gebiet": "A2",
     "typ": "beschriftung",
     "schwierigkeit": 2,
-    "frage": "Im 19-Zoll-Serverschrank der Burgwalder Rechenzentrum GmbH sind vier Baugruppen von oben nach unten eingebaut. Benenne die Komponenten anhand ihrer typischen Einbauposition (schwere Geräte unten, Verkabelung oben).",
-    "svg": "<svg viewBox='0 0 200 340' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='12'><rect x='10' y='10' width='180' height='320' fill='none' stroke='#2A2F39' stroke-width='1.5' rx='4'/><rect x='20' y='20' width='160' height='60' fill='#fff' stroke='#2A2F39' stroke-width='2' rx='4'/><text x='100' y='55' text-anchor='middle' font-weight='bold' fill='#69707D'>1</text><rect x='20' y='90' width='160' height='60' fill='#fff' stroke='#2A2F39' stroke-width='2' rx='4'/><text x='100' y='125' text-anchor='middle' font-weight='bold' fill='#69707D'>2</text><rect x='20' y='160' width='160' height='100' fill='#fff' stroke='#2A2F39' stroke-width='2' rx='4'/><text x='100' y='215' text-anchor='middle' font-weight='bold' fill='#69707D'>3</text><rect x='20' y='270' width='160' height='60' fill='#fff' stroke='#2A2F39' stroke-width='2' rx='4'/><text x='100' y='305' text-anchor='middle' font-weight='bold' fill='#69707D'>4</text></svg>",
+    "frage": "Im 19-Zoll-Serverschrank der Burgwalder Rechenzentrum GmbH sind vier Baugruppen von oben nach unten eingebaut. Baugruppe 1 nimmt die fest verlegten Kabel aus den Etagen auf, 2 verbindet diese Anschlüsse zu einem lokalen Netz, 3 stellt den Nutzern Dienste bereit, 4 ist schwer und überbrückt einen Stromausfall. Benenne die Komponenten.",
+    "svg": "<svg viewBox='0 0 200 350' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='12'><rect x='10' y='10' width='180' height='330' fill='none' stroke='#2A2F39' stroke-width='1.5' rx='4'/><rect x='20' y='20' width='160' height='60' fill='#fff' stroke='#2A2F39' stroke-width='2' rx='4'/><text x='100' y='55' text-anchor='middle' font-weight='bold' fill='#69707D'>1</text><rect x='20' y='90' width='160' height='60' fill='#fff' stroke='#2A2F39' stroke-width='2' rx='4'/><text x='100' y='125' text-anchor='middle' font-weight='bold' fill='#69707D'>2</text><rect x='20' y='160' width='160' height='100' fill='#fff' stroke='#2A2F39' stroke-width='2' rx='4'/><text x='100' y='215' text-anchor='middle' font-weight='bold' fill='#69707D'>3</text><rect x='20' y='270' width='160' height='60' fill='#fff' stroke='#2A2F39' stroke-width='2' rx='4'/><text x='100' y='305' text-anchor='middle' font-weight='bold' fill='#69707D'>4</text></svg>",
     "ziele": [
       {
         "nr": 1,
@@ -396,8 +399,9 @@
       "Frei: 42 − 11 = 31 HE"
     ],
     "erklaerungKurz": "Belegt sind 2 + 1 + 1 + 4 + 3 = 11 HE, frei bleiben 42 − 11 = 31 HE.",
-    "erklaerungLang": "Die freien Höheneinheiten sind die nutzbare Höhe minus der Summe aller verbauten Geräte.\n• Belegt: 2 + 2 · 1 + 4 + 3 = 11 HE\n• Frei: 42 − 11 = 31 HE\nMerke: Geräte mit Anzahl · HE ansetzen (zwei Switches = 2 HE) und erst dann von 42 abziehen.",
+    "erklaerungLang": "Die freien Höheneinheiten sind die nutzbare Höhe minus der Summe aller verbauten Geräte.\n• Belegt: 2 + 2 · 1 + 4 + 3 = 11 HE\n• Frei: 42 − 11 = 31 HE\n• Typischer Fehler: Wer nur einen Switch zählt, erhält 10 belegte und 32 statt 31 freie HE.\nMerke: Geräte mit Anzahl · HE ansetzen (zwei Switches = 2 HE) und erst dann von 42 abziehen.",
     "verweis": "Modul 03, Abschnitt 3.1 – Serverraum und 19-Zoll-Rack",
+    "tipp": "Zähle jedes Gerät mit seiner Stückzahl. Ziehe die Summe der belegten Höheneinheiten von der nutzbaren Höhe ab.",
     "wissenspunkt": {
       "id": "M03-serverschrank",
       "naehe": "kern"
@@ -456,7 +460,7 @@
       "Das ERP-System ist am Samstag ab 22:00 Uhr nicht erreichbar.",
       "Es wird empfohlen, alle Bestellungen bis Samstag 21:00 Uhr abzuschließen.",
       "Backup-Prozesse laufen automatisch jeden Freitag.",
-      "Alle Bestellungen müssen bis 22:00 Uhr Samstag aufgegeben sein.",
+      "Nach 21:00 Uhr am Samstag nimmt das System keine Bestellungen mehr an.",
       "Die Wartung findet am Sonntagvormittag statt."
     ],
     "loesungIndizes": [
@@ -468,12 +472,13 @@
       "",
       "",
       "",
-      "Der Text sagt \"by 9:00 PM Saturday\" (bis 21:00 Uhr), nicht 22:00 Uhr.",
+      "21:00 Uhr ist nur eine Empfehlung („We recommend“). Gesperrt ist das System erst ab 22:00 Uhr.",
       "Die Wartung läuft von Samstag 22:00 Uhr bis Sonntag 2:00 Uhr nachts (\"10:00 PM to 2:00 AM\"), nicht am Sonntagvormittag."
     ],
     "erklaerungKurz": "Das System ist ab Samstag 22:00 Uhr nicht erreichbar (\"unavailable... 10:00 PM\"), empfohlen wird Bestellabschluss bis 21:00 Uhr (\"by 9:00 PM\"), Backups laufen automatisch jeden Freitag.",
-    "erklaerungLang": "Wartungsfenster-Ankündigungen verlangen genaues Lesen der Uhrzeiten. \"10:00 PM\" ist 22:00 Uhr, \"2:00 AM\" ist 2:00 Uhr nachts – das Fenster dauert also genau vier Stunden und reicht über Mitternacht in den Sonntag hinein. Davon zu trennen ist die Empfehlung \"by 9:00 PM Saturday\": Bestellschluss ist 21:00 Uhr, eine Stunde vor der Abschaltung. Wer \"10:00 PM\" mit 21:00 Uhr verwechselt, verschiebt beide Zeiten. Die automatischen Backups (\"every Friday\") sind davon unabhängig und laufen weiter.",
+    "erklaerungLang": "Wartungsfenster-Ankündigungen verlangen genaues Lesen der Uhrzeiten. \"10:00 PM\" ist 22:00 Uhr, \"2:00 AM\" ist 2:00 Uhr nachts – das Fenster dauert also genau vier Stunden und reicht über Mitternacht in den Sonntag hinein. Davon zu trennen ist die Empfehlung \"by 9:00 PM Saturday\": Empfohlen wird, bis 21:00 Uhr zu bestellen, eine Stunde vor der Abschaltung. Wer \"10:00 PM\" mit 21:00 Uhr verwechselt, verschiebt beide Zeiten. Die automatischen Backups (\"every Friday\") sind davon unabhängig und laufen weiter.",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Suche zu jeder Aussage die passende Stelle und vergleiche genau. PM meint die Zeit nach 12 Uhr mittags, AM die Zeit davor.",
     "wissenspunkt": {
       "id": "M02-englisch-meldungen",
       "naehe": "kern"
@@ -496,14 +501,14 @@
     "optionen": [
       "Die Lizenz an eine andere Partei weiterzugeben ohne schriftliche Genehmigung des Anbieters",
       "Die Software auf genau einem einzelnen Computer zu nutzen, wie im Text beschrieben",
-      "Die Lizenz für sich exklusiv, also unter Ausschluss anderer Nutzer, zu beanspruchen",
+      "Die Software im eigenen Betrieb für gewerbliche Zwecke zu nutzen",
       "Den Anbieter schriftlich um Zustimmung zur Weitergabe der Lizenz an Dritte zu bitten"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
       "Genau das räumt die Lizenz ein: \"right to use the software on a single computer\" – das ist erlaubt.",
-      "Gefragt ist, was der Text VERBIETET. \"non-exclusive\" spricht kein Verbot aus – es hält nur fest, dass dem Nutzer keine Ausschließlichkeit eingeräumt wird.",
+      "Zum Zweck der Nutzung sagt der Text nichts; die gewerbliche Nutzung wird also nicht verboten.",
       "Das ist der vom Lizenztext vorgesehene Weg: Mit schriftlicher Zustimmung des Anbieters wäre eine Weitergabe möglich – verboten ist sie nur ohne diese Zustimmung."
     ],
     "erklaerungKurz": "\"non-transferable right\" und \"without written consent... may not... transfer\" bedeuten, dass die Weitergabe ohne Genehmigung verboten ist.",
@@ -539,11 +544,12 @@
       "",
       "Die SLA ist bewusst auf Montag bis Freitag und 6 bis 18 Uhr begrenzt (\"Monday through Friday\", \"6:00 AM and 6:00 PM\").",
       "Richtig ist, dass Wartungen ausgenommen sind, aber die Verfügbarkeit ist auf die genannten Zeiten begrenzt.",
-      "Die SLA ist explizit NICHT rund um die Uhr gültig."
+      "„per calendar month“ nennt nur den Bezugszeitraum. Gemessen wird darin allein montags bis freitags von 6 bis 18 Uhr."
     ],
     "erklaerungKurz": "\"99.9% uptime... measured between 6:00 AM and 6:00 PM Monday through Friday\" – die Garantie gilt nur montags bis freitags von 6 bis 18 Uhr.",
-    "erklaerungLang": "Cloud-SLAs (Service Level Agreements) definieren Verfügbarkeitszusagen oft differenziert nach Zeit und Ausnahmefällen. \"Monday through Friday\" schließt Wochenenden aus, \"6:00 AM to 6:00 PM\" schließt Nächte aus. \"Excluded from this guarantee\" sind Wartungen und höhere Gewalt – das sind Ausnahmen von der 99,9%-Zusage, nicht Bedingungen dafür. Ein häufiger Fehler: SLAs als rund-um-die-Uhr zu interpretieren, wenn sie zeitlich begrenzt sind.",
+    "erklaerungLang": "Cloud-SLAs (Service Level Agreements) definieren Verfügbarkeitszusagen oft differenziert nach Zeit und Ausnahmefällen. \"Monday through Friday\" schließt Wochenenden aus, \"between 6:00 AM and 6:00 PM\" schließt Nächte aus. \"Excluded from this guarantee\" sind Wartungen und höhere Gewalt – das sind Ausnahmen von der 99,9%-Zusage, nicht Bedingungen dafür. Ein häufiger Fehler: SLAs als rund-um-die-Uhr zu interpretieren, wenn sie zeitlich begrenzt sind.",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Trenne, was der Vertrag verspricht, unter welchen Bedingungen er misst und was nicht zählt. Was davon beantwortet die Frage?",
     "wissenspunkt": {
       "id": "M02-englisch-geschaeft",
       "naehe": "kern"
@@ -562,13 +568,14 @@
     "gebiet": "A1",
     "typ": "mehrfach",
     "schwierigkeit": 2,
-    "frage": "Die Stadtallendorfer Anwendungsbetreuung GmbH erhält einen Changelog: \"Version 3.2.1 (Released June 2026): Fixed critical bug in invoice module causing data corruption. Updated payment gateway integration. Improved error logging. Known issues: Reports export may timeout with large datasets. UI responsiveness on mobile devices needs optimization. Download: [link]\" – Welche Aussagen stimmen? (Mehrfachauswahl)",
+    "frage": "Die Stadtallendorfer Anwendungsbetreuung GmbH erhält einen Changelog: \"Version 3.2.1 (Released June 2026): Fixed critical bug in invoice module causing data corruption. Updated payment gateway integration. Improved error logging. Known issues: Report export may time out with large datasets. UI responsiveness on mobile devices needs optimization. Download: [link]\" – Welche Aussagen stimmen? (Mehrfachauswahl)",
     "optionen": [
       "Version 3.2.1 wurde im Juni 2026 veröffentlicht.",
       "Ein kritischer Fehler im Rechnungsmodul wurde behoben.",
       "Die Payment-Gateway-Integration wurde aktualisiert.",
       "Der Export von Reports funktioniert in allen Fällen fehlerfrei.",
-      "Auf mobilen Geräten ist die Benutzeroberfläche noch nicht vollständig optimiert."
+      "Auf mobilen Geräten ist die Benutzeroberfläche noch nicht vollständig optimiert.",
+      "Die Protokollierung von Fehlern wurde in dieser Version abgeschaltet."
     ],
     "loesungIndizes": [
       0,
@@ -580,11 +587,12 @@
       "",
       "",
       "",
-      "Der Changelog nennt unter \"Known issues\": \"Reports export may timeout with large datasets\" – bei großen Datenmengen kann es Timeouts geben.",
-      ""
+      "Der Changelog nennt unter \"Known issues\": \"Report export may time out with large datasets\" – bei großen Datenmengen kann es Timeouts geben.",
+      "",
+      "Im Text steht \"Improved error logging\": Die Fehlerprotokollierung wurde verbessert."
     ],
-    "erklaerungKurz": "Die ersten drei Punkte sind direkt im Text genannt. \"Known issues\" listet Optimierungsbedarf für mobil auf; Timeouts beim Report-Export sind ein bekanntes Problem.",
-    "erklaerungLang": "Changelogs folgen typischen Mustern: Versionsnummer, Release-Datum, Bugfixes, Updates, Known Issues. \"May timeout\" = mögliches Problem, nicht bestätigt, aber bekannt. \"Needs optimization\" = noch nicht optimiert. Das Verständnis solcher technischen Ankündigungen ist zentral für IT-Profis.",
+    "erklaerungKurz": "Veröffentlichung im Juni 2026, behobener Fehler im Rechnungsmodul und aktualisierte Payment-Gateway-Integration stehen direkt im Text. \"Known issues\" nennt Optimierungsbedarf auf mobilen Geräten; Timeouts beim Report-Export sind ein bekanntes Problem.",
+    "erklaerungLang": "Changelogs folgen typischen Mustern: Versionsnummer, Release-Datum, Bugfixes, Updates, Known Issues. \"May time out\" = bekanntes Problem, das auftreten kann, aber nicht jedes Mal auftritt. \"Needs optimization\" = noch nicht optimiert. Das Verständnis solcher technischen Ankündigungen ist zentral für IT-Profis.",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
     "wissenspunkt": {
       "id": "M02-englisch-technik",
@@ -604,9 +612,9 @@
     "gebiet": "A1",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "Ein Support-Ticket zu einem Druckersystem bei Neustädter Druckservice GmbH enthält: \"Customer escalated the issue due to unresolved problem for 5 days. Printer offline, no error log available. Suggested action: Power cycle the device for 30 seconds and check if firmware is current. If issue persists after restart, we will escalate to level 3 support.\" – Wie soll der Kunde zunächst reagieren?",
+    "frage": "Ein Support-Ticket zu einem Druckersystem bei Neustädter Druckservice GmbH enthält: \"Customer escalated the ticket because the problem has been unresolved for 5 days. Printer offline, no error log available. Suggested action: Power cycle the device (unplug it for 30 seconds) and check whether the firmware is up to date. If the issue persists after the restart, we will escalate to level 3 support.\" – Wie soll der Kunde zunächst reagieren?",
     "optionen": [
-      "Das Gerät für 30 Sekunden neu starten und prüfen, ob die Firmware aktuell ist",
+      "Den Drucker 30 Sekunden vom Strom trennen, neu starten und die Firmware prüfen",
       "Sofort den Level-3-Support des Herstellers kontaktieren",
       "Das Fehlerprotokoll auswerten, um die Ursache der Störung zu diagnostizieren",
       "Den Drucker dauerhaft ausschalten und sofort durch ein neues Gerät ersetzen"
@@ -614,12 +622,12 @@
     "loesungIndex": 0,
     "distraktorErklaerungen": [
       "",
-      "Level 3 Support wird nur kontaktiert, wenn das Problem nach dem Neustart weiterbesteht (\"if issue persists after restart\").",
+      "Level 3 Support wird nur kontaktiert, wenn das Problem nach dem Neustart weiterbesteht (\"if the issue persists after the restart\").",
       "Das Ticket sagt explizit: \"no error log available\" – es gibt kein Fehlerprotokoll.",
       "Ein Austausch ist nicht erwähnt; der Support schlägt erst einfache Maßnahmen vor."
     ],
-    "erklaerungKurz": "\"Suggested action: Power cycle the device for 30 seconds and check if firmware is current\" – das ist der erste Schritt.",
-    "erklaerungLang": "Support-Tickets folgen Eskalationsstufen: Level 1 = einfache Maßnahmen (Neustart, Firmware-Check), Level 2/3 = tiefere Diagnose. \"If issue persists after restart, we will escalate\" = erst testen, dann eskalieren. Das ist die übliche Logik im IT-Support.",
+    "erklaerungKurz": "\"Power cycle the device (unplug it for 30 seconds) and check whether the firmware is up to date\" – das ist der erste Schritt.",
+    "erklaerungLang": "Support-Tickets folgen Eskalationsstufen: Level 1 = einfache Maßnahmen (Neustart, Firmware-Check), Level 2/3 = tiefere Diagnose. \"If the issue persists after the restart, we will escalate\" = erst testen, dann eskalieren. Das ist die übliche Logik im IT-Support.",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
     "wissenspunkt": {
       "id": "M02-englisch-meldungen",
@@ -641,11 +649,12 @@
     "schwierigkeit": 3,
     "frage": "Schröcker Lagerlogistik GmbH erhält ein Datenblatt (Datasheet) zu einem neuen Lagerautomaten: \"Specifications: Storage capacity 2,000 units. Maximum throughput 150 picks per hour. Power consumption 2.5 kW. Operating temperature range -5°C to 45°C. Warranty: 24 months parts and labor. Availability: Ready for shipment within 4 weeks.\" – Welche Aussagen sind korrekt? (Mehrfachauswahl)",
     "optionen": [
-      "Der Automat kann maximal 150 Artikel pro Stunde entnehmen.",
+      "Der Automat schafft höchstens 150 Entnahmen (Picks) pro Stunde.",
       "Die Betriebstemperatur liegt zwischen -5°C und 45°C.",
       "Die Garantie deckt Teile und Arbeit für zwei Jahre ab.",
       "Der Automat ist innerhalb von 4 Wochen versandfertig.",
-      "Der Stromverbrauch liegt unter 2 Kilowatt."
+      "Die Leistungsaufnahme liegt unter 2 Kilowatt.",
+      "Der Automat bietet Platz für 20.000 Einheiten."
     ],
     "loesungIndizes": [
       0,
@@ -658,11 +667,13 @@
       "",
       "",
       "",
-      "Der Text sagt 2.5 kW (2,5 Kilowatt), nicht unter 2 kW."
+      "Der Text sagt 2.5 kW (2,5 Kilowatt), nicht unter 2 kW.",
+      "Der Text nennt 2,000 units, also 2.000 Einheiten. Das Komma trennt im Englischen die Tausender."
     ],
-    "erklaerungKurz": "\"150 picks per hour\", \"Operating temperature range -5°C to 45°C\", \"24 months parts and labor\", \"Ready for shipment within 4 weeks\" (= innerhalb von 4 Wochen) – alles korrekt außer dem Stromverbrauch (2,5 kW, nicht unter 2 kW).",
-    "erklaerungLang": "Datenblätter (Datasheets) sind technische Spezifikationen. \"Throughput\" = Leistung pro Stunde, \"Operating temperature range\" = Betriebstemperaturbereich, \"Warranty ... parts and labor\" = Garantie für Teile und Arbeit, \"within 4 weeks\" = innerhalb von 4 Wochen (spätestens). \"2.5 kW\" ist nicht \"unter 2 kW\".",
+    "erklaerungKurz": "\"150 picks per hour\", \"Operating temperature range -5°C to 45°C\", \"24 months parts and labor\", \"Ready for shipment within 4 weeks\" (= innerhalb von 4 Wochen) – alles korrekt. Falsch sind die Leistungsaufnahme (2,5 kW, nicht unter 2 kW) und die Kapazität (2.000 Einheiten, nicht 20.000).",
+    "erklaerungLang": "Datenblätter (Datasheets) sind technische Spezifikationen. \"Throughput\" = Durchsatz (Menge je Zeiteinheit, hier pro Stunde), \"Operating temperature range\" = Betriebstemperaturbereich, \"Warranty ... parts and labor\" = Garantie für Teile und Arbeit, \"within 4 weeks\" = innerhalb von 4 Wochen (spätestens). \"2.5 kW\" ist nicht \"unter 2 kW\".",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Suche zu jeder Aussage den Wert im Datenblatt. Im Englischen trennt das Komma die Tausender und der Punkt die Nachkommastellen.",
     "wissenspunkt": {
       "id": "M02-englisch-technik",
       "naehe": "kern"
@@ -681,10 +692,10 @@
     "gebiet": "A1",
     "typ": "mc",
     "schwierigkeit": 2,
-    "frage": "Kirtorfer Sicherheitsberatung GmbH erhält folgende E-Mail von einem Sicherheitsdienstleister: \"URGENT: Employees in your organization have been targeted by phishing emails claiming to be from our IT department. Do NOT open attachments or click links from unexpected emails. If you have already opened a suspicious email, please report it immediately to [email] and change your password. These emails are fake and may contain malware.\" – Was sollen die Mitarbeiter NICHT tun?",
+    "frage": "Kirtorfer Sicherheitsberatung GmbH erhält folgende E-Mail von einem Sicherheitsdienstleister: \"URGENT: Employees in your organization have been targeted by phishing emails claiming to be from your IT department. Do NOT open attachments or click links from unexpected emails. If you have already opened a suspicious email, please report it immediately to your help desk and change your password. These emails are fake and may contain malware.\" – Was sollen die Mitarbeiter NICHT tun?",
     "optionen": [
       "Anhänge öffnen oder auf Links in unerwarteten E-Mails klicken",
-      "Verdächtige E-Mails dem IT-Department melden",
+      "Verdächtige E-Mails sofort dem Helpdesk melden",
       "Ihr Passwort ändern, falls sie eine verdächtige E-Mail geöffnet haben",
       "Mit dem Sicherheitsdienstleister kommunizieren"
     ],
@@ -693,7 +704,7 @@
       "",
       "Verdächtige E-Mails SOLLTEN gemeldet werden (\"please report it immediately\").",
       "Passwortänderung wird EMPFOHLEN bei verdächtigen E-Mails (\"change your password\").",
-      "Kommunikation mit dem Sicherheitsdienstleister ist erwünscht."
+      "Dazu enthält die Mail kein Verbot."
     ],
     "erklaerungKurz": "\"Do NOT open attachments or click links from unexpected emails\" – das ist die zentrale Warnung.",
     "erklaerungLang": "Phishing-Warnungen folgen einem Schema: Identifikation der Bedrohung, Verhaltensregel (nicht öffnen), Reaktion bei Verdacht (melden, Passwort wechseln). \"Do NOT\" ist die Standardformulierung für Sicherheitsanweisungen. Mitarbeiter müssen verdächtige E-Mails aktiv melden, nicht ignorieren.",

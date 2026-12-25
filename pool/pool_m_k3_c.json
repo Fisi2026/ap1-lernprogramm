@@ -21,23 +21,57 @@
       "pflicht": [
         [
           "Broadcastdomäne",
-          "Broadcast-Domäne",
           "eigenes IP-Netz",
           "eigenes Subnetz",
-          "eigenen Broadcast-Bereich",
-          "eigenes Netz"
+          "eigenes Netz",
+          "eigenes Netzwerk",
+          "eigenen Netz",
+          "verschiedene Netze",
+          "verschiedenen Netzen",
+          "verschiedene Netzwerke",
+          "verschiedene Subnetze",
+          "verschiedenen Subnetzen",
+          "unterschiedliche Netze",
+          "unterschiedlichen Netzen",
+          "unterschiedliche Subnetze",
+          "unterschiedliche IP-Netze",
+          "getrennte Netze",
+          "getrennte Netzwerke",
+          "separate Netze",
+          "innerhalb vom gleichen",
+          "eigenständiges Netz",
+          "getrennte Broadcastdomänen",
+          "extra Netze",
+          "im selben VLAN",
+          "im gleichen VLAN"
         ],
         [
           "MAC-Adresse",
+          "MAC-Adressen",
           "OSI-Schicht 2",
-          "Sicherungsschicht"
+          "Sicherungsschicht",
+          "MAC",
+          "Hardwareadressen",
+          "Schicht 2",
+          "Hardwarekennung",
+          "Hardwarekennungen",
+          "MACs"
         ],
         [
           "IP-Adresse",
+          "IP-Adressen",
           "Schicht 3",
           "geroutet",
-          "Layer-3-Switch",
-          "Layer 3"
+          "versteht IP nicht",
+          "kennt keine IP",
+          "keine IP",
+          "braucht Router",
+          "Router nötig",
+          "Router notwendig",
+          "dafür Router",
+          "L3-Switch",
+          "routen müsste",
+          "müsste geroutet"
         ]
       ],
       "kuer": [
@@ -66,27 +100,93 @@
     "typ": "erklaeren",
     "schwierigkeit": 2,
     "frage": "Ein Unternehmen möchte die Abteilungen Entwicklung und Verwaltung logisch voneinander trennen. Alle VLANs werden auf einem zentralen Layer-3-Switch eingerichtet.\n• VLAN 10: Entwicklung – 192.168.10.0/24\n• VLAN 20: Verwaltung – 192.168.20.0/24\n• VLAN 30: Server – 192.168.30.0/24\n\n3.2 (2 Punkte, je Porttyp 1 Punkt)\nErläutern Sie den Unterschied zwischen einem Access-Port und einem Trunk-Port.",
-    "musterloesung": "• Access-Port: gehört genau einem VLAN an und verbindet ein Endgerät (PC, Drucker). Die Frames zum Endgerät gehen ungetaggt (untagged) – das Endgerät merkt nichts vom VLAN, die Zuordnung legt der Port fest. (1 P.)\n• Trunk-Port: überträgt mehrere VLANs über eine einzige Leitung, z. B. zwischen zwei Switches oder vom Access-Switch zum Layer-3-Switch. Jeder Frame trägt dort ein VLAN-Tag nach IEEE 802.1Q (tagged), damit die Gegenstelle die VLAN-Zugehörigkeit erkennt. (1 P.)",
-    "erklaerungKurz": "Access-Port: ein VLAN, Endgerät, ungetaggt. Trunk-Port: mehrere VLANs über eine Leitung, jeder Frame mit 802.1Q-Tag.",
-    "erklaerungLang": "Access- und Trunk-Port unterscheiden sich darin, wie viele VLANs sie tragen und ob die Frames gekennzeichnet sind.\n• Access-Port: genau ein VLAN, typisch für Endgeräte; die Frames sind ungetaggt.\n• Trunk-Port: mehrere VLANs, typisch zwischen Switches oder zum Router; jeder Frame trägt ein 4-Byte-Tag nach IEEE 802.1Q mit der VLAN-ID.\n• Ohne Tag könnte der empfangende Switch auf einer gemeinsamen Leitung nicht erkennen, in welches VLAN ein Frame gehört.\nMerke: Access = ein VLAN, untagged · Trunk = viele VLANs, tagged.",
+    "musterloesung": "• Access-Port: gehört genau einem VLAN an und verbindet ein Endgerät (PC, Drucker). Die Frames zum Endgerät gehen ungetaggt (untagged) – das Endgerät merkt nichts vom VLAN, die Zuordnung legt der Port fest. (1 P.)\n• Trunk-Port: überträgt mehrere VLANs über eine einzige Leitung, z. B. zwischen zwei Switches oder vom Access-Switch zum Layer-3-Switch. Die Frames tragen dort ein VLAN-Tag nach IEEE 802.1Q (tagged; Ausnahme: das native VLAN), damit die Gegenstelle die VLAN-Zugehörigkeit erkennt. (1 P.)",
+    "erklaerungKurz": "Access-Port: ein VLAN, Endgerät, ungetaggt. Trunk-Port: mehrere VLANs über eine Leitung, Frames mit 802.1Q-Tag.",
+    "erklaerungLang": "Access- und Trunk-Port unterscheiden sich darin, wie viele VLANs sie tragen und ob die Frames gekennzeichnet sind.\n• Access-Port: genau ein VLAN, typisch für Endgeräte; die Frames sind ungetaggt.\n• Trunk-Port: mehrere VLANs, typisch zwischen Switches oder zum Router; die Frames tragen ein 4-Byte-Tag nach IEEE 802.1Q mit der VLAN-ID. Nur das native VLAN läuft üblicherweise ohne Tag.\n• Ohne Tag könnte der empfangende Switch auf einer gemeinsamen Leitung nicht erkennen, in welches VLAN ein Frame gehört.\nMerke: Access = ein VLAN, untagged · Trunk = viele VLANs, tagged.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
     "schluesselbegriffe": {
       "pflicht": [
         [
-          "Access-Port",
-          "Access Port",
-          "Accessport"
+          "nur ein VLAN",
+          "nur einem VLAN",
+          "genau ein VLAN",
+          "genau einem VLAN",
+          "einziges VLAN",
+          "einzelnes VLAN",
+          "Endgerät VLAN",
+          "Port für Endgeräte",
+          "Endgeräteport",
+          "ein VLAN",
+          "einem VLAN",
+          "einem einzigen VLAN",
+          "einem bestimmten VLAN",
+          "ungetaggt",
+          "untagged",
+          "PC angeschlossen",
+          "PC anschließen",
+          "einzelner PC",
+          "einzelne Rechner",
+          "einer Abteilung",
+          "steckt PC",
+          "PC dran",
+          "Access Endgerät",
+          "ein Endgerät",
+          "einem Endgerät"
         ],
         [
-          "Trunk-Port",
-          "Trunk Port",
-          "Trunk"
+          "mehrere VLANs",
+          "mehreren VLANs",
+          "viele VLANs",
+          "verschiedene VLANs",
+          "mehrere VLANs Leitung",
+          "VLANs ein Kabel",
+          "zwischen zwei Switchen VLANs",
+          "Uplink VLANs",
+          "mehrerer VLANs",
+          "mehrere Netze",
+          "alle VLANs gleichzeitig",
+          "alle VLANs Leitung",
+          "alle VLANs gemeinsam",
+          "verschiedener VLANs",
+          "unterschiedliche VLANs",
+          "verbindet Switche",
+          "Switche verbinden",
+          "Verbindung zwischen Switchen",
+          "von Switch zu Switch",
+          "VLANs transportiert",
+          "VLANs überträgt",
+          "VLANs weiterleitet",
+          "Sammelleitung",
+          "Trunk alle VLANs",
+          "überträgt alle VLANs"
         ],
         [
-          "Tag",
           "tagged",
           "getaggt",
-          "802.1Q"
+          "802.1Q",
+          "Tagging",
+          "taggt",
+          "dot1q",
+          "Markierung",
+          "markiert",
+          "Paket markiert",
+          "Paket Markierung",
+          "gekennzeichnet",
+          "Kennzeichnung",
+          "VLAN-Nummer",
+          "VLAN-ID",
+          "VLAN ID im Frame",
+          "Nummer im Frame",
+          "Etikett",
+          "beschriftet",
+          "Zusatzinfo VLAN",
+          "Aufkleber",
+          "ohne Tag",
+          "kein Tag",
+          "Tag",
+          "auseinanderhalten",
+          "Gruppennummer",
+          "Tags"
         ]
       ],
       "kuer": [
@@ -120,30 +220,65 @@
     "erklaerungKurz": "Client erkennt fremdes Netz → Standardgateway (SVI VLAN 10). Ziel-MAC = Gateway, Ziel-IP = Server. Der Layer-3-Switch routet laut Routingtabelle ins VLAN 30 und setzt neue MAC-Adressen; die IP-Adressen bleiben.",
     "erklaerungLang": "Der Weg zwischen zwei VLANs ist ein gerouteter Weg über das Gateway.\n• Der Client prüft mit der Subnetzmaske, ob das Ziel im eigenen Netz liegt – hier nicht, also geht der Frame an das Standardgateway.\n• Im Frame steht die MAC-Adresse des Gateways (per ARP), im Paket die IP-Adresse des Servers.\n• Der Layer-3-Switch entscheidet anhand der Ziel-IP-Adresse und seiner Routingtabelle; 192.168.30.0/24 ist direkt angeschlossen.\n• Für den nächsten Abschnitt baut er einen neuen Frame: Quell-MAC = eigene VLAN-30-Schnittstelle, Ziel-MAC = Server.\nMerke: MAC-Adressen gelten je Abschnitt, IP-Adressen gelten Ende zu Ende.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "tipp": "Beginne beim Client: Woher weiß er, wo der Server liegt? Notiere je Abschnitt, welche Adressen auf dem Weg gleich bleiben und welche wechseln.",
     "schluesselbegriffe": {
       "pflicht": [
         [
           "Standardgateway",
           "Gateway",
-          "Default-Gateway"
+          "Default-Gateway",
+          "erst Switch",
+          "zuerst Switch"
         ],
         [
-          "MAC-Adresse",
-          "MAC"
+          "Gateway-MAC",
+          "MAC Gateway",
+          "MAC Gateways",
+          "ARP",
+          "Ziel-MAC",
+          "neue MAC",
+          "neuen MAC",
+          "MAC ändert",
+          "MAC geändert",
+          "MAC ausgetauscht",
+          "MAC umgeschrieben",
+          "MAC vom Switch",
+          "MAC vom Router",
+          "MAC wechselt"
         ],
         [
           "Routingtabelle",
-          "Routing",
-          "routet",
-          "geroutet"
+          "Routing-Tabelle",
+          "geroutet",
+          "leitet VLAN 30",
+          "schickt VLAN 30",
+          "weiter VLAN 30",
+          "Netz direkt angeschlossen",
+          "Routing Tabelle",
+          "schaut Tabelle",
+          "Tabelle VLAN 30",
+          "Netz angeschlossen",
+          "leitet Server-Netz",
+          "schickt Server-Netz",
+          "weiter Server-Netz",
+          "leitet Netz des Servers"
+        ],
+        [
+          "Ziel-IP",
+          "IP bleibt",
+          "IPs bleiben",
+          "IP-Adressen bleiben",
+          "anderes Netz",
+          "anderen Netz",
+          "fremdes Netz",
+          "fremden Netz"
         ]
       ],
       "kuer": [
         "ARP",
-        "Ziel-IP",
         "Subnetzmaske",
-        "VLAN 30",
-        "Layer-3-Switch"
+        "Quell-MAC",
+        "Server-MAC"
       ]
     },
     "wissenspunkt": {
@@ -169,28 +304,191 @@
     "erklaerungKurz": "Gleiches VLAN geht, anderes nicht → der Fehler liegt am Übergang zwischen den Netzen: Gateway am PC, SVI/Routing am Layer-3-Switch, VLAN auf dem Trunk oder eine sperrende Regel.",
     "erklaerungLang": "Wenn die Kommunikation im eigenen VLAN funktioniert, sind Kabel, Access-Port und IP-Adresse grundsätzlich in Ordnung – gestört ist der Weg ins andere Netz.\n• Gateway am Client: ohne richtiges Standardgateway erreicht der PC kein fremdes Netz (ipconfig /all, ping auf das Gateway).\n• Routing am Layer-3-Switch: jede VLAN-Schnittstelle (SVI) muss angelegt und aktiv sein, IP-Routing eingeschaltet (Schnittstellenstatus, Routingtabelle).\n• Trunk: das VLAN muss auf dem Uplink zum Layer-3-Switch erlaubt sein (Trunk-Übersicht).\n• Regeln: eine ACL oder Firewall zwischen den VLANs kann den Verkehr absichtlich sperren (Regelwerk lesen).\nMerke: Erst den Weg bis zum Gateway prüfen (ping), dann das Routing, dann die Regeln.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "tipp": "Gehe den Weg vom Rechner bis ins andere VLAN Station für Station ab. Was kann dort falsch eingestellt sein, und womit siehst du es?",
     "schluesselbegriffe": {
       "pflicht": [
         [
-          "Standardgateway",
-          "Gateway"
+          "Gateway Routing",
+          "Gateway SVI",
+          "Gateway Schnittstelle",
+          "Gateway Trunk",
+          "Gateway Uplink",
+          "Gateway Firewall",
+          "Gateway ACL",
+          "Gateway Zugriffsregel",
+          "Gateway Zugriffsliste",
+          "Gateway Subnetzmaske",
+          "Routing Trunk",
+          "Routing Uplink",
+          "SVI Trunk",
+          "SVI Uplink",
+          "Schnittstelle Trunk",
+          "Schnittstelle Uplink",
+          "Routing Firewall",
+          "Routing ACL",
+          "Routing Zugriffsregel",
+          "Routing Zugriffsliste",
+          "SVI Firewall",
+          "SVI ACL",
+          "SVI Zugriffsregel",
+          "SVI Zugriffsliste",
+          "Schnittstelle Firewall",
+          "Schnittstelle ACL",
+          "Schnittstelle Zugriffsregel",
+          "Schnittstelle Zugriffsliste",
+          "Routing Subnetzmaske",
+          "SVI Subnetzmaske",
+          "Schnittstelle Subnetzmaske",
+          "Trunk Firewall",
+          "Trunk ACL",
+          "Trunk Zugriffsregel",
+          "Trunk Zugriffsliste",
+          "Uplink Firewall",
+          "Uplink ACL",
+          "Uplink Zugriffsregel",
+          "Uplink Zugriffsliste",
+          "Trunk Subnetzmaske",
+          "Uplink Subnetzmaske",
+          "Firewall Subnetzmaske",
+          "ACL Subnetzmaske",
+          "Zugriffsregel Subnetzmaske",
+          "Zugriffsliste Subnetzmaske",
+          "Gateway Sperrregel",
+          "Routing Sperrregel",
+          "SVI Sperrregel",
+          "Schnittstelle Sperrregel",
+          "Trunk Sperrregel",
+          "Uplink Sperrregel",
+          "Sperrregel Subnetzmaske"
         ],
         [
-          "SVI",
-          "VLAN-Schnittstelle",
-          "Routingtabelle",
-          "Inter-VLAN-Routing",
-          "Trunk",
-          "erlaubte VLANs",
-          "ACL",
-          "Firewall",
-          "Subnetzmaske"
+          "Gateway Routing Trunk",
+          "Gateway Routing Uplink",
+          "Gateway SVI Trunk",
+          "Gateway SVI Uplink",
+          "Gateway Schnittstelle Trunk",
+          "Gateway Schnittstelle Uplink",
+          "Gateway Routing Firewall",
+          "Gateway Routing ACL",
+          "Gateway Routing Zugriffsregel",
+          "Gateway Routing Zugriffsliste",
+          "Gateway SVI Firewall",
+          "Gateway SVI ACL",
+          "Gateway SVI Zugriffsregel",
+          "Gateway SVI Zugriffsliste",
+          "Gateway Schnittstelle Firewall",
+          "Gateway Schnittstelle ACL",
+          "Gateway Schnittstelle Zugriffsregel",
+          "Gateway Schnittstelle Zugriffsliste",
+          "Gateway Routing Subnetzmaske",
+          "Gateway SVI Subnetzmaske",
+          "Gateway Schnittstelle Subnetzmaske",
+          "Gateway Trunk Firewall",
+          "Gateway Trunk ACL",
+          "Gateway Trunk Zugriffsregel",
+          "Gateway Trunk Zugriffsliste",
+          "Gateway Uplink Firewall",
+          "Gateway Uplink ACL",
+          "Gateway Uplink Zugriffsregel",
+          "Gateway Uplink Zugriffsliste",
+          "Gateway Trunk Subnetzmaske",
+          "Gateway Uplink Subnetzmaske",
+          "Gateway Firewall Subnetzmaske",
+          "Gateway ACL Subnetzmaske",
+          "Gateway Zugriffsregel Subnetzmaske",
+          "Gateway Zugriffsliste Subnetzmaske",
+          "Routing Trunk Firewall",
+          "Routing Trunk ACL",
+          "Routing Trunk Zugriffsregel",
+          "Routing Trunk Zugriffsliste",
+          "Routing Uplink Firewall",
+          "Routing Uplink ACL",
+          "Routing Uplink Zugriffsregel",
+          "Routing Uplink Zugriffsliste",
+          "SVI Trunk Firewall",
+          "SVI Trunk ACL",
+          "SVI Trunk Zugriffsregel",
+          "SVI Trunk Zugriffsliste",
+          "SVI Uplink Firewall",
+          "SVI Uplink ACL",
+          "SVI Uplink Zugriffsregel",
+          "SVI Uplink Zugriffsliste",
+          "Schnittstelle Trunk Firewall",
+          "Schnittstelle Trunk ACL",
+          "Schnittstelle Trunk Zugriffsregel",
+          "Schnittstelle Trunk Zugriffsliste",
+          "Schnittstelle Uplink Firewall",
+          "Schnittstelle Uplink ACL",
+          "Schnittstelle Uplink Zugriffsregel",
+          "Schnittstelle Uplink Zugriffsliste",
+          "Routing Trunk Subnetzmaske",
+          "Routing Uplink Subnetzmaske",
+          "SVI Trunk Subnetzmaske",
+          "SVI Uplink Subnetzmaske",
+          "Schnittstelle Trunk Subnetzmaske",
+          "Schnittstelle Uplink Subnetzmaske",
+          "Routing Firewall Subnetzmaske",
+          "Routing ACL Subnetzmaske",
+          "Routing Zugriffsregel Subnetzmaske",
+          "Routing Zugriffsliste Subnetzmaske",
+          "SVI Firewall Subnetzmaske",
+          "SVI ACL Subnetzmaske",
+          "SVI Zugriffsregel Subnetzmaske",
+          "SVI Zugriffsliste Subnetzmaske",
+          "Schnittstelle Firewall Subnetzmaske",
+          "Schnittstelle ACL Subnetzmaske",
+          "Schnittstelle Zugriffsregel Subnetzmaske",
+          "Schnittstelle Zugriffsliste Subnetzmaske",
+          "Trunk Firewall Subnetzmaske",
+          "Trunk ACL Subnetzmaske",
+          "Trunk Zugriffsregel Subnetzmaske",
+          "Trunk Zugriffsliste Subnetzmaske",
+          "Uplink Firewall Subnetzmaske",
+          "Uplink ACL Subnetzmaske",
+          "Uplink Zugriffsregel Subnetzmaske",
+          "Uplink Zugriffsliste Subnetzmaske",
+          "Gateway Routing Sperrregel",
+          "Gateway SVI Sperrregel",
+          "Gateway Schnittstelle Sperrregel",
+          "Gateway Trunk Sperrregel",
+          "Gateway Uplink Sperrregel",
+          "Gateway Sperrregel Subnetzmaske",
+          "Routing Trunk Sperrregel",
+          "Routing Uplink Sperrregel",
+          "SVI Trunk Sperrregel",
+          "SVI Uplink Sperrregel",
+          "Schnittstelle Trunk Sperrregel",
+          "Schnittstelle Uplink Sperrregel",
+          "Routing Sperrregel Subnetzmaske",
+          "SVI Sperrregel Subnetzmaske",
+          "Schnittstelle Sperrregel Subnetzmaske",
+          "Trunk Sperrregel Subnetzmaske",
+          "Uplink Sperrregel Subnetzmaske"
         ],
         [
           "ipconfig",
           "ping",
+          "anpingen",
           "tracert",
-          "show"
+          "traceroute",
+          "show",
+          "Routingtabelle ansehen",
+          "Konfiguration prüfen",
+          "Konfiguration ansehen",
+          "Einstellungen prüfen",
+          "Regeln prüfen",
+          "Regelwerk prüfen",
+          "nachsehen",
+          "nachschauen",
+          "kontrollieren",
+          "überprüfen",
+          "Konfig anschauen",
+          "vergleichen",
+          "anzeigen lassen",
+          "schauen",
+          "anschauen",
+          "ansehen",
+          "testen"
         ]
       ],
       "kuer": [
@@ -233,6 +531,7 @@
     "erklaerungKurz": "VLAN 20 und VLAN 40 sind zwei Netze. Ein Layer-2-Switch vermittelt nur innerhalb eines VLANs; der Übergang braucht Routing auf dem Core (Layer-3-Switch).",
     "erklaerungLang": "Zwei Geräte am selben Switch können trotzdem in verschiedenen Netzen liegen.\n• Jedes VLAN bildet eine eigene Broadcastdomäne und hat ein eigenes IP-Netz.\n• Der Access-Switch arbeitet auf Schicht 2 und leitet Frames nur innerhalb des VLANs weiter.\n• Der PC schickt den Frame an sein Gateway 192.168.20.1 (SVI auf dem Core); der Core routet ins VLAN 40.\nMerke: Gleicher Switch heißt nicht gleiches Netz – zwischen VLANs wird geroutet.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "tipp": "Vergleiche die IP-Adressen von Rechner und Drucker. Überlege dann, womit ein Layer-2-Switch arbeitet und was er deshalb nicht kann.",
     "wissenspunkt": {
       "id": "M03-inter-vlan-routing",
       "naehe": "kern"
@@ -310,6 +609,7 @@
     "erklaerungKurz": "Netz prüfen → ARP auf das Gateway → Frame an Gateway-MAC → Routingtabelle → ARP auf das Ziel → neuer Frame ins VLAN 30.",
     "erklaerungLang": "Der Paketweg zwischen zwei VLANs folgt immer derselben Logik.\n• Zuerst entscheidet der Client mit der Subnetzmaske, ob er direkt zustellen kann – hier nicht.\n• Dann braucht er die MAC-Adresse des Gateways (ARP) und schickt den Frame dorthin.\n• Der Core-Switch routet anhand der Ziel-IP-Adresse und braucht für den letzten Abschnitt die MAC-Adresse des Ziels.\n• Die IP-Adressen bleiben gleich, die MAC-Adressen werden je Abschnitt neu gesetzt.\nMerke: Erst entscheiden, dann auflösen, dann senden – auf jedem Abschnitt neu.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "tipp": "Verfolge das Paket vom PC über den Core-Switch bis zum NAS. Frage bei jedem Schritt, was dafür schon bekannt sein muss.",
     "wissenspunkt": {
       "id": "M03-inter-vlan-routing",
       "naehe": "kern"
@@ -333,7 +633,7 @@
       "Auf den PCs ist ein falsches Standardgateway eingetragen",
       "Die SVI für VLAN 20 auf dem Core-Switch ist abgeschaltet",
       "VLAN 20 ist auf dem Trunk zum Core-Switch nicht erlaubt",
-      "Der Switch-Port eines der beiden PCs ist auf 100 Mbit/s statt 1 Gbit/s ausgehandelt",
+      "Der Switchport eines der beiden PCs ist auf 100 Mbit/s statt 1 Gbit/s ausgehandelt",
       "Auf den PCs ist ein falscher DNS-Server eingetragen"
     ],
     "loesungIndizes": [
@@ -351,6 +651,7 @@
     "erklaerungKurz": "Im eigenen VLAN klappt es, also sind Kabel und Port in Ordnung. Fehler am Übergang: Gateway am PC, SVI auf dem Core, VLAN auf dem Trunk.",
     "erklaerungLang": "Das Fehlerbild grenzt die Ursache auf den Weg in andere Netze ein.\n• Ein falsches Gateway lässt Pakete in fremde Netze ins Leere laufen.\n• Ohne aktive SVI gibt es für VLAN 20 kein Gateway auf dem Core.\n• Fehlt VLAN 20 auf dem Trunk, erreichen die Frames den Core gar nicht – lokal am Access-Switch funktioniert es trotzdem.\n• Kabel und DNS scheiden aus: das eine würde alles stören, das andere spielt beim ping auf eine IP-Adresse keine Rolle.\nMerke: Was im eigenen VLAN geht, schließt Schicht 1 aus.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "tipp": "Verfolge den Weg vom PC bis zum NAS und prüfe bei jeder Antwort, ob sie genau dieses Fehlerbild erzeugen würde.",
     "wissenspunkt": {
       "id": "M03-inter-vlan-routing",
       "naehe": "kern"
@@ -373,23 +674,23 @@
     "paare": [
       [
         "Falsches Standardgateway am PC",
-        "Mit ipconfig /all die Gateway-Adresse ablesen und mit der SVI-Adresse vergleichen"
+        "Mit ipconfig /all die IP-Einstellungen ablesen und mit dem Netzplan vergleichen"
       ],
       [
         "SVI auf dem Layer-3-Switch abgeschaltet",
-        "Schnittstellenstatus der VLAN-Schnittstellen am Layer-3-Switch anzeigen"
+        "Am Core-Switch den Status der virtuellen Schnittstellen anzeigen (up oder down)"
       ],
       [
         "VLAN auf dem Uplink nicht erlaubt",
-        "Trunk-Übersicht mit den erlaubten VLANs am Uplink-Port lesen"
+        "Am Trunk-Port nachsehen, welche Tags übertragen werden"
       ],
       [
         "Zugriffsregel sperrt den Verkehr",
-        "Regelwerk (ACL) zwischen den VLANs und dessen Trefferzähler lesen"
+        "Die ACL und ihren Trefferzähler lesen"
       ],
       [
         "Unklar, an welcher Station der Weg endet",
-        "Mit tracert die Stationen bis zum Ziel verfolgen"
+        "Mit tracert alle erreichten Router bis zum Ziel auflisten"
       ]
     ],
     "extra": [
@@ -398,6 +699,7 @@
     "erklaerungKurz": "Gateway → ipconfig /all · SVI → Schnittstellenstatus · Trunk → erlaubte VLANs · Regel → ACL lesen · unbekannte Stelle → tracert.",
     "erklaerungLang": "Zu jeder Ursache gehört eine Prüfung, die genau diese Ursache bestätigt oder ausschließt.\n• Am Client: ipconfig /all zeigt Adresse, Maske und Gateway.\n• Am Layer-3-Switch: Schnittstellenstatus (SVI aktiv?) und Routingtabelle.\n• Am Trunk: welche VLANs dürfen über den Uplink?\n• Bei Regeln: welche ACL-Zeile trifft – der Trefferzähler zeigt es.\n• tracert zeigt die letzte erreichte Station und grenzt die Fehlerstelle ein.\nMerke: Eine Prüfmaßnahme ist gut, wenn ihr Ergebnis die Ursache bestätigt oder ausschließt.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "tipp": "Überlege, an welchem Gerät jede Ursache sitzt und mit welcher Anzeige du sie dort siehst. Eine Prüfmaßnahme hilft hier nicht weiter.",
     "wissenspunkt": {
       "id": "M03-inter-vlan-routing",
       "naehe": "kern"
@@ -418,31 +720,32 @@
     "schwierigkeit": 3,
     "frage": "Bei der Hollmann Gerätebau GmbH öffnet ein Entwicklungsrechner (VLAN 10, 192.168.10.57, Gateway 192.168.10.1) eine Zeichnung auf dem NAS (VLAN 30, 192.168.30.20). Die Gateways aller VLANs sind SVIs auf dem Core-Switch (Layer 3).",
     "schritt1": {
-      "frage": "An welche Ziel-MAC-Adresse schickt der PC den ersten Frame?",
+      "frage": "An welche Ziel-MAC-Adresse schickt der PC den Frame mit seiner Anfrage an das NAS?",
       "optionen": [
         "An die MAC-Adresse der SVI für VLAN 10 auf dem Core-Switch",
-        "An die MAC-Adresse von NAS1, weil NAS1 das eigentliche Ziel ist",
-        "An die Broadcast-MAC, damit der Core-Switch den Frame weiterleitet"
+        "An die MAC-Adresse des NAS, weil es das eigentliche Ziel ist",
+        "An die Broadcast-MAC; der Core-Switch leitet den Frame dann weiter"
       ],
       "loesungIndex": 0
     },
     "schritt2": {
-      "frage": "Was ändert der Core-Switch, wenn er das Paket in VLAN 30 an NAS1 weiterleitet?",
+      "frage": "Was ändert der Core-Switch, wenn er das Paket in VLAN 30 an das NAS weiterleitet?",
       "optionen": [
         "Er setzt neue Quell- und Ziel-MAC-Adressen; die IP-Adressen bleiben gleich",
         "Er ersetzt die Quell-IP-Adresse des PCs durch seine eigene Adresse 192.168.30.1",
-        "Nichts am Frame – er tauscht nur das VLAN-Tag von 10 auf 30 und gibt ihn weiter"
+        "Er tauscht nur das VLAN-Tag von 10 auf 30, MAC- und IP-Adressen bleiben gleich"
       ],
       "loesungIndex": 0
     },
     "feedback1": [
-      "Richtig: NAS1 liegt in einem anderen Netz. Der PC schickt den Frame deshalb an sein Standardgateway – die SVI für VLAN 10 – und ermittelt dessen MAC-Adresse per ARP.",
+      "Richtig: Das NAS liegt in einem anderen Netz. Der PC schickt den Frame deshalb an sein Standardgateway – die SVI für VLAN 10 – und ermittelt dessen MAC-Adresse per ARP.",
       "Falsch: Die MAC-Adresse eines Geräts in einem anderen Netz kann der PC per ARP gar nicht erfragen; ARP-Broadcasts bleiben im eigenen VLAN.",
       "Falsch: Ein Broadcast bleibt in der eigenen Broadcastdomäne. Nutzdaten schickt der PC gezielt an die MAC-Adresse des Gateways."
     ],
-    "erklaerungKurz": "Erster Abschnitt: Ziel-MAC = SVI VLAN 10, Ziel-IP = NAS1. Der Core routet und baut einen neuen Frame mit eigener Quell-MAC und NAS1-MAC; die IP-Adressen bleiben.",
-    "erklaerungLang": "Beim Weg zwischen VLANs gelten MAC-Adressen nur je Abschnitt, IP-Adressen Ende zu Ende.\n• Abschnitt 1 (VLAN 10): Quell-MAC = PC, Ziel-MAC = SVI VLAN 10; Quell-IP 192.168.10.57, Ziel-IP 192.168.30.20.\n• Der Core-Switch liest die Ziel-IP-Adresse und routet laut Routingtabelle in das direkt angeschlossene Netz 192.168.30.0/24.\n• Abschnitt 2 (VLAN 30): Quell-MAC = SVI VLAN 30, Ziel-MAC = NAS1 (per ARP); die IP-Adressen sind unverändert.\n• Eine Adressübersetzung (NAT) findet intern nicht statt.\nMerke: Router und Layer-3-Switch tauschen die MAC-Adressen, nicht die IP-Adressen.",
+    "erklaerungKurz": "Erster Abschnitt: Ziel-MAC = SVI VLAN 10, Ziel-IP = NAS. Der Core routet und baut einen neuen Frame mit eigener Quell-MAC und NAS-MAC; die IP-Adressen bleiben.",
+    "erklaerungLang": "Beim Weg zwischen VLANs gelten MAC-Adressen nur je Abschnitt, IP-Adressen Ende zu Ende.\n• Abschnitt 1 (VLAN 10): Quell-MAC = PC, Ziel-MAC = SVI VLAN 10; Quell-IP 192.168.10.57, Ziel-IP 192.168.30.20.\n• Der Core-Switch liest die Ziel-IP-Adresse und routet laut Routingtabelle in das direkt angeschlossene Netz 192.168.30.0/24.\n• Abschnitt 2 (VLAN 30): Quell-MAC = SVI VLAN 30, Ziel-MAC = NAS (per ARP); die IP-Adressen sind unverändert.\n• Eine Adressübersetzung (NAT) findet intern nicht statt.\nMerke: Router und Layer-3-Switch tauschen die MAC-Adressen, nicht die IP-Adressen.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "tipp": "Prüfe zuerst, ob PC und NAS im selben Netz liegen. Überlege dann, wie weit eine MAC-Adresse gilt und wie weit eine IP-Adresse.",
     "wissenspunkt": {
       "id": "M03-inter-vlan-routing",
       "naehe": "kern"
@@ -488,6 +791,7 @@
     "erklaerungKurz": "PC-Konfiguration richtig, eigenes VLAN geht, Gateway antwortet nicht → Weg Access-Switch–Core gestört. VLAN 40 fehlt auf dem Trunk; Maßnahme: VLAN 40 auf dem Uplink erlauben.",
     "erklaerungLang": "Die Fehlersuche geht vom Client zum Gateway und grenzt den Abschnitt ein.\n• ipconfig /all bestätigt Adresse, Maske und Gateway laut Plan – die PC-Seite ist richtig.\n• Der ping auf das Gateway scheitert: die Frames aus VLAN 40 kommen nicht bis zur SVI.\n• Die Trunk-Übersicht zeigt die Ursache: VLAN 40 fehlt in der Liste der erlaubten VLANs.\n• Ein Access-Port als Uplink trüge nur noch VLAN 40 und schnitte das Management-VLAN 99 ab; eine zweite SVI ändert am Trunk nichts.\n• Achtung: Ohne VLAN 40 auf dem Trunk erreicht auch kein DHCP-Request den Relay auf der SVI – spätestens nach Ablauf der Lease hätten die Mess-PCs APIPA-Adressen (169.254.x.x).\nMerke: Was im eigenen VLAN geht und am Gateway endet, liegt meist am Trunk oder an der SVI.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "tipp": "Gehe den Weg vom Messrechner zum Server Abschnitt für Abschnitt ab und prüfe jeweils, was für und was gegen einen Fehler dort spricht.",
     "wissenspunkt": {
       "id": "M03-inter-vlan-routing",
       "naehe": "kern"
@@ -525,6 +829,7 @@
     "erklaerungKurz": "Der Trunk zur Fertigung trägt nur VLAN 20 und 99 (vermutlich vom Verwaltungs-Uplink kopiert). Frames aus VLAN 40 erreichen den Core nie – kein Gateway, kein DHCP-Relay, darum APIPA.",
     "erklaerungLang": "Der Plan verrät den Fehler am Beschriftungskasten des Fertigungs-Trunks.\n• Die Access-Ports der Mess-PCs liegen in VLAN 40; im eigenen VLAN funktioniert alles.\n• Der Trunk zum Core erlaubt aber nur VLAN 20 und 99 – VLAN 40 fehlt.\n• Damit erreichen weder DHCP-Anfragen noch Pakete an das Gateway die SVI 192.168.40.1.\n• Ohne DHCP-Antwort vergibt Windows sich eine APIPA-Adresse aus 169.254.0.0/16.\nMerke: Jedes VLAN, das ein Access-Switch hat, muss auf seinem Trunk zum Core erlaubt sein.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "tipp": "Folge im Plan dem Weg eines Messrechners bis zum DHCP-Server. Vergleiche an jeder Station die VLAN-Nummern in den Kästen.",
     "wissenspunkt": {
       "id": "M03-inter-vlan-routing",
       "naehe": "kern"
@@ -560,6 +865,7 @@
     "erklaerungKurz": "Beim Router-on-a-Stick läuft jeder Verkehr zwischen VLANs zweimal über die eine Trunk-Leitung zum Router (Engpass). Der Layer-3-Switch routet intern in Hardware.",
     "erklaerungLang": "Beide Lösungen leisten Inter-VLAN-Routing – sie unterscheiden sich im Aufbau.\n• Router-on-a-Stick: ein Router-Anschluss als Trunk, je VLAN eine Unterschnittstelle mit der Gateway-Adresse; jedes Paket läuft hin und zurück über dieselbe Leitung.\n• SVI: je VLAN eine virtuelle Schnittstelle auf dem Layer-3-Switch; geroutet wird intern mit voller Switch-Leistung.\n• Router-on-a-Stick ist günstig für kleine Netze ohne Layer-3-Switch.\nMerke: SVI = Routing im Switch · Router-on-a-Stick = Routing über eine Trunk-Leitung.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "tipp": "Zeichne für beide Wege, wo ein Paket von einem VLAN ins andere entlangläuft. Prüfe jede Aussage: Gilt sie wirklich nur für eine der Lösungen?",
     "wissenspunkt": {
       "id": "M03-inter-vlan-routing",
       "naehe": "kern"
@@ -583,7 +889,7 @@
       "Ohne Tag; der Empfänger ordnet ungetaggte Frames seinem nativen VLAN zu",
       "Mit Tag 1, damit der Empfänger sie von den Frames aus VLAN 10 und 20 trennt",
       "Gar nicht, weil das native VLAN nur auf Access-Ports und nie auf Trunks gilt",
-      "Mit Tag 0, weil im Tag des nativen VLANs immer die VLAN-Nummer 0 steht"
+      "Mit Tag 0, der festen VLAN-Nummer für das native VLAN auf einem Trunk"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -595,6 +901,7 @@
     "erklaerungKurz": "Frames des nativen VLANs laufen auf dem Trunk ungetaggt. Der Empfänger steckt jeden ungetaggten Frame in sein natives VLAN – darum muss es auf beiden Seiten gleich eingestellt sein.",
     "erklaerungLang": "Das native VLAN regelt den Sonderfall „Frame ohne Tag auf dem Trunk“.\n• Alle anderen VLANs (hier 10 und 20) tragen auf dem Trunk ein 802.1Q-Tag.\n• Ungetaggte Frames ordnet der empfangende Switch seinem nativen VLAN zu.\n• Stimmt das native VLAN an beiden Enden nicht überein, landen Frames im falschen VLAN.\n• Sicherheitsempfehlung: ein ungenutztes VLAN als natives VLAN wählen, nicht VLAN 1.\nMerke: Natives VLAN = das eine VLAN ohne Tag auf dem Trunk – an beiden Enden gleich.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "tipp": "Überlege, wozu ein Tag auf dem Trunk dient und welche Sonderrolle das native VLAN dabei hat.",
     "wissenspunkt": {
       "id": "M03-vlan",
       "naehe": "kern"
@@ -613,13 +920,13 @@
     "gebiet": "A3",
     "typ": "kreuztabelle",
     "schwierigkeit": 3,
-    "frage": "Auf welcher OSI-Schicht arbeitet das jeweilige Gerät bzw. Protokoll? Kreuze an (ein Gerät kann mehrere Schichten haben).",
+    "frage": "Auf welcher OSI-Schicht arbeitet das jeweilige Gerät bzw. Protokoll? Kreuze nur an, wo es seine Hauptaufgabe erfüllt; wer zwei Aufgaben verbindet, bekommt zwei Kreuze.",
     "zeilen": [
       "Hub",
       "Switch",
       "Router",
       "Layer-3-Switch",
-      "ARP (Address Resolution Protocol)",
+      "ARP (zählt zu der Schicht, deren Adresse es ermittelt)",
       "Repeater",
       "DHCP (Dynamic Host Configuration Protocol)"
     ],
@@ -676,6 +983,7 @@
     "erklaerungKurz": "Hub L1 · Switch L2 · Router L3 · Layer-3-Switch L2 und L3 · ARP L2 (liefert die MAC-Adresse) · Repeater L1 (verstärkt nur das Signal) · DHCP L7 (Anwendungsprotokoll über UDP).",
     "erklaerungLang": "Eingeordnet wird danach, womit das Gerät oder Protokoll arbeitet.\n• Hub: verteilt nur Signale (L1); Switch: MAC-Adressen (L2); Router: IP-Adressen (L3).\n• Der Layer-3-Switch switcht innerhalb der VLANs (L2) und routet zwischen ihnen (L3).\n• ARP ermittelt zur IP-Adresse die MAC-Adresse für die Zustellung auf Schicht 2.\n• Der Repeater verstärkt nur das Signal und arbeitet wie der Hub auf Schicht 1.\n• DHCP ist ein Anwendungsprotokoll (Schicht 7), transportiert über UDP 67/68.\nMerke: Signal L1 · MAC L2 · IP L3 · Dienst L7.",
     "verweis": "Modul 03, Abschnitt 3.2 – OSI-Modell und Protokolle",
+    "tipp": "Frage bei jeder Zeile: Womit arbeitet das Gerät oder Protokoll? Signale, MAC-Adressen, IP-Adressen oder ein Dienst für Programme?",
     "wissenspunkt": {
       "id": "M03-osi-schichten",
       "naehe": "kern"
@@ -745,7 +1053,7 @@
     "gebiet": "A2",
     "typ": "mc",
     "schwierigkeit": 3,
-    "frage": "Ein Paket läuft vom Rechner über zwei Router zu einem Webserver in einem anderen Netz. Welche Angaben bleiben auf dem ganzen Weg gleich?",
+    "frage": "Ein Paket läuft vom Rechner über zwei Router zu einem Webserver in einem anderen Netz (ohne NAT). Welche Angaben bleiben auf dem ganzen Weg gleich?",
     "optionen": [
       "Quell- und Ziel-IP-Adresse; die MAC-Adressen setzt jeder Router für den nächsten Abschnitt neu",
       "Quell- und Ziel-MAC-Adresse; die IP-Adressen tauscht jeder Router gegen die des nächsten Routers",
@@ -762,6 +1070,7 @@
     "erklaerungKurz": "IP-Adressen gelten Ende zu Ende (ohne NAT unverändert), MAC-Adressen nur je Abschnitt – jeder Router setzt neue Quell- und Ziel-MAC.",
     "erklaerungLang": "Schicht 2 und Schicht 3 haben verschiedene Reichweiten.\n• Die MAC-Adresse adressiert das nächste Gerät im selben Netz (Schicht 2).\n• Die IP-Adresse adressiert das Endziel über alle Netze hinweg (Schicht 3).\n• Jeder Router entfernt den alten Frame, entscheidet anhand der Ziel-IP und baut einen neuen Frame mit eigener Quell-MAC und der MAC des nächsten Hops.\n• Ausnahme: NAT am Internetzugang ersetzt die private Quell-IP-Adresse.\nMerke: MAC von Hop zu Hop, IP von Ende zu Ende.",
     "verweis": "Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "tipp": "Überlege, welche Adresse das Endziel beschreibt und welche nur das nächste Gerät. Was macht ein Router mit dem ankommenden Frame?",
     "wissenspunkt": {
       "id": "M03-ip-adressierung",
       "naehe": "kern"
@@ -795,26 +1104,78 @@
           "Regelwerk",
           "Regeln",
           "filtert",
-          "Filter"
+          "Filter",
+          "blockiert",
+          "blockt",
+          "lässt durch",
+          "lässt nur",
+          "Türsteher",
+          "prüft Datenverkehr",
+          "kontrolliert Datenverkehr",
+          "unerwünschte",
+          "unerlaubte",
+          "sperrt",
+          "Ports",
+          "Zugriffe von außen"
         ],
         [
           "logisch",
           "getrennt",
           "trennt",
           "Trennung",
-          "Segmentierung"
+          "Segmentierung",
+          "unterteilt",
+          "aufgeteilt",
+          "teilt Netz",
+          "teilt auf",
+          "eigene Netze",
+          "virtuelle Netze",
+          "abgeschottet",
+          "eigenes Netz",
+          "separate Netze",
+          "Netze trennen",
+          "isoliert",
+          "unsichtbare Wände",
+          "virtuelle Wände",
+          "für sich bleibt"
         ],
         [
-          "verschlüsselt",
           "Verschlüsselung",
-          "Tunnel"
+          "Tunnel",
+          "abhörsicher",
+          "gesicherte Verbindung",
+          "verschlüsselter",
+          "verschlüsselten Tunnel",
+          "verschlüsselt übertragen",
+          "verschlüsselt Internet",
+          "gesichert Internet",
+          "sicher von zu Hause",
+          "verschlüsseln",
+          "niemand mitliest",
+          "keiner mitliest",
+          "niemand mitlesen",
+          "keiner mitlesen"
         ],
         [
           "erkennt",
           "Erkennung",
           "Angriffserkennung",
-          "überwacht",
-          "Alarm"
+          "Alarm",
+          "meldet",
+          "Alarmanlage",
+          "schlägt Alarm",
+          "warnt",
+          "Warnung",
+          "beobachtet",
+          "verdächtige",
+          "auffällig",
+          "Einbruchserkennung",
+          "schaut nach Angriffen",
+          "überwacht Angriffe",
+          "überwacht Netz meldet",
+          "überwacht verdächtig",
+          "Angriffsmuster",
+          "Angriffsversuche"
         ]
       ],
       "kuer": [
@@ -893,10 +1254,10 @@
     "schwierigkeit": 3,
     "frage": "Bei der Hollmann Gerätebau GmbH hängen bisher alle Arbeitsplätze in einem gemeinsamen Netz; die Verwaltung kann auf die Konstruktionsdaten der Entwicklung zugreifen. Welche Maßnahme unterbindet das auf Netzebene am wirksamsten?",
     "optionen": [
-      "Verwaltung und Entwicklung in eigene VLANs legen und den Übergang am Core-Switch per Regelwerk (ACL) beschränken",
+      "Verwaltung und Entwicklung in eigene VLANs legen und den Übergang am Core-Switch per Regelwerk wie einer ACL beschränken",
       "Ein IDS am Spiegelport des Core-Switches einrichten, das jeden Zugriff der Verwaltung auf die Entwicklung erkennt",
       "Für alle internen Verbindungen ein VPN einrichten, damit die Konstruktionsdaten nur noch verschlüsselt übertragen werden",
-      "Die Firewall am Internetzugang verschärfen, sodass nur noch HTTPS-Verbindungen aus dem Unternehmen hinausgelassen werden"
+      "Die Firewall am Internetzugang verschärfen, sodass nur noch HTTPS (Port 443) aus dem Unternehmen hinausgelassen wird"
     ],
     "loesungIndex": 0,
     "distraktorErklaerungen": [
@@ -907,7 +1268,8 @@
     ],
     "erklaerungKurz": "Getrennte VLANs machen Verwaltung und Entwicklung zu getrennten Netzen; Regeln am Layer-3-Übergang legen fest, welcher Verkehr erlaubt ist.",
     "erklaerungLang": "Gegen Zugriffe zwischen Abteilungen hilft Segmentierung mit kontrolliertem Übergang.\n• VLANs trennen die Abteilungen auf Schicht 2; ohne Routing erreichen sie sich gar nicht.\n• Am Core-Switch (SVIs) bestimmt ein Regelwerk (ACL), welche Verbindungen doch erlaubt sind, z. B. zum gemeinsamen NAS.\n• IDS, VPN und Internet-Firewall lösen andere Probleme: Erkennen, Vertraulichkeit unterwegs, Schutz nach außen.\nMerke: Trennen (VLAN) plus Regeln am Übergang (ACL) – das ist Netzsegmentierung.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Netzwerk-Firewalls und DMZ (AP2); VLAN siehe Modul 03, Abschnitt 3.1 – Switch und Router im Detail"
+    "verweis": "Modul 06, Abschnitt 6.4 – Netzwerk-Firewalls und DMZ (AP2); VLAN siehe Modul 03, Abschnitt 3.1 – Switch und Router im Detail",
+    "tipp": "Überlege, welchen Weg Pakete zwischen zwei Abteilungen nehmen und an welcher Stelle man dort eingreifen kann."
   },
   {
     "id": "M06-623",
@@ -926,7 +1288,7 @@
     "gebiet": "B2",
     "typ": "szenario2",
     "schwierigkeit": 3,
-    "frage": "Das IDS der Hollmann Gerätebau GmbH hängt am Spiegelport des Core-Switches. Nachts meldet es einen Portscan aus dem Internet auf den Webserver in der DMZ, danach Anmeldeversuche mit vielen Passwörtern.",
+    "frage": "Das IDS der Hollmann Gerätebau GmbH hängt am Spiegelport des Switches in der DMZ. Nachts meldet es einen Portscan aus dem Internet auf den Webserver in der DMZ, danach Anmeldeversuche mit vielen Passwörtern.",
     "schritt1": {
       "frage": "Was hat das IDS in dieser Situation getan?",
       "optionen": [
@@ -937,10 +1299,10 @@
       "loesungIndex": 0
     },
     "schritt2": {
-      "frage": "Die IT will solche Angriffe künftig automatisch stoppen. Welche Ergänzung leistet das?",
+      "frage": "Mit welchem Aufbau lassen sich Angriffe auf den Webserver automatisch abwehren, bevor sie ihn erreichen?",
       "optionen": [
         "Ein IPS inline zwischen Firewall und DMZ, das erkannte Angriffe sofort verwirft",
-        "Ein zweites IDS an einem weiteren Spiegelport, damit kein Paket unbemerkt bleibt",
+        "Ein zweites IDS an einem weiteren Spiegelport, das auch das LAN mitüberwacht",
         "Ein VPN für den Webserver, damit Besucher nur noch verschlüsselt zugreifen können"
       ],
       "loesungIndex": 0
@@ -952,7 +1314,8 @@
     ],
     "erklaerungKurz": "IDS = passiv am Spiegelport, erkennt und meldet. Automatisch stoppen kann nur ein IPS inline im Datenstrom (oder eine NGFW mit IPS-Funktion).",
     "erklaerungLang": "IDS und IPS nutzen dieselbe Erkennung, unterscheiden sich aber in ihrer Lage im Netz.\n• IDS (Intrusion Detection System): bekommt am Spiegelport eine Kopie, erkennt Angriffsmuster und schlägt Alarm.\n• IPS (Intrusion Prevention System): liegt inline zwischen zwei Netzen; jedes Paket läuft durch, erkannte Angriffe werden verworfen.\n• Preis des IPS: Fehlalarme blockieren echten Verkehr, und fällt es aus, steht die Verbindung.\n• Ein VPN schützt Verbindungen vor Mitlesen, nicht vor Angriffen auf einen öffentlichen Webserver.\nMerke: IDS meldet, IPS handelt.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – Angriffserkennung: IDS und IPS (AP2)",
+    "tipp": "Am Spiegelport kommt nur eine Kopie des Verkehrs an. Was kann ein Gerät dort tun, und wo müsste es sitzen, um einzugreifen?"
   },
   {
     "id": "M06-624",
@@ -977,16 +1340,16 @@
       "optionen": [
         "Ein VPN-Zugang (Remote Access) auf der Firewall; die Freigabe ist nur noch durch den Tunnel erreichbar",
         "Die Freigabe bleibt im Internet erreichbar, bekommt aber ein längeres Passwort und einen anderen TCP-Port",
-        "Ein IDS am Spiegelport, das jeden Zugriff aus dem Internet auf NAS1 erkennt und an die IT meldet"
+        "Ein IDS (am Spiegelport), das jeden Zugriff aus dem Internet auf das NAS erkennt und an die IT meldet"
       ],
       "loesungIndex": 0
     },
     "schritt2": {
-      "frage": "Was leistet der VPN-Tunnel für die Daten unterwegs?",
+      "frage": "Was leistet die passende Lösung für die Daten unterwegs?",
       "optionen": [
-        "Er verschlüsselt sie und prüft die Gegenstelle, sodass Dritte nichts mitlesen oder verändern",
-        "Er beschleunigt die Übertragung, weil der Tunnel einen eigenen, deutlich kürzeren Weg durchs Netz nimmt",
-        "Er schützt NAS1 vor Schadsoftware, weil im Tunnel jede Datei auf Viren geprüft wird"
+        "Sie verschlüsselt die Daten und prüft die Gegenstelle, sodass Dritte nichts mitlesen oder unbemerkt verändern",
+        "Sie beschleunigt die Übertragung, weil die Daten damit einen eigenen, deutlich kürzeren Weg durchs Netz nehmen",
+        "Sie schützt das NAS vor Schadsoftware, weil unterwegs jede Datei auf Viren geprüft wird"
       ],
       "loesungIndex": 0
     },
@@ -997,7 +1360,8 @@
     ],
     "erklaerungKurz": "Remote-Access-VPN auf der Firewall: Die Freigabe ist nur noch intern erreichbar; der Tunnel verschlüsselt und authentifiziert jede Verbindung des Außendiensts.",
     "erklaerungLang": "Ein VPN löst das Problem „unverschlüsselt über fremde Netze“.\n• Remote Access (End-to-Site): ein einzelnes Gerät verbindet sich mit dem Firmennetz, z. B. das Notebook im Hotel mit der Firewall.\n• Im Tunnel sind die Daten verschlüsselt (Vertraulichkeit) und gegen Veränderung gesichert (Integrität); die Gegenstellen authentifizieren sich.\n• Die Portweiterleitung der Freigabe ins Internet entfällt – die Angriffsfläche sinkt.\n• Ein VPN prüft keine Inhalte auf Schadsoftware und macht die Leitung nicht schneller.\nMerke: VPN = verschlüsselter Tunnel durch ein unsicheres Netz.",
-    "verweis": "Modul 04, Abschnitt 4.5 – VPN (Virtual Private Network)"
+    "verweis": "Modul 04, Abschnitt 4.5 – VPN (Virtual Private Network)",
+    "tipp": "Prüfe bei jeder Lösung zwei Dinge: Ist die Freigabe noch für jeden im Internet sichtbar? Und wer kann im Hotel-WLAN die Daten abfangen?"
   },
   {
     "id": "M06-625",
@@ -1020,7 +1384,7 @@
     "paare": [
       [
         "Telnet (Fernzugriff auf die Switch-Konsole)",
-        "SSH – verschlüsselte Konsole, Port 22"
+        "SSH – verschlüsselte Kommandozeile, Port 22"
       ],
       [
         "HTTP (Weboberfläche der USV-Netzwerkkarte)",
@@ -1062,7 +1426,7 @@
     "frage": "Auf welcher OSI-Schicht setzt die jeweilige Sicherheitsmaßnahme an? Kreuze an (eine Maßnahme kann mehrere Schichten betreffen).",
     "zeilen": [
       "VLAN-Trennung",
-      "Port-Security (MAC-Filter am Switch-Port)",
+      "Port-Security (MAC-Filter am Switchport)",
       "Paketfilter-Firewall (Adressen und Ports)",
       "IPsec-VPN",
       "TLS (bei HTTPS)",
@@ -1121,7 +1485,8 @@
     ],
     "erklaerungKurz": "VLAN und Port-Security: Schicht 2 · Paketfilter: Schicht 3 (IP) und 4 (Port) · IPsec: Schicht 3 · TLS: Schicht 6 · Proxy-Firewall: Schicht 7.",
     "erklaerungLang": "Eine Maßnahme gehört zu der Schicht, deren Informationen sie auswertet oder schützt.\n• MAC-Adressen und VLAN-Zuordnung sind Schicht 2 – daher VLAN-Trennung und Port-Security.\n• Ein Paketfilter liest IP-Adressen (Schicht 3) und Portnummern (Schicht 4).\n• IPsec verschlüsselt IP-Pakete (Schicht 3); TLS verschlüsselt die Daten der Anwendung (in der Prüfung Schicht 6).\n• Ein Application-Level-Gateway versteht das Anwendungsprotokoll, z. B. HTTP (Schicht 7).\nMerke: Je höher die Schicht, desto mehr vom Inhalt sieht die Maßnahme.",
-    "verweis": "Modul 03, Abschnitt 3.2 – OSI-Modell und Protokolle"
+    "verweis": "Modul 03, Abschnitt 3.2 – OSI-Modell und Protokolle",
+    "tipp": "Frage je Maßnahme, womit sie arbeitet: MAC-Adressen, IP-Adressen, Ports, Verschlüsselung für die Anwendung oder deren Inhalte."
   },
   {
     "id": "M06-627",
@@ -1156,7 +1521,8 @@
     ],
     "erklaerungKurz": "Nur Regel 1 passt auf 192.168.20.15 → 192.168.30.20:445 und erlaubt. Alle anderen Fälle laufen in Regel 2 oder in die Schlussregel 4 (Deny by Default).",
     "erklaerungLang": "Ein Regelwerk wird von oben nach unten gelesen; die erste passende Regel entscheidet.\n• Verwaltung → NAS1 Port 445: Regel 1 passt genau – erlaubt.\n• Entwicklung → NAS1 Port 445: Regel 1 (falsches Quellnetz), Regel 2 (falsches Quellnetz), Regel 3 (falscher Port) passen nicht – Regel 4 verweigert.\n• Verwaltung → Entwicklung: Regel 2 verweigert, egal welcher Port.\n• Verwaltung → Internet Port 443: Regel 3 gilt nur für das Entwicklungsnetz – Regel 4 verweigert.\nMerke: Erste passende Regel gilt; am Ende steht „alles verweigern“.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Netzwerk-Firewalls und DMZ (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – Netzwerk-Firewalls und DMZ (AP2)",
+    "tipp": "Ordne die Adressen zuerst den Netzen zu. Gehe dann für jede Verbindung die Regeln von oben durch und achte auf Quelle, Ziel und Port."
   },
   {
     "id": "M06-628",
@@ -1177,7 +1543,7 @@
     "schwierigkeit": 3,
     "frage": "Warum arbeitet TLS bei HTTPS mit einem hybriden Verfahren statt nur mit asymmetrischer Verschlüsselung?",
     "optionen": [
-      "Asymmetrische Verfahren sind zu langsam für große Datenmengen; sie sichern nur den Schlüsselaustausch, die Daten verschlüsselt AES",
+      "Asymmetrische Verfahren sind zu langsam für große Datenmengen; sie sichern den Schlüsselaustausch, die Daten verschlüsselt AES",
       "Asymmetrische Verfahren sind unsicher, darum wird der Schlüsselaustausch symmetrisch und die eigentlichen Daten asymmetrisch verschlüsselt",
       "Hybride Verfahren brauchen kein Zertifikat, weil der symmetrische Sitzungsschlüssel den Server bereits eindeutig ausweist",
       "Der Browser kennt den privaten Schlüssel des Servers nicht und muss deshalb jede Nachricht zusätzlich symmetrisch verschlüsseln"
@@ -1191,7 +1557,8 @@
     ],
     "erklaerungKurz": "Hybrid = asymmetrisch (z. B. RSA/ECDHE) für Authentifizierung und Schlüsselaustausch, symmetrisch (AES) für die Nutzdaten, weil das viel schneller ist.",
     "erklaerungLang": "Das hybride Verfahren kombiniert die Stärken beider Verfahren.\n• Asymmetrisch: löst das Schlüsselverteilungsproblem und erlaubt mit dem Zertifikat die Authentifizierung des Servers, ist aber rechenaufwendig.\n• Symmetrisch: sehr schnell, braucht aber einen gemeinsamen geheimen Schlüssel.\n• TLS vereinbart deshalb zuerst asymmetrisch gesichert einen Sitzungsschlüssel und verschlüsselt danach alle Daten symmetrisch mit AES.\nMerke: Asymmetrisch für den Schlüssel, symmetrisch für die Daten.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Verschlüsselungstechniken und Zertifikate"
+    "verweis": "Modul 06, Abschnitt 6.4 – Verschlüsselungstechniken und Zertifikate",
+    "tipp": "Vergleiche die Stärken: Welches Verfahren ist schnell, welches löst das Problem, dass sich beide Seiten vorher nicht kennen?"
   },
   {
     "id": "M06-629",
@@ -1261,6 +1628,7 @@
     ],
     "erklaerungKurz": "Inhalte prüfen kann nur eine Firewall, die das Anwendungsprotokoll versteht: das Application-Level-Gateway (Proxy) auf Schicht 7 – oder eine NGFW mit Deep Packet Inspection.",
     "erklaerungLang": "Die Firewall-Arten unterscheiden sich darin, wie tief sie in den Verkehr schauen.\n• Paketfilter: IP-Adressen und Ports (Schicht 3/4), jedes Paket einzeln.\n• Stateful Inspection: zusätzlich der Verbindungszustand (Schicht 3/4).\n• Application-Level-Gateway (Proxy): baut eigene Verbindungen auf und prüft den Inhalt des Anwendungsprotokolls (Schicht 7).\n• Eine NGFW verbindet das mit Anwendungserkennung und oft einem IPS.\nMerke: Inhalt prüfen heißt Schicht 7.",
-    "verweis": "Modul 06, Abschnitt 6.4 – Netzwerk-Firewalls und DMZ (AP2)"
+    "verweis": "Modul 06, Abschnitt 6.4 – Netzwerk-Firewalls und DMZ (AP2)",
+    "tipp": "Überlege, was für beide Aufgaben von der Übertragung gelesen werden muss und auf welcher OSI-Schicht das liegt."
   }
 ]

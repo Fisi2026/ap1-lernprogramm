@@ -45,7 +45,7 @@ describe("Rechenassistent", () => {
 
   it("die Hinweiszeile steht da", () => {
     zeige(Rechenassistent, frage());
-    expect(screen.getByText("Rechne Schritt für Schritt. Punkt oder Komma ist egal.")).toBeTruthy();
+    expect(screen.getByText("Rechne Schritt für Schritt. Nachkommastellen mit Komma schreiben, z. B. 2,22.")).toBeTruthy();
   });
 
   it("Tippen meldet ein Feld je Schritt, in der Reihenfolge der Schritte", () => {
@@ -76,7 +76,7 @@ describe("Rechenassistent", () => {
     zeige(Rechenassistent, frage([{ text: "Rest", formel: "s1-s2" }]));
     expect(screen.getByText(/nicht gestellt, sondern roh durchgereicht/)).toBeTruthy();
     expect(screen.queryAllByRole("textbox")).toHaveLength(0);
-    expect(screen.getByText("L.instanziiere")).toBeTruthy();
+    expect(screen.getByText("instanziiere")).toBeTruthy();
   });
 
   it("schon ein roher Schritt unter gestellten genügt für die Meldung", () => {

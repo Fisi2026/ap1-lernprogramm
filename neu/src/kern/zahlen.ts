@@ -56,3 +56,13 @@ export function zahlFuerSoll(s: unknown, soll: number): number {
   if (m && Math.abs(soll) < 1) return zahlAusText(m[1]) / 100;
   return zahlAusText(s);
 }
+
+/** Zeiteinheiten mit ihren Schreibweisen; auch das Zahlfeld der neuen Typen liest sie (`neutypen/zahlfeld.ts`). */
+export const ZEITEN: ReadonlyArray<readonly string[]> = [
+  ["s", "sek", "sec", "sekunde", "sekunden"], ["min", "minute", "minuten"], ["h", "std", "stunde", "stunden"], ["d", "tag", "tage", "tagen"],
+  ["woche", "wochen"], ["mon", "monat", "monate", "monaten"], ["jahr", "jahre", "jahren"],
+];
+/** KE2 (EP1-2): Die Trainings rechnen in Tagen; „3 Tage“, „Tag 4“ und „4. Tag“ meinen die Zahl. Andere Einheiten bleiben stehen und zaehlen falsch. */
+export function ohneTage(s: string): string {
+  return /^(?:am\s+)?tag\s*([0-9]+)$/i.exec(s)?.[1] ?? /^([0-9]+(?:[.,][0-9]+)?)(?:\.?\s*(?:tage?n?|d))$/i.exec(s)?.[1] ?? s;
+}

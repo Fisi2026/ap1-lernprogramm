@@ -16,7 +16,7 @@ module.exports = (h) => {
     feld("zahl", ["loesung"], { loesung: { type: "array", minItems: 1, items: { type: "number" } }, toleranz: { type: "number", minimum: 0 }, einheit: S(1) }),
     feld("auswahl", ["optionen", "loesungIndex"], { optionen: strArr(2), loesungIndex: index }),
     feld("mehrfach", ["optionen", "loesungIndizes"], { optionen: strArr(2), loesungIndizes: { type: "array", minItems: 1, uniqueItems: true, items: index } }),
-    feld("adresse", ["format", "loesung"], { format: { enum: ["ipv4", "ipv6", "cidr", "mac", "port"] }, loesung: strArr(1) }),
+    feld("adresse", ["format", "loesung"], { format: { enum: ["ipv4", "ipv6", "cidr", "mac", "port"] }, loesung: strArr(1), genau: h.bool }),
   ] };
   return Object.assign(branch("felder", req(["spalten", "zeilen"], {
     spalten: { type: "array", minItems: 1, items: { type: "string" } },

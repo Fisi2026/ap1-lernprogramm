@@ -13,6 +13,7 @@ frage: string
 erklaerungKurz: string
 erklaerungLang?: string
 verweis?: string
+tipp?: string
 wissenspunkt?: {
 id: string
 naehe: ("kern" | "rand")
@@ -406,6 +407,7 @@ format: ("ipv4" | "ipv6" | "cidr" | "mac" | "port")
  * @minItems 1
  */
 loesung: string[]
+genau?: boolean
 })[][]
 zeilenFrei?: boolean
 nennungen?: number

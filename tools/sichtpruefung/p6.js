@@ -3,10 +3,9 @@
    Abschnitt OHNE Hoehe sieht in jsdom aus wie ein aufgeklappter Abschnitt - das ist
    dieselbe Klasse wie die leere Lupe von N23 bis P4. `offen0` zaehlt genau das. */
 const { chromium } = require("playwright-core");
-const { LS_SCHLUESSEL } = require("./schluessel.js");
 const fs = require("fs"), path = require("path");
+const { STAENDE, neueSeite, oeffneMitStand } = require("./seite.js");
 const AUS = path.join(__dirname, "../../_to_delete/helfer/sicht6");
-const STAENDE = { alt: "http://127.0.0.1:8766/v2/", neu: "http://127.0.0.1:8765/v2/" };
 const TOR = { version: 5, statistik: { M01: { richtig: 500, gesamt: 500 } } };
 /* name, Adresse, Lernstand, was getippt wird (Label, Text) */
 /** @type {[string, string, any, string | string[] | null][]} */
@@ -26,16 +25,8 @@ const ZUSTAENDE = [
   for (const w of [1280, 390]) {
     for (const [stand, url] of Object.entries(STAENDE)) {
       for (const [name, adresse, lern, tun] of ZUSTAENDE) {
-        const ctx = await b.newContext({ viewport: { width: w, height: 900 } });
-        const p = await ctx.newPage();
-        /** @type {string[]} */
-        const fehler = [];
-        p.on("console", (m) => { if (m.type() === "error") fehler.push(m.text().slice(0, 120)); });
-        p.on("pageerror", (e) => fehler.push("PAGEERROR " + String(e).slice(0, 120)));
-        await p.goto(url, { waitUntil: "domcontentloaded" });
-        await p.evaluate(([s, k]) => localStorage.setItem(k, JSON.stringify(s)), [lern, LS_SCHLUESSEL]);
-        await p.goto(url + adresse, { waitUntil: "networkidle" });
-        await p.reload({ waitUntil: "networkidle" });
+        const { ctx, p, fehler } = await neueSeite(b, w);
+        await oeffneMitStand(p, url, adresse, lern);
         await p.waitForTimeout(600);
         try {
           if (tun === "ABK") await p.getByRole("button", { name: /Abkürzungen/ }).click();

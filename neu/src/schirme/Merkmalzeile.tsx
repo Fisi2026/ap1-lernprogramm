@@ -4,6 +4,7 @@ import type { Frage } from "@/daten/typen";
 import type { Herkunft } from "@/kern/ziehen";
 import { punktTitel } from "@/daten/laden";
 import { vorWann, type HerkunftHinweis } from "@/kern/herkunfthinweis";
+import { TYP_NAME } from "@/kern/typname";
 import { Vorlesen } from "./Vorlesen";
 
 export function Merkmalzeile({ frage, herkunft, hinweis }: {
@@ -14,7 +15,7 @@ export function Merkmalzeile({ frage, herkunft, hinweis }: {
 }) {
   return (
     <div className="mb-4 flex flex-wrap gap-1.5">
-      <Badge variant="secondary" className="font-normal">{frage.typ}</Badge>
+      <Badge variant="secondary" className="font-normal">{TYP_NAME[frage.typ]}</Badge>
       <Badge variant="secondary" className="font-normal">{frage.modul}</Badge>
       {frage.typ === "mehrfach" && (
         <Badge variant="secondary" className="font-normal">mehrere richtig</Badge>

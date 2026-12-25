@@ -153,7 +153,7 @@ export function gewichteFrage<F extends MitThema>(f: F, ctx?: GewichtKontext<F> 
    NUR über tatsächlich geübte Themen (gesamt>=1). Ungeübte Themen fließen NICHT ein
    (Nutzer-Entscheid "nur Geübtes werten") – sie werden im Render separat als "offen" gezeigt.
    Quote = richtig/gesamt*100 (roh, wie die Modul-Balken). Rein aus statistik ableitbar
-   (Keys "T:<modul>:<thema>") → ohne Pool testbar. Rückgabe je Modul + gesamt.
+   (Keys "T:<modul>:<thema>") → ohne Pool testbar. Rückgabe je Gebiet + gesamt.
    (Die Grenzen `BEREITSCHAFT_AMPEL` stehen seit T1 in `tabellen/noten.ts`.) */
 export type Ampel = "keine" | "rot" | "gelb" | "gruen";
 export function ampelFuer(score: number | null | undefined): Ampel {
@@ -168,59 +168,57 @@ export function themaKeyTeile(k: unknown): { modul: string | undefined; thema: s
   return { modul: teile[1], thema: teile.slice(2).join(":") };
 }
 type Statistik = Record<string, { richtig: number; gesamt: number } | null | undefined>;
-/* FB-R3 (2026-07-23): Fragen je Gebiet aus den T:modul:thema-Einträgen ableiten (roh, ungewichtet).
-   Liefert { gebietCode: {richtig,gesamt,themen} }. M09 wird ausgelassen (eigener Bereich). */
-export function statProGebiet(statistik?: Statistik | null): Record<string, { richtig: number; gesamt: number; themen: number }> {
-  const s = statistik ?? {};
-  const out: Record<string, { richtig: number; gesamt: number; themen: number }> = {};
-  Object.keys(s).forEach((k) => {
-    if (k.indexOf("T:") !== 0) return;
-    const e = s[k]; if (!e || !e.gesamt) return;
-    const t = themaKeyTeile(k); if (t.modul === "M09") return;
-    const g = THEMA_GEBIET[String(t.modul) + "|" + t.thema]; if (!g) return;
-    const o = out[g] ?? (out[g] = { richtig: 0, gesamt: 0, themen: 0 });
-    o.richtig += e.richtig; o.gesamt += e.gesamt; o.themen += 1;
+/** Die geuebten Themen der Statistik mit ihrem Gebiet. Draussen bleiben M09 („Klausurvorbereitung" zaehlt NIE in die
+    AP1-Bereitschaft, Nutzer-Entscheid 2026-07-20) und Themen ohne Soll-Gebiet (der Waechter faengt das im Pool ab). */
+function geuebteThemen(statistik: Statistik | null | undefined): Array<{ modul: string; thema: string; gebiet: string; richtig: number; gesamt: number }> {
+  return Object.entries(statistik ?? {}).flatMap(([k, e]) => {
+    if (!k.startsWith("T:") || !e || !e.gesamt) return [];
+    const { modul, thema } = themaKeyTeile(k);
+    const gebiet = THEMA_GEBIET[themaKey(modul, thema)];
+    if (modul === "M09" || !gebiet) return [];
+    return [{ modul: String(modul), thema, gebiet, richtig: e.richtig, gesamt: e.gesamt }];
   });
+}
+/* FB-R3 (2026-07-23): Fragen je Gebiet aus den T:modul:thema-Einträgen ableiten (roh, ungewichtet).
+   Liefert { gebietCode: {richtig,gesamt,themen} }. */
+export function statProGebiet(statistik?: Statistik | null): Record<string, { richtig: number; gesamt: number; themen: number }> {
+  const out: Record<string, { richtig: number; gesamt: number; themen: number }> = {};
+  for (const t of geuebteThemen(statistik)) {
+    const o = out[t.gebiet] ?? (out[t.gebiet] = { richtig: 0, gesamt: 0, themen: 0 });
+    o.richtig += t.richtig; o.gesamt += t.gesamt; o.themen += 1;
+  }
   return out;
 }
 /* Prüfungs-Bereitschaft je GEBIET (FB-R3 2026-07-23; vorher je Modul). Relevanz-gewichtet über
    die T:modul:thema-Einträge; die Zuordnung Thema→Gebiet kommt aus THEMA_GEBIET. Rückgabefeld
-   heißt jetzt `gebiete` (Schlüssel = Gebiet-Codes A1..B3). M09 zählt NIE mit. */
+   heißt jetzt `gebiete` (Schlüssel = Gebiet-Codes A1..B3). */
 export interface BereitschaftTeil { score: number | null; ampel: Ampel; themen: number; antworten: number }
+interface Summe { wsum: number; rsum: number; themen: number; antworten: number }
+const leereSumme = (): Summe => ({ wsum: 0, rsum: 0, themen: 0, antworten: 0 });
+function alsTeil(s: Summe): BereitschaftTeil {
+  const score = s.rsum ? Math.round(s.wsum / s.rsum) : null;
+  return { score, ampel: ampelFuer(score), themen: s.themen, antworten: s.antworten };
+}
 /** A27 (E084): `gewicht(modul, thema)` ersetzt die Themen-Relevanz – je Pruefungsteil aus der Wichtigkeit der Fragen
     (`wichtigkeit.ts` `bereitschaftsGewicht`); 0 heisst „zaehlt in diesem Teil nicht“. Ohne Funktion wie vorher. */
 export function bereitschaft(
   statistik?: Statistik | null,
   gewicht?: ((modul: string, thema: string) => number) | null,
 ): { gebiete: Record<string, BereitschaftTeil>; gesamt: BereitschaftTeil } {
-  const s = statistik ?? {};
-  const geb: Record<string, { wsum: number; rsum: number; themen: number; antworten: number }> = {};
-  const g = { wsum: 0, rsum: 0, themen: 0, antworten: 0 };
-  Object.keys(s).forEach((k) => {
-    if (k.indexOf("T:") !== 0) return;
-    const e = s[k];
-    if (!e || !e.gesamt) return;
-    const t = themaKeyTeile(k);
-    if (t.modul === "M09") return;            // „Klausurvorbereitung" zaehlt NIE in die AP1-Bereitschaft (Nutzer-Entscheid 2026-07-20)
-    const code = THEMA_GEBIET[String(t.modul) + "|" + t.thema];
-    if (!code) return;                        // kein Soll-Gebiet -> nicht werten (Wächter fängt das im Pool ab)
-    const rel = gewicht ? gewicht(String(t.modul), t.thema) : (THEMA_RELEVANZ[t.thema] || 2);
-    if (!(rel > 0)) return;                   // A27: im Teil nicht relevant
-    const quote = e.richtig / e.gesamt * 100;
-    const m = geb[code] ?? (geb[code] = { wsum: 0, rsum: 0, themen: 0, antworten: 0 });
-    m.wsum += rel * quote; m.rsum += rel; m.themen += 1; m.antworten += e.gesamt;
-    g.wsum += rel * quote; g.rsum += rel; g.themen += 1; g.antworten += e.gesamt;
-  });
-  const gebiete: Record<string, BereitschaftTeil> = {};
-  Object.keys(geb).forEach((code) => {
-    const m = geb[code]!;
-    const score = m.rsum ? Math.round(m.wsum / m.rsum) : null;
-    gebiete[code] = { score, ampel: ampelFuer(score), themen: m.themen, antworten: m.antworten };
-  });
-  const gScore = g.rsum ? Math.round(g.wsum / g.rsum) : null;
+  const jeGebiet: Record<string, Summe> = {};
+  const gesamt = leereSumme();
+  for (const t of geuebteThemen(statistik)) {
+    const rel = gewicht ? gewicht(t.modul, t.thema) : (THEMA_RELEVANZ[t.thema] || 2);
+    if (!(rel > 0)) continue;                 // A27: im Teil nicht relevant
+    const quote = t.richtig / t.gesamt * 100;
+    const eigene = jeGebiet[t.gebiet] ?? (jeGebiet[t.gebiet] = leereSumme());
+    for (const s of [eigene, gesamt]) {
+      s.wsum += rel * quote; s.rsum += rel; s.themen += 1; s.antworten += t.gesamt;
+    }
+  }
   return {
-    gebiete,
-    gesamt: { score: gScore, ampel: ampelFuer(gScore), themen: g.themen, antworten: g.antworten },
+    gebiete: Object.fromEntries(Object.entries(jeGebiet).map(([code, s]) => [code, alsTeil(s)])),
+    gesamt: alsTeil(gesamt),
   };
 }
 

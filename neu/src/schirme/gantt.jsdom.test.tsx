@@ -30,6 +30,13 @@ async function zumGantt(nutzer: ReturnType<typeof userEvent.setup>) {
 }
 const felder = () => screen.getAllByLabelText(/^(Start|End)-Tag /) as HTMLInputElement[];
 
+/* EA4-13 (24.12.2026): leer ist der Knopf gesperrt – ein falscher Wert im ersten Feld oeffnet ihn, die Trefferzahl bleibt gleich. */
+async function pruefe(nutzer: ReturnType<typeof userEvent.setup>) {
+  const knopf = screen.getByRole("button", { name: "Planung prüfen" }) as HTMLButtonElement;
+  if (knopf.disabled) await nutzer.type(felder()[0], "x");
+  await nutzer.click(knopf);
+}
+
 describe("Das Gantt-Training ist über die Schiene erreichbar", () => {
   it("stellt eine Aufgabe mit zwei Feldern je Vorgang — und zeigt den Balkenplan noch NICHT", async () => {
     const nutzer = userEvent.setup({ delay: null });
@@ -49,7 +56,7 @@ describe("Das Gantt-Training ist über die Schiene erreichbar", () => {
     render(<App />);
     await zumGantt(nutzer);
     const anzahl = felder().length;
-    await nutzer.click(screen.getByRole("button", { name: "Planung prüfen" }));
+    await pruefe(nutzer);
 
     /* ⚠️ Als GANZER Satz, nicht als Regex: die Klammern im Prozentteil muessten
        dort maskiert werden, und genau daran ist der erste Anlauf gescheitert. */
@@ -78,7 +85,7 @@ describe("Das Gantt-Training ist über die Schiene erreichbar", () => {
     /* Der erste Vorgang ohne Vorgaenger startet immer an Tag 1 — das ist die
        Zusage von L.ganttBerechne und steht so auch im Kern-Test. */
     await nutzer.type(felder()[0], "1");
-    await nutzer.click(screen.getByRole("button", { name: "Planung prüfen" }));
+    await pruefe(nutzer);
 
     const quote = Math.round((1 / anzahl) * 100);
     expect(screen.getByText("1 von " + anzahl + " Feldern richtig (" + quote + " %).")).toBeTruthy();
@@ -89,7 +96,7 @@ describe("Das Gantt-Training ist über die Schiene erreichbar", () => {
     const nutzer = userEvent.setup({ delay: null });
     render(<App />);
     await zumGantt(nutzer);
-    await nutzer.click(screen.getByRole("button", { name: "Planung prüfen" }));
+    await pruefe(nutzer);
 
     const s = gespeichert()!;
     const st = s.statistik as Record<string, { richtig: number; gesamt: number }>;
@@ -103,7 +110,7 @@ describe("Das Gantt-Training ist über die Schiene erreichbar", () => {
     const nutzer = userEvent.setup({ delay: null });
     render(<App />);
     await zumGantt(nutzer);
-    await nutzer.click(screen.getByRole("button", { name: "Planung prüfen" }));
+    await pruefe(nutzer);
     expect(screen.queryByRole("button", { name: "Planung prüfen" })).toBeNull();
     const st = gespeichert()!.statistik as Record<string, { gesamt: number }>;
     expect(st["GEN:gantt"].gesamt).toBe(1);
@@ -114,7 +121,7 @@ describe("Das Gantt-Training ist über die Schiene erreichbar", () => {
     render(<App />);
     await zumGantt(nutzer);
     await nutzer.type(felder()[0], "7");
-    await nutzer.click(screen.getByRole("button", { name: "Planung prüfen" }));
+    await pruefe(nutzer);
     await nutzer.click(screen.getByRole("button", { name: "Neue Aufgabe →" }));
 
     expect(felder().every((f) => f.value === "")).toBe(true);
