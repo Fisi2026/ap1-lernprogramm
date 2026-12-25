@@ -17,3 +17,6 @@ Zeit	Paket	ID	Art	Feld	vorher	nachher	Grund	Beleg
 2026-12-25T13:18Z	U1	Startseite	app	Fallaufgaben	nur in der Prüfungssimulation	einzeln übbar, eigener Bereich #faelle	Nutzer-Entscheid 13	funde/U1.md
 2026-12-25T13:18Z	U1	Simulation	app	Wahl des Falls	zufällig, zuletzt gezogene zuletzt	ungeübte Fälle zuerst	Nutzer-Entscheid 13	funde/U1.md
 2026-12-25T13:18Z	U1	Lernstand	app	Fassung	5	6, neues Feld fallTeile	Nutzer-Entscheid 13	funde/U1.md
+2026-12-25T13:28Z	S4	Zufallsaufgaben	app	Statistik je Prüfungsgebiet	Übertragungszeit, Zahlensysteme, Netzteil und DHCP zählen in keinem Gebiet	zählen in A2 und A3, auch die Zähler alter Lernstände	Nutzer-Entscheid 25.12.2026 Nr. 11	funde/S4.md
+2026-12-25T13:28Z	S4	Simulation	app	Fehler-Deck nach der Abgabe	Karte bleibt nach „nicht gewusst“ und dann „gewusst“	Deck steht wieder wie vor dem Klick	Nutzer-Entscheid 25.12.2026 Nr. 11	funde/S4.md
+2026-12-25T13:28Z	S4	Übungsprüfung	app	geschätzte Punkte	jeder Durchgang zählt	nur der erste Durchgang je Übungsprüfung	Nutzer-Entscheid 25.12.2026 Nr. 11	funde/S4.md

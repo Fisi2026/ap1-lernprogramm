@@ -16,7 +16,7 @@
 import type { Frage, SimKarte } from "@/daten/typen";
 import type { Fall } from "@/daten/faelle";
 import type { Lernstand } from "./stand";
-import { bauePruefung, bewerte, ergebnis, offeneFragen, vorschlagMinuten, type Selbst, type SimErgebnis } from "./simulation";
+import { bauePruefung, bewerte, ergebnis, offeneFragen, vorschlagMinuten, type DeckSpur, type Selbst, type SimErgebnis } from "./simulation";
 import { offenNeu, type SelbstWert } from "./teilpunkte";
 import { leseAntwort } from "./neutypen/vertrag.ts";
 import { istObjekt } from "./pruefe.ts";
@@ -31,6 +31,8 @@ export interface Lauf {
   dauerMin: number;
   startTs: number;
   punkte: number[];
+  /** S4: der Name der festen Uebungspruefung, sonst fehlt das Feld. */
+  satz?: string;
 }
 
 export interface Auswertung {
@@ -48,6 +50,8 @@ export interface Auswertung {
   /** N47 B (10.10.2026): die gegebenen Antworten – die Auswertung zeigt je Frage die gesperrte
       Eingabe mit markierter Loesung (Nutzer-Entscheid: Loesung ueberall, wo geprueft ist). */
   antworten: Lauf["antworten"];
+  /** S4: was „nicht gewusst“ am Fehler-Deck geaendert hat (Index in `fragen`), damit sich ein Fehlklick zuruecknehmen laesst. */
+  deckSpur?: Record<number, DeckSpur>;
 }
 
 export interface SimZustand {
@@ -70,7 +74,7 @@ export type SimAktion =
   | { art: "sprung"; i: number }
   | { art: "marke" }
   | { art: "abgegeben"; auswertung: Auswertung }
-  | { art: "selbst"; i: number; wert: SelbstWert }
+  | { art: "selbst"; i: number; wert: SelbstWert; spur?: DeckSpur | undefined }
   /** G2: die Bestaetigung einer Frage nach der Abgabe (Haken oder Abschluss); nur `bestaetigt`/`fertig` zaehlen. */
   | { art: "bestaetigt"; i: number; antwort: unknown }
   | { art: "neu" };
@@ -92,7 +96,7 @@ export function simSchritt(z: SimZustand, a: SimAktion): SimZustand {
     case "abgegeben":
       return { ...z, fertig: a.auswertung, lauf: null };
     case "selbst":
-      return inAuswertung(z, (f) => mitSelbst(f, a.i, a.wert));
+      return inAuswertung(z, (f) => ({ ...mitSelbst(f, a.i, a.wert), ...(a.spur && { deckSpur: { ...f.deckSpur, [a.i]: a.spur } }) }));
     case "bestaetigt":
       return inAuswertung(z, (f) => mitBestaetigt(f, a.i, a.antwort));
     case "neu":

@@ -50,7 +50,8 @@ const istK426 = (f: { modul?: unknown; thema?: unknown }) => String(f.modul) + "
 const THEMEN = [...new Set(FRAGEN.filter((f) => !istK2(f) && !istK426(f)).map((f) => f.modul + ":" + f.thema))];
 
 it("die Exportmenge ist genau die gepruefte Liste", () => {
-  expect(Object.keys(lernen).sort()).toEqual([...LERNEN].sort());
+  /* S4 (25.12.2026): `themaZaehler` ist neu, die alte App kennt es nicht; geprueft in `s4.zaehlung.test.ts`. */
+  expect(Object.keys(lernen).sort()).toEqual([...LERNEN, "themaZaehler"].sort());
   expect(Object.keys(zufall).sort()).toEqual([...ZUFALL].sort());
   expect(IDS.length).toBeGreaterThan(1000);
 });

@@ -203,6 +203,7 @@ export function verbucheSimulation(
   jetzt: number = Date.now(),
   selbst: Selbst = {},
   antworten: Record<number, unknown> = {},
+  satz?: string,
 ): Lernstand {
   const s = jsonKopie(stand);
   fragen.forEach((f, i) => {
@@ -216,16 +217,28 @@ export function verbucheSimulation(
     if (wartet(f, i, selbst, antworten)) return;
     simFalsch(s.fehlerDeck, f.id, jetzt);
   });
-  s.simHistorie.push({ datum: dayKey(jetzt), ...imVerlauf(erg), zeitSek });
+  s.simHistorie.push({ datum: dayKey(jetzt), ...imVerlauf(erg), zeitSek, ...(satz !== undefined && { satz }) });
   return s;
 }
 
 /** Wo eine Pruefung im Verlauf steht (`simHistorie` wird nur hinten ergaenzt), dazu ihre Zeit als Gegenprobe. */
 export interface Eintragsort { platz: number; zeitSek: number }
 
+type Karte = Lernstand["fehlerDeck"][string];
+/** S4: die Karte einer Frage vor und nach „nicht gewusst“ (`null` = keine). */
+export interface DeckSpur { davor: Karte | null; danach: Karte | null }
+
+/** S4 (Nutzer-Entscheid 25.12.2026 Nr. 11): „nicht gewusst“ war ein Fehlklick – das Fehler-Deck steht wieder wie davor. Hat inzwischen etwas
+    anderes die Karte geaendert (Üben in einem zweiten Tab), bleibt sie. */
+function nimmZurueck(deck: Lernstand["fehlerDeck"], id: string, spur: DeckSpur): void {
+  if (JSON.stringify(deck[id] ?? null) !== JSON.stringify(spur.danach)) return;
+  if (spur.davor) deck[id] = jsonKopie(spur.davor);
+  else delete deck[id];
+}
+
 /** Bucht die Selbstbewertung einer offenen Aufgabe NACH der Abgabe: ihr Historien-Eintrag bekommt das
     neue Ergebnis, und liegt die Aufgabe unter ½, kommt sie ins Fehler-Deck (einmal je Wechsel unter ½).
-    `vorher` ist die bisherige Selbstbewertung dieser Aufgabe. */
+    `vorher` ist die bisherige Selbstbewertung dieser Aufgabe. Wechselt sie von unter ½ auf mindestens ½, nimmt `spur` die Karte zurueck. */
 export function verbucheSelbstbewertung(
   stand: Lernstand,
   frage: SimKarte,
@@ -234,8 +247,10 @@ export function verbucheSelbstbewertung(
   erg: SimErgebnis,
   jetzt: number = Date.now(),
   eigener?: Eintragsort,
+  spur?: DeckSpur,
 ): Lernstand {
   const s = jsonKopie(stand);
+  if (spur && neu >= DECK_UNTER && vorher !== undefined && vorher < DECK_UNTER) nimmZurueck(s.fehlerDeck, frage.id, spur);
   if (neu < DECK_UNTER && (vorher === undefined || vorher >= DECK_UNTER) && !istFallTeil(frage)) {
     simFalsch(s.fehlerDeck, frage.id, jetzt);
   }

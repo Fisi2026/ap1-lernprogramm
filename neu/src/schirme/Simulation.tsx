@@ -38,7 +38,7 @@ import { instanziiere } from "@/kern/instanz";
 import type { StandHaken } from "@/huelle/useLernstand";
 import { istBestaetigt, type Lernstand } from "@/kern/stand";
 import {
-  AP1_AUFGABEN, aufgabeVon, punkteVerteilung, jeAufgabe, verbucheSimulation, verbucheSelbstbewertung,
+  AP1_AUFGABEN, aufgabeVon, punkteVerteilung, jeAufgabe, verbucheSimulation, verbucheSelbstbewertung, type DeckSpur,
   verbucheBestaetigung, offeneFragen, selbstAnteil, wartet,
 } from "@/kern/simulation";
 import { bestaetigbar, istOffen, offenNeu, selbstFuerEingabe, type SelbstWert } from "@/kern/teilpunkte";
@@ -117,8 +117,16 @@ function nachAbgabe(lernstand: StandHaken, fertig: Auswertung | null, schritt: D
     if (!fertig) return;
     const neu = mitSelbst(fertig, i, wert);
     const vorher = fertig.selbst[i];
-    lernstand.aendere((s) => verbucheSelbstbewertung(s, fertig.fragen[i]!, vorher, wert, neu.erg, Date.now(), ortVon(fertig)));
-    schritt({ art: "selbst", i, wert });
+    const id = fertig.fragen[i]!.id;
+    let spur: DeckSpur | undefined;
+    lernstand.aendere((s) => {
+      const nach = verbucheSelbstbewertung(s, fertig.fragen[i]!, vorher, wert, neu.erg, Date.now(), ortVon(fertig), fertig.deckSpur?.[i]);
+      /* S4: nur der Klick, der die Frage ins Fehler-Deck bringt, wird gemerkt. Aus DIESER Buchung gelesen: Verwirft sie ein anderer Tab,
+         passt die Spur spaeter nicht, und dessen Karte bleibt. */
+      if (wert < 0.5 && (vorher === undefined || vorher >= 0.5)) spur = { davor: s.fehlerDeck[id] ?? null, danach: nach.fehlerDeck[id] ?? null };
+      return nach;
+    });
+    schritt({ art: "selbst", i, wert, spur });
   }
 
   /* G2: Bestaetigung NACH der Abgabe (neue Typen, Punkteliste). S1: Jede Entscheidung aendert das vorlaeufige Ergebnis. */
@@ -180,7 +188,7 @@ export function Simulation({ lernstand, pool }: {
     if (!l) return;
     setzeZeitUm(vonDerUhr);
     const a = werteAus(l, restZeit(l, Date.now()));   // CR3: `restSek` ist nach einem Ruhezustand der Stand des letzten Ticks
-    lernstand.aendere((s) => verbucheSimulation(s, a.fragen, a.teil, a.erg, a.zeitSek, Date.now(), {}, a.antworten));
+    lernstand.aendere((s) => verbucheSimulation(s, a.fragen, a.teil, a.erg, a.zeitSek, Date.now(), {}, a.antworten, l.satz));
     vergissLauf();
     schritt({ art: "abgegeben", auswertung: { ...a, platz: lernstand.quelle.zustand().stand.simHistorie.length - 1 } });
   }
@@ -377,7 +385,7 @@ function Uebungspruefungen({ pool, aufSatz }: { pool: readonly Frage[]; aufSatz:
       <b className="block text-xs font-medium tracking-wider text-muted-foreground uppercase">Übungsprüfungen</b>
       <p className="max-w-[80ch] text-[0.8125rem] leading-relaxed">
         Fertig zusammengestellte Prüfungen: immer dieselben Fragen, jede Aufgabe beginnt mit einer Ausgangssituation.
-        Die Zeit beträgt immer 90 Minuten. Wer eine wiederholt, kennt die Fragen schon – das Ergebnis fällt dann besser aus.
+        Die Zeit beträgt immer 90 Minuten. Wer eine wiederholt, kennt die Fragen schon. In die geschätzten Punkte geht deshalb nur der erste Durchgang ein.
       </p>
       <ul className="flex flex-col gap-2">
         {saetze.map((s) => (

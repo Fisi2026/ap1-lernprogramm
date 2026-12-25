@@ -73,4 +73,4 @@ export const startbareSaetze = (pool: readonly Frage[], faelle: readonly Fall[])
 
 /** Der Lauf dazu. Zahlen werden hier eingesetzt wie in `baueAP1Pruefung`, damit Frage und Bewertung dieselben haben. */
 export const satzLauf = (s: Satzpruefung, jetzt: number): Lauf =>
-  ({ fragen: s.fragen.map((f) => instanziiere(f)), antworten: {}, markiert: {}, idx: 0, dauerMin: AP1_MINUTEN, startTs: jetzt, punkte: s.punkte });
+  ({ fragen: s.fragen.map((f) => instanziiere(f)), antworten: {}, markiert: {}, idx: 0, dauerMin: AP1_MINUTEN, startTs: jetzt, punkte: s.punkte, satz: s.name });

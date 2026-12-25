@@ -345,16 +345,16 @@ describe("Tabellen auf Modulebene (frisch geladen)", () => {
     const g = await frisch();
     const ist = Object.entries(g.GENERATOREN).map(([k, e]) => [k, e.name, e.modul, e.thema, e.ap2 ?? false, e.stufe]);
     expect(ist).toEqual([
-      ["uebertragung", "Übertragungszeit", "M03", "Datenübertragung & Übertragungszeit", false, 3],
+      ["uebertragung", "Übertragungszeit", "M03", "Berechnungen: Daten & Übertragung", false, 3],
       ["subnetting", "Subnetting", "M04", "Subnetting", false, 3],
-      ["zahlensysteme", "Zahlensysteme", "M03", "Zahlensysteme", false, 2],
+      ["zahlensysteme", "Zahlensysteme", "M03", "Datenmengen & Präfixe", false, 2],
       ["datenmengen", "Datenmengen (GiB/GB, Bit/Byte)", "M03", "Datenmengen & Präfixe", false, 2],
       ["raid", "RAID-Kapazität (AP2-Zusatz)", "M03", "RAID", true, 3],
       ["netzplan", "Netzplan", "M01", "Netzplantechnik", false, 3],
       ["raidk3", "RAID 0/1/5/6/10/0+1 (AP2-Zusatz)", "M03", "RAID", true, 3],
       ["usv", "USV-Dimensionierung (AP2-Zusatz)", "M03", "USV", true, 3],
-      ["dhcpbereich", "DHCP-Bereich /24", "M04", "DHCP", false, 3],
-      ["netzteil", "Netzteil-Dimensionierung", "M03", "Netzteil", false, 3],
+      ["dhcpbereich", "DHCP-Bereich /24", "M04", "DHCP & Netzwerkdienste", false, 3],
+      ["netzteil", "Netzteil-Dimensionierung", "M03", "Berechnungen: Energie", false, 3],
     ]);
     const art: Record<string, string> = {
       uebertragung: "generator", subnetting: "generator", zahlensysteme: "generator", datenmengen: "generator",

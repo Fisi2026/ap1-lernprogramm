@@ -69,7 +69,14 @@ interface SimEintrag {
   zeitSek?: unknown;
   /** S1: Es fehlen noch Bewertungen des Lerners. Der Eintrag zaehlt weder im Verlauf noch in der Schaetzung (`istBestaetigt`). */
   vorlaeufig?: unknown;
+  /** S4: der Name der festen Uebungspruefung (`uebungssatz.ts`). Fehlt bei gezogenen Pruefungen und bei Eintraegen bis v2.15.0. */
+  satz?: unknown;
 }
+
+/** S4 (Nutzer-Entscheid 25.12.2026 Nr. 11): Wer dieselbe Uebungspruefung noch einmal schreibt, kennt die Fragen. In die Schaetzung geht nur
+    der erste Durchgang, auch wenn er leer oder nicht fertig bewertet ist: Die Loesungen standen danach da. */
+export const ersteDurchgaenge = <E extends { satz?: unknown }>(historie: readonly E[]): E[] =>
+  historie.filter((e, i) => typeof e.satz !== "string" || historie.findIndex((x) => x.satz === e.satz) === i);
 
 /** S1 (Nutzer-Entscheid 25.12.2026): In Verlauf und Schaetzung geht nur ein fertig bewertetes Ergebnis. Eintraege von frueher tragen
     kein Feld und zaehlen weiter. */

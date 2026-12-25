@@ -525,18 +525,20 @@ export function genNetzteil(rng?: Zufall): Generatoraufgabe {
         die RAID-Kapazitaet verlangt die Wahl der richtigen Formel (3).
    ⚠️ Wer eine Generator-Art ergaenzt, setzt `stufe` mit – `test_rechnen` haelt das fest. */
 export interface GeneratorEintrag { name: string; modul: string; thema: string; ap2?: boolean; stufe: number; fn: (rng?: Zufall) => Generatoraufgabe }
+/* S4 (Nutzer-Entscheid 25.12.2026 Nr. 11): Die AP1-Arten tragen das Thema der passenden Pool-Fragen, sonst zaehlt ihre Antwort in
+   keinem Pruefungsgebiet. Die Namen von vorher stehen in `THEMA_FRUEHER` (`tabellen/gebiete.ts`). */
 export const GENERATOREN: Record<string, GeneratorEintrag> = {
-  uebertragung: { name: "Übertragungszeit", modul: "M03", thema: "Datenübertragung & Übertragungszeit", stufe: 3, fn: function (rng) { return genUebertragung(rng); } },
+  uebertragung: { name: "Übertragungszeit", modul: "M03", thema: "Berechnungen: Daten & Übertragung", stufe: 3, fn: function (rng) { return genUebertragung(rng); } },
   subnetting: { name: "Subnetting", modul: "M04", thema: "Subnetting", stufe: 3, fn: function (rng) { return genSubnetting(rng); } },
-  zahlensysteme: { name: "Zahlensysteme", modul: "M03", thema: "Zahlensysteme", stufe: 2, fn: function (rng) { return genZahlensysteme(rng); } },
+  zahlensysteme: { name: "Zahlensysteme", modul: "M03", thema: "Datenmengen & Präfixe", stufe: 2, fn: function (rng) { return genZahlensysteme(rng); } },
   datenmengen: { name: "Datenmengen (GiB/GB, Bit/Byte)", modul: "M03", thema: "Datenmengen & Präfixe", stufe: 2, fn: function (rng) { return genDatenmengen(rng); } },
   raid: { name: "RAID-Kapazität (AP2-Zusatz)", modul: "M03", thema: "RAID", ap2: true, stufe: 3, fn: function (rng) { return genRaid(rng); } },
   netzplan: { name: "Netzplan", modul: "M01", thema: "Netzplantechnik", stufe: 3, fn: function (rng) { return genNetzplan(rng); } },
   /* K3 (24.11.2026) – nicht in logik.js; Reihenfolge und Liste haelt K3_ARTEN fest. */
   raidk3: { name: "RAID 0/1/5/6/10/0+1 (AP2-Zusatz)", modul: "M03", thema: "RAID", ap2: true, stufe: 3, fn: function (rng) { return genRaidK3(rng); } },
   usv: { name: "USV-Dimensionierung (AP2-Zusatz)", modul: "M03", thema: "USV", ap2: true, stufe: 3, fn: function (rng) { return genUsv(rng); } },
-  dhcpbereich: { name: "DHCP-Bereich /24", modul: "M04", thema: "DHCP", stufe: 3, fn: function (rng) { return genDhcpBereich(rng); } },
-  netzteil: { name: "Netzteil-Dimensionierung", modul: "M03", thema: "Netzteil", stufe: 3, fn: function (rng) { return genNetzteil(rng); } }
+  dhcpbereich: { name: "DHCP-Bereich /24", modul: "M04", thema: "DHCP & Netzwerkdienste", stufe: 3, fn: function (rng) { return genDhcpBereich(rng); } },
+  netzteil: { name: "Netzteil-Dimensionierung", modul: "M03", thema: "Berechnungen: Energie", stufe: 3, fn: function (rng) { return genNetzteil(rng); } }
 };
 /** Die Arten, die es nur in der neuen App gibt (nicht in `referenz/logik.js`). */
 export const K3_ARTEN = ["raidk3", "usv", "dhcpbereich", "netzteil"];

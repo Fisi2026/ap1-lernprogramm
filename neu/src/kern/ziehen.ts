@@ -33,7 +33,7 @@ import type { Lernstand } from "./stand";
 import { jsonKopie } from "./kopie.ts";
 import type { Frage } from "@/daten/typen";
 import { kandidaten, kandidatenMitTypWechsel, pruefformTeil, typVon } from "./auswahl";
-import { deckPick, gewichteFrage } from "./lernen.ts";
+import { deckPick, gewichteFrage, themaZaehler } from "./lernen.ts";
 import { pick } from "./zufall.ts";
 import { istGekonnt } from "./gekonnt.ts";
 import { teilAus, type Teil } from "./wichtigkeit.ts";
@@ -124,10 +124,7 @@ export function gewichtsKontext(stand: Lernstand, letzteThemen: string[]): Gewic
     relevanzAn: stand.relevanzGewichtung,
     teil: teilAus(stand.uebenAP),
     adaptivAktiv: anzahlBeantwortet(stand) > CONFIG.gate,
-    themaStat: (f) =>
-      stand.statistik[
-        "T:" + f.modul + ":" + f.thema
-      ] ?? null,
+    themaStat: (f) => themaZaehler(stand.statistik, f.modul, f.thema),
     letzteThemen,
   };
 }

@@ -14,7 +14,7 @@
    `gebiete` („noch nichts geuebt“, kein Balken auf 0); `gesamt.score` ist dann `null`.
    ============================================================================ */
 import { istBestaetigt, type Lernstand } from "./stand.ts";
-import { ampelFuer, dayKey } from "./lernen.ts";
+import { ampelFuer, dayKey, themaZaehler } from "./lernen.ts";
 import { THEMA_GEBIET } from "./tabellen/gebiete.ts";
 
 export const MIN_ANTWORTEN = 3;
@@ -32,7 +32,7 @@ export interface BereitschaftTeil {
 
 /** Quote (0..100) und Antwortzahl eines Themas: Fenster aus `themaVerlauf`, sonst Zaehler der Statistik. */
 export function themaQuote(stand: Pick<Lernstand, "statistik" | "themaVerlauf">, modul: string, thema: string): { quote: number; n: number } | null {
-  const e = stand.statistik?.["T:" + modul + ":" + thema];
+  const e = themaZaehler(stand.statistik, modul, thema);
   const gesamt = e?.gesamt ?? 0;
   const v = stand.themaVerlauf?.[modul + "|" + thema];
   if (Array.isArray(v) && v.length >= MIN_ANTWORTEN) {

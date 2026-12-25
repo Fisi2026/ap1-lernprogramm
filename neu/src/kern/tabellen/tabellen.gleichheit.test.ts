@@ -66,7 +66,8 @@ function ohneK2(n: string, w: unknown): unknown {
     .map(([k, v]) => [k, geaendert && k in geaendert ? geaendert[k]![0] : v]));
 }
 
-const ALLE = Object.entries(MODULE).flatMap(([m, mod]) => Object.keys(mod).map((n) => [m, n, mod[n]] as const));
+const ALLE = Object.entries(MODULE).flatMap(([m, mod]) => Object.keys(mod).map((n) => [m, n, mod[n]] as const))
+  .filter(([, n]) => n !== "THEMA_FRUEHER");   // S4 (25.12.2026): neu, die alte App kennt es nicht; eigener Test unten
 
 function nichtLeer(w: unknown): boolean {
   if (Array.isArray(w)) return w.length > 0;
@@ -77,6 +78,14 @@ function nichtLeer(w: unknown): boolean {
 
 it("die Exportmenge ist genau die gepruefte Liste (23)", () => {
   expect(ALLE.map(([m, n]) => m + "." + n).sort()).toEqual([...LISTE].sort());
+});
+
+it("S4: THEMA_FRUEHER fuehrt von Namen ohne Gebiet auf Themen mit Gebiet", () => {
+  expect(Object.keys(gebiete.THEMA_FRUEHER)).toHaveLength(4);
+  for (const [alt, neu] of Object.entries(gebiete.THEMA_FRUEHER)) {
+    expect([alt in gebiete.THEMA_GEBIET, neu in gebiete.THEMA_GEBIET], alt).toEqual([false, true]);
+    expect(neu.slice(0, 3)).toBe(alt.slice(0, 3));
+  }
 });
 
 describe.each(QUELLEN)("gleich %s", (_name, L) => {

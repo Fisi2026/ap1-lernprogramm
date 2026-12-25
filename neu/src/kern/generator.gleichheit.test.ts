@@ -92,6 +92,8 @@ describe("Dieselben Arten kommen in Frage", () => {
      die eingefrorene alte App fuehrt es als AP2 (ap2: true, Gebiet B2). Erwartet wird darum die alte Menge, nur mit
      subnetting nach neuer Regel: unter „nur AP1“ dabei, unter „nur AP2“ nicht. */
   const nachKatalog = (a: string[], stand: Lernstand): string[] => {
+    /* S4 (Nutzer-Entscheid 25.12.2026 Nr. 11): uebertragung und zahlensysteme haben jetzt ein Gebiet (A2) und kommen mit ihm. */
+    if (stand.gebiete?.includes("A2")) return [...a, "uebertragung", "zahlensysteme"].sort();
     const ohne = a.filter((x) => x !== "subnetting");
     if (stand.uebenAP === "ap2") return ohne;
     if (stand.uebenAP === "ap1" && !(stand.gebiete?.length || stand.themen?.length)) return [...ohne, "subnetting"].sort();
@@ -104,10 +106,15 @@ describe("Dieselben Arten kommen in Frage", () => {
     ["Gebiet A2 — datenmengen traegt es", { ...leererStand(), gebiete: [gebietVon(G.datenmengen.modul, G.datenmengen.thema)] } as Lernstand, "voll"],
     ["Feinthema von subnetting (Gebiet seit 17.12.2026 A3, alte App B2)", { ...leererStand(), uebenAP: "beide", themen: [G.subnetting.modul + "|" + G.subnetting.thema] } as Lernstand, "voll"],
     ["Feinthema von raid", { ...leererStand(), uebenAP: "beide", themen: [G.raid.modul + "|" + G.raid.thema] } as Lernstand, "voll"],
-    ["Feinthema von uebertragung (ohne Gebiet!)", { ...leererStand(), themen: [G.uebertragung.modul + "|" + G.uebertragung.thema] } as Lernstand, "voll"],
     ["raid ist AP2 — mit AP1-Filter bleibt nichts", { ...leererStand(), uebenAP: "ap1", themen: [G.raid.modul + "|" + G.raid.thema] } as Lernstand, "leer"],
     ["Auswahl, die keine Art trifft", { ...leererStand(), themen: ["M99|gibt es nicht"] } as Lernstand, "leer"],
   ];
+
+  it("S4: das Feinthema der Pool-Fragen bringt die Uebertragungszeit mit, der alte Name gar nichts mehr", () => {
+    const mit = (thema: string) => arten({ ...leererStand(), themen: [thema] });
+    expect(mit("M03|Berechnungen: Daten & Übertragung")).toEqual(["uebertragung"]);
+    expect(mit("M03|" + G.uebertragung.thema)).toEqual([]);
+  });
 
   it.each(STAENDE)("%s", (name, stand, erwartung) => {
     setzeStand(stand);
@@ -122,7 +129,7 @@ describe("Dieselben Arten kommen in Frage", () => {
     }
   });
 
-  it("vier von sechs Arten haben KEIN Gebiet — festgehalten, damit es nicht ueberrascht", () => {
+  it("vier von sechs Arten haben in der ALTEN App KEIN Gebiet (seit S4 hier nur noch raid und netzplan) — festgehalten, damit es nicht ueberrascht", () => {
     const ohne = Object.keys(G).filter((a) => !gebietVon(G[a].modul, G[a].thema));
     expect(ohne.sort()).toEqual(["netzplan", "raid", "uebertragung", "zahlensysteme"]);
   });

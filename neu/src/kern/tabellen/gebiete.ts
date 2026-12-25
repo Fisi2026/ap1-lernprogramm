@@ -111,6 +111,15 @@ export const GEBIETE: Array<[string, string, string]> = [
   ["M9", "Klausurvorbereitung", "M09"]
 ];
 
+/** S4 (Nutzer-Entscheid 25.12.2026 Nr. 11): So hiessen die Themen von vier Zufallsaufgaben bis v2.15.0. Alte Lernstaende tragen die
+    Zaehler noch unter diesen Namen; gelesen werden sie beim heutigen Thema mit (`themaZaehler` in `lernen.ts`), geschrieben nie mehr. */
+export const THEMA_FRUEHER: Record<string, string> = {
+  "M03|Datenübertragung & Übertragungszeit": "M03|Berechnungen: Daten & Übertragung",
+  "M03|Zahlensysteme": "M03|Datenmengen & Präfixe",
+  "M03|Netzteil": "M03|Berechnungen: Energie",
+  "M04|DHCP": "M04|DHCP & Netzwerkdienste",
+};
+
 export const THEMA_GEBIET: Record<string, string> = {
   "M01|Machbarkeit & Kalkulation":"A1","M01|SMART-Ziele":"A1","M01|Projektmerkmale & Meilensteine":"A1","M01|Scrum & Wasserfall":"A1","M01|Risiko & Stakeholder":"A1","M01|Teambildung & Reflexion":"A1","M01|Gantt & PSP":"A5","M01|Netzplan & Puffer":"A5","M01|Ticketsystem & Support-Level":"A5","M01|KI im Störungsmanagement":"A5",
   "M02|Bedarfsanalyse & Marktforschung":"A1","M02|Kommunikationsmodelle":"A1","M02|Marktformen & Marktsituation":"A1","M02|Nutzwertanalyse":"A1","M02|Vertriebsformen":"A1","M02|Englische Fachtexte":"A1","M02|Präsentation & Quellen":"A4","M02|Bezugskalkulation & Skonto":"A2",

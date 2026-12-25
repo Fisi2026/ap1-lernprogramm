@@ -10,7 +10,7 @@
    eines Themas (`themenPunkte`).
    ⛔ Diese Datei veraendert keinen Lernstand. Importe relativ mit Endung `.ts` (E49).
    ============================================================================ */
-import { istBestaetigt, type Lernstand } from "./stand.ts";
+import { ersteDurchgaenge, istBestaetigt, type Lernstand } from "./stand.ts";
 import { MIN_ANTWORTEN, themaQuote } from "./bereitschaft.ts";
 import type { Frage } from "@/daten/typen";
 import { uebenPasst } from "./auswahl.ts";
@@ -283,7 +283,7 @@ export function abdeckung(themen: readonly PlanThema[]): number {
 /** Geschaetzte AP1-Punkte als 80-%-Spanne.
     1. Je Thema die Quote, bei wenigen Antworten zum eigenen Durchschnitt hingezogen (zwei gedachte Antworten).
        Ein Thema ohne Antwort zaehlt mit dem halben Durchschnitt und entsprechend grosser Unsicherheit.
-    2. Die letzten Simulationen (hoechstens drei, hoechstens 30 Tage alt, keine mit 0 % – die ist leer abgegeben –, keine ohne abgeschlossene Bewertung) sind eine zweite, genauere Messung; beide
+    2. Die letzten Simulationen (hoechstens drei, hoechstens 30 Tage alt, keine mit 0 % – die ist leer abgegeben –, keine ohne abgeschlossene Bewertung, keine wiederholte Uebungspruefung) sind eine zweite, genauere Messung; beide
        werden nach ihrer Genauigkeit gemittelt.
     3. Dazu kommt, dass eine einzelne Pruefung schwankt und nicht die Simulation ist. */
 export function geschaetztePunkte(stand: Lernstand, themen: readonly PlanThema[], jetzt: number): Schaetzung {
@@ -306,7 +306,7 @@ export function geschaetztePunkte(stand: Lernstand, themen: readonly PlanThema[]
   varianz += UNSICHER_UEBEN ** 2;
   const schwankung = (m: number) => 100 * 100 * m * (1 - m) / AUFGABEN;
 
-  const sims = stand.simHistorie
+  const sims = ersteDurchgaenge(stand.simHistorie)
     .filter((e) => { const a = simAlter(e.datum, jetzt); return a !== null && a <= SIM_HOECHSTENS_TAGE && e.prozent > 0 && istBestaetigt(e); })
     .slice(-SIM_ANZAHL).map((e) => Math.min(100, e.prozent));
   if (sims.length) {

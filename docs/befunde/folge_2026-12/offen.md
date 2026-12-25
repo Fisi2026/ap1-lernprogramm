@@ -10,3 +10,5 @@
 - S3, Randfall: Trägt der Lerner in alle Felder mit Formel dieselbe Zahl ein, gilt das als geraten. Bei Minimum- und Maximum-Aufgaben (M04-944, M04-945) kann das selten einen echten Folgefehler treffen.
 - U1, Annahme: Geübte Fallaufgaben zählen für das Tagesziel, nicht für Bereitschaft und Schätzung. Sie sollen die Zahlen je Thema nicht verschieben.
 - U1: Stern, Notiz und Melden fehlen bei Fallaufgaben, weil sie an Fragen aus der Sammlung hängen. Empfehlung: Melden später ergänzen. Nicht gebaut.
+- S4, Annahme: Zufallsaufgaben zu Zahlensystemen zählen bei „Datenmengen & Präfixe“ (A2), weil der Pool kein eigenes Thema Zahlensysteme hat.
+- S4, Grenze: Ab drei beantworteten Pool-Fragen in einem Thema kommt die Quote der Bereitschaft nur aus diesen; Zufallsaufgaben erhöhen dann nur die Antwortzahl (bei Subnetting schon immer so). Sollen sie auch dort in die Quote? Nicht geändert.

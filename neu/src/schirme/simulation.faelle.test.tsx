@@ -284,5 +284,8 @@ describe("Offene Aufgaben (Selbstbewertung)", () => {
     expect(klappe.textContent).toMatch(/^falsch/);
     const deck = (JSON.parse(localStorage.getItem(LS_SCHLUESSEL)!) as { fehlerDeck: object }).fehlerDeck;
     expect(Object.keys(deck).length).toBe(1);
+    /* S4 (Nutzer-Entscheid 25.12.2026 Nr. 11): war das ein Fehlklick, ist die Karte nach „Wusste ich“ wieder weg. */
+    await n.click(screen.getByRole("button", { name: /^Wusste ich$/ }));
+    expect((JSON.parse(localStorage.getItem(LS_SCHLUESSEL)!) as { fehlerDeck: object }).fehlerDeck).toEqual({});
   });
 });

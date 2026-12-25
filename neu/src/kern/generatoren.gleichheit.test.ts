@@ -209,6 +209,9 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
       const { fn: _a, ...meta } = e; const { fn: _b, ...metaAlt } = alt;
       /* Runde 426 (Nutzer-Entscheid 17.12.2026 „nach aktuellem Katalog“): subnetting ist AP1 – die alte App fuehrt ap2: true. */
       if (art === "subnetting") { expect(metaAlt.ap2, art).toBe(true); expect(meta.ap2, art).toBeUndefined(); delete metaAlt.ap2; }
+      /* S4 (Nutzer-Entscheid 25.12.2026 Nr. 11): zwei alte Arten tragen jetzt das Thema der Pool-Fragen. */
+      const neuesThema = { uebertragung: ["Datenübertragung & Übertragungszeit", "Berechnungen: Daten & Übertragung"], zahlensysteme: ["Zahlensysteme", "Datenmengen & Präfixe"] }[art];
+      if (neuesThema) { expect([metaAlt.thema, meta.thema], art).toEqual(neuesThema); metaAlt.thema = meta.thema; }
       expect(meta, art).toEqual(metaAlt);
       for (let s = 1; s <= 50; s++) vergleiche(e.fn(seed(s)), (alt.fn as Fn)(seed(s)), art + "#" + s);
     }

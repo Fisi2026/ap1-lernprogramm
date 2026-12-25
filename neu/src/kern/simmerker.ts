@@ -41,6 +41,7 @@ function liesKopie(sp: Ablage | null): Lauf | null {
     return {
       fragen: karten, antworten: { ...roh.antworten }, markiert: tabelleVon(roh.markiert, istWahrheit),
       idx: roh.idx, dauerMin: roh.dauerMin, startTs: roh.startTs, punkte,
+      ...(istText(roh.satz) && { satz: roh.satz }),
     };
   } catch {
     return null;
