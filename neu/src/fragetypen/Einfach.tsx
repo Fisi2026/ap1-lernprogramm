@@ -146,9 +146,9 @@ export function Szenario2({ frage, antwort, aufAntwort, gesperrt, teilpunkte }: 
       {block("s1", s1, "Schritt 1")}
       {/* Ein Element mit wechselndem Text, damit das Vorleseprogramm das Erscheinen ansagt. */}
       {s2 && !gesperrt && (
-        <FieldDescription role="status" className={cn(zeige2 && "sr-only")}>
+        <output className={zeige2 ? "sr-only" : "block text-sm text-muted-foreground"}>
           {zeige2 ? "Schritt 2 ist eingeblendet." : "Schritt 2 erscheint, sobald du in Schritt 1 gewählt hast."}
-        </FieldDescription>
+        </output>
       )}
       {zeige2 && block("s2", s2, "Schritt 2")}
       {/* ⚠️ gradeSzenario2 wertet nur als richtig, wenn BEIDE Schritte stimmen.

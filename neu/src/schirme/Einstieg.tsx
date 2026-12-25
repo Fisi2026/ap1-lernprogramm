@@ -45,8 +45,8 @@ type Bestand = ReturnType<typeof uebenBestand>;
 
 type Runde = { art: "kurz" | "plan"; karten: RundenKarte[] };
 
-export function Einstieg({ lernstand, starte, zurSimulation, jetzt = Date.now }: {
-  lernstand: StandHaken; starte: () => void; zurSimulation: () => void; jetzt?: () => number;
+export function Einstieg({ lernstand, starte, zurSimulation, zuFaellen, jetzt = Date.now }: {
+  lernstand: StandHaken; starte: () => void; zurSimulation: () => void; zuFaellen?: () => void; jetzt?: () => number;
 }) {
   const { stand, aendere } = lernstand;
   const [a, setA] = useState<Auswahl>(() => auswahlAus(stand));
@@ -94,6 +94,7 @@ export function Einstieg({ lernstand, starte, zurSimulation, jetzt = Date.now }:
       }).karten })} />
       <Lernplan stand={stand} nurAp2={a.teil === "ap2"} jetzt={planZeit} zurSimulation={zurSimulation}
                 starte={(karten) => setRunde({ art: "plan", karten })} />
+      {zuFaellen && a.teil !== "ap2" && <Fallhinweis los={zuFaellen} />}
       <Teilwahl a={a} setA={setA} />
 
       <Card className="gap-4 p-5">
@@ -176,6 +177,16 @@ function Kurzuebung({ moeglich, los }: { moeglich: boolean; los: () => void }) {
     <Card className="flex-row flex-wrap items-center gap-3 p-4" data-teil="kurzuebung">
       <p className="min-w-0 flex-1 basis-64 text-[0.875rem]"><strong>Wenig Zeit?</strong> Ein paar kurze Fragen quer durch den Prüfungsteil.</p>
       <Button type="button" size="sm" variant="outline" disabled={!moeglich} onClick={los}>Kurzübung (5 Minuten)</Button>
+    </Card>
+  );
+}
+
+/** U1: Fallaufgaben gab es vorher nur in der Prüfungssimulation. Nur AP1, darum fehlt die Zeile bei AP2. */
+function Fallhinweis({ los }: { los: () => void }) {
+  return (
+    <Card className="flex-row flex-wrap items-center gap-3 p-4" data-teil="faelle">
+      <p className="min-w-0 flex-1 basis-64 text-[0.875rem]"><strong>Wie in der Prüfung:</strong> Eine Ausgangslage, mehrere Teile dazu.</p>
+      <Button type="button" size="sm" variant="outline" onClick={los}>Fallaufgabe üben</Button>
     </Card>
   );
 }

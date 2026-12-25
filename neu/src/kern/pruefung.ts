@@ -132,16 +132,9 @@ function alsSimFrage(o: Record<string, unknown>, id: string): SimFrage | null {
   return typeof typ === "string" ? { ...o, id, typ } : null;
 }
 
-/* Eine Fallaufgabe fuer die Simulation aufbereiten — ihre Teilaufgaben werden zu eigenen
-   Fragen mit Szenario-Anzeige. Gibt null, wenn keine taugt. */
-export function fallFuerSim(
-  faelle: readonly SimFall[] | null | undefined, vermeide: Record<string, unknown>, rng?: Zufall,
-): { id: string | undefined; teile: SimFrage[] } | null {
-  const liste: readonly SimFall[] = Array.isArray(faelle) ? faelle : [];   // der Gleichheitstest reicht auch "x" herein
-  if (!liste.length) return null;
-  const frisch = liste.filter((fall) => !vermeide["FALL:" + fall.id]);
-  const fall = pick(frisch.length ? frisch : liste, rng)!;
-  const teile = (fall.teilaufgaben ?? []).map((q, i) => {
+/** Die Karten eines Falls, für Simulation und Üben (U1) dieselben. */
+export function fallTeile(fall: SimFall): SimFrage[] {
+  return (fall.teilaufgaben ?? []).map((q, i) => {
     const o: Record<string, unknown> = {};
     Object.keys(q).forEach((k) => { o[k] = q[k]; });
     const id = (fall.id || "FALL") + "-t" + i;
@@ -152,6 +145,18 @@ export function fallFuerSim(
     o.fallTitel = fall.titel; o.fallSzenario = fall.szenario;
     return alsSimFrage(o, id);
   }).filter((f): f is SimFrage => f !== null && simBewertbar(f));
+}
+
+/* Eine Fallaufgabe fuer die Simulation aufbereiten — ihre Teilaufgaben werden zu eigenen
+   Fragen mit Szenario-Anzeige. Gibt null, wenn keine taugt. */
+export function fallFuerSim(
+  faelle: readonly SimFall[] | null | undefined, vermeide: Record<string, unknown>, rng?: Zufall,
+): { id: string | undefined; teile: SimFrage[] } | null {
+  const liste: readonly SimFall[] = Array.isArray(faelle) ? faelle : [];   // der Gleichheitstest reicht auch "x" herein
+  if (!liste.length) return null;
+  const frisch = liste.filter((fall) => !vermeide["FALL:" + fall.id]);
+  const fall = pick(frisch.length ? frisch : liste, rng)!;
+  const teile = fallTeile(fall);
   return teile.length ? { id: fall.id, teile } : null;
 }
 

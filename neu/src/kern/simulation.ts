@@ -65,6 +65,16 @@ export interface Pruefung {
   benutzt: string[];
 }
 
+/** U1: Ein einzeln geübter Fall ist in der Prüfung nicht mehr neu. Zuerst Fälle, die weder geübt noch zuletzt in einer
+    Simulation dran waren, dann nicht zuletzt gezogene, dann nicht geübte, sonst alle. */
+export function faelleFuerSim(stand: Lernstand, faelle: readonly Fall[]): readonly Fall[] {
+  const gezogen = new Set(stand.simUsedIds);
+  const geuebt = Object.keys(stand.fallTeile);
+  const frisch = (f: Fall) => !gezogen.has("FALL:" + f.id);
+  const neu = (f: Fall) => !geuebt.some((k) => k.startsWith(f.id + "-t"));
+  return [faelle.filter((f) => frisch(f) && neu(f)), faelle.filter(frisch), faelle.filter(neu)].find((l) => l.length > 0) ?? faelle;
+}
+
 /** Baut eine Pruefung. Der Bestand und das Gedaechtnis kommen von aussen. */
 export function bauePruefung(
   stand: Lernstand,
@@ -75,7 +85,7 @@ export function bauePruefung(
 ): Pruefung {
   const p = baueAP1Pruefung<Frage>({
     pool: alle,
-    faelle,
+    faelle: faelleFuerSim(stand, faelle),
     benutzt: stand.simUsedIds || [],
     anzahl,
     punkte,

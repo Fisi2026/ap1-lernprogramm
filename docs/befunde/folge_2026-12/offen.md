@@ -8,3 +8,5 @@
 - S7: Nach dem Erscheinen von Schritt 2 lässt sich Schritt 1 noch ändern; wer Schritt 2 liest und zurückgeht, hat den Hinweis also weiterhin. Ein Sperren von Schritt 1 würde Fehlklicks und die Bedienung mit Pfeiltasten bestrafen. Nicht gebaut.
 - S3, Anzeige: In der Auswertung der Simulation bleibt eine Zelle rot, auch wenn sie als Folgefehler Punkte bekommt (beim Rechenassistenten schon länger so). Empfehlung: „richtig weitergerechnet“ dazuschreiben. Nicht gebaut.
 - S3, Randfall: Trägt der Lerner in alle Felder mit Formel dieselbe Zahl ein, gilt das als geraten. Bei Minimum- und Maximum-Aufgaben (M04-944, M04-945) kann das selten einen echten Folgefehler treffen.
+- U1, Annahme: Geübte Fallaufgaben zählen für das Tagesziel, nicht für Bereitschaft und Schätzung. Sie sollen die Zahlen je Thema nicht verschieben.
+- U1: Stern, Notiz und Melden fehlen bei Fallaufgaben, weil sie an Fragen aus der Sammlung hängen. Empfehlung: Melden später ergänzen. Nicht gebaut.

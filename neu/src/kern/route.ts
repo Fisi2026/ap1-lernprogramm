@@ -15,7 +15,7 @@
    ============================================================================ */
 
 export const BEREICHE = [
-  "start", "ueben", "unterricht", "serie", "fd", "markiert", "sim",
+  "start", "ueben", "unterricht", "serie", "fd", "markiert", "faelle", "sim",
   "gen", "netzplan", "gantt",
   "suche", "glossar", "spickzettel", "kurz", "kurs", "stat",
   "einst", "meldungen", "frage",

@@ -32,6 +32,7 @@ main
       button "Üben: 3 Fragen zu Lizenzen & Urheberrecht (M04)"
   button "Noch einen Schritt zeigen"
   status
+  button "Fallaufgabe üben"
   heading "1. Welcher Prüfungsteil?" [Ebene 2]
   group "Prüfungsteil"
     button "AP1" [pressed=true]

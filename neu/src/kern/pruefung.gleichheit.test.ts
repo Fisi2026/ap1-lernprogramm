@@ -43,10 +43,10 @@ type Lx = Record<string, Fn>;
 const QUELLEN: Array<[string, Lx]> = [
   ["referenz/logik.js", req(altQuelle(WURZEL, "logik.js")) as Lx],
 ];
-const NAMEN = ["wuerfelPunkte", "note", "metaFuer", "aufgabeVon", "simBewertbar", "fallFuerSim", "istFallTeil",
+const NAMEN = ["wuerfelPunkte", "note", "metaFuer", "aufgabeVon", "simBewertbar", "fallFuerSim", "istFallTeil", "fallTeile",
   "baueAP1Pruefung", "simErgebnis", "aufgabenPunkte", "nachThema", "themenPunkte"];
-/* Nur noch die Namen, die es in `L` gibt (aufgabenPunkte ist neu in A130 Teil C, nachThema in GW1, themenPunkte in LP1). */
-const NAMEN_IN_L = NAMEN.filter((n) => n !== "aufgabenPunkte" && n !== "nachThema" && n !== "themenPunkte");
+/* Nur noch die Namen, die es in `L` gibt (aufgabenPunkte ist neu in A130 Teil C, nachThema in GW1, themenPunkte in LP1, fallTeile in U1 aus fallFuerSim gezogen). */
+const NAMEN_IN_L = NAMEN.filter((n) => n !== "aufgabenPunkte" && n !== "nachThema" && n !== "themenPunkte" && n !== "fallTeile");
 
 /* A130 C: was `L` als simBewertbar kennt – darauf wird verglichen (siehe Kopf, Abweichung 1). */
 const LS = QUELLEN[0]![1];

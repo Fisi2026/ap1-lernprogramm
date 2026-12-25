@@ -14,3 +14,6 @@ Zeit	Paket	ID	Art	Feld	vorher	nachher	Grund	Beleg
 2026-12-25T13:06Z	S3	M04-901	bewertung	folgeformeln	kein Feld, jede Folgezelle falsch	8 Formeln, Folgefehler kostet nur einmal	Nutzer-Entscheid 25.12.2026 Nr. 3	funde/S3.md
 2026-12-25T13:06Z	S3	M04-947	bewertung	folgeformeln	kein Feld, jede Folgezelle falsch	7 Formeln, Folgefehler kostet nur einmal	Nutzer-Entscheid 25.12.2026 Nr. 3	funde/S3.md
 2026-12-25T13:06Z	S3	kalkulation, trace	regel	Teilpunkte in der Simulation	je Zelle nur gegen die Lösung	auch gegen den Folgewert aus den eigenen Zahlen, wenn die Frage folgeformeln trägt	Nutzer-Entscheid 25.12.2026 Nr. 3	funde/S3.md
+2026-12-25T13:18Z	U1	Startseite	app	Fallaufgaben	nur in der Prüfungssimulation	einzeln übbar, eigener Bereich #faelle	Nutzer-Entscheid 13	funde/U1.md
+2026-12-25T13:18Z	U1	Simulation	app	Wahl des Falls	zufällig, zuletzt gezogene zuletzt	ungeübte Fälle zuerst	Nutzer-Entscheid 13	funde/U1.md
+2026-12-25T13:18Z	U1	Lernstand	app	Fassung	5	6, neues Feld fallTeile	Nutzer-Entscheid 13	funde/U1.md

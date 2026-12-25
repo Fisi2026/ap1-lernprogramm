@@ -31,7 +31,7 @@ export const DEFEKT_SCHLUESSEL = "fisi_ap1_stand_defekt";
 export const ALT_SCHLUESSEL = "ap1v2_state";
 
 /** Die Fassung des Schemas. Jede Erhoehung braucht einen Schritt in MIGRATIONEN. */
-export const STAND_VERSION = 5;
+export const STAND_VERSION = 6;
 
 const VORGABE = {
   tagesziel: 20,
@@ -98,6 +98,8 @@ export interface Lernstand {
   geprueft: Record<string, number>;
   /** A130 R4 (ZI V8): Generator-Art -> Treffer in Folge (`GEN:<art>` hat nur richtig/gesamt). Seit Fassung 4. */
   genSerie: Record<string, number>;
+  /** U1: Teil einer Fallaufgabe (`FALL-03-t1`) -> letztes Ergebnis beim Üben, 1 = richtig. Seit Fassung 6. */
+  fallTeile: Record<string, 0 | 1>;
   markiert: Record<string, unknown>;
   meldungen: Record<string, unknown>;
   /** „Kann ich schon“ (Nutzer-Wunsch 25.11.2026, kern/gekonnt.ts): Pool-Kennung -> Zeitpunkt in ms.
@@ -147,7 +149,7 @@ export function leererStand(): Lernstand {
     seenUnterricht: {},
     fehlerDeck: {}, notizen: {}, statistik: {}, dailyCounts: {},
     simHistorie: [],
-    themaLevel: {}, themaTrack: {}, themaVerlauf: {}, geprueft: {}, genSerie: {},
+    themaLevel: {}, themaTrack: {}, themaVerlauf: {}, geprueft: {}, genSerie: {}, fallTeile: {},
     markiert: {}, meldungen: {}, gekonnt: {},
     uebenZaehler: 0, level: 1,
     levelModus: "auto",
@@ -176,7 +178,7 @@ export const SCHEMA: Record<keyof Lernstand, Art> = {
   seen: "objekt", lastShown: "liste", antworten: "liste", seenUnterricht: "objekt",
   fehlerDeck: "objekt", notizen: "objekt", statistik: "objekt", dailyCounts: "objekt",
   simHistorie: "liste", themaLevel: "objekt", themaTrack: "objekt", themaVerlauf: "objekt", geprueft: "objekt",
-  genSerie: "objekt", markiert: "objekt",
+  genSerie: "objekt", fallTeile: "objekt", markiert: "objekt",
   meldungen: "objekt", gekonnt: "objekt", uebenZaehler: "zahl", level: "zahl",
   levelModus: "text", module: "liste", tagesziel: "zahl", pruefungsdatum: "text",
   theme: "textOderNull", simAnzahl: "zahl", simUsedIds: "liste", serieDone: "text",
@@ -236,6 +238,7 @@ export const INHALT: Partial<Record<keyof Lernstand, Inhaltsregel>> = {
   themaVerlauf: (v) => Array.isArray(v) && v.every((b) => b === 0 || b === 1),
   geprueft: istEndlich,
   genSerie: istZaehler,
+  fallTeile: (v) => v === 0 || v === 1,
   simHistorie: (v) => istObjekt(v) && istEndlich(v.prozent),
   gekonnt: istEndlich,
 };
@@ -271,7 +274,8 @@ export type Migration = (s: Record<string, unknown>) => Record<string, unknown>;
     3 -> 4 (A130, E096 F3/F4/F8): `themaVerlauf`, `geprueft`, `genSerie`; `uebenAP` wird fuer ALLE auf "ap1"
     gesetzt (auch ein bewusst gewaehltes „beide“ oder „ap2“ – Nutzer-Entscheid F3); `pruefungsdatum` wird nur
     belegt, wenn es leer ist (ein selbst gesetztes Datum bleibt). Deck-Eintraege bleiben unveraendert.
-    4 -> 5 (Runde 426 Weg B): das Feld `pruefungsform` (Schalter „Prüfungsform“), Vorgabe aus. */
+    4 -> 5 (Runde 426 Weg B): das Feld `pruefungsform` (Schalter „Prüfungsform“), Vorgabe aus.
+    5 -> 6 (U1, 25.12.2026): das Feld `fallTeile` (Fallaufgaben einzeln üben). */
 export const MIGRATIONEN: Record<number, Migration> = {
   1: (s) => ({ ...s, gekonnt: istObjekt(s.gekonnt) ? s.gekonnt : {} }),
   2: (s) => ({ ...s, auswahlZeit: istEndlich(s.auswahlZeit) ? s.auswahlZeit : 0 }),
@@ -284,6 +288,7 @@ export const MIGRATIONEN: Record<number, Migration> = {
     pruefungsdatum: typeof s.pruefungsdatum === "string" && s.pruefungsdatum !== "" ? s.pruefungsdatum : VORGABE.pruefungsdatum,
   }),
   4: (s) => ({ ...s, pruefungsform: typeof s.pruefungsform === "boolean" ? s.pruefungsform : false }),
+  5: (s) => ({ ...s, fallTeile: istObjekt(s.fallTeile) ? s.fallTeile : {} }),
 };
 
 export interface Wanderung {

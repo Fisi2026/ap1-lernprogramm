@@ -30,7 +30,7 @@ import { Markiert } from "@/schirme/Markiert";
 import { browserAblage, netz, schlange, sendeAusstehende } from "@/kern/meldeversand";
 import { Tagesserie } from "@/schirme/Tagesserie";
 /* N38 P3: diese erst beim Betreten (`huelle/faulschirme.ts`). */
-import { Einstellungen, Meldungsliste, Spickzettel, RechenGenerator, Glossar, Gantt, Netzplan, Simulation, Kurs, Kurzseiten, Fehlerdeck, Suche } from "@/huelle/faulschirme";
+import { Einstellungen, Meldungsliste, Spickzettel, RechenGenerator, Glossar, Gantt, Netzplan, Simulation, Kurs, Kurzseiten, Fehlerdeck, Suche, Fallaufgaben } from "@/huelle/faulschirme";
 import { Klausurvorbereitung } from "@/schirme/Klausurvorbereitung";
 import type { SerienLauf } from "@/schirme/serienlauf";
 import { useLernstand } from "@/huelle/useLernstand";
@@ -55,6 +55,7 @@ const TITEL: Partial<Record<Bereich, { titel: string; untertitel: string }>> = {
   einst: { titel: "Einstellungen", untertitel: "Prüfung, Üben, Anzeige und Hilfe" },
   fd: { titel: "Fehler-Deck", untertitel: "Was ansteht — hier nach Thema üben oder nebenbei im Karteikasten" },
   markiert: { titel: "Markierte Fragen", untertitel: "Per ★ gemerkt — gezielt wiederholen" },
+  faelle: { titel: "Fallaufgaben", untertitel: "Eine Ausgangslage, mehrere Teile, sofort erklärt" },
   meldungen: { titel: "Meldungen aller Lerner", untertitel: "Geschützt — nur mit Schlüssel" },
   suche: { titel: "Suche", untertitel: "Glossar, Kurs, Kurzseiten, Spickzettel und Fragen auf einmal" },
   spickzettel: { titel: "Spickzettel", untertitel: "Die wichtigsten Fakten, Formeln und Merksätze" },
@@ -87,13 +88,14 @@ interface SchirmKontext {
    ist ein Typfehler, kein stiller „noch nicht gebaut"-Kasten mehr. */
 const SCHIRME: Record<Bereich, (k: SchirmKontext) => ReactNode> = {
   /* E1 (Nutzer-Entscheid 07.12.2026): die Startseite IST der Einstieg; „Üben“ zeigt ihn, bis „Start“ gedrückt ist. */
-  start: ({ lernstand, starteUeben, geheZu }) => <Einstieg lernstand={lernstand} starte={starteUeben} zurSimulation={() => geheZu("sim")} />,
+  start: ({ lernstand, starteUeben, geheZu }) => <Einstieg lernstand={lernstand} starte={starteUeben} zurSimulation={() => geheZu("sim")} zuFaellen={() => geheZu("faelle")} />,
+  faelle: ({ lernstand }) => <Fallaufgaben lernstand={lernstand} />,
   frage: ({ lernstand, route, geheZu }) => (
     <Einzelfrage key={route.frageId ?? ""} id={route.frageId} lernstand={lernstand} geheZu={geheZu} />
   ),
   ueben: ({ lernstand, uebenLaeuft, starteUeben, zumEinstieg, geheZu }) => uebenLaeuft
     ? <Ueben lernstand={lernstand} aendereAuswahl={zumEinstieg} />
-    : <Einstieg lernstand={lernstand} starte={starteUeben} zurSimulation={() => geheZu("sim")} />,
+    : <Einstieg lernstand={lernstand} starte={starteUeben} zurSimulation={() => geheZu("sim")} zuFaellen={() => geheZu("faelle")} />,
   stat: ({ lernstand, poolDa }) => <Statistik stand={lernstand.stand} fragen={poolDa ? FRAGEN : []} />,
   einst: ({ lernstand, geheZu }) => <Einstellungen lernstand={lernstand} oeffneMeldungen={() => geheZu("meldungen")} />,
   fd: ({ lernstand, geheZu }) => <Fehlerdeck lernstand={lernstand} oeffneFrage={(id) => geheZu("frage", id)} />,

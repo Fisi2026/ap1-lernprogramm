@@ -15,6 +15,7 @@
 import { faul, ladeAlle } from "./faul";
 
 export const Simulation = faul(() => import("@/schirme/Simulation").then((m) => m.Simulation));
+export const Fallaufgaben = faul(() => import("@/schirme/Fallaufgaben").then((m) => m.Fallaufgaben));
 export const Gantt = faul(() => import("@/schirme/Gantt").then((m) => m.Gantt));
 export const Netzplan = faul(() => import("@/schirme/Netzplan").then((m) => m.Netzplan));
 export const RechenGenerator = faul(() => import("@/schirme/RechenGenerator").then((m) => m.RechenGenerator));
