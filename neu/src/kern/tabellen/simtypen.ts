@@ -20,8 +20,9 @@ import { SIM_TYPEN } from "./fragetypen.ts";
 /* FQ-1 (Nutzer-Entscheid 18.12.2026): `struktogramm` wieder heraus – Entscheid F6 (PLAN_IHK_TYPEN) wollte es nie in der
    AP1-Simulation; der Katalog (2. Aufl.) hat Struktogramm/PAP fuer AP1 gestrichen. Zweiter Entscheid dazu: Die 6 Pool-Fragen bleiben AP1 (`wichtigkeit.ap1` 1),
    nur die Simulation zieht sie nicht. */
+/* N5 (Nutzer-Entscheid 26.12.2026): `trace` dazu, 24 Fragen, je Frage gemessen (docs/befunde/folge_2026-12/funde/N5.md). */
 export const SIM_ZUSATZ: string[] = ["rechenassistent", "kalkulation", "konsole", "freitext", "erklaeren",
-  "felder", "rechenweg", "netzplan", "gantt", "diagramm", "code"];
+  "felder", "rechenweg", "netzplan", "gantt", "diagramm", "code", "trace"];
 /** Die offenen Typen: keine Maschinen-Wertung, Selbstbewertung nach der Abgabe. */
 export const OFFENE_TYPEN: string[] = ["freitext", "erklaeren"];
 /** Alle Typen, die in der Pruefungssimulation vorkommen duerfen. */

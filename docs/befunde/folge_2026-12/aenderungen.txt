@@ -206,3 +206,4 @@ Zeit	Paket	ID	Art	Feld	vorher	nachher	Grund	Beleg
 2026-12-26T12:15Z	K1	verwechslung.ts	bewertung	13 Wörter (Bewertung, Wochen, Aushang …)	zählten als Tippfehler eines Lösungsworts	zählen nicht mehr dafür	echte andere Wörter	funde/K1.md
 2026-12-26T12:21Z	N4	neu/src/kern/generatoren.ts	app	USV, Frage und Rechenweg	20 % Reserve	20 % Reserve auf die Summe	Nutzer-Entscheid 26.12.2026	funde/N4.md
 2026-12-26T12:37Z	W6	tools/sichtpruefung/axe.js	werkzeug	axe-Lauf	21 von 28 Fragetypen, nur unbeantwortet, 84 Ansichten	alle 28 Typen, auch nach „Aufgeben“, 156 Ansichten; neuer Typ ohne Beispielfrage hält den Lauf an	Nutzer-Entscheid 25.12.2026 Nr. 15	funde/W6.md
+2026-12-26T12:48Z	N5	neu/src/kern/pruefung.ts, tabellen/simtypen.ts	app	Simulation, Ziehung	Schreibtischtest nie	je Prüfung mindestens einer, höchstens zwei	Nutzer-Entscheid 26.12.2026	funde/N5.md

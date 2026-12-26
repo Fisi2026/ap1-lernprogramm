@@ -192,6 +192,11 @@ function themenSoll(gruppen: readonly (readonly SimFrage[])[], n: number): numbe
   }
 }
 
+const themaVon = (f: SimFrage): string => f.modul + "|" + f.thema;
+/** Neue Fragen zuerst, danach die, deren letzter Einsatz am laengsten her ist. Stabil: gleich Altes bleibt gemischt. */
+const nachAlter = <T extends SimFrage>(g: readonly T[], zuletzt: Readonly<Record<string, number>>): T[] =>
+  [...g].sort((a, b) => (zuletzt[a.id] ?? 0) - (zuletzt[b.id] ?? 0));
+
 /* Zieht `n` Fragen so, dass die THEMEN nach ihrer Pruefungsrelevanz vorkommen, nicht nach der Zahl der Fragen,
    die der Pool zu ihnen hat. Systematische Stichprobe: Jedes Thema bekommt seinen Sollwert, auf- oder abgerundet, und
    im Mittel genau ihn. Innerhalb des Themas kommen neue Fragen zuerst (Zufall), danach die, deren letzter Einsatz am laengsten
@@ -207,12 +212,10 @@ export function nachThema<T extends SimFrage>(fragen: readonly T[], n: number, r
   if (gemischt.length <= n) return gemischt;
   const jeThema = new Map<string, T[]>();
   gemischt.forEach((f) => {
-    const k = f.modul + "|" + f.thema, g = jeThema.get(k);
+    const k = themaVon(f), g = jeThema.get(k);
     if (g) g.push(f); else jeThema.set(k, [f]);
   });
-  const her = (f: T): number => zuletzt[f.id] ?? 0;
-  const nachAlter = (g: readonly T[]): T[] => [...g].sort((a, b) => her(a) - her(b));   // stabil: gleich Altes bleibt gemischt
-  const gruppen = [...jeThema.values()].map(nachAlter), soll = themenSoll(gruppen, n), start = (rng ?? Math.random)();
+  const gruppen = [...jeThema.values()].map((g) => nachAlter(g, zuletzt)), soll = themenSoll(gruppen, n), start = (rng ?? Math.random)();
   const genommen = new Set<T>();
   let bis = 0, zahl = 0;
   gruppen.forEach((g, i) => {
@@ -222,8 +225,31 @@ export function nachThema<T extends SimFrage>(fragen: readonly T[], n: number, r
     zahl = neu;
   });
   /* Rundungsfehler der Kommazahlen: Es fehlt hoechstens eine Frage oder ist eine zu viel. */
-  for (const f of nachAlter(gemischt)) { if (genommen.size >= n) break; genommen.add(f); }
+  for (const f of nachAlter(gemischt, zuletzt)) { if (genommen.size >= n) break; genommen.add(f); }
   return gemischt.filter((f) => genommen.has(f)).slice(0, n);
+}
+
+/* N5 (Nutzer-Entscheid 26.12.2026): Der Schreibtischtest kam in allen fuenf Terminen von Herbst 2024 bis Herbst 2026 vor. Jede
+   Pruefung hat darum mindestens einen und hoechstens zwei. Es zaehlen die `trace`-Fragen aus M04; die drei uebrigen
+   (Netzplan, Gantt, Wertschoepfung) sind Tabellen zum Ausfuellen. */
+const SCHREIBTISCHTESTS = { min: 1, max: 2 };
+const istSchreibtischtest = (f: SimFrage): boolean => f.typ === "trace" && f.modul === "M04";
+
+/* Tauscht nach der Ziehung einzelne Fragen, bis die Zahl stimmt. Getauscht wird moeglichst innerhalb eines Themas, damit die Zahl
+   je Thema bleibt: Herein kommt, was am laengsten nicht dran war, hinaus geht, was zuletzt dran war. Ohne Ersatz bleibt die Ziehung. */
+function mitSchreibtischtest(gezogen: readonly SimFrage[], topf: readonly SimFrage[], rng: Zufall | undefined, zuletzt: Readonly<Record<string, number>>): SimFrage[] {
+  const aus = [...gezogen], drin = aus.filter(istSchreibtischtest).length;
+  const fehlt = drin < SCHREIBTISCHTESTS.min;
+  if (!aus.length || (!fehlt && drin <= SCHREIBTISCHTESTS.max)) return aus;
+  let frei = nachAlter(shuffle(topf.filter((f) => !aus.includes(f) && istSchreibtischtest(f) === fehlt), rng), zuletzt);
+  for (let n = fehlt ? SCHREIBTISCHTESTS.min - drin : drin - SCHREIBTISCHTESTS.max; n > 0 && frei.length; n--) {
+    const weg = nachAlter(aus.filter((f) => istSchreibtischtest(f) !== fehlt), zuletzt).reverse();
+    const neu = frei.find((f) => weg.some((w) => themaVon(w) === themaVon(f))) ?? frei[0]!;
+    const alt = weg.find((w) => themaVon(w) === themaVon(neu)) ?? weg[0]!;
+    aus[aus.indexOf(alt)] = neu;
+    frei = frei.filter((f) => f !== neu);
+  }
+  return aus;
 }
 
 /* Darf die Frage in die AP1-Simulation? */
@@ -279,7 +305,7 @@ export function baueAP1Pruefung<T extends SimFrage>(opt: PruefungsOptionen<T>): 
   proBlock.forEach((topf, bi) => {
     let zielN = soll[bi]! - (bi === fallBlock ? fall!.teile.length : 0);
     zielN = Math.max(bi === fallBlock ? 0 : 3, zielN);
-    blockFragen[bi] = nachThema(topf, zielN, rng, vermeide);
+    blockFragen[bi] = mitSchreibtischtest(nachThema(topf, zielN, rng, vermeide), topf, rng, vermeide);
   });
   if (fall) blockFragen[fallBlock] = blockFragen[fallBlock]!.concat(fall.teile);
   const fragen = blockFragen[0]!.concat(blockFragen[1]!, blockFragen[2]!, blockFragen[3]!);

@@ -4,8 +4,9 @@
    100 Punkten lagen beim falschen Thema). Soll: 25 Punkte je Aufgabe, darin nach `THEMA_RELEVANZ`.
    ============================================================================ */
 import { describe, expect, it } from "vitest";
+import { FAELLE } from "@/daten/faelle";
 import { FRAGEN } from "@/daten/laden";
-import { aufgabeVon, baueAP1Pruefung, nachThema, simBewertbar, type SimFrage } from "./pruefung.ts";
+import { aufgabeVon, baueAP1Pruefung, istFallTeil, nachThema, simBewertbar, wuerfelPunkte, type SimFall, type SimFrage } from "./pruefung.ts";
 import { THEMA_RELEVANZ } from "./tabellen/gebiete.ts";
 import { imTeil } from "./wichtigkeit.ts";
 
@@ -141,5 +142,70 @@ describe("Pseudocode in der Simulation (S5, Nutzer-Entscheid 25.12.2026 Nr. 12)"
     const gezogen = new Set<string>();
     for (let s = 1; s <= 300; s++) baueAP1Pruefung({ pool: FRAGEN as unknown as SimFrage[], faelle: [], anzahl: 40, rng: seed(s) }).fragen.forEach((f) => { if (f.typ === "code") gezogen.add(f.id); });
     expect(gezogen.size).toBeGreaterThanOrEqual(5);
+  });
+});
+
+describe("Schreibtischtest in der Simulation (N5, Nutzer-Entscheid 26.12.2026)", () => {
+  const pool = FRAGEN as unknown as SimFrage[];
+  const faelle = FAELLE as unknown as SimFall[];
+  const istTest = (f: SimFrage) => f.typ === "trace" && f.modul === "M04" && !istFallTeil(f);
+  const tests = pool.filter(istTest);
+
+  it("alle Fragen des Typs sind zugelassen; als Schreibtischtest zaehlen nur die aus M04", () => {
+    const alle = pool.filter((f) => f.typ === "trace");
+    expect(alle.every((f) => simBewertbar(f))).toBe(true);
+    expect(alle.filter((f) => !istTest(f)).map((f) => f.id)).toEqual(["M01-050", "M01-514", "M03-315"]);
+    expect(tests.length).toBeGreaterThanOrEqual(21);
+    expect(tests.every((f) => aufgabeVon(f) === 1 && imTeil(f, "ap1"))).toBe(true);
+    expect(simBewertbar({ id: "x", typ: "struktogramm" })).toBe(false);
+  });
+
+  it("1.000 Pruefungen hintereinander, mit Fallaufgaben: immer einer oder zwei, jeder kommt vor, nichts doppelt", () => {
+    const zahl: Record<number, number> = {}, gezogen = new Set<string>();
+    let benutzt: string[] = [];
+    for (let s = 1; s <= 1000; s++) {
+      const p = baueAP1Pruefung({ pool, faelle, benutzt, anzahl: 40, punkte: wuerfelPunkte(4, 20, 30, 100, seed(s)), rng: seed(s) });
+      benutzt = p.benutzt;
+      const drin = p.fragen.filter(istTest);
+      zahl[drin.length] = (zahl[drin.length] ?? 0) + 1;
+      drin.forEach((f) => gezogen.add(f.id));
+      expect(new Set(p.fragen.map((f) => f.id)).size).toBe(p.fragen.length);
+    }
+    expect(Object.keys(zahl)).toEqual(["1", "2"]);
+    expect(gezogen.size).toBe(tests.length);
+  });
+
+  /* Gebaute Toepfe: `Praxisszenarien` hat keinen Schreibtischtest; Zahl je Thema und Zahl der Fragen bleiben. */
+  const frage = (id: string, name: string, typ = "mc"): SimFrage => ({ id, modul: "M04", thema: name, typ });
+  const reihe = (n: number, id: string, name: string, typ?: string) => Array.from({ length: n }, (_x, i) => frage(id + i, name, typ));
+  const aufgabe2 = (topf: SimFrage[], benutzt: string[] = [], s = 1) => baueAP1Pruefung({ pool: topf, faelle: [], anzahl: 40, benutzt, rng: seed(s) }).fragen;
+  const UML = "UML & Schreibtischtest", LH = "Lastenheft & Pflichtenheft";
+
+  it("fehlt einer, tauscht er mit einer Frage seines Themas; zu viele weichen anderen Fragen ihres Themas", () => {
+    for (let s = 1; s <= 50; s++) {
+      const wenig = aufgabe2([...reihe(60, "u", UML), ...reihe(60, "l", LH), frage("t", UML, "trace")], [], s);
+      expect(wenig.filter(istTest).map((f) => f.id), "s=" + s).toEqual(["t"]);
+      expect(zaehle(wenig), "s=" + s).toEqual({ ["M04|" + UML]: 4, ["M04|" + LH]: 6 });
+      const viel = aufgabe2([...reihe(5, "u", UML), ...reihe(60, "l", LH), ...reihe(60, "t", UML, "trace")], [], s);
+      expect(viel.filter(istTest).length, "s=" + s).toBeLessThanOrEqual(2);
+      expect(viel.filter(istTest).length, "s=" + s).toBeGreaterThan(0);
+      expect(zaehle(viel), "s=" + s).toEqual({ ["M04|" + UML]: 4, ["M04|" + LH]: 6 });
+    }
+  });
+
+  it("ein ungesehener geht vor, danach der, der am laengsten her ist; weichen muss, was zuletzt dran war", () => {
+    const topf = [...reihe(60, "u", UML), ...reihe(60, "l", LH), frage("a", UML, "trace"), frage("b", UML, "trace")];
+    for (let s = 1; s <= 30; s++) {
+      expect(aufgabe2(topf, ["a"], s).filter(istTest).map((f) => f.id)).toContain("b");
+      const alt = aufgabe2(topf, ["b", "a"], s).filter(istTest).map((f) => f.id);
+      expect(alt).toEqual(["b"]);
+    }
+  });
+
+  it("ohne Schreibtischtest im Bestand oder ohne Ersatz bleibt die Ziehung, wie sie ist", () => {
+    expect(aufgabe2(reihe(20, "u", UML)).length).toBe(10);
+    const nur = aufgabe2(reihe(20, "t", UML, "trace"));
+    expect(nur.length).toBe(10);
+    expect(new Set(nur.map((f) => f.id)).size).toBe(10);
   });
 });

@@ -38,3 +38,4 @@
 - K1, für W6 oder Z3: Auswertung mit der Marke „richtig weitergerechnet“ mit axe prüfen (K1 hat keine gezogen).
 - N4: Wortlaut im Rechen-Generator (USV) geändert, keine neuen Tests (nur Prüfzeilen in bestehenden), `v2/` bauen.
 - W6: Die Auswertung mit „richtig weitergerechnet“ ist mit axe geprüft (0 Verstöße), Zeile von K1 damit erledigt. `v2/` hinkt nur wegen N4 nach. Für W5: Der axe-Lauf dauert jetzt länger (hier 254 s für 156 statt 84 Ansichten); Kommentar mit „lokal 108-145 s“ in `ci.yml` Zeile 235 nachziehen, bei der Zeitgrenze des Jobs `rauch` mitrechnen.
+- N5: Zahl der Tests in `check.sh` 4f nachziehen (5 neue in `pruefung.thema.test.ts`, jetzt 5193), `jscpd_klone` 6 auf 5 nachziehen (`python3 tools/qualitaet_ratsche.py --setze`), `v2/` bauen. Für Z3: Auswertung eines Schreibtischtests aus M04 nach einer echten Abgabe ansehen, hier nur mit abgelegter Prüfung (M01-050) gesehen.
