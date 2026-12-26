@@ -3,7 +3,7 @@
 Nutzer-Auftrag 18.12.2026: „mache jetzt auch einen für die fragen“. Nur gelesen und gemessen, keine Frage geändert.
 Regeln gelesen: `regeln/pool.md`, `regeln/messen.md` (ganz).
 
-**Nenner:** Die Zugprobe (10.12.2026, `docs/plaene/PLAN_ZUGPROBE.md`) hat den Pool bis v2.14.31 (`6293825`) geprüft. Seitdem sind
+**Nenner:** Die Zugprobe (10.12.2026, `docs/archiv/plaene/PLAN_ZUGPROBE.md`) hat den Pool bis v2.14.31 (`6293825`) geprüft. Seitdem sind
 **110 Fragen neu** (rechenweg 78, felder 6, diagramm 6, freitext 5, gantt/netzplan/erklaeren/struktogramm/code je 3) und
 **133 geändert** (103 × Punkteliste ergänzt, 14 × auf Rechenweg umgestellt, 16 × Prüfungsteil/Gebiet neu eingeordnet u. a.) –
 gemessen mit `tools/pool_laden.js` auf beiden Ständen (Pool 1513 → 1623). Dieses Audit prüft diese 243 Fragen.

@@ -190,3 +190,5 @@ Zeit	Paket	ID	Art	Feld	vorher	nachher	Grund	Beleg
 2026-12-26T11:18Z	I12	M03-111	bewertung	punkteliste	je Kriterium 1 Punkt, Erklärung zählt nicht	Kriterium 1 Punkt, Erklärung 1 Punkt	Nutzer-Entscheid 26.12.2026; wirkt erst, wenn K1 funde/I12.patch einträgt	funde/I12.md
 2026-12-26T11:18Z	I12	M06-107	bewertung	punkteliste	je Merkmal 1 Punkt, Erklärung zählt nicht; Link und Anhang eine Nennung	Merkmal 1 Punkt, Warum 1 Punkt; Link und Anhang getrennt	Nutzer-Entscheid 26.12.2026; wirkt erst, wenn K1 funde/I12.patch einträgt	funde/I12.md
 2026-12-26T11:18Z	I12	neu/src/kern/neutypen/punkteliste.ts	app	Bewerter der Punkteliste	ein Kernpunkt je Nennung	auch Paare aus Teilen mit eigenen Punkten	Nutzer-Entscheid 26.12.2026; wirkt erst, wenn K1 funde/I12.patch einträgt	funde/I12.md
+2026-12-26T12:01Z	W1	tools/	werkzeug	53 Dateien	Einmal-Skripte, Entwürfe und alter Schnappschuss ohne Aufrufer	gelöscht, 3 Pläne ins Archiv	Nutzer-Entscheid 25.12.2026 Nr. 15	funde/W1.md
+2026-12-26T12:01Z	W1	entscheide/E099	regel	E043	alter Schnappschuss bleibt	aufgehoben, ersetzt durch E099	Nutzer-Entscheid 25.12.2026 Nr. 15	funde/W1.md

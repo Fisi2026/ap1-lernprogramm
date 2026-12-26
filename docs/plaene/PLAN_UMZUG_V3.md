@@ -362,7 +362,7 @@ Suchbegriffe: `Fisi2026`, `ap1-lernprogramm`, `fisi2026lernapp`, `github.com/`, 
 | 33 | `docs/plaene/PLAN_NEUBAU.md:593–607` (N40), `:83,86` (E66, E69), `:603` | Plan-Text V3, „Release 2.3.3" | **Ä** Status ✅ + Widerspruch E69 auflösen (O2) |
 | 34 | `docs/plaene/PLAN_NEUBAU.md:609–626` (N41 S2/S3/S6) | „im neuen Repo nach V3 NEU setzen" | **P** S2 und S6 stehen in Schritt 7/12; S3 bleibt offen |
 | 35 | `docs/befunde/BEFUNDE_AUDIT.md:157,199` | „Repo privat (Free) …" | – Befund-Protokoll, bleibt Geschichte |
-| 36 | `tools/s45_entwurf.md:11,24` | Entwurf mit Repo-Namen und harden-runner | – Geschichte (BUILD_LOG 223) |
+| 36 | `tools/s45_entwurf.md:11,24` | Entwurf mit Repo-Namen und harden-runner | – Geschichte (BUILD_LOG 223), Datei am 26.12.2026 gelöscht |
 | 37 | `tools/plugin/installiert.txt` | Konto/Version/Datum | – unverändert (Versionen bleiben) |
 | 38 | `.claude/settings.json`, `.gitignore` (`.claude/*` + `!.claude/settings.json`) | Start-Haken `tools/postfach.sh start`, Freigaben; Ausnahme im Ignore | **P** wandert im Erstcommit mit (die Probe prüft es seit N40 V3); macht den Namen `ap1-postfach` öffentlich |
 | 39 | `tools/postfach.sh:8,15,20`, `regeln/bruecke.md:248` | `REPO=Fisi2026/ap1-postfach` (privat, **zieht nicht um**) | – Name bleibt; **P** Zugriff aus dem neuen Klon und aus Cloud-Sitzungen (Schritt 14, 16) |

@@ -103,6 +103,7 @@ Der fertige Lauf 49810542377 hat keine Artefakte (gh api: leer) – M4 braucht e
 
 ## Ergebnis tools/schnappschuss.js (L80, 17.12.2026, gemessen)
 Kein Aufrufer: Treffer nur in Doku/Plänen; `uebenablauf.ts` und `vorlauf.sh` meinen den vitest-Schnappschuss der NEUEN App (`schnappschuss.jsdom.test.tsx`). Entscheid E043 (24.09.2026): aus check.sh genommen, „läuft so nicht“ (HTML in referenz/). **Klasse W (weg):** `tools/schnappschuss.js` + `tools/dom_referenz.json` + Zeile WERKZEUGE.md Z. 135 – Nutzer-OK in Stufe 2 einholen.
+**Erledigt 26.12.2026:** beide Dateien gelöscht (Nutzer-Entscheid 25.12.2026, E099).
 
 ## Ergebnis test_entkommentiere (L80, 17.12.2026, gelesen)
 `tests/test_entkommentiere.js` prüft `tools/entkommentiere.js` (Kommentar-Stripper der Wächter offline/utf8/antimuster/Rhaus). Nur der Block „Realbestand“ (Z. 164 ff.) nimmt die alten `app_*.js` + `logik.js` (>= 12 Dateien) als Stoff. Ohne referenz: Realbestand auf `neu/src/**/*.ts`/`tools/*.js` umstellen (Stripper kann TS? – messen) oder Block streichen; Rest der Suite bleibt. Zusätzlich klären: Die Wächter offline/antimuster scannen fast nur `referenz/` – ob sie für `neu/` noch etwas prüfen (eigene Ratsche/oxlint?), entscheidet, ob Stripper + Suite überhaupt bleiben.

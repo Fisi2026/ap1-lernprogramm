@@ -141,10 +141,6 @@ Hilfsskript hier nachsehen** – am 28.07. entstanden acht Wegwerf-Skripte, eine
 #                              ⛔ **`--nullprobe` zuerst** (schreibt unveraendert zurueck, `git
 #                              status` muss leer sein) – sie fand 09.09. drei Bestandsabweichungen.
 #   `bash tools/suite.sh <name> …` einzelne Suiten · `--waermen` einmal je Sitzung (s. Abschnitt 1)
-#   `node tools/schnappschuss.js --pruefe|--setze|--zeige <route>` .. **STRUKTUR aller Screens**
-#                              (19, jsdom, geseedet) – faengt still verschwundene Elemente, die
-#                              Luecke der 45 Suiten. ⛔ Kein Aussehen. ⚠️ **Erst die Zeilen lesen,
-#                              dann `--setze`** – sonst ist es kein Netz, sondern eine Gewohnheit.
 #   `python3 tools/wache.py start --konto <name> | aufgabe|tick|stand|abschluss|konto|selbsttest`
 #                              .. **KASSENBUCH FUER DEN
 #                              KONTEXTVERBRAUCH EINES CHATS** (18.09.2026). Misst die BYTES der
@@ -253,7 +249,7 @@ Hilfsskript hier nachsehen** – am 28.07. entstanden acht Wegwerf-Skripte, eine
 #                              `p4.js` (fünf Zustände der Karteikarte), `p5.js` (die drei Listen
 #                              und ihre Leerzustände, je gefüllt und leer), `p6.js` (Glossar und
 #                              Spickzettel; **misst `offen0`: hat ein AUFGEKLAPPTER Abschnitt
-#                              wirklich Höhe?**), ~~`lupe3.js`~~ (Zoom-Maße, seit 27.11. in `tools/archiv/sichtpruefung/`), `offline.js` (N33: offline je Bereich + Update-Fall, Port 8767), ~~`umschalten.js`~~ (N29, seit 13.10. in `tools/archiv/`), `dienst.py` (Testserver wie Cloudflare: no-cache + `_redirects` + seit 26.09. die Koepfe aus `_headers`, also SCHARFE CSP), **`rauch.js` (Audit AUD-B4, laeuft in der CI: jeder Bereich aus `kern/route.ts`, drei Bildfragen, offline, 0 CSP-/Trusted-Types-Verstoesse; Port 8769, `PW_KANAL=chrome|msedge`; playwright-core liegt seit 26.09. im Wurzel-`package.json`)**,
+#                              wirklich Höhe?**), `offline.js` (N33: offline je Bereich + Update-Fall, Port 8767), `dienst.py` (Testserver wie Cloudflare: no-cache + `_redirects` + seit 26.09. die Koepfe aus `_headers`, also SCHARFE CSP), **`rauch.js` (Audit AUD-B4, laeuft in der CI: jeder Bereich aus `kern/route.ts`, drei Bildfragen, offline, 0 CSP-/Trusted-Types-Verstoesse; Port 8769, `PW_KANAL=chrome|msedge`; playwright-core liegt seit 26.09. im Wurzel-`package.json`)**,
 #                              `ids.json`, **`LIESMICH.md` = Aufrufe, Fallen, Grenzen.**
 #                              ⛔⛔ **IN JSDOM IST JEDE GRÖSSE NULL** – „Element da, aber 0×0"
 #                              (die Lupe, seit N23, gefunden am 21.09.) kann NUR hier auffallen.

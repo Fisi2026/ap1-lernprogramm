@@ -124,3 +124,4 @@ Was sich dadurch aendert, was dafuer in Kauf genommen wird, wo es geprueft wird.
 | E096 | A130 Bau Bewertung: F1–F13 (Stufen-Quote, Nachprüfungen eigene Zahl, AP1 für alle, Datum 24.02.2027 bestätigt, STAND_VERSION 4, Generator fest 1/4) | `E096-bewertung-bau-fragen.md` |
 | E097 | A130 WP V5: Treffer schreibt allen Fehler-Karten des Punkts gut (auch ohne deckFuer); andere Karten nur gut/gez, streak/due bleiben | `E097-wp-v5-gutschrift.md` |
 | E098 | Gerätekennung bei Meldungen und Fehlerberichten nach 1 Tag leeren; ergänzt die Fristen 26.09./04.12. | `E098-geraetekennung-nach-einem-tag.md` |
+| E099 | Alte Schnappschuss-Dateien und Einmal-Skripte löschen; ersetzt E043 | `E099-alte-schnappschuss-dateien-loeschen.md` |

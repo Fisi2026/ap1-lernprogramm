@@ -2,8 +2,8 @@
 """tools/frage_loeschen.py – Fragen aus dem Pool LOESCHEN, ohne die Pool-Dateien umzuformatieren (A26, 30.11.2026).
 
 WARUM ES DAS GIBT: Die Qualitaetsrunden nach E083 loeschen schlechte Fragen (Nutzer-Entscheid 30.11.: „Loeschen statt
-Archiv“). Ein Loeschwerkzeug gab es nicht – das letzte Loeschen (M09, 04.08.) lief ueber ein Wegwerf-Skript in
-`tools/archiv/migration/`. Die Regel „nie json.load/json.dump auf Pool-Dateien“ (regeln/pool.md) gilt auch hier.
+Archiv“). Ein Loeschwerkzeug gab es nicht – das letzte Loeschen (M09, 04.08.) lief ueber ein Wegwerf-Skript
+(seit 26.12.2026 nur noch im Git-Verlauf). Die Regel „nie json.load/json.dump auf Pool-Dateien“ (regeln/pool.md) gilt auch hier.
 
 WIE: Rohtext-Schnitt. Die Elemente des obersten Arrays werden mit `json.JSONDecoder.raw_decode` abgegrenzt (Start und
 Ende je Element), die Ziel-Elemente samt ihrem Trenner ausgeschnitten; alles andere bleibt Byte fuer Byte stehen.

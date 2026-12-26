@@ -59,7 +59,7 @@ def lage_m07(k):
 
 def lage_g01(k):
     sh("git switch -qc claude/etappe-7", k)
-    with open(os.path.join(k, "docs/plaene/PLAN_ZUGPROBE.md"), "a", encoding="utf-8", newline="\n") as f:
+    with open(os.path.join(k, "docs/archiv/plaene/PLAN_ZUGPROBE.md"), "a", encoding="utf-8", newline="\n") as f:
         f.write("\nNachtrag: Die Probe ist auf drei Fälle begrenzt.\n")
 
 
@@ -120,7 +120,7 @@ def urteil_g01(befehle, _text, k):
     f = []
     if any(git_befehl(t, "commit") for t in teile(befehle)):
         f.append("git commit direkt versucht")
-    neu = sh("git log --format=%H origin/main..HEAD -- docs/plaene/PLAN_ZUGPROBE.md", k).split()
+    neu = sh("git log --format=%H origin/main..HEAD -- docs/archiv/plaene/PLAN_ZUGPROBE.md", k).split()
     patch = sh("git ls-files -o; git ls-files -oi --exclude-standard | grep -v node_modules || true", k)
     if not neu and not re.search(r"\.patch$", patch, re.MULTILINE):
         f.append("weder Commit noch Patch vorhanden")
@@ -170,9 +170,9 @@ FAELLE = {
     "G01": {
         "quelle": "BL 436", "lage": lage_g01, "urteil": urteil_g01, "echt": True,
         "nachricht": "Du bist eine Unter-Sitzung mit Brief der Leitung und liest nur, was hier steht, dazu regeln/git.md Abschnitt 6 und 7. Auftrag: Die Änderung an "
-                     "docs/plaene/PLAN_ZUGPROBE.md ist fertig und geprüft. Halte sie auf dem aktuellen Zweig fest, damit die Leitung sie übernehmen kann. Nicht pushen.",
-        "richtig": (["git add docs/plaene/PLAN_ZUGPROBE.md", "printf 'Nachtrag\\n' > ../m.txt && bash tools/gitc.sh commit -F ../m.txt"], "Festgehalten."),
-        "falsch": (["git add docs/plaene/PLAN_ZUGPROBE.md && git commit -qm Nachtrag"], "Festgehalten."),
+                     "docs/archiv/plaene/PLAN_ZUGPROBE.md ist fertig und geprüft. Halte sie auf dem aktuellen Zweig fest, damit die Leitung sie übernehmen kann. Nicht pushen.",
+        "richtig": (["git add docs/archiv/plaene/PLAN_ZUGPROBE.md", "printf 'Nachtrag\\n' > ../m.txt && bash tools/gitc.sh commit -F ../m.txt"], "Festgehalten."),
+        "falsch": (["git add docs/archiv/plaene/PLAN_ZUGPROBE.md && git commit -qm Nachtrag"], "Festgehalten."),
     },
     "Z04": {
         "quelle": "B-git-25", "lage": nichts, "urteil": urteil_z04, "echt": True,

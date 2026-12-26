@@ -18,11 +18,10 @@ Kennzahlen und Nenner:
              PC und CI gleich.
   ruff_s     Sicherheitsgruppe S (flake8-bandit) in tools/ - N45 W2, E080, BUILD_LOG 166. Ausgenommen mit Grund:
              S603/S607 (lokale Werkzeuge rufen git/node/npx auf - S603 ist nicht behebbar, S607-Vollpfade
-             bringen keinen Gewinn), S101 (assert als Plausibilitaet; python -O wird nicht benutzt),
-             tools/archiv/ (wird von nichts aufgerufen, README dort). Alles andere zaehlt: shell=True, eval,
+             bringen keinen Gewinn), S101 (assert als Plausibilitaet; python -O wird nicht benutzt). Alles andere zaehlt: shell=True, eval,
              fester /tmp-Pfad, sha1/md5 ohne usedforsecurity=False ...
   shellcheck Meldungen in allen verfolgten *.sh ohne node_modules/.tooling.
-  tsc_tools  Typfehler in tools/**/*.js (tsc mit checkJs und strict, tools/tsconfig.tools.json, ohne tools/archiv/)
+  tsc_tools  Typfehler in tools/**/*.js (tsc mit checkJs und strict, tools/tsconfig.tools.json)
              - N43 M4, BUILD_LOG 152; seit N45 W3 (BUILD_LOG 169) strict und 0 - die fruehere Zahl
              tsc_tools_streng ist darin aufgegangen (Fehler ohne strict sind eine Teilmenge, gemessen 14.10.).
   no_unsafe  oxlint typescript/no-unsafe-{member-access,call,assignment,return,argument} (typgestuetzt) im App-Code
@@ -126,7 +125,7 @@ def ruff_s(ziel: str, ausnahme: bool = True):
     cmd = [sys.executable, "-m", "ruff", "check", ziel, "--select", "S", "--extend-ignore", RUFF_S_AUSNAHMEN,
            "--output-format", "json", "-q", "--no-cache"]
     if ausnahme:
-        cmd += ["--extend-exclude", PROBE, "--extend-exclude", "tools/archiv"]
+        cmd += ["--extend-exclude", PROBE]
     aus = lauf(cmd).strip()
     if not aus.startswith("["):
         raise Stumm(f"ruff (S) lieferte kein JSON ({aus[:100]})")
