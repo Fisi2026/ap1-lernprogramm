@@ -8175,6 +8175,13 @@
         "25.000"
       ]
     ],
+    "folgeformeln": {
+      "z1s4": "z1s2 - z1s3",
+      "z2s3": "z1s2 + 10000",
+      "z2s4": "z2s2 - z2s3",
+      "z3s3": "z2s2 + 15000",
+      "z3s4": "z3s2 - z3s3"
+    },
     "erklaerungKurz": "Wertschöpfung je Stufe = Verkaufswert minus Vorleistungen. In Stufe 2/3 zählt der Verkaufswert der Vorstufe als zugekaufte Vorleistung hinzu.",
     "erklaerungLang": "Stufe 1: Vorleistung 20.000 EUR (Rohmaterial), Verkaufswert 35.000 EUR, Wertschöpfung 35.000-20.000=15.000 EUR. Stufe 2: Vorleistung = 35.000 EUR (Zukauf aus Stufe 1) + 10.000 EUR = 45.000 EUR, Verkaufswert 60.000 EUR, Wertschöpfung 60.000-45.000=15.000 EUR. Stufe 3: Vorleistung = 60.000 EUR (Zukauf aus Stufe 2) + 15.000 EUR = 75.000 EUR, Verkaufswert 100.000 EUR, Wertschöpfung 100.000-75.000=25.000 EUR. Kumuliert ergibt sich 15.000+15.000+25.000=55.000 EUR, was dem Endverkaufswert (100.000 EUR) abzüglich aller wirklich von außen bezogenen Vorleistungen (20.000+10.000+15.000=45.000 EUR) entspricht.",
     "verweis": "Modul 03, Abschnitt 3.4 – Wertschöpfung",

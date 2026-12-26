@@ -2400,6 +2400,20 @@
         "0"
       ]
     ],
+    "folgeformeln": {
+      "z1s2": "div(27, z1s1)",
+      "z1s3": "z1s2",
+      "z1s4": "mod(27, z1s1)",
+      "z2s2": "div(z1s4, z2s1)",
+      "z2s3": "z1s3 + z2s2",
+      "z2s4": "mod(z1s4, z2s1)",
+      "z3s2": "div(z2s4, z3s1)",
+      "z3s3": "z2s3 + z3s2",
+      "z3s4": "mod(z2s4, z3s1)",
+      "z4s2": "div(z3s4, z4s1)",
+      "z4s3": "z3s3 + z4s2",
+      "z4s4": "mod(z3s4, z4s1)"
+    },
     "erklaerungKurz": "Das gierige Wechselgeld-Verfahren: 27 = 2×10 + 1×5 + 1×2 + 0×1, also 4 Münzen. DIV liefert die Anzahl, MOD den verbleibenden Rest.",
     "erklaerungLang": "Der Ablauf ist ein Greedy-Verfahren zur Münzstückelung und lebt vom Zusammenspiel zweier Operatoren.\n• DIV ist die ganzzahlige Division: 27 DIV 10 = 2. Sie sagt, wie viele Münzen dieses Werts hineinpassen.\n• MOD ist der Rest: 27 MOD 10 = 7. Dieser Rest ist die Eingabe für den nächsten Durchlauf.\n• Der vierte Durchlauf ist die eigentliche Prüfung: rest ist bereits 0, also anzahl = 0 und muenzen bleibt bei 4. Wer hier mechanisch weiterzählt, landet bei 5.\n• Die Reihenfolge der Werte ist absteigend – nur dann liefert das Verfahren bei diesem Münzsatz die kleinste Anzahl.\nMerke: DIV nimmt, MOD gibt weiter – und ein Durchlauf mit rest = 0 verändert nichts mehr.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest, DIV und MOD",
@@ -12365,6 +12379,13 @@
         "1"
       ]
     ],
+    "folgeformeln": {
+      "z1s3": "z1s2",
+      "z2s2": "z1s2 - 3",
+      "z2s3": "z2s2",
+      "z3s2": "z2s2 - 3",
+      "z3s3": "z3s2"
+    },
     "erklaerungKurz": "x wird je Durchlauf um 3 verringert, solange x > 2: 10→7→4→1. Bei x=1 ist die Bedingung falsch, die Schleife endet.",
     "erklaerungLang": "Die kopfgesteuerte SOLANGE-Schleife prüft x > 2 vor jedem Durchlauf.\n• Start x=10: 10>2 wahr → x=7, Ausgabe 7.\n• 7>2 wahr → x=4, Ausgabe 4.\n• 4>2 wahr → x=1, Ausgabe 1.\n• 1>2 ist falsch → Schleife endet. Ausgegeben werden 7, 4, 1 (drei Durchläufe).\nMerke: Kopfgesteuert prüft zuerst – die letzte Ausgabe (1) erfüllt die Bedingung schon nicht mehr.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest, kopfgesteuerte Schleife",
@@ -12412,6 +12433,10 @@
         "6"
       ]
     ],
+    "folgeformeln": {
+      "z2s2": "z1s2 + 2",
+      "z3s2": "z2s2 + 2"
+    },
     "erklaerungKurz": "ergebnis wird b=3-mal um a=2 erhöht: 0→2→4→6. Ergebnis 6 = 2 × 3.",
     "erklaerungLang": "Die Schleife führt die Multiplikation 2 × 3 als wiederholte Addition aus.\n• Die Schleife wird b = 3 Mal durchlaufen.\n• ergebnis startet bei 0 und wird jeweils um a = 2 erhöht: 2, 4, 6.\n• Nach drei Durchläufen ist ergebnis = 6 – das entspricht 2 × 3.\nMerke: Multiplikation lässt sich auf wiederholte Addition zurückführen.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest: Kontrollstrukturen (Zählschleife)",
@@ -13323,6 +13348,18 @@
         "15"
       ]
     ],
+    "folgeformeln": {
+      "z1s2": "z1s1",
+      "z1s3": "z1s2",
+      "z2s2": "z1s2 + z2s1",
+      "z2s3": "z2s2",
+      "z3s2": "z2s2 + z3s1",
+      "z3s3": "z3s2",
+      "z4s2": "z3s2 + z4s1",
+      "z4s3": "z4s2",
+      "z5s2": "z4s2 + z5s1",
+      "z5s3": "z5s2"
+    },
     "erklaerungKurz": "Die Schleife addiert die Zahlen 1 bis 5 auf und gibt nach jedem Schritt die Zwischensumme aus.",
     "erklaerungLang": "Die FÜR-Schleife summiert fortlaufend und gibt nach jedem Schritt den Stand aus.\n• Vor der Schleife wird summe mit 0 initialisiert.\n• In jedem Durchlauf wird i zur Summe addiert und ausgegeben: bei i=1 summe=1, bei i=2 summe=3, bei i=3 summe=6, bei i=4 summe=10 und bei i=5 summe=15.\n• Die Schleife endet, da i den Endwert n=5 erreicht hat.\nMerke: Ein Akkumulator (summe) trägt das Zwischenergebnis von Durchlauf zu Durchlauf.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest (FÜR-Schleife)",
@@ -13384,6 +13421,18 @@
         "120"
       ]
     ],
+    "folgeformeln": {
+      "z1s2": "z1s1",
+      "z1s3": "z1s2",
+      "z2s2": "z1s2 * z2s1",
+      "z2s3": "z2s2",
+      "z3s2": "z2s2 * z3s1",
+      "z3s3": "z3s2",
+      "z4s2": "z3s2 * z4s1",
+      "z4s3": "z4s2",
+      "z5s2": "z4s2 * z5s1",
+      "z5s3": "z5s2"
+    },
     "erklaerungKurz": "Die Schleife multipliziert die Zahlen von 1 bis 5 auf und berechnet so 5 Fakultät.",
     "erklaerungLang": "Die Schleife berechnet die Fakultät 5! als fortlaufendes Produkt.\n• produkt wird zu Beginn auf 1 gesetzt.\n• In jedem Durchlauf wird produkt mit dem aktuellen i multipliziert: 1*1=1, 1*2=2, 2*3=6, 6*4=24, 24*5=120.\n• Nach dem letzten Durchlauf (i=5) steht in produkt das Ergebnis 120, also 5!.\nMerke: Fakultät n! = Produkt aller Zahlen von 1 bis n.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest: Zählschleife",
@@ -13444,6 +13493,22 @@
         "0"
       ]
     ],
+    "folgeformeln": {
+      "z1s2": "z1s1",
+      "z1s3": "z1s1 - 1",
+      "z2s1": "z1s3",
+      "z2s2": "z2s1",
+      "z2s3": "z2s1 - 1",
+      "z3s1": "z2s3",
+      "z3s2": "z3s1",
+      "z3s3": "z3s1 - 1",
+      "z4s1": "z3s3",
+      "z4s2": "z4s1",
+      "z4s3": "z4s1 - 1",
+      "z5s1": "z4s3",
+      "z5s2": "z5s1",
+      "z5s3": "z5s1 - 1"
+    },
     "erklaerungKurz": "Die SOLANGE-Schleife zählt den Wert n herunter, bis n nicht mehr größer als 0 ist.",
     "erklaerungLang": "Die Schleife zählt von 5 herunter und gibt jeden Wert aus, solange n > 0 ist.\n• Vor jedem Durchlauf wird n > 0 geprüft. Ist das wahr, wird n ausgegeben und danach um 1 verringert.\n• So werden nacheinander 5, 4, 3, 2 und 1 ausgegeben.\n• Nach dem letzten Durchlauf ist n=0, die Bedingung ist nicht mehr erfüllt und die Schleife endet.\nMerke: Ein Countdown gibt aus und verringert – bei n=0 bricht die kopfgesteuerte Prüfung ab.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest: SOLANGE-Schleife",
@@ -13505,6 +13570,22 @@
         "32"
       ]
     ],
+    "folgeformeln": {
+      "z1s2": "z1s1",
+      "z1s3": "z1s1 * 2",
+      "z2s1": "z1s3",
+      "z2s2": "z2s1",
+      "z2s3": "z2s1 * 2",
+      "z3s1": "z2s3",
+      "z3s2": "z3s1",
+      "z3s3": "z3s1 * 2",
+      "z4s1": "z3s3",
+      "z4s2": "z4s1",
+      "z4s3": "z4s1 * 2",
+      "z5s1": "z4s3",
+      "z5s2": "z5s1",
+      "z5s3": "z5s1 * 2"
+    },
     "erklaerungKurz": "Die WIEDERHOLE-BIS-Schleife verdoppelt zahl in jedem Durchlauf, bis der Wert größer als 20 ist.",
     "erklaerungLang": "In dieser fußgesteuerten Schleife wird der Rumpf mindestens einmal ausgeführt, bevor die Abbruchbedingung geprüft wird.\n• zahl startet bei 1, wird ausgegeben und danach verdoppelt: 1→2, 2→4, 4→8, 8→16, 16→32.\n• Erst wenn zahl = 32 erreicht ist, wird die Bedingung zahl > 20 wahr und die Schleife bricht ab.\nMerke: Geprüft wird erst nach dem Verdoppeln. Darum entsteht noch der Wert 32, ausgegeben wird er aber nicht mehr.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest: WIEDERHOLE-BIS-Schleife",
@@ -13568,6 +13649,16 @@
         "2"
       ]
     ],
+    "folgeformeln": {
+      "z1s3": "min(7, z1s2)",
+      "z1s4": "z1s3",
+      "z2s3": "min(z1s3, z2s2)",
+      "z2s4": "z2s3",
+      "z3s3": "min(z2s3, z3s2)",
+      "z3s4": "z3s3",
+      "z4s3": "min(z3s3, z4s2)",
+      "z4s4": "z4s3"
+    },
     "erklaerungKurz": "Der Algorithmus sucht durch Vergleich mit dem bisherigen Minimum den kleinsten Wert der Liste.",
     "erklaerungLang": "Die Schleife sucht das Minimum einer Liste und liefert 2.\n• min wird zunächst mit dem ersten Listenelement (7) initialisiert.\n• Für i=2 bis 5 wird geprüft, ob Liste[i] kleiner als min ist.\n• Bei i=2 (Wert 3) trifft dies zu, min wird auf 3 gesetzt. Bei i=3 (Wert 9) trifft es nicht zu, min bleibt 3. Bei i=4 (Wert 2) trifft es zu, min wird auf 2 gesetzt. Bei i=5 (Wert 5) trifft es nicht zu.\n• Das Endergebnis ist min=2.\nMerke: Ein Minimum sucht man, indem man den Startwert mit jedem weiteren Element vergleicht und bei Bedarf verkleinert.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest",
@@ -13631,6 +13722,16 @@
         "10"
       ]
     ],
+    "folgeformeln": {
+      "z1s3": "max(4, z1s2)",
+      "z1s4": "z1s3",
+      "z2s3": "max(z1s3, z2s2)",
+      "z2s4": "z2s3",
+      "z3s3": "max(z2s3, z3s2)",
+      "z3s4": "z3s3",
+      "z4s3": "max(z3s3, z4s2)",
+      "z4s4": "z4s3"
+    },
     "erklaerungKurz": "Der Algorithmus sucht durch Vergleich mit dem bisherigen Maximum den größten Wert der Liste.",
     "erklaerungLang": "Die Schleife sucht das Maximum einer Liste und liefert 10.\n• max wird zunächst mit dem ersten Listenelement (4) initialisiert.\n• Für i = 2 bis 5 wird geprüft, ob Liste[i] größer als max ist.\n• i=2 (Wert 8): trifft zu → max wird 8. i=3 (Wert 3): trifft nicht zu. i=4 (Wert 10): trifft zu → max wird 10. i=5 (Wert 6): trifft nicht zu.\n• Das Endergebnis ist max = 10.\nMerke: Ein Maximum sucht man, indem man den Startwert mit jedem weiteren Element vergleicht und bei Bedarf ersetzt.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest",
@@ -13706,6 +13807,20 @@
         "3"
       ]
     ],
+    "folgeformeln": {
+      "z1s3": "1 - mod(z1s2, 2)",
+      "z1s4": "z1s3",
+      "z2s3": "z1s3 + 1 - mod(z2s2, 2)",
+      "z2s4": "z2s3",
+      "z3s3": "z2s3 + 1 - mod(z3s2, 2)",
+      "z3s4": "z3s3",
+      "z4s3": "z3s3 + 1 - mod(z4s2, 2)",
+      "z4s4": "z4s3",
+      "z5s3": "z4s3 + 1 - mod(z5s2, 2)",
+      "z5s4": "z5s3",
+      "z6s3": "z5s3 + 1 - mod(z6s2, 2)",
+      "z6s4": "z6s3"
+    },
     "erklaerungKurz": "Ein Zähler wird bei jeder geraden Zahl der Liste um 1 erhöht.",
     "erklaerungLang": "Die Schleife zählt mit MOD, wie viele gerade Zahlen die Liste enthält, und liefert 3.\n• zaehler startet bei 0. Für jedes Element wird per MOD 2 geprüft, ob es gerade ist.\n• Die Werte 1, 3 und 5 sind ungerade → zaehler bleibt unverändert.\n• Die Werte 2, 4 und 6 sind gerade → zaehler wird jeweils um 1 erhöht.\n• Am Ende steht in zaehler der Wert 3, da die Liste drei gerade Zahlen enthält.\nMerke: MOD 2 = 0 kennzeichnet gerade Zahlen; ein Zähler erhöht sich nur bei einem Treffer.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest: Zählschleifen mit Bedingung",
@@ -13828,6 +13943,12 @@
         "a=6, b=6"
       ]
     ],
+    "folgeformeln": {
+      "z2s2": "z1s2 - z1s3 * min(max(z1s2 - z1s3, 0), 1)",
+      "z2s3": "z1s3 - z1s2 * min(max(z1s3 - z1s2, 0), 1)",
+      "z3s2": "z2s2 - z2s3 * min(max(z2s2 - z2s3, 0), 1)",
+      "z3s3": "z2s3 - z2s2 * min(max(z2s3 - z2s2, 0), 1)"
+    },
     "erklaerungKurz": "Nach dem Euklid-Verfahren wird der ggT von 24 und 18 durch wiederholtes Subtrahieren berechnet.",
     "erklaerungLang": "Die Schleife berechnet den größten gemeinsamen Teiler (ggT) durch fortlaufendes Subtrahieren und liefert 6.\n• Solange a und b ungleich sind, wird vom größeren Wert der kleinere abgezogen.\n• Zu Beginn ist a=24, b=18, also a>b: a wird zu 24-18=6.\n• Danach ist a=6, b=18, also b>a: b wird zu 18-6=12.\n• Danach ist a=6, b=12, also b>a: b wird zu 12-6=6.\n• Nun sind a und b beide 6, die Schleife endet – der ggT ist somit 6.\nMerke: Der ggT nach dem Subtraktionsverfahren zieht wiederholt den kleineren vom größeren Wert ab, bis beide gleich sind.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest: Euklidischer Algorithmus",
@@ -13895,6 +14016,19 @@
         "64"
       ]
     ],
+    "folgeformeln": {
+      "z1s3": "z1s2",
+      "z2s2": "z1s2 * 2",
+      "z2s3": "z2s2",
+      "z3s2": "z2s2 * 2",
+      "z3s3": "z3s2",
+      "z4s2": "z3s2 * 2",
+      "z4s3": "z4s2",
+      "z5s2": "z4s2 * 2",
+      "z5s3": "z5s2",
+      "z6s2": "z5s2 * 2",
+      "z6s3": "z6s2"
+    },
     "erklaerungKurz": "Die Potenz 2 hoch 6 wird durch wiederholte Multiplikation mit der Basis berechnet.",
     "erklaerungLang": "Die Schleife berechnet die Potenz 2^6 als wiederholte Multiplikation und liefert 64.\n• ergebnis startet bei 1 und wird in jedem der sechs Durchläufe mit der Basis 2 multipliziert.\n• Der Verlauf: 1*2=2, 2*2=4, 4*2=8, 8*2=16, 16*2=32, 32*2=64.\n• Nach dem sechsten Durchlauf steht in ergebnis der Wert 64, also 2^6.\nMerke: Eine Potenz mit ganzzahligem Exponenten ist wiederholte Multiplikation der Basis.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest: Schleifen zur Potenzberechnung",
@@ -13971,6 +14105,24 @@
         "13"
       ]
     ],
+    "folgeformeln": {
+      "z1s4": "z1s2 + 1",
+      "z2s2": "z1s3",
+      "z2s3": "z1s4",
+      "z2s4": "z2s2 + z1s4",
+      "z3s2": "z2s3",
+      "z3s3": "z2s4",
+      "z3s4": "z3s2 + z2s4",
+      "z4s2": "z3s3",
+      "z4s3": "z3s4",
+      "z4s4": "z4s2 + z3s4",
+      "z5s2": "z4s3",
+      "z5s3": "z4s4",
+      "z5s4": "z5s2 + z4s4",
+      "z6s2": "z5s3",
+      "z6s3": "z5s4",
+      "z6s4": "z6s2 + z5s4"
+    },
     "erklaerungKurz": "In jedem Durchlauf übernimmt a den Wert von b, und b wird zur Summe aus dem alten a und dem alten b.",
     "erklaerungLang": "Die Schleife erzeugt die Fibonacci-Folge, bei der jeder Wert die Summe der beiden vorherigen ist.\n• Vor jeder Änderung wird der aktuelle Wert von a ausgegeben.\n• Danach wird a der bisherige Wert von b zugewiesen, und b erhält die Summe aus dem alten a (temp) und dem alten b.\n• So entsteht die Folge 0, 1, 1, 2, 3, 5.\nMerke: In der Fibonacci-Folge gilt: neuer Wert = Summe der beiden Vorgänger.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest: Fibonacci-Folge",
@@ -14029,6 +14181,18 @@
         "15"
       ]
     ],
+    "folgeformeln": {
+      "z1s2": "z1s1",
+      "z1s4": "z1s2",
+      "z2s1": "mod(z1s3, 10)",
+      "z2s2": "z1s2 + z2s1",
+      "z2s3": "div(z1s3, 10)",
+      "z2s4": "z2s2",
+      "z3s1": "mod(z2s3, 10)",
+      "z3s2": "z2s2 + z3s1",
+      "z3s3": "div(z2s3, 10)",
+      "z3s4": "z3s2"
+    },
     "erklaerungKurz": "Die Quersumme von 456 wird durch schrittweises Extrahieren der Ziffern mit MOD und DIV berechnet.",
     "erklaerungLang": "Die Schleife bildet die Quersumme einer Zahl mit MOD und DIV und liefert 15.\n• zahl MOD 10 liefert je Durchlauf die letzte Ziffer, die zur laufenden summe addiert wird.\n• zahl DIV 10 entfernt die Ziffer anschließend.\n• Bei zahl = 456: zuerst ziffer = 6, summe = 6, zahl = 45. Danach ziffer = 5, summe = 11, zahl = 4. Zuletzt ziffer = 4, summe = 15, zahl = 0.\n• Weil zahl nun 0 ist, endet die Schleife mit dem Ergebnis summe = 15.\nMerke: Quersumme = alle Ziffern aufaddieren; MOD 10 holt die Ziffer, DIV 10 kürzt die Zahl.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest: Quersummenberechnung",
@@ -14092,6 +14256,19 @@
         "25"
       ]
     ],
+    "folgeformeln": {
+      "z1s3": "z1s2 / z1s1",
+      "z1s4": "z1s3",
+      "z2s2": "z1s2 + 20",
+      "z2s3": "z2s2 / z2s1",
+      "z2s4": "z2s3",
+      "z3s2": "z2s2 + 30",
+      "z3s3": "z3s2 / z3s1",
+      "z3s4": "z3s3",
+      "z4s2": "z3s2 + 40",
+      "z4s3": "z4s2 / z4s1",
+      "z4s4": "z4s3"
+    },
     "erklaerungKurz": "Der laufende Mittelwert wird nach jedem neu hinzugefügten Wert der Liste neu berechnet.",
     "erklaerungLang": "Die Schleife berechnet nach jedem Wert den laufenden Mittelwert (summe geteilt durch die Anzahl i).\n• Bei i=1 ergibt sich summe=10, mittelwert=10.\n• Bei i=2 summe=30, mittelwert=15.\n• Bei i=3 summe=60, mittelwert=20.\n• Bei i=4 summe=100, mittelwert=25.\nMerke: Der laufende Mittelwert ist die bisherige Summe geteilt durch die Anzahl der bisher betrachteten Werte.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest: Mittelwertberechnung",
@@ -14219,6 +14396,17 @@
         "5"
       ]
     ],
+    "folgeformeln": {
+      "z1s4": "z1s3",
+      "z2s3": "z1s3 + 1",
+      "z2s4": "z2s3",
+      "z3s3": "z2s3 + 1",
+      "z3s4": "z3s3",
+      "z4s3": "z3s3 + 1",
+      "z4s4": "z4s3",
+      "z5s3": "z4s3 + 1",
+      "z5s4": "z5s3"
+    },
     "erklaerungKurz": "Die Länge des Wortes HALLO wird ermittelt, indem für jedes Zeichen ein Zähler um 1 erhöht wird.",
     "erklaerungLang": "Die Schleife zählt die Zeichen des Wortes und liefert die Länge 5.\n• laenge startet bei 0.\n• Für jedes Zeichen wird laenge um 1 erhöht: H (laenge=1), A (laenge=2), L (laenge=3), L (laenge=4), O (laenge=5).\n• Nach dem letzten Durchlauf steht in laenge die Gesamtlänge des Wortes, also 5.\nMerke: Zeichenzählen heißt: für jedes Zeichen einen Zähler um 1 erhöhen.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest: Zeichenketten und Zählschleifen",
@@ -14296,6 +14484,20 @@
         "gerade"
       ]
     ],
+    "folgeformeln": {
+      "z1s2": "mod(z1s1, 2)",
+      "z1s3": "mod(z1s1, 4)",
+      "z2s2": "mod(z2s1, 2)",
+      "z2s3": "mod(z2s1, 4)",
+      "z3s2": "mod(z3s1, 2)",
+      "z3s3": "mod(z3s1, 4)",
+      "z4s2": "mod(z4s1, 2)",
+      "z4s3": "mod(z4s1, 4)",
+      "z5s2": "mod(z5s1, 2)",
+      "z5s3": "mod(z5s1, 4)",
+      "z6s2": "mod(z6s1, 2)",
+      "z6s3": "mod(z6s1, 4)"
+    },
     "erklaerungKurz": "Die verschachtelte WENN-Anweisung unterscheidet zwischen ungeraden Zahlen, durch 4 teilbaren Zahlen und übrigen geraden Zahlen.",
     "erklaerungLang": "Die verschachtelte Prüfung teilt die Zahlen mit MOD in drei Fälle ein: ungerade, gerade und durch 4 teilbar.\n• Zuerst wird geprüft, ob i gerade ist (i MOD 2 = 0). Ist das nicht der Fall, wird 'ungerade' ausgegeben (i = 1, 3, 5).\n• Ist i gerade, wird zusätzlich geprüft, ob i durch 4 teilbar ist (i MOD 4 = 0).\n• Trifft das zu, wird 'durch 4 teilbar' ausgegeben (i = 4); sonst 'gerade' (i = 2, 6).\nMerke: MOD 2 unterscheidet gerade/ungerade, MOD 4 prüft die Teilbarkeit durch 4.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest: Verschachtelte Bedingungen",
@@ -14358,6 +14560,20 @@
         "30"
       ]
     ],
+    "folgeformeln": {
+      "z1s2": "z1s1 * z1s1",
+      "z1s3": "z1s2",
+      "z1s4": "z1s3",
+      "z2s2": "z2s1 * z2s1",
+      "z2s3": "z1s3 + z2s2",
+      "z2s4": "z2s3",
+      "z3s2": "z3s1 * z3s1",
+      "z3s3": "z2s3 + z3s2",
+      "z3s4": "z3s3",
+      "z4s2": "z4s1 * z4s1",
+      "z4s3": "z3s3 + z4s2",
+      "z4s4": "z4s3"
+    },
     "erklaerungKurz": "Die Schleife addiert die Quadrate der Zahlen von 1 bis 4 auf.",
     "erklaerungLang": "Die Schleife summiert die ersten vier Quadratzahlen und liefert 30.\n• In jedem Durchlauf wird i mit sich selbst multipliziert und das Ergebnis zur summe addiert.\n• Bei i=1 ergibt sich 1*1=1, summe=1. Bei i=2 ergibt sich 2*2=4, summe=5. Bei i=3 ergibt sich 3*3=9, summe=14. Bei i=4 ergibt sich 4*4=16, summe=30.\n• Die Summe der ersten vier Quadratzahlen beträgt somit 30.\nMerke: Eine Quadratzahl entsteht durch i*i; hier werden diese Quadrate aufsummiert.",
     "verweis": "Modul 04, Abschnitt 4.7 – Schreibtischtest: Schleifen mit arithmetischen Ausdrücken",
