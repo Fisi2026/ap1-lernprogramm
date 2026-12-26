@@ -37,7 +37,7 @@ Den genauen Wortlaut der Einzelzeilen findest du in `$P/offen.md` (die Zeilennum
 | 1 Bauen | I10, I11, I12, N1, N2, N3 | die letzten Inhalte und Verbesserungen; daneben schon W1, W2, W3 |
 | 2 Kontrolle | K1 | alles aus Phase 1 zusammen grün, `v2/` gebaut |
 | 3 Aufräumen | W4, W6, W7, dann P1 allein, dann W5 | Updates, Barrierefreiheit, Fragendateien auf 8, CI |
-| 4 Endprüfung | Z1, Z2, Z3, Z4 | auf dem endgültigen Stand: Fragen blind, Code, Durchspielen, alt gegen neu |
+| 4 Endprüfung | Z1 bis Z7 | auf dem endgültigen Stand: Fragen blind, Code, Durchspielen, alt gegen neu |
 | 5 Abschluss | K2, K3 | Funde beheben, letzter voller Lauf, Bericht; danach entscheidet der Nutzer |
 
 ## 2. Ablauf eines Laufs
@@ -80,5 +80,9 @@ Den genauen Wortlaut der Einzelzeilen findest du in `$P/offen.md` (die Zeilennum
 - **W5:** Lehnt GitHub den Push von `.github/` ab, die Änderung als Patch nach `$D/funde/W5.patch` legen und `klemmt` melden; die Leitung übernimmt.
 - **W7:** Das Verhalten der Tests bleibt gleich; `falsch_probe.js` soll absichtlich nur ein Zeichen vertauschen, dort genügt ein Kommentar.
 - **P1** allein und vor der Endprüfung: Während P1 arbeitet keine andere Spur (regelt `lauf.py`). Fragen vorher und nachher Feld für Feld vergleichen.
+- **Z5:** Einrichten wie in `$P/funde/X13.md` (Browser aus conda-forge). Lassen sie sich nicht laden, `klemmt` melden, nicht ersatzweise Chromium nehmen. Besonders: zweiter Klick bei Wahr/Falsch, Kreuztabelle, Schritt 2 nach Schritt 1, Fallaufgaben, Zeit je Aufgabe.
+- **Z6:** (a) Prüfung in v2.15.0 beginnen, auf den Zweig aktualisieren, weitermachen und abgeben; dazu eine schon abgelaufene. (b) Browserspeicher fast füllen: Passt die gespeicherte letzte Prüfung (rund 100 KB) nicht mehr hinein, darf kein Lernstand verloren gehen. (c) Serie und Prüfung über Mitternacht. (d) Lokaler Server mit lokaler Datenbank: Melden eines Fall-Teils kommt an, das tägliche Aufräumen leert nur Kennungen älter als 1 Tag und lässt die Mengenbremse heil. Nie die echte Datenbank.
+- **Z7:** Musterlösung = volle Punkte, leer = 0, ein Fehler = weniger als voll, nie unter 0. Jede Frage, deren Punkte sich gegenüber v2.15.0 ändern, gehört zu einem Entscheid; der Rest ist ein Fund.
+- Z5 bis Z7 bauen nichts um. Funde nach `fuer_c.md`, K2 behebt sie.
 - **K1, K2, K3:** Einrichten und Umfang wie `$P/AUFTRAG.md` Abschnitt 5, `fuer_c.md` ganz abarbeiten. Nie eine Prüfregel abschwächen. K3 schreibt `BERICHT.md` (was sich ändert, was offen ist, einfache Sprache) und den Entwurf für den CHANGELOG; danach leere Datei `SCHLUSS`.
 - Danach übernimmt die Leitung: Nutzer nach der Version fragen, PR, Livegang.

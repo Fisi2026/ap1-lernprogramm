@@ -12,5 +12,6 @@ W4	Aufraeumen	offen	0	Nr. 15: Updates der PRs 135, 137, 151 und Pakete in neu/ u
 W5	Aufraeumen	offen	0	Nr. 15: Zeitgrenze 30 Minuten je CI-Job, Inhalt von PR 136, schnellere Tests (Zeile 144)	-
 Z2	Zweitpruefung	offen	0	Zwei frische Pruefer lesen den ganzen geaenderten Code, ohne die Berichte zu kennen	-
 Z4	Endpruefung	offen	0	Alt gegen neu (v2.15.0 gegen Zweig), Lernstand in beide Richtungen	-
+Z6	Endpruefung	offen	0	Stolperfaelle: Update mitten in der Pruefung, voller Speicher, Tageswechsel, Melden eines Falls und Loeschen der Kennung am lokalen Server	-
 K2	Kontrolle	offen	0	Funde aus Z1 bis Z4 einarbeiten, voller check.sh mit CI=true samt Bau v2/	-
 K3	Kontrolle	offen	0	Letzter voller check.sh auf dem Endstand, BERICHT.md und CHANGELOG-Entwurf fuer die Leitung	-
