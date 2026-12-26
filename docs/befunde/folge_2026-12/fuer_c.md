@@ -30,3 +30,4 @@
 - Gefunden bei N2, seit U2: `knip` meldet `VERLUST_THEMEN` in `kern/letztepruefung.ts` als unnötigen Export.
 - N1: Zahl der Tests in `check.sh` 4f nachziehen (neu `n1.jsdom.test.tsx`), bei axe die Auswertung mit einem Folgefehler und einer leeren offenen Aufgabe mitnehmen, `v2/` bauen. Der Satz aus I6b steht jetzt in der Auswertung, dort ist nichts mehr zu tun.
 - Gefunden bei N1, seit I8 rot: `schnappschuss.jsdom.test.tsx`, Bereich `start`, nur die Fragenzahlen (546 auf 548, 1415 auf 1417) und `api.test.ts` (Kennungsliste, `node tools/melde_ids.js`). Mit `-u` erneuern.
+- N3: Wortlaut im Rechen-Generator (Netzteil) geändert, keine neuen Tests (nur Prüfzeilen in bestehenden), `v2/` bauen.

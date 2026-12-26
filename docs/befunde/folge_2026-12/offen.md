@@ -43,3 +43,4 @@
 - N1, Kreuztabelle: In M07-402 (2 Zeilen) und M07-407 (1 Zeile) gibt es Zeilen, in denen nichts anzukreuzen ist. Ein falsches Kreuz dort kostet nach „jede Zeile nie unter 0“ keinen Punkt, nur die volle Punktzahl (höchstens 99 %). Empfehlung: so lassen.
 - N1, Annahme: Auch leere offene Aufgaben mit Punkteliste lassen sich nachträglich bewerten, mit den drei Knöpfen „Wusste ich“, „Teilweise“, „Wusste ich nicht“ statt Punkt für Punkt.
 - N1, Handy: „richtig weitergerechnet“ steht bei 390 px in zwei Zeilen und ragt in schmalen Tabellen etwas aus dem Bild, die Tabelle lässt sich wie bisher seitlich rollen.
+- N3, USV-Aufgabe im Rechen-Generator: Dort steht weiter „Geplant wird mit 20 % Reserve“, mit derselben zweiten Lesart wie früher beim Netzteil. Nicht geändert, der Entscheid nennt nur das Netzteil. Empfehlung: ebenso „auf die Summe“ ergänzen.

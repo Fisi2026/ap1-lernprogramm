@@ -116,6 +116,9 @@ describe("Rechnung unabhaengig nachgerechnet", () => {
       const p = watt.reduce((x, y) => x + y, 0) * (100 + reserve) / 100;
       const g = NETZTEIL_GROESSEN.find((x) => x >= p)!;
       expect(a.antwort2!.map((x) => Number(x[0])), a.frage).toEqual([p, g]);
+      // N3 (Nutzer-Entscheid 26.12.2026): die Reserve bezieht sich ausdruecklich auf die Summe, nicht auf die Netzteilleistung.
+      expect(a.frage).toContain(`Geplant wird mit ${reserve} % Reserve auf die Summe; lieferbar`);
+      expect(a.weg![1]).toMatch(/^Reserve auf die Summe: /);
     }
   });
 });

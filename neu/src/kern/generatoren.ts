@@ -491,13 +491,13 @@ export function genNetzteil(rng?: Zufall): Generatoraufgabe {
     return {
       typ: "generator", generator: "netzteil",
       frage: "Ein CAD-Arbeitsplatz bekommt: " + teile.map((t) => t[0] + " " + t[1] + " W").join(", ") + ". "
-        + "Geplant wird mit " + reserve + " % Reserve; lieferbar sind Netzteile mit " + NETZTEIL_GROESSEN.join(", ") + " W. "
+        + "Geplant wird mit " + reserve + " % Reserve auf die Summe; lieferbar sind Netzteile mit " + NETZTEIL_GROESSEN.join(", ") + " W. "
         + "(1) Benötigte Leistung mit Reserve in W? (2) Welches ist das kleinste ausreichende Netzteil (W)?",
       antwort2: [zahlAntwort(mitReserve, "w"), zahlAntwort(groesse, "w")],
       einheit: "W · W",
       weg: [
         "Summe: " + teile.map((t) => t[1]).join(" + ") + " = " + summe + " W",
-        "Reserve: " + summe + " W × " + reserveFaktor(reserve) + " = " + mitReserve + " W",
+        "Reserve auf die Summe: " + summe + " W × " + reserveFaktor(reserve) + " = " + mitReserve + " W",
         "Nächstgrößeres lieferbares Netzteil: " + groesse + " W",
         "Merke: Reserve für Lastspitzen (v. a. der Grafikkarte) und Alterung; ein Netzteil mit 80-PLUS-Zertifikat arbeitet bei etwa 50 % Last am effizientesten."
       ]

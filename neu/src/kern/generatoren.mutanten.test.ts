@@ -297,7 +297,7 @@ const GOLD: Record<string, unknown> = {
   "netzteil#1": {
     "typ": "generator",
     "generator": "netzteil",
-    "frage": "Ein CAD-Arbeitsplatz bekommt: CPU (TDP) 65 W, Grafikkarte 285 W, Mainboard 40 W, RAM (4 Module à 5 W) 20 W, NVMe-SSD 5 W, Lüfter und Pumpe 15 W. Geplant wird mit 20 % Reserve; lieferbar sind Netzteile mit 400, 450, 550, 650, 750, 850, 1000, 1200 W. (1) Benötigte Leistung mit Reserve in W? (2) Welches ist das kleinste ausreichende Netzteil (W)?",
+    "frage": "Ein CAD-Arbeitsplatz bekommt: CPU (TDP) 65 W, Grafikkarte 285 W, Mainboard 40 W, RAM (4 Module à 5 W) 20 W, NVMe-SSD 5 W, Lüfter und Pumpe 15 W. Geplant wird mit 20 % Reserve auf die Summe; lieferbar sind Netzteile mit 400, 450, 550, 650, 750, 850, 1000, 1200 W. (1) Benötigte Leistung mit Reserve in W? (2) Welches ist das kleinste ausreichende Netzteil (W)?",
     "antwort2": [
       [
         "516",
@@ -313,7 +313,7 @@ const GOLD: Record<string, unknown> = {
     "einheit": "W · W",
     "weg": [
       "Summe: 65 + 285 + 40 + 20 + 5 + 15 = 430 W",
-      "Reserve: 430 W × 1,2 = 516 W",
+      "Reserve auf die Summe: 430 W × 1,2 = 516 W",
       "Nächstgrößeres lieferbares Netzteil: 550 W",
       "Merke: Reserve für Lastspitzen (v. a. der Grafikkarte) und Alterung; ein Netzteil mit 80-PLUS-Zertifikat arbeitet bei etwa 50 % Last am effizientesten."
     ]
