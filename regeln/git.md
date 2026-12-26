@@ -100,8 +100,7 @@ Diese Datei trägt keinen Stand (der steht in den Standzeilen von `START_PROMPT.
 
 ## 8. Etappe, Übergabe, Kontext
 - Eine Etappe je Chat. Übergabe ab 60 % Kontext (Hook rechnet gegen höchstens 400k, `FENSTER_APP`; meldet zusätzlich ab Start+150k) und nach dem eigenen
-  PR-Push („⛔ ETAPPE FERTIG“, erkennt die gitc-Zeile `[gitc] Zweig pr/… = HEAD <sha> gepusht`). Plugin-Namen „fisi“ nie ändern. Läuft irgendwo ein Plugin
-  < 1.3.28, misst die Leitung selbst (`get_usage`). (Beleg: B-git-17, B-git-20)
+  PR-Push („⛔ ETAPPE FERTIG“, erkennt die gitc-Zeile `[gitc] Zweig pr/… = HEAD <sha> gepusht`). Plugin-Namen „fisi“ nie ändern. (Beleg: B-git-17, B-git-20)
 - Die neue Leit-Sitzung STARTEN, nie nur vorschlagen – und nur in einem Zug, den eine Nutzernachricht ausgelöst hat. Im Ereignis-Zug: Stand sichern, melden
   „Übergabe bereit – ein Wort genügt“, Zug beenden; bleibt nur eine Karte, dem Nutzer sagen, dass er klicken muss. (Beleg: B-git-20, B-git-21)
 - Neue Leit-Sitzung immer mit `use_worktree: true` und sofort `detach_session(<neue ID>)`; die neue ruft als Erstes `detach_session("self")`. Nie den Nutzer

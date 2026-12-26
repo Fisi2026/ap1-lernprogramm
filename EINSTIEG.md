@@ -38,7 +38,7 @@ naechsten Griff. Verbrauch: die `[limits]`-Zeilen des Plugin-Hooks (seit 12.10. 
   3. **Pool NUR in `pool/*.json`; gelesen wird er NUR über `tools/pool_laden.js`** (E40 – `fragen.js`/
   4. **Verifikation ist NIE Agentensache** – Suiten selbst fahren, jeden Diff lesen, Zahlen selbst
   6. **PRÜFLAUF: DER WEG WIRD JE SITZUNG GEMESSEN, NICHT GEGLAUBT** (Nutzer-Entscheid 07.09.).
-  7. **`bash ci2.sh` läuft über die Training Shell** (`gh` gibt es nur auf Windows). Rückgabewert
+  7. **`bash ci2.sh` braucht `gh`:** Worktree-Sitzung eigenes Bash (der Hook sperrt dort die Training Shell), sonst Training Shell. Rückgabewert
 
 ## 6. WANN DIE VOLLFASSUNG PFLICHT IST
 

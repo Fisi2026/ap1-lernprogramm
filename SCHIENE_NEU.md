@@ -24,16 +24,17 @@ Neubau; die alte App liegt nur noch als Referenz in `referenz/` (Tag `alt-app-fi
 einmal unter `neu/src/kern/`; Oberfläche und Werkzeuge (`tools/kern.js`) rufen sie auf. Wer eine Regel
 anderswo nachbaut, hat zwei Fassungen derselben Regel gebaut — und die laufen auseinander.
 
-## 2. Die Bereiche (fünfzehn in der Schiene, dazu zwei ohne Eintrag)
+## 2. Die Bereiche
 
 ⛔ **Quelle ist der Code**: `BEREICHE` in `neu/src/kern/route.ts` (seit N22, dort hängen die Adressen `#ueben`, `#frage=ID` dran), die Schiene in `neu/src/huelle/Schiene.tsx`, eingehängt in
-`neu/src/App.tsx`. Die folgende Liste ist eine Abschrift vom 15.09.2026.
+`neu/src/App.tsx`. Die folgende Liste ist eine Abschrift vom 26.12.2026: 20 Bereiche, davon 17 in der Schiene. Fallaufgaben,
+Einzelfrage und Meldungen haben dort keinen Eintrag, sie öffnen sich von anderen Schirmen aus.
 
 | Bereich | Stand |
 |---|---|
 | Startseite (`start`) | **gebaut** (N22) — Kacheln mit gemessenen Badges, „Dein Stand", öffnet ohne Adresse |
 | Üben (`ueben`) | **gebaut** — Ziehung, Verlauf, Zufallsaufgaben, Themen-Serie |
-| Klausurvorbereitung (`unterricht`) | **gebaut** (N28, E47) — nur der ehrliche Schirm: zählt M09 im Pool, sagt bei 0 selbst „kein Klausurstoff"; Ziehung erst mit Stoff |
+| Klausurvorbereitung (`unterricht`) | **gebaut** (N28, seit K2/K3 mit Stoff) — übt das Klausur-Set `pool/sets/klausur_k3.json`: Punkte und Fortschritt je Thema, Ziehung nach Punkten gewichtet; nach der Klausur blendet die Schiene den Bereich aus |
 | Fallaufgaben (`faelle`) | **gebaut** (U1, 12/2026) — ein Fall einzeln, offene Teile wiederholbar, `#faelle=FALL-03` öffnet ihn direkt; zählt nicht in die Bereitschaft |
 | Tagesserie (`serie`) | **gebaut** (N21) — 5 Fragen aus dem schwächsten Gebiet, Gebiet ab Start fest, `serieDone` |
 | Fehler-Deck (`fd`) | **gebaut** — Liste, dazu Wiederholen nach Thema (UE2) |
@@ -44,8 +45,11 @@ anderswo nachbaut, hat zwei Fassungen derselben Regel gebaut — und die laufen 
 | Rechen-Generator (`gen`) | **gebaut** — Art wählen, rechnen, Lösungsweg; bucht nur `GEN:` und den Tag |
 | Netzplan (`netzplan`) | **gebaut** — fünf Felder je Knoten, kritischer Weg erst nach dem Prüfen |
 | Gantt (`gantt`) | **gebaut** — Planungsaufgabe, Balkenplan erst nach dem Prüfen |
+| Suche (`suche`) | **gebaut** |
 | Glossar (`glossar`) | **gebaut** — Begriffe aus dem Pool + Klausurliste, Abkürzungen und Training hinter dem Tor |
 | Spickzettel (`spickzettel`) | **gebaut** - neun Abschnitte, Suche, Markdown |
+| Kurzseiten (`kurz`) | **gebaut** (KS5) — Kurzfassung je Thema aus `kurz/`, `#kurz=03/<Thema>` |
+| Kurs (`kurs`) | **gebaut** (A67, E094) — der Lehrtext der Kursdateien, `#kurs=3.1` öffnet den Abschnitt |
 | Einzelfrage (`frage`, **nicht in der Schiene**) | **gebaut** (N22) — `#frage=ID` oder Klick auf eine Kennung (Markiert, Fehler-Deck, Meldungsliste); bucht nichts |
 | Meldungen (`meldungen`, **nicht in der Schiene**) | **gebaut** (N20b) — über die Einstellungen |
 
@@ -66,8 +70,7 @@ anderswo nachbaut, hat zwei Fassungen derselben Regel gebaut — und die laufen 
 nachgezogen — er fängt den Lauf, der stumm ins Leere fährt. **Eine Datei mit `status != "passed"`
 ist ein Fehler, auch wenn 0 Tests fehlschlagen**: „kein Fehler" und „nicht gelaufen" sind zwei
 verschiedene Dinge (Anlass 14.09., `generator.gleichheit.test.ts`).
-⛔ **`tools/sabotage.sh` kann nur die 45 alten Suiten**, nicht vitest. Für den Neubau gibt es noch
-kein Werkzeug; die Sabotagen laufen als Einwegskript in `_to_delete/helfer/`.
+**Sabotage:** `python3 tools/sabotage_vt.py` für vitest, `tools/sabotage.sh` nur für die 7 alten Suiten in `tests/`.
 ### Drei Werkzeugfallen, die in diesem Umbau mehrfach zugeschlagen haben
 
 | Falle | Wie sie aussieht | Was hilft |

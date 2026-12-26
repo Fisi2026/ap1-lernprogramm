@@ -16,7 +16,7 @@ Lesbarkeit behauptet, misst hier — nicht in jsdom.**
 
 | Datei | Was sie tut |
 |---|---|
-| `typen.js` | alle 20 Fragetypen, 1280 und 390 px, alt gegen neu: Bedienelemente, Überläufer, Tabellenbreite, Konsolenfehler, Vollbild-Screenshots |
+| `typen.js` | die 20 Fragetypen aus `ids.json` (der Pool hat 28, die acht neueren fehlen dort), 1280 und 390 px, alt gegen neu: Bedienelemente, Überläufer, Tabellenbreite, Konsolenfehler, Vollbild-Screenshots |
 | `p4.js` | fünf **Zustände der Karteikarte** (Urteil · Melden · Bedienhilfe · Lupe · Kennung in „Markiert"), dieselben Maße |
 | `p5.js` | die **Listen-Schirme** (Markiert, Fehler-Deck, Meldungsliste), je **gefüllt und leer**, dazu die Schlüsselabfrage — dieselben Maße plus `null0` (Elemente auf 0×0) und die Zahl der `listitem`. ⚠️ Die Meldungsliste braucht einen Server: `p5.js` beantwortet `/api/meldungen` selbst über `p.route` und tippt den Schlüssel in das Feld (seit N46-11 wird er nicht gespeichert). |
 | `p6.js` | **Glossar und Spickzettel** (zu, gesucht, Abkürzungen; Spickzettel voreingestellt und gesucht). ⛔⛔ Misst zusätzlich **`offen0`** — aufgeklappte Accordion-Abschnitte OHNE Höhe. Das ist die Klasse „leere Lupe": in jsdom nicht zu sehen. ⚠️ `tabellen` ist zwischen alt und neu NICHT vergleichbar — `<details>` hält alle Abschnitte im DOM, das Accordion nur die offenen. |

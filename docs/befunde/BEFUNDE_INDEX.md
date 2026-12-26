@@ -172,12 +172,16 @@ noch gilt, steht in der genannten Datei – und Entscheide dazu in `START_PROMPT
 
 ---
 
-**160 B-Nummern in 10 Dateien.**
+**160 B-Nummern in 8 Dateien** (16 gelesen).
 
 ## Nicht in einer BEFUNDE-Datei
 
 * **B132** — nur in `BUILD_LOG_ARCHIV.md`
 * **B133** — nur in `BUILD_LOG_ARCHIV.md`
+* **B163** — nur in `BUILD_LOG_ARCHIV.md`
+* **B164** — nur in `BUILD_LOG_ARCHIV.md`
+* **B165** — nur in `BUILD_LOG_ARCHIV.md`
+* **B166** — nur in `BUILD_LOG_ARCHIV.md`
 
 ⚠️ **Das ist kein Fehler, sondern eine Ablage-Abweichung:** manche Befunde
 wurden im `BUILD_LOG` beschrieben und nie in ein `BEFUNDE_*.md` uebernommen.

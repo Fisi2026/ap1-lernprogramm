@@ -192,3 +192,12 @@ Zeit	Paket	ID	Art	Feld	vorher	nachher	Grund	Beleg
 2026-12-26T11:18Z	I12	neu/src/kern/neutypen/punkteliste.ts	app	Bewerter der Punkteliste	ein Kernpunkt je Nennung	auch Paare aus Teilen mit eigenen Punkten	Nutzer-Entscheid 26.12.2026; wirkt erst, wenn K1 funde/I12.patch einträgt	funde/I12.md
 2026-12-26T12:01Z	W1	tools/	werkzeug	53 Dateien	Einmal-Skripte, Entwürfe und alter Schnappschuss ohne Aufrufer	gelöscht, 3 Pläne ins Archiv	Nutzer-Entscheid 25.12.2026 Nr. 15	funde/W1.md
 2026-12-26T12:01Z	W1	entscheide/E099	regel	E043	alter Schnappschuss bleibt	aufgehoben, ersetzt durch E099	Nutzer-Entscheid 25.12.2026 Nr. 15	funde/W1.md
+2026-12-26T12:03Z	W2	TASKLIST.md	regel	Version, Zeitgrenze, Push	45-Sekunden-Grenze, Version in alten Dateien	release.sh, voller Lauf im Hintergrund	Nutzer-Entscheid 25.12.2026 Nr. 15	funde/W2.md
+2026-12-26T12:03Z	W2	WERKZEUGE.md	regel	release.sh, probe_lernfluss.js	alte Versionsdateien	neu/package.json; Probe misst die alte App	Nutzer-Entscheid 25.12.2026 Nr. 15	funde/W2.md
+2026-12-26T12:03Z	W2	START_PROMPT.md	regel	Abschnitt 5 Punkt 7	nur Training Shell	Worktree-Sitzung nimmt eigenes Bash	Nutzer-Entscheid 25.12.2026 Nr. 15	funde/W2.md
+2026-12-26T12:03Z	W2	SCHIENE_NEU.md	regel	Bereiche, Sabotage	17 Bereiche, kein Werkzeug für vitest	20 Bereiche, sabotage_vt.py	Nutzer-Entscheid 25.12.2026 Nr. 15	funde/W2.md
+2026-12-26T12:03Z	W2	DEPLOY.md	regel	Herkunft, Token	Entwurf, Token in .git/config	läuft in der CI, kein Token	Nutzer-Entscheid 25.12.2026 Nr. 15	funde/W2.md
+2026-12-26T12:03Z	W2	regeln/	regel	pool.md, dateien.md, git.md	drei veraltete Angaben	berichtigt	Nutzer-Entscheid 25.12.2026 Nr. 15	funde/W2.md
+2026-12-26T12:03Z	W2	docs/plaene/PLAN_REGELN_KERN.md	regel	Stand	Schritte 5 bis 7 offen	nur Schritt 6 offen	Nutzer-Entscheid 25.12.2026 Nr. 15	funde/W2.md
+2026-12-26T12:03Z	W2	tools/sichtpruefung/LIESMICH.md	regel	typen.js	alle 20 Fragetypen	20 von 28	Nutzer-Entscheid 25.12.2026 Nr. 15	funde/W2.md
+2026-12-26T12:03Z	W2	tools/befunde_index.py	regel	Lücken, Dateizahl	B163 bis B166 fehlen, 10 Dateien	ergänzt, 8 Dateien mit Treffern	Nutzer-Entscheid 25.12.2026 Nr. 15	funde/W2.md

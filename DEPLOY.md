@@ -98,7 +98,7 @@ Gemessen: restore 5 s, die geloeschte Zeile war wieder da; die Ausgabe nennt ein
 ⛔ restore bricht laufende Anfragen ab und setzt die GANZE Datenbank zurueck (auch Meldungen nach dem Zeitpunkt) – vorher
 den aktuellen Bookmark notieren (`info` ohne `--timestamp`). Ueben nur an einer Wegwerf-DB, nie an `ap1-meldungen`.
 
-## Herkunft prüfen (ENTWURF N41 S4, Zweig n41-s45 – wirkt erst nach Übernahme in main)
+## Herkunft prüfen (N41 S4, läuft bei jeder Auslieferung im Job `deploy`)
 Der Job `deploy` bescheinigt nach `wrangler deploy` den Inhalt von `v2/` mit `actions/attest-build-provenance`
 (SLSA-Provenance, signiert per GitHub-OIDC; Rechte `id-token: write` + `attestations: write` nur in diesem Job).
 Prüfen, dass ein Bau wirklich aus diesem Repo und diesem Workflow kommt (Datei aus dem ausgecheckten `v2/`):
@@ -114,16 +114,16 @@ Ein Treffer nennt Commit und Lauf; ein Fehler heißt: Datei nicht vom Deploy-Job
   `assets.directory` in `wrangler.jsonc` `./v2`**; die Punkte zu `.assetsignore` unten betreffen seitdem
   nur noch die Geschichte (der Wurzelordner geht nicht mehr auf den Server). ⚠️ **E45 (24.09.): die Datei BLEIBT
   als Sicherheitsnetz** für einen Rückfall auf `.`; „Wirkung beim Lerner" misst `tools/ungepusht.py` aus `wrangler.jsonc` (E44).
-- **`.assetsignore`** im Repo-Root schließt vom Deploy aus: `.git` (Token!), `*.env`, `*.sh`, `*.py`,
-  `tests/`, `tools/`, `prompts/`, `*.md`, Backups, PDF. NIEMALS entfernen – sonst wäre `.git/config`
-  (mit Token) wieder öffentlich abrufbar.
+- **`.assetsignore`** im Repo-Root schließt vom Deploy aus: `.git`, `*.env`, `*.sh`, `*.py`,
+  `tests/`, `tools/`, `prompts/`, `*.md`, Backups, PDF. NIEMALS entfernen – beim Rückfall auf `.` wäre sonst der
+  Ordner `.git` öffentlich abrufbar (ein Token steht dort seit September nicht mehr, siehe „GitHub“).
 - **Seit 07.09.2026 zusätzlich:** `pool/`, `batches_m09/`, die Wächter-Datendateien
   (`begriffe_belegt.json`, `inhaltstraeger.json`, `laengen_ausnahmen.json`, `zitate_belegt.json`),
   `__pycache__/`, `*.pyc`, `*.bat`, `.gitignore`, `.gitattributes`. Grund: Sie gehören zur selben
   Klasse wie `tests/` und `tools/` – Eingabe und Werkzeug, nicht Auslieferung – standen aber nie in
   der Liste. **Deploy 6018 → 3048 KB, 64 → 27 Dateien.**
-- ⚠️ **Ausgangsmenge des Deploys ist `git ls-files`, nicht der Arbeitsordner.** Cloudflare ist mit
-  dem Repo verbunden; was `.gitignore` ausschließt (`.tooling/`, `_to_delete/`, `node_modules/`),
+- ⚠️ **Ausgangsmenge des Deploys ist `git ls-files`, nicht der Arbeitsordner.** Der Job `deploy` checkt
+  das Repo aus (seit 26.09. liefert die CI aus, siehe „Pushen“); was `.gitignore` ausschließt (`.tooling/`, `_to_delete/`, `node_modules/`),
   kommt nie in die Nähe des Servers. Wer den Ordner misst, misst 53 MB und liegt falsch.
 - **Gemessen wird das jetzt:** `python3 tools/deploy_inhalt.py` listet auf, was ausgeliefert wird
   und was davon die App überhaupt anfassen kann. `check.sh` macht daraus einen **roten Wächter ab

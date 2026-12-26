@@ -110,7 +110,7 @@ Diese Datei trägt keinen Stand (der steht in den zwei Standzeilen von `START_PR
   `test_freitext` tut es) · 5. „A4 ist knapp“ (widerlegt) · 6. Stufe-4-Vorrat (kein Ausbau nötig) · 7. Modul-Abweichung der Lernfluss-Probe
   (M08 −5,9 Punkte ist Sollwert der Relevanzgewichtung, Gegenprobe `--ohne-relevanz`). (07.–10.09., Beleg: B-pool-03, B-pool-06)
 - War der Griff getan, gibt es keinen Plan: keine Etappe erfinden, sondern MESSEN und vorlegen: `pool_query.js duenn|typen|stufe <1-4>` · `gebiete_stand.py` ·
-  `probe_lernfluss.js <kopie> 60 50 --antworten 0.8 --kette` (misst in der App). Stand 10.09.: kein Handlungsbedarf am Pool; offen, keine Befunde: drei
+  `probe_lernfluss.js <kopie> 60 50 --antworten 0.8 --kette` (misst die alte App aus `referenz/`, nicht den Neubau). Stand 10.09.: kein Handlungsbedarf am Pool; offen, keine Befunde: drei
   dünnste A3-Feinthemen (M04 WLAN & VPN, M04 GUI-Entwurf, M06 SbD), M05, Typ `konsole`. M08-Themen sind B3/AP2 – Dünne dort kein AP1-Befund. (Beleg: B-pool-06)
 - M01 hat für „Meilenstein“ fast keinen Lehrtext – dort DIN 69901. M08 hat Kurs 08 (seit 02.12., E092); frühere Messungen galten dem Stand ohne. (Beleg: B-pool-06)
 

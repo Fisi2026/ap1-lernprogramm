@@ -25,6 +25,7 @@ Hilfsskript hier nachsehen** – am 28.07. entstanden acht Wegwerf-Skripte, eine
 #   `node tools/probe_lernfluss.js <kopie> [sitz] [fragen] [--antworten q] [--kette] [--gewichte]`
 #                              **Was der Lerner in einer Sitzung sieht:** Themen-, Typ-, Stufen- und
 #                              Wiedersehensverteilung über die ECHTE `naechsteFrage()`, geseedet.
+#                              ⚠️ Gemessen wird die ALTE App (`app.html` aus `referenz/`), nicht der Neubau.
 #                              ⚠️ **`--gewichte` umhüllt `L.gewichteFrage`** – zeigt, was ein Modul drückt.
 #                              ⚠️ **Der LERNWEG steht in „mittlere Stufe JE SITZUNG" und in den
 #                              erreichten Themenstufen** – nicht in „erste/letzte 10" (die mitteln
@@ -238,7 +239,7 @@ Hilfsskript hier nachsehen** – am 28.07. entstanden acht Wegwerf-Skripte, eine
 #                              Läufe** - alles über 50 s schiebt der Server selbst in den Hintergrund
 #                              (`auto-<zeit>-<pid>`), `warte.sh` liest dieselben Dateien.
 #   `bash tools/release.sh <x.y.z> --text <datei> [--trocken]` .. **N25 Punkt 9 BIS VOR DEN COMMIT
-#                              (N30):** Bump app_state/sw/CHANGELOG/Standzeile „PUSH OFFEN" + EINSTIEG,
+#                              (N30):** Bump `neu/package.json` (einzige Quelle)/CHANGELOG/Standzeile + EINSTIEG,
 #                              DANN `v2/` bauen, `git add`, Buendel traegt neue Version und nicht die
 #                              alte. `--trocken` = nur Diff. `--nur-buendel <v>` = nur die Pruefung.
 #                              ⛔ Kein Commit, kein Push; den Bump erfragt der Chat. Mit Bau > 60 s:

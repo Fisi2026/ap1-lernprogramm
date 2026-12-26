@@ -140,7 +140,7 @@
 #      Verbindungsaufruf kostet rund vier Sekunden Leerlauf**, während **alle Werkzeuge unter
 #      zwei Sekunden** brauchen (Tabelle: BUILD_LOG 07.09.). ►► **Messungen bündeln**, und der
 #      Chat-Start aus Abschnitt 1 ist **EIN Aufruf für drei Befehle, nicht drei.**
-#   7. **`bash ci2.sh` läuft über die Training Shell** (`gh` gibt es nur auf Windows). Rückgabewert
+#   7. **`bash ci2.sh` braucht `gh`:** Worktree-Sitzung eigenes Bash (der Hook sperrt dort die Training Shell), sonst Training Shell. Rückgabewert
 #      0/1 je nach letztem Lauf auf **Branch main**, 5 = läuft noch. **Maßgeblich ist die URTEIL-Zeile.**
 #
 # ============
