@@ -29,3 +29,11 @@
 - I11, Satz zum Bestehen: Er steht wörtlich wie freigegeben auf der Kurzseite Prüfungstag. Dass Teil 2 eigene Bedingungen hat (§ 24 Abs. 2 FIAusbV), sagt er nicht. Empfehlung: „Für Teil 2 gelten außerdem eigene Bedingungen.“ anhängen, dann auch in der Auswertung (N1). Nicht geändert.
 - I11, M04-734: Das Beispiel „Tastenkürzel statt der Menüs“ passt auch zur Steuerbarkeit und ist nur eindeutig, weil jeder Name genau einmal vorkommt. Empfehlung: „eigene Tastenkürzel festlegen“. Nicht geändert.
 - I10, Raten: Bei M04-942 und M04-943 bringt blindes Raten in der Simulation jetzt im Schnitt 0,31 statt 0,18 der Punkte, weil jede Spalte aus einer Nachbarzelle folgt. Mit richtiger erster Spalte ändert sich nichts. Empfehlung: so lassen.
+
+## Von der Leitung geprüft, 26.12.2026 (alles darüber ist damit erledigt; neue Punkte nur unter diesen Abschnitt)
+- Vom Nutzer entschieden, steht in `AUFTRAG.md` (Nachtrag): S1 leere Aufgabe, S2 alle drei Punkte, S6, S3 Anzeige, U1 Melden, Stern und Notiz, U2 Sprung in den Fall, U4 und S4 bleiben, I4 beide Punkte, I6 beide Punkte, U2 eine Prüfung.
+- Quellen gelesen (`quellen.md`): I2 Art. 32 DSGVO bestätigt, I6 § 24 FIAusbV bestätigt, I7 großteils gelesen, nichts widerlegt.
+- I3, M07-051 bestätigt: Der Dienstvertrag kennt keine Mängelrechte, also keine Nachbesserung (https://www.ihk-muenchen.de/recht/vertragsrecht/werkvertrag-dienstvertrag/).
+- S3, gleiche Zahl in allen Feldern: am Code gelesen, bleibt. Bei M04-944 und M04-945 ergibt richtiges Weiterrechnen nur in seltenen Fällen lauter gleiche Zahlen, und die Regel verhindert Punkte fürs Raten.
+- S7, S1 Randfall mit zwei Tabs, S5 Gedächtnis nach rund 20 Prüfungen, S8 Absturzberichte, I5 Teil a: bleiben wie gebaut.
+- Schwachstelle in `wcmatch` (GitHub-Meldung 7, mittel): nur im Prüfwerkzeug Semgrep, nicht in der App; behebt W4 (PR 151).

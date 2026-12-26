@@ -24,6 +24,9 @@ Den genauen Wortlaut der Einzelzeilen findest du in `$P/offen.md` (die Zeilennum
 - **Simulation:** leere offene Aufgabe zählt sofort 0; Wahr/Falsch per zweitem Klick leeren (nur Simulation); „nicht beantwortet“ und „richtig weitergerechnet“ in der Auswertung.
 - **Texte:** „20 % Reserve auf die Summe“ im Rechen-Generator, „ältere Fassung“ in M04-734.
 - **Fallaufgaben:** Melden-Knopf, Stern und Notiz, direkter Sprung in den Fall. Sie zählen weiter nicht in die Bereitschaft.
+- **Kreuztabelle:** Der Minuspunkt gilt nur innerhalb der Zeile, jede Zeile nie unter 0 (nimmt die Auslegung aus S2 zurück). Wahr/Falsch und Mehrfachauswahl bleiben bei der ganzen Aufgabe.
+- **Punktelisten:** Paare aus zwei Teilen geben je Teil 1 Punkt (M03-843, M03-619, M01-774). Verlangt die Frage eine Erklärung, zählt sie mit (M08-610, M03-111, M06-107).
+- **Letzte Prüfung:** Es bleibt bei einer gespeicherten Prüfung.
 - **Statistik:** nichts weiter ändern (Zufallsaufgaben und geraten bleiben, wie sie gebaut sind).
 - **Gliederung:** alles in einem Livegang. Danach Bericht zeigen und fragen, Vorschlag 2.16.0. AP1-Termin 24.02.2027 bestätigt.
 - **Konten:** web.de arbeitet ab Sonntag, 27.12.2026, mit.
@@ -71,6 +74,7 @@ Den genauen Wortlaut der Einzelzeilen findest du in `$P/offen.md` (die Zeilennum
 - **S8:** Entscheide vom 26.09. und 04.12.2026 zu den Fristen in `entscheide/` und `DEPLOY.md` nachziehen. Keine Änderung an gespeicherten Meldungen selbst.
 - **U4:** standardmäßig aus, in den Einstellungen als Versuch einschaltbar; so stört der zusätzliche Klick niemanden. Das als Annahme in `offen.md` nennen.
 - **N1:** „Leer“ heißt: kein Zeichen und kein Kreuz. Eine leere Aufgabe steht als „nicht beantwortet, 0 Punkte“ da und lässt sich weiter anhaken, falls der Lerner sie auf Papier gelöst hat. Der zweite Klick muss auch mit Tastatur und Vorleseprogramm gehen.
+- **I12:** Ein Teil ohne passenden Partner darf nicht für zwei Paare zählen; „je Nennung“ und Höchstpunktzahl müssen zum Fragetext passen. Reicht das Format der Punkteliste dafür nicht, Änderung am Bewerter als Zeile nach `fuer_c.md` und den Rest mit `teile` abtrennen. Je Frage eine volle, eine halbe und eine falsche Antwort messen.
 - **N2:** Kennungen der Teilaufgaben (`FALL-…`) müssen beim Server als gültig gelten; `fragen-ids.ts` erzeugt K1, dafür eine Zeile in `fuer_c.md`. Alter Lernstand ohne diese Felder lädt weiter (Test). Kein neues Feld mit freiem Text an den Server.
 - **W1:** Vor dem Löschen je Datei `git grep` nach Aufrufern. Ein Treffer = stehen lassen und nennen. **W2:** CLAUDE.md nur in den Punkten ändern, die R3 nennt, nicht die Commit-Regel.
 - **W5:** Lehnt GitHub den Push von `.github/` ab, die Änderung als Patch nach `$D/funde/W5.patch` legen und `klemmt` melden; die Leitung übernimmt.
