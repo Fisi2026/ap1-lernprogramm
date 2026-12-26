@@ -2824,7 +2824,7 @@
     "typ": "erklaeren",
     "schwierigkeit": 4,
     "frage": "Ein Systemhaus hat bei einem Pflegedienst mit 40 Beschäftigten eine neue Tourenplanungs-Software eingeführt. Die Einweisung ist erfolgt, das System läuft. Nach drei Wochen häufen sich Störungsmeldungen, die sich als Bedienfehler herausstellen. Die Geschäftsführung wirft dem Systemhaus eine mangelhafte Schulung vor. Beurteilen Sie die Lage und beschreiben Sie ein angemessenes Vorgehen. Klären Sie dabei auch, ob eine weitere Schulung schon abgegolten ist.",
-    "musterloesung": "Beurteilung: Gehäufte Bedienfehler nach drei Wochen sind ein Hinweis, aber noch kein Beweis für eine mangelhafte Schulung. Zu prüfen ist zunächst, WAS genau falsch bedient wird und WER betroffen ist. Typische Ursachen: (1) Die Einweisung deckte den tatsächlichen Arbeitsablauf nicht ab – geschult wurde am System, gearbeitet wird anders. (2) Es wurden nicht alle Anwender erreicht (Schichtdienst, Urlaub, Neueinstellungen nach dem Termin). (3) Die Anwenderdokumentation ist vorhanden, aber nicht auffindbar oder nicht auf den Arbeitsablauf bezogen. (4) Das System selbst führt zu Fehlbedienung (unklare Masken) – dann ist es kein Schulungs-, sondern ein Produktthema. Vorgehen: Zuerst die Störungsmeldungen auswerten und nach Bedienfehler-Typ und Person gruppieren – das zeigt, ob es ein flächiges oder ein punktuelles Problem ist. Danach das Gespräch mit der Geschäftsführung auf Fakten stellen, statt den Vorwurf pauschal zurückzuweisen oder pauschal anzuerkennen. Bei flächigen Fehlern eine kurze Nachschulung genau zu diesen Punkten anbieten und die Anwenderdokumentation an den betroffenen Stellen nachbessern; bei einzelnen Personen eine Einzelunterstützung. Für die Anwender, die beim Termin nicht dabei waren, ist eine Einweisung eine NEUE Leistung, die angeboten und beauftragt werden muss – das ist offen anzusprechen, aber nicht der erste Satz im Gespräch. Vertragliche Einordnung: Wurde die vereinbarte Einweisung nachweislich erbracht (Teilnehmerliste, Protokoll, Unterlagen), liegt kein Mangel der Leistung vor; Nachschulung ist dann eine kostenpflichtige Zusatzleistung. War die Einweisung dagegen nachweislich unzureichend – etwa weil ein vereinbarter Inhalt gar nicht behandelt wurde –, handelt es sich um eine mangelhafte Leistung mit Anspruch auf Nachbesserung.",
+    "musterloesung": "Beurteilung: Gehäufte Bedienfehler nach drei Wochen sind ein Hinweis, aber noch kein Beweis für eine mangelhafte Schulung. Zu prüfen ist zunächst, WAS genau falsch bedient wird und WER betroffen ist. Typische Ursachen: (1) Die Einweisung deckte den tatsächlichen Arbeitsablauf nicht ab – geschult wurde am System, gearbeitet wird anders. (2) Es wurden nicht alle Anwender erreicht (Schichtdienst, Urlaub, Neueinstellungen nach dem Termin). (3) Die Anwenderdokumentation ist vorhanden, aber nicht auffindbar oder nicht auf den Arbeitsablauf bezogen. (4) Das System selbst führt zu Fehlbedienung (unklare Masken) – dann ist es kein Schulungs-, sondern ein Produktthema. Vorgehen: Zuerst die Störungsmeldungen auswerten und nach Bedienfehler-Typ und Person gruppieren – das zeigt, ob es ein flächiges oder ein punktuelles Problem ist. Danach das Gespräch mit der Geschäftsführung auf Fakten stellen, statt den Vorwurf pauschal zurückzuweisen oder pauschal anzuerkennen. Bei flächigen Fehlern eine kurze Nachschulung genau zu diesen Punkten anbieten und die Anwenderdokumentation an den betroffenen Stellen nachbessern; bei einzelnen Personen eine Einzelunterstützung. Für die Anwender, die beim Termin nicht dabei waren, ist eine Einweisung eine NEUE Leistung, die angeboten und beauftragt werden muss – das ist offen anzusprechen, aber nicht der erste Satz im Gespräch. Vertragliche Einordnung: Wurde die vereinbarte Einweisung nachweislich erbracht (Teilnehmerliste, Protokoll, Unterlagen), liegt kein Mangel der Leistung vor; Nachschulung ist dann eine kostenpflichtige Zusatzleistung. War die Einweisung dagegen nachweislich unzureichend – etwa weil ein vereinbarter Inhalt gar nicht behandelt wurde –, handelt es sich um eine mangelhafte Leistung. Ob daraus ein Anspruch auf Nachbesserung folgt, hängt von der Vertragsart ab: Beim Werkvertrag besteht er, bei einem reinen Dienstvertrag nicht; dort kommt Schadensersatz in Betracht.",
     "punkteliste": {
       "punkte": [
         {
@@ -2940,7 +2940,7 @@
         },
         {
           "id": "p3",
-          "text": "Nachweise für die erbrachte Einweisung prüfen (Teilnehmerliste, Protokoll): erbracht = kein Mangel, unzureichend = Nachbesserung",
+          "text": "Nachweise für die erbrachte Einweisung prüfen (Teilnehmerliste, Protokoll): erbracht = kein Mangel, unzureichend = mangelhafte Leistung (Nachbesserung beim Werkvertrag)",
           "punkte": 1,
           "begriffe": [
             [
@@ -6767,7 +6767,7 @@
       "Den Fachbegriff gibt es nicht: Eine Garantie ist eine freiwillige Zusage. Hier weicht die gelieferte Ware vom Vertrag ab."
     ],
     "erklaerungKurz": "Es wurde etwas anderes geliefert als vereinbart (Windows 10 statt Windows 11). Das ist Falschlieferung oder „aliud“ (lat. „etwas anderes“).",
-    "erklaerungLang": "Hier liegt eine Falschlieferung (aliud) vor – geliefert wurde ein anderes Produkt als vereinbart.\n• Falschlieferung (aliud) bedeutet: Ein anderes Produkt bzw. eine andere Art wird geliefert als vereinbart.\n• Hier sind 2 der 5 Lizenzen für ein anderes Betriebssystem.\n• Es ist nicht nur mangelhaft in der Qualität, sondern grundsätzlich falsch (Windows 10 ≠ Windows 11).\n• Der Kunde verlangt zuerst Nacherfüllung – also 2 Lizenzen für Windows 11 Pro; erst nach erfolgloser Nachfrist kommen Rücktritt oder Minderung in Betracht.\nMerke: Die Rechtsfolgen sind dieselben wie bei der Schlechtleistung – die Nacherfüllung geht vor.",
+    "erklaerungLang": "Hier liegt eine Falschlieferung (aliud) vor – geliefert wurde ein anderes Produkt als vereinbart.\n• Falschlieferung (aliud) bedeutet: Ein anderes Produkt bzw. eine andere Art wird geliefert als vereinbart.\n• Hier sind 2 der 5 Lizenzen für ein anderes Betriebssystem.\n• Es ist nicht nur mangelhaft in der Qualität, sondern grundsätzlich falsch (Windows 10 ≠ Windows 11).\n• Der Kunde verlangt zuerst Nacherfüllung – also 2 Lizenzen für Windows 11 Pro; erst nach erfolgloser Nachfrist kommen Rücktritt oder Minderung in Betracht.\nMerke: Die Rechtsfolgen sind dieselben wie bei der Schlechtleistung, denn § 434 Abs. 5 BGB (Bürgerliches Gesetzbuch) stellt die Falschlieferung einem Sachmangel gleich – die Nacherfüllung geht vor.",
     "verweis": "Modul 07, Abschnitt 7.6 – Mängelarten: Falschlieferung (aliud)"
   },
   {
@@ -6829,7 +6829,7 @@
         "optionen": [
           "1",
           "2",
-          "3",
+          "10",
           "5"
         ],
         "loesung": 1

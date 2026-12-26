@@ -717,7 +717,7 @@ Geschulte Mitarbeiter ("Botschafter", "Champions") werden intern Trainer:
 **Strategie:**
 1. **Kick-Off-Veranstaltung:** Geschäftsführung erklärt Vorteile (Sicherheit, Leistung, langfristiger Hersteller-Support)
 2. **Pilot-Phase:** 20 Volunteers aus verschiedenen Abteilungen bekommen Windows 11 zuerst
-3. **Multiplikatoren:** Aus diesen 20 werden 3 Power-User geschult; jeder betreut 100 Kollegen
+3. **Multiplikatoren:** Diese 20 werden zu Power-Usern geschult; jeder weist rund 15 Kolleginnen und Kollegen ein
 4. **Blended Learning:** 1-Stunden-Workshop + 15-Min-Videos zum Selbstlernen
 5. **FAQ-Hotline:** Support-Team antwortet auf Fragen
 6. **Welle-für-Welle:** Rollout monatlich 75 PCs, damit IT-Team nicht überfordert ist
@@ -818,6 +818,7 @@ Die Leistung ist erbracht, entspricht aber nicht den Anforderungen.
 **Falschlieferung (aliud — etwas anderes geliefert)**  
 Der Auftragnehmer liefert eine andere Leistung als vereinbart.
 - **IT-Beispiel:** Vertraglich vereinbart: "10 × Cisco Switches"; geliefert: "10 × D-Link Switches"
+- **Rechtlich:** Beim Kauf steht die Falschlieferung einem Sachmangel gleich (§ 434 Abs. 5 BGB). Der Kunde hat also dieselben Rechte, zuerst Nacherfüllung.
 
 **Minderlieferung**  
 Zu wenig geliefert (quantitativ).

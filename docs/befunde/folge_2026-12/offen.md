@@ -17,3 +17,4 @@
 - U4, Annahme: „Wie sicher bist du?“ ist ab Werk aus und in den Einstellungen als Versuch einschaltbar, so stört der zusätzliche Klick niemanden.
 - U4, Annahme: „Einige Tage“ sind 3 Tage. Eine geratene richtige Antwort zählt in Trefferquote und Stufe weiter als richtig, nur nicht als Fortschritt im Fehler-Deck. Soll sie auch dort weniger zählen? Nicht geändert.
 - I2: Der Wortlaut von Art. 32 DSGVO („geeignete Maßnahmen“, „angemessenes Schutzniveau“) war per Suche nicht zu lesen, nur Titel (https://lxgesetze.de/dsgvo/32). Geändert nach deiner Freigabe der Empfehlung.
+- I3, M07-051: Dass es beim reinen Dienstvertrag keine Nachbesserung gibt, ist angenommen; die Suche zeigte nur Titel (https://www.ihk-muenchen.de/recht/vertragsrecht/werkvertrag-dienstvertrag/).

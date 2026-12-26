@@ -691,11 +691,11 @@ Der Tarifvertrag gilt **nicht für alle** Beschäftigten oder Betriebe einer Bra
 
 ### Praxisbeispiel
 
-Ein Flächentarifvertrag der Metall- und Elektroindustrie sieht 30 Urlaubstage und 2.800 Euro Vergütung für Auszubildende im dritten Ausbildungsjahr vor. Die Kaltenweider Metallbau GmbH ist kein Verbandsmitglied und zahlt 2.500 Euro bei 20 Urlaubstagen. Der Tarifvertrag ist **nicht** für allgemeinverbindlich erklärt.
+Ein Flächentarifvertrag der Metall- und Elektroindustrie sieht 30 Urlaubstage und 1.300 Euro Vergütung für Auszubildende im dritten Ausbildungsjahr vor. Die Kaltenweider Metallbau GmbH ist kein Verbandsmitglied und zahlt 1.150 Euro bei 20 Urlaubstagen. Der Tarifvertrag ist **nicht** für allgemeinverbindlich erklärt.
 
 - Ohne Verbandsmitgliedschaft und ohne AVE besteht keine Tarifbindung. Es gilt der Einzelvertrag.
-- Er darf aber die gesetzlichen Untergrenzen nicht unterschreiten (§ 17 BBiG; gesetzlicher Mindesturlaub). Innerhalb dieser Grenzen sind 2.500 Euro zulässig: Die Grenze liegt bei 80 Prozent des Tarifs, also 2.800 × 0,8 = 2.240 Euro. 20 Tage sind bei Volljährigen mit Fünftagewoche zulässig; Jugendliche haben mehr Urlaub (Abschnitt 8.3).
-- Wäre der Tarifvertrag für allgemeinverbindlich erklärt, müsste der Betrieb 30 Tage und 2.800 Euro gewähren. Wäre der Betrieb nur im Verband, gälte das unmittelbar allein für Auszubildende, die Mitglied der Gewerkschaft sind; für die anderen nur, wenn ihr Vertrag auf den Tarif verweist.
+- Er darf aber die gesetzlichen Untergrenzen nicht unterschreiten (§ 17 BBiG; gesetzlicher Mindesturlaub). Innerhalb dieser Grenzen sind 1.150 Euro zulässig: Die Grenze liegt bei 80 Prozent des Tarifs, also 1.300 × 0,8 = 1.040 Euro. 20 Tage sind bei Volljährigen mit Fünftagewoche zulässig; Jugendliche haben mehr Urlaub (Abschnitt 8.3).
+- Wäre der Tarifvertrag für allgemeinverbindlich erklärt, müsste der Betrieb 30 Tage und 1.300 Euro gewähren. Wäre der Betrieb nur im Verband, gälte das unmittelbar allein für Auszubildende, die Mitglied der Gewerkschaft sind; für die anderen nur, wenn ihr Vertrag auf den Tarif verweist.
 - **Gegenfall:** Ein IT-Systemhaus im Arbeitgeberverband und eine gewerkschaftlich organisierte Fachkraft mit 26 Urlaubstagen im Vertrag trotz tariflicher 30 Tage → Günstigkeitsprinzip, es gelten 30 Tage.
 
 ### Typische IHK-Aufgabenstellungen
