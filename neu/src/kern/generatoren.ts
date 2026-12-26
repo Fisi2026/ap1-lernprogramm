@@ -410,13 +410,13 @@ export function genUsv(rng?: Zufall): Generatoraufgabe {
       typ: "generator", generator: "usv",
       hinweis: "USV-Arten und Leistungsfaktor gehen über den AP1-Katalog hinaus – hier für die Klausur K3.",
       frage: "Diese Geräte sollen an eine USV: " + teile.map((t) => t[0] + ": " + t[1] + " W").join(", ") + ". "
-        + "Geplant wird mit " + reserve + " % Reserve, der Leistungsfaktor der USV ist " + pfText + ". "
+        + "Geplant wird mit " + reserve + " % Reserve auf die Summe, der Leistungsfaktor der USV ist " + pfText + ". "
         + "(1) Benötigte Wirkleistung mit Reserve in W? (2) Mindest-Scheinleistung der USV in VA?",
       antwort2: [zahlAntwort(mitReserve, "w"), zahlAntwort(va, "va")],
       einheit: "W · VA",
       weg: [
         "Summe der Wirkleistung: " + teile.map((t) => t[1]).join(" + ") + " = " + summe + " W",
-        "Reserve: " + summe + " W × " + reserveFaktor(reserve) + " = " + mitReserve + " W",
+        "Reserve auf die Summe: " + summe + " W × " + reserveFaktor(reserve) + " = " + mitReserve + " W",
         "Scheinleistung: S = P ÷ cos φ = " + mitReserve + " W ÷ " + pfText + " = " + va + " VA",
         "Merke: USVs werden in VA angegeben; die Watt-Angabe (Wirkleistung) ist kleiner. Die Überbrückungszeit hängt am Akku – sie muss fürs geordnete Herunterfahren reichen."
       ]

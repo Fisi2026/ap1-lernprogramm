@@ -66,6 +66,9 @@ describe("Rechnung unabhaengig nachgerechnet", () => {
       const a = genUsv(seed(s));
       const geraete = [...a.frage!.matchAll(/(\d+) W/g)].map((m) => Number(m[1]));
       const reserve = Number(/mit (\d+) %/.exec(a.frage!)![1]);
+      // N4 (Nutzer-Entscheid 26.12.2026): wie beim Netzteil bezieht sich die Reserve ausdruecklich auf die Summe.
+      expect(a.frage).toContain(`Geplant wird mit ${reserve} % Reserve auf die Summe, der Leistungsfaktor`);
+      expect(a.weg![1]).toMatch(/^Reserve auf die Summe: /);
       const pf = Number(/ist (0,\d)/.exec(a.frage!)![1]!.replace(",", "."));
       const p = geraete.reduce((x, y) => x + y, 0) * (100 + reserve) / 100;
       expect(Number(a.antwort2![0]![0])).toBe(p);

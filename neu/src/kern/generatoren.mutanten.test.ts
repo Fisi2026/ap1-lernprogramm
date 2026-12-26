@@ -208,7 +208,7 @@ const GOLD: Record<string, unknown> = {
     "typ": "generator",
     "generator": "usv",
     "hinweis": "USV-Arten und Leistungsfaktor gehen über den AP1-Katalog hinaus – hier für die Klausur K3.",
-    "frage": "Diese Geräte sollen an eine USV: Server: 450 W, Switch: 60 W, Firewall: 50 W, NAS: 100 W, Router: 30 W. Geplant wird mit 20 % Reserve, der Leistungsfaktor der USV ist 0,8. (1) Benötigte Wirkleistung mit Reserve in W? (2) Mindest-Scheinleistung der USV in VA?",
+    "frage": "Diese Geräte sollen an eine USV: Server: 450 W, Switch: 60 W, Firewall: 50 W, NAS: 100 W, Router: 30 W. Geplant wird mit 20 % Reserve auf die Summe, der Leistungsfaktor der USV ist 0,8. (1) Benötigte Wirkleistung mit Reserve in W? (2) Mindest-Scheinleistung der USV in VA?",
     "antwort2": [
       [
         "828",
@@ -224,7 +224,7 @@ const GOLD: Record<string, unknown> = {
     "einheit": "W · VA",
     "weg": [
       "Summe der Wirkleistung: 450 + 60 + 50 + 100 + 30 = 690 W",
-      "Reserve: 690 W × 1,2 = 828 W",
+      "Reserve auf die Summe: 690 W × 1,2 = 828 W",
       "Scheinleistung: S = P ÷ cos φ = 828 W ÷ 0,8 = 1035 VA",
       "Merke: USVs werden in VA angegeben; die Watt-Angabe (Wirkleistung) ist kleiner. Die Überbrückungszeit hängt am Akku – sie muss fürs geordnete Herunterfahren reichen."
     ]
@@ -233,7 +233,7 @@ const GOLD: Record<string, unknown> = {
     "typ": "generator",
     "generator": "usv",
     "hinweis": "USV-Arten und Leistungsfaktor gehen über den AP1-Katalog hinaus – hier für die Klausur K3.",
-    "frage": "Diese Geräte sollen an eine USV: Server 1: 500 W, Server 2: 350 W, Switch: 120 W, Firewall: 40 W, NAS: 60 W, Router: 30 W. Geplant wird mit 20 % Reserve, der Leistungsfaktor der USV ist 0,6. (1) Benötigte Wirkleistung mit Reserve in W? (2) Mindest-Scheinleistung der USV in VA?",
+    "frage": "Diese Geräte sollen an eine USV: Server 1: 500 W, Server 2: 350 W, Switch: 120 W, Firewall: 40 W, NAS: 60 W, Router: 30 W. Geplant wird mit 20 % Reserve auf die Summe, der Leistungsfaktor der USV ist 0,6. (1) Benötigte Wirkleistung mit Reserve in W? (2) Mindest-Scheinleistung der USV in VA?",
     "antwort2": [
       [
         "1320",
@@ -249,7 +249,7 @@ const GOLD: Record<string, unknown> = {
     "einheit": "W · VA",
     "weg": [
       "Summe der Wirkleistung: 500 + 350 + 120 + 40 + 60 + 30 = 1100 W",
-      "Reserve: 1100 W × 1,2 = 1320 W",
+      "Reserve auf die Summe: 1100 W × 1,2 = 1320 W",
       "Scheinleistung: S = P ÷ cos φ = 1320 W ÷ 0,6 = 2200 VA",
       "Merke: USVs werden in VA angegeben; die Watt-Angabe (Wirkleistung) ist kleiner. Die Überbrückungszeit hängt am Akku – sie muss fürs geordnete Herunterfahren reichen."
     ]

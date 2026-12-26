@@ -36,3 +36,4 @@
 
 **K1 (26.12.2026): alles oberhalb dieser Zeile ist erledigt** (`funde/K1.md`). Neues nur darunter.
 - K1, für W6 oder Z3: Auswertung mit der Marke „richtig weitergerechnet“ mit axe prüfen (K1 hat keine gezogen).
+- N4: Wortlaut im Rechen-Generator (USV) geändert, keine neuen Tests (nur Prüfzeilen in bestehenden), `v2/` bauen.
