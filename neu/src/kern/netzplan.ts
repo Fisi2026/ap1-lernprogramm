@@ -20,6 +20,7 @@ import type { Lernstand } from "./stand";
 import { jsonKopie } from "./kopie.ts";
 import { zaehleAntwort, zaehleHeute } from "./zaehlen.ts";
 import { ohneTage } from "./zahlen.ts";
+import { zaehleFelder, type Pruefung } from "./trainingsquote.ts";
 
 export interface NetzplanVorgang {
   id: string;
@@ -74,25 +75,9 @@ export function istRichtig(v: NetzplanVorgang, feld: Feld, eingabe: string | und
   return String(v[feld]) === normZahl(eingabe);
 }
 
-export interface Pruefung {
-  richtig: number;
-  gesamt: number;
-  quote: number;
-  alleOk: boolean;
-}
-
 /** Zaehlt die richtigen Felder — fuenf je Vorgang. */
 export function pruefe(daten: NetzplanDaten, eingaben: Eingaben): Pruefung {
-  let richtig = 0;
-  let gesamt = 0;
-  for (const v of daten.vorgaenge) {
-    for (const feld of FELDER) {
-      gesamt++;
-      if (istRichtig(v, feld, eingaben[v.id]?.[feld])) richtig++;
-    }
-  }
-  const quote = gesamt ? Math.round((richtig / gesamt) * 100) : 0;
-  return { richtig, gesamt, quote, alleOk: gesamt > 0 && richtig === gesamt };
+  return zaehleFelder(daten.vorgaenge, FELDER, (v, feld) => istRichtig(v, feld, eingaben[v.id]?.[feld]));
 }
 
 /** Wie beim Gantt: ab 80 Prozent zaehlt der Durchgang als richtig. */

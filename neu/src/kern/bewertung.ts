@@ -380,9 +380,13 @@ export function gradeMatrix(frage: BewertbareFrage, zuordnung: unknown): boolean
   if (!zuordnung) return false;
   return frage.elemente!.every((e, i) => feld(zuordnung)[i] === e.quadrant);
 }
-export function gradeBeschriftung(frage: BewertbareFrage, zuordnung: unknown): boolean { // {zielIndex: labelText}
+/** Jedes Ziel traegt genau seine Loesung (Beschriftung und Baukasten). */
+function zieleStimmen(frage: BewertbareFrage, zuordnung: unknown): boolean {
   if (!zuordnung) return false;
   return frage.ziele!.every((z, i) => feld(zuordnung)[i] === z.loesung);
+}
+export function gradeBeschriftung(frage: BewertbareFrage, zuordnung: unknown): boolean { // {zielIndex: labelText}
+  return zieleStimmen(frage, zuordnung);
 }
 export function gradeTrace(frage: BewertbareFrage, eingaben: unknown): boolean { // 2D-Array [zeile][spalte]
   const zeilen = frage.zeilen!;
@@ -469,8 +473,7 @@ function zahlZelleTrifft(loesung: readonly string[], eingabe: unknown): boolean 
   return loesung.some((s) => Math.abs(zahlAusText(s) - ist) <= toleranzFuer() + 1e-9);
 }
 export function gradeBaukasten(frage: BewertbareFrage, zuordnung: unknown): boolean { // {zielIndex: bausteinText}
-  if (!zuordnung) return false;
-  return frage.ziele!.every((z, i) => feld(zuordnung)[i] === z.loesung);
+  return zieleStimmen(frage, zuordnung);
 }
 export function gradeMtf(frage: BewertbareFrage, antwort: unknown): boolean { // Array Bool je Aussage (true=wahr markiert). "richtig" nur bei 100 %.
   const aussagen = frage.aussagen!;
