@@ -5,7 +5,9 @@ import type { MerkHaken } from "./Melden";
 import { setzeGekonnt } from "@/kern/gekonnt";
 import { kartenStart, kartenSchritt, zuBuchen, beurteilerFuer, type KartenAktion } from "@/kern/kartenablauf";
 
-export function useKartenbuchung({ frage, poolId, ausVerlauf, antwortAusVerlauf, schonGeprueft, buche, aufAntwortGemerkt, aufGeprueft, aufErgebnis, merk, ueberspringen }: {
+export function useKartenbuchung({ geraten, frage, poolId, ausVerlauf, antwortAusVerlauf, schonGeprueft, buche, aufAntwortGemerkt, aufGeprueft, aufErgebnis, merk, ueberspringen }: {
+  /** U4: „Geraten“ gewählt. */
+  geraten: boolean;
   /** Die gestellte (instanziierte) Frage. */
   frage: Frage;
   /** Die Pool-Kennung (nicht die der instanziierten Frage). */
@@ -13,7 +15,7 @@ export function useKartenbuchung({ frage, poolId, ausVerlauf, antwortAusVerlauf,
   ausVerlauf: boolean;
   antwortAusVerlauf: unknown;
   schonGeprueft?: boolean | undefined;
-  buche?: ((frage: Frage, korrekt: boolean, opt?: { keinFehlerDeck?: boolean; kannIchSchon?: boolean }) => void) | undefined;
+  buche?: ((frage: Frage, korrekt: boolean, opt?: { keinFehlerDeck?: boolean; kannIchSchon?: boolean; geraten?: boolean }) => void) | undefined;
   aufAntwortGemerkt?: ((antwort: unknown) => void) | undefined;
   aufGeprueft?: (() => void) | undefined;
   aufErgebnis?: ((frage: Frage, korrekt: boolean) => void) | undefined;
@@ -52,7 +54,7 @@ export function useKartenbuchung({ frage, poolId, ausVerlauf, antwortAusVerlauf,
     if (a.art === "pruefen" || a.art === "aufgeben") aufGeprueft?.();
     if (!b) return;
     schritt({ art: "gebucht" });
-    buche?.(frage, b.korrekt, { keinFehlerDeck: b.keinFehlerDeck });
+    buche?.(frage, b.korrekt, { keinFehlerDeck: b.keinFehlerDeck, ...(geraten && { geraten }) });
     aufErgebnis?.(frage, b.korrekt);
   }
 

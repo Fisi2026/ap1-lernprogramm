@@ -60,7 +60,7 @@ function fehlerText(h: Extract<HerkunftHinweis, { art: "fehler" }>): string {
 function pruefText(h: Extract<HerkunftHinweis, { art: "pruefung" }>): string {
   if (h.anlass === "frueh") return "Nachprüfung: Punkt inzwischen sicher";
   if (h.seit === undefined) return "Nachprüfung";
-  return `Nachprüfung: ${vorWann(h.seit, h.jetzt)} richtig`;
+  return `Nachprüfung: ${vorWann(h.seit, h.jetzt)} ${h.anlass === "geraten" ? "geraten" : "richtig"}`;
 }
 
 /** Gutschrift kann halb sein (Naehe „rand“ 0,5): deutsch mit Komma. */

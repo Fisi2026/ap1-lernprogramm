@@ -142,6 +142,8 @@ export interface Lernstand {
   markierenAn: boolean;
   /** Runde 426 Weg B: im Regelfall nur Pruefformen ziehen (`auswahl.ts` `nurPruefform`). Seit Fassung 5. */
   pruefungsform: boolean;
+  /** U4: „Wie sicher bist du?“ beim Üben (Versuch, Vorgabe aus). Seit Fassung 6. */
+  sicherheitAn: boolean;
   panelOffen: Record<string, unknown>;
   /** E1-Timer (Nutzer-Entscheid 07.12.2026 „In den Lernstand“): ms des letzten „Start“ im Einstieg, 0 = nie.
       Neu geladen auf `#ueben` binnen 2 h übt es weiter (`kern/einstieg.ts` `weiterUeben`). Seit Fassung 3. */
@@ -173,7 +175,7 @@ export function leererStand(): Lernstand {
     wirtschaftNur: false, abrufAn: true,
     simDauerMin: 90,
     relevanzGewichtung: true, ariaAltTexte: false,
-    typHilfeAus: {}, glossarTip: true, markierenAn: false, pruefungsform: false,
+    typHilfeAus: {}, glossarTip: true, markierenAn: false, pruefungsform: false, sicherheitAn: false,
     panelOffen: {},
     auswahlZeit: 0,
     version: STAND_VERSION,
@@ -195,7 +197,7 @@ export const SCHEMA: Record<keyof Lernstand, Art> = {
   lastTyp: "text", inklAP2: "janein", uebenAP: "text", gebiete: "liste", themen: "liste",
   wirtschaftNur: "janein", abrufAn: "janein", simDauerMin: "zahl",
   relevanzGewichtung: "janein", ariaAltTexte: "janein", typHilfeAus: "objekt",
-  glossarTip: "janein", markierenAn: "janein", pruefungsform: "janein", panelOffen: "objekt",
+  glossarTip: "janein", markierenAn: "janein", pruefungsform: "janein", sicherheitAn: "janein", panelOffen: "objekt",
   auswahlZeit: "zahl",
   version: "ganz", rev: "ganz",
 };
@@ -286,7 +288,8 @@ export type Migration = (s: Record<string, unknown>) => Record<string, unknown>;
     gesetzt (auch ein bewusst gewaehltes „beide“ oder „ap2“ – Nutzer-Entscheid F3); `pruefungsdatum` wird nur
     belegt, wenn es leer ist (ein selbst gesetztes Datum bleibt). Deck-Eintraege bleiben unveraendert.
     4 -> 5 (Runde 426 Weg B): das Feld `pruefungsform` (Schalter „Prüfungsform“), Vorgabe aus.
-    5 -> 6 (U1, 25.12.2026): die Felder `fallTeile` (Fallaufgaben einzeln üben) und `letztePruefung` (U2, Prüfung nacharbeiten). */
+    5 -> 6 (U1, 25.12.2026): die Felder `fallTeile` (Fallaufgaben einzeln üben) und `letztePruefung` (U2, Prüfung nacharbeiten), dazu der Schalter
+    `sicherheitAn` (U4), Vorgabe aus. */
 export const MIGRATIONEN: Record<number, Migration> = {
   1: (s) => ({ ...s, gekonnt: istObjekt(s.gekonnt) ? s.gekonnt : {} }),
   2: (s) => ({ ...s, auswahlZeit: istEndlich(s.auswahlZeit) ? s.auswahlZeit : 0 }),
@@ -299,7 +302,8 @@ export const MIGRATIONEN: Record<number, Migration> = {
     pruefungsdatum: typeof s.pruefungsdatum === "string" && s.pruefungsdatum !== "" ? s.pruefungsdatum : VORGABE.pruefungsdatum,
   }),
   4: (s) => ({ ...s, pruefungsform: typeof s.pruefungsform === "boolean" ? s.pruefungsform : false }),
-  5: (s) => ({ ...s, fallTeile: istObjekt(s.fallTeile) ? s.fallTeile : {}, letztePruefung: istObjekt(s.letztePruefung) ? s.letztePruefung : null }),
+  5: (s) => ({ ...s, fallTeile: istObjekt(s.fallTeile) ? s.fallTeile : {}, letztePruefung: istObjekt(s.letztePruefung) ? s.letztePruefung : null,
+    sicherheitAn: s.sicherheitAn === true }),
 };
 
 export interface Wanderung {

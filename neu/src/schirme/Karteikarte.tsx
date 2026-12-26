@@ -27,6 +27,8 @@ import type { MerkHaken } from "./Melden";
 import { useFrageFokus, useUrteilFokus } from "./useFokus";
 import { Kartenkopf } from "./Kartenkopf";
 import { KannIchSchon } from "./KannIchSchon";
+import { Sicherheit } from "./Sicherheit";
+import { fragtSicherheit, sicherheitsText, type Sicherheitswahl } from "./sicherheitswahl";
 import { Star } from "lucide-react";
 import { istSchmal } from "@/huelle/useSchmal";
 import { istMarkiert, schalteMarkierung } from "@/kern/markiert";
@@ -54,7 +56,7 @@ interface KarteProps {
   /** A130 R6: warum eine Deck-Ziehung kommt (nur live, `kern/herkunfthinweis.ts`). */
   hinweis?: HerkunftHinweis | undefined;
   /** fehlt bei einer Frage aus dem Verlauf: dann wird nichts gebucht. */
-  buche?: ((frage: Frage, korrekt: boolean, opt?: { keinFehlerDeck?: boolean }) => void) | undefined;
+  buche?: ((frage: Frage, korrekt: boolean, opt?: { keinFehlerDeck?: boolean; geraten?: boolean }) => void) | undefined;
   /** Die Antwort aus dem Verlauf; an einer noch offenen Karte die bisherige Eingabe. */
   antwortAusVerlauf?: unknown;
   /** CR3: die Nummer der Ziehung (`neuerVersuch`), sie legt die Zahlen veraenderlicher Fragen fest. */
@@ -72,6 +74,8 @@ interface KarteProps {
   /** N24: die Abruf-Übung (#98, `abrufAn`). ⛔ Nur die Übungswege reichen sie
       durch, die Einzelfrage nicht (E15). */
   abruf?: boolean;
+  /** U4: „Wie sicher bist du?“ (`sicherheitAn`), nur auf den Übungswegen wie `abruf`. */
+  sicherheit?: boolean;
   /** „Kann ich schon“ (25.11.2026, kern/gekonnt.ts): zur naechsten Frage. ⛔ Nur die Uebungswege
       reichen es durch, die Einzelfrage nicht. Fehlt es, gibt es keinen der beiden Knoepfe. */
   ueberspringen?: (() => void) | undefined;
@@ -86,7 +90,7 @@ interface KarteProps {
     an die Frage, die im Bestand gerade vorn liegt — und der Fall, der gefaehrlich
     ist (zweimal auf eine Selbsteinschaetzung klicken), braucht `freitext`. */
 export function Karteikarte({
-  frage: roh, nummer, herkunft, hinweis, buche, antwortAusVerlauf, aufAntwortGemerkt, aufErgebnis, merk, abruf = false,
+  frage: roh, nummer, herkunft, hinweis, buche, antwortAusVerlauf, aufAntwortGemerkt, aufErgebnis, merk, abruf = false, sicherheit = false,
   aufGeprueft, schonGeprueft,
   ueberspringen, versuch, fokus = false, zaehltNicht = false,
 }: KarteProps) {
@@ -107,8 +111,9 @@ export function Karteikarte({
         laufenden Eingabe neue Zahlen. Der Schluessel ist die Frage selbst —
         die Karte bekommt in Ueben() ohnehin ein frisches `key` je Frage. */
   const frage = useMemo(() => instanziiere(roh, versuch), [roh, versuch]);
+  const [wahl, setzeWahl] = useState<Sicherheitswahl>("");
   const { zustand, tu: schalte, kannIchSchon } = useKartenbuchung({
-    frage, poolId: roh.id, ausVerlauf, antwortAusVerlauf, schonGeprueft, aufGeprueft, buche, aufAntwortGemerkt, aufErgebnis, merk, ueberspringen,
+    geraten: wahl === "geraten", frage, poolId: roh.id, ausVerlauf, antwortAusVerlauf, schonGeprueft, aufGeprueft, buche, aufAntwortGemerkt, aufErgebnis, merk, ueberspringen,
   });
   const { antwort, geprueft, aufgedeckt } = zustand;
   const tu = (a: KartenAktion) => {
@@ -148,7 +153,8 @@ export function Karteikarte({
           <Antwortbereich frage={frage} poolId={roh.id} zustand={zustand} verdeckt={verdeckt} bildtext={bildtext}
                           ausVerlauf={ausVerlauf} antwortAusVerlauf={antwortAusVerlauf} automatisch={automatisch}
                           richtig={richtig} merk={merk} tu={tu}
-                          kannIchSchon={kannIchSchon} zaehltNicht={zaehltNicht} />
+                          kannIchSchon={kannIchSchon} zaehltNicht={zaehltNicht}
+                          wahl={wahl} setzeWahl={fragtSicherheit(frage, sicherheit) ? setzeWahl : undefined} />
           {fussAntwort}
         </div>
       </div>
@@ -201,6 +207,9 @@ interface AntwortProps {
   /** Nur gesetzt, wenn die Karte ueberspringbar ist. */
   kannIchSchon?: (() => void) | undefined;
   zaehltNicht: boolean;
+  /** U4: die Wahl „Sicher“ oder „Geraten“; ohne `setzeWahl` wird nicht gefragt. */
+  wahl: Sicherheitswahl;
+  setzeWahl: ((w: Sicherheitswahl) => void) | undefined;
 }
 
 /** Die rechte Seite: Abruf-Uebung, Eingabe mit Pruefen bzw. Urteil, oder „noch nicht gebaut“. */
@@ -228,20 +237,22 @@ function Antwortbereich(props: AntwortProps & { verdeckt: boolean }) {
 }
 
 /** Typen mit eigenem Urteil zeigen es in ihrer Eingabe — die Karte setzt dort nichts darueber. */
-function NachDemPruefen({ frage, poolId, zustand, ausVerlauf, antwortAusVerlauf, automatisch, richtig, merk, kannIchSchon, zaehltNicht }: AntwortProps) {
+function NachDemPruefen({ frage, poolId, zustand, ausVerlauf, antwortAusVerlauf, automatisch, richtig, merk, kannIchSchon, zaehltNicht, wahl }: AntwortProps) {
   /* G1: nach „Aufgeben“ ohne Eingabe merkt der Verlauf `{ aufgegeben: true }` – das ist weiter „nichts eingetragen“. */
   const leer = antwortAusVerlauf === undefined || (zustand.aufgegeben && leseAntwort(antwortAusVerlauf).werte === undefined);
   if (ausVerlauf) return <VerlaufHinweis leer={leer} zaehltNicht={zaehltNicht} />;
   return (
     <>
-      {URTEIL_IN_EINGABE.has(frage.typ) ? null : <Urteilszeile automatisch={automatisch} richtig={richtig} />}
+      {URTEIL_IN_EINGABE.has(frage.typ) ? null : <Urteilszeile automatisch={automatisch} richtig={richtig} zusatz={zustand.aufgegeben ? null : sicherheitsText(wahl, richtig)} />}
       {kannIchSchon && merk && <NichtMehrZeigen id={poolId} merk={merk} />}
     </>
   );
 }
 
-function Pruefleiste({ frage, zustand: { antwort }, tu, kannIchSchon }: AntwortProps) {
+function Pruefleiste({ frage, zustand: { antwort }, tu, kannIchSchon, wahl, setzeWahl }: AntwortProps) {
   return (
+    <>
+    {setzeWahl && <Sicherheit wahl={wahl} setze={setzeWahl} />}
     <div className="flex flex-wrap items-center gap-2">
       <Button disabled={!hatGeantwortet(antwort)} onClick={() => tu({ art: "pruefen" })}>
         {URTEIL_IN_EINGABE.has(frage.typ) ? "Antwort prüfen" : "Lösung prüfen"}
@@ -251,6 +262,7 @@ function Pruefleiste({ frage, zustand: { antwort }, tu, kannIchSchon }: AntwortP
       </Button>
       {kannIchSchon && <KannIchSchon onClick={kannIchSchon} />}
     </div>
+    </>
   );
 }
 
@@ -411,7 +423,7 @@ function OhneEingabe({ typ }: { typ: string }) {
   );
 }
 
-function Urteilszeile({ automatisch, richtig }: { automatisch: boolean; richtig: boolean }) {
+function Urteilszeile({ automatisch, richtig, zusatz }: { automatisch: boolean; richtig: boolean; zusatz: string | null }) {
   /* FB1: Bei langen Eingaben schob die Loesung das Urteil aus dem Bild. `nearest` rollt nur, wenn es nicht zu sehen ist. */
   const zeile = useRef<HTMLDivElement>(null);
   useEffect(() => { zeile.current?.scrollIntoView?.({ block: "nearest" }); }, []);
@@ -432,6 +444,7 @@ function Urteilszeile({ automatisch, richtig }: { automatisch: boolean; richtig:
     <Alert ref={zeile} tabIndex={-1} data-teil="urteil" variant={richtig ? "default" : "destructive"}
            className={cn("px-4 py-3", richtig ? "border-chart-1/40" : "border-destructive/50")}>
       <AlertTitle className="text-[0.9375rem]">{richtig ? "Richtig." : "Nicht richtig."}</AlertTitle>
+      {zusatz && <AlertDescription className="text-[0.8125rem] text-foreground">{zusatz}</AlertDescription>}
     </Alert>
   );
 }

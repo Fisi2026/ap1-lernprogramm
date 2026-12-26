@@ -48,7 +48,7 @@ describe("Das Schema (E25)", () => {
   it("die acht ungelesenen Felder der alten App sind weg", () => {
     const weg = ["m09Historie", "m09UsedIds", "fokusZu", "ap2Themen", "fokus", "farbsymbole", "onboardingDone", "schriftStufe"];
     for (const f of weg) expect(Object.keys(SCHEMA)).not.toContain(f);
-    expect(Object.keys(SCHEMA)).toHaveLength(47);   // 39 + gekonnt (25.11.2026) + auswahlZeit (07.12.2026) + themaVerlauf, geprueft, genSerie (A130) + pruefungsform (426) + fallTeile (U1) + letztePruefung (U2)
+    expect(Object.keys(SCHEMA)).toHaveLength(48);   // 39 + gekonnt (25.11.2026) + auswahlZeit (07.12.2026) + themaVerlauf, geprueft, genSerie (A130) + pruefungsform (426) + fallTeile (U1) + letztePruefung (U2) + sicherheitAn (U4)
   });
   it("der leere Stand besteht die eigene Pruefung ohne Reparatur", () => {
     const p = pruefe(roh(leererStand()));
@@ -79,7 +79,7 @@ describe("Die Pruefung beim Laden (E25/E28)", () => {
     const s: Record<string, unknown> = {};
     for (const [f, art] of Object.entries(SCHEMA)) s[f] = f === "version" ? 1 : UNSINN[art];
     const p = pruefe(s);
-    expect(p.reparaturen).toHaveLength(46);
+    expect(p.reparaturen).toHaveLength(47);
     expect(p.stand).toEqual(leererStand());
   });
   it("ein unbekanntes Feld wird verworfen und gemeldet, ein fehlendes gemeldet", () => {
@@ -92,7 +92,7 @@ describe("Die Pruefung beim Laden (E25/E28)", () => {
   it("mehrere fehlende Felder ergeben EINE Meldung", () => {
     const p = pruefe({ version: 1, level: 2 });
     expect(p.reparaturen).toHaveLength(1);
-    expect(p.reparaturen[0]).toMatch(/^45 Felder fehlten – Vorgabe gesetzt: seen, lastShown, /);
+    expect(p.reparaturen[0]).toMatch(/^46 Felder fehlten – Vorgabe gesetzt: seen, lastShown, /);
     expect(p.stand).toEqual({ ...leererStand(), level: 2 });
   });
   it("rev muss eine ganze Zahl ab 0 sein", () => {

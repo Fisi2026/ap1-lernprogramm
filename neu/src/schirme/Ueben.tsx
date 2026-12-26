@@ -185,7 +185,7 @@ function UebenFrage({ frage, eintrag, ablauf, schritt, lernstand, aufErgebnis, n
       /* E3 (PLAN_E3 §5): ein Gegenstueck bucht auf seine Deck-Karte (`fuer`). */
       buche={live ? bucheMitPunkt(lernstand.buche, eintrag.fuer) : undefined}
       merk={lernstand}
-      abruf={lernstand.stand.abrufAn}
+      abruf={lernstand.stand.abrufAn} sicherheit={lernstand.stand.sicherheitAn}
       /* CR3: auch an der live-Karte – wer zurueckblaettert und wiederkommt, findet seine Eingabe vor. */
       antwortAusVerlauf={eintrag.antwort}
       versuch={eintrag.versuch}

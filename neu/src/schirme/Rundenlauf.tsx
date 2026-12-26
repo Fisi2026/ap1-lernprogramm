@@ -47,7 +47,7 @@ export function Rundenlauf({ lernstand, karten, name, weiterText, fertigText, hi
     <div className="grid min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)_auto] gap-3 px-6 pt-4 pb-6">
       <Karteikarte key={`${karte.id}-${lauf.pos}`} frage={frageMitId(karte.id)!} nummer={lauf.pos + 1} versuch={versuch} fokus
                    herkunft={ausDeck || karte.fuer ? "fehlerdeck" : undefined}
-                   buche={bucheMitPunkt(lernstand.buche, karte.fuer)} merk={lernstand} abruf={lernstand.stand.abrufAn}
+                   buche={bucheMitPunkt(lernstand.buche, karte.fuer)} merk={lernstand} abruf={lernstand.stand.abrufAn} sicherheit={lernstand.stand.sicherheitAn}
                    aufErgebnis={(_f, korrekt) => {
                      if (merkeGezeigt) lernstand.zeige(karte.id);
                      setLauf((l) => ({ ...l, beantwortet: true, richtig: l.richtig + (korrekt ? 1 : 0) }));

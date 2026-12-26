@@ -23,7 +23,7 @@ import { istEndlich, istObjekt } from "./pruefe.ts";
 import { adaptivBuchen, fdOnCorrect, fdOnWrong, themaKey } from "./lernen.ts";
 import { zaehleAntwort, zaehleHeute } from "./zaehlen.ts";
 import {
-  fdAustritt, fdNachpruefungAnlegen, fdPunktFalsch, fdPunktNurGut, fdPunktOriginalRichtig, fdPunktRichtig, merkeSeit,
+  fdAustritt, fdNachpruefungAnlegen, fdPunktFalsch, fdPunktNurGut, fdPunktOriginalRichtig, fdFehlerKarteWartet, fdGeraten, fdPunktRichtig, merkeSeit,
   punktZiel,
   type Deck,
 } from "./deckpunkt.ts";
@@ -76,7 +76,13 @@ export interface VerbuchOptionen {
   /** A130 R2 (WP V1): „Kann ich schon“. Die eigene Deck-Karte tritt AUS (statt nur einen Treffer zu buchen);
       ein Gegenstueck (`deckFuer`) bucht wie ein Treffer. Legt keine Nachpruefung an (die Frage ist ausgeblendet). */
   kannIchSchon?: boolean | undefined;
+  /** U4: Der Lerner hat „Geraten“ gewaehlt. Wirkt nur bei einer richtigen Antwort: keine Gutschrift, in drei Tagen noch einmal. */
+  geraten?: boolean | undefined;
 }
+
+/** U4: Zaehlt diese Antwort als geraten? Die Klausurvorbereitung kennt keine Nachpruefung. */
+const istGeraten = (frage: VerbuchbareFrage, korrekt: boolean, opt: VerbuchOptionen): boolean =>
+  korrekt && opt.geraten === true && !istUnterricht(frage);
 
 /** A130 R3 (ZI V4, E096 F9): nur diese Typen bekommen nach der ersten richtigen Antwort eine Nachpruefung. */
 const NACHPRUEF_TYPEN: ReadonlySet<string> = new Set(["mc", "mehrfach", "mtf"]);
@@ -96,6 +102,12 @@ function bucheDeck(
   keinFehlerDeck: boolean | undefined,
   opt: VerbuchOptionen = {},
 ): void {
+  if (istGeraten(frage, korrekt, opt)) {
+    const k = opt.deckFuer === undefined ? undefined : deck[opt.deckFuer];
+    if (k && fehlerKarte(k)) fdFehlerKarteWartet(k, jetzt);
+    fdGeraten(deck, frage.id, jetzt);
+    return;
+  }
   bucheGegenstueck(deck, frage, korrekt, jetzt, opt);
   if (korrekt) schreibeAnderenGut(deck, frage, jetzt, opt);
   bucheEigeneKarte(deck, frage, korrekt, jetzt, keinFehlerDeck, opt);
@@ -260,7 +272,7 @@ export function verbuche(
   zaehleHeute(s, jetzt);
 
   /* A130: `geprueft` VOR dem Deck lesen – eine Frage, die gerade erst ins Deck kam (falsch), bekommt keine. */
-  const ersterTreffer = korrekt && !s.fehlerDeck[frage.id];
+  const ersterTreffer = korrekt && !s.fehlerDeck[frage.id] && !istGeraten(frage, korrekt, opt);
   bucheDeck(s.fehlerDeck, frage, korrekt, jetzt, opt.keinFehlerDeck, opt);
   if (ersterTreffer) merkeErstenTreffer(s, frage, jetzt, opt);
   bucheThemaVerlauf(s, frage, korrekt);

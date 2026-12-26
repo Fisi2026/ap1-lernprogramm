@@ -7,3 +7,5 @@
 - U2: Zahl der Tests in `check.sh` 4f nachziehen (neu `letztepruefung.test.ts`, `kurzziel.test.ts`, `u2.jsdom.test.tsx`), bei axe die Auswertung und die aufgeklappte letzte Prüfung in `#stat` mitnehmen, `v2/` bauen. Ändert Spur A eine Überschrift in `kurz/` oder ein Thema im Pool, wird `kurzziel.test.ts` rot: Tabelle in `kern/kurzziel.ts` nachziehen.
 - I1: Pool und Kurs 02, 03 geändert, `v2/` bauen.
 - U3: Zahl der Tests in `check.sh` 4f nachziehen (neu `pruefungszeit.test.ts`, `u3.jsdom.test.tsx`), `v2/` bauen.
+- U4: Zahl der Tests in `check.sh` 4f nachziehen (neu `sicherheit.test.ts`, `u4.jsdom.test.tsx`), bei axe die Karte mit eingeschaltetem „Wie sicher bist du?“ mitnehmen, `v2/` bauen.
+- Gefunden bei U4: `kurs.gleichheit.test.ts` ist seit I1 (dd1a5f79) für Modul 02 und 03 rot, die Kurstabelle in `neu/src/kern/tabellen/` neu erzeugen.

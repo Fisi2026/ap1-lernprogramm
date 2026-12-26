@@ -167,6 +167,9 @@ function AbschnittUeben({ lernstand: { stand, aendere } }: { lernstand: StandHak
       <Schalter an={stand.abrufAn} name="Abruf-Übung"
                 erklaerung="Auswahlfragen zeigen zuerst nur die Frage – du deckst die Optionen selbst auf. Nicht in der Simulation und nicht in der Einzelfrage."
                 umschalten={() => aendere((s) => ({ ...s, abrufAn: !s.abrufAn }))} />
+      <Schalter an={stand.sicherheitAn} name="Wie sicher bist du? (Versuch)"
+                erklaerung="Vor dem Prüfen kannst du „Sicher“ oder „Geraten“ wählen. Richtig geratene Fragen kommen in einigen Tagen noch einmal. Nicht bei Fragen, die du selbst bewertest, und nicht in der Simulation."
+                umschalten={() => aendere((s) => ({ ...s, sicherheitAn: !s.sicherheitAn }))} />
     </Abschnitt>
   );
 }
