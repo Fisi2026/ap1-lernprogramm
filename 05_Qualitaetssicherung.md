@@ -64,7 +64,7 @@ ist die Aussage:
 
 | Art | Wann sie anfallen | IT-Beispiel |
 |---|---|---|
-| **Fehlerverhütungskosten** (Prävention) | **bevor** etwas passiert | Schulung der Techniker, Checklisten und Standardprozesse entwickeln, Testumgebung aufbauen |
+| **Fehlerverhütungskosten** (Prävention) | **bevor** etwas passiert | Schulung der Techniker, Checklisten und Standardprozesse entwickeln |
 | **Prüfkosten** | **während bzw. nach** der Herstellung, vor der Übergabe | Testprotokoll je Arbeitsplatz, Abnahmeprüfung, internes Audit, Messmittel |
 | **Interne Fehlerkosten** | Fehler wird **im Haus** entdeckt | Nacharbeit vor der Übergabe, Neuinstallation eines falsch aufgesetzten PCs, Ausschuss |
 | **Externe Fehlerkosten** | Fehler erreicht den **Kunden** | Vor-Ort-Einsatz zur Nachbesserung, Gewährleistung, Kulanz (freiwilliges Entgegenkommen), Vertragsstrafe, Imageschaden |

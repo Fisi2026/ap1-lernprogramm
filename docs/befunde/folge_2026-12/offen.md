@@ -16,3 +16,4 @@
 - U2: In den Übungsprüfungen stehen oft nur Fallaufgaben im Kasten, weil jede dort bis zu 12,5 Punkte trägt. „Üben“ führt dann zur Liste der Fälle, nicht direkt in den Fall. Empfehlung: später direkt öffnen. Nicht gebaut.
 - U4, Annahme: „Wie sicher bist du?“ ist ab Werk aus und in den Einstellungen als Versuch einschaltbar, so stört der zusätzliche Klick niemanden.
 - U4, Annahme: „Einige Tage“ sind 3 Tage. Eine geratene richtige Antwort zählt in Trefferquote und Stufe weiter als richtig, nur nicht als Fortschritt im Fehler-Deck. Soll sie auch dort weniger zählen? Nicht geändert.
+- I2: Der Wortlaut von Art. 32 DSGVO („geeignete Maßnahmen“, „angemessenes Schutzniveau“) war per Suche nicht zu lesen, nur Titel (https://lxgesetze.de/dsgvo/32). Geändert nach deiner Freigabe der Empfehlung.

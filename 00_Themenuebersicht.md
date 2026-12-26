@@ -7,7 +7,7 @@
 
 ## Kursmodule (= Fragenkomplexe des Katalogs, in Katalog-Reihenfolge = Auftragsdurchlauf)
 
-| Modul | Datei | Fragenkomplex (§ 9 Abs. 2 AusbVO) |
+| Modul | Datei | Fragenkomplex (§ 4 Abs. 2 FIAusbV) |
 |---|---|---|
 | 01 | `01_Projektmanagement_und_Arbeitsorganisation.md` | 01 Planen, Vorbereiten und Durchführen von Arbeitsaufgaben |
 | 02 | `02_Kundenberatung_Kommunikation_Marketing.md` | 02 Informieren und Beraten von Kunden und Kundinnen |

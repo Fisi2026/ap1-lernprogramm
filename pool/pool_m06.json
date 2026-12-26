@@ -100,8 +100,8 @@
       "ISO 27001 ist eine technische Norm, keine Rechtsgrundlage.",
       "BSI IT-Grundschutz ist ein Katalog, aber keine Rechtsgrundlage."
     ],
-    "erklaerungKurz": "Art. 32 DSGVO verpflichtet zur Implementierung angemessener technischer und organisatorischer Maßnahmen zur Sicherung personenbezogener Daten.",
-    "erklaerungLang": "Rechtsgrundlage für die TOM ist die DSGVO (TOM = technische und organisatorische Maßnahmen; DSGVO = Datenschutz-Grundverordnung).\n• Die Datenschutz-Grundverordnung (DSGVO) sieht in Art. 32 vor, dass angemessene technische und organisatorische Maßnahmen umgesetzt werden müssen.\n• Das ist eine Kernanforderung des Datenschutzes in der EU (EU = Europäische Union).\n• Welche Maßnahmen nötig sind, hängt vom Risiko ab, zum Beispiel Verschlüsselung und Backups.\n• Ebenso gehören Zugriffskontrolle und Schulungen dazu.\nMerke: Das ist die Norm, nach der im Ernstfall gefragt wird.",
+    "erklaerungKurz": "Art. 32 DSGVO verpflichtet zur Umsetzung geeigneter technischer und organisatorischer Maßnahmen zur Sicherung personenbezogener Daten.",
+    "erklaerungLang": "Rechtsgrundlage für die TOM ist die DSGVO (TOM = technische und organisatorische Maßnahmen; DSGVO = Datenschutz-Grundverordnung).\n• Die Datenschutz-Grundverordnung (DSGVO) sieht in Art. 32 vor, dass geeignete technische und organisatorische Maßnahmen umgesetzt werden müssen.\n• Das ist eine Kernanforderung des Datenschutzes in der EU (EU = Europäische Union).\n• Welche Maßnahmen nötig sind, hängt vom Risiko ab, zum Beispiel Verschlüsselung und Backups.\n• Ebenso gehören Zugriffskontrolle und Schulungen dazu.\nMerke: Das ist die Norm, nach der im Ernstfall gefragt wird.",
     "verweis": "Modul 06, Abschnitt 6.1 Technische und organisatorische Maßnahmen"
   },
   {
@@ -169,7 +169,7 @@
       "",
       "Asymmetrische Verschlüsselung ist langsam und wird für Schlüsselaustausch genutzt.",
       "Hybrid kombiniert beide Verfahren, ist aber komplexer.",
-      "Hash ist eine Einwegfunktion, keine Verschlüsselung."
+      "Eine Hashfunktion ist eine Einwegfunktion, keine Verschlüsselung."
     ],
     "erklaerungKurz": "Symmetrische Verschlüsselung (AES-256) ist schnell und sicher, mit einem gemeinsamen Schlüssel. Sie eignet sich ideal für große Datenmengen in Ruhe.",
     "erklaerungLang": "Symmetrische Verschlüsselung ist die schnellste Art und wird deshalb für Daten in Ruhe (At-Rest) verwendet.\n• Symmetrisch heißt: ein einzelner Schlüssel zum Ver- und Entschlüsseln – das macht sie sehr schnell.\n• AES-256 ist ein moderner, sicherer Standard (AES = Advanced Encryption Standard).\n• Asymmetrische Verschlüsselung (RSA) ist dagegen langsam und wird für den Schlüsselaustausch genutzt (RSA = Rivest-Shamir-Adleman).\n• Hybrid-Verfahren kombinieren beide: asymmetrisch für den Austausch, symmetrisch für die eigentlichen Daten.\nMerke: Ein Schlüssel = schnell, zwei Schlüssel = sicherer Austausch, hybrid = beides zusammen.",
@@ -608,7 +608,7 @@
       "Verschlüsselung schützt Vertraulichkeit, nicht Zugriff."
     ],
     "erklaerungKurz": "Zugriffskontrolle (Authorization) bestimmt, welche Daten ein bereits angemeldeter Nutzer verwenden darf. Die Zugangskontrolle wäre der Login selbst.",
-    "erklaerungLang": "Der Login gelingt (Zugangskontrolle), die Dateien bleiben gesperrt – hier greift die Zugriffskontrolle.\n• Zugangskontrolle (Access Control) beantwortet: „Wer kommt zum System?“ – z. B. Login mit Passwort. Das Betreten von Gebäuden und Räumen regelt die Zutrittskontrolle.\n• Zugriffskontrolle (Authorization) beantwortet: „Wer darf welche Daten sehen und nutzen?“\n• In diesem Szenario ist der Login erfolgreich, die Zugangskontrolle also bestanden.\n• Die Dateiberechtigungen – also die Zugriffskontrolle – verhindern jedoch den Zugriff auf die Personaldaten.\nMerke: Umgesetzt wird das z. B. über ACL (Access Control List, Zugriffssteuerungsliste) oder RBAC (Role-Based Access Control, rollenbasierte Zugriffskontrolle).",
+    "erklaerungLang": "Der Login gelingt (Zugangskontrolle), die Dateien bleiben gesperrt – hier greift die Zugriffskontrolle.\n• Zugangskontrolle (Authentifizierung) beantwortet: „Wer kommt zum System?“ – z. B. Login mit Passwort. Das Betreten von Gebäuden und Räumen regelt die Zutrittskontrolle.\n• Zugriffskontrolle (Authorization) beantwortet: „Wer darf welche Daten sehen und nutzen?“\n• In diesem Szenario ist der Login erfolgreich, die Zugangskontrolle also bestanden.\n• Die Dateiberechtigungen – also die Zugriffskontrolle – verhindern jedoch den Zugriff auf die Personaldaten.\nMerke: Umgesetzt wird das z. B. über ACL (Access Control List, Zugriffssteuerungsliste) oder RBAC (Role-Based Access Control, rollenbasierte Zugriffskontrolle).",
     "verweis": "Modul 06, Abschnitt 6.4 Zugangs- vs. Zugriffskontrolle"
   },
   {
@@ -4557,7 +4557,7 @@
       ]
     ],
     "erklaerungKurz": "Technisch wirkt durch Hardware oder Software, organisatorisch durch Regeln, Abläufe und Schulung.",
-    "erklaerungLang": "Die TOM lassen sich in technische und organisatorische Maßnahmen einteilen (TOM = technische und organisatorische Maßnahmen).\n• Art. 32 DSGVO fordert angemessene technische und organisatorische Maßnahmen (DSGVO = Datenschutz-Grundverordnung).\n• Technische Maßnahmen sind hardware- oder softwarebasiert: Firewall, Verschlüsselung, Smartcard.\n• Organisatorische Maßnahmen sind Prozesse und Richtlinien: Passwort-Policy, Geheimhaltungsvereinbarung, Zugriffskonzept.\n• Auch Schulungen und Awareness zählen dazu; manche Quellen führen sie als eigene, personelle Gruppe.\nMerke: Die Einteilung nach Typ hilft, Lücken zu identifizieren – ein gutes ISMS hat beide Säulen (ISMS = Informationssicherheits-Managementsystem).",
+    "erklaerungLang": "Die TOM lassen sich in technische und organisatorische Maßnahmen einteilen (TOM = technische und organisatorische Maßnahmen).\n• Art. 32 DSGVO fordert geeignete technische und organisatorische Maßnahmen (DSGVO = Datenschutz-Grundverordnung).\n• Technische Maßnahmen sind hardware- oder softwarebasiert: Firewall, Verschlüsselung, Smartcard.\n• Organisatorische Maßnahmen sind Prozesse und Richtlinien: Passwort-Policy, Geheimhaltungsvereinbarung, Zugriffskonzept.\n• Auch Schulungen und Awareness zählen dazu; manche Quellen führen sie als eigene, personelle Gruppe.\nMerke: Die Einteilung nach Typ hilft, Lücken zu identifizieren – ein gutes ISMS hat beide Säulen (ISMS = Informationssicherheits-Managementsystem).",
     "verweis": "Modul 06, Abschnitt 6.1 Technische und organisatorische Maßnahmen",
     "frage": "Ordnen Sie die Sicherheitsmaßnahme der passenden Gruppe der TOM zu: technisch oder organisatorisch."
   },
@@ -5765,7 +5765,7 @@
       "Hash ist keine Verschlüsselung."
     ],
     "erklaerungKurz": "Hybrid-Verschlüsselung kombiniert ein symmetrisches Verfahren für die Daten (AES, schnell) mit einem asymmetrischen Verfahren für den Schlüsselaustausch (heute ECDHE, früher RSA). Das ist der praktische Standard bei TLS/HTTPS.",
-    "erklaerungLang": "Dargestellt ist die Hybrid-Verschlüsselung – die praktische Lösung, um die Stärken beider Verfahren zu nutzen.\n• Symmetrische Verschlüsselung (AES-256) ist sehr schnell und ideal für große Datenmengen (AES = Advanced Encryption Standard).\n• Asymmetrische Verschlüsselung (RSA-2048) ist sicher für den Schlüsselaustausch, aber zu langsam für Volldaten (RSA = Rivest-Shamir-Adleman).\n• Hybrid heißt: Der AES-Schlüssel wird zufällig generiert und mit RSA verschlüsselt – das ist der Schlüsselaustausch.\n• Die Daten selbst werden mit AES verschlüsselt, also schnell und sicher.\n• Beides wird zusammen an den Empfänger übertragen.\nMerke: Hybrid ist Standard bei PGP/GPG, bei S/MIME und bei Unternehmens-VPN (PGP = Pretty Good Privacy; GPG = GNU Privacy Guard). Auch TLS/HTTPS ist hybrid – dort wird der Sitzungsschlüssel seit TLS 1.3 aber per ECDHE von beiden Seiten berechnet statt mit RSA verschlüsselt verschickt.",
+    "erklaerungLang": "Dargestellt ist die Hybrid-Verschlüsselung – die praktische Lösung, um die Stärken beider Verfahren zu nutzen.\n• Symmetrische Verschlüsselung (AES-256) ist sehr schnell und ideal für große Datenmengen (AES = Advanced Encryption Standard).\n• Asymmetrische Verschlüsselung (RSA) ist sicher für den Schlüsselaustausch, aber zu langsam für Volldaten (RSA = Rivest-Shamir-Adleman).\n• Hybrid heißt: Der AES-Schlüssel wird zufällig generiert und mit RSA verschlüsselt – das ist der Schlüsselaustausch.\n• Die Daten selbst werden mit AES verschlüsselt, also schnell und sicher.\n• Beides wird zusammen an den Empfänger übertragen.\nMerke: Hybrid ist Standard bei PGP/GPG, bei S/MIME und bei Unternehmens-VPN (PGP = Pretty Good Privacy; GPG = GNU Privacy Guard). Auch TLS/HTTPS ist hybrid – dort wird der Sitzungsschlüssel seit TLS 1.3 aber per ECDHE von beiden Seiten berechnet statt mit RSA verschlüsselt verschickt.",
     "verweis": "Modul 06, Abschnitt 6.4 Verschlüsselungstechniken und Hybrid-Verfahren"
   },
   {
@@ -5856,7 +5856,7 @@
       "Angreifer gibt sich am Telefon als IT-Support aus und erfragt das Passwort"
     ],
     "erklaerungKurz": "Unterscheidung von Social-Engineering-Angriffsarten: Phishing ist massenhaft; Spear-Phishing gezielt; CEO-Fraud geschäftlich; Shoulder-Surfing/Tailgating sind physisch.",
-    "erklaerungLang": "Social-Engineering-Angriffe sind gefährlich, weil sie Psychologie statt Technik nutzen.\n• Phishing ist der häufigste Angriffsvektor – Massen-E-Mails mit falschen Absendern oder gefälschten Webseiten. Der Angreifer hofft, dass eine kleine Quote anbeißt.\n• Spear-Phishing ist persönlicher: Der Angreifer recherchiert das Opfer (Name, Rolle, Projekte) und baut eine besonders glaubwürdige E-Mail („Lieber Max, bitte prüfe diesen Kundenvertrag für das Projekt XYZ“).\n• CEO-Fraud ist ein Spezialfall von Spear-Phishing: Der Angreifer gibt sich als Chef aus und fordert dringend Geld oder Daten (CEO = Chief Executive Officer). Das ist oft erfolgreich, weil Mitarbeiter die Dringlichkeit nicht hinterfragen.\n• Shoulder Surfing und Tailgating sind physische Low-Tech-Angriffe, aber effektiv: Jemand sitzt neben dir im Café und liest mit, welche PIN du eingibst, oder folgt dir in eine gesicherte Zone (PIN = Personal Identification Number).\nMerke: Abwehr sind Awareness-Training, Multi-Faktor-Authentifizierung und physische Kontrollen.",
+    "erklaerungLang": "Social-Engineering-Angriffe sind gefährlich, weil sie Psychologie statt Technik nutzen.\n• Phishing ist ein sehr häufiger Angriffsweg – Massen-E-Mails mit falschen Absendern oder gefälschten Webseiten. Der Angreifer hofft, dass eine kleine Quote anbeißt.\n• Spear-Phishing ist persönlicher: Der Angreifer recherchiert das Opfer (Name, Rolle, Projekte) und baut eine besonders glaubwürdige E-Mail („Lieber Max, bitte prüfe diesen Kundenvertrag für das Projekt XYZ“).\n• CEO-Fraud ist ein Spezialfall von Spear-Phishing: Der Angreifer gibt sich als Chef aus und fordert dringend Geld oder Daten (CEO = Chief Executive Officer). Das ist oft erfolgreich, weil Mitarbeiter die Dringlichkeit nicht hinterfragen.\n• Shoulder Surfing und Tailgating sind physische Low-Tech-Angriffe, aber effektiv: Jemand sitzt neben dir im Café und liest mit, welche PIN du eingibst, oder folgt dir in eine gesicherte Zone (PIN = Personal Identification Number).\nMerke: Abwehr sind Awareness-Training, Multi-Faktor-Authentifizierung und physische Kontrollen.",
     "verweis": "Modul 06, Abschnitt 6.1 — Social Engineering und Phishing-Angriffe"
   },
   {
@@ -6679,7 +6679,7 @@
     "gebiet": "A3",
     "typ": "dropdown",
     "schwierigkeit": 2,
-    "frage": "Ergänzen Sie: Bei der Modellierung nach BSI IT-Grundschutz werden jedem Zielobjekt die passenden ___ zugeordnet, und zwar ___ der Schutzbedarfsfeststellung. Das Zielobjekt Büro-Rechner gehört dabei zur Schicht ___.",
+    "frage": "Ergänzen Sie: Bei der Modellierung nach BSI IT-Grundschutz (Standard-Absicherung) werden jedem Zielobjekt die passenden ___ zugeordnet, und zwar ___ der Schutzbedarfsfeststellung. Das Zielobjekt Büro-Rechner gehört dabei zur Schicht ___.",
     "luecken": [
       {
         "optionen": [
@@ -7090,7 +7090,7 @@
       "Die Datensicherung läuft technisch ab; sie ist eine technische Maßnahme für die Verfügbarkeit."
     ],
     "erklaerungKurz": "Richtlinien und Schulungen regeln das Verhalten der Menschen – sie sind organisatorische Maßnahmen; Verschlüsselung, Firewall und Backup sind technisch.",
-    "erklaerungLang": "Art. 32 DSGVO verlangt angemessene technische und organisatorische Maßnahmen (TOM).\n• Technisch: Die Maßnahme wirkt durch Technik, z. B. Verschlüsselung, Firewall, Virenschutz, Backup.\n• Organisatorisch: Die Maßnahme regelt Abläufe und Verhalten, z. B. Richtlinien, Schulungen, Berechtigungskonzepte.\n• Die Passwortrichtlinie mit Schulung legt fest, wie Beschäftigte handeln – organisatorisch.\nMerke: Technik schützt durch Geräte und Software, Organisation durch Regeln und Menschen.",
+    "erklaerungLang": "Art. 32 DSGVO verlangt geeignete technische und organisatorische Maßnahmen (TOM).\n• Technisch: Die Maßnahme wirkt durch Technik, z. B. Verschlüsselung, Firewall, Virenschutz, Backup.\n• Organisatorisch: Die Maßnahme regelt Abläufe und Verhalten, z. B. Richtlinien, Schulungen, Berechtigungskonzepte.\n• Die Passwortrichtlinie mit Schulung legt fest, wie Beschäftigte handeln – organisatorisch.\nMerke: Technik schützt durch Geräte und Software, Organisation durch Regeln und Menschen.",
     "verweis": "Modul 06, Abschnitt 6.1 – Technische und organisatorische Maßnahmen (TOM)"
   },
   {
@@ -8482,7 +8482,7 @@
       4
     ],
     "erklaerungKurz": "TOM sind technische Maßnahmen (Verschlüsselung, Zugriffskontrolle, Backups) und organisatorische Maßnahmen (Schulung).",
-    "erklaerungLang": "Art. 32 DSGVO verpflichtet zu „angemessenen“ technischen und organisatorischen Maßnahmen (DSGVO = Datenschutz-Grundverordnung).\n• Technische Maßnahmen: Verschlüsselung, Firewalls, Authentifizierung, Backup, Logging.\n• Organisatorische Maßnahmen: Richtlinien, Schulung, Incident Response, Berechtigungskonzept.\n• Die Datenschutz-Folgenabschätzung ist keine TOM nach Art. 32, sondern eine eigene Pflicht nach Art. 35 DSGVO (bei voraussichtlich hohem Risiko).\n• Angemessenheit bedeutet: risikoadäquat und proportional zur Art und zum Umfang der Datenverarbeitung.\nMerke: Eine Versicherung mildert Folgen, schützt aber keine Daten.",
+    "erklaerungLang": "Art. 32 DSGVO verpflichtet zu geeigneten technischen und organisatorischen Maßnahmen (DSGVO = Datenschutz-Grundverordnung).\n• Technische Maßnahmen: Verschlüsselung, Firewalls, Authentifizierung, Backup, Logging.\n• Organisatorische Maßnahmen: Richtlinien, Schulung, Incident Response, Berechtigungskonzept.\n• Die Datenschutz-Folgenabschätzung ist keine TOM nach Art. 32, sondern eine eigene Pflicht nach Art. 35 DSGVO (bei voraussichtlich hohem Risiko).\n• Das Schutzniveau, das die TOM schaffen, muss dem Risiko angemessen sein, also zu Art und Umfang der Datenverarbeitung passen.\nMerke: Eine Versicherung mildert Folgen, schützt aber keine Daten.",
     "verweis": "Modul 06, Abschnitt 6.1 – Technische und organisatorische Maßnahmen (TOM)",
     "distraktorErklaerungen": [
       "",
@@ -9484,7 +9484,7 @@
       ]
     ],
     "erklaerungKurz": "Technisch ist, was ein System selbst durchsetzt (Virenschutz, Personal Firewall, Backup). Organisatorisch sind Regeln und Abläufe für Menschen (Schulung, Passwort-Policy, Berechtigungskonzept).",
-    "erklaerungLang": "Art. 32 DSGVO verlangt angemessene technische und organisatorische Maßnahmen (TOM).\n• Technische Maßnahmen wirken durch Technik: Verschlüsselung, Virenschutz, Personal Firewall, Backup, Netzsegmentierung.\n• Organisatorische Maßnahmen regeln das Verhalten: Richtlinien wie die Passwort-Policy, Schulungen und Awareness-Programme, Berechtigungskonzepte, Incident Management.\n• Die Passwort-Policy ist organisatorisch – erst ihre Durchsetzung im System (z. B. Mindestlänge) ist technisch.\nMerke: Technik setzt durch, Organisation regelt (DSGVO = Datenschutz-Grundverordnung).",
+    "erklaerungLang": "Art. 32 DSGVO verlangt geeignete technische und organisatorische Maßnahmen (TOM).\n• Technische Maßnahmen wirken durch Technik: Verschlüsselung, Virenschutz, Personal Firewall, Backup, Netzsegmentierung.\n• Organisatorische Maßnahmen regeln das Verhalten: Richtlinien wie die Passwort-Policy, Schulungen und Awareness-Programme, Berechtigungskonzepte, Incident Management.\n• Die Passwort-Policy ist organisatorisch – erst ihre Durchsetzung im System (z. B. Mindestlänge) ist technisch.\nMerke: Technik setzt durch, Organisation regelt (DSGVO = Datenschutz-Grundverordnung).",
     "verweis": "Modul 06, Abschnitt 6.1 – Technische und organisatorische Maßnahmen (TOM)"
   },
   {

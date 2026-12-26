@@ -1092,7 +1092,7 @@
       "Nach der 10er-Regel ist Fehlerbehebung im Feld deutlich teurer als Prävention."
     ],
     "erklaerungKurz": "Qualitätskosten setzen sich aus Fehlerverhütung (Prävention), Prüfung und Fehlerbehebung zusammen. Prävention ist wirtschaftlich vorteilhaft (10er-Regel).",
-    "erklaerungLang": "Das Qualitätskostenmodell in der Industrie teilt sich auf drei Säulen auf.\n• Fehlerverhütungskosten = Aufwendungen zur Vermeidung von Fehlern, z.B. Checklisten, Schulung, standardisierte Prozesse, Aufbau einer Testumgebung.\n• Prüfkosten = Kosten für Qualitätskontrolle und Tests.\n• Fehlerkosten = Kosten für die Behebung fehlerhafter Produkte oder Dienstleistungen.\n• Die Zehnerregel besagt: Mit jeder Stufe, die ein Fehler unentdeckt bleibt, wird seine Behebung etwa zehnmal so teuer.\n• Das ist die ökonomische Grundlage für Investitionen in Qualitätsmanagementsysteme.\nMerke: Im Beispiel der Vennekamp Elektromotoren GmbH ist die Checkliste eine Fehlerverhütungsmaßnahme, die langfristig Geld spart.",
+    "erklaerungLang": "Das Qualitätskostenmodell in der Industrie teilt sich auf drei Säulen auf.\n• Fehlerverhütungskosten = Aufwendungen zur Vermeidung von Fehlern, z.B. Checklisten, Schulung, standardisierte Prozesse.\n• Prüfkosten = Kosten für Qualitätskontrolle und Tests.\n• Fehlerkosten = Kosten für die Behebung fehlerhafter Produkte oder Dienstleistungen.\n• Die Zehnerregel besagt: Mit jeder Stufe, die ein Fehler unentdeckt bleibt, wird seine Behebung etwa zehnmal so teuer.\n• Das ist die ökonomische Grundlage für Investitionen in Qualitätsmanagementsysteme.\nMerke: Im Beispiel der Vennekamp Elektromotoren GmbH ist die Checkliste eine Fehlerverhütungsmaßnahme, die langfristig Geld spart.",
     "verweis": "Modul 05, Abschnitt 5.1 — Qualitätskosten und Kostensparen durch Prävention"
   },
   {
@@ -1912,7 +1912,7 @@
     "gebiet": "A3",
     "typ": "lueckentext",
     "schwierigkeit": 3,
-    "frage": "Ein IT-Systemhaus ordnet seine Qualitätskosten nach dem Zeitpunkt zu. Die Schulung der Techniker und der Aufbau einer Testumgebung zählen zu den ___. Das Testprotokoll je Arbeitsplatz und die Abnahmeprüfung sind ___. Muss ein falsch aufgesetzter PC vor der Übergabe neu installiert werden, entstehen ___; wird derselbe Fehler erst beim Kunden bemerkt und ein Vor-Ort-Einsatz nötig, sind es ___.",
+    "frage": "Ein IT-Systemhaus ordnet seine Qualitätskosten nach dem Zeitpunkt zu. Die Schulung der Techniker und das Entwickeln einer Checkliste zählen zu den ___. Das Testprotokoll je Arbeitsplatz und die Abnahmeprüfung sind ___. Muss ein falsch aufgesetzter PC vor der Übergabe neu installiert werden, entstehen ___; wird derselbe Fehler erst beim Kunden bemerkt und ein Vor-Ort-Einsatz nötig, sind es ___.",
     "luecken": [
       [
         "Fehlerverhütungskosten",

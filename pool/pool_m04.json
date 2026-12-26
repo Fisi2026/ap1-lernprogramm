@@ -3814,7 +3814,7 @@
     "typ": "erklaeren",
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: IDE (Integrated Development Environment / Integrierte Entwicklungsumgebung)",
-    "musterloesung": "Eine IDE ist ein Softwaretool, das alle notwendigen Werkzeuge für Softwareentwicklung in einer Umgebung integriert: (1) Editor mit Syntax-Highlighting (Quellcode-Bearbeitung). (2) Compiler/Interpreter (Quellcode übersetzen bzw. ausführen). (3) Debugger (Fehlersuche mit Breakpoints, Variable inspizieren). (4) Versionskontrolle (Git-Integration). (5) Build-Tools (Automatisierung). Beispiele: Visual Studio Code (VS Code), JetBrains IntelliJ IDEA (Java), Eclipse, PyCharm (Python). Vorteil: Entwickler müssen nicht zwischen vielen separaten Tools wechseln.",
+    "musterloesung": "Eine IDE ist ein Softwaretool, das alle notwendigen Werkzeuge für Softwareentwicklung in einer Umgebung integriert: (1) Editor mit Syntax-Highlighting (Quellcode-Bearbeitung). (2) Compiler/Interpreter (Quellcode übersetzen bzw. ausführen). (3) Debugger (Fehlersuche mit Breakpoints, Variable inspizieren). (4) Versionskontrolle (Git-Integration). (5) Build-Tools (Automatisierung). Beispiele: Visual Studio, JetBrains IntelliJ IDEA (Java), Eclipse, PyCharm (Python). Vorteil: Entwickler müssen nicht zwischen vielen separaten Tools wechseln.",
     "punkteliste": {
       "punkte": [
         {
@@ -7156,7 +7156,7 @@
     "gebiet": "A2",
     "typ": "freitext",
     "schwierigkeit": 3,
-    "frage": "Die Dülmener Prüftechnik GmbH prüft Bauteile mit einem selbst entwickelten Messverfahren. Kein Programm am Markt kann diese Messdaten auswerten. Für die Einführung einer Auswertungssoftware sind zwölf Monate Zeit. Entscheiden Sie zwischen Standard- und Individualsoftware, begründen Sie Ihre Wahl mit zwei Angaben aus dem Text und nennen Sie einen Nachteil Ihrer Wahl. (4 Punkte)",
+    "frage": "Die Dülmener Prüftechnik GmbH prüft Bauteile mit einem selbst entwickelten Messverfahren. Kein Programm am Markt kann diese Messdaten auswerten. Für die Einführung einer Auswertungssoftware sind zwölf Monate Zeit. Entscheiden Sie zwischen Standard- und Individualsoftware, begründen Sie Ihre Wahl mit zwei Angaben aus dem Text und nennen Sie einen Nachteil Ihrer Wahl.",
     "musterloesung": "Ich empfehle Individualsoftware. Erstens gibt es am Markt kein Programm, das die Messdaten des eigenen Verfahrens auswerten kann. Zweitens reichen zwölf Monate Zeit für Entwicklung und Test aus. Ein Nachteil sind die hohen Entwicklungskosten, die der Betrieb allein bezahlt.",
     "punkteliste": {
       "punkte": [
@@ -7436,7 +7436,7 @@
     "gebiet": "A2",
     "typ": "freitext",
     "schwierigkeit": 3,
-    "frage": "Die Halterner Pflegeheim gGmbH vergleicht zwei Programme für die Zeiterfassung. Kaufpreis und Funktionen sind gleich. Nennen Sie drei weitere Kriterien für die Auswahl und erläutern Sie jedes in einem Satz am Beispiel der Zeiterfassung. (6 Punkte)",
+    "frage": "Die Halterner Pflegeheim gGmbH vergleicht zwei Programme für die Zeiterfassung. Kaufpreis und Funktionen sind gleich. Nennen Sie drei weitere Kriterien für die Auswahl und erläutern Sie jedes in einem Satz am Beispiel der Zeiterfassung.",
     "musterloesung": "1. Schnittstellen: Die erfassten Stunden sollen automatisch an die Lohnabrechnung übergeben werden.\n2. Anpassbarkeit: Die Schichtmodelle des Pflegeheims müssen sich einstellen lassen.\n3. Wartbarkeit: Der Hersteller soll regelmäßig Updates liefern, damit Fehler und Sicherheitslücken behoben werden.",
     "punkteliste": {
       "nennungen": 3,

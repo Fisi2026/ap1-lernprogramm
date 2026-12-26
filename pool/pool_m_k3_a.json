@@ -12,7 +12,7 @@
     "gebiet": "A3",
     "typ": "erklaeren",
     "schwierigkeit": 3,
-    "frage": "Die Hollmann Gerätebau GmbH betreibt ihren DHCP-Server 192.168.30.10 im Server-VLAN 30. Die Arbeitsplätze der Entwicklung liegen in VLAN 10 (192.168.10.0/24, Gateway 192.168.10.1 auf dem Core-Switch). Ohne weitere Einstellung erhalten sie keine Adresse. Erklären Sie, warum das so ist und was die Einstellung „ip helper-address 192.168.30.10“ auf der VLAN-10-Schnittstelle des Core-Switches bewirkt. (4 Aussagen, je Aussage 1 Punkt)",
+    "frage": "Die Hollmann Gerätebau GmbH betreibt ihren DHCP-Server 192.168.30.10 im Server-VLAN 30. Die Arbeitsplätze der Entwicklung liegen in VLAN 10 (192.168.10.0/24, Gateway 192.168.10.1 auf dem Core-Switch). Ohne weitere Einstellung erhalten sie keine Adresse. Erklären Sie, warum das so ist und was die Einstellung „ip helper-address 192.168.30.10“ auf der VLAN-10-Schnittstelle des Core-Switches bewirkt. (4 Aussagen)",
     "musterloesung": "1. Der Client kennt beim Start weder eigene Adresse noch Server – deshalb sendet er DHCP-Discover als Broadcast (Ziel 255.255.255.255, UDP-Port 67 zum Server, Antwort an Port 68).\n2. Broadcasts bleiben in ihrer Broadcast-Domäne – Router bzw. die Layer-3-Schnittstelle des Core-Switches leiten sie nicht in VLAN 30 weiter, also erreicht die Anfrage den Server nie.\n3. Mit ip helper-address arbeitet die VLAN-10-Schnittstelle als DHCP-Relay-Agent – sie nimmt den Broadcast an und schickt ihn als Unicast an 192.168.30.10 weiter.\n4. Der Relay trägt seine eigene Adresse 192.168.10.1 als Gateway-Adresse (giaddr) ein – daran erkennt der Server, dass er aus dem Bereich für 192.168.10.0/24 vergeben muss; die Antwort läuft über den Relay zurück.",
     "punkteliste": {
       "punkte": [
@@ -233,7 +233,7 @@
     "gebiet": "A3",
     "typ": "erklaeren",
     "schwierigkeit": 4,
-    "frage": "Bei der Hollmann Gerätebau GmbH vergibt bisher ein einziger DHCP-Server (192.168.30.10) alle Adressen, die Lease-Zeit beträgt 8 Stunden. Die Geschäftsleitung fragt: „Was passiert, wenn dieser Server am Freitagmittag ausfällt, und wie verhindern wir das künftig mit einem zweiten Server 192.168.30.11?“ Beantworten Sie die Frage in 5 Aussagen mit Begründung (je Aussage 1 Punkt).",
+    "frage": "Bei der Hollmann Gerätebau GmbH vergibt bisher ein einziger DHCP-Server (192.168.30.10) alle Adressen, die Lease-Zeit beträgt 8 Stunden. Die Geschäftsleitung fragt: „Was passiert, wenn dieser Server am Freitagmittag ausfällt, und wie verhindern wir das künftig mit einem zweiten Server 192.168.30.11?“ Beantworten Sie die Frage in 5 Aussagen mit Begründung.",
     "musterloesung": "1. Neue Geräte und Geräte mit abgelaufener Lease erhalten sofort keine Adresse mehr – ihr Discover bleibt unbeantwortet, Windows setzt eine APIPA-Adresse 169.254.x.x und der Client ist praktisch offline.\n2. Laufende Geräte arbeiten zunächst weiter – ihre Lease ist noch gültig; sie versuchen bei 50 % (T1, nach 4 h) und bei 87,5 % (T2, nach 7 h) vergeblich zu verlängern und verlieren die Adresse spätestens 8 h nach der letzten Erneuerung.\n3. Die Lease-Zeit ist damit die Frist für die Reparatur – eine längere Lease verschafft mehr Zeit, verlängert aber auch die Zeit, bis geänderte Optionen bei allen Clients ankommen.\n4. Split-Scope 80/20: beide Server kennen denselben Bereich, Server 1 vergibt 80 %, Server 2 die übrigen 20 % (der Rest ist jeweils ausgeschlossen) – keine Doppelvergabe, aber ohne Abgleich der Leases.\n5. DHCP-Failover: beide Server teilen sich den Bereich und gleichen die Lease-Datenbank ab – im Lastenausgleich vergeben beide gleichzeitig, im Hot-Standby springt der zweite erst beim Ausfall ein.\nEbenfalls richtig: Am DHCP-Relay (IP-Helper) der Router auch 192.168.30.11 eintragen – sonst erreichen Anfragen aus anderen Netzen den zweiten Server nicht.",
     "punkteliste": {
       "nennungen": 5,
@@ -482,7 +482,7 @@
     "gebiet": "A3",
     "typ": "erklaeren",
     "schwierigkeit": 3,
-    "frage": "In der Verwaltung der Hollmann Gerätebau GmbH (VLAN 20) erhalten einzelne Arbeitsplätze plötzlich Adressen aus 192.168.0.0/24 mit dem Gateway 192.168.0.1, andere weiterhin 192.168.20.x. Ein Mitarbeiter hat einen privaten WLAN-Router an seine Netzwerkdose angeschlossen. Erklären Sie den Vorfall und eine Schutzmaßnahme am Switch. (4 Aussagen, je Aussage 1 Punkt)",
+    "frage": "In der Verwaltung der Hollmann Gerätebau GmbH (VLAN 20) erhalten einzelne Arbeitsplätze plötzlich Adressen aus 192.168.0.0/24 mit dem Gateway 192.168.0.1, andere weiterhin 192.168.20.x. Ein Mitarbeiter hat einen privaten WLAN-Router an seine Netzwerkdose angeschlossen. Erklären Sie den Vorfall und eine Schutzmaßnahme am Switch. (4 Aussagen)",
     "musterloesung": "1. Der private Router arbeitet als Rogue-DHCP-Server – ein nicht autorisierter DHCP-Server im Netz, der auf Discover-Anfragen ebenfalls antwortet.\n2. Der Client nimmt das erste Angebot (Offer) an – deshalb hängt es vom Zufall der Antwortzeit ab, welcher Arbeitsplatz welche Adresse bekommt.\n3. Die Folgen sind Ausfall und Sicherheitsrisiko – mit falschem Gateway erreichen die Clients die Server nicht mehr, und ein Angreifer könnte als Gateway den Verkehr mitlesen (Man-in-the-Middle).\n4. Gegenmaßnahme DHCP-Snooping auf den Switches – nur als vertrauenswürdig (trusted) markierte Ports, z. B. der Uplink zum Core, dürfen DHCP-Antworten senden; Offer/Ack von Client-Ports werden verworfen.",
     "punkteliste": {
       "punkte": [
@@ -659,7 +659,7 @@
     "gebiet": "A3",
     "typ": "erklaeren",
     "schwierigkeit": 3,
-    "frage": "Ein Mess-Rechner der Fertigung (VLAN 40) der Hollmann Gerätebau GmbH zeigt nach „ipconfig /all“: DHCP aktiviert: Ja · Autokonfiguration IPv4-Adresse: 169.254.71.12 · Subnetzmaske: 255.255.0.0 · Standardgateway: (leer) · DHCP-Server: (fehlt). Deuten Sie die Ausgabe und beschreiben Sie das weitere Vorgehen am Client mit „ipconfig /release“ und „ipconfig /renew“. (4 Aussagen, je 1 Punkt)",
+    "frage": "Ein Mess-Rechner der Fertigung (VLAN 40) der Hollmann Gerätebau GmbH zeigt nach „ipconfig /all“: DHCP aktiviert: Ja · Autokonfiguration IPv4-Adresse: 169.254.71.12 · Subnetzmaske: 255.255.0.0 · Standardgateway: (leer) · DHCP-Server: (fehlt). Deuten Sie die Ausgabe und beschreiben Sie das weitere Vorgehen am Client mit „ipconfig /release“ und „ipconfig /renew“. (4 Aussagen)",
     "musterloesung": "1. Die Adresse 169.254.x.x/16 ist eine APIPA-Adresse – Windows hat sie selbst vergeben, weil auf das Discover kein DHCP-Server geantwortet hat.\n2. Ohne Gateway und DHCP-Server-Eintrag erreicht der Rechner nur andere 169.254-Geräte – er ist vom übrigen Netz und den Servern in VLAN 30 abgeschnitten.\n3. ipconfig /release gibt eine vorhandene Lease frei und ipconfig /renew startet die Anfrage neu – damit prüft man nach Kabeltausch oder Korrektur, ob jetzt ein Server antwortet.\n4. Bleibt es nach /renew bei 169.254.x.x, liegt die Ursache außerhalb des Clients – Kabel bzw. Switchport, falsches VLAN am Port, fehlender Relay (ip helper) für VLAN 40 oder ausgefallener DHCP-Server.",
     "punkteliste": {
       "punkte": [
@@ -928,7 +928,7 @@
     "gebiet": "A3",
     "typ": "erklaeren",
     "schwierigkeit": 2,
-    "frage": "Für das Fertigungs-VLAN 40 (192.168.40.0/24, Gateway 192.168.40.1) der Hollmann Gerätebau GmbH wird auf dem DHCP-Server ein Bereich angelegt: Bereich 192.168.40.100–192.168.40.199, Lease 8 Stunden, zwei Netzwerkdrucker sollen immer dieselbe Adresse behalten. Erklären Sie die Begriffe Bereich (Scope), Ausschluss, Reservierung und DHCP-Option am Beispiel. (4 Aussagen, je 1 Punkt)",
+    "frage": "Für das Fertigungs-VLAN 40 (192.168.40.0/24, Gateway 192.168.40.1) der Hollmann Gerätebau GmbH wird auf dem DHCP-Server ein Bereich angelegt: Bereich 192.168.40.100–192.168.40.199, Lease 8 Stunden, zwei Netzwerkdrucker sollen immer dieselbe Adresse behalten. Erklären Sie die Begriffe Bereich (Scope), Ausschluss, Reservierung und DHCP-Option am Beispiel. (4 Aussagen)",
     "musterloesung": "1. Der Bereich (Scope) ist der Adresspool eines Netzes – hier vergibt der Server 192.168.40.100 bis .199 an Clients in VLAN 40, also 100 Adressen.\n2. Ein Ausschluss nimmt Adressen innerhalb des Bereichs von der Vergabe aus – z. B. weil ein Gerät dort statisch eingetragen ist und sonst ein Adresskonflikt entstünde.\n3. Eine Reservierung bindet eine feste Adresse an die MAC-Adresse eines Geräts – der Drucker bekommt per DHCP immer dieselbe Adresse und bleibt trotzdem zentral verwaltet.\n4. DHCP-Optionen liefern weitere Einstellungen mit – Option 003 das Standardgateway 192.168.40.1, Option 006 den DNS-Server, Option 015 den DNS-Domänennamen.",
     "punkteliste": {
       "punkte": [
@@ -2073,7 +2073,7 @@
     "schritt1": {
       "frage": "Der erste Server fällt aus. Wen trifft das sofort?",
       "optionen": [
-        "Neu gestartete Geräte – laufende behalten ihre Lease",
+        "Neu hinzukommende Geräte – laufende behalten ihre Lease",
         "Alle Geräte – sie verlieren sofort ihre Adressen",
         "Nur Geräte, deren Lease gerade bei T1 (halbe Laufzeit) verlängert werden soll"
       ],
@@ -2091,7 +2091,7 @@
     "feedback1": [
       "Richtig: laufende Clients behalten ihre Adresse bis zum Ende der Lease, neue bekommen keine.",
       "Eine gültige Lease bleibt auch ohne Server bestehen – der Ausfall wirkt verzögert.",
-      "Bei T1 scheitert die Verlängerung zwar, die Lease gilt aber bis zu ihrem Ablauf weiter – sofort betroffen sind nur neu startende Geräte."
+      "Bei T1 scheitert die Verlängerung zwar, die Lease gilt aber bis zu ihrem Ablauf weiter – sofort betroffen sind nur Geräte ohne gültige Lease."
     ],
     "erklaerungKurz": "Ausfall trifft zuerst neue Geräte. Gleichzeitige Vergabe mit Abgleich = Failover-Lastenausgleich; Hot-Standby hält den Partner zurück, Split-Scope gleicht nicht ab.",
     "erklaerungLang": "Die Kette verbindet die Wirkung der Lease mit der Wahl des Verfahrens.\n• Lease 8 h: laufende Clients halten bis zu 8 h durch, neue Clients sofort ohne Adresse.\n• Failover-Lastenausgleich: beide aktiv, gemeinsamer Bereich, Leases synchronisiert.\n• Failover-Hot-Standby: der zweite wartet und springt erst beim Ausfall ein.\n• Split-Scope 80/20: zwei getrennte Teilbereiche ohne Abgleich.\nMerke: Beide aktiv mit Abgleich = Lastenausgleich; einer wartet = Hot-Standby.",

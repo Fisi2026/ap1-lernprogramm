@@ -38,7 +38,7 @@ Häufig wird als viertes Ziel die **Authentizität** genannt (Echtheit des Absen
 
 ### Technische und organisatorische Maßnahmen (TOM)
 
-**Rechtliche Grundlage:** Art. 32 DSGVO (Datenschutz-Grundverordnung) verpflichtet zur Implementierung angemessener technischer und organisatorischer Maßnahmen. **Angemessen** heißt: Die Maßnahmen passen zum Risiko. Dabei zählen auch der Stand der Technik und die Kosten. Darum gibt es keine feste Liste: Wer Gesundheitsdaten vieler Patienten verarbeitet, muss mehr tun als ein Verein mit einer einfachen Mitgliederliste.
+**Rechtliche Grundlage:** Art. 32 DSGVO (Datenschutz-Grundverordnung) verpflichtet zu geeigneten technischen und organisatorischen Maßnahmen, die ein dem Risiko **angemessenes** Schutzniveau schaffen. **Angemessen** heißt: Der Schutz passt zum Risiko. Dabei zählen auch der Stand der Technik und die Kosten. Darum gibt es keine feste Liste: Wer Gesundheitsdaten vieler Patienten verarbeitet, muss mehr tun als ein Verein mit einer einfachen Mitgliederliste.
 
 **So unterscheiden Sie die beiden Gruppen:** **Technisch** ist, was ein Gerät, ein Programm oder eine Vorrichtung (z. B. ein Türschloss) selbst durchsetzt. **Organisatorisch** ist, was Regeln, Abläufe und Schulung bei Menschen bewirken.
 
