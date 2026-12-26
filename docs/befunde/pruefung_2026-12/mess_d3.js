@@ -21,6 +21,8 @@ const { teilPunkte } = require(path.join(W, "neu/src/kern/teilpunkte.ts"));
 const { laden } = require(path.join(W, "tools/pool_laden.js"));
 const D3 = path.join(__dirname, "d3");
 const ID = /M\d\d-\d+/g;
+/** Pakete des Folgeplans (I16, I17; mit s = Antworten der Prueflinge): Regeln der vierten Runde ohne zweitpruefung.txt. */
+const FOLGE = /^I1[67]b*s?$/;
 
 const offen = (/** @type {any} */ f) => ["erklaeren", "freitext"].includes(f.typ);
 const getippt = (/** @type {any} */ f) => ["konsole", "lueckentext", "felder", "rechenweg"].includes(f.typ) || (f.typ === "dropdown" && f.freitext === true);
@@ -87,7 +89,7 @@ function pruefe(/** @type {string} */ id, /** @type {any} */ f, /** @type {any} 
 /** Vierte Runde: alle Antworten aus aelteren Paketen, damit niemand sie noch einmal abgibt. */
 function fruehere(/** @type {string} */ paket) {
   const s = new Set();
-  for (const n of fs.readdirSync(D3).filter((x) => /^Z[23]\d\d\w*\.json$/.test(x) || (/^Z4\d\d\w*\.json$/.test(x) && x !== paket + ".json")))
+  for (const n of fs.readdirSync(D3).filter((x) => /^Z[23]\d\d\w*\.json$/.test(x) || (/^(Z4\d\d|I1[67])\w*\.json$/.test(x) && x !== paket + ".json")))
     for (const [id, e] of Object.entries(lies(n))) for (const x of e?.antworten ?? []) s.add(id + JSON.stringify(x.a));
   return s;
 }
@@ -118,12 +120,14 @@ function schreibfehler(/** @type {string} */ id, /** @type {any} */ f, /** @type
 }
 
 const lies = (/** @type {string} */ n) => JSON.parse(fs.readFileSync(path.join(D3, n), "utf8"));
-const pool = () => Object.fromEntries(laden().fragen.map((/** @type {any} */ f) => [f.id, f]));
+/** Fragen und Fall-Teile (FALL-03a = erster Teil von FALL-03). */
+const pool = () => { const { fragen, faelle } = laden(); return Object.fromEntries([...fragen.map((/** @type {any} */ f) => [f.id, f]), ...faelle.flatMap((/** @type {any} */ x) => x.teilaufgaben.map((/** @type {any} */ t, /** @type {number} */ i) => [x.id + "abcdefghij"[i], { ...t, id: x.id + "abcdefghij"[i] }]))]); };
 
 /** IDs des Pakets ohne die, die `lauf.py teile` in ein Folgepaket gegeben hat. */
 function idsVon(/** @type {string} */ paket) {
   const z = ["stand.txt", "stand_b.txt", "stand_c.txt"].flatMap((n) => fs.readFileSync(path.join(__dirname, n), "utf8").split("\n").map((x) => x.split("\t")));
   const s = z.find((x) => x[0] === paket);
+  if (!s && FOLGE.test(paket) && fs.existsSync(path.join(D3, paket + ".json"))) return Object.keys(lies(paket + ".json"));   // Folgeplan: IDs stehen in der Datei
   if (!s) throw new Error("Paket unbekannt: " + paket);
   const weg = new Set(z.filter((x) => x[0].length > paket.length && x[0].replace(/b+$/, "") === paket.replace(/b+$/, "")).flatMap((x) => x[4].match(ID) ?? []));
   return (s[4].match(ID) ?? []).filter((i) => !weg.has(i));
@@ -145,9 +149,9 @@ function lauf(/** @type {string} */ paket, /** @type {boolean} */ nurPruefen) {
   }
   const p = pool();
   /** @type {string[]} */ const fehlt = [], auf = [];
-  const sprache = /^Z4[89]/.test(paket), vier = /^Z4/.test(paket) && !sprache, alt = vier ? fruehere(paket) : undefined;
+  const folge = FOLGE.test(paket), sprache = /^Z4[89]/.test(paket) || (folge && paket.endsWith("s")), vier = /^Z4/.test(paket) && !sprache, alt = vier || (folge && !sprache) ? fruehere(paket) : undefined;
   for (const i of ids) {
-    if (!p[i]) continue;
+    if (!p[i]) { if (folge) fehlt.push(i + ": steht nicht im Pool"); continue; }
     if (sprache) { const r = schreibfehler(i, p[i], d[i]); fehlt.push(...r.fehlt); auf.push(...r.auffaellig); continue; }
     const r = pruefe(i, p[i], d[i], alt); fehlt.push(...r.fehlt); auf.push(...r.auffaellig);
   }
