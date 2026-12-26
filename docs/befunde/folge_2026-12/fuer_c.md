@@ -11,3 +11,4 @@
 - Gefunden bei U4: `kurs.gleichheit.test.ts` ist seit I1 (dd1a5f79) für Modul 02 und 03 rot, die Kurstabelle in `neu/src/kern/tabellen/` neu erzeugen.
 - I2: Pool (44 Fragen) und Kurs 05, 06 und `00_Themenuebersicht.md` geändert, Kurstabelle neu erzeugen, `v2/` bauen.
 - I3: Pool (4 Fragen) und Kurs 07, 08 geändert, Kurstabelle neu erzeugen, `v2/` bauen.
+- S5: Zahl der Tests in `check.sh` 4f nachziehen (5 weitere in `pruefung.thema.test.ts`, 1 in `simulation.bestaetigung.jsdom.test.tsx`), `v2/` bauen.

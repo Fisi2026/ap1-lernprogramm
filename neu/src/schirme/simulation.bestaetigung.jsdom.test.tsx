@@ -72,3 +72,35 @@ describe("Simulation: Bestaetigung neuer Typen nach der Abgabe", () => {
     expect(deck()).toEqual(vorher);   // voll bestaetigt: nichts Neues im Deck
   });
 });
+
+/* S5 (Nutzer-Entscheid 25.12.2026 Nr. 12): Pseudocode-Fragen in der Simulation. */
+describe("Simulation: Pseudocode", () => {
+  const codePool = (): Frage[] => mod.flatMap((m) => Array.from({ length: 4 }, (_, i) => JSON.parse(JSON.stringify({
+    id: `${m}-co${i}`, modul: m, thema: "Thema", typ: "code", sprache: "pseudocode", frage: `Korrigiere den Code ${m}-${i}.`,
+    schwierigkeit: 2, gebiet: "G", pruefungsteil: "AP1", vorgabe: "solange i < n\nende", musterloesung: "solange i <= n\nende",
+    zeilen: [{ id: "a", punkte: 2, soll: ["solange i <= n"] }],
+  }))));
+
+  it("die Vorgabe steht im Feld, die Musterloesung erst nach der Abgabe; eine erkannte Zeile zaehlt sofort", async () => {
+    const n = userEvent.setup({ delay: null });
+    render(<Buehne pool={codePool()} />);
+    const zahl = screen.getByLabelText("Fragen insgesamt");
+    await n.clear(zahl);
+    await n.type(zahl, "12");
+    await n.click(screen.getByRole("button", { name: "Prüfung starten" }));
+    for (const knopf of screen.getAllByRole("button", { name: /^Frage \d+$/ })) {
+      await n.click(knopf);
+      if (screen.queryByText(/^Korrigiere den Code/)) break;
+    }
+    const feld = await screen.findByRole<HTMLTextAreaElement>("textbox", { name: "Dein Code" }, { timeout: 5000 });
+    expect(feld.value).toBe("solange i < n\nende");
+    expect(screen.queryByText("Musterlösung")).toBeNull();
+    await n.clear(feld);
+    await n.type(feld, "solange i <= n\nende");
+    await n.click(screen.getByRole("button", { name: "Abgeben" }));
+    await n.click(screen.getByRole("button", { name: "Jetzt abgeben" }));
+    expect(stand()).not.toMatch(/^0 /);
+    expect(screen.queryByText(/wartet auf deine Bestätigung/)).toBeNull();
+    expect(deck().filter((id) => id.includes("-co")).length).toBeGreaterThan(0);   // die leeren sind sicher falsch
+  });
+});

@@ -120,6 +120,7 @@ export function aufgabeVon(f: SimFrage): number {
       konsole, freitext, erklaeren – gemessen 326 Fragen M01–M07, die die Simulation nie zog (FT B2). */
 export function simBewertbar(f: SimFrage): boolean {
   const t = f.typ === "bild" ? (f.unterTyp || "mc") : f.typ;
+  if (t === "code") return f.sprache === "pseudocode";   // S5: SQL bleibt draussen (Nutzer-Vorgabe „ausser SQL“)
   return typeof t === "string" && SIM_TYPEN_AP1.indexOf(t) >= 0;   /* enthaelt nur Strings */
 }
 
@@ -193,11 +194,14 @@ function themenSoll(gruppen: readonly (readonly SimFrage[])[], n: number): numbe
 
 /* Zieht `n` Fragen so, dass die THEMEN nach ihrer Pruefungsrelevanz vorkommen, nicht nach der Zahl der Fragen,
    die der Pool zu ihnen hat. Systematische Stichprobe: Jedes Thema bekommt seinen Sollwert, auf- oder abgerundet, und
-   im Mittel genau ihn. Innerhalb des Themas entscheidet der Zufall.
+   im Mittel genau ihn. Innerhalb des Themas kommen neue Fragen zuerst (Zufall), danach die, deren letzter Einsatz am laengsten
+   her ist: `zuletzt` nennt je benutzter Frage die Stelle ihres letzten Einsatzes (> 0).
+   S5 (Nutzer-Entscheid 25.12.2026 Nr. 12): Vorher gingen neue Fragen VOR die Themen; „Scrum & Wasserfall“ (7 Fragen) kam ab der
+   13. Pruefung nicht mehr vor (`docs/befunde/folge_2026-12/funde/S5.md`). Der Preis: Fragen kleiner Themen wiederholen sich frueher.
    ⛔ ABWEICHUNG von `referenz/logik.js` (GW1, 22.12.2026, bewusst): dort zog jede Frage mit gleicher Chance. Gemessen
       ueber 1.000 Pruefungen kamen Themen mit vielen Fragen (UML, Netzplan, Englisch) rund doppelt so oft wie ihr Soll, Themen
       mit wenigen (Ergonomie, Scrum) weniger als halb so oft (`docs/befunde/pruefung_2026-12/funde/GW1.md`). */
-export function nachThema<T extends SimFrage>(fragen: readonly T[], n: number, rng?: Zufall): T[] {
+export function nachThema<T extends SimFrage>(fragen: readonly T[], n: number, rng?: Zufall, zuletzt: Readonly<Record<string, number>> = {}): T[] {
   const gemischt = shuffle(fragen, rng);
   if (n <= 0) return [];
   if (gemischt.length <= n) return gemischt;
@@ -206,7 +210,9 @@ export function nachThema<T extends SimFrage>(fragen: readonly T[], n: number, r
     const k = f.modul + "|" + f.thema, g = jeThema.get(k);
     if (g) g.push(f); else jeThema.set(k, [f]);
   });
-  const gruppen = [...jeThema.values()], soll = themenSoll(gruppen, n), start = (rng ?? Math.random)();
+  const her = (f: T): number => zuletzt[f.id] ?? 0;
+  const nachAlter = (g: readonly T[]): T[] => [...g].sort((a, b) => her(a) - her(b));   // stabil: gleich Altes bleibt gemischt
+  const gruppen = [...jeThema.values()].map(nachAlter), soll = themenSoll(gruppen, n), start = (rng ?? Math.random)();
   const genommen = new Set<T>();
   let bis = 0, zahl = 0;
   gruppen.forEach((g, i) => {
@@ -216,7 +222,7 @@ export function nachThema<T extends SimFrage>(fragen: readonly T[], n: number, r
     zahl = neu;
   });
   /* Rundungsfehler der Kommazahlen: Es fehlt hoechstens eine Frage oder ist eine zu viel. */
-  for (const f of gemischt) { if (genommen.size >= n) break; genommen.add(f); }
+  for (const f of nachAlter(gemischt)) { if (genommen.size >= n) break; genommen.add(f); }
   return gemischt.filter((f) => genommen.has(f)).slice(0, n);
 }
 
@@ -266,21 +272,19 @@ export function baueAP1Pruefung<T extends SimFrage>(opt: PruefungsOptionen<T>): 
   basis.forEach((f) => { proBlock[aufgabeVon(f)]!.push(f); });
   const soll = AP1_AUFGABEN.map((_a, bi) => Math.max(3, Math.round(anzahl * punkte[bi]! / 100)));
   const vermeide: Record<string, number> = {};
-  (opt.benutzt ?? []).forEach((id) => { vermeide[id] = 1; });
+  (opt.benutzt ?? []).forEach((id, i) => { vermeide[id] = i + 1; });   // die Stelle des LETZTEN Einsatzes (`nachThema`)
   const fall = fallFuerSim(opt.faelle, vermeide, rng);
   const fallBlock = fall ? aufgabeVon(fall.teile[0]!) : -1;
   const blockFragen: SimFrage[][] = [[], [], [], []];
   proBlock.forEach((topf, bi) => {
     let zielN = soll[bi]! - (bi === fallBlock ? fall!.teile.length : 0);
     zielN = Math.max(bi === fallBlock ? 0 : 3, zielN);
-    const frisch = nachThema(topf.filter((f) => !vermeide[f.id]), zielN, rng);
-    const alt = nachThema(topf.filter((f) => vermeide[f.id]), zielN - frisch.length, rng);
-    blockFragen[bi] = frisch.concat(alt);
+    blockFragen[bi] = nachThema(topf, zielN, rng, vermeide);
   });
   if (fall) blockFragen[fallBlock] = blockFragen[fallBlock]!.concat(fall.teile);
   const fragen = blockFragen[0]!.concat(blockFragen[1]!, blockFragen[2]!, blockFragen[3]!);
-  /* Gedaechtnis ueber MEHRERE Laeufe. Erst wenn rund 70 % des geeigneten Bestands
-     verbraucht sind, faengt es von vorn an. */
+  /* Gedaechtnis ueber MEHRERE Laeufe. Hat es mehr Eintraege als 70 % des geeigneten Bestands (Wiederholungen und Fallteile zaehlen
+     mit, rund 20 Pruefungen zu 40 Fragen), faengt es von vorn an – auch die Altersfolge aus `nachThema`. */
   const neu = fragen.map((f) => f.id);
   if (fall) neu.push("FALL:" + fall.id);
   let benutzt = (opt.benutzt ?? []).concat(neu);

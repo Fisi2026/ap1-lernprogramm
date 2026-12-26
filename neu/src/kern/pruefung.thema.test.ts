@@ -74,11 +74,72 @@ describe("die Simulation am echten Bestand", () => {
     expect(falsch).toBeLessThan(3);
   });
 
-  it("frische Fragen gehen vor, auch wenn ein ganzes Thema schon benutzt ist (Platz der Wiederholungen: Gleichheitstest)", () => {
+  /* S5 (Nutzer-Entscheid 25.12.2026 Nr. 12) loest den alten Vorrang ab. Vorher hielt dieser Test fest: „frische Fragen gehen vor, auch wenn ein ganzes
+     Thema schon benutzt ist“ – dadurch verschwanden Themen mit wenigen Fragen nach etwa zwoelf Pruefungen ganz. */
+  it("die Zahl je Thema steht zuerst fest: ein ganz benutztes Thema kommt so oft wie sonst", () => {
     const benutzt = basis.filter((f) => f.thema === "Scrum & Wasserfall").map((f) => f.id);
-    for (let s = 1; s <= 100; s++) {
-      const p = baueAP1Pruefung({ pool, faelle: [], benutzt, anzahl: 40, rng: seed(s) });
-      expect(p.fragen.filter((f) => benutzt.includes(f.id))).toEqual([]);
+    const zahl = (b: string[]) => {
+      let n = 0;
+      for (let s = 1; s <= 300; s++) {
+        n += baueAP1Pruefung({ pool, faelle: [], benutzt: b, anzahl: 40, rng: seed(s) }).fragen.filter((f) => f.thema === "Scrum & Wasserfall").length;
+      }
+      return n / 300;
+    };
+    expect(zahl([])).toBeGreaterThan(0.5);
+    expect(Math.abs(zahl(benutzt) - zahl([]))).toBeLessThan(0.15);
+  });
+
+  it("40 Folgen zu 20 Pruefungen: in der letzten liegen wie in der ersten hoechstens 5 von 40 Fragen beim falschen Thema (vorher rund 7)", () => {
+    const FOLGEN = 40, je: Array<Record<string, number>> = Array.from({ length: 20 }, () => ({}));
+    for (let c = 0; c < FOLGEN; c++) {
+      let benutzt: string[] = [];
+      for (const z of je) {
+        const p = baueAP1Pruefung({ pool, faelle: [], benutzt, anzahl: 40, rng: seed(c * 100 + je.indexOf(z) + 1) });
+        benutzt = p.benutzt;
+        p.fragen.forEach((f) => { z[key(f)] = (z[key(f)] ?? 0) + 1; });
+      }
     }
+    const abstand = (a: Record<string, number>, b: Record<string, number>) =>
+      [...new Set([...Object.keys(a), ...Object.keys(b)])].reduce((n, k) => n + Math.abs((a[k] ?? 0) - (b[k] ?? 0)), 0) / 2 / FOLGEN;
+    for (const z of je.slice(1)) expect(abstand(je[0]!, z)).toBeLessThan(5);
+  });
+});
+
+describe("neue Fragen zuerst, aber nur innerhalb des Themas (S5)", () => {
+  const TOPF = [...thema("Scrum & Wasserfall", 6), ...thema("KI im Störungsmanagement", 60)];
+
+  it("jedes Thema behaelt seine Zahl; Neues geht vor, danach kommt, was am laengsten her ist", () => {
+    const zuletzt = { "Scrum & Wasserfall0": 5, "Scrum & Wasserfall1": 2, "Scrum & Wasserfall2": 9, "Scrum & Wasserfall3": 1, "Scrum & Wasserfall4": 7 };
+    for (let s = 1; s <= 100; s++) {
+      const scrum = nachThema(TOPF, 4, seed(s), zuletzt).map((f) => f.id).filter((id) => id.startsWith("Scrum")).sort();
+      expect(scrum, "s=" + s).toEqual(["Scrum & Wasserfall1", "Scrum & Wasserfall3", "Scrum & Wasserfall5"]);
+    }
+  });
+
+  it("das Gedaechtnis zaehlt den letzten Einsatz, nicht den ersten", () => {
+    const pool = thema("Scrum & Wasserfall", 4);
+    const id = (i: number) => "Scrum & Wasserfall" + i;
+    const p = baueAP1Pruefung({ pool, faelle: [], anzahl: 1, benutzt: [id(0), id(1), id(2), id(3), id(0)], rng: seed(1) });   // Aufgabe 1: drei Fragen
+    expect(p.fragen.map((f) => f.id).sort()).toEqual([id(1), id(2), id(3)]);
+  });
+});
+
+describe("Pseudocode in der Simulation (S5, Nutzer-Entscheid 25.12.2026 Nr. 12)", () => {
+  const code = (FRAGEN as unknown as SimFrage[]).filter((f) => f.typ === "code");
+
+  it("alle Pseudocode-Fragen der AP1 sind dabei, SQL nie – auch nicht als Teil einer Fallaufgabe", () => {
+    const an = code.filter((f) => simBewertbar(f));
+    expect(an.map((f) => f.id)).toEqual(code.filter((f) => f.sprache === "pseudocode").map((f) => f.id));
+    expect(an.length).toBeGreaterThanOrEqual(3);   // Entscheid F4: ab 3 Pool-Fragen
+    expect(an.every((f) => imTeil(f, "ap1") && aufgabeVon(f) === 1)).toBe(true);
+    expect(code.some((f) => f.sprache === "sql")).toBe(true);
+    expect(simBewertbar({ id: "x", typ: "code", sprache: "sql" })).toBe(false);
+    expect(simBewertbar({ id: "x", typ: "code" })).toBe(false);
+  });
+
+  it("sie werden wirklich gezogen", () => {
+    const gezogen = new Set<string>();
+    for (let s = 1; s <= 300; s++) baueAP1Pruefung({ pool: FRAGEN as unknown as SimFrage[], faelle: [], anzahl: 40, rng: seed(s) }).fragen.forEach((f) => { if (f.typ === "code") gezogen.add(f.id); });
+    expect(gezogen.size).toBeGreaterThanOrEqual(5);
   });
 });
