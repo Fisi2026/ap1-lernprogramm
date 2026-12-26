@@ -20,3 +20,5 @@
 - I3, M07-051: Dass es beim reinen Dienstvertrag keine Nachbesserung gibt, ist angenommen; die Suche zeigte nur Titel (https://www.ihk-muenchen.de/recht/vertragsrecht/werkvertrag-dienstvertrag/).
 - S5, Grenze: Das Gedächtnis der Simulation fängt nach rund 20 Prüfungen zu 40 Fragen von vorn an (schon immer so) und merkt sich dann nur die letzte. Direkt danach kann eine Frage aus der vorletzten Prüfung wiederkommen. Empfehlung: so lassen. Nicht geändert.
 - S8, Annahme: Die Gerätekennung wird auch bei Absturzberichten nach 1 Tag geleert, nicht nur bei Meldungen. Sie hat dort denselben Zweck. Der erste Lauf nach dem Livegang leert auch die Kennungen alter Einträge.
+- I4, M03-843: Eine richtige Ursache ohne Prüfmaßnahme bekommt 0 von 2 Punkten vorgeschlagen (wie bei M03-619), du kannst sie anhaken. Empfehlung: so lassen.
+- I4, M08-610: Gezählt wird die Pflicht, nicht die Begründung (war vorher auch so). Empfehlung: so lassen.

@@ -2041,8 +2041,331 @@
     "gebiet": "B3",
     "typ": "freitext",
     "schwierigkeit": 3,
-    "frage": "Welche Pflichten hat der Ausbildende (Ausbildungsbetrieb) nach §§ 14–17 BBiG? Nenne mindestens vier konkrete Pflichten und erkläre, warum diese wichtig sind.",
+    "frage": "Welche Pflichten hat der Ausbildende (Ausbildungsbetrieb) nach §§ 14–17 BBiG? Nenne vier konkrete Pflichten und erkläre jeweils kurz, warum sie wichtig ist.",
     "musterloesung": "§§ 14–17 BBiG regeln die Pflichten des Ausbildenden (Betrieb); er kann sie durch Ausbilder erfüllen lassen. Mindestens vier konkrete Pflichten: (1) FACHGERECHTE AUSBILDUNG: Der Ausbilder muss den Azubi so ausbilden, dass dieser Fertigkeiten, Kenntnisse und Fähigkeiten des Ausbildungsberufs erwirbt. Dies ist die Kernaufgabe. (2) KOSTENLOSE AUSBILDUNGSMITTEL: Der Ausbilder/Betrieb muss kostenlos alle erforderlichen Materialien, Werkzeuge, Maschinen, Schulungen und Lehrmittel bereitstellen. Der Azubi darf nicht aus eigener Tasche bezahlen. (3) FREISTELLUNG ZUR BERUFSSCHULE: Der Ausbilder muss den Azubi BEZAHLT freistellen, um die Berufsschule zu besuchen (§ 15 Abs. 1 BBiG). Vollzeitige Berufsschultage müssen angerechnet werden. (4) FREISTELLUNG ZUR PRÜFUNG: Der Ausbilder muss den Azubi für Zwischen- und Abschlussprüfungen bezahlt freistellen (§ 15 BBiG). (5) ANGEMESSENE VERGÜTUNG: Der Betrieb/Ausbilder muss eine „angemessene Ausbildungsvergütung“ zahlen, die mindestens jährlich ansteigt. Dies ist in § 17 Abs. 1 BBiG geregelt. (6) ZEUGNIS: Der Ausbildende muss am Ende der Ausbildung ein Zeugnis ausstellen (§ 16 BBiG). WARUM? Diese Pflichten schützen den Auszubildenden vor Ausbeutung und Benachteiligung. Sie sichern eine echte Fachausbildung statt nur Billiglöhner-Einsatz.",
+    "punkteliste": {
+      "nennungen": 4,
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Ausbilden: alle Fertigkeiten und Kenntnisse des Berufs vermitteln",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Fertigkeiten",
+              "Kenntnisse",
+              "Handlungsfähigkeit",
+              "Fähigkeiten",
+              "Ausbildungsinhalte",
+              "Lerninhalte",
+              "Fachwissen",
+              "Inhalte",
+              "den Beruf",
+              "für den Beruf",
+              "Wissen",
+              "Ausbildungsziel",
+              "Ausbildungsplan",
+              "Ausbildungsrahmenplan",
+              "Ausbildungsordnung",
+              "planmäßig",
+              "fachgerecht",
+              "Kompetenzen",
+              "richtig ausbilden",
+              "ordentlich ausbilden",
+              "fachlich ausbilden",
+              "Ausbilder beauftragen",
+              "Ausbilder bestellen"
+            ],
+            [
+              "vermitteln",
+              "vermittelt",
+              "Vermittlung",
+              "beibringen",
+              "beigebracht",
+              "beibringt",
+              "ausbilden",
+              "ausbildet",
+              "Ausbildungspflicht",
+              "lehren",
+              "zeigen",
+              "unterrichten",
+              "planmäßig ausbilden",
+              "fachgerechte Ausbildung",
+              "beauftragen",
+              "bestellen"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Ausbildungsmittel wie Werkzeug und Material kostenlos stellen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Ausbildungsmittel",
+              "Lehrmittel",
+              "Werkzeug",
+              "Werkzeuge",
+              "Material",
+              "Materialien",
+              "Arbeitsmittel",
+              "Lernmittel",
+              "Fachbücher",
+              "Bücher",
+              "Laptop",
+              "Ausrüstung",
+              "Arbeitskleidung",
+              "Geräte"
+            ],
+            [
+              "kostenlos",
+              "kostenfrei",
+              "kostenlose",
+              "umsonst",
+              "gratis",
+              "unentgeltlich",
+              "stellen",
+              "stellt",
+              "bereitstellen",
+              "zur Verfügung",
+              "Betrieb bezahlt",
+              "Betrieb zahlt",
+              "keine Kosten",
+              "nichts bezahlen",
+              "nichts selbst",
+              "Kosten übernehmen",
+              "übernimmt"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Freistellung für die Berufsschule, zum Besuch anhalten",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Berufsschule",
+              "Schule",
+              "Berufsschultage",
+              "Schultage",
+              "Unterricht",
+              "Schulbesuch",
+              "Berufsschulunterricht"
+            ],
+            [
+              "freistellen",
+              "Freistellung",
+              "freigestellt",
+              "freigeben",
+              "frei stellen",
+              "frei geben",
+              "frei bekommt",
+              "bekommt frei",
+              "bekommt man frei",
+              "gehen lassen",
+              "Zeit geben",
+              "Zeit lassen",
+              "hinschicken",
+              "hingehen lassen",
+              "bezahlt frei",
+              "vom Betrieb frei",
+              "frei für",
+              "anhalten",
+              "schicken",
+              "hat frei",
+              "Azubi frei"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Freistellung für Prüfungen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Prüfung",
+              "Prüfungen",
+              "Zwischenprüfung",
+              "Abschlussprüfung",
+              "Prüfungstag"
+            ],
+            [
+              "freistellen",
+              "Freistellung",
+              "freigestellt",
+              "freigeben",
+              "frei stellen",
+              "frei geben",
+              "frei bekommt",
+              "bekommt frei",
+              "bekommt man frei",
+              "gehen lassen",
+              "Zeit geben",
+              "Zeit lassen",
+              "hinschicken",
+              "hingehen lassen",
+              "bezahlt frei",
+              "vom Betrieb frei",
+              "frei für",
+              "hat frei",
+              "Azubi frei"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Angemessene Vergütung zahlen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Vergütung",
+              "Ausbildungsvergütung",
+              "Gehalt",
+              "Lohn",
+              "Geld",
+              "Azubigehalt"
+            ],
+            [
+              "zahlen",
+              "zahlt",
+              "gezahlt",
+              "bezahlen",
+              "auszahlen",
+              "angemessen",
+              "angemessene",
+              "steigt",
+              "ansteigen",
+              "jährlich",
+              "überweisen",
+              "gewähren"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Am Ende ein Zeugnis ausstellen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Zeugnis",
+              "Ausbildungszeugnis",
+              "Arbeitszeugnis",
+              "schriftliche Beurteilung"
+            ],
+            [
+              "ausstellen",
+              "ausgestellt",
+              "ausstellt",
+              "schreiben",
+              "geben",
+              "gibt es",
+              "bekommt",
+              "erstellen",
+              "am Ende",
+              "zum Schluss",
+              "Bewerbung",
+              "Bewerbungen",
+              "Jobsuche"
+            ]
+          ]
+        },
+        {
+          "id": "p7",
+          "text": "Nur Aufgaben übertragen, die dem Ausbildungszweck dienen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Ausbildungszweck",
+              "ausbildungsfremd",
+              "ausbildungsfremde",
+              "ausbildungsdienlich",
+              "ausbildungsdienliche",
+              "dem Lernen dienen",
+              "der Ausbildung dienen",
+              "zur Ausbildung gehören",
+              "zur Ausbildung passen",
+              "Kaffee kochen",
+              "private Besorgungen",
+              "billige Arbeitskraft",
+              "billige Hilfskraft"
+            ],
+            [
+              "Aufgaben",
+              "Tätigkeiten",
+              "Arbeiten",
+              "Verrichtungen",
+              "nicht nur",
+              "keine",
+              "einsetzen",
+              "ausnutzen",
+              "missbraucht"
+            ]
+          ]
+        },
+        {
+          "id": "p8",
+          "text": "Charakterlich fördern und vor Gefahren schützen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "charakterlich",
+              "charakterliche",
+              "Gefahren",
+              "Gefährdung",
+              "Gefährdungen",
+              "sittlich",
+              "körperlich",
+              "Gesundheit",
+              "Arbeitsschutz",
+              "Unfälle",
+              "Unfällen"
+            ],
+            [
+              "fördern",
+              "Förderung",
+              "fördert",
+              "schützen",
+              "Schutz",
+              "schützt",
+              "verhindern",
+              "vermeiden",
+              "bewahren",
+              "Fürsorge",
+              "aufpassen",
+              "nichts passiert"
+            ]
+          ]
+        },
+        {
+          "id": "p9",
+          "text": "Zum Führen des Ausbildungsnachweises anhalten und ihn durchsehen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Ausbildungsnachweis",
+              "Ausbildungsnachweise",
+              "Ausbildungsnachweises",
+              "Berichtsheft",
+              "Berichtshefte"
+            ],
+            [
+              "anhalten",
+              "durchsehen",
+              "kontrollieren",
+              "kontrolliert",
+              "prüfen",
+              "prüft",
+              "ansehen",
+              "abzeichnen",
+              "unterschreiben",
+              "durchschauen",
+              "Zeit dafür geben",
+              "am Arbeitsplatz führen lassen"
+            ]
+          ]
+        }
+      ]
+    },
     "erklaerungKurz": "BBiG §§ 14–17: Pflichten des Ausbildenden sind (1) fachgerechte Ausbildung, (2) kostenlose Mittel, (3) Freistellung Berufsschule, (4) Freistellung Prüfung, (5) angemessene Vergütung, (6) Zeugnis.",
     "erklaerungLang": "§ 14 BBiG richtet sich an den Ausbildenden, also den Ausbildungsbetrieb; der Ausbilder erfüllt die Pflichten in dessen Auftrag (BBiG = Berufsbildungsgesetz).\n• Fachgerechte Berufsausbildung (§ 14 Abs. 1 Nr. 1): Der Ausbilder muss so ausbilden, dass der Auszubildende die in der Ausbildungsordnung vorgesehenen Fertigkeiten, Kenntnisse und Fähigkeiten – die berufliche Handlungsfähigkeit – erwirbt. Maßstab für den Betrieb ist die Ausbildungsordnung; der Rahmenlehrplan gilt für die Berufsschule.\n• Kostenlose Ausbildungsmittel (§ 14 Abs. 1 Nr. 3): erforderliche Materialien, Gegenstände und Instrumente zur Verfügung stellen; dafür zahlt der Azubi nichts.\n• Freistellung (§ 15): bezahlt für Berufsschultage, Ausbildungsmaßnahmen außerhalb der Ausbildungsstätte sowie Zwischen- und Abschlussprüfungen, dazu am Arbeitstag unmittelbar vor der schriftlichen Abschlussprüfung. Weitere Lerntage sieht das BBiG nicht vor.\n• Ausbildereignung: Der Ausbilder selbst muss persönlich und fachlich geeignet sein (§§ 28–30 BBiG; § 30 regelt die fachliche Eignung); die berufs- und arbeitspädagogische Eignung wird meist mit der Ausbildereignungsprüfung nach AEVO nachgewiesen. Das sichert die Qualität der Ausbildung.\n• Ausbildungsnachweis: Der Ausbildende hält den Azubi zum Führen des Berichtshefts an und sieht es regelmäßig durch (§ 14 Abs. 2 BBiG); die Führungspflicht des Azubis steht in § 13.\nMerke: Ein Ausbilder, der den Azubi nur für private Besorgungen nutzt, verfehlt diese Pflicht – das ist rechtswidrig.",
     "verweis": "Modul 08, Abschnitt 8.2 – Pflichten des Ausbildenden (BBiG §§ 14–17, 28–30)",

@@ -104,3 +104,13 @@ Zeit	Paket	ID	Art	Feld	vorher	nachher	Grund	Beleg
 2026-12-26T08:20Z	S5	Simulation	app	Ziehung	neue Fragen vor den Themen	zuerst die Zahl je Thema, darin neue Fragen zuerst	Nutzer-Entscheid 25.12.2026 Nr. 12	funde/S5.md
 2026-12-26T08:20Z	S5	Simulation	app	Fragetypen	ohne Pseudocode	mit 6 Pseudocode-Fragen, SQL nie	Nutzer-Entscheid 25.12.2026 Nr. 12	funde/S5.md
 2026-12-26T08:25Z	S8	Server	app	Gerätekennung	bleibt bis zu 365 Tage neben der Meldung	wird beim täglichen Aufräumen nach 1 Tag geleert, Datenschutzhinweis nennt es	Nutzer-Entscheid 25.12.2026 Nr. 14	funde/S8.md
+2026-12-26T08:32Z	I4	M04-106	bewertung	typ	freitext mit Punkteliste	lueckentext mit zwei Lücken	falsche Folge bekam volle Punkte; Nutzer-Entscheid 25.12.2026 Nr. 6	funde/I4.md
+2026-12-26T08:32Z	I4	M04-106	text	frage	und geben Sie die Ausgabe an	zwei Lücken: Werte in der Schleife, finaler Wert	neuer Typ; Nutzer-Entscheid 25.12.2026 Nr. 6	funde/I4.md
+2026-12-26T08:32Z	I4	M06-543	bewertung	typ	erklaeren mit Punkteliste	felder, 4 Auswahlen zu je 1 Punkt	vertauschte Begriffe bekamen volle Punkte; Nutzer-Entscheid 25.12.2026 Nr. 6	funde/I4.md
+2026-12-26T08:32Z	I4	M06-543	text	frage	Erklären Sie die Begriffe … Ordnen Sie danach …	Ordnen Sie jedem Wiederherstellungsziel die Bedeutung und die passende Vorgabe zu.	neuer Typ; Nutzer-Entscheid 25.12.2026 Nr. 6	funde/I4.md
+2026-12-26T08:32Z	I4	M06-543	tipp	tipp	Bei beiden Begriffen geht es um Zeit rund um den Ausfall. …	Stell dir den Moment des Ausfalls vor. …	„Zeit“ stand nur in der richtigen Antwort; Nutzer-Entscheid 25.12.2026 Nr. 6	funde/I4.md
+2026-12-26T08:32Z	I4	M03-843	bewertung	punkteliste	keine	3 Nennungen zu je 2 Punkten, 6 Ursachen mit Prüfung	„kein Standardgateway“ zählte nicht; Nutzer-Entscheid 25.12.2026 Nr. 6	funde/I4.md
+2026-12-26T08:32Z	I4	M03-843	text	musterloesung	Routing und SVI als eine Ursache	zwei getrennte Ursachen	verschiedene Prüfmaßnahmen; Nutzer-Entscheid 25.12.2026 Nr. 6	funde/I4.md
+2026-12-26T08:32Z	I4	M08-610	bewertung	punkteliste	vier feste Wortgruppen	4 Nennungen zu je 1 Punkt aus 9 Pflichten	richtige Antwort galt als unvollständig; Nutzer-Entscheid 25.12.2026 Nr. 6	funde/I4.md
+2026-12-26T08:32Z	I4	M08-610	text	frage	Nenne mindestens vier konkrete Pflichten und erkläre, warum diese wichtig sind.	Nenne vier konkrete Pflichten und erkläre jeweils kurz, warum sie wichtig ist.	passt zu vier Feldern; Nutzer-Entscheid 25.12.2026 Nr. 6	funde/I4.md
+2026-12-26T08:32Z	I4	M01-115	bewertung	punkteliste	p4 nächster Sprint, p5 Review und Retrospektive	ein gemeinsamer Kernpunkt p4	kurze richtige Definition bekam nur 3 von 5; Nutzer-Entscheid 25.12.2026 Nr. 6	funde/I4.md

@@ -13,3 +13,4 @@
 - I3: Pool (4 Fragen) und Kurs 07, 08 geändert, Kurstabelle neu erzeugen, `v2/` bauen.
 - S5: Zahl der Tests in `check.sh` 4f nachziehen (5 weitere in `pruefung.thema.test.ts`, 1 in `simulation.bestaetigung.jsdom.test.tsx`), `v2/` bauen.
 - S8: Zahl der Tests in `check.sh` 4f nachziehen (3 in `api.test.ts`, 1 in `datenschutz.jsdom.test.tsx`), `v2/` bauen.
+- I4: Pool (5 Fragen) geändert. M04-106 ist jetzt `lueckentext`, M06-543 `felder`: `ke2.jsdom.test.tsx` Zeile 137 und 204 nimmt M04-106 als `freitext` und wird rot, dort M04-012 bzw. eine andere Freitextfrage nehmen; Kommentare in `Freitext.tsx` Zeile 260 und `tools/trennschaerfe.js` nachziehen. M03-843 und M08-610 haben neu eine Punkteliste. `v2/` bauen.

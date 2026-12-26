@@ -3340,82 +3340,42 @@
     "modul": "M04",
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
-    "typ": "freitext",
+    "typ": "lueckentext",
     "schwierigkeit": 3,
-    "frage": "Führen Sie einen Schreibtischtest für folgendes Pseudoprogramm durch und geben Sie die Ausgabe an:\n\nEingabe: x = 10\nSOLANGE x > 2:\n  x = x - 3\n  Ausgabe: x\nENDE SOLANGE\nAusgabe: \"Finaler Wert: \" + x",
-    "musterloesung": "Schreibtischtest:\n| Iteration | x (Anfang) | x > 2? | x := x-3 | x (Ende) | Ausgabe |\n|---|---|---|---|---|---|\n| Start | 10 | - | - | 10 | - |\n| 1 | 10 | JA | 10-3 | 7 | \"7\" |\n| 2 | 7 | JA | 7-3 | 4 | \"4\" |\n| 3 | 4 | JA | 4-3 | 1 | \"1\" |\n| 4 | 1 | NEIN | - | 1 | Schleife endet |\n| Ende | - | - | - | 1 | \"Finaler Wert: 1\" |\n\nGESAMT-AUSGABE:\n7\n4\n1\nFinaler Wert: 1",
+    "frage": "Führen Sie einen Schreibtischtest für folgendes Pseudoprogramm durch:\n\nEingabe: x = 10\nSOLANGE x > 2:\n  x = x - 3\n  Ausgabe: x\nENDE SOLANGE\nAusgabe: \"Finaler Wert: \" + x\n\nIn der Schleife werden nacheinander die Werte ___ ausgegeben (mit Komma trennen). Der finale Wert ist ___.",
+    "luecken": [
+      [
+        "7, 4, 1",
+        "7,4,1",
+        "7 4 1",
+        "7; 4; 1",
+        "7;4;1",
+        "7 / 4 / 1",
+        "7/4/1",
+        "7 - 4 - 1",
+        "7-4-1",
+        "7, 4 und 1",
+        "7, 4 & 1",
+        "7 und 4 und 1",
+        "7 dann 4 dann 1",
+        "7, dann 4, dann 1",
+        "sieben, vier, eins"
+      ],
+      [
+        "1",
+        "eins",
+        "x = 1",
+        "x=1",
+        "Finaler Wert: 1"
+      ]
+    ],
     "erklaerungKurz": "Die while-Schleife läuft, solange x > 2. Start: x=10. Iteration 1: 10-3=7 (>2, Ausgabe 7). Iteration 2: 7-3=4 (>2, Ausgabe 4). Iteration 3: 4-3=1 (Ausgabe 1); danach ist 1 > 2 falsch, die Schleife endet. Finaler Wert: 1.",
     "erklaerungLang": "Der Schreibtischtest verfolgt manuell, wie sich x verändert; da die while-Schleife kopfgesteuert ist, wird x > 2 VOR jeder Iteration geprüft.\n• Iteration 1: x=10, 10>2 ja → x:=10-3=7, Ausgabe 7.\n• Iteration 2: x=7, 7>2 ja → x:=7-3=4, Ausgabe 4.\n• Iteration 3: x=4, 4>2 ja → x:=4-3=1, Ausgabe 1.\n• Iteration 4: x=1, 1>2 nein → Schleife endet. Finale Ausgabe: \"Finaler Wert: 1\".\nMerke: Bei einer kopfgesteuerten while-Schleife entscheidet die Prüfung VOR dem Rumpf, ob noch ein Durchlauf folgt.",
     "verweis": "Modul 04, Abschnitt 4.7: Schreibtischtest und while-Schleifen",
     "tipp": "Schreibe je Durchlauf eine Zeile. Prüfe die Bedingung immer zuerst, rechne danach und notiere dann die Ausgabe.",
-    "schluesselbegriffe": {
-      "pflicht": [
-        [
-          "7",
-          "sieben"
-        ],
-        [
-          "4",
-          "vier"
-        ],
-        [
-          "1",
-          "eins"
-        ],
-        [
-          "Finaler Wert",
-          "finale Wert",
-          "Endwert"
-        ]
-      ],
-      "kuer": [
-        "Schreibtischtest",
-        "Iteration"
-      ]
-    },
     "wissenspunkt": {
       "id": "M04-schreibtischtest",
       "naehe": "kern"
-    },
-    "punkteliste": {
-      "punkte": [
-        {
-          "id": "p1",
-          "text": "Ausgaben in den ersten beiden Durchläufen: 7 und 4",
-          "punkte": 1,
-          "begriffe": [
-            [
-              "7",
-              "sieben"
-            ],
-            [
-              "4",
-              "vier"
-            ]
-          ]
-        },
-        {
-          "id": "p2",
-          "text": "Dritter Durchlauf gibt 1 aus, danach endet die Schleife: Finaler Wert: 1",
-          "punkte": 1,
-          "begriffe": [
-            [
-              "Finaler Wert",
-              "finale Wert",
-              "Endwert",
-              "Finale Ausgabe",
-              "Schleife endet",
-              "am Ende",
-              "am Schluss",
-              "zum Schluss"
-            ],
-            [
-              "1",
-              "eins"
-            ]
-          ]
-        }
-      ]
     }
   },
   {

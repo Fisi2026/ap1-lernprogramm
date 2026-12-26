@@ -1561,179 +1561,74 @@
     },
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
-    "typ": "erklaeren",
+    "typ": "felder",
     "schwierigkeit": 3,
-    "frage": "Aufgabe 1A: Ein mittelständisches Unternehmen betreibt einen zentralen Serverraum. Dort befinden sich: zwei Core-Switches, vier Access-Switches, zwei physische Server, ein zentrales NAS-System, eine Firewall, eine zentrale USV. Die beiden Core-Switches sind redundant miteinander verbunden. Beide hängen aber an derselben USV. Nach einem Stromausfall von etwa 15 Minuten treten folgende Probleme auf: Beide Core-Switches fallen gleichzeitig aus. Die Server sind nicht mehr erreichbar. Die USV hat die Systeme nicht ordnungsgemäß heruntergefahren. Ein Mitarbeiter berichtet, dass die letzte Datensicherung fünf Tage zurückliegt. 1A.4 Wiederherstellungsziele: Erklären Sie die Begriffe Recovery Point Objective (RPO) und Recovery Time Objective (RTO). Ordnen Sie danach die beiden Anforderungen der Geschäftsführung dem passenden Begriff zu. Anforderungen der Geschäftsführung: Im Katastrophenfall dürfen höchstens die Daten der letzten Stunde verloren gehen. Die wichtigsten IT-Systeme müssen innerhalb von vier Stunden wieder verfügbar sein.",
-    "musterloesung": "Erwartete Aussagen (je 1 Punkt):\n• Recovery Point Objective (RPO): der maximal tolerierbare Datenverlust, ausgedrückt als Zeitspanne zwischen der letzten Sicherung und dem Ausfall. Er bestimmt, wie häufig gesichert werden muss.\n• Recovery Time Objective (RTO): die maximal tolerierbare Ausfallzeit, also die Zeit vom Ausfall bis zum Wiederanlauf der Systeme. Er bestimmt, wie schnell Wiederherstellung und Ersatz funktionieren müssen.\n• „Höchstens die Daten der letzten Stunde dürfen verloren gehen“ → RPO = 1 Stunde (mindestens stündlich sichern bzw. Snapshots).\n• „Die wichtigsten IT-Systeme müssen innerhalb von vier Stunden wieder verfügbar sein“ → RTO = 4 Stunden.",
-    "punkteliste": {
-      "punkte": [
+    "frage": "Aufgabe 1A: Ein mittelständisches Unternehmen betreibt einen zentralen Serverraum. Dort befinden sich: zwei Core-Switches, vier Access-Switches, zwei physische Server, ein zentrales NAS-System, eine Firewall, eine zentrale USV. Die beiden Core-Switches sind redundant miteinander verbunden. Beide hängen aber an derselben USV. Nach einem Stromausfall von etwa 15 Minuten treten folgende Probleme auf: Beide Core-Switches fallen gleichzeitig aus. Die Server sind nicht mehr erreichbar. Die USV hat die Systeme nicht ordnungsgemäß heruntergefahren. Ein Mitarbeiter berichtet, dass die letzte Datensicherung fünf Tage zurückliegt. 1A.4 Wiederherstellungsziele: Anforderungen der Geschäftsführung: Im Katastrophenfall dürfen höchstens die Daten der letzten Stunde verloren gehen. Die wichtigsten IT-Systeme müssen innerhalb von vier Stunden wieder verfügbar sein. Ordnen Sie jedem Wiederherstellungsziel die Bedeutung und die passende Vorgabe zu.",
+    "spalten": [
+      "Ziel",
+      "Bedeutung",
+      "Vorgabe der Geschäftsführung"
+    ],
+    "zeilen": [
+      [
         {
-          "id": "p1",
-          "text": "RPO: maximal tolerierbarer Datenverlust als Zeitspanne zwischen letzter Sicherung und Ausfall",
-          "punkte": 1,
-          "begriffe": [
-            [
-              "RPO",
-              "Recovery Point"
-            ],
-            [
-              "Datenverlust",
-              "Zeitspanne",
-              "Daten weg",
-              "Daten verlieren",
-              "Daten verliert",
-              "Datenmenge",
-              "wie alt",
-              "wie viele Daten",
-              "wie viel Daten",
-              "zuletzt gesichert",
-              "Datenstand",
-              "verloren gehen darf",
-              "maximal Daten verloren",
-              "Zeitraum Daten",
-              "wie häufig",
-              "wie oft",
-              "Datenstands",
-              "seit letzten Backup",
-              "seit letzter Sicherung",
-              "Zeit zwischen Backup",
-              "maximaler Verlust",
-              "Abstand letzten Backup",
-              "Alter Backups",
-              "Alter der Sicherung"
-            ]
-          ]
+          "fest": "Recovery Point Objective (RPO)"
         },
         {
-          "id": "p2",
-          "text": "RTO: maximal tolerierbare Ausfallzeit bis zum Wiederanlauf der Systeme",
+          "id": "rpob",
+          "art": "auswahl",
           "punkte": 1,
-          "begriffe": [
-            [
-              "RTO",
-              "Recovery Time"
-            ],
-            [
-              "Ausfallzeit",
-              "Wiederanlauf",
-              "Stillstand",
-              "wieder läuft",
-              "wieder laufen",
-              "wieder laufen muss",
-              "wieder online",
-              "wie lange",
-              "wieder da",
-              "wieder funktioniert",
-              "wieder funktionieren",
-              "wieder in Betrieb",
-              "wiederhergestellt",
-              "Dauer",
-              "Ausfall dauern",
-              "stillstehen",
-              "wieder hochgefahren",
-              "zum Laufen",
-              "wieder einsatzbereit",
-              "down",
-              "verfügbar sind",
-              "verfügbar ist",
-              "bis wieder verfügbar",
-              "wieder arbeiten",
-              "Wiederherstellung dauern",
-              "Dauer Wiederherstellung",
-              "zur Wiederherstellung",
-              "bis Wiederherstellung",
-              "Zeit Wiederherstellung",
-              "maximale Wiederherstellungszeit",
-              "Wiederherstellungsdauer",
-              "wie schnell",
-              "ist die Wiederherstellungszeit",
-              "wann wieder verfügbar",
-              "Zeit bis zur Wiederherstellung"
-            ]
-          ]
+          "optionen": [
+            "Dauer eines einzelnen Sicherungslaufs",
+            "höchstens hinnehmbare Ausfallzeit bis zum Wiederanlauf",
+            "höchstens hinnehmbarer Datenverlust, gemessen als Zeit seit der letzten Sicherung"
+          ],
+          "loesungIndex": 2
         },
         {
-          "id": "p3",
-          "text": "Zuordnung: Daten der letzten Stunde dürfen verloren gehen → RPO = 1 Stunde",
+          "id": "rpov",
+          "art": "auswahl",
           "punkte": 1,
-          "begriffe": [
-            [
-              "RPO",
-              "Recovery Point"
-            ],
-            [
-              "1 Stunde",
-              "eine Stunde",
-              "1 h",
-              "einer Stunde",
-              "letzte Stunde",
-              "1h",
-              "60 Minuten",
-              "eine Std",
-              "1 Std",
-              "letzten Stunde",
-              "stündlich",
-              "erste Anforderung"
-            ]
-          ]
+          "optionen": [
+            "höchstens 15 Minuten",
+            "höchstens 1 Stunde",
+            "höchstens 4 Stunden"
+          ],
+          "loesungIndex": 1
+        }
+      ],
+      [
+        {
+          "fest": "Recovery Time Objective (RTO)"
         },
         {
-          "id": "p4",
-          "text": "Zuordnung: Systeme in vier Stunden wieder verfügbar → RTO = 4 Stunden",
+          "id": "rtob",
+          "art": "auswahl",
           "punkte": 1,
-          "begriffe": [
-            [
-              "RTO",
-              "Recovery Time"
-            ],
-            [
-              "4 Stunden",
-              "vier Stunden",
-              "4 h",
-              "4 Std",
-              "4h",
-              "vier Std",
-              "240 Minuten",
-              "zweite Anforderung"
-            ]
-          ]
+          "optionen": [
+            "Dauer eines einzelnen Sicherungslaufs",
+            "höchstens hinnehmbare Ausfallzeit bis zum Wiederanlauf",
+            "höchstens hinnehmbarer Datenverlust, gemessen als Zeit seit der letzten Sicherung"
+          ],
+          "loesungIndex": 1
+        },
+        {
+          "id": "rtov",
+          "art": "auswahl",
+          "punkte": 1,
+          "optionen": [
+            "höchstens 15 Minuten",
+            "höchstens 1 Stunde",
+            "höchstens 4 Stunden"
+          ],
+          "loesungIndex": 2
         }
       ]
-    },
-    "schluesselbegriffe": {
-      "pflicht": [
-        [
-          "Datenverlust",
-          "Daten verloren",
-          "verlorene Daten"
-        ],
-        [
-          "Ausfallzeit",
-          "Wiederanlauf",
-          "wieder verfügbar",
-          "Wiederherstellungszeit"
-        ],
-        [
-          "RPO",
-          "Recovery Point"
-        ],
-        [
-          "RTO",
-          "Recovery Time"
-        ]
-      ],
-      "kuer": [
-        "letzte Sicherung",
-        "stündlich",
-        "vier Stunden",
-        "eine Stunde",
-        "Snapshot"
-      ]
-    },
+    ],
     "erklaerungKurz": "RPO = maximal tolerierbarer Datenverlust (Zeit seit letzter Sicherung) → „Daten der letzten Stunde“. RTO = maximal tolerierbare Ausfallzeit bis zum Wiederanlauf → „innerhalb von vier Stunden“.",
     "erklaerungLang": "Die beiden Ziele blicken vom Ausfallzeitpunkt in entgegengesetzte Richtungen.\n• RPO (Point): zurück – wie alt darf die letzte Sicherung höchstens sein? Bestimmt den Sicherungstakt.\n• RTO (Time): nach vorn – wie lange darf der Ausfall dauern? Bestimmt Restore-Verfahren und Ersatzhardware.\n• „Daten der letzten Stunde“ → RPO 1 h; „in vier Stunden verfügbar“ → RTO 4 h.\n• Im Szenario lag die letzte Sicherung fünf Tage zurück – das RPO wäre um ein Vielfaches verfehlt.\nMerke: Point = wie viel Daten weg, Time = wie lange Stillstand.",
     "verweis": "Modul 06, Abschnitt 6.4 – Wiederherstellungsziele, Generationenprinzip und Snapshots",
-    "tipp": "Bei beiden Begriffen geht es um Zeit rund um den Ausfall. Blickt man vom Ausfall aus zurück oder nach vorn?"
+    "tipp": "Stell dir den Moment des Ausfalls vor. Welches der beiden Ziele blickt von dort zurück, welches nach vorn?"
   },
   {
     "id": "M06-544",
