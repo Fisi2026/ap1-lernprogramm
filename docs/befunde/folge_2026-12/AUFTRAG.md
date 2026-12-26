@@ -37,7 +37,7 @@ Den genauen Wortlaut der Einzelzeilen findest du in `$P/offen.md` (die Zeilennum
 ### Phasen
 | Phase | Pakete | Was |
 |---|---|---|
-| 1 Bauen | I10 bis I15, N1 bis N4 | die letzten Inhalte und Verbesserungen; daneben schon W1, W2, W3 |
+| 1 Bauen | I10 bis I17, N1 bis N4 | die letzten Inhalte und Verbesserungen; daneben schon W1, W2, W3 |
 | 2 Kontrolle | K1 | alles aus Phase 1 zusammen grün, `v2/` gebaut |
 | 3 Aufräumen | W4, W6, W7, dann P1 allein, dann W5 und K4 | Updates, Barrierefreiheit, Fragendateien auf 8, CI |
 | 4 Endprüfung | Z1 bis Z7 | auf dem endgültigen Stand: Fragen blind, Code, Durchspielen, alt gegen neu |
@@ -88,9 +88,31 @@ Den genauen Wortlaut der Einzelzeilen findest du in `$P/offen.md` (die Zeilennum
 - **Z7:** Musterlösung = volle Punkte, leer = 0, ein Fehler = weniger als voll, nie unter 0. Jede Frage, deren Punkte sich gegenüber v2.15.0 ändern, gehört zu einem Entscheid; der Rest ist ein Fund.
 - Z5 bis Z7 bauen nichts um. Funde nach `fuer_c.md`, K2 behebt sie.
 - **I13:** `pruefungsteil`, `wichtigkeit` (ap1 3, `grund` mit T1-04.08) und Gebiet A3 für M04-014, -016, -205, -206, -306, -307, -308, -309, -486, -562, -957, -958, -959. Verlangt eine davon mehr als ein einfaches ER-Modell (Normalformen, SQL), bleibt sie AP2, mit Begründung. Alle Sätze „nur AP2“ zu ER-Modellen in `00_Themenuebersicht.md` (4.8), Kurs 04, `99_Spickzettel.md`, Kurzseiten und Regeln berichtigen; Normalformen und SQL bleiben als AP2 gekennzeichnet. Zuordnung Thema zu Gebiet (`gebiete.ts`, Referenz), Sollwerte und Prüfungssimulation als Zeile nach `fuer_c.md`: ER muss im AP1-Modus beim Üben, in Bereitschaft und Simulation vorkommen (Test).
-- **I14, I15:** Fragen selbst schreiben, nie Prüfungsaufgaben nachbauen oder zitieren. Zuerst den Bestand lesen, keine Dublette. Formen mischen (zeichnen, zuordnen, Fall mit Begründung), Stufen 1 bis 3, Regeln `regeln/pool.md`, Kursstelle und Erklärung dazu; fehlt der Stoff im Kurs, dort ergänzen. Jede Frage zweimal unabhängig blind lösen lassen. ER: selbst zeichnen, Fehler im Modell finden, Kardinalitäten aus Text. BPMN nur einfach (Start, Aufgabe, Verzweigung, Ende).
+- **I14, I15:** Vor dem Eintragen `node tools/fragenwerkstatt.js --batch <datei>` grün; geprüft wird danach voll in I16, von einem anderen Lauf. Fragen selbst schreiben, nie Prüfungsaufgaben nachbauen oder zitieren. Zuerst den Bestand lesen, keine Dublette. Formen mischen (zeichnen, zuordnen, Fall mit Begründung), Stufen 1 bis 3, Regeln `regeln/pool.md`, Kursstelle und Erklärung dazu; fehlt der Stoff im Kurs, dort ergänzen. Jede Frage zweimal unabhängig blind lösen lassen. ER: selbst zeichnen, Fehler im Modell finden, Kardinalitäten aus Text. BPMN nur einfach (Start, Aufgabe, Verzweigung, Ende).
 - **K4:** wie K1, auf dem Stand nach P1 und W5. Erst danach beginnt die Endprüfung.
 - **W4:** auch PR 155 (jscpd 5.4.4) mitnehmen.
 - **K3** nennt im Bericht, welche Punkte in `aufgaben.json` erledigt sind (mindestens A149, A170, A171).
 - **K1, K2, K3:** Einrichten und Umfang wie `$P/AUFTRAG.md` Abschnitt 5, `fuer_c.md` ganz abarbeiten. Nie eine Prüfregel abschwächen. K3 schreibt `BERICHT.md` (was sich ändert, was offen ist, einfache Sprache) und den Entwurf für den CHANGELOG; danach leere Datei `SCHLUSS`.
 - Danach übernimmt die Leitung: Nutzer nach der Version fragen, PR, Livegang.
+
+## 4. Volle Prüfung neuer und umgebauter Fragen (I16, I17; Nutzer 26.12.2026: „bei neuen Fragen alles getestet, was wir in der großen Prüfung auch hatten“)
+Maßgeblich sind `$P/AUFTRAG.md` Abschnitt 3, 13 und 14 und `$P/d3/pruefauftrag.md`. **Eine Ausnahme:** Die Sperrliste „Nicht AP1“ dort nennt noch ER-Modell und Datenbanken; das ist überholt (Abschnitt 1, Nachtrag). SQL, Normalformen und der Rest der Liste bleiben gesperrt.
+I16 macht nicht der Lauf, der die Fragen geschrieben hat (Kennung in den Commits von I14 und I15 vergleichen); geht es nicht anders, dann nur mit frischen Subagenten, die weder Lösung noch Bericht kennen.
+
+| Stufe | Was | Womit |
+|---|---|---|
+| 1 Zwei blinde Löser | unabhängig, nur Frage, Bild und Antwortmöglichkeiten; beide müssen auf die Lösung kommen | zwei Subagenten (Sonnet), Abschnitt 13 Nr. 1 |
+| 2 Jede falsche Antwort angreifen | Könnte ein Ausbilder sie vertreten? Je Antwortmöglichkeit ein eigener Satz | Abschnitt 14 Nr. 1, 2 |
+| 3 Bewertung messen | offen: 3 richtige, 1 halbe, 3 falsche Antworten; getippt: 3 andere richtige Schreibweisen, 2 falsche | `$P/d3/<paket>.json`, `node $P/mess_d3.js <paket>` |
+| 4 Antworten der Prüflinge | Tippfehler kosten nichts, holprige Sätze mindestens 0,75, fast Richtiges nie voll | Abschnitt 14, Z481 |
+| 5 Falsche Eingaben | keine sicher falsche Eingabe zählt voll | `$P/falsch_probe.js` |
+| 6 Ohne Wissen erratbar? | Länge, Wortwahl, Position, eine Lücke verrät die andere, Lösung im Fragetext; dazu alle Muster aus `$P/lehren.md` | `fragenwerkstatt.js`, Optionen ohne Frage lesen |
+| 7 Fach und Quelle | Zahlen mit Skript nachrechnen, Norm oder Version mit Fundstelle, AP1 laut Katalogstelle, Stufe blind geschätzt | `WebSearch`, `quellen.md`, `tools/wichtigkeit.py --pruefe` |
+| 8 Lehrtext | Erklärung, Fehlererklärung je falscher Antwort, Tipp ohne Verrat, Verweis und Kursstelle, Wissenspunkt, Lexikon für Abkürzungen | Satz für Satz lesen, `tools/wissenspunkte_pruefen.py --pruefe` |
+| 9 Dublette und Widerspruch | gegen den ganzen Bestand, Kurs und Spickzettel | `pool_query.js suche` |
+| 10 Bild | gerendert ansehen: Bild, Frage, Lösung und Alternativtext gleich, nichts abgeschnitten, 390 und 1280 px | `tools/svg_bilder.py --id` |
+| 11 In der App | mit richtiger, halber und falscher Antwort durchspielen: Üben, Simulation, Fehler-Deck, Tastatur | gebauter Stand, Chromium |
+
+- `funde/I16.md` und `funde/I17.md` enthalten eine Tabelle: jede ID eine Zeile, jede Stufe eine Spalte mit „ok“, „Fund, behoben“ oder „entfällt“ mit Grund. Eine leere Zelle heißt: Paket nicht fertig.
+- Eine Frage, die eine Stufe nicht besteht und sich nicht sauber berichtigen lässt, kommt nicht in die Fassung: aus dem Pool nehmen, Zeile in `offen.md`.
+- Jede Änderung nach dieser Prüfung beginnt für die Frage wieder bei Stufe 1. **K4** prüft, dass beide Tabellen vollständig sind; **Z1** löst alle noch einmal blind, **Z7** vergleicht ihre Bewertung.
