@@ -29,14 +29,17 @@ Den genauen Wortlaut der Einzelzeilen findest du in `$P/offen.md` (die Zeilennum
 - **Letzte Prüfung:** Es bleibt bei einer gespeicherten Prüfung.
 - **Statistik:** nichts weiter ändern (Zufallsaufgaben und geraten bleiben, wie sie gebaut sind).
 - **Gliederung:** alles in einem Livegang. Danach Bericht zeigen und fragen, Vorschlag 2.16.0. AP1-Termin 24.02.2027 bestätigt.
+- **ER-Modell ist AP1-Stoff** (Fund des Nutzers): Der Katalog nennt unter Teil 1 „Relationale Datenbanken: einfache ER-Modelle“ (`docs/befunde/QUALITAET_M04.md`, T1-04.08). Nur SQL steht allein in Teil 2. ERM kam im Herbst 2025, Frühjahr 2026 und Herbst 2026 dran. Die Einordnung vom 17.12. (BUILD_LOG 426) war hier falsch, bei RAID und Topologien bleibt sie.
+- **16 neue Fragen** (I14, I15), Themenwahl nach den Stichworten auf https://it-berufe-podcast.de/vorbereitung-auf-die-ihk-abschlusspruefung-der-it-berufe/themen-der-schriftlichen-ihk-pruefungen-der-it-berufe/
+- **USV-Text** wie beim Netzteil (N4), **§ 19 BBiG** in M08-610 (Wortlaut gelesen: Fortzahlung der Vergütung für die Freistellung nach § 15).
 - **Konten:** web.de arbeitet ab Sonntag, 27.12.2026, mit.
 
 ### Phasen
 | Phase | Pakete | Was |
 |---|---|---|
-| 1 Bauen | I10, I11, I12, N1, N2, N3 | die letzten Inhalte und Verbesserungen; daneben schon W1, W2, W3 |
+| 1 Bauen | I10 bis I15, N1 bis N4 | die letzten Inhalte und Verbesserungen; daneben schon W1, W2, W3 |
 | 2 Kontrolle | K1 | alles aus Phase 1 zusammen grün, `v2/` gebaut |
-| 3 Aufräumen | W4, W6, W7, dann P1 allein, dann W5 | Updates, Barrierefreiheit, Fragendateien auf 8, CI |
+| 3 Aufräumen | W4, W6, W7, dann P1 allein, dann W5 und K4 | Updates, Barrierefreiheit, Fragendateien auf 8, CI |
 | 4 Endprüfung | Z1 bis Z7 | auf dem endgültigen Stand: Fragen blind, Code, Durchspielen, alt gegen neu |
 | 5 Abschluss | K2, K3 | Funde beheben, letzter voller Lauf, Bericht; danach entscheidet der Nutzer |
 
@@ -57,7 +60,7 @@ Den genauen Wortlaut der Einzelzeilen findest du in `$P/offen.md` (die Zeilennum
 - **Zu groß:** `lauf.py teile <paket> "<Rest>"`, dann `fertig` für den erledigten Teil. Geht etwas nicht: `lauf.py klemmt <paket> "<Grund>"`. Stand-Dateien nie von Hand ändern.
 - **Commit:** nur eigene Pfade adden, `bash tools/gitc.sh commit -F <datei>`, Nachricht endet mit `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`. `gitc.sh push` gilt hier nicht.
 - **hoch.sh:** rc 1 Rot beheben; rc 3 eigene Arbeit verwerfen, beenden; rc 4 `git rebase origin/folge/2026-12` von Hand, beide Änderungen erhalten; rc 5 enthält der lokale Commit nur `naechstes`: `git reset --hard origin/folge/2026-12`, sonst wie rc 4.
-- **Getrennte Dateien:** `v2/`, `neu/src/kern/tabellen/`, `neu/src/server/fragen-ids.ts` und Sollwerte in `check.sh` erzeugt nur ein Kontroll-Paket (K1, K2, K3). Pool- und Kursdateien ändert Spur A; braucht B oder C dort etwas (oder A etwas in `neu/src`), kommt eine Zeile nach `fuer_c.md`, die das nächste Kontroll-Paket erledigt. Sammellisten nur unten ergänzen. In Pool-Dateien nie neu formatieren, Weg: `tools/opt_ersatz.py` oder Rohtext-Ersatz je Frageblock.
+- **Getrennte Dateien:** `v2/`, `neu/src/kern/tabellen/`, `neu/src/server/fragen-ids.ts` und Sollwerte in `check.sh` erzeugt nur ein Kontroll-Paket (K1, K4, K2, K3). Pool- und Kursdateien ändert Spur A; braucht B oder C dort etwas (oder A etwas in `neu/src`), kommt eine Zeile nach `fuer_c.md`, die das nächste Kontroll-Paket erledigt. Sammellisten nur unten ergänzen. In Pool-Dateien nie neu formatieren, Weg: `tools/opt_ersatz.py` oder Rohtext-Ersatz je Frageblock.
 - **Grenzen:** nur Zweig `folge/2026-12`. Kein PR, kein Merge, kein Push auf main, kein `--force`, kein Release, kein Versionssprung, keine Plugin-Version, keine weiteren Sitzungen oder Zeitpläne. Kein `WebFetch` (fragt nach Erlaubnis), nur `WebSearch`.
 - **Öffentlich:** Das Repo ist öffentlich. Keine Namen, Adressen, Rechnerpfade, Prüfungs- oder Buchtexte. Eine ausnutzbare Lücke, die auch live ist, nie auf dem Zweig beschreiben: nur „1 Fund, Einzelheiten in der Sitzung“, dazu sofort `PushNotification` „Sicherheitsfund, bitte Leitung fragen“.
 
@@ -84,5 +87,10 @@ Den genauen Wortlaut der Einzelzeilen findest du in `$P/offen.md` (die Zeilennum
 - **Z6:** (a) Prüfung in v2.15.0 beginnen, auf den Zweig aktualisieren, weitermachen und abgeben; dazu eine schon abgelaufene. (b) Browserspeicher fast füllen: Passt die gespeicherte letzte Prüfung (rund 100 KB) nicht mehr hinein, darf kein Lernstand verloren gehen. (c) Serie und Prüfung über Mitternacht. (d) Lokaler Server mit lokaler Datenbank: Melden eines Fall-Teils kommt an, das tägliche Aufräumen leert nur Kennungen älter als 1 Tag und lässt die Mengenbremse heil. Nie die echte Datenbank.
 - **Z7:** Musterlösung = volle Punkte, leer = 0, ein Fehler = weniger als voll, nie unter 0. Jede Frage, deren Punkte sich gegenüber v2.15.0 ändern, gehört zu einem Entscheid; der Rest ist ein Fund.
 - Z5 bis Z7 bauen nichts um. Funde nach `fuer_c.md`, K2 behebt sie.
+- **I13:** `pruefungsteil`, `wichtigkeit` (ap1 3, `grund` mit T1-04.08) und Gebiet A3 für M04-014, -016, -205, -206, -306, -307, -308, -309, -486, -562, -957, -958, -959. Verlangt eine davon mehr als ein einfaches ER-Modell (Normalformen, SQL), bleibt sie AP2, mit Begründung. Alle Sätze „nur AP2“ zu ER-Modellen in `00_Themenuebersicht.md` (4.8), Kurs 04, `99_Spickzettel.md`, Kurzseiten und Regeln berichtigen; Normalformen und SQL bleiben als AP2 gekennzeichnet. Zuordnung Thema zu Gebiet (`gebiete.ts`, Referenz), Sollwerte und Prüfungssimulation als Zeile nach `fuer_c.md`: ER muss im AP1-Modus beim Üben, in Bereitschaft und Simulation vorkommen (Test).
+- **I14, I15:** Fragen selbst schreiben, nie Prüfungsaufgaben nachbauen oder zitieren. Zuerst den Bestand lesen, keine Dublette. Formen mischen (zeichnen, zuordnen, Fall mit Begründung), Stufen 1 bis 3, Regeln `regeln/pool.md`, Kursstelle und Erklärung dazu; fehlt der Stoff im Kurs, dort ergänzen. Jede Frage zweimal unabhängig blind lösen lassen. ER: selbst zeichnen, Fehler im Modell finden, Kardinalitäten aus Text. BPMN nur einfach (Start, Aufgabe, Verzweigung, Ende).
+- **K4:** wie K1, auf dem Stand nach P1 und W5. Erst danach beginnt die Endprüfung.
+- **W4:** auch PR 155 (jscpd 5.4.4) mitnehmen.
+- **K3** nennt im Bericht, welche Punkte in `aufgaben.json` erledigt sind (mindestens A149, A170, A171).
 - **K1, K2, K3:** Einrichten und Umfang wie `$P/AUFTRAG.md` Abschnitt 5, `fuer_c.md` ganz abarbeiten. Nie eine Prüfregel abschwächen. K3 schreibt `BERICHT.md` (was sich ändert, was offen ist, einfache Sprache) und den Entwurf für den CHANGELOG; danach leere Datei `SCHLUSS`.
 - Danach übernimmt die Leitung: Nutzer nach der Version fragen, PR, Livegang.
