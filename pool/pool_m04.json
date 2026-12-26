@@ -5165,6 +5165,76 @@
     }
   },
   {
+    "id": "M04-135",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 3,
+      "grund": "ZPA 2024: T1-04.05 IP-Adressen / T2 Z. 1360–1440 Subnetting"
+    },
+    "modul": "M04",
+    "thema": "Subnetting",
+    "gebiet": "A3",
+    "typ": "mc",
+    "schwierigkeit": 1,
+    "frage": "Die Hollmann Gebäudetechnik GmbH teilt ihr Netz 192.168.30.0/24 in zwei gleich große Subnetze, eines für das Büro und eines für die Werkstatt. Welches Präfix haben die beiden Subnetze?",
+    "optionen": [
+      "/25",
+      "/12",
+      "/23",
+      "/26"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Hier wurde das Präfix halbiert. Halbiert wird aber der Adressbereich, und dafür genügt ein zusätzliches Netz-Bit.",
+      "Ein kleineres Präfix macht das Netz größer: /23 hat doppelt so viele Adressen wie /24.",
+      "Das sind zwei geliehene Bits. Damit entstehen vier Subnetze, nicht zwei."
+    ],
+    "erklaerungKurz": "Zwei Subnetze brauchen 1 geliehenes Bit, denn 2¹ = 2. Das neue Präfix ist 24 + 1 = /25.",
+    "erklaerungLang": "Wer ein Netz teilt, leiht sich Bits vom Hostanteil und zählt sie zum Präfix.\n• Zwei Subnetze: 2¹ = 2, also 1 Bit leihen. Aus /24 wird /25.\n• Die beiden Subnetze sind 192.168.30.0/25 (.0 bis .127) und 192.168.30.128/25 (.128 bis .255).\n• Jedes hat 128 Adressen, davon 126 für Geräte: Netzadresse und Broadcastadresse gehen ab.\nMerke: Jedes geliehene Bit verdoppelt die Zahl der Subnetze.",
+    "verweis": "Modul 04, Abschnitt 4.1 – Subnetting: ein Netz in mehrere Netze teilen",
+    "wissenspunkt": {
+      "id": "M04-subnetz-bilden",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M04-136",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 3,
+      "grund": "ZPA 2024: T1-04.05 IP-Adressen / T2 Z. 1360–1440 Subnetting"
+    },
+    "modul": "M04",
+    "thema": "Subnetting",
+    "gebiet": "A3",
+    "typ": "mc",
+    "schwierigkeit": 1,
+    "frage": "Im Büro der Tillmann Gartenbau GmbH hat ein Rechner die Adresse 192.168.70.25 mit der Subnetzmaske 255.255.255.0. Ein neuer Drucker soll im selben Subnetz liegen. Welche Adresse passt?",
+    "optionen": [
+      "192.168.70.200",
+      "192.168.71.25",
+      "192.168.7.25",
+      "192.170.70.25"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Gleich ist hier die letzte Zahl, das ist nur der Hostanteil. Das dritte Oktett 71 gehört zu einem anderen Netz.",
+      "Das dritte Oktett ist 7 statt 70, das ist ein anderes Netz.",
+      "Das zweite Oktett ist 170 statt 168. Der Netzanteil muss in allen drei Oktetten gleich sein."
+    ],
+    "erklaerungKurz": "Bei 255.255.255.0 bilden die ersten drei Oktette den Netzanteil: 192.168.70. Nur 192.168.70.200 beginnt genauso.",
+    "erklaerungLang": "Die Subnetzmaske zeigt, welcher Teil der Adresse das Netz bezeichnet.\n• 255.255.255.0 ist /24: Die ersten drei Oktette sind der Netzanteil, das letzte ist der Hostanteil.\n• Der Rechner liegt im Netz 192.168.70.0. Geräte darin bekommen Adressen von 192.168.70.1 bis 192.168.70.254.\n• Der Netzanteil muss gleich sein, der Hostanteil muss sich unterscheiden: Jede Adresse gibt es im Subnetz nur einmal.\nMerke: Wo die Maske 255 zeigt, müssen die Zahlen übereinstimmen.",
+    "verweis": "Modul 04, Abschnitt 4.1 – Subnetting: ein Netz in mehrere Netze teilen",
+    "wissenspunkt": {
+      "id": "M04-subnetz-zuordnen",
+      "naehe": "kern"
+    }
+  },
+  {
     "id": "M04-200",
     "pruefungsteil": "AP1",
     "wichtigkeit": {

@@ -16,3 +16,4 @@
 - I4: Pool (5 Fragen) geändert. M04-106 ist jetzt `lueckentext`, M06-543 `felder`: `ke2.jsdom.test.tsx` Zeile 137 und 204 nimmt M04-106 als `freitext` und wird rot, dort M04-012 bzw. eine andere Freitextfrage nehmen; Kommentare in `Freitext.tsx` Zeile 260 und `tools/trennschaerfe.js` nachziehen. M03-843 und M08-610 haben neu eine Punkteliste. `v2/` bauen.
 - I5: Pool (`pool_faelle.json`, 4 Teilaufgaben) geändert, `v2/` bauen.
 - I6: Kurs 02, 03, 07, 08, Kurzseiten 02 und Prüfungstag sowie M04-731 und M04-734 geändert, Kurstabelle und Kurzseiten neu erzeugen, `v2/` bauen.
+- I8: Zwei neue Fragen (M04-135, M04-136), der Pool hat jetzt 1674: `fragen-ids.ts`, Fragenzahl in Sollwerten und Texten nachziehen, prüfen, dass Subnetting im Üben auf Stufe 1 kommt, `v2/` bauen.
