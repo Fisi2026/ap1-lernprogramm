@@ -8,7 +8,7 @@ S5	App	fertig	2	Nr. 12: Simulation legt zuerst die Zahl je Thema fest; Pseudocod
 S8	App	fertig	1	Nr. 14: Geraetekennung beim taeglichen Aufraeumen nach 1 Tag leeren; Datenschutzhinweis, DEPLOY.md und Entscheide mitziehen	Geraetekennung in Meldungen und Absturzberichten nach 1 Tag leer, Datenschutzhinweis, DEPLOY.md und E098 nachgezogen; 4 neue Tests, vitest gruen bis auf kurs.gleichheit (fuer_c.md)
 N1	App	fertig	1	Simulation: leere offene Aufgabe sofort 0; Wahr/Falsch per zweitem Klick leeren; „nicht beantwortet“ und „richtig weitergerechnet“ anzeigen; Satz zum Bestehen von Teil 1 in die Auswertung; Kreuztabelle: Minuspunkt wieder nur je Zeile	Leere offene Aufgabe sofort 0 und weiter bewertbar, Wahr/Falsch leerbar, nicht beantwortet und richtig weitergerechnet sichtbar, Satz zum Bestehen, Kreuztabelle je Zeile; 10 neue Tests, vitest 5134 gruen, 13 rote wie vorher (fuer_c.md)
 K1	Kontrolle	fertig	1	voller check.sh samt Bau v2/, fuer_c.md abarbeiten, Rauchtest, axe, Semgrep	check.sh mit CI=true gruen, 5188 Tests, v2 gebaut; Rauchtest, axe (84 Ansichten) und Semgrep ohne Fund; fuer_c.md ganz abgearbeitet, I12b eingetragen
-W4	Aufraeumen	offen	0	Nr. 15: Updates der PRs 135, 137, 151 und Pakete in neu/ uebernehmen; jscpd-Grenze einmalig 13 auf 15	-
+W4	Aufraeumen	offen	1	Nr. 15: Updates der PRs 135, 137, 151 und Pakete in neu/ uebernehmen; jscpd-Grenze einmalig 13 auf 15	-
 W5	Aufraeumen	offen	0	Nr. 15: Zeitgrenze 30 Minuten je CI-Job, Inhalt von PR 136, schnellere Tests (Zeile 144)	-
 K4	Kontrolle	offen	0	Vor der Endpruefung: fuer_c.md ganz abarbeiten (auch I13 bis I17, N4 bis N6), restfehler.json anlegen, voller check.sh samt Bau v2/	-
 Z2	Zweitpruefung	offen	0	Zwei frische Pruefer lesen den ganzen geaenderten Code, ohne die Berichte zu kennen	-
