@@ -298,21 +298,21 @@
       {
         "typ": "mc",
         "schwierigkeit": 3,
-        "frage": "a) Welche Maßnahme hätte wirksam verhindert, dass Unbefugte die Daten auf dem verlorenen Gerät lesen können?",
+        "frage": "a) Das Notebook war mit einem Kennwort für das Benutzerkonto geschützt. Warum können Unbefugte die Dateien darauf trotzdem lesen?",
         "optionen": [
-          "Eine Verschlüsselung des gesamten Datenträgers",
-          "Eine tägliche Sicherung auf den Dateiserver",
-          "Eine Protokollierung aller Anmeldungen am Notebook",
-          "Ein längeres Kennwort für das Benutzerkonto"
+          "Wer den Datenträger ausbaut und an einen anderen Rechner anschließt, umgeht die Anmeldung",
+          "Nach mehreren falschen Eingaben gibt das Betriebssystem den Zugriff auf die Dateien von selbst frei",
+          "Das Kontokennwort verhindert nur, dass Fremde Dateien ändern oder löschen, nicht das Lesen",
+          "Ohne Verbindung zum Firmennetz fragt das Notebook beim Start kein Kennwort mehr ab"
         ],
         "loesungIndex": 0,
         "distraktorErklaerungen": [
           "",
-          "Die Sicherung schützt die Verfügbarkeit – die Dateien wären noch da. Davor, dass Fremde sie lesen, schützt sie nicht.",
-          "Protokolle helfen bei der Aufklärung im Nachhinein. Den Zugriff auf den Datenträger verhindern sie nicht.",
-          "Das Kontokennwort schützt nur die Anmeldung. Wer die Festplatte ausbaut oder das Gerät von einem USB-Medium startet, liest sie ohne jede Anmeldung."
+          "Falsche Eingaben öffnen nichts. Üblich ist das Gegenteil: Das Konto wird nach mehreren Fehlversuchen für einige Zeit gesperrt.",
+          "Ohne Anmeldung ist am laufenden System beides versperrt, Lesen und Ändern. Die Lücke liegt woanders: Der Datenträger lässt sich ohne dieses System auslesen.",
+          "Die Anmeldung ist auch ohne Netz nötig, das Notebook prüft das Kennwort dann selbst."
         ],
-        "erklaerungKurz": "Verletzt ist das Schutzziel Vertraulichkeit. Nur die Verschlüsselung des Datenträgers macht die Daten für Unbefugte unlesbar; ein Kontokennwort tut das nicht.",
+        "erklaerungKurz": "Das Betriebssystem prüft das Kontokennwort nur bei der Anmeldung. Wer den Datenträger ausbaut oder von einem USB-Medium startet, umgeht diese Prüfung. Erst die Verschlüsselung des gesamten Datenträgers macht die Daten für Unbefugte unlesbar.",
         "erklaerungLang": "Der entscheidende Punkt ist der Unterschied zwischen Anmeldeschutz und Datenschutz auf dem Datenträger. Das Kennwort des Benutzerkontos wird vom Betriebssystem geprüft – und das Betriebssystem lässt sich umgehen: Datenträger ausbauen und an einem anderen Rechner anschließen oder das Gerät von einem USB-Medium starten. In beiden Fällen liegen die Dateien offen. Eine Verschlüsselung des gesamten Datenträgers setzt dagegen einen Schlüssel voraus, der beim Start eingegeben oder aus einem Sicherheitsbaustein im Gerät gelöst wird; ohne ihn ist der Inhalt unlesbar.\nDas hat unmittelbare rechtliche Folge: Die DSGVO nennt die Verschlüsselung in Artikel 32 ausdrücklich als geeignete Maßnahme, und nach Artikel 34 Absatz 3 Buchstabe a kann die Benachrichtigung der Betroffenen entfallen, wenn die Daten durch eine solche Maßnahme für Unbefugte unzugänglich sind. Verschlüsselung ist damit nicht nur Technik, sondern die Maßnahme, die den Vorfall im Ernstfall entschärft.",
         "verweis": "Modul 06, Abschnitt 6.1 – Schutzziele und Verschlüsselung"
       },
@@ -639,29 +639,29 @@
         "frage": "c) Bewerten Sie die folgenden Aussagen zu Rabatt und Skonto jeweils als wahr oder falsch.",
         "aussagen": [
           {
-            "text": "Skonto wird vom bereits um den Rabatt verminderten Betrag berechnet, nicht vom Listenpreis.",
-            "wahr": true
-          },
-          {
             "text": "Skonto ist ein Nachlass für Zahlung innerhalb einer bestimmten Frist.",
             "wahr": true
           },
           {
-            "text": "Bezugskosten wie Fracht und Verpackung erhöhen den Bezugspreis.",
+            "text": "Ein Mengenrabatt hängt davon ab, wie schnell der Kunde die Rechnung bezahlt.",
+            "wahr": false
+          },
+          {
+            "text": "Wer nach der Skontofrist, aber noch innerhalb des Zahlungsziels bezahlt, überweist den Betrag ohne Skontoabzug.",
             "wahr": true
           },
           {
-            "text": "Rabatt und Skonto dürfen zu einem Gesamtprozentsatz addiert und gemeinsam vom Listenpreis abgezogen werden.",
-            "wahr": false
+            "text": "Wer auf Skonto verzichtet und das Zahlungsziel ausnutzt, nimmt praktisch einen Kredit des Lieferanten in Anspruch.",
+            "wahr": true
           },
           {
-            "text": "Auf die Bezugskosten von 20,00 € je Gerät darf ebenfalls Skonto abgezogen werden.",
+            "text": "Bei 2 % Skonto in 10 Tagen und 30 Tagen Zahlungsziel ist der Verzicht auf Skonto günstiger als ein Bankkredit zu 9 % Jahreszins für die 20 Tage dazwischen.",
             "wahr": false
           }
         ],
-        "erklaerungKurz": "Rabatt und Skonto werden nacheinander auf jeweils den verbliebenen Betrag angewendet. Ein Addieren der Prozentsätze führt zu einem zu niedrigen Ergebnis, weil das Skonto dann auch auf den schon abgezogenen Rabattbetrag gerechnet würde.",
-        "erklaerungLang": "Prozentsätze, die auf unterschiedliche Grundwerte wirken, dürfen nicht addiert werden. Der Rabatt bezieht sich auf den Listeneinkaufspreis, das Skonto dagegen auf den Zieleinkaufspreis, also auf den bereits geminderten Betrag. Im Beispiel: 15 % von 1.200,00 € sind 180,00 €, aber 2 % Skonto sind nur 20,40 € (von 1.020,00 €) und nicht 24,00 € (von 1.200,00 €). Die Differenz von 3,60 € je Gerät summiert sich bei zwölf Geräten bereits auf 43,20 €. Bezugskosten werden hinzugerechnet, weil sie den Einkauf tatsächlich verteuern.\nEin letzter Punkt wird oft übersehen: Skonto wird nur auf den Warenwert gewährt, nicht auf die Bezugskosten. Deshalb steht im Schema erst der Skontoabzug und danach die Addition von Fracht und Verpackung – die Reihenfolge ist keine Formsache, sie verändert das Ergebnis.",
-        "verweis": "Modul 02, Abschnitt 2.1 – Rabatt, Skonto, Bezugskosten"
+        "erklaerungKurz": "Der Rabatt hängt an der Bestellung, etwa an der Menge, das Skonto am Zahlungstag. Auf Skonto zu verzichten ist meist teuer: Für 20 Tage kostet ein Bankkredit zu 9 % nur rund 0,5 % des Betrags, das Skonto bringt 2 %.",
+        "erklaerungLang": "Rabatt und Skonto sind beides Nachlässe, sie haben aber verschiedene Gründe. Den Rabatt gibt es für die Bestellung oder die Geschäftsbeziehung, zum Beispiel für eine große Menge. Wann bezahlt wird, spielt dafür keine Rolle. Das Skonto belohnt schnelles Zahlen: Wer die Skontofrist verstreichen lässt, überweist den Betrag ohne diesen Abzug und hat dafür bis zum Zahlungsziel Zeit.\nDiese zusätzliche Zeit ist ein Kredit des Lieferanten, und er ist teuer. Bei 2 % Skonto in 10 Tagen und 30 Tagen Zahlungsziel verschenkt der Käufer 2 %, um 20 Tage später zu zahlen. Ein Bankkredit zu 9 % Jahreszins kostet für dieselben 20 Tage nur 9 % × 20 ÷ 360 = 0,5 %. Deshalb lohnt es sich hier, das Skonto zu nutzen und dafür notfalls kurz einen Kredit aufzunehmen.",
+        "verweis": "Modul 02, Abschnitt 2.1 – Zahlungsbedingungen lesen und Skonto bewerten"
       },
       {
         "typ": "mehrfach",
@@ -1075,10 +1075,10 @@
         "frage": "d) Welche Maßnahmen gehören in die neue Planung von Funknetz und Stromversorgung der Access Points? (Mehrere Antworten richtig)",
         "optionen": [
           "Eine Ausleuchtungsmessung durchführen und die Standorte der Access Points danach festlegen",
-          "Benachbarten Funkzellen unterschiedliche, überlappungsfreie Kanäle zuweisen",
+          "Nach dem Aufbau mit einer Kontrollmessung prüfen, ob die Abdeckung in der ganzen Halle stimmt",
           "Für dicht genutzte Bereiche bevorzugt das 5-GHz-Band verwenden",
           "PoE-fähige Switches mit ausreichendem Gesamtleistungsbudget einsetzen",
-          "Alle Access Points auf maximale Sendeleistung stellen und auf denselben Kanal legen",
+          "Die Access Points zum Schutz vor Staub und Stößen fest in geschlossenen Stahlschränken montieren",
           "Im 2,4-GHz-Band 40 MHz breite Kanäle einstellen, damit jede Funkzelle mehr Durchsatz erhält"
         ],
         "loesungIndizes": [
@@ -1092,10 +1092,10 @@
           "",
           "",
           "",
-          "Das verschlechtert die Lage doppelt: Gleicher Kanal bedeutet geteiltes Medium, maximale Sendeleistung vergrößert die Überlappung und erschwert den Wechsel zwischen den Zellen.",
+          "Geschlossene Stahlschränke schirmen das Funksignal ab. Gegen Staub und Stöße helfen Geräte oder Gehäuse, die für Industriehallen gebaut sind und Funk durchlassen.",
           "Ein 40 MHz breiter Kanal belegt etwa die Hälfte des Bandes. Für die Nachbarzellen bleiben dann zu wenige überlappungsfreie Kanäle."
         ],
-        "erklaerungKurz": "Gute WLAN-Planung beruht auf Messung, sauberer Kanalverteilung, bewusster Bandwahl und einer tragfähigen Stromversorgung. Pauschal maximale Sendeleistung auf einem gemeinsamen Kanal ist der klassische Fehlgriff.",
+        "erklaerungKurz": "Gute WLAN-Planung beruht auf Messung vor und nach dem Aufbau, bewusster Bandwahl und einer tragfähigen Stromversorgung. Metall um den Access Point und breite Kanäle im engen 2,4-GHz-Band verschlechtern das Netz.",
         "erklaerungLang": "Eine belastbare Planung beginnt mit der Ausleuchtungsmessung: Sie zeigt Dämpfung durch Regale und Maschinen, Reflexionen und Fremdnetze und liefert die Grundlage für Anzahl und Standorte der Access Points. Danach werden benachbarte Zellen auf überlappungsfreie Kanäle gelegt und die Sendeleistung so eingestellt, dass sich die Zellen nur leicht überlappen – gerade genug für einen sauberen Übergang der Clients. In dicht genutzten Bereichen entlastet das 5-GHz-Band, weil es mehr Kanäle bietet und weniger belegt ist. Auf der Verkabelungsseite ist das Leistungsbudget der PoE-Switches zu prüfen: Nicht die Zahl der Ports entscheidet, sondern ob die Summe der angeschlossenen Geräte im Gesamtbudget bleibt.",
         "verweis": "Modul 03, Abschnitt 3.3 – WLAN-Planung in Industrieumgebungen"
       },
@@ -1182,7 +1182,7 @@
             "wahr": true
           },
           {
-            "text": "Der Modulo-Operator liefert den Rest einer ganzzahligen Division.",
+            "text": "Eine Variable vom Datentyp Boolean kennt genau zwei Werte: wahr und falsch.",
             "wahr": true
           },
           {
@@ -1194,12 +1194,12 @@
             "wahr": false
           },
           {
-            "text": "Eine Zählschleife wird immer mindestens einmal durchlaufen, weil ihre Durchlaufzahl vorher feststeht.",
+            "text": "Eine Inventarnummer wie 00417 speichert man als Ganzzahl, damit die führenden Nullen erhalten bleiben.",
             "wahr": false
           }
         ],
-        "erklaerungKurz": "Eine Endlosschleife entsteht nicht durch viele Durchläufe, sondern dadurch, dass die Abbruchbedingung nie erfüllt wird – etwa weil die Laufvariable im Rumpf nicht verändert wird.",
-        "erklaerungLang": "Die drei Grundstrukturen der strukturierten Programmierung sind Sequenz, Verzweigung und Wiederholung; jedes Programm lässt sich damit ausdrücken. Eine Verzweigung wählt anhand einer Bedingung zwischen Anweisungsblöcken. Der Modulo-Operator gibt den Rest der ganzzahligen Division zurück und dient häufig Teilbarkeitsprüfungen. Datentypen bestimmen Wertebereich, Speicherbedarf und zulässige Operationen – ein Ganzzahltyp erlaubt andere Operationen als eine Zeichenkette. Eine Endlosschleife hat nichts mit der Zahl der Durchläufe zu tun: Sie entsteht, wenn die Abbruchbedingung nie wahr wird, typischerweise weil die geprüfte Variable im Rumpf nicht oder falsch verändert wird. Ein Schreibtischtest deckt genau solche Fehler auf.\nAuch die Zählschleife kann leer bleiben: FÜR i VON 1 BIS 0 führt den Rumpf kein einziges Mal aus. Eine vorher feststehende Durchlaufzahl heißt nicht, dass diese Zahl größer als null ist.",
+        "erklaerungKurz": "Eine Endlosschleife entsteht nicht durch viele Durchläufe, sondern dadurch, dass die Abbruchbedingung nie erfüllt wird. Eine Ganzzahl speichert nur den Wert: Aus 00417 wird 417, darum gehört eine Inventarnummer mit führenden Nullen in eine Zeichenkette.",
+        "erklaerungLang": "Die drei Grundstrukturen der strukturierten Programmierung sind Sequenz, Verzweigung und Wiederholung. Eine Verzweigung wählt anhand einer Bedingung zwischen Anweisungsblöcken. Datentypen bestimmen Wertebereich, Speicherbedarf und zulässige Operationen: Ein Boolean kennt nur wahr und falsch, ein Ganzzahltyp nur Zahlen ohne Nachkommastellen, eine Zeichenkette beliebigen Text. Eine Inventarnummer sieht aus wie eine Zahl, ist aber eine Kennung. Niemand rechnet mit ihr, und als Ganzzahl gespeichert verliert sie ihre führenden Nullen.\nEine Endlosschleife hat nichts mit der Zahl der Durchläufe zu tun: Sie entsteht, wenn die Abbruchbedingung nie wahr wird, typischerweise weil die geprüfte Variable im Rumpf nicht oder falsch verändert wird. Ein Schreibtischtest deckt genau solche Fehler auf.",
         "verweis": "Modul 04, Abschnitt 4.6 – Kontrollstrukturen und Datentypen"
       },
       {
