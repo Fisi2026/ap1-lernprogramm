@@ -16,7 +16,7 @@
 import type { Frage, SimKarte } from "@/daten/typen";
 import type { Fall } from "@/daten/faelle";
 import type { Lernstand } from "./stand";
-import { bauePruefung, bewerte, ergebnis, offeneFragen, vorschlagMinuten, type DeckSpur, type Selbst, type SimErgebnis } from "./simulation";
+import { bauePruefung, bewerte, ergebnis, leereSelbst, offeneFragen, vorschlagMinuten, type DeckSpur, type Selbst, type SimErgebnis } from "./simulation";
 import { offenNeu, type SelbstWert } from "./teilpunkte";
 import { leseAntwort } from "./neutypen/vertrag.ts";
 import { istObjekt } from "./pruefe.ts";
@@ -43,7 +43,7 @@ export interface Auswertung {
   /** Der Punkteanteil 0..1 je Frage (Teilpunkte; offene Aufgaben: die Selbstbewertung, bis dahin 0;
       zu bestaetigende: bis zur Entscheidung der Vorschlag, S1). */
   teil: number[];
-  /** Die Selbstbewertungen der offenen Aufgaben (Index in `fragen`), nach der Abgabe gesetzt. */
+  /** Die Selbstbewertungen der offenen Aufgaben (Index in `fragen`), nach der Abgabe gesetzt; leere stehen gleich auf 0 (N1). */
   selbst: Selbst;
   erg: SimErgebnis;
   punkte: number[];
@@ -177,8 +177,9 @@ export function mitBestaetigt(a: Auswertung, i: number, antwort: unknown): Auswe
 
 /** Wertet den Lauf aus. Die benoetigte Zeit ist die Dauer minus die (nicht negative) Restzeit. */
 export function werteAus(lauf: Lauf, restSek: number): Auswertung {
-  const { teil, erg } = werteNeu(lauf, {});
+  const selbst = leereSelbst(lauf.fragen, lauf.antworten);
+  const { teil, erg } = werteNeu(lauf, selbst);
   const zeitSek = Math.max(0, lauf.dauerMin * 60 - Math.max(0, restSek));
   const zeiten = zeitenJeFrage(lauf, lauf.startTs + zeitSek * 1000);
-  return { fragen: lauf.fragen, teil, selbst: {}, erg, punkte: lauf.punkte, zeitSek, antworten: lauf.antworten, ...(zeiten && { zeiten, dauerMin: lauf.dauerMin }) };
+  return { fragen: lauf.fragen, teil, selbst, erg, punkte: lauf.punkte, zeitSek, antworten: lauf.antworten, ...(zeiten && { zeiten, dauerMin: lauf.dauerMin }) };
 }

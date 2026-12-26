@@ -19,13 +19,11 @@
    ============================================================================ */
 import {
   gradeBaukasten, gradeBeschriftung, gradeDropdown, gradeKonsole, gradeLueckeTolerant, gradeMatrix,
-  gradeRechenassistent, gradeSim, mtfTreffer, schrittZahl, szenario2Treffer, type BewertbareFrage,
+  gradeSim, mtfTreffer, szenario2Treffer, type BewertbareFrage,
 } from "./bewertung.ts";
 import { OFFENE_TYPEN } from "./tabellen/simtypen.ts";
-import { tabellenTreffer } from "./folgewerte.ts";
-import { istObjekt, istText, istZahl } from "./pruefe.ts";
-import { evalFormel } from "./rechenaufgabe.ts";
-import { rundeAuf } from "./zahlen.ts";
+import { schrittTreffer, tabellenTreffer } from "./folgewerte.ts";
+import { istGefuellt, istObjekt } from "./pruefe.ts";
 import { PUNKTELISTE } from "./neutypen/punkteliste.ts";
 import { neuMaximum, neuTypFuer, neuUrteile } from "./neutypen/register.ts";
 import { leseAntwort, type ElementUrteil } from "./neutypen/vertrag.ts";
@@ -111,6 +109,13 @@ function bestaetigtAnteil(frage: BewertbareFrage, antwort: unknown): number | un
   return l ? elementAnteil(l.urteile, entscheid(l.urteile), l.maximum, l.hoechstens) : 0;
 }
 
+/** N1 (Nutzer-Entscheid 26.12.2026): eine offene Aufgabe ohne ein einziges Zeichen. Sie zaehlt nach der Abgabe sofort 0. */
+export function leereOffene(frage: { typ?: unknown }, antwort: unknown): boolean {
+  if (!istOffen(frage)) return false;
+  const a = istObjekt(antwort) ? antwort : {};
+  return ![antwort, a.text, ...(Array.isArray(a.nennungen) ? a.nennungen : [])].some(istGefuellt);
+}
+
 /** Der Punkteanteil 0..1 fuer diese Antwort. Unbeantwortet = 0. Ist die Frage ganz richtig, ist er 1. */
 export function teilPunkte(frage: BewertbareFrage, antwort: unknown): number {
   if (antwort == null) return 0;
@@ -162,18 +167,20 @@ function teilMtf(f: BewertbareFrage, a: unknown): number {
   return anteil(treffer - (beantwortet - treffer), f.aussagen!.length);
 }
 
-/** Kreuztabelle: Treffer minus Fehlkreuze ueber die ganze Aufgabe (S2, wie `teilMehrfach`; bis 25.12.2026 endete der Abzug je
-    Zeile), geteilt durch alle verlangten Kreuze. Leer gelassene Felder bringen nichts: Bis 22.12.2026 zaehlte jede richtig LEERE
+/** Kreuztabelle: je Zeile Treffer minus Fehlkreuze, keine Zeile unter 0 (N1, Nutzer-Entscheid 26.12.2026, nimmt S2 zurueck:
+    dort galt der Abzug ueber die ganze Aufgabe), geteilt durch alle verlangten Kreuze. Leer gelassene Felder bringen nichts: Bis 22.12.2026 zaehlte jede richtig LEERE
     Zelle, eine fast leere Tabelle gab so bis zu 77 % (BR3). */
 function teilKreuztabelle(f: BewertbareFrage, a: unknown): number {
   if (!Array.isArray(a)) return 0;
   let soll = 0, punkte = 0;
   f.loesung!.forEach((zeile, r) => {
     const z: unknown = a[r];
+    let netto = 0;
     zeile.forEach((verlangt, c) => {
       if (verlangt) soll++;
-      if (Array.isArray(z) && z[c] === true) punkte += verlangt ? 1 : -1;
+      if (Array.isArray(z) && z[c] === true) netto += verlangt ? 1 : -1;
     });
+    punkte += Math.max(0, netto);
   });
   return anteil(punkte, soll);
 }
@@ -190,31 +197,10 @@ function teilReihenfolge(f: BewertbareFrage, a: unknown): number {
   return anteil(n > 3 && einerVerrutscht ? n - 1 : a.filter((v, i) => v === i).length, n);
 }
 
-/** Der Wert, den die Formel des Schritts mit den EIGENEN frueheren Werten des Lerners ergibt – `null` ohne Formel oder wenn ein
-    benutzter Schritt leer ist. */
-function folgeWert(formel: unknown, dezimalen: unknown, eigene: Record<string, unknown>): number | null {
-  if (!istText(formel)) return null;
-  try { return rundeAuf(evalFormel(formel, eigene), dezimalen); } catch { return null; }
-}
-/** Rechenassistent: je Schritt. Wer nach einem Fehler richtig weiterrechnet, verliert nur den falschen Schritt (Folgefehler,
-    BEWERTUNG.md Regel 4; BR4, 22.12.2026 – vorher war alles danach falsch). Ausnahme nach Regel 5: Null, ein winziger
-    Wert (die Toleranz von 0,01 traefe ihn blind) oder das falsche Vorzeichen haette auffallen muessen. Dieselbe Zahl in jedem Feld
-    ist geraten, nicht gerechnet. */
-const FOLGE_MIN = 0.1;
+/** Rechenassistent: je Schritt. Folgefehler: `folgewerte.ts` (BR4). */
 function teilRechenassistent(f: BewertbareFrage, a: unknown): number {
-  if (!Array.isArray(a)) return 0;
-  const schritte = f.schritte!, werte: unknown = Reflect.get(f, "_werte");
-  const eigene: Record<string, unknown> = istObjekt(werte) ? { ...werte } : {};
-  const zahlen = a.map((x, i) => { const s = schritte[i]; return istObjekt(s) && istZahl(s.wert) ? schrittZahl(x, s.wert, s.einheit) : NaN; });
-  const geraten = new Set(zahlen.filter((z) => isFinite(z))).size === 1;
-  return anteil(teileRichtig(schritte.length, (i) => {
-    const s = schritte[i], eingabe: unknown = a[i];
-    if (!istObjekt(s) || !istZahl(s.wert)) return gradeRechenassistent({ schritte: [s] }, [eingabe]);
-    const folge = folgeWert(s.formel, s.dezimalen, eigene);
-    eigene[`s${String(i + 1)}`] = zahlen[i];   // NaN (leer, kaputt): `evalFormel` wirft, also kein Folgefehler
-    if (gradeRechenassistent({ schritte: [s] }, [eingabe])) return true;
-    return !geraten && folge !== null && Math.abs(folge) >= FOLGE_MIN && folge * s.wert > 0 && gradeRechenassistent({ schritte: [{ ...s, wert: folge }] }, [eingabe]);
-  }), schritte.length);
+  const t = schrittTreffer(f, a);
+  return anteil(t.richtig, t.gesamt);
 }
 
 /** Teile einer Liste je Stelle mit `einzeln(i, a)` werten; keine Liste → 0. */

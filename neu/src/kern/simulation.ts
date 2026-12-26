@@ -18,7 +18,7 @@
    ============================================================================ */
 import { CONFIG } from "./tabellen/konfig.ts";
 import { AP1_AUFGABEN as AP1_TABELLE } from "./tabellen/pruefung.ts";
-import { bestaetigbar, istOffen, offenNeu, selbstAnteil, teilPunkte, type SelbstWert } from "./teilpunkte.ts";
+import { bestaetigbar, istOffen, leereOffene, offenNeu, selbstAnteil, teilPunkte, type SelbstWert } from "./teilpunkte.ts";
 import {
   aufgabeVon, aufgabenPunkte, baueAP1Pruefung, istFallTeil, simBewertbar, simErgebnis, wuerfelPunkte,
   type Ergebnis, type SimFrage,
@@ -126,17 +126,29 @@ export type Selbst = Record<number, SelbstWert>;
 export function bewerte(
   fragen: readonly SimKarte[], antworten: Record<number, unknown>, selbst: Selbst = {},
 ): number[] {
-  return fragen.map((f, i) => (selbstBewertet(f) ? (selbst[i] ?? 0) : teilPunkte(f, antworten[i])));
+  return fragen.map((f, i) => (selbstBewertet(f, selbst[i]) ? (selbst[i] ?? 0) : teilPunkte(f, antworten[i])));
 }
 
-/** Offene Aufgabe mit Selbstbewertung 0/½/1 (ohne Punkteliste). */
-function selbstBewertet(f: SimKarte): boolean {
-  return istOffen(f) && !bestaetigbar(f);
+/** Offene Aufgabe mit Selbstbewertung 0/½/1: ohne Punkteliste, dazu jede leer abgegebene (N1: `wert` steht seit der Abgabe auf 0;
+    zu bestaetigen gibt es dort nichts, auf Papier geloest laesst sie sich so noch bewerten). */
+export function selbstBewertet(f: SimKarte, wert: SelbstWert | undefined): boolean {
+  return istOffen(f) && (wert !== undefined || !bestaetigbar(f));
+}
+
+/** N1 (Nutzer-Entscheid 26.12.2026): Leer abgegebene offene Aufgaben zaehlen sofort 0, statt auf „Wusste ich nicht“ zu warten. */
+export function leereSelbst(fragen: readonly SimKarte[], antworten: Record<number, unknown>): Selbst {
+  return Object.fromEntries(fragen.flatMap((f, i) => (leereOffene(f, antworten[i]) ? [[i, 0 as const]] : [])));
+}
+
+/** S4, N1: was die Abgabe selbst an den Karten der leeren Aufgaben geaendert hat, damit eine bessere Bewertung es zuruecknimmt. */
+export function leereSpuren(fragen: readonly SimKarte[], selbst: Selbst, davor: Lernstand, danach: Lernstand): Record<number, DeckSpur> {
+  return Object.fromEntries(Object.keys(selbst).map(Number).filter((i) => fragen[i] && !istFallTeil(fragen[i]))
+    .map((i) => [i, { davor: davor.fehlerDeck[fragen[i]!.id] ?? null, danach: danach.fehlerDeck[fragen[i]!.id] ?? null }]));
 }
 
 /** Wartet Frage `i` noch auf den Lerner – Selbstbewertung (offene Aufgabe) oder Bestaetigung (G2)? */
 export function wartet(f: SimKarte, i: number, selbst: Selbst, antworten: Record<number, unknown>): boolean {
-  return selbstBewertet(f) ? selbst[i] === undefined : offenNeu(f, antworten[i]);
+  return selbstBewertet(f, selbst[i]) ? selbst[i] === undefined : offenNeu(f, antworten[i]);
 }
 
 /** Welche Aufgaben noch auf die Selbstbewertung oder die Bestaetigung warten (Indizes in der Pruefung).

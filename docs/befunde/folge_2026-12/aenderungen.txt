@@ -176,3 +176,8 @@ Zeit	Paket	ID	Art	Feld	vorher	nachher	Grund	Beleg
 2026-12-26T10:24Z	N2	Markierte Fragen	app	Listen und Runde	nur Fragen aus der Sammlung	auch Teile einer Fallaufgabe, mit Ausgangslage; zählen nicht in Statistik und Fehler-Deck	Nutzer-Entscheid 26.12.2026	funde/N2.md
 2026-12-26T10:24Z	N2	Prüfung nacharbeiten	app	Knopf „Üben“ bei einer Fallaufgabe	öffnet die Liste der Fälle	öffnet den Fall mit allen Teilen	Nutzer-Entscheid 26.12.2026	funde/N2.md
 2026-12-26T10:24Z	N2	melde_ids.js	app	Kennungsliste für den Server	nur Fragen	dazu 75 Teile der Fallaufgaben	Nutzer-Entscheid 26.12.2026	funde/N2.md
+2026-12-26T10:24Z	N1	neu/src/kern/simulation.ts	app	Leere offene Aufgabe	wartet auf Selbstbewertung	zählt sofort 0, bleibt bewertbar	Nutzer-Entscheid 26.12.2026	funde/N1.md
+2026-12-26T10:24Z	N1	neu/src/fragetypen/Einfach.tsx	app	Wahr/Falsch in der Simulation	Wahl bleibt stehen; offen und falsch gleich rot	zweiter Klick leert; offen heißt nicht beantwortet	Nutzer-Entscheid 26.12.2026	funde/N1.md
+2026-12-26T10:24Z	N1	neu/src/kern/folgewerte.ts	app	Folgefehler in der Auswertung	Zelle rot trotz Punkten	richtig weitergerechnet	Nutzer-Entscheid 26.12.2026	funde/N1.md
+2026-12-26T10:24Z	N1	neu/src/kern/teilpunkte.ts	app	Kreuztabelle	Minuspunkt über die ganze Aufgabe	Minuspunkt nur je Zeile, keine Zeile unter 0	Nutzer-Entscheid 26.12.2026	funde/N1.md
+2026-12-26T10:24Z	N1	neu/src/schirme/Simulation.tsx	app	Auswertung	kein Hinweis zum Bestehen	Satz zum Bestehen von Teil 1	Nutzer-Entscheid 26.12.2026	funde/N1.md

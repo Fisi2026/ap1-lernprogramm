@@ -57,7 +57,7 @@ export function Mtf({ frage, antwort, aufAntwort, gesperrt, teilpunkte }: Eingab
   const stand: Array<boolean | null> = listeVon(antwort, oderNull(istWahrheit)) ?? aussagen.map(() => null);
 
   const basis = useId();
-  function setze(i: number, wert: boolean) {
+  function setze(i: number, wert: boolean | null) {
     aufAntwort(aussagen.map((_, k) => (k === i ? wert : (stand[k] ?? null))));
   }
   /* Zugprobe P1-02 (10.12.2026): die Aussagen standen in Pool-Reihenfolge (wahr an Stelle 1: 17 von 18, an Stelle 5:
@@ -67,19 +67,23 @@ export function Mtf({ frage, antwort, aufAntwort, gesperrt, teilpunkte }: Eingab
 
   return (
     <div className="flex flex-col gap-2">
-      <FieldDescription>Wahr oder falsch? {teilpunkte ? "Jede richtige Antwort zählt plus, jede falsche minus, nie unter 0 Punkte." : "Nur alles richtig zählt."}</FieldDescription>
-      {anzeige.map(({ wert: a, index: i }, k) => (
-        <div key={i} data-urteil={gesperrt ? (stand[i] === a.wahr ? "richtig" : "falsch") : undefined}
+      <FieldDescription>Wahr oder falsch? {teilpunkte ? "Jede richtige Antwort zählt plus, jede falsche minus, nie unter 0 Punkte. Ein zweiter Klick nimmt die Wahl zurück." : "Nur alles richtig zählt."}</FieldDescription>
+      {anzeige.map(({ wert: a, index: i }, k) => {
+        /* N1: offen kostet nichts, falsch einen Punkt – in der Auswertung sahen beide gleich aus. */
+        const ausgelassen = teilpunkte === true && typeof stand[i] !== "boolean";
+        const falsch = stand[i] !== a.wahr && !ausgelassen;
+        return (
+        <div key={i} data-urteil={gesperrt ? (ausgelassen ? "offen" : falsch ? "falsch" : "richtig") : undefined}
              className={cn("flex flex-wrap items-start gap-x-3 gap-y-2 rounded-lg border px-4 py-3",
-                           gesperrt && stand[i] !== a.wahr && "border-destructive")}>
+                           gesperrt && falsch && "border-destructive")}>
           {/* N25b: Text mindestens 12rem, sonst rutschen die Knoepfe in die naechste Zeile. */}
           <span id={`${basis}-${i}`} className="min-w-0 grow basis-48 text-[0.9375rem] leading-snug">{a.text}</span>
-          {/* Ein zweiter Klick auf die gewählte Seite liefert "" – das heißt hier
-              NICHT „zurück auf offen“: die Wahl bleibt stehen, wie vor P3. */}
+          {/* Ein zweiter Klick auf die gewählte Seite liefert "". Beim Üben bleibt die Wahl stehen, wie vor P3. In der Simulation leert er
+              sie (N1, Nutzer-Entscheid 26.12.2026): falsch kostet dort einen Punkt, offen nicht. */}
           <ToggleGroup type="single" variant="outline" size="sm" disabled={gesperrt}
                        aria-label={`Aussage ${k + 1}`} aria-describedby={`${basis}-${i}`} className="flex-none"
                        value={stand[i] === true ? "wahr" : stand[i] === false ? "falsch" : ""}
-                       onValueChange={(w) => { if (w) setze(i, w === "wahr"); }}>
+                       onValueChange={(w) => { if (w || teilpunkte) setze(i, w ? w === "wahr" : null); }}>
             {(["wahr", "falsch"] as const).map((w) => (
               <ToggleGroupItem key={w} value={w} aria-label={`Aussage ${k + 1}: ${w}`}
                                className="data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground">
@@ -89,12 +93,13 @@ export function Mtf({ frage, antwort, aufAntwort, gesperrt, teilpunkte }: Eingab
           </ToggleGroup>
           {/* N48 P1 (10.10.): nach dem Pruefen steht je Aussage, was richtig ist – als Wort. */}
           {gesperrt && typeof a.wahr === "boolean" && (
-            <span className={cn("basis-full text-xs font-medium", stand[i] === a.wahr ? "text-foreground" : "text-destructive")}>
-              richtig: {a.wahr ? "wahr" : "falsch"}
+            <span className={cn("basis-full text-xs font-medium", falsch ? "text-destructive" : "text-foreground")}>
+              {ausgelassen && "nicht beantwortet, "}richtig: {a.wahr ? "wahr" : "falsch"}
             </span>
           )}
         </div>
-      ))}
+        );
+      })}
     </div>
   );
 }

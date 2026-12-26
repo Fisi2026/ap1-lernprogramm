@@ -8,8 +8,8 @@
    ⚠️ Gilt nur in der Simulation (`teilpunkte.ts`); „richtig“ beim Ueben bleibt die ganze Tabelle.
    ⛔ Importiert wird relativ mit Endung `.ts`, nie ueber `@/` (E49).
    ============================================================================ */
-import { gradeTrace, kalkulationsZelle, type BewertbareFrage } from "./bewertung.ts";
-import { istObjekt, istText } from "./pruefe.ts";
+import { gradeRechenassistent, gradeTrace, kalkulationsZelle, schrittZahl, type BewertbareFrage } from "./bewertung.ts";
+import { istObjekt, istText, istZahl } from "./pruefe.ts";
 import { evalFormel } from "./rechenaufgabe.ts";
 import { rundeAuf, zahlAusText } from "./zahlen.ts";
 import { istAdressform, mitKomma } from "./zahlform.ts";
@@ -80,8 +80,12 @@ function schreibweisen(wert: number, exakt: number, loesung: readonly string[]):
   return [2, ...gerundet].flatMap((d) => [...einheiten].map((e) => `${mitKomma(rundeAuf(wert, d))} ${e}`.trim()));
 }
 
-/** Die auszufuellenden Zellen und wie viele davon Punkte geben; `eingabe(r, c)` liest die Antwort des Lerners. */
-export function tabellenTreffer(f: BewertbareFrage, eingabe: (r: number, c: number) => unknown): { richtig: number; gesamt: number } {
+/** Wie viele Teile Punkte geben und welche davon nur, weil der Lerner mit einem eigenen falschen Wert richtig weitergerechnet hat
+    (`folge`, N1: die Auswertung schreibt es dazu). Tabelle: Schluessel „zeile,spalte“ ab 0; Rechenassistent: die Stelle des Schritts. */
+export interface Treffer { richtig: number; gesamt: number; folge: ReadonlySet<string> }
+
+/** Die auszufuellenden Zellen; `eingabe(r, c)` liest die Antwort des Lerners. */
+export function tabellenTreffer(f: BewertbareFrage, eingabe: (r: number, c: number) => unknown): Treffer {
   const alle = zellen(f), offen = alle.filter((z) => z.loesung !== undefined);
   const formeln = istObjekt(f.folgeformeln) ? f.folgeformeln : {};
   const eigene = zahlenAus(alle, (z) => (z.loesung ? eingabe(z.r, z.c) : z.text)), richtig = zahlenAus(alle, (z) => z.text);
@@ -92,7 +96,7 @@ export function tabellenTreffer(f: BewertbareFrage, eingabe: (r: number, c: numb
     return zahlen.length >= ab && new Set(zahlen).size === 1;
   };
   const geraten = einerlei(offen, 1) || einerlei(offen.filter((z) => istText(formeln[z.name])), 3);
-  const fertig = new Map<string, boolean>();
+  const fertig = new Map<string, boolean>(), folge = new Set<string>();
 
   /** Nicht bei winzigen Werten oder falschem Vorzeichen. Eine Null zaehlt, wenn sie aus einem Wert ungleich 0 entsteht (Puffer 3 − 3)
       oder aus einer Null, die selbst zaehlt (0 DIV 10) – nicht aus lauter geratenen Nullen. */
@@ -106,8 +110,8 @@ export function tabellenTreffer(f: BewertbareFrage, eingabe: (r: number, c: numb
     const formel = formeln[z.name];
     if (geraten || !istText(formel)) return false;
     try {
-      const folge = folgeformelWert(formel, eigene), exakt = folgeformelWert(formel, richtig);
-      return trifft(f, z, schreibweisen(folge, exakt, z.loesung ?? []), wert) && glaubhaft(folge, exakt, formel);
+      const eigen = folgeformelWert(formel, eigene), exakt = folgeformelWert(formel, richtig);
+      return trifft(f, z, schreibweisen(eigen, exakt, z.loesung ?? []), wert) && glaubhaft(eigen, exakt, formel);
     } catch { return false; }   // Vorgaenger leer oder Text, Division durch 0
   }
   function zaehlt(z: Zelle): boolean {
@@ -116,11 +120,46 @@ export function tabellenTreffer(f: BewertbareFrage, eingabe: (r: number, c: numb
     fertig.set(z.name, false);   // haelt auch eine im Kreis laufende Formel an
     const wert = eingabe(z.r, z.c);
     let gut = false;
-    try { gut = trifft(f, z, z.loesung ?? [], wert) || istFolge(z, wert); } catch { /* kaputte Daten: Zelle gilt als falsch */ }
+    try {
+      gut = trifft(f, z, z.loesung ?? [], wert);
+      if (!gut && istFolge(z, wert)) { gut = true; folge.add(`${String(z.r)},${String(z.c)}`); }
+    } catch { /* kaputte Daten: Zelle gilt als falsch */ }
     fertig.set(z.name, gut);
     return gut;
   }
-  return { richtig: offen.filter(zaehlt).length, gesamt: offen.length };
+  return { richtig: offen.filter(zaehlt).length, gesamt: offen.length, folge };
+}
+
+/** Der Wert, den die Formel des Schritts mit den EIGENEN frueheren Werten des Lerners ergibt – `null` ohne Formel oder wenn ein
+    benutzter Schritt leer ist. */
+function folgeWert(formel: unknown, dezimalen: unknown, eigene: Record<string, unknown>): number | null {
+  if (!istText(formel)) return null;
+  try { return rundeAuf(evalFormel(formel, eigene), dezimalen); } catch { return null; }
+}
+
+/** Rechenassistent: je Schritt. Wer nach einem Fehler richtig weiterrechnet, verliert nur den falschen Schritt (Folgefehler,
+    BEWERTUNG.md Regel 4; BR4, 22.12.2026 – vorher war alles danach falsch). Ausnahme nach Regel 5: Null, ein winziger
+    Wert (die Toleranz von 0,01 traefe ihn blind) oder das falsche Vorzeichen haette auffallen muessen. Dieselbe Zahl in jedem Feld
+    ist geraten, nicht gerechnet. */
+export function schrittTreffer(f: BewertbareFrage, a: unknown): Treffer {
+  const schritte = f.schritte ?? [], folge = new Set<string>();
+  if (!Array.isArray(a)) return { richtig: 0, gesamt: schritte.length, folge };
+  const werte: unknown = Reflect.get(f, "_werte");
+  const eigene: Record<string, unknown> = istObjekt(werte) ? { ...werte } : {};
+  const zahlen = a.map((x, i) => { const s = schritte[i]; return istObjekt(s) && istZahl(s.wert) ? schrittZahl(x, s.wert, s.einheit) : NaN; });
+  const geraten = new Set(zahlen.filter((z) => isFinite(z))).size === 1;
+  const zaehlt = (s: unknown, i: number): boolean => {
+    const eingabe: unknown = a[i];
+    if (!istObjekt(s) || !istZahl(s.wert)) return gradeRechenassistent({ schritte: [s] }, [eingabe]);
+    const wert = folgeWert(s.formel, s.dezimalen, eigene);
+    eigene[`s${String(i + 1)}`] = zahlen[i];   // NaN (leer, kaputt): `evalFormel` wirft, also kein Folgefehler
+    if (gradeRechenassistent({ schritte: [s] }, [eingabe])) return true;
+    if (geraten || wert === null || Math.abs(wert) < FOLGE_MIN || wert * s.wert <= 0 || !gradeRechenassistent({ schritte: [{ ...s, wert }] }, [eingabe])) return false;
+    folge.add(String(i));
+    return true;
+  };
+  const richtig = schritte.filter((s, i) => { try { return zaehlt(s, i); } catch { return false; } }).length;   // kaputte Daten: Schritt gilt als falsch
+  return { richtig, gesamt: schritte.length, folge };
 }
 
 /** Prueft `folgeformeln` fuer die Pool-Pruefung: "" = in Ordnung, sonst der erste Fehler. */

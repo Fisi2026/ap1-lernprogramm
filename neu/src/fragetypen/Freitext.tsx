@@ -13,6 +13,7 @@
       `selbst` aus dem Anteil – gebucht wird also weiter nur ueber `selbst`, wie ohne Punkteliste. */
 import { Button } from "@/components/ui/button";
 import { cn } from "cn";
+import { leereOffene } from "@/kern/teilpunkte";
 import { einschaetzen } from "@/kern/freitext";
 import { kbloecke } from "@/kern/kursmd";
 import { Texttabelle } from "@/schirme/Fliesstext";
@@ -106,7 +107,7 @@ const KNOEPFE: ReadonlyArray<{ label: string; wert: boolean | null }> = [
 type Props = EingabeProps<"freitext"> | EingabeProps<"erklaeren">;
 
 /* N37 U4: EIN Props-Typ fuer beide Typen statt Generik – bei generischem `T` loest TS `FrageMitWirkTyp<T>` nicht auf. */
-export function Freitext({ frage, antwort, aufAntwort, gesperrt, nurAnzeige }: Props) {
+export function Freitext({ frage, antwort, aufAntwort, gesperrt, nurAnzeige, teilpunkte }: Props) {
   const stand = standAus(antwort);
 
   const liste = frage.punkteliste;
@@ -119,7 +120,8 @@ export function Freitext({ frage, antwort, aufAntwort, gesperrt, nurAnzeige }: P
   }
 
   /* T1: mit Punkteliste bewertet der Lerner Kernpunkt fuer Kernpunkt statt mit den drei Knoepfen (F7). */
-  if (liste) {
+  /* N1: In der Simulation leer abgegeben gibt es keine Nennung zu bestaetigen; auf Papier geloest, genuegen die drei Knoepfe. */
+  if (liste && !(teilpunkte && leereOffene(frage, antwort))) {
     return (
       <div className="flex flex-col gap-4">
         <Antworttext text={stand.text} />

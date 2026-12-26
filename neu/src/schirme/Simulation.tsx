@@ -38,9 +38,9 @@ import { instanziiere } from "@/kern/instanz";
 import type { StandHaken } from "@/huelle/useLernstand";
 import { istBestaetigt, type Lernstand } from "@/kern/stand";
 import {
-  AP1_AUFGABEN, aufgabeVon, punkteVerteilung, jeAufgabe, verbucheSimulation, offeneFragen, selbstAnteil, wartet,
+  AP1_AUFGABEN, aufgabeVon, punkteVerteilung, jeAufgabe, verbucheSimulation, leereSpuren, offeneFragen, selbstAnteil, selbstBewertet, wartet,
 } from "@/kern/simulation";
-import { bestaetigbar, istOffen, offenNeu, selbstFuerEingabe, type SelbstWert } from "@/kern/teilpunkte";
+import { bestaetigbar, leereOffene, offenNeu, selbstFuerEingabe, type SelbstWert } from "@/kern/teilpunkte";
 import {
   simSchritt, simStart, startAnzahl, bereiteLauf, restZeit, werteAus, type Lauf, type Auswertung, type SimAktion, type SimZustand,
 } from "@/kern/simablauf";
@@ -170,9 +170,14 @@ export function Simulation({ lernstand, pool, geheZu = nirgends }: {
     if (!l) return;
     setzeZeitUm(vonDerUhr);
     const a = werteAus(l, restZeit(l, Date.now()));   // CR3: `restSek` ist nach einem Ruhezustand der Stand des letzten Ticks
-    lernstand.aendere((s) => merkeLetzte(verbucheSimulation(s, a.fragen, a.teil, a.erg, a.zeitSek, Date.now(), {}, a.antworten, l.satz), a));
+    let deckSpur: Auswertung["deckSpur"];
+    lernstand.aendere((s) => {
+      const nach = verbucheSimulation(s, a.fragen, a.teil, a.erg, a.zeitSek, Date.now(), a.selbst, a.antworten, l.satz);
+      deckSpur = leereSpuren(a.fragen, a.selbst, s, nach);
+      return merkeLetzte(nach, { ...a, deckSpur });
+    });
     vergissLauf();
-    schritt({ art: "abgegeben", auswertung: { ...a, platz: lernstand.quelle.zustand().stand.simHistorie.length - 1 } });
+    schritt({ art: "abgegeben", auswertung: { ...a, ...(deckSpur && { deckSpur }), platz: lernstand.quelle.zustand().stand.simHistorie.length - 1 } });
   }
   useUhr(lauf, schritt, () => abgeben(lauf, true));
 
@@ -272,7 +277,7 @@ function Startschirm({
             Fallaufgabe mit gemeinsamer Ausgangssituation — in der echten AP1 hat jede Aufgabe eine.
             Rechnen und Befehle sind dabei; offene Aufgaben („Erklären Sie …“) bewertest du nach der Abgabe selbst
             gegen die Musterlösung. Beim Ankreuzen hebt jede falsche Wahl eine
-            richtige auf; unter 0 Punkte fällt eine Frage nie. Zeit: <b>{dauer}</b>. Während des Laufs wird nichts bewertet und nichts verraten.
+            richtige auf, in einer Kreuztabelle nur innerhalb der Zeile. Unter 0 Punkte fällt eine Frage nie. Leere Aufgaben zählen 0 Punkte. Zeit: <b>{dauer}</b>. Während des Laufs wird nichts bewertet und nichts verraten.
           </p>
           <div className="mt-4 flex flex-col gap-1.5">
             {AP1_AUFGABEN.map((a, bi) => (
@@ -648,6 +653,7 @@ function Auswertungsschirm({ a, zeitUm, ariaAltTexte, aufNeu, aufSelbst, aufBest
   const offen = wartend.length;
   const zuBestaetigen = wartend.filter((i) => bestaetigbar(a.fragen[i])).length;
   const selbstOffen = offen - zuBestaetigen;
+  const leere = a.fragen.filter((f, i) => a.selbst[i] === 0 && leereOffene(f, a.antworten[i])).length;
   return (
     <div className="min-h-0 overflow-auto px-6 pt-4 pb-6">
       <div className="flex flex-col gap-4">
@@ -675,9 +681,16 @@ function Auswertungsschirm({ a, zeitUm, ariaAltTexte, aufNeu, aufSelbst, aufBest
               bis dahin zählen die erkannten Punkte vorläufig mit. Klappe die Frage unten auf.
             </b>
           )}
+          {leere > 0 && (
+            <p data-teil="leere-hinweis">
+              {leere === 1 ? "Eine offene Aufgabe ist leer und zählt" : `${leere} offene Aufgaben sind leer und zählen`} 0 Punkte.
+              Auf Papier gelöst? Dann klappe die Frage unten auf und bewerte dich selbst.
+            </p>
+          )}
           {offen > 0 && (
             <p>Das geht auch später: Die Auswertung bleibt in der Simulation und in der Statistik, bis du die nächste Prüfung abgibst. Ein vorläufiges Ergebnis geht weder in den Verlauf noch in deine geschätzten Punkte ein.</p>
           )}
+          <p data-teil="bestehen">Teil 1 musst du nicht einzeln bestehen. Er zählt zu 20 % im Gesamtergebnis, und das muss mindestens ausreichend sein.</p>
         </Card>
 
         {nacharbeit}
@@ -787,7 +800,7 @@ export function FragenUeberblick({ a, ariaAltTexte, aufSelbst, aufBestaetigt }: 
               <span>
               <Badge variant={(a.teil[i] ?? 0) >= 1 ? "secondary" : (a.teil[i] ?? 0) >= 0.5 ? "outline" : "destructive"}
                      className="mr-2 font-normal">
-                {abzeichen(f, a.teil[i] ?? 0, wartet(f, i, a.selbst, a.antworten), a.selbst[i] !== undefined || hatEtwasEingetragen(a.antworten[i]))}
+                {abzeichen(f, a.teil[i] ?? 0, wartet(f, i, a.selbst, a.antworten), hatEtwasEingetragen(a.antworten[i]))}
               </Badge>
               Frage {i + 1} — {f.thema}
               </span>
@@ -842,8 +855,8 @@ function AuswertungsEingabe({ roh, antwort, ariaAltTexte, selbst, aufSelbst, auf
   if (!Eingabe) return null;
   /* G2 (PLAN 2.4/3): neue Typen und Freitext mit Punkteliste zeigen gesperrt den Baustein `Bestaetigung` – Haken und
      Abschluss gehen als ganze Antwort zurueck; der Kern uebernimmt daraus nur `bestaetigt`/`fertig`. */
-  const bestaetigen = bestaetigbar(roh);
-  const offen = istOffen(roh) && !bestaetigen;
+  const offen = selbstBewertet(roh, selbst);
+  const bestaetigen = bestaetigbar(roh) && !offen;
   return (
     <div className="mt-3 max-w-[80ch]" data-teil="auswertung-eingabe">
       <VorlaeufigKontext.Provider value>
@@ -869,7 +882,7 @@ function abzeichen(f: SimKarte, teil: number, wartend: boolean, gegeben: boolean
   if (wartend) return bestaetigbar(f) ? "offen – bestätigen" : "offen – bewerten";
   if (teil >= 1) return "richtig";
   if (teil > 0) return "teilweise (" + Math.round(teil * 100) + " %)";
-  return gegeben ? "falsch" : "nicht beantwortet";
+  return gegeben ? "falsch" : "nicht beantwortet, 0 Punkte";
 }
 
 function Kennzahl({ gross, klein, gut }: { gross: string; klein: string; gut?: boolean }) {

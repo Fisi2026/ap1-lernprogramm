@@ -74,12 +74,16 @@ describe("U2: Prüfung nacharbeiten", () => {
       fireEvent.click(knopf(/Frage 2 — /));
       fireEvent.click(knopf(n));
     };
-    expect(stand().simHistorie[0].vorlaeufig).toBe(true);
-    klicke(/^Wusste ich nicht/);
-    expect(stand().fehlerDeck[offene.id]).toBeTruthy();
+    /* N1: leer abgegeben zaehlt sofort 0, die Karte liegt schon da. */
     expect(stand().simHistorie[0].vorlaeufig).toBeUndefined();
+    const karte = stand().fehlerDeck[offene.id];
+    expect(karte).toBeTruthy();
+    klicke(/^Wusste ich nicht/);
+    expect(stand().fehlerDeck[offene.id]).toEqual(karte);   // kein zweiter Fehler
     klicke(/^Wusste ich(?! nicht)/);
     expect(stand().fehlerDeck[offene.id]).toBeUndefined();
+    klicke(/^Wusste ich nicht/);
+    expect(stand().fehlerDeck[offene.id]).toBeTruthy();
   });
 
   it("ohne eine Prüfung steht in der Statistik nichts davon", () => {

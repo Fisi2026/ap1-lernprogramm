@@ -25,20 +25,20 @@ describe("teilPunkte", () => {
   });
 
   /* BR3 (22.12.2026): vorher zaehlte jede richtig leere Zelle – 0,75 fuer ein Kreuz von zweien. */
-  it("kreuztabelle: Treffer minus Fehlkreuze ueber die ganze Aufgabe (S2, vorher je Zeile), leere Felder bringen nichts", () => {
+  it("kreuztabelle: Treffer minus Fehlkreuze je Zeile, keine Zeile unter 0 (N1, Nutzer-Entscheid 26.12.2026; S2 zog ueber die ganze Aufgabe ab), leere Felder bringen nichts", () => {
     const f = { typ: "kreuztabelle", loesung: [[1, 0], [0, 1]] };
     expect(teilPunkte(f, [[true, false], [false, false]])).toBe(0.5);
     expect(teilPunkte(f, [[true, false], [false, true]])).toBe(1);
     expect(teilPunkte(f, [[false, false], [false, false]])).toBe(0);
     expect(teilPunkte(f, [[true, true], [true, true]])).toBe(0);
-    expect(teilPunkte(f, [[true, false], [true, false]])).toBe(0);        // ein Treffer, ein Fehlkreuz
+    expect(teilPunkte(f, [[true, false], [true, false]])).toBe(0.5);      // Fehlkreuz in der anderen Zeile
     expect(teilPunkte(f, [[true, true], [false, true]])).toBe(0.5);       // zwei Treffer, ein Fehlkreuz
     expect(teilPunkte(f, [[true, false]])).toBe(0.5);                     // fehlende Zeile
   });
-  it("kreuztabelle: Zeile ohne verlangtes Kreuz – ein gesetztes zieht ab", () => {
+  it("kreuztabelle: Zeile ohne verlangtes Kreuz – ein gesetztes kostet nur die volle Punktzahl, keine andere Zeile", () => {
     const f = { typ: "kreuztabelle", loesung: [[1, 1], [1, 0], [0, 0]] };
     expect(teilPunkte(f, [[true, true], [false, false], [false, false]])).toBeCloseTo(2 / 3, 9);
-    expect(teilPunkte(f, [[true, true], [true, false], [true, false]])).toBeCloseTo(2 / 3, 9);
+    expect(teilPunkte(f, [[true, true], [true, false], [true, false]])).toBe(0.99);
     expect(teilPunkte(f, [[false, false], [false, false], [true, true]])).toBe(0);
   });
 

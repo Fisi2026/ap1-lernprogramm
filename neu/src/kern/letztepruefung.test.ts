@@ -14,7 +14,7 @@ import { satzLauf, startbareSaetze } from "./uebungssatz";
 const JETZT = new Date(2026, 11, 25, 9).getTime();
 const buche = (s: Lernstand, l: Lauf): { stand: Lernstand; a: Auswertung } => {
   const a = werteAus(l, 60);
-  return { stand: merkeLetzte(verbucheSimulation(s, a.fragen, a.teil, a.erg, a.zeitSek, JETZT, {}, a.antworten), a), a };
+  return { stand: merkeLetzte(verbucheSimulation(s, a.fragen, a.teil, a.erg, a.zeitSek, JETZT, a.selbst, a.antworten), a), a };
 };
 const lauf = (fragen: SimKarte[], antworten: Lauf["antworten"] = {}): Lauf =>
   ({ fragen, antworten, markiert: {}, idx: 0, dauerMin: 20, startTs: JETZT, punkte: [25, 25, 25, 25] });
@@ -47,7 +47,7 @@ describe("U2: die letzte Prüfung im Lernstand", () => {
 
   it("eine Selbstbewertung nach dem Neuladen zieht Verlauf und Ablage nach", () => {
     const offene = FRAGEN.find((f) => istOffen(f) && !bestaetigbar(f))!;
-    const { stand } = buche(leererStand(), lauf([offene, ...MC.slice(0, 7)]));
+    const { stand } = buche(leererStand(), lauf([offene, ...MC.slice(0, 7)], { 0: { text: "Ein Satz" } }));
     expect(stand.simHistorie[0]!.vorlaeufig).toBe(true);
     const a = liesLetzte(neuGeladen(stand))!;
     const neu = mitSelbst(a, 0, 1);
@@ -100,7 +100,7 @@ describe("U2: wo die Punkte blieben", () => {
 
   it("was noch auf die Bewertung wartet, zählt nicht als verloren", () => {
     const offene = FRAGEN.find((f) => istOffen(f) && !bestaetigbar(f))!;
-    const { a } = buche(leererStand(), lauf([offene]));
+    const { a } = buche(leererStand(), lauf([offene], { 0: { text: "Ein Satz" } }));
     expect(verluste(a)).toEqual([]);
     expect(verluste(mitSelbst(a, 0, 0))).toHaveLength(1);
   });

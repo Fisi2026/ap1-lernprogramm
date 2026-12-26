@@ -132,12 +132,12 @@ it("Mtf und Szenario: in der Prüfung steht, dass es Teilpunkte gibt", () => {
   const m = FRAGEN.find((f) => f.typ === "mtf"); const s = FRAGEN.find((f) => f.typ === "szenario2");
   const rest = { antwort: undefined, aufAntwort: () => {}, gesperrt: false, teilpunkte: true };
   render(<><Mtf frage={m as EingabeProps<"mtf">["frage"]} {...rest} /><Szenario2 frage={s as EingabeProps<"szenario2">["frage"]} {...rest} /></>);
-  expect(screen.getByText("Wahr oder falsch? Jede richtige Antwort zählt plus, jede falsche minus, nie unter 0 Punkte.")).toBeTruthy();
+  expect(screen.getByText("Wahr oder falsch? Jede richtige Antwort zählt plus, jede falsche minus, nie unter 0 Punkte. Ein zweiter Klick nimmt die Wahl zurück.")).toBeTruthy();
   expect(screen.getByText("Jeder richtige Schritt gibt Teilpunkte.")).toBeTruthy();
   /* S2: vorher stand auch in der Prüfung „nur, wenn die ganze Tabelle stimmt“. */
   const k = FRAGEN.find((f) => f.typ === "kreuztabelle");
   render(<Kreuztabelle frage={k as EingabeProps<"kreuztabelle">["frage"]} {...rest} />);
-  expect(screen.getByText("Kreuz an, was zutrifft. Jedes richtige Kreuz zählt plus, jedes falsche minus, nie unter 0 Punkte.")).toBeTruthy();
+  expect(screen.getByText("Kreuz an, was zutrifft. Jedes richtige Kreuz zählt plus, jedes falsche minus. Das gilt je Zeile, keine Zeile fällt unter 0 Punkte.")).toBeTruthy();
   expect(screen.queryByText(/Nur alles richtig|müssen stimmen|ganze Tabelle/)).toBeNull();
 });
 
@@ -163,7 +163,7 @@ describe("Prüfungssimulation", () => {
     expect(erste.title).toBe("Später prüfen");
     expect(erste.querySelector("svg")).toBeTruthy();
     await n.click(knopf("Abgeben")); await n.click(knopf("Jetzt abgeben"));
-    expect(screen.getAllByText("nicht beantwortet").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("nicht beantwortet, 0 Punkte").length).toBeGreaterThan(0);
     expect(screen.queryByText("falsch")).toBeNull();
     expect(screen.getByText(/Teilaufgaben einer Fallaufgabe nicht/)).toBeTruthy();
     rerender(<Buehne zeig={false} />); rerender(<Buehne zeig />);

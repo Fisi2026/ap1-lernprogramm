@@ -9,6 +9,7 @@ vi.mock("./simulation", () => ({
   bauePruefung: vi.fn(() => pruefung),
   vorschlagMinuten: vi.fn(() => 90),
   offeneFragen: vi.fn(() => []),
+  leereSelbst: vi.fn(() => ({})),
   bewerte: vi.fn((fragen: Frage[]) => fragen.map((_, i) => (i % 2 === 0 ? 1 : 0))),
   ergebnis: vi.fn(() => ({ punkte: 50, gesamt: 100, prozent: 50, note: { note: 4 } })),
 }));

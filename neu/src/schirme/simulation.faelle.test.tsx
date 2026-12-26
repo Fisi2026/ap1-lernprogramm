@@ -4,7 +4,7 @@
    Die Pruefung ist gewuerfelt; gemessen wird, was nicht an den gezogenen Fragen haengt.
    Verdrahtung ueber die App und Lernstand-Buchung: simulation.jsdom.test.tsx. */
 import { describe, it, expect, vi, beforeEach, afterEach, onTestFinished } from "vitest";
-import { render, screen, cleanup, within } from "@testing-library/react";
+import { fireEvent, render, screen, cleanup, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Simulation } from "./Simulation";
 import { useLernstand } from "@/huelle/useLernstand";
@@ -182,10 +182,10 @@ describe("Auswertung (nichts beantwortet)", () => {
     const urteil = screen.getByText("Nicht bestanden");
     expect(hat(urteil, "text-destructive")).toBe(true);
     expect(hat(urteil, "text-chart-1")).toBe(false);
-    /* Zugprobe P3-Rest2: mit offenen Aufgaben (Faelle werden beigemischt) steht „vorläufig“ dabei, sonst nicht. */
-    const offen = document.querySelector('[data-teil="offene-hinweis"]') !== null;
-    expect(screen.getByText(offen ? "bestanden ab 50 % (vorläufig)" : "bestanden ab 50 %")).toBeTruthy();
-    expect(screen.queryAllByText(/\(vorläufig\)$/)).toHaveLength(offen ? 3 : 0);
+    /* N1: Leere offene Aufgaben zaehlen sofort 0, eine leer abgegebene Pruefung ist nie vorlaeufig. */
+    expect(document.querySelector('[data-teil="offene-hinweis"]')).toBeNull();
+    expect(screen.getByText("bestanden ab 50 %")).toBeTruthy();
+    expect(screen.queryAllByText(/\(vorläufig\)$/)).toHaveLength(0);
     expect(hat(screen.getByText("Note 6"), "text-destructive")).toBe(false);
   });
 
@@ -205,7 +205,7 @@ describe("Auswertung (nichts beantwortet)", () => {
     const punkte = [...document.querySelectorAll('[data-slot="accordion-trigger"]')] as HTMLElement[];
     expect(punkte).toHaveLength(anzahl);
     punkte.forEach((p, i) => {
-      expect(p.textContent).toMatch(new RegExp(`^(nicht beantwortet|offen – bewerten)Frage ${i + 1} — `));
+      expect(p.textContent).toMatch(new RegExp(`^nicht beantwortet, 0 PunkteFrage ${i + 1} — `));
       expect(p.querySelector('[data-slot="badge"]')!.getAttribute("data-variant")).toBe("destructive");
     });
   });
@@ -261,6 +261,10 @@ describe("Offene Aufgaben (Selbstbewertung)", () => {
     const n = nutzer();
     render(<Buehne pool={offenPool()} />);
     await starte(n);
+    for (const k of nav()) {
+      await n.click(k);
+      if (screen.queryByText(/^Erklären Sie Nr/)) fireEvent.change(await screen.findByLabelText("Deine Antwort", {}, { timeout: 5000 }), { target: { value: "Ein Satz." } });
+    }
     await n.click(screen.getByRole("button", { name: "Abgeben" }));
     await n.click(screen.getByRole("button", { name: "Jetzt abgeben" }));
     expect(screen.getByText(/offene Aufgaben warten auf deine Selbstbewertung/)).toBeTruthy();

@@ -20,6 +20,7 @@ import { Loesungskasten } from "./Loesungskasten";
 import { Kopfzeile, Zellenfeld } from "./Tabellenteile";
 import type { EingabeProps } from "./vertrag";
 import { gradeTrace } from "@/kern/bewertung";
+import { tabellenTreffer } from "@/kern/folgewerte";
 import { istText, istWahrheit, listeAus, listeVon } from "@/kern/pruefe";
 
 /* N25 P3: Table + Input (trace), Table + Checkbox (kreuztabelle). Die Namen
@@ -36,7 +37,7 @@ const KOPF =
   "h-auto px-2 pb-2 align-bottom text-left text-xs leading-snug font-medium text-muted-foreground whitespace-normal hyphens-auto";
 
 /* --------------------------------------------------------------------- trace */
-export function Trace({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"trace">) {
+export function Trace({ frage, antwort, aufAntwort, gesperrt, teilpunkte }: EingabeProps<"trace">) {
   const spalten = Array.isArray(frage.spalten) ? frage.spalten : [];
   const zeilen = listeVon(frage.zeilen, listeAus(istText)) ?? [];   // N38 Q1: alle 24 im Bestand bestehen
   const code = Array.isArray(frage.code) ? frage.code : [];
@@ -45,6 +46,7 @@ export function Trace({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"tr
   const basis = useId();
   /* EA4-17: je Zelle dieselbe Regel wie die Bewertung. */
   const falsch = (r: number, c: number) => gesperrt && !gradeTrace({ zeilen: [[zeilen[r]?.[c]]] }, [[stand[r]?.[c]]]);
+  const folge = gesperrt && teilpunkte ? tabellenTreffer({ typ: "trace", zeilen, folgeformeln: frage.folgeformeln }, (r, c) => stand[r]?.[c]).folge : undefined;
 
   function setze(r: number, c: number, wert: string) {
     aufAntwort(
@@ -81,7 +83,7 @@ export function Trace({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"tr
                   // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
                   <TableCell key={c} className="p-1">
                     <Zellenfeld name={`${spalten[c] ?? `Spalte ${c + 1}`}, Zelle ${r + 1}`}
-                                markeId={`${basis}-${r}-${c}`} falsch={falsch(r, c)} gesperrt={gesperrt}
+                                markeId={`${basis}-${r}-${c}`} falsch={falsch(r, c)} folge={folge?.has(`${r},${c}`) === true} gesperrt={gesperrt}
                                 wert={stand[r]?.[c] ?? ""} setze={(wert) => setze(r, c, wert)} klasse={ZELLE} />
                   </TableCell>
                 ))}
@@ -111,19 +113,19 @@ export function Kreuztabelle({ frage, antwort, aufAntwort, gesperrt, teilpunkte 
   const basis = useId();
 
   function kippe(r: number, c: number) {
-    aufAntwort(
-      zeilen.map((_, ri) =>
-        spalten.map((__, ci) =>
-          ri === r && ci === c ? !(stand[ri]?.[ci] === true) : stand[ri]?.[ci] === true,
-        ),
+    const neu = zeilen.map((_, ri) =>
+      spalten.map((__, ci) =>
+        ri === r && ci === c ? !(stand[ri]?.[ci] === true) : stand[ri]?.[ci] === true,
       ),
     );
+    /* N1: In der Simulation heisst „kein Kreuz“ nicht beantwortet, auch wenn eines gesetzt und wieder entfernt wurde. */
+    aufAntwort(teilpunkte && !neu.flat().includes(true) ? undefined : neu);
   }
 
   return (
     <div className="flex flex-col gap-3">
       <FieldDescription>Kreuz an, was zutrifft. {teilpunkte
-        ? "Jedes richtige Kreuz zählt plus, jedes falsche minus, nie unter 0 Punkte." : "Gewertet wird nur, wenn die ganze Tabelle stimmt."}</FieldDescription>
+        ? "Jedes richtige Kreuz zählt plus, jedes falsche minus. Das gilt je Zeile, keine Zeile fällt unter 0 Punkte." : "Gewertet wird nur, wenn die ganze Tabelle stimmt."}</FieldDescription>
 
       <Table>
         <TableHeader>

@@ -224,7 +224,7 @@ describe("Die Abgabe und die Auswertung", () => {
     expect(screen.getByText("Nicht bestanden")).toBeTruthy();
     expect(screen.getByText(/Ergebnis je Aufgabe/)).toBeTruthy();
     expect(screen.getByText(/Alle Fragen im Überblick/)).toBeTruthy();
-    expect(screen.queryAllByText("nicht beantwortet").length + screen.queryAllByText("offen – bewerten").length).toBe(anzahl);
+    expect(screen.queryAllByText("nicht beantwortet, 0 Punkte").length).toBe(anzahl);
   });
 
   it("schreibt Historie und Fehler-Deck in den Lernstand", async () => {
