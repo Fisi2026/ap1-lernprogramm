@@ -11501,6 +11501,9 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z4s4": "z1s4 + z2s4 + z3s4"
+    },
     "erklaerungKurz": "Die Abweichung je Kostenart ergibt sich aus Istkosten minus Sollkosten; die Summenzeile fasst Soll-, Ist- und Abweichungswerte zusammen.",
     "erklaerungLang": "Die Abweichung je Kostenart ist Istkosten minus Sollkosten.\n• Personalkosten: 8.800,00 − 8.000,00 = 800,00 EUR (Mehrkosten).\n• Materialkosten: 1.800,00 − 2.000,00 = −200,00 EUR (Minderkosten).\n• Sonstige Kosten: 1.000,00 − 1.000,00 = 0,00 EUR.\n• Summe Soll: 8.000,00 + 2.000,00 + 1.000,00 = 11.000,00 EUR.\n• Summe Ist: 8.800,00 + 1.800,00 + 1.000,00 = 11.600,00 EUR.\n• Summe Abweichung: 800,00 − 200,00 + 0,00 = 600,00 EUR. Kontrolle: 11.600,00 − 11.000,00 = 600,00 EUR.\n• Typischer Fehler: Wer die Materialkosten mit +200 statt −200 einträgt, erhält als Summe 1.000,00 EUR statt 600,00 EUR.\nMerke: Abweichung = Ist − Soll; ein Plus heißt teurer, ein Minus günstiger als geplant.",
     "verweis": "Modul 07, Abschnitt 7.7 – Soll-Ist-Vergleich",
@@ -11571,6 +11574,9 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z4s2": "z3s2 / 20000 * 100"
+    },
     "erklaerungKurz": "Die Abweichung ist die Differenz zwischen Ist- und Sollkosten; die Abweichungsquote setzt diese Differenz ins Verhältnis zu den Sollkosten.",
     "erklaerungLang": "Die Abweichungsquote ist die absolute Abweichung geteilt durch die Sollkosten.\n• Abweichung = 21.500,00 − 20.000,00 = 1.500,00 EUR.\n• Abweichungsquote = 1.500,00 ÷ 20.000,00 × 100 = 7,5 %.\n• Typischer Fehler: Wer durch die Istkosten teilt, erhält 7,0 % statt 7,5 %.\nMerke: Erst die absolute Abweichung ermitteln, dann die Quote.",
     "verweis": "Modul 07, Abschnitt 7.7 – Abweichungsanalyse",
@@ -11656,6 +11662,9 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z6s2": "z1s2 - z5s2"
+    },
     "erklaerungKurz": "Die Istkosten ergeben sich aus der Summe aller tatsächlich angefallenen Kostenarten; der Ist-Gewinn ist die Differenz zwischen Angebotspreis und Istkosten.",
     "erklaerungLang": "Der Ist-Gewinn ist der Erlös abzüglich der gesamten Istkosten.\n• Istkosten gesamt = 7.500,00 + 3.200,00 + 1.300,00 = 12.000,00 EUR.\n• Ist-Gewinn = 15.000,00 − 12.000,00 = 3.000,00 EUR.\n• Typischer Fehler: Wer die Fremdleistungen vergisst, erhält 4.300,00 EUR statt 3.000,00 EUR Gewinn.\nMerke: Erst alle Istkosten summieren, dann vom Erlös abziehen.",
     "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation",

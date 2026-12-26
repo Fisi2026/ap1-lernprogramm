@@ -2486,6 +2486,12 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z3s2": "z2s2 / 100",
+      "z3s3": "z2s3 / 250",
+      "z4s2": "z3s2 / 3600",
+      "z4s3": "z3s3 / 3600"
+    },
     "erklaerungKurz": "480.000 Mbit ÷ 100 Mbit/s = 4.800 s = 1,33 h; ÷ 250 Mbit/s = 1.920 s = 0,53 h. Beide Leitungen schaffen die Tagesmenge im Nachtfenster deutlich.",
     "erklaerungLang": "Erst die Datenmenge in Mbit umrechnen, dann durch die Geschwindigkeit der Leitung teilen.\n• Tagesmenge: 60.000 MByte · 8 = 480.000 Mbit, für beide Leitungen gleich.\n• Dauer A: 480.000 Mbit ÷ 100 Mbit/s = 4.800 s. Dauer B: 480.000 Mbit ÷ 250 Mbit/s = 1.920 s.\n• In Stunden: 4.800 ÷ 3.600 = 1,33 h und 1.920 ÷ 3.600 = 0,53 h.\n• Achtung bei der Einheit: 1,33 Stunden sind 1 Stunde 20 Minuten, nicht 1 Stunde 33 Minuten.\n• Präfixe: Hier wird dezimal gerechnet, also 1 GByte = 1000 MByte. Das ist bei Übertragungsraten üblich.\n• Beide Leitungen genügen dem Nachtfenster. Die Entscheidung fällt dann über Kosten, Verfügbarkeit und Reserve für künftiges Wachstum.\n• Typischer Fehler: Wer den Faktor 8 zwischen Byte und Bit vergisst, erhält 600 s und 240 s statt 4.800 s und 1.920 s.\nMerke: Erst alles in eine Einheit bringen, dann rechnen.",
     "verweis": "Modul 03, Abschnitt 3.3 – Datenmengen und Übertragungsdauer",
@@ -2819,6 +2825,10 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z4s2": "z1s2 + z2s2 + z3s2",
+      "z4s3": "z1s3 + z2s3 + z3s3"
+    },
     "erklaerungKurz": "Kauf: 18.000 Anschaffung + 4.800 Wartung = 22.800 EUR. Miete: 20 × 30 × 48 = 28.800 EUR. Der Kauf ist über vier Jahre um 6.000 EUR günstiger.",
     "erklaerungLang": "Der Anschaffungspreis allein sagt nichts aus, verglichen werden die Gesamtkosten über vier Jahre.\n• Kauf, Anschaffung: 20 Plätze × 900 EUR = 18.000 EUR.\n• Kauf, Wartung: 20 Plätze × 60 EUR × 4 Jahre = 4.800 EUR.\n• Kauf, Gesamtkosten: 18.000 EUR + 4.800 EUR = 22.800 EUR.\n• Miete: 20 Plätze × 30 EUR × 48 Monate = 28.800 EUR, die Wartung ist enthalten.\n• Unterschied: 28.800 EUR − 22.800 EUR = 6.000 EUR, der Kauf ist rechnerisch günstiger.\n• Die Entscheidung fällt damit trotzdem nicht: Bei Miete bindet der Betrieb kein Kapital, tauscht regelmäßig gegen aktuelle Geräte und trägt kein Restwertrisiko. Beim Kauf gehören die Geräte nach vier Jahren dem Betrieb, sind dann aber vier Jahre alt.\n• Typischer Fehler: Wer die Wartung nur für ein Jahr ansetzt, erhält beim Kauf 19.200 EUR statt 22.800 EUR.\nMerke: Gesamtkosten heißt Anschaffung PLUS Betrieb über die geplante Nutzungsdauer – und die Zahl ist ein Argument, keine Entscheidung.",
     "verweis": "Modul 03, Abschnitt 3.4 – Gesamtkostenvergleich (TCO)",
@@ -8108,6 +8118,9 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z4s4": "z1s4 + z2s4 + z3s4"
+    },
     "erklaerungKurz": "Wertschöpfung je Sparte = Umsatz minus Vorleistungen; die Summenzeile ergibt sich aus der Addition aller Sparten (bzw. der Summe der Wertschöpfungen).",
     "erklaerungLang": "Wertschöpfung ist der Umsatz ohne die zugekauften Vorleistungen.\n• Stahlbau: 250.000 − 150.000 = 100.000 EUR.\n• Metallverarbeitung: 180.000 − 120.000 = 60.000 EUR.\n• Service: 90.000 − 50.000 = 40.000 EUR.\n• Summe Umsatz: 250.000 + 180.000 + 90.000 = 520.000 EUR.\n• Summe Vorleistungen: 150.000 + 120.000 + 50.000 = 320.000 EUR.\n• Summe Wertschöpfung: 100.000 + 60.000 + 40.000 = 200.000 EUR. Kontrolle: 520.000 − 320.000 = 200.000 EUR.\n• Typischer Fehler: Wer den Umsatz für die Wertschöpfung hält, erhält 520.000 EUR statt 200.000 EUR.\nMerke: Wertschöpfung = Umsatz − Vorleistungen; die Summenzeile muss quer und senkrecht dasselbe ergeben.",
     "verweis": "Modul 03, Abschnitt 3.4 – Wertschöpfung",
@@ -12702,6 +12715,9 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z3s3": "z1s3 + z2s3 * 4"
+    },
     "erklaerungKurz": "Beim Kauf werden die einmaligen Anschaffungskosten und die über 4 Jahre laufenden Wartungskosten addiert; bei Miete werden die Monatskosten auf das Jahr und anschließend auf 4 Jahre hochgerechnet.",
     "erklaerungLang": "Kauf gegen Miete über vier Jahre.\n• Miete pro Jahr = 150,00 × 12 = 1.800,00 EUR.\n• Kauf über 4 Jahre = 4.800,00 + (200,00 × 4) = 4.800,00 + 800,00 = 5.600,00 EUR.\n• Miete über 4 Jahre = 1.800,00 × 4 = 7.200,00 EUR.\n• Typischer Fehler: Wer die Wartung beim Kauf nur für ein Jahr ansetzt, erhält 5.000,00 EUR statt 5.600,00 EUR.\nMerke: Hier ist der Kauf (5.600) günstiger als die Miete (7.200).",
     "verweis": "Modul 03, Abschnitt 3.4 – Wirtschaftlichkeitsvergleich Kauf/Miete",
@@ -12793,6 +12809,10 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z4s2": "z3s2 * 30",
+      "z6s2": "z4s2 * 0.3"
+    },
     "erklaerungKurz": "kWh ergibt sich aus Leistung (kW) × Zeit (h); die Stromkosten ergeben sich aus kWh × Strompreis pro kWh.",
     "erklaerungLang": "Energieverbrauch und Stromkosten pro Monat.\n• Pro Tag = 400 W ÷ 1000 × 24 h = 0,4 kW × 24 h = 9,6 kWh.\n• Pro Monat = 9,6 kWh × 30 = 288 kWh.\n• Stromkosten pro Monat = 288 kWh × 0,30 EUR/kWh = 86,40 EUR.\n• Typischer Fehler: Wer nur den Tagesverbrauch mit dem Strompreis malnimmt, erhält 2,88 EUR statt 86,40 EUR.\nMerke: Erst den Verbrauch (kWh), dann mit dem Strompreis multiplizieren.",
     "verweis": "Modul 03, Abschnitt 3.3 – Energiekostenberechnung",
@@ -12893,6 +12913,10 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z5s2": "z3s2 * 220",
+      "z7s2": "z5s2 * 0.32"
+    },
     "erklaerungKurz": "kWh ergibt sich aus Leistung (kW) × Zeit (h); die Stromkosten pro Jahr ergeben sich aus dem jährlichen kWh-Verbrauch × Strompreis pro kWh.",
     "erklaerungLang": "Energieverbrauch und Stromkosten pro Jahr.\n• Pro Tag = 250 W ÷ 1000 × 8 h = 0,25 kW × 8 h = 2 kWh.\n• Pro Jahr = 2 kWh × 220 Tage = 440 kWh.\n• Stromkosten pro Jahr = 440 kWh × 0,32 EUR/kWh = 140,80 EUR.\n• Typischer Fehler: Wer mit 365 statt 220 Tagen rechnet, erhält 233,60 EUR statt 140,80 EUR.\nMerke: kWh = kW × Stunden, dann × Strompreis.",
     "verweis": "Modul 03, Abschnitt 3.3 – Energiekostenberechnung",
@@ -12992,6 +13016,10 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z5s2": "z3s2 * 200",
+      "z7s2": "z5s2 * 0.3"
+    },
     "erklaerungKurz": "kWh/Tag = 65 W ÷ 1000 × 8 h = 0,52. Jahr: 0,52 × 200 = 104 kWh. Kosten: 104 × 0,30 = 31,20 EUR.",
     "erklaerungLang": "Energie = Leistung (kW) × Zeit (h).\n• 65 Watt = 0,065 kW.\n• Pro Tag: 0,065 × 8 = 0,52 kWh.\n• Pro Jahr: 0,52 × 200 Arbeitstage = 104 kWh.\n• Stromkosten = 104 × 0,30 = 31,20 EUR pro Jahr.\n• Typischer Fehler: Wer nicht durch 1.000 teilt, erhält 31.200 EUR statt 31,20 EUR.\nMerke: Solche Rechnungen sind die Grundlage für Wirtschaftlichkeits- und TCO-Betrachtungen.",
     "verweis": "Modul 03, Abschnitt 3.3 – Energiekosten (kWh, Stromkosten)",

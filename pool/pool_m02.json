@@ -5812,6 +5812,9 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z4s4": "z1s4 + z2s4 + z3s4"
+    },
     "erklaerungKurz": "Teilnutzwert = Punkte × Gewichtung: 8×0,30=2,4; 7×0,50=3,5; 6×0,20=1,2. Gesamtnutzwert = 2,4+3,5+1,2 = 7,1.",
     "erklaerungLang": "In der Nutzwertanalyse wird jedes Kriterium mit seiner Gewichtung multipliziert.\n• Preis: 8 × 0,30 = 2,4.\n• Leistung: 7 × 0,50 = 3,5.\n• Service: 6 × 0,20 = 1,2.\n• Gesamtnutzwert = Summe der Teilnutzwerte = 7,1.\n• Typischer Fehler: Wer die Punkte ohne Gewichtung addiert, erhält 21 statt 7,1.\nMerke: Die Gewichtungen ergeben in Summe 1,00 (100 %); die höchste Gesamtsumme gewinnt.",
     "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse",
@@ -5989,6 +5992,9 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z4s2": "z1s2 - z3s2"
+    },
     "erklaerungKurz": "Skonto = 3 % von 5.000 = 150. Zahlbetrag = 5.000 − 150 = 4.850 EUR.",
     "erklaerungLang": "Skonto ist ein Preisnachlass für schnelle Zahlung.\n• Skontobetrag = Rechnungsbetrag × Skontosatz = 5.000 × 3 % = 150 EUR.\n• Zahlbetrag = Rechnungsbetrag − Skontobetrag = 5.000 − 150 = 4.850 EUR.\n• Typischer Fehler: Wer 3 % als 0,3 statt 0,03 rechnet, erhält 1.500 statt 150 EUR Skonto.\nMerke: Skonto lohnt sich fast immer – der auf das Jahr hochgerechnete Zinsvorteil ist sehr hoch.",
     "verweis": "Modul 02, Abschnitt 2.1 – Skontobetrag und Zahlbetrag",
@@ -6088,6 +6094,9 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z4s4": "z1s4 + z2s4 + z3s4"
+    },
     "erklaerungKurz": "8×0,40=3,2; 6×0,35=2,1; 9×0,25=2,25; Gesamtnutzwert = 7,55.",
     "erklaerungLang": "Gewichteter Wert = Bewertung × Gewichtung.\n• Bedienbarkeit: 8 × 0,40 = 3,2.\n• Funktionsumfang: 6 × 0,35 = 2,1.\n• Wartbarkeit: 9 × 0,25 = 2,25.\n• Gesamtnutzwert = 3,2 + 2,1 + 2,25 = 7,55.\n• Typischer Fehler: Wer die Bewertungen ohne Gewichtung addiert, erhält 23 statt 7,55.\nMerke: Die Gewichtungen ergeben 1,00 (100 %); das Werkzeug mit dem höchsten Gesamtnutzwert gewinnt.",
     "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse (Werkzeugauswahl)",
@@ -6166,6 +6175,9 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z5s2": "z3s2 * 1.2"
+    },
     "erklaerungKurz": "Bezugspreis/Stück = 1.750 ÷ 250 = 7,00. + 20 % Aufschlag: 7,00 × 1,20 = 8,40 EUR.",
     "erklaerungLang": "Vom Bezugspreis zum Verkaufspreis je Stück.\n• Bezugspreis je Stück = Gesamt-Bezugspreis ÷ Bestellmenge = 1.750 ÷ 250 = 7,00 EUR.\n• Verkaufspreis mit Gewinn-/Handlungskostenaufschlag: 7,00 × (1 + 20 %) = 7,00 × 1,20 = 8,40 EUR netto.\n• Typischer Fehler: Wer 7,00 durch 0,80 teilt, rechnet 20 % vom Verkaufspreis und erhält 8,75 statt 8,40 EUR.\nMerke: Auf den Nettopreis kommt im Verkauf noch die Umsatzsteuer.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugspreis je Stück und Verkaufspreis",
@@ -6270,6 +6282,12 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z3s2": "z1s2 - z2s2",
+      "z4s2": "z3s2 * 0.02",
+      "z5s2": "z3s2 - z4s2",
+      "z7s2": "z5s2 + z6s2"
+    },
     "erklaerungKurz": "Vom Listeneinkaufspreis werden Rabatt und Skonto nacheinander abgezogen; anschließend werden die Bezugskosten addiert, um den Bezugspreis zu erhalten.",
     "erklaerungLang": "Bezugspreis in drei Stufen.\n• Rabatt: 5.000,00 × 20 % = 1.000,00 → Zieleinkaufspreis = 5.000,00 − 1.000,00 = 4.000,00 EUR.\n• Skonto: 4.000,00 × 2 % = 80,00 → Bareinkaufspreis = 4.000,00 − 80,00 = 3.920,00 EUR.\n• Bezugspreis = Bareinkaufspreis + Bezugskosten = 3.920,00 + 120,00 = 4.040,00 EUR.\n• Typischer Fehler: Wer das Skonto vom Listenpreis rechnet, zieht 100 statt 80 EUR ab und erhält 4.020 statt 4.040 EUR.\nMerke: Rabatt, dann Skonto, dann Bezugskosten – in dieser Reihenfolge.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation",
@@ -6354,6 +6372,11 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z3s2": "z1s2 + z2s2",
+      "z4s2": "z3s2 * 0.19",
+      "z5s2": "z3s2 + z4s2"
+    },
     "erklaerungKurz": "Auf den Bezugspreis wird zunächst der Gewinnzuschlag aufgeschlagen; auf den so entstandenen Nettoverkaufspreis wird abschließend die Umsatzsteuer aufgeschlagen.",
     "erklaerungLang": "Vom Nettoverkaufspreis zum Bruttopreis.\n• Gewinnzuschlag = 4.000,00 × 25 % = 1.000,00 → Nettoverkaufspreis = 4.000,00 + 1.000,00 = 5.000,00 EUR.\n• Umsatzsteuer = 5.000,00 × 19 % = 950,00 → Bruttoverkaufspreis = 5.000,00 + 950,00 = 5.950,00 EUR.\n• Typischer Fehler: Wer 25 % und 19 % zu 44 % zusammenzählt, erhält 5.760 statt 5.950 EUR.\nMerke: Erst den Gewinn aufschlagen (netto), dann 19 % USt für den Bruttopreis.",
     "verweis": "Modul 02, Abschnitt 2.1 – Verkaufspreiskalkulation: Gewinnzuschlag und Umsatzsteuer",
@@ -6473,6 +6496,9 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z5s4": "z1s4 + z2s4 + z3s4 + z4s4"
+    },
     "erklaerungKurz": "Jedes Kriterium wird mit Gewicht × Punkte bewertet; die gewichteten Punkte und die Gewichte werden anschließend summiert.",
     "erklaerungLang": "Gewichtete Punkte je Kriterium (Gewicht × Punkte):\n• Anschaffungskosten: 3 × 4 = 12.\n• Leistung: 4 × 3 = 12.\n• Wartungsfreundlichkeit: 2 × 5 = 10.\n• Energieeffizienz: 1 × 4 = 4.\n• Summe Gewichte = 3 + 4 + 2 + 1 = 10; Summe gewichtete Punkte = 12 + 12 + 10 + 4 = 38.\n• Typischer Fehler: Wer nur die Punkte addiert, erhält 16 statt 38. Die Gewichte fehlen dann.\nMerke: Erst je Kriterium multiplizieren, dann alles aufsummieren.",
     "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse",
@@ -6595,6 +6621,9 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z5s4": "z1s4 + z2s4 + z3s4 + z4s4"
+    },
     "erklaerungKurz": "Jeder Punktwert wird mit der zugehörigen Gewichtung (als Dezimalzahl) multipliziert; die Summe der gewichteten Werte ergibt den Gesamtnutzwert.",
     "erklaerungLang": "Gewichteter Wert = Gewichtung × Punkte.\n• Benutzerfreundlichkeit: 0,30 × 8 = 2,40.\n• Kosten: 0,25 × 6 = 1,50.\n• Support: 0,20 × 9 = 1,80.\n• Funktionsumfang: 0,25 × 7 = 1,75.\n• Summe = 2,40 + 1,50 + 1,80 + 1,75 = 7,45.\n• Typischer Fehler: Wer die Punkte ohne Gewichtung addiert, erhält 30 statt 7,45.\nMerke: Die Summe der gewichteten Werte ist der Gesamtnutzwert.",
     "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse",

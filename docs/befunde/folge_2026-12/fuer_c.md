@@ -17,3 +17,7 @@
 - I5: Pool (`pool_faelle.json`, 4 Teilaufgaben) geändert, `v2/` bauen.
 - I6: Kurs 02, 03, 07, 08, Kurzseiten 02 und Prüfungstag sowie M04-731 und M04-734 geändert, Kurstabelle und Kurzseiten neu erzeugen, `v2/` bauen.
 - I8: Zwei neue Fragen (M04-135, M04-136), der Pool hat jetzt 1674: `fragen-ids.ts`, Fragenzahl in Sollwerten und Texten nachziehen, prüfen, dass Subnetting im Üben auf Stufe 1 kommt, `v2/` bauen.
+- I9: 19 Kalkulationsfragen mit neuem Feld `folgeformeln`, `v2/` bauen.
+- Gefunden bei I9, seit I4 (e1027778) rot: `verwechslung.pool.test.ts` meldet 18 Paare aus den neuen Punktelisten, z. B. „bewerbung <- bewertung“, „ausgang <- aushang“, „kochen <- wochen“. Echte andere Wörter von Hand in `kern/verwechslung.ts` ergänzen; „config/konfig“, „subnetmaske/subnetzmaske“ und „ueberweisen/ueberwiesen“ einzeln entscheiden.
+- Gefunden bei I9, seit I8 rot: `verweis.bestand.test.ts` (Sollwerte 1747 auf 1749, 1808 auf 1810, zwei neue Fragen).
+- Gefunden bei I9, seit I8 rot: `lernplan.test.ts`, „die Spanne enthält …“, bricht mit „keine Schaetzung“ ab. Kein Fehler der neuen Fragen: Auf dem Stand vor I8 scheitert der Test auch mit 6 von 6 anderen Startzahlen. Ein gedachter Lerner mit zu wenig Stoff bekommt zu Recht keine Schätzung, der Test rechnet nicht damit. Solche Lerner überspringen und ihre Zahl prüfen, die Grenzen (80 %, 3, 40) nicht lockern.

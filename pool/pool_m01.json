@@ -5560,6 +5560,27 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z1s4": "z1s3 + z1s2",
+      "z1s5": "z1s6 - z1s2",
+      "z1s6": "min(z2s5, z3s5)",
+      "z1s7": "z1s5 - z1s3",
+      "z2s3": "z1s4",
+      "z2s4": "z2s3 + z2s2",
+      "z2s5": "z2s6 - z2s2",
+      "z2s6": "z4s5",
+      "z2s7": "z2s5 - z2s3",
+      "z3s3": "z1s4",
+      "z3s4": "z3s3 + z3s2",
+      "z3s5": "z3s6 - z3s2",
+      "z3s6": "z4s5",
+      "z3s7": "z3s5 - z3s3",
+      "z4s3": "max(z2s4, z3s4)",
+      "z4s4": "z4s3 + z4s2",
+      "z4s5": "z4s6 - z4s2",
+      "z4s6": "z4s4",
+      "z4s7": "z4s5 - z4s3"
+    },
     "erklaerungKurz": "Vorwärtsrechnung: FEZ = FAZ + Dauer, FAZ des Nachfolgers = größter FEZ der Vorgänger. Rückwärtsrechnung: SAZ = SEZ - Dauer, SEZ des Vorgängers = kleinste SAZ der Nachfolger. GP = SAZ - FAZ; kritischer Pfad hat GP = 0.",
     "erklaerungLang": "Erst vorwärts rechnen (FAZ, FEZ), dann rückwärts (SEZ, SAZ), zum Schluss den Puffer.\n• Vorwärts, FEZ = FAZ + Dauer: A 0 + 3 = 3; B 3 + 4 = 7; C 3 + 6 = 9.\n• D wartet auf B und C, zählt also ab dem größeren FEZ: FAZ = 9, FEZ = 9 + 2 = 11. Das ist die Projektdauer.\n• Rückwärts, SAZ = SEZ − Dauer: D 11 − 2 = 9; C 9 − 6 = 3; B 9 − 4 = 5.\n• A muss vor dem früheren SAZ von B und C enden: SEZ = 3, SAZ = 3 − 3 = 0.\n• GP = SAZ − FAZ: A 0, B 5 − 3 = 2, C 0, D 0. Der kritische Pfad ist A–C–D.\n• Typischer Fehler: Wer D schon nach B beginnen lässt (FAZ = 7), erhält 9 statt 11 Tage.\nMerke: Vorwärts zählt der größte FEZ der Vorgänger, rückwärts der kleinste SAZ der Nachfolger.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Vorwärts- und Rückwärtsrechnung",
