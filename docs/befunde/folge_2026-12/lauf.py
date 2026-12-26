@@ -34,6 +34,8 @@ BRAUCHT = {
     "Z5": ["K4"], "Z6": ["K4"], "Z7": ["K4"], "Z8": ["K4"], "Z9": ["K4"], "Z10": ["K4", "Z8", "Z9"], "K2": ["Z*"], "K3": ["K2"],
 }
 
+HART = ("I13", "P1", "K4")   # klemmt eines davon, warten die Folgepakete auf die Leitung, statt auf falschem Stand zu arbeiten
+
 
 def pfad(n):
     return os.path.join(HIER, n)
@@ -75,7 +77,7 @@ def stamm(p):
 
 
 def frei_von(p, alle):
-    offen = {stamm(x[0]) for x in alle if x[2] == "offen"} - {stamm(p)}
+    offen = {stamm(x[0]) for x in alle if x[2] == "offen" or x[2] == "klemmt" and stamm(x[0]) in HART} - {stamm(p)}
     for v in BRAUCHT.get(stamm(p), []):
         if any(o == v or v.endswith("*") and o.startswith(v[:-1]) for o in offen):
             return False
