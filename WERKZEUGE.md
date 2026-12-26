@@ -308,3 +308,6 @@ Werkzeuge: `tools/requirements-werkzeuge.txt` (mit Hashes, `bash tools/einrichte
                                      (mindestens 4, mehr wenn ein Teil kalt ueber 200 Min. kaeme; Rate 31,7/Min. gemessen 17.12., danach aus
                                      den Laeufen), Dateien nach Mutantenzahl verteilt. Dazu `mutate`, `teile`, `filtern`, `zusammen`, `messen`, `rate`.
 `... --probe` ........................ 16 Faelle (Glob, Gewichte, Teilezahl, Ober-/Untergrenze, Filtern, Zusammen, Messen, Rate); Datei doppelt muss rot sein.
+`python3 tools/regel_probe/regel_probe.py liste | bau <Fall> <Ordner> [--regeln <Commit>] | urteil <Fall> <Ordner> <protokoll.jsonl>` . **Probe-Sammlung für Regeln und Skill**
+                                     (26.12.2026, A171): fünf alte Fehlerfälle im Wegwerf-Klon mit lokalem Remote, Urteil aus dem Sitzungsprotokoll, dazu Token und Dauer.
+`... --probe` ........................ 15 Musterprotokolle, 10 müssen rot sein; braucht `neu/node_modules`, etwa 40 s.

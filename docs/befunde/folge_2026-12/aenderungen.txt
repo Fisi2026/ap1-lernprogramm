@@ -182,3 +182,4 @@ Zeit	Paket	ID	Art	Feld	vorher	nachher	Grund	Beleg
 2026-12-26T10:24Z	N1	neu/src/kern/teilpunkte.ts	app	Kreuztabelle	Minuspunkt über die ganze Aufgabe	Minuspunkt nur je Zeile, keine Zeile unter 0	Nutzer-Entscheid 26.12.2026	funde/N1.md
 2026-12-26T10:24Z	N1	neu/src/schirme/Simulation.tsx	app	Auswertung	kein Hinweis zum Bestehen	Satz zum Bestehen von Teil 1	Nutzer-Entscheid 26.12.2026	funde/N1.md
 2026-12-26T10:35Z	N3	neu/src/kern/generatoren.ts	app	Netzteil, Frage und Rechenweg	20 % Reserve	20 % Reserve auf die Summe	Nutzer-Entscheid 26.12.2026	funde/N3.md
+2026-12-26T10:40Z	W3	tools/regel_probe/regel_probe.py	werkzeug	Probe-Sammlung für Regeln	nur Plan	fünf Fälle gebaut, einmal gemessen	Nutzer-Entscheid 25.12.2026 Nr. 15	funde/W3.md
