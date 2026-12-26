@@ -34,7 +34,7 @@ Den genauen Wortlaut der Einzelzeilen findest du in `$P/offen.md` (die Zeilennum
 ### Phasen
 | Phase | Pakete | Was |
 |---|---|---|
-| 1 Bauen | I10, I11, N1, N2, N3 | die letzten Inhalte und Verbesserungen; daneben schon W1, W2, W3 |
+| 1 Bauen | I10, I11, I12, N1, N2, N3 | die letzten Inhalte und Verbesserungen; daneben schon W1, W2, W3 |
 | 2 Kontrolle | K1 | alles aus Phase 1 zusammen grün, `v2/` gebaut |
 | 3 Aufräumen | W4, W6, W7, dann P1 allein, dann W5 | Updates, Barrierefreiheit, Fragendateien auf 8, CI |
 | 4 Endprüfung | Z1, Z2, Z3, Z4 | auf dem endgültigen Stand: Fragen blind, Code, Durchspielen, alt gegen neu |
