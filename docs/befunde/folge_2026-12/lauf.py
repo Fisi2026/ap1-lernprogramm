@@ -84,13 +84,18 @@ def frei_von(p, alle):
     return True
 
 
+def erschoepft(x):
+    """Zu oft abgebrochen: `naechstes` setzt es auf klemmt. Auch dafuer muss ein Lauf die Spur bekommen."""
+    return x[2] == "offen" and int(x[3]) >= VERSUCHE
+
+
 def waehle(z, alle):
     return next((x for x in z[1:] if x[2] == "offen" and int(x[3]) < VERSUCHE and frei_von(x[0], alle)), None)
 
 
 def spur_fuer(sperren, listen, jetzt):
     alle = [x for z in listen.values() for x in z[1:]]
-    return next((s for s in REIHE if not besetzt(sperren[s], jetzt) and waehle(listen[s], alle)), None)
+    return next((s for s in REIHE if not besetzt(sperren[s], jetzt) and (waehle(listen[s], alle) or any(map(erschoepft, listen[s][1:])))), None)
 
 
 def probe():
@@ -116,6 +121,9 @@ def probe():
                           ({s: sp(10, True) for s in SPUREN}, None), ({"A": sp(1, True), "B": sp(1, True), "C": sp(80, True)}, "C")):
         if spur_fuer(sperren, li, j) != soll:
             falsch.append(f"Spur {soll}")
+    li["B"][1][3] = str(VERSUCHE)
+    if spur_fuer({"A": sp(1, True), "B": {}, "C": sp(1, True)}, li, j) != "B":
+        falsch.append("erschoepftes Paket haelt die Spur an")
     print("PROBE", "OK" if not falsch else f"ROT {falsch}")
     return 1 if falsch else 0
 
@@ -195,7 +203,7 @@ def main(a):
     if a == ["naechstes"]:
         z = tabelle(spur)
         for x in z[1:]:
-            if x[2] == "offen" and int(x[3]) >= VERSUCHE:
+            if erschoepft(x):
                 x[2], x[5] = "klemmt", f"{VERSUCHE} Versuche ohne Ergebnis"
         alle = [y for s in SPUREN for y in (z if s == spur else tabelle(s))[1:]]
         x = waehle(z, alle)
@@ -205,7 +213,12 @@ def main(a):
         if x:
             print("\t".join(x))
         elif any(y[2] == "offen" for y in alle):
+            hart = [y[0] for y in alle if y[2] == "klemmt" and stamm(y[0]) in HART]
+            if hart:
+                print("KLEMMT: " + ", ".join(hart) + " haelt den Plan an - meldung (Leitung noetig)")
             print("NICHTS FREI in dieser Spur - frei, committen, hoch.sh, Sitzung beenden")
+        elif not any(y[0] == "K3" and y[2] == "fertig" for y in alle):
+            print("KLEMMT: K3 ist nicht fertig, kein SCHLUSS - meldung (Leitung noetig), frei, committen, hoch.sh, Sitzung beenden")
         else:
             print("ALLES ERLEDIGT - leere Datei SCHLUSS anlegen, frei, committen, hoch.sh")
         return 0
