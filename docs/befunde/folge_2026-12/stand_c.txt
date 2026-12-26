@@ -4,7 +4,7 @@ S1	App	fertig	1	Nr. 3: vorgeschlagene Punkte zaehlen in der Simulation bis zur B
 S2	App	fertig	1	Nr. 3: falsch angekreuzt = ein Minuspunkt in der Aufgabe, nie unter 0 (AUFTRAG.md Abschnitt 3)	Wahr/Falsch und Kreuztabelle: richtige minus falsche, nie unter 0; blind raten 50 auf 18 % und 30 auf 8 %; vitest 5049 gruen; 3 Punkte in offen.md
 S3	App	fertig	1	Nr. 3: Folgefehler in Kalkulation und Schreibtischtest nur einmal abziehen, Rechenkern und Feldformat	Rechenkern und Feld folgeformeln, belegt an 4 Fragen (M02-922, M03-940, M04-901, M04-947); vitest 5080 gruen; Anleitung fuer I9 und I10 in funde/S3.md
 S4	App	fertig	1	Nr. 11: Zufallsaufgaben im Pruefungsgebiet zaehlen, Karte nach Fehlklick entfernen, Uebungspruefung nur mit erstem Durchgang in die Schaetzung	Zufallsaufgaben zaehlen in A2/A3 samt alter Zaehler, Fehlklick nimmt die Karte zurueck, nur erster Durchgang je Uebungspruefung in die Schaetzung; vitest 5103 gruen; 2 Punkte in offen.md
-S5	App	offen	0	Nr. 12: Simulation legt zuerst die Zahl je Thema fest; Pseudocode-Fragen aufnehmen	-
+S5	App	offen	1	Nr. 12: Simulation legt zuerst die Zahl je Thema fest; Pseudocode-Fragen aufnehmen	-
 S8	App	offen	0	Nr. 14: Geraetekennung beim taeglichen Aufraeumen nach 1 Tag leeren; Datenschutzhinweis, DEPLOY.md und Entscheide mitziehen	-
 K1	Kontrolle	offen	0	voller check.sh samt Bau v2/, fuer_c.md abarbeiten, Rauchtest, axe, Semgrep	-
 W4	Aufraeumen	offen	0	Nr. 15: Updates der PRs 135, 137, 151 und Pakete in neu/ uebernehmen; jscpd-Grenze einmalig 13 auf 15	-
