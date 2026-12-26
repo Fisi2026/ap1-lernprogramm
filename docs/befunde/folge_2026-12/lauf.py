@@ -95,19 +95,30 @@ def waehle(z, alle):
 
 def spur_fuer(sperren, listen, jetzt):
     alle = [x for z in listen.values() for x in z[1:]]
-    return next((s for s in REIHE if not besetzt(sperren[s], jetzt) and (waehle(listen[s], alle) or any(map(erschoepft, listen[s][1:])))), None)
+    frei = [s for s in REIHE if not besetzt(sperren[s], jetzt)]
+    arbeit = next((s for s in frei if waehle(listen[s], alle) or any(map(erschoepft, listen[s][1:]))), None)
+    # Keine Arbeit, aber ein Paket haelt den Plan an und niemand hat es gemeldet: ein Lauf bekommt eine Spur, um zu melden.
+    return arbeit or (frei[0] if frei and zu_melden(sperren.values(), alle) else None)
 
 
 def haelt_an(alle):
     """Pakete, ohne die der Plan nicht zu Ende kommt und die nur die Leitung loesen kann."""
-    return [x[0] for x in alle if x[2] == "klemmt" and (stamm(x[0]) in HART or stamm(x[0]) == "K3")]
+    return [f"{x[0]}:{x[3]}" for x in alle if x[2] == "klemmt" and (stamm(x[0]) in HART or stamm(x[0]) == "K3")]   # mit Versuch: klemmt es spaeter wieder, zaehlt es neu
+
+
+def zu_melden(sperren, alle):
+    return set(haelt_an(alle)) - {p for x in sperren for p in x.get("klemmt_gemeldet", [])}
+
+
+def bericht_da(alle):
+    """K3 samt abgetrennten Teilen fertig."""
+    return all(y[2] == "fertig" for y in alle if stamm(y[0]) == "K3")
 
 
 def darf_melden(sperren, alle, jetzt):
     """Eine Nachricht am Tag; klemmt etwas neu, das den Plan anhaelt, sofort und je Paket einmal."""
-    bekannt = {p for x in sperren for p in x.get("klemmt_gemeldet", [])}
     alt = [dt.datetime.fromisoformat(x["letzte_meldung"]) for x in sperren if x.get("letzte_meldung")]
-    return bool(set(haelt_an(alle)) - bekannt) or not alt or jetzt - max(alt) >= dt.timedelta(hours=23)
+    return bool(zu_melden(sperren, alle)) or not alt or jetzt - max(alt) >= dt.timedelta(hours=23)
 
 
 def probe():
@@ -134,7 +145,7 @@ def probe():
         if spur_fuer(sperren, li, j) != soll:
             falsch.append(f"Spur {soll}")
     kl, neu = [["I13", "", "klemmt", "1", "", ""]], {"letzte_meldung": (j - dt.timedelta(hours=1)).isoformat()}
-    if [darf_melden([neu], kl, j), darf_melden([{**neu, "klemmt_gemeldet": ["I13"]}], kl, j), darf_melden([neu], [], j)] != [True, False, False]:
+    if [darf_melden([neu], kl, j), darf_melden([{**neu, "klemmt_gemeldet": ["I13:1"]}], kl, j), darf_melden([neu], [], j)] != [True, False, False]:
         falsch.append("Meldung bei klemmt")
     li["B"][1][3] = str(VERSUCHE)
     if spur_fuer({"A": sp(1, True), "B": {}, "C": sp(1, True)}, li, j) != "B":
@@ -163,10 +174,10 @@ def abschluss(spur, paket, status, text):
         z.insert(z.index(x) + 1, [neu, x[1], "offen", "0", text, "-"])
     else:
         x[2], x[5] = status, text
-        if paket == "K3" and status == "fertig":
-            open(pfad("SCHLUSS"), "w", encoding="utf-8").close()
     setze(spur, z)
     alle = alle_pakete()
+    if stamm(paket) == "K3" and bericht_da(alle):
+        open(pfad("SCHLUSS"), "w", encoding="utf-8").close()
     print(f"{sum(y[2] == 'fertig' for y in alle)}/{len(alle)} fertig")
     return 0
 
@@ -234,7 +245,7 @@ def main(a):
             if hart:
                 print("KLEMMT: " + ", ".join(hart) + " haelt den Plan an - meldung (Leitung noetig)")
             print("NICHTS FREI in dieser Spur - frei, committen, hoch.sh, Sitzung beenden")
-        elif not any(y[0] == "K3" and y[2] == "fertig" for y in alle):
+        elif not bericht_da(alle):
             print("KLEMMT: K3 ist nicht fertig, kein SCHLUSS - meldung (Leitung noetig), frei, committen, hoch.sh, Sitzung beenden")
         else:
             print("ALLES ERLEDIGT - leere Datei SCHLUSS anlegen, frei, committen, hoch.sh")
