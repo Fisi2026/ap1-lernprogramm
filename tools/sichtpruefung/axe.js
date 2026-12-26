@@ -2,11 +2,13 @@
    Frage: Hat der AUSGELIEFERTE Stand (`v2/` mit den Koepfen aus `_headers`) mehr Verstoesse gegen
    WCAG 2.2 A/AA (axe-core) als am Tag des Einfrierens? Gezaehlt werden betroffene Elemente je
    Regel-ID, summiert ueber alle Ansichten: jeder Bereich aus `kern/route.ts` und je Fragetyp eine
-   feste Frage aus `ids.json`, bei 1280 und 390 px. Die Grenzen (`axe_grenzen.json`) duerfen nur sinken.
+   feste Frage aus `ids.json`, unbeantwortet und nach „Aufgeben“ (W6, 26.12.2026), bei 1280 und 390 px. Die Grenzen (`axe_grenzen.json`) duerfen nur sinken.
    ⛔ Zufall und Uhr sind festgesetzt – eine Pruefung, die wuerfelt, ist keine Pruefung (regeln/messen.md).
    ⛔ Jeder Lauf prueft sich zuerst selbst an einer Probeseite mit bekanntem Verstoss.
    Aufruf: node tools/sichtpruefung/axe.js [--probe | --einfrieren]   (PW_KANAL wie rauch.js)
-   Gegenprobe an der App: AXE_SABOTAGE=1 haengt auf `#start` ein Bild ohne alt ein -> muss ROT sein.
+   Gegenprobe an der App: AXE_SABOTAGE=1 haengt auf `#start` ein Bild ohne alt ein -> muss ROT sein;
+   AXE_SABOTAGE=danach nur in die Ansichten nach „Aufgeben“ -> ebenso ROT.
+   Kennt der Pool einen Fragetyp, der hier keine Beispielfrage hat, ist der Lauf STUMM.
    Rueckgabewert: 0 gruen · 1 Zahl gestiegen · 2 STUMM (Werkzeug fehlt, Ansicht nicht gezeichnet,
    Selbsttest faellt, Grenzdatei fehlt). STUMM ist nie gruen. */
 const fs = require("fs"), os = require("os"), path = require("path");
@@ -43,12 +45,21 @@ function werkzeuge() {
   return { chromium, quelle: /** @type {string} */ (axe.source), version: /** @type {string} */ (axe.version) };
 }
 
+/** Fragetypen des Pools ohne Beispielfrage – bis W6 fehlten sieben von 28, ohne dass es auffiel.
+    @param {string[]} gemessen @param {string[]} imPool */
+function fehlendeTypen(gemessen, imPool) {
+  return [...new Set(imPool)].filter((t) => !gemessen.includes(t)).sort();
+}
+
 /** @returns {{ name: string, hash: string, kennung: string }[]} */
 function ansichten() {
   const t = fs.readFileSync(path.join(WURZEL, "neu/src/kern/route.ts"), "utf8");
   const bereiche = t.split("export const BEREICHE = [")[1].split("]")[0]
     .split(",").map((s) => s.trim().replace(/"/g, "")).filter((s) => s && s !== "frage");
   const ids = { ...JSON.parse(fs.readFileSync(path.join(__dirname, "ids.json"), "utf8")), ...ZUSATZFRAGEN };
+  const { fragen } = require(path.join(WURZEL, "tools/pool_laden.js")).laden();
+  const ohne = fehlendeTypen(Object.keys(ids), fragen.map((/** @type {{ typ: string }} */ f) => f.typ));
+  if (ohne.length) throw new Error("Fragetyp ohne Beispielfrage in ids.json: " + ohne.join(", "));
   return [
     ...bereiche.map((b) => ({ name: b, hash: b, kennung: "" })),
     ...UNTERSEITEN.map((u) => ({ name: u, hash: u, kennung: "" })),
@@ -128,6 +139,8 @@ async function selbsttest(b, quelle) {
   }
   const v = vergleiche({ a: 2, b: 1 }, { a: 3, c: 1 });
   if (v.gestiegen.join() !== "a 2 -> 3,c 0 -> 1" || v.gesunken.join() !== "b 1 -> 0") fehler.push("Ratsche vergleicht falsch: " + JSON.stringify(v));
+  const ohne = fehlendeTypen(["mc", "bild", "fallteil"], ["mc", "code", "bild", "code"]).join();
+  if (ohne !== "code") fehler.push(`Typenvergleich: erwartet code, gemessen ${ohne}`);
   return fehler;
 }
 
@@ -155,7 +168,27 @@ async function warteAufSchirm(p, a, meldungen) {
   throw new Error(`Ansicht ${a.name} nicht gezeichnet: „${vorher.slice(0, 120)}" · ${seite} · ${meldungen.slice(0, 3).join(" | ")}`);
 }
 
-/** Eine Ansicht in einem frischen Kontext (kein geteilter Lernstand, kein „Zuschauer").
+/** @param {import("playwright-core").Page} p @param {string} quelle @param {string} wo */
+async function gepruefterLauf(p, quelle, wo) {
+  const r = await axeLauf(p, quelle);
+  if (r.bestanden < 5) throw new Error(`Ansicht ${wo}: axe hat nur ${r.bestanden} Regeln bestanden – nicht wirklich geprueft`);
+  return { ...r, wo };
+}
+
+/** Drueckt „Aufgeben“ und wartet auf Loesung und Erklaerung. Bleibt der Knopf stehen, ist nichts passiert: STUMM.
+    @param {import("playwright-core").Page} p @param {{ name: string, kennung: string }} a @param {string[]} meldungen */
+async function gibAuf(p, a, meldungen) {
+  const knopf = p.getByRole("button", { name: "Aufgeben", exact: true });
+  await knopf.click({ timeout: WARTEN_MS });
+  await knopf.waitFor({ state: "detached", timeout: WARTEN_MS });
+  await warteAufSchirm(p, a, meldungen);
+  if (process.env.AXE_SABOTAGE === "danach") {
+    await p.evaluate(() => document.querySelector("main")?.appendChild(document.createElement("img")));
+  }
+}
+
+/** Eine Ansicht in einem frischen Kontext (kein geteilter Lernstand, kein „Zuschauer"); eine Frage zaehlt
+    doppelt, unbeantwortet und nach „Aufgeben“.
     @param {import("playwright-core").Browser} b @param {string} quelle
     @param {{ name: string, hash: string, kennung: string }} a @param {number} breite */
 async function eineAnsicht(b, quelle, a, breite) {
@@ -176,12 +209,15 @@ async function eineAnsicht(b, quelle, a, breite) {
     const fehler = await (await pool).finished();
     if (fehler) throw new Error(`Ansicht ${a.name}: Pool-Chunk nicht geladen – ${fehler.message}`);
     await warteAufSchirm(p, a, meldungen);
-    if (process.env.AXE_SABOTAGE && a.name === "start") {
+    if (process.env.AXE_SABOTAGE === "1" && a.name === "start") {
       await p.evaluate(() => document.querySelector("main")?.appendChild(document.createElement("img")));
     }
-    const r = await axeLauf(p, quelle);
-    if (r.bestanden < 5) throw new Error(`Ansicht ${a.name}: axe hat nur ${r.bestanden} Regeln bestanden – nicht wirklich geprueft`);
-    return { ...r, wo: `${a.name}@${breite}` };
+    const ergebnisse = [await gepruefterLauf(p, quelle, `${a.name}@${breite}`)];
+    if (a.kennung) {
+      await gibAuf(p, a, meldungen);
+      ergebnisse.push(await gepruefterLauf(p, quelle, `${a.name}:danach@${breite}`));
+    }
+    return ergebnisse;
   } finally {
     await ctx.close();
   }
@@ -202,12 +238,13 @@ async function messe(b, quelle) {
   /** @type {Record<string, Befund>} */
   const summe = {};
   let elemente = 0;
-  for (const r of ergebnisse) {   /* feste Reihenfolge, damit das Beispiel nicht wandert */
+  for (const r of ergebnisse.flat()) {   /* feste Reihenfolge, damit das Beispiel nicht wandert */
     addiere(summe, r, r.wo);
     elemente += r.elemente;
   }
-  console.log(`${ergebnisse.length} Ansichten, ${elemente} bestandene Element-Pruefungen`);
-  return { summe, gemessen: ergebnisse.length };
+  const gemessen = ergebnisse.flat().length;
+  console.log(`${gemessen} Ansichten, ${elemente} bestandene Element-Pruefungen`);
+  return { summe, gemessen };
 }
 
 /** @param {{ summe: Record<string, Befund>, gemessen: number }} m @param {boolean} einfrieren @returns {number} Rueckgabewert */
@@ -247,7 +284,7 @@ function urteile({ summe, gemessen }, einfrieren) {
     b = await chromium.launch({ channel: process.env.PW_KANAL || "msedge", headless: true });
     const fehler = await selbsttest(b, quelle);
     if (fehler.length) throw new Error("Selbsttest faellt: " + fehler.join(" | "));
-    console.log(`axe-core ${version} · Selbsttest ok (6 Probeseiten + Ratschenvergleich)`);
+    console.log(`axe-core ${version} · Selbsttest ok (6 Probeseiten + Ratschen- und Typenvergleich)`);
     if (nurProbe) code = 0;
     else {
       if (!fs.existsSync(path.join(WURZEL, "v2/index.html"))) throw new Error("v2/index.html fehlt");
