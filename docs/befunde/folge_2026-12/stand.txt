@@ -17,9 +17,10 @@ I13	Inhalt	offen	0	ER-Modell wieder AP1: 13 Fragen umstellen, Kurs, Übersicht, 
 I14	Inhalt	offen	0	8 neue AP1-Fragen: 4 ER-Modell, 4 Prozessanalyse mit einfachem BPMN	-
 I15	Inhalt	offen	0	8 neue AP1-Fragen: 3 Monitore und Anschlüsse, 5 kleine Themen (Rollout, Datentypen, QR-Code, Webseiten)	-
 I16	Fragenpruefung	offen	0	Volle Prüfung wie in der großen Prüfung (AUFTRAG.md Abschnitt 4), 18 neue Fragen: 16 aus I14 und I15, dazu M04-135 und M04-136	-
-I17	Fragenpruefung	offen	0	Volle Prüfung (AUFTRAG.md Abschnitt 4), 17 umgebaute: M04-106, M06-543, M03-843, M08-610, M01-115, FALL-03a, FALL-05c, FALL-08d, FALL-09c, M07-304, M08-613, M03-619, M01-774, M03-111, M06-107, M04-734 und die 13 ER-Fragen aus I13 (dort Stufe 1, 7, 8, 9)	-
+I17	Fragenpruefung	offen	0	Volle Prüfung (AUFTRAG.md Abschnitt 4), 16 umgebaute: M04-106, M06-543, M03-843, M08-610, M01-115, FALL-03a, FALL-05c, FALL-08d, FALL-09c, M07-304, M08-613, M03-619, M01-774, M03-111, M06-107, M04-734 und die 13 ER-Fragen aus I13 (dort Stufe 1, 7, 8, 9)	-
 P1	Aufraeumen	offen	0	Nr. 15: 24 Fragendateien auf 8 zusammenlegen nach PLAN_POOL_ORDNUNG.md; vorher und nachher alle Fragen gleich	-
-Z1	Zweitpruefung	offen	0	Jede in I1 bis I15 geaenderte oder neue Frage blind loesen lassen, dann vergleichen (Liste: aenderungen.txt)	-
+Z1	Zweitpruefung	offen	0	Jede in I1 bis I17 geaenderte oder neue Frage blind loesen lassen, dann vergleichen (Liste: aenderungen.txt); dazu 10 Fragen, die nach ihrer letzten Pruefung noch geaendert wurden (AUFTRAG.md Abschnitt 5)	-
 Z7	Endpruefung	offen	0	Bewertung aller Aufgaben samt den neuen, v2.15.0 gegen Zweig: Musterloesung, leer, ein Fehler; jede Abweichung einem Entscheid zuordnen	-
+Z8	Restfehler	offen	0	Restfehler messen, Drittel 1 von 3: 100 Zufallsfragen und 12 eingebaute Fehler, geprüft vom stärksten Modell (AUFTRAG.md Abschnitt 5)	-
 W1	Aufraeumen	fertig	1	Nr. 15: 51 Dateien aus funde/WK2.md loeschen, dazu schnappschuss.js und dom_referenz.json (E043 aufgehoben, Entscheid nachtragen), 3 Plaene ins Archiv	53 Dateien geloescht, 3 Plaene im Archiv, E099 ersetzt E043; Suiten und vitest (5188) gruen, Pruefung wie vorher
 W2	Aufraeumen	fertig	1	Nr. 15: 21 veraltete Stellen aus funde/R3.md berichtigen; Nr. 5, 10, 11 nur vorbereiten (Plugin-Version), Nr. 9 nach offen.md	17 von 21 Stellen berichtigt oder schon erledigt, 3 Skill-Texte fuer die naechste Plugin-Version vorbereitet, 1 in offen.md; Pruefung gruen

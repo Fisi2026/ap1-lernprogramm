@@ -14,5 +14,6 @@ K4	Kontrolle	offen	0	Vor der Endpruefung: fuer_c.md ganz abarbeiten (auch I13 bi
 Z2	Zweitpruefung	offen	0	Zwei frische Pruefer lesen den ganzen geaenderten Code, ohne die Berichte zu kennen	-
 Z4	Endpruefung	offen	0	Alt gegen neu (v2.15.0 gegen Zweig), Lernstand in beide Richtungen	-
 Z6	Endpruefung	offen	0	Stolperfaelle: Update mitten in der Pruefung, voller Speicher, Tageswechsel, Melden eines Falls und Loeschen der Kennung am lokalen Server	-
+Z10	Restfehler	offen	0	Restfehler messen, Drittel 3 von 3 (wie Z8), danach die Auswertung über alle drei; wer zuletzt fertig wird, schreibt sie	-
 K2	Kontrolle	offen	0	Funde aus Z1 bis Z4 einarbeiten, voller check.sh mit CI=true samt Bau v2/	-
 K3	Kontrolle	offen	0	Letzter voller check.sh auf dem Endstand, BERICHT.md und CHANGELOG-Entwurf fuer die Leitung	-

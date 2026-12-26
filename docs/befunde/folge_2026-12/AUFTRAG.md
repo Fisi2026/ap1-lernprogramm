@@ -32,15 +32,16 @@ Den genauen Wortlaut der Einzelzeilen findest du in `$P/offen.md` (die Zeilennum
 - **ER-Modell ist AP1-Stoff** (Fund des Nutzers): Der Katalog nennt unter Teil 1 „Relationale Datenbanken: einfache ER-Modelle“ (`docs/befunde/QUALITAET_M04.md`, T1-04.08). Nur SQL steht allein in Teil 2. ERM kam im Herbst 2025, Frühjahr 2026 und Herbst 2026 dran. Die Einordnung vom 17.12. (BUILD_LOG 426) war hier falsch, bei RAID und Topologien bleibt sie.
 - **16 neue Fragen** (I14, I15), Themenwahl nach den Stichworten auf https://it-berufe-podcast.de/vorbereitung-auf-die-ihk-abschlusspruefung-der-it-berufe/themen-der-schriftlichen-ihk-pruefungen-der-it-berufe/
 - **USV-Text** wie beim Netzteil (N4), **§ 19 BBiG** in M08-610 (Wortlaut gelesen: Fortzahlung der Vergütung für die Freistellung nach § 15).
+- **Simulation und Gewichtung:** Schreibtischtest-Tabellen aufnehmen (N5); Gewichtung an die letzten Termine anpassen (N6). Übungsprüfungen 1 bis 3 **nicht** ändern, auch keine ER-Aufgabe hinein. Restfehler an 300 Zufallsfragen messen (Z8 bis Z10).
 - **Konten:** web.de arbeitet ab Sonntag, 27.12.2026, mit.
 
 ### Phasen
 | Phase | Pakete | Was |
 |---|---|---|
-| 1 Bauen | I10 bis I17, N1 bis N4 | die letzten Inhalte und Verbesserungen; daneben schon W1, W2, W3 |
+| 1 Bauen | I10 bis I17, N1 bis N6 | die letzten Inhalte und Verbesserungen; daneben schon W1, W2, W3 |
 | 2 Kontrolle | K1 | alles aus Phase 1 zusammen grün, `v2/` gebaut |
 | 3 Aufräumen | W4, W6, W7, dann P1 allein, dann W5 und K4 | Updates, Barrierefreiheit, Fragendateien auf 8, CI |
-| 4 Endprüfung | Z1 bis Z7 | auf dem endgültigen Stand: Fragen blind, Code, Durchspielen, alt gegen neu |
+| 4 Endprüfung | Z1 bis Z10 | auf dem endgültigen Stand: Fragen blind, Code, Durchspielen, alt gegen neu |
 | 5 Abschluss | K2, K3 | Funde beheben, letzter voller Lauf, Bericht; danach entscheidet der Nutzer |
 
 ## 2. Ablauf eines Laufs
@@ -116,3 +117,18 @@ I16 macht nicht der Lauf, der die Fragen geschrieben hat (Kennung in den Commits
 - `funde/I16.md` und `funde/I17.md` enthalten eine Tabelle: jede ID eine Zeile, jede Stufe eine Spalte mit „ok“, „Fund, behoben“ oder „entfällt“ mit Grund. Eine leere Zelle heißt: Paket nicht fertig.
 - Eine Frage, die eine Stufe nicht besteht und sich nicht sauber berichtigen lässt, kommt nicht in die Fassung: aus dem Pool nehmen, Zeile in `offen.md`.
 - Jede Änderung nach dieser Prüfung beginnt für die Frage wieder bei Stufe 1. **K4** prüft, dass beide Tabellen vollständig sind; **Z1** löst alle noch einmal blind, **Z7** vergleicht ihre Bewertung.
+
+## 5. Was der großen Prüfung fehlte (N5, N6, Z8 bis Z10; Nutzer 26.12.2026)
+- **N5:** 24 Fragen des Typs `trace`, davon 21 echte Schreibtischtests. Die Simulation zog nie eine (1.000 Prüfungen: 0 %); laut `simtypen.ts` war der Typ nie gemessen, ein Entscheid dagegen steht dort nicht. Der Schreibtischtest kam in allen fünf Terminen von Herbst 2024 bis Herbst 2026 vor.
+  Zuerst messen, je Frage: Musterlösung = voll, leer = 0, ein Fehler = weniger als voll, Folgefehler nur einmal (S3, I9, I10), überall dieselbe Zahl bringt keine Punkte. Dann `SIM_ZUSATZ` ergänzen, Test zuerst rot. Ziel: im Schnitt rund einer je Prüfung, nie mehr als zwei. Bedienung und Auswertung bei 390 und 1280 px und mit Tastatur ansehen, Richtzeit prüfen. `struktogramm` und SQL bleiben draußen.
+- **N6:** `THEMA_RELEVANZ` und `wichtigkeit.ap1` lesen und feststellen, welches von beiden Simulation, Üben und Bereitschaft wirklich steuert. Dann je Thema zählen, in wie vielen der fünf Termine Herbst 2024 bis Herbst 2026 es vorkam (Stichworte auf der Podcast-Seite, Adresse in Abschnitt 1; Termin und Zahl nennen, keine Aufgabentexte). Die Seite zählt Stichworte, keine Punkte.
+  Regel, vorher festgelegt: vier oder fünf Termine = 3, zwei oder drei = mindestens 2, seltener = Wert bleibt. Es wird nur erhöht, nie gesenkt; das AP1-Urteil je Frage bleibt. Sicher betroffen: „ER-Modell & Datenbanken“ (heute 1, vier Termine), „UML & Schreibtischtest“ (heute 2, fünf Termine), „Subnetting“ (heute 1, zwei Termine). Lässt sich ein Stichwort keinem Thema zuordnen, in `funde/N6.md` nennen.
+  Messen vorher und nachher mit `$P/mess_ziehung.mjs`: Kein Thema fällt weg, ER kommt mindestens in jeder dritten Prüfung vor. Die Punkte je Aufgabe (20 bis 30) bleiben. Prüfen, ob sich Bereitschaft und Schätzung alter Lernstände verschieben; wie stark, in den Bericht.
+- **Z1 zusätzlich:** M02-012, M03-116, M06-997, M01-487, M06-075, M07-716, M01-007, M04-731, M03-849, M01-902. Sie wurden in der großen Prüfung nach ihrem letzten Blindlösen noch geändert.
+- **Z3 zusätzlich** (in EP1 und EP2 nicht gemessen): Filter beim Üben einzeln und kombiniert, am PC und bei 390 px; richtige Eingaben im Netzplan- und Gantt-Training bei 390 px; Hinweistexte im Rechen-Generator, die noch eine „Klausur K3“ nennen (`generatoren.ts`), als Fund aufnehmen.
+- **Z7 zusätzlich:** `node $D/mess_zufallsaufgaben.mjs`. Am 26.12. auf dem Stand vor N4 ohne Abweichung (30.000 Aufgaben).
+- **Z8, Z9, Z10:** Gelöst haben bisher fast nur Sonnet-Prüfer. Hier prüft das stärkste Modell (`model: "opus"`), je Subagent höchstens 14 Fragen.
+  Ziehung vorab mit festem Startwert über alle Fragen und Fall-Teile, nach Typ geschichtet, 300 ohne Doppelte, je Paket 100; das erste Paket legt die Liste an und committet sie als `restfehler.json`. Dazu je Paket 12 Fragen von außerhalb der Liste, in die ein eigener Subagent je einen Fachfehler einbaut (falsche Lösung, zweite vertretbare Antwort, falsche Erklärung, Bewertung lehnt Richtiges ab).
+  Die veränderten Fragen stehen **nur** in einer Kopie außerhalb des Repos, nie im Pool und nie in einem Commit. Die Prüfer wissen, dass Fehler eingebaut sein können, aber nicht wie viele. Erst blind lösen, dann mit Lösung, Erklärung, Tipp und Punkteliste vergleichen (`$P/d3/pruefauftrag.md`).
+  Jeden echten Fund prüft ein zweiter Subagent nach. Auswertung in `funde/Z10.md`: gefundene von 36 eingebauten Fehlern, echte Mängel in 300 nach Schwere (falsche Lösung, zweite Lösung, Bewertung, Text), Hochrechnung auf den Bestand mit Spanne. Ist auch nur **eine Lösung falsch**, steht das ganz oben im Bericht.
+  Funde nach `fuer_c.md`, K2 behebt sie; danach die geänderten Fragen noch einmal blind lösen.

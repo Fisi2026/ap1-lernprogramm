@@ -9,8 +9,11 @@ U4	App	fertig	1	Wie sicher bist du? (funktionen.md V1-4), abschaltbar, als Versu
 N2	App	fertig	1	Fallaufgaben: Melden, Stern und Notiz; „Üben“ nach der Prüfung springt direkt in den Fall	Stern, Notiz und Melden an jedem Fall-Teil, auch unter Markierte Fragen; Üben nach der Prüfung öffnet den Fall; Kennungen für den Server vorbereitet (1749); 6 neue Tests, vitest grün bis auf Bekanntes für K1
 N3	App	fertig	1	Rechen-Generator, Netzteil: „20 % Reserve auf die Summe“, Erklärung und Test nachziehen	Reserve auf die Summe in Frage und Rechenweg, 2 Tests nachgezogen, blind richtig geloest; vitest gruen bis auf Bekanntes fuer K1
 N4	App	fertig	1	Rechen-Generator, USV-Aufgabe: ebenfalls „20 % Reserve auf die Summe“, Ergebnis unverändert	Reserve auf die Summe in Frage und Rechenweg, 3 Tests nachgezogen, blind richtig geloest; voller vitest-Lauf gruen (5188)
+N5	App	offen	0	Simulation: Schreibtischtest-Tabellen (Typ trace) aufnehmen, vorher Bewertung messen (AUFTRAG.md Abschnitt 5)	-
+N6	App	offen	0	Themen-Gewichtung an die letzten fünf AP1-Termine anpassen, vorher und nachher messen (AUFTRAG.md Abschnitt 5)	-
 W3	Aufraeumen	fertig	1	Nr. 15: Probe-Sammlung nach PLAN_PROBE_SAMMLUNG.md, nur die ersten 5 Faelle, Verbrauch messen	Fuenf Faelle gebaut, Selbsttest 15/15, erster Lauf 5 von 5 richtig, rund 2 Punkte des 5-Stunden-Limits; Plan Abschnitt 7
 W6	Aufraeumen	offen	1	Nr. 15: axe-Lauf fuer alle 28 Fragetypen, auch nach Aufgeben (Zeile 146)	-
 W7	Aufraeumen	offen	0	CodeQL-Meldungen in 4 Testdateien und falsch_probe.js bereinigen (AUFTRAG.md Abschnitt 5)	-
 Z3	Endpruefung	offen	0	Alles Neue am PC und bei 390 px durchspielen, leerer Lernstand und ueber 30 Antworten	-
 Z5	Endpruefung	offen	0	Firefox und WebKit: alle Neuerungen und je zwei Fragen aller 28 Typen, 1280 und 390 px (Weg wie X13)	-
+Z9	Restfehler	offen	0	Restfehler messen, Drittel 2 von 3 (wie Z8)	-
