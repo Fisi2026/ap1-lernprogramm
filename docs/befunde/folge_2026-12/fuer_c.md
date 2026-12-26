@@ -24,3 +24,4 @@
 - I6b (Leitung, 26.12.): § 24 FIAusbV ist gelesen und bestätigt (`quellen.md`, Nachtrag). Den Satz aus `offen.md` („Teil 1 musst du nicht einzeln bestehen …“) in die Auswertung der Simulation und auf die Kurzseite Prüfungstag eintragen, Änderung in `aenderungen.txt`, Kurzseiten neu erzeugen, `v2/` bauen. Nutzer-Freigabe Nr. 7. Damit ist I6b erledigt.
 - I10: 21 Schreibtischtests mit neuem Feld `folgeformeln`, `v2/` bauen.
 - I9, I10: `schema.deckung.test.ts` meldet vier weitere Fassungen derselben Regel, in `NUR_KERN` ergänzen: `kalkulation.zeilen:liste | folgeformeln (…)` mit „zNsN: Formel ergibt N, nicht N“, „zNsN: Formel ergibt N, nicht N,N“ und „zNsN: Formel: unbekannte Variable “ (Leerzeichen am Ende), `trace.zeilen:liste | folgeformeln (…)` mit „zNsN: Formel ergibt N, nicht N.N“. Genauer Wortlaut mit `DECKUNG_AUSGABE=<datei>`. Die drei zu `kalkulation` kommen aus I9.
+- I11: M04-734 und Kurzseite Prüfungstag geändert, `v2/` bauen.

@@ -2,6 +2,8 @@
 
 Diese Seite hilft dir, dein Wissen in Punkte zu verwandeln. Sie gilt für die AP1 „Einrichten eines IT-gestützten Arbeitsplatzes“: **90 Minuten, 4 Aufgaben mit je 20 bis 30 Punkten, zusammen 100 Punkte.**
 
+**Bestehen:** Teil 1 musst du nicht einzeln bestehen. Er zählt zu 20 % im Gesamtergebnis, und das muss mindestens ausreichend sein.
+
 ## 1. Aufgabenwörter: Was wird verlangt?
 
 Das Verb in der Aufgabe sagt dir, wie ausführlich du antworten sollst. Unterstreiche es zuerst, dann die verlangte Anzahl („**zwei** Vorteile“).
@@ -105,6 +107,7 @@ Rechne mit **0,8 Minuten je Punkt**. Dann bleiben 10 Minuten zum Lesen und Prüf
 ## Quellen
 
 - Dauer, Zahl der Aufgaben und Punkte: IHK-Prüfungskatalog Fachinformatiker/-in Systemintegration, 2. Auflage 2024.
+- Gewicht von Teil 1 und Bestehen: [§ 24 FIAusbV](https://www.gesetze-im-internet.de/fiausbv/__24.html).
 - Nennen, beschreiben, erläutern, erklären, vergleichen, beurteilen, berechnen: DIHK-Bildungs-GmbH, [Schnellübersicht Operatoren](https://www.dihk-bildungs-gmbh.de/resource/blob/176624/5a7122eb41a759a2bd412d995aa4461f/schnelluebersicht-data.pdf). Die übrigen Aufgabenwörter sind nach dem üblichen Sprachgebrauch erklärt.
 - Nur die ersten Nennungen zählen: AkA, [Hinweise für Teilnehmer, Winter 2026/27](https://www.ihk-aka.de/fileadmin/AkA/Hinweise/hinweise_ap.pdf). Sie sind für kaufmännische Berufe geschrieben.
 - Teilpunkte, Folgefehler, andere Lösungswege: IHK, [Leitlinien zur Korrektur, 2022](https://ihk.de/blueprint/servlet/resource/blob/6370510/2c5993564d1e6a95ef4db76e52d578a2/03-2-leitlinien-zur-korrektur-19-05-2022neu2-data.pdf). Eigene Korrekturregeln nur für die AP1 haben wir nicht gefunden. Dass die allgemeinen Regeln auch dort gelten, ist angenommen.
