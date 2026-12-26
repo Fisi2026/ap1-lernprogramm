@@ -10,7 +10,7 @@ N2	App	fertig	1	Fallaufgaben: Melden, Stern und Notiz; „Üben“ nach der Prü
 N3	App	fertig	1	Rechen-Generator, Netzteil: „20 % Reserve auf die Summe“, Erklärung und Test nachziehen	Reserve auf die Summe in Frage und Rechenweg, 2 Tests nachgezogen, blind richtig geloest; vitest gruen bis auf Bekanntes fuer K1
 N4	App	fertig	1	Rechen-Generator, USV-Aufgabe: ebenfalls „20 % Reserve auf die Summe“, Ergebnis unverändert	Reserve auf die Summe in Frage und Rechenweg, 3 Tests nachgezogen, blind richtig geloest; voller vitest-Lauf gruen (5188)
 W3	Aufraeumen	fertig	1	Nr. 15: Probe-Sammlung nach PLAN_PROBE_SAMMLUNG.md, nur die ersten 5 Faelle, Verbrauch messen	Fuenf Faelle gebaut, Selbsttest 15/15, erster Lauf 5 von 5 richtig, rund 2 Punkte des 5-Stunden-Limits; Plan Abschnitt 7
-W6	Aufraeumen	offen	0	Nr. 15: axe-Lauf fuer alle 28 Fragetypen, auch nach Aufgeben (Zeile 146)	-
+W6	Aufraeumen	offen	1	Nr. 15: axe-Lauf fuer alle 28 Fragetypen, auch nach Aufgeben (Zeile 146)	-
 W7	Aufraeumen	offen	0	CodeQL-Meldungen in 4 Testdateien und falsch_probe.js bereinigen (AUFTRAG.md Abschnitt 5)	-
 Z3	Endpruefung	offen	0	Alles Neue am PC und bei 390 px durchspielen, leerer Lernstand und ueber 30 Antworten	-
 Z5	Endpruefung	offen	0	Firefox und WebKit: alle Neuerungen und je zwei Fragen aller 28 Typen, 1280 und 390 px (Weg wie X13)	-
