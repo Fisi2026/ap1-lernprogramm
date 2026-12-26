@@ -39,10 +39,10 @@ describe("simSchritt", () => {
   });
 
   it("antwort, sprung und marke wirken nur im Lauf – die Marke kippt an der gezeigten Frage", () => {
-    const ohne = fahre({ art: "antwort", i: 0, antwort: 1 }, { art: "marke" }, { art: "sprung", i: 2 });
+    const ohne = fahre({ art: "antwort", i: 0, antwort: 1 }, { art: "marke" }, { art: "sprung", i: 2, jetzt: 0 });
     expect(ohne).toEqual(simStart(stand()));
     const z = fahre({ art: "gestartet", lauf: LAUF }, { art: "antwort", i: 1, antwort: "b" },
-      { art: "sprung", i: 2 }, { art: "marke" }, { art: "marke" }, { art: "sprung", i: 1 }, { art: "marke" });
+      { art: "sprung", i: 2, jetzt: 0 }, { art: "marke" }, { art: "marke" }, { art: "sprung", i: 1, jetzt: 0 }, { art: "marke" });
     expect(z.lauf?.antworten).toEqual({ 1: "b" });
     expect(z.lauf?.markiert).toEqual({ 2: false, 1: true });
     expect(z.lauf?.idx).toBe(1);

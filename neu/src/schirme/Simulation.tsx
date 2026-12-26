@@ -46,13 +46,14 @@ import {
 } from "@/kern/simablauf";
 import { satzLauf, startbareSaetze, type Satzpruefung } from "@/kern/uebungssatz";
 import { liesLetzte, merkeLetzte } from "@/kern/letztepruefung";
+import { zeitBilanz, type Zeitbilanz } from "@/kern/pruefungszeit";
 import type { RundenKarte } from "@/kern/uebungsrunde";
 import { Abgabe, VerwerfenFrage } from "./Abgabe";
 import { nachAbgabe } from "./nachAbgabe";
 import { Nacharbeit, Nacharbeitsrunde, type GeheZu } from "./Nacharbeit";
 import { einmal } from "./einmal";
 import { fokusAufTitel, fokussiere } from "./useFokus";
-import { uhrzeit } from "./uhrzeit";
+import { minutenText, uhrzeit } from "./uhrzeit";
 import { punkteText } from "@/lib/punktetext";
 import { neuerMischer, type Mischer } from "@/kern/anzeige";
 import { beantwortet, hatEtwasEingetragen, liesAbgelaufen, liesAuswertung, liesLauf, merkeAuswertung, merkeLauf, vergissLauf } from "@/kern/simmerker";
@@ -196,7 +197,7 @@ export function Simulation({ lernstand, pool, geheZu = nirgends }: {
         restSek={restSek}
         ariaAltTexte={stand.ariaAltTexte}
         aufAntwort={(i, a) => schritt({ art: "antwort", i, antwort: a })}
-        aufSprung={(i) => schritt({ art: "sprung", i })}
+        aufSprung={(i) => schritt({ art: "sprung", i, jetzt: Date.now() })}
         aufMarke={() => schritt({ art: "marke" })}
         aufAbgabe={() => abgeben(lauf, false)}
       />
@@ -658,7 +659,6 @@ function Auswertungsschirm({ a, zeitUm, ariaAltTexte, aufNeu, aufSelbst, aufBest
   a: Auswertung; zeitUm: boolean; ariaAltTexte: boolean; aufNeu: () => void; aufSelbst: (i: number, w: SelbstWert) => void;
   aufBestaetigt: (i: number, antwort: unknown) => void;
 }) {
-  const je = jeAufgabe(a.fragen, a.teil, a.punkte);
   const wartend = offeneFragen(a.fragen, a.selbst, a.antworten);
   const offen = wartend.length;
   const zuBestaetigen = wartend.filter((i) => bestaetigbar(a.fragen[i])).length;
@@ -697,7 +697,7 @@ function Auswertungsschirm({ a, zeitUm, ariaAltTexte, aufNeu, aufSelbst, aufBest
 
         {nacharbeit}
 
-        <JeAufgabe je={je} />
+        <JeAufgabe a={a} />
 
         <FragenUeberblick a={a} ariaAltTexte={ariaAltTexte} aufSelbst={aufSelbst} aufBestaetigt={aufBestaetigt} />
 
@@ -726,7 +726,9 @@ export function Kennzahlen({ erg, vorlaeufig }: { erg: Auswertung["erg"]; vorlae
   );
 }
 
-export function JeAufgabe({ je }: { je: ReturnType<typeof jeAufgabe> }) {
+export function JeAufgabe({ a }: { a: Auswertung }) {
+  const je = jeAufgabe(a.fragen, a.teil, a.punkte);
+  const zeit = zeitBilanz(a);
   return (
     <Card className="px-5 py-4">
       <b className="mb-3 block text-xs font-medium tracking-wider text-muted-foreground uppercase">
@@ -740,12 +742,44 @@ export function JeAufgabe({ je }: { je: ReturnType<typeof jeAufgabe> }) {
           <div className="text-[0.8125rem] text-muted-foreground tabular-nums">
             {e.richtig} von {e.gesamt} Fragen voll richtig · {punkteText(e.punkte)} / {punkteText(e.maxPunkte)} Punkte ({e.quote} %)
           </div>
+          <Aufgabenzeit zeit={zeit?.je[e.aufgabe.nr]} />
           <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-muted">
             <div className="h-full rounded-full bg-chart-1" style={{ width: e.quote + "%" }} />
           </div>
         </div>
       ))}
+      {zeit && <Zeitteil a={a} zeit={zeit} />}
     </Card>
+  );
+}
+
+/** U3: gebrauchte Zeit und Richtwert einer Aufgabe; die Punkte stehen in der Zeile darueber. */
+function Aufgabenzeit({ zeit }: { zeit: Zeitbilanz["je"][number] | undefined }) {
+  if (!zeit) return null;
+  return (
+    <div className="text-[0.8125rem] text-muted-foreground tabular-nums">
+      Zeit: {minutenText(zeit.sek / 60)}, Richtwert {minutenText(zeit.richtwertMin)}
+    </div>
+  );
+}
+
+/** U3: die Fragen, an denen man am laengsten sass, und wie gezaehlt wurde. */
+function Zeitteil({ a, zeit }: { a: Auswertung; zeit: Zeitbilanz }) {
+  return (
+    <div className="border-t pt-3 text-[0.8125rem]" data-teil="zeit">
+      {zeit.laengste.length > 0 && (
+        <>
+          <p id="sim-laengste">Fragen, die am längsten gedauert haben</p>
+          <ol className="mt-1 mb-2 flex list-none flex-col gap-1 p-0 tabular-nums" aria-labelledby="sim-laengste">
+            {zeit.laengste.map((z) => <li key={z.i}>Frage {z.i + 1} — {a.fragen[z.i]!.thema}: <b>{uhrzeit(z.sek)}</b> Minuten</li>)}
+          </ol>
+        </>
+      )}
+      <p className="max-w-[80ch] text-muted-foreground">
+        Richtwert: {punkteText(zeit.minutenJePunkt)} Minuten je Punkt, also die Prüfungszeit geteilt durch alle Punkte.
+        Gezählt ist, wie lange eine Frage offen war. Pausen zählen mit.
+      </p>
+    </div>
   );
 }
 

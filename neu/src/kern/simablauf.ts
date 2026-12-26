@@ -20,6 +20,7 @@ import { bauePruefung, bewerte, ergebnis, offeneFragen, vorschlagMinuten, type D
 import { offenNeu, type SelbstWert } from "./teilpunkte";
 import { leseAntwort } from "./neutypen/vertrag.ts";
 import { istObjekt } from "./pruefe.ts";
+import { bucheZeit, zeitenJeFrage, type Zeitmessung } from "./pruefungszeit.ts";
 import { unerreichbar } from "./da.ts";
 
 /** Der laufende Versuch — bewusst nicht im Lernstand. */
@@ -33,6 +34,8 @@ export interface Lauf {
   punkte: number[];
   /** S4: der Name der festen Uebungspruefung, sonst fehlt das Feld. */
   satz?: string;
+  /** U3: wie lange welche Frage offen war; fehlt in einer Kopie von frueher. */
+  zeit?: Zeitmessung;
 }
 
 export interface Auswertung {
@@ -52,6 +55,9 @@ export interface Auswertung {
   antworten: Lauf["antworten"];
   /** S4: was „nicht gewusst“ am Fehler-Deck geaendert hat (Index in `fragen`), damit sich ein Fehlklick zuruecknehmen laesst. */
   deckSpur?: Record<number, DeckSpur>;
+  /** U3: Sekunden je Frage und die Dauer der Pruefung; beide fehlen, wenn nicht gemessen wurde. */
+  zeiten?: number[];
+  dauerMin?: number;
 }
 
 export interface SimZustand {
@@ -71,7 +77,7 @@ export type SimAktion =
   | { art: "gestartet"; lauf: Lauf }
   | { art: "tick"; jetzt: number }
   | { art: "antwort"; i: number; antwort: unknown }
-  | { art: "sprung"; i: number }
+  | { art: "sprung"; i: number; jetzt: number }
   | { art: "marke" }
   | { art: "abgegeben"; auswertung: Auswertung }
   | { art: "selbst"; i: number; wert: SelbstWert; spur?: DeckSpur | undefined }
@@ -90,7 +96,7 @@ export function simSchritt(z: SimZustand, a: SimAktion): SimZustand {
     case "antwort":
       return imLauf(z, (l) => ({ ...l, antworten: { ...l.antworten, [a.i]: a.antwort } }));
     case "sprung":
-      return imLauf(z, (l) => ({ ...l, idx: a.i }));
+      return imLauf(z, (l) => ({ ...bucheZeit(l, a.jetzt), idx: a.i }));
     case "marke":
       return imLauf(z, (l) => ({ ...l, markiert: { ...l.markiert, [l.idx]: !l.markiert[l.idx] } }));
     case "abgegeben":
@@ -133,7 +139,7 @@ export function bereiteLauf(
   if (p.fragen.length < 8) return null;
   const dauer = stand.simDauerMin > 0 ? stand.simDauerMin : vorschlagMinuten(p.fragen);
   return {
-    lauf: { fragen: p.fragen, antworten: {}, markiert: {}, idx: 0, dauerMin: dauer, startTs: jetzt, punkte },
+    lauf: { fragen: p.fragen, antworten: {}, markiert: {}, idx: 0, dauerMin: dauer, startTs: jetzt, punkte, zeit: { seit: jetzt, ms: {} } },
     benutzt: p.benutzt,
     n,
   };
@@ -173,5 +179,6 @@ export function mitBestaetigt(a: Auswertung, i: number, antwort: unknown): Auswe
 export function werteAus(lauf: Lauf, restSek: number): Auswertung {
   const { teil, erg } = werteNeu(lauf, {});
   const zeitSek = Math.max(0, lauf.dauerMin * 60 - Math.max(0, restSek));
-  return { fragen: lauf.fragen, teil, selbst: {}, erg, punkte: lauf.punkte, zeitSek, antworten: lauf.antworten };
+  const zeiten = zeitenJeFrage(lauf, lauf.startTs + zeitSek * 1000);
+  return { fragen: lauf.fragen, teil, selbst: {}, erg, punkte: lauf.punkte, zeitSek, antworten: lauf.antworten, ...(zeiten && { zeiten, dauerMin: lauf.dauerMin }) };
 }

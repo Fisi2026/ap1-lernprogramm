@@ -10,6 +10,7 @@ import { restZeit, type Auswertung, type Lauf } from "./simablauf";
 import type { Mischer } from "./anzeige";
 import { istBestaetigt, type Lernstand } from "./stand";
 import { istSimKarte } from "./simulation";
+import { liesZeit } from "./pruefungszeit.ts";
 import { hatEtwasEingetragen } from "./uebenablauf";
 import { istObjekt, istText, istWahrheit, istZahl, listeVon, tabelleVon } from "./pruefe.ts";
 
@@ -38,10 +39,11 @@ function liesKopie(sp: Ablage | null): Lauf | null {
     const punkte = listeVon(roh.punkte, istZahl);
     const karten = listeVon(roh.fragen, istKarte);   // eine unbrauchbare Karte verwirft den ganzen Lauf
     if (!punkte || !karten || !(roh.idx in karten)) return null;
+    const zeit = liesZeit(roh.zeit);
     return {
       fragen: karten, antworten: { ...roh.antworten }, markiert: tabelleVon(roh.markiert, istWahrheit),
       idx: roh.idx, dauerMin: roh.dauerMin, startTs: roh.startTs, punkte,
-      ...(istText(roh.satz) && { satz: roh.satz }),
+      ...(istText(roh.satz) && { satz: roh.satz }), ...(zeit && { zeit }),
     };
   } catch {
     return null;

@@ -8,7 +8,7 @@ import { MischKontext } from "@/fragetypen/mischung";
 import type { StandHaken } from "@/huelle/useLernstand";
 import { neuerMischer } from "@/kern/anzeige";
 import { liesLetzte } from "@/kern/letztepruefung";
-import { jeAufgabe, offeneFragen } from "@/kern/simulation";
+import { offeneFragen } from "@/kern/simulation";
 import type { RundenKarte } from "@/kern/uebungsrunde";
 import { punkteText } from "@/lib/punktetext";
 import { nachAbgabe } from "./nachAbgabe";
@@ -48,7 +48,7 @@ export function LetztePruefung({ lernstand, geheZu, starteRunde }: {
             </p>
           )}
           <Nacharbeit a={a} stand={stand} geheZu={geheZu} starteRunde={starteRunde} />
-          <JeAufgabe je={jeAufgabe(a.fragen, a.teil, a.punkte)} />
+          <JeAufgabe a={a} />
           <MischKontext.Provider value={mischer}>
             <FragenUeberblick a={a} ariaAltTexte={stand.ariaAltTexte} aufSelbst={bewerteSelbst} aufBestaetigt={bestaetige} />
           </MischKontext.Provider>

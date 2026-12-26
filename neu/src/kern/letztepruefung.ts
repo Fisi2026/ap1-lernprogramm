@@ -6,7 +6,7 @@ import { INHALT, type Lernstand } from "./stand.ts";
 import type { SimKarte } from "@/daten/typen";
 import { aufgabeVon, istFallTeil, istSimKarte, jeAufgabe, wartet, type DeckSpur, type Selbst } from "./simulation.ts";
 import { werteNeu, type Auswertung } from "./simablauf.ts";
-import { istObjekt, istText, istZahl, listeVon, oderNull, tabelleVon } from "./pruefe.ts";
+import { istEndlich, istObjekt, istText, istZahl, listeVon, oderNull, tabelleVon } from "./pruefe.ts";
 import { themaKey } from "./lernen.ts";
 import { kurzZiel } from "./kurzziel.ts";
 
@@ -24,8 +24,8 @@ export function zieheLetzteNach(stand: Lernstand, a: Auswertung): Lernstand {
   return { ...stand, letztePruefung: alsAblage({ ...a, platz: a.platz }) };
 }
 
-const alsAblage = ({ fragen, antworten, selbst, punkte, zeitSek, platz, deckSpur }: Gebucht): Record<string, unknown> =>
-  ({ fragen, antworten, selbst, punkte, zeitSek, platz, ...(deckSpur && { deckSpur }) });
+const alsAblage = ({ fragen, antworten, selbst, punkte, zeitSek, platz, deckSpur, zeiten, dauerMin }: Gebucht): Record<string, unknown> =>
+  ({ fragen, antworten, selbst, punkte, zeitSek, platz, ...(deckSpur && { deckSpur }), ...(zeiten && { zeiten, dauerMin }) });
 
 const istKarte = (f: unknown): f is SimKarte => istObjekt(f) && istText(f.id) && istSimKarte({ ...f, id: f.id });
 
@@ -49,7 +49,9 @@ export function liesLetzte(stand: Pick<Lernstand, "letztePruefung" | "simHistori
   if (!fragen?.length || !punkte || stand.simHistorie[l.platz]?.zeitSek !== l.zeitSek) return null;
   const a = { fragen, antworten: { ...l.antworten }, punkte };
   const selbst = liesSelbst(l.selbst);
-  return { ...a, selbst, zeitSek: l.zeitSek, platz: l.platz, deckSpur: tabelleVon(l.deckSpur, istSpur), ...werteNeu(a, selbst) };
+  const zeiten = listeVon(l.zeiten, istEndlich);
+  const zeit = zeiten?.length === fragen.length && istEndlich(l.dauerMin) ? { zeiten, dauerMin: l.dauerMin } : {};
+  return { ...a, selbst, zeitSek: l.zeitSek, platz: l.platz, deckSpur: tabelleVon(l.deckSpur, istSpur), ...zeit, ...werteNeu(a, selbst) };
 }
 
 /* ---------------------------------------------------------------- Wo die Punkte blieben */
