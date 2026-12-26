@@ -3,7 +3,7 @@
    ⚠️ Pausen zaehlen mit (das Handy liegt zur Seite) – der Schirm sagt das dazu. */
 import { aufgabenPunkte, aufgabeVon } from "./pruefung.ts";
 import { istEndlich, istObjekt, tabelleVon } from "./pruefe.ts";
-import type { Auswertung, Lauf } from "./simablauf.ts";
+import type { SimKarte } from "@/daten/typen";
 
 export interface Zeitmessung {
   /** Seit wann die gezeigte Frage offen ist. */
@@ -12,8 +12,13 @@ export interface Zeitmessung {
   ms: Record<number, number>;
 }
 
+/** Was die Messung vom Lauf braucht (`Lauf` in `simablauf.ts`; ein Import von dort waere ein Kreis). */
+interface Messlauf { fragen: readonly unknown[]; idx: number; dauerMin: number; startTs: number; zeit?: Zeitmessung }
+/** Was die Bilanz von der `Auswertung` braucht. */
+interface Zeitquelle { fragen: SimKarte[]; teil: number[]; punkte: number[]; zeiten?: number[]; dauerMin?: number }
+
 /** Schreibt der gezeigten Frage die Zeit seit dem letzten Wechsel gut. Ein Lauf ohne Messung (Kopie von frueher) bleibt ohne. */
-export function bucheZeit(l: Lauf, jetzt: number): Lauf {
+export function bucheZeit<L extends Messlauf>(l: L, jetzt: number): L {
   if (!l.zeit) return l;
   const { seit, ms } = l.zeit;
   const bis = Math.min(jetzt, l.startTs + l.dauerMin * 60_000);
@@ -21,7 +26,7 @@ export function bucheZeit(l: Lauf, jetzt: number): Lauf {
 }
 
 /** Sekunden je Frage nach der Abgabe – `undefined` ohne Messung. */
-export function zeitenJeFrage(l: Lauf, jetzt: number): number[] | undefined {
+export function zeitenJeFrage(l: Messlauf, jetzt: number): number[] | undefined {
   const ms = bucheZeit(l, jetzt).zeit?.ms;
   return ms && l.fragen.map((_f, i) => Math.round((ms[i] ?? 0) / 1000));
 }
@@ -44,7 +49,7 @@ export interface Zeitbilanz {
 }
 
 /** `null`, wenn keine Zeiten gemessen sind. */
-export function zeitBilanz(a: Pick<Auswertung, "fragen" | "teil" | "punkte" | "zeiten" | "dauerMin">): Zeitbilanz | null {
+export function zeitBilanz(a: Zeitquelle): Zeitbilanz | null {
   const { zeiten, dauerMin } = a;
   if (!zeiten || dauerMin === undefined) return null;
   const aufgaben = aufgabenPunkte(a.fragen, a.teil, a.punkte);

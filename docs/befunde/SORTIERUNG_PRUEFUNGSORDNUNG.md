@@ -22,15 +22,15 @@ geschriebene Zahl ist eine Behauptung, kein Messwert.** Der Block unten erzeugt
 
 | Code | Prüfungsteil | Gebiet / Prüfungsbereich | Fragen | Anteil an AP1 |
 |---|---|---|---|---|
-| A1 | AP1 | Kundenbedarfe ermitteln | 197 | 13.92 % |
-| A2 | AP1 | Hard- und Software auswählen & beschaffen | 343 | 24.24 % |
-| A3 | AP1 | IT-Arbeitsplatz konfigurieren, testen & absichern | 546 | 38.59 % |
-| A4 | AP1 | Kunden und Kundinnen einweisen | 72 | 5.09 % |
-| A5 | AP1 | Leistungserbringung kontrollieren & protokollieren | 257 | 18.16 % |
+| A1 | AP1 | Kundenbedarfe ermitteln | 197 | 13.90 % |
+| A2 | AP1 | Hard- und Software auswählen & beschaffen | 343 | 24.21 % |
+| A3 | AP1 | IT-Arbeitsplatz konfigurieren, testen & absichern | 548 | 38.67 % |
+| A4 | AP1 | Kunden und Kundinnen einweisen | 72 | 5.08 % |
+| A5 | AP1 | Leistungserbringung kontrollieren & protokollieren | 257 | 18.14 % |
 | B1 | AP2 | Konzeption und Administration von IT-Systemen | 15 | — |
 | B2 | AP2 | Analyse und Entwicklung von Netzwerken | 145 | — |
 | B3 | AP2 | Wirtschafts- und Sozialkunde | 97 | — |
-| | | **Nenner AP1 (A1–A5)** | **1415** | 100 % |
+| | | **Nenner AP1 (A1–A5)** | **1417** | 100 % |
 
 **Ohne Gebiet (so gewollt):** 15 — die Fälle FALL-01, FALL-02, FALL-03, FALL-04, FALL-05, FALL-06, FALL-07, FALL-08, FALL-09, FALL-10, FALL-11, FALL-12, FALL-13, FALL-14, FALL-15.
 
@@ -123,7 +123,7 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 | Wirtschaftlichkeit & TCO | M03 | 49 |
 | Lizenzen & Urheberrecht | M04 | 24 |
 
-### A3 – IT-Arbeitsplatz konfigurieren, testen & absichern (AP1, 546 Fragen)
+### A3 – IT-Arbeitsplatz konfigurieren, testen & absichern (AP1, 548 Fragen)
 
 | Feinthema | alte Herkunft | Fragen |
 |---|---|---|
@@ -135,7 +135,7 @@ Erzeugt von `python3 tools/gebiete_stand.py --setze`, nachgehalten von `check.sh
 | Konsolenbefehle & Fehlersuche | M04 | 45 |
 | Praxisszenarien | M04 | 15 |
 | Programmiersprachen, Kontrollstrukturen & Systemgrundlagen | M04 | 67 |
-| Subnetting | M04 | 16 |
+| Subnetting | M04 | 18 |
 | UML & Schreibtischtest | M04 | 47 |
 | WLAN & VPN | M04 | 15 |
 | Audit & Prüfverfahren | M05 | 10 |
