@@ -426,7 +426,7 @@ Sender → Nachricht → Kanal → Empfänger → Rückmeldung
 **Störquellen (Noise):**
 - **Technisch** (Übertragung): schlechte Telefonverbindung, E-Mail landet im Spam-Ordner
 - **Semantisch** (Bedeutung): Fachbegriffe, die der Empfänger nicht versteht
-- **Organisatorisch** (Ablauf): falscher Adressat, zugesagte Frist wird nicht eingehalten
+- **Organisatorisch** (Ablauf): falscher Adressat
 
 **Feedback (Rückkopplung):** Bestätigung, dass die Botschaft verstanden wurde. Im ursprünglichen Modell von Shannon und Weaver läuft die Nachricht nur in eine Richtung; die Rückmeldung im Schema oben ist eine spätere Ergänzung.
 - Beispiel: Kunde wiederholt das Angebot in eigenen Worten → Sender erkennt Missverständnis früh

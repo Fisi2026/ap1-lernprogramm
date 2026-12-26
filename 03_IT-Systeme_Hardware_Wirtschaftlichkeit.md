@@ -630,7 +630,7 @@ wieder einen heilen Zustand. **Snapshot:** ein festgehaltener Stand, zu dem man 
 **WLAN-Standards:**
 - **Ältere Standards:** 802.11b (Wi-Fi 1) und 802.11g (Wi-Fi 3) nutzen nur 2,4 GHz, 802.11a nur 5 GHz.
 - **802.11n (Wi-Fi 4):** bis 600 Mbit/s (2,4 GHz und 5 GHz)
-- **802.11ac (Wi-Fi 5):** bis 3,5 Gbit/s (nur 5 GHz)
+- **802.11ac (Wi-Fi 5):** übliche Geräte bis 3,5 Gbit/s, laut Norm rund 7 Gbit/s (nur 5 GHz)
 - **802.11ax (Wi-Fi 6):** bis 9.600 Mbit/s (≈ 10 Gbit/s), **2,4 GHz und 5 GHz**, OFDMA
 - **Wi-Fi 6E:** kein eigener Standard, sondern 802.11ax **im zusätzlichen 6-GHz-Band**
 - **802.11be (Wi-Fi 7, seit 2024):** 2,4, 5 und 6 GHz; **eine Verbindung** kann mehrere Bänder **gleichzeitig** nutzen (Multi-Link Operation), 4096-QAM, Kanalbreite bis **320 MHz** (Wi-Fi 6: 160 MHz), Spitzenrate rund 46 Gbit/s

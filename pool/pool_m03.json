@@ -1282,7 +1282,7 @@
       "Die BetrSichV (Betriebssicherheitsverordnung) regelt die sichere Verwendung von Arbeitsmitteln."
     ],
     "erklaerungKurz": "Die BITV verpflichtet öffentliche Stellen des Bundes, ihre Websites und IT-Anwendungen barrierefrei zu gestalten.",
-    "erklaerungLang": "Die BITV (Barrierefreie-Informationstechnik-Verordnung) konkretisiert barrierefreie IT.\n• Verbindlich für öffentliche Stellen des Bundes; für private Anbieter bestimmter Produkte und Dienstleistungen gegenüber Verbrauchern gilt das BFSG, für den behinderungsgerechten Arbeitsplatz eines schwerbehinderten Beschäftigten § 164 Abs. 4 SGB IX.\n• Fordert u. a. Bildschirmvergrößerung, hohe Kontraste, Tastaturnavigation, Sprachausgabe, Untertitel.\n• Für Webinhalte verweist sie auf die WCAG (Web Content Accessibility Guidelines).\nMerke: Die BITV regelt die Barrierefreiheit in der IT, die WCAG sind die Web-Regeln dazu.",
+    "erklaerungLang": "Die BITV (Barrierefreie-Informationstechnik-Verordnung) konkretisiert barrierefreie IT.\n• Verbindlich für öffentliche Stellen des Bundes; für private Anbieter bestimmter Produkte und Dienstleistungen gegenüber Verbrauchern gilt das BFSG, für den behinderungsgerechten Arbeitsplatz eines schwerbehinderten Beschäftigten § 164 Abs. 4 SGB IX.\n• Fordert u. a. Bildschirmvergrößerung, hohe Kontraste, Tastaturnavigation, Sprachausgabe, Untertitel.\n• Maßstab ist die europäische Norm EN 301 549; sie übernimmt für Webinhalte die WCAG (Web Content Accessibility Guidelines).\nMerke: Die BITV regelt die Barrierefreiheit in der IT, die WCAG sind die Web-Regeln dazu.",
     "verweis": "Modul 03, Abschnitt 3.3, Barrierefreier Zugriff",
     "wissenspunkt": {
       "id": "M03-barrierefreiheit",
@@ -6338,7 +6338,7 @@
       }
     ],
     "erklaerungKurz": "NTFS bietet Journaling (Crash-Recovery), FAT32 nicht. FAT32-Grenze: 4 GB pro Datei.",
-    "erklaerungLang": "Journaling ist ein Sicherheitsmechanismus.\n• Vor einer Änderung (z. B. Datei löschen) schreibt NTFS zuerst einen Log-Eintrag.\n• Stürzt der Rechner ab, kann das System die Operation sauber abschließen oder zurückrollen.\n• FAT32 hat das nicht – es ist anfällig für Datenkorruption bei Stromausfall.\n• Die 4-GB-Grenze in FAT32 kommt vom 32-Bit-Feld für die Dateigröße im Verzeichniseintrag (2^32 − 1 Byte). Der Cluster-Zeiger begrenzt dagegen die Partitionsgröße.\nMerke: Für HD-Videos > 4 GB braucht man exFAT oder NTFS.",
+    "erklaerungLang": "Journaling ist ein Sicherheitsmechanismus.\n• Vor einer Änderung (z. B. Datei löschen) schreibt NTFS zuerst einen Log-Eintrag.\n• Stürzt der Rechner ab, kann das System die Operation sauber abschließen oder zurückrollen.\n• FAT32 hat das nicht – es ist anfällig für Datenkorruption bei Stromausfall.\n• Die 4-GB-Grenze in FAT32 kommt vom 32-Bit-Feld für die Dateigröße im Verzeichniseintrag (2^32 − 1 Byte).\nMerke: Für HD-Videos > 4 GB braucht man exFAT oder NTFS.",
     "verweis": "Modul 03, Abschnitt 3.3 – Dateisystem-Eigenschaften",
     "wissenspunkt": {
       "id": "M03-dateisysteme",
@@ -9697,7 +9697,7 @@
     "gebiet": "A2",
     "typ": "freitext",
     "schwierigkeit": 4,
-    "frage": "Erklären Sie, warum ein Unternehmen für einen Webserver (hoher Durchsatz, Massendaten, tausende Prozesse) eher zu VMs (Virtual Machines) statt zu Containern greifen könnte. Nennen Sie mindestens zwei Gründe und erläutern Sie kurz.",
+    "frage": "Erklären Sie, warum ein Unternehmen für einen Webserver eher zu VMs (Virtual Machines) statt zu Containern greifen könnte. Nennen Sie mindestens zwei Gründe und erläutern Sie kurz.",
     "musterloesung": "VMs werden bevorzugt, wenn: (1) Isolation erforderlich ist – jede VM hat eigenes OS und Kernel, höchster Schutz vor Cross-Container-Angriffen. (2) Kompatibilität: Der Webserver benötigt spezifische OS-Komponenten, Treiber oder ältere Software, die nicht in Container-Images passt. (3) Ressourcenzuteilung: Einer VM lassen sich CPU-Kerne und Arbeitsspeicher fest zuweisen; Container teilen sich die Ressourcen des Hosts und beeinflussen sich dadurch gegenseitig stärker. (4) Altsysteme: Älterer Webserver-Code läuft nur unter Windows Server 2008 oder einem bestimmten Linux-Kernel. Container sind leichter, aber VMs bieten Stabilität für kritische Workloads.",
     "punkteliste": {
       "nennungen": 2,
@@ -14038,7 +14038,7 @@
     "zwischen": [
       {
         "id": "mbit",
-        "name": "Datenmenge in Mbit",
+        "name": "Datenmenge in Mbit (oder Datenrate in MByte/s)",
         "wert": 360000,
         "punkte": 1
       },
