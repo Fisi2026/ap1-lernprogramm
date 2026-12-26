@@ -922,6 +922,27 @@ describe("Aufräumen: Kanten und Vorgabezeit", () => {
     expect((db.prepare("SELECT meldung FROM fehler").all() as { meldung: string }[]).map((z) => z.meldung)).toEqual(["auf-grenze"]);
     expect(zeilen().map((z) => z.frage_id).sort()).toEqual(["auf-grenze", "erledigt-ohne-datum"]);
   });
+  it.each([
+    ["meldungen", "INSERT INTO meldungen (frage_id, grund, text, erstellt, geraet) VALUES (?, 'g', 'Text', ?, ?)", "SELECT frage_id AS name, text AS inhalt, erstellt, geraet FROM meldungen ORDER BY nr"],
+    ["fehler", "INSERT INTO fehler (bereich, meldung, erstellt, geraet) VALUES (?, 'Text', ?, ?)", "SELECT bereich AS name, meldung AS inhalt, erstellt, geraet FROM fehler ORDER BY nr"],
+  ])("S8: %s – nach 1 Tag geht nur die Gerätekennung, alles andere bleibt", async (_tabelle, rein, raus) => {
+    expect(AUFBEWAHRUNG.geraetTage).toBe(1);
+    const grenze = T0 - TAG_MS;
+    const e = db.prepare(rein);
+    e.run("auf-grenze", grenze, GERAET);
+    e.run("drueber", grenze - 1, GERAET);
+    await raeumeAuf(env, T0);
+    await raeumeAuf(env, T0);   // ein zweiter Lauf aendert nichts mehr
+    expect(db.prepare(raus).all()).toEqual([
+      { name: "auf-grenze", inhalt: "Text", erstellt: grenze, geraet: GERAET },
+      { name: "drueber", inhalt: "Text", erstellt: grenze - 1, geraet: "" },
+    ]);
+  });
+  it("S8: die Mengenbremse je Gerät hält nach dem Aufräumen weiter", async () => {
+    for (let i = 0; i < GRENZEN.jeGeraetProStunde; i++) expect((await melde(gut())).status).toBeLessThan(300);
+    await raeumeAuf(env, T0);
+    expect((await melde(gut())).status).toBe(429);
+  });
   it("ohne Zeitangabe gilt die jetzige Zeit", async () => {
     vi.useFakeTimers();
     try {

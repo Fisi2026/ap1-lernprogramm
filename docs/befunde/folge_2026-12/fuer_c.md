@@ -12,3 +12,4 @@
 - I2: Pool (44 Fragen) und Kurs 05, 06 und `00_Themenuebersicht.md` geändert, Kurstabelle neu erzeugen, `v2/` bauen.
 - I3: Pool (4 Fragen) und Kurs 07, 08 geändert, Kurstabelle neu erzeugen, `v2/` bauen.
 - S5: Zahl der Tests in `check.sh` 4f nachziehen (5 weitere in `pruefung.thema.test.ts`, 1 in `simulation.bestaetigung.jsdom.test.tsx`), `v2/` bauen.
+- S8: Zahl der Tests in `check.sh` 4f nachziehen (3 in `api.test.ts`, 1 in `datenschutz.jsdom.test.tsx`), `v2/` bauen.

@@ -163,6 +163,7 @@ Ein Treffer nennt Commit und Lauf; ein Fehler heißt: Datei nicht vom Deploy-Job
   aus, halten die Grenzen in D1 (jetzt atomar im INSERT).
 - **Aufbewahrung (Cron `23 3 * * *` UTC, `scheduled` in `worker.ts`):** Fehlerberichte nach 90 Tagen, erledigte
   Meldungen 365 Tage nach Erledigung, offene Meldungen 365 Tage nach Eingang (seit A75, Nutzer-Entscheid 04.12.2026, N46-12).
+  Die Gerätekennung (`geraet`) wird in beiden Tabellen schon nach 1 Tag geleert, die Zeile bleibt (E098, Nutzer-Entscheid 25.12.2026).
 - **Nur HTTPS an der API (A75, N46-4):** `/api/*` über `http:` antwortet 403 – ausser für localhost (lokales `wrangler dev`).
 - **Sicherheitsereignisse (A75, N46-8):** 401/403/429 der Bremse schreiben eine Zeile `console.warn` (`ereignis`, `pfad`, `zeit`; ohne IP, Körper, Kennung) in die Workers Logs.
 - **Sicherheits-Köpfe:** `v2/_headers` (erzeugt von `neu/sw/plugin.ts`): HSTS, nosniff, X-Frame-Options, Referrer-

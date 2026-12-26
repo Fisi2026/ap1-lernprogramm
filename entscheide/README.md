@@ -123,3 +123,4 @@ Was sich dadurch aendert, was dafuer in Kauf genommen wird, wo es geprueft wird.
 | E095 | Bewertung Lernersysteme: gewählte Vorschläge je Bericht (Ziehung V10 entfällt, Wissenspunkte V3 automatisch); ändert Austritt 07.12., „je Frage“ 08.12. | `E095-bewertung-lernersysteme.md` |
 | E096 | A130 Bau Bewertung: F1–F13 (Stufen-Quote, Nachprüfungen eigene Zahl, AP1 für alle, Datum 24.02.2027 bestätigt, STAND_VERSION 4, Generator fest 1/4) | `E096-bewertung-bau-fragen.md` |
 | E097 | A130 WP V5: Treffer schreibt allen Fehler-Karten des Punkts gut (auch ohne deckFuer); andere Karten nur gut/gez, streak/due bleiben | `E097-wp-v5-gutschrift.md` |
+| E098 | Gerätekennung bei Meldungen und Fehlerberichten nach 1 Tag leeren; ergänzt die Fristen 26.09./04.12. | `E098-geraetekennung-nach-einem-tag.md` |

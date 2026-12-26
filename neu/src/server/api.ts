@@ -55,8 +55,9 @@ const STUNDE = 3600_000;
 const TAG = 24 * STUNDE;
 
 /** Aufbewahrung (Nutzer-Entscheid 26.09.2026): Fehlerberichte 90 Tage, erledigte Meldungen
-    365 Tage ab Erledigung, offene 365 Tage ab Eingang (Entscheid 04.12.2026, N46-12). Läuft täglich (Cron). */
-export const AUFBEWAHRUNG = { fehlerTage: 90, erledigtTage: 365, offenTage: 365 } as const;
+    365 Tage ab Erledigung, offene 365 Tage ab Eingang (Entscheid 04.12.2026, N46-12). Läuft täglich (Cron).
+    S8 (E098, 25.12.2026): Die Gerätekennung dient nur der Mengenbremse (eine Stunde zurück) und geht schon nach 1 Tag. */
+export const AUFBEWAHRUNG = { fehlerTage: 90, erledigtTage: 365, offenTage: 365, geraetTage: 1 } as const;
 
 /** Seitengroesse der geschuetzten Liste (Audit 26.09.2026, AUD-C5). Weitergeblaettert wird mit
     `?vor=<nr>` – Nummern steigen streng, darum ist `nr` der Zeiger, nicht die Zeit. */
@@ -173,6 +174,10 @@ export async function raeumeAuf(env: Pick<Umgebung, "DB">, jetzt = Date.now()): 
     .bind(jetzt - AUFBEWAHRUNG.erledigtTage * TAG).run();
   await env.DB.prepare("DELETE FROM meldungen WHERE status = 'offen' AND erstellt < ?")
     .bind(jetzt - AUFBEWAHRUNG.offenTage * TAG).run();
+  /* Leeren statt NULL: die Spalte ist NOT NULL, und eine leere Kennung nimmt die Annahme nie an. */
+  const vorGeraet = jetzt - AUFBEWAHRUNG.geraetTage * TAG;
+  await env.DB.prepare("UPDATE fehler SET geraet = '' WHERE erstellt < ? AND geraet <> ''").bind(vorGeraet).run();
+  await env.DB.prepare("UPDATE meldungen SET geraet = '' WHERE erstellt < ? AND geraet <> ''").bind(vorGeraet).run();
 }
 
 /** Was die beiden offenen Schreibwege (Meldung, Fehlerbericht) unterscheidet; der Ablauf ist derselbe. */
