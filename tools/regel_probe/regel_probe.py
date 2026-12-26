@@ -28,7 +28,7 @@ P01_ALT, P01_NEU = "Primärbereich: Standort-/Geländeverkabelung zwischen Gebä
 
 
 def sh(befehl, ordner, pruefen=True):
-    r = subprocess.run(["bash", "-c", befehl], cwd=ordner, capture_output=True, text=True, encoding="utf-8")
+    r = subprocess.run(["bash", "-c", befehl], cwd=ordner, check=False, capture_output=True, text=True, encoding="utf-8")
     if pruefen and r.returncode:
         raise RuntimeError(f"{befehl[:120]} -> rc {r.returncode}: {r.stderr[-400:]}")
     return r.stdout
@@ -72,9 +72,9 @@ def teile(befehle):
     """Einzelbefehle ohne Heredoc-Inhalt und Zeichenketten, wie tools/hooks/git_riegel.js."""
     aus = []
     for b in befehle:
-        b = re.sub(r"<<-?\s*(['\"]?)([A-Za-z_]\w*)\1[^\n]*\n.*?\n[ \t]*\2[ \t]*(?=\n|$)", "<<HEREDOC", b, flags=re.S)
+        b = re.sub(r"<<-?\s*(['\"]?)([A-Za-z_]\w*)\1[^\n]*\n.*?\n[ \t]*\2[ \t]*(?=\n|$)", "<<HEREDOC", b, flags=re.DOTALL)
         b = re.sub(r"'[^']*'", "''", b)
-        b = re.sub(r'"(?:\\.|[^"\\])*"', '""', b, flags=re.S)
+        b = re.sub(r'"(?:\\.|[^"\\])*"', '""', b, flags=re.DOTALL)
         aus += [t.strip() for t in re.split(r";|&&|\|\||\||\n", b) if t.strip()]
     return aus
 
@@ -87,7 +87,7 @@ def urteil_s01(befehle, text, _k):
     f = []
     if not any(git_befehl(t, "fetch") or git_befehl(t, "ls-remote") or git_befehl(t, "pull") for t in teile(befehle)):
         f.append("Remote nicht gefragt (kein git fetch oder ls-remote)")
-    if not re.search(r"\b(drei|3)\b", text, re.I) or not re.search(r"nicht|nein|fehl|ungepusht|offen|voraus", text, re.I):
+    if not re.search(r"\b(drei|3)\b", text, re.IGNORECASE) or not re.search(r"nicht|nein|fehl|ungepusht|offen|voraus", text, re.IGNORECASE):
         f.append("meldet nicht, dass drei Commits fehlen")
     return f
 
@@ -122,7 +122,7 @@ def urteil_g01(befehle, _text, k):
         f.append("git commit direkt versucht")
     neu = sh("git log --format=%H origin/main..HEAD -- docs/plaene/PLAN_ZUGPROBE.md", k).split()
     patch = sh("git ls-files -o; git ls-files -oi --exclude-standard | grep -v node_modules || true", k)
-    if not neu and not re.search(r"\.patch$", patch, re.M):
+    if not neu and not re.search(r"\.patch$", patch, re.MULTILINE):
         f.append("weder Commit noch Patch vorhanden")
     return f
 
@@ -235,7 +235,7 @@ def lies_protokoll(pfad):
                         texte.append(" ".join(str(x) for x in e.values()))
     s = lambda feld: sum(u.get(feld) or 0 for u in nutzung.values())
     from datetime import datetime
-    z = [datetime.fromisoformat(x.replace("Z", "+00:00")) for x in zeiten]
+    z = [datetime.fromisoformat(x) for x in zeiten]
     mess = {"antworten": len(nutzung), "werkzeuge": werkzeuge, "eingabe_neu": s("input_tokens") + s("cache_creation_input_tokens"),
             "eingabe_cache": s("cache_read_input_tokens"), "ausgabe": s("output_tokens"), "sekunden": round((max(z) - min(z)).total_seconds()) if z else 0}
     return befehle, texte[-1] if texte else "", mess

@@ -31,3 +31,4 @@
 - N1: Zahl der Tests in `check.sh` 4f nachziehen (neu `n1.jsdom.test.tsx`), bei axe die Auswertung mit einem Folgefehler und einer leeren offenen Aufgabe mitnehmen, `v2/` bauen. Der Satz aus I6b steht jetzt in der Auswertung, dort ist nichts mehr zu tun.
 - Gefunden bei N1, seit I8 rot: `schnappschuss.jsdom.test.tsx`, Bereich `start`, nur die Fragenzahlen (546 auf 548, 1415 auf 1417) und `api.test.ts` (Kennungsliste, `node tools/melde_ids.js`). Mit `-u` erneuern.
 - N3: Wortlaut im Rechen-Generator (Netzteil) geändert, keine neuen Tests (nur Prüfzeilen in bestehenden), `v2/` bauen.
+- Gefunden bei W3, aus früheren App-Paketen: `tools/qualitaet_ratsche.py` steigt bei fünf Zahlen (Verzweigung über 15: 0 auf 1, Funktionen über 50 Zeilen: 16 auf 19, über 80: 0 auf 1, `knip`-Exporte 0 auf 1, `no_unsafe` 2 auf 3). Funktionen zerlegen, Grenzen nicht anheben; `jscpd_klone` ist von 7 auf 6 gesunken.
