@@ -51,3 +51,4 @@
 - I12, M08-610 (gefunden, nicht geändert): Die Musterlösung nennt für die bezahlte Freistellung § 15 BBiG. Nach Angabe der Gegenprüfung regelt § 19 die Fortzahlung; das ist angenommen, nicht nachgeschlagen. Empfehlung: „(§§ 15, 19 BBiG)“, sobald gelesen.
 - W2, Punkt 9 aus `R3.md`: `CLAUDE.md` sagt „nur Doku: `check.sh doku`“. Dieser kurze Lauf nimmt aber nur `.md`-Dateien im Hauptordner, in `regeln/` und `entscheide/` sowie `tools/plugin/`; bei `docs/`, `.claude/`, `prompts/` und den Kursdateien verlangt er den vollen Lauf. Empfehlung: die erlaubten Ordner in `CLAUDE.md` nennen, die Prüfung selbst nicht ändern. Nicht geändert.
 - **Leitung, 26.12.:** N3 (USV) und I12 (M08-610, § 19) sind entschieden: N4 und I13.
+- **W4, `vite` 8.4:** bleibt auf 8.3.7, weil der Einstieg der App sonst von 172 auf 268 KB wächst (Grenze 190). Empfehlung: nach dem Livegang getrennt ansehen, wie der neue Bau die Stücke teilt; die Grenze nicht anheben.
