@@ -201,3 +201,6 @@ Zeit	Paket	ID	Art	Feld	vorher	nachher	Grund	Beleg
 2026-12-26T12:03Z	W2	docs/plaene/PLAN_REGELN_KERN.md	regel	Stand	Schritte 5 bis 7 offen	nur Schritt 6 offen	Nutzer-Entscheid 25.12.2026 Nr. 15	funde/W2.md
 2026-12-26T12:03Z	W2	tools/sichtpruefung/LIESMICH.md	regel	typen.js	alle 20 Fragetypen	20 von 28	Nutzer-Entscheid 25.12.2026 Nr. 15	funde/W2.md
 2026-12-26T12:03Z	W2	tools/befunde_index.py	regel	Lücken, Dateizahl	B163 bis B166 fehlen, 10 Dateien	ergänzt, 8 Dateien mit Treffern	Nutzer-Entscheid 25.12.2026 Nr. 15	funde/W2.md
+2026-12-26T12:15Z	K1	Punkteliste	aussehen	Name der Teile in der Bestätigung	Kernpunkt 1, 2, 3 … je Teil	Kernpunkt 1a, 1b, 2a …	zusammengehörige Teile sind erkennbar	funde/K1.md
+2026-12-26T12:15Z	K1	I12	app	Punktelisten mit Paaren	lag als Patch bereit	eingetragen (6 Fragen, Bewerter)	Nutzer-Entscheid 26.12.2026	funde/K1.md
+2026-12-26T12:15Z	K1	verwechslung.ts	bewertung	13 Wörter (Bewertung, Wochen, Aushang …)	zählten als Tippfehler eines Lösungsworts	zählen nicht mehr dafür	echte andere Wörter	funde/K1.md

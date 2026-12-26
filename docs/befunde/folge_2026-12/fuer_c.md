@@ -33,3 +33,6 @@
 - N3: Wortlaut im Rechen-Generator (Netzteil) geändert, keine neuen Tests (nur Prüfzeilen in bestehenden), `v2/` bauen.
 - Gefunden bei W3, aus früheren App-Paketen: `tools/qualitaet_ratsche.py` steigt bei fünf Zahlen (Verzweigung über 15: 0 auf 1, Funktionen über 50 Zeilen: 16 auf 19, über 80: 0 auf 1, `knip`-Exporte 0 auf 1, `no_unsafe` 2 auf 3). Funktionen zerlegen, Grenzen nicht anheben; `jscpd_klone` ist von 7 auf 6 gesunken.
 - **I12b, zuerst erledigen:** `git apply --3way docs/befunde/folge_2026-12/funde/I12.patch` (Bewerter mit neuem Feld `paar`, 6 Tests, Schema, `SCHEMA.md`, 6 Fragen im Pool, `NUR_KERN`, zwei Wörter in `verwechslung.ts`). Danach die Bestätigung von M03-843 in der App ansehen: Name „Kernpunkt n“ je Teil, bei 390 px und mit Vorleseprogramm; wirkt die Liste (bis 18 Zeilen) zu lang, beide Teile unter einer Überschrift zeigen. Prüfen, dass ein alter Lernstand mit Bestätigungen `p1` weiter lädt (die Kennungen heißen jetzt `p1a`, `p1b`). `python3 tools/qualitaet_ratsche.py` fahren (`bewerte` ist länger geworden), Testzahl in `check.sh` 4f nachziehen, `v2/` bauen, Patch-Datei löschen. Einzelheiten in `funde/I12.md`.
+
+**K1 (26.12.2026): alles oberhalb dieser Zeile ist erledigt** (`funde/K1.md`). Neues nur darunter.
+- K1, für W6 oder Z3: Auswertung mit der Marke „richtig weitergerechnet“ mit axe prüfen (K1 hat keine gezogen).
