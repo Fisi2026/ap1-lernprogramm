@@ -21,15 +21,16 @@ SPUREN = "ABC"
 SPERRE = {"A": "sperre.json", "B": "sperre_b.json", "C": "sperre_c.json"}
 STAND = {"A": "stand.txt", "B": "stand_b.txt", "C": "stand_c.txt"}
 REIHE = "CBA"             # C traegt die meisten Abhaengigkeiten, darum zuerst
-PAUSE = ("web.de",)       # Nutzer 25.12.2026: Verteilung nur auf gmail; aendern nur auf sein Wort
+PAUSE = ()                # Nutzer 26.12.2026: web.de arbeitet ab Sonntag, 27.12., mit; aendern nur auf sein Wort
 LAUF_MIN, VERSUCHE = 75, 5
 STATUS = ("offen", "fertig", "klemmt")
 # Paket: was vorher erledigt sein muss. Ein '*' am Ende meint alle Pakete, die so beginnen.
 BRAUCHT = {
     "I1": ["QL"], "I2": ["QL"], "I3": ["QL"], "I6": ["QL"], "I7": ["QL"], "I9": ["S3"], "I10": ["I9"],
     "U1": ["S1"], "U2": ["S1", "U1"], "U3": ["U2"], "U4": ["U3"],
-    "K1": ["S*", "U*", "I*"], "W4": ["K1"], "W5": ["W4"], "W6": ["K1"], "W7": ["K1"],
-    "Z1": ["K1"], "Z2": ["K1"], "Z3": ["K1", "W*"], "Z4": ["K1", "W*"], "K2": ["Z*", "W*"], "P1": ["K2"], "K3": ["P1"],
+    "K1": ["S*", "U*", "I*", "N*"], "W4": ["K1"], "W6": ["K1"], "W7": ["K1"],
+    "P1": ["K1", "W1", "W2", "W3", "W4", "W6", "W7"], "W5": ["P1"],
+    "Z1": ["P1", "W5"], "Z2": ["P1", "W5"], "Z3": ["P1", "W5"], "Z4": ["P1", "W5"], "K2": ["Z*"], "K3": ["K2"],
 }
 
 
@@ -153,7 +154,7 @@ def main(a):
         if os.path.exists(pfad("SCHLUSS")):
             grund = "alles fertig (Datei SCHLUSS)"
         elif a[1] in PAUSE:
-            grund = f"Konto {a[1]} ist pausiert (Nutzer 25.12.2026)"
+            grund = f"Konto {a[1]} ist pausiert"
         else:
             wahl = spur_fuer(sperren, {s: tabelle(s) for s in SPUREN}, jetzt)
             grund = "alle Spuren sind besetzt oder haben gerade nichts Freies"

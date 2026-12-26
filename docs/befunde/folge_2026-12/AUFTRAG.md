@@ -20,6 +20,23 @@ Niemand sitzt am Rechner: keine Fragen, nie warten. Unklares nach `offen.md`, da
 
 Den genauen Wortlaut der Einzelzeilen findest du in `$P/offen.md` (die Zeilennummern auf der Freigabeseite zählen dort) und lesbar in `$P/freigabe.html`, Teil „Deine Entscheide“. Was hier nicht steht, wird nicht gebaut.
 
+### Nachtrag, Entscheide des Nutzers vom 26.12.2026
+- **Simulation:** leere offene Aufgabe zählt sofort 0; Wahr/Falsch per zweitem Klick leeren (nur Simulation); „nicht beantwortet“ und „richtig weitergerechnet“ in der Auswertung.
+- **Texte:** „20 % Reserve auf die Summe“ im Rechen-Generator, „ältere Fassung“ in M04-734.
+- **Fallaufgaben:** Melden-Knopf, Stern und Notiz, direkter Sprung in den Fall. Sie zählen weiter nicht in die Bereitschaft.
+- **Statistik:** nichts weiter ändern (Zufallsaufgaben und geraten bleiben, wie sie gebaut sind).
+- **Gliederung:** alles in einem Livegang. Danach Bericht zeigen und fragen, Vorschlag 2.16.0. AP1-Termin 24.02.2027 bestätigt.
+- **Konten:** web.de arbeitet ab Sonntag, 27.12.2026, mit.
+
+### Phasen
+| Phase | Pakete | Was |
+|---|---|---|
+| 1 Bauen | I10, I11, N1, N2, N3 | die letzten Inhalte und Verbesserungen; daneben schon W1, W2, W3 |
+| 2 Kontrolle | K1 | alles aus Phase 1 zusammen grün, `v2/` gebaut |
+| 3 Aufräumen | W4, W6, W7, dann P1 allein, dann W5 | Updates, Barrierefreiheit, Fragendateien auf 8, CI |
+| 4 Endprüfung | Z1, Z2, Z3, Z4 | auf dem endgültigen Stand: Fragen blind, Code, Durchspielen, alt gegen neu |
+| 5 Abschluss | K2, K3 | Funde beheben, letzter voller Lauf, Bericht; danach entscheidet der Nutzer |
+
 ## 2. Ablauf eines Laufs
 | Spur | Dateien | Inhalt |
 |---|---|---|
@@ -27,7 +44,7 @@ Den genauen Wortlaut der Einzelzeilen findest du in `$P/offen.md` (die Zeilennum
 | B | `stand_b.txt`, `sperre_b.json` | neue und geänderte Bildschirme (`neu/src/schirme`, `huelle`, Generator) |
 | C | `stand_c.txt`, `sperre_c.json` | Rechenkern, Bewertung, Statistik, Ziehung, Server, alle Kontrollen |
 
-1. `git fetch origin && git switch folge/2026-12 && git pull --ff-only`, `python3 $D/lauf.py start gmail`. Rückgabewert 3 = Sitzung sofort mit einem Satz beenden.
+1. `git fetch origin && git switch folge/2026-12 && git pull --ff-only`, `python3 $D/lauf.py start <konto>` (`gmail` oder `web.de`, steht im Prompt des Laufs). Rückgabewert 3 = Sitzung sofort mit einem Satz beenden.
 2. `git config user.name Fisi2026`, `git config user.email 304312238+Fisi2026@users.noreply.github.com`. `python3 $D/lauf.py naechstes`, committen, `bash $D/hoch.sh` (rc 3 = ein anderer Lauf hat die Spur, beenden).
 3. Lesen, was das Paket braucht: Fragen und Lehrtext → `regeln/pool.md`, `regeln/messen.md` ganz, `$P/lehren.md`; App → `EINSTIEG.md`, `SCHIENE_NEU.md`, passende `.claude/rules/`. Der Skill `fisi:fisi-lernapp` und `tools/start.sh` gelten hier nicht, ebenso nicht `BUILD_LOG.md` und die Übergabe in Issue #3 (macht die Leitung).
 4. Paket bearbeiten, Bericht nach `$D/funde/<paket>.md`, jede Änderung als Zeile in `aenderungen.txt` (Format wie `$P/AUFTRAG.md` Abschnitt 3), `lauf.py fertig <paket> "<Ergebnis mit Zahlen>"`, `lauf.py puls`, committen, `hoch.sh`. Erst danach `naechstes`.
@@ -53,9 +70,11 @@ Den genauen Wortlaut der Einzelzeilen findest du in `$P/offen.md` (die Zeilennum
 - **S5:** Ein Test legt den heutigen Vorrang fest; er wird mit Begründung auf den Entscheid umgestellt. Über 200 Folgen zu je 20 Prüfungen messen, vorher und nachher.
 - **S8:** Entscheide vom 26.09. und 04.12.2026 zu den Fristen in `entscheide/` und `DEPLOY.md` nachziehen. Keine Änderung an gespeicherten Meldungen selbst.
 - **U4:** standardmäßig aus, in den Einstellungen als Versuch einschaltbar; so stört der zusätzliche Klick niemanden. Das als Annahme in `offen.md` nennen.
+- **N1:** „Leer“ heißt: kein Zeichen und kein Kreuz. Eine leere Aufgabe steht als „nicht beantwortet, 0 Punkte“ da und lässt sich weiter anhaken, falls der Lerner sie auf Papier gelöst hat. Der zweite Klick muss auch mit Tastatur und Vorleseprogramm gehen.
+- **N2:** Kennungen der Teilaufgaben (`FALL-…`) müssen beim Server als gültig gelten; `fragen-ids.ts` erzeugt K1, dafür eine Zeile in `fuer_c.md`. Alter Lernstand ohne diese Felder lädt weiter (Test). Kein neues Feld mit freiem Text an den Server.
 - **W1:** Vor dem Löschen je Datei `git grep` nach Aufrufern. Ein Treffer = stehen lassen und nennen. **W2:** CLAUDE.md nur in den Punkten ändern, die R3 nennt, nicht die Commit-Regel.
 - **W5:** Lehnt GitHub den Push von `.github/` ab, die Änderung als Patch nach `$D/funde/W5.patch` legen und `klemmt` melden; die Leitung übernimmt.
 - **W7:** Das Verhalten der Tests bleibt gleich; `falsch_probe.js` soll absichtlich nur ein Zeichen vertauschen, dort genügt ein Kommentar.
-- **P1** zuletzt und allein: Während P1 darf keine andere Spur arbeiten (regelt `lauf.py`). Fragen vorher und nachher Feld für Feld vergleichen.
+- **P1** allein und vor der Endprüfung: Während P1 arbeitet keine andere Spur (regelt `lauf.py`). Fragen vorher und nachher Feld für Feld vergleichen.
 - **K1, K2, K3:** Einrichten und Umfang wie `$P/AUFTRAG.md` Abschnitt 5, `fuer_c.md` ganz abarbeiten. Nie eine Prüfregel abschwächen. K3 schreibt `BERICHT.md` (was sich ändert, was offen ist, einfache Sprache) und den Entwurf für den CHANGELOG; danach leere Datei `SCHLUSS`.
 - Danach übernimmt die Leitung: Nutzer nach der Version fragen, PR, Livegang.
