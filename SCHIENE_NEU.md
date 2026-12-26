@@ -24,7 +24,7 @@ Neubau; die alte App liegt nur noch als Referenz in `referenz/` (Tag `alt-app-fi
 einmal unter `neu/src/kern/`; Oberfläche und Werkzeuge (`tools/kern.js`) rufen sie auf. Wer eine Regel
 anderswo nachbaut, hat zwei Fassungen derselben Regel gebaut — und die laufen auseinander.
 
-## 2. Die Bereiche (vierzehn in der Schiene, dazu zwei ohne Eintrag)
+## 2. Die Bereiche (fünfzehn in der Schiene, dazu zwei ohne Eintrag)
 
 ⛔ **Quelle ist der Code**: `BEREICHE` in `neu/src/kern/route.ts` (seit N22, dort hängen die Adressen `#ueben`, `#frage=ID` dran), die Schiene in `neu/src/huelle/Schiene.tsx`, eingehängt in
 `neu/src/App.tsx`. Die folgende Liste ist eine Abschrift vom 15.09.2026.
@@ -34,6 +34,7 @@ anderswo nachbaut, hat zwei Fassungen derselben Regel gebaut — und die laufen 
 | Startseite (`start`) | **gebaut** (N22) — Kacheln mit gemessenen Badges, „Dein Stand", öffnet ohne Adresse |
 | Üben (`ueben`) | **gebaut** — Ziehung, Verlauf, Zufallsaufgaben, Themen-Serie |
 | Klausurvorbereitung (`unterricht`) | **gebaut** (N28, E47) — nur der ehrliche Schirm: zählt M09 im Pool, sagt bei 0 selbst „kein Klausurstoff"; Ziehung erst mit Stoff |
+| Fallaufgaben (`faelle`) | **gebaut** (U1, 12/2026) — ein Fall einzeln, offene Teile wiederholbar, `#faelle=FALL-03` öffnet ihn direkt; zählt nicht in die Bereitschaft |
 | Tagesserie (`serie`) | **gebaut** (N21) — 5 Fragen aus dem schwächsten Gebiet, Gebiet ab Start fest, `serieDone` |
 | Fehler-Deck (`fd`) | **gebaut** — Liste, dazu Wiederholen nach Thema (UE2) |
 | Markierte Fragen (`markiert`) | **gebaut** (N20a) — Liste, Entfernen, „Markierte üben“ |

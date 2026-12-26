@@ -113,7 +113,8 @@ function bestaetigtAnteil(frage: BewertbareFrage, antwort: unknown): number | un
 export function leereOffene(frage: { typ?: unknown }, antwort: unknown): boolean {
   if (!istOffen(frage)) return false;
   const a = istObjekt(antwort) ? antwort : {};
-  return ![antwort, a.text, ...(Array.isArray(a.nennungen) ? a.nennungen : [])].some(istGefuellt);
+  const nennungen: unknown[] = Array.isArray(a.nennungen) ? a.nennungen : [];
+  return ![antwort, a.text, ...nennungen].some(istGefuellt);
 }
 
 /** Der Punkteanteil 0..1 fuer diese Antwort. Unbeantwortet = 0. Ist die Frage ganz richtig, ist er 1. */

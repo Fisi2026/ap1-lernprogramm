@@ -108,6 +108,9 @@ const NUR_KERN = [
   "kalkulation.kopf:liste | zeilen", "kalkulation.zeilen:liste | min. eine Lösungszelle",
   /* S3 (25.12.2026): ob eine Folgeformel zur Tabelle passt, prueft nur der Kern. */
   "kalkulation.zeilen:liste | folgeformeln (zNsN: Formel ergibt -N, nicht N,N)", "kalkulation.zeilen:liste | folgeformeln (zNsN: keine Lösungszelle)",
+  /* I9, I10 (26.12.2026): dieselbe Regel an weiteren Fragen, andere Zahlenformen in der Meldung. */
+  "kalkulation.zeilen:liste | folgeformeln (zNsN: Formel ergibt N, nicht N)", "kalkulation.zeilen:liste | folgeformeln (zNsN: Formel ergibt N, nicht N,N)",
+  "kalkulation.zeilen:liste | folgeformeln (zNsN: Formel: unbekannte Variable ", "trace.zeilen:liste | folgeformeln (zNsN: Formel ergibt N, nicht N.N)",
   "trace.zeilen:liste | folgeformeln (zNsN: Formel ergibt N, nicht N)", "trace.zeilen:liste | folgeformeln (zNsN: keine Lösungszelle)",
   "kalkulation.zeilen:liste | zeilen", "kreuztabelle.loesung:liste | loesung (Matrix zeilen×spalten, bool)",
   "kreuztabelle.spalten:liste | loesung (Matrix zeilen×spalten, bool)",

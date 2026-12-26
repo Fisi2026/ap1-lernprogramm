@@ -7,7 +7,7 @@ import { dayKey } from "./lernen";
 import { aufgabeVon, baueAP1Pruefung, simErgebnis, themenPunkte } from "./pruefung";
 import {
   abdeckung, entwicklung, geschaetztePunkte, phase, planThemen, staerken, tagesvorschlag, tempo, wochen,
-  MIN_SCHAETZUNG, planKarten, type PlanThema,
+  MIN_ABDECKUNG, MIN_SCHAETZUNG, planKarten, type PlanThema,
 } from "./lernplan";
 
 const HEUTE = new Date(2026, 11, 23, 12).getTime();   // ein Mittwoch
@@ -266,7 +266,7 @@ describe("geschaetztePunkte", () => {
 
   /* Der Beweis fuer die Breite: gedachte Lerner mit bekanntem Koennen je Thema schreiben eine echte Simulation der App. */
   it("die Spanne enthaelt das Ergebnis in mindestens 8 von 10 Faellen, ohne einseitig danebenzuliegen", () => {
-    let drin = 0, abweichung = 0, breite = 0;
+    let drin = 0, abweichung = 0, breite = 0, ohne = 0;
     const N = 300, rng = saat(2026);
     const normal = () => Math.sqrt(-2 * Math.log(1 - rng())) * Math.cos(2 * Math.PI * rng());
     for (let i = 0; i < N; i++) {
@@ -278,14 +278,21 @@ describe("geschaetztePunkte", () => {
         a[k] = nie ? [] : Array.from({ length: 1 + Math.floor(rng() * 12) }, () => (rng() < p ? 1 : 0));
       }
       const uebertragung = 0.08 * normal();
-      const r = spanne(geuebt(a));
+      /* Wer zu wenig geuebt hat, bekommt zu Recht keine Zahl (Test oben). Er zaehlt extra, sein Platz wird neu besetzt: Es bleiben N Lerner. */
+      const s = geuebt(a), r = rechne(s);
+      if (r.art !== "punkte") {
+        expect(abdeckung(themen(s))).toBeLessThan(MIN_ABDECKUNG);
+        ohne++; i--;
+        expect(ohne).toBeLessThanOrEqual(N / 100);
+        continue;
+      }
       const { fragen } = baueAP1Pruefung({ pool: FRAGEN, rng });
       const e = simErgebnis(fragen, fragen.map((f) => (rng() < koennen[f.modul + "|" + f.thema]! + uebertragung ? 1 : 0))).prozent;
       if (e >= r.von && e <= r.bis) drin++;
       abweichung += (r.mitte - e) / N;
       breite += (r.bis - r.von) / N;
     }
-    if (process.env.LP1_ZEIGE) console.log({ drin: drin / N, abweichung, breite });
+    if (process.env.LP1_ZEIGE) console.log({ drin: drin / N, abweichung, breite, ohne });
     expect(drin / N).toBeGreaterThanOrEqual(0.8);
     expect(Math.abs(abweichung)).toBeLessThan(3);
     expect(breite).toBeLessThan(40);

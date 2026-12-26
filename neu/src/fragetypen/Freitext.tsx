@@ -165,7 +165,7 @@ function Kernpunkte({ liste, muster, stand, aufAntwort, nurAnzeige }: StandProps
   const urteile = PUNKTELISTE.bewerte(liste, eingabe, muster);
   const maximum = PUNKTELISTE.maximum(liste);
   const hoechstens = PUNKTELISTE.hoechstens(liste, eingabe);
-  const texte = new Map<string, ElementText>(PUNKTELISTE.punkte(liste).map((p, i) => [p.id, { name: `Kernpunkt ${i + 1}`, loesung: p.text }]));
+  const texte = new Map<string, ElementText>(PUNKTELISTE.punkte(liste).map((p) => [p.id, { name: `Kernpunkt ${p.nr}`, loesung: p.text }]));
   const neu: NeuAntwort = { werte: eingabe, bestaetigt: stand.bestaetigt ?? {}, fertig: stand.fertig === true };
   function melde(a: NeuAntwort) {
     const naechster: FreitextAntwort = { ...stand, bestaetigt: a.bestaetigt };
@@ -259,7 +259,7 @@ function Einschaetzung({ befund }: { befund: AutoBefund | TeilpunkteBefund }) {
   );
 }
 
-/** EA4-18: Zeilen mit `|` am Anfang bilden eine Tabelle (Schreibtischtest M04-012, M04-106); alles andere bleibt Text, wie es dasteht. */
+/** EA4-18: Zeilen mit `|` am Anfang bilden eine Tabelle (Schreibtischtest M04-012); alles andere bleibt Text, wie es dasteht. */
 const TABELLE = /((?:^[ \t]*\|.*(?:\n|$)){2,})/m;
 
 function Musterteil({ text }: { text: string }) {

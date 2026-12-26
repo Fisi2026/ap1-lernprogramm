@@ -120,6 +120,17 @@ function useLetzteAuswertung({ quelle, stand }: StandHaken, { lauf, fertig }: Si
   return abgelegt ? { auswertung: abgelegt, mischer: gemerkt?.mischer ?? neuerMischer() } : gemerkt;
 }
 
+/** Die Abgabe im Lernstand; zurueck kommt die Auswertung mit ihrem Platz im Verlauf. */
+function verbucheAbgabe(lernstand: StandHaken, a: Auswertung, satz: Lauf["satz"]): Auswertung {
+  let deckSpur: Auswertung["deckSpur"];
+  lernstand.aendere((s) => {
+    const nach = verbucheSimulation(s, a.fragen, a.teil, a.erg, a.zeitSek, Date.now(), a.selbst, a.antworten, satz);
+    deckSpur = leereSpuren(a.fragen, a.selbst, s, nach);
+    return merkeLetzte(nach, { ...a, deckSpur });
+  });
+  return { ...a, ...(deckSpur && { deckSpur }), platz: lernstand.quelle.zustand().stand.simHistorie.length - 1 };
+}
+
 export function Simulation({ lernstand, pool, geheZu = nirgends }: {
   lernstand: StandHaken;
   geheZu?: GeheZu;
@@ -169,15 +180,9 @@ export function Simulation({ lernstand, pool, geheZu = nirgends }: {
   function abgeben(l: Lauf | null, vonDerUhr: boolean) {
     if (!l) return;
     setzeZeitUm(vonDerUhr);
-    const a = werteAus(l, restZeit(l, Date.now()));   // CR3: `restSek` ist nach einem Ruhezustand der Stand des letzten Ticks
-    let deckSpur: Auswertung["deckSpur"];
-    lernstand.aendere((s) => {
-      const nach = verbucheSimulation(s, a.fragen, a.teil, a.erg, a.zeitSek, Date.now(), a.selbst, a.antworten, l.satz);
-      deckSpur = leereSpuren(a.fragen, a.selbst, s, nach);
-      return merkeLetzte(nach, { ...a, deckSpur });
-    });
+    const auswertung = verbucheAbgabe(lernstand, werteAus(l, restZeit(l, Date.now())), l.satz);   // CR3: `restSek` ist nach einem Ruhezustand der Stand des letzten Ticks
     vergissLauf();
-    schritt({ art: "abgegeben", auswertung: { ...a, ...(deckSpur && { deckSpur }), platz: lernstand.quelle.zustand().stand.simHistorie.length - 1 } });
+    schritt({ art: "abgegeben", auswertung });
   }
   useUhr(lauf, schritt, () => abgeben(lauf, true));
 
@@ -644,16 +649,52 @@ function Fragekarte({
 }
 
 /* -------------------------------------------------------------- Auswertung */
-function Auswertungsschirm({ a, zeitUm, ariaAltTexte, aufNeu, aufSelbst, aufBestaetigt, nacharbeit }: {
-  nacharbeit: ReactNode;
-  a: Auswertung; zeitUm: boolean; ariaAltTexte: boolean; aufNeu: () => void; aufSelbst: (i: number, w: SelbstWert) => void;
-  aufBestaetigt: (i: number, antwort: unknown) => void;
-}) {
+/** Was unter dem Ergebnis steht: Zeit, was noch auf den Lerner wartet, Hinweis zum Bestehen. */
+function Ergebnishinweise({ a }: { a: Auswertung }) {
   const wartend = offeneFragen(a.fragen, a.selbst, a.antworten);
   const offen = wartend.length;
   const zuBestaetigen = wartend.filter((i) => bestaetigbar(a.fragen[i])).length;
   const selbstOffen = offen - zuBestaetigen;
   const leere = a.fragen.filter((f, i) => a.selbst[i] === 0 && leereOffene(f, a.antworten[i])).length;
+  return (
+    <Card className="gap-1 px-5 py-4 text-[0.8125rem] text-muted-foreground">
+      {/* EA4-14: ohne den Absatz machte die Karte aus Text, Zeit und Text drei Zeilen. */}
+      <p>
+        Benötigte Zeit: <b className="text-foreground">{uhrzeit(a.zeitSek)}</b> Minuten.
+        Fragen mit weniger als der Hälfte der Punkte liegen jetzt im Fehler-Deck, Teilaufgaben einer Fallaufgabe nicht.
+      </p>
+      {selbstOffen > 0 && (
+        <b className="mt-1 block text-foreground" data-teil="offene-hinweis">
+          {selbstOffen} offene {selbstOffen === 1 ? "Aufgabe wartet" : "Aufgaben warten"} auf deine Selbstbewertung —
+          Punkte und Note sind bis dahin vorläufig (offene Aufgaben zählen 0). Klappe die Frage unten auf.
+        </b>
+      )}
+      {zuBestaetigen > 0 && (
+        <b className="mt-1 block text-foreground" data-teil="bestaetigen-hinweis">
+          {zuBestaetigen} {zuBestaetigen === 1 ? "Aufgabe wartet" : "Aufgaben warten"} auf deine Bestätigung —
+          bis dahin zählen die erkannten Punkte vorläufig mit. Klappe die Frage unten auf.
+        </b>
+      )}
+      {leere > 0 && (
+        <p data-teil="leere-hinweis">
+          {leere === 1 ? "Eine offene Aufgabe ist leer und zählt" : `${leere} offene Aufgaben sind leer und zählen`} 0 Punkte.
+          Auf Papier gelöst? Dann klappe die Frage unten auf und bewerte dich selbst.
+        </p>
+      )}
+      {offen > 0 && (
+        <p>Das geht auch später: Die Auswertung bleibt in der Simulation und in der Statistik, bis du die nächste Prüfung abgibst. Ein vorläufiges Ergebnis geht weder in den Verlauf noch in deine geschätzten Punkte ein.</p>
+      )}
+      <p data-teil="bestehen">Teil 1 musst du nicht einzeln bestehen. Er zählt zu 20 % im Gesamtergebnis, und das muss mindestens ausreichend sein.</p>
+    </Card>
+  );
+}
+
+function Auswertungsschirm({ a, zeitUm, ariaAltTexte, aufNeu, aufSelbst, aufBestaetigt, nacharbeit }: {
+  nacharbeit: ReactNode;
+  a: Auswertung; zeitUm: boolean; ariaAltTexte: boolean; aufNeu: () => void; aufSelbst: (i: number, w: SelbstWert) => void;
+  aufBestaetigt: (i: number, antwort: unknown) => void;
+}) {
+  const offen = offeneFragen(a.fragen, a.selbst, a.antworten).length;
   return (
     <div className="min-h-0 overflow-auto px-6 pt-4 pb-6">
       <div className="flex flex-col gap-4">
@@ -663,35 +704,7 @@ function Auswertungsschirm({ a, zeitUm, ariaAltTexte, aufNeu, aufSelbst, aufBest
         <Kennzahlen erg={a.erg} vorlaeufig={offen > 0} />
         </section>
 
-        <Card className="gap-1 px-5 py-4 text-[0.8125rem] text-muted-foreground">
-          {/* EA4-14: ohne den Absatz machte die Karte aus Text, Zeit und Text drei Zeilen. */}
-          <p>
-            Benötigte Zeit: <b className="text-foreground">{uhrzeit(a.zeitSek)}</b> Minuten.
-            Fragen mit weniger als der Hälfte der Punkte liegen jetzt im Fehler-Deck, Teilaufgaben einer Fallaufgabe nicht.
-          </p>
-          {selbstOffen > 0 && (
-            <b className="mt-1 block text-foreground" data-teil="offene-hinweis">
-              {selbstOffen} offene {selbstOffen === 1 ? "Aufgabe wartet" : "Aufgaben warten"} auf deine Selbstbewertung —
-              Punkte und Note sind bis dahin vorläufig (offene Aufgaben zählen 0). Klappe die Frage unten auf.
-            </b>
-          )}
-          {zuBestaetigen > 0 && (
-            <b className="mt-1 block text-foreground" data-teil="bestaetigen-hinweis">
-              {zuBestaetigen} {zuBestaetigen === 1 ? "Aufgabe wartet" : "Aufgaben warten"} auf deine Bestätigung —
-              bis dahin zählen die erkannten Punkte vorläufig mit. Klappe die Frage unten auf.
-            </b>
-          )}
-          {leere > 0 && (
-            <p data-teil="leere-hinweis">
-              {leere === 1 ? "Eine offene Aufgabe ist leer und zählt" : `${leere} offene Aufgaben sind leer und zählen`} 0 Punkte.
-              Auf Papier gelöst? Dann klappe die Frage unten auf und bewerte dich selbst.
-            </p>
-          )}
-          {offen > 0 && (
-            <p>Das geht auch später: Die Auswertung bleibt in der Simulation und in der Statistik, bis du die nächste Prüfung abgibst. Ein vorläufiges Ergebnis geht weder in den Verlauf noch in deine geschätzten Punkte ein.</p>
-          )}
-          <p data-teil="bestehen">Teil 1 musst du nicht einzeln bestehen. Er zählt zu 20 % im Gesamtergebnis, und das muss mindestens ausreichend sein.</p>
-        </Card>
+        <Ergebnishinweise a={a} />
 
         {nacharbeit}
 

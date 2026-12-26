@@ -145,7 +145,7 @@ describe("Punkteliste – Pruefer", () => {
     expect(PUNKTELISTE.bewerte(liste, PUNKTELISTE.loesung(liste), m)[0]?.vorschlag).toBe(false);
   });
   it("punkte: nur die gueltigen Kernpunkte", () => {
-    expect(PUNKTELISTE.punkte({ punkte: [LISTE.punkte[0], { id: "x" }] })).toEqual([{ id: "p1", text: LISTE.punkte[0]?.text }]);
+    expect(PUNKTELISTE.punkte({ punkte: [LISTE.punkte[0], { id: "x" }] })).toEqual([{ id: "p1", nr: "1", text: LISTE.punkte[0]?.text }]);
     expect(PUNKTELISTE.punkte(null)).toEqual([]);
   });
   it("meldet die uebrigen Formfehler", () => {
@@ -170,6 +170,10 @@ describe("PUNKTELISTE: Paare", () => {
     const u = PUNKTELISTE.bewerte(PAARE, e, "");
     return erreicht(u, b ?? vorlaeufigBestaetigt(u, {}), PUNKTELISTE.maximum(PAARE), PUNKTELISTE.hoechstens(PAARE, e));
   };
+  it("die Teile heißen 1a, 1b, 2a …; Bestätigungen aus der Zeit vor den Paaren stören nicht", () => {
+    expect(PUNKTELISTE.punkte(PAARE).map((p) => p.nr)).toEqual(["1a", "1b", "2a", "2b", "3a", "3b"]);
+    expect(summe(["RAM erweitern", ""], { p1: true, p1a: true })).toBe(1);
+  });
   it("ein Paar gibt 2 Punkte, eine Hälfte 1, das Maximum sind zwei Paare", () => {
     expect(PUNKTELISTE.maximum(PAARE)).toBe(4);
     expect(summe(["RAM zu klein, erweitern", "HDD, tauschen"])).toBe(4);

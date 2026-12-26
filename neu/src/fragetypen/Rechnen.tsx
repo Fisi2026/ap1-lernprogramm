@@ -85,6 +85,22 @@ export function Rechenassistent({ frage, antwort, aufAntwort, gesperrt, teilpunk
   );
 }
 
+function SchrittText({ s, nr }: { s: Schritt; nr: number }) {
+  return (
+    <div className="flex gap-2 text-[0.875rem] leading-snug">
+      <span aria-hidden className="flex-none font-mono text-muted-foreground tabular-nums">
+        {nr}.
+      </span>
+      <span>
+        {s.text}
+        {s.einheit && (
+          <span className="text-muted-foreground"> ({s.einheit})</span>
+        )}
+      </span>
+    </div>
+  );
+}
+
 function SchrittFeld({
   s, nr, wert, gesperrt, folge, aufWert,
 }: {
@@ -106,17 +122,7 @@ function SchrittFeld({
   } as const;
   return (
     <Field className="gap-1.5">
-      <div className="flex gap-2 text-[0.875rem] leading-snug">
-        <span aria-hidden className="flex-none font-mono text-muted-foreground tabular-nums">
-          {nr}.
-        </span>
-        <span>
-          {s.text}
-          {s.einheit && (
-            <span className="text-muted-foreground"> ({s.einheit})</span>
-          )}
-        </span>
-      </div>
+      <SchrittText s={s} nr={nr} />
       <div className="flex items-center gap-2 pl-6">
         {s.einheit ? (
           <InputGroup className="h-8 max-w-56 has-disabled:opacity-80">

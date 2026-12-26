@@ -24,7 +24,9 @@ const GLEICHZEITIG = Math.max(1, Math.min(4, os.cpus().length - 1));   /* je Ans
 /* `huelle/Ladehuelle.tsx`: so lange das dasteht, ist der Schirm noch nicht da – ein zu frueher Lauf faende WENIGER */
 const LAEDT = /Fragen werden geladen|Wird geladen|konnten nicht geladen/;
 /* ids.json kennt den Typ `bild` nicht; M01-002 ist die Bildfrage aus rauch.js */
-const ZUSATZFRAGEN = { bild: "M01-002" };
+const ZUSATZFRAGEN = { bild: "M01-002", fallteil: "FALL-03-t0" };
+/* Unterseiten mit eigener Adresse, die nicht in BEREICHE stehen: eine Fallaufgabe einzeln (N2, 26.12.2026) */
+const UNTERSEITEN = ["faelle=FALL-03"];
 
 /** @typedef {{ zahl: number, beispiel: string, impact: string, wo: Record<string, number> }} Befund */
 
@@ -49,6 +51,7 @@ function ansichten() {
   const ids = { ...JSON.parse(fs.readFileSync(path.join(__dirname, "ids.json"), "utf8")), ...ZUSATZFRAGEN };
   return [
     ...bereiche.map((b) => ({ name: b, hash: b, kennung: "" })),
+    ...UNTERSEITEN.map((u) => ({ name: u, hash: u, kennung: "" })),
     ...Object.entries(ids).map(([typ, id]) => ({ name: `frage:${typ}`, hash: `frage=${id}`, kennung: String(id) })),
   ];
 }

@@ -13,6 +13,9 @@ function beugung(a: string, b: string): boolean {
   return i >= 4 && ENDUNG.test(a.slice(i)) && ENDUNG.test(b.slice(i));
 }
 
+/* Von Hand entschieden (K1, 26.12.2026): dasselbe Wort in anderer Schreibweise oder Form. Wer es schreibt, meint den Begriff; es darf zaehlen. */
+const GLEICHES = new Set(["config <- konfig", "subnetmaske <- subnetzmaske", "ueberweisen <- ueberwiesen", "ueberweisen <- ueberwiesene"]);
+
 it("kein Pool-Wort zaehlt als Schreibfehler eines anderen Begriffs", () => {
   const begriffe = new Set<string>(), woerter = new Set<string>();
   const sammle = (x: unknown, inBegriff: boolean): void => {
@@ -27,5 +30,6 @@ it("kein Pool-Wort zaehlt als Schreibfehler eines anderen Begriffs", () => {
   for (const w of woerter) for (let n = 4; n <= w.length; n++) for (const k of ohneEinen(w.slice(0, n))) for (const b of index.get(k) ?? [])
     if (!w.startsWith(b.slice(0, Math.max(4, b.length - 3))) && enthaeltTippfehler(b, w) && !beugung(b, w)) ab.add(`${b} <- ${w}`);
   expect(begriffe.size).toBeGreaterThan(2000);
-  expect([...ab]).toEqual([]);
+  expect([...ab].filter((x) => !GLEICHES.has(x))).toEqual([]);
+  expect([...GLEICHES].filter((x) => !ab.has(x)), "überholte Ausnahme").toEqual([]);
 }, 60_000);

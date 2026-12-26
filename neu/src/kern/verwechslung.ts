@@ -2,7 +2,7 @@
    Echte Woerter, die ein Loesungswort des Pools sonst nur mit "einem Schreibfehler" traefen („warnung“ neben „wartung“).
    Herkunft: Woerter aus Pool und Kurs sowie haeufige deutsche und englische Woerter; Schreibweise wie `normFreitext`. */
 export const VERWECHSLUNG: ReadonlySet<string> = new Set((
-  /* von Hand (Gegenpruefung): */ "klagen stellen klasse kasse ziele zeile firsten fristen phase phrase bride bridge simulation emulation simulator emulator relational rational betrages betrag dateiformat versehentliches blockt blickt stummer stimme numeric nummer strengen stoeren " +
+  /* von Hand (Gegenpruefung): */ "wochen aushang abloesen ausloesen vermietet bewertung bewertungen bewertungsgroesse bewertungspunkte bewertungsverfahren bewertungskriterien bewertungsphase bewertungsgrundlage klagen stellen klasse kasse ziele zeile firsten fristen phase phrase bride bridge simulation emulation simulator emulator relational rational betrages betrag dateiformat versehentliches blockt blickt stummer stimme numeric nummer strengen stoeren " +
   "aachen abarbeiten abarbeitet abarbeitung abfragesprache abgaben abgefangen abgegrenzt abgegrenzte abgegrenzter abgelaufenen abgelaufener abgeleitet " +
   "abgeliefert abgeraten abgerechnet abgeschafft abgeschnitten abgesehen abgesetzt abgesteckt abgestecktes abgestellt abgestimmt abgestimmten abgewichen " +
   "abgrenzen abgrenzung abhalten abheben abkommen ablaeufen ablaufen ablaufrichtung ableitung abliefern abnahmefolgen abnahmerecht abnehmen abnehmer " +

@@ -70,7 +70,7 @@ export interface Verlust {
 }
 
 /** So viele Themen zeigt der Kasten. */
-export const VERLUST_THEMEN = 3;
+const VERLUST_THEMEN = 3;
 
 /** Die Themen mit den meisten verlorenen Punkten, das groesste zuerst. Eine Frage ist so viel wert wie ihre Aufgabe geteilt durch
     deren Fragen (`aufgabenPunkte`). Was noch auf den Lerner wartet, zaehlt nicht als verloren. Die Teile einer Fallaufgabe

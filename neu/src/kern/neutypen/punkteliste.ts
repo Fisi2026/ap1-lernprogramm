@@ -168,9 +168,11 @@ export const PUNKTELISTE = {
     const g = staerkste(gruppen(kernpunkte(liste)));
     return g.slice(0, anzahl(liste) ?? g.length).map((x) => x.teile.map((p) => p.text).join(" "));
   },
-  /** Die gueltigen Kernpunkte in Listenfolge – dieselben, die `bewerte` beurteilt (fuer Namen und Loesungstexte). */
-  punkte(liste: unknown): Array<{ id: string; text: string }> {
-    return kernpunkte(liste).map((p) => ({ id: p.id, text: p.text }));
+  /** Die gueltigen Kernpunkte – dieselben, die `bewerte` beurteilt (fuer Namen und Loesungstexte). `nr` zaehlt die Nennungen; die Teile
+      eines Paars heissen „1a“, „1b“. */
+  punkte(liste: unknown): Array<{ id: string; nr: string; text: string }> {
+    return gruppen(kernpunkte(liste)).flatMap((g, i) =>
+      g.teile.map((p, t) => ({ id: p.id, nr: `${String(i + 1)}${g.teile.length > 1 ? String.fromCodePoint(97 + t) : ""}`, text: p.text })));
   },
   /** `selbst` aus dem Anteil (2.7): 1 → richtig, ab ½ → Mitte (kein Fehler-Deck), sonst falsch. */
   selbst(anteil: number): boolean | null {

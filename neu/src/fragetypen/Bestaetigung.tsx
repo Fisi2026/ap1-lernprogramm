@@ -18,6 +18,24 @@ import { VorlaeufigKontext } from "./vorlaeufig";
 /** Was zu einem Element angezeigt wird. */
 export interface ElementText { name: string; loesung: string }
 
+/** FB1: „Nennen Sie zwei“ ist mit zwei Treffern voll – weitere Loesungen sind dann nicht falsch, sondern auch moeglich. */
+const istVoll = (freieWahl: boolean, punkte: number, maximum: number): boolean => freieWahl && punkte >= maximum - 1e-9;
+
+function punktestand(punkte: number, maximum: number, vorlaeufig: boolean): string {
+  return `${vorlaeufig ? "Vorläufig " : ""}${punkteText(punkte)} von ${punkteText(maximum)} Punkten`;
+}
+
+function Anleitung({ vorlaeufig }: { vorlaeufig: boolean }) {
+  return (
+    <p className="text-muted-foreground">
+      Vergleiche deine Antwort Punkt für Punkt mit der Lösung. Auch sinngemäß Richtiges zählt.
+      Die App erkennt nur Wörter, nicht die Bedeutung: Auch ein falscher Satz kann die richtigen
+      Wörter enthalten. {vorlaeufig ? "Bis du entscheidest, zählt ein erkannter Punkt vorläufig mit. Danach gilt dein Urteil."
+                                     : "Es zählt nur, was du selbst bestätigst."}
+    </p>
+  );
+}
+
 export function Bestaetigung({ urteile, texte, maximum, antwort, aufAntwort, aufgegeben = false, nurAnzeige = false, hoechstens, zeilenFrei = false }: {
   urteile: readonly ElementUrteil[];
   /** Name und Musterloesung je Element-`id`. */
@@ -35,7 +53,7 @@ export function Bestaetigung({ urteile, texte, maximum, antwort, aufAntwort, auf
 }) {
   const abschnitt = useRef<HTMLElement>(null);
   const { bestaetigt, fertig } = antwort;
-  const unfertig = !aufgegeben && !fertig && brauchtBestaetigung(urteile);
+  const unfertig = !(aufgegeben || fertig) && brauchtBestaetigung(urteile);
   const offen = unfertig && !nurAnzeige;
   const setze = (neu: Record<string, boolean>) => aufAntwort({ ...antwort, bestaetigt: { ...bestaetigt, ...neu } });
   /* Was der Lerner schon selbst entschieden hat, bleibt. */
@@ -43,22 +61,13 @@ export function Bestaetigung({ urteile, texte, maximum, antwort, aufAntwort, auf
 
   const vorlaeufig = useContext(VorlaeufigKontext) && offen;
   const punkte = erreicht(urteile, vorlaeufig ? vorlaeufigBestaetigt(urteile, bestaetigt) : bestaetigt, maximum, hoechstens);
-  /* FB1: „Nennen Sie zwei“ ist mit zwei Treffern voll – weitere Loesungen sind dann nicht falsch, sondern auch moeglich. */
-  const voll = (hoechstens !== undefined || zeilenFrei) && punkte >= maximum - 1e-9;
+  const voll = istVoll(hoechstens !== undefined || zeilenFrei, punkte, maximum);
   return (
     <section ref={abschnitt} aria-label="Bewertung" data-teil="bewertung" tabIndex={-1} className="flex flex-col gap-3 rounded-md border border-input px-4 py-3 text-[0.8125rem]">
       <output className="block font-medium">
-        {aufgegeben ? "Aufgegeben – zählt als nicht gelöst."
-                    : `${vorlaeufig ? "Vorläufig " : ""}${punkteText(punkte)} von ${punkteText(maximum)} Punkten`}
+        {aufgegeben ? "Aufgegeben – zählt als nicht gelöst." : punktestand(punkte, maximum, vorlaeufig)}
       </output>
-      {offen && (
-        <p className="text-muted-foreground">
-          Vergleiche deine Antwort Punkt für Punkt mit der Lösung. Auch sinngemäß Richtiges zählt.
-          Die App erkennt nur Wörter, nicht die Bedeutung: Auch ein falscher Satz kann die richtigen
-          Wörter enthalten. {vorlaeufig ? "Bis du entscheidest, zählt ein erkannter Punkt vorläufig mit. Danach gilt dein Urteil."
-                                         : "Es zählt nur, was du selbst bestätigst."}
-        </p>
-      )}
+      {offen && <Anleitung vorlaeufig={vorlaeufig} />}
       {unfertig && nurAnzeige && <p className="text-muted-foreground">Die Bewertung wurde nicht abgeschlossen.</p>}
       <ul className="flex flex-col gap-2">
         {urteile.map((u) => (

@@ -45,13 +45,8 @@ type Bestand = ReturnType<typeof uebenBestand>;
 
 type Runde = { art: "kurz" | "plan"; karten: RundenKarte[] };
 
-export function Einstieg({ lernstand, starte, zurSimulation, zuFaellen, jetzt = Date.now }: {
-  lernstand: StandHaken; starte: () => void; zurSimulation: () => void; zuFaellen?: () => void; jetzt?: () => number;
-}) {
-  const { stand, aendere } = lernstand;
-  const [a, setA] = useState<Auswahl>(() => auswahlAus(stand));
-  const [runde, setRunde] = useState<Runde | null>(null);
-  /* Zeitpunkt des letzten Betretens oder Rundenendes (Date.now() im Rendern ist unrein – oxlint react/purity). */
+/** Zeitpunkt des letzten Betretens oder Rundenendes (Date.now() im Rendern ist unrein – oxlint react/purity). */
+function usePlanZeit(jetzt: () => number) {
   const [planZeit, setPlanZeit] = useState(jetzt);
   /* EP1-21: Auch ohne Verlassen des Tabs – nach Mitternacht zeigte der Kopf den neuen Tag, die Karten den alten. */
   const tag = useTageswechsel();
@@ -63,6 +58,16 @@ export function Einstieg({ lernstand, starte, zurSimulation, zuFaellen, jetzt = 
     document.addEventListener("visibilitychange", neu);
     return () => document.removeEventListener("visibilitychange", neu);
   }, [jetzt]);
+  return [planZeit, setPlanZeit] as const;
+}
+
+export function Einstieg({ lernstand, starte, zurSimulation, zuFaellen, jetzt = Date.now }: {
+  lernstand: StandHaken; starte: () => void; zurSimulation: () => void; zuFaellen?: () => void; jetzt?: () => number;
+}) {
+  const { stand, aendere } = lernstand;
+  const [a, setA] = useState<Auswahl>(() => auswahlAus(stand));
+  const [runde, setRunde] = useState<Runde | null>(null);
+  const [planZeit, setPlanZeit] = usePlanZeit(jetzt);
   const gekonnt = stand.gekonnt;
   const bestand = useMemo(() => uebenBestand({ uebenAP: a.teil, gekonnt }, FRAGEN), [a.teil, gekonnt]);
   const zahl: ZahlFn = (art, key) =>

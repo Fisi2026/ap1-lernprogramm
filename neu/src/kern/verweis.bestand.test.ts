@@ -35,8 +35,8 @@ describe("Verweise im Pool gegen die Kursdateien", () => {
   const alle = verweise();
   const kurs = abschnitteDerKurse();
 
-  it("Pool und Kurs gelesen (Sollwerte gemessen 17.12.2026, R426 +80 Fragen; 22.12.2026 vier doppelte gelöscht, 53 neue Fragen und 30 Teilaufgaben)", () => {
-    expect(alle.length).toBe(1747);
+  it("Pool und Kurs gelesen (Sollwerte gemessen 17.12.2026, R426 +80 Fragen; 22.12.2026 vier doppelte gelöscht, 53 neue Fragen und 30 Teilaufgaben; 26.12.2026 zwei neue Fragen)", () => {
+    expect(alle.length).toBe(1749);
     expect(kurs.size).toBe(42);
   });
   it("jeder Verweis beginnt mit einem verstandenen Ziel", () => {
@@ -56,7 +56,7 @@ describe("Verweise im Pool gegen die Kursdateien", () => {
           if (!kurs.has(`${t.modul}/${t.abschnitt}`)) tot.push(`${v} → ${t.modul}/${t.abschnitt}`);
         }
     expect(tot).toEqual([]);
-    expect(anzahl).toBe(1808);
+    expect(anzahl).toBe(1810);
   });
 });
 
