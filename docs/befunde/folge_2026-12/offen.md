@@ -46,3 +46,6 @@
 - N3, USV-Aufgabe im Rechen-Generator: Dort steht weiter „Geplant wird mit 20 % Reserve“, mit derselben zweiten Lesart wie früher beim Netzteil. Nicht geändert, der Entscheid nennt nur das Netzteil. Empfehlung: ebenso „auf die Summe“ ergänzen.
 - W3, Probe-Sammlung: Die fünf Fälle bestehen mit den heutigen Regeln alle (je ein Lauf). Alle 40 Fälle mit altem und neuem Stand zu vergleichen, würde rund 96 % eines 5-Stunden-Limits kosten, die fünf rund 12 % (hochgerechnet). Empfehlung: bei fünf bleiben und sie nur vor einer größeren Regeländerung fahren.
 - W3, gefunden im Lauf P01: „Standort-/Geländeverkabelung“ steht wortgleich in M03-990 und in `pool/wissenspunkte/M03.json`. Kein Fehler, nur ein Hinweis; nichts geändert.
+- I12, Auslegung: Eine Prüfung, Maßnahme oder Erklärung ohne die passende Ursache oder Nennung schlägt die App nicht vor, du kannst sie anhaken. Sonst gäbe schon „nachsehen“ oder „weil“ einen Punkt. Empfehlung: so lassen.
+- I12, Auslegung: Ein halbes Paar belegt einen ganzen Platz. Vier Ursachen ohne Prüfung geben bei „drei Ursachen“ also 3 Punkte, nicht 4.
+- I12, M08-610 (gefunden, nicht geändert): Die Musterlösung nennt für die bezahlte Freistellung § 15 BBiG. Nach Angabe der Gegenprüfung regelt § 19 die Fortzahlung; das ist angenommen, nicht nachgeschlagen. Empfehlung: „(§§ 15, 19 BBiG)“, sobald gelesen.

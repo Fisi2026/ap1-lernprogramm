@@ -183,3 +183,10 @@ Zeit	Paket	ID	Art	Feld	vorher	nachher	Grund	Beleg
 2026-12-26T10:24Z	N1	neu/src/schirme/Simulation.tsx	app	Auswertung	kein Hinweis zum Bestehen	Satz zum Bestehen von Teil 1	Nutzer-Entscheid 26.12.2026	funde/N1.md
 2026-12-26T10:35Z	N3	neu/src/kern/generatoren.ts	app	Netzteil, Frage und Rechenweg	20 % Reserve	20 % Reserve auf die Summe	Nutzer-Entscheid 26.12.2026	funde/N3.md
 2026-12-26T10:40Z	W3	tools/regel_probe/regel_probe.py	werkzeug	Probe-Sammlung für Regeln	nur Plan	fünf Fälle gebaut, einmal gemessen	Nutzer-Entscheid 25.12.2026 Nr. 15	funde/W3.md
+2026-12-26T11:18Z	I12	M03-843	bewertung	punkteliste	je Paar 2 Punkte, halbes Paar 0	Ursache 1 Punkt, Prüfung 1 Punkt	Nutzer-Entscheid 26.12.2026; wirkt erst, wenn K1 funde/I12.patch einträgt	funde/I12.md
+2026-12-26T11:18Z	I12	M03-619	bewertung	punkteliste	je Paar 2 Punkte, halbes Paar 0	Ursache 1 Punkt, Maßnahme 1 Punkt	Nutzer-Entscheid 26.12.2026; wirkt erst, wenn K1 funde/I12.patch einträgt	funde/I12.md
+2026-12-26T11:18Z	I12	M01-774	bewertung	punkteliste	je Paar 2 Punkte, halbes Paar 0	Fehlerbild 1 Punkt, Prüfung 1 Punkt	Nutzer-Entscheid 26.12.2026; wirkt erst, wenn K1 funde/I12.patch einträgt	funde/I12.md
+2026-12-26T11:18Z	I12	M08-610	bewertung	punkteliste	je Pflicht 1 Punkt, Begründung zählt nicht	Pflicht 1 Punkt, Warum 1 Punkt	Nutzer-Entscheid 26.12.2026; wirkt erst, wenn K1 funde/I12.patch einträgt	funde/I12.md
+2026-12-26T11:18Z	I12	M03-111	bewertung	punkteliste	je Kriterium 1 Punkt, Erklärung zählt nicht	Kriterium 1 Punkt, Erklärung 1 Punkt	Nutzer-Entscheid 26.12.2026; wirkt erst, wenn K1 funde/I12.patch einträgt	funde/I12.md
+2026-12-26T11:18Z	I12	M06-107	bewertung	punkteliste	je Merkmal 1 Punkt, Erklärung zählt nicht; Link und Anhang eine Nennung	Merkmal 1 Punkt, Warum 1 Punkt; Link und Anhang getrennt	Nutzer-Entscheid 26.12.2026; wirkt erst, wenn K1 funde/I12.patch einträgt	funde/I12.md
+2026-12-26T11:18Z	I12	neu/src/kern/neutypen/punkteliste.ts	app	Bewerter der Punkteliste	ein Kernpunkt je Nennung	auch Paare aus Teilen mit eigenen Punkten	Nutzer-Entscheid 26.12.2026; wirkt erst, wenn K1 funde/I12.patch einträgt	funde/I12.md
