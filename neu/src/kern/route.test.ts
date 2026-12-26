@@ -43,6 +43,8 @@ describe("schreibe / gleich", () => {
 describe("kurs (A67, E094)", () => {
   it("Übersicht und Abschnitt: lesen, schreiben, Rundweg", () => {
     expect(lies("#kurs")).toEqual({ bereich: "kurs", frageId: null });
+    expect(lies("#faelle=FALL-03")).toEqual({ bereich: "faelle", frageId: null, ziel: "FALL-03" });
+    expect(schreibe({ bereich: "faelle", frageId: null, ziel: "FALL-03" })).toBe("#faelle=FALL-03");
     expect(lies("#kurs=3.1")).toEqual({ bereich: "kurs", frageId: null, ziel: "3.1" });
     expect(schreibe({ bereich: "kurs", frageId: null, ziel: "3.1" })).toBe("#kurs=3.1");
     expect(schreibe({ bereich: "kurs", frageId: null })).toBe("#kurs");

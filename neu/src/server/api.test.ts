@@ -16,7 +16,9 @@ import worker from "./worker";
 import { GRENZEN, gleicherSchluessel } from "./regeln";
 import { FEHLER_GRENZEN, schwaerze, kuerzeStack } from "./fehlerregeln";
 import { FRAGE_IDS } from "./fragen-ids";
+import { FAELLE } from "@/daten/faelle";
 import { FRAGEN } from "@/daten/laden";
+import { fallKarten } from "@/kern/fallueben";
 
 const hier = path.dirname(fileURLToPath(import.meta.url));
 /* ⛔ DIESELBEN Migrationen, die `wrangler d1 migrations apply` in D1 einspielt – in Reihenfolge. */
@@ -69,8 +71,8 @@ function admin(pfad: string, init: RequestInit = {}, schluessel = SCHLUESSEL, je
 const zeilen = () => db.prepare("SELECT * FROM meldungen ORDER BY nr").all() as Record<string, unknown>[];
 
 describe("Die Kennungsliste des Workers", () => {
-  it("stimmt mit dem Pool überein (sonst: node tools/melde_ids.js)", () => {
-    expect([...FRAGE_IDS].sort()).toEqual(FRAGEN.map((f) => f.id).sort());
+  it("stimmt mit dem Pool und den Teilen der Fallaufgaben überein (sonst: node tools/melde_ids.js)", () => {
+    expect([...FRAGE_IDS].sort()).toEqual([...FRAGEN, ...FAELLE.flatMap(fallKarten)].map((f) => f.id).sort());
     expect(FRAGE_IDS.length).toBeGreaterThan(1000);
   });
 });

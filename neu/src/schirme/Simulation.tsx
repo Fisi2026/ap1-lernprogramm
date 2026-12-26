@@ -50,6 +50,7 @@ import { zeitBilanz, type Zeitbilanz } from "@/kern/pruefungszeit";
 import type { RundenKarte } from "@/kern/uebungsrunde";
 import { Abgabe, VerwerfenFrage } from "./Abgabe";
 import { nachAbgabe } from "./nachAbgabe";
+import { Fallkarte } from "./Fallkarte";
 import { Nacharbeit, Nacharbeitsrunde, type GeheZu } from "./Nacharbeit";
 import { einmal } from "./einmal";
 import { fokusAufTitel, fokussiere } from "./useFokus";
@@ -470,22 +471,6 @@ function Laufschirm({
         </div>
       </div>
     </div>
-  );
-}
-
-/** Die Ausgangssituation einer Teilaufgabe – im Lauf und in der Auswertung (EA4-3). */
-function Fallkarte({ frage }: { frage: SimKarte }) {
-  if (typeof frage.fallSzenario !== "string") return null;
-  return (
-    <Card className="border-l-4 border-l-chart-4 px-5 py-4">
-      <div className="text-[0.75rem] font-medium tracking-wider text-muted-foreground uppercase">
-        Fallaufgabe
-      </div>
-      <div className="text-[0.9375rem] font-medium">{String(frage.fallTitel)}</div>
-      <p className="mt-1 max-w-[80ch] text-[0.8125rem] leading-relaxed whitespace-pre-line text-muted-foreground">
-        {frage.fallSzenario}
-      </p>
-    </Card>
   );
 }
 

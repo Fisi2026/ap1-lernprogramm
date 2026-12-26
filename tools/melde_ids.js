@@ -4,7 +4,10 @@
    vom Pool; dann hier neu erzeugen:   node tools/melde_ids.js                                   */
 const fs = require("fs"), path = require("path");
 const wurzel = path.resolve(__dirname, "..");
-const ids = require(path.join(__dirname, "pool_laden.js")).laden().fragen.map(/** @param {any} f */ (f) => f.id).sort();
+const { fragen, faelle } = require(path.join(__dirname, "pool_laden.js")).laden();
+/* N2 (26.12.2026): auch die Teile der Fallaufgaben (`FALL-03-t1`), so benannt wie auf der Karte. */
+const teile = faelle.flatMap(/** @param {any} f */ (f) => require(path.join(__dirname, "kern.js")).fallTeile(f));
+const ids = [...fragen, ...teile].map(/** @param {any} f */ (f) => f.id).sort();
 const zeilen = [];
 for (let i = 0; i < ids.length; i += 10) zeilen.push("  " + ids.slice(i, i + 10).map(/** @param {string} x */ (x) => JSON.stringify(x)).join(", ") + ",");
 const text = "/* ERZEUGT von tools/melde_ids.js – nicht von Hand ändern. Anzahl: " + ids.length + " */\n" +

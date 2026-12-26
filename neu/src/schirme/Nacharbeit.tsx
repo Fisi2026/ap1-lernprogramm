@@ -30,7 +30,7 @@ export function Nacharbeit({ a, stand, geheZu, starteRunde }: {
   if (!liste.length) return null;
 
   function uebe(v: Verlust) {
-    if (v.fall) { geheZu("faelle"); return; }
+    if (v.fallId) { geheZu("faelle", null, v.fallId); return; }
     const karten = zieheRunde(stand, v.key);
     if (karten.length) starteRunde(karten); else setLeer(v.key);
   }

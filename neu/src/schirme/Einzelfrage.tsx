@@ -9,10 +9,12 @@
       Kennungen in Meldungsliste, Markiert und Fehler-Deck öffnen diesen Schirm). */
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { frageMitId } from "@/daten/laden";
+import { karteMitId } from "@/daten/karten";
 import type { Bereich } from "@/kern/route";
 import type { StandHaken } from "@/huelle/useLernstand";
 import { modulName } from "@/kern/markiert";
+import { cn } from "cn";
+import { Fallkarte } from "./Fallkarte";
 import { Karteikarte } from "./Karteikarte";
 
 
@@ -23,7 +25,7 @@ export function Einzelfrage({
   lernstand: StandHaken;
   geheZu: (b: Bereich) => void;
 }) {
-  const f = id ? frageMitId(id) : undefined;
+  const f = id ? karteMitId(id) : undefined;
   if (!f) {
     return (
       <div className="grid min-h-0 auto-rows-max gap-4 overflow-auto p-6">
@@ -38,13 +40,15 @@ export function Einzelfrage({
     );
   }
   return (
-    <div className="grid min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto] gap-3 px-6 pt-4 pb-6">
+    <div className={cn("grid min-h-0 grid-cols-[minmax(0,1fr)] gap-3 px-6 pt-4 pb-6",
+                       f.fallSzenario === undefined ? "grid-rows-[auto_minmax(0,1fr)_auto]" : "auto-rows-max overflow-auto")}>
       <div data-teil="einzelfrage-kopf">
         <h2 className="text-[0.9375rem] font-semibold">Einzelne Frage</h2>
         <p className="text-[0.8125rem] text-muted-foreground">
           {modulName(f.modul)} · {f.thema} <span className="whitespace-nowrap">· {f.id}</span>
         </p>
       </div>
+      <Fallkarte frage={f} />
       <Karteikarte key={f.id} frage={f} nummer={1} merk={lernstand} />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <span className="text-[0.8125rem] text-muted-foreground">

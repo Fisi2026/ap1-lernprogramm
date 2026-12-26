@@ -37,3 +37,6 @@
 - S3, gleiche Zahl in allen Feldern: am Code gelesen, bleibt. Bei M04-944 und M04-945 ergibt richtiges Weiterrechnen nur in seltenen Fällen lauter gleiche Zahlen, und die Regel verhindert Punkte fürs Raten.
 - S7, S1 Randfall mit zwei Tabs, S5 Gedächtnis nach rund 20 Prüfungen, S8 Absturzberichte, I5 Teil a: bleiben wie gebaut.
 - Schwachstelle in `wcmatch` (GitHub-Meldung 7, mittel): nur im Prüfwerkzeug Semgrep, nicht in der App; behebt W4 (PR 151).
+- N2, Annahme: „Üben“ nach der Prüfung bringt alle Teile des Falls, nicht nur die beim Üben noch offenen. In der Prüfung gingen vielleicht andere daneben.
+- N2, Annahme: „Markierte üben“ enthält auch Teile von Fallaufgaben. Sie zählen dort wie im Fall, also nicht in die Bereitschaft.
+- N2, Grenze: Die Suche findet Notizen an Fallaufgaben nicht, weil Fälle dort nicht vorkommen. Empfehlung: so lassen, sie stehen unter „Markierte Fragen“. Nicht gebaut.

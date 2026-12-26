@@ -25,3 +25,6 @@
 - I10: 21 Schreibtischtests mit neuem Feld `folgeformeln`, `v2/` bauen.
 - I9, I10: `schema.deckung.test.ts` meldet vier weitere Fassungen derselben Regel, in `NUR_KERN` ergänzen: `kalkulation.zeilen:liste | folgeformeln (…)` mit „zNsN: Formel ergibt N, nicht N“, „zNsN: Formel ergibt N, nicht N,N“ und „zNsN: Formel: unbekannte Variable “ (Leerzeichen am Ende), `trace.zeilen:liste | folgeformeln (…)` mit „zNsN: Formel ergibt N, nicht N.N“. Genauer Wortlaut mit `DECKUNG_AUSGABE=<datei>`. Die drei zu `kalkulation` kommen aus I9.
 - I11: M04-734 und Kurzseite Prüfungstag geändert, `v2/` bauen.
+- N2: `node tools/melde_ids.js` laufen lassen (dann 1749 Kennungen, mit den 75 Teilen der Fallaufgaben; bis dahin ist `api.test.ts` „Die Kennungsliste des Workers“ rot und der Server würde Meldungen zu Fällen abweisen). Zahl der Tests in `check.sh` 4f nachziehen (neu `n2.jsdom.test.tsx`, 6), bei axe `#faelle=FALL-03` und `#frage=FALL-03-t0` mitnehmen, `v2/` bauen.
+- Gefunden bei N2, seit I8 rot: `schnappschuss.jsdom.test.tsx`, Startseite, nur die Zahl der Fragen je Gebiet (A3: 546). Diff lesen, dann mit `-u` nachziehen.
+- Gefunden bei N2, seit U2: `knip` meldet `VERLUST_THEMEN` in `kern/letztepruefung.ts` als unnötigen Export.

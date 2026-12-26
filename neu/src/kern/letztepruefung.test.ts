@@ -95,7 +95,7 @@ describe("U2: wo die Punkte blieben", () => {
     const fall = FAELLE.find((f) => fallKarten(f).every((k) => !istOffen(k) && !bestaetigbar(k)))!;
     const v = verluste(buche(leererStand(), lauf(fallKarten(fall))).a);
     expect(v).toHaveLength(1);
-    expect(v[0]).toMatchObject({ fall: true, titel: fall.titel, punkte: 25 });
+    expect(v[0]).toMatchObject({ fall: true, fallId: fall.id, titel: fall.titel, punkte: 25 });
   });
 
   it("was noch auf die Bewertung wartet, zählt nicht als verloren", () => {

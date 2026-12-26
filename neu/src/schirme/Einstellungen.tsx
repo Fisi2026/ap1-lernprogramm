@@ -22,7 +22,7 @@ import {
   Field, FieldContent, FieldDescription, FieldGroup, FieldLabel, FieldSeparator, FieldTitle,
 } from "@/components/ui/field";
 import { tageBis } from "@/kern/kennzahlen";
-import { FRAGEN } from "@/daten/laden";
+import { karteMitId } from "@/daten/karten";
 import { anzahlMeldungen, meldungenJSON, meldungenText } from "@/kern/markiert";
 import { bieteDateiAn } from "@/lib/download";
 import type { StandHaken } from "@/huelle/useLernstand";
@@ -221,7 +221,7 @@ function AbschnittMeldungen({ lernstand: { stand }, oeffneMeldungen }: {
             Als JSON speichern
           </Button>
           <Button size="sm" variant="secondary"
-                  onClick={() => setDownloadFehler(bieteDateiAn("meldungen.txt", meldungenText(stand, (id) => FRAGEN.find((f) => f.id === id))))}>
+                  onClick={() => setDownloadFehler(bieteDateiAn("meldungen.txt", meldungenText(stand, karteMitId)))}>
             Als Text speichern
           </Button>
         </div>

@@ -89,7 +89,9 @@ interface SchirmKontext {
 const SCHIRME: Record<Bereich, (k: SchirmKontext) => ReactNode> = {
   /* E1 (Nutzer-Entscheid 07.12.2026): die Startseite IST der Einstieg; „Üben“ zeigt ihn, bis „Start“ gedrückt ist. */
   start: ({ lernstand, starteUeben, geheZu }) => <Einstieg lernstand={lernstand} starte={starteUeben} zurSimulation={() => geheZu("sim")} zuFaellen={() => geheZu("faelle")} />,
-  faelle: ({ lernstand }) => <Fallaufgaben lernstand={lernstand} />,
+  faelle: ({ lernstand, route, geheZu }) => (
+    <Fallaufgaben key={route.ziel ?? ""} lernstand={lernstand} ziel={route.ziel ?? null} zurListe={() => geheZu("faelle")} />
+  ),
   frage: ({ lernstand, route, geheZu }) => (
     <Einzelfrage key={route.frageId ?? ""} id={route.frageId} lernstand={lernstand} geheZu={geheZu} />
   ),
@@ -148,7 +150,7 @@ function useTitelUndFokus(bereich: string, titel: string, ohneFokus: boolean) {
   useEffect(() => {
     const alt = vorher.current;
     vorher.current = { bereich, ohneFokus };
-    /* A67, SN1: `kurs`, `kurz` und `spickzettel` mit Ziel fokussieren den Abschnitt selbst.
+    /* A67, SN1, N2: `faelle`, `kurs`, `kurz` und `spickzettel` mit Ziel fokussieren den Abschnitt selbst.
        KE1: Fällt das Ziel weg („Alle Module“), verschwindet der gedrückte Knopf – dann auch auf die h1. */
     if (!ohneFokus && (alt.bereich !== bereich || alt.ohneFokus)) titelRef.current?.focus();
   }, [bereich, ohneFokus]);

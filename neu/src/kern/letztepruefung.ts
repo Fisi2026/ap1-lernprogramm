@@ -60,6 +60,8 @@ export interface Verlust {
   /** `<modul>|<thema>`, bei einer Fallaufgabe `FALL|<Titel>`. */
   key: string;
   fall: boolean;
+  /** Kennung der Fallaufgabe (`FALL-03`), für den Sprung hinein (N2). */
+  fallId: string | null;
   titel: string;
   /** Verlorene Punkte, auf eine Dezimale. */
   punkte: number;
@@ -81,7 +83,7 @@ export function verluste(a: Pick<Auswertung, "fragen" | "antworten" | "selbst" |
     const fall = istFallTeil(f);
     const titel = fall && typeof f.fallTitel === "string" ? f.fallTitel : f.thema;
     const key = fall ? `FALL|${titel}` : themaKey(f.modul, f.thema);
-    const v = je.get(key) ?? { key, fall, titel, punkte: 0, kurz: kurzZiel(f.modul, f.thema) };
+    const v = je.get(key) ?? { key, fall, fallId: fall ? f.id.replace(/-t\d+$/, "") : null, titel, punkte: 0, kurz: kurzZiel(f.modul, f.thema) };
     v.punkte += (wert.get(aufgabeVon(f)) ?? 0) * (1 - (a.teil[i] ?? 0));
     je.set(key, v);
   });
