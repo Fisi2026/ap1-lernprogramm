@@ -4655,8 +4655,9 @@
       "nennungen": 3,
       "punkte": [
         {
-          "id": "p1",
-          "text": "Absenderadresse ähnlich, aber nicht identisch: Adressen lassen sich leicht fälschen",
+          "id": "p1a",
+          "paar": "p1",
+          "text": "Absenderadresse fremd, gefälscht oder nur ähnlich",
           "punkte": 1,
           "begriffe": [
             [
@@ -4677,8 +4678,43 @@
           ]
         },
         {
-          "id": "p2",
-          "text": "Dringende Aufforderung / Zeitdruck: Social Engineering erzeugt Handlungsdruck",
+          "id": "p1b",
+          "paar": "p1",
+          "text": "Warum: Die Mail stammt nicht vom echten Unternehmen, Adressen lassen sich leicht fälschen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "leicht fälschen",
+              "ist gefälscht",
+              "nicht echt",
+              "nicht zum Unternehmen",
+              "nicht zur Firma",
+              "nicht von dort",
+              "nicht vom Unternehmen",
+              "nicht von der Firma",
+              "echten Firma",
+              "echte Firma",
+              "echten Unternehmen",
+              "Spoofing",
+              "Täuschung",
+              "vortäuschen",
+              "gibt sich aus",
+              "Identität",
+              "weil",
+              "damit",
+              "sonst",
+              "denn",
+              "deshalb",
+              "dadurch",
+              "ansonsten",
+              "sodass"
+            ]
+          ]
+        },
+        {
+          "id": "p2a",
+          "paar": "p2",
+          "text": "Dringende Aufforderung oder Zeitdruck",
           "punkte": 1,
           "begriffe": [
             [
@@ -4708,24 +4744,51 @@
           ]
         },
         {
-          "id": "p3",
-          "text": "Verdächtige Links oder unerwartete Anhänge: führen zu gefälschten Anmeldeseiten oder installieren Schadsoftware",
+          "id": "p2b",
+          "paar": "p2",
+          "text": "Warum: Das Opfer soll handeln, ohne nachzudenken (Social Engineering)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "nachdenken",
+              "nicht nachdenken",
+              "nachzudenken",
+              "überlegen",
+              "nicht überlegen",
+              "nicht nachfragen",
+              "nicht prüfen",
+              "unüberlegt",
+              "ohne Prüfung",
+              "ohne zu prüfen",
+              "Handlungsdruck",
+              "Social Engineering",
+              "nachfragen",
+              "Nachprüfen",
+              "überrumpeln",
+              "weil",
+              "damit",
+              "sonst",
+              "denn",
+              "deshalb",
+              "dadurch",
+              "ansonsten",
+              "sodass"
+            ]
+          ]
+        },
+        {
+          "id": "p3a",
+          "paar": "p3",
+          "text": "Verdächtiger Link",
           "punkte": 1,
           "begriffe": [
             [
               "Link",
               "Links",
-              "Anhang",
-              "Anhänge",
-              "Dateianhang",
               "URL",
               "Webadresse",
-              "Datei öffnen",
-              "Dateien",
               "anklicken",
               "Klick",
-              "ZIP",
-              "exe",
               "QR-Code",
               "Webseite führt",
               "gefälschte Seite",
@@ -4734,8 +4797,87 @@
           ]
         },
         {
-          "id": "p4",
-          "text": "Grammatik- oder Rechtschreibfehler: oft schlechte Übersetzung oder Automatismus",
+          "id": "p3b",
+          "paar": "p3",
+          "text": "Warum: Er führt auf eine gefälschte Anmeldeseite, die Zugangsdaten abgreift",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Schadsoftware",
+              "Malware",
+              "Virus",
+              "Viren",
+              "Trojaner",
+              "Ransomware",
+              "Fälschung",
+              "gefälschte Seite",
+              "gefälschten Seite",
+              "gefälschte Anmeldeseite",
+              "Fake Seite",
+              "Zugangsdaten",
+              "abgreifen",
+              "Daten stehlen",
+              "Daten klauen",
+              "infiziert",
+              "weil",
+              "damit",
+              "sonst",
+              "denn",
+              "deshalb",
+              "dadurch",
+              "ansonsten",
+              "sodass"
+            ]
+          ]
+        },
+        {
+          "id": "p8a",
+          "paar": "p8",
+          "text": "Unerwarteter Anhang (z. B. .exe oder .zip)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Anhang",
+              "Anhänge",
+              "Dateianhang",
+              "Datei öffnen",
+              "Dateien",
+              "ZIP",
+              "exe"
+            ]
+          ]
+        },
+        {
+          "id": "p8b",
+          "paar": "p8",
+          "text": "Warum: Er kann beim Öffnen Schadsoftware installieren",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Schadsoftware",
+              "Malware",
+              "Virus",
+              "Viren",
+              "Trojaner",
+              "Ransomware",
+              "infiziert",
+              "schädlich",
+              "verschlüsselt Daten",
+              "weil",
+              "damit",
+              "sonst",
+              "denn",
+              "deshalb",
+              "dadurch",
+              "ansonsten",
+              "sodass"
+            ]
+          ]
+        },
+        {
+          "id": "p4a",
+          "paar": "p4",
+          "text": "Grammatik- oder Rechtschreibfehler",
           "punkte": 1,
           "begriffe": [
             [
@@ -4763,8 +4905,39 @@
           ]
         },
         {
-          "id": "p5",
-          "text": "Generische Anrede statt Name: echte Absender personalisieren",
+          "id": "p4b",
+          "paar": "p4",
+          "text": "Warum: Seriöse Firmen prüfen ihre Texte, Fehler deuten auf eine schlechte Übersetzung hin",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Übersetzung",
+              "übersetzt",
+              "Übersetzungsprogramm",
+              "prüfen Texte",
+              "Texte geprüft",
+              "Korrektur gelesen",
+              "professionell",
+              "echte Firma",
+              "seriöse Firma",
+              "deuten auf Fälschung",
+              "echte Firmen schreiben",
+              "automatisch erstellt",
+              "weil",
+              "damit",
+              "sonst",
+              "denn",
+              "deshalb",
+              "dadurch",
+              "ansonsten",
+              "sodass"
+            ]
+          ]
+        },
+        {
+          "id": "p5a",
+          "paar": "p5",
+          "text": "Generische Anrede statt Name",
           "punkte": 1,
           "begriffe": [
             [
@@ -4788,8 +4961,38 @@
           ]
         },
         {
-          "id": "p6",
-          "text": "Abfrage vertraulicher Daten (Passwort, PIN, TAN): seriöse Absender fragen das nie per Mail ab",
+          "id": "p5b",
+          "paar": "p5",
+          "text": "Warum: Echte Absender kennen den Namen, Betrüger schreiben an viele zugleich",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "kennt Namen",
+              "kennen Namen",
+              "kennt meinen Namen",
+              "kennen meinen Namen",
+              "Massenmail",
+              "Massenmails",
+              "alle dasselbe",
+              "an tausende",
+              "an viele",
+              "kennt mich",
+              "nicht persönlich bekannt",
+              "weil",
+              "damit",
+              "sonst",
+              "denn",
+              "deshalb",
+              "dadurch",
+              "ansonsten",
+              "sodass"
+            ]
+          ]
+        },
+        {
+          "id": "p6a",
+          "paar": "p6",
+          "text": "Abfrage vertraulicher Daten (Passwort, PIN, TAN)",
           "punkte": 1,
           "begriffe": [
             [
@@ -4816,8 +5019,38 @@
           ]
         },
         {
-          "id": "p7",
-          "text": "Unerwarteter oder unglaubwürdiger Inhalt (Gewinn, unbekannte Rechnung): soll neugierig machen",
+          "id": "p6b",
+          "paar": "p6",
+          "text": "Warum: Seriöse Absender fragen das nie per Mail ab",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "nie per Mail",
+              "niemals per Mail",
+              "fragen nie",
+              "fragt nie",
+              "fragen niemals",
+              "seriöse Firmen",
+              "seriöse Absender",
+              "Daten stehlen",
+              "Daten klauen",
+              "Daten missbrauchen",
+              "Konto leerräumen",
+              "weil",
+              "damit",
+              "sonst",
+              "denn",
+              "deshalb",
+              "dadurch",
+              "ansonsten",
+              "sodass"
+            ]
+          ]
+        },
+        {
+          "id": "p7a",
+          "paar": "p7",
+          "text": "Unerwarteter oder unglaubwürdiger Inhalt (Gewinn, unbekannte Rechnung)",
           "punkte": 1,
           "begriffe": [
             [
@@ -4833,6 +5066,31 @@
               "kein Kunde",
               "gar kein Konto",
               "Geschenk"
+            ]
+          ]
+        },
+        {
+          "id": "p7b",
+          "paar": "p7",
+          "text": "Warum: Er soll neugierig machen und zum Klicken verleiten",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "neugierig",
+              "Neugier",
+              "anlocken",
+              "Köder",
+              "nie teilgenommen",
+              "verschenkt niemand",
+              "niemand verschenkt",
+              "weil",
+              "damit",
+              "sonst",
+              "denn",
+              "deshalb",
+              "dadurch",
+              "ansonsten",
+              "sodass"
             ]
           ]
         }

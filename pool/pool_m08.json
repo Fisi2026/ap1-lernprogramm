@@ -2047,7 +2047,8 @@
       "nennungen": 4,
       "punkte": [
         {
-          "id": "p1",
+          "id": "p1a",
+          "paar": "p1",
           "text": "Ausbilden: alle Fertigkeiten und Kenntnisse des Berufs vermitteln",
           "punkte": 1,
           "begriffe": [
@@ -2097,7 +2098,35 @@
           ]
         },
         {
-          "id": "p2",
+          "id": "p1b",
+          "paar": "p1",
+          "text": "Warum: damit das Ausbildungsziel erreicht wird und der Azubi die Prüfung besteht",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Ausbildungsziel erreichen",
+              "Ziel erreichen",
+              "Ziel erreicht",
+              "Prüfung bestehen",
+              "Prüfung schaffen",
+              "Berufsabschluss",
+              "Abschluss erreichen",
+              "Kernaufgabe",
+              "selbstständig arbeiten",
+              "weil",
+              "damit",
+              "sonst",
+              "denn",
+              "deshalb",
+              "dadurch",
+              "ansonsten",
+              "sodass"
+            ]
+          ]
+        },
+        {
+          "id": "p2a",
+          "paar": "p2",
           "text": "Ausbildungsmittel wie Werkzeug und Material kostenlos stellen",
           "punkte": 1,
           "begriffe": [
@@ -2139,7 +2168,36 @@
           ]
         },
         {
-          "id": "p3",
+          "id": "p2b",
+          "paar": "p2",
+          "text": "Warum: damit die Ausbildung nicht am Geld scheitert",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Geldbeutel",
+              "Chancengleichheit",
+              "finanzielle Hürden",
+              "finanzielle Belastung",
+              "leisten kann",
+              "draufzahlen",
+              "aus eigener Tasche",
+              "unabhängig vom Geld",
+              "wenig Geld",
+              "kaum Geld",
+              "weil",
+              "damit",
+              "sonst",
+              "denn",
+              "deshalb",
+              "dadurch",
+              "ansonsten",
+              "sodass"
+            ]
+          ]
+        },
+        {
+          "id": "p3a",
+          "paar": "p3",
           "text": "Freistellung für die Berufsschule, zum Besuch anhalten",
           "punkte": 1,
           "begriffe": [
@@ -2178,7 +2236,34 @@
           ]
         },
         {
-          "id": "p4",
+          "id": "p3b",
+          "paar": "p3",
+          "text": "Warum: weil die Schule die Theorie vermittelt",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Theorie",
+              "theoretisch",
+              "theoretische",
+              "schulische Teil",
+              "duale Ausbildung",
+              "duales System",
+              "Grundlagen",
+              "Abschluss",
+              "weil",
+              "damit",
+              "sonst",
+              "denn",
+              "deshalb",
+              "dadurch",
+              "ansonsten",
+              "sodass"
+            ]
+          ]
+        },
+        {
+          "id": "p4a",
+          "paar": "p4",
           "text": "Freistellung für Prüfungen",
           "punkte": 1,
           "begriffe": [
@@ -2213,7 +2298,34 @@
           ]
         },
         {
-          "id": "p5",
+          "id": "p4b",
+          "paar": "p4",
+          "text": "Warum: damit der Azubi seinen Abschluss ohne Nachteile machen kann",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Abschluss machen",
+              "Abschluss erreichen",
+              "Abschluss gefährdet",
+              "ohne Nachteile",
+              "ohne Nachteil",
+              "Voraussetzung Abschluss",
+              "durchfallen",
+              "ohne Stress",
+              "weil",
+              "damit",
+              "sonst",
+              "denn",
+              "deshalb",
+              "dadurch",
+              "ansonsten",
+              "sodass"
+            ]
+          ]
+        },
+        {
+          "id": "p5a",
+          "paar": "p5",
           "text": "Angemessene Vergütung zahlen",
           "punkte": 1,
           "begriffe": [
@@ -2242,7 +2354,37 @@
           ]
         },
         {
-          "id": "p6",
+          "id": "p5b",
+          "paar": "p5",
+          "text": "Warum: damit der Azubi seinen Lebensunterhalt bestreiten kann",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Lebensunterhalt",
+              "Unterhalt",
+              "leben muss",
+              "leben kann",
+              "Miete",
+              "Motivation",
+              "motiviert",
+              "Ausbeutung",
+              "Wertschätzung",
+              "finanzielle Sicherheit",
+              "Existenz",
+              "weil",
+              "damit",
+              "sonst",
+              "denn",
+              "deshalb",
+              "dadurch",
+              "ansonsten",
+              "sodass"
+            ]
+          ]
+        },
+        {
+          "id": "p6a",
+          "paar": "p6",
           "text": "Am Ende ein Zeugnis ausstellen",
           "punkte": 1,
           "begriffe": [
@@ -2270,7 +2412,35 @@
           ]
         },
         {
-          "id": "p7",
+          "id": "p6b",
+          "paar": "p6",
+          "text": "Warum: weil der Azubi es für Bewerbungen braucht",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Bewerbung",
+              "Bewerbungen",
+              "Jobsuche",
+              "neue Jobs",
+              "neuer Job",
+              "neuen Arbeitgeber",
+              "späteren Arbeitgeber",
+              "Berufsweg",
+              "Nachweis Leistungen",
+              "weil",
+              "damit",
+              "sonst",
+              "denn",
+              "deshalb",
+              "dadurch",
+              "ansonsten",
+              "sodass"
+            ]
+          ]
+        },
+        {
+          "id": "p7a",
+          "paar": "p7",
           "text": "Nur Aufgaben übertragen, die dem Ausbildungszweck dienen",
           "punkte": 1,
           "begriffe": [
@@ -2303,7 +2473,35 @@
           ]
         },
         {
-          "id": "p8",
+          "id": "p7b",
+          "paar": "p7",
+          "text": "Warum: damit der Azubi etwas lernt und nicht ausgenutzt wird",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "ausgenutzt",
+              "Ausnutzung",
+              "Ausbeutung",
+              "billige Arbeitskraft",
+              "billige Hilfskraft",
+              "Schutz vor",
+              "Lernerfolg",
+              "nichts lernt",
+              "lernt nichts",
+              "weil",
+              "damit",
+              "sonst",
+              "denn",
+              "deshalb",
+              "dadurch",
+              "ansonsten",
+              "sodass"
+            ]
+          ]
+        },
+        {
+          "id": "p8a",
+          "paar": "p8",
           "text": "Charakterlich fördern und vor Gefahren schützen",
           "punkte": 1,
           "begriffe": [
@@ -2337,7 +2535,35 @@
           ]
         },
         {
-          "id": "p9",
+          "id": "p8b",
+          "paar": "p8",
+          "text": "Warum: weil Auszubildende oft jung und unerfahren sind",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "junge Menschen",
+              "jung",
+              "Jugendliche",
+              "jugendlich",
+              "minderjährig",
+              "unerfahren",
+              "keine Erfahrung",
+              "kennt Gefahren nicht",
+              "bleibende Schäden",
+              "weil",
+              "damit",
+              "sonst",
+              "denn",
+              "deshalb",
+              "dadurch",
+              "ansonsten",
+              "sodass"
+            ]
+          ]
+        },
+        {
+          "id": "p9a",
+          "paar": "p9",
           "text": "Zum Führen des Ausbildungsnachweises anhalten und ihn durchsehen",
           "punkte": 1,
           "begriffe": [
@@ -2361,6 +2587,32 @@
               "durchschauen",
               "Zeit dafür geben",
               "am Arbeitsplatz führen lassen"
+            ]
+          ]
+        },
+        {
+          "id": "p9b",
+          "paar": "p9",
+          "text": "Warum: weil er für die Zulassung zur Prüfung nötig ist und den Lernstand zeigt",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Zulassung",
+              "zugelassen",
+              "Prüfungszulassung",
+              "Lernstand",
+              "Ausbildungsstand",
+              "Lücken erkennen",
+              "Überblick",
+              "Fortschritt",
+              "weil",
+              "damit",
+              "sonst",
+              "denn",
+              "deshalb",
+              "dadurch",
+              "ansonsten",
+              "sodass"
             ]
           ]
         }

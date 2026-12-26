@@ -305,9 +305,10 @@
       "nennungen": 3,
       "punkte": [
         {
-          "id": "p1",
-          "text": "Ursache Standardgateway am PC fehlt oder ist falsch, Prüfung mit ipconfig oder ping",
-          "punkte": 2,
+          "id": "p1a",
+          "paar": "p1",
+          "text": "Ursache: Standardgateway am PC fehlt oder ist falsch",
+          "punkte": 1,
           "begriffe": [
             [
               "Gateway falsch",
@@ -334,7 +335,15 @@
               "keinen Standardgateway",
               "kein Default-Gateway",
               "kein Defaultgateway"
-            ],
+            ]
+          ]
+        },
+        {
+          "id": "p1b",
+          "paar": "p1",
+          "text": "Prüfung: Gateway-Adresse mit ipconfig ablesen und das Gateway anpingen",
+          "punkte": 1,
+          "begriffe": [
             [
               "kontrollieren",
               "nachsehen",
@@ -373,9 +382,10 @@
           ]
         },
         {
-          "id": "p2",
-          "text": "Ursache Inter-VLAN-Routing am Layer-3-Switch nicht eingeschaltet, Prüfung mit der Routingtabelle",
-          "punkte": 2,
+          "id": "p2a",
+          "paar": "p2",
+          "text": "Ursache: Routing zwischen den VLANs am Layer-3-Switch nicht eingeschaltet",
+          "punkte": 1,
           "begriffe": [
             [
               "Routing",
@@ -386,7 +396,15 @@
               "leitet nicht weiter",
               "leitet gar nicht",
               "nicht zwischen den Netzen"
-            ],
+            ]
+          ]
+        },
+        {
+          "id": "p2b",
+          "paar": "p2",
+          "text": "Prüfung: Routingtabelle oder Konfiguration anzeigen (show ip route)",
+          "punkte": 1,
+          "begriffe": [
             [
               "kontrollieren",
               "nachsehen",
@@ -421,9 +439,10 @@
           ]
         },
         {
-          "id": "p3",
-          "text": "Ursache VLAN auf dem Trunk (Uplink) nicht erlaubt, Prüfung der Trunk-Konfiguration",
-          "punkte": 2,
+          "id": "p3a",
+          "paar": "p3",
+          "text": "Ursache: VLAN auf dem Trunk (Uplink) nicht erlaubt",
+          "punkte": 1,
           "begriffe": [
             [
               "Trunk",
@@ -431,7 +450,15 @@
               "getaggt",
               "Tagging",
               "tagged"
-            ],
+            ]
+          ]
+        },
+        {
+          "id": "p3b",
+          "paar": "p3",
+          "text": "Prüfung: Trunk-Konfiguration und erlaubte VLANs ansehen (show interfaces trunk)",
+          "punkte": 1,
+          "begriffe": [
             [
               "kontrollieren",
               "nachsehen",
@@ -464,9 +491,10 @@
           ]
         },
         {
-          "id": "p4",
-          "text": "Ursache Zugriffsregel (ACL) oder Firewall sperrt, Prüfung des Regelwerks",
-          "punkte": 2,
+          "id": "p4a",
+          "paar": "p4",
+          "text": "Ursache: Zugriffsregel (ACL) oder Firewall sperrt",
+          "punkte": 1,
           "begriffe": [
             [
               "ACL",
@@ -481,7 +509,15 @@
               "Regel blockiert",
               "Filterregel",
               "Paketfilter"
-            ],
+            ]
+          ]
+        },
+        {
+          "id": "p4b",
+          "paar": "p4",
+          "text": "Prüfung: Regelwerk und Trefferzähler lesen",
+          "punkte": 1,
+          "begriffe": [
             [
               "kontrollieren",
               "nachsehen",
@@ -518,9 +554,10 @@
           ]
         },
         {
-          "id": "p5",
-          "text": "Ursache falsche Subnetzmaske am PC, Prüfung mit ipconfig",
-          "punkte": 2,
+          "id": "p5a",
+          "paar": "p5",
+          "text": "Ursache: falsche Subnetzmaske am PC",
+          "punkte": 1,
           "begriffe": [
             [
               "Subnetzmaske",
@@ -531,7 +568,15 @@
               "falsche Maske",
               "Präfix falsch",
               "falsches Präfix"
-            ],
+            ]
+          ]
+        },
+        {
+          "id": "p5b",
+          "paar": "p5",
+          "text": "Prüfung: Maske mit ipconfig ablesen",
+          "punkte": 1,
+          "begriffe": [
             [
               "kontrollieren",
               "nachsehen",
@@ -563,9 +608,10 @@
           ]
         },
         {
-          "id": "p6",
-          "text": "Ursache VLAN-Schnittstelle (SVI) fehlt oder ist abgeschaltet, Prüfung des Schnittstellenstatus",
-          "punkte": 2,
+          "id": "p6a",
+          "paar": "p6",
+          "text": "Ursache: VLAN-Schnittstelle (SVI) fehlt oder ist abgeschaltet",
+          "punkte": 1,
           "begriffe": [
             [
               "SVI",
@@ -578,7 +624,15 @@
               "Schnittstelle fehlt",
               "virtuelles Interface",
               "virtuelle Interface"
-            ],
+            ]
+          ]
+        },
+        {
+          "id": "p6b",
+          "paar": "p6",
+          "text": "Prüfung: Schnittstellenstatus anzeigen (show ip interface brief)",
+          "punkte": 1,
+          "begriffe": [
             [
               "kontrollieren",
               "nachsehen",

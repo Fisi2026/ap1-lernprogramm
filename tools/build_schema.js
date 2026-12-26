@@ -200,7 +200,7 @@ function punktelisteSchema() {
   return { type: "object", required: ["punkte"], additionalProperties: false, properties: {
     nennungen: { type: "integer", minimum: 1 },
     punkte: { type: "array", minItems: 1, items: { type: "object", required: ["id", "text", "punkte", "begriffe"], additionalProperties: false,
-      properties: { id: S(1), text: S(1), punkte: { type: "number", exclusiveMinimum: 0, multipleOf: 0.5 },
+      properties: { id: S(1), text: S(1), punkte: { type: "number", exclusiveMinimum: 0, multipleOf: 0.5 }, paar: S(1),
         begriffe: schluesselSchema().properties.pflicht } } } } };
 }
 function svgSchema() { return { type: "string", pattern: "<svg" }; }

@@ -6,10 +6,14 @@
    zaehlen (IHK „nur die ersten n“). Ohne `nennungen` wird der ganze Text gegen jeden Kernpunkt gelesen.
    Treffer = alle `begriffe` (Regel von `gradeTeilpunkte`, `begriffe.ts`). Jedes Element ist unsicher, sobald eine
    Nennung nicht leer ist; sonst sicher ✗ (Abschnitt 14 Nr. 9).
+   I12 (Nutzer-Entscheid 26.12.2026): Kernpunkte mit demselben `paar` sind Teile EINER Nennung (Ursache und Maßnahme, Nennung und
+   Erklaerung), jeder mit eigenen Punkten. Eine Nennung gehoert zu hoechstens einem Paar. Der erste Teil fuehrt: Die weiteren schlaegt
+   die App nur vor, wenn er in derselben Nennung steht – „nachsehen“ oder „weil“ allein belegt noch keine Ursache.
    ============================================================================ */
 import { istGanz, istGefuellt, istObjekt, istText, istZahl, texteAus } from "../pruefe.ts";
 import { istWortsalat } from "../wortsalat.ts";
 import { istBegriffe, trifftBegriffe, type Begriffe } from "./begriffe.ts";
+import { MAX_FREI, zuordnung } from "./felder_zuordnung.ts";
 import type { ElementUrteil, Need } from "./vertrag.ts";
 
 /** Punkte der IHK: groesser 0 und ein Vielfaches von 0,5. */
@@ -17,13 +21,28 @@ export function istHalbePunkte(x: unknown): boolean {
   return istZahl(x) && x > 0 && Math.abs(x * 2 - Math.round(x * 2)) < 1e-9;
 }
 
-interface Kernpunkt { id: string; text: string; punkte: number; begriffe: Begriffe }
+interface Kernpunkt { id: string; text: string; punkte: number; begriffe: Begriffe; paar?: string }
+/** Eine Nennung der Loesung: ein einzelner Kernpunkt oder die Teile eines Paars. `punkte` = die Summe der Teile. */
+interface Gruppe { teile: Kernpunkt[]; punkte: number }
 
 /** Die gueltigen Kernpunkte; Kaputtes faellt weg (der Bewerter wirft nie). */
 function kernpunkte(liste: unknown): Kernpunkt[] {
   const roh = istObjekt(liste) && Array.isArray(liste.punkte) ? liste.punkte : [];
   return roh.flatMap((p: unknown) => (istObjekt(p) && istText(p.id) && istText(p.text) && istZahl(p.punkte) && p.punkte > 0 &&
-    istBegriffe(p.begriffe) ? [{ id: p.id, text: p.text, punkte: p.punkte, begriffe: p.begriffe }] : []));
+    istBegriffe(p.begriffe) ? [{ id: p.id, text: p.text, punkte: p.punkte, begriffe: p.begriffe, ...(istGefuellt(p.paar) ? { paar: p.paar } : {}) }] : []));
+}
+/** Die Kernpunkte als Nennungen, in Listenfolge des jeweils ersten Teils. */
+function gruppen(kp: readonly Kernpunkt[]): Gruppe[] {
+  const aus: Gruppe[] = [];
+  const jePaar = new Map<string, Gruppe>();
+  for (const p of kp) {
+    const da = p.paar === undefined ? undefined : jePaar.get(p.paar);
+    if (da) { da.teile.push(p); da.punkte += p.punkte; continue; }
+    const neu: Gruppe = { teile: [p], punkte: p.punkte };
+    aus.push(neu);
+    if (p.paar !== undefined) jePaar.set(p.paar, neu);
+  }
+  return aus;
 }
 /** `nennungen` der Liste, wenn gueltig gesetzt – sonst `undefined` (freier Text). */
 function anzahl(liste: unknown): number | undefined {
@@ -36,7 +55,7 @@ const musterAus = (muster: unknown, texte: readonly unknown[]): string =>
   [istText(muster) ? muster : "", ...texteAus(texte)].join("\n");
 
 /** Die punktstaerksten zuerst; bei Gleichstand bleibt die Reihenfolge der Liste. */
-const staerkste = (kp: readonly Kernpunkt[]): Kernpunkt[] => [...kp].sort((a, b) => b.punkte - a.punkte);
+const staerkste = (g: readonly Gruppe[]): Gruppe[] => [...g].sort((a, b) => b.punkte - a.punkte);
 
 /** Die Nennungen der Antwort: Liste (je Feld eine) oder Text (je Zeile eine). Nur Texte zaehlen. */
 function nennungenAus(eingabe: unknown): string[] {
@@ -88,6 +107,14 @@ function zuordnen(treffer: readonly (readonly boolean[])[], reihenfolge: readonl
   return nennungVon;
 }
 
+/** Mit Paaren haengt das Gewicht von der Nennung ab (halbes oder ganzes Paar), dann rechnet die Zuordnung von `felder` (hoechste Summe). */
+function zuordnenPaare(g: readonly Gruppe[], punkte: readonly (readonly number[])[]): number[] {
+  const von = new Array<number>(g.length).fill(-1);
+  const folge = staerkste(g).map((x) => g.indexOf(x));
+  for (const [i, k] of zuordnung(punkte, g.length, folge).entries()) if (k >= 0 && (punkte[i]?.[k] ?? 0) > 0) von[k] = i;
+  return von;
+}
+
 export const PUNKTELISTE = {
   /** Je Kernpunkt ein Urteil. `eingabe` = Liste der Nennungen oder der Text; `muster` = Musterloesung der Frage
       (fuer die Verneinungsregel). Wirft nie, aendert die Liste nicht. */
@@ -110,29 +137,36 @@ export const PUNKTELISTE = {
         return u;
       });
     }
-    const reihenfolge = staerkste(kp).map((p) => kp.indexOf(p));
-    const von = zuordnen(treffer, reihenfolge, zaehlend.length);
-    return kp.map((p, k) => {
+    const g = gruppen(kp);
+    const paare = g.length < kp.length;
+    /** Was Teil `p` in Nennung `i` gilt: der erste Teil fuer sich, jeder weitere nur mit ihm. */
+    const gilt = (x: Gruppe, p: Kernpunkt, i: number): boolean =>
+      treffer[kp.indexOf(p)]?.[i] === true && (p === x.teile[0] || treffer[kp.indexOf(x.teile[0] ?? p)]?.[i] === true);
+    const von = paare
+      ? zuordnenPaare(g, zaehlend.map((_, i) => g.map((x) => x.teile.reduce((s, p) => s + (gilt(x, p, i) ? p.punkte : 0), 0))))
+      : zuordnen(treffer, staerkste(g).map((x) => g.indexOf(x)), zaehlend.length);
+    return g.flatMap((x, k) => x.teile.map((p) => {
       const i = von[k] ?? -1;
-      const u: ElementUrteil = { id: p.id, punkte: p.punkte, vorschlag: i >= 0, sicher: false };
-      if (i >= 0) u.grund = `erkannt in Nennung ${i + 1}`;
+      const u: ElementUrteil = { id: p.id, punkte: p.punkte, vorschlag: i >= 0 && gilt(x, p, i), sicher: false };
+      if (p.paar !== undefined) u.paar = p.paar;
+      if (u.vorschlag) u.grund = `erkannt in Nennung ${i + 1}`;
       return u;
-    });
+    }));
   },
-  /** Der Nenner (2.1): mit `nennungen` die Summe der n punktstaerksten Kernpunkte, sonst aller. */
+  /** Der Nenner (2.1): mit `nennungen` die Summe der n punktstaerksten Nennungen (Kernpunkt oder Paar), sonst aller. */
   maximum(liste: unknown): number {
-    const kp = staerkste(kernpunkte(liste));
-    return kp.slice(0, anzahl(liste) ?? kp.length).reduce((s, p) => s + p.punkte, 0);
+    const g = staerkste(gruppen(kernpunkte(liste)));
+    return g.slice(0, anzahl(liste) ?? g.length).reduce((s, x) => s + x.punkte, 0);
   },
-  /** Wie viele Kernpunkte hoechstens zaehlen: je AUSGEFUELLTER Nennung einer (4.1), ohne `nennungen` alle. */
+  /** Wie viele Kernpunkte oder Paare hoechstens zaehlen: je AUSGEFUELLTER Nennung eines (4.1), ohne `nennungen` alle. */
   hoechstens(liste: unknown, eingabe: unknown): number {
     const n = anzahl(liste);
     return n === undefined ? kernpunkte(liste).length : nennungenAus(eingabe).slice(0, n).filter(istGefuellt).length;
   },
   /** Die Nennungen der Musterantwort: die Texte der n punktstaerksten Kernpunkte (ohne `nennungen`: aller). */
   loesung(liste: unknown): string[] {
-    const kp = staerkste(kernpunkte(liste));
-    return kp.slice(0, anzahl(liste) ?? kp.length).map((p) => p.text);
+    const g = staerkste(gruppen(kernpunkte(liste)));
+    return g.slice(0, anzahl(liste) ?? g.length).map((x) => x.teile.map((p) => p.text).join(" "));
   },
   /** Die gueltigen Kernpunkte in Listenfolge – dieselben, die `bewerte` beurteilt (fuer Namen und Loesungstexte). */
   punkte(liste: unknown): Array<{ id: string; text: string }> {
@@ -163,4 +197,10 @@ export function pruefePunkteliste(liste: unknown, need: Need, muster?: unknown):
   const n = l.nennungen;
   need("punkteliste.nennungen (ganze Zahl ab 1, hoechstens die Zahl der Kernpunkte)",
     n === undefined || (istGanz(n) && n >= 1 && n <= punkte.length));
+  const paare = punkte.flatMap((p) => (p.paar === undefined ? [] : [p.paar]));
+  if (paare.length === 0) return;
+  const g = gruppen(kernpunkte(l));
+  need("punkteliste.paar (Text, mindestens zwei Teile, nur mit nennungen)", paare.every(istGefuellt) && n !== undefined &&
+    paare.every((x) => paare.filter((y) => y === x).length >= 2));
+  need(`punkteliste.paar (mindestens nennungen, hoechstens ${String(MAX_FREI)} Nennungen zur Wahl)`, istGanz(n) && g.length >= n && g.length <= MAX_FREI);
 }

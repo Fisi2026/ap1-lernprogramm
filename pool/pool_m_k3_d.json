@@ -247,9 +247,10 @@
       "nennungen": 3,
       "punkte": [
         {
-          "id": "p1",
-          "text": "Keine Reaktion, Stromversorgung prüfen",
-          "punkte": 2,
+          "id": "p1a",
+          "paar": "p1",
+          "text": "Fehlerbild: keine Reaktion",
+          "punkte": 1,
           "begriffe": [
             [
               "keine Reaktion",
@@ -276,8 +277,19 @@
               "lässt sich nicht einschalten",
               "reagiert gar nicht",
               "ohne Lebenszeichen",
-              "bleibt stumm"
-            ],
+              "bleibt stumm",
+              "keinerlei Lebenszeichen",
+              "bleibt komplett aus",
+              "PC komplett aus"
+            ]
+          ]
+        },
+        {
+          "id": "p1b",
+          "paar": "p1",
+          "text": "Prüfung: Stromversorgung (Kabel, Steckdose, Netzteil)",
+          "punkte": 1,
+          "begriffe": [
             [
               "Netzteil",
               "Stromversorgung",
@@ -295,9 +307,10 @@
           ]
         },
         {
-          "id": "p2",
-          "text": "Pieptöne ohne Bild, Piepcode bzw. RAM prüfen",
-          "punkte": 2,
+          "id": "p2a",
+          "paar": "p2",
+          "text": "Fehlerbild: Pieptöne oder kein Bild",
+          "punkte": 1,
           "begriffe": [
             [
               "Piepton",
@@ -322,7 +335,15 @@
               "Signaltöne",
               "Black Screen",
               "Blackscreen"
-            ],
+            ]
+          ]
+        },
+        {
+          "id": "p2b",
+          "paar": "p2",
+          "text": "Prüfung: Piepcode nachschlagen, RAM neu stecken, Monitorkabel und Grafikkarte prüfen",
+          "punkte": 1,
+          "begriffe": [
             [
               "RAM",
               "Arbeitsspeicher",
@@ -346,9 +367,10 @@
           ]
         },
         {
-          "id": "p3",
-          "text": "No bootable device, Bootreihenfolge bzw. Datenträger prüfen",
-          "punkte": 2,
+          "id": "p3a",
+          "paar": "p3",
+          "text": "Fehlerbild: Meldung No bootable device",
+          "punkte": 1,
           "begriffe": [
             [
               "No bootable device",
@@ -368,8 +390,17 @@
               "Windows lädt nicht",
               "boot device",
               "kein Startlaufwerk",
-              "Betriebssystem nicht geladen"
-            ],
+              "Betriebssystem nicht geladen",
+              "kein Bootmedium"
+            ]
+          ]
+        },
+        {
+          "id": "p3b",
+          "paar": "p3",
+          "text": "Prüfung: Bootreihenfolge und Datenträger",
+          "punkte": 1,
+          "begriffe": [
             [
               "Bootreihenfolge",
               "UEFI",
@@ -390,24 +421,37 @@
           ]
         },
         {
-          "id": "p4",
-          "text": "Bluescreen beim Start, abgesicherter Modus bzw. Treiber zurücksetzen",
-          "punkte": 2,
+          "id": "p4a",
+          "paar": "p4",
+          "text": "Fehlerbild: Bluescreen oder ständiger Neustart (Bootschleife)",
+          "punkte": 1,
           "begriffe": [
             [
               "Bluescreen",
               "BSOD",
-              "Absturz",
               "blauer Bildschirm",
               "blauen Bildschirm",
               "Stopfehler",
-              "stürzt ab",
               "Windows hängt",
               "startet immer wieder neu",
               "Boot-Loop",
               "Bootschleife",
-              "Endlosschleife"
-            ],
+              "Endlosschleife",
+              "Windows stürzt ab",
+              "PC stürzt ab",
+              "Rechner stürzt ab",
+              "Absturz beim Start",
+              "stürzt beim Start ab",
+              "Bootloop"
+            ]
+          ]
+        },
+        {
+          "id": "p4b",
+          "paar": "p4",
+          "text": "Prüfung: abgesicherter Modus, Treiber zurücksetzen",
+          "punkte": 1,
+          "begriffe": [
             [
               "abgesicherter Modus",
               "abgesicherten Modus",
@@ -432,9 +476,10 @@
           ]
         },
         {
-          "id": "p5",
-          "text": "PC schaltet ab, Temperatur bzw. Kühlung prüfen",
-          "punkte": 2,
+          "id": "p5a",
+          "paar": "p5",
+          "text": "Fehlerbild: PC schaltet nach kurzer Zeit ab",
+          "punkte": 1,
           "begriffe": [
             [
               "schaltet ab",
@@ -454,7 +499,15 @@
               "überhitzt",
               "wird warm",
               "fährt wieder herunter"
-            ],
+            ]
+          ]
+        },
+        {
+          "id": "p5b",
+          "paar": "p5",
+          "text": "Prüfung: Temperatur, Lüfter und Netzteil",
+          "punkte": 1,
+          "begriffe": [
             [
               "Temperatur",
               "Lüfter",
@@ -473,9 +526,10 @@
           ]
         },
         {
-          "id": "p6",
-          "text": "Uhrzeit falsch oder BIOS-Einstellungen weg, BIOS-Batterie tauschen",
-          "punkte": 2,
+          "id": "p6a",
+          "paar": "p6",
+          "text": "Fehlerbild: Uhrzeit falsch oder BIOS-Einstellungen weg",
+          "punkte": 1,
           "begriffe": [
             [
               "Uhrzeit",
@@ -484,7 +538,15 @@
               "BIOS-Einstellungen weg",
               "BIOS-Einstellungen verloren",
               "BIOS vergisst"
-            ],
+            ]
+          ]
+        },
+        {
+          "id": "p6b",
+          "paar": "p6",
+          "text": "Prüfung: BIOS-Batterie testen oder tauschen",
+          "punkte": 1,
+          "begriffe": [
             [
               "Batterie",
               "Knopfzelle",
@@ -1483,9 +1545,10 @@
       "nennungen": 2,
       "punkte": [
         {
-          "id": "p1",
-          "text": "Ursache RAM voll, Maßnahme RAM aufrüsten",
-          "punkte": 2,
+          "id": "p1a",
+          "paar": "p1",
+          "text": "Ursache: Arbeitsspeicher (RAM) voll",
+          "punkte": 1,
           "begriffe": [
             [
               "RAM",
@@ -1497,7 +1560,15 @@
               "lagert aus",
               "ausgelagert",
               "zu wenig Speicher"
-            ],
+            ]
+          ]
+        },
+        {
+          "id": "p1b",
+          "paar": "p1",
+          "text": "Maßnahme: RAM aufrüsten",
+          "punkte": 1,
+          "begriffe": [
             [
               "aufrüsten",
               "erweitern",
@@ -1525,9 +1596,10 @@
           ]
         },
         {
-          "id": "p2",
-          "text": "Ursache VRAM zu klein, Maßnahme Grafikkarte mit mehr VRAM",
-          "punkte": 2,
+          "id": "p2a",
+          "paar": "p2",
+          "text": "Ursache: Grafikkarte zu schwach oder Grafikspeicher (VRAM) zu klein",
+          "punkte": 1,
           "begriffe": [
             [
               "VRAM",
@@ -1537,7 +1609,15 @@
               "Grafik",
               "Grafikleistung",
               "Graka"
-            ],
+            ]
+          ]
+        },
+        {
+          "id": "p2b",
+          "paar": "p2",
+          "text": "Maßnahme: leistungsfähigere Grafikkarte mit mehr VRAM einbauen",
+          "punkte": 1,
+          "begriffe": [
             [
               "mehr VRAM",
               "Grafikkarte mit mehr",
@@ -1564,9 +1644,10 @@
           ]
         },
         {
-          "id": "p3",
-          "text": "Ursache langsamer Massenspeicher, Maßnahme schnellere SSD",
-          "punkte": 2,
+          "id": "p3a",
+          "paar": "p3",
+          "text": "Ursache: langsamer Massenspeicher",
+          "punkte": 1,
           "begriffe": [
             [
               "Massenspeicher",
@@ -1577,7 +1658,15 @@
               "SSD",
               "Laufwerk",
               "Platte"
-            ],
+            ]
+          ]
+        },
+        {
+          "id": "p3b",
+          "paar": "p3",
+          "text": "Maßnahme: SSD statt Festplatte bzw. schnellere NVMe-SSD einbauen",
+          "punkte": 1,
+          "begriffe": [
             [
               "NVMe",
               "schnellere SSD",
@@ -1596,14 +1685,17 @@
               "durch SSD",
               "durch eine SSD",
               "SSD verwenden",
-              "SSD nehmen"
+              "SSD nehmen",
+              "HDD SSD",
+              "Festplatte SSD"
             ]
           ]
         },
         {
-          "id": "p4",
-          "text": "Ursache Überhitzung, Maßnahme Kühlung verbessern",
-          "punkte": 2,
+          "id": "p4a",
+          "paar": "p4",
+          "text": "Ursache: Überhitzung, der Takt wird gedrosselt",
+          "punkte": 1,
           "begriffe": [
             [
               "Überhitzung",
@@ -1620,7 +1712,15 @@
               "überhitzen",
               "schlechte Kühlung",
               "Thermal"
-            ],
+            ]
+          ]
+        },
+        {
+          "id": "p4b",
+          "paar": "p4",
+          "text": "Maßnahme: Kühlung reinigen oder verbessern",
+          "punkte": 1,
+          "begriffe": [
             [
               "Kühlung",
               "Kühler",
@@ -1641,9 +1741,10 @@
           ]
         },
         {
-          "id": "p5",
-          "text": "Ursache Hintergrundprogramme belegen Leistung, Maßnahme unnötige Programme beenden",
-          "punkte": 2,
+          "id": "p5a",
+          "paar": "p5",
+          "text": "Ursache: Hintergrundprogramme belegen Leistung",
+          "punkte": 1,
           "begriffe": [
             [
               "Hintergrundprogramme",
@@ -1653,7 +1754,15 @@
               "Autostart",
               "andere Programme",
               "unnötige Programme"
-            ],
+            ]
+          ]
+        },
+        {
+          "id": "p5b",
+          "paar": "p5",
+          "text": "Maßnahme: unnötige Programme beenden",
+          "punkte": 1,
+          "begriffe": [
             [
               "schließen",
               "beenden",

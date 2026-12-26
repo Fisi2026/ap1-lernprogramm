@@ -1018,6 +1018,10 @@
                     "exclusiveMinimum": 0,
                     "multipleOf": 0.5
                   },
+                  "paar": {
+                    "type": "string",
+                    "minLength": 1
+                  },
                   "begriffe": {
                     "type": "array",
                     "minItems": 1,
@@ -1141,6 +1145,10 @@
                     "type": "number",
                     "exclusiveMinimum": 0,
                     "multipleOf": 0.5
+                  },
+                  "paar": {
+                    "type": "string",
+                    "minLength": 1
                   },
                   "begriffe": {
                     "type": "array",

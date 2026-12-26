@@ -284,6 +284,7 @@ punkte: {
 id: string
 text: string
 punkte: number
+paar?: string
 /**
  * @minItems 1
  */
@@ -309,6 +310,7 @@ punkte: {
 id: string
 text: string
 punkte: number
+paar?: string
 /**
  * @minItems 1
  */

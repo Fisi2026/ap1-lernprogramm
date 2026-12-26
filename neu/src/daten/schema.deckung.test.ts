@@ -150,6 +150,7 @@ const NUR_KERN = [
   "felder.zeilen:liste | zeilen (je Zeile so viele Zellen wie Spalten)",
   "erklaeren.punkteliste:objekt | punkteliste.nennungen (ganze Zahl ab N, hoechstens die Zahl der Kernpunkte)",  /* Runde 426 */
   "freitext.punkteliste:objekt | punkteliste.nennungen (ganze Zahl ab N, hoechstens die Zahl der Kernpunkte)",
+  "erklaeren.punkteliste:objekt | punkteliste.paar (Text, mindestens zwei Teile, nur mit nennungen)",  /* I12 */
   "gantt.abfrage:objekt | gewichte.abhaengigkeit (> N, Vielfaches von N,N, genau wenn abgefragt)",
   "gantt.gewichte:objekt | gewichte.abhaengigkeit (> N, Vielfaches von N,N, genau wenn abgefragt)",
   "gantt.gewichte:objekt | gewichte.balken (> N, Vielfaches von N,N, genau wenn abgefragt)",

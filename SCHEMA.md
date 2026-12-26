@@ -58,7 +58,7 @@ Kurzfassung von `tools/schema/frage.schema.json` (Stand 23.12.2026), `?` = freiw
 | `kalkulation` | `kopf`, `zeilen`, `folgeformeln`? |
 | `rechenassistent` | `schritte[]`, siehe unten |
 | `rechenweg` | `zwischen[]` und `ergebnis` {`id`, `wert`, `punkte`, `toleranz`?, `folge`?}, `einheit`?, `wege`? (weitere richtige Wege), `musterweg`? |
-| `freitext`, `erklaeren` | `musterloesung`, `punkteliste`? {`punkte[]` {`id`, `text`, `punkte`, `begriffe`}, `nennungen`?}, `schluesselbegriffe`? {`pflicht`, `kuer`?}; neue Fragen brauchen `punkteliste`. `erklaeren` speist auch das Glossar |
+| `freitext`, `erklaeren` | `musterloesung`, `punkteliste`? {`punkte[]` {`id`, `text`, `punkte`, `begriffe`, `paar`?}, `nennungen`?}, `schluesselbegriffe`? {`pflicht`, `kuer`?}; neue Fragen brauchen `punkteliste`. Kernpunkte mit demselben `paar` sind Teile einer Nennung (Ursache und Maßnahme), der erste führt. `erklaeren` speist auch das Glossar |
 | `felder` | `spalten`, `zeilen[]` aus Zellen (`fest` oder eine Eingabe mit `art` und `punkte`), `zeilenFrei`? mit `nennungen` |
 | `netzplan` | `vorgaenge[]` {`id`, `dauer`, `vorgaenger`}, `abfrage`, `gewichte`, `gegeben`? |
 | `gantt` | `zeitachse`, `vorgaenge[]`, `abfrage`, `gewichte`, `gegeben`? |

@@ -1,7 +1,7 @@
 /* T1 (PLAN_IHK_TYPEN 4.1, 2.7, Abschnitt 14 Nr. 9): Bewerter der Punkteliste. */
 import { describe, expect, it } from "vitest";
 import { PUNKTELISTE, pruefePunkteliste } from "./punkteliste.ts";
-import { anteil, brauchtBestaetigung } from "./vorschlag.ts";
+import { anteil, brauchtBestaetigung, erreicht, vorlaeufigBestaetigt } from "./vorschlag.ts";
 
 const LISTE = {
   nennungen: 2,
@@ -154,5 +154,51 @@ describe("Punkteliste – Pruefer", () => {
       "punkteliste.begriffe (nicht leer)", "punkteliste.nennungen (ganze Zahl ab 1, hoechstens die Zahl der Kernpunkte)",
     ]);
     expect(befunde(null)).toEqual(["punkteliste.punkte (nicht leer)"]);
+  });
+});
+
+/* I12 (Nutzer-Entscheid 26.12.2026): Paare aus zwei Teilen, je Teil 1 Punkt. */
+describe("PUNKTELISTE: Paare", () => {
+  const teil = (id: string, paar: string, text: string, ...begriffe: string[]) => ({ id, paar, text, punkte: 1, begriffe: [[...begriffe, text]] });
+  const PAARE = { nennungen: 2, punkte: [
+    teil("p1a", "p1", "Arbeitsspeicher voll", "RAM"), teil("p1b", "p1", "Arbeitsspeicher aufrüsten", "erweitern", "tauschen"),
+    teil("p2a", "p2", "Festplatte langsam", "HDD"), teil("p2b", "p2", "Festplatte ersetzen", "tauschen"),
+    teil("p3a", "p3", "Überhitzung", "heiß"), teil("p3b", "p3", "Kühler reinigen", "Staub"),
+  ] };
+  const erkannt = (e: unknown) => PUNKTELISTE.bewerte(PAARE, e, "").filter((u) => u.vorschlag).map((u) => u.id);
+  const summe = (e: unknown, b?: Record<string, boolean>) => {
+    const u = PUNKTELISTE.bewerte(PAARE, e, "");
+    return erreicht(u, b ?? vorlaeufigBestaetigt(u, {}), PUNKTELISTE.maximum(PAARE), PUNKTELISTE.hoechstens(PAARE, e));
+  };
+  it("ein Paar gibt 2 Punkte, eine Hälfte 1, das Maximum sind zwei Paare", () => {
+    expect(PUNKTELISTE.maximum(PAARE)).toBe(4);
+    expect(summe(["RAM zu klein, erweitern", "HDD, tauschen"])).toBe(4);
+    expect(summe(["RAM zu klein", "HDD, tauschen"])).toBe(3);
+    expect(summe(["RAM zu klein", "HDD"])).toBe(2);
+    expect(summe(["Das Netzkabel ist lose", ""])).toBe(0);
+  });
+  it("der zweite Teil allein wird nicht vorgeschlagen, der Lerner darf ihn anhaken", () => {
+    expect(erkannt(["Teil tauschen", ""])).toEqual([]);
+    expect(summe(["Teil tauschen", ""], { p1b: true })).toBe(1);
+  });
+  it("eine Nennung gehört zu einem Paar, dieselbe Ursache zählt nicht zweimal", () => {
+    expect(erkannt(["RAM, HDD tauschen", ""])).toEqual(["p1a", "p1b"]);
+    expect(summe(["RAM erweitern", "RAM"])).toBe(2);
+  });
+  it("die Zuordnung sucht die höchste Summe, nicht die erste passende", () => {
+    expect(erkannt(["RAM und HDD tauschen", "RAM"])).toEqual(["p1a", "p2a", "p2b"]);
+  });
+  it("halbe Paare belegen einen ganzen Platz: drei Ursachen in zwei Feldern sind 2 Punkte", () => {
+    expect(summe(["RAM", "HDD"], { p1a: true, p2a: true, p3a: true })).toBe(2);
+    expect(summe(["RAM", ""], { p1a: true, p2a: true })).toBe(1);
+  });
+  it("die Musterantwort erreicht das Maximum, die Prüfung nimmt nur vollständige Paare", () => {
+    expect(summe(PUNKTELISTE.loesung(PAARE))).toBe(4);
+    expect(befunde(PAARE)).toEqual([]);
+    const PAAR = "punkteliste.paar (Text, mindestens zwei Teile, nur mit nennungen)";
+    const [a, b] = PAARE.punkte;
+    expect(befunde({ punkte: [a, b] })).toEqual([PAAR, "punkteliste.paar (mindestens nennungen, hoechstens 12 Nennungen zur Wahl)"]);
+    expect(befunde({ nennungen: 1, punkte: [a] })).toEqual([PAAR]);
+    expect(befunde({ nennungen: 2, punkte: [a, b] })).toEqual(["punkteliste.paar (mindestens nennungen, hoechstens 12 Nennungen zur Wahl)"]);
   });
 });

@@ -4726,7 +4726,8 @@
       "nennungen": 3,
       "punkte": [
         {
-          "id": "p1",
+          "id": "p1a",
+          "paar": "p1",
           "text": "Energieverbrauch senken",
           "punkte": 1,
           "begriffe": [
@@ -4774,7 +4775,38 @@
           ]
         },
         {
-          "id": "p2",
+          "id": "p1b",
+          "paar": "p1",
+          "text": "Erklärung: Effiziente Geräte, Energiesparmodus und Abschalten senken die Stromkosten und den Ausstoß von CO2",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "CO2",
+              "CO2-Ausstoß",
+              "Stromkosten",
+              "Emissionen",
+              "Klima",
+              "virtualisieren",
+              "Netzteile einsetzen",
+              "abends ausschalten",
+              "weniger Strom verbraucht",
+              "PUE nahe",
+              "nach Feierabend",
+              "nachts",
+              "weil",
+              "damit",
+              "sonst",
+              "denn",
+              "deshalb",
+              "dadurch",
+              "ansonsten",
+              "sodass"
+            ]
+          ]
+        },
+        {
+          "id": "p2a",
+          "paar": "p2",
           "text": "Recycling bzw. Rücknahme",
           "punkte": 1,
           "begriffe": [
@@ -4810,7 +4842,38 @@
           ]
         },
         {
-          "id": "p3",
+          "id": "p2b",
+          "paar": "p2",
+          "text": "Erklärung: Rohstoffe werden wiederverwendet und Schadstoffe gelangen nicht in die Umwelt",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Rohstoffe zurückgewinnen",
+              "Rohstoffe wiederverwenden",
+              "Rohstoffe werden",
+              "Rohstoffe schonen",
+              "Schadstoffe",
+              "Ressourcen",
+              "weniger Elektroschrott",
+              "weniger Müll",
+              "weniger Abfall",
+              "nach ElektroG",
+              "zertifizierten Entsorger",
+              "zertifizierten Recycler",
+              "weil",
+              "damit",
+              "sonst",
+              "denn",
+              "deshalb",
+              "dadurch",
+              "ansonsten",
+              "sodass"
+            ]
+          ]
+        },
+        {
+          "id": "p3a",
+          "paar": "p3",
           "text": "Langlebigkeit bzw. Reparierbarkeit",
           "punkte": 1,
           "begriffe": [
@@ -4857,7 +4920,36 @@
           ]
         },
         {
-          "id": "p4",
+          "id": "p3b",
+          "paar": "p3",
+          "text": "Erklärung: Lange genutzte Geräte sparen Rohstoffe und Energie bei der Herstellung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Herstellung",
+              "Produktion",
+              "Rohstoffe",
+              "Ressourcen",
+              "weniger Elektroschrott",
+              "weniger Müll",
+              "statt neu",
+              "seltener neu",
+              "weniger Neugeräte",
+              "nicht neu gekauft",
+              "weil",
+              "damit",
+              "sonst",
+              "denn",
+              "deshalb",
+              "dadurch",
+              "ansonsten",
+              "sodass"
+            ]
+          ]
+        },
+        {
+          "id": "p4a",
+          "paar": "p4",
           "text": "Gütesiegel bzw. Umweltzertifikate",
           "punkte": 1,
           "begriffe": [
@@ -4882,7 +4974,35 @@
           ]
         },
         {
-          "id": "p5",
+          "id": "p4b",
+          "paar": "p4",
+          "text": "Erklärung: Ein Siegel belegt geprüfte Vorgaben zu Verbrauch und Schadstoffen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Vorgaben",
+              "geprüft",
+              "unabhängig",
+              "belegt",
+              "bestätigt",
+              "Kriterien erfüllen",
+              "Mindestanforderungen",
+              "garantiert",
+              "nachweisen",
+              "weil",
+              "damit",
+              "sonst",
+              "denn",
+              "deshalb",
+              "dadurch",
+              "ansonsten",
+              "sodass"
+            ]
+          ]
+        },
+        {
+          "id": "p5a",
+          "paar": "p5",
           "text": "erneuerbare Energien bzw. Ökostrom",
           "punkte": 1,
           "begriffe": [
@@ -4905,7 +5025,34 @@
           ]
         },
         {
-          "id": "p6",
+          "id": "p5b",
+          "paar": "p5",
+          "text": "Erklärung: Bei der Erzeugung entsteht kaum CO2",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "CO2",
+              "weniger CO2",
+              "CO2-Fußabdruck",
+              "Emissionen",
+              "klimafreundlich",
+              "fossile",
+              "Kohlestrom",
+              "Klima schonen",
+              "weil",
+              "damit",
+              "sonst",
+              "denn",
+              "deshalb",
+              "dadurch",
+              "ansonsten",
+              "sodass"
+            ]
+          ]
+        },
+        {
+          "id": "p6a",
+          "paar": "p6",
           "text": "Virtualisierung bzw. weniger Geräte",
           "punkte": 1,
           "begriffe": [
@@ -4927,7 +5074,35 @@
           ]
         },
         {
-          "id": "p7",
+          "id": "p6b",
+          "paar": "p6",
+          "text": "Erklärung: Weniger physische Server brauchen weniger Strom und Kühlung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "weniger Strom",
+              "spart Strom",
+              "Strom zu sparen",
+              "Strom sparen",
+              "geringerer Verbrauch",
+              "Stromverbrauch senken",
+              "besser ausgelastet",
+              "weniger Kühlung",
+              "weniger Material",
+              "weil",
+              "damit",
+              "sonst",
+              "denn",
+              "deshalb",
+              "dadurch",
+              "ansonsten",
+              "sodass"
+            ]
+          ]
+        },
+        {
+          "id": "p7a",
+          "paar": "p7",
           "text": "papierarm arbeiten bzw. Reisen durch Videokonferenzen ersetzen",
           "punkte": 1,
           "begriffe": [
@@ -4949,7 +5124,34 @@
           ]
         },
         {
-          "id": "p8",
+          "id": "p7b",
+          "paar": "p7",
+          "text": "Erklärung: weniger Papier und Toner, weniger CO2 durch Fahrten",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Toner",
+              "Holz",
+              "weniger Papier",
+              "CO2",
+              "Fahrten vermeiden",
+              "weniger Fahrten",
+              "weniger Verkehr",
+              "Ressourcen",
+              "weil",
+              "damit",
+              "sonst",
+              "denn",
+              "deshalb",
+              "dadurch",
+              "ansonsten",
+              "sodass"
+            ]
+          ]
+        },
+        {
+          "id": "p8a",
+          "paar": "p8",
           "text": "effiziente Kühlung bzw. Nutzung der Abwärme im Serverraum",
           "punkte": 1,
           "begriffe": [
@@ -4966,7 +5168,35 @@
           ]
         },
         {
-          "id": "p9",
+          "id": "p8b",
+          "paar": "p8",
+          "text": "Erklärung: Kühlung braucht viel Strom, Trennung der Luft oder Abwärme zum Heizen spart Energie",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "spart Strom",
+              "viel Strom",
+              "weniger Strom",
+              "Energie gespart",
+              "spart Energie",
+              "zum Heizen",
+              "Heizung",
+              "weniger Klimaleistung",
+              "Luft vermischen",
+              "weil",
+              "damit",
+              "sonst",
+              "denn",
+              "deshalb",
+              "dadurch",
+              "ansonsten",
+              "sodass"
+            ]
+          ]
+        },
+        {
+          "id": "p9a",
+          "paar": "p9",
           "text": "nachhaltige Beschaffung bzw. Umweltrichtlinie für die Mitarbeiter",
           "punkte": 1,
           "begriffe": [
@@ -4978,6 +5208,31 @@
               "Umweltbericht",
               "umweltfreundliche Beschaffung",
               "nachhaltige Beschaffung"
+            ]
+          ]
+        },
+        {
+          "id": "p9b",
+          "paar": "p9",
+          "text": "Erklärung: Feste Regeln sorgen dafür, dass im Alltag umweltfreundlich gekauft und gearbeitet wird",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "feste Regeln",
+              "verbindlich",
+              "verbindliche Regeln",
+              "Alltag umweltfreundlich",
+              "kurze Transportwege",
+              "Lieferanten",
+              "CO2",
+              "weil",
+              "damit",
+              "sonst",
+              "denn",
+              "deshalb",
+              "dadurch",
+              "ansonsten",
+              "sodass"
             ]
           ]
         }
