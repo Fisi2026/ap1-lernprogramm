@@ -22,7 +22,7 @@ const { laden } = require(path.join(W, "tools/pool_laden.js"));
 const D3 = path.join(__dirname, "d3");
 const ID = /M\d\d-\d+/g;
 /** Pakete des Folgeplans (I16, I17; mit s = Antworten der Prueflinge): Regeln der vierten Runde ohne zweitpruefung.txt. */
-const FOLGE = /^I1[67]b*s?$/;
+const FOLGE = /^(I1[67]|V1)b*s?$/;
 
 const offen = (/** @type {any} */ f) => ["erklaeren", "freitext"].includes(f.typ);
 const getippt = (/** @type {any} */ f) => ["konsole", "lueckentext", "felder", "rechenweg"].includes(f.typ) || (f.typ === "dropdown" && f.freitext === true);
@@ -89,7 +89,7 @@ function pruefe(/** @type {string} */ id, /** @type {any} */ f, /** @type {any} 
 /** Vierte Runde: alle Antworten aus aelteren Paketen, damit niemand sie noch einmal abgibt. */
 function fruehere(/** @type {string} */ paket) {
   const s = new Set();
-  for (const n of fs.readdirSync(D3).filter((x) => /^Z[23]\d\d\w*\.json$/.test(x) || (/^(Z4\d\d|I1[67])\w*\.json$/.test(x) && x !== paket + ".json")))
+  for (const n of fs.readdirSync(D3).filter((x) => /^Z[23]\d\d\w*\.json$/.test(x) || (/^(Z4\d\d|I1[67]|V1)\w*\.json$/.test(x) && x !== paket + ".json")))
     for (const [id, e] of Object.entries(lies(n))) for (const x of e?.antworten ?? []) s.add(id + JSON.stringify(x.a));
   return s;
 }

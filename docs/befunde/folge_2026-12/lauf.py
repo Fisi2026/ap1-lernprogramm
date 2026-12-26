@@ -31,7 +31,7 @@ BRAUCHT = {
     "K1": ["S*", "U*", "N1", "N2", "N3", "I12"], "W4": ["K1"], "W6": ["K1"], "W7": ["K1"],
     "I14": ["I13"], "N6": ["I13", "N5"], "I16": ["I14", "I15"], "I17": ["I13", "K1"], "P1": ["K1", "I*", "N*", "W1", "W2", "W3", "W4", "W6", "W7"], "W5": ["P1"], "K4": ["P1", "W5"],
     "Z1": ["K4"], "Z2": ["K4"], "Z3": ["K4"], "Z4": ["K4"], 
-    "Z5": ["K4"], "Z6": ["K4"], "Z7": ["K4"], "Z8": ["K4"], "Z9": ["K4"], "Z10": ["K4", "Z8", "Z9"], "K2": ["Z*"], "K3": ["K2"],
+    "Z5": ["K4"], "Z6": ["K4"], "Z7": ["K4"], "Z8": ["K4"], "Z9": ["K4"], "Z10": ["K4", "Z8", "Z9"], "Z11": ["K4"], "K2": ["Z*"], "V1": ["K2"], "K3": ["K2", "V1"],
 }
 
 HART = ("I13", "P1", "K4")   # klemmt eines davon, warten die Folgepakete auf die Leitung, statt auf falschem Stand zu arbeiten
@@ -103,16 +103,17 @@ def spur_fuer(sperren, listen, jetzt):
 
 def haelt_an(alle):
     """Pakete, ohne die der Plan nicht zu Ende kommt und die nur die Leitung loesen kann."""
-    return [f"{x[0]}:{x[3]}" for x in alle if x[2] == "klemmt" and (stamm(x[0]) in HART or stamm(x[0]) == "K3")]   # mit Versuch: klemmt es spaeter wieder, zaehlt es neu
+    return [f"{x[0]} {x[5].rpartition(' seit ')[2]}" for x in alle if x[2] == "klemmt" and (stamm(x[0]) in HART or stamm(x[0]) == "K3")]   # mit Zeit: klemmt es spaeter wieder, zaehlt es neu
 
 
 def zu_melden(sperren, alle):
-    return set(haelt_an(alle)) - {p for x in sperren for p in x.get("klemmt_gemeldet", [])}
+    return set(haelt_an(alle) + (["ENDE"] if bericht_da(alle) else [])) - {p for x in sperren for p in x.get("klemmt_gemeldet", [])}
 
 
 def bericht_da(alle):
     """K3 samt abgetrennten Teilen fertig."""
-    return all(y[2] == "fertig" for y in alle if stamm(y[0]) == "K3")
+    k3 = [y[2] for y in alle if stamm(y[0]) == "K3"]
+    return bool(k3) and set(k3) == {"fertig"}
 
 
 def darf_melden(sperren, alle, jetzt):
@@ -144,8 +145,8 @@ def probe():
                           ({s: sp(10, True) for s in SPUREN}, None), ({"A": sp(1, True), "B": sp(1, True), "C": sp(80, True)}, "C")):
         if spur_fuer(sperren, li, j) != soll:
             falsch.append(f"Spur {soll}")
-    kl, neu = [["I13", "", "klemmt", "1", "", ""]], {"letzte_meldung": (j - dt.timedelta(hours=1)).isoformat()}
-    if [darf_melden([neu], kl, j), darf_melden([{**neu, "klemmt_gemeldet": ["I13:1"]}], kl, j), darf_melden([neu], [], j)] != [True, False, False]:
+    kl, neu = [["I13", "", "klemmt", "1", "", "Grund, seit X"]], {"letzte_meldung": (j - dt.timedelta(hours=1)).isoformat()}
+    if [darf_melden([neu], kl, j), darf_melden([{**neu, "klemmt_gemeldet": ["I13 X"]}], kl, j), darf_melden([neu], [], j)] != [True, False, False]:
         falsch.append("Meldung bei klemmt")
     li["B"][1][3] = str(VERSUCHE)
     if spur_fuer({"A": sp(1, True), "B": {}, "C": sp(1, True)}, li, j) != "B":
@@ -173,7 +174,7 @@ def abschluss(spur, paket, status, text):
             neu += "b"
         z.insert(z.index(x) + 1, [neu, x[1], "offen", "0", text, "-"])
     else:
-        x[2], x[5] = status, text
+        x[2], x[5] = status, text + (f", seit {dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')}" if status == "klemmt" else "")
     setze(spur, z)
     alle = alle_pakete()
     if stamm(paket) == "K3" and bericht_da(alle):
@@ -224,7 +225,7 @@ def main(a):
             print("NEIN")
             return 0
         d["letzte_meldung"] = jetzt.isoformat()
-        d["klemmt_gemeldet"] = sorted(set(d.get("klemmt_gemeldet", [])) | set(haelt_an(alle_pakete())))
+        d["klemmt_gemeldet"] = sorted(set(d.get("klemmt_gemeldet", [])) | zu_melden([d], alle_pakete()))
         schreib(spur, d)
         print("JA")
         return 0
@@ -232,7 +233,7 @@ def main(a):
         z = tabelle(spur)
         for x in z[1:]:
             if erschoepft(x):
-                x[2], x[5] = "klemmt", f"{VERSUCHE} Versuche ohne Ergebnis"
+                x[2], x[5] = "klemmt", f"{VERSUCHE} Versuche ohne Ergebnis, seit {jetzt.isoformat()}"
         alle = [y for s in SPUREN for y in (z if s == spur else tabelle(s))[1:]]
         x = waehle(z, alle)
         if x:
