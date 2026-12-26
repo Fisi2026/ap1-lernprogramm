@@ -23,3 +23,5 @@
 - I4, M03-843: Eine richtige Ursache ohne Prüfmaßnahme bekommt 0 von 2 Punkten vorgeschlagen (wie bei M03-619), du kannst sie anhaken. Empfehlung: so lassen.
 - I4, M08-610: Gezählt wird die Pflicht, nicht die Begründung (war vorher auch so). Empfehlung: so lassen.
 - I5, FALL-03: Geändert ist Teil a statt e. Verschlüsselung als Lösung von a stand auch in b, c und d, ein neues e allein hätte den Verrat nicht behoben.
+- I6, Hinweis zum Bestehen: nicht eingetragen, weil der Wortlaut von § 24 FIAusbV per Suche nicht zu lesen war (https://www.gesetze-im-internet.de/fiausbv/__24.html); belegt sind nur § 16 und § 40 derselben Verordnung. Bitte einmal öffnen. Stimmt er überein, passt dieser Satz in die Auswertung und auf die Seite Prüfungstag: „Teil 1 musst du nicht einzeln bestehen. Er zählt zu 20 % im Gesamtergebnis, und das muss mindestens ausreichend sein.“
+- I6, M04-734: Nach der Fassung 2020 gehört das Beispiel mit den Tastenkürzeln zur Steuerbarkeit, die Lösung sagt nach der älteren Fassung Individualisierbarkeit. Die Erklärung nennt das jetzt. Empfehlung: in der Frage „ältere Fassung“ ergänzen. Nicht geändert.

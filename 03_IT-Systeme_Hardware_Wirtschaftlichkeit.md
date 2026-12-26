@@ -778,7 +778,7 @@ Der Bildschirm steht **seitlich** (im rechten Winkel) zum Fenster, nicht mit Bli
 
 ### Gütesiegel für Energieeffizienz
 
-- **Energy Star:** International anerkannt, Mindestanforderungen für Stromverbrauch
+- **Energy Star:** International anerkannt, Mindestanforderungen für Stromverbrauch. Das Programm der EU dazu endete im Februar 2018, seitdem ist es dort keine Vorgabe mehr für öffentliche Ausschreibungen; das US-Siegel gibt es weiter
 - **Blauer Engel:** Deutsches Gütesiegel, hohe Umweltstandards, Langlebigkeit
 - **EPEAT:** Electronic Product Environmental Assessment Tool, auch Recyclingfähigkeit bewertet
 - **80 PLUS:** Effizienzsiegel für Netzteile; mit steigender Stufe (Bronze → Silver → Gold → Platinum → Titanium) steigt der garantierte Wirkungsgrad von ca. 82 % bis über 92 % (abhängig von Auslastung). Oberhalb von Titanium gibt es inzwischen die Stufe **Ruby**, die vor allem für Rechenzentren gedacht ist

@@ -502,7 +502,8 @@ Englische Fachbegriffe sind in IT-Datenblättern, Fehlermeldungen und Dokumentat
 | Datenblatt | throughput | Durchsatz, Leistung je Zeiteinheit |
 | | operating temperature range | Betriebstemperaturbereich |
 | | power consumption | Leistungsaufnahme (2.5 kW = 2,5 Kilowatt) |
-| Sicherheitshinweise | **WARNING** | warnt vor Gefahren für Personen (schwere Verletzung, Tod) |
+| Sicherheitshinweise | **DANGER** | höchste Stufe: Wird die Gefahr nicht vermieden, führt sie zu Tod oder schwerer Verletzung |
+| | **WARNING** | warnt vor Gefahren für Personen: schwere Verletzung oder Tod sind möglich |
 | | **CAUTION** | warnt vor leichten bis mittelschweren Verletzungen |
 | | **NOTICE** | warnt vor reinen Sachschäden |
 

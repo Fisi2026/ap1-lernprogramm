@@ -80,7 +80,7 @@ Vereinbarung über Dienstleistungen mit messbaren Kennzahlen. Typische Größen:
 1. **Leistungsbeschreibung:** Genaue Definition von Umfang, Qualität, technischen Anforderungen. Beispiel: "Installation von Windows Server 2022 auf 5 Servern, Konfiguration von Active Directory"
 2. **Termine:** Fixtermin oder Lieferfrist. Beispiel: "Abschluss spätestens 30.11. des laufenden Jahres"
 3. **Entgelte:** Festpreis oder Stundensatz. Beispiel: "Pauschalpreis 5.000 EUR" oder "80 EUR/h"
-4. **Sanktionen/Konventionalstrafen:** Strafen bei Verzug oder Nichterfüllung. Beispiel: "Bei Verzug 100 EUR pro Tag, max. 10 % der Auftragssumme"
+4. **Sanktionen/Konventionalstrafen:** Strafen bei Verzug oder Nichterfüllung. Beispiel: "Bei Verzug 100 EUR pro Tag, max. 10 % der Auftragssumme". Nimmt der Auftraggeber die verspätete Leistung an, muss er sich die Strafe dabei **vorbehalten**, sonst kann er sie nicht mehr verlangen (§ 341 Abs. 3 BGB)
 
 **Konventionalstrafe berechnen – drei Schritte.** Beispiel: Auftragswert 50.000 EUR, 0,4 % je Werktag Verzug, höchstens 5 % der Auftragssumme, 15 Werktage Verzug.
 1. Strafe ohne Grenze: 50.000 EUR × 0,4 % = 200 EUR je Werktag; 200 EUR × 15 = **3.000 EUR**

@@ -74,7 +74,7 @@ Der Berufsausbildungsvertrag wird zwischen dem **Ausbildenden** (Betrieb) und de
 
 **Nichtige (von Anfang an unwirksame) Vereinbarungen (§ 12 BBiG):** Dazu gehören u. a. Abreden, die den Auszubildenden für die Zeit nach der Ausbildung in der Berufsausübung beschränken (Ausnahme: Übernahmeabrede in den letzten sechs Monaten), Vertragsstrafen und pauschalierter Schadensersatz (ein vorab festgelegter Betrag, egal wie hoch der Schaden wirklich ist).
 
-**Eintragung:** Der Ausbildende reicht den Vertrag bei der Kammer ein, die ihn in das **Verzeichnis der Berufsausbildungsverhältnisse** einträgt (§ 34 BBiG). Das ist keine Aufgabe der Agentur für Arbeit und nicht das Handelsregister. Die Eintragung ist eine **Voraussetzung für die Zulassung zur Abschlussprüfung** (§ 43 BBiG).
+**Eintragung:** Der Ausbildende reicht den Vertrag bei der Kammer ein, die ihn in das **Verzeichnis der Berufsausbildungsverhältnisse** einträgt (§ 34 BBiG). Das ist keine Aufgabe der Agentur für Arbeit und nicht das Handelsregister. Die Eintragung ist eine **Voraussetzung für die Zulassung zur Abschlussprüfung** (§ 43 BBiG). Fehlt sie aus einem Grund, den der Auszubildende nicht zu vertreten hat, etwa weil der Betrieb sie versäumt hat, wird er trotzdem zugelassen, wenn die übrigen Voraussetzungen erfüllt sind (§ 43 Abs. 1 Nr. 3 BBiG).
 
 ### Probezeit
 Das Berufsausbildungsverhältnis beginnt mit der Probezeit. Sie muss **mindestens einen Monat** und darf **höchstens vier Monate** betragen (§ 20 BBiG, die Vorschrift hat keine Absätze). Die genaue Dauer steht im Ausbildungsvertrag. Ein Vorvertrag macht sie nicht entbehrlich, und länger als vier Monate (etwa sechs oder zwölf) darf sie nicht vereinbart werden.
@@ -413,7 +413,7 @@ Im **Ausbildungsverhältnis** ist die ordentliche Kündigung durch den Betrieb n
 
 **Beispiele für einen wichtigen Grund:** Diebstahl oder Unterschlagung, Weitergabe von Betriebsgeheimnissen, Gewalt, schwere Sicherheitsverstöße, beharrliche Arbeitsverweigerung, wiederholtes unentschuldigtes Fehlen nach Abmahnung.
 
-**Gang zur Klage:** Besteht bei der Kammer ein **Schlichtungsausschuss** für Ausbildungsstreitigkeiten, muss er vor der Klage vor dem Arbeitsgericht angerufen werden (§ 111 Abs. 2 ArbGG). Beratung bietet die Ausbildungsberatung der Kammer.
+**Gang zur Klage:** Besteht bei der Kammer ein **Schlichtungsausschuss** für Ausbildungsstreitigkeiten, muss er vor der Klage vor dem Arbeitsgericht angerufen werden (§ 111 Abs. 2 ArbGG). Gibt es **keinen** Ausschuss, muss die Klage gegen die Kündigung binnen **drei Wochen** nach Zugang erhoben werden (§ 4 KSchG); für die Anrufung des Ausschusses gilt diese Frist nicht, trotzdem sofort handeln. Beratung bietet die Ausbildungsberatung der Kammer.
 
 ### Kündigung im Arbeitsverhältnis (BGB)
 **Kündigungsfristen (§ 622 BGB):**
@@ -1155,7 +1155,7 @@ Eigenkapital kostet Einfluss.
 | Rechtsform | Gewinn | Haftung |
 |---|---|---|
 | **e.K.** | zu 100 % an den Inhaber | unbeschränkt, privat |
-| **OHG** | unter den Gesellschaftern nach Vertrag, sonst nach gesetzlicher Regel | alle persönlich |
+| **OHG** | unter den Gesellschaftern nach Gesellschaftsvertrag; regelt er die Verteilung nicht, nach den vereinbarten Beteiligungen, sonst nach den Beiträgen, zuletzt zu gleichen Teilen (§ 120 HGB, § 709 Abs. 3 BGB) | alle persönlich |
 | **KG** | Verteilung nach Vertrag; Kommanditist erhält seinen vertraglichen Anteil | Komplementär persönlich, Kommanditist nur bis zur Hafteinlage |
 | **GmbH** | Ausschüttung an die Gesellschafter (§ 29 GmbHG) | nicht persönlich |
 | **AG** | **Dividende je Aktie** | nicht persönlich |

@@ -83,7 +83,8 @@ Rechne mit **0,8 Minuten je Punkt**. Dann bleiben 10 Minuten zum Lesen und Prüf
 - Handy und Smartwatch ausschalten und so weglegen, wie es die Aufsicht sagt. Den Spickzettel nicht mit in den Raum nehmen.
 
 **Bei Krankheit oder Verspätung**
-- Sofort die IHK anrufen (Nummer steht in der Einladung) und den Betrieb informieren. Frage, welchen Nachweis du bis wann brauchst.
+- Sofort die IHK anrufen (Nummer steht in der Einladung) und den Betrieb informieren. Frage, welchen Nachweis du bis wann brauchst. Ein Beispiel: Die IHK Köln verlangt die Meldung spätestens am Prüfungstag und ein Attest binnen drei Tagen. Deine IHK kann es anders regeln.
+- Kommst du zu spät, rechne nicht mit Verlängerung: Die IHK Köln zum Beispiel gibt keine.
 - Bist du schon vor Beginn krank, kläre das **vor** der Prüfung und nicht erst nach einem schlechten Ergebnis.
 
 **In der Prüfung**
@@ -108,4 +109,5 @@ Rechne mit **0,8 Minuten je Punkt**. Dann bleiben 10 Minuten zum Lesen und Prüf
 - Nur die ersten Nennungen zählen: AkA, [Hinweise für Teilnehmer, Winter 2026/27](https://www.ihk-aka.de/fileadmin/AkA/Hinweise/hinweise_ap.pdf). Sie sind für kaufmännische Berufe geschrieben.
 - Teilpunkte, Folgefehler, andere Lösungswege: IHK, [Leitlinien zur Korrektur, 2022](https://ihk.de/blueprint/servlet/resource/blob/6370510/2c5993564d1e6a95ef4db76e52d578a2/03-2-leitlinien-zur-korrektur-19-05-2022neu2-data.pdf). Eigene Korrekturregeln nur für die AP1 haben wir nicht gefunden. Dass die allgemeinen Regeln auch dort gelten, ist angenommen.
 - Rechtschreibung: IHK Neubrandenburg, [Prüferkongress 2023](https://www.neubrandenburg.ihk.de/fileadmin/user_upload/Aus_und_Weiterbildung/Ausbildung/Pr%C3%A4sentation_Pr%C3%BCferkongress_2023_Eiling.pdf).
-- Zeitplan und Ablauf sind Empfehlungen, keine Regeln der IHK.
+- Krankheit und Verspätung: IHK Köln, [Hinweise für die Teilnehmer an Abschlussprüfungen](https://www.ihk.de/koeln/hauptnavigation/ausbildung/pruefungen/hinweise-fuer-die-teilnehmer-an-abschlusspruefungen--5235944). Das ist die Regel einer einzelnen IHK.
+- Zeitplan und Ablauf sind sonst Empfehlungen, keine Regeln der IHK.
