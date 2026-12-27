@@ -6070,7 +6070,7 @@
     "optionen": [
       "Er ist eindeutig pro Zeile und darf nie leer sein, also NOT NULL.",
       "Er darf leer sein, aber muss eindeutig pro Tabelle sein.",
-      "Er kann mehrfach vorkommen (solange Kombinationen unterschiedlich sind).",
+      "Derselbe Schlüsselwert darf in mehreren Zeilen vorkommen.",
       "Er ist immer eine fortlaufende Nummer und besteht aus genau einem Feld."
     ],
     "loesungIndex": 0,
