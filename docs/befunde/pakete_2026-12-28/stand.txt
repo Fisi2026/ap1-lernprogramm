@@ -1,4 +1,4 @@
 paket	status	kennung	zeit	text
 P1	fertig	e36037fc	2026-12-27T19:25:15+00:00	P1.md + P1.patch (7 Dateien, 11 Stellen, git apply --check gut): werkzeug_release.sh braucht keine Training Shell, im Worktree erst auf origin/main stellen; Skill-Liste 5 Stellen; [limits] nur erster Prompt/Anstieg/Riegel (gemessen). Offen: Pruefbefehl gh-Anmeldung am PC
 P2	fertig	80e15151	2026-12-27T19:32:44+00:00	P2.md + P2_entwuerfe.md + P2_messen.py: doppelt 2947 von 3823 B im Skill (77 %), 2520 von 3339 B in git.md Abschnitt 6 (75 %); 7 Widersprueche, 2 davon offen. Weg A -1552 B, Weg B -1746 B (empfohlen: git.md voll, Skill Kurzliste). Wartet auf Entscheid des Nutzers
-P3	laeuft	b82de886	2026-12-27T19:35:44+00:00	-
+P3	fertig	b82de886	2026-12-27T19:37:58+00:00	P3.md (220 Zeilen, 9 offene Fragen oben): Stufe 1 nur auf dem Geraet, dann Halt; Stufe 2 mit Server nur Frage, Text, Monat, Loeschen nach hoechstens rund 92 Tagen. Pruefung: 12 Funde eingearbeitet, SQL in SQLite erprobt, nicht in D1. Rechtsquellen im Wortlaut ungelesen
