@@ -125,6 +125,10 @@ def main(arg):
         print("Rang", k, NAMEN[k] + ":", len(je[k]), dict(c.most_common()))
         if "--ids" in arg:
             print("   ", " ".join(je[k]))
+    folge = ["zuordnung", "kreuztabelle", "reihenfolge", "mtf", "matrix", "struktogramm", "baukasten"]
+    zwei = sorted(je[2], key=lambda i: folge.index(n[i]["typ"]))
+    platz = max(0, 150 - len(je[1]))
+    print("Geloest:", len(je[1]), "+", len(zwei[:platz]), "· Rest aus Rang 2:", " ".join(zwei[platz:]))
 
 
 if __name__ == "__main__":

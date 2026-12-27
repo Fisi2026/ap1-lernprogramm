@@ -3,7 +3,7 @@ P1	fertig	e36037fc	2026-12-27T19:25:15+00:00	P1.md + P1.patch (7 Dateien, 11 Ste
 P2	fertig	80e15151	2026-12-27T19:32:44+00:00	P2.md + P2_entwuerfe.md + P2_messen.py: doppelt 2947 von 3823 B im Skill (77 %), 2520 von 3339 B in git.md Abschnitt 6 (75 %); 7 Widersprueche, 2 davon offen. Weg A -1552 B, Weg B -1746 B (empfohlen: git.md voll, Skill Kurzliste). Wartet auf Entscheid des Nutzers
 P3	fertig	b82de886	2026-12-27T19:37:58+00:00	P3.md (220 Zeilen, 9 offene Fragen oben): Stufe 1 nur auf dem Geraet, dann Halt; Stufe 2 mit Server nur Frage, Text, Monat, Loeschen nach hoechstens rund 92 Tagen. Pruefung: 12 Funde eingearbeitet, SQL in SQLite erprobt, nicht in D1. Rechtsquellen im Wortlaut ungelesen
 P12	fertig	d10ec4a4	2026-12-27T22:33:41+00:00	P12.md: 77 neue Eintraege = 101 Aufgaben (114 zaehlte 37 innere Kennungen mit), 101 von 101 gleich der Loesung, keine Erklaerung falsch. 1 sicherer Fund: M02-902 erkennt eine richtige Freitext-Antwort nicht (Vorschlag gemessen); 5 kleine Hinweise (M04-807, -808, -809, -236, -142). Gesetze und Normen ungelesen
-P14	laeuft	08265336	2026-12-27T23:32:21+00:00	-
+P14	fertig	08265336	2026-12-27T23:33:21+00:00	P14.md: 402 Aufgaben mit geaenderter Loesung, 150 blind geloest, 150 von 150 gleich der Loesung, keine Erklaerung falsch. 1 sicherer Fund in der Bewertung: M04-985 nimmt grep error fuer ERROR (Gross/Klein zaehlt nicht); 4 kleine Hinweise (M04-210, M04-227, M03-607, M07-052). Rest 252 gelistet, davon 145 Punktelisten ungeprueft. Gesetze und Normen ungelesen
 P4	offen	-	-	-
 P5	offen	-	-	-
 P6	offen	-	-	-
