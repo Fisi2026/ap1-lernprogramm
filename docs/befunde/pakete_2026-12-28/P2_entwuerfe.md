@@ -9,7 +9,7 @@ MCP `claude-code-remote` `create_session` (`prompt` = ganzer Brief, dazu `title`
 
 0. **Zerlegungssatz VOR dem ersten Arbeitsschritt:** bevor der Orchestrator in einer Etappe die erste Datei ändert, schreibt er
    dem Nutzer EINEN Satz – welche Teile jetzt parallel als Worktree-Sitzung starten und welchen er selbst macht, oder warum die
-   Etappe nicht teilbar ist (Dateien nennen). Ohne diesen Satz kein Arbeitsschritt; nicht um Erlaubnis fragen. Erinnerung: Hook-Zeile `[regeln]` (`limits.ts`, Wächter 4e15).
+   Etappe nicht teilbar ist (Dateien nennen). Ohne diesen Satz kein Arbeitsschritt; nicht um Erlaubnis fragen, starten statt ankündigen. Erinnerung: Hook-Zeile `[regeln]` (`limits.ts`, Wächter 4e15).
 1. Zerlegen in unabhängige Teile mit getrennten Dateien (z. B. Pool ↔ Kursdatei/Spickzettel ↔ Werkzeug/Doku).
 2. Jeden abtrennbaren Teil SOFORT als eigene Sitzung starten (`target: "local"`, `use_worktree: true`; Cloud nur auf Zuruf, eine Cloud-Sitzung
    kann sich nicht auf den PC umhängen); Brief: Dateien, Ziel, „fertig“ = …, nur eigener Zweig, diese Regeln + Orchestrator-ID (`local_…`).
@@ -45,7 +45,8 @@ Sitzungen sind keine Subagenten: Subagenten regelt [agenten.md](agenten.md) (vor
 Wortlaut, Brief-Inhalt und Einzelheiten: `tools/plugin/fisi/skills/fisi-lernapp/SKILL.md`, Block „Parallel arbeiten“. Hier nur die Kernsätze:
 - Leit- und Unter-Sitzungen starten lokal, Cloud nur auf ausdrücklichen Zuruf. (Beleg: B-git-19)
 - Vor dem ersten Arbeitsschritt zerlegen und dem Nutzer EINEN Satz dazu schreiben; jeder abtrennbare Teil startet sofort. (Beleg: B-git-10, B-git-14)
-- Nur der Orchestrator startet Sitzungen, übernimmt per `git cherry-pick -n` und archiviert fertige in derselben Antwort. (Beleg: B-git-11, B-git-13, B-git-20)
+- Nur der Orchestrator startet Sitzungen, übernimmt per `git cherry-pick -n` und archiviert fertige in derselben Antwort. Ein Unterchat startet nie eine: Notiz, Meldung an die Orchestrator-ID, Zug beenden.
+  `BUILD_LOG.md`, `aufgaben.json`, `pool/*.json` schreibt nur die Leitung. (Beleg: B-git-11, B-git-13, B-git-20)
 - Unter-Sitzung mit Brief lädt weder Skill noch `start.sh`; sie liest, was der Brief nennt, dazu `git status`, `git log --oneline -3`. Der Brief trägt die Regeln selbst. (Beleg: B-git-23)
 - Unter-Sitzungen fahren keinen vollen `check.sh` und melden höchstens 2 Zeilen, Inhalt als Datei. (Beleg: B-git-22, B-git-25)
 - Start einer Leitung: `list_sessions` mit dem Postfach abgleichen; Gestoppte wecken statt neu starten; vor dem Abschalten in `sicherung/…` sichern. (Beleg: B-git-24)
@@ -54,10 +55,11 @@ Wortlaut, Brief-Inhalt und Einzelheiten: `tools/plugin/fisi/skills/fisi-lernapp/
 ## Parallel arbeiten = Standard und Orchestrator (Nutzer-Entscheide 01.12.2026)
 
 Gilt ohne dass der Nutzer es sagt. **Die Regeln stehen in `regeln/git.md` Abschnitt 6 und 7. Die Leitung liest die Datei ganz, bevor sie die erste
-Unter-Sitzung startet, weckt, übernimmt oder archiviert** – nicht erst vor dem Commit. Sofort und ohne Nachlesen gilt:
+Sitzung (Unter-Sitzung oder Folge-Leitung) startet, weckt, übernimmt oder archiviert** – nicht erst vor dem Commit. Sofort und ohne Nachlesen gilt:
 
 - **Zerlegungssatz VOR der ersten Dateiänderung:** EIN Satz an den Nutzer – welche Teile jetzt als Worktree-Sitzung starten und welchen der
-  Orchestrator selbst macht, oder warum nicht teilbar (Dateien nennen). Ohne diesen Satz kein Arbeitsschritt; nicht um Erlaubnis fragen.
+  Orchestrator selbst macht, oder warum nicht teilbar (Dateien nennen). Ohne diesen Satz kein Arbeitsschritt; nicht um Erlaubnis fragen, starten statt ankündigen.
+- **Jeden abtrennbaren Teil SOFORT als eigene Sitzung starten.** Leitung schlank: Messungen, Proben, Live-Prüfungen, Recherchen gehen an Unter-Sitzungen.
 - **Nur der Orchestrator** (die Sitzung, mit der der Nutzer spricht) startet Sitzungen; ein Unterchat nie, auch nicht an der Schwelle.
 - **Archivieren im selben Zug**, sobald eine Unter-Sitzung übernommen oder gelesen ist.
 - **Release/Version-Bump** nur die Hauptsitzung.
@@ -68,7 +70,7 @@ Sitzungen sind keine Subagenten: Subagenten regelt [agenten.md](agenten.md) (vor
 ## 6. Parallel arbeiten = Standard, Orchestrator
 - Gilt ohne dass der Nutzer es sagt. Ort: Leit- und Unter-Sitzungen starten lokal (`target: "local"`); Cloud nur auf ausdrücklichen Zuruf. Eine Cloud-Sitzung kann sich nicht auf den PC umhängen. (Beleg: B-git-19)
 - Vor dem ersten Arbeitsschritt einer Etappe schreibt der Orchestrator dem Nutzer EINEN Satz: welche Teile als Worktree-Sitzung starten, welchen er selbst
-  macht – oder warum nicht teilbar (Dateien nennen). Ohne diesen Satz kein Arbeitsschritt; nicht um Erlaubnis fragen. Hook-Zeile `[regeln]` (`limits.ts`, `REGELN`, Wächter 4e15). (Beleg: B-git-10, B-git-14)
+  macht – oder warum nicht teilbar (Dateien nennen). Ohne diesen Satz kein Arbeitsschritt; nicht um Erlaubnis fragen, starten statt ankündigen. Hook-Zeile `[regeln]` (`limits.ts`, `REGELN`, Wächter 4e15). (Beleg: B-git-10, B-git-14)
 - Jeder abtrennbare Teil (getrennte Dateien, z. B. Pool ↔ Kursdatei/Spickzettel ↔ Werkzeug/Doku) startet sofort als eigene Sitzung (`use_worktree: true`, vollständiger Brief). Die Leitung übernimmt per
   `git cherry-pick -n`, fährt EIN volles `check.sh`, EINEN Commit, EINEN Push. `BUILD_LOG.md`, `aufgaben.json`, `pool/*.json` schreibt nur die Leitung. (Beleg: B-git-10)
 - Sitzungs-Werkzeuge: Code-Tab `start_session`/`SendMessage`/`archive_session`, MCP `claude-code-remote` `create_session`/`send_message`/`archive_session`
@@ -79,7 +81,7 @@ Sitzungen sind keine Subagenten: Subagenten regelt [agenten.md](agenten.md) (vor
   Dateien, Ziel, „fertig“ = …, nur eigener Zweig und die Regeln selbst: Shell-Satz (eigenes Bash, nie die Training Shell – V7), Commit-Weg (kein eigener Commit
   bzw. nur `gitc.sh`, dann `git config` nach Abschnitt 7), gemeinsame Dateien tabu, Orchestrator-Regel + Orchestrator-ID (`local_…`), Schwelle 60 % (Notiz + Meldung), „keine Aussage ohne Messung“,
   kein voller `check.sh`, kein Bump, Meldungen ≤ 2 Zeilen, bei Subagenten `tools/plugin/fisi/skills/fisi-lernapp/agenten.md` – und jede weitere Regel, die der
-  Teil braucht. Der Brief an eine Folge-Leitung trägt dazu „Parallel arbeiten = Standard“ und „Orchestrator“. (Beleg: B-git-10, B-git-11, B-git-23)
+  Teil braucht. Jeder Brief an eine Folgesitzung trägt dazu „Parallel arbeiten = Standard“ und „Orchestrator“. (Beleg: B-git-10, B-git-11, B-git-23)
 - Unter-Sitzungen fahren keinen vollen `check.sh`: Einzelprüfung (`bash tools/suite.sh <name>`, `npx vitest run <pfade> --reporter=dot`, bei `neu/` tsc +
   `npx vite build` + `git add -A v2`); Stand als Zweig mit Dateiliste oder `git format-patch` unter `_to_delete/helfer/`. Ausnahme: der Auftrag IST die
   Messung von `check.sh`. (Beleg: B-git-22)
