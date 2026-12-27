@@ -1,0 +1,133 @@
+diff --git a/regeln/belege/git.md b/regeln/belege/git.md
+index 4a7760ab..2305dc5b 100644
+--- a/regeln/belege/git.md
++++ b/regeln/belege/git.md
+@@ -98,7 +98,7 @@ Ein Anker mit „aufgehoben“ gilt nicht mehr und steht nicht im Kern. Wächter
+ #   Lauf meines Pushes"** – maßgeblich ist die URTEIL-Zeile auf Branch main.
+ 
+ ### 14.10.2026 – Live-Beleg mit Cache-Brecher, Release nur ueber die Training Shell (BUILD_LOG 176)
+-**Anker:** B-git-06
++**Anker:** B-git-06 · Satz „nur ueber die Training Shell“ ueberholt: lief am 05.12.2026 mit der Erlaubnis `Bash(…)` und am 07.12.2026 (BUILD_LOG 371, 383); Training Shell in Worktrees gesperrt (BUILD_LOG 440)
+ ⛔ **Beleg:** `WebFetch …/app-sw.js` lieferte nach dem Push noch den alten Cache-Namen (das Werkzeug puffert 15 min je URL);
+ erst `…/app-sw.js?v=<kurz-sha>` zeigte den neuen Stand. `gh release create` aus der Cloud-Seite: HTTP 403.
+ ►► **Live-Beleg immer mit `?v=<commit>`** und gegen `grep -o 'var CACHE = "[^"]*"' v2/app-sw.js` vergleichen ·
+@@ -195,7 +195,7 @@ Leit-Sitzung und dem Melden der neuen ID an alle Unterchats archiviert sich der
+ „self“); gelingt das nicht, archiviert ihn die neue Leit-Sitzung. Wortlaut im Skill `fisi-lernapp`, Nachschlagedatei `uebergabe.md` (seit fisi 1.3.34).
+ 
+ ### 01.12.2026 – die Zerlegung passiert VOR dem ersten Arbeitsschritt und sichtbar; Erinnerung im Hook (Plugin fisi 1.3.22)
+-**Anker:** B-git-14
++**Anker:** B-git-14 · „jedem Nutzer-Prompt“ gilt seit 10.12.2026 nicht mehr: nur erster Prompt und bei Riegel (`limits.ts`)
+ ⛔ **Beleg (Nutzer, 01.12.2026):** „und warum arbeitest du gerade nicht parallel? stelle sicher das die neuen regeln greifen“. Anlass: die
+ Hauptsitzung begann eine teilbare Etappe (Pool-Fix M04-904 + Regel-Verankerung) seriell, ohne zu zerlegen und ohne die Nicht-Teilbarkeit zu
+ begründen – obwohl Skill `fisi-lernapp` 1.3.21 („Parallel arbeiten = Standard“, „Orchestrator“) es verlangte. Die Regel stand im Skill, also
+diff --git a/regeln/git.md b/regeln/git.md
+index 0f430d5a..5e2a2b96 100644
+--- a/regeln/git.md
++++ b/regeln/git.md
+@@ -56,7 +56,8 @@ Diese Datei trägt keinen Stand (der steht in den Standzeilen von `START_PROMPT.
+ - Version-Bump nur nach Rückfrage beim Nutzer; `release.sh` fährt die Sitzung, mit der der Nutzer spricht (oder der Nutzer bestätigt direkt in der
+   Unter-Sitzung). Briefe planen den Bump nicht ein, Unter-Sitzungen melden „bereit für Release“. (Beleg: B-git-15)
+ - App-Release nur bei Änderung an `pool/`, `99_Spickzettel.md` oder (seit E094 V7) den Kursdateien `0[1-8]_*.md`. (Beleg: B-git-20, dort noch ohne Kursdateien; diese seit E094 V7 laut Skill `fisi-lernapp`)
+-- `tools/werkzeug_release.sh` nur über die Training Shell (startet `werkzeuge.yml`: baut `.plugin`/`.mcpb` in Actions, signiert, hängt `<tag>.sigstore.json` an);
++- `tools/werkzeug_release.sh` nach dem Merge am PC im eigenen Bash (braucht `gh`-Anmeldung; Training Shell nur ohne eigenes Bash, in Worktree-Sitzungen gesperrt);
++  im Worktree vorher `git fetch origin main && git switch --detach origin/main`, sonst bricht es ab (startet `werkzeuge.yml`: baut `.plugin`/`.mcpb` in Actions, signiert, hängt `<tag>.sigstore.json` an);
+   Probe `bash tools/werkzeug_release.sh --pruefe` = „ok … (signiert)“. (Beleg: B-git-06, B-git-20)
+ - Mutationstest (Stryker) nie lokal, kein zusätzlicher `workflow_dispatch`, auch nicht je Paket: den Wert (Schwelle 91 %) liest die Leitung aus dem nächsten
+   Nachtlauf (`mutation.yml`); Überlebende gehen als Auftrag in die nächste Runde. Ausnahme nur auf Zuruf. (Beleg: B-git-26)
+@@ -113,7 +114,7 @@ Diese Datei trägt keinen Stand (der steht in den Standzeilen von `START_PROMPT.
+   (Hook-Zeile `[postfach]`, Skill-Start Schritt 0, seit Plugin 1.3.38; seit 1.3.39 nur in Projekt-Sitzungen). (Beleg: B-git-16, B-git-27, B-git-28)
+ - Plugin-Abgleich ist Pflicht vor jeder Etappe, nie nur ins „Damit offen“; Cloud-Seite: Zeile „Cloud-Seite:“ aus `bash tools/plugin/soll.sh <konto>`. (Beleg: B-git-20)
+ - Modell je Etappe wählen; ein Modellwechsel mittendrin kann den Prompt-Cache verwerfen. (Beleg: B-git-20)
+-- Notfall ohne `[limits]`-Zeile: `python3 tools/wache.py start --konto <k>`. Übergabe-Prüfung PC-Seite: über die Training Shell `bash tools/gitc.sh nachziehen`,
++- Notfall, wenn schon der erste Prompt keine `[limits]`-Zeile trägt: `python3 tools/wache.py start --konto <k>`. Übergabe-Prüfung PC-Seite: über die Training Shell `bash tools/gitc.sh nachziehen`,
+   dann `git status --porcelain` leer. Zwischenstände nur in `BUILD_LOG.md` auf dem PC (übersteht einen Container-Neustart). Neuer Chat nach einer geplanten
+   Aufgabe: der Nutzer meldet Name, Startzeit, Freigabe-Einstellung. Verbindung Stufe C zusätzlich an `localMcpServers`: „Training Shell: announced“. (Beleg: B-git-20)
+ - Annahmen selbst messen, bewährte Wege: `uptime -s` (Container-Neustart), Strings im Engine-Programm `/opt/claude-code/bin/claude`, kleine Dev-Mod als Probe. (Beleg: B-git-20)
+diff --git a/tools/plugin/fisi/skills/fisi-lernapp/SKILL.md b/tools/plugin/fisi/skills/fisi-lernapp/SKILL.md
+index abeeee56..c99c1c4c 100644
+--- a/tools/plugin/fisi/skills/fisi-lernapp/SKILL.md
++++ b/tools/plugin/fisi/skills/fisi-lernapp/SKILL.md
+@@ -38,13 +38,14 @@ lädt diesen Skill und `start.sh --neuer-chat` nicht; sie liest, was der Brief n
+ - [ ] 7. Nur lesen, was der nächste Griff braucht
+ ```
+ 
+-**4. Plugin-Abgleich – Pflicht vor jeder Etappe, nie nur ins „Damit offen“.** Die Skill-Liste enthält nur `fisi:`-Skills;
+-gleichnamige ohne Präfix sind alte Konto-Skills, die der Nutzer löscht.
++**4. Plugin-Abgleich – Pflicht vor jeder Etappe, nie nur ins „Damit offen“.** In der Skill-Liste steht `fisi:fisi-lernapp`,
++aber kein `fisi-…` ohne Präfix: das sind alte Konto-Skills, die der Nutzer löscht. Skills anderer Herkunft sind normal.
+ 
+-**5. Verbrauch:** Der Hook hängt jeder Nachricht `[limits] Kontext … · 5h … · 7T …` an. Werte dem Nutzer NUR bei
++**5. Verbrauch:** Der Hook hängt `[limits] Kontext … · 5h … · 7T …` an den ersten Prompt, danach (Prompt oder Werkzeugergebnis) nur bei
++Anstieg um ≥ 5 Punkte (ab 80 %: ≥ 1) oder anstehendem Riegel; später keine Zeile = nichts Neues. Werte dem Nutzer NUR bei
+ `[limits] SCHWELLE …` zeigen – und tun, was sie sagt. Der erste Prompt trägt `[regeln] …` (weitere nur bei Riegel) und `[postfach] …` (Start Schritt 0): befolgen, nicht zeigen.
+ Eine eigene Grenze des Nutzers für die Sitzung gilt zusätzlich.
+-Keine `[limits]`-Zeile: Notfall `python3 tools/wache.py start --konto <k>` und `bash tools/plugin/soll.sh <konto>`.
++Schon am ersten Prompt keine `[limits]`-Zeile: Notfall `python3 tools/wache.py start --konto <k>` und `bash tools/plugin/soll.sh <konto>`.
+ 
+ **6. Was lesen:**
+ 
+diff --git a/tools/plugin/fisi/skills/fisi-lernapp/plugin-abgleich.md b/tools/plugin/fisi/skills/fisi-lernapp/plugin-abgleich.md
+index 2c1048e5..cbcadea0 100644
+--- a/tools/plugin/fisi/skills/fisi-lernapp/plugin-abgleich.md
++++ b/tools/plugin/fisi/skills/fisi-lernapp/plugin-abgleich.md
+@@ -1,7 +1,7 @@
+ # Plugin-Abgleich (Nachschlagedatei zu fisi-lernapp)
+ 
+-Lesen, wenn Block PLUGIN der Startausgabe (`bash tools/plugin/soll.sh <konto>`) eine Abweichung meldet (⚠️) oder die
+-Skill-Liste nicht nur `fisi:`-Skills zeigt. Pflicht vor jeder Etappe, nie nur ins „Damit offen“.
++Lesen, wenn Block PLUGIN der Startausgabe (`bash tools/plugin/soll.sh <konto>`) eine Abweichung meldet (⚠️), in der
++Skill-Liste `fisi:fisi-lernapp` fehlt oder dort ein `fisi-…` ohne Präfix steht. Pflicht vor jeder Etappe, nie nur ins „Damit offen“.
+ 
+ ```
+ - [ ] PLUGIN meldet „Konto '<k>' hat X, Repo Y“: .plugin aus dem Release holen (gh release download <tag> -p '*.plugin' -D _to_delete/helfer/plugin<Y>), per SendUserFile schicken (Chat/Cowork ohne eigenes Bash: vorher device_stage_files)
+@@ -11,5 +11,5 @@ Skill-Liste nicht nur `fisi:`-Skills zeigt. Pflicht vor jeder Etappe, nie nur in
+ - [ ] tools/plugin/installiert.txt nachziehen, mit dem nächsten Commit pushen
+ ```
+ 
+-Die Skill-Liste enthält nur `fisi:`-Skills; gleichnamige ohne Präfix sind alte Konto-Skills, die der Nutzer löscht. Fehlen sie
+-ganz, fehlt das Plugin im Konto (`tools/skill_nachtraege.md`).
++Ein `fisi-…` ohne Präfix ist ein alter Konto-Skill, den der Nutzer löscht; Skills anderer Herkunft sind normal. Fehlt `fisi:fisi-lernapp`,
++fehlt das Plugin im Konto (`tools/skill_nachtraege.md`).
+diff --git a/tools/plugin/fisi/skills/fisi-lernapp/skill-aendern.md b/tools/plugin/fisi/skills/fisi-lernapp/skill-aendern.md
+index bbc11dac..4d9eee13 100644
+--- a/tools/plugin/fisi/skills/fisi-lernapp/skill-aendern.md
++++ b/tools/plugin/fisi/skills/fisi-lernapp/skill-aendern.md
+@@ -6,7 +6,9 @@ Gilt für alle Dateien des Plugins `fisi` (Skill-Ordner mit `SKILL.md` und Nachs
+ - [ ] tools/plugin/fisi/skills/<skill>/*.md ändern (Belege nach regeln/*.md, nicht in den Skill); Nachschlagedateien nur eine Ebene tief, im Kern verlinkt
+ - [ ] Version in tools/plugin/fisi/.claude-plugin/plugin.json erhöhen
+ - [ ] python3 tools/plugin/packen.py; bash check.sh doku; Commit, Push
+-- [ ] bash tools/werkzeug_release.sh (über die Training Shell), danach --pruefe = „ok … (signiert)“
++- [ ] Nach dem Merge am PC, im eigenen Bash (braucht gh-Anmeldung; Training Shell nur ohne eigenes Bash). Im Worktree zuerst
++      git fetch origin main && git switch --detach origin/main (sonst ABBRUCH „nicht committet/gepusht“: der Squash hat eine andere SHA)
++- [ ] bash tools/werkzeug_release.sh, nach grünem Workflow --pruefe = „ok … (signiert)“
+ - [ ] .plugin per SendUserFile an den Nutzer; er installiert sie in beiden Konten
+ - [ ] Hash gegen die Startausgabe (plugin-abgleich.md); tools/plugin/installiert.txt nachziehen
+ ```
+diff --git a/tools/plugin/projekt_einstieg.md b/tools/plugin/projekt_einstieg.md
+index 36094d88..6c3074fa 100644
+--- a/tools/plugin/projekt_einstieg.md
++++ b/tools/plugin/projekt_einstieg.md
+@@ -11,8 +11,8 @@ Quelle: `tools/plugin/projekt_einstieg.md` im Repo – in JEDEM Konto als Projek
+    das hat am 27.09. den Chat verknüpft, als „Link to this computer" nicht angeboten wurde.
+ 2. **Skill `fisi:fisi-lernapp` benutzen** (Plugin „fisi", je Konto installiert). Er beschreibt den Start:
+    `bash tools/start.sh --neuer-chat <gmail|web.de>`, Shells, Arbeitsweg über die Cloud-Seite, Prüfen/Pushen.
+-3. **Skill-Liste ansehen:** nur `fisi:fisi-lernapp` (token-wache entfiel mit fisi 1.3.2, E077; agenten-orchestrierung ist seit 1.3.34 dessen Datei `agenten.md`). **Ohne `fisi:`** = alte
+-   Konto-Skills (löschen); fehlen sie = Plugin fehlt. `start.sh` zeigt im Abschnitt PLUGIN die SOLL-Fassung
++3. **Skill-Liste ansehen:** `fisi:fisi-lernapp` muss da sein, Skills anderer Herkunft sind normal (token-wache entfiel mit fisi 1.3.2, E077; agenten-orchestrierung ist seit 1.3.34 dessen Datei `agenten.md`). **`fisi-…` ohne `fisi:`** = alte
++   Konto-Skills (löschen); fehlt `fisi:fisi-lernapp` = Plugin fehlt. `start.sh` zeigt im Abschnitt PLUGIN die SOLL-Fassung
+    und warnt, wenn das Konto älter ist.
+ 4. Ohne Skill: Ordner verbinden und **`START_PROMPT.md` lesen und exakt danach arbeiten.**
+ 
+diff --git a/tools/plugin/soll.sh b/tools/plugin/soll.sh
+index ef42d515..e3fc4b8e 100644
+--- a/tools/plugin/soll.sh
++++ b/tools/plugin/soll.sh
+@@ -34,7 +34,7 @@ if [ -z "$BUMP" ] || ! git diff --quiet "$BUMP" -- "$P" tools/plugin/projekt_ein
+     echo "   Version im Baum ($V) noch nicht committet -> check.sh, Commit, Push, dann Release (skill-aendern.md)"
+   else echo "   tools/plugin/fisi seit dem letzten Versionssprung geaendert -> Version erhoehen + Release (skill-aendern.md)"; fi
+ fi
+-echo "►► CHAT PRUEFT SELBST (Shell sieht das Konto nicht): Skill-Liste NUR ${L% } (ohne 'fisi:' = alte Konto-Skills)"
++echo "►► CHAT PRUEFT SELBST (Shell sieht das Konto nicht): Skill-Liste zeigt ${L% }, kein 'fisi-…' ohne 'fisi:' davor (= alte Konto-Skills); andere Skills sind normal"
+ [ "$AB" = 0 ] && exit 0
+ bash tools/werkzeug_release.sh --pruefe 2>&1 | sed "s/^/   /"
+ echo "   PC: B=\"\$(cygpath '<Base directory von fisi:fisi-lernapp>')/../..\"; je Ordner o in skills/<d> und hooks: bash tools/plugin/ordnerhash.sh \"\$B/<o>\" == SOLL (nicht per Glob: rpm/ haelt mehrere fisi-Kopien)."
