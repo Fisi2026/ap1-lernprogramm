@@ -12428,7 +12428,6 @@
               "Daten weg",
               "Daten kaputt",
               "langsamer",
-              "weniger Leistung",
               "volle Leistung",
               "drosselt",
               "aufrüsten",
@@ -12443,6 +12442,41 @@
               "stärkere Karte",
               "keine Reserve",
               "keine stärkere"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Erläuterung: Das Netzteil liefert nicht genug Leistung, sobald CPU und Grafikkarte viel brauchen (Lastspitzen); die Spannung bricht ein oder der Überlastschutz schaltet ab",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Lastspitze",
+              "Lastspitzen",
+              "Volllast",
+              "überlastet",
+              "Überlastung",
+              "Überlastschutz",
+              "nicht genug Strom",
+              "nicht genug Leistung",
+              "nicht genug Saft",
+              "nicht genug Energie",
+              "nicht genügend Strom",
+              "nicht genügend Leistung",
+              "zu wenig Strom",
+              "zu wenig Leistung",
+              "zu wenig Energie",
+              "mehr Strom brauchen",
+              "mehr Leistung brauchen",
+              "mehr Strom benötigen",
+              "mehr Leistung benötigen",
+              "nicht alle Bauteile versorgen",
+              "nicht alle Komponenten versorgen",
+              "Leistungsbedarf",
+              "Strombedarf",
+              "am Limit",
+              "das nicht packt",
+              "Leistungsgrenze"
             ]
           ]
         }
@@ -17023,7 +17057,7 @@
     "thema": "Netzwerktopologien",
     "gebiet": "B2",
     "typ": "erklaeren",
-    "schwierigkeit": 4,
+    "schwierigkeit": 3,
     "frage": "Ein Unternehmen möchte die Abteilungen Entwicklung und Verwaltung logisch voneinander trennen. Alle VLANs werden auf einem zentralen Layer-3-Switch eingerichtet.\n• VLAN 10: Entwicklung – 192.168.10.0/24\n• VLAN 20: Verwaltung – 192.168.20.0/24\n• VLAN 30: Server – 192.168.30.0/24\n\n3.4\nNennen Sie drei mögliche Ursachen und je eine passende Prüfmaßnahme für folgenden Fehler: Zwei Rechner im selben VLAN können miteinander kommunizieren, aber keine Verbindung zu einem anderen VLAN aufbauen.",
     "musterloesung": "• Ursache: Am PC fehlt das Standardgateway oder es ist falsch eingetragen (z. B. 192.168.10.254 statt 192.168.10.1). Prüfung: mit ipconfig /all die Gateway-Adresse ablesen und das Gateway anpingen. (2 P.)\n• Ursache: Auf dem Layer-3-Switch ist das IP-Routing nicht eingeschaltet. Prüfung: Routingtabelle anzeigen (z. B. show ip route). (2 P.)\n• Ursache: Die VLAN-Schnittstelle (SVI) auf dem Layer-3-Switch ist nicht angelegt oder abgeschaltet. Prüfung: Schnittstellenstatus anzeigen (z. B. show ip interface brief). (2 P.)\n• Ursache: Das VLAN ist auf dem Trunk zwischen Access-Switch und Layer-3-Switch nicht erlaubt (oder der Uplink ist als Access-Port eingerichtet). Prüfung: die Trunk-Konfiguration und die erlaubten VLANs am Uplink kontrollieren (z. B. show interfaces trunk). (2 P.)\n• Ebenfalls richtig: eine Zugriffsregel (ACL/Firewall) zwischen den VLANs sperrt den Verkehr – Regelwerk und Trefferzähler lesen; eine falsche Subnetzmaske lässt den PC das Ziel im eigenen Netz vermuten – Maske mit ipconfig prüfen; tracert zeigt, an welcher Station der Weg endet.",
     "punkteliste": {

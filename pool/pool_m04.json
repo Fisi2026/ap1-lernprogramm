@@ -3366,7 +3366,7 @@
     "thema": "UML & Schreibtischtest",
     "gebiet": "A3",
     "typ": "lueckentext",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "frage": "Führen Sie einen Schreibtischtest für folgendes Pseudoprogramm durch:\n\nEingabe: x = 10\nSOLANGE x > 2:\n  x = x - 3\n  Ausgabe: x\nENDE SOLANGE\nAusgabe: \"Finaler Wert: \" + x\n\nIn der Schleife werden nacheinander die Werte ___ ausgegeben (mit Komma trennen). Der finale Wert ist ___.",
     "luecken": [
       [
