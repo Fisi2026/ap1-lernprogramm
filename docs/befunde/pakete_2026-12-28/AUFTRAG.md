@@ -48,7 +48,8 @@ die Seite dazu in `neu/src/schirme` und den vorhandenen Weg „Frage melden“ (
 - Schalter ab Werk **aus**; Hinweis in Alltagssprache („keine Namen schreiben“); Datenschutzseite vorher angepasst.
 - Gespeichert werden nur Frage-ID, Antworttext und Monat. Keine Gerätekennung, keine IP-Adresse.
 - Feste Löschfrist, Längen- und Mengengrenze am Server. Ein Text ohne Kennung lässt sich später nicht einzeln löschen; das steht im Hinweis.
-- Gesammelte Texte liest vor dem Benutzen ein Mensch.
+- Gesammelte Texte liest vor dem Benutzen ein Mensch. Übernommene Beispiele können lesbar in der öffentlichen App landen und bleiben
+  dann über die Löschfrist hinaus; der Hinweis muss das sagen, der Plan muss Frist und Übernahme sauber trennen.
 Der Plan nennt: Ablauf für den Lerner mit fertigem Wortlaut, Datenbanktabelle, Schnittstelle, Grenzen mit Zahlen und Begründung, Missbrauch (Spam, fremde Personendaten,
 eingebettete Anweisungen), Texte für die Datenschutzseite, Rechtsfragen mit Fundstellen (DSGVO: Einwilligung, Widerruf, Minderjährige; ungeklärt = Frage an den Nutzer),
 Tests, Aufwand in Paketen, Rückbau. Dazu als kleinere Stufe 1: nur eigene Antworten auf dem Gerät speichern und als Datei ausgeben, ohne Server.
