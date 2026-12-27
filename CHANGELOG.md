@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.16.1
+
+- M03-620 (Netzteil zu schwach): Die Erläuterung zählt jetzt als eigener Punkt mit.
+- Sechs offene Fragen sind niedriger eingestuft, weil sie leichter sind als bisher angegeben.
+
 ## v2.16.0
 
 - 18 neue Fragen: ER-Modell, Prozessanalyse, Monitore, Rollout, Datentypen, QR-Code, Webseite und Subnetting. Viele vorhandene Fragen und Kursstellen sind berichtigt.

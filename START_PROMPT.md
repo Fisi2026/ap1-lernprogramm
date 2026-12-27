@@ -68,8 +68,8 @@
 # ============
 #
 # ══ DER STAND STEHT IN GENAU DIESEN ZWEI ZEILEN – NIRGENDWO SONST IN DIESER DATEI. ══
-# **APP_VERSION 2.16.0 · app-sw ap1-app-2.16.0 · Pool 1690 Fragen + 15 Fälle · 7 von 7 Suiten GRÜN**
-# **LIVE beim Lerner: v2.16.0 · committet auf main: v2.16.0 · PUSH DURCH**
+# **APP_VERSION 2.16.1 · app-sw ap1-app-2.16.1 · Pool 1690 Fragen + 15 Fälle · 7 von 7 Suiten GRÜN**
+# **LIVE beim Lerner: v2.16.1 · committet auf main: v2.16.1 · PUSH DURCH**
 # ►►► **TRAINING SHELL, `device_bash`, 60-s-Deckel, `#ENDE` über 4000 Zeichen, Verknüpfung je Chat:** `regeln/bruecke.md`.
 #   ►► https://ap1-lernprogramm.fisi2026lernapp.workers.dev · Stand-Guard, Tag als Live-Beleg, Bump-Regel: `regeln/git.md`.
 # ►►► **DER NEUBAU `neu/` (React+TS) IST DIE APP** (seit N29, 24.09.; gerechnet wird seit N34 in `neu/src/kern`) – `SCHIENE_NEU.md`, Plan+Entscheide `docs/plaene/PLAN_NEUBAU.md`; WIE gebaut, geprüft und ausgeliefert wird: ARBEITSANLEITUNG unter N25 in `docs/plaene/PLAN_NEUBAU.md`. Die zwei Standzeilen oben gelten IHM; die alte App liegt nur als Referenz in `referenz/`. **Der nächste Griff steht NUR in der Schlusszeile „Damit offen" des letzten BUILD_LOG-Eintrags.**
