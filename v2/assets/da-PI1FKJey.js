@@ -1,1 +1,0 @@
-function e(e,t){if(e===void 0)throw Error(`[kern] fehlt: `+t);return e}function t(e,t){throw Error(`[kern] unerwartet in `+t+`: `+String(e))}export{t as n,e as t};

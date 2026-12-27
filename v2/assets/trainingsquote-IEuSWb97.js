@@ -1,0 +1,1 @@
+function e(e,t,n){let r=e.length*t.length,i=e.reduce((e,r)=>e+t.filter(e=>n(r,e)).length,0);return{richtig:i,gesamt:r,quote:r?Math.round(i/r*100):0,alleOk:r>0&&i===r}}export{e as t};

@@ -22,7 +22,8 @@ function AnDenServer() {
         (ohne Kennung der Frage), App-Version, Zeitpunkt, Gerätekennung. Gelöscht nach {FRIST_TEXT.fehlerTage} Tagen.
       </FieldDescription>
       <FieldDescription>
-        Gelöschte Daten lassen sich noch bis zu {WIEDERHERSTELLUNG_TAGE} Tage über die
+        Die Gerätekennung wird schon beim täglichen Aufräumen nach {FRIST_TEXT.geraetTage} Tag gelöscht, die Meldung
+        oder der Bericht bleibt ohne sie stehen. Gelöschte Daten lassen sich noch bis zu {WIEDERHERSTELLUNG_TAGE} Tage über die
         Datenbank-Wiederherstellung (Cloudflare D1 Time Travel) rekonstruieren.
       </FieldDescription>
     </Field>

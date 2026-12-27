@@ -4,7 +4,7 @@
    Die Pruefung ist gewuerfelt; gemessen wird, was nicht an den gezogenen Fragen haengt.
    Verdrahtung ueber die App und Lernstand-Buchung: simulation.jsdom.test.tsx. */
 import { describe, it, expect, vi, beforeEach, afterEach, onTestFinished } from "vitest";
-import { render, screen, cleanup, within } from "@testing-library/react";
+import { fireEvent, render, screen, cleanup, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Simulation } from "./Simulation";
 import { useLernstand } from "@/huelle/useLernstand";
@@ -52,8 +52,8 @@ describe("Startschirm", () => {
     const verlauf = screen.getByLabelText("Verlauf der Ergebnisse");
     const balken = [...verlauf.querySelectorAll(".bg-chart-1")] as HTMLElement[];
     expect(balken).toHaveLength(12);
-    expect(balken[0]!.title).toBe("2026-10-03: 1 %");
-    expect(balken.at(-1)!.title).toBe("2026-10-14: 100 %");
+    expect(balken[0]!.title).toBe("03.10.2026: 1 %");
+    expect(balken.at(-1)!.title).toBe("14.10.2026: 100 %");
     expect(balken[0]!.style.height).toBe("3px");
     expect(balken.at(-1)!.style.height).toBe("70px");
     expect(within(verlauf).getAllByText(/^\d+$/).map((s) => s.textContent).slice(0, 2)).toEqual(["1", "43"]);
@@ -64,7 +64,7 @@ describe("Startschirm", () => {
     legeStand({ simHistorie: h });
     render(<Buehne />);
     expect(screen.getByText(
-      "2026-10-07: 56 % (Note 3) · 2026-10-06: 55 % (Note 2) · 2026-10-05: 54 % (Note 1) · 2026-10-04: 53 % (Note 4) · 2026-10-03: 52 % (Note 3)",
+      "07.10.2026: 56 % (Note 3) · 06.10.2026: 55 % (Note 2) · 05.10.2026: 54 % (Note 1) · 04.10.2026: 53 % (Note 4) · 03.10.2026: 52 % (Note 3)",
     )).toBeTruthy();
   });
 });
@@ -182,10 +182,10 @@ describe("Auswertung (nichts beantwortet)", () => {
     const urteil = screen.getByText("Nicht bestanden");
     expect(hat(urteil, "text-destructive")).toBe(true);
     expect(hat(urteil, "text-chart-1")).toBe(false);
-    /* Zugprobe P3-Rest2: mit offenen Aufgaben (Faelle werden beigemischt) steht „vorläufig“ dabei, sonst nicht. */
-    const offen = document.querySelector('[data-teil="offene-hinweis"]') !== null;
-    expect(screen.getByText(offen ? "bestanden ab 50 % (vorläufig)" : "bestanden ab 50 %")).toBeTruthy();
-    expect(screen.queryAllByText(/\(vorläufig\)$/)).toHaveLength(offen ? 3 : 0);
+    /* N1: Leere offene Aufgaben zaehlen sofort 0, eine leer abgegebene Pruefung ist nie vorlaeufig. */
+    expect(document.querySelector('[data-teil="offene-hinweis"]')).toBeNull();
+    expect(screen.getByText("bestanden ab 50 %")).toBeTruthy();
+    expect(screen.queryAllByText(/\(vorläufig\)$/)).toHaveLength(0);
     expect(hat(screen.getByText("Note 6"), "text-destructive")).toBe(false);
   });
 
@@ -205,7 +205,7 @@ describe("Auswertung (nichts beantwortet)", () => {
     const punkte = [...document.querySelectorAll('[data-slot="accordion-trigger"]')] as HTMLElement[];
     expect(punkte).toHaveLength(anzahl);
     punkte.forEach((p, i) => {
-      expect(p.textContent).toMatch(new RegExp(`^(nicht beantwortet|offen – bewerten)Frage ${i + 1} — `));
+      expect(p.textContent).toMatch(new RegExp(`^nicht beantwortet, 0 PunkteFrage ${i + 1} — `));
       expect(p.querySelector('[data-slot="badge"]')!.getAttribute("data-variant")).toBe("destructive");
     });
   });
@@ -261,13 +261,17 @@ describe("Offene Aufgaben (Selbstbewertung)", () => {
     const n = nutzer();
     render(<Buehne pool={offenPool()} />);
     await starte(n);
+    for (const k of nav()) {
+      await n.click(k);
+      if (screen.queryByText(/^Erklären Sie Nr/)) fireEvent.change(await screen.findByLabelText("Deine Antwort", {}, { timeout: 5000 }), { target: { value: "Ein Satz." } });
+    }
     await n.click(screen.getByRole("button", { name: "Abgeben" }));
     await n.click(screen.getByRole("button", { name: "Jetzt abgeben" }));
     expect(screen.getByText(/offene Aufgaben warten auf deine Selbstbewertung/)).toBeTruthy();
     expect(screen.getByText("Punkte (vorläufig)")).toBeTruthy();
     /* Zugprobe P3-Rest2: auch Note und „bestanden“ sind bis zur Selbstbewertung vorläufig. */
     expect(screen.getByText("bestanden ab 50 % (vorläufig)")).toBeTruthy();
-    expect(screen.getAllByText(/\(vorläufig\)$/)).toHaveLength(3);
+    expect(screen.getAllByText(/\(vorläufig\)$/)).toHaveLength(4);
     expect(screen.getByText(/^0 \/ \d+$/)).toBeTruthy();
     /* noch nichts im Deck: eine unbewertete offene Aufgabe ist kein Fehler */
     expect(Object.keys((JSON.parse(localStorage.getItem(LS_SCHLUESSEL)!) as { fehlerDeck: object }).fehlerDeck)).toEqual([]);
@@ -284,5 +288,8 @@ describe("Offene Aufgaben (Selbstbewertung)", () => {
     expect(klappe.textContent).toMatch(/^falsch/);
     const deck = (JSON.parse(localStorage.getItem(LS_SCHLUESSEL)!) as { fehlerDeck: object }).fehlerDeck;
     expect(Object.keys(deck).length).toBe(1);
+    /* S4 (Nutzer-Entscheid 25.12.2026 Nr. 11): war das ein Fehlklick, ist die Karte nach „Wusste ich“ wieder weg. */
+    await n.click(screen.getByRole("button", { name: /^Wusste ich$/ }));
+    expect((JSON.parse(localStorage.getItem(LS_SCHLUESSEL)!) as { fehlerDeck: object }).fehlerDeck).toEqual({});
   });
 });

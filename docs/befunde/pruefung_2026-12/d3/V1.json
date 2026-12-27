@@ -1,0 +1,1576 @@
+{
+ "M08-111": {
+  "blind": "Ausnahme, Ausbildungszweck; Ausgleich Vergütung oder Freizeit §17 Abs. 7 BBiG; U18: JArbSchG 8/40, nur Notfälle",
+  "stimmt": true,
+  "stufe": 3,
+  "grund": "Grenze: vertauschte oder verneinte Aussage mit allen Fachwörtern; der Lerner entscheidet je Punkt neben der Musterlösung (Entscheid Nr. 4).",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Überstunden sind für Auszubildende nur ausnahmsweise zulässig, wenn sie dem Ausbildungszweck dienen und die Höchstarbeitszeit nach dem Arbeitszeitgesetz eingehalten wird. Nach § 17 Abs. 7 BBiG ist eine über die vereinbarte regelmäßige tägliche Ausbildungszeit hinausgehende Beschäftigung besonders zu vergüten oder durch Freizeit auszugleichen. Unter 18 gilt das Jugendarbeitsschutzgesetz: maximal 8 Stunden täglich und 40 Stunden pro Woche, Mehrarbeit nur in Notfällen nach § 21 JArbSchG, Ausgleich innerhalb von drei Wochen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Azubis sollen eigentlich keine Überstunden machen. Nur ausnahmsweise und wenn sie dabei was für die Ausbildung lernen. Die Stunden muss der Betrieb extra bezahlen oder man bekommt dafür frei. Wer noch nicht 18 ist, darf höchstens 8 Stunden am Tag und 40 in der Woche arbeiten, mehr nur im Notfall, und das wird innerhalb von 3 Wochen wieder abgefeiert.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "- nur Ausnahme, muss dem Ausbildungszweck dienen\n- Vergütung extra oder Freizeitausgleich (§ 17 BBiG)\n- unter 18: JArbSchG, max. 8 h/Tag, 40 h/Woche, Überstunden nur im Notfall",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Überstunden sind für Azubis jederzeit zulässig, wenn der Chef sie anordnet. Sie sind mit der Ausbildungsvergütung abgegolten. Unter 18 darf man bis zu 10 Stunden am Tag arbeiten.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Unter 18 Jahren darf man 10 Stunden täglich und 48 Stunden in der Woche arbeiten, über 18 nur 8 Stunden und 40 Stunden. Vergütung gibt es nicht, nur Erfahrung.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Nach dem Jugendarbeitsschutzgesetz und BBiG sind Überstunden mit dem Ausbildungszweck vereinbar und brauchen weder Vergütung noch Freizeitausgleich, auch unter 18 sind sie ohne Grenze erlaubt.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Überstunden sind nur ausnahmsweise zulässig, mehr weiß ich dazu nicht sicher.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Überstunden kann der Chef jederzeit anordnen, sie sind mit dem normalen Gehalt abgegolten.",
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": "Nur in Ausnahmen, wenn es der Ausbildung dient. Ausgleich in Freizeit oder als Zuschlag. Für Minderjährige gilt das Jugendarbeitsschutzgesetz.",
+    "punkte": 1
+   }
+  ],
+  "fragetext": 0
+ },
+ "M04-309": {
+  "blind": "n:m; Zwischentabelle mit zwei Fremdschlüsseln, zusammengesetzter PK",
+  "stimmt": true,
+  "stufe": 2,
+  "grund": "Übliche richtige Wendungen fehlen in den Begriffen; Lerner kann den Punkt anhaken. Vorschläge dazu in funde/O1.md und O2.md, Entscheid des Nutzers offen.",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Es handelt sich um eine n:m-Beziehung, weil ein Mitarbeiter mehrere Projekte bearbeiten kann und ein Projekt mehrere Mitarbeiter hat. In der relationalen Datenbank wird sie durch eine Zwischentabelle aufgelöst, die die Primärschlüssel von Mitarbeiter und Projekt als Fremdschlüssel enthält. Beide zusammen bilden den Primärschlüssel.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Viele zu viele: jeder Mitarbeiter kann bei vielen Projekten mitmachen und in jedem Projekt sind viele Leute. Das geht nicht direkt, man macht eine extra Tabelle dazwischen mit der MitarbeiterID und der ProjektID, so entstehen zwei 1:n-Beziehungen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "m:n; Verknüpfungstabelle Mitarbeiter_Projekt; MitarbeiterNr (FK) + ProjektNr (FK) = zusammengesetzter Primärschlüssel; zwei 1:n",
+    "punkte": 0.5
+   },
+   {
+    "art": "halb",
+    "a": "Das ist eine n:m-Beziehung, weil beide Seiten mehrere haben können.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Es ist eine 1:n-Beziehung: ein Mitarbeiter hat viele Projekte. Man schreibt den Fremdschlüssel MitarbeiterID in die Projekttabelle.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "1:1, jedem Mitarbeiter ist ein Projekt zugeordnet, die Tabellen werden zu einer zusammengelegt.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "n:m-Beziehung. Sie wird umgesetzt, indem man in die Tabelle Mitarbeiter einen Fremdschlüssel auf Projekt und in die Tabelle Projekt einen Fremdschlüssel auf Mitarbeiter schreibt, ohne Zwischentabelle.",
+    "punkte": 0
+   }
+  ],
+  "fragetext": 0
+ },
+ "M04-121": {
+  "blind": "Netzanteil, Hostanteil, CIDR, 10.0.0.0",
+  "stimmt": true,
+  "stufe": 1,
+  "grund": "",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Netzwerkanteil",
+     "Geräteanteil",
+     "Präfix",
+     "10.0.0.0/8"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Netz-ID",
+     "Host-ID",
+     "CIDR",
+     "10.0.0.0"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Netzbereich",
+     "Hostbereich",
+     "CIDR-Notation",
+     "10.0.0.0"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Netzwerkteil",
+     "Rechnerteil",
+     "Slash",
+     "10.0.0.0/8"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Hostbereich",
+     "Netzbereich",
+     "DNS",
+     "192.168.0.0"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Subnetzteil",
+     "Broadcastteil",
+     "Binär",
+     "172.16.0.0"
+    ],
+    "punkte": 0
+   }
+  ]
+ },
+ "M08-610": {
+  "blind": "Vermitteln, Ausbildungsmittel kostenlos, freistellen, Zeugnis, Vergütung, Fürsorge",
+  "stimmt": true,
+  "stufe": 2,
+  "grund": "Übliche richtige Wendungen fehlen in den Begriffen; Lerner kann den Punkt anhaken. Vorschläge dazu in funde/O1.md und O2.md, Entscheid des Nutzers offen.",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Ausbildungspflicht: Der Betrieb muss die berufliche Handlungsfähigkeit vermitteln, damit der Azubi das Ausbildungsziel erreicht.",
+     "Ausbildungsmittel kostenlos zur Verfügung stellen, damit dem Azubi keine Kosten entstehen.",
+     "Freistellung für die Berufsschule und Prüfungen, damit der Azubi die Theorie lernen kann.",
+     "Angemessene Vergütung zahlen, damit der Azubi seinen Lebensunterhalt bestreiten kann."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Er muss einem alles beibringen, was man für den Beruf braucht, sonst schafft man die Prüfung nicht.",
+     "Werkzeug und Material muss er umsonst geben, weil Azubis wenig Geld haben.",
+     "Am Ende muss er ein Zeugnis schreiben, das braucht man für die nächste Bewerbung.",
+     "Er darf nur Aufgaben geben, die zur Ausbildung gehören, damit man nicht als billige Hilfskraft benutzt wird."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Fürsorgepflicht - Schutz von Gesundheit",
+     "Berichtsheft kontrollieren - Zulassung zur Prüfung",
+     "Zeugnis ausstellen - Nachweis",
+     "Freistellen Berufsschule - Lernen"
+    ],
+    "punkte": 0.63
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Ausbilden, damit man den Beruf lernt.",
+     "Vergütung zahlen, damit man leben kann.",
+     "",
+     ""
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Der Azubi muss Weisungen befolgen, damit der Betrieb läuft.",
+     "Der Azubi muss das Berichtsheft führen.",
+     "Der Azubi muss die Berufsschule besuchen.",
+     "Der Azubi muss Betriebsgeheimnisse wahren."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Der Betrieb muss keine Vergütung zahlen, weil die Ausbildung schon Lohn ist.",
+     "Der Azubi muss die Ausbildungsmittel selbst kaufen.",
+     "Ein Zeugnis gibt es nur auf Antrag gegen Gebühr.",
+     "Für die Berufsschule muss Urlaub genommen werden."
+    ],
+    "punkte": 0.38
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Kündigungsschutz",
+     "Urlaub",
+     "Überstunden anordnen",
+     "Probezeit"
+    ],
+    "punkte": 0
+   }
+  ],
+  "fragetext": 0
+ },
+ "M04-975": {
+  "blind": "ipconfig /all; ping -n 4 8.8.8.8; tracert www.example.de",
+  "stimmt": true,
+  "stufe": 1,
+  "grund": "",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "ipconfig /all",
+     "ping -n 4 8.8.8.8",
+     "tracert www.example.de"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "IPCONFIG.EXE /ALL",
+     "ping 8.8.8.8 -n 4",
+     "tracert.exe www.example.de"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ifconfig -a",
+     "ping -c 4 8.8.8.8",
+     "nslookup www.example.de"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "IPCONFIG /ALL",
+     "ping -n 4 8.8.8.8",
+     "tracert  www.example.de"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ipconfig /release",
+     "ping -t 8.8.8.8",
+     "nslookup www.example.de"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ipconfig  /all",
+     "ping  -n 4  8.8.8.8",
+     "TRACERT www.example.de"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ipconfig /renew",
+     "arp -a",
+     "netstat -r"
+    ],
+    "punkte": 0
+   }
+  ]
+ },
+ "M03-012": {
+  "blind": "Gesamtkosten über Lebenszyklus, direkt und indirekt",
+  "stimmt": true,
+  "stufe": 1,
+  "grund": "Falsche Antwort mit einem Teil richtiger Fachwörter, keine vollen Punkte; bekannte Grenze der Stichwortbewertung.",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "TCO sind die gesamten Kosten eines IT-Systems über den ganzen Lebenszyklus, also Anschaffung, Betrieb, Wartung, Schulung und Entsorgung, einschließlich direkter und indirekter Kosten.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Damit ist gemeint, was ein Gerät insgesamt kostet, nicht nur der Kaufpreis, sondern auch Strom, Reparaturen, Support und Ausfälle, bis man es wegwirft.",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "Gesamtbetriebskosten; Anschaffungskosten + laufende Kosten über die Nutzungsdauer; direkte und indirekte Kosten",
+    "punkte": 0.75
+   },
+   {
+    "art": "halb",
+    "a": "Das sind die Gesamtkosten eines Produkts.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "TCO sind die Anschaffungskosten eines Geräts inklusive Mehrwertsteuer und Lieferung.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "TCO ist der Gewinn, den eine Investition über ihre Lebensdauer erwirtschaftet, also die Amortisation.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Total Cost of Ownership bezeichnet nur die laufenden Betriebskosten ohne Anschaffung über den Lebenszyklus.",
+    "punkte": 0.5
+   }
+  ],
+  "fragetext": 0
+ },
+ "FALL-02d": {
+  "blind": "0,2,4",
+  "stimmt": true,
+  "stufe": 2,
+  "grund": "",
+  "optionen": [
+   "Richtig, denn eine feste Leasingrate lässt sich über die Laufzeit exakt budgetieren.",
+   "Falsch, denn Leasing enthält Zins und Marge und ist über die gesamte Nutzungsdauer meist teurer als der Kauf.",
+   "Richtig, denn ohne Kaufpreiszahlung bleibt Geld für andere Zwecke verfügbar.",
+   "Falsch, denn beim üblichen Operating-Leasing bilanziert nach HGB der Leasinggeber das Objekt.",
+   "Richtig, denn die Rückgabe an den Leasinggeber erspart die Verwertung der Altgeräte.",
+   "Falsch, denn Umbauten und vorzeitige Rückgabe sind vertraglich eingeschränkt und brauchen Zustimmung."
+  ],
+  "antworten": []
+ },
+ "M01-007": {
+  "blind": "R1 Vermindern (Stellvertreter, Doku); R2 Vermindern (früh bestellen) oder Übertragen (Vertragsstrafe)",
+  "stimmt": true,
+  "stufe": 2,
+  "grund": "Grenze: vertauschte oder verneinte Aussage mit allen Fachwörtern; der Lerner entscheidet je Punkt neben der Musterlösung (Entscheid Nr. 4).",
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "R1: Vermindern durch Wissenstransfer, Dokumentation und eine Stellvertreterregelung. R2: Übertragen, indem man mit dem Lieferanten eine Vertragsstrafe bei Lieferverzug vereinbart.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Bei R1 würde ich einen zweiten Kollegen einarbeiten, damit er einspringen kann (Vermindern). Bei R2 bestelle ich die Hardware früher und plane Puffer ein (Vermindern).",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "R1 - Vertreter benennen - Verminderung; R2 - zweiten Lieferanten bzw. vorzeitige Bestellung - Vermeidung",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "R1: Vermindern durch eine Vertretungsregelung.",
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": "R1: Akzeptieren, nichts tun. R2: Akzeptieren, nichts tun.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "R1: Übertragen durch Stellvertreterregelung. R2: Akzeptieren durch Vertragsstrafe mit dem Lieferanten.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "R1: Vermeiden. R2: Vermindern. Die Priorität ist E mal S.",
+    "punkte": 0
+   }
+  ],
+  "fragetext": 0.25
+ },
+ "M06-081": {
+  "blind": "Option 0: hinter Firewall 60 Alarme, 2 h statt 40 h, 443 sichtbar",
+  "stimmt": true,
+  "stufe": 2,
+  "grund": "",
+  "optionen": [
+   "Richtig: 60 durchgelassene Alarme ergeben 120 Minuten statt 40 Stunden, und erlaubter 443-Verkehr passiert den Sensor.",
+   "Falsch: die Firewall lässt Port 443 durch und erkennt Angriffe darin nicht zwingend, der Sensor sieht sie also weiter.",
+   "Falsch: viele Alarme zu ohnehin abgewiesenem Verkehr belegen keine gründlichere Erkennung, sondern unnötigen Aufwand.",
+   "Falsch: durchgelassen werden 1200 minus 1140, also 60 Alarme und nicht 6, was 2 Stunden ergibt."
+  ],
+  "antworten": []
+ },
+ "M04-977": {
+  "blind": "route print / getmac /v / nbtstat -a PC01",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "route print -4",
+     "getmac",
+     "nbtstat /a PC01"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ROUTE PRINT",
+     "getmac /v /fo list",
+     "nbtstat -a pc01"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "tracert PC01",
+     "ipconfig",
+     "nslookup PC01"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ROUTE PRINT",
+     "getmac /v",
+     "nbtstat -a pc01"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "route delete",
+     "ipconfig /renew",
+     "netstat -s"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Route Print",
+     "GETMAC  /v",
+     "NBTSTAT -a PC01"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "route add",
+     "hostname",
+     "nbtstat -c"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "Seltene Form mit Zusatzschalter; die üblichen Formen zählen.",
+  "stufe": 2
+ },
+ "M05-110": {
+  "blind": "Systematische, unabhängige, dokumentierte Prüfung, ob Vorgaben erfüllt werden; intern oder extern; Nutzen: Schwachstellen finden, Nachweis, Verbesserung",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ein Audit ist eine systematische, unabhängige und dokumentierte Prüfung, ob Prozesse oder Systeme festgelegte Anforderungen wie eine Norm erfüllen. Es kann von internen Auditoren oder von externen Prüfern, z. B. einer Zertifizierungsstelle, durchgeführt werden. Nutzen: Schwachstellen werden erkannt, Verbesserungen angestoßen und die Konformität nachgewiesen.",
+    "punkte": 0.83
+   },
+   {
+    "art": "richtig",
+    "a": "Bei einem Audit schaut jemand genau nach, ob in der Firma alles so läuft, wie es die Regeln vorschreiben. Das können eigene Mitarbeiter machen oder Leute von außen wie der TÜV. Dadurch findet man Fehler früh und kann Kunden zeigen, dass man zuverlässig arbeitet.",
+    "punkte": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": "Audit: Soll-Ist-Vergleich gegen Vorgaben; intern (QM-Beauftragter) oder extern (Zertifizierer, Kunde); Nutzen: Schwachstellen aufdecken, Zertifikat, kontinuierliche Verbesserung",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Audit ist eine Datensicherung, die der Administrator nachts durchführt, damit nach einem Ausfall nichts verloren geht.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Audit ist ein Angriffstest, bei dem Hacker in das Netzwerk einbrechen, um Passwörter zu stehlen.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Audit ist eine unangekündigte Schulung für Mitarbeiter, die nur vom Geschäftsführer gehalten wird und keine Prüfung von Normen oder Prozessen enthält.",
+    "punkte": 0
+   },
+   {
+    "art": "halb",
+    "a": "Ein Audit ist eine Überprüfung durch einen Prüfer.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Audit ist eine Schulung für neue Mitarbeiter.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Beim Audit wird die Hardware auf Viren gescannt.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Übliche richtige Wendungen fehlen in den Begriffen; Lerner kann den Punkt anhaken. Vorschläge dazu in funde/O1.md und O2.md, Entscheid des Nutzers offen.",
+  "stufe": 1,
+  "fragetext": 0
+ },
+ "M08-328": {
+  "blind": "Gewerbebetrieb ja (selbstständig, auf Dauer, Gewinnabsicht, am Markt, kein freier Beruf); kaufmännisch eingerichteter Betrieb erforderlich ja; also Istkauffrau kraft Gesetzes, Eintragung nur deklaratorisch (Pflicht nach § 29)",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Erstens liegt ein Gewerbe vor: Frau Meyer ist selbstständig, handelt planmäßig und auf Dauer mit Gewinnerzielungsabsicht, tritt am Markt auf und übt keinen freien Beruf aus. Zweitens erfordert der Betrieb nach Art und Umfang einen in kaufmännischer Weise eingerichteten Geschäftsbetrieb, da 8 Mitarbeitende und 600.000 EUR Umsatz eine Buchführung nötig machen. Damit ist sie Istkauffrau kraft Gesetzes. Die Eintragung ins Handelsregister ist Pflicht, wirkt aber nur deklaratorisch.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Sie verkauft dauerhaft und selbstständig Lizenzen, um Geld zu verdienen, also ist es ein Gewerbe. Bei acht Leuten und 600.000 Euro Umsatz braucht man eine richtige kaufmännische Organisation. Deshalb ist sie Istkauffrau, auch ohne Eintrag. Der Eintrag im Handelsregister bestätigt das nur noch.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "1. Gewerbe: ja (selbstständig, dauerhaft, Gewinnabsicht, nach außen, kein freier Beruf). 2. kaufmännischer Geschäftsbetrieb erforderlich: ja (8 MA, 600.000 EUR). => Istkauffrau § 1 HGB. HR-Eintrag deklaratorisch.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Ja, sie ist Istkauffrau, weil sie ein Gewerbe betreibt.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Sie ist keine Istkauffrau, sondern Kannkauffrau, weil ihr Kleingewerbe erst durch die Eintragung ins Handelsregister zur Kauffrau wird. Die Eintragung wirkt konstitutiv.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Sie ist erst dann Kauffrau, wenn sie im Handelsregister steht, weil die Eintragung konstitutiv wirkt. Vorher gilt nur das BGB.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Gewerbe liegt nicht vor, weil Softwarelizenzen ein freier Beruf sind. Ein kaufmännischer Geschäftsbetrieb ist daher unerheblich und die Handelsregistereintragung deklaratorisch.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Falsche Antwort mit einem Teil richtiger Fachwörter, keine vollen Punkte; bekannte Grenze der Stichwortbewertung.",
+  "stufe": 3,
+  "fragetext": 0
+ },
+ "M04-538": {
+  "blind": "3 Bits; /27; 30; 192.168.10.0, .32, .64, .96",
+  "stimmt": true,
+  "antworten": [],
+  "grund": "",
+  "stufe": 2,
+  "schreibweisen": [
+   [
+    "3 Bits",
+    "3",
+    "drei",
+    "3 Bit"
+   ],
+   [
+    "/27",
+    "27",
+    "255.255.255.224",
+    "/27 (255.255.255.224)"
+   ],
+   [
+    "30",
+    "30 Adressen",
+    "30 Hosts",
+    "30,0"
+   ],
+   [
+    "192.168.10.0, 192.168.10.32, 192.168.10.64, 192.168.10.96",
+    ".0, .32, .64, .96",
+    "192.168.10.0/27; 192.168.10.32/27; 192.168.10.64/27; 192.168.10.96/27",
+    "0 32 64 96"
+   ]
+  ]
+ },
+ "FALL-14b": {
+  "blind": "591,36 €",
+  "stimmt": true,
+  "antworten": [],
+  "grund": "",
+  "stufe": 1,
+  "optionen": [
+   "Richtig: 12 mal 80 W mal 1760 h sind 1689,6 kWh mal 0,35 €.",
+   "Falsch: das ist nur die Ersparnis eines einzigen Arbeitsplatzes.",
+   "Falsch: das sind die Stromkosten der alten Geräte, nicht die Ersparnis.",
+   "Falsch: das ist die Menge in kWh, als Euro ausgegeben."
+  ]
+ },
+ "M02-902": {
+  "blind": "Volumen 6000 > 4000: nein; Duplex: ja; Netzwerk Gigabit Ethernet: ja; nicht geeignet",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Das Volumen ist nicht erfüllt: empfohlen sind 750 bis 4.000 Seiten, benötigt werden 6.000. Der automatische Duplexdruck ist vorhanden. Der Netzwerkanschluss ist mit Gigabit Ethernet ebenfalls erfüllt. Ich entscheide: Das Modell ist nicht geeignet.",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "Er kann von selbst beidseitig drucken und hat einen LAN-Anschluss. Aber er ist nur für höchstens 4000 Seiten im Monat gedacht und die Firma druckt 6000, das ist zu viel. Also würde ich ihn nicht nehmen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Duplex: ja (automatic duplex); LAN: ja (Gigabit Ethernet); Druckvolumen: nein (max. 4.000 < 6.000) -> ungeeignet",
+    "punkte": 0.75
+   },
+   {
+    "art": "halb",
+    "a": "Das Modell ist nicht geeignet, weil das Druckvolumen zu klein ist.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Geeignet: 40 ppm sind sehr schnell, 6.000 Seiten schafft er locker, Duplex und Gigabit Ethernet sind vorhanden.",
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": "Nicht geeignet, weil das WLAN-Modul extra verkauft wird und damit kein Netzwerkanschluss vorhanden ist. Duplex geht nur manuell. Das Volumen von 6.000 Seiten passt.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Das Modell ist geeignet. Recommended monthly page volume 750 to 4,000 pages heißt mindestens 4.000, die 6.000 passen. Automatic duplex und Ethernet sind da.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Falsche Antwort mit einem Teil richtiger Fachwörter, keine vollen Punkte; bekannte Grenze der Stichwortbewertung.",
+  "stufe": 2,
+  "fragetext": 0
+ },
+ "M08-109": {
+  "blind": "in Textform; Verzeichnis der Berufsausbildungsverhältnisse",
+  "stimmt": true,
+  "antworten": [],
+  "grund": "",
+  "stufe": 1,
+  "optionen": [
+   [
+    "Falsch: mündlich genügt dem § 11 BBiG nicht.",
+    "Falsch: ein Handschlag dokumentiert den Vertragsinhalt nicht.",
+    "Richtig: seit August 2024 verlangt § 11 BBiG die Textform.",
+    "Falsch: eine notarielle Beurkundung wird nirgends verlangt."
+   ],
+   [
+    "Falsch: das Handelsregister führt Kaufleute beim Amtsgericht.",
+    "Richtig: die Kammer führt dieses Verzeichnis nach § 34 BBiG.",
+    "Falsch: das Gewerberegister führt die Gemeinde für Gewerbebetriebe.",
+    "Falsch: ein Prüfungsregister sieht das BBiG nicht vor."
+   ]
+  ]
+ },
+ "M01-115": {
+  "blind": "Zeitlich begrenzter Abschnitt (max. 1 Monat) mit fester Länge, in dem ein nutzbares Inkrement entsteht; enthält Planning, Daily, Review, Retro",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ein Sprint ist eine Iteration mit fester Länge von höchstens einem Monat, in der das Scrum Team aus den ausgewählten Product-Backlog-Einträgen ein nutzbares Inkrement erstellt. Er beginnt mit dem Sprint Planning und endet mit Review und Retrospektive.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Ein Sprint ist ein kurzer Zeitraum von meistens zwei bis vier Wochen, in dem das Team ein paar Aufgaben abarbeitet und am Ende ein fertiges Stück Software zeigen kann. Danach kommt gleich der nächste.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Sprint: Timebox 1-4 Wochen, Sprintziel, Inkrement, wiederholt sich (iterativ)",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Ein Sprint ist ein kurzer Zeitabschnitt in Scrum.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Sprint ist ein tägliches Meeting von 15 Minuten, in dem sich die Entwickler abstimmen.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Sprint ist eine Phase kurz vor der Abgabe, in der unter Zeitdruck ohne Planung und ohne Tests besonders schnell programmiert wird.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Sprint ist die gesamte Projektlaufzeit, in der das Product Backlog vollständig abgearbeitet wird und erst am Ende ein Inkrement entsteht.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Falsche Antwort mit einem Teil richtiger Fachwörter, keine vollen Punkte; bekannte Grenze der Stichwortbewertung.",
+  "stufe": 1,
+  "fragetext": 0
+ },
+ "M08-312": {
+  "blind": "EU: unbeschränkte Haftung, kein Mindestkapital, i.d.R. keine Offenlegung; GmbH: Haftung auf Gesellschaftsvermögen, 25.000 € (12.500 bei Anmeldung), Offenlegung im Unternehmensregister",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Haftung: Der Einzelunternehmer haftet unbeschränkt auch mit seinem Privatvermögen, bei der GmbH haftet nur das Gesellschaftsvermögen; Folge: Die GmbH schützt das private Vermögen. Mindestkapital: Das Einzelunternehmen braucht keines, die GmbH 25.000 EUR Stammkapital, davon mindestens 12.500 EUR bei Anmeldung; Folge: Der Gründer der GmbH muss mehr Geld aufbringen. Publizität: Das Einzelunternehmen muss den Jahresabschluss in der Regel nicht veröffentlichen, die GmbH muss ihn im Unternehmensregister offenlegen; Folge: Wettbewerber können die Zahlen einsehen und es entsteht Aufwand.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Beim Einzelunternehmen haftet man mit allem, auch mit dem eigenen Haus, man sollte also vorsichtig sein. Bei der GmbH ist nur das Firmengeld weg, dafür verlangen Banken oft eine Bürgschaft. Für das Einzelunternehmen braucht man kein Startkapital und kann sofort loslegen, für die GmbH braucht man 25.000 Euro. Der Einzelunternehmer muss seine Zahlen niemandem zeigen, die GmbH muss sie veröffentlichen, was Zeit und Geld kostet.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "EU: Haftung unbeschränkt (Privatvermögen) -> hohes Risiko; kein Mindestkapital -> einfacher Start; keine Offenlegung -> Zahlen bleiben geheim. GmbH: Haftung beschränkt auf Gesellschaftsvermögen -> Privatvermögen geschützt; 25.000 € Stammkapital -> Kapitalbedarf; Offenlegungspflicht -> Aufwand, Konkurrenz sieht Zahlen.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Der Einzelunternehmer haftet privat, die GmbH nur mit dem Firmenvermögen. Die GmbH braucht 25.000 Euro.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Das Einzelunternehmen haftet beschränkt und braucht 25.000 EUR Mindestkapital sowie muss veröffentlichen. Die GmbH haftet unbeschränkt mit dem Privatvermögen, braucht kein Kapital und hat keine Publizitätspflicht.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Bei beiden haftet der Gründer nur mit der Einlage. Die GmbH braucht 1 Euro Mindestkapital, das Einzelunternehmen 12.500 EUR. Veröffentlichen muss keiner.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Die GmbH haftet unbeschränkt mit dem Privatvermögen der Gesellschafter, das Mindestkapital beträgt 50.000 EUR und die Publizitätspflicht gilt nur für das Einzelunternehmen.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Grenze: vertauschte oder verneinte Aussage mit allen Fachwörtern; der Lerner entscheidet je Punkt neben der Musterlösung (Entscheid Nr. 4).",
+  "stufe": 3,
+  "fragetext": 0
+ },
+ "M03-013": {
+  "blind": "IEEE 802.11ax",
+  "stimmt": true,
+  "antworten": [],
+  "grund": "",
+  "stufe": 1,
+  "optionen": [
+   "Falsch: 802.11n (Wi-Fi 4) erreicht theoretisch nur 600 Mbit/s.",
+   "Falsch: 802.11ac (Wi-Fi 5) erreicht bis etwa 6,9 Gbit/s und liegt damit unter ax.",
+   "Richtig: 802.11ax (Wi-Fi 6) erreicht bis etwa 9,6 Gbit/s, das Maximum der genannten.",
+   "Falsch: 802.11a ist ein alter Standard mit höchstens 54 Mbit/s."
+  ]
+ },
+ "M03-619": {
+  "blind": "RAM zu klein -> aufrüsten; Auslagerung auf HDD -> SSD; schwache Grafikkarte -> CAD-Grafikkarte; Überhitzung -> Kühlung reinigen",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Ursache: Der Arbeitsspeicher ist zu klein, das System lagert auf die Festplatte aus. Maßnahme: RAM auf 64 GB erweitern.",
+     "Ursache: Die Projekte liegen auf einer langsamen HDD mit geringen IOPS. Maßnahme: Einbau einer NVMe-SSD."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Zu wenig Arbeitsspeicher, deshalb muss der PC ständig auslagern. Mehr RAM einbauen.",
+     "Die alte Festplatte ist zu langsam. Durch eine SSD ersetzen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "RAM voll / Swapping -> RAM aufrüsten",
+     "Grafikkarte zu schwach (VRAM) -> professionelle CAD-Grafikkarte einbauen"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Der Arbeitsspeicher reicht nicht aus, man sollte mehr RAM einbauen.",
+     "Der Bildschirm ist zu klein, größeren Monitor kaufen."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Die CPU ist zu schwach, eine schnellere CPU einbauen.",
+     "Die Internetverbindung ist zu langsam, mehr Bandbreite buchen."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Der RAM ist zu groß und bremst, Riegel ausbauen.",
+     "Die SSD ist zu schnell, durch HDD ersetzen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Der Cache der CPU ist defragmentiert, BIOS zurücksetzen.",
+     "Die Auflösung der Netzwerkkarte ist zu niedrig, Treiber löschen."
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "Grenze: vertauschte oder verneinte Aussage mit allen Fachwörtern; der Lerner entscheidet je Punkt neben der Musterlösung (Entscheid Nr. 4).",
+  "stufe": 2,
+  "fragetext": 0
+ },
+ "M07-608": {
+  "blind": "Mission (Zweck heute), Vision (Zukunftsbild), Leitbild (Werte), ökologisches und soziales Ziel (SMART)",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Mission: Wir versorgen den Handel täglich mit hochwertigen und sicheren Fischprodukten. Vision: Bis 2035 sind wir der nachhaltigste Fischverarbeiter Norddeutschlands. Leitbild: Wir handeln verantwortungsvoll, respektvoll und qualitätsbewusst gegenüber Mitarbeitern, Kunden und Umwelt. Ökologisches Ziel: Bis 2030 den CO2-Ausstoß um 30 % senken. Soziales Ziel: Bis 2027 die Ausbildungsquote auf 8 % erhöhen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Unsere Mission ist, den Menschen guten Fisch aus verantwortungsvollem Fang zu liefern. Unsere Vision ist, in zehn Jahren die beliebteste Fischmarke im Norden zu sein. Im Leitbild steht: Wir gehen fair miteinander um, achten auf Qualität und schützen das Meer. Umweltziel: bis 2028 nur noch MSC-zertifizierten Fisch einkaufen. Sozialziel: Arbeitsunfälle bis 2027 halbieren.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Mission: hochwertige Fischprodukte für die Region. Vision: führender nachhaltiger Anbieter 2035. Leitbild: Qualität, Fairness, Umweltschutz. Öko: Wasserverbrauch -20 % bis 2028. Sozial: Weiterbildung 3 Tage je Mitarbeiter und Jahr.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Mission: Wir verkaufen guten Fisch. Vision: Wir wollen wachsen.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Mission: bis 2035 Marktführer sein. Vision: heute Fisch verarbeiten. Leitbild: Gewinn 10 %. Ziel: mehr Umsatz.",
+    "punkte": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Das Leitbild ist das Logo der Firma. Nachhaltigkeit heißt, dass der Gewinn dauerhaft steigt.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Mission, Vision und Leitbild sind gesetzlich im HGB vorgeschriebene Kennzahlen der Bilanz.",
+    "punkte": 0.4
+   }
+  ],
+  "grund": "",
+  "stufe": 2,
+  "fragetext": 0.4
+ },
+ "M07-307": {
+  "blind": "Mit Abnahme geht das Risiko des zufälligen Untergangs/der Verschlechterung vom Auftragnehmer auf den Auftraggeber über (§ 644, § 640 BGB)",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Der Gefahrübergang ist der Zeitpunkt, ab dem das Risiko des zufälligen Untergangs oder der zufälligen Verschlechterung der Leistung vom Auftragnehmer auf den Auftraggeber übergeht. Beim Werkvertrag geschieht das mit der Abnahme (§ 644 BGB).",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Ab der Abnahme trägt der Kunde das Risiko. Wenn die Sache danach ohne Schuld von jemandem kaputtgeht, muss er trotzdem bezahlen. Vorher hat das der Auftragnehmer getragen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Abnahme -> Risiko für zufälligen Verlust/Beschädigung wechselt vom Auftragnehmer zum Auftraggeber",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Bei der Abnahme geht die Gefahr auf den Kunden über.",
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": "Bei der Abnahme geht das Risiko vom Auftraggeber auf den Auftragnehmer über, der nun für zufällige Schäden haftet.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Gefahrenübergang bedeutet, dass mit der Abnahme die Gewährleistung endet und der Kunde keine Mängel mehr melden kann.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Der Gefahrenübergang ist die Übergabe der Sicherheitsunterweisung, damit Gefahren am Arbeitsplatz bekannt sind.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Grenze: vertauschte oder verneinte Aussage mit allen Fachwörtern; der Lerner entscheidet je Punkt neben der Musterlösung (Entscheid Nr. 4).",
+  "stufe": 2,
+  "fragetext": 0
+ },
+ "M01-604": {
+  "blind": "z.B. Konfliktmoderation, gemeinsame Teamregeln, klare Rollen, Workshop/Retrospektive, gemeinsames Ziel",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Moderierter Konfliktworkshop mit beiden Gruppen, um Ursachen offen anzusprechen",
+     "Gemeinsame Teamregeln für Kommunikation und Zusammenarbeit vereinbaren",
+     "Rollen und Verantwortlichkeiten klar festlegen"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Ich würde ein klärendes Gespräch mit beiden Seiten führen und als Moderator vermitteln",
+     "Wir machen regelmäßige kurze Treffen, damit alle wissen, was die anderen tun",
+     "Alle zusammen ein gemeinsames Ziel festlegen"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Retrospektive",
+     "Mediation",
+     "Definition of Ready gemeinsam erarbeiten"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Ein Gespräch mit allen führen",
+     "Abwarten",
+     "Nichts ändern"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Die Konflikte ignorieren, bis sie von selbst verschwinden",
+     "Entwicklung und Anforderungsmanagement strikt trennen und nicht mehr miteinander reden lassen",
+     "Den lautesten Mitarbeiter abmahnen"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Das Team auflösen und in die Forming-Phase zurückgehen",
+     "Mehr Überstunden anordnen",
+     "Regeln abschaffen"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Teamregeln verbieten",
+     "Rollen unklar lassen",
+     "Kommunikation nur noch per Befehl der Leitung"
+    ],
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Übliche richtige Wendungen fehlen in den Begriffen; Lerner kann den Punkt anhaken. Vorschläge dazu in funde/O1.md und O2.md, Entscheid des Nutzers offen.",
+  "stufe": 2,
+  "fragetext": 0
+ },
+ "M04-987": {
+  "blind": "ps aux; kill -9 4532; systemctl status ssh",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "ps aux",
+     "sudo kill -s SIGKILL 4532",
+     "sudo systemctl status ssh.service"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ps -eF",
+     "kill -SIGKILL 4532",
+     "service ssh status"
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "top -u root",
+     "kill -15 4532",
+     "systemctl restart sshd"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "top -h",
+     "kill -1 4532",
+     "systemctl restart ssh"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ps   aux",
+     "kill   -9 4532",
+     "systemctl   status ssh"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ls -la",
+     "kill -15 4532",
+     "systemctl stop ssh"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "Seltene Form (ps -eF, service ssh status); die üblichen Formen zählen.",
+  "stufe": 2
+ },
+ "M04-114": {
+  "blind": "OSS: Vorteile keine Lizenzkosten, Anpassbarkeit/kein Lock-in; Nachteile Support/Know-how, Anpassungsaufwand. Proprietär: Vorteile Herstellersupport, ausgereift/Standard; Nachteile Lizenzkosten, Vendor-Lock-in",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Keine Lizenzkosten",
+     "Quellcode kann an die eigenen Prozesse angepasst werden",
+     "Kein garantierter Herstellersupport",
+     "Internes Know-how oder externer Dienstleister nötig",
+     "Professioneller Support durch den Hersteller",
+     "Ausgereifte Funktionen und Branchenlösungen",
+     "Hohe Lizenz- und Wartungskosten",
+     "Abhängigkeit vom Hersteller (Vendor-Lock-in)"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Man muss keine Lizenzen kaufen",
+     "Man ist nicht an einen Hersteller gebunden",
+     "Bei Problemen gibt es oft nur Hilfe aus dem Forum",
+     "Die Einrichtung ist aufwendig und man braucht Fachwissen",
+     "Der Hersteller hilft bei Fehlern mit einer Hotline",
+     "Viele Berater und Schulungen sind verfügbar",
+     "Sehr teuer in der Anschaffung",
+     "Man kann den Code nicht selbst ändern"
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "lizenzkostenfrei",
+     "Quellcode offen",
+     "kein SLA",
+     "Schulungsaufwand",
+     "SLA und Support",
+     "regelmäßige Updates",
+     "Lizenzgebühren",
+     "Vendor Lock-in"
+    ],
+    "punkte": 0.63
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Keine Lizenzkosten",
+     "anpassbar",
+     "",
+     "",
+     "Support vom Hersteller",
+     "",
+     "",
+     ""
+    ],
+    "punkte": 0.38
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Hohe Lizenzkosten",
+     "Quellcode geheim",
+     "Herstellersupport garantiert",
+     "Vendor-Lock-in",
+     "Keine Lizenzkosten",
+     "Quellcode frei änderbar",
+     "Kein Support",
+     "Community-abhängig"
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Open Source ist immer komplett kostenlos, auch Betrieb und Beratung",
+     "Open Source hat kein Urheberrecht",
+     "Open Source darf nicht gewerblich genutzt werden",
+     "Open Source läuft nur auf Windows",
+     "SAP ist kostenlos",
+     "SAP hat offenen Quellcode",
+     "SAP ist illegal ohne Linux",
+     "SAP braucht keine Schulung"
+    ],
+    "punkte": 0.38
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "schnell",
+     "gut",
+     "alt",
+     "langsam",
+     "bunt",
+     "neu",
+     "groß",
+     "klein"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "Übliche richtige Wendungen fehlen in den Begriffen; Lerner kann den Punkt anhaken. Vorschläge dazu in funde/O1.md und O2.md, Entscheid des Nutzers offen.",
+  "stufe": 2,
+  "fragetext": 0.13
+ },
+ "M08-205": {
+  "blind": "Individuelle Beförderungsentscheidungen",
+  "stimmt": true,
+  "antworten": [],
+  "grund": "",
+  "stufe": 1,
+  "optionen": [
+   "Richtig: Über die Beförderung einzelner Personen entscheidet der Arbeitgeber, ein Tarifvertrag regelt nur Allgemeines.",
+   "Falsch: Entgelt ist der Kerninhalt von Lohn-, Gehalts- und Entgelttarifverträgen.",
+   "Falsch: Die Arbeitszeit wird typischerweise im Manteltarifvertrag geregelt.",
+   "Falsch: Urlaub und Urlaubsgeld sind klassische Inhalte von Manteltarifverträgen."
+  ]
+ },
+ "M04-592": {
+  "blind": "Schritt1: keine Antwort vom DHCP-Server (APIPA). Schritt2: ip helper-address fehlt auf der VLAN-40-Schnittstelle",
+  "stimmt": true,
+  "antworten": [],
+  "grund": "",
+  "stufe": 2,
+  "optionen": [
+   "S1.1 Richtig: 169.254.x.x ist eine APIPA-Adresse, die Windows sich ohne DHCP-Antwort selbst gibt.",
+   "S1.2 Falsch: 169.254.0.0/16 ist link-local und kein Adressbereich eines VLANs aus dem DHCP-Scope.",
+   "S1.3 Falsch: Ein falscher DNS-Server ändert nicht die eigene IP-Adresse in eine APIPA-Adresse.",
+   "S2.1 Richtig: Ohne DHCP-Relay werden die Broadcasts nicht in das Netz des DHCP-Servers weitergeleitet.",
+   "S2.2 Falsch: DHCP-Broadcasts gehen über beliebig viele Switches im selben VLAN, nur Router begrenzen sie.",
+   "S2.3 Falsch: Deaktiviertes DHCP-Snooping filtert nichts und verhindert daher keine Adressvergabe."
+  ]
+ },
+ "M04-990": {
+  "blind": "while i <= n; i = i + 1 nach summe = summe + i",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "summe = 0\ni = 1\nwhile i < n + 1\n  summe += i\n  i += 1\nend while\nprint summe"
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": "summe = 0\ni = 1\nwhile i <= n\n  summe = i + summe\n  i = 1 + i\nend while\nprint summe"
+    },
+    "punkte": 1
+   }
+  ],
+  "grund": "",
+  "stufe": 2
+ },
+ "M07-007": {
+  "blind": "Vertrag zwischen Anbieter und Kunde über messbare Servicequalität",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ein SLA ist eine vertragliche Vereinbarung zwischen IT-Dienstleister und Kunde, in der die Qualität der Leistung messbar festgelegt wird, z. B. Verfügbarkeit, Reaktionszeit und Wiederherstellungszeit sowie Sanktionen bei Nichteinhaltung.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Das ist ein Vertrag, in dem genau steht, wie gut der Anbieter seinen Dienst liefern muss, also wie oft er laufen muss und wie schnell bei Störungen geholfen wird, und was der Kunde bekommt, wenn das nicht klappt.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Dienstgütevereinbarung; Anbieter und Kunde; messbare Kennzahlen: Verfügbarkeit 99,9 %, Reaktionszeit, Lösungszeit; Vertragsstrafe",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Ein SLA ist ein Vertrag zwischen Anbieter und Kunde über IT-Leistungen.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Ein SLA ist eine Softwarelizenz, die regelt, auf wie vielen Rechnern ein Programm installiert werden darf.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein SLA ist eine interne Vereinbarung zwischen zwei Abteilungen des Anbieters ohne Bezug zum Kunden und ohne messbare Werte.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Im SLA verpflichtet sich der Kunde gegenüber dem Anbieter, eine Verfügbarkeit und Reaktionszeit beim Bezahlen der Rechnungen einzuhalten.",
+    "punkte": 0.67
+   }
+  ],
+  "grund": "Falsche Antwort mit einem Teil richtiger Fachwörter, keine vollen Punkte; bekannte Grenze der Stichwortbewertung.",
+  "stufe": 1,
+  "fragetext": 0
+ },
+ "M06-120": {
+  "blind": "Hybrid-Verschlüsselung",
+  "stimmt": true,
+  "antworten": [],
+  "grund": "",
+  "stufe": 1,
+  "optionen": [
+   "Richtig, denn AES verschlüsselt die Daten symmetrisch und RSA verschlüsselt asymmetrisch den AES-Schlüssel.",
+   "Falsch, weil zusätzlich zu AES auch RSA für den Schlüsseltransport eingesetzt wird.",
+   "Falsch, weil die Nutzdaten nicht mit RSA, sondern mit AES verschlüsselt werden.",
+   "Falsch, weil eine Hashfunktion nicht umkehrbar ist und hier nichts gehasht wird."
+  ]
+ },
+ "M06-119": {
+  "blind": "Vertraulichkeit hoch, Integrität hoch, Verfügbarkeit normal",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Vertraulichkeit: Hoch, weil auf dem Notebook Kundendaten zugänglich sind und ein Abfluss gegen die DSGVO verstößt und dem Ansehen schadet. Integrität: Hoch, weil nach den Daten gefertigt wird und unbemerkt falsche Daten beträchtlichen Schaden verursachen. Verfügbarkeit: Normal, weil in zwei Stunden ein Ersatzgerät da ist und die Daten zentral gesichert sind.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Ich würde die Vertraulichkeit als hoch einstufen, da Kundendaten personenbezogen sind und bei Diebstahl des Notebooks erhebliche Folgen drohen. Die Integrität ist hoch, denn falsche Daten führen zu Fehlproduktion und beträchtlichem Schaden. Die Verfügbarkeit ist normal, denn ein Ausfall von maximal zwei Stunden ist verkraftbar.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "C: hoch - Kundendaten, DSGVO, Bußgeld. I: hoch - falsche Fertigung, beträchtlicher Schaden. A: normal - Ersatzgerät in 2 h, Backup zentral.",
+    "punkte": 0
+   },
+   {
+    "art": "halb",
+    "a": "Vertraulichkeit hoch wegen der Kundendaten. Integrität normal. Verfügbarkeit hoch, weil der Mitarbeiter arbeiten muss.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Vertraulichkeit: Normal, weil Kundendaten nicht geheim sind. Integrität: Normal, weil es ein Backup gibt. Verfügbarkeit: Sehr hoch, weil ohne Notebook die Firma stillsteht.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Vertraulichkeit hoch, weil das Notebook nicht ausfallen darf. Integrität sehr hoch, weil niemand die Daten lesen darf. Verfügbarkeit hoch, weil die Daten richtig sein müssen.",
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": "Alle drei Schutzziele sind normal, da Authentizität, Integrität und Verfügbarkeit durch die zentrale Sicherung gewährleistet werden.",
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Grenze: Die Liste prüft Ziel und Stufe, nicht ihre Zuordnung (offen.md, K2bb). Kürzel wie „C: hoch“ ohne Namen des Schutzziels zählen nicht.",
+  "stufe": 3,
+  "fragetext": 0
+ },
+ "M03-111": {
+  "blind": "Energieeffizienz, Lebensdauer/Beschaffung, Entsorgung/Recycling",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Energieeffizienz der Hardware: Es werden Netzteile mit 80 PLUS Gold und Geräte mit Energy Star beschafft, um Stromverbrauch zu senken.",
+     "Virtualisierung: Mehrere Server werden auf wenige physische Hosts konsolidiert, dadurch sinken Strom- und Kühlbedarf.",
+     "Entsorgung: Altgeräte werden fachgerecht über zertifizierte Entsorger recycelt oder weiterverwendet, gemäß ElektroG."
+    ],
+    "punkte": 0.83
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Ich würde prüfen, ob die Rechner nach Feierabend ausgeschaltet oder in den Energiesparmodus versetzt werden, damit kein Strom verschwendet wird.",
+     "Ich schaue, ob Geräte lange genutzt, repariert und aufgerüstet werden statt neu gekauft, das spart Rohstoffe.",
+     "Ich prüfe, ob Ökostrom aus erneuerbaren Energien bezogen wird, das senkt den CO2-Ausstoß."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Kühlung: Kaltgang/Warmgang-Einhausung und freie Kühlung im Serverraum senken den PUE-Wert.",
+     "Beschaffung: Auf Umweltzeichen wie Blauer Engel oder TCO Certified achten, weil diese Geräte sparsam und schadstoffarm sind.",
+     "Papierlos: Digitale Dokumente und Duplexdruck reduzieren den Papier- und Tonerverbrauch."
+    ],
+    "punkte": 0.83
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Stromverbrauch: sparsame Netzteile einsetzen, um Energie zu sparen.",
+     "Umwelt",
+     "Kosten"
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Die Firma sollte möglichst oft neue Hardware kaufen, weil neue Geräte immer umweltfreundlicher sind.",
+     "Alte Geräte im Hausmüll entsorgen.",
+     "Server rund um die Uhr auf Höchstleistung laufen lassen."
+    ],
+    "punkte": 0.17
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Firewall: schützt das Netzwerk vor Angriffen.",
+     "Backup: Daten werden regelmäßig gesichert.",
+     "Passwortrichtlinie: sichere Kennwörter verwenden."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Energieeffizienz bedeutet, dass die Rechner eine möglichst hohe Taktfrequenz haben.",
+     "Recycling bedeutet, die Festplatten für immer im Keller zu lagern.",
+     "Virtualisierung erhöht die Zahl der physischen Server."
+    ],
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Falsche Antwort mit einem Teil richtiger Fachwörter, keine vollen Punkte; bekannte Grenze der Stichwortbewertung.",
+  "stufe": 2,
+  "fragetext": 0
+ },
+ "M03-078": {
+  "blind": "Option 0: rund 14 Monate",
+  "stimmt": true,
+  "antworten": [],
+  "grund": "",
+  "stufe": 3,
+  "optionen": [
+   "Richtig, denn 529,4 W minus 500 W ergeben 29,4 W, also rund 77 EUR im Jahr und knapp 14 Monate.",
+   "Falsch, weil der Wirkungsgrad sich auf die Eingangsleistung bezieht und nicht einfach 5 % der Ausgangsleistung gespart werden.",
+   "Falsch, weil die beiden Eingangsleistungen getrennt berechnet werden müssen statt 5 % von 500 W zu nehmen.",
+   "Falsch, weil die Aufgabe keine Kühlung nennt und eine Verdoppelung der Ersparnis nicht begründet ist."
+  ]
+ },
+ "M04-503": {
+  "blind": "Zeile 4 (ergebnis = 5), Index 3",
+  "stimmt": true,
+  "antworten": [],
+  "grund": "",
+  "stufe": 1
+ },
+ "M04-911": {
+  "blind": "ipconfig /all; ping 8.8.8.8; nslookup www.google.de",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "ipconfig /all",
+     "ping 8.8.8.8",
+     "nslookup www.google.de"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "ipconfig -all",
+     "ping -n 4 8.8.8.8",
+     "Resolve-DnsName www.google.de"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "IPCONFIG /ALL",
+     "ping -t 8.8.8.8",
+     "nslookup www.google.de 8.8.8.8"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Get-NetIPConfiguration -Detailed",
+     "Test-Connection 8.8.8.8",
+     "nslookup.exe www.google.de"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ipconfig",
+     "ping www.google.de",
+     "ping 8.8.8.8"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "ipconfig /release",
+     "tracert 8.8.8.8",
+     "ping www.google.de"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "IPCONFIG  /ALL",
+     "PING  8.8.8.8",
+     "NSLOOKUP  www.google.de"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "hostname",
+     "arp -a 8.8.8.8",
+     "route print"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "",
+  "stufe": 1
+ },
+ "M07-302": {
+  "blind": "Mietvertrag (§ 535 BGB)",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Es ist ein Mietvertrag, weil der Anbieter die VMs zur Nutzung auf Zeit gegen monatliches Entgelt überlässt und sie während der Mietzeit in gebrauchsfähigem Zustand halten muss (§ 535 BGB). Die 99,5 % beschreiben diesen geschuldeten Zustand.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Ich würde sagen Mietvertrag: Die Firma mietet die virtuellen Maschinen für 2.000 Euro im Monat und darf sie benutzen. Der Anbieter muss dafür sorgen, dass sie laufen. Es wird kein fertiges Werk erstellt.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Mietvertrag; Gebrauchsüberlassung auf Zeit; monatliche Miete; IaaS; kein Werkerfolg, nicht nur Tätigkeit",
+    "punkte": 0.75
+   },
+   {
+    "art": "halb",
+    "a": "Mietvertrag, weil man monatlich bezahlt.",
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": "Werkvertrag, weil der Anbieter mit 99,5 % Verfügbarkeit einen Erfolg schuldet und die VMs konfiguriert liefert.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Dienstvertrag, weil der Anbieter nur eine Tätigkeit schuldet und dafür monatlich bezahlt wird, keinen Erfolg.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Kaufvertrag, weil die Hehlingen Cloudservice die VMs gegen Geld erwirbt und damit Eigentümer der Gebrauchsüberlassung wird, kein Mietvertrag.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Monatliche Gebühr und Verfügbarkeit stehen in der Frage; die Vertragsart (2 Punkte) bekommt der abgeschriebene Text nicht.",
+  "stufe": 2,
+  "fragetext": 0.5
+ }
+}

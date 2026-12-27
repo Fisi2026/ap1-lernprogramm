@@ -1,0 +1,1842 @@
+{
+ "M04-309": {
+  "mangel": true,
+  "art": "bewertung",
+  "grund": "Eine benannte oder separate Tabelle mit beiden Fremdschlüsseln (Wortlaut der eigenen Erklärung) ergibt nur 0,5. Der Vorschlag heilt die Fälle MitarbeiterProjekt und separate Tabelle; „eigene/neue Tabelle“ bleibt 0,5, weil jede Fassung davon Falsches hebt.",
+  "antwort": "Es ist eine m:n-Beziehung, weil ein Mitarbeiter in mehreren Projekten arbeitet und an einem Projekt mehrere Mitarbeiter arbeiten. Dafür legt man eine Tabelle MitarbeiterProjekt mit den Spalten MitarbeiterID (FK) und ProjektID (FK) an.",
+  "heute": 0.5,
+  "nachher": 1,
+  "vorschlag": {
+   "feld": "schluesselbegriffe.pflicht[2]",
+   "begriffe": [
+    "MitarbeiterProjekt",
+    "separate Tabelle Fremdschlüssel"
+   ]
+  },
+  "nicht_aufnehmen": [
+   "neue Tabelle",
+   "eigene Tabelle",
+   "neue Tabelle MitarbeiterID ProjektID",
+   "eigene Tabelle Fremdschlüssel MitarbeiterID ProjektID",
+   "MitarbeiterID ProjektID"
+  ],
+  "gemessen": [
+   {
+    "art": "richtig",
+    "a": "Es ist eine m:n-Beziehung, weil ein Mitarbeiter in mehreren Projekten arbeitet und an einem Projekt mehrere Mitarbeiter arbeiten. Dafür legt man eine Tabelle MitarbeiterProjekt mit den Spalten MitarbeiterID (FK) und ProjektID (FK) an.",
+    "vorher": 0.5,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Es ist eine m:n-Beziehung, weil ein Mitarbeiter in mehreren Projekten arbeitet und an einem Projekt mehrere Mitarbeiter arbeiten. In der Datenbank braucht man eine eigene Tabelle Projektzuordnung mit den Fremdschlüsseln Mitarbeiter-ID und Projekt-ID.",
+    "vorher": 0.5,
+    "nachher": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": "Es ist eine m:n-Beziehung, weil ein Mitarbeiter in mehreren Projekten arbeitet und an einem Projekt mehrere Mitarbeiter arbeiten. Umgesetzt wird das über eine separate Tabelle, in der Mitarbeiternummer und Projektnummer als Fremdschlüssel stehen.",
+    "vorher": 0.5,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Es ist eine m:n-Beziehung, weil ein Mitarbeiter in mehreren Projekten arbeitet und an einem Projekt mehrere Mitarbeiter arbeiten. Man legt eine neue Tabelle an, in der die Mitarbeiter-ID und die Projekt-ID gespeichert werden.",
+    "vorher": 0.5,
+    "nachher": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": "Es ist eine m:n-Beziehung, weil ein Mitarbeiter in mehreren Projekten arbeitet und an einem Projekt mehrere Mitarbeiter arbeiten. Man löst sie mit einer Zwischentabelle auf, die beide Primärschlüssel als Fremdschlüssel enthält.",
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": "n:m. Mitarbeiter hat mehrere Projekte, Projekt hat mehrere Mitarbeiter. Umsetzung: Tabelle Mitarbeiter_Projekt (MitarbeiterID FK, ProjektID FK), beide zusammen Primärschlüssel.",
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Es ist eine m:n-Beziehung, weil ein Mitarbeiter in mehreren Projekten arbeitet und an einem Projekt mehrere Mitarbeiter arbeiten. Zur Umsetzung wird die Beziehung in zwei 1:n-Beziehungen mit einer Verknüpfungstabelle aufgelöst.",
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Es ist eine m:n-Beziehung, weil ein Mitarbeiter in mehreren Projekten arbeitet und an einem Projekt mehrere Mitarbeiter arbeiten. Man speichert die ProjektID als Fremdschlüssel in der Tabelle Mitarbeiter.",
+    "vorher": 0.5,
+    "nachher": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Es ist eine m:n-Beziehung, weil ein Mitarbeiter in mehreren Projekten arbeitet und an einem Projekt mehrere Mitarbeiter arbeiten. In der Tabelle Projekt steht die MitarbeiterID als Fremdschlüssel.",
+    "vorher": 0.5,
+    "nachher": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Es ist eine m:n-Beziehung, weil ein Mitarbeiter in mehreren Projekten arbeitet und an einem Projekt mehrere Mitarbeiter arbeiten. In der Tabelle Mitarbeiter gibt es die Spalten MitarbeiterID und ProjektID.",
+    "vorher": 0.5,
+    "nachher": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Es ist eine m:n-Beziehung, weil ein Mitarbeiter in mehreren Projekten arbeitet und an einem Projekt mehrere Mitarbeiter arbeiten. Man fügt in der Tabelle Mitarbeiter mehrere Spalten Projekt1, Projekt2 und Projekt3 ein.",
+    "vorher": 0.5,
+    "nachher": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Es ist eine m:n-Beziehung, weil ein Mitarbeiter in mehreren Projekten arbeitet und an einem Projekt mehrere Mitarbeiter arbeiten. Man speichert die Projekt-IDs mit Komma getrennt in einem Feld beim Mitarbeiter.",
+    "vorher": 0.5,
+    "nachher": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Es ist eine m:n-Beziehung, weil ein Mitarbeiter in mehreren Projekten arbeitet und an einem Projekt mehrere Mitarbeiter arbeiten. Jede Tabelle bekommt einen Fremdschlüssel: In Mitarbeiter steht die ProjektID und in Projekt die MitarbeiterID.",
+    "vorher": 0.5,
+    "nachher": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Es ist eine m:n-Beziehung, weil ein Mitarbeiter in mehreren Projekten arbeitet und an einem Projekt mehrere Mitarbeiter arbeiten. Man legt für jedes Projekt eine eigene Tabelle mit den Mitarbeitern an.",
+    "vorher": 0.5,
+    "nachher": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Es ist eine m:n-Beziehung, weil ein Mitarbeiter in mehreren Projekten arbeitet und an einem Projekt mehrere Mitarbeiter arbeiten. Man packt alles in eine einzige Tabelle.",
+    "vorher": 0.5,
+    "nachher": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Es ist 1:n, weil ein Mitarbeiter mehrere Projekte hat. Die Tabelle Projekt bekommt die MitarbeiterID als Fremdschlüssel.",
+    "vorher": 0,
+    "nachher": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Es ist 1:n. Man braucht eine neue Tabelle mit MitarbeiterID und ProjektID.",
+    "vorher": 0,
+    "nachher": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Für die Kettwig Formenbau GmbH wird ein ER-Modell erstellt. Ein Mitarbeiter kann an mehreren Projekten arbeiten, und an jedem Projekt können mehrere Mitarbeiter arbeiten. Nennen und begründen Sie die Kardinalität zwischen Mitarbeiter und Projekt. Beschreiben Sie auch, wie die Beziehung in der relationalen Datenbank umgesetzt wird.",
+    "vorher": 0,
+    "nachher": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Es ist eine m:n-Beziehung, weil ein Mitarbeiter in mehreren Projekten arbeitet und an einem Projekt mehrere Mitarbeiter arbeiten. Man legt für jedes Projekt eine neue Tabelle mit den Mitarbeitern an.",
+    "vorher": 0.5,
+    "nachher": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Es ist eine m:n-Beziehung, weil ein Mitarbeiter in mehreren Projekten arbeitet und an einem Projekt mehrere Mitarbeiter arbeiten. Eine neue Tabelle ist unnötig, die ProjektID kommt als Fremdschlüssel zum Mitarbeiter.",
+    "vorher": 0.5,
+    "nachher": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Es ist eine m:n-Beziehung, weil ein Mitarbeiter in mehreren Projekten arbeitet und an einem Projekt mehrere Mitarbeiter arbeiten. Die Tabelle Mitarbeiter bekommt einen eigenen Fremdschlüssel auf Projekt.",
+    "vorher": 0.5,
+    "nachher": 0.5
+   }
+  ]
+ },
+ "M06-751": {
+  "mangel": true,
+  "art": "bewertung",
+  "grund": "p2 (AVV) gilt schon durch das Wort Auftragsverarbeitung (Synonymgruppe in freitext-synonyme.ts Zeile 19) und durch „Vertrag Auftragsverarbeitung“, das auch Standardvertragsklauseln trifft: ohne oder mit falschem Vertrag volle Punkte. Nebenwirkung des Vorschlags: Stichwort „AVV nötig“ oder „Vertrag: AVV“ ohne Artikel fällt von 1 auf 0,86; sauberer wäre, auftragsverarbeitung aus der Synonymgruppe zu nehmen (wirkt auf andere Fragen, nicht gemessen).",
+  "antwort": "Es ist eine Auftragsverarbeitung. Zwingend ist ein Geheimhaltungsvertrag (NDA). Problem: Die USA sind ein Drittland mit geringerem Datenschutz. Lösung sind Standardvertragsklauseln oder das Data Privacy Framework. Rechtsgrundlage ist berechtigtes Interesse oder eine Einwilligung. Die Kunden haben Recht auf Auskunft, Berichtigung und Löschung und können der Werbung jederzeit widersprechen.",
+  "heute": 1,
+  "nachher": 0.86,
+  "vorschlag": {
+   "feld": "punkteliste.p2.begriffe[0]",
+   "entfernen": [
+    "AVV",
+    "Auftragsverarbeitungsvertrag",
+    "Vertrag über Datenverarbeitung",
+    "Vertrag Datenverarbeitung",
+    "Vertrag Auftragsverarbeitung",
+    "Vertrag zur Auftragsverarbeitung"
+   ],
+   "begriffe": [
+    "Auftragsverarbeitungsvertrages",
+    "ein AVV",
+    "einen AVV",
+    "der AVV",
+    "den AVV",
+    "mit AVV",
+    "AVV nach",
+    "AVV ist",
+    "AVV muss",
+    "AVV mit",
+    "Vertrag zur",
+    "Vertrag über die"
+   ]
+  },
+  "nicht_aufnehmen": [
+   "Vertrag",
+   "Vertrag Auftragsverarbeitung",
+   "Vertrag AVV",
+   "AVV nötig"
+  ],
+  "gemessen": [
+   {
+    "art": "richtig",
+    "a": "Es handelt sich um Auftragsverarbeitung, nötig ist ein Auftragsverarbeitungsvertrag nach Art. 28 DSGVO. Problem: Die USA sind ein Drittland mit geringerem Datenschutz. Lösung sind Standardvertragsklauseln oder das Data Privacy Framework. Rechtsgrundlage ist berechtigtes Interesse oder eine Einwilligung. Die Kunden haben Recht auf Auskunft, Berichtigung und Löschung und können der Werbung jederzeit widersprechen.",
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Auftragsverarbeitung, dafür braucht man zwingend einen AV-Vertrag. Problem: Die USA sind ein Drittland mit geringerem Datenschutz. Lösung sind Standardvertragsklauseln oder das Data Privacy Framework. Rechtsgrundlage ist berechtigtes Interesse oder eine Einwilligung. Die Kunden haben Recht auf Auskunft, Berichtigung und Löschung und können der Werbung jederzeit widersprechen.",
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Der Anbieter verarbeitet die Daten im Auftrag, deshalb muss ein AVV geschlossen werden. Problem: Die USA sind ein Drittland mit geringerem Datenschutz. Lösung sind Standardvertragsklauseln oder das Data Privacy Framework. Rechtsgrundlage ist berechtigtes Interesse oder eine Einwilligung. Die Kunden haben Recht auf Auskunft, Berichtigung und Löschung und können der Werbung jederzeit widersprechen.",
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Es liegt eine Auftragsverarbeitung vor. Dafür muss ein Vertrag zur Auftragsverarbeitung abgeschlossen werden. Problem: Die USA sind ein Drittland mit geringerem Datenschutz. Lösung sind Standardvertragsklauseln oder das Data Privacy Framework. Rechtsgrundlage ist berechtigtes Interesse oder eine Einwilligung. Die Kunden haben Recht auf Auskunft, Berichtigung und Löschung und können der Werbung jederzeit widersprechen.",
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Auftragsverarbeitung. Beide müssen einen Vertrag über die Verarbeitung im Auftrag schließen. Problem: Die USA sind ein Drittland mit geringerem Datenschutz. Lösung sind Standardvertragsklauseln oder das Data Privacy Framework. Rechtsgrundlage ist berechtigtes Interesse oder eine Einwilligung. Die Kunden haben Recht auf Auskunft, Berichtigung und Löschung und können der Werbung jederzeit widersprechen.",
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Der Dienst arbeitet auf Weisung der GmbH, die GmbH bestimmt Zweck und Mittel. Erforderlich ist ein AVV. Problem: Die USA sind ein Drittland mit geringerem Datenschutz. Lösung sind Standardvertragsklauseln oder das Data Privacy Framework. Rechtsgrundlage ist berechtigtes Interesse oder eine Einwilligung. Die Kunden haben Recht auf Auskunft, Berichtigung und Löschung und können der Werbung jederzeit widersprechen.",
+    "vorher": 0.86,
+    "nachher": 0.86
+   },
+   {
+    "art": "richtig",
+    "a": "Es ist eine Auftragsverarbeitung und es muss ein entsprechender Vertrag nach DSGVO Artikel 28 her. Problem: Die USA sind ein Drittland mit geringerem Datenschutz. Lösung sind Standardvertragsklauseln oder das Data Privacy Framework. Rechtsgrundlage ist berechtigtes Interesse oder eine Einwilligung. Die Kunden haben Recht auf Auskunft, Berichtigung und Löschung und können der Werbung jederzeit widersprechen.",
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Das ist Auftragsverarbeitung.",
+    "vorher": 0.29,
+    "nachher": 0.14
+   },
+   {
+    "art": "falsch",
+    "a": "Es ist eine Auftragsverarbeitung. Zwingend ist ein Geheimhaltungsvertrag (NDA). Problem: Die USA sind ein Drittland mit geringerem Datenschutz. Lösung sind Standardvertragsklauseln oder das Data Privacy Framework. Rechtsgrundlage ist berechtigtes Interesse oder eine Einwilligung. Die Kunden haben Recht auf Auskunft, Berichtigung und Löschung und können der Werbung jederzeit widersprechen.",
+    "vorher": 1,
+    "nachher": 0.86
+   },
+   {
+    "art": "falsch",
+    "a": "Es ist eine Auftragsverarbeitung. Dafür genügt ein normaler Dienstleistungsvertrag. Problem: Die USA sind ein Drittland mit geringerem Datenschutz. Lösung sind Standardvertragsklauseln oder das Data Privacy Framework. Rechtsgrundlage ist berechtigtes Interesse oder eine Einwilligung. Die Kunden haben Recht auf Auskunft, Berichtigung und Löschung und können der Werbung jederzeit widersprechen.",
+    "vorher": 1,
+    "nachher": 0.86
+   },
+   {
+    "art": "falsch",
+    "a": "Es ist eine Auftragsverarbeitung. Ein Vertrag ist dafür nicht nötig. Problem: Die USA sind ein Drittland mit geringerem Datenschutz. Lösung sind Standardvertragsklauseln oder das Data Privacy Framework. Rechtsgrundlage ist berechtigtes Interesse oder eine Einwilligung. Die Kunden haben Recht auf Auskunft, Berichtigung und Löschung und können der Werbung jederzeit widersprechen.",
+    "vorher": 1,
+    "nachher": 0.86
+   },
+   {
+    "art": "falsch",
+    "a": "Es ist eine Auftragsverarbeitung. Problem: Die USA sind ein Drittland mit geringerem Datenschutz. Lösung sind Standardvertragsklauseln oder das Data Privacy Framework. Rechtsgrundlage ist berechtigtes Interesse oder eine Einwilligung. Die Kunden haben Recht auf Auskunft, Berichtigung und Löschung und können der Werbung jederzeit widersprechen.",
+    "vorher": 1,
+    "nachher": 0.86
+   },
+   {
+    "art": "falsch",
+    "a": "Es ist eine Auftragsverarbeitung, dafür braucht man ein SLA. Problem: Die USA sind ein Drittland mit geringerem Datenschutz. Lösung sind Standardvertragsklauseln oder das Data Privacy Framework. Rechtsgrundlage ist berechtigtes Interesse oder eine Einwilligung. Die Kunden haben Recht auf Auskunft, Berichtigung und Löschung und können der Werbung jederzeit widersprechen.",
+    "vorher": 1,
+    "nachher": 0.86
+   },
+   {
+    "art": "falsch",
+    "a": "Es ist eine Auftragsverarbeitung, dafür ist ein Kaufvertrag nötig.",
+    "vorher": 0.29,
+    "nachher": 0.14
+   },
+   {
+    "art": "falsch",
+    "a": "Es ist eine gemeinsame Verantwortlichkeit, beide schließen einen Mietvertrag.",
+    "vorher": 0,
+    "nachher": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Die Kunden müssen nichts wissen, weil die Daten der Firma gehören.",
+    "vorher": 0,
+    "nachher": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Die Alsfelder Onlinemarketing GmbH möchte einen Cloud-Analytics-Dienst eines Anbieters mit Serverstandort in den USA nutzen, um Kundendaten (Name, Adresse, Bestellhistorie) für Marketingzwecke auszuwerten. Der Anbieter verarbeitet die Daten ausschließlich nach Weisung der Alsfelder Onlinemarketing GmbH.\n\nErläutern Sie: (a) um welche Art der Verarbeitung es sich datenschutzrechtlich handelt und welcher Vertrag dafür zwingend erforderlich ist; (b) welches zusätzliche datenschutzrechtliche Problem durch den Serverstandort USA entsteht und wie es gelöst werden kann; (c) auf welcher Rechtsgrundlage die Verarbeitung der Kundendaten für Marketingzwecke überhaupt zulässig sein könnte und welche Rechte betroffene Kunden dabei haben.",
+    "vorher": 0,
+    "nachher": 0
+   },
+   {
+    "art": "richtig",
+    "a": "Auftragsverarbeitung, AVV nötig. Problem: Die USA sind ein Drittland mit geringerem Datenschutz. Lösung sind Standardvertragsklauseln oder das Data Privacy Framework. Rechtsgrundlage ist berechtigtes Interesse oder eine Einwilligung. Die Kunden haben Recht auf Auskunft, Berichtigung und Löschung und können der Werbung jederzeit widersprechen.",
+    "vorher": 1,
+    "nachher": 0.86
+   },
+   {
+    "art": "richtig",
+    "a": "Art: Auftragsverarbeitung. Vertrag: AVV. Problem: Die USA sind ein Drittland mit geringerem Datenschutz. Lösung sind Standardvertragsklauseln oder das Data Privacy Framework. Rechtsgrundlage ist berechtigtes Interesse oder eine Einwilligung. Die Kunden haben Recht auf Auskunft, Berichtigung und Löschung und können der Werbung jederzeit widersprechen.",
+    "vorher": 1,
+    "nachher": 0.86
+   },
+   {
+    "art": "richtig",
+    "a": "Das ist Auftragsverarbeitung, ein Auftragsverarbeitungsvertrag (AVV) ist Pflicht. Problem: Die USA sind ein Drittland mit geringerem Datenschutz. Lösung sind Standardvertragsklauseln oder das Data Privacy Framework. Rechtsgrundlage ist berechtigtes Interesse oder eine Einwilligung. Die Kunden haben Recht auf Auskunft, Berichtigung und Löschung und können der Werbung jederzeit widersprechen.",
+    "vorher": 1,
+    "nachher": 1
+   }
+  ]
+ },
+ "M07-982": {
+  "mangel": false,
+  "art": "bewertung",
+  "grund": "Nur Folgefehler-Rundung nach falschem Zwischenwert (133,9 statt 133,92 ergibt 0 statt 0,5). Alle richtigen Antworten 1.",
+  "antwort": {
+   "werte": {
+    "zeilen": [
+     "31*24*60=44640",
+     "44640*0,003=133,9"
+    ],
+    "ergebnis": "133,9"
+   }
+  },
+  "heute": 0,
+  "nachher": 0,
+  "vorschlag": null,
+  "nicht_aufnehmen": [],
+  "gemessen": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30*24*60=43200",
+       "43200*0,003=129,6"
+      ],
+      "ergebnis": "129,6"
+     }
+    },
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30 * 24 = 720 h",
+       "720 h * 60 = 43200 min",
+       "43200 * 0,3 % = 129,6 min"
+      ],
+      "ergebnis": "129,6 min"
+     }
+    },
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "43200 min",
+       "43200 * 0,997 = 43070,4",
+       "43200 - 43070,4 = 129,6"
+      ],
+      "ergebnis": "129,6 min"
+     }
+    },
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Gesamt 43.200 Minuten",
+       "43.200 / 100 * 0,3 = 129,6"
+      ],
+      "ergebnis": "129,6 Minuten"
+     }
+    },
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "43200",
+       "129,6"
+      ],
+      "ergebnis": "129,60"
+     }
+    },
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "31*24*60=44640",
+       "44640*0,003=133,92"
+      ],
+      "ergebnis": "133,92"
+     }
+    },
+    "vorher": 0.5,
+    "nachher": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "31*24*60=44640",
+       "44640*0,003=133,9"
+      ],
+      "ergebnis": "133,9"
+     }
+    },
+    "vorher": 0,
+    "nachher": 0
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "31*24*60=44640",
+       "44640*0,003=133,92"
+      ],
+      "ergebnis": "133,9"
+     }
+    },
+    "vorher": 0,
+    "nachher": 0
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30*24*60=43200",
+       "43200*0,03=1296"
+      ],
+      "ergebnis": "1296"
+     }
+    },
+    "vorher": 0.5,
+    "nachher": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30*24*60=43200",
+       "43200*0,997=43070,4"
+      ],
+      "ergebnis": "43070,4"
+     }
+    },
+    "vorher": 0.5,
+    "nachher": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "30*24=720",
+       "720*0,003=2,16"
+      ],
+      "ergebnis": "2,16"
+     }
+    },
+    "vorher": 0.5,
+    "nachher": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "28*24*60=40320",
+       "40320*0,003=120,96"
+      ],
+      "ergebnis": "121,0"
+     }
+    },
+    "vorher": 0,
+    "nachher": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Hosting-Provider garantiert der Karstedt Serverhosting GmbH eine Verfügbarkeit von 99,7 % pro Monat (30 Tage zu 24 Stunden). Berechne die Gesamtminuten des Monats und die höchstens zulässige Ausfallzeit in Minuten (eine Nachkommastelle).",
+    "vorher": 0,
+    "nachher": 0
+   }
+  ]
+ },
+ "M04-114": {
+  "mangel": true,
+  "art": "bewertung",
+  "grund": "Übliche andere Nennungen (keine Herstellerbindung, großer Funktionsumfang, Eigenleistung) bekommen keinen Punkt; eine vollständige richtige Liste kam auf 0,63, zwei auf 0,75.",
+  "antwort": [
+   "Keine Lizenzgebühren",
+   "Keine Bindung an einen Hersteller",
+   "Nur Hilfe aus Foren",
+   "Mitarbeiter müssen aufwendig geschult werden",
+   "Umfangreiche Funktionen für die Fertigung",
+   "Fester Ansprechpartner beim Hersteller",
+   "Hohe laufende Kosten",
+   "Quellcode nicht einsehbar"
+  ],
+  "heute": 0.63,
+  "nachher": 0.75,
+  "vorschlag": {
+   "feld": "punkteliste.p2/p4/p5.begriffe[0]",
+   "begriffe": [
+    "p2: keine Bindung",
+    "p2: keine Herstellerbindung",
+    "p4: Eigenleistung",
+    "p5: Funktionsumfang",
+    "p5: umfangreiche Funktionen"
+   ]
+  },
+  "nicht_aufnehmen": [
+   "viele Funktionen",
+   "Quellcode nicht einsehbar",
+   "kein fester Support"
+  ],
+  "gemessen": [
+   {
+    "art": "richtig",
+    "a": [
+     "keine Lizenzkosten",
+     "Quellcode ist offen und kann angepasst werden",
+     "kein offizieller Support vom Hersteller",
+     "hoher Aufwand bei der Einführung",
+     "bewährte Standardprozesse",
+     "professioneller Support mit Hotline",
+     "hohe Lizenzkosten",
+     "Abhängigkeit vom Hersteller"
+    ],
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Open Source: geringe Kosten",
+     "Open Source: unabhängig vom Hersteller",
+     "Open Source: Support nur durch Community",
+     "Open Source: man braucht eigenes Fachwissen",
+     "SAP: großer Funktionsumfang",
+     "SAP: Support durch den Hersteller",
+     "SAP: teure Lizenzen",
+     "SAP: schlecht anpassbar"
+    ],
+    "vorher": 0.75,
+    "nachher": 0.88
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "kostenlos nutzbar",
+     "individuell anpassbar",
+     "keine Garantie und keine Haftung",
+     "Einrichtung ist aufwendig",
+     "ausgereifte Software mit vielen Funktionen",
+     "regelmäßige Updates vom Hersteller",
+     "sehr teuer",
+     "Bindung an den Anbieter"
+    ],
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Keine Lizenzgebühren",
+     "Keine Bindung an einen Hersteller",
+     "Nur Hilfe aus Foren",
+     "Mitarbeiter müssen aufwendig geschult werden",
+     "Umfangreiche Funktionen für die Fertigung",
+     "Fester Ansprechpartner beim Hersteller",
+     "Hohe laufende Kosten",
+     "Quellcode nicht einsehbar"
+    ],
+    "vorher": 0.63,
+    "nachher": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "geringe Anschaffungskosten",
+     "anpassbar durch offenen Code",
+     "kein fester Support",
+     "viel Eigenleistung nötig",
+     "weit verbreitet und bewährt",
+     "garantierter Support mit SLA",
+     "hohe Lizenzkosten",
+     "Vendor Lock-in"
+    ],
+    "vorher": 0.75,
+    "nachher": 0.88
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "hohe Lizenzkosten",
+     "Quellcode geheim",
+     "guter Hersteller",
+     "schnell fertig",
+     "unbekannt",
+     "kein Support",
+     "billig",
+     "sehr flexibel"
+    ],
+    "vorher": 0.25,
+    "nachher": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "läuft unter Linux",
+     "ist modern",
+     "hat ein Logo",
+     "englisch",
+     "läuft unter Windows",
+     "hat viele Nutzer",
+     "ist aus Deutschland",
+     "braucht Strom"
+    ],
+    "vorher": 0,
+    "nachher": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Für die Kastenholz Armaturenwerk GmbH, ein mittelständisches Fertigungsunternehmen mit 150 Mitarbeitern, sollen Vorteile und Nachteile einer Open-Source-ERP-Lösung (z. B. Odoo auf Linux) vs. einer proprietären Lösung (z. B. SAP) untersucht werden. Nennen Sie je 2 VORTEILE und 2 NACHTEILE für beide Optionen."
+    ],
+    "vorher": 0.13,
+    "nachher": 0.13
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "keine Lizenzkosten",
+     "feste Bindung an den Hersteller",
+     "kein offizieller Support vom Hersteller",
+     "hoher Aufwand bei der Einführung",
+     "bewährte Standardprozesse",
+     "professioneller Support mit Hotline",
+     "hohe Lizenzkosten",
+     "Abhängigkeit vom Hersteller"
+    ],
+    "vorher": 0.88,
+    "nachher": 0.88
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "keine Lizenzkosten",
+     "Quellcode ist offen und kann angepasst werden",
+     "kein offizieller Support vom Hersteller",
+     "hoher Aufwand bei der Einführung",
+     "viele Funktionen fehlen",
+     "professioneller Support mit Hotline",
+     "hohe Lizenzkosten",
+     "Abhängigkeit vom Hersteller"
+    ],
+    "vorher": 0.88,
+    "nachher": 0.88
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "keine Lizenzkosten",
+     "Quellcode ist offen und kann angepasst werden",
+     "kein offizieller Support vom Hersteller",
+     "schnell eingeführt",
+     "bewährte Standardprozesse",
+     "professioneller Support mit Hotline",
+     "hohe Lizenzkosten",
+     "Abhängigkeit vom Hersteller"
+    ],
+    "vorher": 0.88,
+    "nachher": 0.88
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "keine Lizenzkosten",
+     "Quellcode ist offen und kann angepasst werden",
+     "rund um die Uhr Betreuung",
+     "hoher Aufwand bei der Einführung",
+     "bewährte Standardprozesse",
+     "professioneller Support mit Hotline",
+     "hohe Lizenzkosten",
+     "Abhängigkeit vom Hersteller"
+    ],
+    "vorher": 0.88,
+    "nachher": 0.88
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "keine Lizenzkosten",
+     "Quellcode ist offen und kann angepasst werden",
+     "kein offizieller Support vom Hersteller",
+     "hoher Aufwand bei der Einführung",
+     "bewährte Standardprozesse",
+     "professioneller Support mit Hotline",
+     "hohe Lizenzkosten",
+     "Quellcode einsehbar"
+    ],
+    "vorher": 0.88,
+    "nachher": 0.88
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "keine Lizenzkosten",
+     "Quellcode ist offen und kann angepasst werden",
+     "kein offizieller Support vom Hersteller",
+     "hoher Aufwand bei der Einführung",
+     "kleiner Umfang an Funktionen",
+     "professioneller Support mit Hotline",
+     "hohe Lizenzkosten",
+     "Abhängigkeit vom Hersteller"
+    ],
+    "vorher": 0.88,
+    "nachher": 0.88
+   }
+  ]
+ },
+ "M07-007": {
+  "mangel": true,
+  "art": "bewertung",
+  "grund": "Konkrete Zielwerte wie „99 % Verfügbarkeit und Reaktionszeit von 2 Stunden“ zählen nicht als messbare Kennzahl, „99,9“ dagegen schon. Drei eigene vollständige Antworten 0,67.",
+  "antwort": "Vertrag über die Servicequalität zwischen IT-Dienstleister und Kunde, z. B. 99 % Verfügbarkeit und eine Reaktionszeit von 2 Stunden.",
+  "heute": 0.67,
+  "nachher": 1,
+  "vorschlag": {
+   "feld": "punkteliste.p2.begriffe[0]",
+   "begriffe": [
+    "99 Verfügbarkeit",
+    "98 Verfügbarkeit",
+    "Reaktionszeit Stunden",
+    "Reaktionszeit Stunde",
+    "Reaktionszeit Minuten"
+   ]
+  },
+  "nicht_aufnehmen": [
+   "99",
+   "98",
+   "Reaktionszeit",
+   "Verfügbarkeit"
+  ],
+  "gemessen": [
+   {
+    "art": "richtig",
+    "a": "Vertrag über die Servicequalität zwischen IT-Dienstleister und Kunde, z. B. 99 % Verfügbarkeit und eine Reaktionszeit von 2 Stunden.",
+    "vorher": 0.67,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Ein SLA ist eine Vereinbarung zwischen Anbieter und Kunde, in der die Qualität der Leistung festgelegt wird, zum Beispiel 98 % Verfügbarkeit und eine Reaktionszeit von 4 Stunden.",
+    "vorher": 0.67,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Ein SLA ist ein Vertrag zwischen Dienstleister und Kunde mit messbaren Werten wie Verfügbarkeit und Reaktionszeit.",
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Im SLA vereinbaren Kunde und Provider die Servicequalität, etwa Reaktionszeit max. 30 Minuten und Verfügbarkeit mindestens 99 %.",
+    "vorher": 0.67,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Vereinbarung zwischen Auftraggeber und Dienstleister über Kennzahlen wie Verfügbarkeit, Reaktionszeit und Wiederherstellungszeit.",
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Ein Vertrag zwischen IT-Dienstleister und Kunde, der die Leistung regelt, z. B. Verfügbarkeit von 99,9 % und Entstörung innerhalb von 4 Stunden.",
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Ein SLA ist eine Vereinbarung zwischen Kunde und Anbieter über den Umfang und die Güte eines Services, z. B. Verfügbarkeit von 99 Prozent im Jahr.",
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Ein SLA ist ein Vertrag, in dem der Kaufpreis für Hardware steht.",
+    "vorher": 0,
+    "nachher": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein SLA ist ein Vertrag zwischen Kunde und Händler, der 10 % Rabatt auf Geräte zusichert.",
+    "vorher": 0.33,
+    "nachher": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Ein SLA ist eine Vereinbarung mit dem Kunden, dass er 3 % Skonto bei Zahlung innerhalb von 14 Tagen bekommt.",
+    "vorher": 0.33,
+    "nachher": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Ein SLA ist ein Lizenzvertrag für Software.",
+    "vorher": 0,
+    "nachher": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein SLA ist ein Vertrag zwischen Kunde und Anbieter ohne feste Werte, nur mit dem Versprechen guter Verfügbarkeit.",
+    "vorher": 0.67,
+    "nachher": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": "Ein SLA ist ein Protokoll zur Überwachung von Netzwerken.",
+    "vorher": 0,
+    "nachher": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein SLA ist ein Vertrag mit dem Kunden über die Miete von Servern mit 19 % Umsatzsteuer.",
+    "vorher": 0.33,
+    "nachher": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Ein SLA ist eine Vereinbarung zwischen Anbieter und Kunde, dass die Reaktionszeit unverbindlich ist und bei 100 % Auslastung entfällt.",
+    "vorher": 0.67,
+    "nachher": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": "Erkläre den Begriff: Service Level Agreement (SLA)",
+    "vorher": 0,
+    "nachher": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Ein SLA ist ein Vertrag zwischen Kunde und Anbieter und kostet 99 Euro im Monat.",
+    "vorher": 0.33,
+    "nachher": 0.33
+   }
+  ]
+ },
+ "M06-016": {
+  "mangel": true,
+  "art": "bewertung",
+  "grund": "„Zwei Faktoren“ (p1) und „Sein“ (p4, steht selbst im Punkttext) fehlen beide, die Lehrbuchantwort „Wissen, Besitz, Sein“ ergibt 0,6. p1 lässt sich sauber ergänzen, p4 nicht: „sein“ ist auch Hilfsverb.",
+  "antwort": "2FA ist die Anmeldung mit zwei Faktoren. Kategorien: Wissen, Besitz, Sein. Nutzen: höhere Sicherheit, da ein gestohlenes Passwort nicht ausreicht.",
+  "heute": 0.6,
+  "nachher": 0.8,
+  "vorschlag": {
+   "feld": "punkteliste.p1.begriffe[0]",
+   "begriffe": [
+    "zwei Faktoren Wissen Besitz"
+   ]
+  },
+  "nicht_aufnehmen": [
+   "zwei Faktoren",
+   "Sein",
+   "und Sein",
+   "Wissen Besitz Sein"
+  ],
+  "gemessen": [
+   {
+    "art": "richtig",
+    "a": "2FA ist die Anmeldung mit zwei Faktoren. Kategorien: Wissen, Besitz, Sein. Nutzen: höhere Sicherheit, da ein gestohlenes Passwort nicht ausreicht.",
+    "vorher": 0.6,
+    "nachher": 0.8
+   },
+   {
+    "art": "richtig",
+    "a": "Bei der 2FA meldet man sich mit zwei Faktoren an, z. B. Passwort und SMS-Code. Die Kategorien sind Wissen, Besitz und Sein. Ein Angreifer kommt mit dem Passwort allein nicht rein.",
+    "vorher": 0.6,
+    "nachher": 0.8
+   },
+   {
+    "art": "richtig",
+    "a": "Die Identität wird mit zwei Faktoren aus verschiedenen Kategorien geprüft: Wissen (PIN), Besitz (Token), Biometrie (Fingerabdruck). Ein geklautes Passwort reicht nicht.",
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Man braucht zwei verschiedene Faktoren für den Login. Es gibt Wissen, Besitz und Inhärenz. Dadurch ist das Konto auch bei geknacktem Passwort geschützt.",
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Zur Anmeldung sind zwei Faktoren nötig. Faktoren sind Wissen (Passwort), Haben (Smartphone) und Sein (Fingerabdruck). Das schützt vor Missbrauch gestohlener Passwörter.",
+    "vorher": 0.8,
+    "nachher": 0.8
+   },
+   {
+    "art": "richtig",
+    "a": "Authentifizierung über zwei Faktoren, z. B. Passwort plus App. Faktoren: etwas, das man weiß, etwas, das man hat, etwas, das man ist. Vorteil: Passwortdiebstahl allein genügt nicht.",
+    "vorher": 0.8,
+    "nachher": 0.8
+   },
+   {
+    "art": "richtig",
+    "a": "Eine Kombination aus zwei Faktoren. Faktorkategorien: Wissen, Besitz und Sein. Vorteil: Wird das Passwort gestohlen, fehlt dem Angreifer der zweite Faktor.",
+    "vorher": 0.6,
+    "nachher": 0.8
+   },
+   {
+    "art": "falsch",
+    "a": "2FA bedeutet, dass man zwei Passwörter eingeben muss. Das ist sicherer.",
+    "vorher": 0.2,
+    "nachher": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": "Bei 2FA muss das Passwort zwei Mal eingegeben werden, damit kein Tippfehler passiert.",
+    "vorher": 0.2,
+    "nachher": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": "2FA heißt, dass zwei Personen sich anmelden müssen. Das soll sicher sein.",
+    "vorher": 0,
+    "nachher": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Zwei Faktoren sind Benutzername und Passwort. Das kann sehr sicher sein.",
+    "vorher": 0.2,
+    "nachher": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": "Bei 2FA wird die Verbindung mit zwei Schlüsseln verschlüsselt, das muss so sein.",
+    "vorher": 0,
+    "nachher": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Die drei Kategorien sind Vertraulichkeit, Integrität und Verfügbarkeit. Der Nutzen soll mehr Sicherheit sein.",
+    "vorher": 0,
+    "nachher": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Zwei Faktoren sind zwei verschiedene Passwörter. Es müssen beide richtig sein.",
+    "vorher": 0.4,
+    "nachher": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Erkläre den Begriff: Zwei-Faktor-Authentifizierung (2FA). Nenne dabei die drei üblichen Faktorkategorien und den Nutzen.",
+    "vorher": 0,
+    "nachher": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Die Faktoren sind Wissen und Besitz. Das Passwort muss lang sein.",
+    "vorher": 0.4,
+    "nachher": 0.4
+   },
+   {
+    "art": "falsch",
+    "a": "Der Nutzer gibt sein Passwort und seine PIN ein.",
+    "vorher": 0.2,
+    "nachher": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": "Zwei Faktoren reichen, das sind Benutzername und Kennwort, beide muss man sich merken.",
+    "vorher": 0.4,
+    "nachher": 0.4
+   }
+  ]
+ },
+ "M08-312": {
+  "mangel": true,
+  "art": "bewertung",
+  "grund": "„Stammkapital“ allein genügt, darum gibt der übliche Irrtum 50.000 Euro (AG-Wert) volle Punkte. Zusätzlich wird die verlangte praktische Folge nicht geprüft (ohne Folgen 1,0); das heilt erst eine Punkteliste.",
+  "antwort": "Der Einzelunternehmer haftet unbeschränkt mit seinem Privatvermögen, die GmbH nur mit dem Gesellschaftsvermögen. Folge: Privat ist der Gründer bei der GmbH geschützt. Die GmbH braucht 50.000 Euro Stammkapital, das Einzelunternehmen keins. Folge: Die GmbH ist teurer. Die GmbH muss ihren Jahresabschluss veröffentlichen, das Einzelunternehmen nicht. Folge: Konkurrenten können Zahlen sehen.",
+  "heute": 1,
+  "nachher": 0.5,
+  "vorschlag": {
+   "feld": "schluesselbegriffe.pflicht[1]",
+   "entfernen": [
+    "Stammkapital"
+   ],
+   "begriffe": [
+    "25k"
+   ]
+  },
+  "nicht_aufnehmen": [
+   "Stammkapital",
+   "uneingeschränkt"
+  ],
+  "gemessen": [
+   {
+    "art": "richtig",
+    "a": "Der Einzelunternehmer haftet unbeschränkt mit seinem Privatvermögen, die GmbH nur mit dem Gesellschaftsvermögen. Folge: Privat ist der Gründer bei der GmbH geschützt. Das Einzelunternehmen braucht kein Mindestkapital, die GmbH 25.000 Euro. Folge: Die GmbH bindet Geld. Die GmbH muss ihren Jahresabschluss veröffentlichen, das Einzelunternehmen nicht. Folge: Konkurrenten können Zahlen sehen.",
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Einzelunternehmen: persönliche Haftung auch mit dem Privatvermögen, kein Mindestkapital, keine Offenlegung. Der Gründer kann schnell starten, riskiert aber sein Haus. GmbH: Haftung auf das Firmenvermögen begrenzt, Stammkapital 25.000 €, Offenlegung des Jahresabschlusses. Der Gründer braucht mehr Geld und hat weniger Risiko.",
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Als Einzelunternehmer haftet man uneingeschränkt, bei der GmbH nur die Gesellschaft. Das Einzelunternehmen braucht kein Mindestkapital, die GmbH 25.000 Euro. Folge: Die GmbH bindet Geld. Die GmbH muss ihren Jahresabschluss veröffentlichen, das Einzelunternehmen nicht. Folge: Konkurrenten können Zahlen sehen.",
+    "vorher": 0.5,
+    "nachher": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": "Der Einzelunternehmer haftet unbeschränkt mit seinem Privatvermögen, die GmbH nur mit dem Gesellschaftsvermögen. Folge: Privat ist der Gründer bei der GmbH geschützt. Die GmbH braucht 25k Euro Kapital, das Einzelunternehmen nichts, also ist die Gründung billiger. Die GmbH muss ihren Jahresabschluss veröffentlichen, das Einzelunternehmen nicht. Folge: Konkurrenten können Zahlen sehen.",
+    "vorher": 0.5,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Der Einzelunternehmer haftet unbeschränkt mit seinem Privatvermögen, die GmbH nur mit dem Gesellschaftsvermögen. Folge: Privat ist der Gründer bei der GmbH geschützt. Das Einzelunternehmen braucht kein Mindestkapital, die GmbH 25.000 Euro. Folge: Die GmbH bindet Geld. Die GmbH muss ihre Geschäftszahlen bekannt machen, das Einzelunternehmen nicht, deshalb bleibt man dort diskret.",
+    "vorher": 0.5,
+    "nachher": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": "Haftung: EU mit dem privaten Vermögen, GmbH beschränkt, also weniger Risiko. Kapital: EU keins, GmbH 25.000 Euro, also teurer. Publizität: EU keine, GmbH muss die Bilanz offenlegen, also mehr Aufwand.",
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Der Einzelunternehmer haftet unbeschränkt mit seinem Privatvermögen, die GmbH nur mit dem Gesellschaftsvermögen. Folge: Privat ist der Gründer bei der GmbH geschützt. Für die GmbH sind mindestens 25.000 € Stammkapital nötig, für das Einzelunternehmen nichts. Das macht den Einstieg teurer. Die GmbH muss ihren Jahresabschluss veröffentlichen, das Einzelunternehmen nicht. Folge: Konkurrenten können Zahlen sehen.",
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Der Einzelunternehmer haftet unbeschränkt mit seinem Privatvermögen, die GmbH nur mit dem Gesellschaftsvermögen. Folge: Privat ist der Gründer bei der GmbH geschützt. Die GmbH braucht 50.000 Euro Stammkapital, das Einzelunternehmen keins. Folge: Die GmbH ist teurer. Die GmbH muss ihren Jahresabschluss veröffentlichen, das Einzelunternehmen nicht. Folge: Konkurrenten können Zahlen sehen.",
+    "vorher": 1,
+    "nachher": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Der Einzelunternehmer haftet unbeschränkt mit seinem Privatvermögen, die GmbH nur mit dem Gesellschaftsvermögen. Folge: Privat ist der Gründer bei der GmbH geschützt. Beide brauchen kein Stammkapital. Die GmbH muss ihren Jahresabschluss veröffentlichen, das Einzelunternehmen nicht. Folge: Konkurrenten können Zahlen sehen.",
+    "vorher": 0.5,
+    "nachher": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Der Einzelunternehmer haftet unbeschränkt mit seinem Privatvermögen, die GmbH nur mit dem Gesellschaftsvermögen. Folge: Privat ist der Gründer bei der GmbH geschützt. Die GmbH braucht nur 1 Euro Stammkapital. Die GmbH muss ihren Jahresabschluss veröffentlichen, das Einzelunternehmen nicht. Folge: Konkurrenten können Zahlen sehen.",
+    "vorher": 1,
+    "nachher": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Der Einzelunternehmer haftet unbeschränkt mit seinem Privatvermögen, die GmbH nur mit dem Gesellschaftsvermögen. Folge: Privat ist der Gründer bei der GmbH geschützt. Die GmbH braucht 10.000 Euro Stammkapital. Die GmbH muss ihren Jahresabschluss veröffentlichen, das Einzelunternehmen nicht. Folge: Konkurrenten können Zahlen sehen.",
+    "vorher": 1,
+    "nachher": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Der Einzelunternehmer haftet unbeschränkt mit seinem Privatvermögen, die GmbH nur mit dem Gesellschaftsvermögen. Folge: Privat ist der Gründer bei der GmbH geschützt. Die GmbH braucht 50.000 Euro Grundkapital. Die GmbH muss ihren Jahresabschluss veröffentlichen, das Einzelunternehmen nicht. Folge: Konkurrenten können Zahlen sehen.",
+    "vorher": 0.5,
+    "nachher": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "Einzelunternehmen haftet unbeschränkt, GmbH beschränkt. Einzelunternehmen kein Mindestkapital, GmbH 25.000 Euro. GmbH muss offenlegen, Einzelunternehmen nicht.",
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Der Einzelunternehmer haftet nur mit dem Geschäftsvermögen. Beide müssen nichts bezahlen.",
+    "vorher": 0,
+    "nachher": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Die GmbH ist größer und hat mehr Mitarbeiter als ein Einzelunternehmen.",
+    "vorher": 0,
+    "nachher": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Vergleichen Sie Einzelunternehmen und GmbH nach Haftung, Mindestkapital und Publizitätspflicht. Nennen Sie zu jedem Punkt die praktische Folge für den Gründer.",
+    "vorher": 0,
+    "nachher": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Der Einzelunternehmer haftet nur mit der Einlage, die GmbH uneingeschränkt. Das Einzelunternehmen braucht kein Mindestkapital, die GmbH 25.000 Euro. Folge: Die GmbH bindet Geld. Die GmbH muss ihren Jahresabschluss veröffentlichen, das Einzelunternehmen nicht. Folge: Konkurrenten können Zahlen sehen.",
+    "vorher": 0.5,
+    "nachher": 0.5
+   }
+  ]
+ },
+ "M04-210": {
+  "mangel": false,
+  "art": "text",
+  "grund": "Vereinfachender Satz auf Prüfungsniveau. Dass UML Multiplizitäten auch am Attribut erlaubt, ist Fachwissen, nicht nachgeschlagen; die Lösung bleibt eindeutig.",
+  "antwort": "",
+  "heute": null,
+  "nachher": null,
+  "vorschlag": null,
+  "nicht_aufnehmen": [],
+  "gemessen": []
+ },
+ "M05-114": {
+  "mangel": false,
+  "art": "bewertung",
+  "grund": "Seltenere Begriffe; ein einzelner ergibt 0,75, erst zwei zugleich 0,5. Grenzfall: Beurteilungskosten könnte man ergänzen, die Üblichkeit ist nicht belegt (Suche lieferte nur Titel).",
+  "antwort": [
+   "Fehlervorbeugungskosten",
+   "Beurteilungskosten",
+   "interne Fehlerkosten",
+   "externe Fehlerkosten"
+  ],
+  "heute": 0.5,
+  "nachher": 0.5,
+  "vorschlag": null,
+  "nicht_aufnehmen": [],
+  "gemessen": [
+   {
+    "art": "richtig",
+    "a": [
+     "Fehlerverhütungskosten",
+     "Prüfkosten",
+     "interne Fehlerkosten",
+     "externe Fehlerkosten"
+    ],
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Präventionskosten",
+     "Prüfkosten",
+     "interne Fehlerkosten",
+     "externe Fehlerkosten"
+    ],
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Fehlervorbeugungskosten",
+     "Prüfkosten",
+     "interne Fehlerkosten",
+     "externe Fehlerkosten"
+    ],
+    "vorher": 0.75,
+    "nachher": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Kosten der Fehlerverhütung",
+     "Prüfkosten",
+     "interne Fehlerkosten",
+     "externe Fehlerkosten"
+    ],
+    "vorher": 0.75,
+    "nachher": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Vorbeugungskosten",
+     "Prüfkosten",
+     "interne Fehlerkosten",
+     "externe Fehlerkosten"
+    ],
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Fehlerverhütungskosten",
+     "Beurteilungskosten",
+     "interne Fehlerkosten",
+     "externe Fehlerkosten"
+    ],
+    "vorher": 0.75,
+    "nachher": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Fehlerverhütungskosten",
+     "Prüf- und Beurteilungskosten",
+     "interne Fehlerkosten",
+     "externe Fehlerkosten"
+    ],
+    "vorher": 0.75,
+    "nachher": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Fehlerverhütungskosten",
+     "Prüfungskosten",
+     "interne Fehlerkosten",
+     "externe Fehlerkosten"
+    ],
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Fehlerverhütungskosten",
+     "Bewertungskosten",
+     "interne Fehlerkosten",
+     "externe Fehlerkosten"
+    ],
+    "vorher": 0.75,
+    "nachher": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Fehlerverhütungskosten",
+     "Prüfkosten",
+     "interne Fehlerkosten",
+     "externe Fehlerkosten"
+    ],
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Fehlerverhütungskosten",
+     "Prüfkosten",
+     "interne Fehlerkosten",
+     "externe Fehlerkosten"
+    ],
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Prüfkosten",
+     "Prüfkosten",
+     "interne Fehlerkosten",
+     "externe Fehlerkosten"
+    ],
+    "vorher": 0.75,
+    "nachher": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Fehlerverhütungskosten",
+     "Fehlerverhütungskosten",
+     "interne Fehlerkosten",
+     "externe Fehlerkosten"
+    ],
+    "vorher": 0.75,
+    "nachher": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Fehlerverhütungskosten",
+     "interne Fehlerkosten",
+     "interne Fehlerkosten",
+     "externe Fehlerkosten"
+    ],
+    "vorher": 0.75,
+    "nachher": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Fehlerverhütungskosten",
+     "Prüfkosten",
+     "externe Fehlerkosten",
+     "externe Fehlerkosten"
+    ],
+    "vorher": 0.75,
+    "nachher": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Fehlerverhütungskosten",
+     "Prüfkosten",
+     "interne Fehlerkosten",
+     "interne Fehlerkosten"
+    ],
+    "vorher": 0.75,
+    "nachher": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Fehlerkosten",
+     "Prüfkosten",
+     "interne Fehlerkosten",
+     "externe Fehlerkosten"
+    ],
+    "vorher": 0.75,
+    "nachher": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Fehlerverhütungskosten",
+     "Fehlerkosten",
+     "interne Fehlerkosten",
+     "externe Fehlerkosten"
+    ],
+    "vorher": 0.75,
+    "nachher": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Beurteilungskosten",
+     "Prüfkosten",
+     "interne Fehlerkosten",
+     "externe Fehlerkosten"
+    ],
+    "vorher": 0.75,
+    "nachher": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Fehlerverhütungskosten",
+     "Personalkosten",
+     "interne Fehlerkosten",
+     "externe Fehlerkosten"
+    ],
+    "vorher": 0.75,
+    "nachher": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Schulungskosten",
+     "Prüfkosten",
+     "interne Fehlerkosten",
+     "externe Fehlerkosten"
+    ],
+    "vorher": 0.75,
+    "nachher": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Ein IT-Systemhaus ordnet seine Qualitätskosten nach dem Zeitpunkt zu. Die Schulung der Techniker und das Entwickeln einer Checkliste zählen zu den ___. Das Testprotokoll je Arbeitsplatz und die Abnahmeprüfung sind ___. Muss ein falsch aufgesetzter PC vor der Übergabe neu installiert werden, entstehen ___; wird derselbe Fehler erst beim Kunden bemerkt und ein Vor-Ort-Einsatz nötig, sind es ___.",
+     "Ein IT-Systemhaus ordnet seine Qualitätskosten nach dem Zeitpunkt zu. Die Schulung der Techniker und das Entwickeln einer Checkliste zählen zu den ___. Das Testprotokoll je Arbeitsplatz und die Abnahmeprüfung sind ___. Muss ein falsch aufgesetzter PC vor der Übergabe neu installiert werden, entstehen ___; wird derselbe Fehler erst beim Kunden bemerkt und ein Vor-Ort-Einsatz nötig, sind es ___.",
+     "Ein IT-Systemhaus ordnet seine Qualitätskosten nach dem Zeitpunkt zu. Die Schulung der Techniker und das Entwickeln einer Checkliste zählen zu den ___. Das Testprotokoll je Arbeitsplatz und die Abnahmeprüfung sind ___. Muss ein falsch aufgesetzter PC vor der Übergabe neu installiert werden, entstehen ___; wird derselbe Fehler erst beim Kunden bemerkt und ein Vor-Ort-Einsatz nötig, sind es ___.",
+     "Ein IT-Systemhaus ordnet seine Qualitätskosten nach dem Zeitpunkt zu. Die Schulung der Techniker und das Entwickeln einer Checkliste zählen zu den ___. Das Testprotokoll je Arbeitsplatz und die Abnahmeprüfung sind ___. Muss ein falsch aufgesetzter PC vor der Übergabe neu installiert werden, entstehen ___; wird derselbe Fehler erst beim Kunden bemerkt und ein Vor-Ort-Einsatz nötig, sind es ___."
+    ],
+    "vorher": 0,
+    "nachher": 0
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Fehlervorbeugungskosten",
+     "Beurteilungskosten",
+     "interne Fehlerkosten",
+     "externe Fehlerkosten"
+    ],
+    "vorher": 0.5,
+    "nachher": 0.5
+   }
+  ]
+ },
+ "M07-708": {
+  "mangel": false,
+  "art": "text",
+  "grund": "Zugespitzter Merksatz, vertretbar über kurze Wege; die Lösung ist richtig. Aus Fachwissen, die Suche lieferte nur Titel.",
+  "antwort": "",
+  "heute": null,
+  "nachher": null,
+  "vorschlag": null,
+  "nicht_aufnehmen": [],
+  "gemessen": []
+ },
+ "M04-538": {
+  "mangel": true,
+  "art": "bewertung",
+  "grund": "Netzadressen mit Präfix gelten nur mit Komma, ohne Präfix auch mit Semikolon oder Leerzeichen; „255.255.255.224 (/27)“ gilt nicht. Einzeln 0,75 (Grenze), beide üblichen Schreibweisen zusammen 0,5.",
+  "antwort": [
+   "3",
+   "255.255.255.224 (/27)",
+   "30",
+   "192.168.10.0/27; 192.168.10.32/27; 192.168.10.64/27; 192.168.10.96/27"
+  ],
+  "heute": 0.5,
+  "nachher": 1,
+  "vorschlag": {
+   "feld": "schritte[3].loesung und schritte[1].loesung, ebenso in varianten[0] und varianten[1] mit deren Werten",
+   "begriffe": [
+    "192.168.10.0/27; 192.168.10.32/27; 192.168.10.64/27; 192.168.10.96/27",
+    "192.168.10.0/27 192.168.10.32/27 192.168.10.64/27 192.168.10.96/27",
+    "255.255.255.224 (/27)",
+    "/27 (255.255.255.224)"
+   ]
+  },
+  "nicht_aufnehmen": [],
+  "gemessen": [
+   {
+    "art": "richtig",
+    "a": [
+     "3",
+     "/27",
+     "30",
+     "192.168.10.0, 192.168.10.32, 192.168.10.64, 192.168.10.96"
+    ],
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "3",
+     "/27",
+     "30",
+     "192.168.10.0/27, 192.168.10.32/27, 192.168.10.64/27, 192.168.10.96/27"
+    ],
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "3",
+     "/27",
+     "30",
+     "192.168.10.0/27; 192.168.10.32/27; 192.168.10.64/27; 192.168.10.96/27"
+    ],
+    "vorher": 0.75,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "3",
+     "/27",
+     "30",
+     "192.168.10.0/27 192.168.10.32/27 192.168.10.64/27 192.168.10.96/27"
+    ],
+    "vorher": 0.75,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "3",
+     "/27",
+     "30",
+     "192.168.10.0/27,192.168.10.32/27,192.168.10.64/27,192.168.10.96/27"
+    ],
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "3",
+     "/27",
+     "30",
+     "192.168.10.0/27\n192.168.10.32/27\n192.168.10.64/27\n192.168.10.96/27"
+    ],
+    "vorher": 0.75,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "3",
+     "/27",
+     "30",
+     "192.168.10.0 192.168.10.32 192.168.10.64 192.168.10.96"
+    ],
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "3",
+     "/27",
+     "30",
+     "192.168.10.0; 192.168.10.32; 192.168.10.64; 192.168.10.96"
+    ],
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "3",
+     "/27",
+     "30",
+     "192.168.10.0\n192.168.10.32\n192.168.10.64\n192.168.10.96"
+    ],
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "3",
+     "/27",
+     "30",
+     "192.168.10.0, 192.168.10.32, 192.168.10.64 und 192.168.10.96"
+    ],
+    "vorher": 0.75,
+    "nachher": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "3",
+     "255.255.255.224 (/27)",
+     "30",
+     "192.168.10.0, 192.168.10.32, 192.168.10.64, 192.168.10.96"
+    ],
+    "vorher": 0.75,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "3",
+     "/27 (255.255.255.224)",
+     "30",
+     "192.168.10.0, 192.168.10.32, 192.168.10.64, 192.168.10.96"
+    ],
+    "vorher": 0.75,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "3",
+     "/27",
+     "30",
+     "192.168.10.0 /27, 192.168.10.32 /27, 192.168.10.64 /27, 192.168.10.96 /27"
+    ],
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "3",
+     "/27",
+     "30",
+     "192.168.10.0/26; 192.168.10.32/26; 192.168.10.64/26; 192.168.10.96/26"
+    ],
+    "vorher": 0.75,
+    "nachher": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "3",
+     "/27",
+     "30",
+     "192.168.10.0/24 192.168.10.32/24 192.168.10.64/24 192.168.10.96/24"
+    ],
+    "vorher": 0.75,
+    "nachher": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "3",
+     "/27",
+     "30",
+     "192.168.10.0/27; 192.168.10.64/27; 192.168.10.128/27; 192.168.10.192/27"
+    ],
+    "vorher": 0.75,
+    "nachher": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "3",
+     "/27",
+     "30",
+     "192.168.10.0/27; 192.168.10.32/27; 192.168.10.64/27"
+    ],
+    "vorher": 0.75,
+    "nachher": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "3",
+     "/27",
+     "30",
+     "192.168.10.1/27; 192.168.10.33/27; 192.168.10.65/27; 192.168.10.97/27"
+    ],
+    "vorher": 0.75,
+    "nachher": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "3",
+     "/27",
+     "30",
+     "192.168.10.31/27 192.168.10.63/27 192.168.10.95/27 192.168.10.127/27"
+    ],
+    "vorher": 0.75,
+    "nachher": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "3",
+     "/27",
+     "30",
+     "192.168.10.0/27 192.168.11.0/27 192.168.12.0/27 192.168.13.0/27"
+    ],
+    "vorher": 0.75,
+    "nachher": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Ein Unternehmen nutzt das Netzwerk 192.168.10.0/24. Dieses soll in 8 gleich große Subnets für verschiedene Abteilungen aufgeteilt werden. Berechne die neue Subnetzmaske, die Anzahl der nutzbaren Adressen pro Subnet und gib die ersten vier Subnets an.",
+     "Ein Unternehmen nutzt das Netzwerk 192.168.10.0/24. Dieses soll in 8 gleich große Subnets für verschiedene Abteilungen aufgeteilt werden. Berechne die neue Subnetzmaske, die Anzahl der nutzbaren Adressen pro Subnet und gib die ersten vier Subnets an.",
+     "Ein Unternehmen nutzt das Netzwerk 192.168.10.0/24. Dieses soll in 8 gleich große Subnets für verschiedene Abteilungen aufgeteilt werden. Berechne die neue Subnetzmaske, die Anzahl der nutzbaren Adressen pro Subnet und gib die ersten vier Subnets an.",
+     "Ein Unternehmen nutzt das Netzwerk 192.168.10.0/24. Dieses soll in 8 gleich große Subnets für verschiedene Abteilungen aufgeteilt werden. Berechne die neue Subnetzmaske, die Anzahl der nutzbaren Adressen pro Subnet und gib die ersten vier Subnets an."
+    ],
+    "vorher": 0,
+    "nachher": 0
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "3",
+     "255.255.255.224 (/27)",
+     "30",
+     "192.168.10.0/27; 192.168.10.32/27; 192.168.10.64/27; 192.168.10.96/27"
+    ],
+    "vorher": 0.5,
+    "nachher": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "3",
+     "255.255.255.192 (/27)",
+     "30",
+     "192.168.10.0, 192.168.10.32, 192.168.10.64, 192.168.10.96"
+    ],
+    "vorher": 0.75,
+    "nachher": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "3",
+     "255.255.255.224 (/26)",
+     "30",
+     "192.168.10.0, 192.168.10.32, 192.168.10.64, 192.168.10.96"
+    ],
+    "vorher": 0.75,
+    "nachher": 0.75
+   }
+  ]
+ },
+ "M07-307": {
+  "mangel": true,
+  "art": "bewertung",
+  "grund": "„Firma“ für den Auftragnehmer fehlt in p3, vollständige Antworten bekommen 0,67. Nur die Richtung „von der Firma auf den Kunden“ ist sauber ergänzbar; „Vorher trägt die Firma das Risiko“ bleibt 0,67, denn „Firma“ gäbe auch der Umkehrung (vorher Kunde, danach Firma) 1.",
+  "antwort": "Mit der Abnahme geht das Risiko von der Firma auf den Kunden über.",
+  "heute": 0.67,
+  "nachher": 1,
+  "vorschlag": {
+   "feld": "punkteliste.p3.begriffe[1]",
+   "begriffe": [
+    "von der Firma"
+   ]
+  },
+  "nicht_aufnehmen": [
+   "Firma",
+   "IT-Firma",
+   "trägt die Firma",
+   "haftet die Firma",
+   "beauftragte Firma",
+   "ausführende Firma"
+  ],
+  "gemessen": [
+   {
+    "art": "richtig",
+    "a": "Ab der Abnahme trägt der Kunde das Risiko, wenn das Werk zerstört wird. Vorher trägt die Firma das Risiko.",
+    "vorher": 0.67,
+    "nachher": 0.67
+   },
+   {
+    "art": "richtig",
+    "a": "Mit der Abnahme geht das Risiko auf den Kunden über. Vor der Abnahme haftet die IT-Firma für Schäden am Werk.",
+    "vorher": 0.67,
+    "nachher": 0.67
+   },
+   {
+    "art": "richtig",
+    "a": "Der Gefahrenübergang ist der Zeitpunkt, ab dem der Auftraggeber für Schäden am Werk haftet. Das passiert mit der Abnahme. Bis dahin liegt das Risiko beim Auftragnehmer.",
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Bei der Abnahme wechselt das Risiko vom Dienstleister zum Kunden. Geht der Server vorher kaputt, muss der Dienstleister ihn ersetzen.",
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Nach der Abnahme muss der Kunde den Schaden selbst tragen, davor muss die ausführende Firma auf eigene Kosten neu liefern.",
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Bis zur Abnahme trägt die beauftragte Firma die Gefahr, dass das Werk beschädigt wird. Mit der Abnahme geht die Gefahr auf den Auftraggeber über.",
+    "vorher": 0.67,
+    "nachher": 0.67
+   },
+   {
+    "art": "richtig",
+    "a": "Mit der Abnahme geht die Gefahr vom Auftragnehmer auf den Besteller über.",
+    "vorher": 1,
+    "nachher": 1
+   },
+   {
+    "art": "falsch",
+    "a": "Vor der Abnahme trägt der Kunde das Risiko, danach die Firma.",
+    "vorher": 0.67,
+    "nachher": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": "Mit der Abnahme geht das Risiko vom Kunden auf die Firma über.",
+    "vorher": 0.67,
+    "nachher": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": "Der Kunde trägt immer das Risiko, auch vor der Abnahme. Die Firma haftet nie.",
+    "vorher": 0.67,
+    "nachher": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": "Der Gefahrenübergang bedeutet, dass die Firma vor der Abnahme die Gefahren am Arbeitsplatz prüft.",
+    "vorher": 0.33,
+    "nachher": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "Nach der Abnahme beginnt die Gewährleistung und der Kunde bezahlt die Rechnung.",
+    "vorher": 0,
+    "nachher": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Vor der Abnahme trägt die Firma des Kunden das Risiko.",
+    "vorher": 0.67,
+    "nachher": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": "Ab der Abnahme trägt der Kunde in seiner Firma das Risiko.",
+    "vorher": 0.67,
+    "nachher": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": "Gefahrenübergang heißt, dass eine Firma vor der Abnahme eine Versicherung abschließt.",
+    "vorher": 0,
+    "nachher": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Mit der Abnahme geht das Risiko auf die Firma über, der Kunde haftet dann für keinen Schaden.",
+    "vorher": 0.67,
+    "nachher": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": "Erkläre den Begriff: Gefahrenübergang (im Kontext der Abnahme).",
+    "vorher": 0,
+    "nachher": 0
+   },
+   {
+    "art": "richtig",
+    "a": "Mit der Abnahme geht das Risiko von der Firma auf den Kunden über.",
+    "vorher": 0.67,
+    "nachher": 1
+   }
+  ]
+ }
+}

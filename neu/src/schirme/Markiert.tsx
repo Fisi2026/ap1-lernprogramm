@@ -12,7 +12,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item";
-import { frageMitId } from "@/daten/laden";
+import { karteMitId } from "@/daten/karten";
 import { istMarkiert, markierteIds, verwaisteMarkierungen, entferneMarkierung, modulName } from "@/kern/markiert";
 import { teilAus } from "@/kern/wichtigkeit";
 import { notizFuer, notizIds, setzeNotiz } from "@/kern/notiz";
@@ -26,7 +26,7 @@ import { VerwaisteKennungen } from "./VerwaisteKennungen";
 import { shuffle } from "@/kern/zufall";
 
 const TEIL_NAME = { ap1: "AP1", ap2: "AP2", beide: "AP1 + AP2" } as const;
-const nachId = (id: string) => frageMitId(id);
+const nachId = karteMitId;
 const mische = shuffle as (a: string[]) => string[];
 
 type Oeffne = ((id: string) => void) | undefined;
@@ -34,7 +34,7 @@ type Oeffne = ((id: string) => void) | undefined;
 /** Kennung, Modul und Thema einer Frage als Titel einer Zeile. Ohne Frage im Bestand kommt nur unter „Eigene Notizen“ vor:
     `markierteIds` und `gekonnteIds` lassen nur Fragen aus dem Pool durch. */
 function Fragentitel({ id, oeffneFrage }: { id: string; oeffneFrage: Oeffne }) {
-  const f = frageMitId(id);
+  const f = karteMitId(id);
   return (
     <>
       <Kennung id={id} oeffne={f ? oeffneFrage : undefined} className="text-[0.8125rem] text-muted-foreground" />
@@ -44,7 +44,7 @@ function Fragentitel({ id, oeffneFrage }: { id: string; oeffneFrage: Oeffne }) {
 }
 /** Anfang der Frage; ein Schnitt endet sichtbar mit „…“ (A3: vorher brach der Satz mitten im Wort ab). */
 const fragenanfang = (id: string): string => {
-  const text = frageMitId(id)?.frage ?? "";
+  const text = karteMitId(id)?.frage ?? "";
   return text.length > 160 ? `${text.slice(0, 160).trimEnd()}…` : text;
 };
 
@@ -158,7 +158,7 @@ function Notizen({ lernstand, oeffneFrage }: { lernstand: StandHaken; oeffneFrag
       <h2 className="text-[0.9375rem] font-semibold">Eigene Notizen ({ids.length})</h2>
       <ItemGroup className="gap-2">
         {ids.map((id) => {
-          const f = frageMitId(id);
+          const f = karteMitId(id);
           return (
             <Item key={id} asChild variant="outline" size="sm">
               <li>

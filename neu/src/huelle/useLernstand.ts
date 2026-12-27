@@ -24,6 +24,8 @@ export interface StandHaken {
   befund: Ladebefund;
   /** true, wenn der letzte Schreibversuch fehlgeschlagen ist (oder nicht geschrieben werden darf, E26). */
   speicherFehler: boolean;
+  /** Z2: Die abgelegte letzte Pruefung passte nicht mehr in den Speicher, alles andere ist gespeichert. */
+  ohnePruefung: boolean;
   /** Bucht eine beantwortete Frage. */
   /** Nimmt jede verbuchbare Aufgabe – auch Zufallsaufgaben, ohne Cast (Pruefbericht 26.09.). */
   buche: (frage: VerbuchbareFrage, korrekt: boolean, opt?: VerbuchOptionen) => void;
@@ -62,7 +64,7 @@ export function useLernstand(vorgabe?: QuelleMitDauer): StandHaken {
   const zeige = useCallback((id: string) => q.aendere((s) => merkeGezeigt(s, id)), [q]);
 
   return {
-    stand: z.stand, befund: z.befund, speicherFehler: z.speicherFehler,
+    stand: z.stand, befund: z.befund, speicherFehler: z.speicherFehler, ohnePruefung: z.ohnePruefung,
     buche, zeige, aendere,
     rolle: z.rolle, reparaturen: z.reparaturen, umgestellt: z.umgestellt, gesichert: z.gesichert,
     konflikte: z.konflikte, dauerhaft: z.dauerhaft, lauf: z.lauf, quelle: q,

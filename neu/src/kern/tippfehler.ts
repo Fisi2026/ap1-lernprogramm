@@ -20,19 +20,24 @@ const TEILWORT = 8;
 /** Vorsilben, deren Wechsel den Sinn dreht. „aufwendig“/„aufwaendig“ bleibt ein Tippfehler (gleiche Vorsilbe). */
 const VORSILBE = /^(?:auf|aus|ab|an|ein|ver|vor|zer|er|be|ge|ent|un|um|zu|in|im|ex|de|re|up|down|ueber|unter|hin|her|haupt|mikro|makro|intra|inter|intern|extern)/;
 
+/** Zahl der gleichen Buchstaben am Wortanfang. */
+function gleichVorn(a: string, b: string): number {
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  return i;
+}
+
 /** Zwei Nachbarbuchstaben vertauscht, sonst gleich („Verschlsüselung“). */
 export function istDreher(a: string, b: string): boolean {
   if (a.length !== b.length) return false;
-  let i = 0;
-  while (i < a.length && a[i] === b[i]) i++;
+  const i = gleichVorn(a, b);
   return i < a.length - 1 && a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2);
 }
 
 /** `kurz` ist `lang` ohne genau einen Buchstaben. */
 function fehltEiner(kurz: string, lang: string): boolean {
   if (kurz.length + 1 !== lang.length) return false;
-  let i = 0;
-  while (i < kurz.length && kurz[i] === lang[i]) i++;
+  const i = gleichVorn(kurz, lang);
   return kurz.slice(i) === lang.slice(i + 1);
 }
 
@@ -47,8 +52,7 @@ function umlautFehler(soll: string, ist: string): boolean {
 
 function einFalscher(a: string, b: string): boolean {
   if (a.length !== b.length) return false;
-  let i = 0;
-  while (i < a.length && a[i] === b[i]) i++;
+  const i = gleichVorn(a, b);
   return i < a.length && a.slice(i + 1) === b.slice(i + 1);
 }
 

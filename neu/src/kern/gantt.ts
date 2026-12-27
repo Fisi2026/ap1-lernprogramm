@@ -16,6 +16,7 @@ import type { Lernstand } from "./stand";
 import { jsonKopie } from "./kopie.ts";
 import { zaehleAntwort, zaehleHeute } from "./zaehlen.ts";
 import { ohneTage } from "./zahlen.ts";
+import { zaehleFelder, type Pruefung } from "./trainingsquote.ts";
 
 export interface GanttVorgang {
   id: string;
@@ -50,6 +51,7 @@ export function neueAufgabe(): GanttAufgabe {
 
 /** Welches Feld einer Zeile gemeint ist. */
 export type Feld = "start" | "ende";
+const GANTT_FELDER: readonly Feld[] = ["start", "ende"];
 
 /** Die Eingaben, nach Vorgangskennung und Feld. */
 export type Eingaben = Record<string, { start?: string; ende?: string }>;
@@ -64,26 +66,9 @@ export function istRichtig(v: GanttVorgang, feld: Feld, eingabe: string | undefi
   return normZahl(eingabe) === String(feld === "start" ? v.start : v.ende);
 }
 
-export interface Pruefung {
-  richtig: number;
-  gesamt: number;
-  /** Gerundete Prozent — die Zahl, an der das Verbuchen haengt. */
-  quote: number;
-  alleOk: boolean;
-}
-
 /** Zaehlt die richtigen Felder. Zwei je Vorgang, Start und Ende. */
 export function pruefe(daten: GanttDaten, eingaben: Eingaben): Pruefung {
-  let richtig = 0;
-  let gesamt = 0;
-  for (const v of daten.vorgaenge) {
-    for (const feld of ["start", "ende"] as Feld[]) {
-      gesamt++;
-      if (istRichtig(v, feld, eingaben[v.id]?.[feld])) richtig++;
-    }
-  }
-  const quote = gesamt ? Math.round((richtig / gesamt) * 100) : 0;
-  return { richtig, gesamt, quote, alleOk: gesamt > 0 && richtig === gesamt };
+  return zaehleFelder(daten.vorgaenge, GANTT_FELDER, (v, feld) => istRichtig(v, feld, eingaben[v.id]?.[feld]));
 }
 
 /** Ab hier zaehlt der Durchgang als richtig (alte App: `quote >= 80`). */

@@ -79,16 +79,16 @@ describe("Die Warnung steht in jedem Bereich", () => {
     expect(screen.getByRole("alert").textContent).toContain("nicht gespeichert");
   });
   it("Texte: nichts ohne Fehler, sonst je Fehler ein Kasten; „Original“ nur, wenn es gesichert ist", () => {
-    const { container, rerender } = render(<Speicherwarnung lernstand={{ speicherFehler: false, befund: "gelesen", gesichert: true }} />);
+    const { container, rerender } = render(<Speicherwarnung lernstand={{ ohnePruefung: false, speicherFehler: false, befund: "gelesen", gesichert: true }} />);
     expect(container.textContent).toBe("");
-    rerender(<Speicherwarnung lernstand={{ speicherFehler: true, befund: "gelesen", gesichert: false }} />);
+    rerender(<Speicherwarnung lernstand={{ ohnePruefung: false, speicherFehler: true, befund: "gelesen", gesichert: false }} />);
     expect(container.textContent).toContain("Was du jetzt übst, geht beim Schließen verloren.");
     expect(container.textContent).not.toContain("nicht lesbar");
-    rerender(<Speicherwarnung lernstand={{ speicherFehler: false, befund: "unlesbar", gesichert: false }} />);
+    rerender(<Speicherwarnung lernstand={{ ohnePruefung: false, speicherFehler: false, befund: "unlesbar", gesichert: false }} />);
     expect(container.textContent).toContain("die App hat mit einem leeren Stand begonnen");
     expect(container.textContent).not.toContain("nicht gespeichert");
     expect(container.textContent).not.toContain("Original");
-    rerender(<Speicherwarnung lernstand={{ speicherFehler: true, befund: "unlesbar", gesichert: true }} />);
+    rerender(<Speicherwarnung lernstand={{ ohnePruefung: false, speicherFehler: true, befund: "unlesbar", gesichert: true }} />);
     expect(screen.getAllByRole("alert")).toHaveLength(2);
     expect(container.textContent).toContain("Das Original liegt unter Einstellungen → Speicher.");
   });

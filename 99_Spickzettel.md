@@ -1,6 +1,6 @@
 # AP1-Spickzettel – Die wichtigsten Fakten, Formeln und Merksätze
 
-Kompakte Gesamtzusammenfassung aller Module. Prüfung: „Einrichten eines IT-gestützten Arbeitsplatzes", 90 Minuten, 4 ungebundene Aufgaben, 100 Punkte, 20 % der Gesamtprüfung. **Nicht in AP1:** SQL, ER-Modell und Normalformen, RAID, Netzwerktopologien, IDS/IPS und DMZ, Struktogramm/PAP, WiSo als eigener Bereich. Was hier trotzdem kurz dazu steht, findest du unten unter „Nur AP2“.
+Kompakte Gesamtzusammenfassung aller Module. Prüfung: „Einrichten eines IT-gestützten Arbeitsplatzes", 90 Minuten, 4 ungebundene Aufgaben, 100 Punkte, 20 % der Gesamtprüfung. **Nicht in AP1:** SQL und Normalformen, RAID, Netzwerktopologien, IDS/IPS und DMZ, Struktogramm/PAP, WiSo als eigener Bereich. Was hier trotzdem kurz dazu steht, findest du unten unter „Nur AP2“.
 
 ---
 
@@ -141,6 +141,8 @@ DNS/HTTP/SSH = Schicht 7, TCP/UDP = 4, IP/Router = 3, Switch/MAC = 2.
 
 **UML:** Use-Case (Akteure + Anwendungsfälle; «include» = immer, «extend» = optional), Klassendiagramm (Attribute/Methoden, Multiplizitäten 1, *, 0..1), Aktivitätsdiagramm (Ablauf, Raute = Entscheidung).
 
+**ER-Modell:** Entität (Rechteck), Attribut (Oval), Beziehung (Raute). Primärschlüssel = eindeutig, nie leer, wird unterstrichen. Fremdschlüssel = zeigt auf den Primärschlüssel einer anderen Tabelle, bei 1:n steht er auf der n-Seite. **m:n immer über eine Zwischentabelle auflösen.** Beispiel Kunde und Bestellung (1:n): Das n steht bei der Bestellung; bei Min-Max steht (0,n) beim Kunden und (1,1) bei der Bestellung.
+
 **Schreibtischtest:** Tabelle mit einer Spalte je Variable, Zeile für Zeile den Code durchgehen.
 
 ---
@@ -236,8 +238,6 @@ Auch TOM: **Pseudonymisierung** (Art. 32). **DSGVO ↔ BDSG:** BDSG ergänzt die
 ## Nur AP2 (in der AP1 nicht gefragt)
 
 **Managementtechniken:** **MbO** (Führung über vereinbarte Ziele) · **MbE** (Eingriff nur bei Abweichung) · **MbD** (Aufgabe, Kompetenz *und* Verantwortung delegieren).
-
-**ER-Modell:** Entität (Rechteck), Attribut (Oval), Beziehung (Raute); Kardinalitäten 1:1, 1:n, m:n — **m:n immer über Zwischentabelle auflösen.**
 
 **Angebot rechtlich:** Das **Angebot** ist ein **Antrag** im Sinne des BGB, wenn es an eine bestimmte Person gerichtet, zugegangen und vollständig ist – der Vertrag entsteht erst durch **Antrag und Annahme**.
 **Bindefristen:** unter Anwesenden sofort · per Brief etwa eine Woche · bei gesetzter Frist bis zum Fristablauf.

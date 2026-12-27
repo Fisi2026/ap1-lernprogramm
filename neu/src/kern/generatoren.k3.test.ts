@@ -5,7 +5,7 @@
    Loesungsweg, Felder, und die eigene Musterloesung wird als richtig bewertet.
    ============================================================================ */
 import { describe, it, expect } from "vitest";
-import { GENERATOREN, K3_ARTEN, NETZTEIL_GROESSEN, genDhcpBereich, genNetzteil, genRaidK3, genUsv } from "./generatoren.ts";
+import { GENERATOREN, K3_ARTEN, NETZTEIL_GROESSEN, genDhcpBereich, genNetzteil, genSubnetting, genRaidK3, genUsv } from "./generatoren.ts";
 import { aufgabeDerArt, alleRichtig, felder, arten } from "./generator";
 import { leererStand } from "./stand";
 
@@ -66,6 +66,9 @@ describe("Rechnung unabhaengig nachgerechnet", () => {
       const a = genUsv(seed(s));
       const geraete = [...a.frage!.matchAll(/(\d+) W/g)].map((m) => Number(m[1]));
       const reserve = Number(/mit (\d+) %/.exec(a.frage!)![1]);
+      // N4 (Nutzer-Entscheid 26.12.2026): wie beim Netzteil bezieht sich die Reserve ausdruecklich auf die Summe.
+      expect(a.frage).toContain(`Geplant wird mit ${reserve} % Reserve auf die Summe, der Leistungsfaktor`);
+      expect(a.weg![1]).toMatch(/^Reserve auf die Summe: /);
       const pf = Number(/ist (0,\d)/.exec(a.frage!)![1]!.replace(",", "."));
       const p = geraete.reduce((x, y) => x + y, 0) * (100 + reserve) / 100;
       expect(Number(a.antwort2![0]![0])).toBe(p);
@@ -93,6 +96,20 @@ describe("Rechnung unabhaengig nachgerechnet", () => {
     expect(split).toBeGreaterThan(SAMEN / 4);
     expect(split).toBeLessThan(SAMEN * 3 / 4);
   });
+  it("S6: die Hostzahlen enthalten die vier Fallen (Netz- und Broadcastadresse vergessen), der Wortlaut ist eindeutig", () => {
+    const gesehen = new Map<number, string[]>();
+    for (let s = 1; s <= 3000; s++) {
+      const a = genSubnetting(seed(s)), m = /mindestens (\d+) Hosts/.exec(a.frage!);
+      if (!m) continue;
+      gesehen.set(Number(m[1]), a.antwort2!.map((x) => x[0]!));
+      expect(a.frage).toContain("ergibt das kleinste passende Subnetz?");
+    }
+    expect([...gesehen.keys()].toSorted((a, b) => a - b)).toEqual([10, 14, 15, 20, 25, 30, 31, 50, 60, 63, 100, 120, 127]);
+    expect([15, 31, 63, 127].map((h) => gesehen.get(h))).toEqual([
+      ["255.255.255.224", "30"], ["255.255.255.192", "62"], ["255.255.255.128", "126"], ["255.255.255.0", "254"],
+    ]);
+    expect(genNetzteil(seed(1)).frage).toMatch(/\(2\) Welches ist das kleinste ausreichende Netzteil \(W\)\?$/);
+  });
   it("netzteil: Summe × (1 + Reserve), kleinstes lieferbares Netzteil darueber", () => {
     for (let s = 1; s <= SAMEN; s++) {
       const a = genNetzteil(seed(s));
@@ -102,6 +119,9 @@ describe("Rechnung unabhaengig nachgerechnet", () => {
       const p = watt.reduce((x, y) => x + y, 0) * (100 + reserve) / 100;
       const g = NETZTEIL_GROESSEN.find((x) => x >= p)!;
       expect(a.antwort2!.map((x) => Number(x[0])), a.frage).toEqual([p, g]);
+      // N3 (Nutzer-Entscheid 26.12.2026): die Reserve bezieht sich ausdruecklich auf die Summe, nicht auf die Netzteilleistung.
+      expect(a.frage).toContain(`Geplant wird mit ${reserve} % Reserve auf die Summe; lieferbar`);
+      expect(a.weg![1]).toMatch(/^Reserve auf die Summe: /);
     }
   });
 });

@@ -40,7 +40,7 @@ describe("Seitlich rollender Kasten", () => {
 });
 
 it("Statistik: jeder Balken hat einen Namen", () => {
-  const statistik = Object.fromEntries(Object.keys(THEMA_GEBIET).map((k) => [`T:${k.replace("|", ":")}`, { richtig: 7, gesamt: 10 }]));
+  const statistik = Object.fromEntries(Object.keys(THEMA_GEBIET).map((k) => [`T:${k.replaceAll("|", ":")}`, { richtig: 7, gesamt: 10 }]));
   render(<Statistik stand={{ ...leererStand(), statistik }} />);
   const balken = screen.queryAllByRole("progressbar");
   expect(balken.length).toBeGreaterThan(0);

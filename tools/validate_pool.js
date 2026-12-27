@@ -25,6 +25,28 @@ const auswahlPruefen = (/** @type {any} */ id, /** @type {any} */ f) => [f, f.sc
     melde(id, "distraktorErklaerungen passen nicht zur Lösung (leer genau bei der richtigen Antwort)");
 });
 
+/* 0) Ordnung der Dateien (26.12.2026, docs/plaene/PLAN_POOL_ORDNUNG.md): je Modul genau eine Datei, IDs aufsteigend, Form wie apply_batch.py
+   (Einzug 2, Umlaute im Klartext, Schluss-Zeilenende). Nur so ergibt ein Schreiben mit Werkzeug allein die Zeilen der geaenderten Frage.
+   Python schreibt ganze Kommazahlen als „360.0“, JavaScript als „360“: beides gilt. */
+const ordnung = (/** @type {string} */ name, /** @type {string} */ text) => {
+  const l = /** @type {any[]} */ (JSON.parse(text)), aus = [];
+  const modul = (/^pool_(m0[1-8])\.json$/.exec(name) || [])[1];
+  if (!modul && name !== "pool_faelle.json") aus.push("unbekannte Fragendatei (erlaubt: pool_m01 bis pool_m08, pool_faelle)");
+  const fremd = l.find(f => modul && f.modul !== modul.toUpperCase());
+  if (fremd) aus.push(fremd.id + " gehört in die Datei seines Moduls");
+  const vor = l.find((f, i) => i && l[i - 1].id >= f.id);
+  if (vor) aus.push(vor.id + " steht nicht an der sortierten Stelle");
+  if (text.replace(/^(\s*(?:"[^"]*": )?-?\d+)\.0(,?)$/gm, "$1$2") !== JSON.stringify(l, null, 2) + "\n") aus.push("Form weicht ab (json.dump mit ensure_ascii=False, indent=2, Zeilenende am Schluss)");
+  return aus;
+};
+const form = (/** @type {any[]} */ ...l) => JSON.stringify(l, null, 2) + "\n", q1 = { id: "M01-001", modul: "M01", wert: 5 }, q2 = { id: "M01-002", modul: "M01" };
+// Gegenprobe im selben Lauf: zweimal in Ordnung, fünfmal je ein Verstoß.
+const probe = [["pool_m01.json", form(q1, q2)], ["pool_m01.json", form(q1, q2).replace("5", "5.0")], ["pool_m01.json", form(q2, q1)], ["pool_m02.json", form(q1)],
+  ["pool_m_neu.json", form(q1)], ["pool_m01.json", JSON.stringify([q1], null, 1) + "\n"], ["pool_m01.json", form(q1).trimEnd()]].map(([n, t]) => ordnung(n, t).length).join("");
+if (probe !== "0011111") melde("Ordnung", "Gegenprobe rot: " + probe);
+const ORT = path.join(__dirname, "..", "pool");
+for (const n of fs.readdirSync(ORT).filter(x => /^pool_.*\.json$/.test(x))) ordnung(n, fs.readFileSync(path.join(ORT, n), "utf8")).forEach(t => melde("pool/" + n, t));
+
 // 1) Schema/Grade-Struktur je Typ (Quelle der Wahrheit)
 const v = L.validateFragen(F);
 v.fehler.forEach(/** @param {any} e */ e => melde(e.id, e.meldung));

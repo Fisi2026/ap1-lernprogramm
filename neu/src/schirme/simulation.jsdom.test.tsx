@@ -10,11 +10,13 @@
       danach im Lernstand steht.
    ============================================================================ */
 import { describe, it, expect, beforeEach, vi } from "vitest";
-import { render, screen, cleanup, within } from "@testing-library/react";
+import { fireEvent, render, screen, cleanup, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "@/App";
 import { LS_SCHLUESSEL } from "@/kern/stand";
 import { FRAGEN } from "@/daten/laden";
+import { merkeLauf } from "@/kern/simmerker";
+import type { Lauf } from "@/kern/simablauf";
 import { uhrzeit } from "./uhrzeit";
 /* E1: Neuladen auf #ueben übt weiter – der 2-h-Timer selbst (Stand-Feld `auswahlZeit`) steht in einstieg.jsdom.test.tsx. */
 vi.mock("@/kern/einstieg", async (orig) => ({ ...(await orig<typeof import("@/kern/einstieg")>()), weiterUeben: () => true }));
@@ -39,6 +41,13 @@ async function starte(nutzer: ReturnType<typeof userEvent.setup>) {
 }
 /* EF1 (24.12.2026): der Name nennt jetzt auch den Zustand („Frage 3, beantwortet“). */
 const navKnoepfe = () => screen.getAllByRole("button", { name: /^Frage \d+(,|$)/ });
+
+/** Keine Rückseite der App: weder ihr Block noch seine Überschrift noch der Satz, der auf sie verweist. Das Wort allein genügt nicht, Fragen dürfen es enthalten. */
+function ohneRueckseite() {
+  expect(document.querySelector('[data-teil="rueckseite"]')).toBeNull();
+  expect([...document.querySelectorAll("b")].filter((b) => b.textContent?.trim() === "Rückseite")).toEqual([]);
+  expect(screen.queryByText(/mit der Rückseite|Erscheint nach dem Prüfen/)).toBeNull();
+}
 
 describe("Der Startbildschirm", () => {
   it("zeigt die vier Aufgaben mit Punkten, die sich auf 100 summieren", async () => {
@@ -82,7 +91,7 @@ describe("Der Startbildschirm", () => {
     await zurSimulation(nutzer);
     const verlauf = screen.getByLabelText("Verlauf der Ergebnisse");
     expect(within(verlauf).getByText("62")).toBeTruthy();
-    expect(screen.getByText(/2026-09-15: 62 % \(Note 3\)/)).toBeTruthy();
+    expect(screen.getByText(/15.09.2026: 62 % \(Note 3\)/)).toBeTruthy();
   });
 });
 
@@ -143,9 +152,21 @@ describe("Der Lauf", () => {
 
     expect(screen.queryByText("Richtig.")).toBeNull();
     expect(screen.queryByText("Nicht richtig.")).toBeNull();
-    expect(screen.queryByText(/Rückseite/)).toBeNull();
+    ohneRueckseite();
     expect(screen.queryByRole("button", { name: "Lösung prüfen" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Aufgeben" })).toBeNull();
+  });
+
+  /* K3 (27.12.2026): Die beiden Fragen enthalten „Rückseite“ selbst; standen sie vorn, war der Test darüber rot, obwohl nichts verraten war. */
+  it.each(["M02-962", "M03-128"])("%s nennt „Rückseite“ im Fragetext, verraten ist damit nichts", (id) => {
+    const f = FRAGEN.find((x) => x.id === id)!;
+    expect(JSON.stringify(f)).toContain("Rückseite");
+    merkeLauf({ fragen: [f] as Lauf["fragen"], antworten: {}, markiert: {}, idx: 0, dauerMin: 20, startTs: Date.now(), punkte: [100] });
+    history.replaceState(null, "", "#sim");
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "Weitermachen" }));
+    expect(document.body.textContent).toContain("Rückseite");
+    ohneRueckseite();
   });
 
   it("springt über die Navigation und merkt sich Markierungen", async () => {
@@ -224,7 +245,7 @@ describe("Die Abgabe und die Auswertung", () => {
     expect(screen.getByText("Nicht bestanden")).toBeTruthy();
     expect(screen.getByText(/Ergebnis je Aufgabe/)).toBeTruthy();
     expect(screen.getByText(/Alle Fragen im Überblick/)).toBeTruthy();
-    expect(screen.queryAllByText("nicht beantwortet").length + screen.queryAllByText("offen – bewerten").length).toBe(anzahl);
+    expect(screen.queryAllByText("nicht beantwortet, 0 Punkte").length).toBe(anzahl);
   });
 
   it("schreibt Historie und Fehler-Deck in den Lernstand", async () => {

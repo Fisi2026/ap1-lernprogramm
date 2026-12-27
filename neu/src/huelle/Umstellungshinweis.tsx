@@ -2,15 +2,17 @@
    bestehenden Stand umgestellt hat (Prüfungsteil „Beide“ -> „Nur AP1“, Prüfungsdatum belegt).
    Keine Reparatur und keine Sicherung. Das Feld steht nur im Speicher dieses Tabs: nach „Verstanden“ oder dem
    ersten Schreiben (Fassung 4 liegt dann auf der Platte) kommt der Hinweis nicht wieder.
-   Fester Platz unten links, fängt keine Klicks ausser auf der Karte (wie `Updatehinweis`). */
+   Fester Platz unten links, fängt keine Klicks ausser auf der Karte (wie `Updatehinweis`).
+   K4: wie dort nichts während einer Simulation oder Tagesserie – bei 1280 × 900 lag die Karte über „Weiter“. */
 import { UntererRand } from "@/huelle/UntererRand";
 import { useState } from "react"
+import type { Lauf } from "@/kern/lernstandort"
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 
-export function Umstellungshinweis({ saetze }: { saetze: string[] }) {
+export function Umstellungshinweis({ saetze, lauf }: { saetze: string[]; lauf: Lauf | null }) {
   const [weg, setWeg] = useState(false)
-  if (saetze.length === 0 || weg) return null
+  if (saetze.length === 0 || lauf !== null || weg) return null
   return (
     <UntererRand name="Umgestellt" ebene="z-30">
       <Alert className="pointer-events-auto mr-auto max-w-xl shadow-lg max-sm:has-data-[slot=alert-action]:pr-2.5 sm:has-data-[slot=alert-action]:pr-36">

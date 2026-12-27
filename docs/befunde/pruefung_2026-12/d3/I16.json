@@ -1,0 +1,1144 @@
+{
+ "M03-128": {
+  "blind": "Anschluss DisplayPort OUT an Monitor 1",
+  "stimmt": true,
+  "antworten": [],
+  "grund": ""
+ },
+ "M03-129": {
+  "blind": "(a) 2560*1440*24*60 = 5,31 Gbit/s; (b) 5,31*1,1 = 5,84 Gbit/s; (c) 17,28 - 2*5,84 = 5,60 Gbit/s",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "a) 2560*1440*24*60/1000000000 = 5,31 Gbit/s",
+       "b) 5,31*1,1 = 5,84 Gbit/s",
+       "c) 17,28 - 2*5,84 = 5,60 Gbit/s"
+      ],
+      "ergebnis": "5,60 Gbit/s"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "a) 3.686.400 Pixel * 24 Bit = 88.473.600 Bit je Bild; * 60 = 5.308.416.000 Bit/s = 5,31 Gbit/s; b) 5,308416 + 0,5308416 = 5,84 Gbit/s; c) 17,28 - 5,8392576 - 5,8392576 = 5,60 Gbit/s"
+      ],
+      "ergebnis": "5,6 Gbit/s"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Bedarf je Monitor (b): 2560 x 1440 x 24 x 60 x 1,1 = 5839257600 bit/s = 5,84 Gbit/s",
+       "davon Bilddaten (a): 5839257600 / 1,1 = 5,31 Gbit/s",
+       "frei (c): 17,28 - 11,68 = 5,60 Gbit/s"
+      ],
+      "ergebnis": "5,60 Gbit/s"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "a) 2560*1440*24*60 = 5,31 Gbit/s",
+       "b) 5,31*1,1 = 5,84 Gbit/s",
+       "c) 17,28 - 5,84 = 11,44 Gbit/s"
+      ],
+      "ergebnis": "11,44 Gbit/s"
+     }
+    },
+    "punkte": 0.6
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "a) 2560*1440*24*60 = 5,31 Gbit/s",
+       "b) 5,31 Gbit/s",
+       "c) 17,28 - 2*5,31 = 6,66 Gbit/s"
+      ],
+      "ergebnis": "6,66 Gbit/s"
+     }
+    },
+    "punkte": 0.8
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "2.560 × 1.440 × 24 Bit × 60 1/s = 5.308.416.000 Bit/s = 5,31 Gbit/s",
+       "5,31 Gbit/s × 1,1 = 5,84 Gbit/s",
+       "17,28 Gbit/s − 2 × 5,84 Gbit/s = 5,60 Gbit/s"
+      ],
+      "ergebnis": "5,60 Gbit/s"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "a) 3.686.400 px * 24 bit/px * 60 Hz = 5,308416 Gbit/s ≈ 5,31 Gbit/s",
+       "b) 5,308416 Gbit/s * 110 % = 5,8392576 Gbit/s ≈ 5,84 Gbit/s",
+       "c) 17,28 Gbit/s - 11,6785152 Gbit/s = 5,6014848 Gbit/s ≈ 5,60 Gbit/s"
+      ],
+      "ergebnis": "5,6 Gbit/s"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Bilddaten: 2560*1440*24*60/1000000000 = 5,31 Gbit/s",
+       "mit Steuersignalen: 5,31 + 0,531 = 5,84 Gbit/s",
+       "frei: 17,28 - 5,84 - 5,84 = 5,6 Gbit/s"
+      ],
+      "ergebnis": "5,6"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "(a) 88.473.600 Bit je Bild · 60 Bilder/s ≈ 5,31 Gbit/s",
+       "(b) 5,31 Gbit/s + 10 % ≈ 5,84 Gbit/s",
+       "(c) Belegt: 2 · 5,84 Gbit/s = 11,68 Gbit/s; frei: 17,28 Gbit/s − 11,68 Gbit/s = 5,60 Gbit/s"
+      ],
+      "ergebnis": "5.60 Gbit/s"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "2.560 × 1.440 × 24 × 60 = 5,31 Gbit/s",
+       "5,31 Gbit/s × 1,1 = 5,84 Gbit/s",
+       "17,28 Gbit/s − 5,84 Gbit/s = 11,44 Gbit/s"
+      ],
+      "ergebnis": "11,44 Gbit/s"
+     }
+    },
+    "punkte": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "2.560 × 1.440 × 24 × 60 = 5,31 Gbit/s",
+       "Steuersignale je Monitor: 5,31 Gbit/s",
+       "17,28 Gbit/s − 2 × 5,31 Gbit/s = 6,66 Gbit/s"
+      ],
+      "ergebnis": "6,66 Gbit/s"
+     }
+    },
+    "punkte": 0.8
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "2.560 × 1.440 × 24 × 60 / 1.073.741.824 = 4,94 Gbit/s",
+       "4,94 Gbit/s × 1,1 = 5,44 Gbit/s",
+       "17,28 Gbit/s − 2 × 5,44 Gbit/s = 6,40 Gbit/s"
+      ],
+      "ergebnis": "6,40 Gbit/s"
+     }
+    },
+    "punkte": 0.6
+   }
+  ],
+  "grund": "Wer die 10 % vergisst oder nur einen Monitor abzieht, verliert nur diesen Schritt; Folgefehler zählen einmal (Entscheid Nr. 3)."
+ },
+ "M03-130": {
+  "blind": "(1) Weniger Kabel am Notebook/Schreibtisch, nur ein Stecker; (2) Monitore teilen sich die Datenrate; fällt Monitor 1 oder das Kabel aus, bleibt auch Monitor 2 dunkel; (3) DisplayPort-Ausgang mit MST-Durchschleifen; (4) DisplayPort-Ausgang, der MST (mehrere Bildschirme über einen Anschluss) unterstützt",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "(1) Am Notebook steckt nur ein Videokabel, der Kabelsalat auf dem Tisch ist geringer. (2) Beide Bildschirme teilen sich die Bandbreite eines Ausgangs, bei hoher Auflösung sinkt ggf. die Bildwiederholrate. (3) Der erste Monitor braucht einen DisplayPort-Ausgang und MST. (4) Die Grafikeinheit des Notebooks muss Multi-Stream Transport unterstützen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Man muss beim Hinsetzen nur einen Stecker ans Notebook machen. (2) Wenn beim ersten Bildschirm was kaputt geht oder er ausgeschaltet ohne Strom ist, bleibt der zweite auch schwarz. (3) Er muss eine Buchse haben, wo das Bild wieder rausgeht und zum nächsten weitergereicht wird. (4) Das Notebook muss aus seinem einen Anschluss zwei verschiedene Bilder schicken können.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) kein Dock nötig, spart Kosten (2) Fehlersuche schwieriger, Reihenfolge der Kette muss stimmen; Ausfall Monitor 1 = beide weg (3) DP-Out, MST-fähig (4) DP-Anschluss (auch USB-C mit DP Alt Mode) mit MST",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "(1) Weniger Kabel zum Notebook. (2) Ist der erste Monitor defekt, fällt auch der zweite aus. (3) Der Monitor muss einen DisplayPort-Eingang haben. (4) Das Notebook braucht einen DisplayPort.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Jeder Monitor bekommt die volle eigene Datenrate. (2) Man braucht mehr Kabel bis zum Notebook. (3) Das Notebook muss MST können. (4) Der erste Monitor muss einen DisplayPort-Ausgang haben.",
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Durch das Hintereinanderschalten verdoppelt sich die Bandbreite. (2) Beide Monitore zeigen zwangsläufig immer dasselbe Bild. (3) Der erste Monitor braucht einen HDMI-Eingang. (4) Das Notebook braucht zwei Grafikkarten.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "(1) MST sorgt dafür, dass jeder Bildschirm getrennt am Notebook hängt. (2) Daisy Chaining verschlüsselt das Signal und erhöht die Latenz stark. (3) Der erste Monitor braucht einen USB-A-Port für DisplayPort OUT. (4) Das Notebook muss Power Delivery unterstützen, damit MST funktioniert.",
+    "punkte": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Am Notebook wird nur ein Anschluss belegt und es muss nur ein Videokabel zum Gerät geführt werden. (2) Alle Displays teilen sich die Bandbreite des einen Links, wodurch Auflösung oder Bildwiederholrate begrenzt sein können. (3) Der erste Monitor benötigt einen DisplayPort-Ausgang und muss Multi-Stream Transport beherrschen. (4) Die Grafikeinheit und der Port des Notebooks müssen DisplayPort 1.2 mit MST unterstützen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Auf dem Schreibtisch liegt weniger Kabelsalat. (2) Wenn der vordere Bildschirm kaputtgeht, bleibt der hintere auch schwarz. (3) Der erste Bildschirm braucht eine zweite Buchse, aus der das Bild wieder rauskommt, und muss das Weiterreichen können. (4) Der Laptop muss zwei verschiedene Bilder über seine eine Buchse schicken können.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Vorteil ist, dass man beim Andocken nur einen Stecker ziehen oder stecken muss. (2) Nachteil: Die Fehlersuche wird schwieriger, weil man bei schwarzem zweiten Bild Kette, beide Kabel und Monitoreinstellungen prüfen muss. (3) Monitor eins muss einen DP-Out haben und MST im Menü aktiviert sein. (4) Das Notebook muss einen USB-C-Anschluss mit DisplayPort Alternate Mode und MST-Unterstützung besitzen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Was die Lösung am Arbeitsplatz angenehm macht, ist im Grunde die Tatsache, dass man nicht für jeden der beiden Bildschirme ein eigenes Kabel bis zum Rechner ziehen muss, was Platz spart. (2) Ungünstig ist im laufenden Betrieb allerdings, dass der zweite Schirm davon abhängig ist, dass der erste eingeschaltet und mit Strom versorgt ist. (3) Der vordere Monitor sollte dafür in der Lage sein, das Signal weiterzuleiten, also über einen DisplayPort-Ausgang verfügen. (4) Beim Notebook wiederum ist es erforderlich, dass sein Anschluss Multi-Stream Transport unterstützt.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) nur 1 Kabel zum Notebook (2) begrenzte Datenrate für beide Schirme zusammen (3) DP-Ausgang mit MST (4) MST-fähiger DP-Anschluss",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Jeder Monitor bekommt eine eigene volle Bandbreite, dadurch verdoppelt sich die Datenrate. (2) Die Monitore können nur noch dasselbe Bild gespiegelt anzeigen. (3) Der erste Monitor muss nur einen HDMI-Eingang mit HDCP besitzen. (4) Das Notebook muss zwei DisplayPort-Ausgänge haben.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Die Monitore benötigen durch Daisy Chaining kein eigenes Netzteil mehr. (2) Jeder Monitor braucht eine eigene IP-Adresse, die der Administrator pflegen muss. (3) Der erste Monitor braucht einen VGA-Ausgang mit SST. (4) Das Notebook muss Power over Ethernet unterstützen.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "(1) MST erhöht die Bildwiederholrate beider Displays. (2) Das Notebook muss bei jedem Start die Treiber der Monitore neu flashen. (3) Der erste Monitor muss einen Touchscreen mit USB-A-Hub haben. (4) Das Notebook braucht eine zweite dedizierte Grafikkarte mit VGA-Buchse.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Durch die Reihenschaltung sinkt der Stromverbrauch der Panels auf die Hälfte. (2) Das DisplayPort-Signal wird im zweiten Monitor analog und damit unscharf. (3) Der erste Monitor muss einen LINE-OUT-Anschluss für das Videosignal haben. (4) Das Notebook muss im BIOS auf RAID-Modus gestellt sein.",
+    "punkte": 0.25
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Am Notebook muss nur ein Videokabel eingesteckt werden, dadurch weniger Kabel auf dem Tisch. (2) Beide Bildschirme teilen sich die Bandbreite des einen DisplayPort-Links, was Auflösung oder Bildwiederholrate begrenzen kann. (3) Der erste Monitor braucht einen DisplayPort-Ausgang und muss MST unterstützen. (4) Der Grafikausgang des Notebooks muss DisplayPort mit Multi-Stream Transport können.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Man steckt nur ein Kabel an den Laptop und es liegt nicht so viel Kabelsalat herum. (2) Wenn der erste Bildschirm aus oder kaputt ist, bekommt der zweite auch kein Bild mehr. (3) Er braucht eine Buchse, wo das Signal wieder rausgeht an den zweiten, und muss das Weiterreichen beherrschen. (4) Das Notebook muss über seinen Anschluss zwei verschiedene Bilder gleichzeitig schicken können (MST).",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Ein Kabel zum Notebook (2) Ausfall Monitor 1 -> Monitor 2 dunkel (3) DP-Out + MST (4) DP 1.2 oder höher mit MST",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Beim Abdocken muss der Mitarbeiter nur einen Stecker ziehen, das geht schneller. (2) Die Fehlersuche ist aufwendiger, weil man nicht sofort weiß, ob Monitor 1, das Verbindungskabel oder die MST-Einstellung schuld ist. (3) Im Bildschirmmenü muss sich MST einschalten lassen und ein DisplayPort-Ausgang vorhanden sein. (4) Grafikchip und Betriebssystem müssen MST unterstützen; macOS tut das zum Beispiel nicht für erweiterte Desktops.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Auch ohne Dockingstation kann man zwei externe Bildschirme betreiben, das spart Anschaffungskosten. (2) Nach dem Ruhezustand werden die Monitore manchmal vertauscht oder nicht erkannt, die Fenster müssen neu sortiert werden. (3) DisplayPort-Ein- und Ausgang mit MST-Hub-Funktion. (4) Ein USB-C-Anschluss mit DisplayPort Alternate Mode und MST-fähiger Grafik.",
+    "punkte": 0.75
+   },
+   {
+    "art": "halb",
+    "a": "(1) Weniger Kabel am Notebook. (2) Die Bandbreite wird aufgeteilt. (3) Er muss DisplayPort haben. (4) Es muss auch DisplayPort haben.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Weniger Kabel. (2) Beide Monitore zeigen immer nur das gleiche Bild, weil ein Anschluss nur ein Signal liefert. (3) Er braucht einen zweiten HDMI-Eingang. (4) Das Notebook braucht zwei Grafikkarten.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Höhere Bandbreite durch Daisy Chaining. (2) Erhöhte Latenz durch die IP-Adressvergabe an jeden Monitor. (3) Der Monitor muss SST im Downstream terminieren. (4) Das Notebook muss Power over Ethernet unterstützen.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Jeder Monitor hat seine eigene volle Bandbreite. (2) Wenn der zweite Monitor ausfällt, geht auch der erste aus. (3) Das Notebook muss hinten einen DisplayPort-Ausgang haben. (4) Der Monitor muss MST aktivieren können.",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Weniger Kabelsalat, weil vom Notebook nur ein Kabel zum ersten Monitor geht. (2) Fällt der erste Monitor aus oder wird abgesteckt, bleibt auch der zweite schwarz. (3) Einen DisplayPort-Ausgang (DP Out). (4) Der Anschluss muss DisplayPort mit MST (Multi-Stream Transport) unterstützen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Am Notebook wird nur ein Anschluss belegt, trotzdem hat man zwei Bildschirme. (2) Beide Monitore teilen sich die Bandbreite des einen Anschlusses, bei hoher Auflösung geht dann eventuell nur noch eine niedrigere Bildwiederholrate. (3) Einen zweiten DisplayPort als Ausgang zum Weiterschleifen. (4) Die Grafikkarte muss MST können.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Beim An- und Abdocken muss man nur einen Stecker ziehen. (2) Die Reihenfolge der Verkabelung und die Einstellungen (MST am Monitor) sind fehleranfälliger, die Fehlersuche dauert länger. (3) DisplayPort Out. (4) Der USB-C-Anschluss muss den DisplayPort Alt Mode beherrschen und MST unterstützen.",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Es wird keine Dockingstation oder Splitterbox gebraucht, das spart Platz auf dem Tisch. (2) Der erste Monitor muss eingeschaltet bzw. am Strom sein, sonst bekommt der zweite kein Signal. (3) Einen Displayport-Ausgang. (4) Das Betriebssystem und der Grafikchip müssen Multi-Stream Transport unterstützen, macOS kann damit z. B. nicht erweitern.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Kürzere Kabelwege, der zweite Monitor wird einfach an den ersten daneben angeschlossen. (2) Die maximale Auflösung pro Bildschirm kann sinken, weil sich die zwei die Datenrate teilen. (3) DP-Ausgang. (4) Die Grafikeinheit muss genug Leistung bzw. DisplayPort-Bandbreite (ab DP 1.2) für beide Bildschirme liefern.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Nur ein Kabel zum Notebook. (2) Beide Monitore zeigen immer nur das gleiche Bild. (3) Einen HDMI-Ausgang. (4) Das Notebook braucht zwei Grafikkarten.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Der zweite Monitor braucht kein Stromkabel. (2) Das Bild am zweiten Monitor ist analog und deshalb unscharf. (3) Einen zweiten DisplayPort-Eingang. (4) Einen VGA-Anschluss.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Die Monitore bekommen mehr Bandbreite. (2) Man kann nur noch spiegeln. (3) Einen USB-A-Anschluss für die Maus. (4) Das Notebook muss zwei Videoausgänge haben.",
+    "punkte": 0.25
+   }
+  ],
+  "grund": "Vertauschte Teile (Bedingung des Monitors beim Notebook) erkennt die Stichwortbewertung nicht, höchstens 0,75; der Lerner entscheidet je Punkt.",
+  "fragetext": 0
+ },
+ "M04-135": {
+  "blind": "/25",
+  "stimmt": true,
+  "antworten": [],
+  "grund": "",
+  "optionen": [
+   "/25 ist richtig: ein geliehenes Bit ergibt genau zwei Subnetze mit je 128 Adressen.",
+   "/12 ist ein viel größeres Netz als /24, damit lässt sich nichts teilen.",
+   "/23 fasst zwei /24-Netze zusammen, das ist die Gegenrichtung.",
+   "/26 ergibt vier Subnetze mit je 64 Adressen, verlangt sind zwei."
+  ]
+ },
+ "M04-136": {
+  "blind": "192.168.70.200",
+  "stimmt": true,
+  "antworten": [],
+  "grund": "",
+  "optionen": [
+   "192.168.70.200 ist richtig: Alle drei Netz-Oktette stimmen, der Hostanteil ist frei.",
+   "192.168.71.25 liegt im Netz 192.168.71.0, das dritte Oktett weicht ab.",
+   "192.168.7.25 sieht ähnlich aus, 7 ist aber nicht 70.",
+   "192.170.70.25 weicht im zweiten Oktett ab und ist nicht einmal eine private Adresse."
+  ]
+ },
+ "M04-137": {
+  "blind": "Entitäten Abteilung (PK AbteilungsNr), Mitarbeiter (PK PersonalNr), Notebook (PK InventarNr); Abteilung 1 - gehört zu - n Mitarbeiter; Mitarbeiter 1 - nutzt - 1 Notebook",
+  "stimmt": true,
+  "antworten": [],
+  "grund": ""
+ },
+ "M04-138": {
+  "blind": "Beziehung 'benötigt' (gezeichnet 1:n, richtig m:n)",
+  "stimmt": true,
+  "antworten": [],
+  "grund": ""
+ },
+ "M04-139": {
+  "blind": "Lagerplatz-Scheinwerfer 1:n; Veranstaltung-Helfer m:n; Auftrag-Kunde n:1; Fahrzeug-Fahrtenbuch 1:1; Teilrechnung-Auftrag n:1",
+  "stimmt": true,
+  "antworten": [],
+  "grund": ""
+ },
+ "M04-140": {
+  "blind": "(1) Punktzahl hängt von Mitarbeiter und Schulung ab; bei Schulung gäbe es nur eine Punktzahl für alle Teilnehmer. (2) Beim Mitarbeiter gäbe es nur eine Punktzahl für alle Schulungen. (3) Attribut der m:n-Beziehung 'besucht' zwischen Mitarbeiter und Schulung",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "(1) Eine Schulung hat viele Teilnehmer mit unterschiedlichen Ergebnissen, als Attribut der Schulung könnte nur ein Wert gespeichert werden. (2) Ein Mitarbeiter besucht mehrere Schulungen und hat je Test ein anderes Ergebnis. (3) Punktzahl gehört als Beziehungsattribut an die m:n-Beziehung „besucht“.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Sonst hätten alle aus dem Kurs dieselbe Punktzahl, obwohl jeder anders abschneidet. (2) Beim Mitarbeiter wüsste man nicht, zu welchem Kurs die Punkte gehören, und beim nächsten Kurs würden sie überschrieben. (3) An die Raute zwischen Mitarbeiter und Schulung, also dort, wo steht wer was besucht hat.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Schulung: viele TN, 1 Feld -> nicht pro Person möglich (2) MA: mehrere Schulungen -> Zuordnung fehlt, Mehrfachwerte (3) Beziehung Mitarbeiter–Schulung (bzw. Zwischentabelle Teilnahme mit PersonalNr + SchulungsNr)",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "(1) Weil jeder Teilnehmer eine andere Punktzahl hat, die Schulung kann nicht alle speichern. (2) Weil ein Mitarbeiter mehrere Schulungen macht und damit mehrere Punktzahlen hat. (3) In eine neue Entität Test, die nur mit dem Mitarbeiter verbunden ist.",
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Weil ein Mitarbeiter mehrere Schulungen besucht, hätten dann alle seine Schulungen dieselbe Punktzahl. (2) Weil eine Schulung viele Teilnehmer hat, bekämen beim Mitarbeiter alle Teilnehmer der Schulung denselben Wert. (3) An die Beziehung „besucht“.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Die Punktzahl ist kein Primärschlüssel und darf deshalb nicht an einer Entität stehen. (2) Ein Mitarbeiter darf nur Stammdaten wie Name haben, Zahlen sind dort verboten. (3) Als Fremdschlüssel in der Entität Schulung.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Bei der Schulung entsteht eine m:n-Kardinalität des Attributs, das verletzt den Primärschlüssel. (2) Beim Mitarbeiter wäre es redundant, weil die Punktzahl für alle Schulungen gleich ist. (3) Als Attribut an der Entität Abschlusstest, die 1:1 mit der Schulung verbunden ist, ohne Bezug zum Mitarbeiter.",
+    "punkte": 0.33
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Die Punktzahl ist nicht allein vom Schlüssel der Schulung funktional abhängig, da jeder Teilnehmer derselben Schulung einen anderen Wert haben kann. (2) Sie ist auch nicht allein vom Mitarbeiterschlüssel abhängig, weil eine Person je Schulung eine eigene Punktzahl erzielt. (3) Sie gehört als Beziehungsattribut an die m:n-Beziehung „besucht“.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Bei der Schulung könnte man nur eine Zahl eintragen, obwohl viele Leute teilnehmen und jeder anders abschneidet. (2) Beim Mitarbeiter wäre auch nur Platz für eine Zahl, er geht aber in mehrere Kurse und man wüsste nicht, zu welchem sie gehört. (3) Sie muss an die Verbindungslinie zwischen beiden, also an die Raute „besucht“.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Schulung: ein Datensatz je Kurs, aber viele Ergebnisse je Kurs, das passt nicht in ein Feld. (2) Mitarbeiter: ein Datensatz je Person, aber mehrere Testergebnisse, es würde überschrieben oder redundant. (3) In der Zwischentabelle Teilnahme mit PersonalNr und SchulungsNr als zusammengesetztem Schlüssel.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Dass das so nicht richtig sein kann, sieht man daran, dass die Schulung ja von vielen Personen besucht wird und man dann gar nicht sagen könnte, wessen Ergebnis da gespeichert ist. (2) Umgekehrt verhält es sich beim Mitarbeiter genauso, denn da er an mehreren Schulungen teilnimmt, bliebe völlig offen, aus welchem Test die Zahl stammt. (3) Deshalb würde ich das Attribut an die Beziehung hängen, die Mitarbeiter und Schulung miteinander verbindet, weil erst dieses Paar den Wert eindeutig bestimmt.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) viele Teilnehmer je Schulung, ein Wert reicht nicht (2) mehrere Schulungen je Mitarbeiter, Zuordnung zum Kurs fehlt (3) Attribut der Beziehung besucht",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Eine Entität darf grundsätzlich keine numerischen Attribute besitzen. (2) Beim Mitarbeiter wäre es falsch, weil die PersonalNr als Primärschlüssel weitere Attribute verbietet. (3) Die Punktzahl wird als eigener Primärschlüssel der Entität Schulung modelliert.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Falsch ist es, weil die Punktzahl ein Fremdschlüssel ist und Fremdschlüssel nur beim Mitarbeiter stehen dürfen. (2) Beim Mitarbeiter wäre es falsch, weil personenbezogene Daten nach DSGVO nie in einem ER-Modell vorkommen dürfen. (3) Richtig ist die Kardinalität: man schreibt „Punktzahl“ anstelle von n an die Linie.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Die Schulung steht auf der 1-Seite, und die 1-Seite darf laut Normalform keine Attribute haben. (2) Der Mitarbeiter steht auf der n-Seite, dort werden Zahlen automatisch summiert. (3) Man legt eine 1:1-Beziehung zwischen Schulung und Mitarbeiter an und macht die Punktzahl zu deren Namen.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Punktzahlen sind abgeleitete Attribute, die man nie speichert. (2) Beim Mitarbeiter würde die referentielle Integrität verbieten, dass ein Attribut den Datentyp Integer hat. (3) Die richtige Stelle ist eine neue Entität Abteilung, die nur mit der Schulung verbunden ist.",
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": "(1) An der Entität Schulung gäbe es pro Schulung nur eine Punktzahl, obwohl jeder Teilnehmer ein eigenes Ergebnis hat. (2) Am Mitarbeiter gäbe es nur eine Punktzahl je Person, obwohl er mehrere Schulungen besuchen kann. (3) Als Attribut an der n:m-Beziehung zwischen Mitarbeiter und Schulung.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Bei der Schulung nehmen viele teil, und die haben nicht alle gleich viele Punkte. Man wüsste nicht, wem die Zahl gehört. (2) Ein Mitarbeiter macht mehrere Kurse, dann weiß man nicht, aus welchem Kurs die Punkte sind. (3) An die Verbindung 'besucht' zwischen den beiden.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Wert hängt auch vom Teilnehmer ab (2) Wert hängt auch von der Schulung ab (3) Beziehungsattribut bei 'besucht'",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Die Punktzahl ist nicht funktional abhängig vom Schlüssel SchulungsID allein. (2) Ebenso wenig von der Personalnummer allein. (3) Sie ist von beiden gemeinsam abhängig und gehört deshalb zur Beziehung; beim Überführen ins Relationenmodell landet sie in der Zuordnungstabelle Teilnahme (PersNr, SchulungsID, Punktzahl).",
+    "punkte": 0.33
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Man müsste für jedes neue Testergebnis die Schulung noch einmal anlegen, das gibt doppelte Datensätze und Änderungsanomalien. (2) Beim Mitarbeiter müsste man Spalten wie Punkte1, Punkte2 einführen, das verletzt die saubere Modellierung. (3) In eine assoziative Entität 'Teilnahme', die zwischen Mitarbeiter und Schulung steht.",
+    "punkte": 0.33
+   },
+   {
+    "art": "halb",
+    "a": "(1) Jeder Teilnehmer hat eine andere Punktzahl, die Schulung kann aber nur eine speichern. (2) Weil Punkte nicht zum Mitarbeiter passen. (3) In eine eigene Tabelle.",
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Weil Punktzahl ein Primärschlüssel sein müsste. (2) Weil ein Mitarbeiter nur Stammdaten haben darf. (3) Als eigene Entität Punktzahl mit 1:1 zur Schulung.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Die Beziehung ist 1:n, daher gehört das Attribut auf die n-Seite. (2) Der Mitarbeiter ist die 1-Seite und bekommt nie Attribute. (3) Als Fremdschlüssel in der Entität Schulung.",
+    "punkte": 0.33
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Eine Schulung hat nur einen Teilnehmer, aber viele Punktzahlen. (2) Die Punktzahl gehört zur Schulung und nicht zur Person. (3) An die Kardinalität n der Schulung.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Grenze: vertauschte Begründungen; sehr knappe oder rein theoretische Begründungen (funktionale Abhängigkeit, Anomalien) erkennt die App nicht, der Lerner hakt sie selbst an; früher: Grenze: Wer die Begründungen zu (1) und (2) vertauscht, nutzt alle richtigen Wörter und bekommt volle Punkte vorgeschlagen; Zeile in offen.md.",
+  "fragetext": 0.33
+ },
+ "M04-141": {
+  "blind": "PLZ Text; Anzahl Ganzzahl; Gewicht Dezimalzahl; Unterschrift Wahrheitswert; Tag Datum; Rückrufnummer Text",
+  "stimmt": true,
+  "antworten": [],
+  "grund": ""
+ },
+ "M04-142": {
+  "blind": "Lücke 1: Q; Lücke 2: mehr; Lücke 3: eine gleichbleibende Webadresse",
+  "stimmt": true,
+  "antworten": [],
+  "grund": ""
+ },
+ "M04-143": {
+  "blind": "Seitlich schieben -> responsives Design; 9-MB-Fotos -> verkleinern/komprimieren; Warnung -> Zertifikat/HTTPS; 'Grafik' -> Alternativtexte; sechs Klicks -> Menü neu gliedern",
+  "stimmt": true,
+  "antworten": [],
+  "grund": ""
+ },
+ "M05-126": {
+  "blind": "1 Start, 2 Aufgabe, 3 Verzweigung, 4 Ende (Nachricht bleibt übrig)",
+  "stimmt": true,
+  "antworten": [],
+  "grund": ""
+ },
+ "M05-127": {
+  "blind": "Lücke 1: kostenlos reparieren; Lücke 2: drei; Lücke 3: auf genau einem Weg",
+  "stimmt": true,
+  "antworten": [],
+  "grund": ""
+ },
+ "M05-128": {
+  "blind": "(a) 500 min; (b) 60/500 = 12 %; (c) 200/500 = 40 %",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "a) 20+200+10+240+30 = 500 min",
+       "b) (20+10+30)/500*100 = 12 %",
+       "c) 200/500*100 = 40 %"
+      ],
+      "ergebnis": "40 %"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "a) DLZ = 500 Minuten (8 h 20 min); b) 60 min / 500 min = 0,12 = 12 %; c) neu 500-200 = 300 min, 1 - 300/500 = 40 %"
+      ],
+      "ergebnis": "40 %"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Bearbeitung 60 min, Liegen 440 min",
+       "(a) 60 + 440 = 500 min",
+       "(c) neue DLZ 20+10+240+30 = 300 min, 300/500 = 60 %, also 100 - 60 = 40 %",
+       "(b) 60*100/500 = 12,00 %"
+      ],
+      "ergebnis": "40"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "a) 500 min",
+       "b) 60/440 = 13,64 %",
+       "c) 200/300 = 66,67 %"
+      ],
+      "ergebnis": "66,67 %"
+     }
+    },
+    "punkte": 0.2
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "a) 500 min",
+       "b) 60/500 = 12 %",
+       "c) neu 500 - 210 = 290 min, 210/500 = 42 %"
+      ],
+      "ergebnis": "42 %"
+     }
+    },
+    "punkte": 0.6
+   }
+  ],
+  "grund": "Falsch ist nur Teil (c), die Teile (a) und (b) stimmen und zählen zu Recht."
+ },
+ "M05-129": {
+  "blind": "(1) Medienbrüche/mehrfaches Abtippen mit Verzögerung und Fehlern -> Online-Formular direkt ins Ticketsystem. (2) Handunterschrift auch für Kleinbeträge, 3 Tage Liegezeit -> Wertgrenze bzw. digitale Freigabe",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "(1) Es gibt mehrere Medienbrüche: Die Daten werden zweimal abgeschrieben. Soll: Der Mitarbeiter legt das Ticket selbst in einem Self-Service-Portal an. (2) Jede Bestellung braucht unabhängig vom Wert eine Unterschrift. Soll: Wertgrenze, z. B. bis 100 € darf die IT ohne Freigabe bestellen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Die Meldung liegt erst mal bis zum nächsten Tag im Sekretariat rum. Besser wäre, wenn man sie per Mail oder Webformular gleich an die IT schickt. (2) Man wartet drei Tage, nur weil der Chef unterschreiben muss. Besser: Die Leitung klickt die Anfrage digital frei und bekommt eine Erinnerung, mit Stellvertreter.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Doppelerfassung -> Tippfehler; einmalige Eingabe direkt im Ticketsystem (2) Papierunterschrift für Kleinteile; Kleinteilelager mit Mäusen/Tastaturen, Entnahme ohne Genehmigung",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "(1) Das Papierformular wird mehrfach abgetippt, dabei passieren Fehler. Vorschlag: Ticketformular im Intranet. (2) Die Unterschrift dauert drei Tage. Vorschlag: Die Abteilungsleitung soll schneller unterschreiben.",
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Schwachstelle beim Erfassen ist, dass die Abteilungsleitung jede Maus unterschreibt; Vorschlag: Wertgrenze. (2) Beim Genehmigen wird dreimal abgetippt; Vorschlag: ein Ticketsystem mit Online-Formular.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Die IT hat zu wenig Personal; Vorschlag: eine zweite Sekretärin einstellen, die schneller tippt. (2) Die Maus ist zu billig; Vorschlag: nur teurere Markenmäuse kaufen.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Das Papierformular ist gut gegen Medienbrüche, der Medienbruch entsteht erst durch ein digitales Ticket; Vorschlag: alles auf Papier lassen. (2) Die Freigabe ist zu digital und automatisiert; Vorschlag: zusätzlich ein Vier-Augen-Prinzip mit zweiter Unterschrift für jede Maus.",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Beim Erfassen liegt ein Medienbruch mit dreifacher Datenerfassung vor; Soll: Der Mitarbeiter legt das Ticket selbst über ein Self-Service-Portal direkt im Ticketsystem an. (2) Die Genehmigung ist unabhängig vom Bestellwert immer manuell; Soll: Wertgrenze, z. B. bis 100 € darf die IT ohne Freigabe bestellen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Dasselbe wird mehrmals abgeschrieben, dabei passieren leicht Tippfehler. Besser füllt man gleich am PC ein Formular aus, das automatisch bei der IT landet. (2) Selbst für eine billige Maus wartet man drei Tage auf die Chefin. Besser darf man Kleinteile direkt aus einem Lagervorrat nehmen und die Abteilungsleitung bekommt nur eine monatliche Übersicht.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Schwachstelle: Die Meldung erreicht die IT erst frühestens am Folgetag, weil das Sekretariat als Zwischenstation abtippt; Vorschlag: Zwischenstation streichen, Meldung per Webformular sofort an die IT. (2) Schwachstelle: drei Tage Liegezeit durch Papierunterschrift; Vorschlag: digitale Freigabe per Klick mit Erinnerung und Vertretungsregel.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Was mir bei der Aufnahme der Störung auffällt, ist, dass Angaben vom Papier zuerst in eine Tabelle und danach noch einmal in ein anderes System wandern, was unnötig Arbeitszeit kostet; man sollte daher dafür sorgen, dass nur einmal erfasst wird, nämlich direkt im Ticketsystem. (2) Bei der Bestellung wiederum ist der Aufwand im Verhältnis zum Warenwert viel zu hoch, weshalb ich vorschlagen würde, für günstige Artikel ein festes Budget vorab zu genehmigen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Mehrfaches Abtippen, Fehlergefahr; Soll: einmalige digitale Erfassung. (2) Unterschrift auch bei Kleinbeträgen, lange Wartezeit; Soll: Freigabe erst ab Wertgrenze.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Schwachstelle: Das Ticketsystem speichert die Meldungen digital; Soll: Die IT druckt jedes Ticket aus und heftet es ab. (2) Schwachstelle: Die Abteilungsleitung prüft zu wenig; Soll: zusätzlich eine Unterschrift der Geschäftsführung für jede Maus.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Beim Erfassen fehlt ein zweiter Medienbruch; Soll: Die Tabelle wird zusätzlich gefaxt und erneut abgetippt. (2) Die Genehmigung ist zu schnell; Soll: Eine Liegezeit von fünf Tagen zur Qualitätssicherung einplanen.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Die Firewall filtert das Papierformular nicht; Soll: das Formular verschlüsselt in der DMZ lagern. (2) Die Unterschrift ist nicht RAID-gesichert; Soll: ein RAID 1 für die Unterschriftenmappe einrichten.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Der Mitarbeiter meldet die Störung selbst; Soll: Störungen werden nur noch mündlich auf dem Flur gemeldet, ohne Dokumentation. (2) Bestellungen werden dokumentiert; Soll: Jeder bestellt Hardware beliebigen Werts privat und ohne Nachweis.",
+    "punkte": 0.25
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Die Meldung wird mit Medienbrüchen mehrfach abgetippt. Soll: Die Mitarbeiter erfassen die Störung selbst in einem Webformular, das sofort ein Ticket erzeugt. (2) Auch Kleinteile brauchen eine Unterschrift. Soll: Bis zu einer Wertgrenze von z. B. 100 € bestellt die IT ohne Freigabe.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Das Ganze wird erst auf Papier geschrieben und dann noch zweimal abgeschrieben, da schleichen sich Fehler ein. Besser schreibt man es gleich einmal am Computer direkt ins System. (2) Für eine billige Maus drei Tage auf den Chef warten ist zu lang. Man könnte die Freigabe per Klick am PC oder Handy machen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Medienbruch, Doppelerfassung -> Self-Service-Portal mit Ticketsystem (2) manuelle Unterschrift für Cent-Beträge -> Wertgrenze, digitaler Workflow",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Weil das Sekretariat erst am nächsten Tag tippt, erfährt die IT von dringenden Ausfällen viel zu spät. Vorschlag: Meldung per Mail an die Helpdesk-Adresse, die automatisch ein Ticket anlegt. (2) Die Abteilungsleitung ist ein Engpass, bei Urlaub bleibt alles liegen. Vorschlag: feste Vertretung und ein Jahresbudget für Standardzubehör, aus dem die IT selbst entnimmt.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Auf dem Papierzettel fehlen oft Angaben oder sie sind unleserlich, dann muss nachgefragt werden. Vorschlag: digitales Formular mit Pflichtfeldern. (2) Jedes Teil wird einzeln bestellt und erst dann genehmigt. Vorschlag: einen kleinen Lagerbestand an Mäusen und Tastaturen vorab genehmigen und daraus sofort ausgeben.",
+    "punkte": 0.75
+   },
+   {
+    "art": "halb",
+    "a": "(1) Die Daten werden dreimal erfasst, das ist fehleranfällig. Vorschlag: alles digital direkt ins Ticketsystem. (2) Die Genehmigung dauert zu lange. Vorschlag: Es sollte schneller gehen.",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Das Papierformular ist nicht datenschutzkonform, deshalb sollte man zwei Formulare ausfüllen. (2) Die Abteilungsleitung unterschreibt zu schnell ohne Prüfung; künftig sollte zusätzlich die Geschäftsführung unterschreiben.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Schwachstelle ist die fehlende Redundanz beim Medienbruch; Soll: einen zweiten Medienbruch zur Kontrolle einbauen. (2) Schwachstelle ist das fehlende Vier-Augen-Prinzip; Soll: jede Maus von zwei Personen genehmigen lassen.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Die Bestellung muss unterschrieben werden, Soll: Online-Formular. (2) Die Meldung wird doppelt abgetippt, Soll: Wertgrenze für die Genehmigung.",
+    "punkte": 0.75
+   }
+  ],
+  "grund": "Vertauschte Teile und Unsinn mit Fachwörtern (Medienbruch, Unterschrift) erkennt die Stichwortbewertung nicht, nie voll.",
+  "fragetext": 0
+ },
+ "M07-119": {
+  "blind": "(a) 200 - 20 = 180 Notebooks; (b) 180/(2*5) = 18 Arbeitstage; (c) 180/(3*5) = 12 Arbeitstage",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "a) 200 - 200*0,10 = 180 Notebooks",
+       "b) 180 / (2*5) = 18 Arbeitstage",
+       "c) 180 / (3*5) = 12 Arbeitstage"
+      ],
+      "ergebnis": "12 Tage"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "a) 90 % von 200 = 180; b) 180/5 = 36 Technikertage, 36/2 = 18 Tage; c) 36/3 = 12 Tage"
+      ],
+      "ergebnis": "b) 18 und c) 12 Tage"
+     }
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Pilot: 20, Rest 180 Stück",
+       "3 Techniker schaffen 15 am Tag -> 12 Tage (c)",
+       "2 Techniker schaffen 10 am Tag -> 18 Tage (b)"
+      ],
+      "ergebnis": "12 Tage"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "a) 200 Notebooks",
+       "b) 200/10 = 20 Tage",
+       "c) 200/15 = 13,33 = 14 Tage"
+      ],
+      "ergebnis": "14 Tage"
+     }
+    },
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "a) 180",
+       "b) 180/5 = 36 Tage",
+       "c) 36*3/2 = 54 Tage"
+      ],
+      "ergebnis": "54 Tage"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "200 Notebooks − 20 Notebooks = 180 Notebooks",
+       "180 Notebooks / (2 × 5 Notebooks/Tag) = 18 Tage",
+       "180 Notebooks / (3 × 5 Notebooks/Tag) = 12 Tage"
+      ],
+      "ergebnis": "12 Tage"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "a) 200 Stk. * 0,9 = 180 Stk.",
+       "b) 180 Stk. : 10 Stk./Tag = 18 d",
+       "c) 180 Stk. : 15 Stk./Tag = 12 d"
+      ],
+      "ergebnis": "12"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Pilot: 10 % von 200 = 20 Geräte, Rest 180 Geräte",
+       "2 Techniker schaffen 10 Geräte am Tag, also 18 Arbeitstage",
+       "3 Techniker schaffen 15 Geräte am Tag, also 12 Arbeitstage"
+      ],
+      "ergebnis": "12 Arbeitstage"
+     }
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "200 NB × 90 % = 180 NB",
+       "180 NB ÷ 5 NB je Technikertag = 36 Technikertage; 36 ÷ 2 = 18 Tage",
+       "36 Technikertage ÷ 3 Techniker = 12 Tage"
+      ],
+      "ergebnis": "12 Tage"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "200 Notebooks",
+       "200 / 10 = 20 Tage",
+       "200 / 15 = 13,33, also 14 Tage"
+      ],
+      "ergebnis": "14 Tage"
+     }
+    },
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "200 − 10 = 190 Notebooks",
+       "190 / 10 = 19 Tage",
+       "190 / 15 = 12,67, also 13 Tage"
+      ],
+      "ergebnis": "13 Tage"
+     }
+    },
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "200 − 20 = 180 Notebooks",
+       "180 / 5 = 36 Tage, mal 2 = 72 Tage",
+       "36 Tage × 3 = 108 Tage"
+      ],
+      "ergebnis": "108 Tage"
+     }
+    },
+    "punkte": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "200 * 0,9 = 180 Notebooks",
+       "180 / (2 * 5) = 18 Tage",
+       "180 / (3 * 5) = 12 Tage"
+      ],
+      "ergebnis": "12"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "200 - 200 * 10 / 100 = 180",
+       "180 / 5 = 36 Technikertage",
+       "36 / 2 = 18 Tage",
+       "36 / 3 = 12 Tage"
+      ],
+      "ergebnis": "12 Tage"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "10 % von 200 = 20; 200 - 20 = 180",
+       "2 Techniker: 10 Stück/Tag -> 18 d",
+       "18 d * 2 / 3 = 12 d"
+      ],
+      "ergebnis": "12 d"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "200 / (2 * 5) = 20 Tage",
+       "200 / (3 * 5) = 13,33, also 14 Tage"
+      ],
+      "ergebnis": "14"
+     }
+    },
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "200 * 0,9 = 180",
+       "180 / (2 * 5) = 18",
+       "18 * 3 / 2 = 27"
+      ],
+      "ergebnis": "27"
+     }
+    },
+    "punkte": 0.75
+   }
+  ],
+  "grund": "In den falschen Antworten stimmt Teil (a), die 2 Punkte dafür sind richtig."
+ },
+ "M07-120": {
+  "blind": "(1) Fehler (z. B. Software-Inkompatibilität, fehlende Treiber) früh mit kleinem Risiko finden; Zeitbedarf je Gerät messen/Anleitung verbessern. (2a) Daten sichern/übertragen; (2b) Betriebssystem, Software, Updates installieren/Image aufspielen, Funktionstest",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "(1) Erstens zeigen sich Kompatibilitätsprobleme mit Fachanwendungen bei wenigen Geräten, bevor alle betroffen sind. Zweitens lässt sich die Dauer je Tausch messen und der Wochenendplan realistisch kalkulieren. (2a) Datensicherung des alten Geräts und Migration der Benutzerprofile. (2b) Image aufspielen und Gerät in die Domäne aufnehmen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Wenn was schiefgeht, trifft es nur 12 Leute und nicht am Montag die ganze Firma. Außerdem arbeiten die Abteilungen mit verschiedenen Programmen und Druckern, so merkt man, was bei wem fehlt. (2a) Die Dateien vom alten Laptop auf den Server kopieren. (2b) Alle Updates drauf und ausprobieren, ob alles geht.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Rückmeldungen der Nutzer -> Anleitung/FAQ verbessern; Ablauf des Austauschs üben, Techniker kennen Stolpersteine (2a) Backup inkl. Testwiederherstellung (2b) Virenschutz und Festplattenverschlüsselung aktivieren",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "(1) Man findet Fehler früh, bevor alle 160 Geräte betroffen sind. Außerdem findet man so Probleme früher. (2a) Daten sichern. (2b) Programme installieren.",
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Im Pilot werden die 12 schnell versorgt und man spart Lizenzkosten für alle anderen. (2a) Betriebssystem installieren. (2b) Daten vom Gerät sichern.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Der Pilotbetrieb ersetzt die Datensicherung und garantiert, dass danach beim Rollout keine Fehler mehr auftreten können. (2a) Die alte Festplatte sofort sicher löschen, bevor etwas kopiert wird. (2b) Das neue Notebook entsorgen lassen.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Ein Pilotbetrieb ist ein Lasttest, der die Bandbreite verdoppelt, und eine Abnahme, mit der die Gewährleistung beginnt. (2a) Die Daten degaussen, damit die Migration gelingt. (2b) Das BIOS auf den Stand des alten Geräts zurückflashen und den Virenscanner deaktivieren.",
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Erstens werden Kompatibilitätsprobleme von Fachanwendungen erkannt, bevor 160 Arbeitsplätze betroffen sind; zweitens liefert der Pilot belastbare Werte für die Aufwands- und Personalplanung des Rollouts. (2a) Die Benutzerdaten des Altgeräts per Backup sichern. (2b) Das Standard-Image aufspielen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Wenn etwas schiefgeht, trifft es nur zwölf Leute und nicht gleich alle am Montag. Außerdem sagen die Testpersonen, was ihnen fehlt, zum Beispiel ein Drucker oder ein Programm. (2a) Die Dateien vom alten Laptop auf den neuen rüberholen. (2b) Die neuesten Updates installieren.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) verschiedene Abteilungen, daher unterschiedliche Programme und Anforderungen abgedeckt; Anleitung und Checkliste können vor dem Wochenende verbessert werden (2a) Datenmigration aufs neue Gerät bzw. Serverablage (2b) Funktionstest von Netzwerk, Druckern und Anmeldung",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Zum einen ist es so, dass man an einem einzigen Wochenende kaum noch Zeit hat, unerwartete Schwierigkeiten zu lösen, weshalb man diese besser vorher aufspürt. Zum anderen lernt das Technikteam dabei den Ablauf kennen und kann abschätzen, wie lange ein Tausch wirklich dauert. (2a) Was die alten Daten angeht, so sollte man vor der Übergabe eine vollständige Sicherung anfertigen und deren Wiederherstellbarkeit prüfen. (2b) Am neuen Gerät wäre dann noch die Festplattenverschlüsselung zu aktivieren.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Fehler früh finden; Dauer pro Gerät ermitteln (2a) Daten sichern (2b) Software installieren",
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Der Pilotbetrieb ersetzt die Abnahme des Gesamtprojekts, und er verlängert die Herstellergarantie. (2a) Die Daten auf dem alten Gerät unwiderruflich löschen, ohne sie vorher zu sichern. (2b) Alle Sicherheitsupdates deaktivieren.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Durch den Pilotbetrieb sinkt der Kaufpreis der 160 Notebooks, und die Lizenzen werden automatisch kostenlos. (2a) Das alte Gerät samt Datenträger sofort im Restmüll entsorgen. (2b) Das BIOS-Passwort auf dem Deckel notieren.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Ein Pilot ist nötig, weil die DSGVO genau zwölf Tester vorschreibt und weil danach keine Tests mehr nötig sind, selbst wenn Fehler auftreten, die ignoriert werden. (2a) Die alten Daten ausdrucken und das Backup löschen. (2b) Die Firewall und den Virenscanner deinstallieren.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Der Pilotbetrieb erhöht die Bandbreite des LAN und macht die Datensicherung überflüssig. (2a) Die Festplatte des Altgeräts defragmentieren und dann ohne Kopie formatieren. (2b) Allen Benutzern dasselbe Administratorkennwort „1234“ einrichten.",
+    "punkte": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Probleme mit Fachanwendungen oder Treibern fallen bei wenigen Geräten auf, bevor alle 160 betroffen sind. Außerdem lässt sich messen, wie lange ein Tausch dauert, um das Wochenende realistisch zu planen. (2) (a) Daten sichern und auf das neue Gerät übertragen. (b) Image aufspielen und die benötigte Software installieren.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Man merkt früh, wenn etwas nicht klappt, und nicht erst am Montag, wenn keiner arbeiten kann. Und weil die Leute aus verschiedenen Abteilungen kommen, werden deren unterschiedliche Programme alle mal ausprobiert. (2) (a) Alte Dateien kopieren, damit nichts verloren geht. (b) Updates draufmachen und schauen, ob Drucker und WLAN gehen.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Risiko minimieren; Zeitbedarf ermitteln (2a) Backup (2b) Betriebssystem einrichten, in Domäne aufnehmen",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Die 12 Tester können später als Ansprechpartner in ihren Abteilungen helfen (Multiplikatoren). Zudem erfährt man, welche Fragen Anwender haben, und kann eine Kurzanleitung vorbereiten. (2) (a) Klären, welche lokal gespeicherten Profile, Favoriten und Zertifikate mitmüssen, und diese exportieren. (b) Festplattenverschlüsselung aktivieren und das Gerät mit Seriennummer im Inventar erfassen.",
+    "punkte": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": "(1) Falls sich das neue Modell als ungeeignet erweist, kann man die Bestellung noch ändern oder den Termin verschieben, bevor der große Aufwand entsteht. Auch die Checkliste für die Techniker lässt sich dabei erproben und verbessern. (2) (a) Auf dem Server sichern und per Stichprobe prüfen, dass sich die Sicherung wiederherstellen lässt. (b) Virenschutz installieren und Anmeldung mit dem Benutzerkonto testen.",
+    "punkte": 0.75
+   },
+   {
+    "art": "halb",
+    "a": "(1) Damit man Fehler früh findet. Und damit Fehler nicht erst beim Rollout auftreten. (2) (a) Daten sichern. (b) Software installieren.",
+    "punkte": 0.75
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Im Pilotbetrieb werden die alten Geräte geschont und man spart die Lizenzen für alle anderen dauerhaft. (2) (a) Die Daten löschen, bevor sie übertragen werden. (b) Das BIOS-Passwort entfernen.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Der Pilotbetrieb ist die gesetzlich vorgeschriebene Abnahme und beendet die Gewährleistung. Außerdem ersetzt er das Backup. (2) (a) RAID einrichten als Datensicherung. (b) Defragmentieren der SSD.",
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": "(1) Fehler früh erkennen; Zeit abschätzen. (2) (a) Am neuen Gerät Software installieren. (b) Vom alten Gerät die Daten sichern.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: vertauschte Teile (a) und (b) mit denselben Wörtern erkennt eine Stichwortbewertung nicht; früher: „löschen, ohne zu sichern“ und „Virenscanner deinstallieren“ treffen die Wörter für (2), höchstens 0,5; Verneinung ist eine bekannte Grenze.",
+  "fragetext": 0
+ }
+}

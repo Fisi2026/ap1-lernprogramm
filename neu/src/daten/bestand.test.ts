@@ -98,9 +98,11 @@ describe("Bestand: daten/laden.ts (neu) gegen tools/pool_laden.js (alt)", () => 
        nach UNTEN geprueft, nicht auf Gleichheit. Ein Fach, das schrumpft, ist
        ein Befund; ein Fach, das waechst, ist Arbeit.
        B3 103 -> 91 am 30.11.2026: 12 M08-Fragen in der Qualitaetsrunde Q2 geloescht
-       (Nutzer-Entscheid, E083/E087, BUILD_LOG 328). */
+       (Nutzer-Entscheid, E083/E087, BUILD_LOG 328).
+       B1 10 -> 2, A3 401 -> 414 am 26.12.2026 (I13): 13 ER-Fragen sind durch Nutzer-Entscheid vom 26.12.2026 AP1 und
+       ziehen von B1 nach A3 um (E087 Nr. 2); in B1 bleiben die zwei SQL-Fragen. Keine Frage ist weggefallen. */
     const mindestens: Record<string, number> = {
-      A1: 152, A2: 206, A3: 401, A4: 66, A5: 185, B1: 10, B2: 8, B3: 91,
+      A1: 152, A2: 206, A3: 414, A4: 66, A5: 185, B1: 2, B2: 8, B3: 91,
     };
     for (const [g, soll] of Object.entries(mindestens)) {
       expect(je[g] ?? 0, `Fach ${g} ist auf ${je[g] ?? 0} geschrumpft (war ${soll})`)

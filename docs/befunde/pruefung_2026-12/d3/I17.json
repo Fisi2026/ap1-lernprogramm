@@ -1,0 +1,810 @@
+{
+ "M04-106": {
+  "blind": "Lücke 1: 7, 4, 1; Lücke 2: 1",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "7,4,1",
+     "1"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "7, 4, 1",
+     "x = 1"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "7 , 4 , 1",
+     "Finaler Wert: 1"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "10, 7, 4",
+     "4"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "7, 4",
+     "4"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M06-543": {
+  "blind": "RPO: höchstens hinnehmbarer Datenverlust, gemessen als Zeit seit der letzten Sicherung; Vorgabe höchstens 1 Stunde. RTO: höchstens hinnehmbare Ausfallzeit bis zum Wiederanlauf; Vorgabe höchstens 4 Stunden.",
+  "stimmt": true,
+  "antworten": [],
+  "grund": "entfällt, nur Auswahl"
+ },
+ "M03-843": {
+  "blind": "1) Falsches/fehlendes Standardgateway am Client: mit ipconfig /all prüfen, ob die SVI-IP des eigenen VLANs eingetragen ist. 2) Inter-VLAN-Routing am L3-Switch deaktiviert oder SVI down/falsch adressiert: show ip interface brief, show ip route, ip routing prüfen. 3) ACL oder Firewallregel blockiert den Verkehr zwischen VLANs: show access-lists und Zuordnung an den Interfaces prüfen.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Standardgateway am PC fehlt oder ist falsch – mit ipconfig prüfen, ob dort die IP der VLAN-Schnittstelle des L3-Switches steht.",
+     "IP-Routing ist auf dem Layer-3-Switch nicht aktiviert – in der running-config nach 'ip routing' schauen bzw. mit show ip route die connected-Netze kontrollieren.",
+     "Eine ACL sperrt den Verkehr zwischen den VLANs – show access-lists ansehen und Trefferzähler beobachten."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Der Rechner weiß nicht, wohin er Pakete für fremde Netze schicken soll, weil die Adresse vom Router falsch eingestellt ist. Nachsehen in den Netzwerkeinstellungen und das Gateway anpingen.",
+     "Die virtuelle Schnittstelle vom anderen VLAN am Switch ist abgeschaltet. Am Switch nachschauen, ob sie 'up' ist.",
+     "Die Windows-Firewall auf dem Zielrechner lässt nur Anfragen aus dem eigenen Netz zu. Firewallregeln kontrollieren bzw. testweise eine Ausnahme für ICMP anlegen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "falsche Subnetzmaske (z. B. /16) -> ipconfig /all, auf /24 korrigieren",
+     "SVI fehlt / keine IP -> show ip interface brief",
+     "DHCP-Scope verteilt falsches Gateway (Option 003) -> Bereichsoptionen am DHCP-Server prüfen"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Falsches Gateway eingetragen.",
+     "ACL blockiert zwischen den VLANs.",
+     "Routing auf dem L3-Switch ist aus."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Netzwerkkabel des PCs ist defekt – mit Kabeltester prüfen.",
+     "Der PC ist im falschen Switchport eingesteckt und hat gar keine Verbindung – Link-LED ansehen.",
+     "Die Netzwerkkarte ist deaktiviert – im Gerätemanager nachsehen."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Standardgateway falsch – am Switch mit show vlan brief prüfen, welches Gateway der PC eingetragen hat.",
+     "ACL blockiert – mit ipconfig /all am Client die ACL-Liste ansehen.",
+     "SVI ist down – am PC mit nslookup kontrollieren."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Das Inter-VLAN-Routing ist aktiv und muss deaktiviert werden, damit die VLANs sich erreichen – show ip route.",
+     "Das Standardgateway muss die IP des Zielrechners sein – mit ipconfig prüfen.",
+     "Die SVI braucht die gleiche IP wie der Client, sonst kein Routing – show ip interface brief."
+    ],
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: Der zweite Teil eines Paars zählt schon bei „weil“ oder dem passenden Fachwort im selben Feld (Entscheid 26.12.2026, I12); eine fachlich falsche Begründung erkennt die Wortsuche nicht, der Lerner kann ablehnen.",
+  "fragetext": 0
+ },
+ "M08-610": {
+  "blind": "Ausbildungspflicht (§14): berufliche Handlungsfähigkeit planmäßig vermitteln, damit Ziel erreicht wird. Ausbildungsmittel kostenlos stellen (§14): keine Kostenhürde. Freistellung für Berufsschule und Prüfungen (§15): Theorie und Abschluss sichern. Vergütung zahlen (§17): Lebensunterhalt. Zeugnis (§16): Nachweis für Bewerbungen.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Ausbildungspflicht: Der Betrieb muss planmäßig alle Fertigkeiten und Kenntnisse vermitteln, sonst kann der Azubi den Abschluss nicht erreichen.",
+     "Ausbildungsmittel kostenlos bereitstellen (Werkzeug, Werkstoffe), damit die Ausbildung nicht am Geld des Azubis scheitert.",
+     "Freistellen für Berufsschule und Prüfungen, weil dort die Theorie gelernt und der Abschluss erworben wird.",
+     "Angemessene Vergütung zahlen, damit der Azubi seinen Lebensunterhalt zum Teil bestreiten kann."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Der Chef muss am Ende ein Zeugnis ausstellen – das braucht man später für Bewerbungen.",
+     "Er muss dafür sorgen, dass man charakterlich gefördert und nicht körperlich oder sittlich gefährdet wird, weil Azubis oft noch jung sind und geschützt werden müssen.",
+     "Nur Aufgaben geben, die dem Ausbildungszweck dienen, damit man nicht bloß als billige Putzkraft benutzt wird.",
+     "Er muss Geld zahlen, das jedes Jahr mindestens ansteigt, damit man von etwas leben kann."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Berufsschule anhalten + Führen des Ausbildungsnachweises kontrollieren – Lernfortschritt sichern",
+     "selbst ausbilden oder Ausbilder ausdrücklich beauftragen – fachliche Qualität",
+     "Vergütung spätestens am letzten Arbeitstag des Monats – Planungssicherheit",
+     "Zeugnis schriftlich bei Ende – Nachweis für Arbeitgeber"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Vergütung zahlen, damit der Azubi leben kann.",
+     "Zeugnis ausstellen, für spätere Bewerbungen.",
+     "",
+     ""
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Der Azubi muss die Weisungen befolgen, damit Ordnung im Betrieb herrscht.",
+     "Der Azubi muss Berichtsheft führen, damit er zur Prüfung zugelassen wird.",
+     "Der Azubi muss Betriebsgeheimnisse wahren, sonst Schaden für die Firma.",
+     "Der Azubi muss die Berufsschule besuchen, um die Theorie zu lernen."
+    ],
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Ausbildungspflicht: Die Berufsschule vermittelt alle praktischen Fertigkeiten, der Betrieb zahlt nur.",
+     "Freistellung: Der Azubi muss Urlaub für die Prüfung nehmen, damit der Betrieb planen kann.",
+     "Ausbildungsmittel: Der Azubi kauft sie selbst, damit er sorgsam damit umgeht.",
+     "Zeugnis: Wird nur bei Übernahme ausgestellt, als Belohnung."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Der Ausbildende muss jeden Azubi nach der Ausbildung unbefristet übernehmen, damit er Sicherheit hat.",
+     "Er muss die Miete des Azubis bezahlen, damit er nah am Betrieb wohnt.",
+     "Er muss den Führerschein finanzieren, damit der Azubi mobil ist.",
+     "Er muss die Probezeit auf zwölf Monate verlängern, um ihn besser zu prüfen."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Ausbildungspflicht: Der Ausbildende muss die berufliche Handlungsfähigkeit planmäßig und sachlich gegliedert vermitteln (§ 14 Abs. 1 Nr. 1 BBiG), damit das Ausbildungsziel in der vorgesehenen Zeit erreichbar ist.",
+     "Bereitstellung der Ausbildungsmittel: Werkzeuge, Werkstoffe und Fachliteratur, die für Ausbildung und Prüfungen nötig sind, werden kostenlos überlassen (§ 14 Abs. 1 Nr. 3), damit die Ausbildung nicht vom Geldbeutel abhängt.",
+     "Freistellung: Für Berufsschulunterricht, Prüfungen und den Arbeitstag vor der schriftlichen Abschlussprüfung ist freizustellen (§ 15), weil nur so der theoretische Teil gelingt und Vorbereitung möglich ist.",
+     "Zeugnis: Bei Beendigung des Ausbildungsverhältnisses ist ein schriftliches Zeugnis über Art, Dauer und Ziel sowie erworbene Fähigkeiten auszustellen (§ 16), damit der Azubi sich bewerben kann."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Der Betrieb muss mir wirklich alles beibringen, was ich für den Beruf und die Prüfung brauche, und zwar nach einem Plan. Sonst stehe ich am Ende ohne Können da.",
+     "Er muss mir Geld zahlen, das jedes Jahr mindestens ein Stück steigt. Davon muss ich ja leben und es ist auch eine Anerkennung für die Arbeit.",
+     "Er darf mir nur Aufgaben geben, die zur Ausbildung passen, also nicht ständig Kaffee holen oder privat Besorgungen machen, weil ich dabei nichts lerne.",
+     "Er muss auf mich aufpassen: ich darf weder körperlich gefährdet noch sittlich geschädigt werden. Gerade Jugendliche brauchen diesen Schutz."
+    ],
+    "punkte": 0.88
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Für die Schule und die Prüfungen muss mich der Chef gehen lassen und darf mir dafür nichts abziehen. Sonst könnte ich den Stoff gar nicht lernen.",
+     "Das Werkzeug und auch die Bücher, die ich für die Ausbildung wirklich brauche, gibt mir die Firma umsonst, weil ich mir das von meinem Lehrlingsgehalt kaum leisten könnte.",
+     "Am Schluss bekomme ich was Schriftliches darüber, wie lange ich da war und was ich gelernt habe. Das brauche ich für die nächste Bewerbung.",
+     "Die Firma muss dafür sorgen, dass mir jemand, der das auch kann, die Sachen zeigt, damit ich nicht allein rumprobiere und Fehler einübe."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Charakterliche Förderung: Der Ausbildende hat die persönliche Entwicklung zu unterstützen, denn Azubis sind oft noch jung und lernen auch den Umgang im Beruf.",
+     "Berichtsheft: Der Betrieb muss zum Führen der Ausbildungsnachweise anhalten, sie regelmäßig durchsehen und Zeit dafür geben, weil sie Zulassungsvoraussetzung für die Abschlussprüfung sind.",
+     "Berufsschule: Er muss zum Besuch der Berufsschule anhalten, weil ohne regelmäßige Teilnahme Wissenslücken entstehen.",
+     "Eignung des Ausbilders: Er muss selbst ausbilden oder ausdrücklich eine geeignete Ausbilderin oder einen Ausbilder beauftragen, damit fachlich und pädagogisch richtig angeleitet wird."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Der Azubi muss die Weisungen befolgen, damit der Betrieb ordentlich läuft.",
+     "Er muss das Berichtsheft schreiben, sonst gibt es keine Prüfungszulassung.",
+     "Er muss über Betriebsgeheimnisse schweigen, um die Firma zu schützen.",
+     "Er muss sorgfältig mit den Werkzeugen umgehen, damit nichts kaputtgeht."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Der Betrieb muss den Azubi nach der Ausbildung übernehmen, damit er sicher einen Job hat.",
+     "Er muss die Fahrtkosten zur Arbeit immer komplett bezahlen, weil der Azubi wenig verdient.",
+     "Er muss 40 Tage Urlaub geben, damit man sich erholt.",
+     "Er darf Lernmaterial vom Lohn abziehen, damit der Azubi sorgsam damit umgeht."
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "Grenze: Der zweite Teil eines Paars zählt schon bei „weil“ oder dem passenden Fachwort im selben Feld (Entscheid 26.12.2026, I12); eine fachlich falsche Begründung erkennt die Wortsuche nicht, der Lerner kann ablehnen. Die Antwort mit 0,5 nennt weder Zeugnis noch Ausbilden beim Namen.",
+  "fragetext": 0
+ },
+ "M01-115": {
+  "blind": "Ein Sprint ist in Scrum ein zeitlich fest begrenzter Zyklus (Timebox) von höchstens einem Monat, meist 1–4 Wochen, in dem das Team auf ein Sprintziel hin ein nutzbares Inkrement erstellt. Er umfasst Planning, Daily, Review und Retrospektive; der nächste Sprint beginnt direkt danach.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": "Ein Sprint ist eine Timebox von maximal einem Monat, in der das Scrum-Team aus ausgewählten Product-Backlog-Einträgen ein fertiges, nutzbares Inkrement entwickelt.",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "Das ist so eine feste Arbeitsrunde, meistens zwei Wochen lang. Am Anfang nimmt man sich Aufgaben vor, am Ende zeigt man was Funktionierendes und dann geht direkt die nächste Runde los.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Container-Event für alle anderen Events (Planning, Daily, Review, Retro); feste Länge 1-4 Wochen; Sprintziel; keine zielgefährdenden Änderungen; Abbruch nur durch Product Owner möglich; Ergebnis: Inkrement.",
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": "Ein Sprint ist ein Zeitraum von zwei Wochen.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Sprint ist eine Phase wie im Wasserfall: erst ein Sprint für Analyse, dann einer für Entwurf, dann einer fürs Testen.",
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": "Der Sprint ist das tägliche 15-Minuten-Meeting, in dem jeder sagt, woran er arbeitet; das Daily ist dagegen der mehrwöchige Entwicklungszyklus.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Sprint ist eine Timebox im Product Backlog, die so lange verlängert wird, bis alle geplanten Inkremente fertig sind, und der Scrum Master verteilt darin die Aufgaben.",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "Ein Sprint ist eine Timebox von höchstens einem Monat, in der das Scrum Team auf ein Sprint-Ziel hinarbeitet und mindestens ein fertiges Inkrement gemäß Definition of Done liefert. Er beginnt mit dem Sprint Planning und endet mit Review und Retrospektive.",
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": "Das ist so eine feste Arbeitsrunde, meistens zwei Wochen lang. Man nimmt sich vorher Aufgaben aus der Liste vor, arbeitet sie ab und zeigt am Ende, was fertig ist. Dann geht direkt die nächste Runde los.",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "Im Grunde ein kurzer Zeitabschnitt mit festem Anfang und Ende. Das Team sucht sich ein Ziel, arbeitet daran und hat danach ein Stück Software, das man wirklich benutzen kann. Verlängert wird nicht, auch wenn was liegen bleibt.",
+    "punkte": 0.75
+   },
+   {
+    "art": "richtig",
+    "a": "Während eines Sprints werden keine Änderungen vorgenommen, die das Sprint-Ziel gefährden, die Qualität darf nicht sinken, und nur der Product Owner kann ihn abbrechen, wenn das Ziel hinfällig wird. So entsteht regelmäßig Feedback und das Risiko bleibt klein.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Sprint ist die Endphase eines Projekts, in der alle unter Hochdruck und mit Überstunden die restlichen Aufgaben vor dem Abgabetermin erledigen.",
+    "punkte": 0.25
+   },
+   {
+    "art": "falsch",
+    "a": "Ein Sprint ist das tägliche 15-minütige Meeting, in dem jeder sagt, was er gestern gemacht hat und was heute ansteht.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Die eine richtige Antwort mit 0,25 nennt weder Dauer noch Ergebnis noch Folgesprint, ist also keine vollständige Definition. Die falsche mit 0,75 nennt alle Fachwörter in falscher Aussage (bekannte Grenze).",
+  "fragetext": 0
+ },
+ "FALL-03a": {
+  "blind": "Wer den Datenträger ausbaut und an einen anderen Rechner anschließt, umgeht die Anmeldung.",
+  "stimmt": true,
+  "antworten": [],
+  "grund": "",
+  "optionen": [
+   "Richtig: ohne Verschlüsselung liest ein fremdes Betriebssystem die Dateien direkt.",
+   "Falsch: mehrere Fehleingaben führen eher zur Sperre als zur Freigabe.",
+   "Falsch: das Kennwort schützt die Anmeldung und unterscheidet nicht zwischen Lesen und Ändern.",
+   "Falsch: zwischengespeicherte Anmeldedaten werden auch ohne Firmennetz abgefragt."
+  ]
+ },
+ "FALL-05c": {
+  "blind": "1 w (nach Skontofrist ohne Abzug zahlen); 2 w (Verzicht auf Skonto ist Lieferantenkredit); 3 f (Verzicht kostet ca. 36,7 % p. a., teurer als 9 % Bankkredit); 4 f (Mengenrabatt hängt von der Menge ab); 5 w (Skonto ist Nachlass für fristgerechte Zahlung)",
+  "stimmt": true,
+  "antworten": [],
+  "grund": ""
+ },
+ "FALL-08d": {
+  "blind": "Ausleuchtungsmessung und Standorte danach; 5 GHz in dicht genutzten Bereichen; Kontrollmessung nach Aufbau; PoE-Switches mit ausreichendem Leistungsbudget",
+  "stimmt": true,
+  "antworten": [],
+  "grund": "",
+  "optionen": [
+   "Richtig: Regale und Maschinen beeinflussen die Ausbreitung stark, darum erst messen.",
+   "Richtig: nur die Kontrollmessung belegt die Abdeckung nach der Montage.",
+   "Richtig: im 5-GHz-Band gibt es mehr freie Kanäle und weniger Überlappung.",
+   "Richtig: der Switch muss die Summe aller Access Points versorgen.",
+   "Falsch: ein geschlossener Stahlschrank schirmt das Funksignal weitgehend ab.",
+   "Falsch: im 2,4-GHz-Band überlappen breite Kanäle fast das ganze Band und stören sich."
+  ]
+ },
+ "FALL-09c": {
+  "blind": "1 f; 2 w; 3 w; 4 f (als Zeichenkette speichern); 5 w",
+  "stimmt": true,
+  "antworten": [],
+  "grund": ""
+ },
+ "M07-304": {
+  "blind": "Nachbesserung; mindern; Rücktritt; Abnahme; 2 Jahre.",
+  "stimmt": true,
+  "antworten": [],
+  "grund": ""
+ },
+ "M08-613": {
+  "blind": "Ohne Verbandsmitgliedschaft besteht keine Tarifbindung; es gilt der Einzelvertrag, begrenzt durch die gesetzlichen Mindeststandards",
+  "stimmt": true,
+  "antworten": [],
+  "grund": "",
+  "optionen": [
+   "Richtig: nicht im Verband und nicht allgemeinverbindlich, also gilt der Vertrag mit gesetzlichen Untergrenzen.",
+   "Falsch: Mindesturlaub, Mindestvergütung und Angemessenheit (§ 17 BBiG) begrenzen die Freiheit.",
+   "Falsch: kraft Gesetzes gilt ein Tarifvertrag für alle nur, wenn er allgemeinverbindlich ist.",
+   "Falsch: gesetzliche Mindeststandards gelten unabhängig von jeder Tarifbindung."
+  ]
+ },
+ "M03-619": {
+  "blind": "1) Zu wenig Arbeitsspeicher, das System lagert auf den Datenträger aus: RAM erweitern. 2) Langsame HDD für Auslagerung und Projektdateien: durch NVMe-SSD ersetzen. (Alternativ schwache Grafikkarte: CAD-zertifizierte GPU.)",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Der Arbeitsspeicher reicht nicht aus, sodass Windows ständig in die Auslagerungsdatei swappt. Maßnahme: RAM aufrüsten, z. B. von 8 auf 32 GB.",
+     "Die Projekte liegen auf einer mechanischen Festplatte mit geringer IOPS-Zahl. Maßnahme: Einbau einer NVMe-SSD."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Der PC hat zu wenig Platz im Speicher für so viele Zeichnungen auf einmal, also mehr Speicherriegel reinstecken.",
+     "Die Grafik ist nur im Prozessor eingebaut und schafft die 3D-Modelle nicht. Eine richtige Grafikkarte für CAD einbauen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "RAM voll -> Swapping; RAM erweitern",
+     "CPU überhitzt, taktet runter (Throttling); Kühler reinigen, Wärmeleitpaste erneuern"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Der RAM läuft nur im Single-Channel-Betrieb, weil ein einziger Riegel steckt, und bremst damit den Datendurchsatz. Ein zweites identisches Modul im passenden Slot einsetzen.",
+     "Viele Hintergrundprogramme und Autostarteinträge belegen zusätzlich Ressourcen. Im Task-Manager prüfen und unnötige Dienste beenden bzw. deinstallieren."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Zu wenig RAM, dadurch wird auf die Festplatte ausgelagert. Arbeitsspeicher vergrößern.",
+     ""
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Die CPU ist zu schwach. Eine CPU mit höherem Takt einbauen.",
+     "Das Netzteil hat zu wenig Watt und macht den Rechner langsam. Ein stärkeres Netzteil einbauen."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Zu wenig Arbeitsspeicher: eine größere SSD einbauen, damit mehr RAM vorhanden ist.",
+     "Langsame Festplatte: zusätzliche RAM-Riegel einbauen, damit die Dateien schneller von der Platte gelesen werden."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Der Cache ist ein Teil der SSD; ist er voll, hilft es, den Browserverlauf zu löschen, dann hat die CPU wieder mehr GHz.",
+     "Der ROM-Speicher läuft beim Öffnen vieler Projekte über. Man muss das BIOS-ROM vergrößern."
+    ],
+    "punkte": 0.25
+   }
+  ],
+  "grund": "Grenze: Der zweite Teil eines Paars zählt schon bei „weil“ oder dem passenden Fachwort im selben Feld (Entscheid 26.12.2026, I12); eine fachlich falsche Begründung erkennt die Wortsuche nicht, der Lerner kann ablehnen.",
+  "fragetext": 0
+ },
+ "M01-774": {
+  "blind": "1) Kein Lebenszeichen: Stromkabel, Steckdose, Netzteilschalter, Netzteil prüfen. 2) Piepcodes und kein Bild: Code laut Handbuch auswerten, RAM/Grafikkarte neu einsetzen. 3) Meldung No bootable device: Bootreihenfolge im UEFI, Datenträger und Kabel prüfen.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Der PC bleibt komplett tot, keine LED, kein Lüfter: Netzkabel, Steckdosenleiste und Kippschalter am Netzteil kontrollieren.",
+     "Es piept mehrfach und der Bildschirm bleibt schwarz: Beep-Code im Mainboard-Handbuch nachschlagen und RAM-Riegel neu stecken.",
+     "Meldung 'No boot device found': im UEFI schauen, ob die SSD erkannt wird und an erster Stelle der Bootreihenfolge steht."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Bluescreen während des Windows-Starts: abgesicherten Modus starten und zuletzt installierte Treiber entfernen.",
+     "Uhrzeit und BIOS-Einstellungen sind nach jedem Start zurückgesetzt, CMOS-Fehlermeldung: Spannung der CMOS-Batterie messen bzw. Batterie tauschen.",
+     "Lüfter drehen, aber der Monitor zeigt 'kein Signal': Videokabel, Eingangswahl am Monitor und Anschluss an der Grafikkarte prüfen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Rechner geht gar nicht an - anderes Stromkabel/Netzteil testen",
+     "startet immer wieder neu (Bootloop) - Starthilfe von Windows vom USB-Stick ausführen",
+     "geht nach ein paar Sekunden wieder aus - CPU-Kühler auf festen Sitz und Staub prüfen"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "POST bricht mit 'Keyboard error' ab: Tastatur an einem anderen USB-Port anschließen oder austauschen.",
+     "Windows meldet beim Booten eine fehlende oder beschädigte Startkonfiguration: mit dem Installationsmedium die Starthilfe bzw. bootrec ausführen.",
+     "Die Festplatte klackert und das System hängt beim Laden: SMART-Werte mit einem Diagnosetool vom Live-System auslesen."
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "halb",
+    "a": [
+     "PC bleibt aus.",
+     "Bildschirm bleibt schwarz und es piept.",
+     "Es kommt die Meldung, dass kein Betriebssystem gefunden wurde."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "PC geht nicht an: den Virenscanner aktualisieren.",
+     "Piepton beim Start: die Lautsprecher leiser stellen oder tauschen.",
+     "Kein Betriebssystem gefunden: den Monitortreiber neu installieren."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Gar keine Reaktion beim Einschalten: Bootreihenfolge im BIOS ändern.",
+     "Meldung 'No bootable device': Netzkabel und Netzteilschalter prüfen.",
+     "Piepcodes ohne Bild: SMART-Werte der Festplatte auslesen."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Der POST ist das Laden von Windows; schlägt er fehl, prüft man im Task-Manager den Autostart.",
+     "Ein CMOS-Fehler bedeutet, dass die SSD voll ist; man führt die Datenträgerbereinigung aus.",
+     "Ein Bootloop ist ein Netzwerkproblem; man prüft mit ping die Verbindung zum DHCP-Server."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Keine Reaktion beim Drücken des Einschalters (keine LEDs, keine Lüfter): Spannungsversorgung prüfen, also Steckdose, Kaltgerätekabel, Netzteilschalter, danach Netzteil mit Netzteiltester oder Tauschnetzteil messen.",
+     "Akustische Fehlercodes beim POST ohne Bildausgabe: Beep-Code anhand der Mainboard-Dokumentation auswerten und die RAM-Riegel einzeln bzw. in anderen Steckplätzen testen.",
+     "Meldung No bootable device: Im UEFI kontrollieren, ob die SSD erkannt wird und die Bootreihenfolge stimmt; anschließend SMART-Werte mit einem Diagnosetool auslesen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Lüfter drehen, aber der Bildschirm bleibt schwarz: Erst nachsehen, ob der Monitor an ist und das Kabel an der richtigen Grafikkarte steckt, dann mit anderem Kabel oder Monitor probieren.",
+     "Die Kiste bootet kurz und geht immer wieder von selbst aus: Ich würde schauen, ob der CPU-Kühler richtig sitzt und voll Staub ist und die Temperaturen im BIOS ansehen.",
+     "Beim Start fragt er jedes Mal nach Uhrzeit und vergisst die Einstellungen: CMOS-Batterie messen und gegebenenfalls gegen eine neue CR2032 tauschen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Er piept ein paar Mal und es kommt kein Bild: Ich würde den Arbeitsspeicher rausnehmen, neu reinstecken und notfalls einen anderen Riegel testen.",
+     "Der Rechner geht gar nicht an: Ich gucke zuerst, ob das Stromkabel steckt und der Schalter hinten am Netzteil an ist, und probiere eine andere Steckdose.",
+     "Er sagt, er findet kein Betriebssystem: Erst vergessene USB-Sticks abziehen, dann im BIOS schauen, ob die Festplatte überhaupt angezeigt wird."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Windows bleibt beim Laden in einer Reparaturschleife hängen: Mit der Windows-Wiederherstellungsumgebung die Starthilfe ausführen und mit bootrec bzw. sfc das System reparieren.",
+     "Bluescreen während des Hochfahrens: Stoppcode notieren, im abgesicherten Modus starten und zuletzt installierte Treiber oder Updates zurücknehmen.",
+     "Fehlermeldung Keyboard not detected beim POST: Tastatur an anderen USB-Port stecken und mit einer funktionierenden Ersatztastatur gegenprüfen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Drucker druckt nicht: Treiber neu installieren.",
+     "Internet ist langsam: Router neu starten.",
+     "Excel stürzt ab: Office reparieren."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "PC gibt gar kein Lebenszeichen: Festplatte defragmentieren.",
+     "Piepcodes beim Start: Virenscanner laufen lassen.",
+     "No bootable device: Monitorkabel tauschen."
+    ],
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Grenze: Der zweite Teil eines Paars zählt schon bei „weil“ oder dem passenden Fachwort im selben Feld (Entscheid 26.12.2026, I12); eine fachlich falsche Begründung erkennt die Wortsuche nicht, der Lerner kann ablehnen. Die Antwort mit 0,67 nennt zwei Fehlerbilder desselben Kernpunkts.",
+  "fragetext": 0
+ },
+ "M03-111": {
+  "blind": "1) Energieeffizienz der Hardware: Geräte mit Energy Star/TCO Certified, effiziente Netzteile (80 PLUS), Energiesparpläne. 2) Ressourcenschonung/Lebenszyklus: längere Nutzung, Reparatur, Refurbishing, fachgerechtes Recycling nach ElektroG. 3) Effizienter Rechenzentrumsbetrieb: Virtualisierung, Kalt-/Warmgang, PUE messen, Ökostrom.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Virtualisierung: Mehrere VMs auf wenigen Hosts statt vieler schlecht ausgelasteter Server, das spart Strom und Kühlung.",
+     "Kühlkonzept: Kalt-/Warmgang-Einhausung und höhere Zulufttemperatur senken den PUE-Wert.",
+     "Entsorgung: Altgeräte nach ElektroG zertifiziert recyceln oder refurbishen, damit Rohstoffe erhalten bleiben."
+    ],
+    "punkte": 0.83
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Ich schaue, ob die Firma Ökostrom bezieht oder eigene Solaranlagen hat, weil dann weniger CO2 entsteht.",
+     "Ob PCs länger benutzt und repariert werden statt alle drei Jahre neu gekauft – die Herstellung verbraucht nämlich viel Energie und Material.",
+     "Ob Rechner und Monitore nach Feierabend automatisch in den Ruhezustand gehen bzw. ausgeschaltet werden, sonst wird unnötig Strom verbraucht."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Beschaffung: Siegel wie Blauer Engel / TCO Certified als Einkaufskriterium – geringerer Verbrauch, weniger Schadstoffe",
+     "Papierverbrauch: Duplexdruck als Standard, digitale Akten – schont Holz, Wasser, Toner",
+     "Thin Clients statt Desktop-PCs – deutlich weniger Watt am Arbeitsplatz, längere Lebensdauer"
+    ],
+    "punkte": 0.83
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Virtualisierung von Servern, weil man weniger physische Geräte braucht und Strom spart.",
+     "Recycling.",
+     "Strom."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Alle Geräte jährlich gegen die neuesten austauschen, weil neue Hardware immer umweltfreundlicher ist.",
+     "Server nie in den Energiesparmodus, sondern rund um die Uhr auf Höchstleistung laufen lassen, das ist effizienter.",
+     "Altgeräte in den Restmüll geben, damit kein Lagerplatz belegt wird."
+    ],
+    "punkte": 0.83
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "PUE: Je höher der Wert, desto grüner das Rechenzentrum, also sollte man die Kühlung hochfahren.",
+     "Virtualisierung: Man braucht dadurch mehr physische Server, was die Last verteilt und Strom spart.",
+     "Ökostrom: senkt den Stromverbrauch der Server in kWh deutlich."
+    ],
+    "punkte": 0.67
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "TCO: Nur der niedrigste Anschaffungspreis zählt für die Nachhaltigkeit.",
+     "USV: Eine größere USV macht das Rechenzentrum klimaneutral.",
+     "RAID 10: Doppelte Festplatten halbieren den Energieverbrauch."
+    ],
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Grenze: Der zweite Teil eines Paars zählt schon bei „weil“ oder dem passenden Fachwort im selben Feld (Entscheid 26.12.2026, I12); eine fachlich falsche Begründung erkennt die Wortsuche nicht, der Lerner kann ablehnen.",
+  "fragetext": 0
+ },
+ "M06-107": {
+  "blind": "1) Gefälschte oder abweichende Absenderadresse: Angreifer gibt sich als bekannte Stelle aus. 2) Zeitdruck/Drohung: soll zu unüberlegtem Handeln verleiten. 3) Link, dessen Ziel nicht zum angezeigten Text passt: führt auf gefälschte Login-Seite zum Datendiebstahl.",
+  "stimmt": true,
+  "antworten": [
+   {
+    "art": "richtig",
+    "a": [
+     "Die Absenderdomain weicht leicht ab (z. B. paypa1.com) – das zeigt, dass nicht das echte Unternehmen schreibt.",
+     "Es wird mit Kontosperrung innerhalb von 24 Stunden gedroht; Dringlichkeit soll das Nachdenken ausschalten.",
+     "Beim Überfahren mit der Maus zeigt der Link eine fremde URL an, was auf eine nachgebaute Anmeldeseite hindeutet."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Komische Anrede wie 'Sehr geehrter Kunde': die echte Bank kennt meinen Namen, also wurde die Mail massenhaft verschickt.",
+     "Ein Anhang, den ich nicht erwartet habe, z. B. eine .zip oder .exe: darin kann Schadsoftware stecken.",
+     "Ich soll mein Passwort oder meine TAN eingeben: seriöse Firmen fragen so etwas nie per Mail ab."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Rechtschreibfehler/holpriges Deutsch - spricht für automatische Übersetzung, nicht für eine Firma",
+     "Druck, sofort zu handeln - Opfer soll nicht prüfen",
+     "Link-Ziel passt nicht zum Text - lockt auf Fake-Seite"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "SPF-, DKIM- oder DMARC-Prüfung im Header schlägt fehl: Der versendende Server ist für die Domain nicht autorisiert, die Absenderangabe ist also vermutlich gespooft.",
+     "Angeblich schreibt der Geschäftsführer und verlangt eine vertrauliche Überweisung: Autorität und Geheimhaltung sollen Rückfragen verhindern.",
+     "Es wird ein überraschender Gewinn oder eine Erstattung versprochen: Der Köder soll Neugier und Gier wecken, damit man klickt."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "halb",
+    "a": [
+     "Falscher Absender",
+     "Zeitdruck",
+     "Verdächtiger Link"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Die Mail hat ein Firmenlogo: Logos dürfen nur Betrüger verwenden.",
+     "Die Mail spricht mich mit vollem Namen an: echte Firmen tun das nie.",
+     "Der Link beginnt mit https: das zeigt, dass die Seite gefährlich ist."
+    ],
+    "punkte": 0.17
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Zeitdruck: ist ein Warnsignal, weil dadurch die Verschlüsselung der Mail abläuft.",
+     "Falsche Absenderadresse: ist ein Warnsignal, weil der Spamfilter sie dann nicht öffnen kann und der PC abstürzt.",
+     "Rechtschreibfehler: sind ein Warnsignal, weil sie selbst Viren enthalten."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Phishing-Mails erkennt man an der digitalen Signatur, denn sie beweist, dass die Mail gefälscht ist.",
+     "Eine persönliche Anrede ist typisch für Phishing, weil Massenmails immer den Namen nennen.",
+     "Ein bekannter Absendername beweist die Echtheit nicht, daher sollte man zur Prüfung den Link anklicken."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Abweichende Absenderdomain: Der Anzeigename wirkt seriös, die eigentliche Adresse nutzt aber eine fremde oder leicht verfälschte Domain. Das deutet auf Spoofing bzw. Typosquatting hin.",
+     "Künstlicher Zeitdruck, etwa eine angedrohte Kontosperrung binnen 24 Stunden: Social Engineering will, dass der Empfänger ohne Prüfung reagiert.",
+     "Links, deren tatsächliches Ziel (sichtbar beim Darüberfahren) nicht zum angeblichen Unternehmen passt: Sie führen oft auf nachgebaute Login-Seiten, die Zugangsdaten abgreifen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Die Mail spricht mich nur mit 'Sehr geehrter Kunde' an. Meine echte Bank kennt meinen Namen, also wurde das wohl an tausende Leute geschickt.",
+     "Ich soll mein Passwort oder die PIN eingeben. Seriöse Firmen fragen so etwas nie per Mail ab, deshalb will da jemand die Daten klauen.",
+     "Komische Rechtschreibung und schlechtes Deutsch. Echte Unternehmen prüfen ihre Texte, Betrüger übersetzen oft automatisch."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Die wollen, dass ich sofort was mache, sonst wird angeblich alles gesperrt. Wenn einer so drängelt, soll ich nicht nachdenken.",
+     "Hinter dem Knopf steckt eine ganz andere Internetadresse, als da steht. Das sieht man, wenn man mit der Maus drüber geht, und dort würde man sein Passwort an Fremde geben.",
+     "Die Absenderadresse ist komisch, zum Beispiel mit Zahlendreher oder von irgendeinem Freemailer. Eine echte Firma schreibt von ihrer eigenen Domain."
+    ],
+    "punkte": 0.83
+   },
+   {
+    "art": "richtig",
+    "a": [
+     "Unerwarteter Anhang wie eine 'Rechnung.zip' oder ein Office-Dokument mit Makroaufforderung: Beim Öffnen kann Schadsoftware ausgeführt werden.",
+     "Die Nachricht passt zu keinem eigenen Vorgang, zum Beispiel ein Paket, das man nie bestellt hat. Dann soll Neugier zum Klicken verleiten.",
+     "Ungewöhnliche Bitte vom angeblichen Chef, heimlich Gutscheinkarten zu kaufen oder Geld zu überweisen: Das ist CEO-Fraud und umgeht die normalen Freigabewege."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Die Mail hat das Firmenlogo: Das zeigt, dass sie gefälscht ist, weil echte Firmen keine Logos nutzen.",
+     "Sie enthält ein Impressum, was bei echten Mails nie vorkommt.",
+     "Sie kommt nachts an, und seriöse Firmen senden nur tagsüber."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "falsch",
+    "a": [
+     "Der Link beginnt mit https und hat ein Schloss: Daran erkennt man Betrug, weil es unsicher ist.",
+     "Die Mail ist sehr kurz: Kurze Mails sind immer Phishing.",
+     "Sie landet im Posteingang statt im Spam, deshalb ist sie verdächtig."
+    ],
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Grenze: Der zweite Teil eines Paars zählt schon bei „weil“ oder dem passenden Fachwort im selben Feld (Entscheid 26.12.2026, I12); eine fachlich falsche Begründung erkennt die Wortsuche nicht, der Lerner kann ablehnen.",
+  "fragetext": 0
+ },
+ "M04-734": {
+  "blind": "Rückgängig/Tempo selbst bestimmen – Steuerbarkeit; OK-Button gleiche Position – Erwartungskonformität; Hinweistext Format – Selbstbeschreibungsfähigkeit; korrigierbare Meldung beim Datum – Fehlertoleranz; Tastenkürzel für Erfahrene – Individualisierbarkeit",
+  "stimmt": true,
+  "antworten": [],
+  "grund": ""
+ }
+}

@@ -33,10 +33,11 @@ import { RECHNER_TEXTE, TASTEN, TASTATUR, zurueck, rechnerOffen, setzeRechnerOff
 import type { MerkHaken } from "./Melden";
 import type { Aktion, Taste } from "@/kern/rechnertasten";
 
-/** CR3: sehr kleine Ergebnisse ohne Exponent – „1e-7“ konnte der Rechner selbst nicht weiterrechnen. */
+/** CR3: sehr kleine Ergebnisse ohne Exponent – „1e-7“ konnte der Rechner selbst nicht weiterrechnen.
+    U5 (Nutzer-Entscheid 25.12.2026): mit Komma, wie die Taste; `rechne` liest beides. `formatiere` bleibt beim Punkt der alten App. */
 const alsEingabe = (n: number): string => {
   const text = formatiere(n);
-  return text.includes("e-") ? n.toFixed(9).replace(/0+$/, "") : text;
+  return (text.includes("e-") ? n.toFixed(9).replace(/0+$/, "") : text).replace(".", ",");
 };
 
 /** Rechenzustand (Anzeige, Meldung, Speicher) samt Tasten- und Tastaturbehandlung. */

@@ -2,11 +2,19 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag. Offene Eintraege tragen 'wer' (nutzer|chat); die Zeile nimmt nur 'chat', 'python3 tools/offen.py nutzer' zeigt die Nutzer-Punkte (start.sh).",
  "aufgaben": [
   {
-   "id": "A174",
-   "titel": "Folgeplan nach der großen Prüfung (Nutzer-Entscheide 25.12.2026 zu allen 15 Punkten der Freigabeseite): Pakete, Stand und Ablauf in `docs/befunde/folge_2026-12/` auf dem Zweig `folge/2026-12`, drei stündliche Cloud-Läufe auf gmail",
+   "id": "A175",
+   "titel": "Entscheide nach v2.16.0 dem Nutzer vorlegen: `docs/befunde/folge_2026-12/BERICHT.md` Abschnitt 1 Nr. 2–5 (Punktelisten offener Fragen, M06-119, M03-620, Stufen) und die Punkte mit Empfehlung in `offen.md` desselben Ordners; Update-PRs 136, 137, 151, 155 schließen (Inhalt übernommen, vorher Nutzer-OK)",
    "status": "offen",
    "wer": "chat",
-   "beleg": "BUILD_LOG 443"
+   "beleg": "BUILD_LOG 444"
+  },
+  {
+   "id": "A174",
+   "titel": "Folgeplan nach der großen Prüfung (Nutzer-Entscheide 25.12.2026 zu allen 15 Punkten der Freigabeseite): Pakete, Stand und Ablauf in `docs/befunde/folge_2026-12/` auf dem Zweig `folge/2026-12`, drei stündliche Cloud-Läufe auf gmail",
+   "status": "erledigt",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 443",
+   "erledigt": "BUILD_LOG 444 (Release v2.16.0)"
   },
   {
    "id": "A173",
@@ -26,9 +34,10 @@
   {
    "id": "A171",
    "titel": "Probe-Sammlung für Regeländerungen (Nutzer-Entscheid 21.12.): 20–50 echte Fehlerfälle aus BUILD_LOG/Belegen, gegen die Änderungen an Regeln und Skill geprüft werden – eigene Etappe, Plan zuerst (Opus)",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 440"
+   "beleg": "BUILD_LOG 440",
+   "erledigt": "BUILD_LOG 444 (fünf Fälle gebaut, dabei bleibt es laut Entscheid)"
   },
   {
    "id": "A170",
@@ -209,9 +218,10 @@
   {
    "id": "A149",
    "titel": "ER-Modell/SQL kam in 6 von 9 AP1-Terminen He21–He25 vor (55 P.); nach dem Katalog seit 2025 nur Teil 2 – beobachten, ob AP1 2026/27 es noch bringt",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 426"
+   "beleg": "BUILD_LOG 426",
+   "erledigt": "BUILD_LOG 444 (Nutzer-Entscheid 25.12.2026: ER-Modell ist AP1-Stoff, SQL und Normalformen nicht)"
   },
   {
    "id": "A150",

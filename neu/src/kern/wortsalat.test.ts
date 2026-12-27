@@ -1,6 +1,6 @@
 /* B3 (22.12.2026): Fachwoerter ohne Aussage bekommen keinen Vorschlag, knappe Stichworte schon. */
 import { describe, expect, it } from "vitest";
-import { istWortsalat } from "./wortsalat";
+import { istNichtssagend, istWortsalat } from "./wortsalat";
 import { einschaetzen } from "./freitext";
 import { PUNKTELISTE } from "./neutypen/punkteliste";
 
@@ -30,7 +30,21 @@ describe("istWortsalat", () => {
   });
 });
 
+describe("istNichtssagend (Z7, 27.12.2026)", () => {
+  it.each(["keine Ahnung", "Keine Ahnung.", " weiß ich nicht ", "Weiss ich leider nicht!", "ich weiß es nicht", "weiß nicht", "Ich habe leider keine Ahnung"])(
+    "erkennt: %s", (t) => expect(istNichtssagend(t)).toBe(true));
+  it.each(["Die IT hat keine Ahnung", "Ihr habt keine Ahnung", "etwas, das ich weiß", "ich weiß nicht nur das Passwort", "weiß ich nicht, vielleicht Backup", "keine", "", undefined])(
+    "laesst durch: %s", (t) => expect(istNichtssagend(t)).toBe(false));
+});
+
 describe("Folge fuer die Bewertung", () => {
+  it("Punkteliste: „keine Ahnung“ als ganze Antwort trifft nichts, als Aussage ueber die IT schon", () => {
+    const l = { punkte: [{ id: "p1", text: "Die IT hat keine Ahnung", punkte: 1, begriffe: [["keine Ahnung", "weiß"]] }] };
+    expect(PUNKTELISTE.bewerte(l, "Keine Ahnung.", "")).toEqual([{ id: "p1", punkte: 1, vorschlag: false, sicher: false }]);
+    expect(PUNKTELISTE.bewerte(l, "weiß ich nicht", "")[0]?.vorschlag).toBe(false);
+    expect(PUNKTELISTE.bewerte(l, "Die IT hat keine Ahnung", "")[0]?.vorschlag).toBe(true);
+    expect(PUNKTELISTE.bewerte({ ...l, nennungen: 1 }, ["keine Ahnung"], "")[0]?.vorschlag).toBe(false);
+  });
   it("Schluesselbegriffe: Salat ist „unklar“, dieselben Woerter in einem Satz nicht", () => {
     const f = { schluesselbegriffe: { pflicht: ["Backup", "Firewall"] } };
     expect(einschaetzen(SALAT, f).stufe).toBe("unklar");

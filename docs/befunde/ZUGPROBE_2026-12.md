@@ -1,6 +1,6 @@
 # Zugprobe Fragenqualität – 10.12.2026 (ZWISCHENSTAND, alle fünf Berichte eingegangen)
 
-Plan und Nutzer-Entscheide: `docs/plaene/PLAN_ZUGPROBE.md`. Geprüft gegen main 321312b. **Noch nichts am Pool oder Code geändert.**
+Plan und Nutzer-Entscheide: `docs/archiv/plaene/PLAN_ZUGPROBE.md`. Geprüft gegen main 321312b. **Noch nichts am Pool oder Code geändert.**
 
 | Teil | Stand | Rest |
 |---|---|---|

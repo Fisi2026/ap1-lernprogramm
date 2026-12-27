@@ -77,7 +77,7 @@ function woerter(/** @type {any} */ t){
         M03-010/M03-117 (belegte Teilmenge) Frage  20 % · Loesung 52 %
         M02-011/M06-007 (unverwandt)        Frage   0 % · Loesung  6 %
      **Zwei der drei belegten Dubletten liegen bei 10 und 21 % – im Rauschen des unverwandten
-     Paares (6 %).** Und die vier Kandidaten ab 60 % waren ALLE Fehlalarme: M04-012/M04-106 sind
+     Paares (6 %).** Und die vier Kandidaten ab 60 % waren ALLE Fehlalarme: M04-012/M04-106 waren
      zwei Schreibtischtests mit verschiedenen Programmen (FUER-Schleife gegen SOLANGE),
      M07-007/M07-310/M07-113 drei verschiedene Begriffe desselben Themas (SLA, Service-Credits,
      Wartungsvertrag). **0 Befunde auf 4 Fehlalarme, und 2 von 3 bekannten Faellen nicht gefunden.**

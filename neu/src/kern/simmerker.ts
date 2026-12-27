@@ -3,13 +3,14 @@
    Der Lauf lebt im Schirm (`simablauf.ts`). Gemessen im Browser: Neuladen oder ein Klick auf einen anderen Bereich warf
    eine 90-Minuten-Pruefung ohne Rueckfrage weg. Hier liegt eine Kopie im `sessionStorage`: nur dieser Tab, nie im Lernstand,
    nie in einer Sicherung. Der Startschirm bietet sie an („Weitermachen“ / „Verwerfen“), nichts geht von selbst weiter.
-   ⚠️ Die Uhr laeuft weiter (Wanduhr, `startTs`). Ist die Zeit um, gilt die Kopie als weg (`istAbgelaufen` sagt es noch): Eine vergessene Pruefung soll
-      weder eine Note 6 noch 40 Karten im Fehler-Deck hinterlassen.
+   ⚠️ Die Uhr laeuft weiter (Wanduhr, `startTs`). Ist die Zeit um, bucht nichts von selbst: Eine vergessene Pruefung soll
+      weder eine Note 6 noch 40 Karten im Fehler-Deck hinterlassen. Auswerten laesst sie sich auf Wunsch (`liesAbgelaufen`, U5).
    ============================================================================ */
 import { restZeit, type Auswertung, type Lauf } from "./simablauf";
 import type { Mischer } from "./anzeige";
-import type { Lernstand } from "./stand";
+import { istBestaetigt, type Lernstand } from "./stand";
 import { istSimKarte } from "./simulation";
+import { liesZeit } from "./pruefungszeit.ts";
 import { hatEtwasEingetragen } from "./uebenablauf";
 import { istObjekt, istText, istWahrheit, istZahl, listeVon, tabelleVon } from "./pruefe.ts";
 
@@ -38,9 +39,11 @@ function liesKopie(sp: Ablage | null): Lauf | null {
     const punkte = listeVon(roh.punkte, istZahl);
     const karten = listeVon(roh.fragen, istKarte);   // eine unbrauchbare Karte verwirft den ganzen Lauf
     if (!punkte || !karten || !(roh.idx in karten)) return null;
+    const zeit = liesZeit(roh.zeit);
     return {
       fragen: karten, antworten: { ...roh.antworten }, markiert: tabelleVon(roh.markiert, istWahrheit),
       idx: roh.idx, dauerMin: roh.dauerMin, startTs: roh.startTs, punkte,
+      ...(istText(roh.satz) && { satz: roh.satz }), ...(zeit && { zeit }),
     };
   } catch {
     return null;
@@ -53,10 +56,10 @@ export function liesLauf(jetzt: number, sp: Ablage | null = sitzung()): Lauf | n
   return lauf && restZeit(lauf, jetzt) > 0 ? lauf : null;
 }
 
-/** EP1-9: Liegt eine angefangene Pruefung da, deren Zeit um ist? Verworfen bleibt sie (BR7), aber der Startschirm sagt es. */
-export function istAbgelaufen(jetzt: number, sp: Ablage | null = sitzung()): boolean {
+/** EP1-9, U5 (Nutzer-Entscheid 25.12.2026): die angefangene Pruefung, deren Zeit um ist. Der Startschirm bietet das Auswerten an. */
+export function liesAbgelaufen(jetzt: number, sp: Ablage | null = sitzung()): Lauf | null {
   const lauf = liesKopie(sp);
-  return lauf !== null && restZeit(lauf, jetzt) <= 0;
+  return lauf && restZeit(lauf, jetzt) <= 0 ? lauf : null;
 }
 
 /** FB1: die letzte Auswertung. Wer den Schirm verliess, verlor die offenen Bestaetigungen, und die vorlaeufige Note blieb stehen.
@@ -70,7 +73,9 @@ export function merkeAuswertung(quelle: object, l: LetzteAuswertung): void { let
 export function liesAuswertung(quelle: object, stand: Pick<Lernstand, "simHistorie">): LetzteAuswertung | null {
   const l = letzte.get(quelle);
   const eintrag = l?.auswertung.platz === undefined ? undefined : stand.simHistorie[l.auswertung.platz];
-  return l && eintrag && eintrag.zeitSek === l.auswertung.zeitSek && eintrag.prozent === l.auswertung.erg.prozent ? l : null;
+  if (!l || !eintrag || eintrag.zeitSek !== l.auswertung.zeitSek || eintrag.prozent !== l.auswertung.erg.prozent) return null;
+  /* S1: Bestaetigen aendert die Prozente oft nicht. Eine zurueckgeladene Sicherung von davor ist trotzdem ein anderer Stand. */
+  return istBestaetigt(eintrag) === istBestaetigt(l.auswertung.erg) ? l : null;
 }
 
 /* FB1: „nicht beantwortet“ in der Auswertung. Die Regel steht seit EA4-4 beim Ueben, das hier nicht laden soll (Startgroesse). */

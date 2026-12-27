@@ -14,6 +14,8 @@ export interface ElementUrteil {
   /** `true`: gilt ohne Rueckfrage. `false`: zaehlt erst, wenn der Lerner es bestaetigt (F1). */
   sicher: boolean;
   grund?: string;
+  /** Punkteliste: Teile eines Paars (Ursache und Maßnahme, Nennung und Erklärung) tragen dieselbe Kennung und zaehlen als EINE Nennung. */
+  paar?: string;
 }
 
 /** Rohes JSON: die Form prueft `pruefe`, jeder Bewerter liest vorsichtig. */

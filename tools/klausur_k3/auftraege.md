@@ -8,6 +8,7 @@ keine Rückfragen an den Nutzer, K3-E31). Klausur Fr. 27.11.2026 – jedes ferti
 2. Quellen: Repo `Fisi2026/ap1-buch` (privat, nur lesen): `klausur_k3/` (Abschrift) + `klausur_k3/fotos/` (Commit 762b216),
    Lehrbuch `_aufbereitung/`. Wortgleich übernehmen darfst du die Entwurfsaufgaben der K3-Vorlage (K3-E1/E25).
 3. Musterfirma für alle Ketten: `tools/klausur_k3/musterfirma.md` (K3-E50).
+   ⚠️ Seit 26.12.2026 (Folgeplan P1) gibt es je Modul nur eine Pool-Datei; die Dateinamen in Nr. 4, Nr. 5 und der Tabelle sind Geschichte.
 4. **Eigene Pool-Datei**: neue Fragen NUR in `pool/pool_m_k3_<gruppe>.json` (a/b/c/d) – keine andere Pool-Datei anfassen
    (sonst Konflikte beim Übernehmen). IDs NUR aus deinem Bereich unten. Schreiben wie `tools/apply_batch.py` (indent=2,
    sortiert, Schlussnewline); Gebiet nie raten (apply_batch sagt es). Katalogfremdes mit `"pruefungsteil": "AP2"` (K3-E39).

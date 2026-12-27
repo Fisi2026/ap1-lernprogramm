@@ -68,6 +68,16 @@ Drucker, Scanner, Tastaturen, Maus: Beurteilung nach Zuverlässigkeit, Kompatibi
 ⚠️ **Typische Falle:** USB-C ist nur die **Form des Steckers**, keine Geschwindigkeit. Auch „USB4“ allein sagt wenig: Bei
 Notebooks sind nur 20 Gbit/s Pflicht, 40 Gbit/s und mehr sind freiwillig. Ins Datenblatt schauen.
 
+**Mehrere Monitore anschließen (Daisy Chaining)**
+
+Beim **Daisy Chaining** hängen Monitore in einer Reihe: Notebook → Monitor 1 → Monitor 2. Das Kabel vom Notebook steckt in Monitor 1 bei **DP IN** (DisplayPort-Eingang), das Kabel zu Monitor 2 bei **DP OUT** (DisplayPort-Ausgang).
+
+- **Voraussetzungen:** Monitor 1 hat einen DisplayPort-Ausgang und reicht mehrere Bildsignale weiter. Grafikkarte und Betriebssystem des Notebooks senden mehrere Bildsignale über einen Anschluss, bei DisplayPort heißt das **MST** (Multi-Stream Transport). Manchmal schaltet man MST am Monitor erst im Menü ein.
+- **Vorteil:** Am Notebook steckt nur ein Kabel, ein Bildausgang genügt.
+- **Nachteil:** Ohne Monitor 1 bekommt auch Monitor 2 kein Bild, und alle teilen sich die Datenrate des Anschlusses.
+
+**Reicht die Datenrate?** Bilddaten = Bildpunkte · Bit je Bildpunkt · Bilder pro Sekunde, dazu ein Zuschlag für Steuersignale. Beispiel mit 10 % Zuschlag: 1.920 · 1.080 · 24 · 60 = 2.985.984.000 Bit/s ≈ 2,99 Gbit/s, mit Zuschlag ≈ 3,28 Gbit/s je Monitor. Drei solche Monitore brauchen rund 9,9 Gbit/s.
+
 **Sensoren und Aktoren**  
 IoT-Geräte (Internet of Things), Bewegungsmelder, Temperaturfühler: Wichtig ist die Kommunikationsfähigkeit (Bluetooth, Zigbee, LoRaWAN), Messgenauigkeit, Batterielaufzeit. Ein **Sensor** erfasst eine physikalische Größe (z. B. Temperatur, Bewegung, Feuchte) und meldet sie als Messwert; ein **Aktor** setzt ein Steuersignal in eine Handlung um (z. B. Relais, Stellmotor, Lüfter, Türöffner).
 
@@ -630,7 +640,7 @@ wieder einen heilen Zustand. **Snapshot:** ein festgehaltener Stand, zu dem man 
 **WLAN-Standards:**
 - **Ältere Standards:** 802.11b (Wi-Fi 1) und 802.11g (Wi-Fi 3) nutzen nur 2,4 GHz, 802.11a nur 5 GHz.
 - **802.11n (Wi-Fi 4):** bis 600 Mbit/s (2,4 GHz und 5 GHz)
-- **802.11ac (Wi-Fi 5):** bis 3,5 Gbit/s (nur 5 GHz)
+- **802.11ac (Wi-Fi 5):** übliche Geräte bis 3,5 Gbit/s, laut Norm rund 7 Gbit/s (nur 5 GHz)
 - **802.11ax (Wi-Fi 6):** bis 9.600 Mbit/s (≈ 10 Gbit/s), **2,4 GHz und 5 GHz**, OFDMA
 - **Wi-Fi 6E:** kein eigener Standard, sondern 802.11ax **im zusätzlichen 6-GHz-Band**
 - **802.11be (Wi-Fi 7, seit 2024):** 2,4, 5 und 6 GHz; **eine Verbindung** kann mehrere Bänder **gleichzeitig** nutzen (Multi-Link Operation), 4096-QAM, Kanalbreite bis **320 MHz** (Wi-Fi 6: 160 MHz), Spitzenrate rund 46 Gbit/s
@@ -644,6 +654,11 @@ wieder einen heilen Zustand. **Snapshot:** ein festgehaltener Stand, zu dem man 
 - **Nahtloser Übergang:** Mehrere APs bekommen **dieselbe SSID** (den WLAN-Namen), damit Geräte
   beim Gehen wechseln können — das ist **Roaming**. Bei getrennten SSIDs bleibt das Gerät am
   schwachen AP hängen oder es entstehen Handover-Latenzen, die in Telefonie hörbar werden.
+- **Messen statt schätzen:** Eine **Ausleuchtungsmessung** vor dem Aufbau zeigt, wo Regale, Maschinen und Fremdnetze
+  stören, und legt die Standorte der APs fest. Eine Kontrollmessung nach dem Aufbau prüft die Abdeckung.
+  Geschlossene Metallschränke schirmen Funk ab.
+- **Störungen gering halten:** Im 2,4-GHz-Band bei 20 MHz Kanalbreite bleiben, ein 40-MHz-Kanal belegt etwa die
+  Hälfte des Bandes. Die Sendeleistung nur so hoch einstellen, dass sich Nachbarzellen leicht überlappen.
 ⚠️ **Merke für die Planung:** erst die Fläche und die Wände gegen die 5-GHz-Reichweite rechnen,
 dann die Clientzahl gegen die Kapazität — und in beiden Fällen endet es bei **mehreren APs mit
 einer SSID**, nicht bei einem stärkeren Gerät.
@@ -778,7 +793,7 @@ Der Bildschirm steht **seitlich** (im rechten Winkel) zum Fenster, nicht mit Bli
 
 ### Gütesiegel für Energieeffizienz
 
-- **Energy Star:** International anerkannt, Mindestanforderungen für Stromverbrauch
+- **Energy Star:** International anerkannt, Mindestanforderungen für Stromverbrauch. Das Siegel stammt aus den USA und gilt dort weiter. Die EU machte bis Februar 2018 mit. Seitdem schreibt sie den Energy Star bei öffentlichen Einkäufen nicht mehr vor
 - **Blauer Engel:** Deutsches Gütesiegel, hohe Umweltstandards, Langlebigkeit
 - **EPEAT:** Electronic Product Environmental Assessment Tool, auch Recyclingfähigkeit bewertet
 - **80 PLUS:** Effizienzsiegel für Netzteile; mit steigender Stufe (Bronze → Silver → Gold → Platinum → Titanium) steigt der garantierte Wirkungsgrad von ca. 82 % bis über 92 % (abhängig von Auslastung). Oberhalb von Titanium gibt es inzwischen die Stufe **Ruby**, die vor allem für Rechenzentren gedacht ist

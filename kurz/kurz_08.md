@@ -148,6 +148,8 @@ Beispiel: 40-Stunden-Woche, 8 h am Tag
 
 **Kündigungsschutzgesetz:** gilt bei mehr als 6 Monaten im Betrieb und mehr als 10 Arbeitnehmern. Drei anerkannte Gründe: **personenbedingt**, **verhaltensbedingt**, **betriebsbedingt**. Klage binnen **3 Wochen** nach Zugang.
 
+**Azubi will gegen die Kündigung klagen:** zuerst den **Schlichtungsausschuss** der Kammer anrufen, falls es einen gibt. Gibt es keinen: Klage binnen **3 Wochen** nach Zugang.
+
 **Besonderer Schutz** gilt unter anderem für Schwangere, Schwerbehinderte, Mitglieder des Betriebsrats und Beschäftigte in Elternzeit.
 
 ⚠️ **Typische Fallen**

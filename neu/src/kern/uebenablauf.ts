@@ -21,11 +21,16 @@ import type { Zufallsaufgabe } from "./generator";
 import { unerreichbar } from "./da.ts";
 import { herkunftHinweis, type HerkunftHinweis } from "./herkunfthinweis.ts";
 
+/** U4: „Wie sicher bist du?“ – leer, solange nichts gewaehlt ist. */
+export type Sicherheitswahl = "" | "sicher" | "geraten";
+
 /** Ein Schritt im Verlauf: welche Frage, und was darauf geantwortet wurde. */
 export interface VerlaufEintrag {
   id: string;
   /** `undefined`, solange nichts eingetragen wurde. */
   antwort: unknown;
+  /** Z2 Nr. 7: die Wahl „Sicher“ oder „Geraten“ – ging beim Zurueckblaettern verloren, die Antwort blieb. */
+  wahl?: Sicherheitswahl;
   /** E3 (08.12.2026, pruefer Fund 4): die Deck-Karte, fuer die diese Frage als Gegenstueck kam –
       hier abgelegt, sonst ist sie bei der Antwort weg. Fehlt bei allen anderen Ziehungen. */
   fuer?: string;
@@ -91,6 +96,7 @@ export type UebenAktion =
   | { art: "zurueck" }
   | { art: "zurAktuellen" }
   | { art: "antwortGemerkt"; antwort: unknown }
+  | { art: "wahlGemerkt"; wahl: Sicherheitswahl }
   | { art: "zufallGemerkt"; eingabe: ZufallEingabe }
   | { art: "angebot"; frage: Frage; ids: string[] }
   | { art: "serieStarten"; ids: string[] };
@@ -152,6 +158,8 @@ export function uebenSchritt(z: UebenZustand, a: UebenAktion): UebenZustand {
       return { ...z, idx: z.verlauf.length - 1, zufall: z.geparkt ?? z.zufall, geparkt: null };
     case "antwortGemerkt":
       return { ...z, verlauf: z.verlauf.map((e, i) => (i === z.idx ? { ...e, antwort: a.antwort } : e)) };
+    case "wahlGemerkt":
+      return { ...z, verlauf: z.verlauf.map((e, i) => (i === z.idx ? { ...e, wahl: a.wahl } : e)) };
     case "zufallGemerkt":
       return { ...z, zufallEingabe: a.eingabe };
     case "geprueft":

@@ -20,12 +20,40 @@ function bereiche() {
   return block.split(",").map((s) => s.trim().replace(/"/g, "")).filter((s) => s && s !== "frage");
 }
 
+/** Gibt die erste Uebungspruefung leer ab, klappt jede Frage auf und nennt die abgeschnittenen.
+    @param {import("playwright-core").Page} p */
+async function aufgeklappt(p) {
+  await p.evaluate(() => { sessionStorage.clear(); location.hash = "sim"; });
+  await p.reload();
+  await p.getByRole("button", { name: /^Übungsprüfung 1.* starten$/ }).click();
+  for (let i = 0; i < 2 && await p.locator('[data-slot="accordion-trigger"]').count() === 0; i++) {   // „Abgeben“, dann die Rueckfrage
+    await p.getByRole("button", { name: /abgeben/i }).last().click();
+    await p.waitForTimeout(700);
+  }
+  const koepfe = p.locator('[data-slot="accordion-trigger"]');
+  await koepfe.first().waitFor();
+  const fragen = await koepfe.count();
+  /** @type {{ i: number, hoch: number, inhalt: number }[]} */
+  const ab = [];
+  for (let i = 0; i < fragen; i++) {
+    await koepfe.nth(i).click();
+    await p.waitForTimeout(300);
+    const m = await p.evaluate(() => {
+      const e = document.querySelector('[data-slot="accordion-content"][data-state="open"]');
+      return e instanceof HTMLElement ? { hoch: e.offsetHeight, inhalt: Math.max(e.scrollHeight, /** @type {HTMLElement} */ (e.firstElementChild).scrollHeight) } : { hoch: 0, inhalt: 1 };
+    });
+    if (m.hoch + 1 < m.inhalt) ab.push({ i: i + 1, ...m });
+    await koepfe.nth(i).click();
+  }
+  return { fragen, ab };
+}
+
 (async () => {
   const dienst = starteDienst("rauch", PORT);
   /** @type {string[]} */
   const befunde = [];
   /** @type {Record<string, any>} */
-  const erg = { bereiche: {}, bildfragen: {}, offline: null, csp: [], befunde };
+  const erg = { bereiche: {}, bildfragen: {}, aufgeklappt: {}, offline: null, csp: [], befunde };
   let b;
   try {
     await warteAufDienst(URL);
@@ -67,6 +95,14 @@ function bereiche() {
       const m = await pruefe("frage=" + id);
       erg.bildfragen[id] = m;
       if (m.absturz || m.svg === 0) befunde.push(`Bildfrage ${id}: ${JSON.stringify(m)}`);
+    }
+    /* K2 (Fund aus Z3): Aufgeklappt muss der ganze Inhalt zu sehen sein. Eine neue Fassung von Radix mass die Hoehe zu frueh, und jede
+       Frage der Auswertung war auf 34 px abgeschnitten; jsdom kennt keine Hoehen. */
+    for (const breite of [1280, 390]) {
+      await p.setViewportSize({ width: breite, height: 900 });
+      const m = await aufgeklappt(p);
+      erg.aufgeklappt[breite] = m;
+      if (m.fragen < 40 || m.ab.length) befunde.push(`Auswertung bei ${breite} px abgeschnitten: ${m.ab.length} von ${m.fragen} ${JSON.stringify(m.ab.slice(0, 3))}`);
     }
     /* offline: erst muss der SW die Seite steuern, dann ohne Netz neu laden */
     await p.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 30000 });

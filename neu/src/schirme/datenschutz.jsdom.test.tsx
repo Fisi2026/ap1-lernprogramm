@@ -35,6 +35,11 @@ describe("Datenschutzhinweis", () => {
     expect(s).toContain(`nach ${AUFBEWAHRUNG.erledigtTage} Tagen`);
     expect(s).toContain(`nach ${AUFBEWAHRUNG.fehlerTage} Tagen`);
   });
+  it("S8: nennt die Frist der Gerätekennung", () => {
+    expect(FRIST_TEXT.geraetTage).toBe(AUFBEWAHRUNG.geraetTage);
+    render(<App />);
+    expect(teil("datenschutz-server").textContent).toContain("Die Gerätekennung wird schon beim täglichen Aufräumen nach 1 Tag gelöscht");
+  });
   it("SI1: nennt alles, was der Absturzbericht schickt, und die eigenen Notizen auf dem Gerät", () => {
     render(<App />);
     expect(teil("datenschutz").textContent).toContain("Lernstand, eigene Notizen und Einstellungen liegen nur im Speicher dieses Browsers");

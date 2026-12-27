@@ -49,7 +49,7 @@ describe("CR3: Auswertung der Simulation", () => {
       ...s, simHistorie: [...s.simHistorie, { datum: "2026-12-23", prozent: 77, note: "3", punkte: 77, gesamt: 100, zeitSek: s.simHistorie[0]!.zeitSek }],
     })));
     const klappe = [...document.querySelectorAll<HTMLElement>('[data-slot="accordion-trigger"]')]
-      .find((k) => /^offen – bewerten/.test(k.textContent ?? ""))!;
+      .find((k) => /— T\d\d$/.test(k.textContent ?? ""))!;   // N1: leer abgegeben, trotzdem noch bewertbar
     await n.click(klappe);
     await n.click(await screen.findByRole("button", { name: /^Wusste ich$/ }, { timeout: 5000 }));
     expect(verlauf()[1]).toMatchObject({ punkte: 77 });

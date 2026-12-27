@@ -1,0 +1,68 @@
+button "Zum Inhalt springen"
+navigation "Bereiche"
+  button "Startseite"
+  button "Üben"
+  button "Klausurvorbereitung"
+  button "Tagesserie"
+  button "Fehler-Deck"
+  button "Markierte Fragen"
+  button "Prüfungssimulation"
+  button "Rechen-Generator"
+  button "Netzplan"
+  button "Gantt"
+  button "Suche"
+  button "Glossar"
+  button "Spickzettel"
+  button "Kurzseiten"
+  button "Kurs"
+  button "Statistik"
+  button "Einstellungen"
+main
+  banner
+    heading "Fallaufgaben" [Ebene 1]
+  list "Fallaufgaben"
+    listitem
+      heading "Werkstattverwaltung – Software für die Ausbildungswerkstatt beschaffen" [Ebene 2]
+      button "Üben: Werkstattverwaltung – Software für die Ausbildungswerkstatt bes…"
+    listitem
+      heading "Eigener Netzabschnitt und Betriebskosten der Ausbildungswerkstatt" [Ebene 2]
+      button "Üben: Eigener Netzabschnitt und Betriebskosten der Ausbildungswerksta…"
+    listitem
+      heading "Verlorenes Schulungsnotebook – Datenpanne in der Ausbildungswerkstatt" [Ebene 2]
+      button "Üben: Verlorenes Schulungsnotebook – Datenpanne in der Ausbildungswer…"
+    listitem
+      heading "Neue Ausbildungswerkstatt – IT-Ausstattung als Projekt planen" [Ebene 2]
+      button "Üben: Neue Ausbildungswerkstatt – IT-Ausstattung als Projekt planen"
+    listitem
+      heading "Notebook-Beschaffung – Angebote vergleichen und kalkulieren" [Ebene 2]
+      button "Üben: Notebook-Beschaffung – Angebote vergleichen und kalkulieren"
+    listitem
+      heading "Qualitätssicherung beim Rollout der Schulungsrechner" [Ebene 2]
+      button "Üben: Qualitätssicherung beim Rollout der Schulungsrechner"
+    listitem
+      heading "Wartungsvertrag für die Werkstatt-IT – Abnahme und Servicezusagen" [Ebene 2]
+      button "Üben: Wartungsvertrag für die Werkstatt-IT – Abnahme und Servicezusag…"
+    listitem
+      heading "WLAN-Versorgung der Produktions- und Ausbildungshalle" [Ebene 2]
+      button "Üben: WLAN-Versorgung der Produktions- und Ausbildungshalle"
+    listitem
+      heading "Auswertungsskript für das Geräteinventar der Werkstatt" [Ebene 2]
+      button "Üben: Auswertungsskript für das Geräteinventar der Werkstatt"
+    listitem
+      heading "Neue Auftragsverwaltung – Software für einen Gartenbaubetrieb auswähl…" [Ebene 2]
+      button "Üben: Neue Auftragsverwaltung – Software für einen Gartenbaubetrieb a…"
+    listitem
+      heading "Störung am Arbeitsplatz – vom Anruf bis zum geschlossenen Ticket" [Ebene 2]
+      button "Üben: Störung am Arbeitsplatz – vom Anruf bis zum geschlossenen Ticket"
+    listitem
+      heading "Empfangsrechner einer Praxis – Schutzbedarf, Härtung und Datensicheru…" [Ebene 2]
+      button "Üben: Empfangsrechner einer Praxis – Schutzbedarf, Härtung und Datens…"
+    listitem
+      heading "Tablets für das Lager – Einführung begleiten, einweisen und übergeben" [Ebene 2]
+      button "Üben: Tablets für das Lager – Einführung begleiten, einweisen und übe…"
+    listitem
+      heading "Neue Geschäftsstelle – Arbeitsplätze passend ausstatten" [Ebene 2]
+      button "Üben: Neue Geschäftsstelle – Arbeitsplätze passend ausstatten"
+    listitem
+      heading "Auftrag abschließen – nachrechnen, auswerten und Folgeauftrag anbieten" [Ebene 2]
+      button "Üben: Auftrag abschließen – nachrechnen, auswerten und Folgeauftrag a…"

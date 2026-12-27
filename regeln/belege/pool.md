@@ -410,3 +410,9 @@ englisches Wort hinter dem Befehl (M04-977, M04-979, M04-985), Knackwörter engl
 Recht: M01-051, M01-109, M06-209 (Beauftragte), M07-405, M07-406 („Inhaber“; beim Handelsgeschäft nach § 48 HGB ist das Wort richtig), M08-203, M08-604 (Abmahnungen), Kurs 8.6 (Tarif), Kurs 07 (Abnahme), FALL-07a (Wartung, BGH III ZR 79/09), M04-009, M04-019 (GPL).
 Technik: M02-956, M03-007 (Watt), M06-011, M06-079 (Zutritt), M03-606, M03-607 (Dateisysteme), M04-044 (169.254), M06-623 (IDS). Bild: M03-980, M04-997, M06-970 (Rand), M03-707 (Winkel). Kurs 06: „✗ Keine Sonderzeichen erzwingen“.
 Suchwege und Einzelheiten: `docs/befunde/pruefung_2026-12/lehren.md`.
+
+### 26.12.2026 – Folgeplan P1: je Modul eine Pool-Datei
+**Anker:** B-pool-34
+Nutzer-Entscheid vom 25.12.2026 (Freigabeseite Nr. 15), Plan `docs/plaene/PLAN_POOL_ORDNUNG.md`. Vorher 24 Fragendateien, 16 davon nach Anlass oder Typ benannt; 19 wichen von der Form von `apply_batch.py` ab, 15 waren unsortiert.
+Darum formatierte jedes Schreiben mit Werkzeug die Datei um, und die ID sagte bei 15 % der Fragen nicht, in welcher Datei sie steht. Seit dem Umbau 8 Dateien, alle 1.690 Fragen Feld für Feld gleich (Reihenfolge der Felder eingeschlossen).
+`validate_pool.js` prüft Dateiname, Modul, Reihenfolge und Form, mit Gegenprobe im selben Lauf. Damit ist aufgehoben, was B-pool-29 und ältere Blöcke zum Verbot von `json.dump` sagen; es galt, weil die Form uneinheitlich war.

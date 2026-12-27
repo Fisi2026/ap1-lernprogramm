@@ -78,3 +78,37 @@ describe("KZ1: Worte vor oder nach dem Ergebnis", () => {
     expect(urteil(bezug, [], t).e).toMatchObject({ vorschlag: false }));
   it("„=“ allein davor bleibt sicher", () => expect(urteil(bezug, [], "= 1.529,10 €").e).toMatchObject({ vorschlag: true, sicher: true }));
 });
+
+describe("I16: Datenrate in einer Zeile umgerechnet", () => {
+  const rate = { id: "X-9", typ: "rechenweg", einheit: "Gbit/s", frage: "Berechne die Datenrate.",
+    zwischen: [{ id: "a", name: "Bilddaten", wert: 5.31, punkte: 2, toleranz: 0.01 }], ergebnis: { id: "c", name: "Frei", wert: 5.6, punkte: 1, toleranz: 0.02 } };
+  const zeile = (z: string) => urteil(rate, [z], "").a?.vorschlag;
+  it("„Bit/s = Gbit/s“ mit passendem Vorsatz zählt", () => {
+    for (const z of ["5.308.416.000 Bit/s = 5,31 Gbit/s", "5.308.416 kbit/s = 5,31 Gbit/s", "2.560 · 1.440 · 24 · 60 = 5.308.416.000 bit/s = 5,31 Gbit/s"]) expect(zeile(z), z).toBe(true);
+  });
+  /* K2 (Z2 Nr. 9): dieselbe Umrechnung zwischen Bit und Byte. */
+  const mbyte = { ...rate, einheit: "MB/s", zwischen: [{ id: "a", name: "Rate", wert: 5, punkte: 2, toleranz: 0.01 }] };
+  const byteZeile = (z: string) => urteil(mbyte, [z], "").a?.vorschlag;
+  it("Bit in Byte: die richtige Umrechnung zählt, jeder andere Faktor nicht", () => {
+    for (const z of ["40 Mbit/s = 5 MB/s", "0,04 Gbit/s = 5 MB/s", "40 Mbit/s / 8 = 5 MB/s", "40.000.000 Bit/s = 5 MB/s"]) expect(byteZeile(z), z).toBe(true);
+    for (const z of ["5 GB/s = 5 MB/s", "5 Mbit/s = 5 MB/s", "40 Gbit/s = 5 MB/s", "80 Mbit/s = 5 MB/s", "40 MB/s = 5 MB/s"]) expect(byteZeile(z), z).toBe(false);
+  });
+  /* K3 (V1): In der Kette gilt die Zahl direkt hinter dem „=“, nicht das Ergebnis des Terms dahinter. */
+  it("umgerechnete Rate, danach weitergerechnet: kein Rechenfehler, der Lerner bestätigt; ein falscher Faktor bleibt einer", () => {
+    const menge = { ...rate, einheit: "Gbit", zwischen: [{ id: "a", name: "Menge", wert: 300, punkte: 2, toleranz: 0.01 }] };
+    const u = (z: string) => urteil(menge, [z], "").a;
+    for (const z of ["5.000 Mbit/s = 5 Gbit/s · 60 s = 300 Gbit", "40 Mbit/s = 5 MB/s · 60 s = 300 MB"]) expect(u(z), z).toMatchObject({ vorschlag: true, sicher: false });
+    for (const z of ["5.000 Mbit/s = 50 Gbit/s · 6 s = 300 Gbit", "5 Mbit/s = 5 MB/s · 60 s = 300 MB"]) expect(u(z)?.vorschlag, z).toBe(false);
+  });
+  it("rechts steht ein Term, der die Rate erst ergibt: weiter unklar, kein Rechenfehler", () => {
+    for (const z of ["480 Mbit/s = 2,5 MB/s · 24 = 60 MB/s", "480.000.000 Bit/s = 480 MB/s / 8 = 60 MB/s"])
+      expect(urteil({ ...rate, einheit: "MB/s", zwischen: [{ id: "a", name: "Rate", wert: 60, punkte: 2, toleranz: 0.01 }] }, [z], "").a, z).toMatchObject({ vorschlag: true, sicher: false });
+  });
+  it("gleiche Zahl in anderer Einheit ist kein richtiger Schritt", () => {
+    for (const z of ["5,31 Gbit/s = 5,31 GB/s", "5,31 GB/s = 5,31 Gbit/s", "5,308 GB/s = 5,31 Gbit/s"]) expect(zeile(z), z).toBe(false);
+    expect(zeile("5,31 Gbit/s = 5,31 Gbit/s")).toBe(true);
+  });
+  it("falscher Vorsatz, Byte statt Bit und „/s“ nur auf einer Seite zählen nicht", () => {
+    for (const z of ["5.308.416.000 Bit/s = 5,31 Mbit/s", "5.308.416.000 Bit/s = 5,31 GB/s", "5.308.416.000 Bit/s = 53,1 Gbit/s"]) expect(zeile(z), z).toBe(false);
+  });
+});

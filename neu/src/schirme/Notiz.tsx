@@ -48,7 +48,8 @@ export function Notiz({ id, merk }: { id: string; merk: MerkHaken }) {
                   placeholder="Merkhilfe, Eselsbrücke, offene Frage …" maxLength={NOTIZ_LAENGE} value={text}
                   onChange={(e) => { setEntwurf(e.target.value); ausstehend.current = e.target.value; }}
                   onBlur={sichere} className="min-h-12" />
-        <p id={hinweisId} className="text-xs leading-relaxed text-muted-foreground">
+        <p id={hinweisId} className="min-h-[2lh] text-xs leading-relaxed text-muted-foreground">
+          {/* Z5: Platz fuer zwei Zeilen. Wuchs der Text beim Verlassen des Felds, rutschte „Frage melden“ unter dem Finger weg. */}
           {entwurf !== null ? "Wird gespeichert, sobald du das Feld verlässt."
             : gespeichert ? "Gespeichert, nur auf diesem Gerät. Zum Löschen das Feld leeren."
             : "Bleibt nur auf diesem Gerät."}

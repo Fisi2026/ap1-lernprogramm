@@ -17,7 +17,7 @@
       die gewaehlte Fragenzahl, das Wiederholungs-Gedaechtnis, die Historie und
       die falsch beantworteten Fragen (Fehler-Deck).
    ============================================================================ */
-import { createElement, useEffect, useEffectEvent, useMemo, useReducer, useRef, useState, type Dispatch } from "react";
+import { createElement, useEffect, useEffectEvent, useMemo, useReducer, useRef, useState, type Dispatch, type ReactNode } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -31,31 +31,44 @@ import { istSchmal, useSchmal } from "@/huelle/useSchmal";
 import type { Frage, SimKarte } from "@/daten/typen";
 import { FRAGEN } from "@/daten/laden";
 import { FAELLE } from "@/daten/faelle";
+import { bildMitId } from "@/daten/karten";
 import { eingabeFuer, wirkTyp, FRAGETEXT_IST_EINGABE, ZEICHNUNG_IST_EINGABE } from "@/fragetypen/register";
 import { Bildflaeche } from "@/fragetypen/Bildflaeche";
 import { bildBeschriftung } from "@/kern/schalter";
 import { instanziiere } from "@/kern/instanz";
 import type { StandHaken } from "@/huelle/useLernstand";
-import type { Lernstand } from "@/kern/stand";
+import { istBestaetigt, type Lernstand } from "@/kern/stand";
 import {
-  AP1_AUFGABEN, aufgabeVon, punkteVerteilung, jeAufgabe, verbucheSimulation, verbucheSelbstbewertung,
-  verbucheBestaetigung, offeneFragen, selbstAnteil, wartet,
+  AP1_AUFGABEN, aufgabeVon, punkteVerteilung, jeAufgabe, verbucheSimulation, leereSpuren, offeneFragen, selbstAnteil, selbstBewertet, wartet, platzImVerlauf,
 } from "@/kern/simulation";
-import { bestaetigbar, istOffen, offenNeu, selbstFuerEingabe, type SelbstWert } from "@/kern/teilpunkte";
+import { bestaetigbar, leereOffene, offenNeu, selbstFuerEingabe, type SelbstWert } from "@/kern/teilpunkte";
 import {
-  simSchritt, simStart, startAnzahl, bereiteLauf, restZeit, werteAus, mitSelbst, mitBestaetigt, type Lauf, type Auswertung, type SimAktion, type SimZustand,
+  simSchritt, simStart, startAnzahl, bereiteLauf, restZeit, werteAus, type Lauf, type Auswertung, type SimAktion, type SimZustand,
 } from "@/kern/simablauf";
 import { satzLauf, startbareSaetze, type Satzpruefung } from "@/kern/uebungssatz";
+import { liesLetzte, merkeLetzte } from "@/kern/letztepruefung";
+import { zeitBilanz, type Zeitbilanz } from "@/kern/pruefungszeit";
+import type { RundenKarte } from "@/kern/uebungsrunde";
 import { Abgabe, VerwerfenFrage } from "./Abgabe";
+import { nachAbgabe } from "./nachAbgabe";
+import { Fallkarte } from "./Fallkarte";
+import { Nacharbeit, Nacharbeitsrunde, type GeheZu } from "./Nacharbeit";
 import { einmal } from "./einmal";
 import { fokusAufTitel, fokussiere } from "./useFokus";
-import { uhrzeit } from "./uhrzeit";
+import { minutenText, uhrzeit } from "./uhrzeit";
+import { datumText } from "@/lib/datumtext";
 import { punkteText } from "@/lib/punktetext";
 import { neuerMischer, type Mischer } from "@/kern/anzeige";
-import { beantwortet, hatEtwasEingetragen, istAbgelaufen, liesAuswertung, liesLauf, merkeAuswertung, merkeLauf, vergissLauf } from "@/kern/simmerker";
+import { beantwortet, hatEtwasEingetragen, liesAbgelaufen, liesAuswertung, liesLauf, merkeAuswertung, merkeLauf, vergissLauf } from "@/kern/simmerker";
 import { MischKontext } from "@/fragetypen/mischung";
+import { VorlaeufigKontext } from "@/fragetypen/vorlaeufig";
 
-const ortVon = (a: Auswertung) => (a.platz === undefined ? undefined : { platz: a.platz, zeitSek: a.zeitSek });
+const nirgends: GeheZu = () => {};
+
+/** U5: Ohne eine einzige Antwort gibt es nichts auszuwerten. */
+const auswertbar = (l: Lauf | null): boolean => l !== null && beantwortet(l) > 0;
+
+const beantwortetIn = (a: Auswertung): boolean => a.fragen.some((_f, i) => hatEtwasEingetragen(a.antworten[i]));
 
 /** Meldet den anderen Tabs, dass hier eine Pruefung laeuft. */
 function useLaufmeldung(quelle: StandHaken["quelle"], laeuft: boolean) {
@@ -82,54 +95,72 @@ function useUhr(lauf: Lauf | null, schritt: Dispatch<SimAktion>, abgeben: () => 
 }
 
 /** BR7: Neuladen oder ein anderer Bereich warf die Pruefung ohne Rueckfrage weg. Hier haengt die Kopie (`simmerker.ts`) am Lauf. */
-function useAngefangen(lauf: Lauf | null, schritt: Dispatch<SimAktion>) {
+function useAngefangen(lauf: Lauf | null, schritt: Dispatch<SimAktion>, stand: Lernstand) {
   const [angefangen, setzeAngefangen] = useState(() => liesLauf(Date.now()));
   /* EP1-9: war die Zeit um, verschwand die Pruefung ohne ein Wort. */
-  const [abgelaufen, setzeAbgelaufen] = useState(() => istAbgelaufen(Date.now()));
+  const [abgelaufen, setzeAbgelaufen] = useState(() => liesAbgelaufen(Date.now()));
   useEffect(() => { if (lauf) merkeLauf(lauf); }, [lauf]);
-  const vergiss = () => { setzeAngefangen(null); setzeAbgelaufen(false); };
+  const offen = (l: Lauf | null) => (l && platzImVerlauf(stand, l) < 0 ? l : null);
+  const vergiss = () => { setzeAngefangen(null); setzeAbgelaufen(null); };
   function setzeFort() {
     const l = liesLauf(Date.now());   // neu lesen: Die Zeit kann inzwischen um sein
     vergiss();
-    setzeAbgelaufen(istAbgelaufen(Date.now()));
+    setzeAbgelaufen(liesAbgelaufen(Date.now()));
     if (!l) { fokusAufTitel(); return; }
     schritt({ art: "gestartet", lauf: l });
     schritt({ art: "tick", jetzt: Date.now() });   // sonst stuende bis zum ersten Tick die volle Zeit da
   }
   const verwirf = () => { vergissLauf(); vergiss(); };
-  return { angefangen, abgelaufen, setzeFort, vergiss, verwirf };
+  /** K3: nach der Auswertung noch einmal nachsehen – eine nicht gebuchte Pruefung liegt weiter da. */
+  const siehNach = () => { setzeAngefangen(liesLauf(Date.now())); setzeAbgelaufen(liesAbgelaufen(Date.now())); };
+  return { angefangen: offen(angefangen), abgelaufen: offen(abgelaufen), offen, setzeFort, vergiss, verwirf, siehNach };
 }
 
-/** FB1: merkt die Auswertung beim Zeigen und bietet sie auf dem Startschirm wieder an (`liesAuswertung`). */
+/** FB1: merkt die Auswertung beim Zeigen und bietet sie auf dem Startschirm wieder an. U2: Sie steht im Lernstand und uebersteht das
+    Neuladen; aus dem Speicher der Seite kommt dann nur noch die Reihenfolge der Optionen. */
 function useLetzteAuswertung({ quelle, stand }: StandHaken, { lauf, fertig }: SimZustand, mischer: Mischer) {
   useEffect(() => { if (fertig) merkeAuswertung(quelle, { auswertung: fertig, mischer }); }, [fertig, mischer, quelle]);
-  return lauf || fertig ? null : liesAuswertung(quelle, stand);
+  const { letztePruefung, simHistorie } = stand;
+  const abgelegt = useMemo(() => liesLetzte({ letztePruefung, simHistorie }, bildMitId), [letztePruefung, simHistorie]);
+  if (lauf || fertig) return null;
+  const gemerkt = liesAuswertung(quelle, stand);
+  return abgelegt ? { auswertung: abgelegt, mischer: gemerkt?.mischer ?? neuerMischer() } : gemerkt;
 }
 
-/** Was nach der Abgabe noch gebucht wird: Selbstbewertung und Bestaetigung. */
-function nachAbgabe(lernstand: StandHaken, fertig: Auswertung | null, schritt: Dispatch<SimAktion>) {
-  /* V4: die Selbstbewertung einer offenen Aufgabe NACH der Abgabe – Punkte, Note und Historie ziehen mit. */
-  function bewerteSelbst(i: number, wert: SelbstWert) {
-    if (!fertig) return;
-    const neu = mitSelbst(fertig, i, wert);
-    const vorher = fertig.selbst[i];
-    lernstand.aendere((s) => verbucheSelbstbewertung(s, fertig.fragen[i]!, vorher, wert, neu.erg, Date.now(), ortVon(fertig)));
-    schritt({ art: "selbst", i, wert });
+/** Die Abgabe im Lernstand; zurueck kommt die Auswertung mit ihrem Platz im Verlauf. Z6: Steht dieselbe Pruefung dort schon (kopierter Tab),
+    wird nicht noch einmal gebucht, sondern die vorhandene Auswertung gezeigt. Die Kopie der laufenden Pruefung verschwindet erst, wenn das
+    Ergebnis wirklich gespeichert ist. */
+function verbucheAbgabe({ aendere, quelle }: StandHaken, a: Auswertung, lauf: Lauf): Auswertung {
+  let deckSpur: Auswertung["deckSpur"];
+  let verlauf: Lernstand["simHistorie"] | null = null;
+  const buche = () => {
+    aendere((s) => {
+      deckSpur = undefined;
+      verlauf = null;
+      if (platzImVerlauf(s, lauf) >= 0) return s;
+      const nach = verbucheSimulation(s, a.fragen, a.teil, a.erg, a.zeitSek, Date.now(), a.selbst, a.antworten, lauf.satz, lauf);
+      deckSpur = leereSpuren(a.fragen, a.selbst, s, nach);
+      verlauf = nach.simHistorie;
+      return merkeLetzte(nach, { ...a, deckSpur });
+    });
+    return platzImVerlauf(quelle.zustand().stand, lauf);
+  };
+  let platz = buche();
+  if (platz < 0) platz = buche();   // ein anderer Tab hatte inzwischen einen neueren Stand geschrieben: `aendere` hat ihn nur uebernommen
+  const { stand, speicherFehler } = quelle.zustand();
+  if (platz >= 0 && !speicherFehler) vergissLauf();
+  if (platz >= 0 && stand.simHistorie !== verlauf) {   // der Eintrag stammt von einem anderen Tab
+    const vorhanden = liesLetzte(stand, bildMitId);
+    if (vorhanden?.platz === platz) return vorhanden;
+    deckSpur = undefined;
   }
-
-  /* G2: Bestaetigung NACH der Abgabe (neue Typen, Punkteliste) – gebucht wird einmal, beim Abschluss. */
-  function bestaetige(i: number, antwort: unknown) {
-    const neu = fertig && mitBestaetigt(fertig, i, antwort);
-    if (!neu || neu === fertig) return;
-    if (!offenNeu(neu.fragen[i]!, neu.antworten[i])) lernstand.aendere((s) => verbucheBestaetigung(s, neu.fragen[i]!, fertig.antworten[i], neu.antworten[i], neu.teil[i] ?? 0, neu.erg, Date.now(), ortVon(fertig)));
-    schritt({ art: "bestaetigt", i, antwort });
-  }
-
-  return { bewerteSelbst, bestaetige };
+  /* Nicht gebucht: ein Platz, den es nicht gibt – sonst traefe eine Bewertung danach den letzten, fremden Eintrag. */
+  return { ...a, ...(deckSpur && { deckSpur }), platz: platz < 0 ? stand.simHistorie.length : platz };
 }
 
-export function Simulation({ lernstand, pool }: {
+export function Simulation({ lernstand, pool, geheZu = nirgends }: {
   lernstand: StandHaken;
+  geheZu?: GeheZu;
   /** ⚠️ Nur fuer Tests: ein gebauter Bestand. Ohne ihn zieht die Pruefung aus
       dem echten Pool — eine Bildfrage kaeme dort nur mit Glueck vor. */
   pool?: readonly Frage[];
@@ -147,10 +178,13 @@ export function Simulation({ lernstand, pool }: {
   /* N47 A: EIN Mischer je Pruefung – die Eingabe wird je Blaettern neu eingehaengt
      (`key: lauf.idx`), die Reihenfolge der Optionen muss aber bleiben, auch in der Auswertung. */
   const [mischer, setzeMischer] = useState(() => neuerMischer());
-  const { angefangen, abgelaufen, setzeFort, vergiss, verwirf } = useAngefangen(lauf, schritt);
+  const { angefangen, abgelaufen, offen, setzeFort, vergiss, verwirf, siehNach } = useAngefangen(lauf, schritt, stand);
   const [rueckfrage, setzeRueckfrage] = useState<{ art: "start" | "weg"; tu: () => void } | null>(null);
   /* EP1-10: die Uhr hat abgegeben, nicht der Lerner. */
   const [zeitUm, setzeZeitUm] = useState(false);
+  /* K3 (V1): Die Zeit lief in einem Tab ab, der gerade nicht schreiben darf. */
+  const [ungebucht, setzeUngebucht] = useState(false);
+  const [runde, setzeRunde] = useState<RundenKarte[] | null>(null);
   const letzte = useLetzteAuswertung(lernstand, ablauf, mischer);
 
   /* Die Abgabe ist eine gewoehnliche Funktion fuer den Knopf; die Uhr ruft sie ueber ein Effekt-Ereignis
@@ -172,25 +206,26 @@ export function Simulation({ lernstand, pool }: {
     schritt({ art: "gestartet", lauf: satzLauf(s, Date.now()) });
   }
 
-  function abgeben(vonDerUhr: boolean) {
-    if (!lauf) return;
+  function abgeben(l: Lauf | null, vonDerUhr: boolean) {
+    if (!l) return;
     setzeZeitUm(vonDerUhr);
-    const a = werteAus(lauf, restZeit(lauf, Date.now()));   // CR3: `restSek` ist nach einem Ruhezustand der Stand des letzten Ticks
-    lernstand.aendere((s) => verbucheSimulation(s, a.fragen, a.teil, a.erg, a.zeitSek, Date.now(), {}, a.antworten));
-    vergissLauf();
-    schritt({ art: "abgegeben", auswertung: { ...a, platz: lernstand.quelle.zustand().stand.simHistorie.length - 1 } });
+    const auswertung = verbucheAbgabe(lernstand, werteAus(l, restZeit(l, Date.now())), l);   // CR3: `restSek` ist nach einem Ruhezustand der Stand des letzten Ticks
+    setzeUngebucht(platzImVerlauf(lernstand.quelle.zustand().stand, l) < 0);
+    schritt({ art: "abgegeben", auswertung });
   }
-  useUhr(lauf, schritt, () => abgeben(true));
+  useUhr(lauf, schritt, () => abgeben(lauf, true));
 
   const { bewerteSelbst, bestaetige } = nachAbgabe(lernstand, fertig, schritt);
 
-  /* EA1: Ein Start ueberschreibt die angefangene Pruefung endgueltig – vorher nachfragen. */
-  const frage = (start: () => void) => { if (angefangen && liesLauf(Date.now())) setzeRueckfrage({ art: "start", tu: start }); else start(); };
+  /* EA1: Ein Start ueberschreibt die angefangene Pruefung endgueltig – vorher nachfragen. U5: auch eine abgelaufene, die sich noch auswerten laesst. */
+  const frage = (start: () => void) => { if ((angefangen && liesLauf(Date.now())) || auswertbar(offen(liesAbgelaufen(Date.now())))) setzeRueckfrage({ art: "start", tu: start }); else start(); };
 
+  if (fertig && runde) return <Nacharbeitsrunde lernstand={lernstand} karten={runde} beenden={() => setzeRunde(null)} />;
   if (fertig) {
     return (
       <MischKontext.Provider value={mischer}>
-        <Auswertungsschirm a={fertig} zeitUm={zeitUm} ariaAltTexte={stand.ariaAltTexte} aufNeu={() => { schritt({ art: "neu" }); fokusAufTitel(); }} aufSelbst={bewerteSelbst} aufBestaetigt={bestaetige} />
+        <Auswertungsschirm a={fertig} zeitUm={zeitUm} ungebucht={ungebucht} ariaAltTexte={stand.ariaAltTexte} aufNeu={() => { siehNach(); schritt({ art: "neu" }); fokusAufTitel(); }} aufSelbst={bewerteSelbst} aufBestaetigt={bestaetige}
+          nacharbeit={<Nacharbeit a={fertig} stand={stand} geheZu={geheZu} starteRunde={setzeRunde} />} />
       </MischKontext.Provider>
     );
   }
@@ -202,9 +237,9 @@ export function Simulation({ lernstand, pool }: {
         restSek={restSek}
         ariaAltTexte={stand.ariaAltTexte}
         aufAntwort={(i, a) => schritt({ art: "antwort", i, antwort: a })}
-        aufSprung={(i) => schritt({ art: "sprung", i })}
+        aufSprung={(i) => schritt({ art: "sprung", i, jetzt: Date.now() })}
         aufMarke={() => schritt({ art: "marke" })}
-        aufAbgabe={() => abgeben(false)}
+        aufAbgabe={() => abgeben(lauf, false)}
       />
       </MischKontext.Provider>
     );
@@ -216,8 +251,9 @@ export function Simulation({ lernstand, pool }: {
       vorschau={vorschau} aufStart={() => frage(starte)} pool={pool ?? FRAGEN} aufSatz={(s) => frage(() => starteSatz(s))}
       angefangen={angefangen} aufWeiter={setzeFort} aufVerwerfen={() => setzeRueckfrage({ art: "weg", tu: verwirf })}
       abgelaufen={abgelaufen} aufGelesen={() => { verwirf(); fokusAufTitel(); }}
+      aufAuswerten={() => { vergiss(); abgeben(abgelaufen, false); }}
       letzte={letzte?.auswertung ?? null}
-      aufLetzte={() => { if (letzte) { setzeZeitUm(false); setzeMischer(letzte.mischer); schritt({ art: "abgegeben", auswertung: letzte.auswertung }); } }}
+      aufLetzte={() => { if (letzte) { setzeZeitUm(false); setzeUngebucht(false); setzeMischer(letzte.mischer); schritt({ art: "abgegeben", auswertung: letzte.auswertung }); } }}
     />
     {rueckfrage && <VerwerfenFrage art={rueckfrage.art} aufNein={() => setzeRueckfrage(null)} aufJa={() => { setzeRueckfrage(null); rueckfrage.tu(); }} />}
     </>
@@ -226,7 +262,7 @@ export function Simulation({ lernstand, pool }: {
 
 /* ------------------------------------------------------------------ Start */
 function Startschirm({
-  stand, anzahl, setAnzahl, vorschau, aufStart, pool, aufSatz, angefangen, aufWeiter, aufVerwerfen, abgelaufen, aufGelesen, letzte, aufLetzte,
+  stand, anzahl, setAnzahl, vorschau, aufStart, pool, aufSatz, angefangen, aufWeiter, aufVerwerfen, abgelaufen, aufGelesen, aufAuswerten, letzte, aufLetzte,
 }: {
   stand: Lernstand;
   anzahl: number;
@@ -240,9 +276,10 @@ function Startschirm({
   aufWeiter: () => void;
   aufVerwerfen: () => void;
   /** EP1-9: eine angefangene Pruefung, deren Zeit inzwischen um ist. */
-  abgelaufen: boolean;
+  abgelaufen: Lauf | null;
   aufGelesen: () => void;
-  /** FB1: die zuletzt abgegebene Pruefung dieser Sitzung. */
+  aufAuswerten: () => void;
+  /** FB1, U2: die zuletzt abgegebene Pruefung. */
   letzte: Auswertung | null;
   aufLetzte: () => void;
 }) {
@@ -266,21 +303,15 @@ function Startschirm({
             </div>
           </Card>
         )}
-        {abgelaufen && (
-          <Card className="gap-3 px-5 py-4" data-teil="abgelaufen">
-            <p className="text-[0.9375rem] leading-relaxed">
-              <b>Die Zeit deiner angefangenen Prüfung ist um.</b> Sie wurde nicht gewertet und steht nicht unter den früheren Durchgängen.
-            </p>
-            <div><Button variant="outline" onClick={aufGelesen}>Hinweis schließen</Button></div>
-          </Card>
-        )}
+        {abgelaufen && <Abgelaufen lauf={abgelaufen} aufAuswerten={aufAuswerten} aufVerwerfen={aufVerwerfen} aufGelesen={aufGelesen} />}
         {letzte && <LetztesErgebnis a={letzte} oeffne={aufLetzte} />}
         <Card className="px-5 py-4">
           <p className="max-w-[80ch] text-[0.9375rem] leading-relaxed">
             Vier Aufgaben, 100 Punkte, eine Zeit. Die Fragen kommen einzeln aus der Fragensammlung, dazu höchstens eine
             Fallaufgabe mit gemeinsamer Ausgangssituation — in der echten AP1 hat jede Aufgabe eine.
             Rechnen und Befehle sind dabei; offene Aufgaben („Erklären Sie …“) bewertest du nach der Abgabe selbst
-            gegen die Musterlösung. Zeit: <b>{dauer}</b>. Während des Laufs wird nichts bewertet und nichts verraten.
+            gegen die Musterlösung. Beim Ankreuzen hebt jede falsche Wahl eine
+            richtige auf, in einer Kreuztabelle nur innerhalb der Zeile. Unter 0 Punkte fällt eine Frage nie. Leere Aufgaben zählen 0 Punkte. Zeit: <b>{dauer}</b>. Während des Laufs wird nichts bewertet und nichts verraten.
           </p>
           <div className="mt-4 flex flex-col gap-1.5">
             {AP1_AUFGABEN.map((a, bi) => (
@@ -301,7 +332,7 @@ function Startschirm({
 
         <Uebungspruefungen pool={pool} aufSatz={aufSatz} />
 
-        {historie.length > 0 && <Historie historie={historie} vorlaeufig={letzte && offeneFragen(letzte.fragen, letzte.selbst, letzte.antworten).length > 0 ? letzte.platz : undefined} />}
+        {historie.length > 0 && <Historie historie={historie} />}
       </div>
     </div>
   );
@@ -335,13 +366,33 @@ function Anzahlwahl({ anzahl, setAnzahl, aufStart }: { anzahl: number; setAnzahl
   );
 }
 
+/** U5: die Zeit lief ab, waehrend die Pruefung nicht offen war. Mit Antworten laesst sie sich noch auswerten, ohne bleibt nur der Hinweis. */
+function Abgelaufen({ lauf, aufAuswerten, aufVerwerfen, aufGelesen }: {
+  lauf: Lauf; aufAuswerten: () => void; aufVerwerfen: () => void; aufGelesen: () => void;
+}) {
+  return (
+    <Card className="gap-3 px-5 py-4" data-teil="abgelaufen">
+      <p className="text-[0.9375rem] leading-relaxed">
+        <b>Die Zeit deiner angefangenen Prüfung ist um.</b> Sie wurde nicht gewertet und steht nicht unter den früheren Durchgängen.
+        {auswertbar(lauf) && ` Du hast ${beantwortet(lauf)} von ${lauf.fragen.length} Fragen beantwortet und kannst sie noch auswerten lassen. Leere Antworten zählen dann 0 Punkte.`}
+      </p>
+      {auswertbar(lauf) ? (
+        <div className="flex flex-wrap gap-2">
+          <Button onClick={aufAuswerten}>Trotzdem auswerten</Button>
+          <Button variant="outline" onClick={aufVerwerfen}>Verwerfen</Button>
+        </div>
+      ) : <div><Button variant="outline" onClick={aufGelesen}>Hinweis schließen</Button></div>}
+    </Card>
+  );
+}
+
 function LetztesErgebnis({ a, oeffne }: { a: Auswertung; oeffne: () => void }) {
   const offen = offeneFragen(a.fragen, a.selbst, a.antworten).length;
   return (
     <Card className="gap-3 px-5 py-4" data-teil="letztes-ergebnis">
       <p className="text-[0.9375rem] leading-relaxed">
         <b>Deine letzte Prüfung:</b> {punkteText(a.erg.punkte)} von {punkteText(a.erg.gesamt)} Punkten{offen > 0 && ` (vorläufig, ${offen} ${offen === 1 ? "Aufgabe ist" : "Aufgaben sind"} noch nicht bewertet)`}.
-        Die Auswertung bleibt, bis du die Seite schließt oder neu lädst.
+        Die Auswertung bleibt hier und in der Statistik, bis du die nächste Prüfung abgibst.
       </p>
       <div><Button variant="secondary" onClick={oeffne}>Auswertung öffnen</Button></div>
     </Card>
@@ -357,7 +408,7 @@ function Uebungspruefungen({ pool, aufSatz }: { pool: readonly Frage[]; aufSatz:
       <b className="block text-xs font-medium tracking-wider text-muted-foreground uppercase">Übungsprüfungen</b>
       <p className="max-w-[80ch] text-[0.8125rem] leading-relaxed">
         Fertig zusammengestellte Prüfungen: immer dieselben Fragen, jede Aufgabe beginnt mit einer Ausgangssituation.
-        Die Zeit beträgt immer 90 Minuten. Wer eine wiederholt, kennt die Fragen schon – das Ergebnis fällt dann besser aus.
+        Die Zeit beträgt immer 90 Minuten. Wer eine wiederholt, kennt die Fragen schon. In die geschätzten Punkte geht deshalb nur der erste Durchgang ein.
       </p>
       <ul className="flex flex-col gap-2">
         {saetze.map((s) => (
@@ -371,18 +422,17 @@ function Uebungspruefungen({ pool, aufSatz }: { pool: readonly Frage[]; aufSatz:
   );
 }
 
-function Historie({ historie, vorlaeufig }: {
-  historie: NonNullable<Lernstand["simHistorie"]>;
-  /** EA4-16: der Platz der letzten Pruefung, solange dort Bewertungen fehlen. */
-  vorlaeufig: number | undefined;
-}) {
+function Historie({ historie: alle }: { historie: NonNullable<Lernstand["simHistorie"]> }) {
+  /* S1: Ein vorlaeufiges Ergebnis geht erst nach der letzten Bewertung in den Verlauf. */
+  const historie = alle.filter(istBestaetigt);
+  const offen = alle.length - historie.length;
   return (
     <Card className="px-5 py-4">
       <b className="mb-3 block text-xs font-medium tracking-wider text-muted-foreground uppercase">
         Frühere Durchgänge
       </b>
       {/* Ein Trend aus Balken — die letzten zwölf, ältester links. */}
-      <div className="flex h-24 items-end gap-1.5" aria-label="Verlauf der Ergebnisse">
+      {historie.length > 0 && <div className="flex h-24 items-end gap-1.5" aria-label="Verlauf der Ergebnisse">
         {historie.slice(-12).map((e, i) => (
           // oxlint-disable-next-line react/no-array-index-key -- Balken ohne Zustand; das Fenster der letzten 12 verschiebt sich, der Index genuegt
           <div key={i} className="flex flex-1 flex-col items-center gap-1">
@@ -392,16 +442,22 @@ function Historie({ historie, vorlaeufig }: {
             <div
               className="w-full rounded-t-[2px] bg-chart-1"
               style={{ height: Math.max(3, e.prozent * 0.7) }}
-              title={String(e.datum) + ": " + punkteText(e.prozent) + " %"}
+              title={datumText(e.datum) + ": " + punkteText(e.prozent) + " %"}
             />
           </div>
         ))}
-      </div>
-      <p className="mt-3 text-[0.8125rem] text-muted-foreground">
-        {historie.map((e, i) => String(e.datum) + ": " + punkteText(e.prozent) + " % (Note " + String(e.note) + (i === vorlaeufig ? ", vorläufig)" : ")"))
+      </div>}
+      {historie.length > 0 && <p className="mt-3 text-[0.8125rem] text-muted-foreground">
+        {historie.map((e) => datumText(e.datum) + ": " + punkteText(e.prozent) + " % (Note " + String(e.note) + ")")
           .slice(-5).reverse()
           .join(" · ")}
-      </p>
+      </p>}
+      {offen > 0 && (
+        <p className="mt-3 text-[0.8125rem] text-muted-foreground first-of-type:mt-0">
+          {offen === 1 ? "Eine Prüfung ist" : `${offen} Prüfungen sind`} nicht fertig bewertet und {offen === 1 ? "zählt" : "zählen"} deshalb
+          weder hier noch bei den geschätzten Punkten.
+        </p>
+      )}
     </Card>
   );
 }
@@ -454,22 +510,6 @@ function Laufschirm({
         </div>
       </div>
     </div>
-  );
-}
-
-/** Die Ausgangssituation einer Teilaufgabe – im Lauf und in der Auswertung (EA4-3). */
-function Fallkarte({ frage }: { frage: SimKarte }) {
-  if (typeof frage.fallSzenario !== "string") return null;
-  return (
-    <Card className="border-l-4 border-l-chart-4 px-5 py-4">
-      <div className="text-[0.75rem] font-medium tracking-wider text-muted-foreground uppercase">
-        Fallaufgabe
-      </div>
-      <div className="text-[0.9375rem] font-medium">{String(frage.fallTitel)}</div>
-      <p className="mt-1 max-w-[80ch] text-[0.8125rem] leading-relaxed whitespace-pre-line text-muted-foreground">
-        {frage.fallSzenario}
-      </p>
-    </Card>
   );
 }
 
@@ -638,50 +678,75 @@ function Fragekarte({
 }
 
 /* -------------------------------------------------------------- Auswertung */
-function Auswertungsschirm({ a, zeitUm, ariaAltTexte, aufNeu, aufSelbst, aufBestaetigt }: {
-  a: Auswertung; zeitUm: boolean; ariaAltTexte: boolean; aufNeu: () => void; aufSelbst: (i: number, w: SelbstWert) => void;
-  aufBestaetigt: (i: number, antwort: unknown) => void;
-}) {
-  const je = jeAufgabe(a.fragen, a.teil, a.punkte);
+/** Was unter dem Ergebnis steht: Zeit, was noch auf den Lerner wartet, Hinweis zum Bestehen. */
+function Ergebnishinweise({ a }: { a: Auswertung }) {
   const wartend = offeneFragen(a.fragen, a.selbst, a.antworten);
   const offen = wartend.length;
   const zuBestaetigen = wartend.filter((i) => bestaetigbar(a.fragen[i])).length;
   const selbstOffen = offen - zuBestaetigen;
+  const leere = a.fragen.filter((f, i) => a.selbst[i] === 0 && leereOffene(f, a.antworten[i])).length;
+  return (
+    <Card className="gap-1 px-5 py-4 text-[0.8125rem] text-muted-foreground">
+      {/* EA4-14: ohne den Absatz machte die Karte aus Text, Zeit und Text drei Zeilen. */}
+      <p>
+        Benötigte Zeit: <b className="text-foreground">{uhrzeit(a.zeitSek)}</b> Minuten.
+        Fragen mit weniger als der Hälfte der Punkte liegen jetzt im Fehler-Deck, Teilaufgaben einer Fallaufgabe nicht.
+      </p>
+      {selbstOffen > 0 && (
+        <b className="mt-1 block text-foreground" data-teil="offene-hinweis">
+          {selbstOffen} offene {selbstOffen === 1 ? "Aufgabe wartet" : "Aufgaben warten"} auf deine Selbstbewertung —
+          Punkte und Note sind bis dahin vorläufig (offene Aufgaben zählen 0). Klappe die Frage unten auf.
+        </b>
+      )}
+      {zuBestaetigen > 0 && (
+        <b className="mt-1 block text-foreground" data-teil="bestaetigen-hinweis">
+          {zuBestaetigen} {zuBestaetigen === 1 ? "Aufgabe wartet" : "Aufgaben warten"} auf deine Bestätigung —
+          bis dahin zählen die erkannten Punkte vorläufig mit. Klappe die Frage unten auf.
+        </b>
+      )}
+      {leere > 0 && (
+        <p data-teil="leere-hinweis">
+          {leere === 1 ? "Eine offene Aufgabe ist leer und zählt" : `${leere} offene Aufgaben sind leer und zählen`} 0 Punkte.
+          Auf Papier gelöst? Dann klappe die Frage unten auf und bewerte dich selbst.
+        </p>
+      )}
+      {offen > 0 && (
+        <p>Das geht auch später: Die Auswertung bleibt in der Simulation und in der Statistik, bis du die nächste Prüfung abgibst. Ein vorläufiges Ergebnis geht weder in den Verlauf noch in deine geschätzten Punkte ein.</p>
+      )}
+      <p data-teil="bestehen">Teil 1 musst du nicht einzeln bestehen. Er zählt zu 20 % im Gesamtergebnis, und das muss mindestens ausreichend sein.</p>
+    </Card>
+  );
+}
+
+function Auswertungsschirm({ a, zeitUm, ungebucht, ariaAltTexte, aufNeu, aufSelbst, aufBestaetigt, nacharbeit }: {
+  nacharbeit: ReactNode;
+  a: Auswertung; zeitUm: boolean; ungebucht: boolean; ariaAltTexte: boolean; aufNeu: () => void; aufSelbst: (i: number, w: SelbstWert) => void;
+  aufBestaetigt: (i: number, antwort: unknown) => void;
+}) {
+  const offen = offeneFragen(a.fragen, a.selbst, a.antworten).length;
   return (
     <div className="min-h-0 overflow-auto px-6 pt-4 pb-6">
       <div className="flex flex-col gap-4">
         {/* EA4-10: der Knopf „Jetzt abgeben“ ist weg, der Fokus geht aufs Ergebnis. */}
         <section ref={fokussiere} tabIndex={-1} aria-label="Ergebnis" className="flex flex-col gap-3">
         {zeitUm && <output className="text-[0.9375rem] font-medium">Die Zeit ist um. Deine Prüfung wurde automatisch abgegeben.</output>}
+        {ungebucht && (
+          <output className="text-[0.9375rem]">
+            <b>Dieses Ergebnis steht nicht im Verlauf,</b> weil die App in einem anderen Tab offen ist.
+            {beantwortetIn(a) && " Drücke „Hier weiterarbeiten“ und dann „Zurück zum Start“. Dort kannst du die Prüfung auswerten lassen und die Aufgaben ansehen."}
+          </output>
+        )}
         <Kennzahlen erg={a.erg} vorlaeufig={offen > 0} />
         </section>
 
-        <Card className="gap-1 px-5 py-4 text-[0.8125rem] text-muted-foreground">
-          {/* EA4-14: ohne den Absatz machte die Karte aus Text, Zeit und Text drei Zeilen. */}
-          <p>
-            Benötigte Zeit: <b className="text-foreground">{uhrzeit(a.zeitSek)}</b> Minuten.
-            Fragen mit weniger als der Hälfte der Punkte liegen jetzt im Fehler-Deck, Teilaufgaben einer Fallaufgabe nicht.
-          </p>
-          {selbstOffen > 0 && (
-            <b className="mt-1 block text-foreground" data-teil="offene-hinweis">
-              {selbstOffen} offene {selbstOffen === 1 ? "Aufgabe wartet" : "Aufgaben warten"} auf deine Selbstbewertung —
-              Punkte und Note sind bis dahin vorläufig (offene Aufgaben zählen 0). Klappe die Frage unten auf.
-            </b>
-          )}
-          {zuBestaetigen > 0 && (
-            <b className="mt-1 block text-foreground" data-teil="bestaetigen-hinweis">
-              {zuBestaetigen} {zuBestaetigen === 1 ? "Aufgabe wartet" : "Aufgaben warten"} auf deine Bestätigung —
-              unbestätigte Punkte zählen bis dahin nicht. Klappe die Frage unten auf.
-            </b>
-          )}
-          {offen > 0 && (
-            <p>Erledige das, bevor du die Seite schließt oder neu lädst: Danach lässt sich diese Auswertung nicht mehr öffnen, und das vorläufige Ergebnis bleibt stehen.</p>
-          )}
-        </Card>
+        {!ungebucht && <Ergebnishinweise a={a} />}
 
-        <JeAufgabe je={je} />
+        {!ungebucht && nacharbeit}
 
-        <FragenUeberblick a={a} ariaAltTexte={ariaAltTexte} aufSelbst={aufSelbst} aufBestaetigt={aufBestaetigt} />
+        <JeAufgabe a={a} />
+
+        {/* Ungebucht gibt es nichts zu bewerten: Es ginge verloren, und die Frage kaeme trotzdem ins Fehler-Deck. */}
+        {!ungebucht && <FragenUeberblick a={a} ariaAltTexte={ariaAltTexte} aufSelbst={aufSelbst} aufBestaetigt={aufBestaetigt} />}
 
         <div>
           <Button onClick={aufNeu}>Zurück zum Start</Button>
@@ -691,12 +756,12 @@ function Auswertungsschirm({ a, zeitUm, ariaAltTexte, aufNeu, aufSelbst, aufBest
   );
 }
 
-function Kennzahlen({ erg, vorlaeufig }: { erg: Auswertung["erg"]; vorlaeufig: boolean }) {
+export function Kennzahlen({ erg, vorlaeufig }: { erg: Auswertung["erg"]; vorlaeufig: boolean }) {
   return (
     <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
       <Kennzahl gross={punkteText(erg.punkte) + " / " + punkteText(erg.gesamt)} klein={vorlaeufig ? "Punkte (vorläufig)" : "Punkte"} />
-      <Kennzahl gross={punkteText(erg.prozent) + " %"} klein="Ergebnis" />
-      {/* Zugprobe P3-Rest2 (10.12.2026): solange Selbstbewertungen fehlen, zaehlen offene Aufgaben 0 – Note und
+      <Kennzahl gross={punkteText(erg.prozent) + " %"} klein={vorlaeufig ? "Ergebnis (vorläufig)" : "Ergebnis"} />
+      {/* Zugprobe P3-Rest2 (10.12.2026): solange Bewertungen fehlen, ist nur vorlaeufig gerechnet – Note und
           „bestanden“ koennen noch kippen (gemessen 11 von 300 Laeufen bei 70 % richtig). Also auch hier „vorläufig“. */}
       <Kennzahl gross={"Note " + erg.note.note} klein={vorlaeufig ? erg.note.text + " (vorläufig)" : erg.note.text} />
       <Kennzahl
@@ -708,7 +773,9 @@ function Kennzahlen({ erg, vorlaeufig }: { erg: Auswertung["erg"]; vorlaeufig: b
   );
 }
 
-function JeAufgabe({ je }: { je: ReturnType<typeof jeAufgabe> }) {
+export function JeAufgabe({ a }: { a: Auswertung }) {
+  const je = jeAufgabe(a.fragen, a.teil, a.punkte);
+  const zeit = zeitBilanz(a);
   return (
     <Card className="px-5 py-4">
       <b className="mb-3 block text-xs font-medium tracking-wider text-muted-foreground uppercase">
@@ -722,16 +789,48 @@ function JeAufgabe({ je }: { je: ReturnType<typeof jeAufgabe> }) {
           <div className="text-[0.8125rem] text-muted-foreground tabular-nums">
             {e.richtig} von {e.gesamt} Fragen voll richtig · {punkteText(e.punkte)} / {punkteText(e.maxPunkte)} Punkte ({e.quote} %)
           </div>
+          <Aufgabenzeit zeit={zeit?.je[e.aufgabe.nr]} />
           <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-muted">
             <div className="h-full rounded-full bg-chart-1" style={{ width: e.quote + "%" }} />
           </div>
         </div>
       ))}
+      {zeit && <Zeitteil a={a} zeit={zeit} />}
     </Card>
   );
 }
 
-function FragenUeberblick({ a, ariaAltTexte, aufSelbst, aufBestaetigt }: {
+/** U3: gebrauchte Zeit und Richtwert einer Aufgabe; die Punkte stehen in der Zeile darueber. */
+function Aufgabenzeit({ zeit }: { zeit: Zeitbilanz["je"][number] | undefined }) {
+  if (!zeit) return null;
+  return (
+    <div className="text-[0.8125rem] text-muted-foreground tabular-nums">
+      Zeit: {minutenText(zeit.sek / 60)}, Richtwert {minutenText(zeit.richtwertMin)}
+    </div>
+  );
+}
+
+/** U3: die Fragen, an denen man am laengsten sass, und wie gezaehlt wurde. */
+function Zeitteil({ a, zeit }: { a: Auswertung; zeit: Zeitbilanz }) {
+  return (
+    <div className="border-t pt-3 text-[0.8125rem]" data-teil="zeit">
+      {zeit.laengste.length > 0 && (
+        <>
+          <p id="sim-laengste">Fragen, die am längsten gedauert haben</p>
+          <ol className="mt-1 mb-2 flex list-none flex-col gap-1 p-0 tabular-nums" aria-labelledby="sim-laengste">
+            {zeit.laengste.map((z) => <li key={z.i}>Frage {z.i + 1} — {a.fragen[z.i]!.thema}: <b>{uhrzeit(z.sek)}</b> Minuten</li>)}
+          </ol>
+        </>
+      )}
+      <p className="max-w-[80ch] text-muted-foreground">
+        Richtwert: {punkteText(zeit.minutenJePunkt)} Minuten je Punkt, also die Prüfungszeit geteilt durch alle Punkte.
+        Gezählt ist, wie lange eine Frage offen war. Pausen zählen mit.
+      </p>
+    </div>
+  );
+}
+
+export function FragenUeberblick({ a, ariaAltTexte, aufSelbst, aufBestaetigt }: {
   a: Auswertung; ariaAltTexte: boolean; aufSelbst: (i: number, w: SelbstWert) => void;
   aufBestaetigt: (i: number, antwort: unknown) => void;
 }) {
@@ -750,7 +849,7 @@ function FragenUeberblick({ a, ariaAltTexte, aufSelbst, aufBestaetigt }: {
               <span>
               <Badge variant={(a.teil[i] ?? 0) >= 1 ? "secondary" : (a.teil[i] ?? 0) >= 0.5 ? "outline" : "destructive"}
                      className="mr-2 font-normal">
-                {abzeichen(f, a.teil[i] ?? 0, wartet(f, i, a.selbst, a.antworten), a.selbst[i] !== undefined || hatEtwasEingetragen(a.antworten[i]))}
+                {abzeichen(f, a.teil[i] ?? 0, wartet(f, i, a.selbst, a.antworten), hatEtwasEingetragen(a.antworten[i]))}
               </Badge>
               Frage {i + 1} — {f.thema}
               </span>
@@ -805,10 +904,11 @@ function AuswertungsEingabe({ roh, antwort, ariaAltTexte, selbst, aufSelbst, auf
   if (!Eingabe) return null;
   /* G2 (PLAN 2.4/3): neue Typen und Freitext mit Punkteliste zeigen gesperrt den Baustein `Bestaetigung` – Haken und
      Abschluss gehen als ganze Antwort zurueck; der Kern uebernimmt daraus nur `bestaetigt`/`fertig`. */
-  const bestaetigen = bestaetigbar(roh);
-  const offen = istOffen(roh) && !bestaetigen;
+  const offen = selbstBewertet(roh, selbst);
+  const bestaetigen = bestaetigbar(roh) && !offen;
   return (
     <div className="mt-3 max-w-[80ch]" data-teil="auswertung-eingabe">
+      <VorlaeufigKontext.Provider value>
       {createElement(Eingabe, {
         frage,
         /* V4: die offene Aufgabe zeigt Musterloesung und die drei Knoepfe des Freitextfelds; was gewaehlt wird,
@@ -821,6 +921,7 @@ function AuswertungsEingabe({ roh, antwort, ariaAltTexte, selbst, aufSelbst, auf
           ? (neu: unknown) => { const w = selbstAnteil(neu); if (w !== undefined) aufSelbst(w); }
           : bestaetigen ? aufBestaetigt : () => {},
       })}
+      </VorlaeufigKontext.Provider>
     </div>
   );
 }
@@ -830,7 +931,7 @@ function abzeichen(f: SimKarte, teil: number, wartend: boolean, gegeben: boolean
   if (wartend) return bestaetigbar(f) ? "offen – bestätigen" : "offen – bewerten";
   if (teil >= 1) return "richtig";
   if (teil > 0) return "teilweise (" + Math.round(teil * 100) + " %)";
-  return gegeben ? "falsch" : "nicht beantwortet";
+  return gegeben ? "falsch" : "nicht beantwortet, 0 Punkte";
 }
 
 function Kennzahl({ gross, klein, gut }: { gross: string; klein: string; gut?: boolean }) {

@@ -131,6 +131,12 @@ Das ist eine Faustregel, keine genaue Rechnung. **Folgerung:** Vorbeugen ist bil
 
 **Einen Ablauf festlegen:** schriftliche **Verfahrensanweisung**, eine verantwortliche Person, **Kennzahlen** mit Ziel.
 
+**Ablauf zeichnen (BPMN):** dünner Kreis = Start, dicker Kreis = Ende, Rechteck mit runden Ecken = Aufgabe, Raute mit X = genau ein Weg, Raute mit Plus = alle Wege zugleich.
+
+**Durchlaufzeit** = Bearbeitungszeit + Liegezeit. Senkung in % = entfallene Zeit ÷ **alte** Durchlaufzeit · 100.
+
+**Schwachstellen:** Medienbruch, Doppelarbeit, Liegezeit.
+
 **Testprotokoll: das gehört hinein**
 - Datum, Prüfer, Unterschrift
 - Arbeitsplatz: Raum, Nummer, Benutzer

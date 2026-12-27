@@ -11,7 +11,7 @@ function Table({ className, rahmen, ...props }: React.ComponentProps<"table"> & 
       {...attribute}
       {...rahmen}
       data-slot="table-container"
-      className="relative w-full overflow-x-auto focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none focus-visible:ring-inset"
+      className="relative w-full overflow-x-auto pb-2 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none focus-visible:ring-inset"
     >
       <table
         data-slot="table"

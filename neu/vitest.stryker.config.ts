@@ -12,13 +12,22 @@
    * A166 (21.12.2026): dasselbe durch `vi.resetModules` + `import()` in `gantt.mutanten` und `netzplan_rechnen.mutanten`
      (Lauf 50872619112: 1050 statt 1812 ignoriert, 88,64 %). Regel: ein Modul, das viel nachzieht, auf Dateiebene laden,
      nie im Test. ⚠️ Danach den Cache-Schluessel in `mutation.yml` erhoehen: Stryker uebernimmt „ueberlebt“ aus dem
-     Zwischenstand, solange kein NEUER Test den Mutanten deckt (incremental-differ.js, mutantCanBeReused). */
+     Zwischenstand, solange kein NEUER Test den Mutanten deckt (incremental-differ.js, mutantCanBeReused).
+   * W5 (26.12.2026): ohne die zwei Gruppen aus `testgruppen.config.ts`. Hier behaelt jede Datei ihren eigenen Speicher,
+     sonst zaehlte Modul-Code nur bei der Datei, die ihn zuerst laedt.
+   * 26.12.2026 (Lauf 52017321822, drei Teile im Probelauf abgebrochen): ohne `regeln.test.ts` (liest wie oben den QUELLTEXT)
+     und ohne die 6.000 gedachten Lerner in `lernplan.test.ts` (instrumentiert ueber 40 s; die Tests mit 1.500 bleiben).
+     Mehr Zeit je Test fuer „Gleis 9“ in `freitext.gleichheit.test.ts`. Weniger Tests koennen den Wert nur senken. */
 import { defineConfig, mergeConfig, configDefaults } from "vitest/config"
 import basis from "./vitest.config.ts"
 
-export default mergeConfig(basis, defineConfig({
+const { projects: _gruppen, ...test } = basis.test ?? {}
+
+export default mergeConfig({ ...basis, test }, defineConfig({
   test: {
-    testNamePattern: "^(?!.*keine dynamische Codeauswertung).*$",
-    exclude: [...configDefaults.exclude, "src/huelle/faulschirme.laden.jsdom.test.tsx"],
+    include: ["src/**/*.test.{ts,tsx}"],
+    testNamePattern: "^(?!.*(keine dynamische Codeauswertung|hoechstens 1 % der gedachten Lerner bekommen keine Zahl)).*$",
+    exclude: [...configDefaults.exclude, "src/huelle/faulschirme.laden.jsdom.test.tsx", "src/regeln.test.ts"],
+    testTimeout: 180000,
   },
 }))

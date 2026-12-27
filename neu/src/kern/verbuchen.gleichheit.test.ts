@@ -99,8 +99,8 @@ const TAG = 24 * 60 * 60 * 1000;
 const START = Date.UTC(2026, 8, 14, 8, 0, 0);
 
 /* ⛔⛔ GEMESSEN AM 14.09.2026, UND DER TEST HAT ES GEFUNDEN:
-   **Der Bestand enthaelt zur Zeit KEINE EINZIGE M09-Frage.** `pool_m09_unterricht.json`
-   ist eine leere Liste — der klassenspezifische Stoff gehoerte zur Klausur vom
+   **Der Bestand enthaelt zur Zeit KEINE EINZIGE M09-Frage.** (Die leere Datei dafuer
+   entfiel am 26.12.2026.) Grund: der klassenspezifische Stoff gehoerte zur Klausur vom
    31.07.2026 und wurde danach ausgeraeumt.
    ►► Das ist kein Fehler, aber es hat eine Folge, die zaehlt: der Zweig
       `fdTageFehlerUnterricht` (M09-Fehler sind SOFORT wieder faellig statt nach

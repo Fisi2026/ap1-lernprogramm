@@ -60,7 +60,7 @@ export function Tagesserie({
       lernstand.aendere((s) => markiereSerieErledigt(s, jetzt()));
       setzeLauf((l) => (l ? { ...l, fertig: true } : l));
     } else {
-      setzeLauf((l) => (l ? { ...l, pos: l.pos + 1, beantwortet: false, geprueft: false, antwort: undefined } : l));
+      setzeLauf((l) => (l ? { ...l, pos: l.pos + 1, beantwortet: false, geprueft: false, antwort: undefined, wahl: "" } : l));
     }
   }
 
@@ -72,7 +72,8 @@ export function Tagesserie({
                    herkunft={gebucht ? "verlauf" : undefined} antwortAusVerlauf={lauf.antwort}
                    schonGeprueft={lauf.geprueft} aufGeprueft={() => setzeLauf((l) => (l ? { ...l, geprueft: true } : l))}
                    aufAntwortGemerkt={(antwort) => setzeLauf((l) => (l ? { ...l, antwort } : l))}
-                   buche={gebucht ? undefined : bucheMitPunkt(lernstand.buche)} merk={lernstand} abruf={lernstand.stand.abrufAn} ueberspringen={weiter}
+                   wahlAusVerlauf={lauf.wahl} aufWahlGemerkt={(wahl) => setzeLauf((l) => (l ? { ...l, wahl } : l))}
+                   buche={gebucht ? undefined : bucheMitPunkt(lernstand.buche)} merk={lernstand} abruf={lernstand.stand.abrufAn} sicherheit={lernstand.stand.sicherheitAn} ueberspringen={weiter}
                    /* Einmal je Karte: die Sperre dafür sitzt in der Karteikarte (`gebucht`).
                       Eine zweite hier war unerreichbar — die Sabotage blieb grün. */
                    aufErgebnis={(_f, korrekt) => setzeLauf((l) => (l
