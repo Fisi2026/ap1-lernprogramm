@@ -17,6 +17,7 @@ jobs:
   analyse:
     name: Scorecard-Analyse
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
       security-events: write   # SARIF in Code Scanning hochladen
