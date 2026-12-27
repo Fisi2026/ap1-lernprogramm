@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.16.2
+
+- Neun Aufgaben nennen keine alten Gliederungsnummern wie „1A.4“ mehr.
+- M03-050 (Übertragungsdauer): Der Vergleich mit dem Nachtfenster ist gestrichen, weil es dafür kein Eingabefeld gab.
+- M04-205 (Primärschlüssel): Die dritte Antwort ist jetzt eindeutig formuliert.
+
 ## v2.16.1
 
 - M03-620 (Netzteil zu schwach): Die Erläuterung zählt jetzt als eigener Punkt mit.
