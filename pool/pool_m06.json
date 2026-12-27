@@ -4648,7 +4648,7 @@
     "thema": "Phishing & Social Engineering",
     "gebiet": "A3",
     "typ": "freitext",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "frage": "Nennen Sie 3 Erkennungsmerkmale einer typischen Phishing-Mail und erklären Sie kurz, warum jedes ein Warnsignal ist.",
     "musterloesung": "(1) Absender-E-Mail wirkt ähnlich, ist aber nicht identisch (z. B. chef@aschhorn.de vs. chef@aschhom.de): Absenderadressen lassen sich leicht fälschen oder täuschend ähnlich nachbauen. (2) Dringende Aufforderung („Bitte sofort antworten!“, „Ihr Konto wird gesperrt“): Social Engineering erzeugt Handlungsdruck und zerstört rationales Denken. (3) Verdächtige Links oder Dateianhänge mit unerwarteten Dateitypen (.zip, .exe): Der Link führt zu einer gefälschten Anmeldeseite, die Zugangsdaten abgreift, der Anhang installiert Schadsoftware. (4) Grammatikfehler und komische Satzstellung (bes. bei gefälschten Bank-E-Mails): Oft schlechte Übersetzung oder Automatismus. (5) Generische Anrede („Sehr geehrter Kunde“ statt Name): Echte Mails von der Bank enthalten Personalisierung.",
     "punkteliste": {
@@ -9048,7 +9048,7 @@
     "thema": "Backup & Verfügbarkeit",
     "gebiet": "A3",
     "typ": "felder",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "frage": "Aufgabe 1A: Ein mittelständisches Unternehmen betreibt einen zentralen Serverraum. Dort befinden sich: zwei Core-Switches, vier Access-Switches, zwei physische Server, ein zentrales NAS-System, eine Firewall, eine zentrale USV. Die beiden Core-Switches sind redundant miteinander verbunden. Beide hängen aber an derselben USV. Nach einem Stromausfall von etwa 15 Minuten treten folgende Probleme auf: Beide Core-Switches fallen gleichzeitig aus. Die Server sind nicht mehr erreichbar. Die USV hat die Systeme nicht ordnungsgemäß heruntergefahren. Ein Mitarbeiter berichtet, dass die letzte Datensicherung fünf Tage zurückliegt. 1A.4 Wiederherstellungsziele: Anforderungen der Geschäftsführung: Im Katastrophenfall dürfen höchstens die Daten der letzten Stunde verloren gehen. Die wichtigsten IT-Systeme müssen innerhalb von vier Stunden wieder verfügbar sein. Ordnen Sie jedem Wiederherstellungsziel die Bedeutung und die passende Vorgabe zu.",
     "spalten": [
       "Ziel",
