@@ -79,6 +79,7 @@ function* codeFalsch(t) {
   for (let i = 0; i < z.length; i++) {
     if (z[i].trim()) yield z.filter((_, j) => j !== i).join("\n");
     for (const y of zahl(z[i])) if (!/\.\d*0\b/.test(y)) yield mit(z, i, y).join("\n");
+    /* Absicht: nur das ERSTE Vergleichszeichen der Zeile dreht um (genau ein Fehler je Probe), darum ohne g. */
     if (/[<>]/.test(z[i])) yield mit(z, i, z[i].replace(/[<>]/, (c) => (c === "<" ? ">" : "<"))).join("\n");
   }
 }

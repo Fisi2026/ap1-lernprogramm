@@ -74,7 +74,7 @@ function welt() {
   };
   /** schreibt wie ein weiterer Tab (Nr. 0): loest bei allen Tabs das storage-Ereignis aus */
   const fremd = (v: string) => { speicher(0).setItem(LS_SCHLUESSEL, v); };
-  return { m, tab, schreibe, fremd, sperreSchluessel: (s: string[]) => { sperre = new Set(s); } };
+  return { m, tab, speicher, schreibe, fremd, sperreSchluessel: (s: string[]) => { sperre = new Set(s); } };
 }
 const platte = (w: ReturnType<typeof welt>) => JSON.parse(w.m.get(LS_SCHLUESSEL) ?? "null");
 const setze = (tagesziel: number) => (s: ReturnType<typeof leererStand>) => ({ ...s, tagesziel });
@@ -306,6 +306,23 @@ describe("Schreiben: Fehler und Melden", () => {
     a.aendere(setze(5));
     expect(a.zustand().speicherFehler).toBe(false);
     expect(platte(w).tagesziel).toBe(5);
+  });
+  it("Z2 Nr. 1: passt nur die abgelegte Pruefung nicht hinein, faellt sie weg und der Rest ist geschrieben", () => {
+    const w = welt(); let max = 5000;
+    const sp = w.speicher(1);
+    const eng = { setItem: (k: string, v: string) => { if (v.length > max) throw new Error("voll"); sp.setItem(k, v); }, getItem: (k: string) => sp.getItem(k), removeItem: (k: string) => { sp.removeItem(k); } } as unknown as Storage;
+    const a = w.tab({ speicher: eng }, false); a.starte();
+    a.aendere((s) => ({ ...s, tagesziel: 3, letztePruefung: { bild: "x".repeat(9000) } }));
+    expect(a.zustand()).toMatchObject({ speicherFehler: false, ohnePruefung: true, stand: { tagesziel: 3, letztePruefung: null } });
+    a.aendere(setze(4));
+    expect(platte(w)).toMatchObject({ tagesziel: 4, letztePruefung: null });
+    expect(a.zustand().ohnePruefung).toBe(true);
+    max = 99_999;
+    a.aendere((s) => ({ ...s, letztePruefung: { bild: "y" } }));
+    expect(a.zustand()).toMatchObject({ speicherFehler: false, ohnePruefung: false });
+    max = 0;
+    a.aendere(setze(5));
+    expect(a.zustand()).toMatchObject({ speicherFehler: true, ohnePruefung: false, stand: { letztePruefung: { bild: "y" } } });
   });
   it("ohne Schreiberlaubnis: der Stand aendert sich nur im Tab, rev bleibt, Abonnent hoert es", () => {
     const w = welt(); w.m.set(LS_SCHLUESSEL, "{kaputt"); w.sperreSchluessel([DEFEKT_SCHLUESSEL]);
@@ -818,5 +835,32 @@ describe("Stand aus einer neueren App (CR2, 23.12.2026)", () => {
     a.aendere(setze(33));
     expect(platte(w).neuesFeld).toBe(50);
     expect(a.zustand().speicherFehler).toBe(true);
+  });
+});
+
+describe("Was beim Uebernehmen des Stands auf der Platte gilt (N9, 26.12.2026)", () => {
+  const unbekannt = (rev: number) => JSON.stringify({ ...leererStand(), rev, neuesFeld: rev });
+  it("ein sauberer Stand meldet keinen Speicherfehler: beim Aktivwerden, beim Zusehen und als Aktiver", async () => {
+    const w = welt(); const a = w.tab(); const b = w.tab();
+    a.starte(); await flush(); b.starte(); await flush();
+    w.fremd(JSON.stringify({ ...leererStand(), rev: 7, tagesziel: 33 })); await flush();
+    for (const t of [a, b]) expect([t.zustand().stand.tagesziel, t.zustand().speicherFehler]).toEqual([33, false]);
+    await b.hierWeiter(); await flush();
+    expect([b.zustand().rolle, b.zustand().speicherFehler]).toEqual(["aktiv", false]);
+  });
+  it("wer aktiv wird, sichert vorher Unbekanntes und darf dann schreiben", async () => {
+    const w = welt(); const a = w.tab({ aufFremdes: undefined });
+    w.m.set(LS_SCHLUESSEL, unbekannt(3));   // zwischen Oeffnen und Sperre geschrieben
+    a.starte(); await flush();
+    expect(JSON.parse(w.m.get(DEFEKT_SCHLUESSEL) ?? "[]")).toHaveLength(1);
+    a.aendere(setze(21));
+    expect([platte(w).tagesziel, platte(w).rev]).toEqual([21, 4]);
+  });
+  it("der aktive Tab sichert Unbekanntes aus einem neueren Stand", async () => {
+    const w = welt(); const a = w.tab();
+    a.starte(); await flush();
+    w.fremd(unbekannt(9)); await flush();
+    expect(JSON.parse(w.m.get(DEFEKT_SCHLUESSEL) ?? "[]")).toHaveLength(1);
+    expect(a.zustand().stand.rev).toBe(9);
   });
 });

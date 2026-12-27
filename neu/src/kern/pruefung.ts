@@ -120,6 +120,7 @@ export function aufgabeVon(f: SimFrage): number {
       konsole, freitext, erklaeren – gemessen 326 Fragen M01–M07, die die Simulation nie zog (FT B2). */
 export function simBewertbar(f: SimFrage): boolean {
   const t = f.typ === "bild" ? (f.unterTyp || "mc") : f.typ;
+  if (t === "code") return f.sprache === "pseudocode";   // S5: SQL bleibt draussen (Nutzer-Vorgabe „ausser SQL“)
   return typeof t === "string" && SIM_TYPEN_AP1.indexOf(t) >= 0;   /* enthaelt nur Strings */
 }
 
@@ -132,16 +133,9 @@ function alsSimFrage(o: Record<string, unknown>, id: string): SimFrage | null {
   return typeof typ === "string" ? { ...o, id, typ } : null;
 }
 
-/* Eine Fallaufgabe fuer die Simulation aufbereiten — ihre Teilaufgaben werden zu eigenen
-   Fragen mit Szenario-Anzeige. Gibt null, wenn keine taugt. */
-export function fallFuerSim(
-  faelle: readonly SimFall[] | null | undefined, vermeide: Record<string, unknown>, rng?: Zufall,
-): { id: string | undefined; teile: SimFrage[] } | null {
-  const liste: readonly SimFall[] = Array.isArray(faelle) ? faelle : [];   // der Gleichheitstest reicht auch "x" herein
-  if (!liste.length) return null;
-  const frisch = liste.filter((fall) => !vermeide["FALL:" + fall.id]);
-  const fall = pick(frisch.length ? frisch : liste, rng)!;
-  const teile = (fall.teilaufgaben ?? []).map((q, i) => {
+/** Die Karten eines Falls, für Simulation und Üben (U1) dieselben. */
+export function fallTeile(fall: SimFall): SimFrage[] {
+  return (fall.teilaufgaben ?? []).map((q, i) => {
     const o: Record<string, unknown> = {};
     Object.keys(q).forEach((k) => { o[k] = q[k]; });
     const id = (fall.id || "FALL") + "-t" + i;
@@ -152,6 +146,18 @@ export function fallFuerSim(
     o.fallTitel = fall.titel; o.fallSzenario = fall.szenario;
     return alsSimFrage(o, id);
   }).filter((f): f is SimFrage => f !== null && simBewertbar(f));
+}
+
+/* Eine Fallaufgabe fuer die Simulation aufbereiten — ihre Teilaufgaben werden zu eigenen
+   Fragen mit Szenario-Anzeige. Gibt null, wenn keine taugt. */
+export function fallFuerSim(
+  faelle: readonly SimFall[] | null | undefined, vermeide: Record<string, unknown>, rng?: Zufall,
+): { id: string | undefined; teile: SimFrage[] } | null {
+  const liste: readonly SimFall[] = Array.isArray(faelle) ? faelle : [];   // der Gleichheitstest reicht auch "x" herein
+  if (!liste.length) return null;
+  const frisch = liste.filter((fall) => !vermeide["FALL:" + fall.id]);
+  const fall = pick(frisch.length ? frisch : liste, rng)!;
+  const teile = fallTeile(fall);
   return teile.length ? { id: fall.id, teile } : null;
 }
 
@@ -186,22 +192,30 @@ function themenSoll(gruppen: readonly (readonly SimFrage[])[], n: number): numbe
   }
 }
 
+const themaVon = (f: SimFrage): string => f.modul + "|" + f.thema;
+/** Neue Fragen zuerst, danach die, deren letzter Einsatz am laengsten her ist. Stabil: gleich Altes bleibt gemischt. */
+const nachAlter = <T extends SimFrage>(g: readonly T[], zuletzt: Readonly<Record<string, number>>): T[] =>
+  [...g].sort((a, b) => (zuletzt[a.id] ?? 0) - (zuletzt[b.id] ?? 0));
+
 /* Zieht `n` Fragen so, dass die THEMEN nach ihrer Pruefungsrelevanz vorkommen, nicht nach der Zahl der Fragen,
    die der Pool zu ihnen hat. Systematische Stichprobe: Jedes Thema bekommt seinen Sollwert, auf- oder abgerundet, und
-   im Mittel genau ihn. Innerhalb des Themas entscheidet der Zufall.
+   im Mittel genau ihn. Innerhalb des Themas kommen neue Fragen zuerst (Zufall), danach die, deren letzter Einsatz am laengsten
+   her ist: `zuletzt` nennt je benutzter Frage die Stelle ihres letzten Einsatzes (> 0).
+   S5 (Nutzer-Entscheid 25.12.2026 Nr. 12): Vorher gingen neue Fragen VOR die Themen; „Scrum & Wasserfall“ (7 Fragen) kam ab der
+   13. Pruefung nicht mehr vor (`docs/befunde/folge_2026-12/funde/S5.md`). Der Preis: Fragen kleiner Themen wiederholen sich frueher.
    ⛔ ABWEICHUNG von `referenz/logik.js` (GW1, 22.12.2026, bewusst): dort zog jede Frage mit gleicher Chance. Gemessen
       ueber 1.000 Pruefungen kamen Themen mit vielen Fragen (UML, Netzplan, Englisch) rund doppelt so oft wie ihr Soll, Themen
       mit wenigen (Ergonomie, Scrum) weniger als halb so oft (`docs/befunde/pruefung_2026-12/funde/GW1.md`). */
-export function nachThema<T extends SimFrage>(fragen: readonly T[], n: number, rng?: Zufall): T[] {
+export function nachThema<T extends SimFrage>(fragen: readonly T[], n: number, rng?: Zufall, zuletzt: Readonly<Record<string, number>> = {}): T[] {
   const gemischt = shuffle(fragen, rng);
   if (n <= 0) return [];
   if (gemischt.length <= n) return gemischt;
   const jeThema = new Map<string, T[]>();
   gemischt.forEach((f) => {
-    const k = f.modul + "|" + f.thema, g = jeThema.get(k);
+    const k = themaVon(f), g = jeThema.get(k);
     if (g) g.push(f); else jeThema.set(k, [f]);
   });
-  const gruppen = [...jeThema.values()], soll = themenSoll(gruppen, n), start = (rng ?? Math.random)();
+  const gruppen = [...jeThema.values()].map((g) => nachAlter(g, zuletzt)), soll = themenSoll(gruppen, n), start = (rng ?? Math.random)();
   const genommen = new Set<T>();
   let bis = 0, zahl = 0;
   gruppen.forEach((g, i) => {
@@ -211,8 +225,31 @@ export function nachThema<T extends SimFrage>(fragen: readonly T[], n: number, r
     zahl = neu;
   });
   /* Rundungsfehler der Kommazahlen: Es fehlt hoechstens eine Frage oder ist eine zu viel. */
-  for (const f of gemischt) { if (genommen.size >= n) break; genommen.add(f); }
+  for (const f of nachAlter(gemischt, zuletzt)) { if (genommen.size >= n) break; genommen.add(f); }
   return gemischt.filter((f) => genommen.has(f)).slice(0, n);
+}
+
+/* N5 (Nutzer-Entscheid 26.12.2026): Der Schreibtischtest kam in allen fuenf Terminen von Herbst 2024 bis Herbst 2026 vor. Jede
+   Pruefung hat darum mindestens einen und hoechstens zwei. Es zaehlen die `trace`-Fragen aus M04; die drei uebrigen
+   (Netzplan, Gantt, Wertschoepfung) sind Tabellen zum Ausfuellen. */
+const SCHREIBTISCHTESTS = { min: 1, max: 2 };
+const istSchreibtischtest = (f: SimFrage): boolean => f.typ === "trace" && f.modul === "M04";
+
+/* Tauscht nach der Ziehung einzelne Fragen, bis die Zahl stimmt. Getauscht wird moeglichst innerhalb eines Themas, damit die Zahl
+   je Thema bleibt: Herein kommt, was am laengsten nicht dran war, hinaus geht, was zuletzt dran war. Ohne Ersatz bleibt die Ziehung. */
+function mitSchreibtischtest(gezogen: readonly SimFrage[], topf: readonly SimFrage[], rng: Zufall | undefined, zuletzt: Readonly<Record<string, number>>): SimFrage[] {
+  const aus = [...gezogen], drin = aus.filter(istSchreibtischtest).length;
+  const fehlt = drin < SCHREIBTISCHTESTS.min;
+  if (!aus.length || (!fehlt && drin <= SCHREIBTISCHTESTS.max)) return aus;
+  let frei = nachAlter(shuffle(topf.filter((f) => !aus.includes(f) && istSchreibtischtest(f) === fehlt), rng), zuletzt);
+  for (let n = fehlt ? SCHREIBTISCHTESTS.min - drin : drin - SCHREIBTISCHTESTS.max; n > 0 && frei.length; n--) {
+    const weg = nachAlter(aus.filter((f) => istSchreibtischtest(f) !== fehlt), zuletzt).reverse();
+    const neu = frei.find((f) => weg.some((w) => themaVon(w) === themaVon(f))) ?? frei[0]!;
+    const alt = weg.find((w) => themaVon(w) === themaVon(neu)) ?? weg[0]!;
+    aus[aus.indexOf(alt)] = neu;
+    frei = frei.filter((f) => f !== neu);
+  }
+  return aus;
 }
 
 /* Darf die Frage in die AP1-Simulation? */
@@ -261,21 +298,20 @@ export function baueAP1Pruefung<T extends SimFrage>(opt: PruefungsOptionen<T>): 
   basis.forEach((f) => { proBlock[aufgabeVon(f)]!.push(f); });
   const soll = AP1_AUFGABEN.map((_a, bi) => Math.max(3, Math.round(anzahl * punkte[bi]! / 100)));
   const vermeide: Record<string, number> = {};
-  (opt.benutzt ?? []).forEach((id) => { vermeide[id] = 1; });
+  (opt.benutzt ?? []).forEach((id, i) => { vermeide[id] = i + 1; });   // die Stelle des LETZTEN Einsatzes (`nachThema`)
   const fall = fallFuerSim(opt.faelle, vermeide, rng);
   const fallBlock = fall ? aufgabeVon(fall.teile[0]!) : -1;
   const blockFragen: SimFrage[][] = [[], [], [], []];
   proBlock.forEach((topf, bi) => {
     let zielN = soll[bi]! - (bi === fallBlock ? fall!.teile.length : 0);
-    zielN = Math.max(bi === fallBlock ? 0 : 3, zielN);
-    const frisch = nachThema(topf.filter((f) => !vermeide[f.id]), zielN, rng);
-    const alt = nachThema(topf.filter((f) => vermeide[f.id]), zielN - frisch.length, rng);
-    blockFragen[bi] = frisch.concat(alt);
+    /* Z2: Bei 12 bis 24 Fragen fuellte ein Fall die 2. Aufgabe allein, und der Schreibtischtest fehlte. */
+    zielN = Math.max(bi === fallBlock ? (topf.some(istSchreibtischtest) ? SCHREIBTISCHTESTS.min : 0) : 3, zielN);
+    blockFragen[bi] = mitSchreibtischtest(nachThema(topf, zielN, rng, vermeide), topf, rng, vermeide);
   });
   if (fall) blockFragen[fallBlock] = blockFragen[fallBlock]!.concat(fall.teile);
   const fragen = blockFragen[0]!.concat(blockFragen[1]!, blockFragen[2]!, blockFragen[3]!);
-  /* Gedaechtnis ueber MEHRERE Laeufe. Erst wenn rund 70 % des geeigneten Bestands
-     verbraucht sind, faengt es von vorn an. */
+  /* Gedaechtnis ueber MEHRERE Laeufe. Hat es mehr Eintraege als 70 % des geeigneten Bestands (Wiederholungen und Fallteile zaehlen
+     mit, rund 20 Pruefungen zu 40 Fragen), faengt es von vorn an – auch die Altersfolge aus `nachThema`. */
   const neu = fragen.map((f) => f.id);
   if (fall) neu.push("FALL:" + fall.id);
   let benutzt = (opt.benutzt ?? []).concat(neu);

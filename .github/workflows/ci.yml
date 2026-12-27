@@ -18,6 +18,8 @@ on:
 #    * checkout ohne gespeicherte Anmeldedaten (`persist-credentials: false`).
 permissions: {}
 
+# W5 (Nutzer-Entscheid 25.12.2026, Nr. 15): jeder Job endet nach 30 Minuten. Ohne `timeout-minutes` liefe ein haengender Job
+# bis zur Vorgabe von GitHub (6 Stunden). Die Grenze faengt Haenger, sie misst keine Geschwindigkeit.
 jobs:
   # ⚠️ ENTWURF N42 B5 (18.10.2026, tools/ci_b5_entwurf.md): `check.sh` laeuft nicht mehr in EINEM Job, sondern in fuenf
   #    parallelen (`bash check.sh teil <name>`) plus Sammel-Job `check`, der das alte Urteil bildet. Die Teile
@@ -26,6 +28,7 @@ jobs:
   pruefung:
     name: check.sh teil pruefung (Vorpruefungen, Waechter, 4f ohne Umbau)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
@@ -62,6 +65,7 @@ jobs:
   suiten:
     name: check.sh teil suiten (jsdom-Suiten)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
@@ -92,6 +96,7 @@ jobs:
   tests:
     name: check.sh teil tests (vitest Shard ${{ matrix.shard }}/3)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
     strategy:
@@ -137,6 +142,7 @@ jobs:
     name: check.sh teil tests (Merge, Schwellen)
     needs: tests
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
@@ -176,6 +182,7 @@ jobs:
   bau:
     name: check.sh teil bau (tsc, oxlint, Bau, v2/-Drift)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
@@ -207,6 +214,7 @@ jobs:
   rauch:
     name: Rauchtest im echten Browser
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
@@ -232,7 +240,7 @@ jobs:
         run: node tools/sichtpruefung/rauch.js
 
       # A73 (N46, 03.12.2026): axe-Ratsche WCAG 2.2 A/AA ueber denselben v2/-Stand; die Zahl je Regel darf nur sinken
-      # (tools/sichtpruefung/axe_grenzen.json). Nur hier, nicht in check.sh: braucht Browser, lokal 108-145 s.
+      # (tools/sichtpruefung/axe_grenzen.json). Nur hier, nicht in check.sh: braucht Browser, lokal 254 s (156 Ansichten, W6 26.12.2026).
       - name: axe-core nach Lockfile
         working-directory: .tooling
         run: npm ci --no-fund --no-audit --loglevel=error
@@ -250,6 +258,7 @@ jobs:
     needs: [pruefung, suiten, tests, tests-merge, bau, rauch]
     if: always()
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions: {}
     steps:
       - name: Urteil bilden
@@ -268,6 +277,7 @@ jobs:
   semgrep:
     name: Semgrep (statische Sicherheitsanalyse)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
@@ -292,6 +302,7 @@ jobs:
     needs: [check, semgrep]          # nur nach GRÜNEM check.sh UND Semgrep – nie ein Tag auf rotem Stand
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: write                # nötig für Tag + Release
     steps:
@@ -367,6 +378,7 @@ jobs:
     needs: [check, semgrep]
     if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
       id-token: write                # N41 S4: OIDC-Token fuer die Herkunftsbescheinigung (nur dieser Job)

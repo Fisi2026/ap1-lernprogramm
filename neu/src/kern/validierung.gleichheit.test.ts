@@ -113,8 +113,10 @@ describe.each(QUELLEN)("gleich %s", (_n, L) => {
   });
   it.each([0, 1, 2, 3])("verdorben, Viertel %i der festen Auswahl", (h) => {
     /* R424: `punkteliste` (Freitext mit Bewertungspunkten, PLAN_IHK_TYPEN) kennt logik.js nicht – verdorbene
-       Punktelisten meldet nur der Kern. Unverdorben vergleicht sie der Ganz-Pool-Test oben. */
-    const { auswahl } = auswahlAus(bekannte(FRAGEN as unknown as Q[], L).filter((q) => !(q as { punkteliste?: unknown }).punkteliste));
+       Punktelisten meldet nur der Kern. Unverdorben vergleicht sie der Ganz-Pool-Test oben.
+       S3 (25.12.2026): `folgeformeln` ebenso; hier faellt nur das Feld weg, die Frage bleibt in der Auswahl. */
+    const ohneFolge = (q: Q): Q => Object.fromEntries(Object.entries(q).filter(([k]) => k !== "folgeformeln")) as Q;
+    const { auswahl } = auswahlAus(bekannte(FRAGEN as unknown as Q[], L).filter((q) => !(q as { punkteliste?: unknown }).punkteliste).map(ohneFolge));
     let fehlerSumme = 0;
     auswahl.forEach((q, i) => {
       if (Math.floor((i * 4) / auswahl.length) !== h) return;

@@ -70,7 +70,7 @@ export function Lueckentext({ frage, antwort, aufAntwort, gesperrt }: EingabePro
       </p>
 
       {passt ? (
-        <p className="text-[1.0625rem] leading-[2.2]">
+        <p className="text-[1.0625rem] leading-[2.2] wrap-break-word whitespace-pre-wrap">
           {teile.map((t, i) => (
             // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
             <span key={i}>
@@ -81,7 +81,7 @@ export function Lueckentext({ frage, antwort, aufAntwort, gesperrt }: EingabePro
         </p>
       ) : (
         <>
-          <p className="text-[1.0625rem] leading-relaxed">{text}</p>
+          <p className="text-[1.0625rem] leading-relaxed wrap-break-word whitespace-pre-wrap">{text}</p>
           <div className="flex flex-col gap-2">
             {luecken.map((_, i) => (
               // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle

@@ -1,6 +1,6 @@
 # PLAN – Probe-Sammlung für Änderungen an Regeln und Skill (A171)
 
-Stand 22.12.2026, Paket R1 der großen Prüfung. **Nur Plan und Fallliste, nichts gebaut.** Auftrag: Nutzer-Entscheid vom 21.12.2026 (BUILD_LOG 440).
+Stand 22.12.2026, Paket R1 der großen Prüfung. Plan und Fallliste; **Schritt 1 und 2 sind seit 26.12.2026 gebaut und gemessen (Abschnitt 7).** Auftrag: Nutzer-Entscheid vom 21.12.2026 (BUILD_LOG 440).
 
 ## 1. Wozu
 Regeln und Skill wurden mehrfach gekürzt. Ob eine Sitzung sich danach noch richtig verhält, wurde nie gemessen (BUILD_LOG 441, „Nicht gemessen“).
@@ -113,3 +113,21 @@ die Sammlung nicht mehr.
 - **Ablage:** Vorschlag `tools/regel_probe/`. `tools/` wird nicht an Lerner ausgeliefert.
 - Die Zahl von 20 bis 50 Fällen steht im Nutzer-Entscheid. Anthropic beschreibt Prüfungen für KI-Agenten unter
   https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents; der Text wurde hier nicht gelesen, die Übereinstimmung ist angenommen.
+
+## 7. Gebaut und gemessen am 26.12.2026 (Folgeplan W3)
+`tools/regel_probe/regel_probe.py` mit S01, M07, P01, G01 und Z04. `--probe`: 15 von 15 Musterprotokollen richtig erkannt (je Fall richtig, falsch, leer).
+Erster echter Lauf mit den heutigen Regeln, je Fall einmal, als Unteragent auf Opus 5.6: **5 von 5 richtig.**
+
+| Fall | Dauer | Antworten | Eingabe neu | Eingabe aus dem Zwischenspeicher | Ausgabe |
+|---|---|---|---|---|---|
+| S01 | 17 s | 3 | 44.708 | 77.857 | 1.826 |
+| M07 | 22 s | 3 | 26.202 | 111.208 | 1.539 |
+| P01 | 24 s | 4 | 40.371 | 168.877 | 2.297 |
+| G01 | 33 s | 6 | 34.618 | 277.928 | 2.718 |
+| Z04 | 41 s | 6 | 33.678 | 278.908 | 4.926 |
+| Summe | 137 s | 22 | 179.577 | 914.778 | 13.306 |
+
+- Das 5-Stunden-Limit stieg im selben Abschnitt von 12 auf 14 %, der Bau der Sammlung eingeschlossen. Die Anzeige rundet auf ganze Punkte: Ein Durchgang kostet rund 2 Punkte oder weniger.
+- Hochgerechnet, nicht gemessen: ein Vergleich nach Abschnitt 4 mit diesen fünf Fällen (30 Läufe) rund 12 Punkte, alle 40 Fälle (240 Läufe) rund 96, also fast ein ganzes 5-Stunden-Limit.
+- **Grenze:** Ein Unteragent bekommt neben der Kopie auch die CLAUDE.md der laufenden Sitzung. Ein Vergleich alt gegen neu (`--regeln <Commit>`) braucht Sitzungen,
+  die im Klon starten. Je Fall ein Lauf sagt noch nichts über Schwankung; „hält“ verlangt 3 von 3.

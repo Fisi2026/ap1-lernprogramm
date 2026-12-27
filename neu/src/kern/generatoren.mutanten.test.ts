@@ -33,7 +33,7 @@ const GOLD: Record<string, unknown> = {
   "raidk3#1": {
     "typ": "generator",
     "generator": "raidk3",
-    "hinweis": "RAID 6 und 0+1 sind laut Katalog AP2-Stoff – hier für die Klausur K3.",
+    "hinweis": "RAID 6 und 0+1 sind laut Katalog AP2-Stoff.",
     "frage": "Ein RAID 0-Verbund besteht aus 3 Festplatten mit je 4000 GB. (1) Nutzbare Nettokapazität in GB? (2) Wie viele Platten dürfen im ungünstigsten Fall ausfallen, ohne dass Daten verloren gehen? (3) Wie viele Platten braucht RAID 0 mindestens?",
     "antwort2": [
       [
@@ -62,7 +62,7 @@ const GOLD: Record<string, unknown> = {
   "raidk3#2": {
     "typ": "generator",
     "generator": "raidk3",
-    "hinweis": "RAID 6 und 0+1 sind laut Katalog AP2-Stoff – hier für die Klausur K3.",
+    "hinweis": "RAID 6 und 0+1 sind laut Katalog AP2-Stoff.",
     "frage": "Ein RAID 1-Verbund besteht aus 2 Festplatten mit je 4000 GB. (1) Nutzbare Nettokapazität in GB? (2) Wie viele Platten dürfen im ungünstigsten Fall ausfallen, ohne dass Daten verloren gehen? (3) Wie viele Platten braucht RAID 1 mindestens?",
     "antwort2": [
       [
@@ -91,7 +91,7 @@ const GOLD: Record<string, unknown> = {
   "raidk3#13": {
     "typ": "generator",
     "generator": "raidk3",
-    "hinweis": "RAID 6 und 0+1 sind laut Katalog AP2-Stoff – hier für die Klausur K3.",
+    "hinweis": "RAID 6 und 0+1 sind laut Katalog AP2-Stoff.",
     "frage": "Ein RAID 5-Verbund besteht aus 3 Festplatten mit je 4000 GB. (1) Nutzbare Nettokapazität in GB? (2) Wie viele Platten dürfen im ungünstigsten Fall ausfallen, ohne dass Daten verloren gehen? (3) Wie viele Platten braucht RAID 5 mindestens?",
     "antwort2": [
       [
@@ -120,7 +120,7 @@ const GOLD: Record<string, unknown> = {
   "raidk3#8": {
     "typ": "generator",
     "generator": "raidk3",
-    "hinweis": "RAID 6 und 0+1 sind laut Katalog AP2-Stoff – hier für die Klausur K3.",
+    "hinweis": "RAID 6 und 0+1 sind laut Katalog AP2-Stoff.",
     "frage": "Ein RAID 6-Verbund besteht aus 5 Festplatten mit je 1000 GB. (1) Nutzbare Nettokapazität in GB? (2) Wie viele Platten dürfen im ungünstigsten Fall ausfallen, ohne dass Daten verloren gehen? (3) Wie viele Platten braucht RAID 6 mindestens?",
     "antwort2": [
       [
@@ -149,7 +149,7 @@ const GOLD: Record<string, unknown> = {
   "raidk3#5": {
     "typ": "generator",
     "generator": "raidk3",
-    "hinweis": "RAID 6 und 0+1 sind laut Katalog AP2-Stoff – hier für die Klausur K3.",
+    "hinweis": "RAID 6 und 0+1 sind laut Katalog AP2-Stoff.",
     "frage": "Ein RAID 10-Verbund besteht aus 4 Festplatten mit je 4000 GB. (1) Nutzbare Nettokapazität in GB? (2) Wie viele Platten dürfen im ungünstigsten Fall ausfallen, ohne dass Daten verloren gehen? (3) Wie viele Platten braucht RAID 10 mindestens?",
     "antwort2": [
       [
@@ -178,7 +178,7 @@ const GOLD: Record<string, unknown> = {
   "raidk3#9": {
     "typ": "generator",
     "generator": "raidk3",
-    "hinweis": "RAID 6 und 0+1 sind laut Katalog AP2-Stoff – hier für die Klausur K3.",
+    "hinweis": "RAID 6 und 0+1 sind laut Katalog AP2-Stoff.",
     "frage": "Ein RAID 0+1-Verbund besteht aus 4 Festplatten mit je 1000 GB. (1) Nutzbare Nettokapazität in GB? (2) Wie viele Platten dürfen im ungünstigsten Fall ausfallen, ohne dass Daten verloren gehen? (3) Wie viele Platten braucht RAID 0+1 mindestens?",
     "antwort2": [
       [
@@ -207,8 +207,8 @@ const GOLD: Record<string, unknown> = {
   "usv#2": {
     "typ": "generator",
     "generator": "usv",
-    "hinweis": "USV-Arten und Leistungsfaktor gehen über den AP1-Katalog hinaus – hier für die Klausur K3.",
-    "frage": "Diese Geräte sollen an eine USV: Server: 450 W, Switch: 60 W, Firewall: 50 W, NAS: 100 W, Router: 30 W. Geplant wird mit 20 % Reserve, der Leistungsfaktor der USV ist 0,8. (1) Benötigte Wirkleistung mit Reserve in W? (2) Mindest-Scheinleistung der USV in VA?",
+    "hinweis": "USV-Arten und Leistungsfaktor gehen über den AP1-Katalog hinaus.",
+    "frage": "Diese Geräte sollen an eine USV: Server: 450 W, Switch: 60 W, Firewall: 50 W, NAS: 100 W, Router: 30 W. Geplant wird mit 20 % Reserve auf die Summe, der Leistungsfaktor der USV ist 0,8. (1) Benötigte Wirkleistung mit Reserve in W? (2) Mindest-Scheinleistung der USV in VA?",
     "antwort2": [
       [
         "828",
@@ -224,7 +224,7 @@ const GOLD: Record<string, unknown> = {
     "einheit": "W · VA",
     "weg": [
       "Summe der Wirkleistung: 450 + 60 + 50 + 100 + 30 = 690 W",
-      "Reserve: 690 W × 1,2 = 828 W",
+      "Reserve auf die Summe: 690 W × 1,2 = 828 W",
       "Scheinleistung: S = P ÷ cos φ = 828 W ÷ 0,8 = 1035 VA",
       "Merke: USVs werden in VA angegeben; die Watt-Angabe (Wirkleistung) ist kleiner. Die Überbrückungszeit hängt am Akku – sie muss fürs geordnete Herunterfahren reichen."
     ]
@@ -232,8 +232,8 @@ const GOLD: Record<string, unknown> = {
   "usv#1": {
     "typ": "generator",
     "generator": "usv",
-    "hinweis": "USV-Arten und Leistungsfaktor gehen über den AP1-Katalog hinaus – hier für die Klausur K3.",
-    "frage": "Diese Geräte sollen an eine USV: Server 1: 500 W, Server 2: 350 W, Switch: 120 W, Firewall: 40 W, NAS: 60 W, Router: 30 W. Geplant wird mit 20 % Reserve, der Leistungsfaktor der USV ist 0,6. (1) Benötigte Wirkleistung mit Reserve in W? (2) Mindest-Scheinleistung der USV in VA?",
+    "hinweis": "USV-Arten und Leistungsfaktor gehen über den AP1-Katalog hinaus.",
+    "frage": "Diese Geräte sollen an eine USV: Server 1: 500 W, Server 2: 350 W, Switch: 120 W, Firewall: 40 W, NAS: 60 W, Router: 30 W. Geplant wird mit 20 % Reserve auf die Summe, der Leistungsfaktor der USV ist 0,6. (1) Benötigte Wirkleistung mit Reserve in W? (2) Mindest-Scheinleistung der USV in VA?",
     "antwort2": [
       [
         "1320",
@@ -249,7 +249,7 @@ const GOLD: Record<string, unknown> = {
     "einheit": "W · VA",
     "weg": [
       "Summe der Wirkleistung: 500 + 350 + 120 + 40 + 60 + 30 = 1100 W",
-      "Reserve: 1100 W × 1,2 = 1320 W",
+      "Reserve auf die Summe: 1100 W × 1,2 = 1320 W",
       "Scheinleistung: S = P ÷ cos φ = 1320 W ÷ 0,6 = 2200 VA",
       "Merke: USVs werden in VA angegeben; die Watt-Angabe (Wirkleistung) ist kleiner. Die Überbrückungszeit hängt am Akku – sie muss fürs geordnete Herunterfahren reichen."
     ]
@@ -297,7 +297,7 @@ const GOLD: Record<string, unknown> = {
   "netzteil#1": {
     "typ": "generator",
     "generator": "netzteil",
-    "frage": "Ein CAD-Arbeitsplatz bekommt: CPU (TDP) 65 W, Grafikkarte 285 W, Mainboard 40 W, RAM (4 Module à 5 W) 20 W, NVMe-SSD 5 W, Lüfter und Pumpe 15 W. Geplant wird mit 20 % Reserve; lieferbar sind Netzteile mit 400, 450, 550, 650, 750, 850, 1000, 1200 W. (1) Benötigte Leistung mit Reserve in W? (2) Welches Netzteil (W) wählst du?",
+    "frage": "Ein CAD-Arbeitsplatz bekommt: CPU (TDP) 65 W, Grafikkarte 285 W, Mainboard 40 W, RAM (4 Module à 5 W) 20 W, NVMe-SSD 5 W, Lüfter und Pumpe 15 W. Geplant wird mit 20 % Reserve auf die Summe; lieferbar sind Netzteile mit 400, 450, 550, 650, 750, 850, 1000, 1200 W. (1) Benötigte Leistung mit Reserve in W? (2) Welches ist das kleinste ausreichende Netzteil (W)?",
     "antwort2": [
       [
         "516",
@@ -313,7 +313,7 @@ const GOLD: Record<string, unknown> = {
     "einheit": "W · W",
     "weg": [
       "Summe: 65 + 285 + 40 + 20 + 5 + 15 = 430 W",
-      "Reserve: 430 W × 1,2 = 516 W",
+      "Reserve auf die Summe: 430 W × 1,2 = 516 W",
       "Nächstgrößeres lieferbares Netzteil: 550 W",
       "Merke: Reserve für Lastspitzen (v. a. der Grafikkarte) und Alterung; ein Netzteil mit 80-PLUS-Zertifikat arbeitet bei etwa 50 % Last am effizientesten."
     ]
@@ -345,16 +345,16 @@ describe("Tabellen auf Modulebene (frisch geladen)", () => {
     const g = await frisch();
     const ist = Object.entries(g.GENERATOREN).map(([k, e]) => [k, e.name, e.modul, e.thema, e.ap2 ?? false, e.stufe]);
     expect(ist).toEqual([
-      ["uebertragung", "Übertragungszeit", "M03", "Datenübertragung & Übertragungszeit", false, 3],
+      ["uebertragung", "Übertragungszeit", "M03", "Berechnungen: Daten & Übertragung", false, 3],
       ["subnetting", "Subnetting", "M04", "Subnetting", false, 3],
-      ["zahlensysteme", "Zahlensysteme", "M03", "Zahlensysteme", false, 2],
+      ["zahlensysteme", "Zahlensysteme", "M03", "Datenmengen & Präfixe", false, 2],
       ["datenmengen", "Datenmengen (GiB/GB, Bit/Byte)", "M03", "Datenmengen & Präfixe", false, 2],
       ["raid", "RAID-Kapazität (AP2-Zusatz)", "M03", "RAID", true, 3],
       ["netzplan", "Netzplan", "M01", "Netzplantechnik", false, 3],
       ["raidk3", "RAID 0/1/5/6/10/0+1 (AP2-Zusatz)", "M03", "RAID", true, 3],
       ["usv", "USV-Dimensionierung (AP2-Zusatz)", "M03", "USV", true, 3],
-      ["dhcpbereich", "DHCP-Bereich /24", "M04", "DHCP", false, 3],
-      ["netzteil", "Netzteil-Dimensionierung", "M03", "Netzteil", false, 3],
+      ["dhcpbereich", "DHCP-Bereich /24", "M04", "DHCP & Netzwerkdienste", false, 3],
+      ["netzteil", "Netzteil-Dimensionierung", "M03", "Berechnungen: Energie", false, 3],
     ]);
     const art: Record<string, string> = {
       uebertragung: "generator", subnetting: "generator", zahlensysteme: "generator", datenmengen: "generator",

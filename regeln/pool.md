@@ -7,10 +7,12 @@
 Diese Datei trägt keinen Stand (der steht in den zwei Standzeilen von `START_PROMPT.md`). Zahlen mit Datum sind der damalige Messwert.
 
 ## 1. Vor jeder Pool-Arbeit
-- NIE `json.load`/`json.dump` in Korrekturskripten auf Pool-Dateien (formatiert die Datei um). Rezept: Block der Frage mit `raw_decode` abgrenzen (nicht von ID zu ID, siehe Abschnitt 9),
+- Je Modul genau eine Datei `pool/pool_m01.json` bis `pool_m08.json`, IDs aufsteigend, Fälle in `pool_faelle.json`; keine Zusatzdateien. `node tools/validate_pool.js` wird sonst rot. (26.12., Beleg: B-pool-34)
+- Schreiben darf nur Python in genau dieser Form: `json.dump(..., ensure_ascii=False, indent=2)` + `sort(key=id)` + Schluss-Newline, wie `apply_batch.py --write`. Nie `JSON.stringify` (macht aus `360.0` eine `360`).
+  Danach `git diff --stat`: nur die Zeilen der geänderten Fragen. (26.12., Beleg: B-pool-34)
+- Korrektur einzelner Felder weiter als Rohtext: Block der Frage mit `raw_decode` abgrenzen (nicht von ID zu ID, siehe Abschnitt 9),
   alten Wert auf GENAU EINE Fundstelle prüfen, `json.loads` als Syntaxprobe VOR dem Schreiben, vorher sichern. (10.09./11.10., Beleg: B-pool-06, B-pool-11, B-pool-12)
-- Wird eine Pool-Datei doch von Hand neu geschrieben, dann wie `apply_batch`: `json.dump(..., ensure_ascii=False, indent=2)` + `sort(key=id)` + Schluss-Newline.
-  Nach JEDEM Hand-Eingriff `validate_schema` (`apply_batch` prüft nur den äußeren Feldtyp). (27.07., Beleg: B-pool-18)
+- Nach JEDEM Hand-Eingriff `validate_schema` (`apply_batch` prüft nur den äußeren Feldtyp). (27.07., Beleg: B-pool-18)
 - Verfahren je Modul: 1. Vorabmessung (`node tools/pool_query.js`) · 2. Batches von 8–12 Fragen VOLLSTÄNDIG ausgeben, einzeln prüfen (Antwort,
   Distraktoren, Längen, Erklärung) · 3. jeden Sachbefund poolweit als Fehlerklasse nachscannen · 4. Bildfragen selbst nachrechnen ·
   5. Befunde vorlegen → Entscheide → EIN Lauf → build → Suiten. (Beleg: B-pool-11, B-pool-12)
@@ -110,7 +112,7 @@ Diese Datei trägt keinen Stand (der steht in den zwei Standzeilen von `START_PR
   `test_freitext` tut es) · 5. „A4 ist knapp“ (widerlegt) · 6. Stufe-4-Vorrat (kein Ausbau nötig) · 7. Modul-Abweichung der Lernfluss-Probe
   (M08 −5,9 Punkte ist Sollwert der Relevanzgewichtung, Gegenprobe `--ohne-relevanz`). (07.–10.09., Beleg: B-pool-03, B-pool-06)
 - War der Griff getan, gibt es keinen Plan: keine Etappe erfinden, sondern MESSEN und vorlegen: `pool_query.js duenn|typen|stufe <1-4>` · `gebiete_stand.py` ·
-  `probe_lernfluss.js <kopie> 60 50 --antworten 0.8 --kette` (misst in der App). Stand 10.09.: kein Handlungsbedarf am Pool; offen, keine Befunde: drei
+  `probe_lernfluss.js <kopie> 60 50 --antworten 0.8 --kette` (misst die alte App aus `referenz/`, nicht den Neubau). Stand 10.09.: kein Handlungsbedarf am Pool; offen, keine Befunde: drei
   dünnste A3-Feinthemen (M04 WLAN & VPN, M04 GUI-Entwurf, M06 SbD), M05, Typ `konsole`. M08-Themen sind B3/AP2 – Dünne dort kein AP1-Befund. (Beleg: B-pool-06)
 - M01 hat für „Meilenstein“ fast keinen Lehrtext – dort DIN 69901. M08 hat Kurs 08 (seit 02.12., E092); frühere Messungen galten dem Stand ohne. (Beleg: B-pool-06)
 
@@ -126,8 +128,8 @@ Aufträge an Agenten: `prompts/fragen_batch.md`. Felder je Typ: `SCHEMA.md`.
 **Ablauf**
 - `node tools/pool_query.js suche <Motiv>` (gibt es die Frage schon?) → schreiben → `node tools/fragenwerkstatt.js --batch <datei>` ohne FEHLER, jedes LESEN von Hand beurteilt →
   ein anderer Agent löst die Frage blind → eintragen. Das Werkzeug prüft Form und bekannte Muster, nie die Fachlichkeit. (22.12., Beleg: B-pool-29)
-- Eintragen als Textblock an der sortierten Stelle: `apply_batch.py --write` schreibt die ganze Datei neu. `git diff --stat` darf bei neuen Fragen nur Einfügungen zeigen.
-  Manche Fragen führen `verweis` vor `id`: Objektgrenzen mit `raw_decode` bestimmen. (22.12., Beleg: B-pool-29)
+- Eintragen mit `apply_batch.py --write` oder als Textblock an der sortierten Stelle. `git diff --stat` darf bei neuen Fragen nur Einfügungen zeigen.
+  Manche Fragen führen `verweis` vor `id`: Objektgrenzen mit `raw_decode` bestimmen. (22.12./26.12., Beleg: B-pool-29, B-pool-34)
 - Danach `bash tools/suite.sh didaktik matrix gantt freitext wirtschaft`; bei Texten mit „§“ zusätzlich `node tools/pool_query.js zitate`. (22.12., Beleg: B-pool-29)
 **Frage und Antworten**
 - Jede Frage steht für sich: keine Anspielung auf andere Fragen, kein „erste Aussage“ (Optionen werden gemischt), kein Datum mit Jahr, das veraltet. Teile eines Falls nennen nie das Ergebnis eines früheren Teils. (Beleg: B-pool-30)

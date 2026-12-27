@@ -45,13 +45,8 @@ type Bestand = ReturnType<typeof uebenBestand>;
 
 type Runde = { art: "kurz" | "plan"; karten: RundenKarte[] };
 
-export function Einstieg({ lernstand, starte, zurSimulation, jetzt = Date.now }: {
-  lernstand: StandHaken; starte: () => void; zurSimulation: () => void; jetzt?: () => number;
-}) {
-  const { stand, aendere } = lernstand;
-  const [a, setA] = useState<Auswahl>(() => auswahlAus(stand));
-  const [runde, setRunde] = useState<Runde | null>(null);
-  /* Zeitpunkt des letzten Betretens oder Rundenendes (Date.now() im Rendern ist unrein – oxlint react/purity). */
+/** Zeitpunkt des letzten Betretens oder Rundenendes (Date.now() im Rendern ist unrein – oxlint react/purity). */
+function usePlanZeit(jetzt: () => number) {
   const [planZeit, setPlanZeit] = useState(jetzt);
   /* EP1-21: Auch ohne Verlassen des Tabs – nach Mitternacht zeigte der Kopf den neuen Tag, die Karten den alten. */
   const tag = useTageswechsel();
@@ -63,6 +58,16 @@ export function Einstieg({ lernstand, starte, zurSimulation, jetzt = Date.now }:
     document.addEventListener("visibilitychange", neu);
     return () => document.removeEventListener("visibilitychange", neu);
   }, [jetzt]);
+  return [planZeit, setPlanZeit] as const;
+}
+
+export function Einstieg({ lernstand, starte, zurSimulation, zuFaellen, jetzt = Date.now }: {
+  lernstand: StandHaken; starte: () => void; zurSimulation: () => void; zuFaellen?: () => void; jetzt?: () => number;
+}) {
+  const { stand, aendere } = lernstand;
+  const [a, setA] = useState<Auswahl>(() => auswahlAus(stand));
+  const [runde, setRunde] = useState<Runde | null>(null);
+  const [planZeit, setPlanZeit] = usePlanZeit(jetzt);
   const gekonnt = stand.gekonnt;
   const bestand = useMemo(() => uebenBestand({ uebenAP: a.teil, gekonnt }, FRAGEN), [a.teil, gekonnt]);
   const zahl: ZahlFn = (art, key) =>
@@ -94,6 +99,7 @@ export function Einstieg({ lernstand, starte, zurSimulation, jetzt = Date.now }:
       }).karten })} />
       <Lernplan stand={stand} nurAp2={a.teil === "ap2"} jetzt={planZeit} zurSimulation={zurSimulation}
                 starte={(karten) => setRunde({ art: "plan", karten })} />
+      {zuFaellen && a.teil !== "ap2" && <Fallhinweis los={zuFaellen} />}
       <Teilwahl a={a} setA={setA} />
 
       <Card className="gap-4 p-5">
@@ -176,6 +182,16 @@ function Kurzuebung({ moeglich, los }: { moeglich: boolean; los: () => void }) {
     <Card className="flex-row flex-wrap items-center gap-3 p-4" data-teil="kurzuebung">
       <p className="min-w-0 flex-1 basis-64 text-[0.875rem]"><strong>Wenig Zeit?</strong> Ein paar kurze Fragen quer durch den Prüfungsteil.</p>
       <Button type="button" size="sm" variant="outline" disabled={!moeglich} onClick={los}>Kurzübung (5 Minuten)</Button>
+    </Card>
+  );
+}
+
+/** U1: Fallaufgaben gab es vorher nur in der Prüfungssimulation. Nur AP1, darum fehlt die Zeile bei AP2. */
+function Fallhinweis({ los }: { los: () => void }) {
+  return (
+    <Card className="flex-row flex-wrap items-center gap-3 p-4" data-teil="faelle">
+      <p className="min-w-0 flex-1 basis-64 text-[0.875rem]"><strong>Wie in der Prüfung:</strong> Eine Ausgangslage, mehrere Teile dazu.</p>
+      <Button type="button" size="sm" variant="outline" onClick={los}>Fallaufgabe üben</Button>
     </Card>
   );
 }

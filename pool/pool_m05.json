@@ -1092,7 +1092,7 @@
       "Nach der 10er-Regel ist Fehlerbehebung im Feld deutlich teurer als Prävention."
     ],
     "erklaerungKurz": "Qualitätskosten setzen sich aus Fehlerverhütung (Prävention), Prüfung und Fehlerbehebung zusammen. Prävention ist wirtschaftlich vorteilhaft (10er-Regel).",
-    "erklaerungLang": "Das Qualitätskostenmodell in der Industrie teilt sich auf drei Säulen auf.\n• Fehlerverhütungskosten = Aufwendungen zur Vermeidung von Fehlern, z.B. Checklisten, Schulung, standardisierte Prozesse, Aufbau einer Testumgebung.\n• Prüfkosten = Kosten für Qualitätskontrolle und Tests.\n• Fehlerkosten = Kosten für die Behebung fehlerhafter Produkte oder Dienstleistungen.\n• Die Zehnerregel besagt: Mit jeder Stufe, die ein Fehler unentdeckt bleibt, wird seine Behebung etwa zehnmal so teuer.\n• Das ist die ökonomische Grundlage für Investitionen in Qualitätsmanagementsysteme.\nMerke: Im Beispiel der Vennekamp Elektromotoren GmbH ist die Checkliste eine Fehlerverhütungsmaßnahme, die langfristig Geld spart.",
+    "erklaerungLang": "Das Qualitätskostenmodell in der Industrie teilt sich auf drei Säulen auf.\n• Fehlerverhütungskosten = Aufwendungen zur Vermeidung von Fehlern, z.B. Checklisten, Schulung, standardisierte Prozesse.\n• Prüfkosten = Kosten für Qualitätskontrolle und Tests.\n• Fehlerkosten = Kosten für die Behebung fehlerhafter Produkte oder Dienstleistungen.\n• Die Zehnerregel besagt: Mit jeder Stufe, die ein Fehler unentdeckt bleibt, wird seine Behebung etwa zehnmal so teuer.\n• Das ist die ökonomische Grundlage für Investitionen in Qualitätsmanagementsysteme.\nMerke: Im Beispiel der Vennekamp Elektromotoren GmbH ist die Checkliste eine Fehlerverhütungsmaßnahme, die langfristig Geld spart.",
     "verweis": "Modul 05, Abschnitt 5.1 — Qualitätskosten und Kostensparen durch Prävention"
   },
   {
@@ -1551,7 +1551,14 @@
               "Vorgaben umgesetzt",
               "methodisch",
               "planvoll",
-              "anhand Kriterien"
+              "anhand Kriterien",
+              "Einhaltung Normen",
+              "Einhaltung Standards",
+              "Einhaltung Vorgaben",
+              "Einhaltung Richtlinien",
+              "Soll-Ist-Vergleich Norm",
+              "Soll-Ist-Vergleich Anforderungen",
+              "vergleicht Soll Norm"
             ],
             [
               "Überprüfung",
@@ -1583,7 +1590,8 @@
               "Soll-Ist-Abgleich",
               "bewertet",
               "Revision",
-              "Begutachtung"
+              "Begutachtung",
+              "vergleicht Soll Norm"
             ]
           ]
         },
@@ -1693,7 +1701,9 @@
               "was falsch läuft",
               "Risiken erkennen",
               "deckt Abweichungen auf",
-              "Abweichungen aufdecken"
+              "Abweichungen aufdecken",
+              "Fehler aufgedeckt",
+              "Abweichungen erkannt"
             ]
           ]
         },
@@ -1912,7 +1922,7 @@
     "gebiet": "A3",
     "typ": "lueckentext",
     "schwierigkeit": 3,
-    "frage": "Ein IT-Systemhaus ordnet seine Qualitätskosten nach dem Zeitpunkt zu. Die Schulung der Techniker und der Aufbau einer Testumgebung zählen zu den ___. Das Testprotokoll je Arbeitsplatz und die Abnahmeprüfung sind ___. Muss ein falsch aufgesetzter PC vor der Übergabe neu installiert werden, entstehen ___; wird derselbe Fehler erst beim Kunden bemerkt und ein Vor-Ort-Einsatz nötig, sind es ___.",
+    "frage": "Ein IT-Systemhaus ordnet seine Qualitätskosten nach dem Zeitpunkt zu. Die Schulung der Techniker und das Entwickeln einer Checkliste zählen zu den ___. Das Testprotokoll je Arbeitsplatz und die Abnahmeprüfung sind ___. Muss ein falsch aufgesetzter PC vor der Übergabe neu installiert werden, entstehen ___; wird derselbe Fehler erst beim Kunden bemerkt und ein Vor-Ort-Einsatz nötig, sind es ___.",
     "luecken": [
       [
         "Fehlerverhütungskosten",
@@ -2175,6 +2185,354 @@
     "erklaerungKurz": "KVP lebt von laufenden kleinen Verbesserungen aller Beschäftigten: Der Techniker schlägt vor, den fehlenden Prüfpunkt fest in die Vorlage aufzunehmen.",
     "erklaerungLang": "Der Kontinuierliche Verbesserungsprozess (KVP) setzt bei denen an, die den Prozess täglich ausführen.\n• Der Techniker erkennt eine Schwachstelle der Vorlage und reicht einen kleinen, konkreten Vorschlag ein.\n• Verbesserungen warten nicht auf Audit oder Zertifizierung, sondern entstehen laufend.\n• Ein Prüfpunkt, der jedes Mal gebraucht wird, gehört in die Vorlage – weglassen würde das Testprotokoll schwächen.\nMerke: KVP = alle Beschäftigten, laufend, kleine Schritte – auch an der Vorlage des Testprotokolls.",
     "verweis": "Modul 05, Abschnitt 5.1 – KVP (Kaizen)"
+  },
+  {
+    "id": "M05-126",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-05.02 nur Nachbarstoff; Nutzer-Entscheid 26.12.2026, kam in Herbst 2025 und Frühjahr 2026 vor"
+    },
+    "modul": "M05",
+    "thema": "QM-Prozesse",
+    "gebiet": "A3",
+    "typ": "beschriftung",
+    "schwierigkeit": 1,
+    "wissenspunkt": {
+      "id": "M05-prozessanalyse",
+      "naehe": "kern"
+    },
+    "frage": "Abläufe im Betrieb werden oft mit der Business Process Model and Notation gezeichnet, einer genormten Bildsprache für Geschäftsprozesse. Ordne jedem nummerierten Zeichen seine Bedeutung zu.",
+    "svg": "<svg viewBox='0 0 420 150' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='15'><polygon points='45,23 67,45 45,67 23,45' fill='#fff' stroke='#2A2F39' stroke-width='2'/><path d='M 38 38 L 52 52 M 52 38 L 38 52' stroke='#2A2F39' stroke-width='3'/><circle cx='130' cy='45' r='22' fill='#fff' stroke='#2A2F39' stroke-width='6'/><rect x='185' y='21' width='120' height='48' rx='12' fill='#fff' stroke='#2A2F39' stroke-width='2'/><circle cx='365' cy='45' r='24' fill='#fff' stroke='#2A2F39' stroke-width='2'/><text x='45' y='110' text-anchor='middle' font-weight='bold' fill='#2A2F39'>1</text><text x='130' y='110' text-anchor='middle' font-weight='bold' fill='#2A2F39'>2</text><text x='130' y='133' text-anchor='middle' fill='#2A2F39'>dicker Rand</text><text x='245' y='110' text-anchor='middle' font-weight='bold' fill='#2A2F39'>3</text><text x='365' y='110' text-anchor='middle' font-weight='bold' fill='#2A2F39'>4</text><text x='365' y='133' text-anchor='middle' fill='#2A2F39'>dünner Rand</text></svg>",
+    "ziele": [
+      {
+        "nr": 1,
+        "loesung": "Verzweigung"
+      },
+      {
+        "nr": 2,
+        "loesung": "Ende"
+      },
+      {
+        "nr": 3,
+        "loesung": "Aufgabe"
+      },
+      {
+        "nr": 4,
+        "loesung": "Start"
+      }
+    ],
+    "labels": [
+      "Start",
+      "Aufgabe",
+      "Verzweigung",
+      "Ende",
+      "Nachricht"
+    ],
+    "erklaerungKurz": "Dünner Kreis = Start, abgerundetes Rechteck = Aufgabe, Raute = Verzweigung (Gateway), dicker Kreis = Ende.",
+    "erklaerungLang": "Einfache BPMN-Diagramme kommen mit vier Zeichen und Pfeilen aus.\n• Kreis mit dünnem Rand: Start, hier beginnt der Prozess.\n• Rechteck mit runden Ecken: Aufgabe, hier arbeitet jemand oder ein System.\n• Raute: Verzweigung, in BPMN Gateway genannt. Das X darin heißt: Es geht auf genau einem Weg weiter.\n• Kreis mit dickem Rand: Ende.\n• Eine Nachricht wäre ein Briefumschlag, er kommt hier nicht vor.\nMerke: Dünn fängt es an, dick hört es auf.",
+    "verweis": "Modul 05, Abschnitt 5.2 – Prozesse darstellen und verbessern (BPMN)"
+  },
+  {
+    "id": "M05-127",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-05.02 nur Nachbarstoff; Nutzer-Entscheid 26.12.2026, kam in Herbst 2025 und Frühjahr 2026 vor"
+    },
+    "modul": "M05",
+    "thema": "QM-Prozesse",
+    "gebiet": "A3",
+    "typ": "bild",
+    "schwierigkeit": 2,
+    "wissenspunkt": {
+      "id": "M05-prozessanalyse",
+      "naehe": "kern"
+    },
+    "unterTyp": "dropdown",
+    "frage": "Lies den Ablauf der Reparaturannahme (Bild). Ein Gerät hat noch Garantie: Nach „Garantie prüfen“ folgt als nächste Aufgabe ___. Ein anderes Gerät hat keine Garantie mehr, der Kunde sagt dem Kostenvoranschlag zu: Vom Start bis zum Ende werden für dieses Gerät ___ Aufgaben ausgeführt. Die Raute mit dem X bedeutet, dass der Ablauf ___ weitergeht.",
+    "svg": "<svg viewBox='0 0 480 440' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='14'><polyline points='232,32 232,52' fill='none' stroke='#2A2F39' stroke-width='2'/><polygon points='232,52 227,43 237,43' fill='#2A2F39'/><polyline points='232,94 232,112' fill='none' stroke='#2A2F39' stroke-width='2'/><polygon points='232,112 227,103 237,103' fill='#2A2F39'/><polyline points='210,134 90,134 90,176' fill='none' stroke='#2A2F39' stroke-width='2'/><polygon points='90,176 85,167 95,167' fill='#2A2F39'/><polyline points='254,134 355,134 355,176' fill='none' stroke='#2A2F39' stroke-width='2'/><polygon points='355,176 350,167 360,167' fill='#2A2F39'/><polyline points='90,222 90,366' fill='none' stroke='#2A2F39' stroke-width='2'/><polygon points='90,366 85,357 95,357' fill='#2A2F39'/><polyline points='355,222 355,244' fill='none' stroke='#2A2F39' stroke-width='2'/><polygon points='355,244 350,235 360,235' fill='#2A2F39'/><polyline points='333,266 255,266 255,304' fill='none' stroke='#2A2F39' stroke-width='2'/><polygon points='255,304 250,295 260,295' fill='#2A2F39'/><polyline points='377,266 420,266 420,304' fill='none' stroke='#2A2F39' stroke-width='2'/><polygon points='420,304 415,295 425,295' fill='#2A2F39'/><polyline points='255,350 255,366' fill='none' stroke='#2A2F39' stroke-width='2'/><polygon points='255,366 250,357 260,357' fill='#2A2F39'/><polyline points='420,350 420,366' fill='none' stroke='#2A2F39' stroke-width='2'/><polygon points='420,366 415,357 425,357' fill='#2A2F39'/><circle cx='232' cy='18' r='14' fill='#fff' stroke='#2A2F39' stroke-width='2'/><rect x='157' y='52' width='150' height='42' rx='10' fill='#fff' stroke='#2A2F39' stroke-width='2'/><text x='232.0' y='78.0' text-anchor='middle' fill='#2A2F39'>Garantie prüfen</text><polygon points='232,112 254,134 232,156 210,134' fill='#fff' stroke='#2A2F39' stroke-width='2'/><path d='M 225 127 L 239 141 M 239 127 L 225 141' stroke='#2A2F39' stroke-width='3'/><rect x='15' y='176' width='150' height='46' rx='10' fill='#fff' stroke='#2A2F39' stroke-width='2'/><text x='90.0' y='195.5' text-anchor='middle' fill='#2A2F39'>kostenlos</text><text x='90.0' y='212.5' text-anchor='middle' fill='#2A2F39'>reparieren</text><rect x='270' y='176' width='170' height='46' rx='10' fill='#fff' stroke='#2A2F39' stroke-width='2'/><text x='355.0' y='195.5' text-anchor='middle' fill='#2A2F39'>Kostenvoranschlag</text><text x='355.0' y='212.5' text-anchor='middle' fill='#2A2F39'>abstimmen</text><polygon points='355,244 377,266 355,288 333,266' fill='#fff' stroke='#2A2F39' stroke-width='2'/><path d='M 348 259 L 362 273 M 362 259 L 348 273' stroke='#2A2F39' stroke-width='3'/><rect x='185' y='304' width='140' height='46' rx='10' fill='#fff' stroke='#2A2F39' stroke-width='2'/><text x='255.0' y='323.5' text-anchor='middle' fill='#2A2F39'>gegen Rechnung</text><text x='255.0' y='340.5' text-anchor='middle' fill='#2A2F39'>reparieren</text><rect x='355' y='304' width='115' height='46' rx='10' fill='#fff' stroke='#2A2F39' stroke-width='2'/><text x='412.5' y='323.5' text-anchor='middle' fill='#2A2F39'>unrepariert</text><text x='412.5' y='340.5' text-anchor='middle' fill='#2A2F39'>zurücksenden</text><circle cx='90' cy='383' r='14' fill='#fff' stroke='#2A2F39' stroke-width='5'/><circle cx='255' cy='383' r='14' fill='#fff' stroke='#2A2F39' stroke-width='5'/><circle cx='420' cy='383' r='14' fill='#fff' stroke='#2A2F39' stroke-width='5'/><text x='158' y='126' text-anchor='middle' fill='#2A2F39'>Garantie: ja</text><text x='312' y='126' text-anchor='middle' fill='#2A2F39'>nein</text><text x='294' y='258' text-anchor='middle' fill='#2A2F39'>Zusage</text><text x='412' y='258' text-anchor='middle' fill='#2A2F39'>Absage</text><text x='240' y='426' text-anchor='middle' fill='#2A2F39'>dünner Kreis = Start, dicker Kreis = Ende</text></svg>",
+    "luecken": [
+      {
+        "optionen": [
+          "„gegen Rechnung reparieren“",
+          "„kostenlos reparieren“",
+          "„Kostenvoranschlag abstimmen“"
+        ],
+        "loesung": 1
+      },
+      {
+        "optionen": [
+          "zwei",
+          "drei",
+          "vier",
+          "fünf"
+        ],
+        "loesung": 1
+      },
+      {
+        "optionen": [
+          "auf allen Wegen zugleich",
+          "auf einem oder mehreren Wegen",
+          "auf genau einem Weg"
+        ],
+        "loesung": 2
+      }
+    ],
+    "erklaerungKurz": "Mit Garantie folgt „kostenlos reparieren“. Ohne Garantie und mit Zusage sind es drei Aufgaben: prüfen, Kostenvoranschlag abstimmen, gegen Rechnung reparieren. Das X steht für genau einen Weg.",
+    "erklaerungLang": "Ein BPMN-Diagramm liest man vom Start aus den Pfeilen nach, für jeden Fall einzeln.\n• Garantie ja: Der Pfeil führt nach links zu „kostenlos reparieren“, danach ist Schluss.\n• Garantie nein und Zusage: „Garantie prüfen“, „Kostenvoranschlag abstimmen“, „gegen Rechnung reparieren“, zusammen drei Aufgaben.\n• Gezählt werden nur die Rechtecke. Kreise und Rauten sind keine Aufgaben.\n• Raute mit X: Je nach Bedingung wird genau ein Weg genommen. Sollen alle Wege zugleich laufen, steht in der Raute ein Plus.\nMerke: X heißt entweder oder, Plus heißt alles zugleich.",
+    "verweis": "Modul 05, Abschnitt 5.2 – Prozesse darstellen und verbessern (BPMN)"
+  },
+  {
+    "id": "M05-128",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-05.02 nur Nachbarstoff; Nutzer-Entscheid 26.12.2026, kam in Herbst 2025 und Frühjahr 2026 vor"
+    },
+    "modul": "M05",
+    "thema": "QM-Prozesse",
+    "gebiet": "A3",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "wissenspunkt": {
+      "id": "M05-prozessanalyse",
+      "naehe": "kern"
+    },
+    "frage": "Die Eschbacher Gebäudetechnik GmbH untersucht, wie lange eine Notebook-Bestellung dauert. Gemessen wurde in Arbeitsminuten: Antrag ausfüllen 20 min, danach 200 min Liegezeit bis zur Freigabe, Freigabe 10 min, danach 240 min Liegezeit bis zur Bestellung, Bestellung auslösen 30 min. Berechne (a) die Durchlaufzeit vom Beginn des ersten bis zum Ende des letzten Schritts, (b) den Anteil der reinen Bearbeitungszeit an der Durchlaufzeit in Prozent. (c) Künftig entfällt die Liegezeit vor der Freigabe, weil der Antrag sofort digital vorliegt. Alle anderen Zeiten bleiben gleich, auch die 10 min für die Freigabe. Um wie viel Prozent sinkt die Durchlaufzeit?",
+    "einheit": "%",
+    "zwischen": [
+      {
+        "id": "d",
+        "name": "(a) Durchlaufzeit in min",
+        "wert": 500,
+        "punkte": 1
+      },
+      {
+        "id": "b",
+        "name": "(b) Anteil der Bearbeitungszeit in %",
+        "wert": 12,
+        "punkte": 2,
+        "folge": "60/d*100"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "(c) Senkung der Durchlaufzeit",
+      "wert": 40,
+      "punkte": 2,
+      "folge": "200/d*100"
+    },
+    "musterweg": [
+      "Durchlaufzeit: 20 + 200 + 10 + 240 + 30 = 500 min",
+      "Bearbeitungszeit: 20 + 10 + 30 = 60 min",
+      "Anteil: 60 / 500 · 100 = 12 %",
+      "Senkung: 200 / 500 · 100 = 40 % (neue Durchlaufzeit 300 min)"
+    ],
+    "erklaerungKurz": "500 min Durchlaufzeit, davon nur 60 min Arbeit, das sind 12 %. Ohne die 200 min Liegezeit vor der Freigabe sinkt die Durchlaufzeit um 40 %.",
+    "erklaerungLang": "Die Durchlaufzeit zählt alles vom Beginn bis zum Ende, also Bearbeitungszeit und Liegezeit.\n• Durchlaufzeit: 20 + 200 + 10 + 240 + 30 = 500 min\n• Bearbeitungszeit: 20 + 10 + 30 = 60 min, Anteil 60 / 500 · 100 = 12 %\n• Senkung: 200 / 500 · 100 = 40 %, die neue Durchlaufzeit ist 300 min.\n• Typischer Fehler: 200 durch die neuen 300 min teilen. Bezugsgröße ist immer der alte Wert.\nMerke: Bei langen Abläufen steckt die meiste Zeit oft im Warten. Dort lohnt die Verbesserung zuerst.",
+    "verweis": "Modul 05, Abschnitt 5.2 – Prozesse darstellen und verbessern (BPMN)",
+    "tipp": "Die Durchlaufzeit enthält auch das Warten. Beide Prozentwerte beziehen sich auf die alte Durchlaufzeit."
+  },
+  {
+    "id": "M05-129",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-05.02 nur Nachbarstoff; Nutzer-Entscheid 26.12.2026, kam in Herbst 2025 und Frühjahr 2026 vor"
+    },
+    "modul": "M05",
+    "thema": "QM-Prozesse",
+    "gebiet": "A3",
+    "typ": "freitext",
+    "schwierigkeit": 3,
+    "wissenspunkt": {
+      "id": "M05-prozessanalyse",
+      "naehe": "kern"
+    },
+    "frage": "In der Tannrieder Klinikservice GmbH läuft eine Störungsmeldung so ab: Der Mitarbeiter füllt ein Papierformular aus. Das Sekretariat tippt die Angaben am nächsten Tag in eine Tabelle. Die IT überträgt sie von dort in ihr Ticketsystem. Braucht es ein Ersatzteil, unterschreibt die Abteilungsleitung jede Bestellung von Hand, auch eine Maus für 10 €. Bis zur Unterschrift vergehen im Schnitt drei Tage. Nennen Sie je eine Schwachstelle (1) beim Erfassen der Meldung und (2) beim Genehmigen der Bestellung. Machen Sie zu jeder einen passenden Vorschlag für den Soll-Prozess.",
+    "musterloesung": "(1) Dieselben Angaben werden dreimal erfasst, dabei wechselt das Medium vom Papier zur Datei (Medienbruch). Das kostet Zeit und führt zu Tippfehlern. Vorschlag: Der Mitarbeiter meldet die Störung über ein Online-Formular, das direkt ein Ticket anlegt. (2) Auch Kleinbeträge warten drei Tage auf eine Freigabe, so lange kann der Mitarbeiter nicht richtig arbeiten. Vorschlag: eine Wertgrenze einführen, bis zu der die IT ohne Freigabe bestellen darf, oder die Freigabe elektronisch im Ticketsystem erteilen.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1a",
+          "text": "Erfassen: Medienbruch, dieselben Angaben werden mehrfach eingegeben (Zeitverlust, Tippfehler)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Zwischenstation",
+              "Folgetag",
+              "noch einmal in",
+              "doppelte Arbeit",
+              "unnötig Arbeitszeit",
+              "Medienbruch",
+              "Medienbrüche",
+              "mehrfach erfasst",
+              "mehrfach eingegeben",
+              "mehrfach",
+              "mehrmals",
+              "mehrmals eingetippt",
+              "doppelt",
+              "doppelte",
+              "dreifach",
+              "dreimal geschrieben",
+              "zweimal abgetippt",
+              "Tippfehler",
+              "Übertragungsfehler",
+              "Fehler beim Abtippen",
+              "Fehler beim Übertragen",
+              "Fehleranfällig",
+              "abgeschrieben",
+              "Abschreiben",
+              "unnötige Zwischenschritte",
+              "Umweg",
+              "verloren gehen",
+              "unleserlich",
+              "bleibt liegen",
+              "liegt bis",
+              "Tag Verzug",
+              "Tag verloren",
+              "drei Leute dasselbe",
+              "mehrere Leute dasselbe",
+              "dreimal geschrieben",
+              "Übertragungsfehler"
+            ]
+          ]
+        },
+        {
+          "id": "p1b",
+          "text": "Vorschlag: Meldung einmal digital erfassen, z. B. Online-Formular direkt ins Ticketsystem",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "direkt ins System",
+              "automatisch bei der IT",
+              "Formular am PC",
+              "Online-Formular",
+              "Onlineformular",
+              "Webformular",
+              "digitales Formular",
+              "elektronisches Formular",
+              "Formular im Intranet",
+              "Self-Service",
+              "Portal",
+              "Ticket selbst",
+              "selbst ein Ticket",
+              "selbst im Ticketsystem",
+              "selbst ins Ticketsystem",
+              "direkt ins Ticketsystem",
+              "direkt im Ticketsystem",
+              "direkt in das Ticketsystem",
+              "direkt ein Ticket",
+              "automatisch ein Ticket",
+              "Ticket per E-Mail",
+              "Mail an Ticketsystem",
+              "digital melden",
+              "online melden",
+              "digital erfassen",
+              "Schnittstelle",
+              "App"
+            ]
+          ]
+        },
+        {
+          "id": "p2a",
+          "text": "Genehmigen: lange Wartezeit, auch bei Kleinbeträgen steht der Aufwand in keinem Verhältnis",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Centbeträge",
+              "Kleinkram",
+              "Bestellwert",
+              "Warenwert",
+              "Kleinteile",
+              "Kleinteilen",
+              "Wartezeit",
+              "Liegezeit",
+              "warten",
+              "wartet",
+              "Verzögerung",
+              "verzögert",
+              "dauert zu lange",
+              "dauert lange",
+              "dauert drei Tage",
+              "dauert 3 Tage",
+              "billigen Kram",
+              "billige Sachen",
+              "unabhängig vom Wert",
+              "blockiert",
+              "Kleinbeträge",
+              "Kleinbeträgen",
+              "billige",
+              "günstige",
+              "Kleinigkeiten",
+              "Verhältnis",
+              "unverhältnismäßig",
+              "Engpass",
+              "Flaschenhals",
+              "nicht arbeiten",
+              "Aufwand höher",
+              "unnötiger Aufwand"
+            ]
+          ]
+        },
+        {
+          "id": "p2b",
+          "text": "Vorschlag: Wertgrenze für Bestellungen ohne Freigabe, elektronische Freigabe oder Ersatzteile auf Lager",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Wertgrenze",
+              "Freigabegrenze",
+              "Betragsgrenze",
+              "Budget",
+              "Grenze bis",
+              "Obergrenze",
+              "erst ab",
+              "keinen Chef",
+              "einfach bestellen",
+              "einfach selbst bestellen",
+              "bis 50",
+              "bis 100",
+              "unter 50",
+              "unter 100",
+              "bis zu einem Betrag",
+              "bis zu einem bestimmten",
+              "ab einem Betrag",
+              "ab einem bestimmten",
+              "ohne Genehmigung",
+              "ohne Freigabe",
+              "ohne Unterschrift",
+              "selbst bestellen",
+              "selbst entscheiden",
+              "elektronische Freigabe",
+              "digitale Freigabe",
+              "digital freigeben",
+              "digital genehmigen",
+              "elektronisch genehmigen",
+              "digitale Unterschrift",
+              "elektronische Signatur",
+              "Workflow",
+              "per Klick",
+              "auf Lager",
+              "auf Vorrat",
+              "Vorrat",
+              "Lagerbestand",
+              "Vertretung",
+              "pauschal genehmigen"
+            ]
+          ]
+        }
+      ]
+    },
+    "erklaerungKurz": "Beim Erfassen stört der Medienbruch: einmal digital melden statt dreimal schreiben. Beim Genehmigen stört das Warten: Kleinbeträge bis zu einer Wertgrenze ohne Unterschrift bestellen.",
+    "erklaerungLang": "Eine Prozessanalyse nimmt erst den Ist-Prozess auf, sucht dann Schwachstellen und entwirft daraus den Soll-Prozess.\n• Erfassen, Schwachstelle: Medienbruch vom Papier zur Tabelle, dieselben Angaben werden mehrmals eingegeben. Das kostet Zeit und erzeugt Tippfehler.\n• Erfassen, Soll: ein Online-Formular, das direkt ein Ticket anlegt.\n• Genehmigen, Schwachstelle: drei Tage Wartezeit, auch bei 10 €.\n• Genehmigen, Soll: eine Wertgrenze für Bestellungen ohne Freigabe oder eine elektronische Freigabe im Ticketsystem.\nMerke: Jeder Vorschlag muss genau die Schwachstelle beseitigen, die davor genannt ist.",
+    "verweis": "Modul 05, Abschnitt 5.2 – Prozesse darstellen und verbessern (BPMN)",
+    "tipp": "Suche beim Erfassen nach Arbeit, die mehr als einmal getan wird, und beim Genehmigen nach Zeit, in der nichts geschieht."
   },
   {
     "id": "M05-203",
@@ -3799,6 +4157,42 @@
     ]
   },
   {
+    "id": "M05-770",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 3,
+      "grund": "ZPA 2024: T1-05.02, T2-03.02"
+    },
+    "modul": "M05",
+    "wissenspunkt": {
+      "id": "M05-kvp-anwenden",
+      "naehe": "kern"
+    },
+    "thema": "Testprotokoll",
+    "gebiet": "A3",
+    "typ": "mc",
+    "schwierigkeit": 3,
+    "frage": "In einem Testprotokoll häufen sich Fehler bei einer bestimmten Funktion. Wie ordnet sich dieser Befund in den PDCA-Zyklus (KVP) ein?",
+    "optionen": [
+      "Das Testprotokoll gehört zur Check-Phase; aus den Befunden werden in der Act-Phase Korrektur- und Verbesserungsmaßnahmen des KVP abgeleitet.",
+      "Testprotokolle gehören zur Plan-Phase; sie entstehen vor jeder Entwicklung und werden danach nicht mehr für Verbesserungen ausgewertet.",
+      "Die Fehler gehören zur Do-Phase und sind Teil der normalen Umsetzung; sie werden festgehalten, erfordern aber keine weitere Maßnahme.",
+      "Der PDCA-Zyklus endet mit der Check-Phase; eine Act-Phase gibt es nicht, die Häufung wird nur dokumentiert und abgelegt."
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Das Testprotokoll dokumentiert die Ergebnisse der Prüfung (Check), nicht die vorherige Planung.",
+      "Do ist die Durchführung/Umsetzung; die Auswertung und Reaktion erfolgen in Check und Act.",
+      "PDCA ist ein geschlossener Kreislauf – nach Check folgt Act, danach erneut Plan."
+    ],
+    "erklaerungKurz": "Das Prüfen/Testen ist die Check-Phase; die daraus abgeleiteten Korrekturmaßnahmen sind die Act-Phase. So schließt sich der KVP-Kreis.",
+    "erklaerungLang": "Der PDCA-Zyklus (Plan-Do-Check-Act) ist das Grundmodell des kontinuierlichen Verbesserungsprozesses (KVP). Diese Aufgabe koppelt das Testprotokoll (Qualitätssicherung) mit PDCA: Das Testen und das Festhalten der Ergebnisse ist die Check-Phase. Zeigt das Protokoll gehäufte Fehler an einer Funktion, werden in der Act-Phase Korrektur- und Verbesserungsmaßnahmen beschlossen und in den nächsten Plan/Do überführt. So wird aus einem Testbefund eine nachhaltige Prozessverbesserung – der Kern des KVP.",
+    "verweis": "Modul 05, Abschnitt 5.2 – Testprotokoll gekoppelt mit PDCA/KVP (Check→Act)",
+    "tipp": "Übersetze die vier englischen Wörter des Zyklus. Was tut man beim Testen, und was sollte danach mit den Ergebnissen geschehen?"
+  },
+  {
     "id": "M05-951",
     "pruefungsteil": "AP1",
     "wichtigkeit": {
@@ -3845,6 +4239,207 @@
     "erklaerungKurz": "2 Stunden Aufwand gegen 13 vermiedene Produktionsfehler je Quartal (18 auf 5) ist ein Quick Win. 8 Personenmonate für 6 verkaufte Stück lohnen sich nicht.",
     "erklaerungLang": "Auch im Qualitätsmanagement werden Maßnahmen nach ihrem Verhältnis von Aufwand und Wirkung ausgewählt.\n• Die Review-Checkliste kostet zwei Stunden und senkt die Produktionsfehler messbar von 18 auf 5 je Quartal – ein Quick Win, den man sofort umsetzt und dessen Wirkung sich sogar belegen lässt.\n• Das ISO-9001-System kostet 14 Monate und 90.000 Euro, ist aber strategisch: Ohne Zertifikat fallen ab dem kommenden Jahr drei Großkunden weg, der Aufwand ist also faktisch eine Marktzutrittsbedingung (ISO = International Organization for Standardization).\n• Die neue Ablage der Prüfprotokolle kostet wenig, hat aber nachweislich nichts bewirkt – die Suchzeit blieb bei 2 Minuten; so etwas macht man nur nebenbei.\n• Das eigene Zertifizierungsverfahren für sechs verkaufte Stück ist zu vermeiden.\nMerke: Eine QM-Maßnahme rechtfertigt sich nicht dadurch, dass sie gründlich ist, sondern dadurch, dass sie eine messbare Wirkung hat oder eine Anforderung erfüllt, ohne die man nicht am Markt bleibt.",
     "verweis": "Modul 01, Abschnitt 1.2 – Aufwand-Nutzen-Matrix (Priorisierung von Vorhaben)"
+  },
+  {
+    "id": "M05-952",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-05.02"
+    },
+    "modul": "M05",
+    "wissenspunkt": {
+      "id": "M05-pdca-phasen",
+      "naehe": "kern"
+    },
+    "thema": "PDCA & KVP",
+    "gebiet": "A3",
+    "typ": "dropdown",
+    "schwierigkeit": 2,
+    "freitext": true,
+    "frage": "Der PDCA-Zyklus beginnt mit der Phase ___, in der Ziele und Maßnahmen festgelegt werden. In der Phase ___ werden die Ergebnisse mit den Zielen verglichen. Das Grundprinzip der ständigen schrittweisen Verbesserung heißt ___.",
+    "erklaerungKurz": "PDCA: Plan (planen), Do, Check (Ergebnisse mit den Zielen vergleichen), Act; das Prinzip der ständigen Verbesserung ist der KVP (Kaizen).",
+    "erklaerungLang": "Die drei Lücken bilden Reihenfolge und Grundprinzip des Verbesserungszyklus ab.\n• Plan ist die erste Phase: Ist-Zustand aufnehmen, Ursachen erheben, Ziele und Maßnahmen festlegen. Ohne ein hier definiertes MESSBARES Ziel hat die Check-Phase später nichts, womit sie vergleichen könnte.\n• Check ist die Bewertungsphase: Das Ergebnis der Erprobung wird an den Zielen aus der Plan-Phase gemessen. Do dagegen ist die Erprobung selbst, und Act zieht die Konsequenz.\n• KVP heißt kontinuierlicher Verbesserungsprozess, japanisch Kaizen – das Prinzip der vielen kleinen Schritte statt des einen großen Umbaus.\n• Zur Abgrenzung der Distraktoren: QM ist das übergeordnete Qualitätsmanagement, in dessen Rahmen KVP eines der Werkzeuge ist. Ein SLA ist eine Vereinbarung über Servicekennzahlen und hat mit dem Zyklus nichts zu tun.\nMerke: Plan setzt das Ziel, Check hält das Ergebnis dagegen – und KVP ist das Prinzip der kleinen Schritte.",
+    "verweis": "Modul 05, Abschnitt 5.2 – PDCA-Zyklus und KVP",
+    "luecken": [
+      {
+        "optionen": [
+          "Plan",
+          "Do",
+          "Act",
+          "Check",
+          "Define"
+        ],
+        "loesung": 0,
+        "akzeptiert": [
+          "Planen",
+          "Planung",
+          "Planungsphase"
+        ]
+      },
+      {
+        "optionen": [
+          "Check",
+          "Do",
+          "Plan",
+          "Act",
+          "Review"
+        ],
+        "loesung": 0,
+        "akzeptiert": [
+          "Prüfen",
+          "Überprüfen",
+          "Überprüfung",
+          "Kontrollieren",
+          "Kontrolle",
+          "Checken"
+        ]
+      },
+      {
+        "optionen": [
+          "KVP",
+          "QM",
+          "SLA",
+          "ITIL",
+          "DSGVO"
+        ],
+        "loesung": 0,
+        "akzeptiert": [
+          "kontinuierlicher Verbesserungsprozess",
+          "Kaizen",
+          "KVP (Kaizen)",
+          "CIP",
+          "kontinuierliche Verbesserung"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M05-962",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 3,
+      "grund": "ZPA 2024: T1-05.02, T2-03.02"
+    },
+    "modul": "M05",
+    "wissenspunkt": {
+      "id": "M05-kvp-anwenden",
+      "naehe": "kern"
+    },
+    "thema": "PDCA & KVP",
+    "gebiet": "A3",
+    "typ": "mtf",
+    "schwierigkeit": 3,
+    "frage": "Nach einer Häufung von Störungsmeldungen startet der IT-Support der Lohraer Supportzentrum GmbH einen Verbesserungszyklus nach PDCA. Bewerte die folgenden Aussagen zu diesem konkreten Vorgehen jeweils als wahr oder falsch.",
+    "erklaerungKurz": "Plan = Ziel und Maßnahmen festlegen, Do = im kleinen Rahmen erproben, Check = Wirkung an den vorher festgelegten Kennzahlen messen, Act = Bewährtes standardisieren bzw. bei Misserfolg neu planen. Der Zyklus endet nicht mit einem erfolgreichen Check.",
+    "erklaerungLang": "Der Fall prüft nicht die vier Buchstaben, sondern die Zuordnung konkreter Handlungen – und zwei verbreitete Denkfehler.\n• Plan: Hier entsteht das messbare Ziel. „Erstlösungsquote von 55 auf 70 Prozent in sechs Monaten“ nennt Ausgangswert, Zielwert und Termin – ohne diese drei Angaben hätte die Check-Phase keinen Vergleichsmaßstab.\n• Do: Die Erprobung in EINEM Team ist der Kern der Do-Phase. Sie ist bewusst begrenzt, damit ein Fehlschlag nicht den ganzen Support trifft.\n• Der erste Denkfehler: Ein erfolgreicher Check beendet den Zyklus NICHT. Erst die Act-Phase schreibt das Bewährte als Standard fest – ohne sie bleibt die Verbesserung ein Einzelversuch, der nach dem Pilotteam wieder verschwindet.\n• Act hat zwei Ausgänge: standardisieren bei Erfolg, oder mit den gewonnenen Erkenntnissen zurück in die Plan-Phase. Deshalb ist PDCA ein Kreis und keine Linie.\n• Der zweite Denkfehler: KVP setzt auf kleine Schritte, aber nicht auf ungemessene. Gerade weil jeder Schritt klein ist, lässt sich seine Wirkung nur an Kennzahlen erkennen – ohne Messung fehlt die Grundlage für die nächste Runde.\nMerke: Ohne Act wird aus dem Pilotprojekt kein Standard, und ohne Messung aus KVP ein Bauchgefühl.",
+    "aussagen": [
+      {
+        "text": "Die Festlegung des Ziels „Erstlösungsquote innerhalb von sechs Monaten von 55 % auf 70 % steigern“ gehört in die Plan-Phase.",
+        "wahr": true
+      },
+      {
+        "text": "Die Erprobung der neuen Wissensdatenbank zunächst nur in einem Support-Team ist der Do-Phase zuzuordnen.",
+        "wahr": true
+      },
+      {
+        "text": "Weil die Zielwerte im Check erreicht wurden, ist der Zyklus abgeschlossen; eine Act-Phase entfällt dann.",
+        "wahr": false
+      },
+      {
+        "text": "Die verbindliche Festschreibung der bewährten Lösung als Arbeitsanweisung für alle Support-Teams gehört zur Act-Phase.",
+        "wahr": true
+      },
+      {
+        "text": "Da KVP auf viele kleine Verbesserungsschritte setzt, kann auf eine Messung der Wirkung verzichtet werden.",
+        "wahr": false
+      }
+    ],
+    "verweis": "Modul 05, Abschnitt 5.2, PDCA-Zyklus und kontinuierlicher Verbesserungsprozess",
+    "tipp": "Ordne jede Handlung nach ihrem Zweck: festlegen, erproben, messen oder verankern. Überlege auch, wann ein Zyklus wirklich endet."
+  },
+  {
+    "id": "M05-963",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 3,
+      "grund": "ZPA 2024: T1-05.02, T1-Abn, T2-03.02"
+    },
+    "modul": "M05",
+    "wissenspunkt": {
+      "id": "M05-testprotokoll-bewertung",
+      "naehe": "kern"
+    },
+    "thema": "Testprotokoll",
+    "gebiet": "A3",
+    "typ": "mc",
+    "schwierigkeit": 4,
+    "frage": "Beim Abnahmetest einer neuen Arbeitsplatzumgebung fällt auf: Ein Testfall ist im Testprotokoll als „bestanden“ eingetragen, obwohl das dokumentierte Ist-Ergebnis vom Soll-Ergebnis abweicht. Im Bemerkungsfeld steht „Abweichung unkritisch, mündlich mit dem Kunden geklärt“. Wie ist fachlich korrekt damit umzugehen?",
+    "optionen": [
+      "Der Eintrag bleibt unverändert, weil der Kunde der Abweichung mündlich zugestimmt hat. Das Testprotokoll wird ohnehin nur intern verwendet und dient allein der eigenen Übersicht; eine Änderung würde den Abschluss unnötig verzögern.",
+      "Der Testfall wird als „nicht bestanden“ gewertet, die Abweichung als Mangel dokumentiert und entweder behoben oder mit schriftlicher Freigabe des Auftraggebers als geänderte Sollvorgabe festgeschrieben.",
+      "Das Soll-Ergebnis wird nachträglich an das gemessene Ist-Ergebnis angepasst, damit Testfall und Protokoll übereinstimmen. Der Testfall gilt damit als bestanden und die Abnahme kann ohne Rückfragen abgeschlossen werden.",
+      "Der Testfall wird ersatzlos aus dem Protokoll entfernt, weil er zu keinem eindeutigen Ergebnis geführt hat. Ein Testfall, dessen Bewertung strittig ist, hat in einem Abnahmeprotokoll nichts zu suchen und verfälscht die Gesamtquote."
+    ],
+    "loesungIndex": 1,
+    "distraktorErklaerungen": [
+      "Falsch: Ein Testprotokoll ist Nachweisdokument für die Abnahme und dient als Grundlage bei späteren Mängelansprüchen. Eine mündliche Absprache ist im Streitfall nicht belegbar.",
+      "",
+      "Falsch: Das Soll-Ergebnis stammt aus den vereinbarten Anforderungen. Wird es nachträglich an das Ist angepasst, verliert der Test seine Aussagekraft – jeder Test wäre dann per Definition bestanden.",
+      "Falsch: Das Ergebnis war eindeutig – es wich vom Soll ab. Das Entfernen des Testfalls vernichtet einen Nachweis und lässt die zugehörige Anforderung ungeprüft."
+    ],
+    "erklaerungKurz": "Soll ungleich Ist bedeutet „nicht bestanden“. Die Abweichung wird als Mangel dokumentiert und behoben – oder die geänderte Sollvorgabe wird schriftlich vom Auftraggeber freigegeben.",
+    "erklaerungLang": "Ein Testprotokoll hält je Testfall Vorbedingung, Testschritte, Soll-Ergebnis, Ist-Ergebnis und Bewertung fest. Die Bewertung folgt zwingend dem Vergleich von Soll und Ist – ein „bestanden“ trotz Abweichung macht das Protokoll als Nachweis wertlos. Bei der Abnahme nach § 640 BGB ist das Protokoll die zentrale Grundlage dafür, welche Leistungen vertragsgemäß erbracht wurden; Mängel sollten dort vorbehalten werden. Fachlich korrekt ist deshalb: Bewertung „nicht bestanden“, Abweichung als Mangel dokumentieren, dann entweder nachbessern und erneut testen oder – wenn die Abweichung tatsächlich akzeptabel ist – die Anforderung schriftlich ändern und den Testfall mit neuem Soll erneut durchführen. Nachträgliche Anpassungen des Solls an das Ist oder das Löschen unbequemer Testfälle sind Dokumentationsfehler.",
+    "verweis": "Modul 05, Abschnitt 5.2, Testprotokoll und Abnahme",
+    "tipp": "Ein Protokoll ist ein Nachweis. Prüfe jede Antwort: Könnte später ein Dritter erkennen, was gemessen wurde und wer was entschieden hat?"
+  },
+  {
+    "id": "M05-964",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 3,
+      "grund": "ZPA 2024: T1-05.02, T2-02.01"
+    },
+    "modul": "M05",
+    "wissenspunkt": {
+      "id": "M05-testprotokoll-bewertung",
+      "naehe": "kern"
+    },
+    "thema": "Testprotokoll",
+    "gebiet": "A3",
+    "typ": "szenario2",
+    "schwierigkeit": 2,
+    "frage": "Beim Testdurchlauf der neuen Arbeitsplatzumgebung schlägt der Testfall „Testseite drucken“ fehl. Bei der Untersuchung stellt sich heraus: Der Netzwerkdrucker war während des Tests ausgeschaltet. Die Testfallbeschreibung nennt als Vorbedingung „Drucker betriebsbereit“.",
+    "erklaerungKurz": "War eine Vorbedingung nicht erfüllt, ist der Durchlauf ungültig: Der Testfall wird nach Herstellung der Vorbedingung wiederholt. Beide Durchläufe – der abgebrochene mit Begründung und der Wiederholungslauf mit Ergebnis – gehören ins Protokoll.",
+    "erklaerungLang": "Ein Testfall prüft eine Funktion unter definierten Vorbedingungen. Ist eine Vorbedingung nicht hergestellt, sagt das Ergebnis nichts über die getestete Funktion aus – der Durchlauf ist ungültig, nicht „nicht bestanden“. Eine Fehlermeldung an die Entwicklung wäre hier eine Falschmeldung und kostet Zeit auf beiden Seiten. Ebenso falsch wäre „bestanden“, denn die Funktion wurde ja gar nicht geprüft. Richtig ist: Vorbedingung herstellen, Testfall vollständig wiederholen, Ergebnis bewerten. Für die Nachvollziehbarkeit muss das Testprotokoll beide Durchläufe zeigen – mit Datum, Grund des Abbruchs und dem Ergebnis der Wiederholung. Ein Protokoll, das nur die gelungenen Läufe enthält, ist als Nachweis wertlos, weil sich nicht mehr erkennen lässt, unter welchen Umständen getestet wurde und wie oft nachgebessert werden musste.",
+    "verweis": "Modul 05, Abschnitt 5.2 – Testprotokoll, Vorbedingungen und Wiederholungsläufe",
+    "schritt1": {
+      "frage": "Wie ist dieser Testdurchlauf zu bewerten?",
+      "optionen": [
+        "Der Durchlauf ist ungültig, weil die Vorbedingung nicht erfüllt war; der Testfall wird nach deren Herstellung wiederholt",
+        "Der Testfall gilt als nicht bestanden und wird als Mangel an die Entwicklung gemeldet",
+        "Der Testfall gilt als bestanden, weil die Ursache außerhalb der getesteten Funktion lag"
+      ],
+      "loesungIndex": 0
+    },
+    "schritt2": {
+      "frage": "Was hält das Testprotokoll zu diesem Durchlauf fest?",
+      "optionen": [
+        "Datum, beobachtetes Ergebnis und den ausgeschalteten Drucker als Ursache",
+        "Nur das Ergebnis, weil der Zustand des Druckers nicht zum Testfall gehört",
+        "Nichts, weil nur bestandene Testfälle dokumentiert werden"
+      ],
+      "loesungIndex": 0
+    },
+    "feedback1": [
+      "Richtig: Ohne erfüllte Vorbedingung ist über die Funktion selbst nichts ausgesagt.",
+      "Eine Meldung an die Entwicklung wäre eine Falschmeldung – die Funktion wurde gar nicht geprüft.",
+      "„Bestanden“ darf nur stehen, wenn die Funktion tatsächlich geprüft wurde und das Ist dem Soll entspricht."
+    ]
   },
   {
     "id": "M05-973",

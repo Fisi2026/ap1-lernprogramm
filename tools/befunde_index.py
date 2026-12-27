@@ -61,6 +61,7 @@ for _s in (sys.stdout, sys.stderr):  # cp1252-Konsole unter Windows (BUILD_LOG 1
 #    ⚠️ Und die Gegenprobe blieb dabei GRUEN, weil sie nur fragte "ist die erwartete Datei DABEI".
 #       Sie vergleicht seither die Fundstellen-Menge EXAKT.
 AUSGABE = "docs/befunde/BEFUNDE_INDEX.md"
+PROTOKOLLE = ("BUILD_LOG.md", "BUILD_LOG_ARCHIV.md")
 
 # Eine "Definitionszeile" ist eine Ueberschrift, eine fette Zeile oder eine Tabellenzeile, deren
 # ERSTE Zelle nur die Nummer traegt. Aus ihrem KOPF (alles vor dem ersten Trenner) werden ALLE
@@ -140,6 +141,16 @@ def sammeln(dateien):
     return treffer
 
 
+def im_protokoll():
+    """Nummern, die im BUILD_LOG am Zeilenanfang fett beschrieben sind ("**B163 - ..."), auch ueber der hoechsten Befunddatei."""
+    aus = set()
+    for quelle in PROTOKOLLE:
+        if os.path.exists(quelle):
+            with open(quelle, encoding="utf-8") as fh:
+                aus |= {int(n) for n in re.findall(r"^\*\*B(\d{1,3})\b", fh.read(), re.MULTILINE)}
+    return aus
+
+
 def main():
     setze = "--setze" in sys.argv
     pruefe = "--pruefe" in sys.argv
@@ -152,9 +163,11 @@ def main():
 
     mehrfach = {n: v for n, v in treffer.items() if len({d for d, _, _ in v}) > 1}
     nummern = sorted(int(n) for n in treffer)
-    luecken = [n for n in range(1, max(nummern) + 1) if n not in nummern] if nummern else []
+    hoechste = max([*nummern, *im_protokoll()], default=0)      # B163 bis B166 stehen nur im BUILD_LOG
+    luecken = [n for n in range(1, hoechste + 1) if n not in nummern]
+    mit_treffer = len({d for v in treffer.values() for d, _, _ in v})
 
-    print(f"Dateien   {len(dateien):d}")
+    print(f"Dateien   {len(dateien):d}, davon {mit_treffer:d} mit B-Nummern")
     print(f"B-Nummern {len(nummern)} (B{min(nummern)} bis B{max(nummern)})")
     print(f"Mehrfach in verschiedenen Dateien: {len(mehrfach):d}")
     for n in sorted(mehrfach, key=int):
@@ -199,7 +212,7 @@ def main():
         for datei, _form, stich in treffer[str(n)][:1]:
             zeilen.append("| B{} | `{}` | {} |".format(n, datei, stich or "—"))
     zeilen += ["", "---", ""]
-    zeilen.append(f"**{len(nummern):d} B-Nummern in {len(dateien):d} Dateien.**")
+    zeilen.append(f"**{len(nummern):d} B-Nummern in {mit_treffer:d} Dateien** ({len(dateien):d} gelesen).")
     if mehrfach:
         zeilen += ["", "⚠️ **In mehr als einer Datei definiert** – hier lohnt ein Blick, ob zwei",
                    "Befunde dieselbe Nummer tragen:", ""]
@@ -210,7 +223,7 @@ def main():
         #    im BUILD_LOG. Das wird nachgesehen statt vermutet - sonst behauptet der Index eine
         #    Luecke, wo in Wahrheit die Ablage abweicht.
         anderswo = {}
-        for quelle in ("BUILD_LOG.md", "BUILD_LOG_ARCHIV.md"):
+        for quelle in PROTOKOLLE:
             if not os.path.exists(quelle):
                 continue
             with open(quelle, encoding="utf-8") as fh:

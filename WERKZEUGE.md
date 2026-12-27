@@ -25,6 +25,7 @@ Hilfsskript hier nachsehen** – am 28.07. entstanden acht Wegwerf-Skripte, eine
 #   `node tools/probe_lernfluss.js <kopie> [sitz] [fragen] [--antworten q] [--kette] [--gewichte]`
 #                              **Was der Lerner in einer Sitzung sieht:** Themen-, Typ-, Stufen- und
 #                              Wiedersehensverteilung über die ECHTE `naechsteFrage()`, geseedet.
+#                              ⚠️ Gemessen wird die ALTE App (`app.html` aus `referenz/`), nicht der Neubau.
 #                              ⚠️ **`--gewichte` umhüllt `L.gewichteFrage`** – zeigt, was ein Modul drückt.
 #                              ⚠️ **Der LERNWEG steht in „mittlere Stufe JE SITZUNG" und in den
 #                              erreichten Themenstufen** – nicht in „erste/letzte 10" (die mitteln
@@ -141,10 +142,6 @@ Hilfsskript hier nachsehen** – am 28.07. entstanden acht Wegwerf-Skripte, eine
 #                              ⛔ **`--nullprobe` zuerst** (schreibt unveraendert zurueck, `git
 #                              status` muss leer sein) – sie fand 09.09. drei Bestandsabweichungen.
 #   `bash tools/suite.sh <name> …` einzelne Suiten · `--waermen` einmal je Sitzung (s. Abschnitt 1)
-#   `node tools/schnappschuss.js --pruefe|--setze|--zeige <route>` .. **STRUKTUR aller Screens**
-#                              (19, jsdom, geseedet) – faengt still verschwundene Elemente, die
-#                              Luecke der 45 Suiten. ⛔ Kein Aussehen. ⚠️ **Erst die Zeilen lesen,
-#                              dann `--setze`** – sonst ist es kein Netz, sondern eine Gewohnheit.
 #   `python3 tools/wache.py start --konto <name> | aufgabe|tick|stand|abschluss|konto|selbsttest`
 #                              .. **KASSENBUCH FUER DEN
 #                              KONTEXTVERBRAUCH EINES CHATS** (18.09.2026). Misst die BYTES der
@@ -242,7 +239,7 @@ Hilfsskript hier nachsehen** – am 28.07. entstanden acht Wegwerf-Skripte, eine
 #                              Läufe** - alles über 50 s schiebt der Server selbst in den Hintergrund
 #                              (`auto-<zeit>-<pid>`), `warte.sh` liest dieselben Dateien.
 #   `bash tools/release.sh <x.y.z> --text <datei> [--trocken]` .. **N25 Punkt 9 BIS VOR DEN COMMIT
-#                              (N30):** Bump app_state/sw/CHANGELOG/Standzeile „PUSH OFFEN" + EINSTIEG,
+#                              (N30):** Bump `neu/package.json` (einzige Quelle)/CHANGELOG/Standzeile + EINSTIEG,
 #                              DANN `v2/` bauen, `git add`, Buendel traegt neue Version und nicht die
 #                              alte. `--trocken` = nur Diff. `--nur-buendel <v>` = nur die Pruefung.
 #                              ⛔ Kein Commit, kein Push; den Bump erfragt der Chat. Mit Bau > 60 s:
@@ -253,7 +250,7 @@ Hilfsskript hier nachsehen** – am 28.07. entstanden acht Wegwerf-Skripte, eine
 #                              `p4.js` (fünf Zustände der Karteikarte), `p5.js` (die drei Listen
 #                              und ihre Leerzustände, je gefüllt und leer), `p6.js` (Glossar und
 #                              Spickzettel; **misst `offen0`: hat ein AUFGEKLAPPTER Abschnitt
-#                              wirklich Höhe?**), ~~`lupe3.js`~~ (Zoom-Maße, seit 27.11. in `tools/archiv/sichtpruefung/`), `offline.js` (N33: offline je Bereich + Update-Fall, Port 8767), ~~`umschalten.js`~~ (N29, seit 13.10. in `tools/archiv/`), `dienst.py` (Testserver wie Cloudflare: no-cache + `_redirects` + seit 26.09. die Koepfe aus `_headers`, also SCHARFE CSP), **`rauch.js` (Audit AUD-B4, laeuft in der CI: jeder Bereich aus `kern/route.ts`, drei Bildfragen, offline, 0 CSP-/Trusted-Types-Verstoesse; Port 8769, `PW_KANAL=chrome|msedge`; playwright-core liegt seit 26.09. im Wurzel-`package.json`)**,
+#                              wirklich Höhe?**), `offline.js` (N33: offline je Bereich + Update-Fall, Port 8767), `dienst.py` (Testserver wie Cloudflare: no-cache + `_redirects` + seit 26.09. die Koepfe aus `_headers`, also SCHARFE CSP), **`rauch.js` (Audit AUD-B4, laeuft in der CI: jeder Bereich aus `kern/route.ts`, drei Bildfragen, offline, 0 CSP-/Trusted-Types-Verstoesse; Port 8769, `PW_KANAL=chrome|msedge`; playwright-core liegt seit 26.09. im Wurzel-`package.json`)**,
 #                              `ids.json`, **`LIESMICH.md` = Aufrufe, Fallen, Grenzen.**
 #                              ⛔⛔ **IN JSDOM IST JEDE GRÖSSE NULL** – „Element da, aber 0×0"
 #                              (die Lupe, seit N23, gefunden am 21.09.) kann NUR hier auffallen.
@@ -308,3 +305,6 @@ Werkzeuge: `tools/requirements-werkzeuge.txt` (mit Hashes, `bash tools/einrichte
                                      (mindestens 4, mehr wenn ein Teil kalt ueber 200 Min. kaeme; Rate 31,7/Min. gemessen 17.12., danach aus
                                      den Laeufen), Dateien nach Mutantenzahl verteilt. Dazu `mutate`, `teile`, `filtern`, `zusammen`, `messen`, `rate`.
 `... --probe` ........................ 16 Faelle (Glob, Gewichte, Teilezahl, Ober-/Untergrenze, Filtern, Zusammen, Messen, Rate); Datei doppelt muss rot sein.
+`python3 tools/regel_probe/regel_probe.py liste | bau <Fall> <Ordner> [--regeln <Commit>] | urteil <Fall> <Ordner> <protokoll.jsonl>` . **Probe-Sammlung für Regeln und Skill**
+                                     (26.12.2026, A171): fünf alte Fehlerfälle im Wegwerf-Klon mit lokalem Remote, Urteil aus dem Sitzungsprotokoll, dazu Token und Dauer.
+`... --probe` ........................ 15 Musterprotokolle, 10 müssen rot sein; braucht `neu/node_modules`, etwa 40 s.

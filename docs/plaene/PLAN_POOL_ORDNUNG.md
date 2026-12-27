@@ -1,6 +1,7 @@
 # Plan: Ordnung der Pool-Dateien
 
-Stand 22.12.2026, Paket PO1 der großen Prüfung. **Nichts umgesetzt.** Den Umbau entscheidet der Nutzer (Zeile in `docs/befunde/pruefung_2026-12/offen.md`).
+Stand 22.12.2026, Paket PO1 der großen Prüfung. **Umgesetzt am 26.12.2026** (Folgeplan P1, Nutzer-Entscheid 25.12.2026, Messwerte in `docs/befunde/folge_2026-12/funde/P1.md`).
+Offen für die Leitung: nach dem Merge die Kennung des Squash-Commits in `.git-blame-ignore-revs` eintragen (Abschnitt 5). Die Zahlen unten sind der Stand vor dem Umbau.
 
 ## 1. Heute (gemessen auf `pruefung/2026-12`, Commit 73f927b)
 - 24 Fragendateien und eine Falldatei, zusammen 1.672 Fragen und 15 Fälle.

@@ -38,7 +38,7 @@ describe("Kurzseiten", () => {
   it("zwei Themen mit derselben Kursnummer: der Knopf springt auf das richtige", async () => {
     const n = start("#kurz=03");
     await n.click(within(screen.getByRole("navigation", { name: "Themen dieser Seite" })).getByRole("button", { name: /OSI-Modell/ }));
-    expect(location.hash).toBe("#kurz=03/osi-modell-und-protokolle".replace("/", "%2F"));
+    expect(location.hash).toBe("#kurz=03/osi-modell-und-protokolle".replaceAll("/", "%2F"));
     const h = document.activeElement!;
     expect(h.textContent).toBe("3.2 OSI-Modell und Protokolle");
     /* Noch einmal derselbe Knopf: die Adresse bleibt, der Sprung kommt trotzdem. */

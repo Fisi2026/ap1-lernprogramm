@@ -25,7 +25,7 @@ Diese Datei trägt keinen Stand (der steht in den Standzeilen von `START_PROMPT.
 ## 2. Commit und Push
 - Committen nur `bash tools/gitc.sh commit -F <datei>` nach grünem `check.sh` (Stempel), nur eigene Pfade; vorher `git log --oneline -3` (fremder Commit =
   zweiter Chat arbeitet mit). Git auf dem Mount kann `index.lock`/`HEAD.lock` nicht löschen – darum immer `gitc.sh`, nichts nachbauen. (Beleg: B-git-03)
-- Vor dem `add` einer Pool-Frage die Datei messen: `grep -l '"id": "<ID>"' pool/*.json` – der ID-Präfix sagt das Modul, nicht die Datei. (Beleg: B-git-03)
+- Pool-Frage: Der ID-Präfix sagt die Datei (M03-990 steht in `pool/pool_m03.json`, seit 26.12.2026). Nach dem `add` `git diff --cached --stat` lesen: `add` schweigt zu unveränderten Pfaden. (Beleg: B-git-03, B-pool-34)
 - Bei `neu/`: erst `npx vite build` + `git add -A v2`, dann `check.sh` (vergleicht den Bau gegen `v2/`; `deploy_inhalt.py` liest den Git-Index). (Beleg: B-git-20)
 - Push nur `bash tools/gitc.sh push origin main`: Stempel → Zweig `pr/<JJJJ-MM-TT>-<sha7>` → `gh pr create` → `gh pr merge --auto --squash`; wartet nicht.
   Ohne gh-Login nur den Zweig pushen, PR + Auto-Merge über die GitHub-Werkzeuge. „PUSH OFFEN“ setzt `gitc.sh` nur, wenn schon der Zweig-Push scheitert.
@@ -100,8 +100,7 @@ Diese Datei trägt keinen Stand (der steht in den Standzeilen von `START_PROMPT.
 
 ## 8. Etappe, Übergabe, Kontext
 - Eine Etappe je Chat. Übergabe ab 60 % Kontext (Hook rechnet gegen höchstens 400k, `FENSTER_APP`; meldet zusätzlich ab Start+150k) und nach dem eigenen
-  PR-Push („⛔ ETAPPE FERTIG“, erkennt die gitc-Zeile `[gitc] Zweig pr/… = HEAD <sha> gepusht`). Plugin-Namen „fisi“ nie ändern. Läuft irgendwo ein Plugin
-  < 1.3.28, misst die Leitung selbst (`get_usage`). (Beleg: B-git-17, B-git-20)
+  PR-Push („⛔ ETAPPE FERTIG“, erkennt die gitc-Zeile `[gitc] Zweig pr/… = HEAD <sha> gepusht`). Plugin-Namen „fisi“ nie ändern. (Beleg: B-git-17, B-git-20)
 - Die neue Leit-Sitzung STARTEN, nie nur vorschlagen – und nur in einem Zug, den eine Nutzernachricht ausgelöst hat. Im Ereignis-Zug: Stand sichern, melden
   „Übergabe bereit – ein Wort genügt“, Zug beenden; bleibt nur eine Karte, dem Nutzer sagen, dass er klicken muss. (Beleg: B-git-20, B-git-21)
 - Neue Leit-Sitzung immer mit `use_worktree: true` und sofort `detach_session(<neue ID>)`; die neue ruft als Erstes `detach_session("self")`. Nie den Nutzer

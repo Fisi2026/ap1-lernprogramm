@@ -99,7 +99,7 @@ Grundlage: Prüfungskatalog FIS 2024, Fragenkomplexe FK01-FK07.
 | GUI-Maskenentwurf / Software-Ergonomie | Ja | M04 GUI-Entwurf & Software-Ergonomie (5), 8 Treffer. ⚠️ **War „teilweise (ca. 2)" – am 2026-07-10 geschlossen (M04-731…735)** |
 | Fehlersuche im Code | Ja | Format `fehlersuche` in M04: 14 Fragen über fünf Themen |
 | Schreibtischtest | Ja | M04 UML & Schreibtischtest (30, davon 11 im Format `trace`) |
-| Einfache ER-Modelle | Ja | M04 ER-Modell & Datenbanken (10, als AP2 gekennzeichnet – laut Katalog AP2-Stoff, technisch im AP1-Modul M04) |
+| Einfache ER-Modelle | Ja | M04 ER-Modell & Datenbanken (13, AP1 laut T1-04.08 und Nutzer-Entscheid 26.12.2026) |
 | SQL | korrekt ausgeklammert | nicht in AP1; 2 beiläufige Treffer |
 
 ### FK05 - Qualitätssicherung (S. 14)

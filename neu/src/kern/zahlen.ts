@@ -52,7 +52,7 @@ export function zahlAusText(s: unknown): number {
 /* A130 FT V8 (09.12.2026): Zahl mit Blick auf den Sollwert. Endet die Eingabe auf „%" und ist der Sollwert
    kleiner als 1 (ein Anteil wie 0,25), gilt „25 %" als 0,25. Ist der Sollwert >= 1, bleibt „25 %" = 25. */
 export function zahlFuerSoll(s: unknown, soll: number): number {
-  const m = typeof s === "string" ? /^\s*(-?[0-9.,\s ]+?)\s*%\s*$/.exec(s) : null;
+  const m = typeof s === "string" ? /^\s*(-?[0-9.,\s ]+?)\s*%\s*[.;!?]?\s*$/.exec(s) : null;
   if (m && Math.abs(soll) < 1) return zahlAusText(m[1]) / 100;
   return zahlAusText(s);
 }

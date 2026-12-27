@@ -13,6 +13,7 @@
       `selbst` aus dem Anteil – gebucht wird also weiter nur ueber `selbst`, wie ohne Punkteliste. */
 import { Button } from "@/components/ui/button";
 import { cn } from "cn";
+import { leereOffene } from "@/kern/teilpunkte";
 import { einschaetzen } from "@/kern/freitext";
 import { kbloecke } from "@/kern/kursmd";
 import { Texttabelle } from "@/schirme/Fliesstext";
@@ -106,7 +107,7 @@ const KNOEPFE: ReadonlyArray<{ label: string; wert: boolean | null }> = [
 type Props = EingabeProps<"freitext"> | EingabeProps<"erklaeren">;
 
 /* N37 U4: EIN Props-Typ fuer beide Typen statt Generik – bei generischem `T` loest TS `FrageMitWirkTyp<T>` nicht auf. */
-export function Freitext({ frage, antwort, aufAntwort, gesperrt, nurAnzeige }: Props) {
+export function Freitext({ frage, antwort, aufAntwort, gesperrt, nurAnzeige, teilpunkte }: Props) {
   const stand = standAus(antwort);
 
   const liste = frage.punkteliste;
@@ -119,7 +120,8 @@ export function Freitext({ frage, antwort, aufAntwort, gesperrt, nurAnzeige }: P
   }
 
   /* T1: mit Punkteliste bewertet der Lerner Kernpunkt fuer Kernpunkt statt mit den drei Knoepfen (F7). */
-  if (liste) {
+  /* N1: In der Simulation leer abgegeben gibt es keine Nennung zu bestaetigen; auf Papier geloest, genuegen die drei Knoepfe. */
+  if (liste && !(teilpunkte && leereOffene(frage, antwort))) {
     return (
       <div className="flex flex-col gap-4">
         <Antworttext text={stand.text} />
@@ -163,7 +165,7 @@ function Kernpunkte({ liste, muster, stand, aufAntwort, nurAnzeige }: StandProps
   const urteile = PUNKTELISTE.bewerte(liste, eingabe, muster);
   const maximum = PUNKTELISTE.maximum(liste);
   const hoechstens = PUNKTELISTE.hoechstens(liste, eingabe);
-  const texte = new Map<string, ElementText>(PUNKTELISTE.punkte(liste).map((p, i) => [p.id, { name: `Kernpunkt ${i + 1}`, loesung: p.text }]));
+  const texte = new Map<string, ElementText>(PUNKTELISTE.punkte(liste).map((p) => [p.id, { name: `Kernpunkt ${p.nr}`, loesung: p.text }]));
   const neu: NeuAntwort = { werte: eingabe, bestaetigt: stand.bestaetigt ?? {}, fertig: stand.fertig === true };
   function melde(a: NeuAntwort) {
     const naechster: FreitextAntwort = { ...stand, bestaetigt: a.bestaetigt };
@@ -257,7 +259,7 @@ function Einschaetzung({ befund }: { befund: AutoBefund | TeilpunkteBefund }) {
   );
 }
 
-/** EA4-18: Zeilen mit `|` am Anfang bilden eine Tabelle (Schreibtischtest M04-012, M04-106); alles andere bleibt Text, wie es dasteht. */
+/** EA4-18: Zeilen mit `|` am Anfang bilden eine Tabelle (Schreibtischtest M04-012); alles andere bleibt Text, wie es dasteht. */
 const TABELLE = /((?:^[ \t]*\|.*(?:\n|$)){2,})/m;
 
 function Musterteil({ text }: { text: string }) {

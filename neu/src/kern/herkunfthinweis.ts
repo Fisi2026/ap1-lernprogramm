@@ -14,7 +14,7 @@
 import type { Frage } from "@/daten/typen";
 import type { Lernstand } from "./stand";
 import { CONFIG, TAG_MS } from "./tabellen/konfig.ts";
-import { NACHPRUEFUNG_TAGE } from "./deckpunkt.ts";
+import { GERATEN_TAGE, NACHPRUEFUNG_TAGE } from "./deckpunkt.ts";
 import { istEndlich } from "./pruefe.ts";
 import { kalenderTage, punktZiel } from "./fehlerdeck.ts";
 
@@ -33,7 +33,7 @@ export type HerkunftHinweis =
     /** `richtig`: angelegt nach der ersten richtigen Antwort (ZI V4, `seit` = Tag der Antwort).
         `frueh`: Austritt vor `seit + 7 Tage` (R2) – Punkt gilt als sicher; ueber die Zeit dazwischen
         sagt `seit` nichts Verlaessliches (s. Kopf). */
-    anlass: "richtig" | "frueh";
+    anlass: "richtig" | "frueh" | "geraten";
     seit?: number;
     /** Zeitpunkt der Ziehung (fuer „vor 3 Wochen“; der Schirm ruft kein `Date.now()` im Zeichnen). */
     jetzt: number;
@@ -65,7 +65,9 @@ function pruefHinweis(e: Eintrag | undefined, jetzt: number): HerkunftHinweis | 
   /* Eine Nachpruefung nach ZI V4 liegt NACHPRUEFUNG_TAGE hinter `seit`, eine aus dem fruehen Austritt
      (`fdAustritt`) 7 Tage. Dazwischen trennt die Mitte. */
   const abstand = seit === undefined ? undefined : e.due - seit;
-  const anlass = abstand !== undefined && abstand < ((NACHPRUEFUNG_TAGE + 7) / 2) * TAG_MS ? "frueh" : "richtig";
+  const naeher = (a: number, b: number) => abstand !== undefined && abstand < ((a + b) / 2) * TAG_MS;
+  /* U4: nach „Geraten“ liegen nur GERATEN_TAGE dazwischen. */
+  const anlass = naeher(GERATEN_TAGE, 7) ? "geraten" : naeher(NACHPRUEFUNG_TAGE, 7) ? "frueh" : "richtig";
   return seit === undefined ? { art: "pruefung", anlass, jetzt } : { art: "pruefung", anlass, seit, jetzt };
 }
 

@@ -7,7 +7,7 @@
 
 ## Kursmodule (= Fragenkomplexe des Katalogs, in Katalog-Reihenfolge = Auftragsdurchlauf)
 
-| Modul | Datei | Fragenkomplex (§ 9 Abs. 2 AusbVO) |
+| Modul | Datei | Fragenkomplex (§ 4 Abs. 2 FIAusbV) |
 |---|---|---|
 | 01 | `01_Projektmanagement_und_Arbeitsorganisation.md` | 01 Planen, Vorbereiten und Durchführen von Arbeitsaufgaben |
 | 02 | `02_Kundenberatung_Kommunikation_Marketing.md` | 02 Informieren und Beraten von Kunden und Kundinnen |
@@ -61,7 +61,7 @@ Status: offen → in Arbeit → fertig → geprüft
 | 4.5 | Installation und Konfiguration (kennen, beurteilen): Hardware-/OS-Installation, Kommandozeile, Netzwerkkonfiguration (IP, DHCP, WLAN PSK/Enterprise, VPN), Konsolenbefehle (dir, ls, mkdir, ipconfig, ip, arp, cp, chmod, ping, traceroute, nslookup …) | geprüft |
 | 4.6 | Programmiersprachen (kennen, einordnen, unterscheiden): Compiler/Linker/Interpreter, prozedural vs. objektorientiert, Variablen, Datentypen, Kontrollstrukturen, Funktionen, Klassen, Bibliotheken, Skriptsprachen, Debugging | geprüft |
 | 4.7 | Programmierwerkzeuge (kennen, anwenden): Pseudocode, UML (Use-Case-, Klassen-, Aktivitätsdiagramm), Bildschirmmasken, Fehlersuche im Quellcode, Schreibtischtest | geprüft |
-| 4.8 | Grundlagen relationaler Datenbanken (kennen, anwenden): einfache ER-Modelle, SQL (alles nur AP2) | geprüft |
+| 4.8 | Grundlagen relationaler Datenbanken (kennen, anwenden): einfache ER-Modelle (Normalformen und SQL nur AP2) | geprüft |
 
 ### Modul 05 – Qualitätssicherung (FK 05, LF 3/5/6)
 

@@ -289,8 +289,31 @@ describe("Szenario2", () => {
     schritt1: { frage: "Erst?", optionen: ["a1", "a2"], loesungIndex: 0 },
     schritt2: { frage: "Dann?", optionen: ["b1", "b2", "b3"], loesungIndex: 2 },
   };
+  /* S7 (Nutzer-Entscheid 25.12.2026, Nr. 6): Schritt 2 verriet oft Schritt 1 (M03-628, M04-594, M04-924). */
+  it("S7: Schritt 2 steht erst nach der Wahl in Schritt 1 da, vorher ein Hinweis", async () => {
+    const { container, meldungen } = zeichne(Szenario2 as never, F);
+    expect(screen.queryByRole("radiogroup", { name: "Schritt 2" })).toBeNull();
+    expect(container.textContent).not.toMatch(/Dann\?|b1|b2|b3/);
+    expect(screen.getByRole("status").textContent).toBe("Schritt 2 erscheint, sobald du in Schritt 1 gewählt hast.");
+    await userEvent.click(screen.getByRole("radio", { name: "a1" }));
+    expect(meldungen).toEqual([{ s1: 0 }]);
+  });
+  it("S7: mit Wahl in Schritt 1 (auch der ersten Stelle, Index 0) ist Schritt 2 da und wird angesagt", () => {
+    zeichne(Szenario2 as never, F, { s1: 0 });
+    expect(screen.getByRole("radiogroup", { name: "Schritt 2" })).toBeTruthy();
+    expect(screen.getByRole("status").textContent).toBe("Schritt 2 ist eingeblendet.");
+  });
+  it("S7: nach dem Pruefen oder Aufgeben sind beide Schritte da, auch ohne Antwort", () => {
+    zeichne(Szenario2 as never, F, undefined, true);
+    expect(screen.getByRole("radiogroup", { name: "Schritt 2" })).toBeTruthy();
+    expect(screen.queryByRole("status")).toBeNull();
+  });
+  it("S7: ein alter Stand mit Wahl nur in Schritt 2 bleibt sichtbar", () => {
+    zeichne(Szenario2 as never, F, { s2: 1 });
+    expect(screen.getByRole("radio", { name: "b2" }).getAttribute("aria-checked")).toBe("true");
+  });
   it("zwei Schritte mit Titel und Frage, Hinweis dass beide stimmen muessen", () => {
-    zeichne(Szenario2 as never, F);
+    zeichne(Szenario2 as never, F, { s1: 1 });
     expect(screen.getByText("Schritt 1: Erst?")).toBeTruthy();
     expect(screen.getByText("Schritt 2: Dann?")).toBeTruthy();
     expect(screen.getByRole("radiogroup", { name: "Schritt 1" })).toBeTruthy();
@@ -306,6 +329,7 @@ describe("Szenario2", () => {
     zeichne(Szenario2 as never, { id: "x", schritt1: F.schritt1 });
     expect(screen.queryByRole("radiogroup", { name: "Schritt 2" })).toBeNull();
     expect(screen.getByRole("radiogroup", { name: "Schritt 1" })).toBeTruthy();
+    expect(screen.queryByRole("status")).toBeNull();
   });
   it("nach dem Pruefen je Schritt richtig/falsch markiert", () => {
     const { container } = zeichne(Szenario2 as never, F, { s1: 1, s2: 2 }, true);

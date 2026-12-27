@@ -52,19 +52,25 @@ Kurzfassung von `tools/schema/frage.schema.json` (Stand 23.12.2026), `?` = freiw
 | `bild` | `svg`, `unterTyp` `mc`, `dropdown` oder `lueckentext` mit dessen Feldern |
 | `matrix` | `quadranten` (4), `elemente[]` {`text`, `quadrant`}, `xAchse`?, `yAchse`? |
 | `fehlersuche` | `zeilen` (ab 2), `fehlerZeile` (Index) |
-| `trace` | `code`, `spalten`, `zeilen` |
+| `trace` | `code`, `spalten`, `zeilen`, `folgeformeln`? |
 | `konsole` | `aufgaben[]` {`prompt`, `akzeptiert[]`} |
 | `baukasten` | `geruest`, `ziele[]` {`loesung`}, `bausteine` |
-| `kalkulation` | `kopf`, `zeilen` |
+| `kalkulation` | `kopf`, `zeilen`, `folgeformeln`? |
 | `rechenassistent` | `schritte[]`, siehe unten |
 | `rechenweg` | `zwischen[]` und `ergebnis` {`id`, `wert`, `punkte`, `toleranz`?, `folge`?}, `einheit`?, `wege`? (weitere richtige Wege), `musterweg`? |
-| `freitext`, `erklaeren` | `musterloesung`, `punkteliste`? {`punkte[]` {`id`, `text`, `punkte`, `begriffe`}, `nennungen`?}, `schluesselbegriffe`? {`pflicht`, `kuer`?}; neue Fragen brauchen `punkteliste`. `erklaeren` speist auch das Glossar |
+| `freitext`, `erklaeren` | `musterloesung`, `punkteliste`? {`punkte[]` {`id`, `text`, `punkte`, `begriffe`, `paar`?}, `nennungen`?}, `schluesselbegriffe`? {`pflicht`, `kuer`?}; neue Fragen brauchen `punkteliste`. Kernpunkte mit demselben `paar` sind Teile einer Nennung (Ursache und Maßnahme), der erste führt. `erklaeren` speist auch das Glossar |
 | `felder` | `spalten`, `zeilen[]` aus Zellen (`fest` oder eine Eingabe mit `art` und `punkte`), `zeilenFrei`? mit `nennungen` |
 | `netzplan` | `vorgaenge[]` {`id`, `dauer`, `vorgaenger`}, `abfrage`, `gewichte`, `gegeben`? |
 | `gantt` | `zeitachse`, `vorgaenge[]`, `abfrage`, `gewichte`, `gegeben`? |
 | `code` | `sprache` `sql` (mit `sql.elemente`) oder `pseudocode` (mit `zeilen`), `musterloesung`, `vorgabe`? |
 | `struktogramm` | `bausteine`, `soll`, `alternativ`?, `vorgabe`? |
 | `diagramm` | `palette` `er`, `usecase`, `aktivitaet` oder `klasse`, `soll` {`knoten`, `kanten`}, `vorgabe`?, `sammel`? |
+
+**`folgeformeln`** (`kalkulation`, `trace`, seit 25.12.2026): Folgefehler kosten in der Simulation nur einmal.
+- Objekt `{"z4s2": "z3s2 * 0.02"}`: Zelle Zeile 4, Spalte 2 folgt aus Zeile 3. Gezählt wird ab 1 in `zeilen`, der Kopf zählt nicht mit.
+- Eine Formel bekommt nur eine Zelle, die aus **anderen Zellen** folgt; Zahlen aus der Aufgabe stehen als Zahl darin, mit Dezimalpunkt (`15 %` = `0.15`). Verweisen darf sie auch auf vorgegebene Zahlenzellen.
+- Es gelten `+ - * / ( )`, `min(a, b)`, `max(a, b)`, `div(a, b)`, `mod(a, b)`. Textzellen (Liste, Ja/Nein) bekommen keine Formel.
+- `node tools/validate_pool.js` rechnet jede Formel mit der Lösung nach und lehnt falsche und im Kreis laufende ab. Es rechnet nur mit den Musterwerten: Zeigt eine Formel auf eine falsche Zelle mit zufällig gleichem Wert, fällt das nicht auf, also von Hand gegenlesen. Gerechnet wird in `neu/src/kern/folgewerte.ts`.
 
 **`rechenassistent`**, zwei Bauformen, das Schema erzwingt genau eine:
 - Mindestens zwei Schritte, je Schritt freiwillig `einheit` (steht neben dem Feld).
@@ -78,8 +84,8 @@ Kurzfassung von `tools/schema/frage.schema.json` (Stand 23.12.2026), `?` = freiw
 `tipp` (höchstens 160 Zeichen, Denkweg oder Formel, nie die Lösung; Regeln und Prüfer: `tools/tipp_regeln.js`; nicht in Fällen).
 
 ## AP1 oder AP2
-**Nicht AP1:** RAID, SQL, ER-Modell und Datenbanken, Normalformen, Netzwerktopologien (dazu VLAN, NAT/PAT, STP, DHCPv6), IDS/IPS, Netz-Firewall-Regelwerk und DMZ, Primär-, Sekundär- und Tertiärbereich,
-Vertragsanbahnung, Struktogramm und PAP, ganz M08. **AP1 ist** dagegen Subnetting (Entscheid 17.12.2026), ebenso Personal Firewall, Patchpanel und Kabellängen.
+**Nicht AP1:** RAID, SQL, Normalformen, Netzwerktopologien (dazu VLAN, NAT/PAT, STP, DHCPv6), IDS/IPS, Netz-Firewall-Regelwerk und DMZ, Primär-, Sekundär- und Tertiärbereich,
+Vertragsanbahnung, Struktogramm und PAP, ganz M08. **AP1 ist** dagegen Subnetting (Entscheid 17.12.2026), das einfache ER-Modell (Entscheid 26.12.2026), ebenso Personal Firewall, Patchpanel und Kabellängen.
 Bestandsfragen behalten ihren Teil. `wichtigkeit.ap1` ab 1 nur, wenn der Prüfungskatalog genau diesen Stoff nennt (E087); weitere Entscheide: E091, E092.
 
 ## Fest vereinbart

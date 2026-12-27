@@ -91,8 +91,8 @@ schreibt den gemessenen Block in `docs/befunde/SORTIERUNG_PRUEFUNGSORDNUNG.md`, 
 Neue Fragen in die passende `pool/pool_mXX.json` (Felder: `SCHEMA.md`). Danach
 `node tools/pool_laden.js --pruefe` und `node tools/validate_pool.js`; vorher den neuen Stapel mit
 `node tools/fragenwerkstatt.js --batch <datei>` prüfen (Schreibregeln: `regeln/pool.md` Abschnitt 9). `thema` muss ein Schlüssel von `THEMA_RELEVANZ` in
-`neu/src/kern/tabellen/gebiete.ts` sein. **Pool-Dateien nie über `json.load`/`json.dump` umschreiben**
-(Rezept in `docs/archiv/LEHREN.md`).
+`neu/src/kern/tabellen/gebiete.ts` sein. Je Modul gibt es genau eine
+Datei, nach ID sortiert; die erlaubte Schreibform steht in `regeln/pool.md` Abschnitt 1.
 
 ### Qualitätssicherung
 

@@ -32,6 +32,7 @@ main
   switch "Prüfungsnah gewichten" [checked=true]
   switch "Prüfungsform" [checked=false]
   switch "Abruf-Übung" [checked=true]
+  switch "Wie sicher bist du? (Versuch)" [checked=false]
   heading "Anzeige und Hilfe" [Ebene 2]
   switch "Begriffs-Tooltips im Fragetext" [checked=true]
   switch "Inhaltliche Bildbeschreibungen" [checked=false]

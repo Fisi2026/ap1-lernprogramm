@@ -1,0 +1,2061 @@
+{
+ "M02-902": {
+  "schwere": "bewertung",
+  "vorschlag": [
+   {
+    "feld": "punkteliste.punkte[p1].begriffe[0]",
+    "ergaenze": [
+     "automatisch beide Seiten"
+    ]
+   },
+   {
+    "feld": "punkteliste.punkte[p3].begriffe[0]",
+    "ergaenze": [
+     "über den empfohlenen",
+     "mehr als die empfohlenen",
+     "höher als empfohlen"
+    ]
+   },
+   {
+    "feld": "punkteliste.punkte[p4].begriffe[0]",
+    "ergaenze": [
+     "nicht infrage",
+     "sollte nicht gekauft werden",
+     "scheidet aus"
+    ]
+   }
+  ],
+  "nicht_aufnehmen": [
+   "Druckmenge nicht erfüllt",
+   "Druckvolumen nicht erfüllt",
+   "Seiten nicht erfüllt",
+   "Druckvolumen passt nicht",
+   "mehr als 4.000",
+   "nur für 4.000",
+   "bis zu 4.000",
+   "empfohlen 750 bis 4.000",
+   "liegen über",
+   "reicht für 6.000 Seiten nicht",
+   "infrage",
+   "kommt nicht infrage",
+   "nicht gekauft werden",
+   "beide Seiten"
+  ],
+  "messung_antwort_vorher_nachher": [
+   [
+    "Duplex: vorhanden, also erfüllt. Netzwerkanschluss: Gigabit Ethernet vorhanden, erfüllt. Seitenvolumen: empfohlen werden 750 bis 4.000 Seiten, die Firma druckt aber 6.000, also nicht erfüllt. Der Drucker ist nicht geeignet.",
+    0.75,
+    0.75,
+    "eigen"
+   ],
+   [
+    "1. Beidseitig drucken: ja, automatic duplex. 2. Netzwerkkabel: ja, Gigabit Ethernet. 3. 6.000 Seiten im Monat: nein, empfohlen nur 750-4.000 Seiten. Das Modell ist ungeeignet.",
+    0.75,
+    0.75,
+    "eigen"
+   ],
+   [
+    "Der Drucker kann Duplexdruck und hat einen Ethernet-Anschluss, aber das empfohlene Druckvolumen von 4.000 Seiten wird mit 6.000 Seiten überschritten. Deshalb ist er nicht geeignet.",
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    "Beidseitiger Druck ist möglich und ein LAN-Anschluss ist vorhanden. Das monatliche Druckvolumen liegt aber mit 6.000 Seiten über den empfohlenen 4.000 Seiten. Somit ist das Modell für das Büro nicht geeignet.",
+    0.75,
+    1,
+    "eigen"
+   ],
+   [
+    "Duplex passt, Ethernet passt, aber das Druckvolumen passt nicht, weil 6.000 Seiten mehr sind als 4.000. Der Drucker ist daher nicht geeignet.",
+    0.75,
+    0.75,
+    "eigen"
+   ],
+   [
+    "Das Modell druckt automatisch beidseitig (erfüllt) und hat Gigabit Ethernet (erfüllt). Es ist aber nur für 4.000 Seiten pro Monat empfohlen, gebraucht werden 6.000. Man sollte ein anderes Modell kaufen.",
+    0.75,
+    0.75,
+    "eigen"
+   ],
+   [
+    "Anforderung Duplex erfüllt, Anforderung Netzwerkkabel erfüllt, Anforderung 6.000 Seiten nicht erfüllt, da maximal 4.000 empfohlen werden. Ergebnis: nicht geeignet.",
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    "Beidseitig drucken kann er, Netzwerk per Ethernet geht auch. Die 6.000 Seiten schafft er aber laut Datenblatt nicht, da sind 750 bis 4.000 empfohlen. Also nicht geeignet.",
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    "Beidseitiger Druck: erfüllt. Netzwerkkabel: erfüllt. Druckmenge nicht erfüllt: 6.000 Seiten gebraucht, empfohlen 750 bis 4.000. Nicht geeignet.",
+    0.75,
+    0.75,
+    "gemeldet"
+   ],
+   [
+    "Duplex vorhanden, Ethernet vorhanden, aber 6.000 Seiten sind mehr als die empfohlenen 4.000 Seiten. Der Drucker sollte nicht gekauft werden.",
+    0.5,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Der Drucker kann automatisch auf beide Seiten drucken und hat einen LAN-Anschluss. Leider ist er nur für bis zu 4.000 Seiten im Monat gedacht, wir brauchen 6.000. Deshalb würde ich ihn nicht kaufen.",
+    0.5,
+    0.75,
+    "gemeldet"
+   ],
+   [
+    "Duplex erfüllt, Ethernet erfüllt, die 6.000 Seiten liegen über den empfohlenen 4.000 Seiten, daher nicht geeignet.",
+    0.75,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Duplex erfüllt, Ethernet erfüllt. Die Druckmenge ist höher als empfohlen. Nicht geeignet.",
+    0.75,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Duplex erfüllt, Ethernet erfüllt, das reicht für 6.000 Seiten nicht. Nicht geeignet.",
+    0.75,
+    0.75,
+    "gemeldet"
+   ],
+   [
+    "Duplex erfüllt, Ethernet erfüllt, höchstens 4.000 Seiten empfohlen. Der Drucker kommt nicht infrage.",
+    0.75,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Duplex erfüllt, Ethernet erfüllt, höchstens 4.000 Seiten empfohlen. Das Modell scheidet aus.",
+    0.75,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Er bedruckt automatisch beide Seiten. Ethernet ist vorhanden. Höchstens 4.000 Seiten sind empfohlen. Nicht geeignet.",
+    0.75,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Duplex ist vorhanden. Ein RJ45-Anschluss ist vorhanden. Höchstens 4.000 Seiten empfohlen. Nicht geeignet.",
+    0.75,
+    0.75,
+    "gemeldet"
+   ],
+   [
+    "Duplex ist vorhanden, Ethernet ist vorhanden, 40 Seiten pro Minute reichen für 6.000 Seiten. Das Modell ist geeignet.",
+    0.5,
+    0.5,
+    "falsch"
+   ],
+   [
+    "Duplex erfüllt, Netzwerkkabel erfüllt, Druckmenge erfüllt, da 6.000 mehr als 4.000 sind. Der Drucker ist geeignet.",
+    0.5,
+    0.5,
+    "falsch"
+   ],
+   [
+    "Druckmenge erfüllt, 750 bis 4.000 Seiten am Tag sind mehr als genug. Der Drucker kann gekauft werden.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Das Modell ist geeignet, 4,000 bedeutet 4 Seiten pro Minute, das ist mehr als die nötige Geschwindigkeit.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Nicht geeignet, weil das WLAN-Modul nicht dabei ist und extra gekauft werden muss.",
+    0.25,
+    0.25,
+    "falsch"
+   ],
+   [
+    "Druckmenge erfüllt, 6.000 Seiten liegen über den mindestens 750 Seiten. Netzwerkkabel nicht erfüllt, nur WLAN. Nicht geeignet.",
+    0.5,
+    0.5,
+    "falsch"
+   ],
+   [
+    "Alle Anforderungen erfüllt, das Druckvolumen reicht für 6.000 Seiten. Kaufen.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Die Druckmenge passt, empfohlen sind 750 bis 4.000 Seiten pro Woche, also mehr als 6.000 im Monat. Geeignet.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Duplex vorhanden, Ethernet vorhanden, Druckmenge erfüllt, 6.000 Seiten sind möglich. Geeignet.",
+    0.5,
+    0.5,
+    "falsch"
+   ],
+   [
+    "Duplex erfüllt, Ethernet erfüllt, Druckvolumen passt, bis zu 4.000 Seiten pro Woche reicht für 6.000 Seiten. Der Drucker kommt infrage.",
+    0.5,
+    0.5,
+    "falsch"
+   ],
+   [
+    "Das Modell ist ungeeignet, denn USB fehlt; die Druckmenge ist erfüllt.",
+    0.25,
+    0.25,
+    "falsch"
+   ],
+   [
+    "Duplex erfüllt, Ethernet erfüllt, empfohlen 750 bis 4.000 Seiten, passt also. Der Drucker sollte gekauft werden.",
+    0.5,
+    0.5,
+    "falsch"
+   ],
+   [
+    "Druckt nicht auf beide Seiten, kein Ethernet vorhanden. Der Drucker ist geeignet.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Duplex vorhanden, Ethernet vorhanden, das WLAN-Modul muss nicht gekauft werden. Der Drucker ist geeignet.",
+    0.5,
+    0.5,
+    "falsch"
+   ],
+   [
+    "Der Drucker druckt nicht automatisch beide Seiten, das Ethernet-Kabel ist vorhanden. Geeignet.",
+    0.25,
+    0.25,
+    "falsch"
+   ],
+   [
+    "Das Planungsbüro Kalbacher GmbH druckt 6.000 Seiten im Monat, immer beidseitig. Der neue Drucker soll per Netzwerkkabel angeschlossen werden. Im Datenblatt eines Modells steht: \"Print speed: up to 40 ppm. Recommended monthly page volume: 750 to 4,000 pages. Automatic duplex printing. Connectivity: USB 2.0, Gigabit Ethernet; wireless module sold separately.\" – Prüfen Sie die drei Anforderungen anhand des Datenblatts und entscheiden Sie, ob das Modell geeignet ist.",
+    0,
+    0,
+    "fragetext"
+   ]
+  ]
+ },
+ "M04-212": {
+  "schwere": "bewertung",
+  "vorschlag": {
+   "regelkonform": null,
+   "nur_mit_entscheid": [
+    {
+     "feld": "punkteliste.punkte[p2].begriffe[1]",
+     "ergaenze": [
+      "kann ohne",
+      "können ohne",
+      "existiert ohne",
+      "existieren ohne"
+     ]
+    },
+    {
+     "feld": "punkteliste.punkte[p3].begriffe[0]",
+     "ergaenze": [
+      "Firma Mitarbeiter",
+      "Schule Lehrer"
+     ]
+    }
+   ]
+  },
+  "nicht_aufnehmen": [
+   "ohne das Ganze existieren"
+  ],
+  "messung_antwort_vorher_nachher": [
+   [
+    "Beide beschreiben eine Teil-Ganzes-Beziehung. Bei der Aggregation können die Teile ohne das Ganze existieren, sie wird mit leerer Raute gezeichnet, z. B. Team und Spieler. Bei der Komposition können die Teile nicht ohne das Ganze existieren, sie wird mit ausgefüllter Raute gezeichnet, z. B. Haus und Raum.",
+    0.71,
+    0.71,
+    "eigen"
+   ],
+   [
+    "Gemeinsam: Teil-Ganzes-Beziehung. Unterschied: Aggregation ist eine lose Beziehung, das Teil kann ohne das Ganze existieren (leere Raute), z. B. Abteilung und Mitarbeiter. Komposition ist eine starke Beziehung, das Teil kann nicht ohne das Ganze existieren (gefüllte Raute), z. B. Gebäude und Räume.",
+    0.71,
+    1,
+    "eigen"
+   ],
+   [
+    "Aggregation: leere Raute, Teil existiert auch ohne das Ganze, z. B. Auto und Reifen. Komposition: ausgefüllte Raute, Teil existiert nicht ohne das Ganze, z. B. Haus und Zimmer. Beides sind Teil-Ganzes-Beziehungen.",
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    "Beide zeigen, dass ein Objekt Teil eines Ganzen ist. Aggregation (leere Raute): Wird die Mannschaft aufgelöst, gibt es die Spieler noch. Komposition (gefüllte Raute): Wird das Haus abgerissen, sind die Zimmer weg.",
+    0.71,
+    0.71,
+    "eigen"
+   ],
+   [
+    "Beide sind Teil-Ganzes-Beziehungen und haben eine Raute beim Ganzen. Aggregation: Raute leer, die Teile sind unabhängig vom Ganzen (Kurs - Student). Komposition: Raute ausgefüllt, die Teile sind vom Ganzen abhängig (Rechnung - Rechnungsposition).",
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    "Teil-Ganzes-Beziehungen. Aggregation: Student und Kurs, Raute nicht ausgefüllt, der Student kann ohne Kurs existieren. Komposition: Haus und Zimmer, Raute ausgefüllt, das Zimmer kann ohne Haus nicht existieren.",
+    0.71,
+    1,
+    "eigen"
+   ],
+   [
+    "Beide sind Teil-Ganzes-Beziehungen. Aggregation = schwache Bindung, leere Raute, Teile existieren ohne das Ganze weiter, Bsp. Bibliothek und Bücher. Komposition = starke Bindung, volle Raute, Teile werden mit dem Ganzen gelöscht, Bsp. Haus und Zimmer.",
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    "Beides sind Teil-Ganzes-Beziehungen. Aggregation: leere Raute, das Teil kann ohne das Ganze existieren, z. B. Team und Spieler. Komposition: ausgefüllte Raute, das Teil wird mit dem Ganzen zerstört, z. B. Haus und Zimmer.",
+    0.71,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Beides sind Teil-Ganzes-Beziehungen. Aggregation: leere Raute, die Teile können ohne das Ganze bestehen, z. B. Team und Spieler. Komposition: ausgefüllte Raute, das Teil wird mit dem Ganzen zerstört, z. B. Haus und Zimmer.",
+    0.71,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Beides sind Teil-Ganzes-Beziehungen. Aggregation: leere Raute, das Teil existiert ohne das Ganze, z. B. Team und Spieler. Komposition: ausgefüllte Raute, das Teil wird mit dem Ganzen zerstört, z. B. Haus und Zimmer.",
+    0.71,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Beides sind Teil-Ganzes-Beziehungen. Aggregation: leere Raute, der Spieler kann ohne das Team existieren. Komposition: ausgefüllte Raute, das Teil wird mit dem Ganzen zerstört, z. B. Haus und Zimmer.",
+    0.71,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Beides sind Teil-Ganzes-Beziehungen. Aggregation: leere Raute, das Teil bleibt bestehen, z. B. Firma und Mitarbeiter. Komposition: ausgefüllte Raute, das Teil wird mit dem Ganzen zerstört, z. B. Haus und Zimmer.",
+    0.86,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Beides sind Teil-Ganzes-Beziehungen. Aggregation: leere Raute, das Teil bleibt bestehen, z. B. Schule und Lehrer. Komposition: ausgefüllte Raute, das Teil wird mit dem Ganzen zerstört, z. B. Haus und Zimmer.",
+    0.86,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Beides sind Teil-Ganzes-Beziehungen. Aggregation: leere Raute, das Teil kann nicht ohne das Ganze existieren. Komposition: ausgefüllte Raute, das Teil kann ohne das Ganze existieren.",
+    0.43,
+    0.71,
+    "falsch"
+   ],
+   [
+    "Aggregation: ausgefüllte Raute, Teil kann ohne das Ganze nicht existieren. Komposition: leere Raute, Teil kann ohne das Ganze existieren.",
+    0.43,
+    0.71,
+    "falsch"
+   ],
+   [
+    "Aggregation: leere Raute, ohne das Ganze können die Teile nicht existieren. Komposition: ausgefüllte Raute, die Teile bleiben.",
+    0.43,
+    0.43,
+    "falsch"
+   ],
+   [
+    "Aggregation: leere Raute, die Teile existieren nicht ohne das Ganze. Komposition: ausgefüllte Raute, die Teile existieren ohne das Ganze.",
+    0.43,
+    0.71,
+    "falsch"
+   ],
+   [
+    "Aggregation ist Vererbung mit leerem Pfeil, die Klasse kann ohne Oberklasse existieren. Komposition ist eine Schnittstelle.",
+    0.14,
+    0.14,
+    "falsch"
+   ],
+   [
+    "Aggregation: leere Raute, kein Teil kann ohne das Ganze existieren. Komposition: ausgefüllte Raute.",
+    0.29,
+    0.57,
+    "falsch"
+   ],
+   [
+    "Aggregation: leere Raute, das Ganze kann ohne die Teile existieren. Komposition: ausgefüllte Raute, das Ganze kann nicht ohne die Teile existieren.",
+    0.43,
+    0.71,
+    "falsch"
+   ],
+   [
+    "Komposition: ausgefüllte Raute, kann ohne das Ganze existieren. Aggregation: leere Raute, kann nicht existieren ohne das Ganze.",
+    0.29,
+    0.57,
+    "falsch"
+   ],
+   [
+    "Aggregation und Komposition sind Vererbungsbeziehungen in der Firma, der Mitarbeiter erbt von Person.",
+    0.14,
+    0.14,
+    "falsch"
+   ],
+   [
+    "Beides sind Teil-Ganzes-Beziehungen. Komposition: leere Raute, z. B. Firma und Mitarbeiter. Aggregation: ausgefüllte Raute, z. B. Haus und Zimmer.",
+    0.29,
+    0.43,
+    "falsch"
+   ],
+   [
+    "Aggregation: leere Raute, der Teil wird mit dem Ganzen gelöscht. Komposition: ausgefüllte Raute, das Zimmer kann ohne Haus nicht existieren.",
+    0.43,
+    0.71,
+    "falsch"
+   ],
+   [
+    "Aggregation: ausgefüllte Raute, das Teil kann nicht ohne das Ganze existieren. Komposition: leere Raute, das Teil kann auch ohne das Ganze existieren.",
+    0.71,
+    0.71,
+    "falsch"
+   ],
+   [
+    "Aggregation: ausgefüllte Raute, die Teile können nicht ohne das Ganze existieren. Komposition: leere Raute, die Teile können ohne das Ganze existieren.",
+    0.43,
+    0.71,
+    "falsch"
+   ],
+   [
+    "Aggregation: ausgefüllte Raute, das Teil existiert nicht ohne das Ganze. Komposition: leere Raute, das Teil existiert ohne das Ganze.",
+    0.43,
+    0.71,
+    "falsch"
+   ],
+   [
+    "Erklären Sie Aggregation und Komposition im UML-Klassendiagramm: Was haben beide gemeinsam, worin unterscheiden sie sich, und wie werden sie gezeichnet? Nennen Sie je ein Beispiel.",
+    0,
+    0,
+    "fragetext"
+   ]
+  ]
+ },
+ "M03-012": {
+  "schwere": "bewertung",
+  "vorschlag": [
+   {
+    "feld": "punkteliste.punkte[p1].begriffe[0]",
+    "ergaenze": [
+     "aller Kosten"
+    ]
+   },
+   {
+    "feld": "punkteliste.punkte[p2].begriffe[0]",
+    "ergaenze": [
+     "alle Einkauf Betrieb",
+     "Gesamtkosten Einkauf",
+     "Investition Betriebskosten",
+     "Investition Entsorgung"
+    ]
+   },
+   {
+    "feld": "punkteliste.punkte[p3].begriffe[0]",
+    "ergaenze": [
+     "Anschaffung Betrieb Entsorgung",
+     "über den Betrieb",
+     "alle Einkauf Betrieb"
+    ]
+   }
+  ],
+  "nicht_aufnehmen": [
+   "Einkauf",
+   "Investition",
+   "Betrieb",
+   "Betrieb Entsorgung",
+   "Einkauf Entsorgung",
+   "Einkauf Betrieb Entsorgung",
+   "Kosten Betrieb",
+   "Investition laufende Kosten"
+  ],
+  "messung_antwort_vorher_nachher": [
+   [
+    "TCO bezeichnet die Gesamtkosten, die ein IT-System über die gesamte Lebensdauer verursacht: Anschaffung, Betrieb, Wartung und Entsorgung.",
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    "Total Cost of Ownership sind die Gesamtbetriebskosten. Neben dem Kaufpreis werden auch laufende Kosten wie Strom, Wartung und Support und am Ende die Entsorgung betrachtet.",
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    "Alle Kosten, die ein Gerät von der Anschaffung über den Betrieb bis zur Entsorgung verursacht.",
+    0.75,
+    1,
+    "eigen"
+   ],
+   [
+    "TCO = alle direkten und indirekten Kosten eines Produkts über den Lebenszyklus, also Anschaffungskosten, Betriebskosten und Entsorgungskosten.",
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    "Man rechnet nicht nur den Kaufpreis, sondern alles was während der Nutzung anfällt, z. B. Energie, Wartung, Schulung, und die Kosten für die Entsorgung. Damit kann man Angebote vergleichen.",
+    0.75,
+    1,
+    "eigen"
+   ],
+   [
+    "Die Gesamtkosten eines Systems über die Nutzungsdauer: Investition, laufende Kosten (Personal, Energie, Wartung) und Kosten für Rückbau.",
+    0.75,
+    1,
+    "eigen"
+   ],
+   [
+    "Summe aus Anschaffungskosten, Betriebskosten und Entsorgungskosten einer IT-Investition über die gesamte Laufzeit.",
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    "Gesamtkosten eines Gerätes, das heißt Einkauf, Betrieb, Wartung und Entsorgung.",
+    0.75,
+    1,
+    "eigen"
+   ],
+   [
+    "Alle Kosten für Einkauf, Betrieb und Entsorgung eines Systems.",
+    0.5,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Gesamtkosten über den Lebenszyklus: Investition, Betriebskosten und Entsorgung.",
+    0.75,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Gesamtkosten über den Lebenszyklus: Kosten für den Erwerb, Betriebskosten und Entsorgung.",
+    0.75,
+    0.75,
+    "gemeldet"
+   ],
+   [
+    "Gesamtkosten über den Lebenszyklus: Anschaffung, Betrieb und Entsorgung.",
+    0.75,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Gesamtkosten: Anschaffung, Kosten für Personal und Energie, Entsorgung.",
+    0.75,
+    0.75,
+    "gemeldet"
+   ],
+   [
+    "Gesamtkosten über den Lebenszyklus: Anschaffung, Betriebskosten, abzüglich Verkaufserlös am Ende.",
+    0.75,
+    0.75,
+    "gemeldet"
+   ],
+   [
+    "Summe aller Kosten eines Systems: Anschaffung, Betriebskosten und Entsorgung.",
+    0.75,
+    1,
+    "gemeldet"
+   ],
+   [
+    "TCO ist der Preis, den der Betrieb beim Einkauf eines Servers bezahlt.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "TCO ist der Gewinn, den eine Investition im Betrieb bringt.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "TCO beschreibt, wer im Betrieb Eigentümer eines Systems ist und die Verantwortung trägt.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "TCO ist die Zeit, bis sich eine Investition durch Einsparungen im Betrieb bezahlt macht.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "TCO sind nur die reinen Anschaffungskosten ohne Betrieb und Entsorgung.",
+    0.5,
+    0.5,
+    "falsch"
+   ],
+   [
+    "TCO ist ein Verfahren der Abschreibung: Die Investition wird im Betrieb jährlich verteilt.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "TCO bedeutet, dass der Einkauf den günstigsten Lieferanten im Betrieb auswählt.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "TCO sind die Kosten, die der Einkauf eines Geräts verursacht, nicht die Kosten für Betrieb und Entsorgung.",
+    0.25,
+    0.25,
+    "falsch"
+   ],
+   [
+    "TCO sind nur die Energiekosten, ohne Investition.",
+    0.25,
+    0.25,
+    "falsch"
+   ],
+   [
+    "Bei der TCO zählt nur die Anschaffung, nicht Betrieb und Entsorgung.",
+    0.5,
+    0.5,
+    "falsch"
+   ],
+   [
+    "TCO betrachtet nur die Investition, nicht die laufenden Kosten.",
+    0.25,
+    0.25,
+    "falsch"
+   ],
+   [
+    "Erkläre den Begriff: TCO (Total Cost of Ownership)",
+    0,
+    0,
+    "fragetext"
+   ]
+  ]
+ },
+ "M08-205": {
+  "schwere": "text",
+  "vorschlag": {
+   "feld": "distraktorErklaerungen[1]",
+   "alt": "Entgelt ist das zentrale Thema jedes Tarifvertrags – ein Tarifvertrag ohne Entgeltregelung ist die Ausnahme.",
+   "neu": "Entgelt ist ein Kernthema von Tarifverträgen; die Höhe von Lohn und Gehalt steht meist in einem eigenen Entgelttarifvertrag."
+  },
+  "nicht_aufnehmen": [],
+  "messung_antwort_vorher_nachher": []
+ },
+ "M08-111": {
+  "schwere": "bewertung",
+  "vorschlag": [
+   {
+    "feld": "schluesselbegriffe.pflicht[0]",
+    "ergaenze": [
+     "für die Ausbildung nützlich",
+     "für die Ausbildung sinnvoll"
+    ]
+   },
+   {
+    "feld": "schluesselbegriffe.pflicht[1]",
+    "ergaenze": [
+     "vergütet oder",
+     "vergüten oder"
+    ]
+   },
+   {
+    "feld": "schluesselbegriffe.pflicht[2]",
+    "ergaenze": [
+     "8h",
+     "40h",
+     "8 h pro Tag",
+     "8 h am Tag"
+    ]
+   }
+  ],
+  "nicht_aufnehmen": [
+   "vergütet",
+   "vergüten",
+   "dringend",
+   "dringendem",
+   "dringenden Fällen",
+   "Überstunden verboten",
+   "Ausbildung nützt"
+  ],
+  "messung_antwort_vorher_nachher": [
+   [
+    "Überstunden sind nur in Ausnahmefällen erlaubt und müssen dem Ausbildungszweck dienen. Sie müssen besonders vergütet oder durch Freizeit ausgeglichen werden. Unter 18-Jährige dürfen höchstens 8 Stunden am Tag und 40 Stunden in der Woche arbeiten.",
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    "Azubis müssen normalerweise keine Überstunden machen, sie sind nur zulässig, wenn sie dem Ausbildungszweck dienen. Sie werden extra vergütet oder mit Freizeit ausgeglichen. Für Minderjährige gilt das Jugendarbeitsschutzgesetz: max. 8 h am Tag, 40 h pro Woche.",
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    "Überstunden sind nur ausnahmsweise zulässig. Sie müssen vergütet oder ausgeglichen werden. Bei Jugendlichen sind maximal 8 Stunden täglich und 40 Stunden wöchentlich erlaubt.",
+    0.5,
+    1,
+    "eigen"
+   ],
+   [
+    "Nur wenn es der Ausbildung dient und nicht regelmäßig passiert. Der Azubi bekommt dafür Geld oder Freizeitausgleich. Unter 18 darf man nicht mehr als 8 Stunden am Tag arbeiten, Überstunden sind nur im Notfall erlaubt.",
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    "Überstunden sind grundsätzlich nicht vorgesehen. Falls doch, ist eine zusätzliche Vergütung oder ein Freizeitausgleich nötig. Jugendliche dürfen nur 8 h/Tag und 40 h/Woche arbeiten.",
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    "Überstunden sind nur zulässig, wenn sie für die Ausbildung nützlich sind. Sie müssen extra bezahlt oder abgebummelt werden. Unter 18 Jahren sind laut JArbSchG höchstens 40 Stunden pro Woche erlaubt.",
+    0.5,
+    1,
+    "eigen"
+   ],
+   [
+    "In Ausnahmefällen, z. B. bei dringenden Aufträgen. Sie sind gesondert zu vergüten oder in Freizeit auszugleichen. Jugendliche unter 18 dürfen maximal 8h täglich und 40h wöchentlich arbeiten.",
+    0.5,
+    1,
+    "eigen"
+   ],
+   [
+    "Überstunden sind nur im Ausnahmefall zulässig. Sie müssen besonders vergütet werden. Unter 18 gelten höchstens 8 h am Tag.",
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    "Nur im Ausnahmefall. Der Betrieb muss sie vergüten oder ausgleichen. Unter 18 höchstens 40 Stunden pro Woche.",
+    0.5,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Nur im Ausnahmefall. Sie werden vergütet oder man kann früher gehen. Unter 18 höchstens 40 Stunden pro Woche.",
+    0.5,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Nur im Ausnahmefall. Sie werden bezahlt oder durch Freizeit ausgeglichen. Unter 18 maximal 8h täglich.",
+    0.5,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Nur im Ausnahmefall. Sie werden bezahlt oder durch Freizeit ausgeglichen. Unter 18 höchstens 40h in der Woche.",
+    0.5,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Nur im Ausnahmefall. Sie werden bezahlt oder durch Freizeit ausgeglichen. Für Jugendliche sind Überstunden verboten.",
+    0.5,
+    0.5,
+    "gemeldet"
+   ],
+   [
+    "Nur bei dringendem betrieblichem Bedarf. Sie werden bezahlt oder durch Freizeit ausgeglichen. Unter 18 höchstens 40 Stunden pro Woche.",
+    0.5,
+    0.5,
+    "gemeldet"
+   ],
+   [
+    "Zulässig nur, wenn sie für das Lernen in der Ausbildung sinnvoll sind. Sie werden gesondert vergütet oder in Freizeit abgegolten. Unter 18 sind mehr als 8 h pro Tag verboten.",
+    0,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Nur in dringenden Fällen und wenn es der Ausbildung nützt. Ausgleich durch Bezahlung oder Freizeit. Unter 18 maximal 8 Std. täglich und 40 Std. in der Woche.",
+    0.5,
+    0.5,
+    "gemeldet"
+   ],
+   [
+    "Überstunden sind immer zulässig und werden nicht vergütet. Unter 18 darf man 10 h am Tag arbeiten.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Azubis müssen jederzeit Überstunden leisten, wenn der Chef es dringend verlangt. Sie sind mit der Ausbildungsvergütung abgegolten. Für Jugendliche gelten dieselben Regeln.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Überstunden sind freiwillig und müssen nicht vergütet werden. Unter 18 gilt 48h pro Woche.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Überstunden sind für alle Auszubildenden verboten, deshalb gibt es auch keinen Ausgleich.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Bis zu 10 Überstunden pro Woche sind normal. Jugendliche dürfen 8 h Überstunden pro Woche machen. Eine Vergütung gibt es erst ab 18.",
+    0.5,
+    0.5,
+    "falsch"
+   ],
+   [
+    "Überstunden sind in der Ausnahme erlaubt, werden aber nicht vergütet, weil die Ausbildungsvergütung alles abdeckt. Unter 18 gilt nichts Besonderes.",
+    0.5,
+    0.5,
+    "falsch"
+   ],
+   [
+    "Überstunden gehören zur Ausbildung dazu und sind mit der monatlichen Vergütung bezahlt. Unter 18 maximal 10 h täglich.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Überstunden sind im Ausnahmefall zulässig und bereits vergütet durch das normale Gehalt. Unter 18 sind 48 h erlaubt.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Überstunden sind immer erlaubt, wenn der Betrieb sie anordnet. Sie werden nicht vergütet oder ausgeglichen. Unter 18 höchstens 40 Stunden.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Überstunden sind bis 8 h pro Woche erlaubt, auch unter 18. Sie müssen nicht gesondert vergütet werden.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Überstunden sind verboten, auch wenn es der Ausbildung nützt. Unter 18 sind 10 h am Tag erlaubt. Bezahlt wird nichts.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Azubis müssen in dringenden Fällen immer länger bleiben. Bezahlt wird das nicht. Unter 18 sind 10 h am Tag erlaubt.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Überstunden sind jederzeit erlaubt und mit dem Lohn abgegolten. Auch unter 18 sind mehr als 40h pro Woche erlaubt.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Wann sind Überstunden bei Auszubildenden der Wedeler Elektrotechnik GmbH überhaupt zulässig? Wie müssen sie vergütet oder ausgeglichen werden? Gehe auch auf Auszubildende unter 18 Jahren ein.",
+    0,
+    0,
+    "fragetext"
+   ]
+  ]
+ },
+ "M05-110": {
+  "schwere": "bewertung",
+  "vorschlag": [
+   {
+    "feld": "punkteliste.punkte[p1].begriffe[0]",
+    "ergaenze": [
+     "Einhaltung Normen",
+     "Einhaltung Standards",
+     "Einhaltung Vorgaben",
+     "Einhaltung Richtlinien",
+     "Soll-Ist-Vergleich Norm",
+     "Soll-Ist-Vergleich Anforderungen",
+     "vergleicht Soll Norm"
+    ]
+   },
+   {
+    "feld": "punkteliste.punkte[p1].begriffe[1]",
+    "ergaenze": [
+     "vergleicht Soll Norm"
+    ]
+   },
+   {
+    "feld": "punkteliste.punkte[p4].begriffe[0]",
+    "ergaenze": [
+     "Fehler aufgedeckt",
+     "Abweichungen erkannt"
+    ]
+   }
+  ],
+  "nicht_aufnehmen": [
+   "Einhaltung",
+   "Soll-Ist-Vergleich",
+   "Fehler entdeckt",
+   "deckt Fehler auf",
+   "Fehler erkannt",
+   "Probleme erkannt"
+  ],
+  "messung_antwort_vorher_nachher": [
+   [
+    "Ein Audit ist eine systematische Überprüfung, ob Prozesse und Dokumente die Vorgaben einer Norm wie ISO 9001 erfüllen. Interne Audits werden von eigenen Mitarbeitern durchgeführt, externe von unabhängigen Zertifizierungsstellen. Nutzen: Schwachstellen werden erkannt und Kunden haben mehr Vertrauen.",
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    "Bei einem Audit wird geprüft, ob ein Unternehmen Standards und Richtlinien einhält. Es kann intern durch eigene Auditoren oder extern z. B. durch den TÜV erfolgen. Man findet Verbesserungsmöglichkeiten und steigert die Qualität.",
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    "Audit = Prüfung von Prozessen auf Einhaltung von Normen. Durchführung: interne Auditoren oder externe Prüfer. Nutzen: Fehler werden erkannt, Prozesse werden verbessert, Vertrauen der Kunden steigt.",
+    0.67,
+    1,
+    "eigen"
+   ],
+   [
+    "Ein Audit ist eine systematische Untersuchung von Abläufen im Unternehmen. Durchführen können es interne Mitarbeiter oder externe Firmen. Der Nutzen ist, dass Abweichungen erkannt werden und die Qualität verbessert wird.",
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    "Ein Audit untersucht, ob Prozesse, Anforderungen und Richtlinien die geforderten Standards erfüllen. Es wird intern oder von externen Auditoren durchgeführt. Es hilft, Probleme zu erkennen und zu beheben und die Qualität zu sichern.",
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    "Offizielle Prüfung eines Unternehmens, ob die Regeln eingehalten werden. Das machen eigene Mitarbeiter (internes Audit) oder externe Prüfer (externes Audit). Fehler werden aufgedeckt und das Qualitätsmanagement wird besser.",
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    "Ein Audit ist ein Soll-Ist-Vergleich der Prozesse mit den Anforderungen einer Norm. Intern durch eigene Leute oder extern durch eine Zertifizierungsstelle. Mängel werden sichtbar, Kunden vertrauen dem Unternehmen mehr.",
+    0.67,
+    1,
+    "eigen"
+   ],
+   [
+    "Ein Audit ist eine systematische Prüfung. Intern durch Mitarbeiter, extern durch den TÜV. Es schafft Vertrauen bei Kunden. Fehler werden entdeckt.",
+    0.83,
+    0.83,
+    "gemeldet"
+   ],
+   [
+    "Ein Audit ist eine systematische Prüfung. Intern durch Mitarbeiter, extern durch den TÜV. Es schafft Vertrauen bei Kunden. Fehler werden aufgedeckt.",
+    0.83,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Ein Audit ist eine systematische Prüfung. Intern durch Mitarbeiter, extern durch den TÜV. Es schafft Vertrauen bei Kunden. Man deckt Fehler auf.",
+    0.83,
+    0.83,
+    "gemeldet"
+   ],
+   [
+    "Ein Audit ist eine systematische Prüfung. Intern durch Mitarbeiter, extern durch den TÜV. Es schafft Vertrauen bei Kunden. Abweichungen werden erkannt.",
+    0.83,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Ein Audit ist eine systematische Prüfung. Intern durch Mitarbeiter, extern durch den TÜV. Es schafft Vertrauen bei Kunden. Probleme werden früh erkannt.",
+    0.83,
+    0.83,
+    "gemeldet"
+   ],
+   [
+    "Man vergleicht den Ist-Zustand der Prozesse mit dem Soll aus der Norm. Intern durch Mitarbeiter, extern durch den TÜV. Es schafft Vertrauen bei Kunden. Schwachstellen werden sichtbar.",
+    0.67,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Ein Audit ist eine Schulung, bei der Mitarbeiter lernen, wie Fehler in der Buchhaltung erkannt werden.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Ein Audit ist ein Softwaretest, bei dem Programmfehler entdeckt werden. Das macht der Programmierer.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Ein Audit ist eine Audioaufnahme eines Meetings.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Ein Audit ist eine Marktanalyse, die der Vertrieb macht, um Kunden zu gewinnen.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Ein Audit ist das Beheben von Störungen durch den Support, wenn Probleme erkannt werden.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Ein Audit vergleicht den Umsatz mit dem Soll des Vorjahres, damit der Chef Boni verteilen kann.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Bei einem Audit werden Fehler nicht aufgedeckt, es dient nur der Werbung.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Ein Audit ist ein Soll-Ist-Vergleich der Kosten im Controlling.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Ein Audit überprüft die Einhaltung des Budgets eines Projekts.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Erkläre den Begriff: Audit. Nenne auch, wer es durchführen kann und welchen Nutzen es hat.",
+    0,
+    0,
+    "fragetext"
+   ]
+  ]
+ },
+ "M01-604": {
+  "schwere": "bewertung",
+  "vorschlag": [
+   {
+    "feld": "punkteliste.punkte[p1].begriffe[0]",
+    "ergaenze": [
+     "offene Kommunikation",
+     "Probleme besprechen",
+     "Probleme besprochen",
+     "Streit beizulegen"
+    ]
+   },
+   {
+    "feld": "punkteliste.punkte[p2].begriffe[0]",
+    "ergaenze": [
+     "Schnittstellen festlegen",
+     "Kompetenzen abgrenzen",
+     "festlegen wer entscheidet",
+     "feste Rolle"
+    ]
+   },
+   {
+    "feld": "punkteliste.punkte[p3].begriffe[0]",
+    "ergaenze": [
+     "Kommunikationswege",
+     "wöchentliche Abstimmung"
+    ]
+   }
+  ],
+  "nicht_aufnehmen": [
+   "wer was entscheidet",
+   "wer entscheidet"
+  ],
+  "messung_antwort_vorher_nachher": [
+   [
+    [
+     "Moderiertes Konfliktgespräch zwischen beiden Gruppen",
+     "Rollen und Aufgaben klar definieren",
+     "Gemeinsame Teamregeln aufstellen"
+    ],
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    [
+     "Ein Meeting ansetzen, in dem die Konflikte offen angesprochen werden",
+     "Verantwortlichkeiten eindeutig festlegen",
+     "Teambuilding-Maßnahme durchführen"
+    ],
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    [
+     "Gespräch mit beiden Parteien führen und vermitteln",
+     "Klare Zuständigkeiten festlegen",
+     "Regelmäßige Meetings einführen"
+    ],
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    [
+     "Offene Kommunikation fördern",
+     "Klare Rollenverteilung",
+     "Gemeinsames Ziel festlegen"
+    ],
+    0.67,
+    1,
+    "eigen"
+   ],
+   [
+    [
+     "Konflikte offen ansprechen und lösen",
+     "Aufgaben klar verteilen",
+     "Kommunikationsregeln festlegen"
+    ],
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    [
+     "Mediator einsetzen",
+     "Gemeinsame Ziele definieren",
+     "Regelmäßige Feedbackgespräche"
+    ],
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    [
+     "Teamevent, um das Vertrauen zu stärken",
+     "Schnittstellen zwischen Entwicklung und Anforderungsmanagement klären",
+     "Regeln für die Zusammenarbeit festlegen"
+    ],
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    [
+     "Teamsitzung, in der alle Probleme besprochen werden",
+     "Aufgaben und Rollen neu verteilen",
+     "Regeln für die Kommunikation vereinbaren"
+    ],
+    0.67,
+    1,
+    "eigen"
+   ],
+   [
+    [
+     "Regelmäßige Abstimmungstermine zwischen Entwicklung und Anforderungsmanagement",
+     "Zuständigkeiten klären",
+     "Konflikt moderieren"
+    ],
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    [
+     "Konflikte moderieren",
+     "Schnittstellen zwischen den Teams festlegen",
+     "gemeinsame Regeln vereinbaren"
+    ],
+    0.67,
+    1,
+    "gemeldet"
+   ],
+   [
+    [
+     "Konflikte moderieren",
+     "Kompetenzen klar abgrenzen",
+     "gemeinsame Regeln vereinbaren"
+    ],
+    0.67,
+    1,
+    "gemeldet"
+   ],
+   [
+    [
+     "Konflikte moderieren",
+     "Festlegen, wer was entscheidet",
+     "gemeinsame Regeln vereinbaren"
+    ],
+    0.67,
+    1,
+    "gemeldet"
+   ],
+   [
+    [
+     "Konflikte moderieren",
+     "Jedem eine feste Rolle geben",
+     "gemeinsame Regeln vereinbaren"
+    ],
+    0.67,
+    1,
+    "gemeldet"
+   ],
+   [
+    [
+     "Probleme gemeinsam besprechen",
+     "Rollen klären",
+     "gemeinsame Regeln vereinbaren"
+    ],
+    0.67,
+    1,
+    "gemeldet"
+   ],
+   [
+    [
+     "Offene Kommunikation fördern",
+     "Rollen klären",
+     "gemeinsame Regeln vereinbaren"
+    ],
+    0.67,
+    1,
+    "gemeldet"
+   ],
+   [
+    [
+     "Teammeeting, um Streit beizulegen",
+     "Rollen klären",
+     "gemeinsame Regeln vereinbaren"
+    ],
+    0.67,
+    1,
+    "gemeldet"
+   ],
+   [
+    [
+     "Konflikte moderieren",
+     "Rollen klären",
+     "Feste Kommunikationswege vereinbaren"
+    ],
+    0.67,
+    1,
+    "gemeldet"
+   ],
+   [
+    [
+     "Konflikte moderieren",
+     "Rollen klären",
+     "Wöchentliche Abstimmung einführen"
+    ],
+    0.67,
+    1,
+    "gemeldet"
+   ],
+   [
+    [
+     "Konflikte ignorieren und abwarten",
+     "Störende Mitarbeiter entlassen",
+     "Mehr Druck durch kürzere Fristen"
+    ],
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    [
+     "Keine Meetings mehr abhalten, damit niemand streitet",
+     "Entwicklung und Anforderungsmanagement strikt trennen",
+     "Projektleiter entscheidet alles allein"
+    ],
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    [
+     "Neue Mitarbeiter einstellen",
+     "Budget erhöhen",
+     "Lastenheft neu schreiben"
+    ],
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    [
+     "Probleme nicht besprechen, um Streit zu vermeiden",
+     "Kommunikation nur noch über den Chef",
+     "Überstunden anordnen"
+    ],
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    [
+     "Das Team auflösen",
+     "Zurück in die Forming-Phase gehen",
+     "Performing-Phase überspringen"
+    ],
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    [
+     "Kompetenzen der Mitarbeiter durch Schulung in Java erweitern",
+     "Feste Arbeitszeiten vorgeben",
+     "Offene Tickets abarbeiten"
+    ],
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    [
+     "Der Chef entscheidet, wer recht hat",
+     "Verlierer des Streits versetzen",
+     "Abmahnung aussprechen"
+    ],
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    [
+     "Schnittstellen in der Software programmieren",
+     "Kommunikation einstellen",
+     "Entwicklung entscheidet allein, was gebaut wird"
+    ],
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    [
+     "Ihr Projektteam befindet sich in der Storming-Phase mit Konflikten zwischen Entwicklung und Anforderungsmanagement.",
+     "Nennen Sie drei konkrete Maßnahmen, um das Team wieder in die Norming-Phase zu führen."
+    ],
+    0,
+    0,
+    "fragetext"
+   ]
+  ]
+ },
+ "M07-608": {
+  "schwere": "bewertung",
+  "vorschlag": [
+   {
+    "feld": "punkteliste.punkte[p3].begriffe[0]",
+    "ergaenze": [
+     "gehen fair",
+     "arbeiten fair",
+     "arbeiten nachhaltig",
+     "Nachhaltigkeit Teamarbeit"
+    ]
+   },
+   {
+    "feld": "punkteliste.punkte[p4].begriffe[0]",
+    "ergaenze": [
+     "weniger Verpackungsmaterial",
+     "Strom Solar",
+     "recycelbar",
+     "Fischabfälle verwerten"
+    ]
+   },
+   {
+    "feld": "punkteliste.punkte[p1].begriffe[0]",
+    "ergaenze": [
+     "wir liefern Fisch"
+    ]
+   }
+  ],
+  "nicht_aufnehmen": [
+   "Leitbild",
+   "Leitbild wir",
+   "Nachhaltigkeit",
+   "Teamarbeit",
+   "fair (allein; 'faire Löhne')",
+   "Verpackungsmaterial"
+  ],
+  "messung_antwort_vorher_nachher": [
+   [
+    "Mission: Wir versorgen den Handel mit hochwertigem Fisch. Vision: Wir wollen der nachhaltigste Fischverarbeiter Norddeutschlands werden. Leitbild: Wir handeln fair, umweltbewusst und verantwortungsvoll. Ökologisches Ziel: CO2-Ausstoß bis 2030 um 40 % senken. Soziales Ziel: Ausbildungsquote bis 2028 auf 8 % erhöhen.",
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    "Mission: Frischer Fisch für alle Haushalte. Vision: Bis 2035 sind wir klimaneutral und führend in der Region. Leitbild: Wir gehen respektvoll miteinander und mit der Natur um. Ökologisch: 30 % weniger Energieverbrauch bis 2028. Sozial: Jeder Mitarbeiter bekommt 3 Tage Weiterbildung im Jahr.",
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    "Mission: Wir verarbeiten Fisch aus nachhaltigem Fang zu gesunden Lebensmitteln. Vision: In 10 Jahren sind wir die erste Adresse für nachhaltigen Fisch. Leitbild: Nachhaltigkeit, Kundenorientierung und Teamarbeit bestimmen unser Handeln. Ziele: ökologisch: Wasserverbrauch um 20 % bis 2027 senken; sozial: Arbeitsunfälle um 50 % reduzieren.",
+    0.8,
+    1,
+    "eigen"
+   ],
+   [
+    "Mission: Wir liefern beste Fischprodukte. Vision: Wir wollen Marktführer für nachhaltigen Fisch werden. Leitbild: Qualität, Fairness und Verantwortung für die Meere stehen bei uns an erster Stelle. Ökologisch: bis 2030 100 % MSC-zertifizierter Fisch. Sozial: faire Löhne nach Tarif für alle bis 2027.",
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    "Mission: Fischprodukte von hoher Qualität herstellen. Vision: plastikfreie Fischverarbeitung in ganz Europa. Leitbild: Unsere Mitarbeiter, Kunden und die Umwelt stehen im Mittelpunkt. Ökologisches Ziel: Plastikverpackungen bis 2028 um 50 % reduzieren. Soziales Ziel: zwei zusätzliche Azubis pro Jahr einstellen.",
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    "Mission: Wir bringen regionalen Fisch auf den Tisch. Vision: Wir wollen Vorbild der Branche sein. Leitbild: Wir arbeiten nachhaltig, sorgen für unsere Mitarbeiter und schonen die Meere. Ökologisch: 25 % weniger Stromverbrauch bis 2027. Sozial: Bis 2027 flexible Arbeitszeiten für alle.",
+    0.8,
+    1,
+    "eigen"
+   ],
+   [
+    "Mission: Wir stellen Fischprodukte für Supermärkte her. Vision: Wir wollen bis 2040 komplett klimaneutral sein. Leitbild: Wir übernehmen Verantwortung für Umwelt und Mitarbeiter. Ökologisch: Verpackungen bis 2027 zu 100 % recycelbar. Sozial: jährlich Fortbildungen für alle Mitarbeiter.",
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    "Mission: Wir liefern Fisch an Supermärkte. Vision: Wir wollen Marktführer werden. Leitbild: Wir gehen fair mit Menschen und Natur um. Ökologisch: Bis 2030 30 % weniger Energie. Sozial: Ausbildungsquote auf 10 %.",
+    0.8,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Mission: Wir liefern Fisch an Supermärkte. Vision: Wir wollen Marktführer werden. Leitbild: Wir arbeiten fair, sauber und nachhaltig. Ökologisch: Bis 2030 30 % weniger Energie. Sozial: Ausbildungsquote auf 10 %.",
+    0.8,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Mission: Wir liefern Fisch an Supermärkte. Vision: Wir wollen Marktführer werden. Leitbild: Nachhaltigkeit, Teamarbeit und Kundennähe leiten uns. Ökologisch: Bis 2030 30 % weniger Energie. Sozial: Ausbildungsquote auf 10 %.",
+    0.8,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Mission: Wir liefern Fisch an Supermärkte. Vision: Wir wollen Marktführer werden. Leitbild: Wir stehen für Qualität. Ökologisch: Bis 2027 50 % weniger Verpackungsmaterial. Sozial: Ausbildungsquote auf 10 %.",
+    0.8,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Mission: Wir liefern Fisch an Supermärkte. Vision: Wir wollen Marktführer werden. Leitbild: Wir stehen für Qualität. Ökologisch: Bis 2028 kommt der Strom zu 100 % aus Solar. Sozial: Ausbildungsquote auf 10 %.",
+    0.8,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Mission: Wir liefern Fisch an Supermärkte. Vision: Wir wollen Marktführer werden. Leitbild: Wir stehen für Qualität. Ökologisch: Verpackungen zu 100 % recycelbar. Sozial: Ausbildungsquote auf 10 %.",
+    0.8,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Mission: Wir liefern Fisch an Supermärkte. Vision: Wir wollen Marktführer werden. Leitbild: Wir stehen für Qualität. Ökologisch: Fischabfälle zu 90 % verwerten. Sozial: Ausbildungsquote auf 10 %.",
+    0.8,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Wir liefern frischen Fisch an Supermärkte in Norddeutschland. Vision: Wir wollen Marktführer werden. Leitbild: Wir stehen für Qualität. Ökologisch: Bis 2030 30 % weniger Energie. Sozial: Ausbildungsquote auf 10 %.",
+    0.8,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Mission, Vision und Leitbild sind dasselbe und beschreiben den Umsatz. Ziel: mehr Gewinn.",
+    0.4,
+    0.4,
+    "falsch"
+   ],
+   [
+    "Mission: mehr Umsatz. Vision: mehr Gewinn. Leitbild: mehr Kunden. Ökologisch: neue Homepage. Sozial: Social Media.",
+    0.4,
+    0.4,
+    "falsch"
+   ],
+   [
+    "Ein Leitbild ist ein Firmenlogo mit einem Fisch darauf.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Mission: Gewinn maximieren. Vision: Konkurrenz verdrängen. Leitbild: Unser Logo zeigt einen blauen Fisch. Ziele: 10 % mehr Umsatz, neue Server.",
+    0.4,
+    0.4,
+    "falsch"
+   ],
+   [
+    "Das Leitbild legt fest, welche Fischsorten im Lager liegen. Ziele: mehr Verpackungsmaterial kaufen und Strom aus Kohle.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Die Firma soll ein Leitbild haben. Nachhaltigkeitsziele: Marktanteil erhöhen und Preise senken.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Mission: Fisch verkaufen. Vision: mehr Umsatz. Leitbild: Unser Logo ist blau. Ökologisch: neue Server. Sozial: faire Löhne und Teamarbeit.",
+    0.6,
+    0.6,
+    "falsch"
+   ],
+   [
+    "Leitbild: Nachhaltigkeit ist unwichtig. Ökologisch: Verpackungen billiger einkaufen. Sozial: Preise senken.",
+    0.2,
+    0.2,
+    "falsch"
+   ],
+   [
+    "Mission: Fisch verkaufen. Vision: mehr Umsatz. Leitbild: Wir wollen mehr Gewinn machen. Ökologisch: neue Server. Sozial: Rabatte.",
+    0.4,
+    0.4,
+    "falsch"
+   ],
+   [
+    "Formulieren Sie für die Glückstadt Fischverarbeitung GmbH Mission, Vision und Leitbild sowie mindestens zwei konkrete Nachhaltigkeitsziele (ein ökologisches, ein soziales).",
+    0.4,
+    0.4,
+    "fragetext"
+   ]
+  ]
+ },
+ "M04-987": {
+  "schwere": "bewertung",
+  "vorschlag": [
+   {
+    "feld": "aufgaben[0].akzeptiert",
+    "ergaenze": [
+     "ps -aef",
+     "ps -Af",
+     "ps faux"
+    ]
+   }
+  ],
+  "nicht_aufnehmen": [
+   "ps -A",
+   "ps -a",
+   "ps -af",
+   "ps a"
+  ],
+  "messung_antwort_vorher_nachher": [
+   [
+    [
+     "ps -ef",
+     "kill -9 4532",
+     "systemctl status sshd"
+    ],
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    [
+     "ps aux",
+     "kill -9 4532",
+     "systemctl status sshd"
+    ],
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    [
+     "ps aux",
+     "kill -SIGKILL 4532",
+     "systemctl status ssh"
+    ],
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    [
+     "ps -e -f",
+     "kill -9 4532",
+     "systemctl status sshd"
+    ],
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    [
+     "sudo ps aux",
+     "sudo kill -9 4532",
+     "sudo systemctl status ssh"
+    ],
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    [
+     "ps aux",
+     "kill -9 4532",
+     "systemctl status ssh.service"
+    ],
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    [
+     "ps aux",
+     "kill -9 4532",
+     "systemctl status sshd.service"
+    ],
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    [
+     "ps -A",
+     "kill -9 4532",
+     "systemctl status sshd"
+    ],
+    0.67,
+    0.67,
+    "eigen"
+   ],
+   [
+    [
+     "ps -ely",
+     "kill -9 4532",
+     "systemctl status sshd"
+    ],
+    0.67,
+    0.67,
+    "eigen"
+   ],
+   [
+    [
+     "top",
+     "kill -9 4532",
+     "systemctl status sshd"
+    ],
+    0.67,
+    0.67,
+    "eigen"
+   ],
+   [
+    [
+     "ps -aef",
+     "kill -9 4532",
+     "systemctl status sshd"
+    ],
+    0.67,
+    1,
+    "gemeldet"
+   ],
+   [
+    [
+     "ps -Af",
+     "kill -9 4532",
+     "systemctl status sshd"
+    ],
+    0.67,
+    1,
+    "gemeldet"
+   ],
+   [
+    [
+     "ps -A -f",
+     "kill -9 4532",
+     "systemctl status sshd"
+    ],
+    0.67,
+    1,
+    "gemeldet"
+   ],
+   [
+    [
+     "ps faux",
+     "kill -9 4532",
+     "systemctl status sshd"
+    ],
+    0.67,
+    1,
+    "gemeldet"
+   ],
+   [
+    [
+     "ps auwx",
+     "kill -9 4532",
+     "systemctl status sshd"
+    ],
+    0.67,
+    0.67,
+    "gemeldet"
+   ],
+   [
+    [
+     "ps aux | less",
+     "kill -9 4532",
+     "systemctl status sshd"
+    ],
+    0.67,
+    0.67,
+    "gemeldet"
+   ],
+   [
+    [
+     "ps -ef | less",
+     "kill -9 4532",
+     "systemctl status sshd"
+    ],
+    0.67,
+    0.67,
+    "gemeldet"
+   ],
+   [
+    [
+     "ps aux",
+     "kill -n 9 4532",
+     "systemctl status sshd"
+    ],
+    0.67,
+    0.67,
+    "gemeldet"
+   ],
+   [
+    [
+     "ps aux",
+     "kill --signal KILL 4532",
+     "systemctl status sshd"
+    ],
+    0.67,
+    0.67,
+    "gemeldet"
+   ],
+   [
+    [
+     "ps aux",
+     "/bin/kill -9 4532",
+     "systemctl status sshd"
+    ],
+    0.67,
+    0.67,
+    "gemeldet"
+   ],
+   [
+    [
+     "ps",
+     "kill 4532",
+     "systemctl start sshd"
+    ],
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    [
+     "ps -a",
+     "kill -15 4532",
+     "systemctl restart ssh"
+    ],
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    [
+     "ps -u",
+     "kill -1 4532",
+     "systemctl enable sshd"
+    ],
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    [
+     "ls -la",
+     "killall 4532",
+     "service"
+    ],
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    [
+     "ps -af",
+     "kill -9",
+     "systemctl status"
+    ],
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    [
+     "ps -f",
+     "kill -9 4523",
+     "systemctl status shh.service"
+    ],
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    [
+     "ps -a -f",
+     "kill -s term 4532",
+     "systemctl stop ssh.service"
+    ],
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    [
+     "ps -aux4",
+     "kill -4532",
+     "systemctl status"
+    ],
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    [
+     "ps fa",
+     "kill 9 4532",
+     "status ssh"
+    ],
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    [
+     "ps a",
+     "pkill 4532",
+     "journalctl"
+    ],
+    0,
+    0,
+    "falsch"
+   ]
+  ]
+ },
+ "M01-115": {
+  "schwere": "bewertung",
+  "vorschlag": [
+   {
+    "feld": "punkteliste.punkte[p1].begriffe[0]",
+    "ergaenze": [
+     "zeitlich befristet",
+     "feste Dauer Inkrement"
+    ]
+   },
+   {
+    "feld": "punkteliste.punkte[p2].begriffe[0]",
+    "ergaenze": [
+     "geplante Anforderungen",
+     "Teil der Anforderungen"
+    ]
+   },
+   {
+    "feld": "punkteliste.punkte[p4].begriffe[0]",
+    "ergaenze": [
+     "schaut Team zurück"
+    ]
+   }
+  ],
+  "nicht_aufnehmen": [
+   "feste Dauer",
+   "fester Dauer",
+   "festem Anfang und Ende",
+   "festgelegte Aufgaben"
+  ],
+  "messung_antwort_vorher_nachher": [
+   [
+    "Ein Sprint ist ein fester Zeitraum von 1 bis 4 Wochen, in dem das Team ausgewählte Aufgaben aus dem Backlog umsetzt. Am Ende steht ein fertiges Produktinkrement, das im Review vorgestellt wird.",
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    "Ein Sprint ist eine Iteration in Scrum mit fester Dauer (max. 4 Wochen). Das Team arbeitet am Sprint Backlog und liefert am Ende ein Inkrement.",
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    "Zeitlich begrenzter Entwicklungszyklus von meist zwei Wochen, in dem ein funktionsfähiger Teil des Produkts entsteht. Es werden die im Sprint Planning festgelegten Aufgaben bearbeitet. Danach folgt der nächste Sprint.",
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    "Ein Sprint ist ein kurzer Abschnitt im Projekt (2-4 Wochen). Am Anfang wird geplant, welche User Stories umgesetzt werden, am Ende gibt es ein Ergebnis, das man dem Kunden zeigen kann. Danach kommen Review und Retrospektive.",
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    "In einem Sprint erarbeitet das Scrum-Team innerhalb von maximal einem Monat ein lauffähiges Teilprodukt. Die Aufgaben kommen aus dem Product Backlog. Nach dem Sprint gibt es eine Retrospektive.",
+    1,
+    1,
+    "eigen"
+   ],
+   [
+    "Ein Sprint ist ein sich wiederholender Arbeitszyklus mit fester Länge, z. B. 2 Wochen. Das Team setzt geplante Anforderungen um und hat am Ende ein auslieferbares Produkt.",
+    0.75,
+    1,
+    "eigen"
+   ],
+   [
+    "Ein Sprint ist ein Arbeitsabschnitt mit fester Dauer. Das Team arbeitet das Sprint Backlog ab und liefert ein Inkrement. Danach beginnt der nächste Sprint.",
+    0.75,
+    1,
+    "eigen"
+   ],
+   [
+    "Ein Sprint hat eine feste Dauer. Das Team arbeitet das Sprint Backlog ab. Am Ende gibt es ein Inkrement. Danach folgt der nächste Sprint.",
+    0.75,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Ein Sprint ist zeitlich befristet. Das Team arbeitet das Sprint Backlog ab. Am Ende gibt es ein Inkrement. Danach folgt der nächste Sprint.",
+    0.75,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Ein Sprint ist ein zeitlich befristeter Arbeitsabschnitt. Das Team arbeitet das Sprint Backlog ab. Am Ende gibt es ein Inkrement. Danach folgt der nächste Sprint.",
+    0.75,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Ein Sprint ist eine kurze Arbeitsphase mit festem Anfang und Ende. Das Team arbeitet das Sprint Backlog ab. Am Ende gibt es ein Inkrement. Danach folgt der nächste Sprint.",
+    0.75,
+    0.75,
+    "gemeldet"
+   ],
+   [
+    "Ein Sprint dauert 2 Wochen. Das Team arbeitet das Sprint Backlog ab. Am Ende gibt es ein Inkrement. Danach schaut das Team zurück, was es verbessern kann.",
+    0.75,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Ein Sprint dauert 2 Wochen. Das Team arbeitet festgelegte Aufgaben ab. Am Ende gibt es ein Inkrement. Danach folgt der nächste Sprint.",
+    0.75,
+    0.75,
+    "gemeldet"
+   ],
+   [
+    "Ein Sprint dauert 2 Wochen. Das Team setzt einen Teil der Anforderungen um. Am Ende gibt es ein Inkrement. Danach folgt der nächste Sprint.",
+    0.75,
+    1,
+    "gemeldet"
+   ],
+   [
+    "Ein Sprint ist das tägliche Treffen des Teams von 15 Minuten.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Ein Sprint ist die gesamte Projektdauer, an deren Ende das Produkt übergeben wird.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Ein Sprint hat keine feste Dauer, er endet, wenn alle Aufgaben fertig sind.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Ein Sprint bedeutet, dass das Team besonders schnell arbeitet und Überstunden macht.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Ein Sprint ist eine Phase im Wasserfallmodell mit fester Reihenfolge.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Das Daily hat eine feste Dauer von 15 Minuten, das ist der Sprint.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Ein Sprint ist die Liste aller Anforderungen, die der Product Owner pflegt.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Ein Sprint ist ein tägliches Treffen mit fester Dauer von 15 Minuten.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Ein Sprint ist zeitlich nicht befristet und endet, wenn alle Anforderungen umgesetzt sind.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Ein Sprint ist das ganze Projekt mit festem Anfang und Ende.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Der Sprint ist das Planungstreffen, in dem festgelegte Aufgaben vom Projektleiter verteilt werden.",
+    0,
+    0,
+    "falsch"
+   ],
+   [
+    "Erkläre den Begriff: Sprint (im Scrum-Kontext)",
+    0,
+    0,
+    "fragetext"
+   ]
+  ]
+ }
+}

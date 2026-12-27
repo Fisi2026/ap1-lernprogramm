@@ -167,15 +167,21 @@ export function bereite(e: readonly Eintrag[]): Vorbereitet[] {
   return e.map((x) => ({ e: x, titel: form(x.titel), text: form(x.text) }));
 }
 
+/** Steht das Muster im Text oder in der eigenen Notiz? */
+function imText(text: Form, zusatz: Form | null, m: string): boolean {
+  return steht(text, m) || (zusatz !== null && steht(zusatz, m));
+}
+
 /** Rang eines Worts: erstes Wort im Titel, ganzes Wort im Titel, Wortanfang im Titel, irgendwo im Titel, Wortanfang im Text, irgendwo; 0 = fehlt. */
 function rang(titel: Form, text: Form, zusatz: Form | null, wort: string): number {
   const m = muster(wort);
   if (titel.eng.startsWith(` ${wort} `) || titel.weit.startsWith(` ${wort} `)) return 20;   // „IP – …“ vor „… IP …“
   if (steht(titel, ` ${wort} `)) return 16;
+  if (wort.length === 1) return imText(text, zusatz, m) ? 2 : 0;   // N9: nie am Wortanfang („c“ in „Cloud“)
   if (steht(titel, ` ${wort}`)) return 9;
   if (steht(titel, m)) return 6;
-  if (steht(text, ` ${wort}`) || (zusatz && steht(zusatz, ` ${wort}`))) return 2;
-  return steht(text, m) || (zusatz && steht(zusatz, m)) ? 1 : 0;
+  if (imText(text, zusatz, ` ${wort}`)) return 2;
+  return imText(text, zusatz, m) ? 1 : 0;
 }
 
 /** Treffer, bester zuerst; bei Gleichstand in der Reihenfolge des Bestands. Unter zwei Zeichen wird nicht gesucht.

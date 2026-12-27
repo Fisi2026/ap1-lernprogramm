@@ -106,6 +106,12 @@ const NUR_KERN = [
   "dropdown.frage:\"x\" | frage (Dropdown-Lücken)", "dropdown.luecken:liste | frage (Dropdown-Lücken)",
   "dropdown.luecken:liste | luecken", "fehlersuche.zeilen:liste | fehlerZeile", "hotspot.zonen:liste | zonen",
   "kalkulation.kopf:liste | zeilen", "kalkulation.zeilen:liste | min. eine Lösungszelle",
+  /* S3 (25.12.2026): ob eine Folgeformel zur Tabelle passt, prueft nur der Kern. */
+  "kalkulation.zeilen:liste | folgeformeln (zNsN: Formel ergibt -N, nicht N,N)", "kalkulation.zeilen:liste | folgeformeln (zNsN: keine Lösungszelle)",
+  /* I9, I10 (26.12.2026): dieselbe Regel an weiteren Fragen, andere Zahlenformen in der Meldung. */
+  "kalkulation.zeilen:liste | folgeformeln (zNsN: Formel ergibt N, nicht N)", "kalkulation.zeilen:liste | folgeformeln (zNsN: Formel ergibt N, nicht N,N)",
+  "kalkulation.zeilen:liste | folgeformeln (zNsN: Formel: unbekannte Variable ", "trace.zeilen:liste | folgeformeln (zNsN: Formel ergibt N, nicht N.N)",
+  "trace.zeilen:liste | folgeformeln (zNsN: Formel ergibt N, nicht N)", "trace.zeilen:liste | folgeformeln (zNsN: keine Lösungszelle)",
   "kalkulation.zeilen:liste | zeilen", "kreuztabelle.loesung:liste | loesung (Matrix zeilen×spalten, bool)",
   "kreuztabelle.spalten:liste | loesung (Matrix zeilen×spalten, bool)",
   "kreuztabelle.zeilen:liste | loesung (Matrix zeilen×spalten, bool)", "lueckentext.frage:\"x\" | frage (Lücken)",
@@ -147,6 +153,7 @@ const NUR_KERN = [
   "felder.zeilen:liste | zeilen (je Zeile so viele Zellen wie Spalten)",
   "erklaeren.punkteliste:objekt | punkteliste.nennungen (ganze Zahl ab N, hoechstens die Zahl der Kernpunkte)",  /* Runde 426 */
   "freitext.punkteliste:objekt | punkteliste.nennungen (ganze Zahl ab N, hoechstens die Zahl der Kernpunkte)",
+  "erklaeren.punkteliste:objekt | punkteliste.paar (Text, mindestens zwei Teile, nur mit nennungen)",  /* I12 */
   "gantt.abfrage:objekt | gewichte.abhaengigkeit (> N, Vielfaches von N,N, genau wenn abgefragt)",
   "gantt.gewichte:objekt | gewichte.abhaengigkeit (> N, Vielfaches von N,N, genau wenn abgefragt)",
   "gantt.gewichte:objekt | gewichte.balken (> N, Vielfaches von N,N, genau wenn abgefragt)",

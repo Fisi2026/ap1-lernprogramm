@@ -42,15 +42,16 @@ const IDS = FRAGEN.map((f) => f.id);
 /* E60 „je Fall“ (K2, 14.10.2026, BUILD_LOG 183): drei AP2-Themen der Klausurvorbereitung sind NEU in THEMA_GEBIET/
    THEMA_RELEVANZ (tabellen.gleichheit.test.ts, NEU_K2) – die alte App kennt sie nicht (Gebiet undefined, Gewicht Standard).
    Ihre Fragen werden darum nicht mit der alten App verglichen, sondern auf die neue Regel geprueft (Gebiet B2). */
-const K2_THEMEN = new Set(["M06:RAID-Systeme", "M06:IDS/IPS", "M03:Netzwerktopologien", "M04:Netzwerktopologien"]);
+const K2_THEMEN = new Set(["M06:RAID-Systeme", "M06:IDS/IPS", "M03:Netzwerktopologien", "M04:Netzwerktopologien", "M04:SQL & Normalformen"]);
 const istK2 = (f: { modul?: unknown; thema?: unknown }) => K2_THEMEN.has(String(f.modul) + ":" + String(f.thema));
 /* Runde 426 (Nutzer-Entscheid 17.12.2026 „nach aktuellem Katalog“): M04|Subnetting ist A3 (AP1); die eingefrorene alte App
-   fuehrt es als B2. Seine Fragen werden wie K2 nicht mit der alten App verglichen, sondern auf die neue Regel geprueft. */
-const istK426 = (f: { modul?: unknown; thema?: unknown }) => String(f.modul) + ":" + String(f.thema) === "M04:Subnetting";
+   fuehrt es als B2. I13 (Nutzer-Entscheid 26.12.2026): ebenso das ER-Modell, alt B1. Ihre Fragen werden wie K2 nicht mit der alten App verglichen, sondern auf die neue Regel geprueft. */
+const istK426 = (f: { modul?: unknown; thema?: unknown }) => ["M04:Subnetting", "M04:ER-Modell & Datenbanken"].includes(String(f.modul) + ":" + String(f.thema));
 const THEMEN = [...new Set(FRAGEN.filter((f) => !istK2(f) && !istK426(f)).map((f) => f.modul + ":" + f.thema))];
 
 it("die Exportmenge ist genau die gepruefte Liste", () => {
-  expect(Object.keys(lernen).sort()).toEqual([...LERNEN].sort());
+  /* S4 (25.12.2026): `themaZaehler` ist neu, die alte App kennt es nicht; geprueft in `s4.zaehlung.test.ts`. */
+  expect(Object.keys(lernen).sort()).toEqual([...LERNEN, "themaZaehler"].sort());
   expect(Object.keys(zufall).sort()).toEqual([...ZUFALL].sort());
   expect(IDS.length).toBeGreaterThan(1000);
 });
@@ -144,10 +145,10 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
       { adaptivAktiv: true, themaStat: () => null }, { letzteThemen: FRAGEN.slice(0, 50).map((f) => f.thema) }];
     const k2 = FRAGEN.filter(istK2);
     expect(k2.length).toBeGreaterThanOrEqual(48);
-    for (const f of k2) { expect(K.gebietFuer!(f), f.id).toBe("B2"); expect(L.gebietFuer!(f), f.id).toBeUndefined(); }
+    for (const f of k2) { expect(K.gebietFuer!(f), f.id).toBe(f.thema === "SQL & Normalformen" ? "B1" : "B2"); expect(L.gebietFuer!(f), f.id).toBeUndefined(); }
     const k426 = FRAGEN.filter(istK426);
     expect(k426.length).toBeGreaterThan(0);
-    for (const f of k426) { expect(K.gebietFuer!(f), f.id).toBe("A3"); expect(L.gebietFuer!(f), f.id).toBe("B2"); }
+    for (const f of k426) { expect(K.gebietFuer!(f), f.id).toBe("A3"); expect(L.gebietFuer!(f), f.id).toBe(f.thema === "Subnetting" ? "B2" : "B1"); }
     for (const f of FRAGEN.filter((x) => !istK2(x) && !istK426(x))) {
       expect(K.gebietFuer!(f), f.id).toBe(L.gebietFuer!(f));
       /* A27 (E084, E60): bewertete Fragen wiegen mit max(ap1, ap2) statt THEMA_RELEVANZ – nur wo relevanzAn;
@@ -166,6 +167,9 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
   it("Statistik: ampelFuer, themaKeyTeile, statProGebiet, bereitschaft", () => {
     for (const v of [null, undefined, -1, 0, 59, 60, 61, 80, 81, 100, NaN]) expect(K.ampelFuer!(v), String(v)).toBe(L.ampelFuer!(v));
     for (const k of ["T:M01:Thema", "T:M03:a:b:c", "x", "", "T:"]) expect(K.themaKeyTeile!(k)).toEqual(L.themaKeyTeile!(k));
+    const ALT_RELEVANZ = (L as unknown as { THEMA_RELEVANZ: Record<string, number> }).THEMA_RELEVANZ;
+    const N6_THEMEN = ["M01:KI im Störungsmanagement", "M04:UML & Schreibtischtest"];
+    expect(N6_THEMEN.every((t) => THEMEN.includes(t))).toBe(true);
     for (let s = 1; s <= 200; s++) {
       const r = seed(s);
       const stat: Record<string, unknown> = {};
@@ -173,7 +177,11 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
       stat["T:M09:Wertschöpfung"] = { richtig: 1, gesamt: 2 }; stat["T:MXX:unbekannt"] = { richtig: 1, gesamt: 1 }; stat["M:M01"] = { richtig: 1, gesamt: 1 };
       if (s % 5 === 0) stat["T:M01:leer"] = null;
       expect(K.statProGebiet!(stat), "stat " + s).toEqual(L.statProGebiet!(stat));
-      expect(K.bereitschaft!(stat), "ber " + s).toEqual(L.bereitschaft!(stat));
+      /* N6 (Nutzer-Entscheid 26.12.2026): zwei Themen wiegen mehr als in der alten App. Mit deren Gewichten bleibt die Rechnung gleich,
+         mit den eigenen auch, sobald die beiden Themen fehlen. */
+      expect(K.bereitschaft!(stat, (_m: string, t: string) => ALT_RELEVANZ[t] || 2), "ber " + s).toEqual(L.bereitschaft!(stat));
+      for (const t of N6_THEMEN) delete stat["T:" + t];
+      expect(K.bereitschaft!(stat), "ber ohne N6 " + s).toEqual(L.bereitschaft!(stat));
     }
     expect(K.bereitschaft!(undefined)).toEqual(L.bereitschaft!(undefined));
   });

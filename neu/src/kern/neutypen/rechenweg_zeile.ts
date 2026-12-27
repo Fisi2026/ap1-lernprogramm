@@ -164,6 +164,12 @@ function zerlege(roh: string): { wert: number | null; ketten: string[][]; namen:
 
 /* BR8: „38400 Mbit = 38.400.000.000 Bit“ rechnet um, es ist keine Rechnung mit falschem Ergebnis. */
 const NUR_MENGE = new RegExp(`^\\d[\\d.]*(?:,\\d+)?\\s*(${EINHEIT})$`);
+/** I16: Datenrate in anderer Einheit („5.308.416.000 Bit/s = 5,31 Gbit/s“). „/s“ faellt weg, wenn es auf BEIDEN Seiten steht; der Vorsatz muss den Unterschied weiter erklaeren. */
+const JE_SEKUNDE = /(?<=\d\s*[kKMGT]?(?:bits?|bytes?|b))\s*\/\s*s(?:ek)?(?![A-Za-zÄÖÜäöüß])\.?/gi;
+function ohneRate(links: string, rechts: string): [string, string] {
+  const l = links.replace(JE_SEKUNDE, ""), r = rechts.replace(JE_SEKUNDE, "");
+  return l !== links && r !== rechts ? [l, r] : [links, rechts];
+}
 function umgerechnet(links: string, rechts: string): boolean {
   const a = NUR_MENGE.exec(ohneEnde(links))?.[1], b = NUR_MENGE.exec(ohneEnde(rechts))?.[1];
   const euro = (e: string) => /^(?:€|euro?)$/i.test(e);
@@ -212,8 +218,32 @@ function fortlaufend(links: number | null, rechts: number | null, term: string):
 /** Links steht dieselbe Menge in anderer Einheit oder ein benannter Anteil, keine Rechnung mit falschem Ergebnis. */
 function nurUmgerechnet(linksText: string, rechtsText: string, links: number | null, rechts: number | null): boolean {
   if (links === null || links === rechts) return false;
-  const erste = ZAHL.exec(rechtsText);
-  return umgerechnet(linksText, rechtsText) || (erste?.index === 0 && benanntOderUmgerechnet(linksText, rechtsText, links, zahl(erste[0])));
+  const [l, r] = ohneRate(linksText, rechtsText), erste = ZAHL.exec(r);
+  if (l !== linksText) return erste?.index === 0 && benanntOderUmgerechnet(l, r, links, zahl(erste[0]));   // Rate: der Vorsatz muss genau stimmen
+  return umgerechnet(l, r) || (erste?.index === 0 && benanntOderUmgerechnet(l, r, links, zahl(erste[0])));
+}
+
+/** Z2 (K2): zwei Datenraten in verschiedenen Einheiten („40 Mbit/s = 5 MB/s“) – die linke in der Einheit der rechten, sonst `null`.
+    Nur mit „/s“ auf beiden Seiten: Mengen ohne „/s“ bestaetigt der Lerner weiter selbst (Entscheid Nr. 4). */
+function rateInZiel(linksText: string, rechtsText: string, links: number | null): number | null {
+  const [l, r] = ohneRate(linksText, rechtsText);
+  if (links === null || l === linksText) return null;
+  const q = vorsatz(NUR_MENGE.exec(ohneEnde(l).trim())?.[1] ?? ""), z = vorsatz(MENGE_VORNE.exec(r.trim())?.[1] ?? "");
+  if (!q || !z || (q.stufe === z.stufe && q.basis === z.basis)) return null;
+  const bits = (b: string) => (b === "byte" ? 8 : 1);
+  return links * 1000 ** (q.stufe - z.stufe) * bits(q.basis) / bits(z.basis);
+}
+
+/** Der Wert links fuer den Vergleich; `null`, wenn dort nur richtig umgerechnet wurde (der Lerner bestaetigt). */
+function linkerWert(linksText: string, rechtsText: string, links: number | null, rechts: number | null): number | null {
+  const rate = rateInZiel(linksText, rechtsText, links);
+  if (rate === null || links === null || rechts === null) return nurUmgerechnet(linksText, rechtsText, links, rechts) ? null : links;
+  /* K3 (V1): „5.000 Mbit/s = 5 Gbit/s · 60 s = 300 Gbit“ – umgerechnet ist die Zahl direkt hinter dem „=“, nicht das Ergebnis des Terms.
+     Ergibt erst der Term die Rate („480 Mbit/s = 2,5 MB/s · 24 = 60 MB/s“), stimmt es ebenso. */
+  const passt = (ziel: number) => Math.abs(rate - ziel) <= 0.0005 * Math.abs(ziel);
+  if (passt(rechts) || passt(zahl(ZAHL.exec(rechtsText)?.[0] ?? ""))) return null;
+  /* „5,31 Gbit/s = 5,31 GB/s“: gleiche Zahl, andere Einheit. Dann gilt der umgerechnete Wert, sonst stuende dort kein Fehler. */
+  return Math.abs(rate - rechts) > Math.abs(links - rechts) ? rate : links;
 }
 
 /** Eine Gleichung aus zwei Nachbarn der Kette; `letzte` = rechts steht das Ergebnis, sonst ein Zwischenterm. */
@@ -225,7 +255,7 @@ function paarAus(linksText: string, rechtsText: string, letzte: boolean, namen: 
   const links = alsProzent(term, rechts, m ? rechtsText.slice(m.index + m[0].length) : "");
   const gerundet = m !== null && /,\d$/.test(m[0]) && Math.abs(rechts ?? 0) >= 100;
   return {
-    links: nurUmgerechnet(linksText, rechtsText, links, rechts) ? null : links,
+    links: linkerWert(linksText, rechtsText, links, rechts),
     rechts: rechts !== null && Number.isFinite(rechts) ? rechts : null,
     text: linksText,
     ...(gerundet ? { rundung: 0.05 } : {}),

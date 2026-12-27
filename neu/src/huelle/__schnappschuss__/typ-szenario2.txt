@@ -32,11 +32,7 @@ main
       radio "Das Projektende verschiebt sich nur, wenn zusätzlich ein zweiter Vorg…" [checked=false]
       radio "Das Projektende verschiebt sich um 2 Tage, weil Vorgänge auf dem krit…" [checked=false]
       radio "Das Projektende bleibt unverändert, weil der Gesamtpuffer des Vorgang…" [checked=false]
-  group "Schritt 2: Welche Maßnahme kann den zugesagten Endtermin am ehesten n…"
-    radiogroup "Schritt 2"
-      radio "Nachfolgende Vorgänge des kritischen Pfades parallelisieren oder mit …" [checked=false]
-      radio "Die Pufferzeiten der Vorgänge außerhalb des kritischen Pfades aufbrau…" [checked=false]
-      radio "Den verzögerten Vorgang nachträglich aus dem kritischen Pfad herausne…" [checked=false]
+  status
   button "Lösung prüfen" [gesperrt]
   button "Aufgeben"
   button "Zur Startseite"

@@ -100,7 +100,7 @@ describe("Wanderung v1 -> v2", () => {
     const r = lade(ablage(JSON.stringify(alt)), JETZT);
     expect(r.reparaturen).toEqual([]);
     expect(r.gesichert).toBe(false);
-    expect(r.gewandert).toEqual([1, 2, 3, 4]);   /* A130: Fassung 4; Runde 426: Fassung 5 */
+    expect(r.gewandert).toEqual([1, 2, 3, 4, 5]);   /* A130: Fassung 4; Runde 426: Fassung 5; U1: Fassung 6 */
     expect(r.stand.gekonnt).toEqual({});
     expect(r.stand.level).toBe(3);
     expect(r.stand.version).toBe(STAND_VERSION);

@@ -22,11 +22,11 @@ const jeder = (x: unknown, wie: (s: string) => string): unknown =>
 describe("EP1-2: Zeit mit Einheit", () => {
   it.each(["Tag %", "am Tag %", "%. Tag", "% Tage"])("Gantt M01-905: „%s“ zählt voll", (form) => {
     const f = frage("M01-905");
-    expect(summe(GANTT, f, jeder(GANTT.loesung(f), (s) => form.replace("%", s)))).toBe(GANTT.maximum(f));
+    expect(summe(GANTT, f, jeder(GANTT.loesung(f), (s) => form.replaceAll("%", s)))).toBe(GANTT.maximum(f));
   });
   it.each(["Stunde %", "% Wochen", "Tag % oder 9"])("Gantt M01-905: „%s“ zählt nicht", (form) => {
     const f = frage("M01-905");
-    expect(summe(GANTT, f, jeder(GANTT.loesung(f), (s) => form.replace("%", s)))).toBe(0);
+    expect(summe(GANTT, f, jeder(GANTT.loesung(f), (s) => form.replaceAll("%", s)))).toBe(0);
   });
   it("Netzplan M01-989 in Tagen, M01-904 in Stunden; die jeweils andere Einheit bleibt falsch", () => {
     for (const [id, ja, nein] of [["M01-989", "Tage", "Stunden"], ["M01-904", "Stunden", "Tage"]] as const) {

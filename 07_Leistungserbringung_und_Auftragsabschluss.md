@@ -80,7 +80,7 @@ Vereinbarung über Dienstleistungen mit messbaren Kennzahlen. Typische Größen:
 1. **Leistungsbeschreibung:** Genaue Definition von Umfang, Qualität, technischen Anforderungen. Beispiel: "Installation von Windows Server 2022 auf 5 Servern, Konfiguration von Active Directory"
 2. **Termine:** Fixtermin oder Lieferfrist. Beispiel: "Abschluss spätestens 30.11. des laufenden Jahres"
 3. **Entgelte:** Festpreis oder Stundensatz. Beispiel: "Pauschalpreis 5.000 EUR" oder "80 EUR/h"
-4. **Sanktionen/Konventionalstrafen:** Strafen bei Verzug oder Nichterfüllung. Beispiel: "Bei Verzug 100 EUR pro Tag, max. 10 % der Auftragssumme"
+4. **Sanktionen/Konventionalstrafen:** Strafen bei Verzug oder Nichterfüllung. Beispiel: "Bei Verzug 100 EUR pro Tag, max. 10 % der Auftragssumme". Nimmt der Auftraggeber die verspätete Leistung an, muss er sich die Strafe dabei **vorbehalten**, sonst kann er sie nicht mehr verlangen (§ 341 Abs. 3 BGB)
 
 **Konventionalstrafe berechnen – drei Schritte.** Beispiel: Auftragswert 50.000 EUR, 0,4 % je Werktag Verzug, höchstens 5 % der Auftragssumme, 15 Werktage Verzug.
 1. Strafe ohne Grenze: 50.000 EUR × 0,4 % = 200 EUR je Werktag; 200 EUR × 15 = **3.000 EUR**
@@ -653,6 +653,17 @@ Der Schlüssel zu erfolgreicher Veränderung ist die **positive Grundhaltung**:
 
 **Eine Einführung läuft meist in dieser Reihenfolge:** (1) Kick-off und Information → (2) Pilot mit einer kleinen Testgruppe → (3) Schulung und Rollout (Einführung bei allen) → (4) Rückmeldungen auswerten.
 
+### Der Rollout: neue Geräte ausbringen
+
+Ein **Rollout** ist die geplante Ausgabe neuer Geräte oder Programme an alle. Vorher zeigt ein **Pilotbetrieb** mit wenigen Beschäftigten aus verschiedenen Abteilungen, ob alles funktioniert:
+
+- Fehler treffen nur wenige, die übrigen arbeiten weiter.
+- Zeitbedarf und häufige Fragen sind danach bekannt, Zeitplan und Anleitung werden angepasst.
+
+**Je Gerät:** Termin absprechen → Daten des alten Geräts sichern oder übertragen → neues Gerät installieren, einrichten und testen → übergeben und kurz einweisen → altes Gerät zurücknehmen und seine Daten sicher löschen → Bestandsliste aktualisieren.
+
+**Dauer berechnen:** Arbeitstage = übrige Geräte / (Techniker · Geräte je Techniker und Tag). Beispiel: 90 Geräte, davon 10 im Pilotbetrieb, 2 Techniker mit je 4 Geräten am Tag: 80 / 8 = 10 Arbeitstage. Geht es nicht auf, wird aufgerundet: 85 / 8 = 10,6, also 11 Arbeitstage.
+
 ### Der Change-Management-Prozess
 
 Neben der menschlichen Seite hat jede Änderung eine formale: **Wer darf was wann ändern, und
@@ -717,7 +728,7 @@ Geschulte Mitarbeiter ("Botschafter", "Champions") werden intern Trainer:
 **Strategie:**
 1. **Kick-Off-Veranstaltung:** Geschäftsführung erklärt Vorteile (Sicherheit, Leistung, langfristiger Hersteller-Support)
 2. **Pilot-Phase:** 20 Volunteers aus verschiedenen Abteilungen bekommen Windows 11 zuerst
-3. **Multiplikatoren:** Aus diesen 20 werden 3 Power-User geschult; jeder betreut 100 Kollegen
+3. **Multiplikatoren:** Diese 20 werden zu Power-Usern geschult; jeder weist rund 15 Kolleginnen und Kollegen ein
 4. **Blended Learning:** 1-Stunden-Workshop + 15-Min-Videos zum Selbstlernen
 5. **FAQ-Hotline:** Support-Team antwortet auf Fragen
 6. **Welle-für-Welle:** Rollout monatlich 75 PCs, damit IT-Team nicht überfordert ist
@@ -818,6 +829,7 @@ Die Leistung ist erbracht, entspricht aber nicht den Anforderungen.
 **Falschlieferung (aliud — etwas anderes geliefert)**  
 Der Auftragnehmer liefert eine andere Leistung als vereinbart.
 - **IT-Beispiel:** Vertraglich vereinbart: "10 × Cisco Switches"; geliefert: "10 × D-Link Switches"
+- **Rechtlich:** Beim Kauf steht die Falschlieferung einem Sachmangel gleich (§ 434 Abs. 5 BGB). Der Kunde hat also dieselben Rechte, zuerst Nacherfüllung.
 
 **Minderlieferung**  
 Zu wenig geliefert (quantitativ).

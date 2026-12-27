@@ -20,9 +20,11 @@ import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@/
 import { Field, FieldDescription } from "@/components/ui/field";
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
 import { Loesungskasten } from "./Loesungskasten";
+import { FolgeMarke } from "./FalschMarke";
 import { Kopfzeile, Zellenfeld } from "./Tabellenteile";
 import type { EingabeProps } from "./vertrag";
 import { kalkulationsZelle } from "@/kern/bewertung";
+import { schrittTreffer, tabellenTreffer } from "@/kern/folgewerte";
 import { istObjekt, istText, istZahl, listeAus, listeVon, optional, tabelleVon } from "@/kern/pruefe";
 
 /* N25 P3: Field + Input bzw. InputGroup mit der Einheit als Addon (rechenassistent),
@@ -46,7 +48,7 @@ const istSchritt = (x: unknown): x is Schritt =>
   && optional(istZahl)(x.wert) && optional(listeAus(istText))(x.loesung);
 
 /* ------------------------------------------------------------ rechenassistent */
-export function Rechenassistent({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"rechenassistent">) {
+export function Rechenassistent({ frage, antwort, aufAntwort, gesperrt, teilpunkte }: EingabeProps<"rechenassistent">) {
   const schritte = listeVon(frage.schritte, istSchritt) ?? [];
   const stand: string[] = listeVon(antwort, istText) ?? schritte.map(() => "");
 
@@ -68,47 +70,59 @@ export function Rechenassistent({ frage, antwort, aufAntwort, gesperrt }: Eingab
     );
   }
 
+  const folge = gesperrt && teilpunkte ? schrittTreffer(frage, stand).folge : undefined;
+
   return (
     <div className="flex flex-col gap-4">
       <FieldDescription>Rechne Schritt für Schritt. Nachkommastellen mit Komma schreiben, z. B. 2,22.</FieldDescription>
 
       {schritte.map((s, i) => (
         // oxlint-disable-next-line react/no-array-index-key -- feste Liste aus der Frage, nie umsortiert – Index = Stelle
-        <SchrittFeld key={i} s={s} nr={i + 1} wert={stand[i] ?? ""} gesperrt={gesperrt}
+        <SchrittFeld key={i} s={s} nr={i + 1} wert={stand[i] ?? ""} gesperrt={gesperrt} folge={folge?.has(String(i)) === true}
                      aufWert={(wert) => setze(i, wert)} />
       ))}
     </div>
   );
 }
 
+function SchrittText({ s, nr }: { s: Schritt; nr: number }) {
+  return (
+    <div className="flex gap-2 text-[0.875rem] leading-snug">
+      <span aria-hidden className="flex-none font-mono text-muted-foreground tabular-nums">
+        {nr}.
+      </span>
+      <span>
+        {s.text}
+        {s.einheit && (
+          <span className="text-muted-foreground"> ({s.einheit})</span>
+        )}
+      </span>
+    </div>
+  );
+}
+
 function SchrittFeld({
-  s, nr, wert, gesperrt, aufWert,
+  s, nr, wert, gesperrt, folge, aufWert,
 }: {
   s: Schritt;
   nr: number;
   wert: string;
   gesperrt: boolean;
+  /** N1: aus einem eigenen falschen Wert richtig weitergerechnet. */
+  folge: boolean;
   aufWert: (wert: string) => void;
 }) {
+  const markeId = useId();
   const eingabe = {
     type: "text", inputMode: "decimal", autoComplete: "off", spellCheck: false,
     disabled: gesperrt, value: wert,
     onChange: (e: ChangeEvent<HTMLInputElement>) => aufWert(e.target.value),
     "aria-label": `Schritt ${nr}: ${s.text}${s.einheit ? ` (${s.einheit})` : ""}`,
+    "aria-describedby": folge ? markeId : undefined,
   } as const;
   return (
     <Field className="gap-1.5">
-      <div className="flex gap-2 text-[0.875rem] leading-snug">
-        <span aria-hidden className="flex-none font-mono text-muted-foreground tabular-nums">
-          {nr}.
-        </span>
-        <span>
-          {s.text}
-          {s.einheit && (
-            <span className="text-muted-foreground"> ({s.einheit})</span>
-          )}
-        </span>
-      </div>
+      <SchrittText s={s} nr={nr} />
       <div className="flex items-center gap-2 pl-6">
         {s.einheit ? (
           <InputGroup className="h-8 max-w-56 has-disabled:opacity-80">
@@ -126,6 +140,7 @@ function SchrittFeld({
           </span>
         )}
       </div>
+      {folge && <FolgeMarke id={markeId} className="pl-6" />}
     </Field>
   );
 }
@@ -143,7 +158,7 @@ function zellenSchluessel(r: number, c: number): string {
   return r + "," + c;
 }
 
-export function Kalkulation({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"kalkulation">) {
+export function Kalkulation({ frage, antwort, aufAntwort, gesperrt, teilpunkte }: EingabeProps<"kalkulation">) {
   const kopf = listeVon(frage.kopf, istText) ?? [];
   const zeilen = listeVon(frage.zeilen, listeAus(istZelle)) ?? [];
   const stand = tabelleVon(antwort, istText);
@@ -151,6 +166,7 @@ export function Kalkulation({ frage, antwort, aufAntwort, gesperrt }: EingabePro
   /* EA4-17: je Zelle dieselbe Regel wie die Bewertung. */
   const falsch = (r: number, c: number) =>
     gesperrt && !kalkulationsZelle({ kopf, zeilen, frage: frage.frage }, r, c, stand[zellenSchluessel(r, c)]);
+  const folge = gesperrt && teilpunkte ? tabellenTreffer(frage, (r, c) => stand[zellenSchluessel(r, c)]).folge : undefined;
   /* EP1-25: viele Spalten (Netzplan-Tabelle M01-503) → schmalere Felder, sonst rollt die Tabelle auch am PC. */
   const breite = kopf.length > 5 ? "min-w-14" : "min-w-[5.5rem]";
 
@@ -173,7 +189,7 @@ export function Kalkulation({ frage, antwort, aufAntwort, gesperrt }: EingabePro
                   <TableCell key={c} className="p-1">
                     {Array.isArray(zelle.loesung) ? (
                       <Zellenfeld name={`${kopf[c] ?? `Spalte ${c + 1}`}, Zelle ${r + 1}`} inputMode="decimal"
-                                  markeId={`${basis}-${r}-${c}`} falsch={falsch(r, c)} gesperrt={gesperrt}
+                                  markeId={`${basis}-${r}-${c}`} falsch={falsch(r, c)} folge={folge?.has(zellenSchluessel(r, c)) === true} gesperrt={gesperrt}
                                   wert={stand[zellenSchluessel(r, c)] ?? ""} setze={(wert) => setze(r, c, wert)}
                                   klasse={cn(FELD, breite)} />
                     ) : (

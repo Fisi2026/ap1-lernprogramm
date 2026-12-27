@@ -64,7 +64,7 @@ ist die Aussage:
 
 | Art | Wann sie anfallen | IT-Beispiel |
 |---|---|---|
-| **Fehlerverhütungskosten** (Prävention) | **bevor** etwas passiert | Schulung der Techniker, Checklisten und Standardprozesse entwickeln, Testumgebung aufbauen |
+| **Fehlerverhütungskosten** (Prävention) | **bevor** etwas passiert | Schulung der Techniker, Checklisten und Standardprozesse entwickeln |
 | **Prüfkosten** | **während bzw. nach** der Herstellung, vor der Übergabe | Testprotokoll je Arbeitsplatz, Abnahmeprüfung, internes Audit, Messmittel |
 | **Interne Fehlerkosten** | Fehler wird **im Haus** entdeckt | Nacharbeit vor der Übergabe, Neuinstallation eines falsch aufgesetzten PCs, Ausschuss |
 | **Externe Fehlerkosten** | Fehler erreicht den **Kunden** | Vor-Ort-Einsatz zur Nachbesserung, Gewährleistung, Kulanz (freiwilliges Entgegenkommen), Vertragsstrafe, Imageschaden |
@@ -253,6 +253,35 @@ Die Zuordnung zu den PDCA-Phasen ist ein vereinfachtes Lehrbuchmodell. In Aufgab
 - Für jeden Prozess gibt es eine **verantwortliche Person**.
 - **Kennzahlen** zeigen, ob der Prozess sein Ziel erreicht. Beispiel: der Anteil der Störungen, die beim ersten Kontakt gelöst werden (Ziel: mindestens 65 %).
 - Die Beschreibung wird überprüft und angepasst. Rückmeldungen von Kunden zählen dabei mit.
+
+### Prozesse darstellen und verbessern (BPMN)
+
+Ein **Geschäftsprozess** ist eine Folge von Aufgaben mit einem Auslöser und einem Ergebnis, z. B. „Störung gemeldet“ bis „Störung behoben“. Wer ihn verbessern will, geht in drei Schritten vor:
+
+1. **Ist-Prozess aufnehmen:** Wer macht was, in welcher Reihenfolge, womit und wie lange?
+2. **Schwachstellen finden:** Wo wird gewartet, doppelt gearbeitet oder ein Fehler möglich?
+3. **Soll-Prozess entwerfen:** Jede Änderung beseitigt eine genannte Schwachstelle.
+
+**BPMN** (Business Process Model and Notation) ist eine genormte Bildsprache für solche Abläufe. Für einfache Diagramme reichen diese Zeichen:
+
+| Zeichen | Bedeutung |
+|---|---|
+| Kreis mit **dünnem** Rand | Start |
+| Rechteck mit runden Ecken | Aufgabe |
+| Raute mit **X** | Verzweigung (Gateway): Es geht auf **genau einem** Weg weiter |
+| Raute mit **Plus** | Verzweigung: Es geht auf **allen** Wegen zugleich weiter |
+| Kreis mit **dickem** Rand | Ende (ein Diagramm darf mehrere haben) |
+| Pfeil | Reihenfolge |
+
+**Zeiten im Prozess:** Die **Durchlaufzeit** reicht vom Beginn des ersten bis zum Ende des letzten Schritts. Sie besteht aus **Bearbeitungszeit** (jemand arbeitet daran) und **Liegezeit** (der Vorgang wartet).
+
+**Beispiel:** 30 min Bearbeitung und 270 min Liegezeit ergeben 300 min Durchlaufzeit. Der Anteil der Bearbeitung ist 30 / 300 · 100 = 10 %. Entfallen 90 min Liegezeit, sinkt die Durchlaufzeit um 90 / 300 · 100 = 30 %. Geteilt wird durch den alten Wert.
+
+| Typische Schwachstelle | Woran man sie erkennt | Möglicher Soll-Prozess |
+|---|---|---|
+| **Medienbruch** | Angaben wechseln vom Papier in eine Datei und werden abgetippt | einmal digital erfassen, direkt weitergeben |
+| **Doppelarbeit** | zwei Stellen erfassen oder prüfen dasselbe | eine Stelle zuständig machen |
+| **Liegezeit** | der Vorgang wartet auf eine Freigabe | Wertgrenze ohne Freigabe, elektronische Freigabe, Vertretung |
 
 ### Der PDCA-Zyklus (Deming-Kreis)
 

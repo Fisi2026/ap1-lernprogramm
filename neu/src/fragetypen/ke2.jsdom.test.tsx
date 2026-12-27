@@ -134,7 +134,7 @@ describe("EA4-17: falsche Felder tragen Zeichen und Wort, richtige nicht", () =>
 });
 
 describe("EA4-18: Musterlösung mit Tabelle", () => {
-  for (const [id, zeilen, danach] of [["M04-106", 7, "GESAMT-AUSGABE:"], ["M04-012", 7, "FINALE SUMME = 12"]] as const) {
+  for (const [id, zeilen, danach] of [["M04-012", 7, "FINALE SUMME = 12"]] as const) {
     it(`${id}: eine echte Tabelle, der Text davor und danach bleibt`, () => {
       const { container } = render(<Freitext frage={pool(id, "freitext")} antwort={{ text: "x" }} aufAntwort={nichts} gesperrt />);
       const tabelle = screen.getByRole("table");
@@ -201,7 +201,7 @@ describe("EP1-15: getippt und wieder gelöscht ist leer", () => {
       expect(hatGeantwortet(a), JSON.stringify(a)).toBe(hatEtwasEingetragen(a));
     }
   });
-  const faelle: ReadonlyArray<readonly [Frage, string]> = [[pool("M03-055", "kalkulation"), "5"], [erste("code"), "x"], [pool("M04-106", "freitext"), "x"], [erste("erklaeren"), "x"], [erste("konsole"), " "]];
+  const faelle: ReadonlyArray<readonly [Frage, string]> = [[pool("M03-055", "kalkulation"), "5"], [erste("code"), "x"], [pool("M04-012", "freitext"), "x"], [erste("erklaeren"), "x"], [erste("konsole"), " "]];
   for (const [frage, taste] of faelle) it(`${frage.typ}: „prüfen“ geht wieder zu`, async () => {
     const n = nutzer();
     render(<Karteikarte frage={frage} nummer={1} />);

@@ -7,7 +7,7 @@ import { dayKey } from "./lernen";
 import { aufgabeVon, baueAP1Pruefung, simErgebnis, themenPunkte } from "./pruefung";
 import {
   abdeckung, entwicklung, geschaetztePunkte, phase, planThemen, staerken, tagesvorschlag, tempo, wochen,
-  MIN_SCHAETZUNG, planKarten, type PlanThema,
+  MIN_ABDECKUNG, MIN_SCHAETZUNG, planKarten, type PlanThema,
 } from "./lernplan";
 
 const HEUTE = new Date(2026, 11, 23, 12).getTime();   // ein Mittwoch
@@ -22,7 +22,7 @@ function geuebt(a: Antworten, mehr: Partial<Lernstand> = {}): Lernstand {
   for (const [k, v] of Object.entries(a)) {
     if (!v.length) continue;
     s.themaVerlauf[k] = v.slice(-10);
-    s.statistik["T:" + k.replace("|", ":")] = { richtig: v.filter(Boolean).length, gesamt: v.length };
+    s.statistik["T:" + k.replaceAll("|", ":")] = { richtig: v.filter(Boolean).length, gesamt: v.length };
   }
   return { ...s, ...mehr };
 }
@@ -265,27 +265,48 @@ describe("geschaetztePunkte", () => {
   });
 
   /* Der Beweis fuer die Breite: gedachte Lerner mit bekanntem Koennen je Thema schreiben eine echte Simulation der App. */
+  const normal = (rng: () => number) => Math.sqrt(-2 * Math.log(1 - rng())) * Math.cos(2 * Math.PI * rng());
+  function lerner(rng: () => number, keys: readonly string[]): { koennen: Record<string, number>; a: Antworten } {
+    const grund = 0.35 + 0.5 * rng(), koennen: Record<string, number> = {}, a: Antworten = {};
+    for (const k of keys) {
+      const nie = rng() < 0.2;
+      const p = Math.max(0.02, Math.min(0.98, (nie ? grund / 2 : grund) + 0.2 * normal(rng)));
+      koennen[k] = p;
+      a[k] = nie ? [] : Array.from({ length: 1 + Math.floor(rng() * 12) }, () => (rng() < p ? 1 : 0));
+    }
+    return { koennen, a };
+  }
+  it("hoechstens 1 % der gedachten Lerner bekommen keine Zahl", () => {
+    /* K4: eigener Test mit 6.000 Lernern. Ueber 20.000 gemessen bleiben 0,7 % ohne Zahl; bei 1.500 Lernern riss die Grenze von 1 % darum in 3 von 12
+       Saaten durch Zufall. Die Grenze ist unveraendert. */
+    const N = 6000, rng = saat(2026), keys = KEYS();
+    let ohne = 0;
+    for (let i = 0; i < N; i++) if (rechne(geuebt(lerner(rng, keys).a)).art !== "punkte") ohne++;
+    if (process.env.LP1_ZEIGE) console.log({ ohne: ohne / N });
+    expect(ohne).toBeGreaterThan(0);
+    expect(ohne / N).toBeLessThanOrEqual(0.01);
+  });
   it("die Spanne enthaelt das Ergebnis in mindestens 8 von 10 Faellen, ohne einseitig danebenzuliegen", () => {
-    let drin = 0, abweichung = 0, breite = 0;
-    const N = 300, rng = saat(2026);
-    const normal = () => Math.sqrt(-2 * Math.log(1 - rng())) * Math.cos(2 * Math.PI * rng());
+    let drin = 0, abweichung = 0, breite = 0, ohne = 0;
+    const N = 1500, rng = saat(2026), keys = KEYS();
     for (let i = 0; i < N; i++) {
-      const grund = 0.35 + 0.5 * rng(), koennen: Record<string, number> = {}, a: Antworten = {};
-      for (const k of KEYS()) {
-        const nie = rng() < 0.2;
-        const p = Math.max(0.02, Math.min(0.98, (nie ? grund / 2 : grund) + 0.2 * normal()));
-        koennen[k] = p;
-        a[k] = nie ? [] : Array.from({ length: 1 + Math.floor(rng() * 12) }, () => (rng() < p ? 1 : 0));
+      const { koennen, a } = lerner(rng, keys);
+      const uebertragung = 0.08 * normal(rng);
+      /* Wer zu wenig geuebt hat, bekommt zu Recht keine Zahl (Test oben). Er zaehlt extra, sein Platz wird neu besetzt: Es bleiben N Lerner. */
+      const s = geuebt(a), r = rechne(s);
+      if (r.art !== "punkte") {
+        expect(abdeckung(themen(s))).toBeLessThan(MIN_ABDECKUNG);
+        ohne++; i--;
+        expect(ohne).toBeLessThan(N / 10);   // nur gegen eine Endlosschleife, die Grenze von 1 % prueft der Test oben
+        continue;
       }
-      const uebertragung = 0.08 * normal();
-      const r = spanne(geuebt(a));
       const { fragen } = baueAP1Pruefung({ pool: FRAGEN, rng });
       const e = simErgebnis(fragen, fragen.map((f) => (rng() < koennen[f.modul + "|" + f.thema]! + uebertragung ? 1 : 0))).prozent;
       if (e >= r.von && e <= r.bis) drin++;
       abweichung += (r.mitte - e) / N;
       breite += (r.bis - r.von) / N;
     }
-    if (process.env.LP1_ZEIGE) console.log({ drin: drin / N, abweichung, breite });
+    if (process.env.LP1_ZEIGE) console.log({ drin: drin / N, abweichung, breite, ohne });
     expect(drin / N).toBeGreaterThanOrEqual(0.8);
     expect(Math.abs(abweichung)).toBeLessThan(3);
     expect(breite).toBeLessThan(40);

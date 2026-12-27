@@ -39,6 +39,23 @@ export function fdAustritt(d: Deck, id: string, now: number): Deck {
   return d;
 }
 
+/** U4 (Nutzer-Entscheid 25.12.2026, Nr. 13): richtig, aber geraten – so viele Tage spaeter kommt die Frage noch einmal. */
+export const GERATEN_TAGE = 3;
+
+/** Richtig geraten ist kein Nachweis: Eine Fehler-Karte bekommt nichts gutgeschrieben und wartet mindestens drei Tage. */
+export function fdFehlerKarteWartet(e: DeckEintrag, now: number): void {
+  e.due = Math.max(e.due, now + GERATEN_TAGE * TAG_MS);
+}
+
+/** Dasselbe fuer die Frage selbst: eine Nachpruefung in drei Tagen, ausser es steht schon eine fruehere aus. */
+export function fdGeraten(d: Deck, id: string, now: number): Deck {
+  const e = d[id];
+  const due = now + GERATEN_TAGE * TAG_MS;
+  if (e && e.art !== "pruefung") fdFehlerKarteWartet(e, now);
+  else if (!e || e.due <= now || e.due > due) d[id] = { streak: 0, due, art: "pruefung", seit: now };
+  return d;
+}
+
 /** Legt eine Nachpruefung an (ZI V4): nur wenn die Frage noch KEINEN Deck-Eintrag hat. */
 export function fdNachpruefungAnlegen(d: Deck, id: string, now: number): Deck {
   if (d[id]) return d;

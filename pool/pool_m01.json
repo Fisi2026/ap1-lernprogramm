@@ -300,7 +300,9 @@
               "Tandem",
               "Cross-Training",
               "cross-trainieren",
-              "Pair-Working"
+              "Pair-Working",
+              "Wissensdatenbank",
+              "auf mehrere Mitarbeiter verteilen"
             ]
           ]
         },
@@ -358,7 +360,9 @@
               "Lieferanten suchen",
               "zweite Quelle",
               "Backup-Quelle",
-              "Backup-Lieferant"
+              "Backup-Lieferant",
+              "Reservehardware",
+              "Bestellung vorziehen"
             ]
           ]
         },
@@ -380,7 +384,8 @@
               "Übertragen Konventionalstrafe",
               "Übertragen Dienstleister",
               "Übertragung Versicherung",
-              "Übertragung Vertragsstrafe"
+              "Übertragung Vertragsstrafe",
+              "gemindert"
             ],
             [
               "Wissenstransfer",
@@ -468,7 +473,11 @@
               "Doku",
               "Backup-Lieferanten",
               "Lieferanten suchen",
-              "zweite Quelle"
+              "zweite Quelle",
+              "Wissensdatenbank",
+              "auf mehrere Mitarbeiter verteilen",
+              "Reservehardware",
+              "Bestellung vorziehen"
             ]
           ]
         }
@@ -1556,6 +1565,17 @@
         "15"
       ]
     ],
+    "folgeformeln": {
+      "z1s3": "z1s2 + 3",
+      "z2s2": "z1s3",
+      "z2s3": "z2s2 + 4",
+      "z3s2": "z1s3",
+      "z3s3": "z3s2 + 7",
+      "z4s2": "z2s3",
+      "z4s3": "z4s2 + 2",
+      "z5s2": "max(z3s3, z4s3)",
+      "z5s3": "z5s2 + 5"
+    },
     "erklaerungKurz": "FAZ ist der späteste FEZ aller Vorgänger, FEZ = FAZ + Dauer. Bei E treffen C (FEZ 10) und D (FEZ 9) zusammen, es gilt die 10; die Projektdauer beträgt 15 Tage.",
     "erklaerungLang": "Die Vorwärtsrechnung läuft von links nach rechts und hat genau eine Regel, an der es hakt.\n• FAZ eines Vorgangs ohne Vorgänger ist 0; FEZ ist immer FAZ + Dauer.\n• Bei mehreren Vorgängern gilt der SPÄTESTE FEZ – nicht der früheste und nicht der Mittelwert. Ein Vorgang kann erst beginnen, wenn ALLE Vorgänger fertig sind.\n• Bei E treffen C mit FEZ 10 und D mit FEZ 9 zusammen: Der FAZ von E ist 10.\n• Der Weg über C ist mit 3 + 7 = 10 Tagen länger als der über B und D (3 + 4 + 2 = 9). Kritisch ist damit A–C–E, das Projekt dauert 10 + 5 = 15 Tage.\n• Wer bei E den früheren Wert 9 nimmt, kommt auf 14 Tage und verfehlt den kritischen Pfad.\nMerke: Vorwärts wird das MAXIMUM der Vorgänger genommen – rückwärts später das Minimum der Nachfolger.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Vorwärtsrechnung",
@@ -3166,7 +3186,7 @@
     "typ": "erklaeren",
     "schwierigkeit": 1,
     "frage": "Erkläre den Begriff: Sprint (im Scrum-Kontext)",
-    "musterloesung": "Ein Sprint ist ein fester, zeitlich begrenzter Arbeitsblock im Scrum-Framework, typisch 1–4 Wochen (häufig 2 Wochen). Während eines Sprints arbeitet das Entwicklungsteam an einer definierten Menge Features (Sprint Backlog), die vom Product Owner priorisiert wurden. Am Ende jedes Sprints gibt es ein fertiges Inkrement (Funktionalität, die produktionsreif oder lieferbar ist). Der Ablauf ist iterativ: Nach der Sprint Review und Retrospektive beginnt der nächste Sprint mit angepassten Anforderungen. Das ermöglicht schnelle Feedbackschleifen und kontinuierliche Anpassung.",
+    "musterloesung": "Ein Sprint ist ein fester, zeitlich begrenzter Arbeitsblock im Scrum-Framework, typisch 1–4 Wochen (häufig 2 Wochen). Während eines Sprints arbeitet das Entwicklungsteam das Sprint Backlog ab: Einträge, die es im Sprint Planning aus dem vom Product Owner priorisierten Product Backlog ausgewählt hat. Am Ende jedes Sprints gibt es ein fertiges Inkrement (Funktionalität, die produktionsreif oder lieferbar ist). Der Ablauf ist iterativ: Nach der Sprint Review und Retrospektive beginnt der nächste Sprint mit angepassten Anforderungen. Das ermöglicht schnelle Feedbackschleifen und kontinuierliche Anpassung.",
     "punkteliste": {
       "punkte": [
         {
@@ -3203,13 +3223,16 @@
               "feste Länge",
               "fester Länge",
               "höchstens Monat",
-              "maximal Monat"
+              "maximal Monat",
+              "1 Monat",
+              "zeitlich befristet",
+              "feste Dauer Inkrement"
             ]
           ]
         },
         {
           "id": "p2",
-          "text": "arbeitet Sprint Backlog bzw. Features ab (priorisiert vom Product Owner)",
+          "text": "arbeitet das Sprint Backlog ab (ausgewählte Einträge aus dem Product Backlog)",
           "punkte": 1,
           "begriffe": [
             [
@@ -3243,7 +3266,11 @@
               "Sprint Goal",
               "Aufgaben vornimmt",
               "Päckchen Aufgaben",
-              "Anforderungen realisiert"
+              "Anforderungen realisiert",
+              "Aufgaben vor",
+              "sucht Ziel",
+              "geplante Anforderungen",
+              "Teil der Anforderungen"
             ]
           ]
         },
@@ -3289,13 +3316,15 @@
               "lieferbares Produkt",
               "Produktinkrement",
               "nutzbares Produkt",
-              "lieferbare Software"
+              "lieferbare Software",
+              "was Funktionierendes",
+              "Stück Software"
             ]
           ]
         },
         {
           "id": "p4",
-          "text": "iterativ: danach beginnt der nächste Sprint",
+          "text": "schließt mit Review und Retrospektive ab, direkt danach beginnt der nächste Sprint",
           "punkte": 1,
           "begriffe": [
             [
@@ -3325,16 +3354,7 @@
               "Kreislauf",
               "Schleifen",
               "danach nächste",
-              "lückenlos"
-            ]
-          ]
-        },
-        {
-          "id": "p5",
-          "text": "Review und Retrospektive am Ende",
-          "punkte": 1,
-          "begriffe": [
-            [
+              "lückenlos",
               "Review",
               "Retrospektive",
               "Retro",
@@ -3359,7 +3379,8 @@
               "Team reflektiert",
               "Abschlussbesprechung",
               "blickt zurück",
-              "Demo"
+              "Demo",
+              "schaut Team zurück"
             ]
           ]
         }
@@ -5569,6 +5590,27 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z1s4": "z1s3 + z1s2",
+      "z1s5": "z1s6 - z1s2",
+      "z1s6": "min(z2s5, z3s5)",
+      "z1s7": "z1s5 - z1s3",
+      "z2s3": "z1s4",
+      "z2s4": "z2s3 + z2s2",
+      "z2s5": "z2s6 - z2s2",
+      "z2s6": "z4s5",
+      "z2s7": "z2s5 - z2s3",
+      "z3s3": "z1s4",
+      "z3s4": "z3s3 + z3s2",
+      "z3s5": "z3s6 - z3s2",
+      "z3s6": "z4s5",
+      "z3s7": "z3s5 - z3s3",
+      "z4s3": "max(z2s4, z3s4)",
+      "z4s4": "z4s3 + z4s2",
+      "z4s5": "z4s6 - z4s2",
+      "z4s6": "z4s4",
+      "z4s7": "z4s5 - z4s3"
+    },
     "erklaerungKurz": "Vorwärtsrechnung: FEZ = FAZ + Dauer, FAZ des Nachfolgers = größter FEZ der Vorgänger. Rückwärtsrechnung: SAZ = SEZ - Dauer, SEZ des Vorgängers = kleinste SAZ der Nachfolger. GP = SAZ - FAZ; kritischer Pfad hat GP = 0.",
     "erklaerungLang": "Erst vorwärts rechnen (FAZ, FEZ), dann rückwärts (SEZ, SAZ), zum Schluss den Puffer.\n• Vorwärts, FEZ = FAZ + Dauer: A 0 + 3 = 3; B 3 + 4 = 7; C 3 + 6 = 9.\n• D wartet auf B und C, zählt also ab dem größeren FEZ: FAZ = 9, FEZ = 9 + 2 = 11. Das ist die Projektdauer.\n• Rückwärts, SAZ = SEZ − Dauer: D 11 − 2 = 9; C 9 − 6 = 3; B 9 − 4 = 5.\n• A muss vor dem früheren SAZ von B und C enden: SEZ = 3, SAZ = 3 − 3 = 0.\n• GP = SAZ − FAZ: A 0, B 5 − 3 = 2, C 0, D 0. Der kritische Pfad ist A–C–D.\n• Typischer Fehler: Wer D schon nach B beginnen lässt (FAZ = 7), erhält 9 statt 11 Tage.\nMerke: Vorwärts zählt der größte FEZ der Vorgänger, rückwärts der kleinste SAZ der Nachfolger.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Vorwärts- und Rückwärtsrechnung",
@@ -6155,6 +6197,14 @@
         "0"
       ]
     ],
+    "folgeformeln": {
+      "z1s3": "6 - z1s1",
+      "z2s3": "6 - z2s1",
+      "z3s3": "6 - z3s1",
+      "z4s3": "6 - z4s1",
+      "z5s3": "6 - z5s1",
+      "z6s3": "6 - z6s1"
+    },
     "erklaerungKurz": "Ein Vorgang gilt als fertig am Ende der Woche, in der seine Dauer abläuft. Die Restdauer ergibt sich aus Projektende (Woche 6) minus aktueller Woche.",
     "erklaerungLang": "Vorgang A läuft Woche 1-2 und ist am Ende von Woche 2 fertig. Vorgang B beginnt bereits in Woche 2 (Überlappung mit A) und läuft bis Woche 4, ist also am Ende von Woche 4 fertig. Vorgang C beginnt in Woche 4 (Überlappung mit B) und läuft bis Woche 6, ist also am Ende von Woche 6 fertig. Die Restdauer in Woche n beträgt 6 - n: Woche 1 → 5, Woche 2 → 4, Woche 3 → 3, Woche 4 → 2, Woche 5 → 1, Woche 6 → 0. In den Wochen 1, 3 und 5 wird kein Vorgang neu abgeschlossen.",
     "verweis": "Modul 01, Abschnitt 1.1 – Gantt-Diagramm",
@@ -6764,7 +6814,11 @@
               "Feedbackrunde",
               "Konfliktlösung",
               "Gewaltfreie Kommunikation",
-              "Klärungsrunde"
+              "Klärungsrunde",
+              "offene Kommunikation",
+              "Probleme besprechen",
+              "Probleme besprochen",
+              "Streit beizulegen"
             ]
           ]
         },
@@ -6815,7 +6869,11 @@
               "Übergaben definieren",
               "Entscheidungswege",
               "Eskalationswege",
-              "Schnittstellen definieren"
+              "Schnittstellen definieren",
+              "Schnittstellen festlegen",
+              "Kompetenzen abgrenzen",
+              "festlegen wer entscheidet",
+              "feste Rolle"
             ]
           ]
         },
@@ -6858,7 +6916,9 @@
               "tägliches Standup",
               "Verhaltensleitfaden",
               "Definition of Done",
-              "Entscheidungen Tagen beantwortet"
+              "Entscheidungen Tagen beantwortet",
+              "Kommunikationswege",
+              "wöchentliche Abstimmung"
             ]
           ]
         },
@@ -7662,6 +7722,1337 @@
         "Priorität"
       ]
     }
+  },
+  {
+    "id": "M01-734",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-01.03 KI-Unterstützung"
+    },
+    "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-ki-support",
+      "naehe": "kern"
+    },
+    "thema": "KI im Störungsmanagement",
+    "gebiet": "A5",
+    "typ": "mc",
+    "schwierigkeit": 2,
+    "frage": "Welche der folgenden Aussagen beschreibt eine echte Limitation von KI-Chatbots im IT-Support richtig?",
+    "optionen": [
+      "KI-Systeme können \"halluzinieren\" und dem Nutzer falsche, aber überzeugend formulierte Lösungsvorschläge liefern",
+      "KI-Chatbots können höchstens 50 % aller IT-Probleme lösen und lassen sich darüber hinaus nicht skalieren",
+      "KI-Systeme dürfen nach der DSGVO grundsätzlich nicht im First-Level-Support eingesetzt werden",
+      "KI-Chatbots verstehen Anfragen erst, wenn sie exakt so wie in der Wissensdatenbank formuliert sind, und brechen sonst ab"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Die Prozentgrenze ist nicht wissenschaftlich belegt; KI kann skalieren, wenn richtig gestaltet.",
+      "DSGVO verbietet KI nicht – es braucht aber sichere Datenverarbeitung und Datenschutzerklärung.",
+      "Gerade das Verstehen freier Formulierungen unterscheidet KI-Chatbots von starren Menü- oder Stichwortsystemen."
+    ],
+    "erklaerungKurz": "KI-Chatbots können plausible, aber falsche Antworten generieren (\"Halluzinationen\"), z.B. erfundene Commands oder fehlerhafte Lösungsschritte. Das ist ein dokumentiertes Risiko.",
+    "erklaerungLang": "Eine bekannte Limitation von Language Models ist die sogenannte \"Halluzination\": Das Modell erzeugt grammatikalisch korrekte, fachlich aber falsche Auskünfte. Im IT-Support kann dies fatal sein – z.B. ein erfundenes Kommando zum Beheben eines Netzwerkfehlers, das in Wahrheit das System beschädigt. Deshalb ist bei KI-Einsatz im IT-Support eine menschliche Eskalation und Validierung obligatorisch. Die anderen Optionen sind entweder übertrieben oder faktisch falsch.",
+    "verweis": "Modul 01, Abschnitt 1.3 – KI im Störungsmanagement – Grenzen und Risiken"
+  },
+  {
+    "id": "M01-735",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-01.03 KI-Unterstützung"
+    },
+    "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-ki-support",
+      "naehe": "kern"
+    },
+    "thema": "KI im Störungsmanagement",
+    "gebiet": "A5",
+    "typ": "mehrfach",
+    "schwierigkeit": 3,
+    "frage": "Welche Voraussetzungen müssen erfüllt sein, damit KI sinnvoll im First-/Second-Level-Support eines Servicecenters eingesetzt werden kann? (Mehrere Antworten richtig)",
+    "optionen": [
+      "Eine gepflegte, aktualisierte Wissensdatenbank mit häufigen Problemen und bewährten Lösungen",
+      "Hohe Datenqualität und Konsistenz in den Trainingsquellen (FAQ, Tickets, Handbücher)",
+      "Klare Eskalationsregeln, damit KI komplexe oder unbekannte Probleme an Menschen übergeben kann",
+      "Datenschutzkonforme Verarbeitung (externe KI-Dienste nur nach Datenminimierung und mit Auftragsverarbeitungsvertrag)",
+      "Vollständiger Verzicht auf menschliche Eskalation, weil die KI alle Störungen eigenständig abschließend löst",
+      "Training allein mit öffentlichen Forenbeiträgen statt mit eigenen Tickets und Handbüchern, um Pflegeaufwand zu sparen"
+    ],
+    "loesungIndizes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "",
+      "Falsch: KI unterstützt, ersetzt aber die menschliche Eskalation nicht – komplexe/unbekannte Fälle müssen an Fachkräfte übergeben werden.",
+      "Falsch: Ohne betriebseigene Daten fehlen Antworten zu den eigenen Systemen, und die Qualität der Beiträge ist ungeprüft."
+    ],
+    "erklaerungKurz": "KI im Support braucht Wissensgrundlage, saubere Daten, klare Grenzen und Datenschutz – alles essentiell für sichere Nutzung.",
+    "erklaerungLang": "Damit KI-Assistenten im First-Level-Support effektiv und sicher arbeiten, sind mehrere Faktoren notwendig: (1) Eine zuverlässige, gepflegte Wissensdatenbank (KB), die regelmäßig aktualisiert wird – ohne diese würde die KI \"blind\" arbeiten. (2) Hohe Datenqualität in Trainingsdaten (FAQ, Ticketsystem, Handbücher), denn \"Müll rein, Müll raus\". (3) Klare Eskalationsregeln: Die KI muss wissen, wann sie unsicher ist und an einen Techniker übergeben muss (Confidence-Schwellwert, unbekannte Kategorien). (4) Datenschutz: Im Servicecenter geht es um Kundendaten – personenbezogene Daten gehen nur mit Auftragsverarbeitungsvertrag und nach Datenminimierung an einen externen KI-Dienst, sonst werden sie intern verarbeitet. Alle vier Punkte sind notwendig.",
+    "verweis": "Modul 01, Abschnitt 1.3 – KI im Störungsmanagement – Rahmenbedingungen",
+    "tipp": "Stell dir jeweils den Betrieb vor: Entsteht durch diesen Punkt ein fachliches oder rechtliches Problem, oder wird eines verhindert?"
+  },
+  {
+    "id": "M01-770",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 kritischer Weg + T1-01.02 Risiko"
+    },
+    "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-kritischer-weg",
+      "naehe": "kern"
+    },
+    "thema": "Netzplan & Puffer",
+    "gebiet": "A5",
+    "typ": "mc",
+    "schwierigkeit": 3,
+    "frage": "Im Netzplan eines Projekts bei Felsberger Projektsteuerung liegt der Vorgang \"Serverlieferung\" auf dem kritischen Pfad und hat einen Gesamtpuffer von 0. Ein Stakeholder (der Lieferant) meldet ein Lieferrisiko. Welche Einordnung ist fachlich korrekt?",
+    "optionen": [
+      "Da der Vorgang ohne Puffer auf dem kritischen Pfad liegt, verschiebt jede Verzögerung den Projektendtermin – das Lieferrisiko ist vorrangig zu überwachen und abzusichern, etwa per Zweitlieferant oder Sicherheitsbestand.",
+      "Der Gesamtpuffer 0 bedeutet, dass eine Verzögerung von den nachfolgenden Vorgängen aufgefangen wird; der Endtermin bleibt davon unberührt und das Lieferrisiko ist deshalb nachrangig zu behandeln.",
+      "Risiken einzelner Stakeholder werden erst nach Projektabschluss in der Nachbetrachtung bewertet und wirken sich im laufenden Netzplan grundsätzlich nicht auf die Terminlage aus.",
+      "Ein Vorgang auf dem kritischen Pfad kann per Definition kein Risiko tragen, weil er bereits fest eingeplant und mit dem Lieferanten verbindlich terminiert ist – zu überwachen sind allein die Vorgänge mit freiem Puffer."
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Gesamtpuffer 0 heißt gerade, dass NICHTS eine Verzögerung auffängt – sie schlägt voll auf den Endtermin durch.",
+      "Risiken werden fortlaufend gesteuert (Risikomonitoring), nicht erst am Projektende.",
+      "Die Einplanung beseitigt kein Risiko; kritische Vorgänge sind besonders risikorelevant."
+    ],
+    "erklaerungKurz": "Kritischer Pfad + Gesamtpuffer 0 ⇒ jede Verzögerung trifft den Endtermin. Das gemeldete Lieferrisiko ist daher hochprioritär abzusichern.",
+    "erklaerungLang": "Der kritische Pfad ist die längste Kette von Vorgängen ohne Pufferzeit; sein Gesamtpuffer ist 0. Verzögert sich ein solcher Vorgang, verschiebt sich der Projektendtermin um denselben Betrag. Koppelt man dies mit dem Risikomanagement, folgt: Ein gemeldetes Lieferrisiko auf einem kritischen Vorgang muss priorisiert behandelt werden – etwa durch Zweitlieferant, Pufferbestand oder vorgezogene Bestellung. Vorgänge mit großem Puffer sind dagegen terminlich unkritischer. Risiken werden über den gesamten Projektverlauf beobachtet und aktualisiert.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik (kritischer Pfad, Pufferzeiten) gekoppelt mit Risiko-/Stakeholdermanagement",
+    "tipp": "Was bedeutet ein Gesamtpuffer von 0 für den Endtermin, und wie wichtig wird dadurch die Meldung des Lieferanten?"
+  },
+  {
+    "id": "M01-771",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Pufferzeiten"
+    },
+    "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-puffer",
+      "naehe": "kern"
+    },
+    "thema": "Netzplan & Puffer",
+    "gebiet": "A5",
+    "typ": "mc",
+    "schwierigkeit": 3,
+    "frage": "Vorgang B hat den frühesten Anfangszeitpunkt (FAZ) 5 und den spätesten Anfangszeitpunkt (SAZ) 8 (Angaben in Tagen). Ein identifiziertes Risiko könnte B um 4 Tage verzögern. Welche Aussage ist korrekt?",
+    "optionen": [
+      "Gesamtpuffer = SAZ − FAZ = 8 − 5 = 3 Tage; eine Verzögerung von 4 Tagen überschreitet den Puffer um 1 Tag und verschiebt den Endtermin um 1 Tag.",
+      "Gesamtpuffer = SAZ + FAZ = 8 + 5 = 13 Tage; eine Verzögerung von 4 Tagen ist damit für den Endtermin völlig unkritisch.",
+      "Der Puffer beträgt genau 4 Tage, weil er der Dauer der Verzögerung entspricht; diese wird dadurch exakt aufgefangen und der Endtermin bleibt unverändert bestehen.",
+      "Ohne Kenntnis des gesamten kritischen Pfades lässt sich der Gesamtpuffer eines einzelnen Vorgangs nicht bestimmen; FAZ und SAZ allein reichen dafür nicht aus."
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Der Gesamtpuffer ist die Differenz SAZ − FAZ, nicht deren Summe.",
+      "Der Gesamtpuffer beträgt 3 Tage; 4 Tage Verzögerung überschreiten ihn um 1 Tag.",
+      "Der Gesamtpuffer eines Vorgangs ergibt sich direkt aus SAZ − FAZ (bzw. SEZ − FEZ)."
+    ],
+    "erklaerungKurz": "GP = SAZ − FAZ = 3 Tage. Eine Verzögerung von 4 Tagen ist 1 Tag größer als der Puffer, also verschiebt sich der Endtermin um 1 Tag.",
+    "erklaerungLang": "Der Gesamtpuffer (GP) eines Vorgangs gibt an, um wie viel er sich verschieben darf, ohne den Projektendtermin zu gefährden: GP = SAZ − FAZ = SEZ − FEZ. Hier GP = 8 − 5 = 3 Tage. Ein Risiko, das den Vorgang um 4 Tage verzögert, verbraucht die 3 Tage Puffer vollständig und schiebt den Endtermin um den überschießenden einen Tag nach hinten. Diese Kopplung von Puffer-Berechnung (Netzplan) und Risikofolge zeigt, warum Puffergrößen die Risikotoleranz eines Vorgangs bestimmen.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Zeitrechnung im Netzplan (Gesamtpuffer) gekoppelt mit Risikobewertung",
+    "tipp": "Bestimme zuerst aus FAZ und SAZ den Spielraum von B und vergleiche ihn dann mit der möglichen Verzögerung."
+  },
+  {
+    "id": "M01-772",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01/01.02"
+    },
+    "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-kritischer-weg",
+      "naehe": "rand"
+    },
+    "thema": "Netzplan & Puffer",
+    "gebiet": "A5",
+    "typ": "mehrfach",
+    "schwierigkeit": 3,
+    "frage": "Welche Aussagen zur Kopplung von Netzplan (Puffer/kritischer Pfad) und Risiko-/Stakeholdermanagement sind korrekt? (Mehrere Antworten richtig)",
+    "optionen": [
+      "Vorgänge auf dem kritischen Pfad sollten im Risikomanagement bevorzugt betrachtet werden.",
+      "Ein großer Gesamtpuffer verringert das terminliche Risiko eines Vorgangs für den Endtermin.",
+      "Stakeholder mit hohem Einfluss und hoher Betroffenheit sollten nach der Stakeholder-Matrix eng eingebunden werden.",
+      "Risiken werden nur einmal zu Projektbeginn erfasst und danach nicht mehr aktualisiert.",
+      "Sobald ein Risiko identifiziert ist, sind Pufferzeiten für die Bewertung irrelevant."
+    ],
+    "loesungIndizes": [
+      0,
+      1,
+      2
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Risiken werden fortlaufend überwacht und aktualisiert (Risk-Monitoring über den Projektverlauf).",
+      "Gerade die Pufferzeiten bestimmen, wie viel Verzögerung ein Risiko toleriert – sie sind zentral für die Bewertung."
+    ],
+    "erklaerungKurz": "Kritische Vorgänge sind risikovorrangig, große Puffer senken das Terminrisiko, einflussreiche Stakeholder werden eng eingebunden. Risiken werden laufend gepflegt, Puffer bleiben relevant.",
+    "erklaerungLang": "Die Kopplung von Netzplan und Risikomanagement bedeutet: (1) Vorgänge ohne Puffer (kritischer Pfad) haben die höchste Terminwirkung und damit Risikopriorität. (2) Ein großer Gesamtpuffer ist ein Terminpolster – er senkt das Risiko, dass eine Störung den Endtermin verschiebt. (3) Die Stakeholder-Matrix (Einfluss × Betroffenheit) steuert die Einbindung; einflussreiche, stark betroffene Stakeholder werden aktiv gemanagt. Falsch sind die statische Einmalerfassung von Risiken (Risiken werden fortlaufend überwacht) und die Behauptung, Puffer seien nach Risikoerkennung irrelevant – sie definieren gerade die Toleranz.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplan (Puffer/kritischer Pfad) + Risiko- und Stakeholdermanagement",
+    "tipp": "Prüfe jede Aussage einzeln: Passt sie dazu, wie Puffer, Termine und Beteiligte im laufenden Projekt zusammenhängen?"
+  },
+  {
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-01.03 Fehlermanagement"
+    },
+    "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-hardwarefehler",
+      "naehe": "kern"
+    },
+    "thema": "Ticketsystem & Support-Level",
+    "gebiet": "A5",
+    "verweis": "Modul 01, Abschnitt 1.3 – Hardwarefehler im Support: Fehlerbilder und Ablauf",
+    "tipp": "Denke in der Reihenfolge eines Tickets: von der ersten Rückfrage bis zum letzten Eintrag. „Seit gestern“ ist ein wichtiger Hinweis.",
+    "id": "M01-773",
+    "typ": "erklaeren",
+    "schwierigkeit": 3,
+    "frage": "Hollmann Gerätebau GmbH: Ein Mitarbeiter der Fertigung meldet dem Helpdesk: „Mein Messrechner stürzt seit gestern mehrmals täglich mit einem Bluescreen ab.“\nBeschreiben Sie in fünf Schritten ein systematisches Vorgehen zur Fehlersuche – von der Aufnahme der Meldung bis zum Abschluss des Tickets.",
+    "musterloesung": "Erwartete Aussagen (je Schritt 1 Punkt):\n• Aufnehmen: Ticket anlegen, Fehlerbild, Zeitpunkt, Stop-Code und letzte Änderungen erfassen (Update, neuer Treiber, Umbau) – denn „seit gestern“ deutet auf eine Änderung hin.\n• Eingrenzen: Ereignisanzeige und Speicherabbild (Dump) auswerten, Fehler reproduzieren – Hardware oder Software? Tritt er bei einem bestimmten Programm oder unter Last auf?\n• Ursache prüfen: Hypothesen nacheinander testen, z. B. Treiber zurücksetzen (Rollback), Arbeitsspeicher mit Memtest86 prüfen, SMART-Werte der SSD und Temperaturen auslesen; notfalls Teile gegen funktionierende tauschen.\n• Beheben und testen: Ursache beseitigen (Treiber, RAM-Riegel, Kühlung) und die Funktion gemeinsam mit dem Nutzer prüfen.\n• Dokumentieren: Ursache und Lösung im Ticket und in der Wissensdatenbank festhalten, Ticket schließen; bei Wiederholung an mehreren PCs ein Problem eröffnen.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Aufnehmen: Ticket anlegen, Fehlerbild und Änderungen erfassen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Ticket anlegen",
+              "aufnehmen",
+              "erfassen",
+              "Stop-Code",
+              "Fehlerbild",
+              "letzte Änderungen",
+              "aufschreiben und nachfragen",
+              "Ticket erstellen",
+              "Ticket eröffnen",
+              "Ticket aufmachen",
+              "Störung aufnehmen",
+              "nehme auf",
+              "aufgenommen",
+              "nachfragen",
+              "erfragen",
+              "erfrage",
+              "seit wann",
+              "Fehlermeldung",
+              "Fehlercode",
+              "was geändert",
+              "was Neues installiert",
+              "was wurde verändert",
+              "Vorgang anlegen",
+              "ins Ticket",
+              "registrieren",
+              "Störung erfassen"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Eingrenzen: Ereignisanzeige, Dump, Fehler reproduzieren",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "eingrenzen",
+              "reproduzieren",
+              "Ereignisanzeige",
+              "Dump",
+              "Speicherabbild",
+              "Hypothese",
+              "Protokolle",
+              "Ereignisprotokoll",
+              "Ereignisprotokolle",
+              "Logs",
+              "Logdateien",
+              "Logfiles",
+              "Eventlog",
+              "Speicherabbilder",
+              "einzugrenzen",
+              "nachstellen",
+              "Hardware oder Software",
+              "Muster erkennen",
+              "Fehler grenze",
+              "Systemprotokoll",
+              "Stopcode",
+              "Minidump",
+              "Absturzberichte"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Ursache prüfen: Treiber, RAM, Datenträger",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Memtest",
+              "Treiber",
+              "Rollback",
+              "SMART",
+              "Arbeitsspeicher",
+              "RAM",
+              "Vermutungen",
+              "einzeln testen",
+              "eins nach dem anderen",
+              "nacheinander prüfen",
+              "ausprobieren",
+              "durchprobieren",
+              "Speichertest",
+              "Festplattentest",
+              "Festplatte prüfen",
+              "SSD prüfen",
+              "Temperatur",
+              "Ausschlussverfahren",
+              "durchtesten",
+              "ausschließen",
+              "nach der anderen"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Beheben und mit dem Nutzer testen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "beheben",
+              "Test",
+              "Funktionsprüfung",
+              "getestet",
+              "Lösung umsetzen",
+              "beseitigen",
+              "umsetzen",
+              "setze um",
+              "umgesetzt",
+              "behoben",
+              "behebe",
+              "repariert",
+              "reparieren",
+              "austauschen",
+              "Lösung testen",
+              "gemeinsam testen",
+              "läuft wieder",
+              "wieder läuft",
+              "stabil",
+              "ob es läuft",
+              "Nutzer bestätigt",
+              "bestätigt",
+              "Kollegen fragen",
+              "Nutzer fragen",
+              "Fehler weg",
+              "geht wieder",
+              "beobachten"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Dokumentieren und Ticket schließen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "dokumentieren",
+              "Dokumentation",
+              "Wissensdatenbank",
+              "Ticket schließen",
+              "schließen",
+              "festhalten",
+              "aufschreiben was es war",
+              "Ticket zumachen",
+              "Ticket abschließen",
+              "Ticket abgeschlossen",
+              "Lösung aufschreiben",
+              "Ursache aufschreiben",
+              "Lösung eintragen",
+              "Lösung notieren",
+              "mache Ticket zu",
+              "Lösung auf",
+              "Ticket erledigt",
+              "Ticketabschluss"
+            ]
+          ]
+        }
+      ]
+    },
+    "erklaerungKurz": "Aufnehmen – eingrenzen – Ursache gezielt prüfen – beheben und testen – dokumentieren. Bei „seit gestern“ zuerst nach der letzten Änderung fragen.",
+    "erklaerungLang": "Systematisch heißt: eine Hypothese nach der anderen, und jeder Schritt im Ticket.\n• Aufnehmen und eingrenzen verhindert, dass auf Verdacht neu installiert wird.\n• Prüfen mit Werkzeugen (Ereignisanzeige, Memtest86, SMART) oder per Tausch gegen ein funktionierendes Teil.\n• Testen mit dem Nutzer und Dokumentation schließen den Fall ab.\nMerke: Aufnehmen – eingrenzen – testen – beheben – dokumentieren.",
+    "schluesselbegriffe": {
+      "pflicht": [
+        [
+          "Ticket",
+          "dokumentieren",
+          "Dokumentation",
+          "erfassen"
+        ],
+        [
+          "eingrenzen",
+          "reproduzieren",
+          "Eingrenzung",
+          "Hypothese"
+        ],
+        [
+          "testen",
+          "prüfen",
+          "Test",
+          "Memtest"
+        ],
+        [
+          "Treiber",
+          "Arbeitsspeicher",
+          "RAM",
+          "Stop-Code",
+          "Speicherabbild",
+          "Dump"
+        ]
+      ],
+      "kuer": [
+        "Ereignisanzeige",
+        "Wissensdatenbank",
+        "Rollback",
+        "SMART"
+      ]
+    }
+  },
+  {
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.03 Fehlermanagement"
+    },
+    "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-hardwarefehler",
+      "naehe": "kern"
+    },
+    "thema": "Ticketsystem & Support-Level",
+    "gebiet": "A5",
+    "verweis": "Modul 01, Abschnitt 1.3 – Hardwarefehler im Support: Fehlerbilder und Ablauf",
+    "id": "M01-774",
+    "typ": "erklaeren",
+    "schwierigkeit": 2,
+    "frage": "Hollmann Gerätebau GmbH: Beim Einschalten von Arbeitsplatz-PCs treten unterschiedliche Fehler auf.\nNennen Sie drei typische Fehlerbilder beim Start eines PCs und je eine passende Prüfmaßnahme.",
+    "musterloesung": "Erwartete Aussagen (drei Paare):\n• Keine Reaktion (keine LED, kein Lüfter) → Stromversorgung prüfen: Kabel, Steckdose, Schalter, Netzteil testen oder tauschen.\n• Pieptöne und kein Bild, der POST (Power-On Self-Test) bricht ab → Piepcode im Mainboard-Handbuch nachschlagen; meist Arbeitsspeicher oder Grafik: RAM neu stecken, Riegel einzeln testen.\n• Meldung „No bootable device“ → Bootreihenfolge im UEFI prüfen, SMART-Werte des Datenträgers auslesen, Kabel/Steckplatz prüfen.\n• Bluescreen beim Start nach einem Treiber-Update → im abgesicherten Modus starten, Treiber zurücksetzen (Rollback), Stop-Code auswerten.\n• PC schaltet nach kurzer Zeit wieder ab → Überhitzung oder Netzteil: Temperaturen auslesen, Kühler und Lüfter reinigen, Netzteil prüfen.\n• Uhrzeit falsch oder BIOS-Einstellungen nach jedem Ausschalten weg → BIOS-Batterie (CMOS-Batterie) tauschen.",
+    "punkteliste": {
+      "nennungen": 3,
+      "punkte": [
+        {
+          "id": "p1a",
+          "paar": "p1",
+          "text": "Fehlerbild: keine Reaktion",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "keine Reaktion",
+              "kein Lüfter",
+              "keine LED",
+              "geht nicht an",
+              "startet nicht",
+              "tot",
+              "tut sich nichts",
+              "tut sich nix",
+              "tut sich gar nichts",
+              "tut sich gar nix",
+              "passiert nichts",
+              "passiert gar nichts",
+              "nichts passiert",
+              "bleibt aus",
+              "bleibt tot",
+              "geht gar nicht an",
+              "kein Strom",
+              "reagiert nicht",
+              "keine Lampe",
+              "kein Lebenszeichen",
+              "springt nicht an",
+              "lässt sich nicht einschalten",
+              "reagiert gar nicht",
+              "ohne Lebenszeichen",
+              "bleibt stumm",
+              "keinerlei Lebenszeichen",
+              "bleibt komplett aus",
+              "PC komplett aus"
+            ]
+          ]
+        },
+        {
+          "id": "p1b",
+          "paar": "p1",
+          "text": "Prüfung: Stromversorgung (Kabel, Steckdose, Netzteil)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Netzteil",
+              "Stromversorgung",
+              "Kabel",
+              "Steckdose",
+              "Stromkabel",
+              "Stecker",
+              "Netzschalter",
+              "Strom ankommt",
+              "Strom prüfen",
+              "Strom da",
+              "Steckerleiste",
+              "Stromzufuhr"
+            ]
+          ]
+        },
+        {
+          "id": "p2a",
+          "paar": "p2",
+          "text": "Fehlerbild: Pieptöne oder kein Bild",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Piepton",
+              "Pieptöne",
+              "Piepcode",
+              "POST",
+              "kein Bild",
+              "piept",
+              "piepen",
+              "piepst",
+              "Piepsen",
+              "Beep",
+              "Beepcode",
+              "Bildschirm schwarz",
+              "schwarzer Bildschirm",
+              "Monitor schwarz",
+              "bleibt schwarz",
+              "bleibt dunkel",
+              "kein Signal",
+              "zeigt nichts an",
+              "Signalton",
+              "Signaltöne",
+              "Black Screen",
+              "Blackscreen"
+            ]
+          ]
+        },
+        {
+          "id": "p2b",
+          "paar": "p2",
+          "text": "Prüfung: Piepcode nachschlagen, RAM neu stecken, Monitorkabel und Grafikkarte prüfen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "RAM",
+              "Arbeitsspeicher",
+              "Handbuch",
+              "neu stecken",
+              "Riegel",
+              "Grafikkarte",
+              "Monitorkabel",
+              "Speicherriegel",
+              "Speichermodul",
+              "anderen Monitor",
+              "anderen Bildschirm",
+              "Monitor prüfen",
+              "Bildschirmkabel",
+              "Videokabel",
+              "Beepcode nachschlagen",
+              "Piepcode nachschlagen",
+              "nachschlagen",
+              "Grafik prüfen",
+              "Tastatur"
+            ]
+          ]
+        },
+        {
+          "id": "p3a",
+          "paar": "p3",
+          "text": "Fehlerbild: Meldung No bootable device",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "No bootable device",
+              "Bootmedium",
+              "kein Bootgerät",
+              "bootet nicht",
+              "Betriebssystem nicht gefunden",
+              "kein Betriebssystem",
+              "Betriebssystem fehlt",
+              "kein Betriebssystem gefunden",
+              "Operating System not found",
+              "findet keine Festplatte",
+              "Festplatte nicht erkannt",
+              "nicht erkannt",
+              "Windows startet nicht",
+              "fährt nicht hoch",
+              "Windows lädt nicht",
+              "boot device",
+              "kein Startlaufwerk",
+              "Betriebssystem nicht geladen",
+              "kein Bootmedium",
+              "Startkonfiguration",
+              "Festplatte klackert",
+              "Festplatte klackt"
+            ]
+          ]
+        },
+        {
+          "id": "p3b",
+          "paar": "p3",
+          "text": "Prüfung: Bootreihenfolge und Datenträger",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Bootreihenfolge",
+              "UEFI",
+              "BIOS",
+              "SMART",
+              "Datenträger",
+              "Festplatte prüfen",
+              "Festplatte",
+              "SSD",
+              "Laufwerk",
+              "Datenkabel",
+              "SATA",
+              "Kabel der Festplatte",
+              "Bootmenü",
+              "Startreihenfolge",
+              "USB-Stick",
+              "Starthilfe"
+            ]
+          ]
+        },
+        {
+          "id": "p4a",
+          "paar": "p4",
+          "text": "Fehlerbild: Bluescreen oder ständiger Neustart (Bootschleife)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Bluescreen",
+              "BSOD",
+              "blauer Bildschirm",
+              "blauen Bildschirm",
+              "Stopfehler",
+              "Windows hängt",
+              "startet immer wieder neu",
+              "Boot-Loop",
+              "Bootschleife",
+              "Endlosschleife",
+              "Windows stürzt ab",
+              "PC stürzt ab",
+              "Rechner stürzt ab",
+              "Absturz beim Start",
+              "stürzt beim Start ab",
+              "Bootloop"
+            ]
+          ]
+        },
+        {
+          "id": "p4b",
+          "paar": "p4",
+          "text": "Prüfung: abgesicherter Modus, Treiber zurücksetzen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "abgesicherter Modus",
+              "abgesicherten Modus",
+              "Treiber",
+              "Rollback",
+              "Stop-Code",
+              "Fehlercode",
+              "Safe Mode",
+              "Wiederherstellungspunkt",
+              "Systemwiederherstellung",
+              "letztes Update",
+              "Update deinstallieren",
+              "Startreparatur",
+              "Memtest",
+              "Speichertest",
+              "RAM testen",
+              "Minidump",
+              "Speicherabbild",
+              "Starthilfe",
+              "Dump"
+            ]
+          ]
+        },
+        {
+          "id": "p5a",
+          "paar": "p5",
+          "text": "Fehlerbild: PC schaltet nach kurzer Zeit ab",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "schaltet ab",
+              "Überhitzung",
+              "heiß",
+              "schaltet sich aus",
+              "Abschaltung",
+              "geht wieder aus",
+              "geht aus",
+              "von selbst aus",
+              "von alleine aus",
+              "schaltet sich wieder aus",
+              "schaltet sich kurz",
+              "schaltet sich ab",
+              "schaltet aus",
+              "zu warm",
+              "überhitzt",
+              "wird warm",
+              "fährt wieder herunter"
+            ]
+          ]
+        },
+        {
+          "id": "p5b",
+          "paar": "p5",
+          "text": "Prüfung: Temperatur, Lüfter und Netzteil",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Temperatur",
+              "Lüfter",
+              "Kühler",
+              "reinigen",
+              "Netzteil",
+              "Kühlung",
+              "Staub",
+              "entstauben",
+              "Wärmeleitpaste",
+              "CPU-Kühler",
+              "säubern",
+              "sauber machen",
+              "CPU-Fan"
+            ]
+          ]
+        },
+        {
+          "id": "p6a",
+          "paar": "p6",
+          "text": "Fehlerbild: Uhrzeit falsch oder BIOS-Einstellungen weg",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Uhrzeit",
+              "Datum falsch",
+              "CMOS",
+              "BIOS-Einstellungen weg",
+              "BIOS-Einstellungen verloren",
+              "BIOS vergisst"
+            ]
+          ]
+        },
+        {
+          "id": "p6b",
+          "paar": "p6",
+          "text": "Prüfung: BIOS-Batterie testen oder tauschen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Batterie",
+              "Knopfzelle",
+              "CR2032"
+            ]
+          ]
+        }
+      ]
+    },
+    "erklaerungKurz": "Jedes Startfehlerbild zeigt auf eine Baugruppe: keine Reaktion → Strom, Pieptöne → POST/RAM/Grafik, kein Bootgerät → Datenträger/Bootreihenfolge, Abschalten → Hitze/Netzteil.",
+    "erklaerungLang": "Der Startablauf verrät, wo der Fehler sitzt.\n• Bevor der POST läuft: Strom und Netzteil.\n• Im POST: Pieptöne nach Mainboard-Handbuch, meist RAM oder Grafik.\n• Nach dem POST: Bootreihenfolge, Datenträger (SMART), Treiber (Bluescreen).\nMerke: Fehlerbild → Baugruppe → gezielte Prüfung, nicht raten.",
+    "schluesselbegriffe": {
+      "pflicht": [
+        [
+          "Pieptöne",
+          "Piepcode",
+          "POST",
+          "Power-On Self-Test"
+        ],
+        [
+          "Netzteil",
+          "Stromversorgung",
+          "Strom",
+          "Kabel"
+        ],
+        [
+          "Arbeitsspeicher",
+          "RAM",
+          "Speicher"
+        ]
+      ],
+      "kuer": [
+        "SMART",
+        "Bootreihenfolge",
+        "UEFI",
+        "Überhitzung",
+        "Treiber"
+      ]
+    }
+  },
+  {
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.03 Fehlermanagement"
+    },
+    "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-hardwarefehler",
+      "naehe": "kern"
+    },
+    "thema": "Ticketsystem & Support-Level",
+    "gebiet": "A5",
+    "verweis": "Modul 01, Abschnitt 1.3 – Hardwarefehler im Support: Fehlerbilder und Ablauf",
+    "id": "M01-775",
+    "typ": "zuordnung",
+    "schwierigkeit": 2,
+    "frage": "Ordne jedem Fehlerbild zu, was zuerst zu prüfen ist.",
+    "paare": [
+      [
+        "Mehrere Pieptöne beim Start, kein Bild; gestern wurde ein weiterer Riegel eingesetzt",
+        "Arbeitsspeicher (RAM)"
+      ],
+      [
+        "SMART meldet eine steigende Zahl neu zugewiesener Sektoren",
+        "Datenträger"
+      ],
+      [
+        "PC schaltet nach 10 Minuten Volllast ab, Lüfter laut",
+        "Kühlung"
+      ],
+      [
+        "Bluescreen seit dem Update der Grafikkartensoftware",
+        "Treiber"
+      ],
+      [
+        "Keine Reaktion auf den Einschalter, keine LED, kein Lüfter",
+        "Netzteil"
+      ],
+      [
+        "Memtest86 meldet Fehler an immer derselben Adresse",
+        "Arbeitsspeicher (RAM)"
+      ]
+    ],
+    "erklaerungKurz": "Pieptöne nach dem Einbau eines Riegels und Memtest-Fehler → RAM, SMART-Warnung → Datenträger, Abschalten unter Last → Kühlung, Bluescreen nach Update → Treiber, keine Reaktion → Netzteil.",
+    "erklaerungLang": "Jedes Fehlerbild hat einen typischen ersten Verdacht.\n• RAM: Pieptöne beim Selbsttest (POST) nach einem RAM-Einbau, Fehler im Speichertest.\n• Datenträger: SMART-Warnungen wie neu zugewiesene Sektoren.\n• Kühlung: Abschalten unter Last, laute Lüfter.\n• Treiber: Bluescreen direkt nach einem Update; Netzteil: gar keine Reaktion.\nMerke: erst die wahrscheinlichste Baugruppe prüfen, dann die nächste."
+  },
+  {
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.03 Fehlermanagement"
+    },
+    "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-hardwarefehler",
+      "naehe": "kern"
+    },
+    "thema": "Ticketsystem & Support-Level",
+    "gebiet": "A5",
+    "verweis": "Modul 01, Abschnitt 1.3 – Hardwarefehler im Support: Fehlerbilder und Ablauf",
+    "id": "M01-776",
+    "typ": "mc",
+    "schwierigkeit": 2,
+    "frage": "Was prüft der Power-On Self-Test beim Einschalten eines Rechners?",
+    "optionen": [
+      "Grundlegende Hardware wie CPU, Arbeitsspeicher und Grafik, bevor das System bootet",
+      "Die Dateisysteme aller Laufwerke auf Fehler, nachdem Windows vollständig gestartet ist",
+      "Die Netzwerkverbindung zum Domänencontroller, bevor sich ein Benutzer anmelden kann",
+      "Die Lizenz des Betriebssystems beim Hersteller, bevor die Firmware den Bootloader lädt"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Falsch: Dateisysteme prüft das Betriebssystem (z. B. chkdsk), nicht der POST.",
+      "Falsch: Die Netzwerkanmeldung gehört zum Betriebssystem, lange nach dem POST.",
+      "Falsch: Der POST prüft Hardware; Lizenzen prüft erst das Betriebssystem."
+    ],
+    "erklaerungKurz": "Der POST ist der Selbsttest der Firmware (BIOS/UEFI): er prüft CPU, Arbeitsspeicher, Grafik und Grundfunktionen, bevor gebootet wird. Fehler meldet er per Piepcode oder Anzeige.",
+    "erklaerungLang": "Der POST läuft vor dem Betriebssystem.\n• Er prüft grundlegende Hardware: CPU, RAM, Grafik, Tastatur-Controller.\n• Fehler meldet er per Piepcode (herstellerabhängig, Mainboard-Handbuch) oder Fehlercode-Anzeige.\n• Erst danach lädt die Firmware den Bootloader vom Datenträger.\nMerke: Pieptöne ohne Bild = Fehler im POST, also Hardware."
+  },
+  {
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.03 Fehlermanagement"
+    },
+    "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-hardwarefehler",
+      "naehe": "kern"
+    },
+    "thema": "Ticketsystem & Support-Level",
+    "gebiet": "A5",
+    "verweis": "Modul 01, Abschnitt 1.3 – Hardwarefehler im Support: Fehlerbilder und Ablauf",
+    "tipp": "Was sagt eine steigende Zahl neu zugewiesener Sektoren über die SSD aus, und was kann deshalb nicht warten?",
+    "id": "M01-777",
+    "typ": "mc",
+    "schwierigkeit": 3,
+    "frage": "Das Diagnosewerkzeug zeigt für die SSD eines Messrechners der Hollmann Gerätebau GmbH den SMART-Status „Vorsicht“: die Zahl der neu zugewiesenen Sektoren steigt. Was ist der richtige nächste Schritt?",
+    "optionen": [
+      "Sofort die Daten sichern und den Austausch des Datenträgers planen, weil ein Ausfall droht",
+      "Den Datenträger vollständig formatieren, weil die SMART-Warnung danach dauerhaft verschwunden ist",
+      "Zuerst eine Oberflächenprüfung mit chkdsk /r starten und erst bei weiteren Fehlern die Daten sichern",
+      "Den Arbeitsspeicher tauschen, weil neu zugewiesene Sektoren immer durch defekten RAM entstehen"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Falsch: Formatieren repariert keinen verschleißenden Datenträger; die SMART-Zähler bleiben und der Ausfall droht weiter.",
+      "Eine Oberflächenprüfung belastet den angeschlagenen Datenträger zusätzlich; zuerst werden die Daten gesichert.",
+      "Falsch: Neu zugewiesene Sektoren sind ein Zähler des Datenträgers selbst, nicht des Arbeitsspeichers."
+    ],
+    "erklaerungKurz": "SMART (Self-Monitoring, Analysis and Reporting Technology) überwacht den Datenträger selbst. Steigende Zahlen neu zugewiesener Sektoren kündigen einen Ausfall an: erst Daten sichern, dann tauschen.",
+    "erklaerungLang": "SMART ist das Frühwarnsystem von Festplatten und SSDs.\n• Neu zugewiesene Sektoren: defekte Bereiche wurden auf Reserve umgelegt – steigt der Wert, verschleißt der Datenträger.\n• Richtige Reihenfolge: Daten sichern bzw. Sicherung prüfen, dann den Datenträger tauschen.\n• Formatieren oder Ignorieren beseitigt den Verschleiß nicht.\nMerke: SMART-Warnung = erst sichern, dann tauschen."
+  },
+  {
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.03 Fehlermanagement"
+    },
+    "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-hardwarefehler",
+      "naehe": "kern"
+    },
+    "thema": "Ticketsystem & Support-Level",
+    "gebiet": "A5",
+    "verweis": "Modul 01, Abschnitt 1.3 – Hardwarefehler im Support: Fehlerbilder und Ablauf",
+    "id": "M01-778",
+    "typ": "mc",
+    "schwierigkeit": 2,
+    "frage": "Ein Arbeitsplatzrechner stürzt unregelmäßig mit wechselnden Bluescreens ab – in unterschiedlichen Programmen und ohne erkennbaren Auslöser. Welche Prüfung liegt zuerst nahe?",
+    "optionen": [
+      "Den Arbeitsspeicher mit einem Speichertest wie Memtest86 über mehrere Durchläufe prüfen",
+      "Den Grafiktreiber deinstallieren und dauerhaft mit dem Standardtreiber (Windows) arbeiten",
+      "Die Festplatte defragmentieren, weil fragmentierte Systemdateien wechselnde Stop-Codes auslösen",
+      "Nur das Benutzerprofil neu anlegen, weil Hardwarefehler grundsätzlich keine Bluescreens auslösen"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Wechselnde Stop-Codes in verschiedenen Programmen sprechen für Hardware wie den Arbeitsspeicher, nicht für einen einzelnen Treiber.",
+      "Fragmentierung macht langsam, löst aber keine Bluescreens aus; bei SSDs ist Defragmentieren ohnehin nicht sinnvoll.",
+      "Falsch: Gerade defekte Hardware wie RAM verursacht Bluescreens; ein neues Profil ändert daran nichts."
+    ],
+    "erklaerungKurz": "Wechselnde Bluescreens in verschiedenen Programmen deuten auf defekten Arbeitsspeicher. Ein Speichertest über mehrere Durchläufe bringt Gewissheit.",
+    "erklaerungLang": "Der Hinweis steckt im Muster der Abstürze.\n• Immer derselbe Stop-Code nach einem Update → eher ein Treiber.\n• Wechselnde Stop-Codes in verschiedenen Programmen → eher Hardware, vor allem RAM.\n• Memtest86 oder die Windows-Speicherdiagnose prüfen den RAM; mehrere Durchläufe, weil Fehler sporadisch sind.\nMerke: wechselnde Bluescreens → RAM testen."
+  },
+  {
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.03 Fehlermanagement"
+    },
+    "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-hardwarefehler",
+      "naehe": "kern"
+    },
+    "thema": "Ticketsystem & Support-Level",
+    "gebiet": "A5",
+    "verweis": "Modul 01, Abschnitt 1.3 – Hardwarefehler im Support: Fehlerbilder und Ablauf",
+    "id": "M01-779",
+    "typ": "mehrfach",
+    "schwierigkeit": 2,
+    "frage": "Ein Messrechner in der staubigen Fertigungshalle der Hollmann Gerätebau GmbH schaltet sich unter Last ab, die Lüfter sind laut. Welche Maßnahmen sind sinnvoll? (Mehrere Antworten richtig)",
+    "optionen": [
+      "Temperaturen von CPU und Grafik mit einem Diagnosewerkzeug oder im UEFI auslesen",
+      "Lüfter und Kühlkörper stromlos und mit ESD-Schutz reinigen und die Lüfter prüfen",
+      "Ausgetrocknete Wärmeleitpaste zwischen CPU und Kühler erneuern",
+      "Die Lüftersteuerung im UEFI auf den leisesten Modus stellen, damit die Lüfter länger halten",
+      "Das Gehäuse dauerhaft offen betreiben, weil das die Kühlung immer verbessert"
+    ],
+    "loesungIndizes": [
+      0,
+      1,
+      2
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Leisere Lüfter kühlen schlechter – bei Abschaltungen durch Überhitzung verschärft das den Fehler.",
+      "Falsch: Ein offenes Gehäuse stört den geplanten Luftstrom und lässt in staubiger Umgebung noch mehr Schmutz hinein."
+    ],
+    "erklaerungKurz": "Abschalten unter Last mit lauten Lüftern deutet auf Überhitzung: Temperaturen messen, Staub entfernen, Lüfter prüfen und Wärmeleitpaste erneuern.",
+    "erklaerungLang": "Hitze ist in staubiger Umgebung ein Klassiker.\n• Erst messen: Temperaturen im UEFI oder mit einem Diagnosewerkzeug.\n• Dann beheben: Staub aus Lüftern und Kühlkörpern, defekte Lüfter tauschen, Wärmeleitpaste erneuern.\n• Vorher Strom trennen und ESD-Schutz nutzen.\nMerke: Abschalten unter Last → zuerst an Hitze denken."
+  },
+  {
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.03 Fehlermanagement"
+    },
+    "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-hardwarefehler",
+      "naehe": "kern"
+    },
+    "thema": "Ticketsystem & Support-Level",
+    "gebiet": "A5",
+    "verweis": "Modul 01, Abschnitt 1.3 – Hardwarefehler im Support: Fehlerbilder und Ablauf",
+    "tipp": "Was hat sich geändert, kurz bevor der Fehler auftrat? Welche Maßnahme setzt genau dort an und ist leicht umkehrbar?",
+    "id": "M01-780",
+    "typ": "mc",
+    "schwierigkeit": 3,
+    "frage": "Seit einem Treiber-Update der Grafikkarte zeigt ein CAD-Arbeitsplatz beim Start einen Bluescreen. Welche Maßnahme ist zuerst sinnvoll?",
+    "optionen": [
+      "Im abgesicherten Modus starten und den vorherigen Treiber per Rollback wiederherstellen",
+      "Die Grafikkarte sofort tauschen, weil ein Bluescreen immer einen Hardwaredefekt bedeutet",
+      "Das UEFI auf Standard (Werkseinstellung) zurücksetzen, weil der Grafiktreiber dort gespeichert ist",
+      "Den Arbeitsspeicher aufrüsten und dem neuen Treiber so mehr RAM zur Verfügung stellen"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Falsch: Der zeitliche Zusammenhang mit dem Update spricht für den Treiber, nicht für einen Hardwaredefekt.",
+      "Treiber gehören zum Betriebssystem, nicht zur Firmware; ein Zurücksetzen des UEFI ändert am Treiber nichts.",
+      "Falsch: Ein Treiber-Update verursacht keinen RAM-Mangel, der einen Bluescreen beim Start erklärt."
+    ],
+    "erklaerungKurz": "Der Bluescreen kam mit dem Update – also zuerst die Änderung zurücknehmen: abgesicherter Modus (nur Basistreiber) und Treiber-Rollback.",
+    "erklaerungLang": "Bei Fehlern direkt nach einer Änderung wird zuerst die Änderung geprüft.\n• Der abgesicherte Modus startet mit Basistreibern und umgeht den fehlerhaften Treiber.\n• Im Geräte-Manager lässt sich der vorherige Treiber wiederherstellen (Rollback).\n• Stop-Code und Ereignisanzeige bestätigen den Verdacht.\nMerke: Fehler seit Update → Update zurücknehmen."
+  },
+  {
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.03 Fehlermanagement"
+    },
+    "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-hardwarefehler",
+      "naehe": "kern"
+    },
+    "thema": "Ticketsystem & Support-Level",
+    "gebiet": "A5",
+    "verweis": "Modul 01, Abschnitt 1.3 – Hardwarefehler im Support: Fehlerbilder und Ablauf",
+    "id": "M01-781",
+    "typ": "reihenfolge",
+    "schwierigkeit": 2,
+    "frage": "Ein Notebook der Hollmann Gerätebau GmbH startet nur noch sporadisch. Bringe die Schritte der systematischen Fehlersuche in die richtige Reihenfolge.",
+    "schritte": [
+      "Fehlerbild, Zeitpunkt und letzte Änderungen im Ticket aufnehmen",
+      "Fehler reproduzieren und eingrenzen: Hardware oder Software?",
+      "Ursache gezielt prüfen, z. B. Speichertest oder Tausch gegen ein funktionierendes Teil",
+      "Ursache beheben",
+      "Funktion gemeinsam mit dem Nutzer testen",
+      "Ursache und Lösung dokumentieren und das Ticket schließen"
+    ],
+    "erklaerungKurz": "Aufnehmen, eingrenzen, gezielt prüfen, beheben, mit dem Nutzer testen, dokumentieren – erst dann ist das Ticket erledigt.",
+    "erklaerungLang": "Die Reihenfolge verhindert Raten und Doppelarbeit.\n• Ohne Aufnahme und Eingrenzung wird auf Verdacht getauscht oder neu installiert.\n• Ohne Test mit dem Nutzer bleibt offen, ob der Fehler wirklich weg ist.\n• Ohne Dokumentation beginnt der nächste Fall wieder bei null.\nMerke: Aufnehmen – eingrenzen – prüfen – beheben – testen – dokumentieren."
+  },
+  {
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-01.03 Support-Level"
+    },
+    "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-support-level",
+      "naehe": "kern"
+    },
+    "thema": "Ticketsystem & Support-Level",
+    "gebiet": "A5",
+    "verweis": "Modul 01, Abschnitt 1.3 – Support-Levels: First-, Second-, Third-Level-Support",
+    "id": "M01-782",
+    "typ": "zuordnung",
+    "schwierigkeit": 2,
+    "frage": "Die IT der Hollmann Gerätebau GmbH arbeitet mit 1st Level (Helpdesk), 2nd Level (Administration) und 3rd Level (Hersteller oder Systemhaus). Ordne jede Aufgabe der Ebene zu, auf der sie sachgerecht erledigt wird.",
+    "paare": [
+      [
+        "Störung aufnehmen, Ticket anlegen und priorisieren",
+        "1st Level (Helpdesk)"
+      ],
+      [
+        "Passwort zurücksetzen und Druckertreiber neu installieren",
+        "1st Level (Helpdesk)"
+      ],
+      [
+        "Defekten RAM-Riegel per Speichertest finden und tauschen",
+        "2nd Level (Administration)"
+      ],
+      [
+        "Wiederkehrenden Bluescreen anhand des Speicherabbilds analysieren",
+        "2nd Level (Administration)"
+      ],
+      [
+        "Firmware-Fehler der Messkarte mit einem Hersteller-Patch beheben",
+        "3rd Level (Hersteller/Systemhaus)"
+      ]
+    ],
+    "erklaerungKurz": "1st Level nimmt auf und löst Standardfälle, 2nd Level übernimmt tiefere Diagnose und Reparatur, 3rd Level (Hersteller, Systemhaus) behebt, was nur er ändern kann – etwa Firmware.",
+    "erklaerungLang": "Die Ebenen staffeln Wissen und Zugriff.\n• 1st Level: Aufnahme, Priorisierung, Standardlösungen.\n• 2nd Level: Spezialisten im Haus – Diagnose mit Werkzeugen, Teile tauschen, Dumps analysieren.\n• 3rd Level: Hersteller oder Systemhaus – Fehler in Produkt oder Firmware.\nMerke: Eskaliert wird dokumentiert, nicht weitergeschoben."
+  },
+  {
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-01.03 Support/SLA"
+    },
+    "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-ticket-prioritaet",
+      "naehe": "rand"
+    },
+    "thema": "Ticketsystem & Support-Level",
+    "gebiet": "A5",
+    "verweis": "Modul 01, Abschnitt 1.3 – Hardwarefehler im Support: Fehlerbilder und Ablauf",
+    "tipp": "Reagieren und lösen sind zwei verschiedene Dinge. Was erwartet der Kunde am Ende der einen, was am Ende der anderen Frist?",
+    "id": "M01-783",
+    "typ": "mc",
+    "schwierigkeit": 3,
+    "frage": "Im SLA (Service Level Agreement) der Hollmann Gerätebau GmbH mit ihrem Systemhaus steht für Störungen der Priorität 1: Reaktionszeit 1 Stunde, Lösungszeit 8 Stunden. Was bedeutet das?",
+    "optionen": [
+      "Binnen 1 Stunde muss das Systemhaus tätig werden, binnen 8 Stunden muss der Service wieder laufen",
+      "Binnen 1 Stunde muss die Störung behoben sein; die 8 Stunden sind die Frist für die ganze Dokumentation",
+      "Binnen 1 Stunde muss das Systemhaus eine Ersatzlösung stellen, binnen 8 Stunden einen Techniker vor Ort haben",
+      "Nach 8 Stunden ohne Lösung endet das SLA automatisch, und das Unternehmen muss das Systemhaus neu beauftragen"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Falsch: Die Reaktionszeit ist die Zeit bis zum Tätigwerden, nicht bis zur Lösung.",
+      "Die Reaktionszeit ist die Frist bis zum Beginn der Bearbeitung, die Lösungszeit die Frist, bis der Service wieder läuft.",
+      "Falsch: Wird die Lösungszeit überschritten, greifen die vereinbarten Folgen (z. B. Vertragsstrafe); das SLA endet nicht."
+    ],
+    "erklaerungKurz": "Reaktionszeit = Frist bis zum Tätigwerden, Lösungszeit = Frist bis der Service wieder läuft. Beide zählen ab der Meldung und sind im SLA messbar vereinbart.",
+    "erklaerungLang": "Ein SLA macht Servicequalität messbar.\n• Reaktionszeit: bis wann jemand an der Störung arbeitet.\n• Lösungszeit: bis wann der Nutzer wieder arbeiten kann.\n• Priorität 1 hat die kürzesten Fristen; bei Überschreitung greifen vereinbarte Folgen.\nMerke: Reaktion ≠ Lösung."
+  },
+  {
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-01.03 Störungsmanagement"
+    },
+    "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-stoerungsmanagement",
+      "naehe": "kern"
+    },
+    "thema": "Ticketsystem & Support-Level",
+    "gebiet": "A5",
+    "verweis": "Modul 01, Abschnitt 1.3 – Fehlermanagement & Störungs-Management",
+    "id": "M01-784",
+    "typ": "mc",
+    "schwierigkeit": 2,
+    "frage": "An drei Mess-PCs der Fertigung fällt im Monat mehrfach die Netzwerkkarte aus, in allen drei PCs steckt dasselbe Modell. Der Helpdesk startet die PCs jeweils neu, dann geht es wieder. Was ist richtig?",
+    "optionen": [
+      "Jeder Ausfall ist ein Incident; die gemeinsame Ursache wird als Problem untersucht und beseitigt",
+      "Jeder Ausfall ist ein Problem; ein Incident entsteht erst dann, wenn die gemeinsame Ursache bekannt ist",
+      "Die drei Ausfälle werden zu einem einzigen Incident zusammengefasst, eine Ursachenanalyse ist nicht vorgesehen",
+      "Incident und Problem meinen dasselbe; nur die Ticketsysteme nennen es unterschiedlich"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Falsch: Umgekehrt – der einzelne Ausfall ist der Incident, die Ursache dahinter das Problem.",
+      "Jeder Ausfall ist ein eigener Incident; die wiederkehrende Ursache wird im Problem Management untersucht.",
+      "Falsch: Incident (Störung) und Problem (Ursache) sind verschiedene Dinge mit verschiedenen Zielen."
+    ],
+    "erklaerungKurz": "Incident = einzelne Störung, Ziel schnelle Wiederherstellung (hier Neustart als Workaround). Problem = gemeinsame Ursache wiederholter Störungen, Ziel dauerhafte Beseitigung.",
+    "erklaerungLang": "Wiederholung ist das Signal für das Problem Management.\n• Jeder Ausfall: Incident, schnell beheben – der Neustart ist ein Workaround.\n• Dieselbe Störung an drei PCs: gemeinsame Ursache vermuten, als Problem untersuchen (z. B. Treiber, Firmware, Netzteil).\n• Bis zur Behebung: Known Error mit dokumentiertem Workaround.\nMerke: Incident = Symptom, Problem = Ursache."
+  },
+  {
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.03 Fehlermanagement"
+    },
+    "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-hardwarefehler",
+      "naehe": "rand"
+    },
+    "thema": "Ticketsystem & Support-Level",
+    "gebiet": "A5",
+    "verweis": "Modul 01, Abschnitt 1.3 – Hardwarefehler im Support: Fehlerbilder und Ablauf",
+    "id": "M01-785",
+    "typ": "mehrfach",
+    "schwierigkeit": 1,
+    "frage": "Eine Auszubildende soll in einem Arbeitsplatzrechner den Arbeitsspeicher tauschen. Welche Maßnahmen dienen dem Schutz vor elektrostatischer Entladung und der Arbeitssicherheit? (Mehrere Antworten richtig)",
+    "optionen": [
+      "Rechner herunterfahren und den Netzstecker ziehen",
+      "Erdungsarmband anlegen und mit Masse verbinden",
+      "Module nur an den Kanten anfassen und in ESD-Beuteln lagern",
+      "Vor dem Arbeiten die Hände waschen und mit einem Tuch gründlich trocken reiben",
+      "Die Module vor dem Einbau mit Druckluft aus der Spraydose reinigen"
+    ],
+    "loesungIndizes": [
+      0,
+      1,
+      2
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Händewaschen leitet keine Ladung ab; gegen ESD hilft die Erdung über Armband und Masse.",
+      "Druckluftspray schützt nicht vor Entladung und kann kalt und feucht austreten – keine ESD- oder Arbeitsschutzmaßnahme."
+    ],
+    "erklaerungKurz": "ESD (elektrostatische Entladung) zerstört Bauteile oft unbemerkt. Schutz: Strom trennen, Erdungsarmband, ESD-Unterlage und -Beutel, Bauteile an den Kanten fassen.",
+    "erklaerungLang": "Zwei Ziele: Bauteile vor Entladung schützen, Menschen vor Strom.\n• Strom trennen: herunterfahren, Netzstecker ziehen.\n• Potenzial ausgleichen: Erdungsarmband, ESD-Unterlage.\n• Richtig anfassen und lagern: an den Kanten, in ESD-Beuteln.\nMerke: erst Stecker raus, dann Armband an."
+  },
+  {
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.03 Fehlermanagement"
+    },
+    "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-hardwarefehler",
+      "naehe": "rand"
+    },
+    "thema": "Ticketsystem & Support-Level",
+    "gebiet": "A5",
+    "verweis": "Modul 01, Abschnitt 1.3 – Hardwarefehler im Support: Fehlerbilder und Ablauf",
+    "id": "M01-786",
+    "typ": "mc",
+    "schwierigkeit": 2,
+    "frage": "Eine 14 Monate alte SSD der Hollmann Gerätebau GmbH fällt aus. Der Hersteller gibt 5 Jahre Garantie. Was trifft zu?",
+    "optionen": [
+      "Die Garantie ist eine freiwillige Herstellerzusage; die gesetzliche Gewährleistung gegen den Verkäufer besteht davon unabhängig",
+      "Die Garantie ersetzt die Gewährleistung, daher kann sich das Unternehmen nur noch an den Hersteller wenden",
+      "Die Gewährleistung ist eine freiwillige Herstellerzusage, die Garantie gilt dagegen per Gesetz für zwei Jahre",
+      "Die Garantie gilt nur beim Direktkauf der SSD beim Hersteller; sonst bleibt allein die Gewährleistung gegen den Händler"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Falsch: Eine Garantie kommt zur Gewährleistung hinzu, sie ersetzt sie nicht.",
+      "Falsch: Genau umgekehrt – die Gewährleistung ist gesetzlich, die Garantie freiwillig.",
+      "Die Herstellergarantie hängt nicht vom Händler ab; maßgeblich sind die Garantiebedingungen des Herstellers."
+    ],
+    "erklaerungKurz": "Gewährleistung = gesetzlich, gegen den Verkäufer, in der Regel zwei Jahre. Garantie = freiwillig, meist vom Hersteller, kommt obendrauf. Vor dem Einsenden: Daten sichern und sicher löschen.",
+    "erklaerungLang": "Merksatz: Gewährleistung muss, Garantie kann.\n• Gewährleistung: gesetzlich, Ansprechpartner ist der Verkäufer, in der Regel zwei Jahre.\n• Garantie: freiwillig, Umfang laut Garantiebedingungen, oft beim Hersteller.\n• Bei Datenträgern zusätzlich: Firmendaten vor dem Einsenden sichern und sicher löschen – oder den Datenträger einbehalten.\nMerke: Die Garantie ersetzt die Gewährleistung nicht."
+  },
+  {
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-01.03 Support-Level"
+    },
+    "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-hardwarefehler",
+      "naehe": "kern"
+    },
+    "thema": "Ticketsystem & Support-Level",
+    "gebiet": "A5",
+    "verweis": "Modul 01, Abschnitt 1.3 – Hardwarefehler im Support: Fehlerbilder und Ablauf",
+    "tipp": "Überlege: Wie dringend ist der Fall, was gehört zur Aufgabe des 1st Level, und was sagt das Handbuch zu den Tönen?",
+    "id": "M01-787",
+    "typ": "szenario2",
+    "schwierigkeit": 3,
+    "frage": "Bei der Hollmann Gerätebau GmbH meldet die Fertigung dem Helpdesk (1st Level): „Der Messrechner an Prüfstand 2 startet nicht mehr – beim Einschalten kommen drei kurze Pieptöne, der Bildschirm bleibt schwarz. Die Endprüfung der heutigen Lieferung hängt daran.“",
+    "schritt1": {
+      "frage": "Wie gehst du als 1st Level vor?",
+      "optionen": [
+        "Ticket mit hoher Priorität anlegen, Piepcode festhalten und Standardprüfungen an Kabel und Monitor machen",
+        "Ticket mit niedriger Priorität anlegen und den einzelnen PC beim nächsten Rundgang ansehen",
+        "Sofort ein neues Mainboard bestellen, weil Pieptöne beim Start in jedem Fall ein defektes Mainboard bedeuten"
+      ],
+      "loesungIndex": 0
+    },
+    "schritt2": {
+      "frage": "Das Mainboard-Handbuch nennt für drei kurze Töne einen Speicherfehler. Was folgt?",
+      "optionen": [
+        "An den 2nd Level eskalieren, damit er die Speicherriegel mit ESD-Schutz neu steckt, einzeln testet und tauscht",
+        "Das Mainboard sofort über den Hersteller tauschen lassen, weil drei Töne auf einen defekten Speichercontroller deuten",
+        "Das Betriebssystem neu installieren, weil der Speicherfehler vom Betriebssystem verursacht wird"
+      ],
+      "loesungIndex": 0
+    },
+    "feedback1": [
+      "Richtig: Die Lieferung hängt daran – hohe Auswirkung und Dringlichkeit; der Piepcode ist der wichtigste Hinweis.",
+      "Die Priorität richtet sich nach Auswirkung und Dringlichkeit, nicht nur nach der Zahl der PCs.",
+      "Piepcodes sind herstellerabhängig und zeigen meist auf RAM oder Grafik – erst nachschlagen, dann handeln."
+    ],
+    "erklaerungKurz": "Hohe Priorität (Lieferung hängt daran), Piepcode aufnehmen und nachschlagen. Der Code zeigt einen Speicherfehler im POST – der 2nd Level prüft und tauscht den RAM mit ESD-Schutz.",
+    "erklaerungLang": "Pieptöne mit schwarzem Bild bedeuten: der POST hat einen Hardwarefehler gefunden, das Betriebssystem ist noch gar nicht beteiligt.\n• Die Bedeutung steht im Mainboard-Handbuch (herstellerabhängig); hier: Speicherfehler.\n• Der 1st Level dokumentiert und eskaliert, der 2nd Level steckt die Riegel neu, testet sie einzeln und tauscht den defekten.\n• Die Priorität ist hoch, weil die Endprüfung der Lieferung am PC hängt.\nMerke: Pieptöne = POST = Hardware – Handbuch lesen statt raten."
+  },
+  {
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-01.03 Support-Level"
+    },
+    "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-hardwarefehler",
+      "naehe": "kern"
+    },
+    "thema": "Ticketsystem & Support-Level",
+    "gebiet": "A5",
+    "verweis": "Modul 01, Abschnitt 1.3 – Hardwarefehler im Support: Fehlerbilder und Ablauf",
+    "tipp": "Was ist unersetzlich: das Gerät oder sein Inhalt? Denke daran auch, bevor etwas das Haus verlässt.",
+    "id": "M01-788",
+    "typ": "szenario2",
+    "schwierigkeit": 3,
+    "frage": "Im 2nd Level der Hollmann Gerätebau GmbH landet das Notebook eines Außendienstmitarbeiters: zunehmende Lesefehler, das Diagnosewerkzeug meldet den SMART-Status „schlecht“. Das Notebook ist 10 Monate alt.",
+    "schritt1": {
+      "frage": "Was hat jetzt Vorrang?",
+      "optionen": [
+        "Daten sofort sichern bzw. die letzte Sicherung prüfen, dann den Datenträger tauschen",
+        "Erst eine Defragmentierung starten, damit die Lesefehler von selbst wieder verschwinden",
+        "Zuerst eine vollständige Oberflächenprüfung mit chkdsk /r durchführen, dann die Daten sichern"
+      ],
+      "loesungIndex": 0
+    },
+    "schritt2": {
+      "frage": "Die defekte SSD soll zurück an den Händler. Was ist zu beachten?",
+      "optionen": [
+        "Als Gewährleistungs- oder Garantiefall abwickeln und Firmendaten vorher sicher löschen oder die SSD einbehalten",
+        "Ohne Rücksicht auf die Daten einsenden; defekte SSDs sind grundsätzlich nicht mehr auslesbar",
+        "Die SSD vor dem Einsenden mit einem Schnellformat leeren, weil das die Firmendaten sicher entfernt"
+      ],
+      "loesungIndex": 0
+    },
+    "feedback1": [
+      "Richtig: Bei SMART-Warnungen droht der Ausfall – Daten zuerst, Tausch danach.",
+      "Defragmentieren belastet einen verschleißenden Datenträger zusätzlich und ist bei SSDs ohnehin nicht sinnvoll.",
+      "Die Prüfung belastet die sterbende SSD zusätzlich – erst sichern, dann prüfen oder tauschen."
+    ],
+    "erklaerungKurz": "SMART „schlecht“ heißt: Ausfall droht – erst Daten sichern, dann tauschen. Nach 10 Monaten greift die gesetzliche Gewährleistung (und ggf. die Garantie); Firmendaten vor dem Einsenden sicher löschen.",
+    "erklaerungLang": "Zwei Pflichten: Daten retten und Datenschutz wahren.\n• SMART-Warnung plus Lesefehler: sofort sichern, dann Datenträger tauschen.\n• Nach 10 Monaten liegt der Fall in der gesetzlichen Gewährleistung (in der Regel zwei Jahre, gegen den Verkäufer); eine Herstellergarantie kann zusätzlich greifen.\n• Ein Datenträger mit Firmendaten verlässt das Haus nur sicher gelöscht – oder er wird einbehalten.\nMerke: erst sichern, dann tauschen, dann datenschutzgerecht zurückgeben."
   },
   {
     "id": "M01-900",
@@ -8739,6 +10130,197 @@
     "tipp": "Suche in jedem Text zwei Angaben: Wie groß ist der Aufwand? Was bringt es dem Unternehmen?"
   },
   {
+    "id": "M01-954",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Wasserfall/Scrum"
+    },
+    "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-scrum",
+      "naehe": "kern"
+    },
+    "thema": "Scrum & Wasserfall",
+    "gebiet": "A1",
+    "typ": "kreuztabelle",
+    "schwierigkeit": 2,
+    "frage": "Ordne jedes Merkmal dem passenden Vorgehensmodell zu.",
+    "erklaerungKurz": "Wasserfall arbeitet in festen, aufeinanderfolgenden Phasen mit vorab vollständig fixierten Anforderungen; Scrum liefert inkrementell in Sprints mit Rollen wie Product Owner und Scrum Master.",
+    "erklaerungLang": "Die Tabelle trennt zwei Grundhaltungen: Wasserfall plant vorab vollständig, Scrum lernt unterwegs.\n• Feste, sequenzielle Phasen sind das Kennzeichen des Wasserfalls: Analyse, Entwurf, Umsetzung, Test, Abnahme – jede Phase endet mit einem Dokument, erst danach beginnt die nächste.\n• Anforderungen vorab vollständig festgelegt: ebenfalls Wasserfall. Das funktioniert, wenn das Ziel stabil ist (Bauprojekt, Zertifizierung), und scheitert, wenn sich Anforderungen während der Laufzeit ändern.\n• Sprints mit inkrementellen Ergebnissen sind Scrum: Nach jedem Sprint (höchstens ein Monat, üblich sind ein bis vier Wochen) steht etwas Benutzbares, an dem sich die weitere Planung ausrichtet.\n• Der Daily Standup (Daily Scrum) ist ein Scrum-Termin, das Product Backlog ein Scrum-Artefakt; das Backlog wird laufend neu priorisiert statt einmal festgeschrieben.\n• Product Owner und Scrum Master sind Scrum-Rollen: Der Product Owner verantwortet das WAS und die Priorisierung, der Scrum Master das WIE des Prozesses. Einen Projektleiter im klassischen Sinn gibt es in Scrum nicht.\nMerke: Wasserfall legt am Anfang alles fest, Scrum legt am Anfang nur die nächsten Wochen fest.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Wasserfallmodell vs. Scrum",
+    "zeilen": [
+      "Feste, sequenzielle Phasen",
+      "Sprints mit inkrementellen Ergebnissen",
+      "Anforderungen zu Projektbeginn vollständig festgelegt",
+      "Daily Standup und Product Backlog",
+      "Rollen: Product Owner & Scrum Master"
+    ],
+    "spalten": [
+      "Scrum (agil)",
+      "Wasserfall (klassisch)"
+    ],
+    "loesung": [
+      [
+        false,
+        true
+      ],
+      [
+        true,
+        false
+      ],
+      [
+        false,
+        true
+      ],
+      [
+        true,
+        false
+      ],
+      [
+        true,
+        false
+      ]
+    ]
+  },
+  {
+    "id": "M01-955",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Pufferzeiten"
+    },
+    "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-kritischer-weg",
+      "naehe": "kern"
+    },
+    "thema": "Netzplan & Puffer",
+    "gebiet": "A5",
+    "typ": "dropdown",
+    "schwierigkeit": 1,
+    "freitext": true,
+    "frage": "Im Netzplan heißt die längste Kette von Vorgängen, die keine Verzögerung verträgt, der ___ Pfad. Der Spielraum, um den ein Vorgang verschoben werden kann, ohne das Projektende zu gefährden, ist der ___. Er ergibt sich als Differenz aus spätester und frühester ___.",
+    "erklaerungKurz": "Der kritische Pfad hat keinen Puffer; der Gesamtpuffer ist der Verschiebespielraum eines Vorgangs und ergibt sich aus der Differenz von spätester und frühester Lage (SAZ − FAZ).",
+    "erklaerungLang": "Die drei Lücken hängen zusammen: Der kritische Pfad ist definiert über den Puffer, und der Puffer über die Lage.\n• Kritischer Pfad: die LÄNGSTE Kette von Vorgängen durch den Netzplan. Seine Länge ist die Projektdauer, und genau deshalb hat jeder Vorgang darauf einen Puffer von null.\n• ⚠️ Der häufigste Fehler ist „kürzeste“: Der kürzeste Weg ist irrelevant, weil das Projekt erst fertig ist, wenn auch die längste Kette durch ist.\n• Gesamtpuffer: der Spielraum, um den ein Vorgang verschoben oder verlängert werden darf, ohne dass sich das Projektende verschiebt.\n• Berechnung über die LAGE, nicht die Dauer: GP = SAZ − FAZ, gleichwertig SEZ − FEZ. Die Dauer steht auf beiden Seiten der Differenz und fällt heraus – deshalb ist „Dauer“ hier falsch.\n• Praktische Folge: Ein Vorgang mit Puffer null ist kritisch. Wer Termine retten will, muss auf dem kritischen Pfad ansetzen; Puffer auf anderen Ketten helfen dem Endtermin nicht.\nMerke: Längste Kette, Puffer null – und der Puffer ist eine Differenz von Zeitpunkten, nicht von Dauern.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Pufferberechnung",
+    "luecken": [
+      {
+        "optionen": [
+          "kritische",
+          "kürzeste",
+          "parallele",
+          "optionale"
+        ],
+        "loesung": 0,
+        "akzeptiert": [
+          "kritischer"
+        ]
+      },
+      {
+        "optionen": [
+          "Puffer",
+          "Meilenstein",
+          "Vorgang",
+          "Zeitplan"
+        ],
+        "loesung": 0,
+        "akzeptiert": [
+          "Gesamtpuffer",
+          "Zeitpuffer",
+          "Pufferzeit",
+          "Gesamtpufferzeit",
+          "GP",
+          "Schlupf",
+          "Slack",
+          "Zeitreserve",
+          "gesamte Puffer"
+        ]
+      },
+      {
+        "optionen": [
+          "Lage",
+          "Dauer",
+          "Anzahl",
+          "Reihenfolge"
+        ],
+        "loesung": 0,
+        "akzeptiert": [
+          "Anfangslage",
+          "Anfangszeit",
+          "Anfangszeitpunkt",
+          "Startzeit",
+          "Startzeitpunkt",
+          "Anfang",
+          "Endlage",
+          "Endzeit",
+          "Endzeitpunkt",
+          "Ende",
+          "Zeitpunkt",
+          "Zeit",
+          "Termin",
+          "Starttermin",
+          "Anfangstermin",
+          "Endtermin",
+          "Beginn",
+          "Start",
+          "Startpunkt",
+          "Anfangspunkt",
+          "Endpunkt",
+          "Fertigstellung",
+          "Fertigstellungszeitpunkt"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M01-956",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-01.03 Support-Level"
+    },
+    "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-support-level",
+      "naehe": "kern"
+    },
+    "thema": "Ticketsystem & Support-Level",
+    "gebiet": "A5",
+    "typ": "szenario2",
+    "schwierigkeit": 2,
+    "frage": "Im First-Level-Support von Frielendorfer Produktionsservice geht ein Ticket ein: „Der zentrale Produktionsserver ist komplett ausgefallen, die Fertigung steht still.“",
+    "erklaerungKurz": "Hohe Auswirkung und hohe Dringlichkeit ergeben höchste Priorität. Kann der First Level die Störung nicht lösen, wird sie dokumentiert an den Second Level eskaliert – ohne eine Stufe zu überspringen.",
+    "erklaerungLang": "Die Priorität ergibt sich aus Auswirkung × Dringlichkeit. Ein Produktionsstillstand betrifft das gesamte Unternehmen und duldet keinen Aufschub → höchste Priorität. Ein Ausfall ist eine Störung (Incident); als Problem untersucht man die Ursache dahinter. Der First-Level-Support nimmt auf und löst Standardfälle; komplexe/ungelöste Störungen werden mit vollständiger Dokumentation an den Second Level eskaliert.",
+    "verweis": "Modul 01, Abschnitt 1.3 – Support-Levels und Eskalationskriterien",
+    "schritt1": {
+      "frage": "Wie priorisierst bzw. kategorisierst du das Ticket?",
+      "optionen": [
+        "Höchste Priorität – hohe Auswirkung und Dringlichkeit (Produktionsstillstand)",
+        "Mittlere Priorität – nur ein Server ist betroffen (die Arbeitsplätze funktionieren weiter)",
+        "Als Problem einordnen, weil die Ursache des Ausfalls noch unbekannt ist"
+      ],
+      "loesungIndex": 0
+    },
+    "schritt2": {
+      "frage": "Du kannst den Ausfall im First Level nicht beheben. Was ist der richtige nächste Schritt?",
+      "optionen": [
+        "An den Second-Level-Support eskalieren und den Vorgang im Ticket dokumentieren",
+        "Das Ticket direkt an den Hersteller (Third-Level-Support) übergeben, den Second Level überspringen",
+        "Den Server selbst neu installieren, um die Fertigung schneller wieder in Gang zu bringen"
+      ],
+      "loesungIndex": 0
+    },
+    "feedback1": [
+      "Richtig: hohe Auswirkung + hohe Dringlichkeit = höchste Priorität.",
+      "Ein Produktionsstillstand hat höchste Auswirkung – entscheidend ist die Wirkung auf den Betrieb, nicht die Zahl der Geräte.",
+      "Ein akuter Ausfall ist ein Incident; ein Problem ist die Untersuchung einer (wiederkehrenden) Ursache."
+    ]
+  },
+  {
     "id": "M01-960",
     "pruefungsteil": "AP1",
     "wichtigkeit": {
@@ -8780,6 +10362,237 @@
     "erklaerungKurz": "Ein Gantt-Diagramm besteht aus Vorgängen, deren Dauer (Balkenlänge) und Meilensteinen.",
     "erklaerungLang": "Die Basiselemente der Balkendarstellung:\n• Vorgang: eine einzelne Aktivität oder Aufgabe innerhalb eines Projekts.\n• Dauer: im Gantt-Diagramm durch die Länge des Balkens dargestellt.\n• Meilenstein: wichtiges Zwischenziel/Ereignis mit einer Dauer von null, meist als Raute.\n• Puffer: zeitlicher Spielraum zwischen Vorgängen – aber KEIN Grundelement der Balkendarstellung selbst.\nMerke: Balken = Dauer, Raute = Meilenstein (ohne Dauer).",
     "verweis": "Modul 01, Abschnitt 1.1 – Projektplanung mit Gantt-Diagrammen"
+  },
+  {
+    "id": "M01-965",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-01.02 Vor-/Nachkalkulation"
+    },
+    "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-kalkulation",
+      "naehe": "kern"
+    },
+    "thema": "Machbarkeit & Kalkulation",
+    "gebiet": "A1",
+    "typ": "freitext",
+    "schwierigkeit": 3,
+    "frage": "Die Kalkreuth Buchhandel KG hat ein Datenmigrationsprojekt mit 120 Std. à 80 €/Std. = 9.600 € vorkalkuliert. Die Nachkalkulation ergibt 130 Std. à 80 €/Std. = 10.400 €, also 800 € oder 8,33 % mehr. Intern gelten bis zu 5 % Abweichung als tolerierbar. Bewerten Sie diese Abweichung und nennen Sie zwei mögliche Ursachen.",
+    "musterloesung": "Bewertung: 8,33 % Mehrkosten liegen über der tolerierbaren Abweichung von 5 % – die Schätzung war zu optimistisch, die Ursache gehört in die Lessons Learned. Mögliche Ursachen: (1) Die Datenqualität der Altdaten war schlechter als erwartet, die Bereinigung dauerte länger. (2) Unvorhergesehene Kompatibilitätsprobleme machten zusätzliche Tests nötig. (3) Die Anforderungen waren unklar oder haben sich geändert. (4) Personalausfall oder die Einarbeitung neuer Mitarbeiter kosteten Zeit. (5) Der Aufwand oder die Datenmenge wurde unterschätzt. Lehre: Daten vorab analysieren und einen Puffer für Altlasten einplanen.",
+    "punkteliste": {
+      "nennungen": 3,
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Bewertung: 8,33 % liegen über der Toleranz von 5 %",
+          "punkte": 2,
+          "begriffe": [
+            [
+              "über der Toleranz",
+              "oberhalb der Toleranz",
+              "mehr als 5",
+              "über 5",
+              "über den 5",
+              "über den internen 5",
+              "nicht tolerierbar",
+              "zu hoch",
+              "überschritten",
+              "überschreitet",
+              "nicht akzeptabel",
+              "nicht in Ordnung",
+              "außerhalb der Toleranz",
+              "Toleranz überschritten",
+              "über der Grenze",
+              "über der Toleranzgrenze",
+              "zu viel",
+              "höher als 5",
+              "höher als erlaubt",
+              "mehr als erlaubt",
+              "sind nur 5",
+              "liegt darüber",
+              "zu teuer",
+              "nicht mehr tolerierbar",
+              "nicht tolerabel",
+              "nicht mehr tolerabel",
+              "nicht mehr im Rahmen",
+              "Grenze gerissen",
+              "ist kritisch",
+              "Abweichung zu groß",
+              "als kritisch"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Ursache: Die Datenqualität der Altdaten war schlechter als erwartet",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Datenqualität",
+              "Altdaten",
+              "Altlasten",
+              "Datenbereinigung",
+              "Bereinigung",
+              "inkonsistent",
+              "Inkonsistenzen",
+              "alte Daten",
+              "alten Daten",
+              "fehlerhafte Daten",
+              "schlechte Daten",
+              "Doppelte",
+              "Duplikate",
+              "Dubletten",
+              "Daten unvollständig",
+              "Daten chaotisch",
+              "Daten durcheinander",
+              "Daten aufräumen",
+              "Daten bereinigen",
+              "Datensätze fehlerhaft",
+              "Daten unsauber",
+              "viele Fehler Datenbestände"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Ursache: Unvorhergesehene Kompatibilitätsprobleme erforderten zusätzliche Tests",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Kompatibilität",
+              "Kompatibilitätsprobleme",
+              "inkompatibel",
+              "zusätzliche Tests",
+              "Testaufwand",
+              "technische Probleme",
+              "Schnittstellen",
+              "nicht kompatibel",
+              "technische Schwierigkeiten",
+              "technische Störung",
+              "Datenformat",
+              "Dateiformat",
+              "Formate passten nicht",
+              "passten nicht zusammen",
+              "Softwarefehler",
+              "Fehler im Skript",
+              "Serverausfall",
+              "Probleme bei der Übertragung",
+              "mehr Tests",
+              "Mapping",
+              "Feldmapping",
+              "Testläufe"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Ursache: Die Anforderungen waren unklar oder haben sich geändert",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Anforderungen",
+              "Anforderung",
+              "Änderungswünsche",
+              "Änderungen",
+              "Scope",
+              "Extrasachen",
+              "Extrawünsche",
+              "Zusatzwünsche",
+              "Sonderwünsche",
+              "Kunde wollte",
+              "Kunde mehr wollte",
+              "Wünsche",
+              "nachträglich",
+              "Umfang gewachsen",
+              "mehr Umfang",
+              "unklare Vorgaben",
+              "Missverständnis"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Ursache: Personalausfall oder Einarbeitung neuer Mitarbeiter",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Personalausfall",
+              "Mitarbeiterausfall",
+              "Krankheit",
+              "krank",
+              "Urlaub",
+              "Einarbeitung",
+              "unerfahren",
+              "ausgefallen",
+              "krankheitsbedingt",
+              "Ausfall eines Mitarbeiters",
+              "neuer Kollege",
+              "neuer Mitarbeiter",
+              "neue Mitarbeiter",
+              "wenig Erfahrung",
+              "einarbeiten",
+              "zu wenig Personal",
+              "langsamer gearbeitet",
+              "fiel aus",
+              "fehlte Erfahrung"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Ursache: Aufwand oder Datenmenge wurde unterschätzt",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Aufwand unterschätzt",
+              "Datenmenge",
+              "mehr Daten als",
+              "unterschätzt",
+              "zu wenig Stunden",
+              "zu knapp geplant",
+              "zu knapp geschätzt",
+              "kein Puffer",
+              "Puffer vergessen",
+              "Datenvolumen",
+              "zu niedrig geschätzt",
+              "zu niedrig kalkuliert",
+              "zu optimistisch",
+              "Schätzfehler",
+              "verschätzt",
+              "mehr Datensätze",
+              "zu knapp kalkuliert"
+            ]
+          ]
+        }
+      ]
+    },
+    "schluesselbegriffe": {
+      "pflicht": [
+        [
+          "8,33",
+          "Toleranz",
+          "optimistisch"
+        ],
+        [
+          "Datenqualität",
+          "Altdaten",
+          "Kompatibilität"
+        ]
+      ],
+      "kuer": [
+        "Anforderungen",
+        "Lessons Learned",
+        "Puffer",
+        "Nachkalkulation"
+      ]
+    },
+    "erklaerungKurz": "8,33 % Mehrkosten liegen über den tolerierbaren 5 % – ein Schätzfehler, dessen Ursache geklärt werden muss.",
+    "erklaerungLang": "Der Vergleich von Vor- und Nachkalkulation zeigt, wie gut geschätzt wurde.\n• Der Betrieb toleriert bis zu 5 %, das ist auch eine übliche Faustregel (Modul 07, Abschnitt 7.7); 8,33 % liegen darüber.\n• Bei Datenmigrationen sind schlechte Altdaten und Kompatibilitätsprobleme typische Ursachen.\n• Unklare oder geänderte Anforderungen erhöhen den Aufwand ebenfalls.\nMerke: Nicht nur die Zahl nennen – bewerten heißt, sie an einem Maßstab zu messen und die Ursache zu benennen.",
+    "verweis": "Modul 01, Abschnitt 1.2 – Vor- und Nachkalkulation",
+    "tipp": "Vergleiche die Abweichung mit der internen Grenze. Überlege dann, was bei einer Datenmigration länger dauern kann als gedacht."
   },
   {
     "id": "M01-970",
@@ -8853,6 +10666,201 @@
     "erklaerungKurz": "Der FEZ (frühester Endzeitpunkt) ergibt sich aus FAZ plus Dauer eines Vorgangs.",
     "erklaerungLang": "Im Netzplan (Vorgangsknotennetz) enthält jeder Vorgangsknoten sechs Felder.\n• FAZ (frühester Anfangszeitpunkt), Dauer, FEZ (frühester Endzeitpunkt).\n• SAZ (spätester Anfangszeitpunkt), GP (Gesamtpuffer), SEZ (spätester Endzeitpunkt).\n• FEZ = FAZ + Dauer: wann ein Vorgang frühestens fertig ist, wenn er so früh wie möglich beginnt.\nMerke: Sechs Felder pro Knoten – oben die frühen, unten die späten Zeiten.",
     "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik"
+  },
+  {
+    "id": "M01-980",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Pufferzeiten"
+    },
+    "modul": "M01",
+    "thema": "Netzplan & Puffer",
+    "gebiet": "A5",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Vorgang „Netzwerkumbau“ bei der Raabe Netzbetreuung GmbH: FAZ = 9 Tage, Dauer = 4 Tage, Gesamtpuffer GP = 5 Tage. Berechne den spätesten Anfangszeitpunkt (SAZ) und das späteste Ende (SEZ).",
+    "einheit": "Tage",
+    "zwischen": [
+      {
+        "id": "saz",
+        "name": "SAZ (spätester Anfang)",
+        "wert": 14,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "SEZ (spätestes Ende)",
+      "wert": 18,
+      "punkte": 1,
+      "folge": "saz+4"
+    },
+    "musterweg": [
+      "SAZ (FAZ + GP): 9 + 5 = 14",
+      "SEZ (SAZ + Dauer): 14 + 4 = 18"
+    ],
+    "erklaerungKurz": "SAZ = 9 + 5 = 14; SEZ = 14 + 4 = 18 Tage.",
+    "erklaerungLang": "Der späteste Anfang liegt um den Gesamtpuffer hinter dem frühesten Anfang.\n• SAZ = FAZ + GP = 9 + 5 = 14\n• SEZ = SAZ + Dauer = 14 + 4 = 18\n• Typischer Fehler: Wer die Dauer auf den FAZ statt auf den SAZ addiert, erhält 13. Das ist das früheste Ende (FEZ), nicht das späteste.\nMerke: SAZ = FAZ + GP; das späteste Ende erhält man, indem man die Dauer auf den SAZ addiert.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Rechenbeispiel: Netzplan mit Zeitpunkt-Methode",
+    "tipp": "Spätester Anfang = frühester Anfang plus Puffer. Für das späteste Ende kommt dann noch die Dauer dazu.",
+    "wissenspunkt": {
+      "id": "M01-puffer",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M01-981",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Pufferzeiten"
+    },
+    "modul": "M01",
+    "thema": "Netzplan & Puffer",
+    "gebiet": "A5",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Ein Vorgang der Kalthoff Projektservice GmbH hat im Netzplan: FAZ = 6 Tage, Dauer = 5 Tage, SAZ = 10 Tage. Berechne über FEZ und SEZ den Gesamtpuffer (GP).",
+    "einheit": "Tage",
+    "zwischen": [
+      {
+        "id": "fez",
+        "name": "FEZ (frühestes Ende)",
+        "wert": 11,
+        "punkte": 1
+      },
+      {
+        "id": "sez",
+        "name": "SEZ (spätestes Ende)",
+        "wert": 15,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Gesamtpuffer GP",
+      "wert": 4,
+      "punkte": 1,
+      "folge": "sez-fez"
+    },
+    "musterweg": [
+      "FEZ (FAZ + Dauer): 6 + 5 = 11",
+      "SEZ (SAZ + Dauer): 10 + 5 = 15",
+      "GP = SEZ − FEZ = 15 − 11 = 4 Tage"
+    ],
+    "erklaerungKurz": "FEZ 11, SEZ 15, daraus GP = 15 − 11 = 4 Tage (gleich SAZ − FAZ = 10 − 6).",
+    "erklaerungLang": "Der Gesamtpuffer ist die Zeit, um die ein Vorgang sich verschieben darf, ohne den Endtermin zu gefährden.\n• FEZ = FAZ + Dauer = 6 + 5 = 11\n• SEZ = SAZ + Dauer = 10 + 5 = 15\n• GP = SEZ − FEZ = 15 − 11 = 4 Tage\n• Typischer Fehler: Wer SEZ − FAZ rechnet, erhält 9 statt 4 Tage. Darin steckt noch die Dauer des Vorgangs.\nMerke: GP = SAZ − FAZ = SEZ − FEZ; beide Wege liefern denselben Wert.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Rechenbeispiel: Netzplan mit Zeitpunkt-Methode",
+    "tipp": "Ende = Anfang plus Dauer, einmal für den frühesten und einmal für den spätesten Fall. Der Unterschied ist der Puffer.",
+    "wissenspunkt": {
+      "id": "M01-puffer",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M01-982",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-01.02 Vorkalkulation"
+    },
+    "modul": "M01",
+    "thema": "Machbarkeit & Kalkulation",
+    "gebiet": "A1",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Die Brunner Systemhaus GmbH kalkuliert ein Angebot: 40 Arbeitsstunden à 75 €/Stunde, Material 800 €, Anfahrt 120 €. Auf die Gesamtkosten wird ein Gewinnzuschlag von 15 % gerechnet. Berechne die Personalkosten, die Gesamtkosten ohne Gewinn, den Gewinnzuschlag in Euro und den Angebotspreis.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "pers",
+        "name": "Personalkosten in €",
+        "wert": 3000,
+        "punkte": 1
+      },
+      {
+        "id": "kosten",
+        "name": "Gesamtkosten ohne Gewinn in €",
+        "wert": 3920,
+        "punkte": 1,
+        "folge": "pers+800+120"
+      },
+      {
+        "id": "gewinn",
+        "name": "Gewinnzuschlag in €",
+        "wert": 588,
+        "punkte": 1,
+        "folge": "kosten*0.15"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Angebotspreis",
+      "wert": 4508,
+      "punkte": 1,
+      "folge": "kosten+gewinn"
+    },
+    "musterweg": [
+      "Personal: 40 · 75 € = 3.000 €",
+      "Gesamtkosten: 3.000 € + 800 € + 120 € = 3.920 €",
+      "Gewinn: 3.920 € · 15 % = 588 €",
+      "Angebotspreis: 3.920 € + 588 € = 4.508 €"
+    ],
+    "erklaerungKurz": "Gesamtkosten 3.920 € plus 15 % Gewinn (588 €) ergibt 4.508 € Angebotspreis.",
+    "erklaerungLang": "Angebotskalkulation: Personal + Material + Anfahrt = Gesamtkosten, darauf der Gewinnzuschlag.\n• Personal: 40 · 75 € = 3.000 €\n• Gesamtkosten: 3.000 € + 800 € + 120 € = 3.920 €\n• Gewinn: 3.920 € · 15 % = 588 €\n• Angebotspreis: 3.920 € + 588 € = 4.508 €\n• Typischer Fehler: Wer die 15 % nur auf die Personalkosten rechnet, erhält 4.370 € statt 4.508 €.\nMerke: Der Zuschlag wird auf die Gesamtkosten gerechnet, nicht auf den Verkaufspreis.",
+    "verweis": "Modul 01, Abschnitt 1.2 – Vor- und Nachkalkulation",
+    "tipp": "Reihenfolge: Arbeitskosten, dann alle Kosten zusammen, dann der Zuschlag auf diese Summe, zuletzt beides addieren.",
+    "wissenspunkt": {
+      "id": "M01-kalkulation",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M01-983",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-01.02 Vorkalkulation"
+    },
+    "modul": "M01",
+    "thema": "Machbarkeit & Kalkulation",
+    "gebiet": "A1",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Die Hellmers Pflegedienst gGmbH erstellt eine Vorkalkulation für ein Server-Upgrade. Material: 4.200 €, IT-Techniker 36 h à 92 €/h, Konfiguration und Test pauschal 1.800 €. Berechne den Betrag für den Techniker und die Angebotssumme (netto).",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "tech",
+        "name": "Techniker in €",
+        "wert": 3312,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Angebotssumme netto",
+      "wert": 9312,
+      "punkte": 2,
+      "folge": "4200+tech+1800"
+    },
+    "musterweg": [
+      "Techniker: 36 h · 92 €/h = 3.312 €",
+      "Angebotssumme: 4.200 € + 3.312 € + 1.800 € = 9.312 €"
+    ],
+    "erklaerungKurz": "Techniker 36 · 92 = 3.312 €; mit Material und Pauschale ergibt sich 9.312 € netto.",
+    "erklaerungLang": "Die Vorkalkulation addiert Material, Personal (Stunden · Satz) und Pauschalen zur Angebotssumme.\n• Techniker: 36 h · 92 €/h = 3.312 €\n• Angebotssumme: 4.200 € + 3.312 € + 1.800 € = 9.312 €\n• Typischer Fehler: Wer den Stundensatz nur einmal ansetzt, erhält 6.092 € statt 9.312 €.\nMerke: Stunden und Stundensatz werden multipliziert, nie addiert; die Umsatzsteuer kommt erst nach der Nettosumme.",
+    "verweis": "Modul 01, Abschnitt 1.2 – Vor- und Nachkalkulation",
+    "tipp": "Nur eine Position musst du ausrechnen: Stunden mal Satz. Pauschale und Material kommen einfach dazu.",
+    "wissenspunkt": {
+      "id": "M01-kalkulation",
+      "naehe": "kern"
+    }
   },
   {
     "id": "M01-984",
@@ -9367,6 +11375,177 @@
     }
   },
   {
+    "id": "M01-990",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Pufferzeiten"
+    },
+    "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-puffer",
+      "naehe": "kern"
+    },
+    "thema": "Netzplan & Puffer",
+    "gebiet": "A5",
+    "typ": "hotspot",
+    "schwierigkeit": 3,
+    "rechner": true,
+    "frage": "Ein Vorgang der Ebsdorfergrunder Projektservice GmbH hat im Netzplan folgende Werte: FAZ = 5 Tage, Dauer = 4 Tage, SAZ = 7 Tage. Berechne den Gesamtpuffer (GP) und klicke das Feld mit dem richtigen Wert an.",
+    "svg": "<svg viewBox='0 0 300 150' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='12'><text x='150' y='22' text-anchor='middle'>Vorgang: FAZ=5, Dauer=4, SAZ=7</text><text x='150' y='42' text-anchor='middle'>Gesucht: Gesamtpuffer GP</text><rect x='10' y='70' width='64' height='50' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='42' y='100' text-anchor='middle'>GP = 0</text><rect x='84' y='70' width='64' height='50' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='116' y='100' text-anchor='middle'>GP = 2</text><rect x='158' y='70' width='64' height='50' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='190' y='100' text-anchor='middle'>GP = 4</text><rect x='232' y='70' width='64' height='50' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='264' y='100' text-anchor='middle'>GP = 7</text></svg>",
+    "zonen": [
+      {
+        "x": 10,
+        "y": 70,
+        "w": 64,
+        "h": 50,
+        "richtig": false,
+        "label": "GP = 0"
+      },
+      {
+        "x": 84,
+        "y": 70,
+        "w": 64,
+        "h": 50,
+        "richtig": true,
+        "label": "GP = 2"
+      },
+      {
+        "x": 158,
+        "y": 70,
+        "w": 64,
+        "h": 50,
+        "richtig": false,
+        "label": "GP = 4"
+      },
+      {
+        "x": 232,
+        "y": 70,
+        "w": 64,
+        "h": 50,
+        "richtig": false,
+        "label": "GP = 7"
+      }
+    ],
+    "erklaerungKurz": "Der Gesamtpuffer ergibt sich aus GP = SAZ − FAZ = 7 − 5 = 2 Tage.",
+    "erklaerungLang": "Der Gesamtpuffer (GP) eines Vorgangs berechnet sich als GP = SAZ − FAZ = 7 − 5 = 2 Tage. Zur Kontrolle: FEZ = FAZ + Dauer = 5 + 4 = 9, SEZ = SAZ + Dauer = 7 + 4 = 11, also GP = SEZ − FEZ = 11 − 9 = 2 Tage (beide Rechenwege liefern denselben Wert). Der Gesamtpuffer gibt an, um wie viele Tage sich ein Vorgang verschieben darf, ohne den Projektendtermin zu gefährden.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Pufferberechnung",
+    "tipp": "Der Gesamtpuffer ist der Abstand zwischen spätestem und frühestem Anfang. Die Dauer brauchst du dafür nicht."
+  },
+  {
+    "id": "M01-991",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 Pufferzeiten"
+    },
+    "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-puffer",
+      "naehe": "kern"
+    },
+    "thema": "Netzplan & Puffer",
+    "gebiet": "A5",
+    "typ": "hotspot",
+    "schwierigkeit": 3,
+    "rechner": true,
+    "frage": "Vorgang „Serverkonfiguration“ bei der Weimarer Serverbetreuung GmbH: FAZ = 8 Tage, Dauer = 6 Tage, Gesamtpuffer GP = 3 Tage. Berechne den spätesten Anfangszeitpunkt (SAZ) und klicke das richtige Feld an.",
+    "svg": "<svg viewBox='0 0 260 230' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='12'><text x='130' y='20' text-anchor='middle'>FAZ = 8, Dauer = 6, GP = 3</text><text x='130' y='40' text-anchor='middle'>Gesucht: spätester Anfangszeitpunkt SAZ</text><rect x='15' y='60' width='230' height='34' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='130' y='82' text-anchor='middle'>SAZ = 8</text><rect x='15' y='100' width='230' height='34' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='130' y='122' text-anchor='middle'>SAZ = 11</text><rect x='15' y='140' width='230' height='34' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='130' y='162' text-anchor='middle'>SAZ = 14</text><rect x='15' y='180' width='230' height='34' fill='#fff' stroke='#2A2F39' stroke-width='1.5' rx='4'/><text x='130' y='202' text-anchor='middle'>SAZ = 17</text></svg>",
+    "zonen": [
+      {
+        "x": 15,
+        "y": 60,
+        "w": 230,
+        "h": 34,
+        "richtig": false,
+        "label": "SAZ = 8"
+      },
+      {
+        "x": 15,
+        "y": 100,
+        "w": 230,
+        "h": 34,
+        "richtig": true,
+        "label": "SAZ = 11"
+      },
+      {
+        "x": 15,
+        "y": 140,
+        "w": 230,
+        "h": 34,
+        "richtig": false,
+        "label": "SAZ = 14"
+      },
+      {
+        "x": 15,
+        "y": 180,
+        "w": 230,
+        "h": 34,
+        "richtig": false,
+        "label": "SAZ = 17"
+      }
+    ],
+    "erklaerungKurz": "SAZ = FAZ + GP = 8 + 3 = 11 Tage.",
+    "erklaerungLang": "Aus der Definition des Gesamtpuffers GP = SAZ − FAZ folgt umgestellt SAZ = FAZ + GP = 8 + 3 = 11 Tage. Zur Kontrolle: FEZ = FAZ + Dauer = 8 + 6 = 14, SEZ = SAZ + Dauer = 11 + 6 = 17, also GP = SEZ − FEZ = 17 − 14 = 3 Tage – stimmt mit der Vorgabe überein.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Pufferberechnung",
+    "tipp": "Spätester Anfang = frühester Anfang plus Gesamtpuffer. Die Dauer gehört erst zum Ende, nicht zum Anfang."
+  },
+  {
+    "id": "M01-992",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-01.01 kritischer Weg"
+    },
+    "modul": "M01",
+    "wissenspunkt": {
+      "id": "M01-netzplan-rechnen",
+      "naehe": "kern"
+    },
+    "thema": "Netzplan & Puffer",
+    "gebiet": "A5",
+    "typ": "beschriftung",
+    "schwierigkeit": 3,
+    "rechner": true,
+    "frage": "Im dargestellten Netzplan der Cappeler Bauprojekte GmbH sind vier Vorgänge mit ihren Dauern angegeben (A=4 Tage, B=6 Tage, C=3 Tage, D=2 Tage). Auf A folgen B und C, D folgt auf B und C. Berechne für jeden Vorgang den Gesamtpuffer und ordne den nummerierten Vorgängen den passenden Status zu.",
+    "svg": "<svg viewBox='0 0 300 190' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='12'><line x1='85' y1='90' x2='130' y2='45' stroke='#2A2F39' stroke-width='1.5'/><line x1='85' y1='105' x2='130' y2='150' stroke='#2A2F39' stroke-width='1.5'/><line x1='200' y1='45' x2='235' y2='90' stroke='#2A2F39' stroke-width='1.5'/><line x1='200' y1='150' x2='235' y2='105' stroke='#2A2F39' stroke-width='1.5'/><rect x='15' y='70' width='70' height='50' fill='#fff' stroke='#2A2F39' stroke-width='2' rx='4'/><text x='50' y='90' text-anchor='middle' font-weight='bold' fill='#69707D'>1</text><text x='50' y='108' text-anchor='middle' font-size='11'>A - 4 Tage</text><rect x='130' y='15' width='70' height='50' fill='#fff' stroke='#2A2F39' stroke-width='2' rx='4'/><text x='165' y='35' text-anchor='middle' font-weight='bold' fill='#69707D'>2</text><text x='165' y='53' text-anchor='middle' font-size='11'>B - 6 Tage</text><rect x='130' y='125' width='70' height='50' fill='#fff' stroke='#2A2F39' stroke-width='2' rx='4'/><text x='165' y='145' text-anchor='middle' font-weight='bold' fill='#69707D'>3</text><text x='165' y='163' text-anchor='middle' font-size='11'>C - 3 Tage</text><rect x='235' y='70' width='60' height='50' fill='#fff' stroke='#2A2F39' stroke-width='2' rx='4'/><text x='265' y='90' text-anchor='middle' font-weight='bold' fill='#69707D'>4</text><text x='265' y='108' text-anchor='middle' font-size='11'>D - 2 Tage</text></svg>",
+    "ziele": [
+      {
+        "nr": 1,
+        "loesung": "A – kritisch (GP=0)"
+      },
+      {
+        "nr": 2,
+        "loesung": "B – kritisch (GP=0)"
+      },
+      {
+        "nr": 3,
+        "loesung": "C – nicht kritisch (GP=3)"
+      },
+      {
+        "nr": 4,
+        "loesung": "D – kritisch (GP=0)"
+      }
+    ],
+    "labels": [
+      "A – kritisch (GP=0)",
+      "B – kritisch (GP=0)",
+      "C – nicht kritisch (GP=3)",
+      "D – kritisch (GP=0)",
+      "B – nicht kritisch (GP=2)",
+      "A – nicht kritisch (GP=1)",
+      "C – kritisch (GP=0)",
+      "D – nicht kritisch (GP=2)"
+    ],
+    "erklaerungKurz": "Kritischer Pfad A-B-D (GP=0 bei allen dreien); Vorgang C hat einen Gesamtpuffer von 3 Tagen und ist nicht kritisch.",
+    "erklaerungLang": "Vorwärtsrechnung: FAZ_A=0, FEZ_A=0+4=4. FAZ_B=4 (nach A), FEZ_B=4+6=10. FAZ_C=4 (nach A), FEZ_C=4+3=7. FAZ_D=max(FEZ_B,FEZ_C)=max(10,7)=10, FEZ_D=10+2=12 (Projektdauer). Rückwärtsrechnung: SEZ_D=12, SAZ_D=12−2=10. SEZ_B=SAZ_D=10, SAZ_B=10−6=4. SEZ_C=SAZ_D=10, SAZ_C=10−3=7. SEZ_A=min(SAZ_B,SAZ_C)=min(4,7)=4, SAZ_A=4−4=0. Gesamtpuffer: GP_A=SAZ_A−FAZ_A=0, GP_B=SAZ_B−FAZ_B=4−4=0, GP_C=SAZ_C−FAZ_C=7−4=3, GP_D=SAZ_D−FAZ_D=10−10=0. Der kritische Pfad A-B-D hat GP=0 und bestimmt mit 4+6+2=12 Tagen die Projektdauer; C liegt mit 3 Tagen Puffer nicht auf dem kritischen Pfad.",
+    "verweis": "Modul 01, Abschnitt 1.1 – Netzplantechnik: Vorwärts-/Rückwärtsrechnung und kritischer Pfad",
+    "tipp": "Es gibt zwei Wege von A nach D. Rechne beide aus; der Unterschied ist der Puffer des Vorgangs auf dem kürzeren Weg."
+  },
+  {
     "id": "M01-996",
     "pruefungsteil": "AP1",
     "modul": "M01",
@@ -9635,431 +11814,5 @@
       "id": "M01-kalkulation",
       "naehe": "kern"
     }
-  },
-  {
-    "id": "M01-983",
-    "pruefungsteil": "AP1",
-    "wichtigkeit": {
-      "ap1": 3,
-      "ap2": 0,
-      "grund": "ZPA 2024: T1-01.02 Vorkalkulation"
-    },
-    "modul": "M01",
-    "thema": "Machbarkeit & Kalkulation",
-    "gebiet": "A1",
-    "typ": "rechenweg",
-    "schwierigkeit": 3,
-    "frage": "Die Hellmers Pflegedienst gGmbH erstellt eine Vorkalkulation für ein Server-Upgrade. Material: 4.200 €, IT-Techniker 36 h à 92 €/h, Konfiguration und Test pauschal 1.800 €. Berechne den Betrag für den Techniker und die Angebotssumme (netto).",
-    "einheit": "€",
-    "zwischen": [
-      {
-        "id": "tech",
-        "name": "Techniker in €",
-        "wert": 3312,
-        "punkte": 1
-      }
-    ],
-    "ergebnis": {
-      "id": "e",
-      "name": "Angebotssumme netto",
-      "wert": 9312,
-      "punkte": 2,
-      "folge": "4200+tech+1800"
-    },
-    "musterweg": [
-      "Techniker: 36 h · 92 €/h = 3.312 €",
-      "Angebotssumme: 4.200 € + 3.312 € + 1.800 € = 9.312 €"
-    ],
-    "erklaerungKurz": "Techniker 36 · 92 = 3.312 €; mit Material und Pauschale ergibt sich 9.312 € netto.",
-    "erklaerungLang": "Die Vorkalkulation addiert Material, Personal (Stunden · Satz) und Pauschalen zur Angebotssumme.\n• Techniker: 36 h · 92 €/h = 3.312 €\n• Angebotssumme: 4.200 € + 3.312 € + 1.800 € = 9.312 €\n• Typischer Fehler: Wer den Stundensatz nur einmal ansetzt, erhält 6.092 € statt 9.312 €.\nMerke: Stunden und Stundensatz werden multipliziert, nie addiert; die Umsatzsteuer kommt erst nach der Nettosumme.",
-    "verweis": "Modul 01, Abschnitt 1.2 – Vor- und Nachkalkulation",
-    "tipp": "Nur eine Position musst du ausrechnen: Stunden mal Satz. Pauschale und Material kommen einfach dazu.",
-    "wissenspunkt": {
-      "id": "M01-kalkulation",
-      "naehe": "kern"
-    }
-  },
-  {
-    "id": "M01-982",
-    "pruefungsteil": "AP1",
-    "wichtigkeit": {
-      "ap1": 3,
-      "ap2": 0,
-      "grund": "ZPA 2024: T1-01.02 Vorkalkulation"
-    },
-    "modul": "M01",
-    "thema": "Machbarkeit & Kalkulation",
-    "gebiet": "A1",
-    "typ": "rechenweg",
-    "schwierigkeit": 3,
-    "frage": "Die Brunner Systemhaus GmbH kalkuliert ein Angebot: 40 Arbeitsstunden à 75 €/Stunde, Material 800 €, Anfahrt 120 €. Auf die Gesamtkosten wird ein Gewinnzuschlag von 15 % gerechnet. Berechne die Personalkosten, die Gesamtkosten ohne Gewinn, den Gewinnzuschlag in Euro und den Angebotspreis.",
-    "einheit": "€",
-    "zwischen": [
-      {
-        "id": "pers",
-        "name": "Personalkosten in €",
-        "wert": 3000,
-        "punkte": 1
-      },
-      {
-        "id": "kosten",
-        "name": "Gesamtkosten ohne Gewinn in €",
-        "wert": 3920,
-        "punkte": 1,
-        "folge": "pers+800+120"
-      },
-      {
-        "id": "gewinn",
-        "name": "Gewinnzuschlag in €",
-        "wert": 588,
-        "punkte": 1,
-        "folge": "kosten*0.15"
-      }
-    ],
-    "ergebnis": {
-      "id": "e",
-      "name": "Angebotspreis",
-      "wert": 4508,
-      "punkte": 1,
-      "folge": "kosten+gewinn"
-    },
-    "musterweg": [
-      "Personal: 40 · 75 € = 3.000 €",
-      "Gesamtkosten: 3.000 € + 800 € + 120 € = 3.920 €",
-      "Gewinn: 3.920 € · 15 % = 588 €",
-      "Angebotspreis: 3.920 € + 588 € = 4.508 €"
-    ],
-    "erklaerungKurz": "Gesamtkosten 3.920 € plus 15 % Gewinn (588 €) ergibt 4.508 € Angebotspreis.",
-    "erklaerungLang": "Angebotskalkulation: Personal + Material + Anfahrt = Gesamtkosten, darauf der Gewinnzuschlag.\n• Personal: 40 · 75 € = 3.000 €\n• Gesamtkosten: 3.000 € + 800 € + 120 € = 3.920 €\n• Gewinn: 3.920 € · 15 % = 588 €\n• Angebotspreis: 3.920 € + 588 € = 4.508 €\n• Typischer Fehler: Wer die 15 % nur auf die Personalkosten rechnet, erhält 4.370 € statt 4.508 €.\nMerke: Der Zuschlag wird auf die Gesamtkosten gerechnet, nicht auf den Verkaufspreis.",
-    "verweis": "Modul 01, Abschnitt 1.2 – Vor- und Nachkalkulation",
-    "tipp": "Reihenfolge: Arbeitskosten, dann alle Kosten zusammen, dann der Zuschlag auf diese Summe, zuletzt beides addieren.",
-    "wissenspunkt": {
-      "id": "M01-kalkulation",
-      "naehe": "kern"
-    }
-  },
-  {
-    "id": "M01-981",
-    "pruefungsteil": "AP1",
-    "wichtigkeit": {
-      "ap1": 3,
-      "ap2": 1,
-      "grund": "ZPA 2024: T1-01.01 Pufferzeiten"
-    },
-    "modul": "M01",
-    "thema": "Netzplan & Puffer",
-    "gebiet": "A5",
-    "typ": "rechenweg",
-    "schwierigkeit": 3,
-    "frage": "Ein Vorgang der Kalthoff Projektservice GmbH hat im Netzplan: FAZ = 6 Tage, Dauer = 5 Tage, SAZ = 10 Tage. Berechne über FEZ und SEZ den Gesamtpuffer (GP).",
-    "einheit": "Tage",
-    "zwischen": [
-      {
-        "id": "fez",
-        "name": "FEZ (frühestes Ende)",
-        "wert": 11,
-        "punkte": 1
-      },
-      {
-        "id": "sez",
-        "name": "SEZ (spätestes Ende)",
-        "wert": 15,
-        "punkte": 1
-      }
-    ],
-    "ergebnis": {
-      "id": "e",
-      "name": "Gesamtpuffer GP",
-      "wert": 4,
-      "punkte": 1,
-      "folge": "sez-fez"
-    },
-    "musterweg": [
-      "FEZ (FAZ + Dauer): 6 + 5 = 11",
-      "SEZ (SAZ + Dauer): 10 + 5 = 15",
-      "GP = SEZ − FEZ = 15 − 11 = 4 Tage"
-    ],
-    "erklaerungKurz": "FEZ 11, SEZ 15, daraus GP = 15 − 11 = 4 Tage (gleich SAZ − FAZ = 10 − 6).",
-    "erklaerungLang": "Der Gesamtpuffer ist die Zeit, um die ein Vorgang sich verschieben darf, ohne den Endtermin zu gefährden.\n• FEZ = FAZ + Dauer = 6 + 5 = 11\n• SEZ = SAZ + Dauer = 10 + 5 = 15\n• GP = SEZ − FEZ = 15 − 11 = 4 Tage\n• Typischer Fehler: Wer SEZ − FAZ rechnet, erhält 9 statt 4 Tage. Darin steckt noch die Dauer des Vorgangs.\nMerke: GP = SAZ − FAZ = SEZ − FEZ; beide Wege liefern denselben Wert.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Rechenbeispiel: Netzplan mit Zeitpunkt-Methode",
-    "tipp": "Ende = Anfang plus Dauer, einmal für den frühesten und einmal für den spätesten Fall. Der Unterschied ist der Puffer.",
-    "wissenspunkt": {
-      "id": "M01-puffer",
-      "naehe": "kern"
-    }
-  },
-  {
-    "id": "M01-980",
-    "pruefungsteil": "AP1",
-    "wichtigkeit": {
-      "ap1": 3,
-      "ap2": 1,
-      "grund": "ZPA 2024: T1-01.01 Pufferzeiten"
-    },
-    "modul": "M01",
-    "thema": "Netzplan & Puffer",
-    "gebiet": "A5",
-    "typ": "rechenweg",
-    "schwierigkeit": 3,
-    "frage": "Vorgang „Netzwerkumbau“ bei der Raabe Netzbetreuung GmbH: FAZ = 9 Tage, Dauer = 4 Tage, Gesamtpuffer GP = 5 Tage. Berechne den spätesten Anfangszeitpunkt (SAZ) und das späteste Ende (SEZ).",
-    "einheit": "Tage",
-    "zwischen": [
-      {
-        "id": "saz",
-        "name": "SAZ (spätester Anfang)",
-        "wert": 14,
-        "punkte": 1
-      }
-    ],
-    "ergebnis": {
-      "id": "e",
-      "name": "SEZ (spätestes Ende)",
-      "wert": 18,
-      "punkte": 1,
-      "folge": "saz+4"
-    },
-    "musterweg": [
-      "SAZ (FAZ + GP): 9 + 5 = 14",
-      "SEZ (SAZ + Dauer): 14 + 4 = 18"
-    ],
-    "erklaerungKurz": "SAZ = 9 + 5 = 14; SEZ = 14 + 4 = 18 Tage.",
-    "erklaerungLang": "Der späteste Anfang liegt um den Gesamtpuffer hinter dem frühesten Anfang.\n• SAZ = FAZ + GP = 9 + 5 = 14\n• SEZ = SAZ + Dauer = 14 + 4 = 18\n• Typischer Fehler: Wer die Dauer auf den FAZ statt auf den SAZ addiert, erhält 13. Das ist das früheste Ende (FEZ), nicht das späteste.\nMerke: SAZ = FAZ + GP; das späteste Ende erhält man, indem man die Dauer auf den SAZ addiert.",
-    "verweis": "Modul 01, Abschnitt 1.1 – Rechenbeispiel: Netzplan mit Zeitpunkt-Methode",
-    "tipp": "Spätester Anfang = frühester Anfang plus Puffer. Für das späteste Ende kommt dann noch die Dauer dazu.",
-    "wissenspunkt": {
-      "id": "M01-puffer",
-      "naehe": "kern"
-    }
-  },
-  {
-    "id": "M01-965",
-    "pruefungsteil": "AP1",
-    "wichtigkeit": {
-      "ap1": 3,
-      "ap2": 0,
-      "grund": "ZPA 2024: T1-01.02 Vor-/Nachkalkulation"
-    },
-    "modul": "M01",
-    "wissenspunkt": {
-      "id": "M01-kalkulation",
-      "naehe": "kern"
-    },
-    "thema": "Machbarkeit & Kalkulation",
-    "gebiet": "A1",
-    "typ": "freitext",
-    "schwierigkeit": 3,
-    "frage": "Die Kalkreuth Buchhandel KG hat ein Datenmigrationsprojekt mit 120 Std. à 80 €/Std. = 9.600 € vorkalkuliert. Die Nachkalkulation ergibt 130 Std. à 80 €/Std. = 10.400 €, also 800 € oder 8,33 % mehr. Intern gelten bis zu 5 % Abweichung als tolerierbar. Bewerten Sie diese Abweichung und nennen Sie zwei mögliche Ursachen.",
-    "musterloesung": "Bewertung: 8,33 % Mehrkosten liegen über der tolerierbaren Abweichung von 5 % – die Schätzung war zu optimistisch, die Ursache gehört in die Lessons Learned. Mögliche Ursachen: (1) Die Datenqualität der Altdaten war schlechter als erwartet, die Bereinigung dauerte länger. (2) Unvorhergesehene Kompatibilitätsprobleme machten zusätzliche Tests nötig. (3) Die Anforderungen waren unklar oder haben sich geändert. (4) Personalausfall oder die Einarbeitung neuer Mitarbeiter kosteten Zeit. (5) Der Aufwand oder die Datenmenge wurde unterschätzt. Lehre: Daten vorab analysieren und einen Puffer für Altlasten einplanen.",
-    "punkteliste": {
-      "nennungen": 3,
-      "punkte": [
-        {
-          "id": "p1",
-          "text": "Bewertung: 8,33 % liegen über der Toleranz von 5 %",
-          "punkte": 2,
-          "begriffe": [
-            [
-              "über der Toleranz",
-              "oberhalb der Toleranz",
-              "mehr als 5",
-              "über 5",
-              "über den 5",
-              "über den internen 5",
-              "nicht tolerierbar",
-              "zu hoch",
-              "überschritten",
-              "überschreitet",
-              "nicht akzeptabel",
-              "nicht in Ordnung",
-              "außerhalb der Toleranz",
-              "Toleranz überschritten",
-              "über der Grenze",
-              "über der Toleranzgrenze",
-              "zu viel",
-              "höher als 5",
-              "höher als erlaubt",
-              "mehr als erlaubt",
-              "sind nur 5",
-              "liegt darüber",
-              "zu teuer",
-              "nicht mehr tolerierbar",
-              "nicht tolerabel",
-              "nicht mehr tolerabel",
-              "nicht mehr im Rahmen",
-              "Grenze gerissen",
-              "ist kritisch",
-              "Abweichung zu groß",
-              "als kritisch"
-            ]
-          ]
-        },
-        {
-          "id": "p2",
-          "text": "Ursache: Die Datenqualität der Altdaten war schlechter als erwartet",
-          "punkte": 1,
-          "begriffe": [
-            [
-              "Datenqualität",
-              "Altdaten",
-              "Altlasten",
-              "Datenbereinigung",
-              "Bereinigung",
-              "inkonsistent",
-              "Inkonsistenzen",
-              "alte Daten",
-              "alten Daten",
-              "fehlerhafte Daten",
-              "schlechte Daten",
-              "Doppelte",
-              "Duplikate",
-              "Dubletten",
-              "Daten unvollständig",
-              "Daten chaotisch",
-              "Daten durcheinander",
-              "Daten aufräumen",
-              "Daten bereinigen",
-              "Datensätze fehlerhaft",
-              "Daten unsauber",
-              "viele Fehler Datenbestände"
-            ]
-          ]
-        },
-        {
-          "id": "p3",
-          "text": "Ursache: Unvorhergesehene Kompatibilitätsprobleme erforderten zusätzliche Tests",
-          "punkte": 1,
-          "begriffe": [
-            [
-              "Kompatibilität",
-              "Kompatibilitätsprobleme",
-              "inkompatibel",
-              "zusätzliche Tests",
-              "Testaufwand",
-              "technische Probleme",
-              "Schnittstellen",
-              "nicht kompatibel",
-              "technische Schwierigkeiten",
-              "technische Störung",
-              "Datenformat",
-              "Dateiformat",
-              "Formate passten nicht",
-              "passten nicht zusammen",
-              "Softwarefehler",
-              "Fehler im Skript",
-              "Serverausfall",
-              "Probleme bei der Übertragung",
-              "mehr Tests",
-              "Mapping",
-              "Feldmapping",
-              "Testläufe"
-            ]
-          ]
-        },
-        {
-          "id": "p4",
-          "text": "Ursache: Die Anforderungen waren unklar oder haben sich geändert",
-          "punkte": 1,
-          "begriffe": [
-            [
-              "Anforderungen",
-              "Anforderung",
-              "Änderungswünsche",
-              "Änderungen",
-              "Scope",
-              "Extrasachen",
-              "Extrawünsche",
-              "Zusatzwünsche",
-              "Sonderwünsche",
-              "Kunde wollte",
-              "Kunde mehr wollte",
-              "Wünsche",
-              "nachträglich",
-              "Umfang gewachsen",
-              "mehr Umfang",
-              "unklare Vorgaben",
-              "Missverständnis"
-            ]
-          ]
-        },
-        {
-          "id": "p5",
-          "text": "Ursache: Personalausfall oder Einarbeitung neuer Mitarbeiter",
-          "punkte": 1,
-          "begriffe": [
-            [
-              "Personalausfall",
-              "Mitarbeiterausfall",
-              "Krankheit",
-              "krank",
-              "Urlaub",
-              "Einarbeitung",
-              "unerfahren",
-              "ausgefallen",
-              "krankheitsbedingt",
-              "Ausfall eines Mitarbeiters",
-              "neuer Kollege",
-              "neuer Mitarbeiter",
-              "neue Mitarbeiter",
-              "wenig Erfahrung",
-              "einarbeiten",
-              "zu wenig Personal",
-              "langsamer gearbeitet",
-              "fiel aus",
-              "fehlte Erfahrung"
-            ]
-          ]
-        },
-        {
-          "id": "p6",
-          "text": "Ursache: Aufwand oder Datenmenge wurde unterschätzt",
-          "punkte": 1,
-          "begriffe": [
-            [
-              "Aufwand unterschätzt",
-              "Datenmenge",
-              "mehr Daten als",
-              "unterschätzt",
-              "zu wenig Stunden",
-              "zu knapp geplant",
-              "zu knapp geschätzt",
-              "kein Puffer",
-              "Puffer vergessen",
-              "Datenvolumen",
-              "zu niedrig geschätzt",
-              "zu niedrig kalkuliert",
-              "zu optimistisch",
-              "Schätzfehler",
-              "verschätzt",
-              "mehr Datensätze",
-              "zu knapp kalkuliert"
-            ]
-          ]
-        }
-      ]
-    },
-    "schluesselbegriffe": {
-      "pflicht": [
-        [
-          "8,33",
-          "Toleranz",
-          "optimistisch"
-        ],
-        [
-          "Datenqualität",
-          "Altdaten",
-          "Kompatibilität"
-        ]
-      ],
-      "kuer": [
-        "Anforderungen",
-        "Lessons Learned",
-        "Puffer",
-        "Nachkalkulation"
-      ]
-    },
-    "erklaerungKurz": "8,33 % Mehrkosten liegen über den tolerierbaren 5 % – ein Schätzfehler, dessen Ursache geklärt werden muss.",
-    "erklaerungLang": "Der Vergleich von Vor- und Nachkalkulation zeigt, wie gut geschätzt wurde.\n• Der Betrieb toleriert bis zu 5 %, das ist auch eine übliche Faustregel (Modul 07, Abschnitt 7.7); 8,33 % liegen darüber.\n• Bei Datenmigrationen sind schlechte Altdaten und Kompatibilitätsprobleme typische Ursachen.\n• Unklare oder geänderte Anforderungen erhöhen den Aufwand ebenfalls.\nMerke: Nicht nur die Zahl nennen – bewerten heißt, sie an einem Maßstab zu messen und die Ursache zu benennen.",
-    "verweis": "Modul 01, Abschnitt 1.2 – Vor- und Nachkalkulation",
-    "tipp": "Vergleiche die Abweichung mit der internen Grenze. Überlege dann, was bei einer Datenmigration länger dauern kann als gedacht."
   }
 ]

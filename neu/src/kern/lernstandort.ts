@@ -38,6 +38,8 @@ interface Zustand {
   umgestellt: string[];
   gesichert: boolean;
   speicherFehler: boolean;
+  /** Z2: Alles ist gespeichert, nur die abgelegte letzte Pruefung passte nicht mehr in den Speicher. */
+  ohnePruefung: boolean;
   rolle: Rolle;
   /** wie oft (5) ein eigenes Schreiben verhindert hat */
   konflikte: number;
@@ -124,13 +126,24 @@ export interface QuelleMitDauer extends Quelle {
   bitteDauerhaft(): void;
 }
 
+/** Z2 (27.12.2026): Die abgelegte Pruefung (rund 95 KB) ist entbehrlich, der Fortschritt nicht – vorher scheiterte bei fast vollem
+    Speicher ab der Abgabe jedes Schreiben. Passt der Stand nicht hinein, wird er ohne sie geschrieben. */
+function schreibe(stand: Lernstand, speicher: Umgebung["speicher"], ohneBisher: boolean): Pick<Zustand, "stand" | "speicherFehler" | "ohnePruefung"> {
+  const ok = speichere(stand, speicher);
+  if (!ok && stand.letztePruefung) {
+    const klein: Lernstand = { ...stand, letztePruefung: null };
+    if (speichere(klein, speicher)) return { stand: klein, speicherFehler: false, ohnePruefung: true };
+  }
+  return { stand, speicherFehler: !ok, ohnePruefung: ohneBisher && !stand.letztePruefung };
+}
+
 /** Der Zustand dieses Tabs: halten, melden, schreiben (E27 (2) und (5)). */
 function erzeugeAblage(u: Umgebung) {
   const start = lade(u.speicher, u.jetzt());
   let schreibenErlaubt = start.schreibenErlaubt;
   let z: Zustand = {
     stand: start.stand, befund: start.befund, reparaturen: start.reparaturen, umgestellt: start.umgestellt,
-    gesichert: start.gesichert, speicherFehler: !schreibenErlaubt,
+    gesichert: start.gesichert, speicherFehler: !schreibenErlaubt, ohnePruefung: false,
     rolle: u.sperren ? "start" : "ohneSperre", konflikte: 0,
     dauerhaft: u.dauerhaft ? "unbekannt" : "fehlt",
     lauf: null,
@@ -163,9 +176,8 @@ function erzeugeAblage(u: Umgebung) {
       return;
     }
     neu.rev = z.stand.rev + 1;
-    const ok = speichere(neu, u.speicher);
     /* RO1 (22.12.2026): geschrieben wird immer der GANZE Stand - klappt es wieder, fehlt nichts mehr. */
-    setze({ stand: neu, speicherFehler: !ok });
+    setze(schreibe(neu, u.speicher, z.ohnePruefung));
   }
 
   function bitteDauerhaft() {

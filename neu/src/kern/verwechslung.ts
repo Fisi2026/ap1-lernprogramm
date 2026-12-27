@@ -2,7 +2,7 @@
    Echte Woerter, die ein Loesungswort des Pools sonst nur mit "einem Schreibfehler" traefen („warnung“ neben „wartung“).
    Herkunft: Woerter aus Pool und Kurs sowie haeufige deutsche und englische Woerter; Schreibweise wie `normFreitext`. */
 export const VERWECHSLUNG: ReadonlySet<string> = new Set((
-  /* von Hand (Gegenpruefung): */ "klasse kasse ziele zeile firsten fristen phase phrase bride bridge simulation emulation simulator emulator relational rational betrages betrag dateiformat versehentliches blockt blickt stummer stimme numeric nummer strengen stoeren " +
+  /* von Hand (Gegenpruefung): */ "wochen aushang abloesen ausloesen vermietet bewertung bewertungen bewertungsgroesse bewertungspunkte bewertungsverfahren bewertungskriterien bewertungsphase bewertungsgrundlage klagen stellen klasse kasse ziele zeile firsten fristen phase phrase bride bridge simulation emulation simulator emulator relational rational betrages betrag dateiformat versehentliches blockt blickt stummer stimme numeric nummer strengen stoeren " +
   "aachen abarbeiten abarbeitet abarbeitung abfragesprache abgaben abgefangen abgegrenzt abgegrenzte abgegrenzter abgelaufenen abgelaufener abgeleitet " +
   "abgeliefert abgeraten abgerechnet abgeschafft abgeschnitten abgesehen abgesetzt abgesteckt abgestecktes abgestellt abgestimmt abgestimmten abgewichen " +
   "abgrenzen abgrenzung abhalten abheben abkommen ablaeufen ablaufen ablaufrichtung ableitung abliefern abnahmefolgen abnahmerecht abnehmen abnehmer " +
@@ -203,7 +203,7 @@ export const VERWECHSLUNG: ReadonlySet<string> = new Set((
   "reiner reinigen reinkaufspreis reis reise reisen reisezeit reissen reisst reiten reiter reizen rekord rellinger rendern rennen rentabilitaet reparatur " +
   "representation reproduzieren resist resistent resort ressourcengebunden ressourcenumschichtung ressourcenverwaltung retention rheber rheder richten " +
   "richter richtet richtete richtig richtige richtigen richtiger richtiges richtigkeit richtung richtungen richtwert riecht riegel rieger riesen ringen " +
-  "rintelner risikomassnahmen risikorelevant ritter rohen rollen rollenfragen rookie roster rotation rote roten roter rotierende rotierenden rotiert " +
+  "rintelner risikomassnahmen risikorelevant ritter rohen role rollen rollenfragen rookie roster rotation rote roten roter rotierende rotierenden rotiert " +
   "ruecken rueckenlehne rueckenprobleme rueckenschmerzen rueckt ruecktritt rufschaden rund runden runner runter russen rust saarbruecken sacheinlagen " +
   "sachen sachfrage sachgerecht sachgerechte sachlich sachliche sachlichem sachlichen sachlichkeit sachschaden sack saehen saenger saengerin saetze " +
   "saetzen sagten sahen sand sander sanken sassen satt sauber sauer saufen scanner scenario schach schacht schachtelt schaden schadens schadensausmass " +
@@ -212,7 +212,7 @@ export const VERWECHSLUNG: ReadonlySet<string> = new Set((
   "schenken scherz schichten schichtenmodell schichtenmodells schichtenordnung schiessen schiesst schild schlacht schlau schlecht schlechte schlechten " +
   "schlechter schlechterer schleichen schleife schleifen schleifengrenzen schleift schleswig schlicht schlichte schlichtungsausschuss " +
   "schlichtungsausschusses schlichtungsstelle schliessungen schluepft schluesselstellen schluesselverwaltung schluessig schluss schmal schmale schmalen " +
-  "schmerz schmerzen schmutz schnelligkeit schnitt schnitte schoss schreibgeschuetzt schreibweisen schriften schriftgroessen schritten schueler schuelern " +
+  "schmerz schmerzen schmutz schneidet schnelligkeit schnitt schnitte schoss schreibgeschuetzt schreibweisen schriften schriftgroessen schritten schueler schuelern " +
   "schuesse schuettet schuetzen schuetzendem schuetzenswerten schuetzt schulungsmassnahme schulungsunterlagen schuss schutz schutzes schutzmassnahme " +
   "schutzmassnahmen schutzschichten schutzvorschriften schwache schwachen schwacher schwaches schwachstellen schwaechste schwaechsten schwangerschaft " +
   "schweden schwelle schwellen schwellenwerte schwellwertueberschreitungen schwerbehinderung schwergewichtiger schwimmen schwule script seen " +

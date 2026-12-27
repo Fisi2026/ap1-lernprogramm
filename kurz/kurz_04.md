@@ -1,6 +1,6 @@
 # Kurzseite 04 – IT-Lösungen, Software, Programmierung
 
-Acht Themen, je etwa 5 Minuten, am Ende ein Teil, der für die AP1 nicht zählt. Hier steht das Wichtigste. Ausführlich steht es in Kurs 04, die meisten Rechenwege stehen in der Formelsammlung.
+Neun Themen, je etwa 5 Minuten, am Ende ein Teil, der für die AP1 nicht zählt. Hier steht das Wichtigste. Ausführlich steht es in Kurs 04, die meisten Rechenwege stehen in der Formelsammlung.
 
 **So nutzt du die Seite:** Lies ein Thema. Beantworte dann „Frag dich ab“ laut, bevor du die Antwort ansiehst.
 
@@ -375,11 +375,9 @@ ENDE FÜR
 2. Auto erbt von Fahrzeug. Wohin zeigt der Pfeil? → auf Fahrzeug
 3. Im Beispiel oben läuft die Schleife bis 4. Welche Summe? → 12 + 8 = 20
 
-## Nicht AP1: Datenbanken, SQL und Ablaufpläne (Kurs 4.7 und 4.8)
+## 4.8 ER-Modell (Kurs 4.8)
 
-Lernst du nur für die AP1, überspringe diesen Teil. **Struktogramm und Programmablaufplan** sind aus dem Prüfungskatalog gestrichen. **Datenbanken und SQL** sind Stoff der AP2.
-
-**ER-Modell:** Rechteck = Entität (Ding), Oval = Attribut (Eigenschaft), Raute = Beziehung.
+Ein **ER-Modell** zeigt, welche Daten gespeichert werden und wie sie zusammenhängen. Rechteck = **Entität** (Ding), Oval = **Attribut** (Eigenschaft), Raute = **Beziehung**.
 
 | Beziehung | Beispiel |
 |---|---|
@@ -387,8 +385,22 @@ Lernst du nur für die AP1, überspringe diesen Teil. **Struktogramm und Program
 | **1:n** | ein Kunde, viele Bestellungen |
 | **m:n** | viele Schüler, viele Kurse. Braucht eine **Zwischentabelle** |
 
-- **Primärschlüssel:** macht jede Zeile eindeutig und ist nie leer.
-- **Fremdschlüssel:** zeigt auf den Primärschlüssel einer anderen Tabelle.
+- **Primärschlüssel:** macht jede Zeile eindeutig und ist nie leer. Im ER-Modell wird er unterstrichen.
+- **Fremdschlüssel:** zeigt auf den Primärschlüssel einer anderen Tabelle. Bei 1:n steht er auf der n-Seite.
+
+**So findest du die Beziehung:** Lies den Satz in beide Richtungen. Wie viele Bestellungen hat ein Kunde? Viele. Wie viele Kunden hat eine Bestellung? Genau einen. Also 1:n, das n steht bei der Bestellung.
+
+**Min-Max:** (0,n) beim Kunden heißt, ein Kunde hat keine bis beliebig viele Bestellungen. (1,1) bei der Bestellung heißt, sie gehört zu genau einem Kunden.
+
+⚠️ **Typische Falle:** Bei 1:n steht das n bei der Bestellung, bei Min-Max steht es beim Kunden.
+
+**Frag dich ab**
+1. Ein Trainer leitet viele Kurse, jeder Kurs hat einen Trainer. Welche Beziehung? → 1:n, das n steht beim Kurs
+2. Wie bildet man eine m:n-Beziehung in Tabellen ab? → mit einer Zwischentabelle und zwei Fremdschlüsseln
+
+## Nicht AP1: Normalformen, SQL und Ablaufpläne (Kurs 4.7 und 4.8)
+
+Lernst du nur für die AP1, überspringe diesen Teil. **Struktogramm und Programmablaufplan** sind aus dem Prüfungskatalog gestrichen. **Normalformen und SQL** sind Stoff der AP2.
 
 **Normalformen:** 1. = je Feld nur ein Wert. 2. = dazu hängt jedes Nichtschlüsselfeld vom **ganzen** Schlüssel ab. 3. = dazu hängt kein Nichtschlüsselfeld von einem anderen Nichtschlüsselfeld ab.
 
@@ -397,5 +409,4 @@ Lernst du nur für die AP1, überspringe diesen Teil. **Struktogramm und Program
 **Programmablaufplan:** Oval = Start und Ende, Parallelogramm = Eingabe und Ausgabe, Rechteck = Anweisung, Raute = Verzweigung. **Struktogramm:** dieselbe Logik als geschachtelte Kästen ohne Pfeile.
 
 **Frag dich ab**
-1. Wie bildet man eine m:n-Beziehung in Tabellen ab? → mit einer Zwischentabelle und zwei Fremdschlüsseln
-2. WHERE oder HAVING: Was filtert Gruppen? → HAVING
+1. WHERE oder HAVING: Was filtert Gruppen? → HAVING

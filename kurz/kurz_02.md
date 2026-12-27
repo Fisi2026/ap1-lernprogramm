@@ -119,7 +119,7 @@ Rückmeldung verkleinert den blinden Fleck.
 | eventually | schließlich, nicht: eventuell |
 | warranty / invoice | Garantie, Gewährleistung / Rechnung |
 
-**Warnstufen:** WARNING = schwere Gefahr für Personen, CAUTION = leichte bis mittlere Verletzung, NOTICE = Sachschaden.
+**Warnstufen:** DANGER = höchste Stufe, die Gefahr führt zu Tod oder schwerer Verletzung, wenn man sie nicht vermeidet; WARNING = Tod oder schwere Verletzung sind möglich; CAUTION = leichte bis mittlere Verletzung; NOTICE = Sachschaden.
 
 ⚠️ **Typische Fallen**
 - „must not“ mit „muss nicht“ übersetzen. Es ist ein Verbot.

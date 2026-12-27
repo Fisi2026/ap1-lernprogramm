@@ -1,0 +1,1188 @@
+{
+ "M08-111": {
+  "blind": "Nur ausnahmsweise (Notfall/Ausbildungszweck, freiwillig bzw. vereinbart); §17 Abs. 7 BBiG: besondere Vergütung oder Freizeitausgleich. Unter 18: JArbSchG max. 8 h/Tag (8,5), 40 h/Woche, Mehrarbeit nur in Notfällen (§21) mit Ausgleich innerhalb 3 Wochen.",
+  "mehrdeutig": "",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Überstunden sind bei Auszubildenden nur ausnahmsweise zulässig, wenn sie dem Ausbildungszweck dienen. Nach § 17 BBiG müssen sie besonders vergütet oder durch Freizeit ausgeglichen werden. Unter 18-Jährige dürfen nach dem Jugendarbeitsschutzgesetz höchstens 8 Stunden täglich und 40 Stunden wöchentlich arbeiten; Mehrarbeit ist nur in Notfällen erlaubt und muss innerhalb von drei Wochen ausgeglichen werden.",
+    "a": "Überstunden sind bei Auszubildenen nur ausnahmsweise zulässig, wenn sie dem Ausbildungszweck dienen. Nach § 17 BBiG müssen sie besonders vergütet oder durch Freizeit ausgeglichen werden. Unter 18-Jährige dürfen nach dem Jugendarbeitschutzgesetz höchstens 8 Stunden täglich und 40 Stunden wöchentlich arbeiten; Mehrarbeit ist nur in Notfällen erlaubt und muss innerhalb von drei Wochen ausgeglichen werden.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Überstunden sind nur in Ausnahmefällen erlaubt und müssen dem Ausbildungsziel dienen. Sie werden extra bezahlt oder mit Freizeit ausgeglichen. Für Minderjährige gilt das JArbSchG: maximal 8 Stunden am Tag und 40 in der Woche, Überstunden nur im Notfall mit Ausgleich innerhalb von drei Wochen.",
+    "a": "Überstunden sind nur in Ausnahmefälen erlaubt und müssen dem Ausbildungsziel dinen. Sie werden extra bezahlt oder mit Freizeit ausgeglichn. Für Minderjährige gillt das JArbSchG: maximal 8 Stunden am Tag und 40 in der Woche, Überstunden nur im Notfal mit Ausgleich innerhalb von drei Wochen.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Also normal eigentlich nicht, nur ausnahmsweise wenns für die Ausbildung was bringt. Wenn doch, dann gibts dafür extra Geld oder man kriegt frei dafür. Bei unter 18 noch strenger, Jugendarbeitsschutz: nicht mehr als 8 Stunden am Tag, 40 die Woche, länger nur wenn echt Notfall und dann innerhalb 3 Wochen wieder abfeiern.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Überstunden kann der Betrieb jederzeit anordnen, sie sind mit der Ausbildungsvergütung abgegolten. Ein Freizeitausgleich ist freiwillig. Auszubildende unter 18 dürfen nach dem Jugendarbeitsschutzgesetz bis zu 10 Stunden täglich arbeiten.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "Überstunden sind immer verboten, deshalb gibt es auch keine Vergütung oder Ausgleich. Das regelt das Arbeitszeitgesetz mit 48 Stunden pro Woche, auch für Minderjährige.",
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M04-309": {
+  "blind": "n:m, da jeder Mitarbeiter mehrere Projekte und jedes Projekt mehrere Mitarbeiter hat; Zwischentabelle mit beiden Fremdschlüsseln, zusammen Primärschlüssel.",
+  "mehrdeutig": "",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Die Kardinalität ist n:m, weil ein Mitarbeiter an mehreren Projekten arbeiten kann und an einem Projekt mehrere Mitarbeiter arbeiten. In der relationalen Datenbank wird die Beziehung durch eine Zwischentabelle umgesetzt, die die Primärschlüssel von Mitarbeiter und Projekt als Fremdschlüssel enthält. Beide zusammen bilden den zusammengesetzten Primärschlüssel.",
+    "a": "Die Kardinalität ist n:m, weil ein Mitarbeiter an mehren Projekten arbeiten kann und an einem Projekt mehrere Mitarbeiter arbeiten. In der relationalen Datenbank wird die Beziehung durch eine Zwischentabele umgesetzt, die die Primärschlüssel von Mitarbeiter und Projekt als Fremdschlüsel enthält. Beide zusammen bilden den zusammengesezten Primärschlüssel.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Es handelt sich um eine m:n-Beziehung, da jeder Mitarbeiter in mehreren Projekten sein kann und jedes Projekt mehrere Mitarbeiter hat. Man löst sie mit einer Verknüpfungstabelle auf, die die Fremdschlüssel MitarbeiterID und ProjektID enthält.",
+    "a": "Es handelt sich um eine m:n-Beziehnug, da jeder Mitarbeiter in mehreren Projekten sein kann und jedes Projekt mehrere Mitarbeiter hat. Man löst sie mit einer Verknüpfungstablle auf, die die Fremdschlüssel MitarbeiterID und ProjektID enhält.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Das ist n zu m, weil halt einer mehrere Projekte machen kann und bei einem Projekt auch mehrere Leute dabei sind. Geht so nicht direkt in die Datenbank, also extra Tabelle dazwischen, da kommen die IDs von beiden rein als Fremdschlüssel, zusammen dann der Primärschlüssel.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Die Kardinalität ist 1:n, weil ein Mitarbeiter mehrere Projekte hat. Umgesetzt wird das mit einem Fremdschlüssel MitarbeiterID in der Tabelle Projekt.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Die Kardinalität ist n:m, weil beide Seiten mehrfach vorkommen. Umgesetzt wird sie, indem in der Tabelle Mitarbeiter ein Fremdschlüssel auf Projekt und in der Tabelle Projekt ein Fremdschlüssel auf Mitarbeiter gespeichert wird.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: vertauschte oder verneinte Aussage mit allen Fachwörtern; der Lerner entscheidet je Punkt neben der Musterlösung (Entscheid Nr. 4)."
+ },
+ "M04-121": {
+  "blind": "Netzanteil; Hostanteil; CIDR; 10.0.0.0",
+  "mehrdeutig": "",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Netzanteil",
+     "Hostanteil",
+     "CIDR",
+     "10.0.0.0"
+    ],
+    "a": [
+     "Netzanteli",
+     "Hostantiel",
+     "CIRD",
+     "10.0.0.0"
+    ],
+    "punkte": 0.75,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Netzanteil",
+     "Hostanteil",
+     "CIDR",
+     "10.0.0.0"
+    ],
+    "a": [
+     "netzanteil",
+     "Hostanteill",
+     "cidr",
+     "10.0.0.0 "
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Netzteil der Adresse",
+     "Teil für den Host",
+     "CIDR-Schreibweise",
+     "10.0.0.0/8"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Hostanteil",
+     "Netzanteil",
+     "CIDR",
+     "10.0.0.0"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Netzanteil",
+     "Hostanteil",
+     "VLSM",
+     "192.168.0.0"
+    ],
+    "punkte": 0.5
+   }
+  ],
+  "grund": "„CIRD“ und „Hostantiel“ sind Dreher in Fachwörtern; Umschreibungen statt des Fachworts zählen in der Lücke nicht."
+ },
+ "M08-610": {
+  "blind": "Ausbildung vermitteln (§14), Ausbildungsmittel kostenlos (§14), Freistellung Berufsschule (§15), Zeugnis (§16), Vergütung (§17), jeweils mit Begründung.",
+  "mehrdeutig": "'punkte_gesamt: siehe Fragetext', der Text nennt keine Punkte.",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Ausbildungsmittel kostenlos bereitstellen: damit der Azubi ohne eigene Kosten lernen und Prüfungen ablegen kann.",
+     "Für die Berufsschule und Prüfungen freistellen: damit der Azubi die Theorie lernen und an der Prüfung teilnehmen kann.",
+     "Ein schriftliches Zeugnis ausstellen: damit der Azubi seine Kenntnisse bei Bewerbungen nachweisen kann.",
+     "Eine angemessene Vergütung zahlen: damit der Azubi seinen Lebensunterhalt teilweise bestreiten kann."
+    ],
+    "a": [
+     "Ausbildungsmitel kostenlos bereitstellen: damit der Azubi ohne eigene Kosten lernen und Prüfungen ablegen kann.",
+     "Für die Berufschule und Prüfungen freistellen: damit der Azubi die Theorie lernen und an der Prüfung teilnehmen kann.",
+     "Ein schriftliches Zeugniss ausstellen: damit der Azubi seine Kentnisse bei Bewerbungen nachweisen kann.",
+     "Eine angemesene Vergütung zahlen: damit der Azubi seinen Lebensunterhalt teilweise bestreiten kann."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Berufliche Handlungsfähigkeit vermitteln, damit das Ausbildungsziel erreicht wird.",
+     "Selbst ausbilden oder einen Ausbilder beauftragen, damit die Qualität der Ausbildung gesichert ist.",
+     "Nur Aufgaben übertragen, die dem Ausbildungszweck dienen, damit der Azubi nicht als billige Arbeitskraft ausgenutzt wird.",
+     "Zum Führen des Ausbildungsnachweises anhalten und diesen durchsehen, weil er Zulassungsvoraussetzung für die Prüfung ist."
+    ],
+    "a": [
+     "Berufliche Handlungsfähigkeit vermiteln, damit das Ausbildungsziel erreicht wird.",
+     "Selbst ausbilden oder einen Ausbilder beauftragen, damit die Qualtät der Ausbildung gesichert ist.",
+     "Nur Aufgaben übertragen, die dem Ausbildungzweck dienen, damit der Azubi nicht als billige Arbeitskraft ausgenuzt wird.",
+     "Zum Führen des Ausbildungsnachweises anhalten und diesen durchsehen, weil er Zulassungsvorausetzung für die Prüfung ist."
+    ],
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Die müssen einem alles beibringen was man fürn Beruf braucht, sonst schafft man die Prüfung nicht.",
+     "Werkzeug und Material gibts umsonst, weil Azubis sich das eh nicht leisten können.",
+     "Berufsschule, da müssen die einen hinlassen, wegen der Theorie halt.",
+     "Am Ende ein Zeugnis, braucht man ja zum Bewerben."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Probezeit vereinbaren: damit man den Azubi jederzeit kündigen kann.",
+     "Ausbildungsmittel dem Azubi in Rechnung stellen: damit er sorgsam damit umgeht.",
+     "Berufsschulzeit nacharbeiten lassen: damit keine Arbeitszeit verloren geht.",
+     "Überstunden anordnen: damit der Azubi mehr lernt."
+    ],
+    "punkte": 0.25
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Lernpflicht: der Azubi muss sich bemühen, die Fertigkeiten zu erwerben.",
+     "Weisungen befolgen: wichtig für die Ordnung im Betrieb.",
+     "Verschwiegenheit wahren: damit Betriebsgeheimnisse geschützt sind.",
+     "Ausbildungsnachweis führen: damit die Ausbildung dokumentiert ist."
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": "Übliche richtige Wendungen fehlen in den Begriffen; Lerner kann den Punkt anhaken. Vorschläge dazu in funde/O1.md und O2.md, Entscheid des Nutzers offen."
+ },
+ "M04-975": {
+  "blind": "ipconfig /all; ping -n 4 8.8.8.8; tracert www.example.de",
+  "mehrdeutig": "",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "ipconfig /all",
+     "ping -n 4 8.8.8.8",
+     "tracert www.example.de"
+    ],
+    "a": [
+     "IPCONFIG /ALL",
+     "PING -N 4 8.8.8.8",
+     "Tracert www.example.de"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "ipconfig /all",
+     "ping 8.8.8.8",
+     "tracert www.example.de"
+    ],
+    "a": [
+     "ipconfig  /all ",
+     "ping   8.8.8.8",
+     " tracert  www.example.de"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "ipconfig -all",
+     "ping 8.8.8.8 -n 4",
+     "tracert -d www.example.de"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "ipconfig",
+     "ping -t 8.8.8.8",
+     "traceroute www.example.de"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "ifconfig -a",
+     "ping -c 4 8.8.8.8",
+     "pathping"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M03-012": {
+  "blind": "Gesamtkosten eines IT-Systems über den ganzen Lebenszyklus: direkte (Anschaffung, Betrieb, Wartung) und indirekte Kosten (Schulung, Ausfall, Entsorgung).",
+  "mehrdeutig": "",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "TCO bezeichnet die Gesamtkosten einer Investition über den gesamten Lebenszyklus. Dazu gehören neben den Anschaffungskosten auch die laufenden Betriebskosten wie Wartung, Strom, Support und Schulung sowie indirekte Kosten durch Ausfälle und die Entsorgung.",
+    "a": "TCO bezeichnet die Gesamtkosten einer Investion über den gesamten Lebenzyklus. Dazu gehören neben den Anschaffungskosten auch die laufenden Betriebskosten wie Wartung, Strom, Suport und Schulung sowie indirekte Kosten durch Ausfälle und die Entsorgung.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Total Cost of Ownership sind alle direkten und indirekten Kosten, die von der Anschaffung über den Betrieb bis zur Entsorgung eines Systems entstehen.",
+    "a": "Total Cost of Ownership sind alle dirkten und indirekten Kosten, die von der Anschafung über den Betrieb bis zur Entsorung eines Systems entstehen.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Na alles was das Ding insgesamt kostet, nicht nur Kaufpreis. Also auch Strom, Wartung, Schulung, Ausfallzeiten und am Schluss wegschmeißen, über die ganze Nutzungszeit.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "TCO sind die Anschaffungskosten eines IT-Systems, also der Kaufpreis einschließlich Lieferung und Installation.",
+    "punkte": 0.25
+   },
+   {
+    "art": "aehnlich",
+    "a": "TCO ist der Gewinn, den eine Investition über ihre Nutzungsdauer im Verhältnis zu den Kosten erwirtschaftet.",
+    "punkte": 0.25
+   }
+  ],
+  "grund": ""
+ },
+ "M01-007": {
+  "blind": "R1: Vermindern (Wissenstransfer, Dokumentation, Vertretung). R2: Vermindern (früh bestellen, Zweitlieferant) oder Übertragen (Vertragsstrafe).",
+  "mehrdeutig": "",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "R1: Wissenstransfer durch Dokumentation und eine Vertretungsregelung, Maßnahmentyp Vermindern. R2: Mit dem Lieferanten eine Vertragsstrafe für verspätete Lieferung vereinbaren, Maßnahmentyp Übertragen.",
+    "a": "R1: Wissenstranfer durch Dokumentation und eine Vertretungsreglung, Maßnahmentyp Vermindern. R2: Mit dem Lieferanten eine Vertragstrafe für verspätete Liferung vereinbaren, Maßnahmentyp Übertragen.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Beim Ausfall des Mitarbeiters einen Stellvertreter einarbeiten (Vermindern). Bei der Hardware frühzeitig bestellen und einen zweiten Lieferanten einplanen (Vermindern).",
+    "a": "Beim Ausfall des Mitarbeiters einen Stelvertreter einarbeiten (Vermindern). Bei der Hardware frühzeitg bestellen und einen zweiten Lieferanten einplannen (Verminden).",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "R1: noch wen zweiten anlernen und alles aufschreiben, dann ists nicht so schlimm, also vermindern. R2: halt früher bestellen und bisschen Puffer, auch vermindern.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "R1: Akzeptieren, man hofft, dass der Mitarbeiter gesund bleibt, und unternimmt nichts. R2: Vermeiden, indem man auf die Lieferung wartet.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "R1: Vertretung einarbeiten, Maßnahmentyp Übertragen. R2: Früher bestellen, Maßnahmentyp Akzeptieren.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": ""
+ },
+ "M04-977": {
+  "blind": "route print; getmac; nbtstat -a PC01",
+  "mehrdeutig": "",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "route print",
+     "getmac",
+     "nbtstat -a PC01"
+    ],
+    "a": [
+     "ROUTE PRINT",
+     "GetMac",
+     "NBTSTAT -a pc01"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "route print",
+     "getmac /v",
+     "nbtstat -a PC01"
+    ],
+    "a": [
+     "route   print ",
+     "getmac  /v",
+     " nbtstat  -a  PC01"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "netstat -r",
+     "ipconfig /all",
+     "nbtstat -a PC01"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "route",
+     "arp -a",
+     "nbtstat -A PC01"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "tracert",
+     "ipconfig",
+     "nslookup PC01"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M05-110": {
+  "blind": "Systematische, unabhängige Prüfung, ob Vorgaben/Normen eingehalten werden; intern (eigene Auditoren) oder extern (Zertifizierer, Kunden); Nutzen: Schwachstellen finden, Verbesserung, Nachweis.",
+  "mehrdeutig": "",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Ein Audit ist eine systematische und unabhängige Überprüfung, ob Prozesse und Systeme die festgelegten Anforderungen und Normen erfüllen. Es kann intern durch geschulte eigene Mitarbeiter oder extern durch eine Zertifizierungsstelle oder Kunden durchgeführt werden. Der Nutzen ist, Schwachstellen aufzudecken, Verbesserungen abzuleiten und die Einhaltung nachzuweisen.",
+    "a": "Ein Audit ist eine systematische und unabhängige Überprüfung, ob Prozesse und Systeme die festgelegten Anforderrungen und Normen erfüllen. Es kann intern durch geschulte eigene Mitarbeiter oder extern durch eine Zertifizierungstelle oder Kunden durchgeführt werden. Der Nutzen ist, Schwachstelen aufzudecken, Verbesserungen abzuleiten und die Einhaltung nachzuweisen.",
+    "punkte": 0.83,
+    "punkteSauber": 0.83
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Audit bedeutet ein strukturiertes Prüfverfahren, bei dem ein Soll-Ist-Vergleich mit Normen wie ISO 27001 erfolgt. Durchgeführt wird es von internen oder externen Auditoren. Es zeigt Mängel und führt zu Verbesserungen oder zur Zertifizierung.",
+    "a": "Audit bedeutet ein strukturiertes Prüfverfaren, bei dem ein Soll-Ist-Vergleich mit Normen wie ISO 27001 erfolgt. Durchgefürt wird es von internen oder externen Auditoren. Es zeigt Mängel und führt zu Verbeserungen oder zur Zertifizierung.",
+    "punkte": 0.83,
+    "punkteSauber": 0.83
+   },
+   {
+    "art": "holprig",
+    "a": "Das ist so ne Kontrolle, ob alles nach den Regeln läuft. Machen entweder eigene Leute oder welche von außen, z.B. TÜV. Bringt: man sieht wos hakt, kann besser werden und kann Kunden zeigen dass man sauber arbeitet, Zertifikat und so.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein Audit ist eine Schulung, in der Mitarbeiter neue Normen lernen. Sie wird vom Betriebsrat durchgeführt und bringt motivierte Mitarbeiter.",
+    "punkte": 0.17
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein Audit ist eine Datensicherung, die regelmäßig von der IT durchgeführt wird, um Ausfälle zu vermeiden.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Übliche richtige Wendungen fehlen in den Begriffen; Lerner kann den Punkt anhaken. Vorschläge dazu in funde/O1.md und O2.md, Entscheid des Nutzers offen."
+ },
+ "M08-328": {
+  "blind": "Gewerbe (selbstständig, planmäßig, auf Dauer, Gewinnabsicht, kein freier Beruf) ja; nach Art/Umfang kaufmännischer Betrieb erforderlich (8 MA, 600.000 EUR) ja; also Istkauffrau, Eintragungspflicht, Eintragung nur deklaratorisch.",
+  "mehrdeutig": "",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Erstens liegt ein Gewerbe vor, denn der Online-Shop ist eine selbstständige, auf Dauer angelegte Tätigkeit mit Gewinnerzielungsabsicht und kein freier Beruf. Zweitens erfordert das Unternehmen mit 8 Mitarbeitern und 600.000 EUR Umsatz nach Art und Umfang einen in kaufmännischer Weise eingerichteten Geschäftsbetrieb. Damit ist Frau Meyer Istkauffrau. Die Eintragung ins Handelsregister ist verpflichtend, wirkt aber nur deklaratorisch.",
+    "a": "Erstens liegt ein Gewerbe vor, denn der Online-Shop ist eine selbststädige, auf Dauer angelegte Tätigkeit mit Gewinnerzielungsabsicht und kein freier Beruf. Zweitens erfordert das Unternehmen mit 8 Mitarbeitern und 600.000 EUR Umsatz nach Art und Umfang einen in kaufmänischer Weise eingerichteten Geschäftsbetrieb. Damit ist Frau Meyer Istkaufrau. Die Eintragung ins Handelsregister ist verpflichtend, wirkt aber nur deklaratorisch.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Sie betreibt ein Handelsgewerbe: selbstständig, dauerhaft, mit Gewinnabsicht, und wegen Umsatz und Mitarbeiterzahl ist eine kaufmännische Organisation nötig. Sie ist also Kauffrau kraft Gewerbebetrieb, die Eintragung ist nur deklaratorisch.",
+    "a": "Sie betreibt ein Handelsgewerbe: selbstständig, dauerhaft, mit Gewinabsicht, und wegen Umsatz und Mitarbeiterzahl ist eine kaufmännische Organisaton nötig. Sie ist also Kauffrau kraft Gewerbebetrieb, die Eintragung ist nur deklaratorisch.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Gewerbe ja klar, die verkauft selbstständig und dauerhaft um Geld zu verdienen. Und bei 8 Leuten und 600.000 braucht man schon richtige Buchhaltung usw, also kaufmännischer Betrieb auch ja. Damit Istkauffrau, auch ohne Register. Eintragen muss sie trotzdem, ändert aber nix, nur deklaratorisch.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Sie betreibt ein Gewerbe, das einen kaufmännischen Geschäftsbetrieb erfordert. Kauffrau wird sie aber erst mit der Eintragung ins Handelsregister, diese wirkt konstitutiv.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "Sie ist keine Istkauffrau, weil sie nur Softwarelizenzen online verkauft und weniger als 10 Mitarbeiter hat. Sie ist Kleingewerbetreibende und kann sich freiwillig eintragen lassen.",
+    "punkte": 0.5
+   }
+  ],
+  "grund": ""
+ },
+ "M02-902": {
+  "blind": "Duplex erfüllt; Netzwerkkabel erfüllt (Gigabit Ethernet); Volumen 6.000 > 4.000 nicht erfüllt; nicht geeignet.",
+  "mehrdeutig": "",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Beidseitiger Druck ist erfüllt, denn das Gerät hat automatischen Duplexdruck. Der Anschluss per Netzwerkkabel ist erfüllt, weil Gigabit Ethernet vorhanden ist. Das Druckvolumen ist nicht erfüllt: empfohlen sind 750 bis 4.000 Seiten im Monat, benötigt werden 6.000. Das Modell ist daher nicht geeignet.",
+    "a": "Beidseitiger Druck ist erfült, denn das Gerät hat automatischen Duplexdruk. Der Anschluss per Netzwerkabel ist erfüllt, weil Gigabit Ethernet vorhanden ist. Das Druckvolumen ist nicht erfüllt: empfohlen sind 750 bis 4.000 Seiten im Monat, benötigt werden 6.000. Das Modell ist daher nicht geeigent.",
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Duplex: ja, automatisch. LAN: ja, Gigabit-Ethernet. Monatsvolumen: nein, maximal 4.000 empfohlene Seiten bei 6.000 benötigten. Also ungeeignet, die 40 Seiten pro Minute ändern daran nichts.",
+    "a": "Duplex: ja, automatsch. LAN: ja, Gigabit-Ethernet. Monatsvolumen: nein, maximal 4.000 empfolene Seiten bei 6.000 benötigten. Also ungeegnet, die 40 Seiten pro Minute ändern daran nichts.",
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "holprig",
+    "a": "Beidseitig kann er von selber, passt. Kabel geht auch, hat Gigabit Ethernet. Aber die 6000 Seiten sind zu viel, der ist nur bis 4000 im Monat empfohlen. Also nee, nicht nehmen.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Duplex ist vorhanden, Gigabit Ethernet auch. Mit 40 ppm schafft er 6.000 Seiten locker, deshalb ist das Modell geeignet.",
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": "Duplex ist vorhanden. Ein Netzwerkanschluss fehlt, weil das Funkmodul separat verkauft wird. Das Volumen von 4.000 Seiten reicht wegen beidseitigem Druck für 8.000 Seiten. Das Modell ist nicht geeignet.",
+    "punkte": 0.75
+   }
+  ],
+  "grund": ""
+ },
+ "M01-115": {
+  "blind": "Zeitlich fest begrenzte Iteration (max. 1 Monat, meist 2 Wochen), in der das Team ein nutzbares Inkrement erstellt; mit Planning, Daily, Review, Retrospektive.",
+  "mehrdeutig": "",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Ein Sprint ist ein zeitlich fest begrenzter Entwicklungszyklus von höchstens einem Monat, in dem das Scrum-Team ein nutzbares Produktinkrement erstellt. Er beginnt mit dem Sprint Planning und endet mit Review und Retrospektive.",
+    "a": "Ein Sprint ist ein zeitlich fest begrenzter Entwiklungszyklus von höchstens einem Monat, in dem das Scrum-Team ein nutzbares Produktinkremment erstellt. Er beginnt mit dem Sprint Planing und endet mit Review und Retrospektive.",
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Sprint heißt eine Iteration mit fester Dauer von meist zwei bis vier Wochen, in der ausgewählte Einträge aus dem Product Backlog umgesetzt werden.",
+    "a": "Sprint heißt eine Iteraton mit fester Dauer von meist zwei bis vier Wochen, in der ausgewählte Einträge aus dem Produkt Backlog umgestzt werden.",
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "holprig",
+    "a": "So ein fester Zeitabschnitt, meistens 2 Wochen, nie mehr als ein Monat, wo das Team sich Sachen aus dem Backlog nimmt und fertig macht, am Ende was Lauffähiges. Dann gleich der nächste.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein Sprint ist eine Phase kurz vor der Deadline, in der das Team mit Überstunden besonders schnell arbeitet, bis alles fertig ist. Die Dauer ist offen.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein Sprint ist das tägliche 15-minütige Meeting des Scrum-Teams, in dem der Stand besprochen wird.",
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M08-312": {
+  "blind": "EU: unbeschränkt privat, kein Mindestkapital, i.d.R. keine Offenlegung; GmbH: Gesellschaftsvermögen, 25.000 EUR (12.500 bei Anmeldung), Offenlegung; je Folgen.",
+  "mehrdeutig": "",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Haftung: Der Einzelunternehmer haftet unbeschränkt, auch mit dem Privatvermögen; die GmbH nur mit dem Gesellschaftsvermögen. Folge: Bei der GmbH ist das Privatvermögen des Gründers geschützt.\nMindestkapital: Beim Einzelunternehmen ist keines vorgeschrieben, die GmbH braucht 25.000 EUR Stammkapital, davon mindestens 12.500 EUR bei Gründung. Folge: Der Gründer muss für die GmbH Kapital aufbringen.\nPublizitätspflicht: Die GmbH muss ihren Jahresabschluss offenlegen, das Einzelunternehmen in der Regel nicht. Folge: Bei der GmbH entstehen Aufwand und Einblick für Konkurrenten.",
+    "a": "Haftung: Der Einzelunternehmer haftet unbeschränt, auch mit dem Privatvermögn; die GmbH nur mit dem Gesellschaftsvermögen. Folge: Bei der GmbH ist das Privatvermögen des Gründers geschützt.\nMindestkapital: Beim Einzelunternehmen ist keines vorgeschriben, die GmbH braucht 25.000 EUR Stammkapital, davon mindestens 12.500 EUR bei Gründung. Folge: Der Gründer muss für die GmbH Kapital aufbringen.\nPublizitätspflicht: Die GmbH muss ihren Jahresabschlus offenlegen, das Einzelunternehmen in der Regel nicht. Folge: Bei der GmbH entstehen Aufwand und Einblick für Konkurenten.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Das Einzelunternehmen haftet unbegrenzt mit Privatvermögen, braucht kein Mindestkapital und muss nichts veröffentlichen, ist also billig zu gründen, aber riskant. Die GmbH haftet nur mit dem Gesellschaftsvermögen, braucht 25.000 Euro Stammkapital und muss den Jahresabschluss offenlegen, ist also sicherer, aber teurer und transparenter.",
+    "a": "Das Einzelunternehmen haftet unbegrenzt mit Privatvermögen, braucht kein Mindeskapital und muss nichts veröffentlichen, ist also billig zu gründen, aber riskannt. Die GmbH haftet nur mit dem Geselschaftsvermögen, braucht 25.000 Euro Stammkapital und muss den Jahresabschluss offenlegen, ist also sicherer, aber teurer und transparennter.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Alleine haftet man mit allem, auch Haus und Auto, also Risiko. GmbH nur mit der Firmenkasse, privat bleibt sicher. Geld: allein braucht man nix zum Start, GmbH 25.000 (halb reicht erstmal), muss man haben. Veröffentlichen: allein nicht, GmbH muss Bilanz offenlegen, da kann jeder reingucken und es macht Arbeit.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Der Einzelunternehmer haftet nur mit dem Geschäftsvermögen, die GmbH-Gesellschafter mit ihrem Privatvermögen. Mindestkapital: Einzelunternehmen 1 EUR, GmbH 50.000 EUR. Beide müssen ihren Jahresabschluss veröffentlichen.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "Haftung, Mindestkapital und Publizität sind bei beiden unterschiedlich geregelt. Die GmbH ist strenger, was für den Gründer Folgen hat.",
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M03-619": {
+  "blind": "1) RAM zu klein/Swapping -> RAM erweitern. 2) Grafikkarte/VRAM zu schwach -> Workstation-GPU (alternativ HDD -> SSD).",
+  "mehrdeutig": "",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Ursache: Der Arbeitsspeicher reicht nicht aus, das System lagert auf die Festplatte aus. Maßnahme: RAM erweitern, zum Beispiel auf 64 GB.",
+     "Ursache: Die Projekte liegen auf einer langsamen HDD, die beim Laden und Auslagern bremst. Maßnahme: Die HDD durch eine NVMe-SSD ersetzen."
+    ],
+    "a": [
+     "Ursache: Der Arbeitsspiecher reicht nicht aus, das Sytem lagert auf die Festplatte aus. Maßnahme: RAM erweitren, zum Beispiel auf 64 GB.",
+     "Ursache: Die Projekte liegen auf einer langsamen HDD, die beim Laden und Auslagern bermst. Maßnahme: Die HDD durch eine NVMe-SSD erstzen."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Zu wenig RAM für mehrere CAD-Modelle, dadurch Swapping. Abhilfe: Arbeitsspeicher aufrüsten.",
+     "Die Grafikkarte hat zu wenig Grafikspeicher für die 3D-Modelle. Abhilfe: Eine zertifizierte Workstation-Grafikkarte mit mehr VRAM einbauen."
+    ],
+    "a": [
+     "Zu wenig RAM für mehere CAD-Modelle, dadruch Swapping. Abhilfe: Arbeitspeicher aufrüsten.",
+     "Die Grafikarte hat zu wenig Grafikspiecher für die 3D-Modelle. Abhilfe: Eine zertifizierte Workstation-Grafikkarte mit mher VRAM einbauen."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "also der Speicher ist halt voll, RAM zu wenig, dann schiebt der alles auf die Platte. mehr RAM rein.",
+     "Platte lahm, so ne alte HDD. SSD einbauen dann gehts flotter."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Ursache: Die CPU ist zu schwach. Maßnahme: Eine schnellere CPU einbauen.",
+     "Ursache: Die Festplatte ist fast voll. Maßnahme: Den Bildschirm durch ein größeres Modell ersetzen."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Zu viel Arbeitsspeicher. Maßnahme: RAM ausbauen.",
+     "Irgendwas mit der Hardware. Maßnahme: neu starten."
+    ],
+    "punkte": 0.25
+   }
+  ],
+  "grund": ""
+ },
+ "M07-608": {
+  "blind": "Mission: hochwertige, sichere Fischprodukte liefern; Vision: nachhaltigster Verarbeiter im Norden; Leitbild: Werte; öko: Wasser -20 %; sozial: Weiterbildung.",
+  "mehrdeutig": "",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Mission: Wir verarbeiten Fisch in hoher Qualität und versorgen unsere Kunden zuverlässig mit frischen und sicheren Produkten. Vision: Bis 2035 sind wir der nachhaltigste Fischverarbeiter in Norddeutschland. Leitbild: Wir handeln verantwortungsvoll, gehen respektvoll miteinander um und stehen für Qualität, Transparenz und Regionalität. Ökologisches Ziel: Senkung des Wasserverbrauchs um 20 % bis 2030. Soziales Ziel: Bis 2028 nehmen alle Beschäftigten jährlich an mindestens einer Weiterbildung teil.",
+    "a": "Mission: Wir verabeiten Fisch in hoher Qualtiät und versorgen unsere Kunden zuverlässig mit frischen und sicheren Produkten. Vison: Bis 2035 sind wir der nachhaltigste Fischverarbeiter in Norddeutschland. Leitbild: Wir handeln verantwortungsvoll, gehen respektvoll miteinander um und stehen für Qualität, Transparenz und Regionalität. Ökologisches Ziel: Senkung des Wasserverbauchs um 20 % bis 2030. Soziales Ziel: Bis 2028 nehmen alle Beschäftigten jährlich an mindestens einer Weiterbidlung teil.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Mission: Unser Auftrag ist es, Menschen mit hochwertigen Fischprodukten aus verantwortungsvollem Fang zu ernähren. Vision: Wir wollen als führende Marke für nachhaltigen Fisch wahrgenommen werden. Leitbild: Qualität, Respekt, Umweltschutz und Fairness leiten unser tägliches Handeln. Ökologisch: Bis 2030 stammen 100 % des Rohfischs aus MSC-zertifizierter Fischerei. Sozial: Die Zahl der Arbeitsunfälle wird bis 2027 halbiert.",
+    "a": "Mission: Unser Auftrag ist es, Menschen mit hochwertigen Fischprodukten aus verantwortungsvollem Fang zu ernären. Vision: Wir wollen als führende Marke für nachhaltigen Fisch wahrgenomen werden. Leitbild: Qualität, Respekt, Umweltschutz und Fairnes leiten unser tägliches Handeln. Ökologisch: Bis 2030 stammen 100 % des Rohfischs aus MSC-zertifizerter Fischerei. Sozial: Die Zahl der Arbeitsunfäle wird bis 2027 halbiert.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Mission ist so was wir machen: guten Fisch verarbeiten und an die Kunden bringen. Vision, wo wir hinwollen, also in 10 Jahren die nachhaltigste Fischfirma im Norden. Leitbild: fair sein, ehrlich, Qualität, Umwelt achten. Öko Ziel: 20 Prozent weniger Strom bis 2030. Sozial: jeder Mitarbeiter kriegt einmal im Jahr ne Schulung.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Mission: Bis 2035 Marktführer sein. Vision: Wir verarbeiten täglich Fisch. Leitbild: Unser Gewinn soll steigen. Ökologisches Ziel: Umsatz um 10 % erhöhen. Soziales Ziel: Mehr Werbung auf Social Media schalten.",
+    "punkte": 0.4
+   },
+   {
+    "art": "aehnlich",
+    "a": "Die Firma hat eine Mission und eine Vision und ein Leitbild. Nachhaltigkeitsziele sind nachhaltig sein für die Umwelt und sozial sein.",
+    "punkte": 0.6
+   }
+  ],
+  "grund": ""
+ },
+ "M07-307": {
+  "blind": "Ab Abnahme trägt der Auftraggeber das Risiko zufälligen Untergangs/Verschlechterung.",
+  "mehrdeutig": "",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Der Gefahrenübergang bei der Abnahme ist der Zeitpunkt, ab dem das Risiko des zufälligen Untergangs oder der zufälligen Verschlechterung des Werks vom Auftragnehmer auf den Auftraggeber übergeht.",
+    "a": "Der Gefahrenübergang bei der Abnahme ist der Zeitpunkt, ab dem das Risko des zufälligen Untergangs oder der zufäligen Verschlechterung des Werks vom Auftragnehmer auf den Auftraggeber übergeth.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Mit der Abnahme geht die Gefahr auf den Besteller über. Wird das Werk danach ohne Verschulden des Unternehmers beschädigt oder zerstört, muss der Besteller trotzdem die Vergütung zahlen.",
+    "a": "Mit der Abname geht die Gefahr auf den Besteller über. Wird das Werk danch ohne Verschulden des Unternehmers beschädigt oder zerstört, muss der Besteller trotzdem die Vergütng zahlen.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Also ab der Abnahme trägt der Kunde das Risiko. Wenn dann was kaputt geht, ohne dass wer schuld ist, Pech für den Kunden, zahlen muss er trotzdem.",
+    "punkte": 0.67
+   },
+   {
+    "art": "aehnlich",
+    "a": "Mit der Abnahme geht die Gefahr vom Auftraggeber auf den Auftragnehmer über, der Auftragnehmer haftet also ab dann für zufällige Schäden.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Gefahrenübergang heißt, dass bei der Abnahme die Mängel und Gefahren besprochen und übergeben werden.",
+    "punkte": 0.33
+   }
+  ],
+  "grund": "Grenze: vertauschte oder verneinte Aussage mit allen Fachwörtern; der Lerner entscheidet je Punkt neben der Musterlösung (Entscheid Nr. 4)."
+ },
+ "M01-604": {
+  "blind": "Moderiertes Konfliktgespräch; Teamregeln vereinbaren; Rollen/Zuständigkeiten klären.",
+  "mehrdeutig": "",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Moderiertes Konfliktgespräch zwischen Entwicklung und Anforderungsmanagement, um Ursachen offen anzusprechen und Lösungen zu vereinbaren.",
+     "Gemeinsam verbindliche Teamregeln für die Zusammenarbeit und Kommunikation festlegen.",
+     "Rollen, Aufgaben und Zuständigkeiten klar definieren, zum Beispiel mit einer RACI-Matrix."
+    ],
+    "a": [
+     "Moderiertes Konfliktgesräch zwischen Entwicklung und Anforderungsmanagment, um Ursachen offen anzusprechen und Lösungen zu vereinbaren.",
+     "Gemeinsam verbindlche Teamregeln für die Zusammenarbeit und Kommunikaton festlegen.",
+     "Rollen, Aufgaben und Zustädnigkeiten klar definieren, zum Beispiel mit einer RACI-Matrix."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Eine Retrospektive durchführen, in der Probleme gesammelt und Verbesserungen beschlossen werden.",
+     "Ein gemeinsames Projektziel formulieren, hinter dem beide Gruppen stehen.",
+     "Regelmäßige gemeinsame Abstimmungstermine einführen, in denen Anforderungen zusammen geklärt werden."
+    ],
+    "a": [
+     "Eine Retrospektve durchführen, in der Probleme gesammelt und Verbesserungen beschlosen werden.",
+     "Ein gemeinsmes Projektziel formulieren, hinter dem beide Gruppen stehen.",
+     "Regelmäsige gemeinsame Abstimmungstermine einführen, in denen Anforderungen zusammen geklärt werden."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "die zwei Lager an einen Tisch setzen und einer moderiert das, damit mal alles rauskommt",
+     "so Regeln ausmachen wie man miteinander redet, alle müssen zustimmen",
+     "klar sagen wer was macht, damit keiner dem anderen reinpfuscht"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Die Konflikte ignorieren, die legen sich von allein.",
+     "Die Wortführer aus dem Team entfernen und neue Leute holen.",
+     "Die Entwicklung und das Anforderungsmanagement räumlich und organisatorisch komplett trennen."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Mehr Druck auf das Team machen.",
+     "Besser kommunizieren.",
+     "Teambuilding und so."
+    ],
+    "punkte": 0.33
+   }
+  ],
+  "grund": ""
+ },
+ "M04-987": {
+  "blind": "ps aux; kill -9 4532; systemctl status ssh",
+  "mehrdeutig": "",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "ps aux",
+     "kill -9 4532",
+     "systemctl status ssh"
+    ],
+    "a": [
+     "ps  aux",
+     "kill  -9  4532",
+     "systemctl  status  ssh"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "ps -ef",
+     "kill -KILL 4532",
+     "systemctl status sshd"
+    ],
+    "a": [
+     " ps -ef ",
+     "kill -KILL  4532 ",
+     "systemctl status   sshd"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "sudo ps -ef",
+     "sudo kill -s SIGKILL 4532",
+     "sudo systemctl status ssh.service"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "ps",
+     "kill 4532",
+     "systemctl start ssh"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "top -u root",
+     "kill -15 4532",
+     "service ssh restart"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M04-114": {
+  "blind": "OSS +: lizenzfrei, anpassbar; -: Support, Know-how. Proprietär +: Support, Funktionsumfang; -: Kosten, Lock-in.",
+  "mehrdeutig": "Reihenfolge der 8 Felder nicht angegeben; angenommen OSS +,+,-,-, dann proprietär +,+,-,-",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Keine Lizenzkosten für die Software.",
+     "Quellcode ist offen und kann an eigene Prozesse angepasst werden.",
+     "Kein garantierter Herstellersupport, man ist auf Community oder Dienstleister angewiesen.",
+     "Hoher eigener Know-how-Bedarf für Einrichtung und Wartung.",
+     "Professioneller Herstellersupport mit vertraglich zugesicherten Reaktionszeiten.",
+     "Ausgereifter Funktionsumfang mit vielen Branchenlösungen.",
+     "Hohe Lizenz- und Wartungskosten.",
+     "Abhängigkeit vom Hersteller (Vendor-Lock-in)."
+    ],
+    "a": [
+     "Keine Lizenskosten für die Software.",
+     "Quellcode ist offen und kann an eigene Prozese angepasst werden.",
+     "Kein garantierter Herstelersupport, man ist auf Community oder Dienstleister angewiesen.",
+     "Hoher eigener Know-how-Bedarf für Einrichtung und Wartnug.",
+     "Professioneller Herstellersuport mit vertraglich zugesicherten Reaktionszeiten.",
+     "Ausgereifter Funktonsumfang mit vielen Branchenlösungen.",
+     "Hohe Lizens- und Wartungskosten.",
+     "Abhängikeit vom Hersteller (Vendor-Lock-in)."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Geringe Anschaffungskosten, da lizenzfrei.",
+     "Unabhängigkeit von einem einzelnen Hersteller.",
+     "Aufwendige Anpassung und Pflege durch eigenes Personal.",
+     "Gewährleistung und Haftung sind eingeschränkt.",
+     "Umfassende Dokumentation und Schulungsangebote.",
+     "Regelmäßige, getestete Updates durch den Hersteller.",
+     "Teure Einführung und laufende Gebühren.",
+     "Anpassungen sind nur eingeschränkt möglich, da der Quellcode geschlossen ist."
+    ],
+    "a": [
+     "Geringe Anschaffungskosten, da lizensfrei.",
+     "Unabhängigkeit von einem einzelnen Herseller.",
+     "Aufwändige Anpasung und Pflege durch eigenes Personal.",
+     "Gewährleistung und Haftung sind eingeschrenkt.",
+     "Umfassende Dokumentaton und Schulungsangebote.",
+     "Regelmäßige, getestete Updats durch den Hersteller.",
+     "Teure Einfürung und laufende Gebüren.",
+     "Anpassungen sind nur eingeschränkt möglich, da der Quelcode geschlossen ist."
+    ],
+    "punkte": 0.63,
+    "punkteSauber": 0.63
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "kostet keine Lizenz",
+     "man kann selber am Code rumschrauben",
+     "kein richtiger Support vom Hersteller, muss man halt im Forum fragen",
+     "man braucht Leute die sich auskennen",
+     "da gibts ne Hotline vom Hersteller die helfen muss",
+     "ist halt ausgereift, kann alles mögliche",
+     "ziemlich teuer mit Lizenzen und so",
+     "man hängt am Hersteller fest, Wechsel schwierig"
+    ],
+    "punkte": 0.88
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Herstellersupport ist vertraglich garantiert.",
+     "Quellcode ist geheim und daher sicher.",
+     "Hohe Lizenzkosten.",
+     "Vendor-Lock-in.",
+     "Keine Lizenzkosten.",
+     "Quellcode frei anpassbar.",
+     "Kein Herstellersupport.",
+     "Community-Support nur."
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "ist gut",
+     "ist billig",
+     "ist schlecht",
+     "kompliziert",
+     "ist besser",
+     "ist sicher",
+     "ist teuer",
+     "ist groß"
+    ],
+    "punkte": 0.13
+   }
+  ],
+  "grund": ""
+ },
+ "M07-007": {
+  "blind": "Vertragliche Vereinbarung über messbare Servicequalität (Verfügbarkeit, Reaktionszeit) samt Folgen bei Verstoß.",
+  "mehrdeutig": "",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Ein SLA ist eine vertragliche Vereinbarung zwischen Dienstleister und Kunde, die messbare Leistungen wie Verfügbarkeit, Reaktions- und Wiederherstellungszeiten sowie die Folgen bei Nichteinhaltung festlegt.",
+    "a": "Ein SLA ist eine vertraglihce Vereinbarung zwischen Dienstleister und Kunde, die messbare Leistungen wie Verfügbarkiet, Reaktions- und Wiederherstellungszeiten sowie die Folgen bei Nichteinhaltnug festlegt.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Service Level Agreement: Vertrag über die Qualität einer Dienstleistung. Darin stehen Kennzahlen wie 99,5 % Verfügbarkeit, Antwortzeiten bei Störungen und Vertragsstrafen, wenn die Werte nicht erreicht werden.",
+    "a": "Service Level Agrement: Vertrag über die Qualität einer Dienstleistung. Darin stehen Kennzalen wie 99,5 % Verfügbarkeit, Antwortzeiten bei Störungen und Vertragsstafen, wenn die Werte nicht ereicht werden.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "So ein Vertrag zwischen IT-Dienstleister und Kunde wo drinsteht wie gut der Service sein muss. Also wie oft das laufen muss, wie schnell die reagieren, und was passiert wenn nicht, z.B. Geld zurück.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein SLA ist eine Softwarelizenz, die festlegt, auf wie vielen Geräten ein Programm installiert werden darf.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein SLA ist eine Vereinbarung, dass der Dienstleister sich bemüht, guten Service zu liefern.",
+    "punkte": 0.33
+   }
+  ],
+  "grund": ""
+ },
+ "M06-119": {
+  "blind": "Vertraulichkeit hoch (Kundendaten), Integrität hoch (beträchtlicher Schaden), Verfügbarkeit normal (Ersatz in 2 h).",
+  "mehrdeutig": "",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Vertraulichkeit: Hoch, weil Kundendaten betroffen sind und ein unbefugter Zugriff gegen die DSGVO verstößt und dem Ruf schadet. Integrität: Hoch, weil nach den Daten gefertigt und ausgeliefert wird und unbemerkt falsche Daten beträchtlichen Schaden verursachen. Verfügbarkeit: Normal, weil innerhalb von zwei Stunden ein Ersatzgerät bereitsteht und alle Daten zentral gesichert sind.",
+    "a": "Vertraulichkeit: Hoch, weil Kundendaten betroffen sind und ein unbefugter Zugrif gegen die DSGVO verstößt und dem Ruf schadet. Integrität: Hoch, weil nach den Daten gefertigt und ausgeliefert wird und unbemerkt falsche Daten beträchtlichen Schaden verursachen. Verfügbarkiet: Normal, weil innerhalb von zwei Stunden ein Ersatzgerät bereitsteht und alle Daten zentral gesichret sind.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Vertraulichkeit hoch: Ein Datenleck bei Kundendaten hätte erhebliche rechtliche und finanzielle Folgen. Integrität hoch: Fehlerhafte Daten führen zu falscher Fertigung mit beträchtlichem Schaden. Verfügbarkeit normal: Ein Ausfall von maximal zwei Stunden ist verkraftbar, da Ersatz und Backup vorhanden sind.",
+    "a": "Vertraulichkiet hoch: Ein Datenlek bei Kundendaten hätte erhebliche rechtliche und finanzielle Folgen. Integrität hoch: Fehlerhafte Daten führen zu falscher Fertigung mit beträchtlichem Schaden. Verfügbarkeit normal: Ein Ausfall von maximal zwei Stunden ist verkraftbar, da Ersatz und Bakup vorhanden sind.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Vertraulich würd ich hoch sagen, sind ja Kundendaten, DSGVO und so. Integrität auch hoch, weil wenn die Daten falsch sind und keiner merkts, wird Mist gefertigt, teuer. Verfügbarkeit normal, nach 2 Stunden gibts eh ein neues Gerät und Daten liegen zentral.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Vertraulichkeit: Normal, weil nur ein Mitarbeiter das Notebook nutzt. Integrität: Normal, weil es ein Backup gibt. Verfügbarkeit: Sehr hoch, weil ohne Notebook nicht gearbeitet werden kann.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Alle drei Schutzziele sind hoch, weil es wichtige Daten sind.",
+    "punkte": 0
+   }
+  ],
+  "grund": "Grenze: vertauschte oder verneinte Aussage mit allen Fachwörtern; der Lerner entscheidet je Punkt neben der Musterlösung (Entscheid Nr. 4)."
+ },
+ "M03-111": {
+  "blind": "Energieeffiziente Hardware; Virtualisierung/Serverkonsolidierung; Lebenszyklus, Wiederverwendung und Recycling.",
+  "mehrdeutig": "",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Energieeffiziente Hardware: Beschaffung sparsamer Geräte mit Siegeln wie Energy Star oder 80 PLUS senkt den Stromverbrauch.",
+     "Virtualisierung: Mehrere Server werden auf wenigen physischen Hosts zusammengefasst, das spart Strom, Kühlung und Hardware.",
+     "Lebenszyklus und Entsorgung: Geräte länger nutzen, aufbereiten und fachgerecht recyceln, um Ressourcen zu schonen."
+    ],
+    "a": [
+     "Energieeffiziente Hardware: Beschafung sparsamer Geräte mit Siegeln wie Energy Star oder 80 PLUS senkt den Stromverbauch.",
+     "Virtualisirung: Mehrere Server werden auf wenigen physischen Hosts zusammengefasst, das spart Strom, Kühlung und Hardwrae.",
+     "Lebenszyklus und Entsorgung: Geräte länger nutzen, aufbereiten und fachgerecht recylen, um Resourcen zu schonen."
+    ],
+    "punkte": 0.83,
+    "punkteSauber": 0.83
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Energiemanagement: Energiesparpläne und automatisches Abschalten nachts reduzieren den Verbrauch der Arbeitsplätze.",
+     "Kühlung im Serverraum: Kalt- und Warmgangtrennung verbessert den PUE-Wert und senkt den Kühlaufwand.",
+     "Ökostrom: Das Rechenzentrum wird mit Strom aus erneuerbaren Energien betrieben, das verringert den CO2-Ausstoß."
+    ],
+    "a": [
+     "Energiemanagment: Energiesparpläne und automatisches Abschalten nachts reduzieren den Verbrauch der Arbeitsplätse.",
+     "Külung im Serverraum: Kalt- und Warmgangtrennung verbessert den PUE-Wert und senkt den Kühlaufwnad.",
+     "Ökostrom: Das Rechenzentrum wird mit Strom aus erneurbaren Energien betrieben, das verringert den CO2-Austoß."
+    ],
+    "punkte": 0.83,
+    "punkteSauber": 0.83
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "gucken ob die sparsame Geräte kaufen, so mit Energy Star, weil weniger Strom",
+     "ob die virtualisieren, weil dann weniger Blechkisten rumstehen die Strom fressen",
+     "was mit dem alten Zeug passiert, länger benutzen und richtig recyceln statt wegschmeißen"
+    ],
+    "punkte": 0.83
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Leistungsstarke Hardware: Immer die schnellsten Prozessoren kaufen.",
+     "Jährlich alle Geräte austauschen, damit sie modern sind.",
+     "Alle Server rund um die Uhr auf Höchstleistung laufen lassen."
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Strom: Die Firma achtet darauf.",
+     "Umwelt: Sie ist umweltfreundlich.",
+     "Nachhaltigkeit: Es wird nachhaltig gearbeitet."
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M04-911": {
+  "blind": "ipconfig /all; ping 8.8.8.8; nslookup www.google.de",
+  "mehrdeutig": "",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "ipconfig /all",
+     "ping 8.8.8.8",
+     "nslookup www.google.de"
+    ],
+    "a": [
+     "IPCONFIG /ALL",
+     "Ping  8.8.8.8",
+     "NSLookup  www.google.de"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "ipconfig -all",
+     "ping -n 4 8.8.8.8",
+     "nslookup google.de"
+    ],
+    "a": [
+     "  Ipconfig  -all ",
+     "PING -n  4  8.8.8.8",
+     "nslookup   Google.de "
+    ],
+    "punkte": 0.67,
+    "punkteSauber": 0.67
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "ipconfig /all",
+     "ping -t 8.8.8.8",
+     "nslookup www.google.de 8.8.8.8"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "ipconfig",
+     "ping google",
+     "ping www.google.de"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "ifconfig -a",
+     "tracert 8.8.8.8",
+     "ipconfig /flushdns"
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M07-302": {
+  "blind": "Mietvertrag (§ 535 BGB): zeitweise Überlassung der VMs gegen Entgelt, Verfügbarkeit per SLA.",
+  "mehrdeutig": "typengemischter Cloudvertrag; Miete als Schwerpunkt angenommen",
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Es handelt sich um einen Mietvertrag (§ 535 BGB), weil der Anbieter die VMs gegen ein monatliches Entgelt zur Nutzung überlässt und während der Laufzeit in gebrauchsfähigem Zustand halten muss. Die zugesicherte Verfügbarkeit von 99,5 % ist als SLA Teil dieser Pflicht; ein Werkerfolg wird nicht geschuldet.",
+    "a": "Es handelt sich um einen Mietvetrag (§ 535 BGB), weil der Anbieter die VMs gegen ein monatliches Entgelt zur Nutzung überlässt und während der Laufzeit in gebrauchsfähigem Zustand halten muss. Die zugesicherte Verfügbarkiet von 99,5 % ist als SLA Teil dieser Pflicht; ein Werkerfolg wird nicht geschudlet.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Mietvertrag: Der Kunde bekommt die virtuellen Maschinen auf Zeit zum Gebrauch und zahlt dafür eine monatliche Gebühr. Es ist ein Dauerschuldverhältnis, kein einmaliges Werk.",
+    "a": "Mietvertrag: Der Kunde bekomt die virtuellen Maschinen auf Zeit zum Gebrauch und zahlt dafür eine monatliche Gebür. Es ist ein Dauerschuldverhältniss, kein einmaliges Werk.",
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "holprig",
+    "a": "Ist ne Miete. Die mieten ja quasi die VMs, zahlen jeden Monat 2000 Euro und dürfen die benutzen. Der Anbieter muss gucken dass die laufen, 99,5 Prozent. Kein fertiges Werk oder so.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "Werkvertrag, weil der Anbieter einen Erfolg schuldet, nämlich die Verfügbarkeit von 99,5 %.",
+    "punkte": 0.25
+   },
+   {
+    "art": "aehnlich",
+    "a": "Kaufvertrag oder Dienstvertrag, weil die Firma monatlich Geld bezahlt und dafür eine Leistung bekommt.",
+    "punkte": 0.25
+   }
+  ],
+  "grund": ""
+ }
+}

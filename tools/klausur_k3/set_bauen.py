@@ -46,19 +46,11 @@ for f in glob.glob("pool/pool_m*.json"):
     with open(f, encoding="utf-8") as fh:
         for q in json.load(fh):
             fr[q["id"]] = q
-# L4 (24.11.2026): neue Fragen der Arbeiter A-D aus pool/pool_m_k3_<a-d>.json, zugeordnet ueber den ID-Bereich
-# je Thema aus tools/klausur_k3/auftraege.md (Zielzahlen-Tabelle). Eine ID ausserhalb aller Bereiche ist ein Fehler.
+# L4 (24.11.2026): neue Fragen der Arbeiter A-D, zugeordnet ueber den ID-Bereich je Thema aus tools/klausur_k3/auftraege.md
+# (Zielzahlen-Tabelle). Bis zum 26.12.2026 lagen sie in eigenen Dateien; seitdem je Modul eine Datei, darum nur noch der Bereich.
 BEREICHE = {1: ("M04", 564, 639), 2: ("M03", 776, 819), 3: ("M03", 840, 879), 4: ("M06", 543, 579),
             5: ("M06", 620, 659), 6: ("M03", 617, 660), 7: ("M01", 773, 819)}
-NEU = {nr: [] for nr in BEREICHE}
-for f in sorted(glob.glob("pool/pool_m_k3_*.json")):
-    with open(f, encoding="utf-8") as fh:
-        for q in json.load(fh):
-            mod, num = q["id"].split("-")
-            treffer = [nr for nr, (m, a, b) in BEREICHE.items() if m == mod and a <= int(num) <= b]
-            if len(treffer) != 1:
-                print("KEIN Bereich:", q["id"], f); sys.exit(1)
-            NEU[treffer[0]].append(q["id"])
+NEU = {nr: [i for i in sorted(fr) if i[:3] == m and a <= int(i[4:]) <= b] for nr, (m, a, b) in BEREICHE.items()}
 THEMEN = [(nr, t, p, g, ids + NEU[nr]) for nr, t, p, g, ids in THEMEN]
 gesehen = {}
 fehler = 0

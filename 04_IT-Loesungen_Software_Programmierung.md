@@ -2,9 +2,9 @@
 
 ## Modulübersicht
 
-Dieses Modul behandelt den IHK-Fragenkomplex 04 „Entwickeln, Erstellen und Betreuen von IT-Lösungen" aus dem Prüfungskatalog 2. Auflage 2024 für die Abschlussprüfung Teil 1 (AP1) Fachinformatiker Systemintegration. Der Schwerpunkt liegt auf der Konzeptionierung und Konfiguration von IT-Systemen, bedarfsgerechter Hardware- und Softwareauswahl, Lizenzierungsfragen, Installationsaktivitäten, Programmiergrundlagen. Dazu kommt die Datenbankmodellierung (nur AP2).
+Dieses Modul behandelt den IHK-Fragenkomplex 04 „Entwickeln, Erstellen und Betreuen von IT-Lösungen" aus dem Prüfungskatalog 2. Auflage 2024 für die Abschlussprüfung Teil 1 (AP1) Fachinformatiker Systemintegration. Der Schwerpunkt liegt auf der Konzeptionierung und Konfiguration von IT-Systemen, bedarfsgerechter Hardware- und Softwareauswahl, Lizenzierungsfragen, Installationsaktivitäten, Programmiergrundlagen. Dazu kommen einfache ER-Modelle für Datenbanken.
 
-**Hinweis:** Nicht AP1 sind der ganze Abschnitt 4.8 (ER-Modell, Normalformen, SQL) sowie Struktogramm und PAP in 4.7. Abschnitt 4.8 dient als Grundlage für die AP2 und für die Übungen der App, Struktogramm und PAP stehen nur zur Ergänzung hier.
+**Hinweis:** Nicht AP1 sind Normalformen und SQL in Abschnitt 4.8 sowie Struktogramm und PAP in 4.7. Einfache ER-Modelle (4.8) gehören zur AP1. Normalformen und SQL dienen als Grundlage für die AP2 und für die Übungen der App, Struktogramm und PAP stehen nur zur Ergänzung hier.
 
 ## Inhaltsverzeichnis
 
@@ -941,9 +941,12 @@ zusammen. Ablauf bei C: Quelldateien → Compiler → Objektdateien → **Linker
 | **Boolean (bool)** | logisch 1 Bit | true, false | Bedingungen |
 | **Char (char)** | 8/16 Bit | einzelnes Zeichen | 'A', '5' |
 | **String** | Variabel | Text beliebiger Länge | "Hallo Welt" |
+| **Date (Datum)** | je nach Sprache | Kalendertage | 14.03. eines Jahres |
 
 ⚠️ **Typische Fallen:** Ein `int` speichert keine Nachkommastellen: Beim Umwandeln und bei der Ganzzahldivision fallen sie weg. `float` und `double` speichern viele Dezimalbrüche nur angenähert, für
 Geldbeträge nimmt man darum lieber einen Dezimaltyp (C#: `decimal`, Java: `BigDecimal`). `'5'` ist ein Zeichen und `"5"` ein Text, mit beiden rechnet man nicht wie mit der Zahl 5.
+
+**Welcher Typ passt?** Zahl ist, womit man rechnet. Postleitzahl und Telefonnummer sind **Text**, denn als Zahl würde aus 01067 die 1067, und ein Pluszeichen ginge verloren. Ein Tag gehört in ein **Datum**, damit das Sortieren stimmt.
 
 ### Datenstrukturen
 
@@ -996,6 +999,7 @@ switch (variable) {
 
 **Unterschied:** Kopfgesteuert (for, while) prüft die Bedingung **vor** der Ausführung; fußgesteuert (do-while) **nach** ihr — deshalb läuft do-while mindestens einmal.
 ⚠️ **Die Prüfung unterscheidet zusätzlich nach dem Abbruchgrund:** Die **Zählschleife** (`for`) läuft eine **vorher bekannte** Anzahl von Durchläufen; die **bedingungsgesteuerte** Schleife (`while`, `do-while`) läuft, bis eine Bedingung umschlägt. Im Pseudocode heißen sie `FÜR i = 1 BIS n TUN` und `SOLANGE …` bzw. `WIEDERHOLE … BIS …`.
+⚠️ **Endlosschleife:** Sie entsteht, wenn die Bedingung zum Beenden nie eintritt, meist weil der Rumpf die geprüfte Variable nicht oder falsch ändert. Eine Schleife mit sehr vielen Durchläufen ist noch keine Endlosschleife, solange sie irgendwann endet.
 
 ### Prozeduren und Funktionen
 
@@ -1003,7 +1007,7 @@ switch (variable) {
 |---------|----------|----------|
 | **Rückgabewert** | Keiner (void) | Genau ein Wert (ggf. strukturiert, z. B. Objekt/Array) |
 | **Syntax (Java)** | `void prozedur()` | `int funktion()` |
-| **Beispiel** | `void print()` | `int add(a, b) { return a+b; }` |
+| **Beispiel** | `void print()` | `int add(int a, int b) { return a+b; }` |
 
 ### Klassen, Objekte, Methoden, Sichtbarkeit
 
@@ -1438,6 +1442,24 @@ fähigkeit heißt: der Nutzer versteht, was zu tun ist.**
 vollständige **Tastaturbedienbarkeit** ohne Maus, Beschriftungen, die ein Screenreader vorlesen
 kann (siehe auch Modul 03, Abschnitt 3.3).
 
+### Webseiten beurteilen
+
+| Beobachtung | Maßnahme |
+|---|---|
+| Auf dem Smartphone muss man seitlich schieben | **responsives Design:** Das Layout passt sich der Bildschirmbreite an |
+| Die Seite lädt langsam | Bilder verkleinern und komprimieren |
+| Der Browser meldet „nicht sicher“ | Zertifikat einrichten, Seite über **HTTPS** ausliefern |
+| Das Vorleseprogramm kann Bilder nicht beschreiben | **Alternativtexte** hinterlegen |
+| Wichtiges findet man erst nach vielen Klicks | Menü gliedern, häufig Gesuchtes auf die Startseite |
+
+### QR-Codes einsetzen
+
+Ein **QR-Code** ist ein quadratisches Muster aus Kästchen, das eine Kamera als Text liest, meist als Webadresse. Das erspart das Abtippen, z. B. auf Geräteaufklebern.
+
+- **Fehlerkorrektur:** Zusätzliche Prüfdaten halten den Code lesbar, wenn ein Teil verschmutzt ist: Stufe L etwa 7 %, M 15 %, Q 25 %, H 30 %. Eine höhere Stufe braucht mehr Platz im Code.
+- **Inhalt:** Eine gleichbleibende **Webadresse** speichern, nicht den ganzen Text. Der gedruckte Code bleibt dann gültig, auch wenn die Seite dahinter geändert wird.
+- **Vorsicht:** Man sieht einem Code nicht an, wohin er führt. Vor dem Öffnen die angezeigte Adresse prüfen, denn Betrüger überkleben Codes.
+
 ### Fehler in Quellcode finden und Schreibtischtest
 
 **Formaler Fehler (Syntaxfehler):**
@@ -1563,7 +1585,7 @@ Mit dicken Balken (Synchronisierungsbalken) oben und unten. Sie teilen den Fluss
 
 **Einordnung:** Verständnis von Datenmodellierung für Anwendungssysteme. Taxonomiestufe: Verstehen und Anwenden.
 
-> **Nur AP2:** Der ganze Abschnitt 4.8 (ER-Modell, Schlüssel, Normalformen, SQL) zählt nicht für die AP1. Wer nur für die AP1 lernt, kann ihn überspringen.
+> **AP1 und AP2:** Einfache ER-Modelle mit Kardinalitäten und Schlüsseln sind Stoff der AP1 und kamen zuletzt oft dran. Nur für die AP2 zählen die Teile **Normalisierung** und **SQL-Abfragen**. Wer nur für die AP1 lernt, kann diese beiden überspringen.
 
 ### ER-Modell (Entity-Relationship-Modell)
 
@@ -1586,7 +1608,7 @@ Das ER-Modell dient zur konzeptionellen Modellierung von Datenbanken.
 
 | Kardinalität | Bedeutung | Beispiel |
 |---|---|---|
-| **1:1** | Ein Element A bezieht sich auf genau ein Element B und umgekehrt | Person — Personalausweis (eine Person hat einen Ausweis, ein Ausweis gehört einer Person) |
+| **1:1** | Ein Element A bezieht sich auf höchstens ein Element B und umgekehrt | Person — Personalausweis (eine Person hat höchstens einen Ausweis, ein Ausweis gehört genau einer Person) |
 | **1:n** | Ein Element A bezieht sich auf mehrere Elemente B, aber ein B gehört nur zu einem A | Kunde — Bestellung (ein Kunde viele Bestellungen, aber eine Bestellung nur einem Kunden) |
 | **m:n** | Viele Elemente A beziehen sich auf viele Elemente B | Schüler — Kurs (ein Schüler nimmt an vielen Kursen teil, ein Kurs hat viele Schüler) |
 
@@ -1596,19 +1618,34 @@ Das ER-Modell dient zur konzeptionellen Modellierung von Datenbanken.
 m : n  →  m -------- n
 ```
 
-### Schlüssel und Normalisierung
+**Min-Max-Schreibweise:** Manche Aufgaben verlangen statt 1, n und m ein Zahlenpaar (min,max). Es sagt, wie oft **ein einzelner** Datensatz
+an der Beziehung mindestens und höchstens teilnimmt. Es steht an der Entität, für die es gilt.
+Beispiel Kunde — Bestellung: Ein Kunde hat keine bis beliebig viele Bestellungen, also **(0,n)** beim Kunden. Jede Bestellung gehört zu genau
+einem Kunden, also **(1,1)** bei der Bestellung. Achtung: Bei 1 : n steht das n bei der Bestellung, bei Min-Max steht es beim Kunden.
+
+### Schlüssel und Zwischentabelle
 
 **Primärschlüssel:** Der eindeutige Bezeichner einer Zeile. Zwei Bedingungen, beide zwingend:
-**eindeutig pro Zeile** und **nicht leer (NOT NULL)**.
+**eindeutig pro Zeile** und **nicht leer (NOT NULL)**. Er kann auch aus mehreren Feldern bestehen. Im ER-Modell wird er **unterstrichen**.
 
 **Fremdschlüssel:** Ein Feld, das auf den Primärschlüssel einer **anderen** Tabelle zeigt und so
 die Beziehung herstellt. Er sichert die **referenzielle Integrität**: Es lässt sich kein Auftrag
 zu einem Kunden anlegen, den es nicht gibt.
 
+**Wo steht er?** Bei 1:n immer auf der **n-Seite**. Beispiel: Die KundenID steht in der Tabelle Bestellung, denn jede Bestellung hat genau einen Kunden.
+
 ⚠️ **m:n-Beziehungen lassen sich mit Fremdschlüsseln allein NICHT abbilden.** Ein Produkt kommt
 in vielen Bestellungen vor, eine Bestellung enthält viele Produkte. Die Lösung ist eine
 **Zwischentabelle** (auch Verknüpfungs- oder Beziehungstabelle), die zwei Fremdschlüssel führt —
 je einen auf Produkt und auf Bestellung. **Aus einer m:n-Beziehung werden so zwei 1:n-Beziehungen.**
+
+### Attribute an einer Beziehung
+
+Manche Angaben gehören weder zur einen noch zur anderen Entität, sondern zu ihrer Verbindung. Probe: **Wofür gibt es genau einen Wert?**
+Beispiel Produkt — Bestellung: Die **Menge** passt nicht zum Produkt (jede Bestellung hat eine andere) und nicht zur Bestellung (jedes Produkt darin
+hat eine andere). Sie steht deshalb als Attribut an der Beziehung „enthält“, in der Datenbank also in der Zwischentabelle.
+
+### Normalisierung (nur AP2)
 
 **Normalisierung** heißt: Daten so aufteilen, dass nichts doppelt gespeichert wird. Redundanz
 ist gefährlich, weil sie zu **Anomalien** führt — ändert man eine Kundenadresse an einer Stelle
@@ -1717,8 +1754,6 @@ WHERE Auftrag.Datum >= '2026-01-01';
 
 ### Typische IHK-Aufgabenstellungen
 
-(Alle nur AP2.)
-
 - Erstellen Sie ein ER-Modell für ein Flugverwaltungssystem (Flughafen, Flugzeug, Flug, Passagier).
 - Unterscheiden Sie die Kardinalitäten 1:1, 1:n und m:n mit je einem Beispiel.
 - Erklären Sie, warum m:n-Beziehungen durch eine Zwischentabelle aufgelöst werden.
@@ -1727,7 +1762,7 @@ WHERE Auftrag.Datum >= '2026-01-01';
 ### Merksätze
 
 - **1:1 = eindeutig, 1:n = hierarchisch, m:n = flexibel (Zwischentabelle)**
-- **ER vor SQL:** Erst das Modell entwerfen, dann die Tabellen anlegen und abfragen (beides AP2)
+- **ER vor SQL:** Erst das Modell entwerfen, dann die Tabellen anlegen und abfragen (SQL ist AP2)
 
 ### Selbsttest
 
@@ -1747,7 +1782,7 @@ In einem Relationalen DB-System (Tabellen) können m:n-Beziehungen nicht direkt 
 **Frage 3:** Geben Sie ein Beispiel für eine 1:1-Beziehung.
 <details>
 <summary>Lösung anzeigen</summary>
-Person — Fahrerlaubnis: Eine Person hat eine Fahrerlaubnis, eine Fahrerlaubnis gehört einer Person. Oder: Patient — Krankenakte.
+Person — Fahrerlaubnis: Eine Person hat höchstens eine Fahrerlaubnis, eine Fahrerlaubnis gehört genau einer Person. Oder: Patient — Krankenakte.
 </details>
 
 ---
@@ -1763,12 +1798,12 @@ Dieses Modul hat die acht zentralen Themen des Fragenkomplexes 04 der IHK AP1 Sy
 - ✓ Installation, Konfiguration, Netzwerk (4.5)
 - ✓ Programmiersprachen kennen und einordnen (4.6)
 - ✓ Programmierwerkzeuge: Pseudocode, UML, Schreibtischtest (4.7)
-- ✓ Grundlagen relationaler Datenbanken: ER-Modelle (4.8, nur AP2)
+- ✓ Grundlagen relationaler Datenbanken: einfache ER-Modelle (4.8; Normalformen und SQL nur AP2)
 
 **Vorbereitung auf die Prüfung:**
 - Üben Sie Schreibtischtests und UML-Diagramme
 - Lernen Sie DHCP-DORA-Ablauf auswendig
 - Merken Sie sich RFC-1918-Bereiche und IPv6-Grundlagen
-- Nur für die AP2: Erstellen Sie ER-Modelle für verschiedene Szenarien
+- Erstellen Sie einfache ER-Modelle für verschiedene Szenarien
 
 **Viel Erfolg bei der IHK-Prüfung!**

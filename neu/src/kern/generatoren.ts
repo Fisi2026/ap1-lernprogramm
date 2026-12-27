@@ -98,7 +98,8 @@ export function genSubnetting(rng?: Zufall): Generatoraufgabe {
   const variante = pick(["teilen", "kteSubnetz", "maskeFuerHosts"], r);
   const o = basis.split(".").map(Number);
   if (variante === "maskeFuerHosts") {
-    const hosts = pick([10, 14, 20, 25, 30, 50, 60, 100, 120], r);
+    /* S6 (Nutzer-Entscheid 25.12.2026): Bei 15, 31, 63 und 127 faellt auf, wer Netz- und Broadcastadresse vergisst. */
+    const hosts = pick([10, 14, 15, 20, 25, 30, 31, 50, 60, 63, 100, 120, 127], r);
     let bits = 1; while (Math.pow(2, bits) - 2 < hosts) bits++;
     const prefix = 32 - bits;
     const maskeOktett = 256 - Math.pow(2, bits);
@@ -106,7 +107,7 @@ export function genSubnetting(rng?: Zufall): Generatoraufgabe {
     const nutzbar = Math.pow(2, bits) - 2;
     return {
       typ: "generator", generator: "subnetting",
-      frage: "Ein Subnetz soll mindestens " + hosts + " Hosts aufnehmen. Welche Subnetzmaske (dezimal) ist die KLEINSTE passende? Und wie viele Hostadressen sind damit nutzbar? (Antwort 1: Maske, Antwort 2: Anzahl)",
+      frage: "Ein Subnetz soll mindestens " + hosts + " Hosts aufnehmen. Welche Subnetzmaske (dezimal) ergibt das kleinste passende Subnetz? Und wie viele Hostadressen sind damit nutzbar? (Antwort 1: Maske, Antwort 2: Anzahl)",
       antwort2: [[maske, "/" + prefix], [String(nutzbar)]],
       weg: [
         "Benötigte Hostbits: 2^h − 2 ≥ " + hosts + " → h = " + bits + " (2^" + bits + " − 2 = " + nutzbar + ")",
@@ -370,7 +371,7 @@ export function genRaidK3(rng?: Zufall): Generatoraufgabe {
   if (netto % 1000 === 0) akz.push(...zahlAntwort(netto / 1000, "tb"));
   return {
     typ: "generator", generator: "raidk3",
-    hinweis: "RAID 6 und 0+1 sind laut Katalog AP2-Stoff – hier für die Klausur K3.",
+    hinweis: "RAID 6 und 0+1 sind laut Katalog AP2-Stoff.",
     frage: "Ein " + typ + "-Verbund besteht aus " + n + " Festplatten mit je " + s + " GB. "
       + "(1) Nutzbare Nettokapazität in GB? (2) Wie viele Platten dürfen im ungünstigsten Fall ausfallen, ohne dass Daten verloren gehen? "
       + "(3) Wie viele Platten braucht " + typ + " mindestens?",
@@ -407,15 +408,15 @@ export function genUsv(rng?: Zufall): Generatoraufgabe {
     const pfText = mitKomma(pf);
     return {
       typ: "generator", generator: "usv",
-      hinweis: "USV-Arten und Leistungsfaktor gehen über den AP1-Katalog hinaus – hier für die Klausur K3.",
+      hinweis: "USV-Arten und Leistungsfaktor gehen über den AP1-Katalog hinaus.",
       frage: "Diese Geräte sollen an eine USV: " + teile.map((t) => t[0] + ": " + t[1] + " W").join(", ") + ". "
-        + "Geplant wird mit " + reserve + " % Reserve, der Leistungsfaktor der USV ist " + pfText + ". "
+        + "Geplant wird mit " + reserve + " % Reserve auf die Summe, der Leistungsfaktor der USV ist " + pfText + ". "
         + "(1) Benötigte Wirkleistung mit Reserve in W? (2) Mindest-Scheinleistung der USV in VA?",
       antwort2: [zahlAntwort(mitReserve, "w"), zahlAntwort(va, "va")],
       einheit: "W · VA",
       weg: [
         "Summe der Wirkleistung: " + teile.map((t) => t[1]).join(" + ") + " = " + summe + " W",
-        "Reserve: " + summe + " W × " + reserveFaktor(reserve) + " = " + mitReserve + " W",
+        "Reserve auf die Summe: " + summe + " W × " + reserveFaktor(reserve) + " = " + mitReserve + " W",
         "Scheinleistung: S = P ÷ cos φ = " + mitReserve + " W ÷ " + pfText + " = " + va + " VA",
         "Merke: USVs werden in VA angegeben; die Watt-Angabe (Wirkleistung) ist kleiner. Die Überbrückungszeit hängt am Akku – sie muss fürs geordnete Herunterfahren reichen."
       ]
@@ -490,13 +491,13 @@ export function genNetzteil(rng?: Zufall): Generatoraufgabe {
     return {
       typ: "generator", generator: "netzteil",
       frage: "Ein CAD-Arbeitsplatz bekommt: " + teile.map((t) => t[0] + " " + t[1] + " W").join(", ") + ". "
-        + "Geplant wird mit " + reserve + " % Reserve; lieferbar sind Netzteile mit " + NETZTEIL_GROESSEN.join(", ") + " W. "
-        + "(1) Benötigte Leistung mit Reserve in W? (2) Welches Netzteil (W) wählst du?",
+        + "Geplant wird mit " + reserve + " % Reserve auf die Summe; lieferbar sind Netzteile mit " + NETZTEIL_GROESSEN.join(", ") + " W. "
+        + "(1) Benötigte Leistung mit Reserve in W? (2) Welches ist das kleinste ausreichende Netzteil (W)?",
       antwort2: [zahlAntwort(mitReserve, "w"), zahlAntwort(groesse, "w")],
       einheit: "W · W",
       weg: [
         "Summe: " + teile.map((t) => t[1]).join(" + ") + " = " + summe + " W",
-        "Reserve: " + summe + " W × " + reserveFaktor(reserve) + " = " + mitReserve + " W",
+        "Reserve auf die Summe: " + summe + " W × " + reserveFaktor(reserve) + " = " + mitReserve + " W",
         "Nächstgrößeres lieferbares Netzteil: " + groesse + " W",
         "Merke: Reserve für Lastspitzen (v. a. der Grafikkarte) und Alterung; ein Netzteil mit 80-PLUS-Zertifikat arbeitet bei etwa 50 % Last am effizientesten."
       ]
@@ -524,18 +525,20 @@ export function genNetzteil(rng?: Zufall): Generatoraufgabe {
         die RAID-Kapazitaet verlangt die Wahl der richtigen Formel (3).
    ⚠️ Wer eine Generator-Art ergaenzt, setzt `stufe` mit – `test_rechnen` haelt das fest. */
 export interface GeneratorEintrag { name: string; modul: string; thema: string; ap2?: boolean; stufe: number; fn: (rng?: Zufall) => Generatoraufgabe }
+/* S4 (Nutzer-Entscheid 25.12.2026 Nr. 11): Die AP1-Arten tragen das Thema der passenden Pool-Fragen, sonst zaehlt ihre Antwort in
+   keinem Pruefungsgebiet. Die Namen von vorher stehen in `THEMA_FRUEHER` (`tabellen/gebiete.ts`). */
 export const GENERATOREN: Record<string, GeneratorEintrag> = {
-  uebertragung: { name: "Übertragungszeit", modul: "M03", thema: "Datenübertragung & Übertragungszeit", stufe: 3, fn: function (rng) { return genUebertragung(rng); } },
+  uebertragung: { name: "Übertragungszeit", modul: "M03", thema: "Berechnungen: Daten & Übertragung", stufe: 3, fn: function (rng) { return genUebertragung(rng); } },
   subnetting: { name: "Subnetting", modul: "M04", thema: "Subnetting", stufe: 3, fn: function (rng) { return genSubnetting(rng); } },
-  zahlensysteme: { name: "Zahlensysteme", modul: "M03", thema: "Zahlensysteme", stufe: 2, fn: function (rng) { return genZahlensysteme(rng); } },
+  zahlensysteme: { name: "Zahlensysteme", modul: "M03", thema: "Datenmengen & Präfixe", stufe: 2, fn: function (rng) { return genZahlensysteme(rng); } },
   datenmengen: { name: "Datenmengen (GiB/GB, Bit/Byte)", modul: "M03", thema: "Datenmengen & Präfixe", stufe: 2, fn: function (rng) { return genDatenmengen(rng); } },
   raid: { name: "RAID-Kapazität (AP2-Zusatz)", modul: "M03", thema: "RAID", ap2: true, stufe: 3, fn: function (rng) { return genRaid(rng); } },
   netzplan: { name: "Netzplan", modul: "M01", thema: "Netzplantechnik", stufe: 3, fn: function (rng) { return genNetzplan(rng); } },
   /* K3 (24.11.2026) – nicht in logik.js; Reihenfolge und Liste haelt K3_ARTEN fest. */
   raidk3: { name: "RAID 0/1/5/6/10/0+1 (AP2-Zusatz)", modul: "M03", thema: "RAID", ap2: true, stufe: 3, fn: function (rng) { return genRaidK3(rng); } },
   usv: { name: "USV-Dimensionierung (AP2-Zusatz)", modul: "M03", thema: "USV", ap2: true, stufe: 3, fn: function (rng) { return genUsv(rng); } },
-  dhcpbereich: { name: "DHCP-Bereich /24", modul: "M04", thema: "DHCP", stufe: 3, fn: function (rng) { return genDhcpBereich(rng); } },
-  netzteil: { name: "Netzteil-Dimensionierung", modul: "M03", thema: "Netzteil", stufe: 3, fn: function (rng) { return genNetzteil(rng); } }
+  dhcpbereich: { name: "DHCP-Bereich /24", modul: "M04", thema: "DHCP & Netzwerkdienste", stufe: 3, fn: function (rng) { return genDhcpBereich(rng); } },
+  netzteil: { name: "Netzteil-Dimensionierung", modul: "M03", thema: "Berechnungen: Energie", stufe: 3, fn: function (rng) { return genNetzteil(rng); } }
 };
 /** Die Arten, die es nur in der neuen App gibt (nicht in `referenz/logik.js`). */
 export const K3_ARTEN = ["raidk3", "usv", "dhcpbereich", "netzteil"];

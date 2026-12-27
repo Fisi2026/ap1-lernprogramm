@@ -66,7 +66,8 @@ Aufgehobene Regeln stehen nicht im Kern, sondern nur als Beleg mit Vermerk „au
 
 **Stand 21.12.2026 (BUILD_LOG 434):** Schritte 1–4 für `regeln/git.md` erledigt – 36.539 → 14.983 Zeichen (330 → 120 Zeilen), Gegenprobe 0,
 Wächter 4e21 grün (27 Belege, 1 aufgehoben), Gegenprüfer 8 Funde eingearbeitet, Nutzer-Entscheid „Übernehmen“. Abgleich mit Best practices / Memory /
-Context Engineering in BUILD_LOG 434. Offen: Schritt 5 (`messen.md`, `pool.md`, `bruecke.md`), 6, 7.
+Context Engineering in BUILD_LOG 434. Schritt 5 erledigt mit A156 (BUILD_LOG 438), Schritt 7 mit A157
+(BUILD_LOG 441). Offen: Schritt 6 (Skill-Text) mit A173, bei der nächsten Plugin-Version.
 
 ## 6. Offen / nicht gemessen
 

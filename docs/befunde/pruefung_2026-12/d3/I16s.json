@@ -1,0 +1,548 @@
+{
+ "M03-129": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "a) 2.560 * 1.440 * 24 * 60 = 5.308.416.000 bit/s = 5,31 Gbit/s",
+       "b) 5,308416 * 1,1 = 5,84 Gbit/s",
+       "c) 17,28 - 2 * 5,84 = 5,60 Gbit/s"
+      ],
+      "ergebnis": "5,60 Gbit/s"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "a) 2.560 * 1.440 * 24 * 60 = 5.308.416.000 bit/s = 5,31 GBit/s",
+       "b) 5,308416*1,1 = 5,84 Gbit/s",
+       "c) 17,28 - 2 * 5,84 = 5,60 gbit/s"
+      ],
+      "ergebnis": "5,60 GBit/s"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "Bilddaten: 3.686.400 Pixel * 24 Bit * 60 Hz / 1.000.000.000 = 5,31 Gbit/s",
+       "mit Steuersignalen: 5,31 * 1,10 = 5,84 Gbit/s",
+       "frei bei zwei Monitoren: 17,28 - 11,68 = 5,60 Gbit/s"
+      ],
+      "ergebnis": "5,60 Gbit/s"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "Bildaten: 3.686.400 Pixel * 24 Bit * 60 Hz / 1.000.000.000 = 5,31 Gbit/s",
+       "mit Steursignalen: 5,31 * 1,10 = 5,84 Gbit /s",
+       "frei bei zwei monitoren: 17,28 - 11,68 = 5,60 Gbit/s"
+      ],
+      "ergebnis": "5,60 Gbit/s"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "ein Screen: 2560 mal 1440 mal 24 mal 60 gibt 5,31 Giga pro Sekunde (a)",
+       "noch 10 Prozent oben drauf, 5,84 (b)",
+       "zwei Stück = 11,68, von 17,28 abziehen bleibt 5,60 über (c)"
+      ],
+      "ergebnis": "5,60 Gbit/s frei"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "a) 2560 * 1440 * 24 * 60 = 5,31 Gbit/s",
+       "b) 5,31 * 1,1 = 5,84 Gbit/s",
+       "c) 17,28 - 5,84 = 11,44 Gbit/s"
+      ],
+      "ergebnis": "11,44 Gbit/s"
+     }
+    },
+    "punkte": 0.6
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "a) 2560 * 1440 * 24 * 60 = 5,31 Gbit/s",
+       "b) 5,31 Gbit/s, Steuersignale 10 %",
+       "c) 17,28 - 2 * 5,31 = 6,66 Gbit/s"
+      ],
+      "ergebnis": "6,66 Gbit/s"
+     }
+    },
+    "punkte": 0.8
+   }
+  ],
+  "grund": ""
+ },
+ "M03-130": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "(1) Am Notebook wird nur ein Kabel eingesteckt, das spart Kabel auf dem Schreibtisch. (2) Fällt der erste Monitor aus oder hat er keinen Strom, bleibt auch der zweite dunkel. (3) Der erste Monitor braucht einen DisplayPort-Ausgang und muss MST unterstützen. (4) Der Anschluss des Notebooks muss DisplayPort mit MST unterstützen.",
+    "a": "(1) Am Notebook wird nur ein Kabel eingestekt, das spart Kabel auf dem Schreibtisch. (2) Fällt der erste Monitor aus oder hat er keinen Strom, bleibt auch der zweite dunkle. (3) Der erste Monitor braucht einen Displayport-Ausgang und muss MST unterstüzen. (4) der Anschluss des Notebooks muss DisplayPort mit MST unterstützen.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "(1) Es wird keine zusätzliche Dockingstation benötigt, um zwei Bildschirme anzuschließen. (2) Beide Monitore teilen sich die Datenrate, deshalb sind Auflösung oder Bildwiederholrate begrenzt. (3) Er muss einen DisplayPort-OUT-Anschluss haben und Multi-Stream Transport beherrschen. (4) Die Grafikkarte und das Betriebssystem des Notebooks müssen Multi-Stream Transport unterstützen.",
+    "a": "(1) Es wird keine zusaetzliche Dockingstation benötigt, um zwei Bildschrime anzuschließen. (2) Beide Monitore teilen sich die Datenrate, deshalb sind Auflösung oder Bildwiderholrate begrenzt. (3) Er muss einen DisplayPort-OUT-Anschluss haben und Multi-Stream Transport beherschen. (4) Die Grafikkarte und das betriebssystem des Notebooks müssen Multi-Stream Transport unterstützen.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "(1) weniger Kabelsalat, nur ein Stecker ins Laptop. (2) Die zwei müssen sich die Bandbreite sharen, bei hoher Auflösung wirds eng. (3) Monitor 1 braucht DP Out und MST, so zum Durchschleifen. (4) Laptop muss MST können, also am DisplayPort.",
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": "(1) Man braucht nur ein Kabel zum Notebook. (2) Das Bild wird auf dem zweiten Monitor schlechter, weil das Signal schwächer wird. (3) Der erste Monitor braucht zwei HDMI-Anschlüsse. (4) Das Notebook braucht einen DisplayPort mit MST.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "(1) Man hat mehr Platz am Bildschirm. (2) Es kann Probleme geben. (3) Der Monitor muss DisplayPort haben. (4) Das Notebook muss einen Anschluss für Monitore haben.",
+    "punkte": 0
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "(1) Nur ein Kabel zum Notebook. (2) Die Bandbreite muss für beide Monitore reichen, sonst sinkt die Auflösung. (3) DisplayPort-Ausgang mit MST. (4) Anschluss mit MST-Unterstützung.",
+    "a": "(1) Nur ein Kabel zum Notbook. (2) Die Bandbreit muss für beide Monitore reichen, sonnst sinkt die Auflösung. (3) Displayport-Ausgnag mit MTS. (4) Anschlus mit MST-Unterstüzung.",
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "(1) Weniger Kabel auf dem Schreibtisch. (2) Fällt der erste Monitor aus, ist auch der zweite ohne Bild. (3) Er braucht einen DisplayPort-Ausgang und MST. (4) Das Notebook muss Multi-Stream Transport unterstützen.",
+    "a": "(1) Weiniger Kabel auf dem Schreibtsich. (2) Fält der erste Monitr aus, ist auch der zweite one Bild. (3) Er brauch einen DisplayProt-Ausgang und MST. (4) Das Notebok muss Multi-Stream Transprot unterstüzen.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "(1) Also man hat da halt nicht so nen Haufen Strippen, weil vom Laptop geht bloß eine weg. (2) Blöd ist, wenn der vordere Bildschirm den Geist aufgibt, dann guckt der hintere auch in die Röhre. (3) Der vordere muss so ne Ausgangsbuchse für DisplayPort haben und das Durchschleifen mit diesem MST-Zeug können. (4) Und der Laptop muss das auch mit dem MST draufhaben, also mehrere Bilder über die eine Buchse rausschicken.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "(1) Nur ein Kabel am Notebook. (2) Die Bandbreite wird geteilt. (3) Der erste Monitor braucht einen zweiten DisplayPort-Eingang und MST. (4) Das Notebook muss MST unterstützen.",
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": "(1) Weniger Kabel. (2) Fällt Monitor 1 aus, ist Monitor 2 dunkel. (3) DisplayPort-Ausgang mit MST. (4) Das Notebook braucht für jeden Monitor einen eigenen Stream und deshalb Thunderbolt, mit normalem DisplayPort geht es nicht.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: falscher Zusatz (Thunderbolt nötig) hinter richtigen Nennungen; die holprige Antwort besteht fast nur aus Umgangssprache (Strippen, in die Röhre gucken)"
+ },
+ "M04-140": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "(1) Eine Schulung hat viele Teilnehmer mit unterschiedlichen Punktzahlen, an der Schulung ließe sich aber nur ein Wert für alle speichern. (2) Ein Mitarbeiter besucht mehrere Schulungen und erreicht in jeder eine eigene Punktzahl, beim Mitarbeiter wäre nur ein Wert möglich. (3) Die Punktzahl ist ein Attribut der m:n-Beziehung „besucht“ zwischen Mitarbeiter und Schulung.",
+    "a": "(1) Eine Schulung hat viele Teilnemer mit unterschiedlichen Punktzahlen, an der Schulung liesse sich aber nur ein Wert für alle speichern. (2) Ein Mitarbeiter besucht mehrere Schulungen und erreicht in jeder eine eigene Punktzahl, beim Mitarbieter wäre nur ein Wert möglich. (3) Die Punktzahl ist ein Atribut der m:n-Beziehung „besucht“ zwischen Mitarbeiter und schulung.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "(1) Die Punktzahl gehört nicht zur Schulung an sich, sondern zum Ergebnis eines bestimmten Teilnehmers; sonst würde das Ergebnis von Person A auch für Person B gelten. (2) Beim Mitarbeiter wüsste man nicht, zu welcher Schulung die Punktzahl gehört, und die nächste Schulung würde den alten Wert überschreiben. (3) Sie gehört an die Beziehung zwischen Mitarbeiter und Schulung, in der Datenbank also in die Zwischentabelle.",
+    "a": "(1) Die Punktzahl gehört nicht zur Schulung an sich, sondern zum Ergebniss eines bestimmten Teilnehmers; sonst würde das Ergebnis von Person A auch für Person B gelten. (2) Beim Mitarbeiter wuesste man nicht, zu welcher Schulung die Punktzahl gehört, und die nächste Schulung würde den alten Wert überschreibne. (3) Sie gehört an die Beziehung zwischen Mitarbieter und Schulung, in der Datenbank also in die Zwischentabelle.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "(1) Weil jeder Teilnehmer andere Punkte hat, bei Schulung geht nur eine Zahl für alle, passt nicht. (2) Beim Mitarbeiter auch doof, der macht ja mehrere Kurse, welche Punkte sind dann welche? (3) An die Raute „besucht“ dran, da wo die m:n Relationship ist.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "(1) Weil die Schulung keine Punkte schreibt, das macht der Teilnehmer. (2) Beim Mitarbeiter stimmt es nicht, weil der Mitarbeiter viele Daten hat und die Tabelle zu groß wird. (3) An die Beziehung zwischen Mitarbeiter und Schulung.",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": "(1) Jeder Teilnehmer hat eine andere Punktzahl. (2) Ein Mitarbeiter hat mehrere Schulungen und damit mehrere Punktzahlen. (3) Man macht eine neue Entität Punktzahl, die 1:1 mit der Schulung verbunden ist.",
+    "punkte": 0.33
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "(1) Jeder Teilnehmer hat eine eigene Punktzahl, bei der Schulung gäbe es aber nur einen Wert. (2) Ein Mitarbeiter besucht mehrere Schulungen und braucht je Schulung eine Punktzahl. (3) An der Beziehung zwischen Mitarbeiter und Schulung.",
+    "a": "(1) Jeder Teilnemer hat eine eigne Punktzahl, bei der Schulung gäbe es aber nur einen Wert. (2) Ein Mitarbeitr besucht merere Schulungen und braucht je Schulung eine Puntkzahl. (3) An der Beziehnug zwischen Mitarbeiter und Schulung.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "(1) Die Punktzahl hängt nicht nur von der Schulung ab. (2) Sie hängt auch nicht nur vom Mitarbeiter ab. (3) Sie ist ein Attribut der Beziehung besucht.",
+    "a": "(1) Die Punktzal hängt nich nur von der Schulung ab. (2) Sie hängt auch nich nur vom Miterbeiter ab. (3) Sie ist ein Atribut der Beziehung besucht.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "(1) Na weil bei der Schulung sitzen ja voll viele drin und jeder schreibt was anderes im Test, da kann man nicht einfach eine Zahl an die Schulung pappen. (2) Und beim Mitarbeiter ist es andersrum genauso doof, der geht ja in mehrere Kurse und hat dann mehrere Ergebnisse, welche soll da rein? (3) Das Ding muss an die Raute in der Mitte, also da wo steht wer was besucht.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "(1) An der Schulung gäbe es nur eine Punktzahl für alle. (2) Am Mitarbeiter gäbe es nur eine für alle Schulungen. (3) An die Kante zwischen Schulung und ihrem Attribut Teilnehmer.",
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": "(1) Jeder Teilnehmer hat eigene Punkte. (2) Ein Mitarbeiter hat mehrere Schulungen. (3) Als Attribut beider Entitäten, damit man es von beiden Seiten abfragen kann.",
+    "punkte": 0.33
+   }
+  ],
+  "grund": ""
+ },
+ "M05-128": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "a) Durchlaufzeit = 20 + 200 + 10 + 240 + 30 = 500 min",
+       "b) Bearbeitungszeit = 20 + 10 + 30 = 60 min; Anteil = 60 / 500 = 12 %",
+       "c) neue Durchlaufzeit = 500 - 200 = 300 min; Senkung = 200 / 500 = 40 %"
+      ],
+      "ergebnis": "40 %"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "a) Durchlafzeit = 20 + 200 + 10 + 240 + 30 = 500 min",
+       "b) Bearbeitunsgzeit = 20 + 10 + 30 = 60 min; Antiel = 60 / 500 = 12 %",
+       "c) neue durchlaufzeit = 500 - 200 = 300min; Senkugn = 200 / 500 = 40 %"
+      ],
+      "ergebnis": "40%"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "DLZ: 20 min + 200 min + 10 min + 240 min + 30 min = 500 min",
+       "Anteil Bearbeitung: (20 + 10 + 30) * 100 / 500 = 12 %",
+       "ohne Liegezeit vor Freigabe: 20 + 10 + 240 + 30 = 300 min",
+       "Verkürzung: (500 - 300) * 100 / 500 = 40 %"
+      ],
+      "ergebnis": "40 %"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "DLZ: 20 Min + 200 min + 10 min + 240 min + 30 min = 500 min",
+       "Anteil Berabeitung: (20 + 10 + 30) * 100 / 500 = 12 %",
+       "ohne Liegzeit vor Freigabe: 20 + 10 + 240 + 30 = 300 min",
+       "Verkuerzung: (500 - 300) * 100 / 500 = 40%"
+      ],
+      "ergebnis": "40 %"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "also alles zusammen 20+200+10+240+30 sind 500 Minuten (das ist a)",
+       "richtig gearbeitet wird nur 20+10+30 = 60, von 500 sind das 12 Prozent (b)",
+       "wenn die 200 rausfliegen bleiben 300 übrig",
+       "200 von 500 weg = 40 Prozent weniger (c)"
+      ],
+      "ergebnis": "40 Prozent runter"
+     }
+    },
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "a) 20 + 200 + 10 + 240 + 30 = 500 min",
+       "b) 60 / 500 = 12 %",
+       "c) neu 500 - 200 = 300 min; 200 / 300 = 66,67 %"
+      ],
+      "ergebnis": "66,67 %"
+     }
+    },
+    "punkte": 0.6
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "a) 20 + 200 + 10 + 240 + 30 = 500 min",
+       "b) 60 / 440 = 13,64 %",
+       "c) neu 500 - 200 - 10 = 290 min; (500 - 290) / 500 = 42 %"
+      ],
+      "ergebnis": "42 %"
+     }
+    },
+    "punkte": 0.2
+   }
+  ],
+  "grund": ""
+ },
+ "M05-129": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "(1) Schwachstelle beim Erfassen: Medienbruch, die Angaben werden vom Papier abgetippt und dann nochmals übertragen, das kostet Zeit und erzeugt Fehler. Vorschlag: Der Mitarbeiter erfasst die Störung selbst in einem Online-Formular, das direkt ein Ticket anlegt. (2) Schwachstelle beim Genehmigen: Auch billige Teile brauchen eine Unterschrift, dadurch dauert es drei Tage. Vorschlag: Bis zu einer Wertgrenze von zum Beispiel 100 € darf die IT ohne Unterschrift bestellen.",
+    "a": "(1) Schwachstelle beim Erfassen: Medienbruch, die Angaben werden vom Papier abgetipt und dann nochmals übertragen, das kostet Ziet und erzeugt fehler. Vorschlag: Der Mitarbeiter erfasst die Störung selbst in einem Online-Formular, das direkt ein Ticket anlegt. (2) Schwachstelle beim Genehmigen: Auch billige Teile brauchen eine Unterschrift, dadurch dauert es drei Tage. Vorschlag: Bis zu einer Wertgrenze von zum Beispiel 100 € darf die IT ohne Unterschirft bestellen.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "(1) Die Meldung liegt bis zum nächsten Tag beim Sekretariat, die IT erfährt also erst verspätet von der Störung. Besser: Meldung per Self-Service-Portal, die sofort im Ticketsystem landet und Pflichtfelder hat. (2) Die Unterschrift auf Papier führt zu langen Liegezeiten. Besser: ein digitaler Freigabeworkflow mit automatischer Erinnerung und einer Vertretung für die Abteilungsleitung.",
+    "a": "(1) Die Meldung liegt bis zum naechsten Tag beim Sekretariat, die IT erfaehrt also erst verspätet von der Störung. Besser: Meldung per Self-Service-Portal, die sofrot im Ticketsystem landet und Pflichtfelder hat. (2) Die unterschrift auf Papier führt zu langen Liegezeiten. Besser: ein digitaler Freigabeworkflow mit automatischer Erinerung und einer Vertretung für die Abteilungsleitung.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "(1) Zettel, abtippen, nochmal abtippen, voll umständlich und Tippfehler vorprogrammiert. Lieber User macht gleich selber Ticket im Portal auf. (2) Chef muss für ne 10-Euro-Maus unterschreiben, 3 Tage warten. Kleinkram einfach ohne Signature, Limit z.B. 50 Euro, IT bestellt direkt.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "(1) Das Papierformular ist nicht schön und das Sekretariat hat viel Arbeit. Vorschlag: Das Formular größer und übersichtlicher drucken. (2) Die Abteilungsleitung muss unterschreiben und das dauert. Vorschlag: Ein digitaler Genehmigungsworkflow mit Wertgrenze, kleine Teile bestellt die IT direkt.",
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": "(1) Schwachstelle: Die Daten sind nicht sicher. Vorschlag: alles digitalisieren. (2) Schwachstelle: Die Genehmigung dauert drei Tage. Vorschlag: Die Genehmigung schneller machen.",
+    "punkte": 0.5
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "(1) Doppelte Erfassung durch Papier und Tabelle; die Mitarbeiter sollen direkt ein Ticket im System anlegen. (2) Unterschrift auch bei Kleinstbeträgen; Bestellungen bis 50 € ohne Genehmigung.",
+    "a": "(1) Dopelte Erfasung durch Papier und Tabele; die Mitarbeiter sollen direckt ein Ticket im Sytem anlegen. (2) Unterschirft auch bei Kleinstbetägen; Bestellungen bis 50 € one Genemigung.",
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "(1) Medienbruch beim Abtippen, stattdessen ein Online-Formular mit direkter Übergabe ans Ticketsystem. (2) Lange Wartezeit durch Handunterschrift, stattdessen digitale Freigabe mit Vertreterregelung.",
+    "a": "(1) Medienbruhc beim Abtipen, statdessen ein Onlien-Formular mit direkter Übergabe ans Tickesystem. (2) Lange Wartezeit durch Handunterschrfit, stattdesen digitale Freigbae mit Vertreterreglung.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "(1) Das mit dem Zettel ist doch Quatsch, erst kritzelt einer was hin, dann tippt die Sekretärin das ab und die IT macht das nochmal, das sollte der Mitarbeiter einfach selber einmal ins Ticketding eintippen. (2) Und dass der Chef für jede popelige Maus seinen Kuli zücken muss und man drei Tage rumhockt, geht gar nicht, so Kleinkram bis sagen wir 30 Euro soll die IT einfach so kaufen dürfen.",
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": "(1) Medienbruch beim Erfassen; Soll: Das Papierformular wird eingescannt und als Bild per Mail ans Sekretariat geschickt, das es dann abtippt. (2) Unterschrift für Kleinteile; Soll: Wertgrenze.",
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": "(1) Mehrfaches Abtippen; Soll: Online-Formular. (2) Unterschrift dauert drei Tage; Soll: Wertgrenze, ab der nach unten jede Bestellung unterschrieben werden muss und darüber nicht.",
+    "punkte": 1
+   }
+  ],
+  "grund": "Grenze: umgekehrte Richtung der Wertgrenze mit denselben Wörtern; die holprige Antwort besteht fast nur aus Umgangssprache"
+ },
+ "M07-119": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "a) Pilot = 10 % von 200 = 20; Rest = 200 - 20 = 180 Notebooks",
+       "b) 2 Techniker * 5 = 10 Notebooks je Tag; 180 / 10 = 18 Arbeitstage",
+       "c) 3 Techniker * 5 = 15 Notebooks je Tag; 180 / 15 = 12 Arbeitstage"
+      ],
+      "ergebnis": "12 Tage"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "a) Pilto = 10 % von 200 = 20; Rest = 200 - 20 = 180 Notebook",
+       "b) 2 Technicker * 5 = 10 Notebooks je Tag; 180 / 10 = 18 arbeitstage",
+       "c) 3 Techniker * 5 = 15 Notebooks je Tag; 180 / 15 = 12 Arbeitstgae"
+      ],
+      "ergebnis": "12 Tage"
+     }
+    },
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": {
+     "werte": {
+      "zeilen": [
+       "noch zu tauschen: 200 * 0,9 = 180 Stück",
+       "Rollout mit zwei Technikern: 180 / (2 * 5) = 18 Tage",
+       "Rollout mit drei Technikern: 180 / (3 * 5) = 12 Tage"
+      ],
+      "ergebnis": "18 Tage (2 Techniker), 12 Tage (3 Techniker)"
+     }
+    },
+    "a": {
+     "werte": {
+      "zeilen": [
+       "noch zu tauschen: 200 * 0,9 = 180 Stueck",
+       "Rolout mit zwei Technikern: 180 / (2 * 5) = 18 tage",
+       "Rollout mit drei Teschnikern: 180/(3 * 5) = 12 Tage"
+      ],
+      "ergebnis": "18 Tage (2 Techniker), 12 Tage (3 Technicker)"
+     }
+    },
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "holprig",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "20 sind schon im Pilot weg, also noch 180 Laptops",
+       "zu zweit schaffen die 10 am Tag, macht 18 Tage",
+       "zu dritt 15 am Tag, dann nur 12 Tage"
+      ],
+      "ergebnis": "18 bzw. 12 Tage"
+     }
+    },
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "a) 200 Notebooks sind zu tauschen",
+       "b) 200 / 10 = 20 Arbeitstage",
+       "c) 200 / 15 = 13,33, also 14 Arbeitstage"
+      ],
+      "ergebnis": "14 Tage"
+     }
+    },
+    "punkte": 0.25
+   },
+   {
+    "art": "aehnlich",
+    "a": {
+     "werte": {
+      "zeilen": [
+       "a) 200 - 20 = 180",
+       "b) 180 / 5 = 36, geteilt durch 2 = 18 Arbeitstage",
+       "c) 18 - 18 / 3 = 12... mit 3 Technikern 180 / 3 = 60 Arbeitstage"
+      ],
+      "ergebnis": "60 Tage"
+     }
+    },
+    "punkte": 0.75
+   }
+  ],
+  "grund": ""
+ },
+ "M07-120": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "(1) Erstens werden Fehler wie fehlende Treiber oder nicht lauffähige Programme bei nur 12 Personen entdeckt, bevor alle 160 Geräte betroffen sind. Zweitens kann man messen, wie lange ein Tausch dauert, und so das Wochenende realistisch planen. (2) a) Die Daten des alten Notebooks sichern und prüfen, ob sich die Sicherung zurückspielen lässt. b) Auf dem neuen Notebook das Betriebssystem mit allen Updates und der benötigten Software installieren.",
+    "a": "(1) Erstens werden Fehler wie fehlende Treiber oder nicht lauffähige Programme bei nur 12 Personen endeckt, bevor alle 160 Geräte betroffen sind. Zweitens kan man messen, wie lange ein Tausch dauert, und so das wochenende realistisch planen. (2) a) Die Daten des alten Notebooks sichern und prüfen, ob sich die Sicherung zurückspielen lässt. b) Auf dem neuen Notebook das Betriebsystem mit allen Updates und der benötigten Sofwtare installieren.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "(1) Die Beschäftigten aus verschiedenen Abteilungen nutzen unterschiedliche Programme und Geräte, so werden deren besondere Anforderungen früh geprüft. Außerdem sieht der Support, welche Fragen die Anwender haben, und kann vorab eine Anleitung schreiben. (2) a) Die Benutzerdaten auf den Server übertragen. b) Das neue Gerät in die Domäne aufnehmen und das Benutzerkonto einrichten.",
+    "a": "(1) Die Beschäftigten aus verschiedenen Abteilungen nutzen unterschidliche Programme und Geraete, so werden deren besondere Anforderungen früh geprüft. Ausserdem sieht der Support, welche Fragen die Anweder haben, und kann vorab eine Anleitung schreiben. (2) a) Die Benutzerdaten auf den server übertragen. b) Das neue Gerät in die Domäne aufnehmen und das Benutzerkonot einrichten.",
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "holprig",
+    "a": "(1) Wenn was schief geht, dann nur bei 12 Leuten und nicht bei allen am Montag, Chaos vermieden. Und man kriegt raus wie lange so ein Tausch braucht, für die Planung vom Weekend. (2) a) Backup machen von den alten Daten. b) neues Teil aufsetzen, Image drauf, Updates, fertig.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "(1) Der Pilotbetrieb ist sinnvoll, weil man damit Fehler vorher findet. Außerdem werden so Probleme früh erkannt. (2) a) Daten sichern. b) Software installieren.",
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": "(1) Die 12 Beschäftigten bekommen als Erste neue Geräte und sind zufrieden, außerdem sind dann am Wochenende nur noch 148 Geräte zu tauschen. (2) a) Die Daten auf dem alten Gerät löschen. b) Das neue Gerät auspacken und aufladen.",
+    "punkte": 0.25
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "(1) Fehler werden früh erkannt und der Zeitaufwand pro Gerät wird bekannt. (2) (a) Daten sichern. (b) Betriebssystem und Programme installieren.",
+    "a": "(1) Feler werden früh erkant und der Zeitaufwnad pro Geärt wird bekannt. (2) (a) Daten sichren. (b) Betriebsytem und Programe instalieren.",
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "(1) Kompatibilität der Fachsoftware prüfen und Schulungsbedarf erkennen. (2) (a) Benutzerdaten migrieren. (b) Updates einspielen und Funktionstest durchführen.",
+    "a": "(1) Kompatiblität der Fachsofware prüfen und Schulungsbedarf erkenen. (2) (a) Benutzerdaten migirieren. (b) Updtaes einspielen und Funktonstest durchfüren.",
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "holprig",
+    "a": "(1) Also wenn man gleich alle 160 auf einmal macht und dann geht was nicht, hat man echt die Kacke am Dampfen, mit zwölf Leuten sieht man das vorher. Außerdem weiß man dann so ungefähr, wie lange man für eine Kiste braucht. (2) (a) Den ganzen Krempel vom alten Rechner irgendwo sicher wegspeichern. (b) Den neuen fertig machen, also Programme drauf und gucken ob alles läuft.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "(1) Fehler früh erkennen; Zeitbedarf abschätzen. (2) (a) Alte Festplatte sofort sicher überschreiben, danach die Daten übertragen. (b) Software installieren.",
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": "(1) Man findet Fehler früh, und nach dem Pilotbetrieb sind Fehler beim Rollout ausgeschlossen. (2) (a) Daten sichern. (b) Image aufspielen.",
+    "punkte": 0.75
+   }
+  ],
+  "grund": "Grenze: falsche Reihenfolge (löschen vor übertragen) mit denselben Wörtern"
+ }
+}

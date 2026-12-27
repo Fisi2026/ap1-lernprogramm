@@ -1,0 +1,530 @@
+{
+ "M04-106": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "7, 4, 1",
+     "1"
+    ],
+    "a": [
+     "7,4 ,1",
+     " 1"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "7, 4, 1",
+     "Finaler Wert: 1"
+    ],
+    "a": [
+     "7;4;  1",
+     "finaler wert:1"
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "erst 7, dann 4 und zum Schluss noch 1",
+     "am Ende bleibt x bei 1"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "kommt raus: 7 und 4 und 1",
+     "ist dann halt eins"
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "10, 7, 4",
+     "1"
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "7, 4, 1",
+     "-2"
+    ],
+    "punkte": 0.5
+   }
+  ],
+  "grund": "Die Frage verlangt die Werte mit Komma getrennt; ganze Sätze in der Lücke („erst 7, dann 4 und zum Schluss noch 1“) sind keine Antwort in der verlangten Form."
+ },
+ "M03-843": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Falsches oder fehlendes Default-Gateway am PC: mit ipconfig /all prüfen, ob die IP der VLAN-Schnittstelle eingetragen ist.",
+     "IP-Routing ist auf dem Layer-3-Switch nicht aktiviert: in der laufenden Konfiguration prüfen, ob ip routing gesetzt ist.",
+     "Eine ACL blockiert den Verkehr zwischen den VLANs: die Regeln mit show access-lists kontrollieren."
+    ],
+    "a": [
+     "Falsches oder fehlendes Default-Gatway am PC: mit ipconfig /all prüfen, ob die IP der VLAN-Schnittstele eingetragen ist.",
+     "IP-Routing ist auf dem Layer-3-Switch nicht aktivirt: in der laufenden Konfiguration prüfen, ob ip routing gesetzt ist.",
+     "Eine ACL blockiert den Verkehr zwischen den VLANs: die Regeln mit show acess-lists kontrollieren."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Das SVI des Ziel-VLANs ist abgeschaltet: mit show ip interface brief den Status up/up prüfen.",
+     "Die Subnetzmaske am Rechner ist falsch, z. B. /16 statt /24: IP-Einstellungen am Client vergleichen.",
+     "Die lokale Firewall des Zielrechners blockiert Anfragen aus fremden Netzen: Firewallregeln und Protokoll ansehen."
+    ],
+    "a": [
+     "Das SVI des Ziel-VLANs ist abgeschaltet: mit show ip interfce brief den Status up/up prüfen.",
+     "Die Subnetzmaske am Rechner ist falsch, z. B. /16 statt /24: IP-Einstelungen am Client vergleichen.",
+     "Die lokale Firewal des Zielrechners blockiert Anfragen aus fremden Netzen: Firewallregeln und Protokol ansehen."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Gateway beim Client nicht drin oder vertippt, also einfach mal ipconfig machen und schauen ob da die .1 vom eigenen VLAN steht",
+     "Routing auf dem L3-Switch gar nicht an - in die running-config gucken ob ip routing drinsteht",
+     "irgendne ACL dropt die Pakete zwischen den Netzen, also ACLs auf den VLAN-Interfaces checken"
+    ],
+    "punkte": 0.83
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "SVI ist down, z.B. weil vergessen no shutdown. Check mit show ip int brief",
+     "die SVI hat ne falsche IP, dann passt das zum Gateway nicht -> Config vom Switch angucken und vergleichen",
+     "Windows Firewall vom anderen PC blockt Ping aus fremdem Subnetz, Regel anschauen bzw. kurz testweise Ausnahme machen"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Die Rechner sind am falschen VLAN-Port: Portzuordnung prüfen.",
+     "Das Netzwerkkabel ist defekt: Kabel mit einem Kabeltester prüfen.",
+     "Der DNS-Server ist falsch eingetragen: mit nslookup testen."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Trunk zwischen den Rechnern fehlt: show interfaces trunk.",
+     "Gateway falsch: neu starten.",
+     "Routing geht nicht: Ping."
+    ],
+    "punkte": 0.67
+   }
+  ],
+  "grund": ""
+ },
+ "M08-610": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Vermittlung aller Fertigkeiten und Kenntnisse nach Ausbildungsplan, damit der Azubi das Ausbildungsziel erreicht.",
+     "Ausbildungsmittel kostenlos bereitstellen, damit dem Azubi keine Kosten für das Lernen entstehen.",
+     "Freistellung für die Berufsschule, damit der theoretische Teil der Ausbildung möglich ist.",
+     "Ein schriftliches Zeugnis am Ende ausstellen, damit man sich damit bewerben kann."
+    ],
+    "a": [
+     "Vermittlung aller Fertigkeiten und Kentnisse nach Ausbildungsplan, damit der Azubi das Ausbildungsziel erreicht.",
+     "Ausbildungsmittel kostenlos bereitstellen, damit dem Azubi keine Kosten für das Lernen entstehen.",
+     "Freistellung für die Berufschule, damit der theoretische Teil der Ausbildung möglich ist.",
+     "Ein schriftliches Zeugnis am Ende austellen, damit man sich damit bewerben kann."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Angemessene Vergütung zahlen, die mindestens jährlich ansteigt, damit der Azubi seinen Lebensunterhalt mitfinanzieren kann.",
+     "Freistellen für Prüfungen, damit der Azubi seinen Abschluss überhaupt machen kann.",
+     "Nur Aufgaben übertragen, die dem Ausbildungszweck dienen, damit der Azubi nicht als billige Hilfskraft genutzt wird.",
+     "Fürsorge: den Azubi charakterlich fördern und vor körperlichen Gefahren schützen, weil er oft noch jung ist."
+    ],
+    "a": [
+     "Angemessene Vergütung zahlen, die mindestens järlich ansteigt, damit der Azubi seinen Lebensunterhalt mitfinanzieren kann.",
+     "Freistellen für Prüfungen, damit der Azubi seinen Abschluss überhaupt machen kann.",
+     "Nur Aufgaben übertragen, die dem Ausbildungszweck dienen, damit der Azubi nicht als billige Hilskraft genutzt wird.",
+     "Fürsorge: den Azubi charakterlich fördern und vor körperlichen Gefahren schützen, weil er oft noch jung ist."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "die müssen einem den Job halt richtig beibringen, nach Plan, sonst schafft man ja die Prüfung nicht",
+     "Werkzeug, Laptop fürs Lernen usw. gibts umsonst vom Betrieb - weil Azubis sich das sonst nicht leisten können",
+     "Berufsschule: Chef muss einen gehen lassen und das zählt als Arbeitszeit, sonst fehlt die ganze Theorie",
+     "am Schluss Zeugnis schreiben, braucht man fürs Bewerben woanders"
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Azubi-Gehalt zahlen, angemessen und jedes Jahr bisschen mehr, weil von nix kann man nicht leben",
+     "Keine reinen Kaffeekoch-Jobs, nur Sachen die was mit der Ausbildung zu tun haben, sonst lernt man nix",
+     "aufpassen dass einem nix passiert (Fürsorge), Sicherheit und so, gerade bei Jüngeren wichtig",
+     "anhalten dass man zur Berufsschule geht und Berichtsheft führt und das auch anschauen -> sonst gibts Probleme bei der Prüfungszulassung"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Ausbilden, weil der Azubi etwas lernen soll.",
+     "Der Azubi muss das Berichtsheft führen, damit die Ausbildung dokumentiert ist.",
+     "Der Betrieb muss den Azubi nach der Ausbildung übernehmen, damit er sicher einen Job hat.",
+     "Verschwiegenheit über Betriebsgeheimnisse, damit nichts nach außen gelangt."
+    ],
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Vergütung zahlen.",
+     "Arbeitsmittel stellen, die der Azubi aber selbst bezahlen muss, damit er sorgsam damit umgeht.",
+     "Freistellung für die Berufsschule, wobei die Zeit nachgearbeitet werden muss.",
+     "Zeugnis nur ausstellen, wenn der Azubi es schriftlich beantragt."
+    ],
+    "punkte": 0.63
+   }
+  ],
+  "grund": ""
+ },
+ "M01-115": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": "Ein Sprint ist ein fester Zeitraum von höchstens einem Monat, in dem das Scrum-Team ein nutzbares Inkrement erstellt. Er startet mit dem Sprint Planning und endet mit der Retrospektive.",
+    "a": "Ein Sprint ist ein fester Zeitraum von höchstens einem Monat, in dem das Scrum-Team ein nutzbares Inkremnt erstellt. Er startet mit dem Sprint Planing und endet mit der Retrospektve.",
+    "punkte": 0.75,
+    "punkteSauber": 0.75
+   },
+   {
+    "art": "tippfehler",
+    "sauber": "Sprint nennt man in Scrum eine Iteration mit gleichbleibender Länge von meist zwei Wochen, in der ausgewählte Einträge aus dem Product Backlog zu einem fertigen Produktzuwachs umgesetzt werden.",
+    "a": "Sprint nennt man in Scrum eine Iteration mit gleichbleibender Länge von meist zwei Wochen, in der ausgewählte Einträge aus dem Product Backlok zu einem fertigen Produktzuwachs ungesetzt werden.",
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Also so ne Timebox, 1-4 Wochen, wo das Team die Sachen aus dem Sprint Backlog abarbeitet und am Ende was Lauffähiges hat. Danach gleich der nächste.",
+    "punkte": 1
+   },
+   {
+    "art": "holprig",
+    "a": "Ein kurzer Loop beim agilen Arbeiten, immer gleich lang, max. 1 Monat. Vorne Planning, jeden Tag Daily, hinten Review + Retro, raus kommt ein Increment.",
+    "punkte": 0.75
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein Sprint ist eine Phase, in der das Team besonders schnell arbeitet, um eine Deadline zu schaffen. Er dauert so lange, bis alle Aufgaben fertig sind.",
+    "punkte": 0
+   },
+   {
+    "art": "aehnlich",
+    "a": "Ein Sprint ist das tägliche 15-minütige Meeting, in dem das Team den Stand bespricht.",
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M03-619": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Ursache: Der Arbeitsspeicher reicht nicht aus, sodass Windows ständig auf die Festplatte auslagert. Maßnahme: RAM erweitern, zum Beispiel von 16 auf 32 GB.",
+     "Ursache: Die Projekte und die Auslagerungsdatei liegen auf einer langsamen HDD. Maßnahme: Auf eine SSD, idealerweise NVMe, umrüsten."
+    ],
+    "a": [
+     "Ursache: Der Arbeitsspeicher reicht nich aus, sodas Windows ständig auf die Festplate auslagert. Maßnahme: RAM erweitrn, zum Beispiel von 16 auf 32 GB.",
+     "Ursache: Die Projekte und die Auslagerungsdatei ligen auf einer langsamen HDD. Maßnahme: Auf eine SSD, idealerweise NVMe, umrüssten."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Die Grafikkarte hat zu wenig Videospeicher für mehrere große 3D-Modelle; eine CAD-taugliche Workstation-Grafikkarte mit mehr VRAM einbauen.",
+     "Die CPU wird wegen verstaubter Kühlung zu heiß und drosselt ihren Takt; Lüfter und Kühlkörper reinigen und die Wärmeleitpaste erneuern."
+    ],
+    "a": [
+     "Die Grafikarte hat zu wenig Videospeicher für mehrere große 3D-Modele; eine CAD-taugliche Workstation-Grafikkarte mit mehr VRAM einbaun.",
+     "Die CPU wird wegen verstaupter Kühlung zu heiß und drosselt ihren Tackt; Lüfter und Kühlkörper reinigen und die Wärmeleitpaste erneuern."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Also RAM ist voll, der schaufelt dann alles auf die Platte rüber, voll lahm halt. Mehr Riegel rein, also RAM upgraden.",
+     "Graka zu schwach bzw. zu wenig VRAM für die ganzen Modelle auf einmal. Fix: gescheite Workstation-GPU mit mehr Speicher reinstecken."
+    ],
+    "punkte": 0.75
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Die Kiste hat noch so ne alte drehende Festplatte, und da liegt Swap und Projektzeug drauf, das bremst. Tauschen gegen SSD, dann flutscht das.",
+     "Im Hintergrund läuft noch tausend Zeug mit, Autostart, Virenscan-Fullscan und so, das frisst RAM und IO. Im Taskmanager gucken und den Kram abschalten bzw. Scan auf nachts legen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Ursache: Der Speicherplatz der SSD ist zu klein für den Arbeitsspeicher. Maßnahme: Eine größere Festplatte als RAM-Ersatz einbauen.",
+     "Ursache: Die CPU ist zu schwach. Maßnahme: Eine CPU mit höherem Takt einbauen."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "RAM. Aufrüsten oder so.",
+     "Der Cache im Browser ist voll, deshalb ruckelt CAD. Browserverlauf löschen."
+    ],
+    "punkte": 0.5
+   }
+  ],
+  "grund": ""
+ },
+ "M01-774": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Der PC gibt beim Einschalten Piepcodes aus und zeigt kein Bild: Piepcode im Mainboard-Handbuch nachschlagen und den RAM prüfen bzw. neu einsetzen.",
+     "Die Meldung „No bootable device“ erscheint: Im BIOS/UEFI die Bootreihenfolge und die Erkennung des Datenträgers kontrollieren.",
+     "Der PC bleibt völlig tot, kein Lüfter dreht: Stromkabel, Steckdose und Netzteilschalter prüfen, gegebenenfalls das Netzteil testen."
+    ],
+    "a": [
+     "Der PC gibt beim Einschalten Piepcods aus und zeigt kein Bild: Piepcode im Mainbord-Handbuch nachschlagen und den RAM prüfen bzw. neu einsetzen.",
+     "Die Meldung „No bootable devise“ erscheint: Im BIOS/UEFI die Bootreihenfolge und die Erkennung des Datenträgrs kontrollieren.",
+     "Der PC bleibt völlig tot, kein Lüfter dreht: Stromkabel, Steckdose und Netzteilschalter prüfen, gegebenfalls das Netzteil testen."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Nach dem Einschalten bleibt der Bildschirm schwarz, obwohl die Lüfter laufen: Monitorkabel, Eingangsquelle und Sitz der Grafikkarte überprüfen.",
+     "Windows startet mit einem Bluescreen: Stoppcode notieren, im abgesicherten Modus starten und zuletzt installierte Treiber zurücksetzen.",
+     "Datum und Uhrzeit sind bei jedem Start falsch und es erscheint eine CMOS-Meldung: CMOS-Batterie messen und austauschen."
+    ],
+    "a": [
+     "Nach dem Einschalten bleibt der Bildschrim schwarz, obwohl die Lüfter laufen: Monitorkabel, Eingangsqelle und Sitz der Grafikkarte überprüfen.",
+     "Windows startet mit einem Blusecreen: Stoppcode notieren, im abgesicherten Modus starten und zuletzt instalierte Treiber zurücksetzen.",
+     "Datum und Uhrzeit sind bei jedem Start falsch und es erscheint eine CMOS-Meldung: CMOS-Baterie messen und austauschen."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Gar nix geht an, komplett tot. Erstmal gucken ob Stecker drin und Netzteil-Schalter auf I, sonst anderes Netzteil dranhängen.",
+     "Er piept rum und Bild kommt nicht. Beep-Code googeln oder Handbuch, meistens RAM, also Riegel raus und wieder rein.",
+     "Steht da „Operating System not found“. Dann ins BIOS, Boot Order checken, ob die Platte überhaupt angezeigt wird, USB-Stick abziehen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Screen bleibt black aber Fans drehen – Displaykabel checken, anderen Monitor testen, Graka neu reinstecken.",
+     "Bluescreen beim Booten, so Loop-mäßig. Safe Mode rein und das letzte Update oder Treiber runterschmeißen.",
+     "Lüfter dreht kurz und geht direkt wieder aus. Alles unnötige Zeug abklemmen, Minimal-Boot, und schauen wer der Übeltäter ist, Netzteil auch mal tauschen."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Der PC bleibt komplett aus: Bootreihenfolge im BIOS ändern.",
+     "Der PC piept: Die Lautsprecher leiser stellen oder tauschen.",
+     "Kein Bootmedium gefunden: Den Arbeitsspeicher defragmentieren."
+    ],
+    "punkte": 0.5
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Stromproblem: prüfen.",
+     "Bildschirmproblem: prüfen.",
+     "Softwareproblem: Neu starten."
+    ],
+    "punkte": 0
+   }
+  ],
+  "grund": ""
+ },
+ "M03-111": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Energieverbrauch der Hardware: Werden effiziente Netzteile mit 80-Plus-Zertifikat eingesetzt, um Strom zu sparen?",
+     "Virtualisierung: Werden mehrere Server auf wenige Hosts zusammengefasst, damit weniger Geräte laufen und gekühlt werden müssen?",
+     "Entsorgung: Werden Altgeräte fachgerecht recycelt oder weiterverwendet, damit Rohstoffe erhalten bleiben?"
+    ],
+    "a": [
+     "Energieverbrauch der Hardware: Werden effiziente Netzteile mit 80-Plus-Zertifikat eingestzt, um Strom zu sparen?",
+     "Virtualisirung: Werden mehrere Server auf wenige Hosts zusammengefasst, damit weniger Geräte laufen und gekühlt werden müssen?",
+     "Entsorgung: Werden Altgeräte fachgerecht recycelt oder weiterverwendet, damit Rohstofe erhalten bleiben?"
+    ],
+    "punkte": 0.83,
+    "punkteSauber": 0.83
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Kühlung: Kalt- und Warmgänge im Serverraum trennen, damit die Klimaanlage weniger Energie braucht.",
+     "Stromherkunft: Bezieht das Unternehmen Ökostrom oder betreibt es eine Photovoltaikanlage, um CO2 zu vermeiden?",
+     "Nutzungsdauer: Geräte länger verwenden und aufrüsten statt neu kaufen, weil die Herstellung viele Ressourcen kostet."
+    ],
+    "a": [
+     "Kühlung: Kalt- und Warmgänge im Serverraum trennen, damit die Klimaanlage weniger Enegie braucht.",
+     "Stromherkunft: Bezieht das Unternehmen Ökostrom oder betreibt es eine Photovoltaikanlge, um CO2 zu vermeiden?",
+     "Nutzungsdauer: Geräte länger verwenden und aufrüsten statt neu kaufen, weil die Herstellung vile Ressourcen kostet."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Powermanagement: gucken ob PCs abends ausgehen bzw in Standby, sonst ballern die die ganze Nacht Strom raus",
+     "Server virtualisieren, also statt 10 Blechkisten nur 2 Hosts - spart Strom und Kühlung",
+     "Refurbished kaufen oder alte Laptops weitergeben, weil Neuproduktion voll viel CO2 und Rohstoffe frisst"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "PUE-Wert vom Serverraum checken, je näher an 1 desto weniger geht für Kühlung & Co drauf",
+     "beim Einkauf auf Labels wie Blauer Engel / Energy Star schauen -> weniger Verbrauch, weniger Schadstoffe",
+     "Papierlos Office, also DMS und Duplexdruck als Default, spart Papier und Toner halt"
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Energie sparen.",
+     "Recycling.",
+     "Umweltfreundlich sein."
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Leistung: Möglichst die schnellsten Server kaufen, weil sie Aufgaben schneller erledigen und damit immer Strom sparen.",
+     "Kühlung: Den Serverraum so kalt wie möglich halten, z. B. 16 Grad, damit die Hardware effizient arbeitet.",
+     "Entsorgung: Alte Geräte jährlich austauschen und im Restmüll entsorgen."
+    ],
+    "punkte": 0.83
+   }
+  ],
+  "grund": ""
+ },
+ "M06-107": {
+  "antworten": [
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Die Absenderadresse passt nicht zum angeblichen Unternehmen: Das zeigt, dass sich jemand nur als diese Firma ausgibt.",
+     "Die Mail erzeugt Zeitdruck, etwa mit einer drohenden Kontosperrung: Der Empfänger soll handeln, ohne nachzudenken.",
+     "Ein Link führt laut Mauszeiger-Vorschau auf eine fremde Domain: Dort wartet meist eine gefälschte Seite, die Zugangsdaten abgreift."
+    ],
+    "a": [
+     "Die Absenderadresse passt nich zum angeblichen Unternehmen: Das zeigt, das sich jemand nur als diese Firma ausgibt.",
+     "Die Mail erzeugt Zeitdruk, etwa mit einer drohenden Kontosperrung: Der Empfänger soll handeln, one nachzudenken.",
+     "Ein Link führt laut Mauszeiger-Vorschau auf eine fremde Domäne: Dort wartet meist eine gefälschte Seite, die Zugangsdaten abgreifft."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "tippfehler",
+    "sauber": [
+     "Unpersönliche Anrede wie „Sehr geehrter Kunde“: Echte Anbieter kennen meist den Namen, Massenmails der Angreifer nicht.",
+     "Unerwarteter Anhang, zum Beispiel eine ZIP-Datei oder ein Office-Dokument mit Makros: Beim Öffnen kann Schadsoftware ausgeführt werden.",
+     "Aufforderung, Passwort oder TAN einzugeben: Seriöse Firmen fragen solche Daten nie per E-Mail ab."
+    ],
+    "a": [
+     "Unpersönlich Anrede wie „Sehr geehrter Kunde“: Echte Anbieter kennen meist den Namen, Massenmails der Angreiffer nicht.",
+     "Unerwarteter Anhang, zum Beispiel eine ZIP-Datei oder ein Office-Dokument mit Makros: Beim Öfnen kann Schadsofware ausgeführt werden.",
+     "Aufforderung, Passwort oder TAN einzugeben: Seriöse Firmen fragen solche Daten nie per E-Mial ab."
+    ],
+    "punkte": 1,
+    "punkteSauber": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Komische Absender-Mail, so paypa1 statt paypal. Heißt halt: ist nicht die echte Firma, fake.",
+     "Voll der Stress-Ton, „sofort sonst Account weg“. Die wollen dass man panisch klickt und nicht checkt.",
+     "Link-Text sagt Bank, beim Hovern kommt aber ne ganz andere URL. Da landet man auf Fake-Login und die greifen das PW ab."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "holprig",
+    "a": [
+     "Viele Rechtschreibfehler und so Google-Translate-Deutsch, eine echte Company würde sowas nicht rausschicken, also sus.",
+     "Attachment das man nicht erwartet, „Rechnung.pdf.exe“ z.B. Da steckt dann Malware drin wenn man draufklickt.",
+     "Die wollen Login-Daten haben per Mail bzw. Formular. Macht kein seriöser Laden, also Datenklau-Versuch."
+    ],
+    "punkte": 1
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Die Mail kommt von einem unbekannten Absender: Jede Mail von Unbekannten ist automatisch Phishing.",
+     "Die Mail hat ein Firmenlogo: Logos werden nur von Betrügern verwendet.",
+     "Der Link beginnt mit https: Das zeigt, dass die Seite gefährlich ist."
+    ],
+    "punkte": 0.33
+   },
+   {
+    "art": "aehnlich",
+    "a": [
+     "Absender: Man sollte ihn anschauen.",
+     "Rechtschreibung: ist wichtig.",
+     "Link: Wenn das Schloss-Symbol da ist, ist er sicher, sonst nicht."
+    ],
+    "punkte": 0.67
+   }
+  ],
+  "grund": ""
+ }
+}

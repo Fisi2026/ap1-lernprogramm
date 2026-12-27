@@ -1,8 +1,11 @@
 import path from "node:path"
-import { defineConfig } from "vitest/config"
+import { configDefaults, defineConfig } from "vitest/config"
 import { appVersion } from "./appversion.config.ts"
+import { geteilteTests } from "./testgruppen.config.ts"
 
 const WURZEL = path.resolve(import.meta.dirname, "..")
+const ALLE = ["src/**/*.test.{ts,tsx}"]
+const GETEILT = geteilteTests(import.meta.dirname)
 
 export default defineConfig({
   define: { __APP_VERSION__: JSON.stringify(appVersion(WURZEL)) },
@@ -38,7 +41,11 @@ export default defineConfig({
        3,5-Fache davon und faengt einen echten Haenger weiterhin. */
     testTimeout: 40000,
     globals: false,
-    include: ["src/**/*.test.{ts,tsx}"],
+    /* W5: zwei Gruppen, siehe `testgruppen.config.ts`. */
+    projects: [
+      { extends: true, test: { name: "geteilt", include: GETEILT, isolate: false } },
+      { extends: true, test: { name: "getrennt", include: ALLE, exclude: [...configDefaults.exclude, ...GETEILT] } },
+    ],
     setupFiles: ["./src/pruefstand.ts"],
     /* Audit 26.09.2026 (AUD-B4): Schwellen knapp UNTER dem Ist vom 26.09. (Stmts 92,86 · Branches
        83,8 · Functions 92 · Lines 94,86). Sie greifen nur mit `--coverage` – die CI faehrt das als

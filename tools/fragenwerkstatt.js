@@ -141,7 +141,7 @@ function abschnitte(modul) {
 /* ------------------------------------------------------------------ Regeln
    art F = Fehler, L = lesen. nurNeu = gilt nur fuer Fragen, deren ID es noch nicht gibt. ja/nein = Gegenprobe (muss treffen / darf nicht). */
 const RE = (/** @type {RegExp} */ re, /** @type {(f:Frage)=>string} */ woher = werte) => (/** @type {Frage} */ f) => stelle(re, woher(f));
-const NICHT_AP1 = /\bRAID\b|\bSQL\b|ER-Modell|ER-Diagramm|Entity-Relationship|Normalform|\bVLANs?\b|\bNAT\b|\bPAT\b|Spanning Tree|\bSTP\b|DHCPv6|\bDMZ\b|\bIDS\b|\bIPS\b|Stern-?Topologie|Ringtopologie|Bustopologie|Primärbereich|Sekundärbereich|Tertiärbereich|Struktogramm|Programmablaufplan|\bPAP\b/;
+const NICHT_AP1 = /\bRAID\b|\bSQL\b|Normalform|\bVLANs?\b|\bNAT\b|\bPAT\b|Spanning Tree|\bSTP\b|DHCPv6|\bDMZ\b|\bIDS\b|\bIPS\b|Stern-?Topologie|Ringtopologie|Bustopologie|Primärbereich|Sekundärbereich|Tertiärbereich|Struktogramm|Programmablaufplan|\bPAP\b/;
 /** @typedef {{id:string, art:"F"|"L", nurNeu?:boolean, titel:string, pruefe:(f:Frage)=>string|undefined|false, ja:Frage, nein:Frage}} Regel */
 /** @type {Regel[]} */
 const REGELN = [

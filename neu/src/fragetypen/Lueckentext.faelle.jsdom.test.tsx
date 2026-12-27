@@ -31,6 +31,17 @@ describe("Lueckentext – Anzeige", () => {
     expect(felder.map((f) => f.getAttribute("aria-label"))).toEqual(["Lücke 1 von 2", "Lücke 2 von 2"]);
   });
 
+  it("Zeilenumbrüche im Fragetext bleiben sichtbar (Pseudocode, M04-106), auch bei falscher Lückenzahl", () => {
+    const code = "x = 10\nSOLANGE x > 2:\n  x = x - 3\nDer ___ Wert ist ___.";
+    for (const f of [frage({ frage: code }), frage({ frage: code, luecken: [["1"]] })]) {
+      const { container } = zeige({}, f);
+      const satz = [...container.querySelectorAll("p")].find((p) => p.textContent.includes("SOLANGE"))!;
+      expect(satz.textContent).toContain("\n  x = x - 3\n");
+      expect(satz.classList.contains("whitespace-pre-wrap")).toBe(true);
+      cleanup();
+    }
+  });
+
   it("die Hinweiszeile steht da", () => {
     zeige();
     expect(screen.getByText("Fülle die Lücken. Groß- und Kleinschreibung spielt keine Rolle.")).toBeTruthy();

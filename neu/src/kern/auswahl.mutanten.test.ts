@@ -5,16 +5,17 @@
    vorkommen (fehlende Frage, Thema im falschen Modul, Gebiet abweichend von der Tabelle,
    Schluesselkollision ohne Trenner), prueft er nicht. Hier stehen sie einzeln, jeweils mit dem
    Verhalten beim Lerner.
-   ⛔ Die Konstante WIRTSCHAFT_THEMEN wird beim Laden des Moduls gebaut (statischer Mutant). Darum
-      laedt ein Test das Modul mit `vi.resetModules()` frisch – nur so sieht er die mutierte Liste.
+   ⛔ N9 (26.12.2026): das Modul wird nur auf Dateiebene geladen. Frisch im Test geladen zog es `verbuchen.ts` mit,
+      und Stryker zaehlte dessen Modulkonstanten als „ueberlebt“ (A166, vitest.stryker.config.ts).
    ============================================================================ */
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 import type { Frage } from "@/daten/typen";
 import type { Lernstand } from "./stand";
 import { leererStand } from "./stand";
 import {
   istWirtschaft, istUnterrichtsFrage, unterrichtsBestand, uebenPasst, themaGewaehlt, stufeFuer,
-  aufStufeFiltern, kandidatenMitTypWechsel, typVon,
+  aufStufeFiltern, inAuswahl, istPruefform, kandidaten, kandidatenMitTypWechsel, leerWegenTeil, nurPruefform, pruefformTeil, stufeTiefer, typVon,
+  uebenBestand, WIRTSCHAFT_THEMEN,
 } from "./auswahl.ts";
 
 const frage = (x: Partial<Frage> & { id: string }): Frage =>
@@ -30,10 +31,8 @@ const WIRTSCHAFT_SOLL = [
 ];
 
 describe("Schwerpunkt Wirtschaft", () => {
-  it("die Liste ist frisch geladen genau die 13 Themen (Modulkonstante, statischer Mutant)", async () => {
-    vi.resetModules();
-    const frisch = await import("./auswahl.ts");
-    expect(frisch.WIRTSCHAFT_THEMEN.map((p) => p.join("|"))).toEqual(WIRTSCHAFT_SOLL);
+  it("die Liste ist genau die 13 Themen", () => {
+    expect(WIRTSCHAFT_THEMEN.map((p) => p.join("|"))).toEqual(WIRTSCHAFT_SOLL);
   });
   it("jedes Thema der Liste zaehlt nur in SEINEM Modul", () => {
     for (const e of WIRTSCHAFT_SOLL) {
@@ -113,5 +112,77 @@ describe("Typwechsel-Sperre und typVon", () => {
   it("bild ohne unterTyp zaehlt als mc", () => {
     expect(typVon(frage({ id: "x", typ: "bild" } as never))).toBe("mc");
     expect(typVon(frage({ id: "x", typ: "bild", unterTyp: "zuordnung" } as never))).toBe("zuordnung");
+  });
+});
+
+/* ---- N9 (26.12.2026): Stellen aus dem Mutationslauf zu v2.15.0 ---- */
+const zahlen = (n: number, f: (z: number) => boolean) => Array.from({ length: n }, (_, z) => z).filter(f);
+
+describe("welche Zuege eine Stufe tiefer bzw. aus den Pruefformen ziehen", () => {
+  it("stufeTiefer: von den ersten 25 Zuegen genau der 3., 8., 16. und 21.", () => {
+    const soll = zahlen(25, (z) => { const x = z * ((Math.sqrt(5) - 1) / 2); return x - Math.floor(x) >= 0.85; });
+    expect(soll).toEqual([3, 8, 16, 21]);
+    expect(zahlen(25, stufeTiefer)).toEqual(soll);
+  });
+  it("nurPruefform: jeder zweite Zug, fest verteilt; ohne Schalter nie", () => {
+    expect(zahlen(11, (z) => nurPruefform({ pruefungsform: true }, z))).toEqual([0, 1, 3, 5, 6, 8, 10]);
+    expect(zahlen(11, (z) => nurPruefform({ pruefungsform: false }, z))).toEqual([]);
+  });
+  it("kandidaten nimmt den NAECHSTEN Zug: Zaehler 2 zieht tiefer, 3 und 4 nicht", () => {
+    const alle = [1, 2].flatMap((st) => [1, 2, 3].map((i) => frage({ id: `s${st}-${i}`, schwierigkeit: st as never })));
+    const bei = (uebenZaehler: number) => kandidaten(stand({ uebenAP: "beide", levelModus: "auto", level: 2, uebenZaehler }), alle).map((i) => i.slice(0, 2));
+    expect(new Set(bei(2))).toEqual(new Set(["s1"]));
+    expect(new Set(bei(3))).toEqual(new Set(["s2"]));
+    expect(new Set(bei(4))).toEqual(new Set(["s2"]));
+  });
+  it("pruefformTeil nimmt den NAECHSTEN Zug und laesst Auswahlformen weg", () => {
+    const f = [frage({ id: "a", typ: "mc" }), frage({ id: "b", typ: "trace" as never })];
+    const bei = (uebenZaehler: number) => pruefformTeil(stand({ pruefungsform: true, uebenZaehler }), ["a", "b", "weg"], (id) => f.find((x) => x.id === id));
+    expect(bei(2)).toEqual(["b"]);
+    expect(bei(1)).toBeNull();
+    expect(bei(3)).toBeNull();
+  });
+  it("Pruefformen sind genau diese neun Typen, dazu Text mit Punkteliste", () => {
+    const typen = ["felder", "rechenweg", "kalkulation", "diagramm", "netzplan", "lueckentext", "trace", "gantt", "code"];
+    for (const typ of typen) expect(istPruefform(frage({ id: "x", typ: typ as never })), typ).toBe(true);
+    for (const typ of ["mc", "mehrfach", "mtf", "", "freitext"]) expect(istPruefform(frage({ id: "x", typ: typ as never })), typ).toBe(false);
+    expect(istPruefform(frage({ id: "x", typ: "freitext", punkteliste: [] } as never))).toBe(true);
+  });
+});
+
+describe("Auswahl und Zahlen je Gebiet", () => {
+  const eigen = frage({ id: "g", modul: "M04", thema: "Subnetting", gebiet: "B2" as never });
+  it("inAuswahl: das Gebiet an der Frage geht vor der Tabelle", () => {
+    expect(inAuswahl(stand({ gebiete: ["B2"] as never }), eigen)).toBe(true);
+    expect(inAuswahl(stand({ gebiete: ["A3"] as never }), eigen)).toBe(false);
+  });
+  it("inAuswahl: ein Stand ohne Listen heisst nur Wirtschaft, wenn der Schwerpunkt an ist", () => {
+    const s = stand({ gebiete: undefined, themen: undefined, wirtschaftNur: true } as never);
+    expect(inAuswahl(s, frage({ id: "x" }))).toBe(false);
+    expect(inAuswahl({ ...s, wirtschaftNur: false }, frage({ id: "x" }))).toBe(true);
+  });
+  it("uebenBestand zaehlt nach dem Gebiet der Frage; ohne Gebiet entsteht kein Eintrag", () => {
+    const b = uebenBestand(stand({ uebenAP: "beide" }), [eigen, frage({ id: "o", modul: "M77" as never, thema: "ohne" })]);
+    expect(b.gebiete).toEqual({ B2: 1 });
+    expect(b.gesamt).toBe(2);
+  });
+});
+
+describe("leerWegenTeil nennt den Teil, in dem die Fragen stehen", () => {
+  const ap = (t: string) => frage({ id: t, pruefungsteil: t } as never);
+  const bei = (uebenAP: string, f: Frage[]) => leerWegenTeil(stand({ uebenAP } as never), f);
+  it("AP1 eingestellt, nur AP2 da: „ap2“, und umgekehrt „ap1“", () => {
+    expect(bei("ap1", [ap("AP2")])).toBe("ap2");
+    expect(bei("ap2", [ap("AP1")])).toBe("ap1");
+  });
+  it("steht eine passende Frage da, ist die Auswahl nicht leer", () => {
+    expect(bei("ap1", [ap("AP2"), ap("AP1")])).toBeNull();
+    expect(bei("ap1", [])).toBeNull();
+  });
+  it("bei „beide“ gibt es keinen anderen Teil", () => {
+    const nie = frage({ id: "n", wichtigkeit: { ap1: 0, ap2: 0 } } as never);
+    expect(bei("beide", [ap("AP2")])).toBeNull();
+    expect(bei("beide", [nie])).toBeNull();
+    expect(bei("ap1", [nie])).toBeNull();
   });
 });

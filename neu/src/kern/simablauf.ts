@@ -16,10 +16,11 @@
 import type { Frage, SimKarte } from "@/daten/typen";
 import type { Fall } from "@/daten/faelle";
 import type { Lernstand } from "./stand";
-import { bauePruefung, bewerte, ergebnis, vorschlagMinuten, type Ergebnis, type Selbst } from "./simulation";
+import { bauePruefung, bewerte, ergebnis, leereSelbst, offeneFragen, vorschlagMinuten, type DeckSpur, type Selbst, type SimErgebnis } from "./simulation";
 import { offenNeu, type SelbstWert } from "./teilpunkte";
 import { leseAntwort } from "./neutypen/vertrag.ts";
 import { istObjekt } from "./pruefe.ts";
+import { bucheZeit, zeitenJeFrage, type Zeitmessung } from "./pruefungszeit.ts";
 import { unerreichbar } from "./da.ts";
 
 /** Der laufende Versuch — bewusst nicht im Lernstand. */
@@ -31,15 +32,20 @@ export interface Lauf {
   dauerMin: number;
   startTs: number;
   punkte: number[];
+  /** S4: der Name der festen Uebungspruefung, sonst fehlt das Feld. */
+  satz?: string;
+  /** U3: wie lange welche Frage offen war; fehlt in einer Kopie von frueher. */
+  zeit?: Zeitmessung;
 }
 
 export interface Auswertung {
   fragen: SimKarte[];
-  /** Der Punkteanteil 0..1 je Frage (Teilpunkte; offene Aufgaben: die Selbstbewertung, bis dahin 0). */
+  /** Der Punkteanteil 0..1 je Frage (Teilpunkte; offene Aufgaben: die Selbstbewertung, bis dahin 0;
+      zu bestaetigende: bis zur Entscheidung der Vorschlag, S1). */
   teil: number[];
-  /** Die Selbstbewertungen der offenen Aufgaben (Index in `fragen`), nach der Abgabe gesetzt. */
+  /** Die Selbstbewertungen der offenen Aufgaben (Index in `fragen`), nach der Abgabe gesetzt; leere stehen gleich auf 0 (N1). */
   selbst: Selbst;
-  erg: Ergebnis;
+  erg: SimErgebnis;
   punkte: number[];
   zeitSek: number;
   /** Der Platz im Verlauf (`simHistorie`), sobald gebucht ist – die Nachbuchung sucht den Eintrag dort (CR3). */
@@ -47,6 +53,11 @@ export interface Auswertung {
   /** N47 B (10.10.2026): die gegebenen Antworten – die Auswertung zeigt je Frage die gesperrte
       Eingabe mit markierter Loesung (Nutzer-Entscheid: Loesung ueberall, wo geprueft ist). */
   antworten: Lauf["antworten"];
+  /** S4: was „nicht gewusst“ am Fehler-Deck geaendert hat (Index in `fragen`), damit sich ein Fehlklick zuruecknehmen laesst. */
+  deckSpur?: Record<number, DeckSpur>;
+  /** U3: Sekunden je Frage und die Dauer der Pruefung; beide fehlen, wenn nicht gemessen wurde. */
+  zeiten?: number[];
+  dauerMin?: number;
 }
 
 export interface SimZustand {
@@ -66,10 +77,10 @@ export type SimAktion =
   | { art: "gestartet"; lauf: Lauf }
   | { art: "tick"; jetzt: number }
   | { art: "antwort"; i: number; antwort: unknown }
-  | { art: "sprung"; i: number }
+  | { art: "sprung"; i: number; jetzt: number }
   | { art: "marke" }
   | { art: "abgegeben"; auswertung: Auswertung }
-  | { art: "selbst"; i: number; wert: SelbstWert }
+  | { art: "selbst"; i: number; wert: SelbstWert; spur?: DeckSpur | undefined }
   /** G2: die Bestaetigung einer Frage nach der Abgabe (Haken oder Abschluss); nur `bestaetigt`/`fertig` zaehlen. */
   | { art: "bestaetigt"; i: number; antwort: unknown }
   | { art: "neu" };
@@ -85,13 +96,13 @@ export function simSchritt(z: SimZustand, a: SimAktion): SimZustand {
     case "antwort":
       return imLauf(z, (l) => ({ ...l, antworten: { ...l.antworten, [a.i]: a.antwort } }));
     case "sprung":
-      return imLauf(z, (l) => ({ ...l, idx: a.i }));
+      return imLauf(z, (l) => ({ ...bucheZeit(l, a.jetzt), idx: a.i }));
     case "marke":
       return imLauf(z, (l) => ({ ...l, markiert: { ...l.markiert, [l.idx]: !l.markiert[l.idx] } }));
     case "abgegeben":
       return { ...z, fertig: a.auswertung, lauf: null };
     case "selbst":
-      return inAuswertung(z, (f) => mitSelbst(f, a.i, a.wert));
+      return inAuswertung(z, (f) => ({ ...mitSelbst(f, a.i, a.wert), ...(a.spur && { deckSpur: { ...f.deckSpur, [a.i]: a.spur } }) }));
     case "bestaetigt":
       return inAuswertung(z, (f) => mitBestaetigt(f, a.i, a.antwort));
     case "neu":
@@ -128,7 +139,7 @@ export function bereiteLauf(
   if (p.fragen.length < 8) return null;
   const dauer = stand.simDauerMin > 0 ? stand.simDauerMin : vorschlagMinuten(p.fragen);
   return {
-    lauf: { fragen: p.fragen, antworten: {}, markiert: {}, idx: 0, dauerMin: dauer, startTs: jetzt, punkte },
+    lauf: { fragen: p.fragen, antworten: {}, markiert: {}, idx: 0, dauerMin: dauer, startTs: jetzt, punkte, zeit: { seit: jetzt, ms: {} } },
     benutzt: p.benutzt,
     n,
   };
@@ -140,15 +151,16 @@ export function restZeit(lauf: Lauf, jetzt: number): number {
 }
 
 /** Anteile und Ergebnis zu den gegebenen Antworten – nach der Abgabe, einer Selbstbewertung oder einer Bestaetigung. */
-function neuBewertet(a: Pick<Auswertung, "fragen" | "antworten" | "punkte">, selbst: Selbst): Pick<Auswertung, "teil" | "erg"> {
+export function werteNeu(a: Pick<Auswertung, "fragen" | "antworten" | "punkte">, selbst: Selbst): Pick<Auswertung, "teil" | "erg"> {
   const teil = bewerte(a.fragen, a.antworten, selbst);
-  return { teil, erg: ergebnis(a.fragen, teil, a.punkte) };
+  const offen = offeneFragen(a.fragen, selbst, a.antworten).length > 0;
+  return { teil, erg: { ...ergebnis(a.fragen, teil, a.punkte), ...(offen && { vorlaeufig: true }) } };
 }
 
 /** Rechnet die Auswertung mit einer neuen Selbstbewertung neu – Punkte, Prozent und Note ziehen mit. */
 export function mitSelbst(a: Auswertung, i: number, wert: SelbstWert): Auswertung {
   const selbst: Selbst = { ...a.selbst, [i]: wert };
-  return { ...a, selbst, ...neuBewertet(a, selbst) };
+  return { ...a, selbst, ...werteNeu(a, selbst) };
 }
 
 /** G2: uebernimmt aus `antwort` NUR `bestaetigt` und `fertig` in die gegebene Antwort von Frage `i` und rechnet neu.
@@ -160,12 +172,14 @@ export function mitBestaetigt(a: Auswertung, i: number, antwort: unknown): Auswe
   if (!f || !istObjekt(alt) || !offenNeu(f, alt)) return a;
   const n = leseAntwort(antwort);
   const antworten = { ...a.antworten, [i]: { ...alt, bestaetigt: n.bestaetigt, fertig: n.fertig } };
-  return { ...a, antworten, ...neuBewertet({ ...a, antworten }, a.selbst) };
+  return { ...a, antworten, ...werteNeu({ ...a, antworten }, a.selbst) };
 }
 
 /** Wertet den Lauf aus. Die benoetigte Zeit ist die Dauer minus die (nicht negative) Restzeit. */
 export function werteAus(lauf: Lauf, restSek: number): Auswertung {
-  const { teil, erg } = neuBewertet(lauf, {});
+  const selbst = leereSelbst(lauf.fragen, lauf.antworten);
+  const { teil, erg } = werteNeu(lauf, selbst);
   const zeitSek = Math.max(0, lauf.dauerMin * 60 - Math.max(0, restSek));
-  return { fragen: lauf.fragen, teil, selbst: {}, erg, punkte: lauf.punkte, zeitSek, antworten: lauf.antworten };
+  const zeiten = zeitenJeFrage(lauf, lauf.startTs + zeitSek * 1000);
+  return { fragen: lauf.fragen, teil, selbst, erg, punkte: lauf.punkte, zeitSek, antworten: lauf.antworten, ...(zeiten && { zeiten, dauerMin: lauf.dauerMin }) };
 }

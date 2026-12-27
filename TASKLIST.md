@@ -42,10 +42,10 @@
 #   → bei Feature-Meilenstein APP_VERSION-Bump + CHANGELOG → **PAUSIEREN**.
 # - NICHTS ungeprüft übernehmen: jeden Agenten-Entwurf fachlich prüfen (nachrechnen, Zitate checken,
 #   Diff lesen) und alle Tests SELBST ausführen, bevor ein Task als fertig gilt.
-# - ⚠️ **PUSH NUR NACH GRÜNEM `check.sh`, ÜBER DIE TRAINING SHELL, NIE `--force`** (seit 17.09. pusht der
-#   Chat selbst – Regel: START_PROMPT Abschnitt 5). ⛔ **Ein `push.sh` gibt es seit dem 10.09. bewusst nicht mehr.**
-# - Ein Version-Bump fasst DREI Stellen an: `app_state.js APP_VERSION`, `sw.js CACHE_VERSION`,
-#   `CHANGELOG.md`-Abschnitt. Seit 27.07. bewacht das der Versions-Guard in `check.sh`.
+# - ⚠️ **PUSH NUR NACH GRÜNEM `check.sh`, NIE `--force`** (seit 17.09. pusht der Chat selbst – Regel: START_PROMPT
+#   Abschnitt 5). In einer Worktree- oder Cloud-Sitzung mit dem eigenen Bash, sonst über die Training Shell. ⛔ **Ein `push.sh` gibt es seit dem 10.09. bewusst nicht mehr.**
+# - Ein Version-Bump läuft nur über `bash tools/release.sh` (vorher beim Nutzer erfragen). Einzige Quelle der Version ist
+#   `neu/package.json`; das Skript zieht CHANGELOG, Standzeile und `v2/` nach, der Versions-Guard in `check.sh` prüft es.
 #
 # ══════════════════════════════════════════════════════════════════════════════════════════════
 # 2. PRÜFPROTOKOLL JE TASK (Pflicht, alles selbst ausführen)
@@ -56,9 +56,9 @@
 #   `validate_schema`, bei Fakten zusätzlich `python3 tools/fakten_check.py`.
 # - **Schnelle Schleife:** `bash tools/suite.sh <name> [name …]` – baut das flache Arbeitsverzeichnis
 #   selbst und hält gegen `sollwerte.env`.
-# - **Voller Prüflauf (vor jedem Release):** `bash check.sh block start` → `weiter` (wiederholen, bis
-#   „ALLE ERLEDIGT") → `ende`. ⚠️ Der volle `bash check.sh` passt NICHT in die 45 s der Sandbox.
-#   Nichts selbst nachbauen, nichts in den Hintergrund schieben – beides ist erprobt gescheitert.
+# - **Voller Prüflauf (vor jedem Commit an Code oder Pool):** `bash check.sh` am Stück, im Hintergrund (START_PROMPT Abschnitt 5,
+#   Punkt 6). `check.sh block start` → `weiter` → `ende` ist nur der Ausweichweg für eine Umgebung mit kurzer Zeitgrenze.
+#   Nichts selbst nachbauen.
 # - **Neue Fragen:** fachliche Einzelprüfung JEDER Frage, kanonisches `thema` (Keys von
 #   `L.THEMA_RELEVANZ`), `gebiet` laut `L.THEMA_GEBIET`, keine ID-Kollision, **kein Längen-Tell**.
 #   Einsortieren über `tools/apply_batch.py` (prüft das per `assert`).
@@ -67,8 +67,6 @@
 # ══════════════════════════════════════════════════════════════════════════════════════════════
 # 3. TOOLING-FALLSTRICKE (kosten sonst Stunden – jeder hier ist mindestens einmal passiert)
 # ══════════════════════════════════════════════════════════════════════════════════════════════
-# - **45-s-LIMIT je bash-Aufruf.** Hintergrund-Prozesse (`nohup`, `&`) STERBEN am Aufruf-Ende.
-#   Deshalb der Block-Modus von check.sh. Nicht umgehen wollen.
 # - **MOUNT-TRUNCATION:** Nach File-Tool-Edits zeigt der bash-Mount die Datei zeitweise abgeschnitten.
 #   `check.sh` hat dafür einen AUTO-WAIT (~40 s). Hilft das nicht: Workspace-Neustart.
 # - **/tmp wird bei Workspace-Neustarts GELEERT.** jsdom/ajv/axe-core liegen persistent in `.tooling/`

@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Empty, EmptyDescription, EmptyHeader } from "@/components/ui/empty";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item";
-import { FRAGEN } from "@/daten/laden";
+import { karteMitId } from "@/daten/karten";
 import { entferneAltschluessel } from "@/kern/meldeschluessel";
 import { netz, type Sende } from "@/kern/meldeversand";
 import { istObjekt, istText, istZahl, listeVon, oderNull } from "@/kern/pruefe";
@@ -104,7 +104,7 @@ function Meldungszeile({ z, oeffneFrage, setzeStatus }: {
   oeffneFrage?: ((id: string) => void) | undefined;
   setzeStatus: (nr: number, status: Zeile["status"]) => Promise<void>;
 }) {
-  const f = FRAGEN.find((x) => x.id === z.frage_id);
+  const f = karteMitId(z.frage_id);
   return (
     <Item asChild variant="outline" size="sm" className="items-start">
       <li>

@@ -3,8 +3,8 @@
    `teilPunkte(frage, antwort)` liefert den Anteil 0..1, den eine Antwort an den Punkten der Frage
    verdient. EINE Regel, EINE Stelle: die Simulation rechnet NUR hiermit (nicht mehr „ganz oder gar nicht“).
    ⛔ Die Wertung je Teil laeuft ueber DIESELBEN Bewerter wie die ganze Frage (`gradeX` mit einem
-      Teil der Frage) – keine zweite Fassung der Toleranz-Regeln. Neu geschrieben sind nur Mehrfach und Kreuztabelle
-      (Treffer minus Fehlgriffe), Zuordnung (je Paar) und Reihenfolge, weil ihre Bewerter nur das Ganze kennen.
+      Teil der Frage) – keine zweite Fassung der Toleranz-Regeln. Neu geschrieben sind nur Mehrfach, Kreuztabelle
+      und Wahr/Falsch (Treffer minus Fehlgriffe, S2), Zuordnung (je Paar) und Reihenfolge, weil ihre Bewerter nur das Ganze kennen.
    ⚠️ Gilt NUR in der Simulation. Ueben, Fehler-Deck und „richtig/falsch“ der Karten bleiben bei den
       `grade*` (ganz oder gar nicht). Ins Fehler-Deck kommt aus der Simulation erst eine Frage UNTER
       ½ der Punkte (Nutzer-Entscheid F10, E096).
@@ -12,22 +12,22 @@
       Abgabe selbst bewertet (`selbstAnteil`).
    ⚠️ G2 (16.12.2026, PLAN_IHK_TYPEN 2.3/3): NEUE TYPEN und FREITEXT MIT PUNKTELISTE rechnen ihren Anteil aus den
       Element-Urteilen und der Bestaetigung (`kern/neutypen/vorschlag.ts` `anteil`) – VOR der 0,99-Kappung, sonst kaeme
-      eine voll bestaetigte Antwort nur auf 0,99 (`gradeSim` ist fuer sie nie wahr). Unsichere Elemente zaehlen erst,
-      wenn der Lerner die Bestaetigung abgeschlossen hat (`fertig`, F1); bis dahin ist die Frage `offenNeu`.
+      eine voll bestaetigte Antwort nur auf 0,99 (`gradeSim` ist fuer sie nie wahr). S1 (Nutzer-Entscheid 25.12.2026,
+      loest F1 fuer die Simulation ab): Unsichere Elemente zaehlen bis zur Entscheidung des Lerners, wie die App sie
+      vorschlaegt. Bis zum Abschluss (`fertig`) ist die Frage `offenNeu` und das Ergebnis vorlaeufig.
    ⛔ Importiert wird relativ mit Endung `.ts`, nie ueber `@/` (E49).
    ============================================================================ */
 import {
-  gradeBaukasten, gradeBeschriftung, gradeDropdown, gradeKalkulation, gradeKonsole, gradeLueckeTolerant, gradeMatrix,
-  gradeRechenassistent, gradeSim, gradeTrace, mtfTreffer, schrittZahl, szenario2Treffer, type BewertbareFrage,
+  gradeBaukasten, gradeBeschriftung, gradeDropdown, gradeKonsole, gradeLueckeTolerant, gradeMatrix,
+  gradeSim, mtfTreffer, szenario2Treffer, type BewertbareFrage,
 } from "./bewertung.ts";
 import { OFFENE_TYPEN } from "./tabellen/simtypen.ts";
-import { istObjekt, istText, istZahl } from "./pruefe.ts";
-import { evalFormel } from "./rechenaufgabe.ts";
-import { rundeAuf } from "./zahlen.ts";
+import { schrittTreffer, tabellenTreffer } from "./folgewerte.ts";
+import { istGefuellt, istObjekt } from "./pruefe.ts";
 import { PUNKTELISTE } from "./neutypen/punkteliste.ts";
 import { neuMaximum, neuTypFuer, neuUrteile } from "./neutypen/register.ts";
 import { leseAntwort, type ElementUrteil } from "./neutypen/vertrag.ts";
-import { anteil as elementAnteil, brauchtBestaetigung } from "./neutypen/vorschlag.ts";
+import { anteil as elementAnteil, brauchtBestaetigung, vorlaeufigBestaetigt } from "./neutypen/vorschlag.ts";
 
 /** Die Selbstbewertung einer offenen Aufgabe: nichts / halb / voll. */
 export type SelbstWert = 0 | 0.5 | 1;
@@ -96,14 +96,25 @@ export function offenNeu(frage: BewertbareFrage, antwort: unknown): boolean {
   return brauchtBestaetigung(punktelisteVon(frage, antwort)?.urteile ?? []);
 }
 
-/** Der Anteil einer bestaetigbaren Frage – `undefined` fuer alle anderen. Unfertig: nur die sicheren Elemente (F1). */
+/** Der Anteil einer bestaetigbaren Frage – `undefined` fuer alle anderen. Unfertig: Vorschlaege zaehlen vorlaeufig mit (S1). */
 function bestaetigtAnteil(frage: BewertbareFrage, antwort: unknown): number | undefined {
   if (!bestaetigbar(frage)) return undefined;
   const a = leseAntwort(antwort);
-  const bestaetigt = a.fertig ? a.bestaetigt : {};
-  if (neuTypFuer(frage.typ)) return elementAnteil(neuUrteile({ ...frage }, antwort), bestaetigt, neuMaximum({ ...frage }));
+  const entscheid = (u: readonly ElementUrteil[]) => (a.fertig ? a.bestaetigt : vorlaeufigBestaetigt(u, a.bestaetigt));
+  if (neuTypFuer(frage.typ)) {
+    const urteile = neuUrteile({ ...frage }, antwort);
+    return elementAnteil(urteile, entscheid(urteile), neuMaximum({ ...frage }));
+  }
   const l = punktelisteVon(frage, antwort);
-  return l ? elementAnteil(l.urteile, bestaetigt, l.maximum, l.hoechstens) : 0;
+  return l ? elementAnteil(l.urteile, entscheid(l.urteile), l.maximum, l.hoechstens) : 0;
+}
+
+/** N1 (Nutzer-Entscheid 26.12.2026): eine offene Aufgabe ohne ein einziges Zeichen. Sie zaehlt nach der Abgabe sofort 0. */
+export function leereOffene(frage: { typ?: unknown }, antwort: unknown): boolean {
+  if (!istOffen(frage)) return false;
+  const a = istObjekt(antwort) ? antwort : {};
+  const nennungen: unknown[] = Array.isArray(a.nennungen) ? a.nennungen : [];
+  return ![antwort, a.text, ...nennungen].some(istGefuellt);
 }
 
 /** Der Punkteanteil 0..1 fuer diese Antwort. Unbeantwortet = 0. Ist die Frage ganz richtig, ist er 1. */
@@ -149,20 +160,28 @@ function teilZuordnung(f: BewertbareFrage, a: unknown): number {
   return anteil(r, paare.length);
 }
 
-/** Kreuztabelle: je Zeile Treffer minus Fehlkreuze (nie unter 0), geteilt durch alle verlangten Kreuze. Leer gelassene Felder
-    bringen nichts: Bis 22.12.2026 zaehlte jede richtig LEERE Zelle, eine fast leere Tabelle gab so bis zu 77 %, alles angekreuzt bis
-    zu 67 % (BR3). Ein Kreuz in der falschen Spalte kostet nur seine Zeile. Steht in einer Zeile kein Kreuz an, zieht ein gesetztes ab. */
+/** Wahr/Falsch: richtige minus falsche Aussagen (S2, Nutzer-Entscheid 25.12.2026). Offen gelassen (`null`) zaehlt 0.
+    Vorher zaehlten nur die richtigen: blindes Raten gab im Mittel die Haelfte der Punkte (BR3). */
+function teilMtf(f: BewertbareFrage, a: unknown): number {
+  const treffer = mtfTreffer(f, a);   // keine Liste → 0
+  const beantwortet = Array.isArray(a) ? f.aussagen!.filter((_, i) => typeof a[i] === "boolean").length : 0;
+  return anteil(treffer - (beantwortet - treffer), f.aussagen!.length);
+}
+
+/** Kreuztabelle: je Zeile Treffer minus Fehlkreuze, keine Zeile unter 0 (N1, Nutzer-Entscheid 26.12.2026, nimmt S2 zurueck:
+    dort galt der Abzug ueber die ganze Aufgabe), geteilt durch alle verlangten Kreuze. Leer gelassene Felder bringen nichts: Bis 22.12.2026 zaehlte jede richtig LEERE
+    Zelle, eine fast leere Tabelle gab so bis zu 77 % (BR3). */
 function teilKreuztabelle(f: BewertbareFrage, a: unknown): number {
   if (!Array.isArray(a)) return 0;
   let soll = 0, punkte = 0;
   f.loesung!.forEach((zeile, r) => {
     const z: unknown = a[r];
-    const gesetzt = zeile.map((_, c) => Array.isArray(z) && z[c] === true);
-    const verlangt = zeile.filter(Boolean).length;
-    const treffer = zeile.filter((x, c) => !!x && gesetzt[c]).length;
-    const netto = treffer - (gesetzt.filter(Boolean).length - treffer);
-    soll += verlangt;
-    punkte += verlangt > 0 ? Math.max(0, netto) : netto;
+    let netto = 0;
+    zeile.forEach((verlangt, c) => {
+      if (verlangt) soll++;
+      if (Array.isArray(z) && z[c] === true) netto += verlangt ? 1 : -1;
+    });
+    punkte += Math.max(0, netto);
   });
   return anteil(punkte, soll);
 }
@@ -179,31 +198,10 @@ function teilReihenfolge(f: BewertbareFrage, a: unknown): number {
   return anteil(n > 3 && einerVerrutscht ? n - 1 : a.filter((v, i) => v === i).length, n);
 }
 
-/** Der Wert, den die Formel des Schritts mit den EIGENEN frueheren Werten des Lerners ergibt – `null` ohne Formel oder wenn ein
-    benutzter Schritt leer ist. */
-function folgeWert(formel: unknown, dezimalen: unknown, eigene: Record<string, unknown>): number | null {
-  if (!istText(formel)) return null;
-  try { return rundeAuf(evalFormel(formel, eigene), dezimalen); } catch { return null; }
-}
-/** Rechenassistent: je Schritt. Wer nach einem Fehler richtig weiterrechnet, verliert nur den falschen Schritt (Folgefehler,
-    BEWERTUNG.md Regel 4; BR4, 22.12.2026 – vorher war alles danach falsch). Ausnahme nach Regel 5: Null, ein winziger
-    Wert (die Toleranz von 0,01 traefe ihn blind) oder das falsche Vorzeichen haette auffallen muessen. Dieselbe Zahl in jedem Feld
-    ist geraten, nicht gerechnet. */
-const FOLGE_MIN = 0.1;
+/** Rechenassistent: je Schritt. Folgefehler: `folgewerte.ts` (BR4). */
 function teilRechenassistent(f: BewertbareFrage, a: unknown): number {
-  if (!Array.isArray(a)) return 0;
-  const schritte = f.schritte!, werte: unknown = Reflect.get(f, "_werte");
-  const eigene: Record<string, unknown> = istObjekt(werte) ? { ...werte } : {};
-  const zahlen = a.map((x, i) => { const s = schritte[i]; return istObjekt(s) && istZahl(s.wert) ? schrittZahl(x, s.wert, s.einheit) : NaN; });
-  const geraten = new Set(zahlen.filter((z) => isFinite(z))).size === 1;
-  return anteil(teileRichtig(schritte.length, (i) => {
-    const s = schritte[i], eingabe: unknown = a[i];
-    if (!istObjekt(s) || !istZahl(s.wert)) return gradeRechenassistent({ schritte: [s] }, [eingabe]);
-    const folge = folgeWert(s.formel, s.dezimalen, eigene);
-    eigene[`s${String(i + 1)}`] = zahlen[i];   // NaN (leer, kaputt): `evalFormel` wirft, also kein Folgefehler
-    if (gradeRechenassistent({ schritte: [s] }, [eingabe])) return true;
-    return !geraten && folge !== null && Math.abs(folge) >= FOLGE_MIN && folge * s.wert > 0 && gradeRechenassistent({ schritte: [{ ...s, wert: folge }] }, [eingabe]);
-  }), schritte.length);
+  const t = schrittTreffer(f, a);
+  return anteil(t.richtig, t.gesamt);
 }
 
 /** Teile einer Liste je Stelle mit `einzeln(i, a)` werten; keine Liste → 0. */
@@ -214,20 +212,11 @@ const jeTeil = (n: (f: BewertbareFrage) => number, einzeln: (f: BewertbareFrage,
     return anteil(teileRichtig(zahl, (i) => einzeln(f, i, a)), zahl);
   };
 
+/** Kalkulation: Teil = eine Loesungszelle, feste Zellen zaehlen nicht. Folgefehler: `folgewerte.ts` (S3). */
 function teilKalkulation(f: BewertbareFrage, a: unknown): number {
-  /* Teil = eine Loesungszelle; feste Zellen zaehlen nicht. */
   const e: object = a && typeof a === "object" ? a : {};
-  let gesamt = 0, richtig = 0;
-  f.zeilen!.forEach((row, r) => {
-    if (!Array.isArray(row)) return;
-    row.forEach((cell, c) => {
-      if (!cell || typeof cell !== "object" || !Array.isArray(Reflect.get(cell, "loesung"))) return;
-      gesamt++;
-      const wert: unknown = Reflect.get(e, r + "," + c);
-      try { if (gradeKalkulation({ zeilen: [[cell]] }, { "0,0": wert })) richtig++; } catch { /* falsch */ }
-    });
-  });
-  return anteil(richtig, gesamt);
+  const t = tabellenTreffer(f, (r, c) => Reflect.get(e, `${String(r)},${String(c)}`));
+  return anteil(t.richtig, t.gesamt);
 }
 
 /** Matrix/Beschriftung/Baukasten speichern `{ index: wert }` (kein Array): je Element bzw. Ziel ein Teil, gewertet mit
@@ -239,24 +228,15 @@ const jeEintrag = (n: (f: BewertbareFrage) => number, einzeln: (f: BewertbareFra
     return anteil(teileRichtig(zahl, (i) => einzeln(f, i, Reflect.get(a, i))), zahl);
   };
 
+/** Schreibtischtest: Teil = eine Zelle der Tabelle. Folgefehler: `folgewerte.ts` (S3). */
 function teilTrace(f: BewertbareFrage, a: unknown): number {
-  /* Teil = eine Zelle der Trace-Tabelle; wie `gradeTrace` je Zelle mit `gradeLuecke`. */
   if (!Array.isArray(a)) return 0;
-  let gesamt = 0, richtig = 0;
-  f.zeilen!.forEach((row, r) => {
-    if (!Array.isArray(row)) return;
-    const z: unknown = a[r];
-    row.forEach((cell, c) => {
-      gesamt++;
-      const wert: unknown = Array.isArray(z) ? z[c] : undefined;
-      try { if (gradeTrace({ zeilen: [[cell]] }, [[wert]])) richtig++; } catch { /* falsch */ }
-    });
-  });
-  return anteil(richtig, gesamt);
+  const t = tabellenTreffer(f, (r, c) => { const z: unknown = a[r]; return Array.isArray(z) ? z[c] : undefined; });
+  return anteil(t.richtig, t.gesamt);
 }
 
 const TEIL = new Map<string, Teilbewerter>(Object.entries({
-  mtf: (f, a) => anteil(mtfTreffer(f, a), f.aussagen!.length),
+  mtf: teilMtf,
   szenario2: (f, a) => anteil(szenario2Treffer(f, a), 2),
   kreuztabelle: teilKreuztabelle,
   mehrfach: teilMehrfach,

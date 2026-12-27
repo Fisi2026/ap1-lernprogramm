@@ -14,6 +14,7 @@ json.loads als Syntaxprobe VOR dem Schreiben, Sicherung vorher.
         Pool-Dateien liegen unsortiert auf main.
      2. Nicht jede Pool-Datei endet mit einer Schluss-Newline.
      3. pool_m08.json ist ab M08-301 mit DREI statt vier Leerzeichen eingerueckt.
+   (Seit 26.12.2026 sind alle Pool-Dateien sortiert und gleich geformt, validate_pool.js haelt es fest.)
    ►► Deshalb ROHTEXT-ERSATZ: alles ausser dem einen Feld bleibt Byte fuer Byte stehen.
    ►► Und die Einrueckung wird aus dem VORGEFUNDENEN Block abgeleitet, nie angenommen.
 

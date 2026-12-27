@@ -43,21 +43,22 @@ const LISTE = [
    OHNE genau diese Schluessel (Rest unveraendert, gleiche Reihenfolge); dass sie da sind und die alte App sie nicht
    kennt, prueft der eigene Test unten. */
 const NEU_K2: Record<string, Record<string, unknown>> = {
-  THEMA_RELEVANZ: { "RAID-Systeme": 1, "IDS/IPS": 1, "Netzwerktopologien": 1 },
-  THEMA_GEBIET: { "M06|RAID-Systeme": "B2", "M06|IDS/IPS": "B2", "M03|Netzwerktopologien": "B2", "M04|Netzwerktopologien": "B2" },
+  THEMA_RELEVANZ: { "RAID-Systeme": 1, "IDS/IPS": 1, "Netzwerktopologien": 1, "SQL & Normalformen": 1 },
+  THEMA_GEBIET: { "M06|RAID-Systeme": "B2", "M06|IDS/IPS": "B2", "M03|Netzwerktopologien": "B2", "M04|Netzwerktopologien": "B2", "M04|SQL & Normalformen": "B1" },
   /* A130 Teil F (09.12.2026, R5 Umlauf, PLAN_BEWERTUNG Abschnitt 3): zwei NEUE Schluessel in CONFIG, die alte App kennt
      sie nicht – alle alten Werte bleiben gleich (auch stufeMinKandidaten 3, Sim-Empfehlung F). */
   CONFIG: { stufeAnteil: 0.85, umlaufFenster: 49 },
 };
 /* Runde 426 (Nutzer-Entscheid 17.12.2026 „nach aktuellem Katalog“): ein Schluessel, den die alte App KENNT, hat einen neuen
    Wert – [alt, neu]. Verglichen wird mit dem alten Wert an seiner Stelle; den neuen Wert prueft der eigene Test unten. */
+/* I13 (Nutzer-Entscheid 26.12.2026): Das einfache ER-Modell ist AP1 (Katalog T1-04.08), SQL und Normalformen bleiben als eigenes
+   Thema AP2 – ebenso hier und in NEU_K2 gefuehrt. */
 const GEAENDERT_426: Record<string, Record<string, [unknown, unknown]>> = {
-  THEMA_GEBIET: { "M04|Subnetting": ["B2", "A3"] },
+  /* N6 (Nutzer-Entscheid 26.12.2026): Gewichte nach den letzten fuenf AP1-Terminen, vier Themen erhoeht. */
+  THEMA_RELEVANZ: { "UML & Schreibtischtest": [2, 3], "ER-Modell & Datenbanken": [1, 3], "Subnetting": [1, 2], "KI im Störungsmanagement": [1, 2] },
+  THEMA_GEBIET: { "M04|Subnetting": ["B2", "A3"], "M04|ER-Modell & Datenbanken": ["B1", "A3"] },
 };
-/* FB1 (23.12.2026): Das ER-Modell gehoert nicht zur AP1 (Nutzer-Entscheid 17.12.2026), der Titel der 2. Aufgabe nennt es nicht mehr. */
-const TITEL_FB1 = { neu: "UML & Programmierung", alt: "UML, Datenmodell & Programmierung" };
 function ohneK2(n: string, w: unknown): unknown {
-  if (n === "AP1_AUFGABEN") return pruefung.AP1_AUFGABEN.map((a) => ({ ...a, titel: a.titel.replace(TITEL_FB1.neu, TITEL_FB1.alt) }));
   const neu = NEU_K2[n];
   const geaendert = GEAENDERT_426[n];
   if (!neu && !geaendert) return w;
@@ -66,7 +67,8 @@ function ohneK2(n: string, w: unknown): unknown {
     .map(([k, v]) => [k, geaendert && k in geaendert ? geaendert[k]![0] : v]));
 }
 
-const ALLE = Object.entries(MODULE).flatMap(([m, mod]) => Object.keys(mod).map((n) => [m, n, mod[n]] as const));
+const ALLE = Object.entries(MODULE).flatMap(([m, mod]) => Object.keys(mod).map((n) => [m, n, mod[n]] as const))
+  .filter(([, n]) => n !== "THEMA_FRUEHER");   // S4 (25.12.2026): neu, die alte App kennt es nicht; eigener Test unten
 
 function nichtLeer(w: unknown): boolean {
   if (Array.isArray(w)) return w.length > 0;
@@ -77,6 +79,14 @@ function nichtLeer(w: unknown): boolean {
 
 it("die Exportmenge ist genau die gepruefte Liste (23)", () => {
   expect(ALLE.map(([m, n]) => m + "." + n).sort()).toEqual([...LISTE].sort());
+});
+
+it("S4: THEMA_FRUEHER fuehrt von Namen ohne Gebiet auf Themen mit Gebiet", () => {
+  expect(Object.keys(gebiete.THEMA_FRUEHER)).toHaveLength(4);
+  for (const [alt, neu] of Object.entries(gebiete.THEMA_FRUEHER)) {
+    expect([alt in gebiete.THEMA_GEBIET, neu in gebiete.THEMA_GEBIET], alt).toEqual([false, true]);
+    expect(neu.slice(0, 3)).toBe(alt.slice(0, 3));
+  }
 });
 
 describe.each(QUELLEN)("gleich %s", (_name, L) => {
@@ -97,14 +107,9 @@ describe.each(QUELLEN)("gleich %s", (_name, L) => {
     expect(Object.keys(wert).length).toBe(Object.keys(alt).length + Object.keys(NEU_K2[n]).length);
   });
 
-  it("FB1: genau ein Titel nennt das Datenmodell nicht mehr", () => {
-    const alt = L.AP1_AUFGABEN as Array<{ titel: string }>;
-    expect(pruefung.AP1_AUFGABEN.map((a, i) => (a.titel === alt[i]!.titel ? "" : a.titel)).join("")).toMatch(/UML & Programmierung$/);
-  });
-
-  it("Runde 426: M04|Subnetting alt B2, neu A3 (nach aktuellem Katalog)", () => {
+  it("Runde 426, I13, N6: genau die geaenderten Werte, alt wie in der alten App", () => {
     for (const [n, paare] of Object.entries(GEAENDERT_426)) {
-      const wert = (n === "THEMA_GEBIET" ? gebiete.THEMA_GEBIET : {}) as Record<string, unknown>;
+      const wert = (n === "THEMA_GEBIET" ? gebiete.THEMA_GEBIET : gebiete.THEMA_RELEVANZ) as Record<string, unknown>;
       for (const [k, [alt, neu]] of Object.entries(paare)) {
         expect((L[n] as Record<string, unknown>)[k]).toBe(alt);
         expect(wert[k]).toBe(neu);

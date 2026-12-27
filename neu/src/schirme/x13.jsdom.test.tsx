@@ -46,8 +46,8 @@ describe("Punkte mit Komma", () => {
   it("Verlauf der Simulation: Balkentitel und Zusammenfassung", () => {
     localStorage.setItem(LS_SCHLUESSEL, JSON.stringify({ ...leererStand(), simHistorie: [{ datum: "2026-10-07", prozent: 10.7, note: 6 }] }));
     const { container } = render(<Buehne />);
-    expect(screen.getByText("2026-10-07: 10,7 % (Note 6)")).toBeTruthy();
-    expect(container.querySelector("[title]")!.getAttribute("title")).toBe("2026-10-07: 10,7 %");
+    expect(screen.getByText("07.10.2026: 10,7 % (Note 6)")).toBeTruthy();
+    expect(container.querySelector("[title]")!.getAttribute("title")).toBe("07.10.2026: 10,7 %");
   });
 
   it("Ergebnis: nirgends ein Punkt als Dezimalzeichen, wenn eine von neun Fragen stimmt", async () => {

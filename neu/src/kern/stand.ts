@@ -31,7 +31,7 @@ export const DEFEKT_SCHLUESSEL = "fisi_ap1_stand_defekt";
 export const ALT_SCHLUESSEL = "ap1v2_state";
 
 /** Die Fassung des Schemas. Jede Erhoehung braucht einen Schritt in MIGRATIONEN. */
-export const STAND_VERSION = 5;
+export const STAND_VERSION = 6;
 
 const VORGABE = {
   tagesziel: 20,
@@ -67,7 +67,22 @@ interface SimEintrag {
   punkte?: unknown;
   gesamt?: unknown;
   zeitSek?: unknown;
+  /** S1: Es fehlen noch Bewertungen des Lerners. Der Eintrag zaehlt weder im Verlauf noch in der Schaetzung (`istBestaetigt`). */
+  vorlaeufig?: unknown;
+  /** S4: der Name der festen Uebungspruefung (`uebungssatz.ts`). Fehlt bei gezogenen Pruefungen und bei Eintraegen bis v2.15.0. */
+  satz?: unknown;
+  /** K2: wann die Pruefung begann. Daran erkennt ein kopierter Tab, dass sie schon gebucht ist. Fehlt bei Eintraegen bis v2.15.0. */
+  startTs?: unknown;
 }
+
+/** S4 (Nutzer-Entscheid 25.12.2026 Nr. 11): Wer dieselbe Uebungspruefung noch einmal schreibt, kennt die Fragen. In die Schaetzung geht nur
+    der erste Durchgang, auch wenn er leer oder nicht fertig bewertet ist: Die Loesungen standen danach da. */
+export const ersteDurchgaenge = <E extends { satz?: unknown }>(historie: readonly E[]): E[] =>
+  historie.filter((e, i) => typeof e.satz !== "string" || historie.findIndex((x) => x.satz === e.satz) === i);
+
+/** S1 (Nutzer-Entscheid 25.12.2026): In Verlauf und Schaetzung geht nur ein fertig bewertetes Ergebnis. Eintraege von frueher tragen
+    kein Feld und zaehlen weiter. */
+export const istBestaetigt = (e: { vorlaeufig?: unknown }): boolean => e.vorlaeufig !== true;
 
 /** Der Lernstand. ⛔ KEIN Index `[weiteres: string]`: unbekannte Felder werden
     beim Laden verworfen und gemeldet (E25) - der Typ sagt, was es gibt. */
@@ -92,6 +107,11 @@ export interface Lernstand {
   geprueft: Record<string, number>;
   /** A130 R4 (ZI V8): Generator-Art -> Treffer in Folge (`GEN:<art>` hat nur richtig/gesamt). Seit Fassung 4. */
   genSerie: Record<string, number>;
+  /** U1: Teil einer Fallaufgabe (`FALL-03-t1`) -> letztes Ergebnis beim Üben, 1 = richtig. Seit Fassung 6. */
+  fallTeile: Record<string, 0 | 1>;
+  /** U2: die zuletzt abgegebene Pruefung samt Fragen und Antworten, zum Nacharbeiten. Genau eine; gelesen und geprueft in
+      `kern/letztepruefung.ts`. `null` = keine. Seit Fassung 6. */
+  letztePruefung: Record<string, unknown> | null;
   markiert: Record<string, unknown>;
   meldungen: Record<string, unknown>;
   /** „Kann ich schon“ (Nutzer-Wunsch 25.11.2026, kern/gekonnt.ts): Pool-Kennung -> Zeitpunkt in ms.
@@ -124,6 +144,8 @@ export interface Lernstand {
   markierenAn: boolean;
   /** Runde 426 Weg B: im Regelfall nur Pruefformen ziehen (`auswahl.ts` `nurPruefform`). Seit Fassung 5. */
   pruefungsform: boolean;
+  /** U4: „Wie sicher bist du?“ beim Üben (Versuch, Vorgabe aus). Seit Fassung 6. */
+  sicherheitAn: boolean;
   panelOffen: Record<string, unknown>;
   /** E1-Timer (Nutzer-Entscheid 07.12.2026 „In den Lernstand“): ms des letzten „Start“ im Einstieg, 0 = nie.
       Neu geladen auf `#ueben` binnen 2 h übt es weiter (`kern/einstieg.ts` `weiterUeben`). Seit Fassung 3. */
@@ -141,7 +163,7 @@ export function leererStand(): Lernstand {
     seenUnterricht: {},
     fehlerDeck: {}, notizen: {}, statistik: {}, dailyCounts: {},
     simHistorie: [],
-    themaLevel: {}, themaTrack: {}, themaVerlauf: {}, geprueft: {}, genSerie: {},
+    themaLevel: {}, themaTrack: {}, themaVerlauf: {}, geprueft: {}, genSerie: {}, fallTeile: {}, letztePruefung: null,
     markiert: {}, meldungen: {}, gekonnt: {},
     uebenZaehler: 0, level: 1,
     levelModus: "auto",
@@ -155,7 +177,7 @@ export function leererStand(): Lernstand {
     wirtschaftNur: false, abrufAn: true,
     simDauerMin: 90,
     relevanzGewichtung: true, ariaAltTexte: false,
-    typHilfeAus: {}, glossarTip: true, markierenAn: false, pruefungsform: false,
+    typHilfeAus: {}, glossarTip: true, markierenAn: false, pruefungsform: false, sicherheitAn: false,
     panelOffen: {},
     auswahlZeit: 0,
     version: STAND_VERSION,
@@ -164,20 +186,20 @@ export function leererStand(): Lernstand {
 }
 
 /** Die Art je Feld - die Grundlage von `pruefe`. */
-type Art = "objekt" | "liste" | "zahl" | "ganz" | "text" | "textOderNull" | "janein";
+type Art = "objekt" | "objektOderNull" | "liste" | "zahl" | "ganz" | "text" | "textOderNull" | "janein";
 
 export const SCHEMA: Record<keyof Lernstand, Art> = {
   seen: "objekt", lastShown: "liste", antworten: "liste", seenUnterricht: "objekt",
   fehlerDeck: "objekt", notizen: "objekt", statistik: "objekt", dailyCounts: "objekt",
   simHistorie: "liste", themaLevel: "objekt", themaTrack: "objekt", themaVerlauf: "objekt", geprueft: "objekt",
-  genSerie: "objekt", markiert: "objekt",
+  genSerie: "objekt", fallTeile: "objekt", letztePruefung: "objektOderNull", markiert: "objekt",
   meldungen: "objekt", gekonnt: "objekt", uebenZaehler: "zahl", level: "zahl",
   levelModus: "text", module: "liste", tagesziel: "zahl", pruefungsdatum: "text",
   theme: "textOderNull", simAnzahl: "zahl", simUsedIds: "liste", serieDone: "text",
   lastTyp: "text", inklAP2: "janein", uebenAP: "text", gebiete: "liste", themen: "liste",
   wirtschaftNur: "janein", abrufAn: "janein", simDauerMin: "zahl",
   relevanzGewichtung: "janein", ariaAltTexte: "janein", typHilfeAus: "objekt",
-  glossarTip: "janein", markierenAn: "janein", pruefungsform: "janein", panelOffen: "objekt",
+  glossarTip: "janein", markierenAn: "janein", pruefungsform: "janein", sicherheitAn: "janein", panelOffen: "objekt",
   auswahlZeit: "zahl",
   version: "ganz", rev: "ganz",
 };
@@ -187,6 +209,7 @@ function istGanz(v: unknown): v is number { return passt("ganz", v); }
 function passt(art: Art, v: unknown): boolean {
   switch (art) {
     case "objekt": return istObjekt(v);
+    case "objektOderNull": return v === null || istObjekt(v);
     case "liste": return Array.isArray(v);
     case "zahl": return istEndlich(v);
     case "ganz": return typeof v === "number" && Number.isInteger(v) && v >= 0;
@@ -230,6 +253,7 @@ export const INHALT: Partial<Record<keyof Lernstand, Inhaltsregel>> = {
   themaVerlauf: (v) => Array.isArray(v) && v.every((b) => b === 0 || b === 1),
   geprueft: istEndlich,
   genSerie: istZaehler,
+  fallTeile: (v) => v === 0 || v === 1,
   simHistorie: (v) => istObjekt(v) && istEndlich(v.prozent),
   gekonnt: istEndlich,
 };
@@ -265,7 +289,9 @@ export type Migration = (s: Record<string, unknown>) => Record<string, unknown>;
     3 -> 4 (A130, E096 F3/F4/F8): `themaVerlauf`, `geprueft`, `genSerie`; `uebenAP` wird fuer ALLE auf "ap1"
     gesetzt (auch ein bewusst gewaehltes „beide“ oder „ap2“ – Nutzer-Entscheid F3); `pruefungsdatum` wird nur
     belegt, wenn es leer ist (ein selbst gesetztes Datum bleibt). Deck-Eintraege bleiben unveraendert.
-    4 -> 5 (Runde 426 Weg B): das Feld `pruefungsform` (Schalter „Prüfungsform“), Vorgabe aus. */
+    4 -> 5 (Runde 426 Weg B): das Feld `pruefungsform` (Schalter „Prüfungsform“), Vorgabe aus.
+    5 -> 6 (U1, 25.12.2026): die Felder `fallTeile` (Fallaufgaben einzeln üben) und `letztePruefung` (U2, Prüfung nacharbeiten), dazu der Schalter
+    `sicherheitAn` (U4), Vorgabe aus. */
 export const MIGRATIONEN: Record<number, Migration> = {
   1: (s) => ({ ...s, gekonnt: istObjekt(s.gekonnt) ? s.gekonnt : {} }),
   2: (s) => ({ ...s, auswahlZeit: istEndlich(s.auswahlZeit) ? s.auswahlZeit : 0 }),
@@ -278,6 +304,8 @@ export const MIGRATIONEN: Record<number, Migration> = {
     pruefungsdatum: typeof s.pruefungsdatum === "string" && s.pruefungsdatum !== "" ? s.pruefungsdatum : VORGABE.pruefungsdatum,
   }),
   4: (s) => ({ ...s, pruefungsform: typeof s.pruefungsform === "boolean" ? s.pruefungsform : false }),
+  5: (s) => ({ ...s, fallTeile: istObjekt(s.fallTeile) ? s.fallTeile : {}, letztePruefung: istObjekt(s.letztePruefung) ? s.letztePruefung : null,
+    sicherheitAn: s.sicherheitAn === true }),
 };
 
 export interface Wanderung {

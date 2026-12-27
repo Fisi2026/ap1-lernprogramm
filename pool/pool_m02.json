@@ -4377,7 +4377,7 @@
       "Das Kartellrecht steht dem indirekten Vertrieb nicht entgegen; Vertriebspartner in mehreren Regionen sind der Normalfall."
     ],
     "erklaerungKurz": "Der indirekte Vertrieb spart Vertriebskosten und bringt Reichweite – bezahlt wird das mit Marge und mit Nähe zum Kunden, die nun der Partner hält.",
-    "erklaerungLang": "Indirekter Vertrieb ist sinnvoll für Softwarehersteller ohne eigene Salesforce (Vertriebsmannschaft).\n• Vorteile: niedrigere Vertriebskosten, breite geografische Abdeckung, schnellerer Marktzugang, Spezialisierung der Partner.\n• Nachteile: geringere Marge je Verkauf, weniger Kontrolle über Kundenbeziehung und Botschaft, Kanal-Konflikte.\n• Beispiele: Microsoft verkauft Office über Distributoren (SoftwareOne, Ingram Micro) und Reseller; Autodesk verkauft CAD-Software (Computer-Aided Design) über Systemintegratoren.\nMerke: Typisch für B2B-SaaS und Enterprise-Software.",
+    "erklaerungLang": "Indirekter Vertrieb ist sinnvoll für Softwarehersteller ohne eigene Salesforce (Vertriebsmannschaft).\n• Vorteile: niedrigere Vertriebskosten, breite geografische Abdeckung, schnellerer Marktzugang, Spezialisierung der Partner.\n• Nachteile: geringere Marge je Verkauf, weniger Kontrolle über Kundenbeziehung und Botschaft, Kanal-Konflikte.\n• Beispiele: Microsoft verkauft Office über Distributoren (z. B. Ingram Micro) und Reseller; Autodesk verkauft CAD-Software (Computer-Aided Design) über Systemintegratoren.\nMerke: Typisch für B2B-SaaS und Enterprise-Software.",
     "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
     "tipp": "Vergleiche den Weg über Partner mit einem eigenen Verkaufsteam: Was ändert sich für den Hersteller zwischen ihm und dem Endkunden?",
     "wissenspunkt": {
@@ -4424,7 +4424,7 @@
       "Ein anderer Hersteller baut das Produkt ein und verkauft es unter eigenem Namen (OEM)"
     ],
     "erklaerungKurz": "Vertriebsformen unterscheiden sich in Struktur und Rollen: direkt (Hersteller-Kunde), indirekt (mit Zwischenhändlern), multi-channel (Kanalmix).",
-    "erklaerungLang": "Die Vertriebskanal-Struktur in der IT.\n• Direkt: Hersteller (z. B. HP, Dell, SAP) → Kunde.\n• Indirekt: Hersteller → Distributor → Reseller/Systemhaus → Kunde (auch über Fachhandel).\n• Rollen: Distributor = Logistik, Lager, Großmengenrabatte, Finanzierung; Systemhaus = Beratung, Implementierung, Anpassung, Support; Reseller = Weiterverkauf mit eigener Marge (oft ohne Service).\n• Multi-Channel-Beispiel Microsoft Office: direkt (Microsoft.com), Distributor (SoftwareOne, Ingram Micro), Systemhaus (lokale IT-Firmen), Marktplatz (Amazon Business, Microsoft AppSource).\nMerke: Jede Rolle deckt eine andere Aufgabe im Weg zum Kunden ab.",
+    "erklaerungLang": "Die Vertriebskanal-Struktur in der IT.\n• Direkt: Hersteller (z. B. HP, Dell, SAP) → Kunde.\n• Indirekt: Hersteller → Distributor → Reseller/Systemhaus → Kunde (auch über Fachhandel).\n• Rollen: Distributor = Logistik, Lager, Großmengenrabatte, Finanzierung; Systemhaus = Beratung, Implementierung, Anpassung, Support; Reseller = Weiterverkauf mit eigener Marge (oft ohne Service).\n• Multi-Channel-Beispiel Microsoft Office: direkt (Microsoft.com), Distributor (z. B. Ingram Micro), Systemhaus (lokale IT-Firmen), Marktplatz (Amazon Business, Microsoft AppSource).\nMerke: Jede Rolle deckt eine andere Aufgabe im Weg zum Kunden ab.",
     "verweis": "Modul 02, Abschnitt 2.5 Marketingaktivitäten unterstützen können",
     "tipp": "Unterscheide Vertriebswege und Akteure. Frage bei den Akteuren, ob ihr Schwerpunkt auf Ware oder auf Dienstleistung liegt.",
     "frage": "Ordnen Sie die Vertriebsformen und Akteure den Charakteristiken zu.",
@@ -5687,6 +5687,467 @@
     }
   },
   {
+    "id": "M02-750",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 1,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.03 (Eisberg nicht im Kurs)"
+    },
+    "modul": "M02",
+    "thema": "Kommunikationsmodelle",
+    "gebiet": "A1",
+    "typ": "freitext",
+    "schwierigkeit": 4,
+    "frage": "Ein Techniker der Fritzlarer IT-Service GmbH ist bei der Schlosserei Voss vor Ort, um eine Störung an der Fertigungssteuerungs-Software zu beheben. Der Kunde sagt gereizt: \"Typisch IT – schon wieder funktioniert gar nichts, und ich habe wieder Ausfallzeit an der Maschine!\" Der Techniker antwortet knapp: \"Ich kann doch nichts dafür, dass Ihre Mitarbeiter falsch damit umgehen.\" Die Situation eskaliert, der Kunde droht mit Kündigung des Wartungsvertrags.\n\nAnalysieren Sie die Aussage des Kunden mit dem Vier-Ohren-Modell (Schulz von Thun): Welche vier Botschaften sendet er, und mit welchem Ohr hört der Techniker? Ordnen Sie das Missverständnis außerdem in das Sender-Empfänger-Modell ein. Entwickeln Sie anschließend eine deeskalierende Reaktion des Technikers mit den Mitteln des aktiven Zuhörens, in der er auch sagt, was er als Nächstes tut.",
+    "musterloesung": "VIER-OHREN-MODELL (Schulz von Thun) – die Aussage des Kunden:\n- Sachinhalt: Die Fertigungssoftware funktioniert nicht, die Maschine steht still.\n- Selbstoffenbarung: Ich bin gestresst und frustriert, der Ausfall kostet mich Geld und Liefertermine.\n- Beziehung: Auf euch als IT-Dienstleister ist kein Verlass („Typisch IT“, „schon wieder“).\n- Appell: Behebt das sofort und sorgt dafür, dass es nicht wieder passiert.\n\nDer Techniker hört vor allem mit dem Beziehungsohr: Er nimmt „Typisch IT“ als persönlichen Vorwurf und antwortet mit einem Gegenvorwurf an die Mitarbeiter des Kunden. Damit sendet er selbst eine Beziehungsbotschaft („Ihr seid schuld“) und überhört Selbstoffenbarung (Stress) und Appell (schnelle Hilfe) – der Konflikt eskaliert.\n\nSENDER-EMPFÄNGER-MODELL: Der Kunde codiert Ärger und Bitte um Hilfe in einen pauschalen Vorwurf; der Techniker decodiert die Nachricht nur als Angriff. Die Störung liegt nicht im Übertragungskanal, sondern in der Decodierung beim Empfänger. Die Rückkopplung (Nachfragen, Bestätigen) fehlt.\n\nDEESKALIERENDE REAKTION (aktives Zuhören): Gefühl spiegeln, Appell aufgreifen, Ich-Botschaft statt Schuldzuweisung, erst danach zur Sache, z. B.: „Ich verstehe, dass der Stillstand Sie gerade unter Druck setzt – und dass es nicht das erste Mal ist, ist ärgerlich. Ich kümmere mich jetzt sofort darum und sage Ihnen in zehn Minuten, woran es liegt und wie lange es dauert.“ Damit sind Selbstoffenbarung (Stress anerkannt), Beziehung (Verlässlichkeit zeigen) und Appell (sofort handeln) bedient; die Ursache (Bedienfehler oder Softwarefehler) wird danach sachlich geklärt und nicht als Vorwurf formuliert.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Sachinhalt: Software funktioniert nicht, Maschine steht",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Sachinhalt",
+              "Sachebene",
+              "Sachseite",
+              "Maschine steht",
+              "Maschine läuft nicht",
+              "Maschine still",
+              "steht still",
+              "Stillstand",
+              "Software geht nicht",
+              "Software läuft nicht",
+              "Software defekt",
+              "Software kaputt",
+              "Software fällt aus",
+              "Programm läuft nicht",
+              "Programm geht nicht",
+              "Produktion steht",
+              "Sachohr",
+              "Sachinformation",
+              "Sachaussage",
+              "System läuft nicht",
+              "funktioniert nicht"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Selbstoffenbarung: Stress, Frust, Zeitdruck",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Selbstoffenbarung",
+              "Selbstkundgabe",
+              "gestresst",
+              "Frust",
+              "frustriert",
+              "Stress",
+              "genervt",
+              "verärgert",
+              "sauer",
+              "Ärger",
+              "wütend",
+              "unter Druck",
+              "Zeitdruck",
+              "angespannt",
+              "Selbstaussage",
+              "Selbstmitteilung",
+              "verzweifelt",
+              "überfordert"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Beziehung: kein Verlass auf die IT",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Beziehung",
+              "Beziehungsebene",
+              "Beziehungsseite",
+              "kein Verlass",
+              "unzuverlässig",
+              "taugt nichts",
+              "hält nichts von",
+              "hält nicht viel",
+              "kein Vertrauen",
+              "Vertrauen verloren",
+              "nicht zufrieden mit",
+              "unfähig",
+              "inkompetent",
+              "schlechte Arbeit",
+              "verlassen kann",
+              "nicht verlassen",
+              "kriegt nichts hin",
+              "bekommt nichts hin",
+              "kriegt es nicht hin",
+              "keine Ahnung"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Appell: sofort beheben",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Appell",
+              "Aufforderung",
+              "sofort beheben",
+              "sofort reparieren",
+              "schnell reparieren",
+              "schnell beheben",
+              "repariert",
+              "in Ordnung bringen",
+              "bringt in Ordnung",
+              "helft mir",
+              "helfen Sie mir",
+              "hilf mir",
+              "macht endlich",
+              "tut endlich",
+              "kümmert euch",
+              "soll sich kümmern",
+              "kümmern Sie sich",
+              "schnelle Hilfe",
+              "schnell wieder läuft",
+              "wieder zum Laufen",
+              "endlich richtig",
+              "sofort lösen",
+              "löst das",
+              "schnell helfen",
+              "reparier",
+              "behoben wird",
+              "behoben werden"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "text": "Techniker hört mit dem Beziehungsohr (Vorwurf)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Beziehungsohr",
+              "persönlicher Vorwurf",
+              "Gegenvorwurf",
+              "Angriff",
+              "angegriffen",
+              "persönlich genommen",
+              "nimmt persönlich",
+              "verteidigt sich",
+              "verteidigt",
+              "rechtfertigt",
+              "beleidigt",
+              "als Vorwurf",
+              "Schuldzuweisung",
+              "Defensive",
+              "Kritik an sich",
+              "hört Beziehungsebene",
+              "hört Beziehungsseite",
+              "Beziehungs-Ohr"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Sender-Empfänger: Decodierung bzw. fehlende Rückkopplung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Decodierung",
+              "decodiert",
+              "Dekodierung",
+              "Rückkopplung",
+              "Feedback",
+              "Codierung",
+              "Kodierung",
+              "falsch verstanden",
+              "falsch gedeutet",
+              "falsch interpretiert",
+              "anders verstanden",
+              "falsch aufgefasst",
+              "kommt anders an",
+              "kam anders an",
+              "anders ankommt",
+              "anders ankam",
+              "anders angekommen",
+              "falsch angekommen",
+              "entschlüsselt",
+              "verschlüsselt",
+              "entschlüsseln",
+              "interpretiert",
+              "Interpretation",
+              "Rückmeldung",
+              "missverstanden",
+              "versteht falsch",
+              "anders gemeint",
+              "decodieren",
+              "dekodiert",
+              "dekodieren",
+              "kommt falsch an"
+            ]
+          ]
+        },
+        {
+          "id": "p7",
+          "text": "aktives Zuhören: Gefühl spiegeln, Verständnis zeigen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "spiegeln",
+              "Verständnis",
+              "nachfragen",
+              "paraphrasieren",
+              "zusammenfassen",
+              "eigenen Worten",
+              "wiederholen",
+              "ich verstehe",
+              "verstehe Ihren",
+              "kann verstehen",
+              "verstehe dass",
+              "Empathie",
+              "nachvollziehen",
+              "ernst nehmen",
+              "ausreden lassen",
+              "tut mir leid",
+              "Gefühle ansprechen",
+              "Gefühl ansprechen",
+              "fragt nach"
+            ]
+          ]
+        },
+        {
+          "id": "p8",
+          "text": "Ich-Botschaft und konkrete Zusage",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Ich-Botschaft",
+              "Ich-Botschaften",
+              "sofort kümmern",
+              "Zeitangabe",
+              "kümmere mich",
+              "ich kümmere",
+              "schaue mir",
+              "schau mir",
+              "sehe mir",
+              "melde mich",
+              "in zehn Minuten",
+              "10 Minuten",
+              "gemeinsam Lösung",
+              "schnelle Lösung",
+              "Lösung anbieten",
+              "Lösung finden",
+              "so schnell wie möglich",
+              "sofort darum",
+              "ich prüfe",
+              "nächste Schritte",
+              "auf dem Laufenden",
+              "gebe Bescheid",
+              "sage Bescheid",
+              "gleich an",
+              "Ursache finden",
+              "finden wir die Ursache",
+              "ich behebe das",
+              "ich behebe den",
+              "werde das beheben"
+            ]
+          ]
+        }
+      ]
+    },
+    "erklaerungKurz": "Der Kunde sendet vier Botschaften: Sache (Maschine steht), Selbstoffenbarung (Stress), Beziehung (kein Verlass auf die IT) und Appell (sofort beheben). Der Techniker hört mit dem Beziehungsohr nur den Vorwurf und kontert mit einem Gegenvorwurf. Deeskalation: aktiv zuhören, Gefühl und Appell aufgreifen, Ich-Botschaft statt Schuldzuweisung, dann die Sache klären.",
+    "erklaerungLang": "Konflikte im Kundengespräch eskalieren selten wegen der Sachfrage, sondern weil eine Seite eine andere Botschaft heraushört, als gemeint war. Das Vier-Ohren-Modell zeigt, welche: Wer „Typisch IT“ mit dem Beziehungsohr hört, fühlt sich angegriffen und verteidigt sich – und sendet mit der Schuldzuweisung selbst eine Beziehungsbotschaft. Das Sender-Empfänger-Modell ergänzt den Blick auf den Ablauf: Die Störung liegt in der Decodierung beim Empfänger, nicht im Kanal, und es fehlt die Rückkopplung durch Nachfragen. Aktives Zuhören setzt genau dort an: Gefühle spiegeln, den Inhalt mit eigenen Worten wiederholen, nachfragen. Erst wenn der Kunde sich ernst genommen fühlt, ist das Gespräch wieder auf der Sachebene möglich.\nMerke: Erst die Beziehung klären, dann die Sache – und Vorwürfe nie mit Gegenvorwürfen beantworten.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Kommunikationsmodelle in Kundengesprächen",
+    "tipp": "Deute den Kundensatz Seite für Seite und schließe aus der Antwort auf das Ohr. Dann: Wo im Sender-Empfänger-Modell hakt es, was hätte beruhigt?",
+    "schluesselbegriffe": {
+      "pflicht": [
+        [
+          "Beziehungsohr",
+          "Beziehungsebene",
+          "Beziehungsseite",
+          "Vorwurf"
+        ],
+        [
+          "Selbstoffenbarung",
+          "Stress",
+          "Frust",
+          "gestresst"
+        ],
+        [
+          "Appell",
+          "Aufforderung",
+          "sofort beheben"
+        ],
+        [
+          "aktiv zuhören",
+          "aktives Zuhören",
+          "Ich-Botschaft",
+          "spiegeln",
+          "Verständnis"
+        ]
+      ],
+      "kuer": [
+        "Sachinhalt",
+        "Decodierung",
+        "Gegenvorwurf",
+        "Rückkopplung"
+      ]
+    },
+    "wissenspunkt": {
+      "id": "M02-vier-ohren",
+      "naehe": "rand"
+    }
+  },
+  {
+    "id": "M02-760",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01"
+    },
+    "modul": "M02",
+    "thema": "Bezugskalkulation & Skonto",
+    "gebiet": "A2",
+    "typ": "rechenassistent",
+    "schwierigkeit": 3,
+    "frage": "Die Grebenauer Stahlhandel GmbH bestellt Stahlbleche zu einem Listeneinkaufspreis von {liste} EUR (netto). Der Lieferant gewährt {rabatt} % Rabatt. Bei Zahlung innerhalb der Frist werden zusätzlich {skonto} % Skonto abgezogen. Es fallen {bezug} EUR Bezugskosten (Fracht, Versicherung) an. Berechne den Bezugspreis.",
+    "schritte": [
+      {
+        "text": "Berechne den Zieleinkaufspreis (Listeneinkaufspreis − Rabatt).",
+        "einheit": "EUR",
+        "formel": "liste*(1-rabatt/100)"
+      },
+      {
+        "text": "Berechne den Bareinkaufspreis (Zieleinkaufspreis − Skonto).",
+        "einheit": "EUR",
+        "formel": "s1*(1-skonto/100)"
+      },
+      {
+        "text": "Berechne den Bezugspreis (Bareinkaufspreis + Bezugskosten).",
+        "einheit": "EUR",
+        "formel": "s2+bezug"
+      }
+    ],
+    "erklaerungKurz": "{liste} × {1-rabatt/100|2} = {s1}; × {1-skonto/100|2} = {s2|2}; + {bezug} = {s3|2} EUR.",
+    "erklaerungLang": "Bezugskalkulation: Listenpreis − Rabatt = Zieleinkaufspreis, − Skonto = Bareinkaufspreis, + Bezugskosten = Bezugspreis.\n• Zieleinkaufspreis: {liste} EUR × {1-rabatt/100|2} = {s1|2} EUR ({rabatt} % Rabatt abgezogen).\n• Bareinkaufspreis: {s1|2} EUR × {1-skonto/100|2} = {s2|2} EUR ({skonto} % Skonto abgezogen).\n• Bezugspreis: {s2|2} EUR + {bezug} EUR = {s3|2} EUR.\n• Typischer Fehler: Wer {rabatt} % und {skonto} % zu {rabatt+skonto} % zusammenzählt, erhält {liste*(1-(rabatt+skonto)/100)+bezug|2} statt {s3|2} EUR.\nMerke: Rabatt und Skonto nacheinander abziehen, Bezugskosten zum Schluss addieren.",
+    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation und Skonto",
+    "tipp": "Rechne von oben nach unten: Jeder Prozentsatz gilt für das Ergebnis des vorigen Schritts. Die Bezugskosten kommen am Schluss dazu.",
+    "variablen": {
+      "liste": {
+        "min": 8000,
+        "max": 16000,
+        "schritt": 1000
+      },
+      "rabatt": {
+        "min": 8,
+        "max": 18,
+        "schritt": 1
+      },
+      "skonto": {
+        "min": 2,
+        "max": 3,
+        "schritt": 1
+      },
+      "bezug": {
+        "min": 150,
+        "max": 350,
+        "schritt": 10
+      }
+    },
+    "wissenspunkt": {
+      "id": "M02-bezugskalkulation",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-770",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01; T1-01.02 Vor-/Nachkalkulation"
+    },
+    "modul": "M02",
+    "thema": "Bezugskalkulation & Skonto",
+    "gebiet": "A2",
+    "typ": "mc",
+    "schwierigkeit": 3,
+    "rechner": true,
+    "frage": "Ein Lieferant nennt für Material einen Listenpreis von 1.000 EUR. Zierenberger Materialhandel erhält 10 % Rabatt und nutzt 2 % Skonto; hinzu kommen 50 EUR Bezugskosten (Fracht). Wie hoch ist der Bezugspreis (Einstandspreis)?",
+    "optionen": [
+      "932 EUR: 1.000 EUR − 100 EUR Rabatt − 18 EUR Skonto + 50 EUR Bezugskosten",
+      "930 EUR: 1.000 EUR − 100 EUR Rabatt − 20 EUR Skonto + 50 EUR Bezugskosten",
+      "1.170 EUR: 1.000 EUR + 100 EUR Rabatt + 20 EUR Skonto + 50 EUR Bezugskosten",
+      "1.000 EUR: Rabatt, Skonto und Bezugskosten zählen erst in der Nachkalkulation"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Skonto wird vom bereits rabattierten Zieleinkaufspreis (900 EUR) berechnet, nicht vom vollen Listenpreis.",
+      "Rabatt und Skonto werden abgezogen, nicht addiert.",
+      "Rabatt, Skonto und Bezugskosten gehören in die Bezugskalkulation, nicht erst in die Nachkalkulation."
+    ],
+    "erklaerungKurz": "1.000 EUR − 10 % = 900 EUR; 900 EUR − 2 % = 882 EUR; + 50 EUR Bezugskosten = 932 EUR Bezugspreis.",
+    "erklaerungLang": "Rechenweg der Bezugskalkulation (Reihenfolge beachten): Listeneinkaufspreis 1.000 EUR, minus 10 % Rabatt = 900 EUR Zieleinkaufspreis; davon 2 % Skonto (18 EUR) abziehen = 882 EUR Bareinkaufspreis; plus 50 EUR Bezugskosten (Fracht/Verpackung) = 932 EUR Bezugspreis (Einstandspreis). Wichtig ist die Reihenfolge: erst Rabatt, dann Skonto – Skonto wird nie vom vollen Listenpreis gerechnet. Diese Aufgabe bereitet die spätere Soll-Ist-/Nachkalkulation vor, in der der kalkulierte Bezugspreis (Soll) mit den tatsächlichen Kosten (Ist) verglichen wird.",
+    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation (Rabatt→Skonto→Bezugskosten) als Basis der Nachkalkulation",
+    "tipp": "Rechne Stufe für Stufe selbst: Listenpreis, Rabatt, Skonto, Bezugskosten. Prüfe bei jedem Prozentsatz, auf welchen Betrag er sich bezieht.",
+    "wissenspunkt": {
+      "id": "M02-bezugskalkulation",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-771",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01; T1-01.02 Vor-/Nachkalkulation"
+    },
+    "modul": "M02",
+    "thema": "Bezugskalkulation & Skonto",
+    "gebiet": "A2",
+    "typ": "mehrfach",
+    "schwierigkeit": 3,
+    "frage": "Welche Aussagen zur Bezugskalkulation und zur Nachkalkulation (Soll-Ist-Vergleich) sind korrekt? (Mehrere Antworten richtig)",
+    "optionen": [
+      "Der kalkulierte Bezugspreis (Soll) wird später mit den tatsächlichen Beschaffungskosten (Ist) verglichen.",
+      "Eine Abweichung mit Ist < Soll bedeutet, dass die Beschaffung günstiger war als geplant.",
+      "Skonto ist ein Abzug für die Zahlung innerhalb der vereinbarten Skontofrist.",
+      "Bezugskosten wie Fracht und Verpackung erhöhen den Einstandspreis.",
+      "Der Rabatt wird prozentual auf den Preis nach Skontoabzug gerechnet.",
+      "Eine Nachkalkulation ist erst nötig, wenn der Soll-Wert überschritten wurde."
+    ],
+    "loesungIndizes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "",
+      "Die Reihenfolge ist umgekehrt: erst Rabatt (→ Zieleinkaufspreis), dann Skonto (→ Bareinkaufspreis).",
+      "Ob Soll und Ist voneinander abweichen, zeigt erst die Nachkalkulation selbst."
+    ],
+    "erklaerungKurz": "Soll-Bezugspreis wird mit Ist verglichen; Ist < Soll = günstiger als geplant; Skonto ist ein Zahlungsabzug; Bezugskosten erhöhen den Einstandspreis. Rabatt kommt vor Skonto.",
+    "erklaerungLang": "Diese Aufgabe koppelt die Bezugskalkulation mit der Nachkalkulation. Der in der Bezugskalkulation ermittelte Bezugspreis ist der Soll-Wert, der später gegen die tatsächlichen Beschaffungskosten (Ist) gestellt wird. Ist < Soll ist dabei eine günstige Abweichung, die Beschaffung war also billiger als geplant. Skonto ist ein Preisnachlass für die Zahlung innerhalb der Skontofrist. Bezugskosten wie Fracht, Verpackung und Zoll erhöhen den Einstandspreis. Falsch ist die umgekehrte Reihenfolge beim Rabatt: In der Handelskalkulation wird zuerst der Rabatt vom Listenpreis abgezogen (Zieleinkaufspreis), erst danach das Skonto (Bareinkaufspreis).",
+    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation gekoppelt mit Soll-Ist-/Nachkalkulation",
+    "tipp": "Gehe das Kalkulationsschema in Gedanken durch und überlege dann, wozu ein Betrieb Plan und Wirklichkeit vergleicht.",
+    "wissenspunkt": {
+      "id": "M02-bezugskalkulation",
+      "naehe": "rand"
+    }
+  },
+  {
     "id": "M02-900",
     "pruefungsteil": "AP1",
     "wichtigkeit": {
@@ -5717,6 +6178,676 @@
     "erklaerungLang": "Englische Meldungen bündeln oft Ursache und Folge in zwei knappen Sätzen — beide sind zu lesen.\n• \"Disk space low (< 5% free)\" nennt die Ursache: weniger als fünf Prozent freier Speicher.\n• \"Backup failed\" nennt die Folge: Der Sicherungslauf ist abgebrochen. Von dieser Nacht existiert keine Sicherung.\n• Die größere Platte beseitigt die Ursache für die Zukunft. Die entstandene Lücke schließt sie nicht.\n• Richtig ist beides: mehr Platz schaffen und dazu den Lauf nachholen und den Ausfall melden.\nMerke: Zwei Sätze, zwei Sachverhalte — wer nur den ersten behandelt, hat die Hälfte des Tickets erledigt.",
     "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
     "tipp": "Übersetze beide Sätze der Meldung getrennt. Halte dann dagegen, was der Azubi getan hat.",
+    "wissenspunkt": {
+      "id": "M02-englisch-meldungen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-901",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
+    "modul": "M02",
+    "thema": "Englische Fachtexte",
+    "gebiet": "A1",
+    "typ": "freitext",
+    "schwierigkeit": 3,
+    "frage": "In der Anleitung einer unterbrechungsfreien Stromversorgung (USV) der Burghauner Metallbau GmbH steht: \"If the battery indicator flashes red, the battery must be replaced within 30 days. The battery can be replaced while the UPS is running; connected devices remain powered by the mains. Do not dispose of used batteries with household waste. After replacing the battery, charge it for at least 8 hours before running a self-test.\" – Die Anzeige blinkt rot. Geben Sie die vier Aussagen des Textes zum Akkutausch auf Deutsch wieder.",
+    "musterloesung": "1. Der Akku muss innerhalb von 30 Tagen ausgetauscht werden.\n2. Der Tausch ist im laufenden Betrieb möglich, die angeschlossenen Geräte werden weiter aus dem Stromnetz versorgt.\n3. Der alte Akku darf nicht in den Hausmüll.\n4. Der neue Akku muss mindestens 8 Stunden laden, bevor der Selbsttest gestartet wird.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Akku innerhalb von 30 Tagen tauschen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "innerhalb 30",
+              "innerhalb dreißig",
+              "innerhalb Monat",
+              "binnen 30",
+              "binnen Monat",
+              "binnen dreißig",
+              "spätestens 30",
+              "spätestens dreißig",
+              "spätestens Monat",
+              "30 Tage Zeit",
+              "dreißig Tage Zeit",
+              "Monat Zeit",
+              "nächsten 30",
+              "maximal 30",
+              "höchstens 30",
+              "Frist 30",
+              "Frist dreißig"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Tausch im laufenden Betrieb möglich, Geräte bleiben versorgt",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "laufenden Betrieb",
+              "laufendem Betrieb",
+              "während des Betriebs",
+              "während die USV läuft",
+              "laufender USV",
+              "laufende USV",
+              "USV an ist",
+              "USV läuft",
+              "runterzufahren",
+              "hängen am Netz",
+              "ohne Abschalten",
+              "ohne auszuschalten",
+              "nicht ausschalten",
+              "nicht abschalten",
+              "nicht ausgeschaltet",
+              "bleiben an",
+              "laufen weiter",
+              "weiter mit Strom",
+              "weiter versorgt",
+              "weiterhin versorgt",
+              "bleiben versorgt",
+              "bleiben am Netz",
+              "Hot-Swap",
+              "nicht heruntergefahren",
+              "im Betrieb",
+              "eingeschalteter USV",
+              "am Stromnetz"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Alter Akku gehört nicht in den Hausmüll",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Hausmüll",
+              "Restmüll",
+              "Haushaltsmüll",
+              "normalen Müll",
+              "fachgerecht entsorgen",
+              "Sammelstelle",
+              "Sondermüll",
+              "Wertstoffhof",
+              "richtig entsorgen",
+              "kein Hausmüll"
+            ],
+            [
+              "nicht in den",
+              "nicht im",
+              "nicht in die",
+              "nicht ins",
+              "nicht mit dem",
+              "nicht über den",
+              "nicht zum",
+              "nicht normal",
+              "nicht Hausmüll",
+              "keine Entsorgung",
+              "kein Hausmüll",
+              "keinen Hausmüll",
+              "darf nicht",
+              "dürfen nicht",
+              "verboten",
+              "getrennt",
+              "fachgerecht entsorgen",
+              "Sammelstelle",
+              "Sondermüll",
+              "Wertstoffhof",
+              "richtig entsorgen"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Vor dem Selbsttest mindestens 8 Stunden laden",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "8 Stunden",
+              "acht Stunden",
+              "8 h",
+              "8h",
+              "8 Std",
+              "acht Std"
+            ],
+            [
+              "mindestens",
+              "wenigstens",
+              "Minimum",
+              "min",
+              "erst acht",
+              "erst 8",
+              "laden vor dem",
+              "volle",
+              "oder länger",
+              "oder mehr"
+            ]
+          ]
+        }
+      ]
+    },
+    "schluesselbegriffe": {
+      "pflicht": [
+        [
+          "30 Tage",
+          "Monat"
+        ],
+        [
+          "Betrieb",
+          "versorgt"
+        ],
+        [
+          "Hausmüll",
+          "entsorgen"
+        ],
+        [
+          "Stunden",
+          "laden"
+        ]
+      ],
+      "kuer": [
+        "Selbsttest",
+        "Akku",
+        "Stromnetz",
+        "mindestens"
+      ]
+    },
+    "erklaerungKurz": "Tausch binnen 30 Tagen, im laufenden Betrieb möglich, alter Akku nicht in den Hausmüll, neuer Akku mindestens 8 Stunden laden und erst danach den Selbsttest starten.",
+    "erklaerungLang": "Gefragt ist der Sinn, keine Übersetzung Wort für Wort.\n• must be replaced within 30 days: Der Tausch ist Pflicht, die Frist beträgt höchstens 30 Tage.\n• while the UPS is running: während die USV läuft. „Mains“ ist das Stromnetz, nicht die Hauptsache.\n• do not dispose of … with household waste: nicht im Hausmüll entsorgen.\n• at least 8 hours before running a self-test: erst mindestens 8 Stunden laden, dann testen.\n• Typischer Fehler: „within“ (innerhalb von) mit „after“ (nach) zu verwechseln.\nMerke: UPS heißt auf Deutsch USV, und Fristwörter wie „within“ und „at least“ gehören in die Antwort.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Gehe Satz für Satz vor. Achte auf „must“, „can“, „do not“ und „before“: Sie sagen, was Pflicht, erlaubt oder verboten ist und in welcher Folge.",
+    "wissenspunkt": {
+      "id": "M02-englisch-technik",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-902",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
+    "modul": "M02",
+    "thema": "Englische Fachtexte",
+    "gebiet": "A1",
+    "typ": "freitext",
+    "schwierigkeit": 3,
+    "frage": "Das Planungsbüro Kalbacher GmbH druckt 6.000 Seiten im Monat, immer beidseitig. Der neue Drucker soll per Netzwerkkabel angeschlossen werden. Im Datenblatt eines Modells steht: \"Print speed: up to 40 ppm. Recommended monthly page volume: 750 to 4,000 pages. Automatic duplex printing. Connectivity: USB 2.0, Gigabit Ethernet; wireless module sold separately.\" – Prüfen Sie die drei Anforderungen anhand des Datenblatts und entscheiden Sie, ob das Modell geeignet ist.",
+    "musterloesung": "Beidseitiger Druck: erfüllt, das Gerät druckt automatisch beidseitig. Netzwerkkabel: erfüllt, Gigabit Ethernet ist eingebaut. Druckmenge: nicht erfüllt, empfohlen sind höchstens 4.000 Seiten im Monat, gebraucht werden 6.000. Das Modell ist daher nicht geeignet.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Beidseitiger Druck ist erfüllt (automatic duplex printing)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Duplex",
+              "Duplexdruck",
+              "beidseitig",
+              "beidseitiger Druck",
+              "beidseitiges Drucken",
+              "doppelseitig",
+              "Vorder- und Rückseite",
+              "automatisch beide Seiten"
+            ],
+            [
+              "erfüllt",
+              "ja",
+              "passt",
+              "vorhanden",
+              "möglich",
+              "eingebaut",
+              "gegeben",
+              "kann",
+              "hat",
+              "geht",
+              "gehen",
+              "unterstützt",
+              "dabei",
+              "okay",
+              "in Ordnung",
+              "besitzt",
+              "bietet",
+              "integriert",
+              "abgedeckt",
+              "beherrscht",
+              "drucken kann",
+              "anschließbar",
+              "ok",
+              "o k",
+              "check",
+              "klar",
+              "erledigt",
+              "nutzbar",
+              "ist da",
+              "an Bord",
+              "kommt",
+              "läuft",
+              "Port",
+              "von selbst"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Anschluss per Netzwerkkabel ist erfüllt (Gigabit Ethernet)",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Ethernet",
+              "Netzwerkkabel",
+              "LAN",
+              "Netzwerkanschluss",
+              "LAN-Kabel",
+              "Netzwerkkarte",
+              "per Kabel",
+              "ins Netzwerk"
+            ],
+            [
+              "erfüllt",
+              "ja",
+              "passt",
+              "vorhanden",
+              "möglich",
+              "eingebaut",
+              "gegeben",
+              "kann",
+              "hat",
+              "geht",
+              "gehen",
+              "unterstützt",
+              "dabei",
+              "okay",
+              "in Ordnung",
+              "besitzt",
+              "bietet",
+              "integriert",
+              "abgedeckt",
+              "beherrscht",
+              "drucken kann",
+              "anschließbar",
+              "ok",
+              "o k",
+              "check",
+              "klar",
+              "erledigt",
+              "nutzbar",
+              "ist da",
+              "an Bord",
+              "kommt",
+              "läuft",
+              "Port",
+              "von selbst"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Druckmenge ist nicht erfüllt: empfohlen sind höchstens 4.000 Seiten im Monat",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "2.000 zu viel",
+              "2000 zu viel",
+              "Druckvolumen zu gering",
+              "Druckmenge zu hoch",
+              "reicht nicht",
+              "nur bis",
+              "zu viele Seiten",
+              "höchstens 4.000",
+              "höchstens 4000",
+              "maximal 4.000",
+              "maximal 4000",
+              "überschritten",
+              "übersteigt",
+              "überschreiten",
+              "überschreitet",
+              "nicht ausgelegt",
+              "mehr als empfohlen",
+              "zu niedrig",
+              "überlastet",
+              "zu wenig",
+              "liegt über",
+              "zu viel",
+              "zu viele",
+              "zu hoch",
+              "zu groß",
+              "nur 4000",
+              "nur für 4000",
+              "4000 statt 6000",
+              "über dem Maximum",
+              "schafft er nicht",
+              "nicht ausreichend",
+              "zu klein",
+              "über den empfohlenen",
+              "mehr als die empfohlenen",
+              "höher als empfohlen"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Entscheidung: Das Modell ist nicht geeignet",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "nicht geeignet",
+              "ungeeignet",
+              "nicht passend",
+              "passt nicht",
+              "nicht kaufen",
+              "nicht nehmen",
+              "nicht empfehlen",
+              "nicht zu empfehlen",
+              "anderes Modell",
+              "größeres Modell",
+              "anderer Drucker",
+              "anderen Drucker",
+              "kommt nicht in Frage",
+              "nicht in Betracht",
+              "eignet sich nicht",
+              "nicht das Richtige",
+              "nicht dieses Modell",
+              "nicht wählen",
+              "nicht infrage",
+              "sollte nicht gekauft werden",
+              "scheidet aus"
+            ]
+          ]
+        }
+      ]
+    },
+    "schluesselbegriffe": {
+      "pflicht": [
+        [
+          "Duplex",
+          "beidseitig"
+        ],
+        [
+          "Ethernet",
+          "Netzwerkkabel",
+          "LAN"
+        ],
+        [
+          "4.000",
+          "Druckmenge"
+        ],
+        [
+          "nicht geeignet",
+          "ungeeignet"
+        ]
+      ],
+      "kuer": [
+        "Datenblatt",
+        "empfohlen",
+        "Seiten",
+        "Monat"
+      ]
+    },
+    "erklaerungKurz": "Duplexdruck und Gigabit Ethernet passen, die empfohlene Druckmenge von höchstens 4.000 Seiten im Monat reicht für 6.000 Seiten nicht. Das Modell ist nicht geeignet.",
+    "erklaerungLang": "Jede Anforderung wird einzeln gegen das Datenblatt gehalten.\n• automatic duplex printing: automatischer beidseitiger Druck, Anforderung erfüllt.\n• Gigabit Ethernet: Anschluss für das Netzwerkkabel, Anforderung erfüllt. Das WLAN-Modul („sold separately“ = gesondert zu kaufen) wird nicht gebraucht.\n• recommended monthly page volume: empfohlene Druckmenge im Monat. 6.000 Seiten liegen um 2.000 über der Obergrenze, das Gerät würde dauerhaft überlastet.\n• 40 ppm (pages per minute) ist die Geschwindigkeit und sagt nichts über die Monatsmenge.\n• Typischer Fehler: „4,000“ als 4,0 zu lesen. Im Englischen trennt das Komma die Tausender.\nMerke: Schon eine nicht erfüllte Mussanforderung macht das Gerät ungeeignet.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Lege eine Liste mit drei Zeilen an: Anforderung, Wert im Datenblatt, Urteil. Vergleiche bei Zahlen die obere Grenze.",
+    "wissenspunkt": {
+      "id": "M02-englisch-technik",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-903",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
+    "modul": "M02",
+    "thema": "Englische Fachtexte",
+    "gebiet": "A1",
+    "typ": "mc",
+    "schwierigkeit": 3,
+    "frage": "Ein Fertigungsrechner der Hosenfelder Verpackungen GmbH hat einen x86-Prozessor, ein 64-Bit-Betriebssystem, 8 GB RAM und 25 GB freien Speicherplatz. Er steht normalerweise ohne Internetzugang. Im Handbuch einer Software steht: \"Minimum requirements: 64-bit operating system, 8 GB RAM, 20 GB of free disk space. Recommended: 16 GB RAM. ARM-based processors are not supported. An internet connection is required for activation only.\" – Welche Beurteilung stimmt?",
+    "optionen": [
+      "Die Software läuft dort; Internet wird nur für die Aktivierung gebraucht.",
+      "Die Software läuft dort nicht, weil mindestens 16 GB RAM verlangt werden.",
+      "Die Software läuft dort nicht, weil sie ständig eine Internetverbindung benötigt.",
+      "Die Software läuft dort, auch die Aktivierung gelingt ganz ohne Internet."
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "16 GB sind nur empfohlen („recommended“). Verlangt werden 8 GB („minimum requirements“), und die sind vorhanden.",
+      "„for activation only“ heißt: nur für die Aktivierung. Danach läuft die Software ohne Verbindung.",
+      "„is required for activation“ heißt: Für die Aktivierung ist eine Verbindung nötig. Der Rechner muss dafür einmal ans Netz."
+    ],
+    "erklaerungKurz": "Alle Mindestwerte sind erfüllt: 64 Bit, 8 GB RAM und 25 GB frei bei verlangten 20 GB. Internet braucht der Rechner nur für die Aktivierung.",
+    "erklaerungLang": "Bei Systemvoraussetzungen zählt, ob ein Wert Pflicht oder Empfehlung ist.\n• minimum requirements: Mindestanforderungen. Fehlt eine davon, wird der Betrieb nicht zugesichert.\n• recommended: empfohlen. Mit 8 GB läuft die Software, mit 16 GB flüssiger.\n• not supported: nicht unterstützt. Das betrifft ARM-Prozessoren, hier steckt ein x86-Prozessor im Gerät.\n• required for activation only: nur zur Aktivierung nötig. Vor Ort muss also einmal ein Internetzugang eingeplant werden.\nMerke: „Minimum“ und „required“ sind Pflicht, „recommended“ ist ein Rat.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Unterscheide „minimum“ und „recommended“ und lies das Wort „only“ genau: Worauf bezieht es sich?",
+    "wissenspunkt": {
+      "id": "M02-englisch-technik",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-904",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
+    "modul": "M02",
+    "thema": "Englische Fachtexte",
+    "gebiet": "A1",
+    "typ": "mc",
+    "schwierigkeit": 3,
+    "frage": "Die Eiterfelder Werbetechnik GmbH hat ein Software-Abo, dessen Laufzeit am 31. Dezember endet. Im Vertrag steht: \"The subscription renews automatically for another 12 months unless cancelled in writing at least three months before the end of the current term.\" Das Abo soll nicht verlängert werden. Was ist zu tun?",
+    "optionen": [
+      "Bis zum 30. September schriftlich kündigen",
+      "Bis zum 31. Dezember schriftlich kündigen",
+      "Bis zum 30. September telefonisch kündigen",
+      "Nichts, das Abo endet am 31. Dezember von selbst"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "„at least three months before the end“ heißt mindestens drei Monate vor dem Ende. Am 31. Dezember hat sich das Abo bereits verlängert.",
+      "Der Termin stimmt, aber „in writing“ verlangt die Schriftform. Ein Anruf genügt nicht.",
+      "„renews automatically“ heißt: Ohne Kündigung verlängert sich das Abo von selbst um 12 Monate."
+    ],
+    "erklaerungKurz": "Das Abo verlängert sich automatisch, wenn es nicht mindestens drei Monate vor Laufzeitende schriftlich gekündigt wird. Drei Monate vor dem 31. Dezember ist der 30. September.",
+    "erklaerungLang": "Der Satz enthält eine Regel und eine Ausnahme.\n• renews automatically for another 12 months: verlängert sich von selbst um weitere 12 Monate.\n• unless cancelled: es sei denn, es wird gekündigt.\n• in writing: schriftlich.\n• at least three months before the end of the current term: mindestens drei Monate vor dem Ende der laufenden Laufzeit, hier also spätestens am 30. September.\nMerke: „unless“ leitet die Ausnahme ein. Wer es überliest, versteht das Gegenteil.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Übersetze „unless“ mit „es sei denn“. Suche dann zwei Bedingungen: In welcher Form und bis wann muss etwas geschehen?",
+    "wissenspunkt": {
+      "id": "M02-englisch-geschaeft",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-905",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
+    "modul": "M02",
+    "thema": "Englische Fachtexte",
+    "gebiet": "A1",
+    "typ": "dropdown",
+    "schwierigkeit": 2,
+    "frage": "In der englischen IT-Richtlinie der Neuhofer Medizintechnik GmbH steht: \"Employees must not share their passwords. Employees should lock their screen when leaving the desk. A restart after the update is not required.\" – Laut Richtlinie gilt: Passwörter weiterzugeben ist ___. Den Bildschirm beim Verlassen des Platzes zu sperren ist ___. Ein Neustart nach dem Update ist ___.",
+    "luecken": [
+      {
+        "optionen": [
+          "verboten",
+          "nicht nötig",
+          "freigestellt",
+          "empfohlen"
+        ],
+        "loesung": 0
+      },
+      {
+        "optionen": [
+          "empfohlen",
+          "verboten",
+          "nicht nötig",
+          "unerwünscht"
+        ],
+        "loesung": 0
+      },
+      {
+        "optionen": [
+          "nicht nötig",
+          "verboten",
+          "empfohlen",
+          "zwingend"
+        ],
+        "loesung": 0
+      }
+    ],
+    "erklaerungKurz": "must not = darf nicht (verboten), should = soll (empfohlen), not required = nicht erforderlich (nicht nötig).",
+    "erklaerungLang": "Kleine Wörter entscheiden, ob etwas Pflicht, Rat oder verboten ist.\n• must: muss, also Pflicht.\n• must not: darf nicht, also verboten.\n• should: sollte, also empfohlen.\n• may: darf, also erlaubt.\n• not required: nicht erforderlich. Man darf es trotzdem tun.\n• Typischer Fehler: „must not“ mit „muss nicht“ zu übersetzen. Dann wird aus dem Verbot eine freie Wahl.\nMerke: „must not“ verbietet, „not required“ stellt frei.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "wissenspunkt": {
+      "id": "M02-englisch-technik",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-906",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
+    "modul": "M02",
+    "thema": "Englische Fachtexte",
+    "gebiet": "A1",
+    "typ": "reihenfolge",
+    "schwierigkeit": 3,
+    "frage": "Eine Netzwerkkarte wird nach dieser Anleitung eingebaut: \"Insert the card into a free PCIe slot after removing the slot cover inside the case. Before opening the case, shut down the computer and unplug the power cord. Do not reconnect the power cord until the case has been closed. Once the computer has started, install the driver.\" Bringen Sie die Arbeitsschritte in die Reihenfolge, die der Text verlangt.",
+    "schritte": [
+      "Computer herunterfahren und Netzkabel abziehen",
+      "Gehäuse öffnen",
+      "Blende am Steckplatz entfernen",
+      "Karte in den freien PCIe-Steckplatz stecken",
+      "Gehäuse schließen",
+      "Netzkabel wieder anschließen",
+      "Computer starten",
+      "Treiber installieren"
+    ],
+    "erklaerungKurz": "Die Sätze stehen nicht in der Reihenfolge der Arbeit. Maßgeblich sind die Signalwörter after, before, not until und once.",
+    "erklaerungLang": "Jedes Signalwort legt fest, was zuerst kommt.\n• before opening the case: Vor dem Öffnen herunterfahren und das Netzkabel abziehen.\n• after removing the slot cover: Erst die Blende entfernen, dann die Karte einstecken.\n• do not … until the case has been closed: Das Netzkabel kommt erst wieder dran, wenn das Gehäuse geschlossen ist.\n• once the computer has started: Sobald der Computer gestartet ist, folgt der Treiber.\n• Typischer Fehler: die Schritte in der Reihenfolge der Sätze abzuarbeiten. Dann wird am offenen Gerät unter Spannung gearbeitet.\nMerke: Erst alle Sätze lesen, dann beginnen.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Der Text erzählt nicht der Reihe nach. Suche „after“, „before“, „not until“ und „once“ und ordne danach, was zuerst kommt.",
+    "wissenspunkt": {
+      "id": "M02-englisch-technik",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-907",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
+    "modul": "M02",
+    "thema": "Englische Fachtexte",
+    "gebiet": "A1",
+    "typ": "zuordnung",
+    "schwierigkeit": 2,
+    "frage": "Manche englischen Wörter ähneln deutschen, bedeuten aber etwas anderes. Ordnen Sie jedem Satz aus einer IT-Dokumentation die richtige Bedeutung des Wortes in Großbuchstaben zu.",
+    "paare": [
+      [
+        "The ACTUAL temperature is 71 °C.",
+        "tatsächlich, wirklich gemessen"
+      ],
+      [
+        "The service will EVENTUALLY stop.",
+        "schließlich, nach einiger Zeit"
+      ],
+      [
+        "The database holds two BILLION records.",
+        "Milliarden"
+      ],
+      [
+        "Encrypt all SENSITIVE data.",
+        "vertraulich, schutzbedürftig"
+      ],
+      [
+        "The BRAND of the monitor is on the label.",
+        "Marke, Hersteller"
+      ]
+    ],
+    "extra": [
+      "möglicherweise, unter Umständen",
+      "Billionen",
+      "Feuer, Schadensfall"
+    ],
+    "erklaerungKurz": "actual = tatsächlich, eventually = schließlich, billion = Milliarde, sensitive = vertraulich, brand = Marke.",
+    "erklaerungLang": "Solche Wörter heißen falsche Freunde, weil die Ähnlichkeit in die Irre führt.\n• actual: tatsächlich. „Aktuell“ heißt „current“.\n• eventually: schließlich. „Eventuell“ heißt „possibly“. Der Dienst wird also sicher anhalten, nur nicht sofort.\n• billion: Milliarde (1.000.000.000). Die deutsche Billion heißt „trillion“.\n• sensitive: vertraulich, schutzbedürftig. „Sensible“ heißt dagegen „vernünftig“.\n• brand: Marke. Ein Brand ist „fire“.\nMerke: Ergibt ein Satz mit der ähnlichen Bedeutung wenig Sinn, das Wort nachschlagen.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "wissenspunkt": {
+      "id": "M02-englisch-technik",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-908",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
+    "modul": "M02",
+    "thema": "Englische Fachtexte",
+    "gebiet": "A1",
+    "typ": "szenario2",
+    "schwierigkeit": 2,
+    "frage": "Eine Mitarbeiterin der Flieden Logistik GmbH ruft die Anmeldeseite eines Lieferantenportals auf. Der Browser zeigt: \"The security certificate of this website has expired. Attackers might be trying to steal your information. Do not enter any passwords. Contact the website owner.\"",
+    "schritt1": {
+      "frage": "Was sagt die Meldung aus?",
+      "optionen": [
+        "Die Gültigkeit des Sicherheitszertifikats der Website ist abgelaufen",
+        "Das Kennwort der Mitarbeiterin ist abgelaufen und muss jetzt geändert werden",
+        "Angreifer haben nachweislich bereits Daten der Mitarbeiterin gestohlen"
+      ],
+      "loesungIndex": 0
+    },
+    "schritt2": {
+      "frage": "Wie verhält sich die Mitarbeiterin laut Meldung richtig?",
+      "optionen": [
+        "Keine Zugangsdaten eingeben und den Betreiber der Website informieren",
+        "Die Warnung übergehen und sich wie gewohnt anmelden, weil das Portal bekannt ist",
+        "Das eigene Kennwort sofort auf der angezeigten Seite ändern"
+      ],
+      "loesungIndex": 0
+    },
+    "feedback1": [
+      "Richtig: „has expired“ heißt „ist abgelaufen“, gemeint ist das Zertifikat („certificate“) der Website.",
+      "Abgelaufen ist das Zertifikat der Website („security certificate“), nicht das Kennwort.",
+      "„might be trying“ beschreibt eine Möglichkeit, keinen festgestellten Diebstahl."
+    ],
+    "erklaerungKurz": "Das Zertifikat der Website ist abgelaufen. Bis der Betreiber es erneuert hat, werden dort keine Kennwörter eingegeben.",
+    "erklaerungLang": "Die Meldung nennt Ursache, Gefahr und Verhalten.\n• certificate has expired: Das Zertifikat ist abgelaufen. Der Browser kann nicht mehr bestätigen, dass die Website echt ist.\n• might be trying: versuchen möglicherweise. Es ist eine Warnung, kein Nachweis.\n• do not enter any passwords: keine Kennwörter eingeben, auch nicht zum Ändern.\n• contact the website owner: den Betreiber der Website informieren. Nur er kann das Zertifikat erneuern.\nMerke: „expired“ heißt abgelaufen. Entscheidend ist, was abgelaufen ist: Zertifikat, Kennwort oder Lizenz.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
     "wissenspunkt": {
       "id": "M02-englisch-meldungen",
       "naehe": "kern"
@@ -5812,6 +6943,9 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z4s4": "z1s4 + z2s4 + z3s4"
+    },
     "erklaerungKurz": "Teilnutzwert = Punkte × Gewichtung: 8×0,30=2,4; 7×0,50=3,5; 6×0,20=1,2. Gesamtnutzwert = 2,4+3,5+1,2 = 7,1.",
     "erklaerungLang": "In der Nutzwertanalyse wird jedes Kriterium mit seiner Gewichtung multipliziert.\n• Preis: 8 × 0,30 = 2,4.\n• Leistung: 7 × 0,50 = 3,5.\n• Service: 6 × 0,20 = 1,2.\n• Gesamtnutzwert = Summe der Teilnutzwerte = 7,1.\n• Typischer Fehler: Wer die Punkte ohne Gewichtung addiert, erhält 21 statt 7,1.\nMerke: Die Gewichtungen ergeben in Summe 1,00 (100 %); die höchste Gesamtsumme gewinnt.",
     "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse",
@@ -5915,6 +7049,12 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z3s2": "z1s2 - z2s2",
+      "z4s2": "z3s2 * 0.02",
+      "z5s2": "z3s2 - z4s2",
+      "z7s2": "z5s2 + z6s2"
+    },
     "erklaerungKurz": "Rabatt = 15 % von 2.000 = 300 → Ziel 1.700. Skonto = 2 % von 1.700 = 34 → bar 1.666. + Bezugskosten 84 = Bezugspreis 1.750.",
     "erklaerungLang": "Die Bezugskalkulation führt vom Listeneinkaufspreis zum Bezugspreis.\n• Lieferrabatt: 2.000 × 15 % = 300 → Zieleinkaufspreis 1.700.\n• Skonto vom Zieleinkaufspreis: 1.700 × 2 % = 34 → Bareinkaufspreis 1.666.\n• Bezugskosten (Fracht, Verpackung): 1.666 + 84 = 1.750 EUR.\n• Typischer Fehler: Wer das Skonto vom Listenpreis rechnet, zieht 40 EUR statt 34 EUR ab und erhält 1.744 statt 1.750 EUR.\nMerke: Rabatt und Skonto immer nacheinander vom jeweils reduzierten Wert abziehen.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation (Rabatt, Skonto, Bezugskosten)",
@@ -5983,6 +7123,9 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z4s2": "z1s2 - z3s2"
+    },
     "erklaerungKurz": "Skonto = 3 % von 5.000 = 150. Zahlbetrag = 5.000 − 150 = 4.850 EUR.",
     "erklaerungLang": "Skonto ist ein Preisnachlass für schnelle Zahlung.\n• Skontobetrag = Rechnungsbetrag × Skontosatz = 5.000 × 3 % = 150 EUR.\n• Zahlbetrag = Rechnungsbetrag − Skontobetrag = 5.000 − 150 = 4.850 EUR.\n• Typischer Fehler: Wer 3 % als 0,3 statt 0,03 rechnet, erhält 1.500 statt 150 EUR Skonto.\nMerke: Skonto lohnt sich fast immer – der auf das Jahr hochgerechnete Zinsvorteil ist sehr hoch.",
     "verweis": "Modul 02, Abschnitt 2.1 – Skontobetrag und Zahlbetrag",
@@ -6082,6 +7225,9 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z4s4": "z1s4 + z2s4 + z3s4"
+    },
     "erklaerungKurz": "8×0,40=3,2; 6×0,35=2,1; 9×0,25=2,25; Gesamtnutzwert = 7,55.",
     "erklaerungLang": "Gewichteter Wert = Bewertung × Gewichtung.\n• Bedienbarkeit: 8 × 0,40 = 3,2.\n• Funktionsumfang: 6 × 0,35 = 2,1.\n• Wartbarkeit: 9 × 0,25 = 2,25.\n• Gesamtnutzwert = 3,2 + 2,1 + 2,25 = 7,55.\n• Typischer Fehler: Wer die Bewertungen ohne Gewichtung addiert, erhält 23 statt 7,55.\nMerke: Die Gewichtungen ergeben 1,00 (100 %); das Werkzeug mit dem höchsten Gesamtnutzwert gewinnt.",
     "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse (Werkzeugauswahl)",
@@ -6160,12 +7306,63 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z5s2": "z3s2 * 1.2"
+    },
     "erklaerungKurz": "Bezugspreis/Stück = 1.750 ÷ 250 = 7,00. + 20 % Aufschlag: 7,00 × 1,20 = 8,40 EUR.",
     "erklaerungLang": "Vom Bezugspreis zum Verkaufspreis je Stück.\n• Bezugspreis je Stück = Gesamt-Bezugspreis ÷ Bestellmenge = 1.750 ÷ 250 = 7,00 EUR.\n• Verkaufspreis mit Gewinn-/Handlungskostenaufschlag: 7,00 × (1 + 20 %) = 7,00 × 1,20 = 8,40 EUR netto.\n• Typischer Fehler: Wer 7,00 durch 0,80 teilt, rechnet 20 % vom Verkaufspreis und erhält 8,75 statt 8,40 EUR.\nMerke: Auf den Nettopreis kommt im Verkauf noch die Umsatzsteuer.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugspreis je Stück und Verkaufspreis",
     "tipp": "Stückpreis = Gesamtpreis geteilt durch Menge. Der Aufschlag rechnet sich vom Bezugspreis je Stück, nicht vom Gesamtpreis.",
     "wissenspunkt": {
       "id": "M02-verkaufspreis",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-926",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01; T1-03.04 Angebotsvergleich"
+    },
+    "modul": "M02",
+    "thema": "Bezugskalkulation & Skonto",
+    "gebiet": "A2",
+    "typ": "szenario2",
+    "schwierigkeit": 3,
+    "rechner": true,
+    "frage": "Die Borkener Bürotechnik GmbH holt für neue Switches zwei Angebote ein. Angebot A: Listenpreis 4.000,00 EUR netto, 10 % Rabatt, 2 % Skonto, Frachtkosten 120,00 EUR. Angebot B: Listenpreis 3.900,00 EUR netto, 5 % Rabatt, 3 % Skonto, Frachtkosten 80,00 EUR. Skonto wird in beiden Fällen genutzt.",
+    "erklaerungKurz": "Verglichen wird der Bezugspreis: Listenpreis minus Rabatt = Zieleinkaufspreis, minus Skonto = Bareinkaufspreis, plus Bezugskosten = Bezugspreis. Angebot A liegt mit 3.648,00 EUR um 25,85 EUR unter Angebot B (3.673,85 EUR).",
+    "erklaerungLang": "Angebot A: 4.000,00 EUR - 10 % = 3.600,00 EUR Zieleinkaufspreis; - 2 % Skonto (72,00 EUR) = 3.528,00 EUR Bareinkaufspreis; + 120,00 EUR Fracht = 3.648,00 EUR Bezugspreis. Angebot B: 3.900,00 EUR - 5 % = 3.705,00 EUR; - 3 % Skonto (111,15 EUR) = 3.593,85 EUR; + 80,00 EUR Fracht = 3.673,85 EUR Bezugspreis. Angebot A ist also um 25,85 EUR günstiger, obwohl sein Listenpreis höher, sein Skontosatz niedriger und seine Fracht höher ist – der doppelt so hohe Rabatt (10 % statt 5 %) gleicht das mehr als aus. Wichtig: Skonto wird immer vom bereits um den Rabatt verminderten Betrag berechnet, Bezugskosten werden erst danach addiert; auf sie gibt es hier kein Skonto.",
+    "verweis": "Modul 02, Abschnitt 2.1 – Angebotsvergleich über den Einstandspreis",
+    "tipp": "Überlege, welche Stufe der Bezugskalkulation einen fairen Vergleich erlaubt. Rechne dann beide Angebote mit demselben Schema durch.",
+    "schritt1": {
+      "frage": "Welche Größe ist für den Angebotsvergleich maßgeblich?",
+      "optionen": [
+        "Der Bezugspreis, also Listenpreis abzüglich Rabatt und Skonto zuzüglich der Bezugskosten",
+        "Der Listenpreis, weil er die Preisstellung des Lieferanten unverfälscht wiedergibt",
+        "Der Zieleinkaufspreis, also der Listenpreis nach Rabatt – Skonto und Fracht bleiben außen vor"
+      ],
+      "loesungIndex": 0
+    },
+    "schritt2": {
+      "frage": "Welches Angebot ist danach günstiger?",
+      "optionen": [
+        "Angebot A mit einem Bezugspreis von 3.648,00 EUR",
+        "Angebot B mit einem Bezugspreis von 3.673,85 EUR",
+        "Angebot B mit einem Bezugspreis von 3.593,85 EUR",
+        "Angebot A mit einem Bezugspreis von 3.528,00 EUR"
+      ],
+      "loesungIndex": 0
+    },
+    "feedback1": [
+      "Richtig: Erst der Bezugspreis macht Angebote mit unterschiedlichen Rabatten, Skonti und Frachtkosten vergleichbar.",
+      "Der Listenpreis sagt nichts über die tatsächliche Belastung aus – hier hat sogar das Angebot mit dem höheren Listenpreis den niedrigeren Bezugspreis.",
+      "Nach dem Rabatt aufzuhören verzerrt den Vergleich: Skontosätze und Frachtkosten unterscheiden sich zwischen den Angeboten deutlich."
+    ],
+    "wissenspunkt": {
+      "id": "M02-bezugskalkulation",
       "naehe": "kern"
     }
   },
@@ -6264,6 +7461,12 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z3s2": "z1s2 - z2s2",
+      "z4s2": "z3s2 * 0.02",
+      "z5s2": "z3s2 - z4s2",
+      "z7s2": "z5s2 + z6s2"
+    },
     "erklaerungKurz": "Vom Listeneinkaufspreis werden Rabatt und Skonto nacheinander abgezogen; anschließend werden die Bezugskosten addiert, um den Bezugspreis zu erhalten.",
     "erklaerungLang": "Bezugspreis in drei Stufen.\n• Rabatt: 5.000,00 × 20 % = 1.000,00 → Zieleinkaufspreis = 5.000,00 − 1.000,00 = 4.000,00 EUR.\n• Skonto: 4.000,00 × 2 % = 80,00 → Bareinkaufspreis = 4.000,00 − 80,00 = 3.920,00 EUR.\n• Bezugspreis = Bareinkaufspreis + Bezugskosten = 3.920,00 + 120,00 = 4.040,00 EUR.\n• Typischer Fehler: Wer das Skonto vom Listenpreis rechnet, zieht 100 statt 80 EUR ab und erhält 4.020 statt 4.040 EUR.\nMerke: Rabatt, dann Skonto, dann Bezugskosten – in dieser Reihenfolge.",
     "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation",
@@ -6348,6 +7551,11 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z3s2": "z1s2 + z2s2",
+      "z4s2": "z3s2 * 0.19",
+      "z5s2": "z3s2 + z4s2"
+    },
     "erklaerungKurz": "Auf den Bezugspreis wird zunächst der Gewinnzuschlag aufgeschlagen; auf den so entstandenen Nettoverkaufspreis wird abschließend die Umsatzsteuer aufgeschlagen.",
     "erklaerungLang": "Vom Nettoverkaufspreis zum Bruttopreis.\n• Gewinnzuschlag = 4.000,00 × 25 % = 1.000,00 → Nettoverkaufspreis = 4.000,00 + 1.000,00 = 5.000,00 EUR.\n• Umsatzsteuer = 5.000,00 × 19 % = 950,00 → Bruttoverkaufspreis = 5.000,00 + 950,00 = 5.950,00 EUR.\n• Typischer Fehler: Wer 25 % und 19 % zu 44 % zusammenzählt, erhält 5.760 statt 5.950 EUR.\nMerke: Erst den Gewinn aufschlagen (netto), dann 19 % USt für den Bruttopreis.",
     "verweis": "Modul 02, Abschnitt 2.1 – Verkaufspreiskalkulation: Gewinnzuschlag und Umsatzsteuer",
@@ -6467,6 +7675,9 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z5s4": "z1s4 + z2s4 + z3s4 + z4s4"
+    },
     "erklaerungKurz": "Jedes Kriterium wird mit Gewicht × Punkte bewertet; die gewichteten Punkte und die Gewichte werden anschließend summiert.",
     "erklaerungLang": "Gewichtete Punkte je Kriterium (Gewicht × Punkte):\n• Anschaffungskosten: 3 × 4 = 12.\n• Leistung: 4 × 3 = 12.\n• Wartungsfreundlichkeit: 2 × 5 = 10.\n• Energieeffizienz: 1 × 4 = 4.\n• Summe Gewichte = 3 + 4 + 2 + 1 = 10; Summe gewichtete Punkte = 12 + 12 + 10 + 4 = 38.\n• Typischer Fehler: Wer nur die Punkte addiert, erhält 16 statt 38. Die Gewichte fehlen dann.\nMerke: Erst je Kriterium multiplizieren, dann alles aufsummieren.",
     "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse",
@@ -6589,12 +7800,1010 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z5s4": "z1s4 + z2s4 + z3s4 + z4s4"
+    },
     "erklaerungKurz": "Jeder Punktwert wird mit der zugehörigen Gewichtung (als Dezimalzahl) multipliziert; die Summe der gewichteten Werte ergibt den Gesamtnutzwert.",
     "erklaerungLang": "Gewichteter Wert = Gewichtung × Punkte.\n• Benutzerfreundlichkeit: 0,30 × 8 = 2,40.\n• Kosten: 0,25 × 6 = 1,50.\n• Support: 0,20 × 9 = 1,80.\n• Funktionsumfang: 0,25 × 7 = 1,75.\n• Summe = 2,40 + 1,50 + 1,80 + 1,75 = 7,45.\n• Typischer Fehler: Wer die Punkte ohne Gewichtung addiert, erhält 30 statt 7,45.\nMerke: Die Summe der gewichteten Werte ist der Gesamtnutzwert.",
     "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse",
     "tipp": "Wandle den Prozentwert in eine Dezimalzahl um und multipliziere ihn mit den Punkten. Die Summe entsteht aus der letzten Spalte.",
     "wissenspunkt": {
       "id": "M02-nutzwert-rechnen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-950",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
+    "modul": "M02",
+    "thema": "Englische Fachtexte",
+    "gebiet": "A1",
+    "typ": "mc",
+    "schwierigkeit": 2,
+    "frage": "Die Lahntaler Lagertechnik GmbH erhält folgende E-Mail von ihrem Lieferanten: \"Due to supply chain disruptions, the delivery of your steel components order #4521 is delayed by two weeks. We apologize for the inconvenience and will notify you immediately once the shipment leaves our facility. Thank you for your patience.\" – Wann werden die Stahlkomponenten voraussichtlich ankommen?",
+    "optionen": [
+      "Zwei Wochen später als ursprünglich geplant",
+      "Sofort, sobald die Ware die Fabrik verlassen hat",
+      "Innerhalb von 48 Stunden nach der Versandmeldung",
+      "Erst nach Bestätigung durch die Lahntaler GmbH"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "„immediately“ bezieht sich auf die Benachrichtigung über den Versand, nicht auf die Ankunft – die liegt laut Text zwei Wochen später.",
+      "Von 48 Stunden ist im Text keine Rede; genannt ist eine Verzögerung um zwei Wochen („delayed by two weeks“).",
+      "Nichts im Text deutet auf eine Bestätigungspflicht hin."
+    ],
+    "erklaerungKurz": "\"delayed by two weeks\" bedeutet, dass die Lieferung zwei Wochen später ankommt als geplant.",
+    "erklaerungLang": "Verzögerungsangaben (\"delayed by X\") sind zentrale Informationen in Lieferantenkommunikation. \"Immediately\" in diesem Kontext bezieht sich auf die Benachrichtigung des Versands, nicht auf die Ankunft. Englische Geschäftskommunikation erfordert präzises Verständnis von Zeitangaben.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "wissenspunkt": {
+      "id": "M02-englisch-geschaeft",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-951",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
+    "modul": "M02",
+    "thema": "Englische Fachtexte",
+    "gebiet": "A1",
+    "typ": "mehrfach",
+    "schwierigkeit": 3,
+    "frage": "Cölber Cloudbetreuung GmbH erhält diese Ankündigung: \"Scheduled Maintenance Window: Our ERP system will be unavailable on Saturday, July 20, 10:00 PM to 2:00 AM Sunday for critical database updates. Customers will not be able to place orders during this period. We recommend completing all orders by 9:00 PM Saturday. System backups are performed every Friday automatically.\" – Welche Aussagen sind korrekt? (Mehrfachauswahl)",
+    "optionen": [
+      "Das ERP-System ist am Samstag ab 22:00 Uhr nicht erreichbar.",
+      "Es wird empfohlen, alle Bestellungen bis Samstag 21:00 Uhr abzuschließen.",
+      "Backup-Prozesse laufen automatisch jeden Freitag.",
+      "Nach 21:00 Uhr am Samstag nimmt das System keine Bestellungen mehr an.",
+      "Die Wartung findet am Sonntagvormittag statt."
+    ],
+    "loesungIndizes": [
+      0,
+      1,
+      2
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "21:00 Uhr ist nur eine Empfehlung („We recommend“). Gesperrt ist das System erst ab 22:00 Uhr.",
+      "Die Wartung läuft von Samstag 22:00 Uhr bis Sonntag 2:00 Uhr nachts (\"10:00 PM to 2:00 AM\"), nicht am Sonntagvormittag."
+    ],
+    "erklaerungKurz": "Das System ist ab Samstag 22:00 Uhr nicht erreichbar (\"unavailable... 10:00 PM\"), empfohlen wird Bestellabschluss bis 21:00 Uhr (\"by 9:00 PM\"), Backups laufen automatisch jeden Freitag.",
+    "erklaerungLang": "Wartungsfenster-Ankündigungen verlangen genaues Lesen der Uhrzeiten. \"10:00 PM\" ist 22:00 Uhr, \"2:00 AM\" ist 2:00 Uhr nachts – das Fenster dauert also genau vier Stunden und reicht über Mitternacht in den Sonntag hinein. Davon zu trennen ist die Empfehlung \"by 9:00 PM Saturday\": Empfohlen wird, bis 21:00 Uhr zu bestellen, eine Stunde vor der Abschaltung. Wer \"10:00 PM\" mit 21:00 Uhr verwechselt, verschiebt beide Zeiten. Die automatischen Backups (\"every Friday\") sind davon unabhängig und laufen weiter.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Suche zu jeder Aussage die passende Stelle und vergleiche genau. PM meint die Zeit nach 12 Uhr mittags, AM die Zeit davor.",
+    "wissenspunkt": {
+      "id": "M02-englisch-meldungen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-952",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
+    "modul": "M02",
+    "thema": "Englische Fachtexte",
+    "gebiet": "A1",
+    "typ": "mc",
+    "schwierigkeit": 2,
+    "frage": "In einer Softwarelizenz findet die Wetterauer Lizenzberatung GmbH folgende Klausel: \"This license grants you a non-exclusive, non-transferable right to use the software on a single computer. You may not sublicense, rent, lease, transfer, assign, or sell this license to any other party without written consent of the vendor.\" – Was ist gemäß Lizenztext NICHT erlaubt?",
+    "optionen": [
+      "Die Lizenz an eine andere Partei weiterzugeben ohne schriftliche Genehmigung des Anbieters",
+      "Die Software auf genau einem einzelnen Computer zu nutzen, wie im Text beschrieben",
+      "Die Software im eigenen Betrieb für gewerbliche Zwecke zu nutzen",
+      "Den Anbieter schriftlich um Zustimmung zur Weitergabe der Lizenz an Dritte zu bitten"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Genau das räumt die Lizenz ein: \"right to use the software on a single computer\" – das ist erlaubt.",
+      "Zum Zweck der Nutzung sagt der Text nichts; die gewerbliche Nutzung wird also nicht verboten.",
+      "Das ist der vom Lizenztext vorgesehene Weg: Mit schriftlicher Zustimmung des Anbieters wäre eine Weitergabe möglich – verboten ist sie nur ohne diese Zustimmung."
+    ],
+    "erklaerungKurz": "\"non-transferable right\" und \"without written consent... may not... transfer\" bedeuten, dass die Weitergabe ohne Genehmigung verboten ist.",
+    "erklaerungLang": "Lizenztexte arbeiten mit festen Wendungen, die einzeln gelesen werden müssen. \"non-exclusive\" = nicht ausschließlich: Der Anbieter darf dieselbe Software auch an andere lizenzieren – über Rechte des Nutzers sagt das nichts. \"non-transferable\" = nicht übertragbar: Die Lizenz darf nicht an Dritte weitergegeben werden. \"without written consent of the vendor\" = ohne schriftliche Zustimmung des Anbieters; die ganze Aufzählung \"sublicense, rent, lease, transfer, assign, or sell\" steht unter genau diesem Vorbehalt. \"on a single computer\" begrenzt die Nutzung auf einen Rechner je Lizenz – für mehrere Rechner braucht es mehrere Lizenzen.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "wissenspunkt": {
+      "id": "M02-englisch-geschaeft",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-953",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
+    "modul": "M02",
+    "thema": "Englische Fachtexte",
+    "gebiet": "A1",
+    "typ": "mc",
+    "schwierigkeit": 3,
+    "frage": "Amöneburger Datendienste GmbH lädt ihre Daten in die Cloud. Der SLA-Vertrag enthält: \"Service Availability Guarantee: 99.9% uptime per calendar month, measured between 6:00 AM and 6:00 PM Monday through Friday. Excluded from this guarantee: scheduled maintenance, force majeure events, and network issues outside our data center.\" – Für welchen Zeitraum gilt die 99,9%-Verfügbarkeit?",
+    "optionen": [
+      "Nur Montag bis Freitag, 6:00 bis 18:00 Uhr",
+      "An allen sieben Tagen der Woche, rund um die Uhr",
+      "Werktags ganztägig, außer bei geplanter Wartung",
+      "Für jeden Monatstag, außer bei Katastrophen"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Die SLA ist bewusst auf Montag bis Freitag und 6 bis 18 Uhr begrenzt (\"Monday through Friday\", \"6:00 AM and 6:00 PM\").",
+      "Richtig ist, dass Wartungen ausgenommen sind, aber die Verfügbarkeit ist auf die genannten Zeiten begrenzt.",
+      "„per calendar month“ nennt nur den Bezugszeitraum. Gemessen wird darin allein montags bis freitags von 6 bis 18 Uhr."
+    ],
+    "erklaerungKurz": "\"99.9% uptime... measured between 6:00 AM and 6:00 PM Monday through Friday\" – die Garantie gilt nur montags bis freitags von 6 bis 18 Uhr.",
+    "erklaerungLang": "Cloud-SLAs (Service Level Agreements) definieren Verfügbarkeitszusagen oft differenziert nach Zeit und Ausnahmefällen. \"Monday through Friday\" schließt Wochenenden aus, \"between 6:00 AM and 6:00 PM\" schließt Nächte aus. \"Excluded from this guarantee\" sind Wartungen und höhere Gewalt – das sind Ausnahmen von der 99,9%-Zusage, nicht Bedingungen dafür. Ein häufiger Fehler: SLAs als rund-um-die-Uhr zu interpretieren, wenn sie zeitlich begrenzt sind.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Trenne, was der Vertrag verspricht, unter welchen Bedingungen er misst und was nicht zählt. Was davon beantwortet die Frage?",
+    "wissenspunkt": {
+      "id": "M02-englisch-geschaeft",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-954",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
+    "modul": "M02",
+    "thema": "Englische Fachtexte",
+    "gebiet": "A1",
+    "typ": "mehrfach",
+    "schwierigkeit": 2,
+    "frage": "Die Stadtallendorfer Anwendungsbetreuung GmbH erhält einen Changelog: \"Version 3.2.1 (Released June 2026): Fixed critical bug in invoice module causing data corruption. Updated payment gateway integration. Improved error logging. Known issues: Report export may time out with large datasets. UI responsiveness on mobile devices needs optimization. Download: [link]\" – Welche Aussagen stimmen? (Mehrfachauswahl)",
+    "optionen": [
+      "Version 3.2.1 wurde im Juni 2026 veröffentlicht.",
+      "Ein kritischer Fehler im Rechnungsmodul wurde behoben.",
+      "Die Payment-Gateway-Integration wurde aktualisiert.",
+      "Der Export von Reports funktioniert in allen Fällen fehlerfrei.",
+      "Auf mobilen Geräten ist die Benutzeroberfläche noch nicht vollständig optimiert.",
+      "Die Protokollierung von Fehlern wurde in dieser Version abgeschaltet."
+    ],
+    "loesungIndizes": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Der Changelog nennt unter \"Known issues\": \"Report export may time out with large datasets\" – bei großen Datenmengen kann es Timeouts geben.",
+      "",
+      "Im Text steht \"Improved error logging\": Die Fehlerprotokollierung wurde verbessert."
+    ],
+    "erklaerungKurz": "Veröffentlichung im Juni 2026, behobener Fehler im Rechnungsmodul und aktualisierte Payment-Gateway-Integration stehen direkt im Text. \"Known issues\" nennt Optimierungsbedarf auf mobilen Geräten; Timeouts beim Report-Export sind ein bekanntes Problem.",
+    "erklaerungLang": "Changelogs folgen typischen Mustern: Versionsnummer, Release-Datum, Bugfixes, Updates, Known Issues. \"May time out\" = bekanntes Problem, das auftreten kann, aber nicht jedes Mal auftritt. \"Needs optimization\" = noch nicht optimiert. Das Verständnis solcher technischen Ankündigungen ist zentral für IT-Profis.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "wissenspunkt": {
+      "id": "M02-englisch-technik",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-955",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
+    "modul": "M02",
+    "thema": "Englische Fachtexte",
+    "gebiet": "A1",
+    "typ": "mc",
+    "schwierigkeit": 2,
+    "frage": "Ein Support-Ticket zu einem Druckersystem bei Neustädter Druckservice GmbH enthält: \"Customer escalated the ticket because the problem has been unresolved for 5 days. Printer offline, no error log available. Suggested action: Power cycle the device (unplug it for 30 seconds) and check whether the firmware is up to date. If the issue persists after the restart, we will escalate to level 3 support.\" – Wie soll der Kunde zunächst reagieren?",
+    "optionen": [
+      "Den Drucker 30 Sekunden vom Strom trennen, neu starten und die Firmware prüfen",
+      "Sofort den Level-3-Support des Herstellers kontaktieren",
+      "Das Fehlerprotokoll auswerten, um die Ursache der Störung zu diagnostizieren",
+      "Den Drucker dauerhaft ausschalten und sofort durch ein neues Gerät ersetzen"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Level 3 Support wird nur kontaktiert, wenn das Problem nach dem Neustart weiterbesteht (\"if the issue persists after the restart\").",
+      "Das Ticket sagt explizit: \"no error log available\" – es gibt kein Fehlerprotokoll.",
+      "Ein Austausch ist nicht erwähnt; der Support schlägt erst einfache Maßnahmen vor."
+    ],
+    "erklaerungKurz": "\"Power cycle the device (unplug it for 30 seconds) and check whether the firmware is up to date\" – das ist der erste Schritt.",
+    "erklaerungLang": "Support-Tickets folgen Eskalationsstufen: Level 1 = einfache Maßnahmen (Neustart, Firmware-Check), Level 2/3 = tiefere Diagnose. \"If the issue persists after the restart, we will escalate\" = erst testen, dann eskalieren. Das ist die übliche Logik im IT-Support.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "wissenspunkt": {
+      "id": "M02-englisch-meldungen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-956",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
+    "modul": "M02",
+    "thema": "Englische Fachtexte",
+    "gebiet": "A1",
+    "typ": "mehrfach",
+    "schwierigkeit": 3,
+    "frage": "Schröcker Lagerlogistik GmbH erhält ein Datenblatt (Datasheet) zu einem neuen Lagerautomaten: \"Specifications: Storage capacity 2,000 units. Maximum throughput 150 picks per hour. Power consumption 2.5 kW. Operating temperature range -5°C to 45°C. Warranty: 24 months parts and labor. Availability: Ready for shipment within 4 weeks.\" – Welche Aussagen sind korrekt? (Mehrfachauswahl)",
+    "optionen": [
+      "Der Automat schafft höchstens 150 Entnahmen (Picks) pro Stunde.",
+      "Die Betriebstemperatur liegt zwischen -5°C und 45°C.",
+      "Die Garantie deckt Teile und Arbeit für zwei Jahre ab.",
+      "Der Automat ist innerhalb von 4 Wochen versandfertig.",
+      "Die Leistungsaufnahme liegt unter 2 Kilowatt.",
+      "Der Automat bietet Platz für 20.000 Einheiten."
+    ],
+    "loesungIndizes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "",
+      "Der Text sagt 2.5 kW (2,5 Kilowatt), nicht unter 2 kW.",
+      "Der Text nennt 2,000 units, also 2.000 Einheiten. Das Komma trennt im Englischen die Tausender."
+    ],
+    "erklaerungKurz": "\"150 picks per hour\", \"Operating temperature range -5°C to 45°C\", \"24 months parts and labor\", \"Ready for shipment within 4 weeks\" (= innerhalb von 4 Wochen) – alles korrekt. Falsch sind die Leistungsaufnahme (2,5 kW, nicht unter 2 kW) und die Kapazität (2.000 Einheiten, nicht 20.000).",
+    "erklaerungLang": "Datenblätter (Datasheets) sind technische Spezifikationen. \"Throughput\" = Durchsatz (Menge je Zeiteinheit, hier pro Stunde), \"Operating temperature range\" = Betriebstemperaturbereich, \"Warranty ... parts and labor\" = Garantie für Teile und Arbeit, \"within 4 weeks\" = innerhalb von 4 Wochen (spätestens). \"2.5 kW\" ist nicht \"unter 2 kW\".",
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Suche zu jeder Aussage den Wert im Datenblatt. Im Englischen trennt das Komma die Tausender und der Punkt die Nachkommastellen.",
+    "wissenspunkt": {
+      "id": "M02-englisch-technik",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-957",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
+    "modul": "M02",
+    "thema": "Englische Fachtexte",
+    "gebiet": "A1",
+    "typ": "mc",
+    "schwierigkeit": 2,
+    "frage": "Kirtorfer Sicherheitsberatung GmbH erhält folgende E-Mail von einem Sicherheitsdienstleister: \"URGENT: Employees in your organization have been targeted by phishing emails claiming to be from your IT department. Do NOT open attachments or click links from unexpected emails. If you have already opened a suspicious email, please report it immediately to your help desk and change your password. These emails are fake and may contain malware.\" – Was sollen die Mitarbeiter NICHT tun?",
+    "optionen": [
+      "Anhänge öffnen oder auf Links in unerwarteten E-Mails klicken",
+      "Verdächtige E-Mails sofort dem Helpdesk melden",
+      "Ihr Passwort ändern, falls sie eine verdächtige E-Mail geöffnet haben",
+      "Mit dem Sicherheitsdienstleister kommunizieren"
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Verdächtige E-Mails SOLLTEN gemeldet werden (\"please report it immediately\").",
+      "Passwortänderung wird EMPFOHLEN bei verdächtigen E-Mails (\"change your password\").",
+      "Dazu enthält die Mail kein Verbot."
+    ],
+    "erklaerungKurz": "\"Do NOT open attachments or click links from unexpected emails\" – das ist die zentrale Warnung.",
+    "erklaerungLang": "Phishing-Warnungen folgen einem Schema: Identifikation der Bedrohung, Verhaltensregel (nicht öffnen), Reaktion bei Verdacht (melden, Passwort wechseln). \"Do NOT\" ist die Standardformulierung für Sicherheitsanweisungen. Mitarbeiter müssen verdächtige E-Mails aktiv melden, nicht ignorieren.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "wissenspunkt": {
+      "id": "M02-englisch-meldungen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-958",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
+    "modul": "M02",
+    "thema": "Englische Fachtexte",
+    "gebiet": "A1",
+    "typ": "mc",
+    "schwierigkeit": 2,
+    "frage": "Die Marburger Netzwerkservice GmbH erhält vom Hersteller ihrer Switches folgende Mitteilung: \"End-of-Life Notice: Effective 31 March 2027, the RM-Series 4000 switch will reach End of Sale. Security updates will continue until 31 March 2030 (End of Support). After that date, no further firmware, security patches or technical assistance will be provided. Customers are advised to migrate to the RM-Series 6000 before the End of Support date.\" – Welche Aussage entspricht dem englischen Text?",
+    "optionen": [
+      "Ab dem 31.03.2027 wird das Gerät nicht mehr verkauft; Sicherheitsupdates gibt es aber noch bis zum 31.03.2030.",
+      "Ab dem 31.03.2027 entfallen sofort auch alle Sicherheitsupdates und der technische Support des Herstellers.",
+      "Bis zum 31.03.2030 wird das Gerät weiterhin verkauft; erst danach beginnt der Zeitraum mit Support.",
+      "Der Hersteller empfiehlt, erst nach dem 31.03.2030, also nach dem End of Support, zu wechseln."
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Falsch: „End of Sale“ (31.03.2027) beendet nur den Verkauf. Sicherheitsupdates laufen laut Text bis zum „End of Support“ am 31.03.2030 weiter.",
+      "Falsch: Diese Aussage vertauscht die Reihenfolge – End of Sale kommt zuerst (2027), End of Support danach (2030).",
+      "Falsch: „migrate … before the End of Support date“ heißt vor diesem Datum, nicht danach."
+    ],
+    "erklaerungKurz": "End of Sale = Verkaufsende (31.03.2027), End of Support = Ende von Updates und Unterstützung (31.03.2030). Der Wechsel soll VOR dem End-of-Support-Datum erfolgen.",
+    "erklaerungLang": "End-of-Life-Ankündigungen arbeiten mit mehreren Stichtagen, die man sauber auseinanderhalten muss. „End of Sale“ bedeutet: Das Produkt ist ab diesem Datum nicht mehr neu zu beziehen; vorhandene Geräte laufen weiter. „End of Support“ (auch „End of Service Life“) ist der spätere, betrieblich kritische Termin – ab dann gibt es keine Firmware, keine Sicherheitspatches und keinen technischen Support mehr. Ein Gerät ohne Sicherheitspatches im produktiven Netz ist ein dauerhaftes Risiko, deshalb die Empfehlung „migrate … before the End of Support date“. Für die Praxis heißt das: Nach einer solchen Mitteilung wird die Ablösung geplant und budgetiert, solange noch drei Jahre Zeit sind – nicht erst, wenn der Support ausläuft.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "wissenspunkt": {
+      "id": "M02-englisch-meldungen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-959",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
+    "modul": "M02",
+    "thema": "Englische Fachtexte",
+    "gebiet": "A1",
+    "typ": "mehrfach",
+    "schwierigkeit": 3,
+    "frage": "Ein Lieferant der Gladenbacher Sportartikel GmbH stellt seine Rücksendebedingungen bereit: \"Returns Policy (RMA): Before returning any item, you must request an RMA number via our support portal. Returns received without a valid RMA number will be refused. Items must be returned in their original packaging within 14 days of RMA issuance. Shipping costs are borne by the customer unless the return is due to a defect covered by the warranty. Refunds are issued within 10 business days after inspection.\" – Welche Aussagen entsprechen dem englischen Text? (Mehrfachauswahl)",
+    "optionen": [
+      "Vor jeder Rücksendung muss über das Support-Portal eine RMA-Nummer angefordert werden.",
+      "Rücksendungen ohne gültige RMA-Nummer werden zurückgewiesen.",
+      "Die Ware ist innerhalb von 14 Tagen nach Ausstellung der RMA-Nummer in der Originalverpackung zurückzusenden.",
+      "Die Versandkosten trägt in jedem Fall der Lieferant.",
+      "Die Erstattung erfolgt innerhalb von 10 Arbeitstagen nach Wareneingang, also noch vor der Prüfung."
+    ],
+    "loesungIndizes": [
+      0,
+      1,
+      2
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Falsch: „Shipping costs are borne by the customer unless the return is due to a defect covered by the warranty“ – der Kunde zahlt, AUSSER es liegt ein Garantiefall vor.",
+      "Falsch: „within 10 business days after inspection“ – die Frist beginnt erst nach der Prüfung der Ware, nicht mit dem Wareneingang."
+    ],
+    "erklaerungKurz": "RMA-Nummer vorab anfordern, sonst Zurückweisung; 14 Tage ab Ausstellung, Originalverpackung; Versandkosten trägt der Kunde außer im Garantiefall; Erstattung binnen 10 Arbeitstagen NACH der Prüfung.",
+    "erklaerungLang": "RMA steht für „Return Merchandise Authorization“ – die vorherige Freigabe einer Rücksendung. Zwei Textstellen entscheiden hier über richtig und falsch. Erstens „unless“: „Shipping costs are borne by the customer unless …“ formuliert eine Ausnahme, keine generelle Kostenübernahme durch den Lieferanten – wer „unless“ überliest, dreht die Aussage um. Zweitens „after inspection“: Der Fristbeginn für die Erstattung ist die Prüfung, nicht der Wareneingang; zwischen beidem können Tage liegen. Beachtenswert außerdem „business days“ = Arbeitstage (Montag bis Freitag), nicht Kalendertage, und „within 14 days of RMA issuance“ – die Frist läuft ab Ausstellung der Nummer, nicht ab Rechnungs- oder Lieferdatum.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Suche zu jeder Aussage den passenden Satz und prüfe genau, wer was tun muss, wann und unter welcher Bedingung.",
+    "wissenspunkt": {
+      "id": "M02-englisch-geschaeft",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-960",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
+    "modul": "M02",
+    "thema": "Englische Fachtexte",
+    "gebiet": "A1",
+    "typ": "mc",
+    "schwierigkeit": 2,
+    "frage": "Die Biedenkopfer Anlagenhandel GmbH erhält eine Angebotsanfrage eines Kunden: \"Request for Quotation (RFQ) – Ref. RFQ-2026-118. Please submit your quotation for 25 industrial access points, including installation, by 15 August 2026, 12:00 CEST. Quotations must be valid for 90 days and state prices in EUR excluding VAT. Delivery is required no later than 30 September 2026. Late submissions will not be considered.\" – Welche Aussage entspricht dem englischen Text?",
+    "optionen": [
+      "Das Angebot muss bis zum 15.08.2026, 12:00 Uhr vorliegen, 90 Tage bindend sein und Preise in EUR ohne Umsatzsteuer ausweisen.",
+      "Die Preise sind in EUR einschließlich Umsatzsteuer anzugeben, und die Bindefrist beträgt lediglich 30 Tage.",
+      "Verspätet eingehende Angebote werden nachrangig berücksichtigt, solange sie noch vor dem geforderten Liefertermin eintreffen und bindend sind.",
+      "Die Lieferung darf frühestens am 30.09.2026 erfolgen, ein früherer Termin ist ausgeschlossen."
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Falsch: „excluding VAT“ heißt ohne Umsatzsteuer, und die Bindefrist beträgt laut Text 90 Tage („valid for 90 days“).",
+      "Falsch: „Late submissions will not be considered“ – verspätete Angebote werden gar nicht berücksichtigt, auch nicht nachrangig.",
+      "Falsch: „no later than“ heißt spätestens, nicht frühestens – der 30.09.2026 ist der letztmögliche Liefertermin."
+    ],
+    "erklaerungKurz": "Abgabefrist 15.08.2026 12:00 CEST, Bindefrist 90 Tage, Preise in EUR ohne Umsatzsteuer, Lieferung spätestens 30.09.2026; verspätete Angebote werden nicht berücksichtigt.",
+    "erklaerungLang": "Bei einer Request for Quotation entscheiden Formalien oft über den Zuschlag. Drei Wendungen sind hier zentral: „excluding VAT“ = ohne Umsatzsteuer (das Gegenstück ist „including VAT“); „valid for 90 days“ = Bindefrist, also der Zeitraum, in dem der Anbieter an sein Angebot gebunden bleibt; und „no later than“ = spätestens. Besonders die Verwechslung von „no later than“ (spätestens) mit „not before“ (frühestens) ist ein klassischer Übersetzungsfehler mit direkten vertraglichen Folgen. „Late submissions will not be considered“ bedeutet Ausschluss – ein um zehn Minuten verspätetes Angebot wird nicht gewertet, unabhängig von seiner Qualität.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "wissenspunkt": {
+      "id": "M02-englisch-geschaeft",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-961",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
+    "modul": "M02",
+    "thema": "Englische Fachtexte",
+    "gebiet": "A1",
+    "typ": "mehrfach",
+    "schwierigkeit": 3,
+    "frage": "Aus dem Monitoring der Dautphetaler Monitoringservice GmbH läuft folgender Bericht ein: \"Incident Report #4471 – Severity: High. At 02:14 UTC, the monitoring system detected repeated failed login attempts on the file server from a single external IP address. The account 'svc-backup' was locked after 5 failed attempts. No successful authentication was recorded. The source IP has been blocked at the firewall. Root cause analysis is still pending. Affected users: none.\" – Welche Aussagen entsprechen dem englischen Text? (Mehrfachauswahl)",
+    "optionen": [
+      "Es wurden wiederholt fehlgeschlagene Anmeldeversuche von einer einzelnen externen IP-Adresse festgestellt.",
+      "Das Konto „svc-backup“ wurde nach fünf Fehlversuchen gesperrt.",
+      "Eine erfolgreiche Anmeldung wurde nicht verzeichnet.",
+      "Die Ursachenanalyse ist bereits abgeschlossen.",
+      "Es sind mehrere Benutzer betroffen; deshalb wurde der Vorfall als „High“ eingestuft."
+    ],
+    "loesungIndizes": [
+      0,
+      1,
+      2
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Falsch: „Root cause analysis is still pending“ – die Ursachenanalyse steht noch aus.",
+      "Falsch: „Affected users: none“ – es ist kein Benutzer betroffen. Der Text begründet die Einstufung „High“ nicht; aus betroffenen Nutzern ergibt sie sich jedenfalls nicht."
+    ],
+    "erklaerungKurz": "Wiederholte Fehlanmeldungen von einer externen IP, Konto nach 5 Versuchen gesperrt, keine erfolgreiche Anmeldung. Die Ursachenanalyse steht noch aus („pending“), betroffene Nutzer: keine („none“).",
+    "erklaerungLang": "Incident Reports sind knapp und arbeiten mit festen Wendungen, die genau gelesen werden müssen. „still pending“ heißt: noch offen, noch nicht erledigt – wer es als „abgeschlossen“ liest, kehrt die Aussage um. „Affected users: none“ ist eine Null-Meldung, keine Mengenangabe. Fachlich zeigt der Bericht einen abgewehrten Angriff: Die Kontosperre nach fünf Fehlversuchen (Account Lockout) hat gegriffen, es gab keine erfolgreiche Authentifizierung („No successful authentication was recorded“), und die Quell-IP ist an der Firewall blockiert. Der Text begründet die hohe Einstufung nicht; denkbar ist, dass ein Dienstkonto gezielt angegriffen wurde – solche Konten haben oft weitreichende Rechte. Beachtenswert ist auch die Zeitangabe „02:14 UTC“: Für eine deutsche Zeitschiene muss sie umgerechnet werden (im Sommer UTC+2).",
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Suche zu jeder Aussage den Satz im Bericht und übersetze ihn vollständig, bevor du entscheidest.",
+    "wissenspunkt": {
+      "id": "M02-englisch-meldungen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-962",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
+    "modul": "M02",
+    "thema": "Englische Fachtexte",
+    "gebiet": "A1",
+    "typ": "mc",
+    "schwierigkeit": 3,
+    "frage": "Im Handbuch eines neuen Schaltschrank-Geräts der Breidenbacher Schaltanlagenbau GmbH steht: \"WARNING: Risk of electric shock. Disconnect the device from the mains supply before removing the cover. Wait at least five minutes for the capacitors to discharge. Servicing must be carried out by qualified personnel only. Failure to follow these instructions may result in serious injury or death. NOTICE: Do not obstruct the ventilation openings; a minimum clearance of 10 cm must be maintained on all sides.\" – Welches Vorgehen entspricht dem englischen Text?",
+    "optionen": [
+      "Gerät vor dem Abnehmen der Abdeckung vom Netz trennen, mindestens fünf Minuten bis zur Entladung der Kondensatoren warten, Arbeiten nur durch qualifiziertes Personal ausführen lassen.",
+      "Die Abdeckung darf im laufenden Betrieb abgenommen werden, solange die Kondensatoren nicht berührt und keine Kabel gelöst werden.",
+      "Nach dem Trennen vom Netz kann sofort weitergearbeitet werden; die genannten fünf Minuten beziehen sich allein auf die Belüftung des Gehäuses und nicht auf die Entladung der Kondensatoren.",
+      "Ein Mindestabstand von 10 cm ist nur an der Rückseite des Geräts einzuhalten; an den übrigen Seiten genügt der Einbau ohne Freiraum."
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Falsch: „Disconnect the device from the mains supply before removing the cover“ – das Gerät muss vor dem Öffnen spannungsfrei sein.",
+      "Falsch: „Wait at least five minutes for the capacitors to discharge“ – die Wartezeit gilt der Entladung der Kondensatoren, nicht der Belüftung. Kondensatoren können auch nach dem Trennen noch gefährliche Spannung führen.",
+      "Falsch: „on all sides“ heißt an allen Seiten, nicht nur hinten."
+    ],
+    "erklaerungKurz": "Netztrennung vor dem Öffnen, mindestens fünf Minuten Wartezeit für die Kondensatorentladung, Servicearbeiten nur durch qualifiziertes Personal, 10 cm Freiraum an ALLEN Seiten.",
+    "erklaerungLang": "Sicherheitshinweise in englischen Handbüchern sind gestuft: „WARNING“ warnt vor Gefahren für Personen (hier bis hin zu „serious injury or death“), „CAUTION“ vor leichten bis mittelschweren Verletzungen, „NOTICE“ vor reinen Sachschäden ohne Verletzungsgefahr (hier Überhitzung durch verdeckte Lüftungsöffnungen). Die Rangfolge zu kennen hilft bei der Einordnung, welche Anweisung unbedingt einzuhalten ist. Fachlich wichtig ist die Wartezeit: Kondensatoren in Netzteilen speichern Ladung und können auch nach dem Trennen vom Netz noch gefährliche Spannungen führen – deshalb „wait at least five minutes“. „Qualified personnel“ meint eine Elektrofachkraft; als Fachinformatiker öffnet man solche Geräte nicht selbst. „On all sides“ bezieht den geforderten Freiraum von 10 cm auf alle Seiten – ein häufiger Planungsfehler beim Einbau in enge Schränke, der zu Überhitzung führt.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "tipp": "Übersetze Warnung und Hinweis Satz für Satz und halte dann jedes Vorgehen vollständig dagegen.",
+    "wissenspunkt": {
+      "id": "M02-englisch-meldungen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-963",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-02.03 Englisch"
+    },
+    "modul": "M02",
+    "thema": "Englische Fachtexte",
+    "gebiet": "A1",
+    "typ": "mehrfach",
+    "schwierigkeit": 2,
+    "frage": "Ein englischsprachiger Dienstleister der Angelburger Beratungsdienste GmbH stellt folgenden Datenschutzhinweis bereit: \"Privacy Notice: We process your personal data to fulfil our contract with you and to comply with legal obligations. Data is retained for 10 years as required by commercial law. You have the right to request access to, rectification of, or erasure of your data. We do not sell your data to third parties. Data may be transferred to processors acting on our behalf, who are bound by a data processing agreement.\" – Welche Aussagen entsprechen dem englischen Text? (Mehrfachauswahl)",
+    "optionen": [
+      "Die Daten werden verarbeitet, um den Vertrag zu erfüllen und gesetzliche Pflichten einzuhalten.",
+      "Es besteht ein Recht auf Auskunft, Berichtigung und Löschung der eigenen Daten.",
+      "Daten dürfen an Auftragsverarbeiter weitergegeben werden, die durch einen Auftragsverarbeitungsvertrag gebunden sind.",
+      "Die Daten werden nach zwei Jahren gelöscht.",
+      "Die Daten dürfen an Dritte verkauft werden, sofern diese ihren Sitz in der EU haben."
+    ],
+    "loesungIndizes": [
+      0,
+      1,
+      2
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "Falsch: „Data is retained for 10 years as required by commercial law“ – die Aufbewahrungsfrist beträgt zehn Jahre, nicht zwei.",
+      "Falsch: „We do not sell your data to third parties“ – ein Verkauf ist ausgeschlossen, ohne Einschränkung auf bestimmte Länder."
+    ],
+    "erklaerungKurz": "Rechtsgrundlagen sind Vertragserfüllung und gesetzliche Pflichten; Aufbewahrung 10 Jahre; Betroffenenrechte auf Auskunft, Berichtigung und Löschung; kein Verkauf an Dritte; Weitergabe an Auftragsverarbeiter mit Vertrag ist zulässig.",
+    "erklaerungLang": "Der englische Datenschutzhinweis nutzt die Standardbegriffe der DSGVO in ihrer englischen Fassung: „access“ = Auskunft (Art. 15), „rectification“ = Berichtigung (Art. 16), „erasure“ = Löschung (Art. 17). „Processor“ ist der Auftragsverarbeiter, „data processing agreement“ der Auftragsverarbeitungsvertrag nach Art. 28 – die Weitergabe an solche Dienstleister ist zulässig und kein Widerspruch zu „we do not sell your data“. Wichtig ist der Unterschied zwischen Weitergabe zur Verarbeitung im Auftrag und Verkauf an Dritte. Die Aufbewahrung von zehn Jahren „as required by commercial law“ spiegelt die handelsrechtlichen Aufbewahrungsfristen wider (in Deutschland zehn Jahre für Handelsbücher und Jahresabschlüsse, für Buchungsbelege seit 2025 acht Jahre); solange die Aufbewahrungspflicht besteht, geht sie dem Löschrecht vor (Art. 17 Abs. 3 DSGVO), danach ist zu löschen.",
+    "verweis": "Modul 02, Abschnitt 2.3 – Interpretation englischsprachiger Texte",
+    "wissenspunkt": {
+      "id": "M02-englisch-geschaeft",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-982",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01; T1-01.02 Vor-/Nachkalkulation"
+    },
+    "modul": "M02",
+    "thema": "Bezugskalkulation & Skonto",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Ein Lieferant nennt für Material einen Listenpreis von 2.400 €. Die Wedel Haustechnik GmbH erhält 15 % Rabatt und nutzt 3 % Skonto; hinzu kommen 80 € Bezugskosten. Berechne den Zieleinkaufspreis, den Bareinkaufspreis und den Bezugspreis.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "ziel",
+        "name": "Zieleinkaufspreis in €",
+        "wert": 2040.0,
+        "punkte": 1
+      },
+      {
+        "id": "bar",
+        "name": "Bareinkaufspreis in €",
+        "wert": 1978.8,
+        "punkte": 1,
+        "folge": "ziel*0.97"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Bezugspreis",
+      "wert": 2058.8,
+      "punkte": 1,
+      "folge": "bar+80"
+    },
+    "musterweg": [
+      "Zieleinkaufspreis (Rabatt 15 %): 2.400 € · 0,85 = 2.040 €",
+      "Bareinkaufspreis (Skonto 3 %): 2.040 € · 0,97 = 1.978,80 €",
+      "Bezugspreis: 1.978,80 € + 80 € = 2.058,80 €"
+    ],
+    "erklaerungKurz": "2.040 € nach Rabatt, 1.978,80 € nach Skonto, mit Bezugskosten 2.058,80 €.",
+    "erklaerungLang": "Der Bezugspreis (Einstandspreis) ist der tatsächliche Preis frei Lager.\n• Zieleinkaufspreis (Rabatt 15 %): 2.400 € · 0,85 = 2.040 €\n• Bareinkaufspreis (Skonto 3 %): 2.040 € · 0,97 = 1.978,80 €\n• Bezugspreis: 1.978,80 € + 80 € = 2.058,80 €\n• Typischer Fehler: Wer 15 % und 3 % zu 18 % zusammenzählt, erhält 2.048 € statt 2.058,80 €.\nMerke: Rabatt vor Skonto, Bezugskosten zum Schluss – nicht alles vom Listenpreis abziehen.",
+    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
+    "tipp": "Listenpreis minus Rabatt, vom Rest das Skonto abziehen, zuletzt die Bezugskosten addieren. 15 % Rabatt heißt: mal 0,85.",
+    "wissenspunkt": {
+      "id": "M02-bezugskalkulation",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-983",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01"
+    },
+    "modul": "M02",
+    "thema": "Bezugskalkulation & Skonto",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Die Kramer Stahlhandel GmbH bestellt Material zu einem Listenpreis von 12.500 € netto, 12 % Rabatt, 2 % Skonto, 240 € Bezugskosten. Berechne den Zieleinkaufspreis, den Bareinkaufspreis und den Bezugspreis.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "ziel",
+        "name": "Zieleinkaufspreis in €",
+        "wert": 11000.0,
+        "punkte": 1
+      },
+      {
+        "id": "bar",
+        "name": "Bareinkaufspreis in €",
+        "wert": 10780,
+        "punkte": 1,
+        "folge": "ziel*0.98"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Bezugspreis",
+      "wert": 11020,
+      "punkte": 1,
+      "folge": "bar+240"
+    },
+    "musterweg": [
+      "Zieleinkaufspreis (Rabatt 12 %): 12.500 € · 0,88 = 11.000 €",
+      "Bareinkaufspreis (Skonto 2 %): 11.000 € · 0,98 = 10.780 €",
+      "Bezugspreis: 10.780 € + 240 € = 11.020 €"
+    ],
+    "erklaerungKurz": "Zielpreis 11.000 €, Barpreis 10.780 €, Bezugspreis 11.020 €.",
+    "erklaerungLang": "Bezugskalkulation: Liste − Rabatt = Ziel, − Skonto = Bar, + Bezugskosten = Bezugspreis.\n• Zieleinkaufspreis (Rabatt 12 %): 12.500 € · 0,88 = 11.000 €\n• Bareinkaufspreis (Skonto 2 %): 11.000 € · 0,98 = 10.780 €\n• Bezugspreis: 10.780 € + 240 € = 11.020 €\n• Typischer Fehler: Wer 12 % und 2 % zu 14 % zusammenzählt, erhält 10.990 € statt 11.020 €.\nMerke: Die Bezugskosten (Fracht, Versicherung) werden erst nach dem Skonto addiert.",
+    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
+    "tipp": "Jede Stufe baut auf der vorigen auf: erst der Rabatt vom Listenpreis, dann das Skonto vom Zieleinkaufspreis, dann die Bezugskosten dazu.",
+    "wissenspunkt": {
+      "id": "M02-bezugskalkulation",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-984",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01; T1-03.04 Angebotsvergleich"
+    },
+    "modul": "M02",
+    "thema": "Bezugskalkulation & Skonto",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Die Dorsten Steuerberatung GmbH holt für neue Switches zwei Angebote ein. A: Listenpreis 6.000 € netto, 12 % Rabatt, 2 % Skonto, Fracht 150 €. B: Listenpreis 5.800 € netto, 8 % Rabatt, 3 % Skonto, Fracht 90 €. Skonto wird in beiden Fällen genutzt. Berechne für beide Angebote den Bareinkaufspreis und den Bezugspreis sowie den Unterschied (auf zwei Nachkommastellen gerundet).",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "bara",
+        "name": "Bareinkaufspreis A in €",
+        "wert": 5174.4,
+        "punkte": 1
+      },
+      {
+        "id": "barb",
+        "name": "Bareinkaufspreis B in €",
+        "wert": 5175.92,
+        "punkte": 1
+      },
+      {
+        "id": "beza",
+        "name": "Bezugspreis A in €",
+        "wert": 5324.4,
+        "punkte": 1,
+        "folge": "bara+150"
+      },
+      {
+        "id": "bezb",
+        "name": "Bezugspreis B in €",
+        "wert": 5265.92,
+        "punkte": 1,
+        "folge": "barb+90"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Unterschied (A − B)",
+      "wert": 58.48,
+      "punkte": 1,
+      "folge": "beza-bezb"
+    },
+    "musterweg": [
+      "A: 6.000 € · 0,88 = 5.280 €; · 0,98 = 5.174,40 €",
+      "B: 5.800 € · 0,92 = 5.336 €; · 0,97 = 5.175,92 €",
+      "Bezugspreis A: 5.174,40 € + 150 € = 5.324,40 €",
+      "Bezugspreis B: 5.175,92 € + 90 € = 5.265,92 €",
+      "Unterschied: 5.324,40 € − 5.265,92 € = 58,48 € (B ist günstiger)"
+    ],
+    "erklaerungKurz": "A 5.324,40 €, B 5.265,92 € – B ist um 58,48 € günstiger.",
+    "erklaerungLang": "Verglichen wird der Bezugspreis: Listenpreis − Rabatt − Skonto + Bezugskosten.\n• A: 6.000 € · 0,88 = 5.280 €; · 0,98 = 5.174,40 €\n• B: 5.800 € · 0,92 = 5.336 €; · 0,97 = 5.175,92 €\n• Bezugspreis A: 5.174,40 € + 150 € = 5.324,40 €\n• Bezugspreis B: 5.175,92 € + 90 € = 5.265,92 €\n• Unterschied: 5.324,40 € − 5.265,92 € = 58,48 € (B ist günstiger)\n• Typischer Fehler: Wer die Fracht vergisst, hält A für 1,52 € günstiger und wählt das falsche Angebot.\nMerke: Je Angebot alle Stufen rechnen; die Reihenfolge Rabatt, Skonto, Fracht ist festgelegt.",
+    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
+    "tipp": "Rechne A und B getrennt mit demselben Schema: Rabatt, Skonto vom Rest, dann Fracht dazu. Runde erst am Ende.",
+    "wissenspunkt": {
+      "id": "M02-bezugskalkulation",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-985",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.05"
+    },
+    "modul": "M02",
+    "thema": "Nutzwertanalyse",
+    "gebiet": "A1",
+    "typ": "rechenweg",
+    "schwierigkeit": 4,
+    "frage": "Die Meyerhoff Tagungshotel GmbH wählt zwischen zwei IT-Dienstleistern. Gewichtung: Kosten 30 %, Verfügbarkeit 45 %, Support 25 %. Dienstleister A: Kosten 8, Verfügbarkeit 6, Support 7 Punkte. Dienstleister B: Kosten 6, Verfügbarkeit 9, Support 7 Punkte. Berechne beide Gesamtnutzwerte und den Punktevorsprung des Gewinners.",
+    "einheit": "Punkte",
+    "zwischen": [
+      {
+        "id": "nwa",
+        "name": "Gesamtnutzwert A",
+        "wert": 6.85,
+        "punkte": 2
+      },
+      {
+        "id": "nwb",
+        "name": "Gesamtnutzwert B",
+        "wert": 7.6,
+        "punkte": 2,
+        "toleranz": 0.005
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Punktevorsprung des Gewinners",
+      "wert": 0.75,
+      "punkte": 1,
+      "folge": "nwb-nwa"
+    },
+    "wege": [
+      {
+        "nwa": 685,
+        "nwb": 760,
+        "e": {
+          "wert": 75,
+          "folge": "nwb-nwa"
+        }
+      },
+      {
+        "nwa": 685,
+        "nwb": 760,
+        "e": {
+          "wert": 0.75,
+          "folge": "(nwb-nwa)/100"
+        }
+      }
+    ],
+    "musterweg": [
+      "A: 8 · 0,30 + 6 · 0,45 + 7 · 0,25 = 2,4 + 2,7 + 1,75 = 6,85",
+      "B: 6 · 0,30 + 9 · 0,45 + 7 · 0,25 = 1,8 + 4,05 + 1,75 = 7,6",
+      "B gewinnt: 7,6 − 6,85 = 0,75"
+    ],
+    "erklaerungKurz": "A erreicht 6,85, B 7,6 Punkte – B gewinnt mit 0,75 Punkten Vorsprung.",
+    "erklaerungLang": "Nutzwertanalyse: Punkte · Gewichtung je Kriterium, summiert zum Gesamtnutzwert.\n• A: 8 · 0,30 + 6 · 0,45 + 7 · 0,25 = 2,4 + 2,7 + 1,75 = 6,85\n• B: 6 · 0,30 + 9 · 0,45 + 7 · 0,25 = 1,8 + 4,05 + 1,75 = 7,6\n• B gewinnt: 7,6 − 6,85 = 0,75\n• Typischer Fehler: Wer die Punkte ohne Gewichtung addiert, erhält 21 zu 22 und damit 1 statt 0,75 Punkte Vorsprung.\nMerke: Der höchste Gesamtnutzwert gewinnt; die Gewichtungen müssen zusammen 100 % ergeben (30 + 45 + 25).",
+    "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse",
+    "tipp": "Je Dienstleister Punkte mal Gewichtung rechnen und addieren. Der Vorsprung ist die Differenz der beiden Gesamtnutzwerte.",
+    "wissenspunkt": {
+      "id": "M02-nutzwert-rechnen",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-986",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01; T1-03.04"
+    },
+    "modul": "M02",
+    "thema": "Bezugskalkulation & Skonto",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 4,
+    "frage": "Ein Lieferant bietet: „40 Tage netto, 2 % Skonto bei Zahlung innerhalb von 10 Tagen.“ Berechne den Kreditzeitraum in Tagen, also wie viele Tage man ohne Skonto länger Zeit hat, den Zinssatz des Skontoverzichts für diesen Zeitraum (in Prozent, zwei Nachkommastellen), und den effektiven Jahreszins (360 Tage, in Prozent, zwei Nachkommastellen). Beziehe den Zinssatz auf den Zahlbetrag nach Abzug des Skontos.",
+    "einheit": "%",
+    "zwischen": [
+      {
+        "id": "tage",
+        "name": "Kreditzeitraum in Tagen",
+        "wert": 30,
+        "punkte": 1
+      },
+      {
+        "id": "zins",
+        "name": "Zinssatz für den Zeitraum in %",
+        "wert": 2.04,
+        "punkte": 1,
+        "toleranz": 0.005
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Effektiver Jahreszins",
+      "wert": 24.49,
+      "punkte": 1,
+      "toleranz": 0.01,
+      "folge": "zins*360/tage"
+    },
+    "musterweg": [
+      "Kreditzeitraum: 40 − 10 = 30 Tage",
+      "Zinssatz für den Zeitraum: 2 / 98 · 100 = 2,04 %",
+      "Jahreszins: 2 / 98 · 360 / 30 · 100 = 24,49 %"
+    ],
+    "erklaerungKurz": "Skontoverzicht ist ein Kredit über 30 Tage mit 2,04 % Zins, hochgerechnet rund 24,49 % p. a.",
+    "erklaerungLang": "Wer das Skonto nicht nutzt, nimmt vom Lieferanten einen teuren Kredit auf.\n• Kreditzeitraum: 40 − 10 = 30 Tage\n• Zinssatz für den Zeitraum: 2 / 98 · 100 = 2,04 %\n• Jahreszins: 2 / 98 · 100 · 360 / 30 = 24,49 % (mit den gerundeten 2,04 % kommt 24,48 % heraus, das zählt auch)\n• Typischer Fehler: Wer mit 40 statt 30 Tagen rechnet, erhält 18,37 % statt 24,49 %. Die ersten 10 Tage sind auch mit Skonto frei.\nMerke: Der Zins wird auf den Zahlbetrag nach Skonto (98 %) bezogen und auf 360 Tage hochgerechnet.",
+    "verweis": "Modul 02, Abschnitt 2.1 – Zahlungsbedingungen lesen und Skonto bewerten",
+    "tipp": "Kreditzeit = Zahlungsziel − Skontofrist. Zins in % = Skonto ÷ (100 − Skonto) × 100. Jahreszins = Zins × 360 ÷ Kreditzeit.",
+    "wissenspunkt": {
+      "id": "M02-skonto",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-987",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01"
+    },
+    "modul": "M02",
+    "thema": "Bezugskalkulation & Skonto",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Die Ostermann Metallbau GmbH erhält ein Angebot: Listenpreis 8.000 €, Mengenrabatt 15 %, Skonto 2 % bei Zahlung innerhalb von 14 Tagen, Lieferkosten 200 €. Skonto wird genutzt. Berechne den Zieleinkaufspreis, den Bareinkaufspreis und den Bezugspreis.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "ziel",
+        "name": "Zieleinkaufspreis in €",
+        "wert": 6800.0,
+        "punkte": 1
+      },
+      {
+        "id": "bar",
+        "name": "Bareinkaufspreis in €",
+        "wert": 6664,
+        "punkte": 1,
+        "folge": "ziel*0.98"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Bezugspreis",
+      "wert": 6864,
+      "punkte": 1,
+      "folge": "bar+200"
+    },
+    "musterweg": [
+      "Zieleinkaufspreis (nach Rabatt): 8.000 € · 0,85 = 6.800 €",
+      "Bareinkaufspreis (nach Skonto): 6.800 € · 0,98 = 6.664 €",
+      "Bezugspreis (mit Lieferkosten): 6.664 € + 200 € = 6.864 €"
+    ],
+    "erklaerungKurz": "8.000 · 0,85 · 0,98 + 200 = 6.864 €.",
+    "erklaerungLang": "Kaskadierende Berechnung: Rabatt und Skonto nacheinander, dann die Lieferkosten.\n• Zieleinkaufspreis (nach Rabatt): 8.000 € · 0,85 = 6.800 €\n• Bareinkaufspreis (nach Skonto): 6.800 € · 0,98 = 6.664 €\n• Bezugspreis (mit Lieferkosten): 6.664 € + 200 € = 6.864 €\n• Typischer Fehler: Wer Rabatt und Skonto zu 17 % addiert, erhält 6.840 € statt 6.864 €.\nMerke: Das Skonto wird vom bereits rabattierten Preis berechnet, nicht vom Listenpreis.",
+    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
+    "tipp": "Rabatt und Skonto nacheinander abziehen, nie zusammenzählen. Die Lieferkosten kommen erst danach dazu.",
+    "wissenspunkt": {
+      "id": "M02-bezugskalkulation",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-988",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01"
+    },
+    "modul": "M02",
+    "thema": "Bezugskalkulation & Skonto",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 4,
+    "frage": "Die Lindlar Bauträger GmbH braucht 30 Router und vergleicht zwei Angebote. Lieferant X: 120 € je Stück, 10 % Rabatt, 2 % Skonto, Fracht 90 €. Lieferant Y: 130 € je Stück, 15 % Rabatt, 3 % Skonto, Fracht 60 €. Die Skontofrist wird eingehalten. Berechne für beide Angebote den Bareinkaufspreis und den Bezugspreis sowie den Unterschied in Euro (auf zwei Nachkommastellen gerundet).",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "barx",
+        "name": "Bareinkaufspreis X in €",
+        "wert": 3175.2,
+        "punkte": 1
+      },
+      {
+        "id": "bary",
+        "name": "Bareinkaufspreis Y in €",
+        "wert": 3215.55,
+        "punkte": 1
+      },
+      {
+        "id": "bezx",
+        "name": "Bezugspreis X in €",
+        "wert": 3265.2,
+        "punkte": 1,
+        "folge": "barx+90"
+      },
+      {
+        "id": "bezy",
+        "name": "Bezugspreis Y in €",
+        "wert": 3275.55,
+        "punkte": 1,
+        "folge": "bary+60"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Unterschied (Y − X)",
+      "wert": 10.35,
+      "punkte": 1,
+      "folge": "bezy-bezx"
+    },
+    "musterweg": [
+      "X: 30 · 120 € = 3.600 €; · 0,90 = 3.240 €; · 0,98 = 3.175,20 €",
+      "Y: 30 · 130 € = 3.900 €; · 0,85 = 3.315 €; · 0,97 = 3.215,55 €",
+      "Bezugspreis X: 3.175,20 € + 90 € = 3.265,20 €",
+      "Bezugspreis Y: 3.215,55 € + 60 € = 3.275,55 €",
+      "Unterschied: 3.275,55 € − 3.265,20 € = 10,35 € (X ist günstiger)"
+    ],
+    "erklaerungKurz": "X kostet 3.265,20 €, Y 3.275,55 € – X ist trotz kleinerem Rabatt um 10,35 € günstiger.",
+    "erklaerungLang": "Angebote werden über den Bezugspreis verglichen, nicht über Listenpreis oder Rabatt allein.\n• X: 30 · 120 € = 3.600 €; · 0,90 = 3.240 €; · 0,98 = 3.175,20 €\n• Y: 30 · 130 € = 3.900 €; · 0,85 = 3.315 €; · 0,97 = 3.215,55 €\n• Bezugspreis X: 3.175,20 € + 90 € = 3.265,20 €\n• Bezugspreis Y: 3.215,55 € + 60 € = 3.275,55 €\n• Unterschied: 3.275,55 € − 3.265,20 € = 10,35 € (X ist günstiger)\n• Typischer Fehler: Wer Rabatt und Skonto addiert (12 % und 18 %), erhält für beide Angebote 3.258 € und sieht keinen Unterschied.\nMerke: Beide Angebote vollständig bis zum Bezugspreis rechnen (Rabatt, Skonto, Fracht), dann erst vergleichen.",
+    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
+    "tipp": "Zuerst Stückzahl mal Listenpreis. Dann je Angebot Rabatt, Skonto vom Rest und einmal Fracht. Zuletzt die Bezugspreise voneinander abziehen.",
+    "wissenspunkt": {
+      "id": "M02-bezugskalkulation",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M02-989",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-02.01 (quantitative Angebotsbewertung)"
+    },
+    "modul": "M02",
+    "thema": "Bezugskalkulation & Skonto",
+    "gebiet": "A2",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Die Brandes Logistik GmbH erhält ein Angebot für Switches: Listenpreis 3.500 €, 8 % Mengenrabatt, 3 % Skonto, 70 € Lieferkosten. Berechne den Zieleinkaufspreis, den Bareinkaufspreis und den Bezugspreis.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "ziel",
+        "name": "Zieleinkaufspreis (nach Rabatt) in €",
+        "wert": 3220.0,
+        "punkte": 1
+      },
+      {
+        "id": "bar",
+        "name": "Bareinkaufspreis (nach Skonto) in €",
+        "wert": 3123.4,
+        "punkte": 1,
+        "folge": "ziel*0.97"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Bezugspreis",
+      "wert": 3193.4,
+      "punkte": 1,
+      "folge": "bar+70"
+    },
+    "musterweg": [
+      "Zieleinkaufspreis: 3.500 € · 0,92 = 3.220 € (Rabatt 280 €)",
+      "Bareinkaufspreis: 3.220 € · 0,97 = 3.123,40 € (Skonto 96,60 €)",
+      "Bezugspreis: 3.123,40 € + 70 € = 3.193,40 €"
+    ],
+    "erklaerungKurz": "Erst Rabatt, dann Skonto, zuletzt die Lieferkosten: 3.193,40 €.",
+    "erklaerungLang": "Bezugspreis = Listenpreis · (1 − Rabatt) · (1 − Skonto) + Lieferkosten.\n• Zieleinkaufspreis: 3.500 € · 0,92 = 3.220 € (Rabatt 280 €)\n• Bareinkaufspreis: 3.220 € · 0,97 = 3.123,40 € (Skonto 96,60 €)\n• Bezugspreis: 3.123,40 € + 70 € = 3.193,40 €\n• Typischer Fehler: Wer Rabatt und Skonto zu 11 % addiert, erhält 3.185 € statt 3.193,40 €.\nMerke: Rabatt und Skonto werden nacheinander abgezogen, jeweils vom verminderten Preis.",
+    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
+    "tipp": "Rechne in drei Schritten: Rabatt vom Listenpreis, Skonto vom verbliebenen Betrag, Lieferkosten addieren.",
+    "wissenspunkt": {
+      "id": "M02-bezugskalkulation",
       "naehe": "kern"
     }
   },
@@ -6821,463 +9030,6 @@
       "ap2": 0,
       "grund": "ZPA 2024: T1-02.01 (quantitative Angebotsbewertung)"
     },
-    "wissenspunkt": {
-      "id": "M02-bezugskalkulation",
-      "naehe": "kern"
-    }
-  },
-  {
-    "id": "M02-989",
-    "pruefungsteil": "AP1",
-    "wichtigkeit": {
-      "ap1": 3,
-      "ap2": 0,
-      "grund": "ZPA 2024: T1-02.01 (quantitative Angebotsbewertung)"
-    },
-    "modul": "M02",
-    "thema": "Bezugskalkulation & Skonto",
-    "gebiet": "A2",
-    "typ": "rechenweg",
-    "schwierigkeit": 3,
-    "frage": "Die Brandes Logistik GmbH erhält ein Angebot für Switches: Listenpreis 3.500 €, 8 % Mengenrabatt, 3 % Skonto, 70 € Lieferkosten. Berechne den Zieleinkaufspreis, den Bareinkaufspreis und den Bezugspreis.",
-    "einheit": "€",
-    "zwischen": [
-      {
-        "id": "ziel",
-        "name": "Zieleinkaufspreis (nach Rabatt) in €",
-        "wert": 3220.0,
-        "punkte": 1
-      },
-      {
-        "id": "bar",
-        "name": "Bareinkaufspreis (nach Skonto) in €",
-        "wert": 3123.4,
-        "punkte": 1,
-        "folge": "ziel*0.97"
-      }
-    ],
-    "ergebnis": {
-      "id": "e",
-      "name": "Bezugspreis",
-      "wert": 3193.4,
-      "punkte": 1,
-      "folge": "bar+70"
-    },
-    "musterweg": [
-      "Zieleinkaufspreis: 3.500 € · 0,92 = 3.220 € (Rabatt 280 €)",
-      "Bareinkaufspreis: 3.220 € · 0,97 = 3.123,40 € (Skonto 96,60 €)",
-      "Bezugspreis: 3.123,40 € + 70 € = 3.193,40 €"
-    ],
-    "erklaerungKurz": "Erst Rabatt, dann Skonto, zuletzt die Lieferkosten: 3.193,40 €.",
-    "erklaerungLang": "Bezugspreis = Listenpreis · (1 − Rabatt) · (1 − Skonto) + Lieferkosten.\n• Zieleinkaufspreis: 3.500 € · 0,92 = 3.220 € (Rabatt 280 €)\n• Bareinkaufspreis: 3.220 € · 0,97 = 3.123,40 € (Skonto 96,60 €)\n• Bezugspreis: 3.123,40 € + 70 € = 3.193,40 €\n• Typischer Fehler: Wer Rabatt und Skonto zu 11 % addiert, erhält 3.185 € statt 3.193,40 €.\nMerke: Rabatt und Skonto werden nacheinander abgezogen, jeweils vom verminderten Preis.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
-    "tipp": "Rechne in drei Schritten: Rabatt vom Listenpreis, Skonto vom verbliebenen Betrag, Lieferkosten addieren.",
-    "wissenspunkt": {
-      "id": "M02-bezugskalkulation",
-      "naehe": "kern"
-    }
-  },
-  {
-    "id": "M02-988",
-    "pruefungsteil": "AP1",
-    "wichtigkeit": {
-      "ap1": 3,
-      "ap2": 0,
-      "grund": "ZPA 2024: T1-02.01"
-    },
-    "modul": "M02",
-    "thema": "Bezugskalkulation & Skonto",
-    "gebiet": "A2",
-    "typ": "rechenweg",
-    "schwierigkeit": 4,
-    "frage": "Die Lindlar Bauträger GmbH braucht 30 Router und vergleicht zwei Angebote. Lieferant X: 120 € je Stück, 10 % Rabatt, 2 % Skonto, Fracht 90 €. Lieferant Y: 130 € je Stück, 15 % Rabatt, 3 % Skonto, Fracht 60 €. Die Skontofrist wird eingehalten. Berechne für beide Angebote den Bareinkaufspreis und den Bezugspreis sowie den Unterschied in Euro (auf zwei Nachkommastellen gerundet).",
-    "einheit": "€",
-    "zwischen": [
-      {
-        "id": "barx",
-        "name": "Bareinkaufspreis X in €",
-        "wert": 3175.2,
-        "punkte": 1
-      },
-      {
-        "id": "bary",
-        "name": "Bareinkaufspreis Y in €",
-        "wert": 3215.55,
-        "punkte": 1
-      },
-      {
-        "id": "bezx",
-        "name": "Bezugspreis X in €",
-        "wert": 3265.2,
-        "punkte": 1,
-        "folge": "barx+90"
-      },
-      {
-        "id": "bezy",
-        "name": "Bezugspreis Y in €",
-        "wert": 3275.55,
-        "punkte": 1,
-        "folge": "bary+60"
-      }
-    ],
-    "ergebnis": {
-      "id": "e",
-      "name": "Unterschied (Y − X)",
-      "wert": 10.35,
-      "punkte": 1,
-      "folge": "bezy-bezx"
-    },
-    "musterweg": [
-      "X: 30 · 120 € = 3.600 €; · 0,90 = 3.240 €; · 0,98 = 3.175,20 €",
-      "Y: 30 · 130 € = 3.900 €; · 0,85 = 3.315 €; · 0,97 = 3.215,55 €",
-      "Bezugspreis X: 3.175,20 € + 90 € = 3.265,20 €",
-      "Bezugspreis Y: 3.215,55 € + 60 € = 3.275,55 €",
-      "Unterschied: 3.275,55 € − 3.265,20 € = 10,35 € (X ist günstiger)"
-    ],
-    "erklaerungKurz": "X kostet 3.265,20 €, Y 3.275,55 € – X ist trotz kleinerem Rabatt um 10,35 € günstiger.",
-    "erklaerungLang": "Angebote werden über den Bezugspreis verglichen, nicht über Listenpreis oder Rabatt allein.\n• X: 30 · 120 € = 3.600 €; · 0,90 = 3.240 €; · 0,98 = 3.175,20 €\n• Y: 30 · 130 € = 3.900 €; · 0,85 = 3.315 €; · 0,97 = 3.215,55 €\n• Bezugspreis X: 3.175,20 € + 90 € = 3.265,20 €\n• Bezugspreis Y: 3.215,55 € + 60 € = 3.275,55 €\n• Unterschied: 3.275,55 € − 3.265,20 € = 10,35 € (X ist günstiger)\n• Typischer Fehler: Wer Rabatt und Skonto addiert (12 % und 18 %), erhält für beide Angebote 3.258 € und sieht keinen Unterschied.\nMerke: Beide Angebote vollständig bis zum Bezugspreis rechnen (Rabatt, Skonto, Fracht), dann erst vergleichen.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
-    "tipp": "Zuerst Stückzahl mal Listenpreis. Dann je Angebot Rabatt, Skonto vom Rest und einmal Fracht. Zuletzt die Bezugspreise voneinander abziehen.",
-    "wissenspunkt": {
-      "id": "M02-bezugskalkulation",
-      "naehe": "kern"
-    }
-  },
-  {
-    "id": "M02-987",
-    "pruefungsteil": "AP1",
-    "wichtigkeit": {
-      "ap1": 3,
-      "ap2": 0,
-      "grund": "ZPA 2024: T1-02.01"
-    },
-    "modul": "M02",
-    "thema": "Bezugskalkulation & Skonto",
-    "gebiet": "A2",
-    "typ": "rechenweg",
-    "schwierigkeit": 3,
-    "frage": "Die Ostermann Metallbau GmbH erhält ein Angebot: Listenpreis 8.000 €, Mengenrabatt 15 %, Skonto 2 % bei Zahlung innerhalb von 14 Tagen, Lieferkosten 200 €. Skonto wird genutzt. Berechne den Zieleinkaufspreis, den Bareinkaufspreis und den Bezugspreis.",
-    "einheit": "€",
-    "zwischen": [
-      {
-        "id": "ziel",
-        "name": "Zieleinkaufspreis in €",
-        "wert": 6800.0,
-        "punkte": 1
-      },
-      {
-        "id": "bar",
-        "name": "Bareinkaufspreis in €",
-        "wert": 6664,
-        "punkte": 1,
-        "folge": "ziel*0.98"
-      }
-    ],
-    "ergebnis": {
-      "id": "e",
-      "name": "Bezugspreis",
-      "wert": 6864,
-      "punkte": 1,
-      "folge": "bar+200"
-    },
-    "musterweg": [
-      "Zieleinkaufspreis (nach Rabatt): 8.000 € · 0,85 = 6.800 €",
-      "Bareinkaufspreis (nach Skonto): 6.800 € · 0,98 = 6.664 €",
-      "Bezugspreis (mit Lieferkosten): 6.664 € + 200 € = 6.864 €"
-    ],
-    "erklaerungKurz": "8.000 · 0,85 · 0,98 + 200 = 6.864 €.",
-    "erklaerungLang": "Kaskadierende Berechnung: Rabatt und Skonto nacheinander, dann die Lieferkosten.\n• Zieleinkaufspreis (nach Rabatt): 8.000 € · 0,85 = 6.800 €\n• Bareinkaufspreis (nach Skonto): 6.800 € · 0,98 = 6.664 €\n• Bezugspreis (mit Lieferkosten): 6.664 € + 200 € = 6.864 €\n• Typischer Fehler: Wer Rabatt und Skonto zu 17 % addiert, erhält 6.840 € statt 6.864 €.\nMerke: Das Skonto wird vom bereits rabattierten Preis berechnet, nicht vom Listenpreis.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
-    "tipp": "Rabatt und Skonto nacheinander abziehen, nie zusammenzählen. Die Lieferkosten kommen erst danach dazu.",
-    "wissenspunkt": {
-      "id": "M02-bezugskalkulation",
-      "naehe": "kern"
-    }
-  },
-  {
-    "id": "M02-986",
-    "pruefungsteil": "AP1",
-    "wichtigkeit": {
-      "ap1": 3,
-      "ap2": 0,
-      "grund": "ZPA 2024: T1-02.01; T1-03.04"
-    },
-    "modul": "M02",
-    "thema": "Bezugskalkulation & Skonto",
-    "gebiet": "A2",
-    "typ": "rechenweg",
-    "schwierigkeit": 4,
-    "frage": "Ein Lieferant bietet: „40 Tage netto, 2 % Skonto bei Zahlung innerhalb von 10 Tagen.“ Berechne den Kreditzeitraum in Tagen, also wie viele Tage man ohne Skonto länger Zeit hat, den Zinssatz des Skontoverzichts für diesen Zeitraum (in Prozent, zwei Nachkommastellen), und den effektiven Jahreszins (360 Tage, in Prozent, zwei Nachkommastellen). Beziehe den Zinssatz auf den Zahlbetrag nach Abzug des Skontos.",
-    "einheit": "%",
-    "zwischen": [
-      {
-        "id": "tage",
-        "name": "Kreditzeitraum in Tagen",
-        "wert": 30,
-        "punkte": 1
-      },
-      {
-        "id": "zins",
-        "name": "Zinssatz für den Zeitraum in %",
-        "wert": 2.04,
-        "punkte": 1,
-        "toleranz": 0.005
-      }
-    ],
-    "ergebnis": {
-      "id": "e",
-      "name": "Effektiver Jahreszins",
-      "wert": 24.49,
-      "punkte": 1,
-      "toleranz": 0.01,
-      "folge": "zins*360/tage"
-    },
-    "musterweg": [
-      "Kreditzeitraum: 40 − 10 = 30 Tage",
-      "Zinssatz für den Zeitraum: 2 / 98 · 100 = 2,04 %",
-      "Jahreszins: 2 / 98 · 360 / 30 · 100 = 24,49 %"
-    ],
-    "erklaerungKurz": "Skontoverzicht ist ein Kredit über 30 Tage mit 2,04 % Zins, hochgerechnet rund 24,49 % p. a.",
-    "erklaerungLang": "Wer das Skonto nicht nutzt, nimmt vom Lieferanten einen teuren Kredit auf.\n• Kreditzeitraum: 40 − 10 = 30 Tage\n• Zinssatz für den Zeitraum: 2 / 98 · 100 = 2,04 %\n• Jahreszins: 2 / 98 · 100 · 360 / 30 = 24,49 % (mit den gerundeten 2,04 % kommt 24,48 % heraus, das zählt auch)\n• Typischer Fehler: Wer mit 40 statt 30 Tagen rechnet, erhält 18,37 % statt 24,49 %. Die ersten 10 Tage sind auch mit Skonto frei.\nMerke: Der Zins wird auf den Zahlbetrag nach Skonto (98 %) bezogen und auf 360 Tage hochgerechnet.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Zahlungsbedingungen lesen und Skonto bewerten",
-    "tipp": "Kreditzeit = Zahlungsziel − Skontofrist. Zins in % = Skonto ÷ (100 − Skonto) × 100. Jahreszins = Zins × 360 ÷ Kreditzeit.",
-    "wissenspunkt": {
-      "id": "M02-skonto",
-      "naehe": "kern"
-    }
-  },
-  {
-    "id": "M02-985",
-    "pruefungsteil": "AP1",
-    "wichtigkeit": {
-      "ap1": 3,
-      "ap2": 0,
-      "grund": "ZPA 2024: T1-02.05"
-    },
-    "modul": "M02",
-    "thema": "Nutzwertanalyse",
-    "gebiet": "A1",
-    "typ": "rechenweg",
-    "schwierigkeit": 4,
-    "frage": "Die Meyerhoff Tagungshotel GmbH wählt zwischen zwei IT-Dienstleistern. Gewichtung: Kosten 30 %, Verfügbarkeit 45 %, Support 25 %. Dienstleister A: Kosten 8, Verfügbarkeit 6, Support 7 Punkte. Dienstleister B: Kosten 6, Verfügbarkeit 9, Support 7 Punkte. Berechne beide Gesamtnutzwerte und den Punktevorsprung des Gewinners.",
-    "einheit": "Punkte",
-    "zwischen": [
-      {
-        "id": "nwa",
-        "name": "Gesamtnutzwert A",
-        "wert": 6.85,
-        "punkte": 2
-      },
-      {
-        "id": "nwb",
-        "name": "Gesamtnutzwert B",
-        "wert": 7.6,
-        "punkte": 2,
-        "toleranz": 0.005
-      }
-    ],
-    "ergebnis": {
-      "id": "e",
-      "name": "Punktevorsprung des Gewinners",
-      "wert": 0.75,
-      "punkte": 1,
-      "folge": "nwb-nwa"
-    },
-    "wege": [
-      {
-        "nwa": 685,
-        "nwb": 760,
-        "e": {
-          "wert": 75,
-          "folge": "nwb-nwa"
-        }
-      },
-      {
-        "nwa": 685,
-        "nwb": 760,
-        "e": {
-          "wert": 0.75,
-          "folge": "(nwb-nwa)/100"
-        }
-      }
-    ],
-    "musterweg": [
-      "A: 8 · 0,30 + 6 · 0,45 + 7 · 0,25 = 2,4 + 2,7 + 1,75 = 6,85",
-      "B: 6 · 0,30 + 9 · 0,45 + 7 · 0,25 = 1,8 + 4,05 + 1,75 = 7,6",
-      "B gewinnt: 7,6 − 6,85 = 0,75"
-    ],
-    "erklaerungKurz": "A erreicht 6,85, B 7,6 Punkte – B gewinnt mit 0,75 Punkten Vorsprung.",
-    "erklaerungLang": "Nutzwertanalyse: Punkte · Gewichtung je Kriterium, summiert zum Gesamtnutzwert.\n• A: 8 · 0,30 + 6 · 0,45 + 7 · 0,25 = 2,4 + 2,7 + 1,75 = 6,85\n• B: 6 · 0,30 + 9 · 0,45 + 7 · 0,25 = 1,8 + 4,05 + 1,75 = 7,6\n• B gewinnt: 7,6 − 6,85 = 0,75\n• Typischer Fehler: Wer die Punkte ohne Gewichtung addiert, erhält 21 zu 22 und damit 1 statt 0,75 Punkte Vorsprung.\nMerke: Der höchste Gesamtnutzwert gewinnt; die Gewichtungen müssen zusammen 100 % ergeben (30 + 45 + 25).",
-    "verweis": "Modul 02, Abschnitt 2.5 – Nutzwertanalyse",
-    "tipp": "Je Dienstleister Punkte mal Gewichtung rechnen und addieren. Der Vorsprung ist die Differenz der beiden Gesamtnutzwerte.",
-    "wissenspunkt": {
-      "id": "M02-nutzwert-rechnen",
-      "naehe": "kern"
-    }
-  },
-  {
-    "id": "M02-984",
-    "pruefungsteil": "AP1",
-    "wichtigkeit": {
-      "ap1": 3,
-      "ap2": 0,
-      "grund": "ZPA 2024: T1-02.01; T1-03.04 Angebotsvergleich"
-    },
-    "modul": "M02",
-    "thema": "Bezugskalkulation & Skonto",
-    "gebiet": "A2",
-    "typ": "rechenweg",
-    "schwierigkeit": 3,
-    "frage": "Die Dorsten Steuerberatung GmbH holt für neue Switches zwei Angebote ein. A: Listenpreis 6.000 € netto, 12 % Rabatt, 2 % Skonto, Fracht 150 €. B: Listenpreis 5.800 € netto, 8 % Rabatt, 3 % Skonto, Fracht 90 €. Skonto wird in beiden Fällen genutzt. Berechne für beide Angebote den Bareinkaufspreis und den Bezugspreis sowie den Unterschied (auf zwei Nachkommastellen gerundet).",
-    "einheit": "€",
-    "zwischen": [
-      {
-        "id": "bara",
-        "name": "Bareinkaufspreis A in €",
-        "wert": 5174.4,
-        "punkte": 1
-      },
-      {
-        "id": "barb",
-        "name": "Bareinkaufspreis B in €",
-        "wert": 5175.92,
-        "punkte": 1
-      },
-      {
-        "id": "beza",
-        "name": "Bezugspreis A in €",
-        "wert": 5324.4,
-        "punkte": 1,
-        "folge": "bara+150"
-      },
-      {
-        "id": "bezb",
-        "name": "Bezugspreis B in €",
-        "wert": 5265.92,
-        "punkte": 1,
-        "folge": "barb+90"
-      }
-    ],
-    "ergebnis": {
-      "id": "e",
-      "name": "Unterschied (A − B)",
-      "wert": 58.48,
-      "punkte": 1,
-      "folge": "beza-bezb"
-    },
-    "musterweg": [
-      "A: 6.000 € · 0,88 = 5.280 €; · 0,98 = 5.174,40 €",
-      "B: 5.800 € · 0,92 = 5.336 €; · 0,97 = 5.175,92 €",
-      "Bezugspreis A: 5.174,40 € + 150 € = 5.324,40 €",
-      "Bezugspreis B: 5.175,92 € + 90 € = 5.265,92 €",
-      "Unterschied: 5.324,40 € − 5.265,92 € = 58,48 € (B ist günstiger)"
-    ],
-    "erklaerungKurz": "A 5.324,40 €, B 5.265,92 € – B ist um 58,48 € günstiger.",
-    "erklaerungLang": "Verglichen wird der Bezugspreis: Listenpreis − Rabatt − Skonto + Bezugskosten.\n• A: 6.000 € · 0,88 = 5.280 €; · 0,98 = 5.174,40 €\n• B: 5.800 € · 0,92 = 5.336 €; · 0,97 = 5.175,92 €\n• Bezugspreis A: 5.174,40 € + 150 € = 5.324,40 €\n• Bezugspreis B: 5.175,92 € + 90 € = 5.265,92 €\n• Unterschied: 5.324,40 € − 5.265,92 € = 58,48 € (B ist günstiger)\n• Typischer Fehler: Wer die Fracht vergisst, hält A für 1,52 € günstiger und wählt das falsche Angebot.\nMerke: Je Angebot alle Stufen rechnen; die Reihenfolge Rabatt, Skonto, Fracht ist festgelegt.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
-    "tipp": "Rechne A und B getrennt mit demselben Schema: Rabatt, Skonto vom Rest, dann Fracht dazu. Runde erst am Ende.",
-    "wissenspunkt": {
-      "id": "M02-bezugskalkulation",
-      "naehe": "kern"
-    }
-  },
-  {
-    "id": "M02-983",
-    "pruefungsteil": "AP1",
-    "wichtigkeit": {
-      "ap1": 3,
-      "ap2": 0,
-      "grund": "ZPA 2024: T1-02.01"
-    },
-    "modul": "M02",
-    "thema": "Bezugskalkulation & Skonto",
-    "gebiet": "A2",
-    "typ": "rechenweg",
-    "schwierigkeit": 3,
-    "frage": "Die Kramer Stahlhandel GmbH bestellt Material zu einem Listenpreis von 12.500 € netto, 12 % Rabatt, 2 % Skonto, 240 € Bezugskosten. Berechne den Zieleinkaufspreis, den Bareinkaufspreis und den Bezugspreis.",
-    "einheit": "€",
-    "zwischen": [
-      {
-        "id": "ziel",
-        "name": "Zieleinkaufspreis in €",
-        "wert": 11000.0,
-        "punkte": 1
-      },
-      {
-        "id": "bar",
-        "name": "Bareinkaufspreis in €",
-        "wert": 10780,
-        "punkte": 1,
-        "folge": "ziel*0.98"
-      }
-    ],
-    "ergebnis": {
-      "id": "e",
-      "name": "Bezugspreis",
-      "wert": 11020,
-      "punkte": 1,
-      "folge": "bar+240"
-    },
-    "musterweg": [
-      "Zieleinkaufspreis (Rabatt 12 %): 12.500 € · 0,88 = 11.000 €",
-      "Bareinkaufspreis (Skonto 2 %): 11.000 € · 0,98 = 10.780 €",
-      "Bezugspreis: 10.780 € + 240 € = 11.020 €"
-    ],
-    "erklaerungKurz": "Zielpreis 11.000 €, Barpreis 10.780 €, Bezugspreis 11.020 €.",
-    "erklaerungLang": "Bezugskalkulation: Liste − Rabatt = Ziel, − Skonto = Bar, + Bezugskosten = Bezugspreis.\n• Zieleinkaufspreis (Rabatt 12 %): 12.500 € · 0,88 = 11.000 €\n• Bareinkaufspreis (Skonto 2 %): 11.000 € · 0,98 = 10.780 €\n• Bezugspreis: 10.780 € + 240 € = 11.020 €\n• Typischer Fehler: Wer 12 % und 2 % zu 14 % zusammenzählt, erhält 10.990 € statt 11.020 €.\nMerke: Die Bezugskosten (Fracht, Versicherung) werden erst nach dem Skonto addiert.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
-    "tipp": "Jede Stufe baut auf der vorigen auf: erst der Rabatt vom Listenpreis, dann das Skonto vom Zieleinkaufspreis, dann die Bezugskosten dazu.",
-    "wissenspunkt": {
-      "id": "M02-bezugskalkulation",
-      "naehe": "kern"
-    }
-  },
-  {
-    "id": "M02-982",
-    "pruefungsteil": "AP1",
-    "wichtigkeit": {
-      "ap1": 3,
-      "ap2": 0,
-      "grund": "ZPA 2024: T1-02.01; T1-01.02 Vor-/Nachkalkulation"
-    },
-    "modul": "M02",
-    "thema": "Bezugskalkulation & Skonto",
-    "gebiet": "A2",
-    "typ": "rechenweg",
-    "schwierigkeit": 3,
-    "frage": "Ein Lieferant nennt für Material einen Listenpreis von 2.400 €. Die Wedel Haustechnik GmbH erhält 15 % Rabatt und nutzt 3 % Skonto; hinzu kommen 80 € Bezugskosten. Berechne den Zieleinkaufspreis, den Bareinkaufspreis und den Bezugspreis.",
-    "einheit": "€",
-    "zwischen": [
-      {
-        "id": "ziel",
-        "name": "Zieleinkaufspreis in €",
-        "wert": 2040.0,
-        "punkte": 1
-      },
-      {
-        "id": "bar",
-        "name": "Bareinkaufspreis in €",
-        "wert": 1978.8,
-        "punkte": 1,
-        "folge": "ziel*0.97"
-      }
-    ],
-    "ergebnis": {
-      "id": "e",
-      "name": "Bezugspreis",
-      "wert": 2058.8,
-      "punkte": 1,
-      "folge": "bar+80"
-    },
-    "musterweg": [
-      "Zieleinkaufspreis (Rabatt 15 %): 2.400 € · 0,85 = 2.040 €",
-      "Bareinkaufspreis (Skonto 3 %): 2.040 € · 0,97 = 1.978,80 €",
-      "Bezugspreis: 1.978,80 € + 80 € = 2.058,80 €"
-    ],
-    "erklaerungKurz": "2.040 € nach Rabatt, 1.978,80 € nach Skonto, mit Bezugskosten 2.058,80 €.",
-    "erklaerungLang": "Der Bezugspreis (Einstandspreis) ist der tatsächliche Preis frei Lager.\n• Zieleinkaufspreis (Rabatt 15 %): 2.400 € · 0,85 = 2.040 €\n• Bareinkaufspreis (Skonto 3 %): 2.040 € · 0,97 = 1.978,80 €\n• Bezugspreis: 1.978,80 € + 80 € = 2.058,80 €\n• Typischer Fehler: Wer 15 % und 3 % zu 18 % zusammenzählt, erhält 2.048 € statt 2.058,80 €.\nMerke: Rabatt vor Skonto, Bezugskosten zum Schluss – nicht alles vom Listenpreis abziehen.",
-    "verweis": "Modul 02, Abschnitt 2.1 – Bezugskalkulation: vom Listenpreis zum Einstandspreis",
-    "tipp": "Listenpreis minus Rabatt, vom Rest das Skonto abziehen, zuletzt die Bezugskosten addieren. 15 % Rabatt heißt: mal 0,85.",
     "wissenspunkt": {
       "id": "M02-bezugskalkulation",
       "naehe": "kern"

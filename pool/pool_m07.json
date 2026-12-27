@@ -372,7 +372,12 @@
               "feste Fristen",
               "festen Fristen",
               "wie oft das System laufen muss",
-              "wie lange das System laufen muss"
+              "wie lange das System laufen muss",
+              "99 Verfügbarkeit",
+              "98 Verfügbarkeit",
+              "Reaktionszeit Stunden",
+              "Reaktionszeit Stunde",
+              "Reaktionszeit Minuten"
             ]
           ]
         },
@@ -432,7 +437,7 @@
       ]
     },
     "erklaerungKurz": "Ein SLA ist ein Dienstleistungsvertrag mit messbaren Qualitätskriterien wie Verfügbarkeit und Reaktionszeiten.",
-    "erklaerungLang": "Ein SLA verwandelt abstrakte Servicequalität in konkrete, überprüfbare Ziele (SLA = Service Level Agreement, Dienstgütevereinbarung).\n• SLAs sind essenzielle Instrumente für das IT-Servicemanagement (IT = Informationstechnik).\n• Ein SLA verpflichtet den Dienstanbieter, eine bestimmte Verfügbarkeit zuzusichern, z. B. 99,9 %.\n• Verfehlt der Anbieter diese Ziele, greift eine Kompensation nur, wenn sie vereinbart ist – etwa eine Pönale in Form von Service-Credits.\n• SLAs fördern die Kundenzufriedenheit durch Klarheit und Rechenschaft (Accountability).\nMerke: Üblich sind sie insbesondere bei 24/7-Services, Helpdesk-Unterstützung und kritischen Systeminfrastrukturen.",
+    "erklaerungLang": "Ein SLA verwandelt abstrakte Servicequalität in konkrete, überprüfbare Ziele (SLA = Service Level Agreement, Dienstgütevereinbarung).\n• SLAs sind essenzielle Instrumente für das IT-Servicemanagement (IT = Informationstechnik).\n• Ein SLA verpflichtet den Dienstanbieter, eine bestimmte Verfügbarkeit zuzusichern, z. B. 99,9 %.\n• Verfehlt der Anbieter diese Ziele, gibt es eine Pönale oder Service-Credits nur, wenn sie vereinbart sind. Gesetzliche Rechte können daneben bestehen.\n• SLAs fördern die Kundenzufriedenheit durch Klarheit und Rechenschaft (Accountability).\nMerke: Üblich sind sie insbesondere bei 24/7-Services, Helpdesk-Unterstützung und kritischen Systeminfrastrukturen.",
     "verweis": "Modul 07, Abschnitt 7.1 – Service Level Agreement",
     "schluesselbegriffe": {
       "pflicht": [
@@ -2824,7 +2829,7 @@
     "typ": "erklaeren",
     "schwierigkeit": 4,
     "frage": "Ein Systemhaus hat bei einem Pflegedienst mit 40 Beschäftigten eine neue Tourenplanungs-Software eingeführt. Die Einweisung ist erfolgt, das System läuft. Nach drei Wochen häufen sich Störungsmeldungen, die sich als Bedienfehler herausstellen. Die Geschäftsführung wirft dem Systemhaus eine mangelhafte Schulung vor. Beurteilen Sie die Lage und beschreiben Sie ein angemessenes Vorgehen. Klären Sie dabei auch, ob eine weitere Schulung schon abgegolten ist.",
-    "musterloesung": "Beurteilung: Gehäufte Bedienfehler nach drei Wochen sind ein Hinweis, aber noch kein Beweis für eine mangelhafte Schulung. Zu prüfen ist zunächst, WAS genau falsch bedient wird und WER betroffen ist. Typische Ursachen: (1) Die Einweisung deckte den tatsächlichen Arbeitsablauf nicht ab – geschult wurde am System, gearbeitet wird anders. (2) Es wurden nicht alle Anwender erreicht (Schichtdienst, Urlaub, Neueinstellungen nach dem Termin). (3) Die Anwenderdokumentation ist vorhanden, aber nicht auffindbar oder nicht auf den Arbeitsablauf bezogen. (4) Das System selbst führt zu Fehlbedienung (unklare Masken) – dann ist es kein Schulungs-, sondern ein Produktthema. Vorgehen: Zuerst die Störungsmeldungen auswerten und nach Bedienfehler-Typ und Person gruppieren – das zeigt, ob es ein flächiges oder ein punktuelles Problem ist. Danach das Gespräch mit der Geschäftsführung auf Fakten stellen, statt den Vorwurf pauschal zurückzuweisen oder pauschal anzuerkennen. Bei flächigen Fehlern eine kurze Nachschulung genau zu diesen Punkten anbieten und die Anwenderdokumentation an den betroffenen Stellen nachbessern; bei einzelnen Personen eine Einzelunterstützung. Für die Anwender, die beim Termin nicht dabei waren, ist eine Einweisung eine NEUE Leistung, die angeboten und beauftragt werden muss – das ist offen anzusprechen, aber nicht der erste Satz im Gespräch. Vertragliche Einordnung: Wurde die vereinbarte Einweisung nachweislich erbracht (Teilnehmerliste, Protokoll, Unterlagen), liegt kein Mangel der Leistung vor; Nachschulung ist dann eine kostenpflichtige Zusatzleistung. War die Einweisung dagegen nachweislich unzureichend – etwa weil ein vereinbarter Inhalt gar nicht behandelt wurde –, handelt es sich um eine mangelhafte Leistung mit Anspruch auf Nachbesserung.",
+    "musterloesung": "Beurteilung: Gehäufte Bedienfehler nach drei Wochen sind ein Hinweis, aber noch kein Beweis für eine mangelhafte Schulung. Zu prüfen ist zunächst, WAS genau falsch bedient wird und WER betroffen ist. Typische Ursachen: (1) Die Einweisung deckte den tatsächlichen Arbeitsablauf nicht ab – geschult wurde am System, gearbeitet wird anders. (2) Es wurden nicht alle Anwender erreicht (Schichtdienst, Urlaub, Neueinstellungen nach dem Termin). (3) Die Anwenderdokumentation ist vorhanden, aber nicht auffindbar oder nicht auf den Arbeitsablauf bezogen. (4) Das System selbst führt zu Fehlbedienung (unklare Masken) – dann ist es kein Schulungs-, sondern ein Produktthema. Vorgehen: Zuerst die Störungsmeldungen auswerten und nach Bedienfehler-Typ und Person gruppieren – das zeigt, ob es ein flächiges oder ein punktuelles Problem ist. Danach das Gespräch mit der Geschäftsführung auf Fakten stellen, statt den Vorwurf pauschal zurückzuweisen oder pauschal anzuerkennen. Bei flächigen Fehlern eine kurze Nachschulung genau zu diesen Punkten anbieten und die Anwenderdokumentation an den betroffenen Stellen nachbessern; bei einzelnen Personen eine Einzelunterstützung. Für die Anwender, die beim Termin nicht dabei waren, ist eine Einweisung eine NEUE Leistung, die angeboten und beauftragt werden muss – das ist offen anzusprechen, aber nicht der erste Satz im Gespräch. Vertragliche Einordnung: Wurde die vereinbarte Einweisung nachweislich erbracht (Teilnehmerliste, Protokoll, Unterlagen), liegt kein Mangel der Leistung vor; Nachschulung ist dann eine kostenpflichtige Zusatzleistung. War die Einweisung dagegen nachweislich unzureichend – etwa weil ein vereinbarter Inhalt gar nicht behandelt wurde –, handelt es sich um eine mangelhafte Leistung: Beim Werkvertrag folgt daraus ein Anspruch auf Nachbesserung, beim reinen Dienstvertrag nur auf Schadensersatz.",
     "punkteliste": {
       "punkte": [
         {
@@ -2940,7 +2945,7 @@
         },
         {
           "id": "p3",
-          "text": "Nachweise für die erbrachte Einweisung prüfen (Teilnehmerliste, Protokoll): erbracht = kein Mangel, unzureichend = Nachbesserung",
+          "text": "Nachweise für die erbrachte Einweisung prüfen (Teilnehmerliste, Protokoll): erbracht = kein Mangel, unzureichend = mangelhafte Leistung (Nachbesserung beim Werkvertrag)",
           "punkte": 1,
           "begriffe": [
             [
@@ -4728,6 +4733,249 @@
     "erklaerungLang": "Lieferverzug gibt dem Käufer mehrere Rechte – von der Konventionalstrafe bis zum Rücktritt.\n• KONVENTIONALSTRAFE: 500 EUR pro Woche × 4 Wochen = 2.000 EUR. Die Deckelung liegt bei 5 % von 80.000 EUR = 4.000 EUR und greift hier nicht.\n• ACHTUNG: Gezählt werden die Wochen NACH Ablauf der vereinbarten Frist – von Woche 13 bis Woche 16, also vier Wochen, nicht die 16 Wochen Gesamtdauer.\n• NACHFRIST: Der Kunde setzt eine angemessene Frist zur Leistung, z. B. 1 weitere Woche. Beim Verzug heißt das nicht Nacherfüllung – die gehört zu den Mängelrechten.\n• RÜCKTRITT: wenn die Nachfrist erfolglos abgelaufen ist.\n• SCHADENSERSATZ: über die Konventionalstrafe hinaus, wenn der Auftragnehmer den Verzug verschuldet hat (vorsätzlich oder fahrlässig).\n• Die „Kündigung“ des Kunden wirkt als Rücktritt erst, wenn die Nachfrist erfolglos abgelaufen ist.\nMerke: Der Auftragnehmer schuldet zusätzlich Schadensersatz, wenn der Verzug schuldhaft war – z. B. durch schlechte Planung oder Personalausfall ohne Backup.",
     "verweis": "Modul 07, Abschnitt 7.1 – Vertragsstörung: Verzug und Rechte des Käufers",
     "tipp": "Rechne die Strafe aus und vergleiche sie mit der Grenze. Überlege dann, ob sich die Rechte bei Verzug gegenseitig ausschließen."
+  },
+  {
+    "id": "M07-119",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.05 nur Nachbarstoff; Nutzer-Entscheid 26.12.2026, kam in Frühjahr 2026 vor"
+    },
+    "modul": "M07",
+    "thema": "Change Management",
+    "gebiet": "A4",
+    "typ": "rechenweg",
+    "schwierigkeit": 2,
+    "wissenspunkt": {
+      "id": "M07-change-vorgehen",
+      "naehe": "kern"
+    },
+    "frage": "Die Bargteheider Wohnungsbau eG ersetzt 200 Notebooks. Zuerst werden 10 % der Notebooks im Pilotbetrieb getauscht. Danach folgt der Rollout mit allen übrigen. Ein Techniker tauscht 5 Notebooks am Tag. Berechne (a) die Zahl der Notebooks, die nach dem Pilotbetrieb noch zu tauschen sind, (b) wie viele Tage dieser Rollout mit 2 Technikern dauert und (c) wie viele Tage er mit 3 Technikern dauert.",
+    "einheit": "Tage",
+    "zwischen": [
+      {
+        "id": "r",
+        "name": "(a) Notebooks nach dem Pilotbetrieb",
+        "wert": 180,
+        "punkte": 2
+      },
+      {
+        "id": "t",
+        "name": "(b) Tage mit 2 Technikern",
+        "wert": 18,
+        "punkte": 1,
+        "folge": "r/10"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "(c) Tage mit 3 Technikern",
+      "wert": 12,
+      "punkte": 1,
+      "folge": "r/15"
+    },
+    "musterweg": [
+      "Pilotbetrieb: 200 · 0,10 = 20 Notebooks",
+      "Übrig: 200 − 20 = 180 Notebooks",
+      "2 Techniker: 180 / (2 · 5) = 18 Tage",
+      "3 Techniker: 180 / (3 · 5) = 12 Tage"
+    ],
+    "erklaerungKurz": "Nach dem Pilotbetrieb bleiben 180 Notebooks. Zwei Techniker brauchen dafür 18 Tage, drei Techniker 12.",
+    "erklaerungLang": "Der Pilotbetrieb gehört schon zum Austausch, diese Geräte zählen im Rollout nicht noch einmal.\n• Pilotbetrieb: 10 % von 200 = 20 Notebooks, übrig bleiben 180.\n• Zwei Techniker schaffen 10 Notebooks am Tag: 180 / 10 = 18 Tage.\n• Drei Techniker schaffen 15 Notebooks am Tag: 180 / 15 = 12 Tage.\n• Typischer Fehler: mit allen 200 rechnen. Dann kämen bei zwei Technikern 20 Tage heraus.\nMerke: Erst die Menge bestimmen, die noch übrig ist, dann durch die Leistung aller Techniker am Tag teilen.",
+    "verweis": "Modul 07, Abschnitt 7.5 – Der Rollout: neue Geräte ausbringen"
+  },
+  {
+    "id": "M07-120",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 2,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.05 nur Nachbarstoff; Nutzer-Entscheid 26.12.2026, kam in Frühjahr 2026 vor"
+    },
+    "modul": "M07",
+    "thema": "Change Management",
+    "gebiet": "A4",
+    "typ": "freitext",
+    "schwierigkeit": 3,
+    "wissenspunkt": {
+      "id": "M07-change-vorgehen",
+      "naehe": "kern"
+    },
+    "frage": "Die Glückstädter Immobilien GmbH will 160 Notebooks an einem einzigen Wochenende austauschen. Sie raten dazu, das vorher in einem Pilotbetrieb mit 12 Beschäftigten aus verschiedenen Abteilungen zu erproben. (1) Begründen Sie den Pilotbetrieb mit zwei verschiedenen Argumenten. (2) Nennen Sie je eine Aufgabe, die vor der Übergabe eines neuen Notebooks (a) für die Daten auf dem alten Gerät und (b) am neuen Gerät zu erledigen ist.",
+    "musterloesung": "(1) Fehler, zum Beispiel ein fehlender Treiber oder ein Programm, das nicht startet, fallen bei 12 Geräten auf und nicht bei allen 160 zugleich. Außerdem liefert der Pilotbetrieb Erfahrungswerte: Man weiß danach, wie lange ein Austausch dauert und welche Fragen die Beschäftigten haben, und kann Zeitplan und Anleitung anpassen. (2) (a) Die Daten des alten Geräts werden gesichert oder auf das neue übertragen. (b) Auf dem neuen Gerät werden Betriebssystem, Programme und Updates installiert und getestet.",
+    "punkteliste": {
+      "punkte": [
+        {
+          "id": "p1",
+          "text": "Fehler fallen früh und nur bei wenigen auf, der Betrieb der übrigen läuft weiter",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "trifft es nur",
+              "Schwierigkeiten",
+              "Stolpersteine",
+              "schiefgeht",
+              "schief geht",
+              "Fehler früh",
+              "Fehler fallen",
+              "Fehler finden",
+              "Fehler erkennen",
+              "Fehler erkannt",
+              "Fehler entdecken",
+              "Fehler entdeckt",
+              "Fehler treffen",
+              "Fehler auffallen",
+              "Fehler bemerkt",
+              "Fehler beheben",
+              "Probleme früh",
+              "Probleme fallen",
+              "Probleme finden",
+              "Probleme erkennen",
+              "Probleme erkannt",
+              "Probleme entdecken",
+              "Probleme entdeckt",
+              "Probleme treffen",
+              "Probleme auffallen",
+              "Probleme bemerkt",
+              "Probleme beheben",
+              "Probleme nur",
+              "nur wenige betroffen",
+              "wenige betroffen",
+              "nur 12 betroffen",
+              "nicht alle betroffen",
+              "nicht der ganze Betrieb",
+              "nicht die ganze Firma",
+              "Risiko",
+              "Programme laufen",
+              "nix geht",
+              "nichts geht",
+              "Kompatibilitätsprobleme",
+              "Kinderkrankheiten",
+              "Inkompatibilität",
+              "inkompatibel",
+              "Schaden begrenzt",
+              "Schaden begrenzen"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Erfahrungen verbessern Zeitplan, Anleitung und Betreuung, die Programme aller Abteilungen werden erprobt, Beschäftigte geben Rückmeldung",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Checkliste verbessern",
+              "Dauer pro Gerät",
+              "Dauer ermitteln",
+              "Personalplanung",
+              "Aufwandsplanung",
+              "was ihnen fehlt",
+              "Dauer messen",
+              "Dauer je",
+              "unterschiedliche Programme",
+              "unterschiedliche Anwendungen",
+              "verschiedene Programme",
+              "Erfahrung",
+              "Erfahrungen",
+              "Erfahrungswerte",
+              "Zeitplan",
+              "Zeitbedarf",
+              "wie lange",
+              "Dauer abschätzen",
+              "Zeit abschätzen",
+              "Aufwand abschätzen",
+              "Aufwand schätzen",
+              "besser planen",
+              "Planung verbessern",
+              "Ablauf verbessern",
+              "Ablauf üben",
+              "Ablauf testen",
+              "Ablauf optimieren",
+              "Anleitung verbessern",
+              "Anleitung anpassen",
+              "Rückmeldung",
+              "Rückmeldungen",
+              "Feedback",
+              "Akzeptanz",
+              "Multiplikator",
+              "Multiplikatoren",
+              "Fürsprecher",
+              "Kollegen helfen",
+              "anderen helfen",
+              "Schulungsbedarf",
+              "welche Fragen",
+              "Routine"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Daten des alten Geräts sichern oder übertragen",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "Dateien vom alten",
+              "Dateien auf das neue",
+              "Datensicherung",
+              "Daten sichern",
+              "Daten gesichert",
+              "Daten werden gesichert",
+              "sichern",
+              "gesichert",
+              "Sicherung",
+              "Backup",
+              "Daten übertragen",
+              "Daten kopieren",
+              "Daten migrieren",
+              "Datenmigration",
+              "Daten umziehen",
+              "auf das Netzlaufwerk",
+              "Ordner übertragen",
+              "Dateien kopieren",
+              "Dateien übertragen"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "text": "Neues Gerät einrichten: Betriebssystem, Programme, Updates, Benutzerkonto, Test",
+          "punkte": 1,
+          "begriffe": [
+            [
+              "installieren",
+              "installiert",
+              "Installation",
+              "einrichten",
+              "eingerichtet",
+              "Einrichtung",
+              "konfigurieren",
+              "konfiguriert",
+              "Konfiguration",
+              "aufspielen",
+              "aufgespielt",
+              "Image",
+              "Betriebssystem",
+              "Programme drauf",
+              "Software drauf",
+              "Updates",
+              "Treiber einspielen",
+              "Benutzerkonto",
+              "Domäne aufnehmen",
+              "in die Domäne",
+              "Verschlüsselung aktivieren",
+              "Virenschutz",
+              "Funktionstest",
+              "inventarisieren"
+            ]
+          ]
+        }
+      ]
+    },
+    "erklaerungKurz": "Der Pilotbetrieb begrenzt Fehler auf wenige Geräte und liefert Erfahrungswerte für Zeitplan und Anleitung. Vor der Übergabe werden die Daten gesichert und das neue Gerät eingerichtet und getestet.",
+    "erklaerungLang": "Ein Pilotbetrieb ist die Probe im Kleinen, bevor der Rollout alle trifft.\n• Weniger Schaden: Ein fehlender Treiber trifft 12 Beschäftigte, nicht alle 160 am Montagmorgen.\n• Bessere Planung: Zeitbedarf, häufige Fragen und Lücken in der Anleitung sind danach bekannt.\n• Verschiedene Abteilungen: So werden auch die Programme erprobt, die nur wenige nutzen.\n• Altes Gerät: Lokale Daten sichern oder übertragen, bevor es eingesammelt wird. Gelöscht wird erst, wenn die Übernahme geprüft ist.\n• Neues Gerät: Betriebssystem, Programme und Updates installieren und einen Funktionstest machen.\nMerke: Erst klein erproben, dann verbessern, dann an alle ausgeben.",
+    "verweis": "Modul 07, Abschnitt 7.5 – Der Rollout: neue Geräte ausbringen",
+    "tipp": "Überlege, was am Montag passiert, wenn etwas nicht klappt, und was du nach den ersten Geräten besser weißt als vorher."
   },
   {
     "id": "M07-200",
@@ -6604,7 +6852,6 @@
             [
               "Servicevertrag",
               "Mietvertrag",
-              "Dauerleistung",
               "Servicevereinbarung",
               "IT-Servicevertrag",
               "Mieten",
@@ -6654,7 +6901,9 @@
               "Abonnement",
               "zeitlich benutzen Geld",
               "langfristig",
-              "nicht einmalig"
+              "nicht einmalig",
+              "monatlich bezahlt",
+              "monatlich gezahlt"
             ]
           ]
         },
@@ -6767,7 +7016,7 @@
       "Den Fachbegriff gibt es nicht: Eine Garantie ist eine freiwillige Zusage. Hier weicht die gelieferte Ware vom Vertrag ab."
     ],
     "erklaerungKurz": "Es wurde etwas anderes geliefert als vereinbart (Windows 10 statt Windows 11). Das ist Falschlieferung oder „aliud“ (lat. „etwas anderes“).",
-    "erklaerungLang": "Hier liegt eine Falschlieferung (aliud) vor – geliefert wurde ein anderes Produkt als vereinbart.\n• Falschlieferung (aliud) bedeutet: Ein anderes Produkt bzw. eine andere Art wird geliefert als vereinbart.\n• Hier sind 2 der 5 Lizenzen für ein anderes Betriebssystem.\n• Es ist nicht nur mangelhaft in der Qualität, sondern grundsätzlich falsch (Windows 10 ≠ Windows 11).\n• Der Kunde verlangt zuerst Nacherfüllung – also 2 Lizenzen für Windows 11 Pro; erst nach erfolgloser Nachfrist kommen Rücktritt oder Minderung in Betracht.\nMerke: Die Rechtsfolgen sind dieselben wie bei der Schlechtleistung – die Nacherfüllung geht vor.",
+    "erklaerungLang": "Hier liegt eine Falschlieferung (aliud) vor – geliefert wurde ein anderes Produkt als vereinbart.\n• Falschlieferung (aliud) bedeutet: Ein anderes Produkt bzw. eine andere Art wird geliefert als vereinbart.\n• Hier sind 2 der 5 Lizenzen für ein anderes Betriebssystem.\n• Es ist nicht nur mangelhaft in der Qualität, sondern grundsätzlich falsch (Windows 10 ≠ Windows 11).\n• Der Kunde verlangt zuerst Nacherfüllung – also 2 Lizenzen für Windows 11 Pro; erst nach erfolgloser Nachfrist kommen Rücktritt oder Minderung in Betracht.\nMerke: Die Rechtsfolgen sind dieselben wie bei der Schlechtleistung, denn § 434 Abs. 5 BGB (Bürgerliches Gesetzbuch) stellt die Falschlieferung einem Sachmangel gleich – die Nacherfüllung geht vor.",
     "verweis": "Modul 07, Abschnitt 7.6 – Mängelarten: Falschlieferung (aliud)"
   },
   {
@@ -6787,7 +7036,7 @@
     "gebiet": "A5",
     "typ": "dropdown",
     "schwierigkeit": 3,
-    "frage": "Die Nussbaumer Systemintegration GmbH erstellt für einen Auftraggeber eine IT-Lösung (Werkvertrag). Bei der Übergabe prüft der Auftraggeber die Anlage und stellt mehrere Mängel fest. Nach seiner Mängelrüge hat er zuerst das Recht auf ___. Bleibt das ohne Erfolg, kann er die Vergütung ___ oder sich durch ___ vom Vertrag lösen. Die Mängelgewährleistung beginnt mit ___ und dauert typisch ___ Jahre.",
+    "frage": "Die Nussbaumer Systemintegration GmbH rüstet für einen Auftraggeber dessen vorhandene Server um (Werkvertrag). Bei der Übergabe prüft der Auftraggeber die Server und stellt mehrere Mängel fest. Nach seiner Mängelrüge hat er zuerst das Recht auf ___. Bleibt das ohne Erfolg, kann er die Vergütung ___ oder sich durch ___ vom Vertrag lösen. Die Mängelgewährleistung beginnt mit ___ und dauert typisch ___ Jahre.",
     "luecken": [
       {
         "optionen": [
@@ -6802,8 +7051,8 @@
         "optionen": [
           "stunden",
           "mindern",
-          "erhöhen",
-          "abtreten"
+          "pauschal halbieren",
+          "zurückdatieren"
         ],
         "loesung": 1
       },
@@ -6829,14 +7078,14 @@
         "optionen": [
           "1",
           "2",
-          "3",
+          "10",
           "5"
         ],
         "loesung": 1
       }
     ],
-    "erklaerungKurz": "Nach Mangelfeststellung: (1) Nachbesserungsrecht; (2) bei Nichterfüllung: Minderung oder Rücktritt; (3) Gewährleistung beginnt mit Abnahme und läuft typisch 2 Jahre.",
-    "erklaerungLang": "Nach Mängelfeststellung und -mitteilung hat der Auftraggeber zuerst das Recht auf Nachbesserung.\n• Der Auftragnehmer beseitigt den Mangel kostenlos.\n• Wird die Nachbesserung nicht durchgeführt oder schlägt sie fehl, kommt die MINDERUNG in Betracht – die Vergütung wird um den Wert des Mangels reduziert.\n• Oder der RÜCKTRITT vom gesamten Vertrag.\n• Parallel kann der Auftraggeber Schadensersatz verlangen.\n• Die Gewährleistungsdauer beginnt mit der Abnahme, nicht mit der Lieferung, und läuft typisch 2 Jahre (bei Werkverträgen § 634a BGB = Bürgerliches Gesetzbuch).\nMerke: Erst Nachbesserung, dann Minderung oder Rücktritt.",
+    "erklaerungKurz": "Nach Mangelfeststellung: (1) Nachbesserungsrecht; (2) nach erfolglos abgelaufener Frist: Minderung oder Rücktritt (Rücktritt nur bei erheblichem Mangel); (3) Gewährleistung beginnt mit Abnahme und läuft typisch 2 Jahre.",
+    "erklaerungLang": "Nach Mängelfeststellung und -mitteilung hat der Auftraggeber zuerst das Recht auf Nachbesserung. Das Gesetz nennt sie Nacherfüllung.\n• Der Auftragnehmer beseitigt den Mangel kostenlos.\n• Bleibt die Nachbesserung trotz angemessener Frist erfolglos, kommt die MINDERUNG in Betracht. Die Vergütung sinkt in dem Verhältnis, in dem der Mangel den Wert mindert, nicht um einen pauschalen Satz.\n• Oder der RÜCKTRITT vom Vertrag, aber nicht bei einem unerheblichen Mangel.\n• Schadensersatz kommt nur hinzu, wenn der Auftragnehmer den Mangel zu vertreten hat.\n• Die Gewährleistungsdauer beginnt mit der Abnahme, nicht mit der Lieferung, und läuft typisch 2 Jahre (bei Werkverträgen § 634a BGB = Bürgerliches Gesetzbuch).\nMerke: Erst Nachbesserung, dann Minderung oder Rücktritt.",
     "verweis": "Modul 07, Abschnitt 7.1 – Mängelrechte und Verjährungsfrist für Mängelansprüche",
     "tipp": "Die Rechte folgen einer festen Reihenfolge: erst die mildere, dann die härteren. Überlege auch, welches Ereignis beim Werk Fristen auslöst."
   },
@@ -7080,7 +7329,8 @@
               "Systemhaus",
               "Unternehmer",
               "muss die Firma",
-              "der Kunde noch nicht"
+              "der Kunde noch nicht",
+              "von der Firma"
             ],
             [
               "neu leisten",
@@ -7108,7 +7358,7 @@
         }
       ]
     },
-    "erklaerungKurz": "Mit Abnahme geht das Risiko vom Auftragnehmer auf den Auftraggeber über. Ab sofort trägt der Auftraggeber den Schaden, wenn das Werk beschädigt wird.",
+    "erklaerungKurz": "Mit Abnahme geht das Risiko vom Auftragnehmer auf den Auftraggeber über. Ab sofort trägt der Auftraggeber den Schaden, wenn das Werk zufällig beschädigt wird.",
     "erklaerungLang": "Der Gefahrenübergang ist der Moment, in dem das Risiko vom Auftragnehmer auf den Auftraggeber wechselt.\n• Solange der Auftragnehmer die Gefahr trägt, muss er bei zufälligem Untergang oder Beschädigung neu leisten – auch ohne eigenes Verschulden, z. B. bei Transport oder Lagerung.\n• Mit der Abnahme vollzieht sich der Wechsel: Der Auftraggeber trägt nun das Risiko.\n• Das hat versicherungsrechtliche Konsequenzen – ab der Abnahme sollte der Auftraggeber das Werk selbst versichern.\nMerke: Rechtlich ist der Gefahrenübergang ein klarer Punkt: Mit der Abnahme – meist durch die Unterschrift unter das Protokoll belegt – geht die Gefahr über (§ 644 BGB).",
     "verweis": "Modul 07, Abschnitt 7.6 – Gefahrenübergang bei Abnahme (§ 644 BGB)",
     "schluesselbegriffe": {
@@ -10288,7 +10538,8 @@
               "wir produzieren Fisch",
               "wir stellen Fisch",
               "wir beliefern",
-              "versorgen mit Fisch"
+              "versorgen mit Fisch",
+              "wir liefern Fisch"
             ]
           ]
         },
@@ -10358,7 +10609,11 @@
               "Wertvorstellungen",
               "Qualität",
               "Verantwortung",
-              "Rückverfolgbarkeit"
+              "Rückverfolgbarkeit",
+              "gehen fair",
+              "arbeiten fair",
+              "arbeiten nachhaltig",
+              "Nachhaltigkeit Teamarbeit"
             ]
           ]
         },
@@ -10420,7 +10675,11 @@
               "Kältemittel ersetzen",
               "Fuhrpark elektrifizieren",
               "Fahrzeuge elektrifizieren",
-              "Solarstrom"
+              "Solarstrom",
+              "weniger Verpackungsmaterial",
+              "Strom Solar",
+              "recycelbar",
+              "Fischabfälle verwerten"
             ]
           ]
         },
@@ -10488,7 +10747,7 @@
       ]
     },
     "erklaerungKurz": "Mission, Vision und Leitbild sind drei Ebenen: was wir tun, wohin wir wollen, nach welchen Grundsätzen. Messbare Nachhaltigkeitsziele machen sie prüfbar.",
-    "erklaerungLang": "Mission, Vision und Leitbild sind drei Ebenen, die zusammenpassen müssen: Mission konkret, Vision inspirierend, Leitbild mit gelebten Werten.\n• Mission beantwortet, was wir für wen tun – und ist konkret.\n• Vision beantwortet, wohin wir gehen – und ist inspirierend.\n• Das Leitbild nennt Werte und Grundsätze – sie müssen gelebt werden, nicht nur aufgeschrieben.\n• Nachhaltigkeitsziele sollten alle drei Säulen abdecken; hier ökologisch (Energie und Wasser) und sozial (Ausbildung und Weiterbildung).\n• Der ökologische Aspekt muss zum Betrieb passen: In der Lebensmittelverarbeitung sind das Energie, Wasser und Herkunft der Rohware – nicht allgemeine Digitalisierungsziele.\n• Der soziale Aspekt zeigt den Mitarbeiter-Fokus: Bindung und Kompetenz.\nMerke: Ein Leitbild ist nicht nur Marketing, sondern Verhaltenskompass für Entscheidungen.",
+    "erklaerungLang": "Mission, Vision und Leitbild sind drei Ebenen, die zusammenpassen müssen: Mission konkret, Vision inspirierend, Leitbild mit gelebten Werten.\n• Mission beantwortet, was wir für wen tun – und ist konkret.\n• Vision beantwortet, wohin wir gehen – und ist inspirierend.\n• Das Leitbild nennt Werte und Grundsätze – sie müssen gelebt werden, nicht nur aufgeschrieben.\n• Nachhaltigkeit hat drei Säulen: ökologisch, sozial und wirtschaftlich. Hier geht es um ökologische (Energie und Wasser) und soziale Ziele (Ausbildung und Weiterbildung).\n• Der ökologische Aspekt muss zum Betrieb passen: In der Lebensmittelverarbeitung sind das Energie, Wasser und Herkunft der Rohware – nicht allgemeine Digitalisierungsziele.\n• Der soziale Aspekt zeigt den Mitarbeiter-Fokus: Bindung und Kompetenz.\nMerke: Ein Leitbild ist nicht nur Marketing, sondern Verhaltenskompass für Entscheidungen.",
     "verweis": "Modul 07, Abschnitt 7.2 – Leitbild und Nachhaltigkeitsziele",
     "tipp": "Trenne die drei Begriffe nach Zeitbezug und Zweck, dann je ein Satz passend zur Fischverarbeitung. Ziele müssen messbar und terminiert sein.",
     "schluesselbegriffe": {
@@ -11266,6 +11525,180 @@
     "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten (Mietvertrag, Abgrenzung Mietkauf/Leasing)"
   },
   {
+    "id": "M07-750",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 SLA-Gestaltung"
+    },
+    "modul": "M07",
+    "wissenspunkt": {
+      "id": "M07-sla-inhalte",
+      "naehe": "kern"
+    },
+    "thema": "SLA & Servicevertrag",
+    "gebiet": "A5",
+    "typ": "mehrfach",
+    "schwierigkeit": 4,
+    "frage": "Die Lauterbacher Werkzeugmaschinen GmbH möchte mit einem IT-Dienstleister ein SLA für den Betrieb der geschäftskritischen Fertigungssteuerungs-Software abschließen (ein Ausfall bedeutet unmittelbaren Produktionsstillstand). Welche der folgenden Klauseln bzw. Kennzahlen sind für die Gestaltung dieses SLA sinnvoll bzw. notwendig? (Mehrere Antworten richtig)",
+    "optionen": [
+      "Getrennte Definition von Reaktionszeit (Zeit bis zur ersten Rückmeldung/Bearbeitung durch den Dienstleister) und Wiederherstellungszeit (Zeit bis zur vollständigen Behebung der Störung), da beide unterschiedliche Prozessphasen abbilden.",
+      "Gestaffelte Prioritätsstufen (z. B. Einteilung nach Kritikalität wie kritisch/hoch/mittel/niedrig) mit jeweils eigenen Reaktions- und Wiederherstellungszeiten, damit produktionskritische Störungen priorisiert behandelt werden.",
+      "Vertraglich vereinbarte Wartungsfenster außerhalb der Produktionszeiten, die klar von ungeplanten Ausfallzeiten abgegrenzt werden, damit geplante Wartung nicht in die Verfügbarkeitsberechnung einfließt.",
+      "Vertragsstrafen (Service-Credits) bei Nichteinhaltung der vereinbarten Zeiten, um einen wirtschaftlichen Anreiz für den Dienstleister zur Einhaltung der SLA-Werte zu schaffen.",
+      "Eine einzige pauschale Verfügbarkeitskennzahl von „99% im Jahresmittel“ ohne Unterscheidung nach Störungsschwere oder Tageszeit reicht für ein geschäftskritisches Produktionssystem aus, da der Prozentwert bereits ausreichend Aussagekraft über die tatsächliche Betriebssicherheit besitzt.",
+      "Eine Klausel, nach der ungeplante Ausfälle unter vier Stunden weder gemeldet noch in die Verfügbarkeit eingerechnet werden (Bagatellgrenze), damit die monatlichen Berichte des Dienstleisters übersichtlich bleiben."
+    ],
+    "loesungIndizes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "",
+      "Eine reine Jahres-Durchschnittsverfügbarkeit von 99% würde theoretisch einen einzelnen, sehr langen Ausfall von bis zu ca. 3,65 Tagen im Jahr zulassen, ohne dass dies zeitlich oder nach Kritikalität eingegrenzt wird. Für ein produktionskritisches System sind zusätzlich klare Reaktions-/Wiederherstellungszeiten je Störungsklasse sowie idealerweise eine Kernzeit-Verfügbarkeit nötig, da ein einzelner tagelanger Ausfall während der Produktionszeit weitaus schädlicher ist als viele kurze Unterbrechungen außerhalb davon.",
+      "Bei einer Fertigungssteuerung bedeutet schon ein kurzer Ausfall Produktionsstillstand. Er muss gemeldet und mitgezählt werden, sonst zeigt die Kennzahl ein falsches Bild."
+    ],
+    "erklaerungKurz": "Ein SLA für geschäftskritische Systeme braucht mehr als eine pauschale Jahres-Verfügbarkeit: getrennte Reaktions-/Wiederherstellungszeiten, nach Kritikalität gestaffelte Prioritätsstufen, klar abgegrenzte Wartungsfenster und Service-Credits als wirtschaftlicher Anreiz. Eine einzelne 99%-Jahreskennzahl ohne weitere Differenzierung ist dafür NICHT ausreichend.",
+    "erklaerungLang": "Die Bewertung einer SLA-Gestaltung erfordert, über die reine Prozentrechnung hinauszudenken und zu beurteilen, welche vertraglichen Instrumente ein Ausfallrisiko für ein geschäftskritisches System wirksam begrenzen. Reaktionszeit und Wiederherstellungszeit sind bewusst zu trennen, da „schnell reagieren“ (z. B. Ticket wird in 15 Minuten bearbeitet) nicht gleichbedeutend mit „schnell behoben“ ist. Prioritätsstufen nach Kritikalität stellen sicher, dass ein Totalausfall der Fertigungssteuerung nicht in derselben Warteschlange wie eine kleine Komfortstörung landet. Wartungsfenster müssen vertraglich klar von ungeplanten Ausfällen abgegrenzt sein, damit die Verfügbarkeitsberechnung nicht durch geplante Arbeiten verfälscht wird. Service-Credits schaffen einen wirtschaftlichen Anreiz, die vereinbarten Zeiten tatsächlich einzuhalten. Der Distraktor zur pauschalen 99%-Jahresverfügbarkeit prüft ein verbreitetes Missverständnis: Eine hohe Durchschnittskennzahl kann einen einzelnen, sehr langen zusammenhängenden Ausfall verdecken, der für ein geschäftskritisches Produktionssystem besonders schädlich wäre – ein SLA muss deshalb zusätzlich zeitliche und kritikalitätsbezogene Differenzierungen enthalten, keine reine Jahresdurchschnittsangabe.",
+    "verweis": "Modul 07, Abschnitt 7.1 – Gestaltung und Bewertung von SLA-Klauseln",
+    "tipp": "Stelle dir einen Stillstand am Montagmorgen vor. Hilft dir die Klausel dabei, dass schnell gehandelt und ehrlich gemessen wird?"
+  },
+  {
+    "id": "M07-760",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.07 Soll-Ist"
+    },
+    "modul": "M07",
+    "wissenspunkt": {
+      "id": "M07-nachkalkulation",
+      "naehe": "kern"
+    },
+    "thema": "Soll-Ist & Nachkalkulation",
+    "gebiet": "A5",
+    "typ": "rechenassistent",
+    "schwierigkeit": 2,
+    "frage": "Für einen Fertigungsauftrag der Romroder Serienfertigung GmbH wurden Sollkosten von {sollk} EUR kalkuliert. Die Nachkalkulation ergibt tatsächliche Istkosten von {istk} EUR. Berechne die absolute und die prozentuale Abweichung (Istkosten − Sollkosten).",
+    "schritte": [
+      {
+        "text": "Berechne die absolute Abweichung (Istkosten − Sollkosten).",
+        "einheit": "EUR",
+        "formel": "istk-sollk"
+      },
+      {
+        "text": "Berechne die prozentuale Abweichung (Abweichung / Sollkosten × 100, auf 1 Dezimalstelle runden).",
+        "einheit": "%",
+        "formel": "s1/sollk*100",
+        "dezimalen": 1
+      }
+    ],
+    "erklaerungKurz": "{istk} − {sollk} = {s1} EUR; {s1} ÷ {sollk} × 100 = {s2|1} % Abweichung.",
+    "erklaerungLang": "Die Abweichung ist Ist minus Soll, die Quote bezieht sie auf die Sollkosten.\n• Schritt 1: {istk} EUR − {sollk} EUR = {s1} EUR absolute Abweichung.\n• Schritt 2: {s1} EUR ÷ {sollk} EUR × 100 = {s2|1} % prozentuale Abweichung.\n• Typischer Fehler: Wer Istkosten durch Sollkosten teilt, erhält {istk/sollk*100|1} %. Das ist das Verhältnis zu den Sollkosten, nicht die Abweichung.\nMerke: Erst die absolute Abweichung, dann die Quote – und immer bezogen auf die SOLL-Kosten. Das Vorzeichen sagt die Richtung: positiv = Kostenüberschreitung, negativ = Unterschreitung.",
+    "verweis": "Modul 07, Abschnitt 7.7 – Soll-Ist-Vergleich & Nachkalkulation",
+    "tipp": "Abweichung = Ist minus Soll, sie darf auch negativ sein. Für die Prozentzahl teilst du immer durch die Sollkosten.",
+    "variablen": {
+      "sollk": {
+        "min": 18000,
+        "max": 32000,
+        "schritt": 1000
+      },
+      "istk": {
+        "min": 16000,
+        "max": 35000,
+        "schritt": 500
+      }
+    }
+  },
+  {
+    "id": "M07-770",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 Dienstvertrag + SLA"
+    },
+    "modul": "M07",
+    "wissenspunkt": {
+      "id": "M07-servicevertrag-inhalt",
+      "naehe": "kern"
+    },
+    "thema": "Vertragsarten",
+    "gebiet": "A5",
+    "typ": "mc",
+    "schwierigkeit": 3,
+    "frage": "Habichtswalder Betriebsservice beauftragt einen IT-Dienstleister mit dem laufenden Betrieb und Support der Server (mit vereinbarten Reaktionszeiten). Welche Vertragsart passt, und welches SLA-Element gehört typischerweise dazu?",
+    "optionen": [
+      "Dienstvertrag, weil das Tätigwerden und kein Erfolg geschuldet ist; im SLA werden Reaktionszeiten und eine Verfügbarkeit wie 99,5 % vereinbart.",
+      "Werkvertrag, weil beim laufenden Support ein einmaliger, abnahmefähiger Erfolg geschuldet ist, den der Kunde am Ende der Laufzeit förmlich abnimmt.",
+      "Kaufvertrag, weil im Rahmen des Supports auch Software (z. B. Updates) genutzt und dem Kunden dauerhaft überlassen wird.",
+      "Es braucht keinen gesonderten Vertrag; SLAs gelten für IT-Leistungen automatisch kraft Gesetzes."
+    ],
+    "loesungIndex": 0,
+    "distraktorErklaerungen": [
+      "",
+      "Laufender Support schuldet ein Tätigwerden (Dienst), keinen einmaligen, abnahmefähigen Werk-Erfolg.",
+      "Ein Kaufvertrag betrifft die Übereignung einer Sache, nicht die laufende Dienstleistung.",
+      "SLAs entstehen durch vertragliche Vereinbarung, nicht automatisch per Gesetz."
+    ],
+    "erklaerungKurz": "Laufender Betrieb/Support = Dienstvertrag (Tätigwerden geschuldet). Das SLA konkretisiert messbare Servicegüte wie Reaktionszeit und Verfügbarkeit.",
+    "erklaerungLang": "Diese Aufgabe koppelt die Vertragsart mit dem Service Level Agreement. Beim Dienstvertrag (§ 611 BGB) wird das Tätigwerden geschuldet, nicht ein bestimmter Erfolg – typisch für laufenden Betrieb/Support. Beim Werkvertrag (§ 631 BGB) ist dagegen ein abnahmefähiger Erfolg geschuldet (z. B. eine fertig installierte Lösung). Ein SLA ergänzt den Dienstvertrag um messbare Servicegüte: Reaktions- und Wiederherstellzeiten, Verfügbarkeit (z. B. 99,5 %), ggf. Pönalen. Ein Kaufvertrag beträfe die Übereignung einer Sache; SLAs entstehen vertraglich, nicht per Gesetz.",
+    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten (Dienst-/Werkvertrag) gekoppelt mit SLA/Servicevertrag",
+    "tipp": "Frage dich, was der Dienstleister schuldet: ein fertiges Ergebnis, eine Ware oder laufende Arbeit?"
+  },
+  {
+    "id": "M07-771",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 Vertragsart + SLA"
+    },
+    "modul": "M07",
+    "wissenspunkt": {
+      "id": "M07-servicevertrag-inhalt",
+      "naehe": "kern"
+    },
+    "thema": "Vertragsarten",
+    "gebiet": "A5",
+    "typ": "mehrfach",
+    "schwierigkeit": 3,
+    "frage": "Welche Aussagen zur Kopplung von Vertragsart und Service Level Agreement (SLA) sind korrekt? (Mehrere Antworten richtig)",
+    "optionen": [
+      "Ein Werkvertrag schuldet einen abnahmefähigen Erfolg (z. B. eine fertig installierte Software).",
+      "Ein Dienstvertrag schuldet das Tätigwerden, nicht einen bestimmten Erfolg.",
+      "Ein SLA konkretisiert messbare Servicegüte wie Verfügbarkeit und Reaktionszeit.",
+      "Konventionalstrafen bei SLA-Verletzung können vertraglich vereinbart werden.",
+      "Ein SLA ersetzt die Vertragsart und setzt die BGB-Regelungen außer Kraft.",
+      "Ein Dienstvertrag verpflichtet den Auftraggeber zur förmlichen Abnahme der vom Dienstleister erbrachten Leistung."
+    ],
+    "loesungIndizes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "distraktorErklaerungen": [
+      "",
+      "",
+      "",
+      "",
+      "Ein SLA ergänzt den Vertrag um messbare Kennzahlen, hebt aber die gesetzliche Vertragssystematik (BGB) nicht auf.",
+      "Eine Abnahme kennt nur der Werkvertrag (§ 640 BGB); beim Dienstvertrag wird das Tätigwerden geschuldet."
+    ],
+    "erklaerungKurz": "Werkvertrag = Erfolg, Dienstvertrag = Tätigwerden; das SLA ergänzt messbare Servicegüte und kann Pönalen enthalten – ersetzt aber nicht die Vertragsart.",
+    "erklaerungLang": "Die Kopplung von Vertragsart und SLA ist ein häufiges AP1-Transferthema: Der Werkvertrag (§ 631 BGB) schuldet einen abnahmefähigen Erfolg. Der Dienstvertrag (§ 611 BGB) schuldet das sorgfältige Tätigwerden. Ein SLA legt messbare Servicegüte fest (Verfügbarkeit, Reaktions-/Wiederherstellzeit). Für Verstöße können Vertragsstrafen/Pönalen vereinbart werden. Falsch ist, dass ein SLA die Vertragsart ersetzt oder das BGB außer Kraft setzt – es ist eine vertragliche Ergänzung innerhalb des geltenden Rechtsrahmens.",
+    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten + SLA (Servicegüte, Pönalen)",
+    "tipp": "Halte die zwei Vertragsarten auseinander: Was wird jeweils geschuldet? Überlege dann, in welchem Verhältnis ein SLA zum Vertrag steht."
+  },
+  {
     "id": "M07-921",
     "pruefungsteil": "AP1",
     "wichtigkeit": {
@@ -11400,6 +11833,217 @@
     "tipp": "Ziehe das Soll vom Ist ab. Für den Grad teilst du dagegen das ganze Ist durch das Soll und nimmst mal 100."
   },
   {
+    "id": "M07-930",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 SLA"
+    },
+    "modul": "M07",
+    "wissenspunkt": {
+      "id": "M07-sla-inhalte",
+      "naehe": "kern"
+    },
+    "thema": "SLA & Servicevertrag",
+    "gebiet": "A5",
+    "typ": "mtf",
+    "schwierigkeit": 3,
+    "frage": "Bewerte die folgenden Aussagen zu Service-Level-Agreements (SLA) jeweils als wahr oder falsch.",
+    "erklaerungKurz": "SLAs definieren messbare Kennzahlen (z. B. Verfügbarkeit, Reaktionszeit). 99,9 % erlaubt mehr Ausfallzeit pro Jahr als 99,99 %. Reaktions- und Wiederherstellungszeit sind verschieden, und das SLA ist Bestandteil des schriftlichen Vertrags.",
+    "erklaerungLang": "Zwei Aussagen treffen zu, zwei nicht – und die Verfügbarkeitsrechnung ist die, die in Prüfungen am häufigsten kippt.\n• Ein SLA hält MESSBARE Zusagen fest: Verfügbarkeit in Prozent, Reaktionszeit, Wiederherstellungszeit, Servicezeiten und die Folgen einer Verletzung. Unmessbare Formulierungen wie „schnellstmöglich“ sind kein Service Level.\n• Verfügbarkeit: 99,9 Prozent erlauben rund 8 Stunden 46 Minuten Ausfall pro Jahr, 99,99 Prozent nur etwa 53 Minuten. Je mehr Neunen, desto WENIGER Ausfallzeit – und desto teurer der Betrieb.\n• Reaktionszeit ist die Frist, bis der Dienstleister mit der Bearbeitung BEGINNT. Wiederherstellungszeit ist die Frist, bis die Störung BEHOBEN ist. Beide werden getrennt vereinbart, weil ein Dienstleister den Beginn zusagen kann, das Ende aber von der Ursache abhängt.\n• Ein SLA ist verbindlicher Vertragsbestandteil und gehört schriftlich in den Servicevertrag – sonst ist im Streitfall nichts nachweisbar.\nMerke: Mehr Neunen heißt weniger Ausfall, und Reaktion ist der Beginn, nicht das Ende.",
+    "verweis": "Modul 07, Abschnitt 7.1 SLA & Servicevertrag",
+    "tipp": "Überlege, wozu Kunde und Dienstleister ein SLA brauchen und was jede genannte Größe misst. Rechne bei Prozenten mit dem Rest bis 100 %.",
+    "aussagen": [
+      {
+        "text": "Ein SLA legt messbare Kennzahlen wie Verfügbarkeit oder Reaktionszeit fest.",
+        "wahr": true
+      },
+      {
+        "text": "Eine zugesicherte Verfügbarkeit von 99,9 % erlaubt rechnerisch mehr Ausfallzeit pro Jahr als 99,99 %.",
+        "wahr": true
+      },
+      {
+        "text": "Reaktionszeit und Wiederherstellungszeit bezeichnen im SLA denselben Zeitraum.",
+        "wahr": false
+      },
+      {
+        "text": "Ein SLA ist eine unverbindliche Absichtserklärung und gehört nicht zum Servicevertrag.",
+        "wahr": false
+      }
+    ]
+  },
+  {
+    "id": "M07-931",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.01 Vertragsarten"
+    },
+    "modul": "M07",
+    "wissenspunkt": {
+      "id": "M07-vertragsarten",
+      "naehe": "kern"
+    },
+    "thema": "Vertragsarten",
+    "gebiet": "A5",
+    "typ": "kreuztabelle",
+    "schwierigkeit": 3,
+    "frage": "Welche Vertragsart passt zum jeweiligen Fall? Kreuze an.",
+    "erklaerungKurz": "Kaufvertrag = Übereignung einer Sache; Werkvertrag = geschuldeter Erfolg (lauffähige Software, funktionierende Reparatur); Dienstvertrag = Tätigkeit nach Aufwand ohne Erfolgsgarantie.",
+    "erklaerungLang": "Die Vertragsart entscheidet sich an einer einzigen Frage: Was ist geschuldet – eine Sache, ein Erfolg oder eine Tätigkeit?\n• Kaufvertrag (§ 433 BGB): Geschuldet ist die Übereignung einer Sache. Die Lieferung von 10 Notebooks ist der Standardfall – der Verkäufer muss übergeben und Eigentum verschaffen.\n• Werkvertrag (§ 631 BGB): Geschuldet ist ein ERFOLG. Die Individualsoftware muss lauffähig sein, der Drucker nach der Reparatur funktionieren. Bleibt der Erfolg aus, gibt es keinen Vergütungsanspruch – und es folgt eine Abnahme.\n• Dienstvertrag (§ 611 BGB): Geschuldet ist die TÄTIGKEIT, nicht ihr Ergebnis. Laufende IT-Betreuung nach Aufwand wird bezahlt, auch wenn eine Störung nicht behoben werden konnte.\n• Der praktische Unterschied liegt im Risiko: Beim Werkvertrag trägt es der Auftragnehmer, beim Dienstvertrag der Auftraggeber. Deshalb ist die Einordnung im Streitfall die erste Frage.\n• Prüfsatz für die Klausur: Steht im Sachverhalt „garantiert“, „funktionsfähig“ oder „fertiggestellt“, ist es Werkvertrag; steht dort „nach Aufwand“ oder „laufende Betreuung“, ist es Dienstvertrag.\nMerke: Sache = Kauf, Erfolg = Werk, Tätigkeit = Dienst.",
+    "verweis": "Modul 07, Abschnitt 7.1 – Übersichtstabelle aller Vertragsarten",
+    "tipp": "Frage bei jedem Fall: Bekommt der Kunde eine Sache, ein fertiges Ergebnis oder Arbeitszeit?",
+    "zeilen": [
+      "Lieferung von 10 Notebooks",
+      "Erstellung einer lauffähigen Individualsoftware zum Festpreis mit Abnahme",
+      "Laufende IT-Betreuung, abgerechnet nach Stundenaufwand",
+      "Reparatur eines Druckers mit garantierter Funktion"
+    ],
+    "spalten": [
+      "Kaufvertrag",
+      "Werkvertrag",
+      "Dienstvertrag"
+    ],
+    "loesung": [
+      [
+        true,
+        false,
+        false
+      ],
+      [
+        false,
+        true,
+        false
+      ],
+      [
+        false,
+        false,
+        true
+      ],
+      [
+        false,
+        true,
+        false
+      ]
+    ]
+  },
+  {
+    "id": "M07-932",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 SLA"
+    },
+    "modul": "M07",
+    "wissenspunkt": {
+      "id": "M07-sla-inhalte",
+      "naehe": "kern"
+    },
+    "thema": "SLA & Servicevertrag",
+    "gebiet": "A5",
+    "typ": "dropdown",
+    "schwierigkeit": 2,
+    "freitext": true,
+    "frage": "Ein ___ legt messbare Leistungskennzahlen zwischen Anbieter und Kunde fest. Die maximale Zeit bis zum Beginn der Störungsbearbeitung heißt ___. Die zugesicherte prozentuale Betriebsbereitschaft eines Systems ist die ___.",
+    "erklaerungKurz": "Ein SLA (Service Level Agreement) vereinbart messbare Service-Kennzahlen; die Reaktionszeit ist die Zeit bis zum Bearbeitungsbeginn, die Verfügbarkeit die zugesicherte Betriebsbereitschaft in Prozent.",
+    "erklaerungLang": "Die drei Lücken benennen das Dokument und seine zwei wichtigsten Kennzahlen.\n• SLA (Service Level Agreement): die Vereinbarung zwischen Anbieter und Kunde über messbare Servicekennzahlen. Zur Abgrenzung: Ein OLA regelt dasselbe INTERN zwischen Abteilungen desselben Hauses, ein KPI ist eine einzelne Kennzahl, nicht die Vereinbarung.\n• Reaktionszeit: die Frist, bis der Dienstleister mit der Bearbeitung BEGINNT. Sie ist nicht die Wiederherstellungszeit – die läuft bis zur Behebung der Störung. Beide werden getrennt vereinbart, weil der Beginn zusagbar ist, das Ende von der Ursache abhängt.\n• Verfügbarkeit: die zugesicherte Betriebsbereitschaft in Prozent der Servicezeit. 99,9 Prozent lassen rund 8 Stunden 46 Minuten Ausfall pro Jahr zu, 99,99 Prozent nur etwa 53 Minuten.\n• Zuverlässigkeit und Auslastung sind andere Größen: Zuverlässigkeit beschreibt die Ausfallfreiheit über die Zeit (etwa als MTBF), Auslastung den Grad der Beanspruchung.\nMerke: SLA ist die Vereinbarung, Reaktionszeit der Beginn, Verfügbarkeit der Prozentsatz.",
+    "verweis": "Modul 07, Abschnitt 7.1 SLA & Servicevertrag",
+    "luecken": [
+      {
+        "optionen": [
+          "SLA",
+          "OLA",
+          "KPI",
+          "NDA"
+        ],
+        "loesung": 0,
+        "akzeptiert": [
+          "Service Level Agreement",
+          "SLA (Service Level Agreement)",
+          "Service Level Agreement (SLA)",
+          "Service-Level-Vereinbarung",
+          "Dienstgütevereinbarung"
+        ]
+      },
+      {
+        "optionen": [
+          "Reaktionszeit",
+          "Wiederherstellungszeit",
+          "Betriebszeit",
+          "Laufzeit"
+        ],
+        "loesung": 0,
+        "akzeptiert": [
+          "Response Time",
+          "maximale Reaktionszeit",
+          "Reaktionsfrist"
+        ]
+      },
+      {
+        "optionen": [
+          "Verfügbarkeit",
+          "Zuverlässigkeit",
+          "Auslastung",
+          "Bandbreite"
+        ],
+        "loesung": 0,
+        "akzeptiert": [
+          "Availability",
+          "Systemverfügbarkeit",
+          "Verfügbarkeitsquote"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M07-933",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.01 Mängelrüge"
+    },
+    "modul": "M07",
+    "wissenspunkt": {
+      "id": "M07-maengelrechte",
+      "naehe": "kern"
+    },
+    "thema": "Vertragsstörungen & Mängel",
+    "gebiet": "A5",
+    "typ": "szenario2",
+    "schwierigkeit": 2,
+    "frage": "Ottrauer Netzwerkhandel bestellt bei einem Lieferanten 10 Industrie-Switches. Der Lieferant liefert mit eigenem Fahrzeug an; bei der Anlieferung sind 3 Geräte sichtbar beschädigt.",
+    "erklaerungKurz": "Den Mangel dokumentieren und dem Lieferanten unverzüglich anzeigen (Mängelrüge). Beim Sachmangel steht dem Käufer zunächst die Nacherfüllung zu (Nachlieferung oder Nachbesserung); Rücktritt oder Minderung erst nach erfolglosem Fristablauf.",
+    "erklaerungLang": "Bei einem Sachmangel (§ 434 BGB) gilt der Vorrang der Nacherfüllung (§§ 437, 439 BGB): Der Käufer kann Nachbesserung oder Nachlieferung verlangen. Erst wenn diese fehlschlägt oder eine gesetzte Frist erfolglos verstreicht, kommen Rücktritt, Minderung oder Schadensersatz in Betracht. Voraussetzung für die Ansprüche ist die dokumentierte, unverzügliche Mängelanzeige (beim Handelskauf § 377 HGB).",
+    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsstörungen und Mängelarten",
+    "schritt1": {
+      "frage": "Wie reagiert der Einkauf richtig?",
+      "optionen": [
+        "Die Mängel mit Fotos dokumentieren und dem Lieferanten unverzüglich anzeigen",
+        "Die drei Geräte selbst reparieren lassen und dem Lieferanten die Kosten erst bei der nächsten Bestellung nennen",
+        "Alle 10 Geräte trotzdem vorbehaltlos als einwandfrei abnehmen"
+      ],
+      "loesungIndex": 0
+    },
+    "schritt2": {
+      "frage": "Der Lieferant reagiert. Welchen Anspruch macht Ottrauer Netzwerkhandel bei einem Sachmangel zunächst geltend?",
+      "optionen": [
+        "Nacherfüllung – Reparatur der Geräte oder mangelfreier Ersatz",
+        "Sofortiger Rücktritt vom gesamten Vertrag, ohne Frist zu setzen",
+        "Schadensersatz statt der ganzen Leistung ohne weitere Voraussetzungen"
+      ],
+      "loesungIndex": 0
+    },
+    "feedback1": [
+      "Richtig: Mangel dokumentieren und unverzüglich rügen, um die Ansprüche zu sichern.",
+      "Falsch: Der Mangel muss unverzüglich angezeigt werden, sonst gehen Rechte verloren.",
+      "Vorbehaltlose Abnahme kann Mängelansprüche gefährden."
+    ]
+  },
+  {
     "id": "M07-940",
     "pruefungsteil": "AP1",
     "wichtigkeit": {
@@ -11501,6 +12145,9 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z4s4": "z1s4 + z2s4 + z3s4"
+    },
     "erklaerungKurz": "Die Abweichung je Kostenart ergibt sich aus Istkosten minus Sollkosten; die Summenzeile fasst Soll-, Ist- und Abweichungswerte zusammen.",
     "erklaerungLang": "Die Abweichung je Kostenart ist Istkosten minus Sollkosten.\n• Personalkosten: 8.800,00 − 8.000,00 = 800,00 EUR (Mehrkosten).\n• Materialkosten: 1.800,00 − 2.000,00 = −200,00 EUR (Minderkosten).\n• Sonstige Kosten: 1.000,00 − 1.000,00 = 0,00 EUR.\n• Summe Soll: 8.000,00 + 2.000,00 + 1.000,00 = 11.000,00 EUR.\n• Summe Ist: 8.800,00 + 1.800,00 + 1.000,00 = 11.600,00 EUR.\n• Summe Abweichung: 800,00 − 200,00 + 0,00 = 600,00 EUR. Kontrolle: 11.600,00 − 11.000,00 = 600,00 EUR.\n• Typischer Fehler: Wer die Materialkosten mit +200 statt −200 einträgt, erhält als Summe 1.000,00 EUR statt 600,00 EUR.\nMerke: Abweichung = Ist − Soll; ein Plus heißt teurer, ein Minus günstiger als geplant.",
     "verweis": "Modul 07, Abschnitt 7.7 – Soll-Ist-Vergleich",
@@ -11571,6 +12218,9 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z4s2": "z3s2 / 20000 * 100"
+    },
     "erklaerungKurz": "Die Abweichung ist die Differenz zwischen Ist- und Sollkosten; die Abweichungsquote setzt diese Differenz ins Verhältnis zu den Sollkosten.",
     "erklaerungLang": "Die Abweichungsquote ist die absolute Abweichung geteilt durch die Sollkosten.\n• Abweichung = 21.500,00 − 20.000,00 = 1.500,00 EUR.\n• Abweichungsquote = 1.500,00 ÷ 20.000,00 × 100 = 7,5 %.\n• Typischer Fehler: Wer durch die Istkosten teilt, erhält 7,0 % statt 7,5 %.\nMerke: Erst die absolute Abweichung ermitteln, dann die Quote.",
     "verweis": "Modul 07, Abschnitt 7.7 – Abweichungsanalyse",
@@ -11656,6 +12306,9 @@
         }
       ]
     ],
+    "folgeformeln": {
+      "z6s2": "z1s2 - z5s2"
+    },
     "erklaerungKurz": "Die Istkosten ergeben sich aus der Summe aller tatsächlich angefallenen Kostenarten; der Ist-Gewinn ist die Differenz zwischen Angebotspreis und Istkosten.",
     "erklaerungLang": "Der Ist-Gewinn ist der Erlös abzüglich der gesamten Istkosten.\n• Istkosten gesamt = 7.500,00 + 3.200,00 + 1.300,00 = 12.000,00 EUR.\n• Ist-Gewinn = 15.000,00 − 12.000,00 = 3.000,00 EUR.\n• Typischer Fehler: Wer die Fremdleistungen vergisst, erhält 4.300,00 EUR statt 3.000,00 EUR Gewinn.\nMerke: Erst alle Istkosten summieren, dann vom Erlös abziehen.",
     "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation",
@@ -11751,617 +12404,6 @@
     "erklaerungKurz": "Werkvertrag = Erfolg geschuldet (§ 631), Dienstvertrag = Tätigkeit geschuldet, kein Erfolg (§ 611), Kaufvertrag = Übereignung einer Sache (§ 433).",
     "erklaerungLang": "Die im Bild gezeigten Vertragsarten unterscheiden sich darin, was geschuldet wird (BGB = Bürgerliches Gesetzbuch).\n• Werkvertrag (§ 631 BGB): Der Auftragnehmer schuldet einen Erfolg, z. B. die Erstellung einer funktionierenden Software.\n• Dienstvertrag (§ 611 BGB): Geschuldet ist lediglich das Tätigwerden, nicht der Erfolg – z. B. bei Beratungsleistungen.\n• Kaufvertrag (§ 433 BGB): Der Verkäufer verpflichtet sich zur Übergabe und Übereignung einer Sache gegen Zahlung des Kaufpreises.\n• Mietvertrag (§ 535 BGB): regelt die zeitweise Gebrauchsüberlassung einer Sache gegen Entgelt.\nMerke: Der Mietvertrag ist hier zur Abgrenzung ergänzt und gehört nicht zu den drei Positionen im Bild.",
     "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Umfeld"
-  },
-  {
-    "id": "M07-997",
-    "pruefungsteil": "AP1",
-    "wichtigkeit": {
-      "ap1": 3,
-      "ap2": 2,
-      "grund": "ZPA 2024: T1-07.01 SLA-Rechnung"
-    },
-    "modul": "M07",
-    "thema": "SLA & Servicevertrag",
-    "gebiet": "A5",
-    "typ": "rechenweg",
-    "schwierigkeit": 3,
-    "frage": "Ein Servicevertrag sichert für einen Monat mit 30 Tagen bei Betrieb rund um die Uhr eine Verfügbarkeit von 99,5 % zu. In diesem Monat fiel der Dienst insgesamt 5 Stunden aus. Berechne die Gesamtstunden des Monats, die zulässige Ausfallzeit in Stunden und in Minuten und um wie viele Minuten sie überschritten wurde.",
-    "einheit": "min",
-    "zwischen": [
-      {
-        "id": "std",
-        "name": "Stunden im Monat",
-        "wert": 720,
-        "punkte": 1
-      },
-      {
-        "id": "zul",
-        "name": "Zulässige Ausfallzeit in Stunden",
-        "wert": 3.6,
-        "punkte": 1,
-        "folge": "std*0.005"
-      },
-      {
-        "id": "zulmin",
-        "name": "Zulässige Ausfallzeit in Minuten",
-        "wert": 216,
-        "punkte": 1,
-        "folge": "zul*60"
-      }
-    ],
-    "ergebnis": {
-      "id": "e",
-      "name": "Überschreitung",
-      "wert": 84,
-      "punkte": 1,
-      "folge": "300-zulmin"
-    },
-    "wege": [
-      {
-        "std": {
-          "wert": 43200,
-          "folge": "30*24*60"
-        },
-        "zul": {
-          "wert": 216,
-          "folge": "std*0.005"
-        },
-        "zulmin": "zul"
-      },
-      {
-        "zulmin": {
-          "wert": 1.4,
-          "folge": "5-zul"
-        },
-        "e": {
-          "wert": 84,
-          "folge": "zulmin*60"
-        }
-      }
-    ],
-    "musterweg": [
-      "Gesamtzeit: 30 · 24 h = 720 h",
-      "Erlaubter Ausfall: 720 h · 0,005 = 3,6 h",
-      "In Minuten: 3,6 h · 60 = 216 min",
-      "Überschreitung: 5 · 60 min − 216 min = 84 min"
-    ],
-    "erklaerungKurz": "0,5 % von 720 Stunden sind 3,6 Stunden = 216 Minuten erlaubt; 300 Minuten Ausfall überschreiten das um 84 Minuten.",
-    "erklaerungLang": "Erlaubte Ausfallzeit = Gesamtzeit · (1 − Verfügbarkeit).\n• Gesamtzeit: 30 Tage · 24 h = 720 h.\n• Erlaubter Ausfall: 720 h · 0,5 % = 3,6 h = 216 min.\n• Tatsächlicher Ausfall: 5 h = 300 min.\n• Überschreitung: 300 min − 216 min = 84 min.\n• Typischer Fehler: Wer 3,6 h als 3 Stunden 6 Minuten liest, erhält 114 statt 84 Minuten.\nMerke: 99,5 % Verfügbarkeit heißt 0,5 % erlaubte Ausfallzeit; erst alles in Minuten umrechnen, dann abziehen.",
-    "verweis": "Modul 07, Abschnitt 7.1 SLA & Servicevertrag",
-    "tipp": "Rechne zuerst aus, wie viel Ausfall erlaubt war. Ziehe das vom tatsächlichen Ausfall ab und achte darauf, dass beide dieselbe Einheit haben.",
-    "wissenspunkt": {
-      "id": "M07-sla-verfuegbarkeit",
-      "naehe": "kern"
-    }
-  },
-  {
-    "id": "M07-998",
-    "pruefungsteil": "AP1",
-    "modul": "M07",
-    "thema": "Soll-Ist & Nachkalkulation",
-    "gebiet": "A5",
-    "typ": "rechenweg",
-    "schwierigkeit": 2,
-    "frage": "Ein Techniker arbeitet an drei Tagen je 8 Stunden zu 60 € je Stunde (netto). Berechne die Arbeitsstunden, den Nettobetrag und den Bruttobetrag der Rechnung bei 19 % Umsatzsteuer.",
-    "einheit": "€",
-    "zwischen": [
-      {
-        "id": "h",
-        "name": "Stunden",
-        "wert": 24,
-        "punkte": 1
-      },
-      {
-        "id": "n",
-        "name": "Netto",
-        "wert": 1440,
-        "punkte": 1,
-        "folge": "h*60"
-      }
-    ],
-    "ergebnis": {
-      "id": "b",
-      "name": "Brutto",
-      "wert": 1713.6,
-      "punkte": 1,
-      "folge": "n*1.19"
-    },
-    "musterweg": [
-      "Stunden: 3 · 8 Std. = 24 Std.",
-      "Netto: 24 Std. · 60 €/Std. = 1.440 €",
-      "Brutto: 1.440 € · 1,19 = 1.713,60 €"
-    ],
-    "erklaerungKurz": "Stunden mal Stundensatz ergibt netto; die Umsatzsteuer kommt als Aufschlag von 19 % dazu.",
-    "erklaerungLang": "Rechnungsbeträge werden stufenweise berechnet: Menge, Netto, dann die Umsatzsteuer.\n• Stunden: 3 · 8 = 24 Std.\n• Netto: 24 Std. · 60 € = 1.440 €.\n• Brutto: Netto · 1,19 = 1.440 € + 19 % (273,60 €) = 1.713,60 €.\n• Typischer Fehler: Wer nur einen Tag rechnet, erhält 571,20 € statt 1.713,60 €.\nMerke: Brutto = Netto · (1 + Steuersatz).",
-    "verweis": "Modul 02, Abschnitt 2.1 – Vom Einstandspreis zum Verkaufspreis",
-    "tipp": "Rechne erst die Stunden, dann den Nettobetrag. Die Umsatzsteuer kommt obendrauf: Netto mal 1 plus Steuersatz als Dezimalzahl.",
-    "wichtigkeit": {
-      "ap1": 3,
-      "ap2": 1,
-      "grund": "ZPA 2024: T1-07.07 Nachkalkulation"
-    },
-    "wissenspunkt": {
-      "id": "M07-nachkalkulation",
-      "naehe": "kern"
-    }
-  },
-  {
-    "id": "M07-990",
-    "pruefungsteil": "AP1",
-    "wichtigkeit": {
-      "ap1": 3,
-      "ap2": 2,
-      "grund": "ZPA 2024: T1-07.01 SLA"
-    },
-    "modul": "M07",
-    "thema": "SLA & Servicevertrag",
-    "gebiet": "A5",
-    "typ": "rechenweg",
-    "schwierigkeit": 3,
-    "frage": "Die Wittmund Energieversorgung AG vereinbart in einem SLA eine Verfügbarkeit von 99,8 %. Der Monat hat 30 Tage. Berechne die Gesamtstunden des Monats, die höchstens erlaubte Ausfallzeit in Stunden und in Minuten.",
-    "einheit": "min",
-    "zwischen": [
-      {
-        "id": "ges",
-        "name": "Gesamtstunden im Monat",
-        "wert": 720,
-        "punkte": 1
-      },
-      {
-        "id": "h",
-        "name": "Erlaubte Ausfallzeit in Stunden",
-        "wert": 1.44,
-        "punkte": 1,
-        "folge": "ges*0.002"
-      }
-    ],
-    "ergebnis": {
-      "id": "e",
-      "name": "Erlaubte Ausfallzeit in Minuten",
-      "wert": 86.4,
-      "punkte": 1,
-      "folge": "h*60"
-    },
-    "musterweg": [
-      "Gesamtzeit: 30 · 24 h = 720 h",
-      "Ausfallanteil 0,2 %: 720 h · 0,002 = 1,44 h",
-      "In Minuten: 1,44 h · 60 = 86,4 min"
-    ],
-    "erklaerungKurz": "720 h · 0,2 % = 1,44 h = 86,4 Minuten erlaubte Ausfallzeit je Monat.",
-    "erklaerungLang": "Erlaubte Ausfallzeit = Gesamtzeit · (1 − Verfügbarkeit).\n• Gesamtzeit: 30 · 24 h = 720 h\n• Ausfallanteil 0,2 %: 720 h · 0,002 = 1,44 h\n• In Minuten: 1,44 h · 60 = 86,4 min\n• Typischer Fehler: Wer 1,44 h als 1 Stunde 44 Minuten liest, erhält 104 statt 86,4 Minuten.\nMerke: Der Ausfallanteil ist 100 % minus Verfügbarkeit (hier 0,2 % = 0,002).",
-    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Kontext",
-    "tipp": "Drei Schritte: Stunden im Monat, davon der Anteil, der bis 100 % fehlt, dann mal 60. Runde nicht zwischendurch.",
-    "wissenspunkt": {
-      "id": "M07-sla-verfuegbarkeit",
-      "naehe": "kern"
-    }
-  },
-  {
-    "id": "M07-989",
-    "pruefungsteil": "AP1",
-    "wichtigkeit": {
-      "ap1": 3,
-      "ap2": 2,
-      "grund": "ZPA 2024: T1-07.01 SLA"
-    },
-    "modul": "M07",
-    "thema": "SLA & Servicevertrag",
-    "gebiet": "A5",
-    "typ": "rechenweg",
-    "schwierigkeit": 3,
-    "frage": "Ein SLA garantiert 99,95 % Verfügbarkeit. Der Monat hat 30 Tage. Berechne die Gesamtminuten des Monats und die höchstens erlaubte Ausfallzeit in Minuten.",
-    "einheit": "min",
-    "zwischen": [
-      {
-        "id": "ges",
-        "name": "Gesamtminuten im Monat",
-        "wert": 43200,
-        "punkte": 1
-      }
-    ],
-    "ergebnis": {
-      "id": "e",
-      "name": "Erlaubte Ausfallzeit in Minuten",
-      "wert": 21.6,
-      "punkte": 1,
-      "folge": "ges*0.0005"
-    },
-    "musterweg": [
-      "Gesamtzeit: 30 · 24 · 60 = 43.200 min",
-      "Ausfallanteil 0,05 % (also 0,0005): 43.200 min · 0,0005 = 21,6 min"
-    ],
-    "erklaerungKurz": "43.200 min · 0,05 % = 21,6 Minuten Ausfallzeit je Monat.",
-    "erklaerungLang": "Die erlaubte Ausfallzeit ergibt sich aus dem Anteil, der an der Verfügbarkeit fehlt.\n• Gesamtzeit: 30 · 24 · 60 = 43.200 min\n• Ausfallanteil 0,05 % = 0,0005: 43.200 min · 0,0005 = 21,6 min\n• Typischer Fehler: Wer 0,05 % als Faktor 0,005 schreibt, erhält 216 statt 21,6 Minuten.\nMerke: 100 % − 99,95 % = 0,05 % = 0,0005 als Faktor.",
-    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Kontext",
-    "tipp": "Minuten im Monat = Tage mal 24 mal 60. Erlaubt ist nur der Rest bis 100 %; achte beim Umwandeln in eine Dezimalzahl auf die Nullen.",
-    "wissenspunkt": {
-      "id": "M07-sla-verfuegbarkeit",
-      "naehe": "kern"
-    }
-  },
-  {
-    "id": "M07-988",
-    "pruefungsteil": "AP1",
-    "wichtigkeit": {
-      "ap1": 3,
-      "ap2": 0,
-      "grund": "ZPA 2024: T1-07.01 Konventionalstrafe"
-    },
-    "modul": "M07",
-    "thema": "Vertragsstörungen & Mängel",
-    "gebiet": "A5",
-    "typ": "rechenweg",
-    "schwierigkeit": 3,
-    "frage": "Ein Auftrag an die Tiedemann Netzwerktechnik GmbH über 60.000 € ist mit einer Konventionalstrafe von 0,4 % des Auftragswerts je Werktag Verzug geregelt, maximal 5 % der Auftragssumme. Die Lieferung verspätet sich um 14 Werktage. Berechne die Strafe nach Verzug, die Obergrenze und den fälligen Betrag.",
-    "einheit": "€",
-    "zwischen": [
-      {
-        "id": "strafe",
-        "name": "Strafe nach 14 Werktagen in €",
-        "wert": 3360.0,
-        "punkte": 1
-      },
-      {
-        "id": "deckel",
-        "name": "Obergrenze (5 %) in €",
-        "wert": 3000.0,
-        "punkte": 1
-      }
-    ],
-    "ergebnis": {
-      "id": "e",
-      "name": "Fällige Konventionalstrafe",
-      "wert": 3000,
-      "punkte": 1,
-      "folge": "min(strafe, deckel)"
-    },
-    "musterweg": [
-      "Strafe: 60.000 € · 0,4 % · 14 = 3.360 €",
-      "Obergrenze: 60.000 € · 5 % = 3.000 €",
-      "3.360 € übersteigt 3.000 €, die Deckelung greift: fällig sind 3.000 €"
-    ],
-    "erklaerungKurz": "Die errechnete Strafe (3.360 €) übersteigt die Obergrenze – fällig sind 3.000 €.",
-    "erklaerungLang": "Die Konventionalstrafe wird je Werktag berechnet und durch die vereinbarte Obergrenze gedeckelt.\n• Strafe: 60.000 € · 0,4 % · 14 = 3.360 €\n• Obergrenze: 60.000 € · 5 % = 3.000 €\n• 3.360 € übersteigt 3.000 €, die Deckelung greift: fällig sind 3.000 €\n• Typischer Fehler: Wer die Obergrenze vergisst, erhält 3.360 € statt 3.000 €.\nMerke: Fällig ist immer der kleinere Betrag aus Strafe und Obergrenze.",
-    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsstörungen",
-    "tipp": "Strafe = Auftragswert mal Tagessatz mal Tage. Die Obergrenze hängt nur vom Auftragswert ab. Fällig ist der kleinere der beiden Beträge.",
-    "wissenspunkt": {
-      "id": "M07-konventionalstrafe",
-      "naehe": "kern"
-    }
-  },
-  {
-    "id": "M07-987",
-    "pruefungsteil": "AP1",
-    "wichtigkeit": {
-      "ap1": 3,
-      "ap2": 0,
-      "grund": "ZPA 2024: T1-07.01 Verzug"
-    },
-    "modul": "M07",
-    "thema": "Vertragsstörungen & Mängel",
-    "gebiet": "A5",
-    "typ": "rechenweg",
-    "schwierigkeit": 4,
-    "frage": "Ein Kunde beauftragt die Hinrichs Infrastrukturservice GmbH mit einer Migration (Auftragswert 70.000 €, Lieferfrist 10 Wochen). Es gibt 6 Wochen Verzug. Vereinbart sind 400 € Konventionalstrafe je Woche, höchstens 5 % des Auftragswerts. Berechne die Strafe nach Verzug, die Obergrenze und den fälligen Betrag.",
-    "einheit": "€",
-    "zwischen": [
-      {
-        "id": "strafe",
-        "name": "Strafe nach 6 Wochen in €",
-        "wert": 2400,
-        "punkte": 1
-      },
-      {
-        "id": "deckel",
-        "name": "Obergrenze (5 %) in €",
-        "wert": 3500.0,
-        "punkte": 1
-      }
-    ],
-    "ergebnis": {
-      "id": "e",
-      "name": "Fällige Konventionalstrafe",
-      "wert": 2400,
-      "punkte": 1,
-      "folge": "min(strafe, deckel)"
-    },
-    "musterweg": [
-      "Strafe: 6 · 400 € = 2.400 €",
-      "Obergrenze: 70.000 € · 5 % = 3.500 €",
-      "2.400 € liegt unter 3.500 €, die Deckelung greift nicht: fällig sind 2.400 €"
-    ],
-    "erklaerungKurz": "2.400 € Strafe liegen unter der Obergrenze von 3.500 € – 2.400 € sind fällig.",
-    "erklaerungLang": "Bei Verzug fällt die vereinbarte Strafe je Woche an, begrenzt durch die Obergrenze.\n• Strafe: 6 · 400 € = 2.400 €\n• Obergrenze: 70.000 € · 5 % = 3.500 €\n• 2.400 € liegt unter 3.500 €, die Deckelung greift nicht: fällig sind 2.400 €\n• Typischer Fehler: Wer die 10 Wochen Lieferfrist statt der 6 Wochen Verzug nimmt, erhält 4.000 € und landet fälschlich bei der Obergrenze von 3.500 €.\nMerke: Beide Werte ausrechnen und vergleichen – nur wenn die Strafe die Obergrenze übersteigt, greift die Deckelung.",
-    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsstörungen",
-    "tipp": "Rechne Strafe und Obergrenze getrennt aus. Vergleiche dann beide: Fällig ist immer der kleinere Betrag.",
-    "wissenspunkt": {
-      "id": "M07-konventionalstrafe",
-      "naehe": "kern"
-    }
-  },
-  {
-    "id": "M07-986",
-    "pruefungsteil": "AP1",
-    "wichtigkeit": {
-      "ap1": 3,
-      "ap2": 2,
-      "grund": "ZPA 2024: T1-07.01 SLA"
-    },
-    "modul": "M07",
-    "thema": "SLA & Servicevertrag",
-    "gebiet": "A5",
-    "typ": "rechenweg",
-    "schwierigkeit": 3,
-    "frage": "Ein Cloud-Dienst sichert im SLA 99,9 % Verfügbarkeit pro Jahr (365 Tage) zu. Berechne die Gesamtstunden des Jahres und die höchstens erlaubte Ausfallzeit in Stunden.",
-    "einheit": "h",
-    "zwischen": [
-      {
-        "id": "ges",
-        "name": "Gesamtstunden im Jahr",
-        "wert": 8760,
-        "punkte": 1
-      }
-    ],
-    "ergebnis": {
-      "id": "e",
-      "name": "Erlaubte Ausfallzeit in Stunden",
-      "wert": 8.76,
-      "punkte": 1,
-      "folge": "ges*0.001"
-    },
-    "musterweg": [
-      "Gesamtzeit: 365 · 24 = 8.760 h",
-      "Ausfallanteil 0,1 % (also 0,001): 8.760 h · 0,001 = 8,76 h"
-    ],
-    "erklaerungKurz": "8.760 h · 0,1 % = 8,76 Stunden Ausfallzeit je Jahr.",
-    "erklaerungLang": "Erlaubte Ausfallzeit = Gesamtzeit · (1 − Verfügbarkeit).\n• Gesamtzeit: 365 · 24 = 8.760 h\n• Ausfallanteil 0,1 % = 0,001: 8.760 h · 0,001 = 8,76 h\n• Typischer Fehler: Wer 0,1 % als Faktor 0,01 schreibt, erhält 87,6 statt 8,76 Stunden.\nMerke: 99,9 % Verfügbarkeit erlauben 0,1 % Ausfall – im Jahr knapp 9 Stunden.",
-    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Kontext",
-    "tipp": "Rechne mit dem Rest bis 100 %, nicht mit der Verfügbarkeit. Schreibe ihn als Dezimalzahl, bevor du ihn mit den Jahresstunden malnimmst.",
-    "wissenspunkt": {
-      "id": "M07-sla-verfuegbarkeit",
-      "naehe": "kern"
-    }
-  },
-  {
-    "id": "M07-985",
-    "pruefungsteil": "AP1",
-    "wichtigkeit": {
-      "ap1": 3,
-      "ap2": 1,
-      "grund": "ZPA 2024: T1-07.07 Nachkalkulation"
-    },
-    "modul": "M07",
-    "thema": "Soll-Ist & Nachkalkulation",
-    "gebiet": "A5",
-    "typ": "rechenweg",
-    "schwierigkeit": 3,
-    "frage": "Ein Projekt war mit 45.000 € Kosten geplant. Tatsächlich entstanden 49.500 €. Berechne die Kostenabweichung in Euro und den Kostenerreichungsgrad der Nachkalkulation in Prozent (Istkosten im Verhältnis zu den Plankosten).",
-    "einheit": "%",
-    "zwischen": [
-      {
-        "id": "abw",
-        "name": "Kostenabweichung in €",
-        "wert": 4500,
-        "punkte": 1
-      }
-    ],
-    "ergebnis": {
-      "id": "e",
-      "name": "Kostenerreichungsgrad",
-      "wert": 110.0,
-      "punkte": 2,
-      "folge": "(45000+abw)/45000*100"
-    },
-    "musterweg": [
-      "Abweichung: 49.500 € − 45.000 € = 4.500 €",
-      "Kostenerreichungsgrad: 49.500 € / 45.000 € · 100 = 110 %"
-    ],
-    "erklaerungKurz": "49.500 € gegen 45.000 € Plan: 110 % Kostenerreichungsgrad, also 10 % über Plan.",
-    "erklaerungLang": "Der Kostenerreichungsgrad setzt die Istkosten ins Verhältnis zu den geplanten Kosten.\n• Abweichung: 49.500 € − 45.000 € = 4.500 €\n• Kostenerreichungsgrad: 49.500 € / 45.000 € · 100 = 110 %\n• Typischer Fehler: Wer Plan durch Ist teilt, erhält 90,91 % statt 110 %.\nMerke: Über 100 % heißt teurer als geplant; Bezugsgröße ist immer der Plan.",
-    "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation",
-    "tipp": "Abweichung = Ist minus Plan. Für den Grad teilst du die Istkosten durch die Plankosten, nicht umgekehrt, und nimmst mal 100.",
-    "wissenspunkt": {
-      "id": "M07-nachkalkulation",
-      "naehe": "kern"
-    }
-  },
-  {
-    "id": "M07-984",
-    "pruefungsteil": "AP1",
-    "wichtigkeit": {
-      "ap1": 3,
-      "ap2": 2,
-      "grund": "ZPA 2024: T1-07.01 SLA-Rechnung"
-    },
-    "modul": "M07",
-    "thema": "SLA & Servicevertrag",
-    "gebiet": "A5",
-    "typ": "rechenweg",
-    "schwierigkeit": 3,
-    "frage": "Ein Cloud-Service-Provider verspricht eine Verfügbarkeit von 99,7 % pro Jahr (365 Tage zu 24 Stunden). Berechne die Gesamtstunden des Jahres und die höchstens zulässige Ausfallzeit in Stunden (zwei Nachkommastellen) und in Minuten (eine Nachkommastelle).",
-    "einheit": "min",
-    "zwischen": [
-      {
-        "id": "ges",
-        "name": "Gesamtstunden im Jahr",
-        "wert": 8760,
-        "punkte": 1
-      },
-      {
-        "id": "h",
-        "name": "Zulässige Ausfallzeit in Stunden",
-        "wert": 26.28,
-        "punkte": 1,
-        "toleranz": 0.005,
-        "folge": "ges*0.003"
-      }
-    ],
-    "ergebnis": {
-      "id": "e",
-      "name": "Zulässige Ausfallzeit in Minuten",
-      "wert": 1576.8,
-      "punkte": 1,
-      "toleranz": 0.05,
-      "folge": "h*60"
-    },
-    "musterweg": [
-      "Gesamtzeit: 365 · 24 = 8.760 h",
-      "Ausfallanteil 0,3 %: 8.760 h · 0,003 = 26,28 h",
-      "In Minuten: 26,28 h · 60 = 1.576,8 min"
-    ],
-    "erklaerungKurz": "8.760 h · 0,3 % = 26,28 h = 1.576,8 Minuten Ausfallzeit pro Jahr.",
-    "erklaerungLang": "Die zulässige Ausfallzeit ist der Anteil der Gesamtzeit, der an 100 % Verfügbarkeit fehlt.\n• Gesamtzeit: 365 · 24 = 8.760 h\n• Ausfallanteil 0,3 %: 8.760 h · 0,003 = 26,28 h\n• In Minuten: 26,28 h · 60 = 1.576,8 min\n• Typischer Fehler: Wer mit 99,7 % statt mit 0,3 % rechnet, erhält 8.733,72 h. Das ist die garantierte Laufzeit, nicht der Ausfall.\nMerke: Für Minuten die Stunden mit 60 multiplizieren.",
-    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Kontext",
-    "tipp": "Rechne mit dem erlaubten Ausfall, also 100 % minus Verfügbarkeit. Erst die Jahresstunden, dann der Anteil, dann mal 60.",
-    "wissenspunkt": {
-      "id": "M07-sla-verfuegbarkeit",
-      "naehe": "kern"
-    }
-  },
-  {
-    "id": "M07-983",
-    "pruefungsteil": "AP1",
-    "wichtigkeit": {
-      "ap1": 3,
-      "ap2": 1,
-      "grund": "ZPA 2024: T1-07.07 Nachkalkulation"
-    },
-    "modul": "M07",
-    "thema": "Soll-Ist & Nachkalkulation",
-    "gebiet": "A5",
-    "typ": "rechenweg",
-    "schwierigkeit": 3,
-    "frage": "Ein Systemintegrator arbeitet an einer Kundenanlage. Geplant waren 40 Stunden à 85 €/Stunde, tatsächlich benötigt er 52 Stunden. Laut Vertrag werden Stunden über dem Angebot mit dem 1,5-fachen Stundensatz abgerechnet. Berechne die Kosten der geplanten Stunden, die Zahl der Mehrstunden und deren Kosten sowie die Gesamtabrechnung.",
-    "einheit": "€",
-    "zwischen": [
-      {
-        "id": "soll",
-        "name": "Kosten der Sollstunden in €",
-        "wert": 3400,
-        "punkte": 1
-      },
-      {
-        "id": "mehr",
-        "name": "Mehrstunden",
-        "wert": 12,
-        "punkte": 1
-      },
-      {
-        "id": "mk",
-        "name": "Kosten der Mehrstunden in €",
-        "wert": 1530,
-        "punkte": 1,
-        "folge": "mehr*85*1.5"
-      }
-    ],
-    "ergebnis": {
-      "id": "e",
-      "name": "Gesamtabrechnung",
-      "wert": 4930,
-      "punkte": 1,
-      "folge": "soll+mk"
-    },
-    "musterweg": [
-      "Sollstunden: 40 · 85 € = 3.400 €",
-      "Mehrstunden: 52 − 40 = 12 h",
-      "Mehrstunden-Kosten: 12 · 85 € · 1,5 = 1.530 €",
-      "Gesamt: 3.400 € + 1.530 € = 4.930 €"
-    ],
-    "erklaerungKurz": "3.400 € Sollstunden plus 1.530 € Mehrstunden (1,5-facher Satz) ergibt 4.930 €.",
-    "erklaerungLang": "Die Abrechnung folgt dem Vertrag: Sollstunden zum Normalsatz, Mehrstunden zum erhöhten Satz.\n• Sollstunden: 40 · 85 € = 3.400 €\n• Mehrstunden: 52 − 40 = 12 h\n• Mehrstunden-Kosten: 12 · 85 € · 1,5 = 1.530 €\n• Gesamt: 3.400 € + 1.530 € = 4.930 €\n• Typischer Fehler: Wer alle 52 Stunden mit dem 1,5-fachen Satz rechnet, erhält 6.630 € statt 4.930 €.\nMerke: Erst die Mehrstunden bestimmen, dann nur diese mit 1,5 multiplizieren.",
-    "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation",
-    "tipp": "Trenne die Stunden: bis zum Angebot zum normalen Satz, darüber zum 1,5-fachen. Nur die Mehrstunden sind teurer.",
-    "wissenspunkt": {
-      "id": "M07-nachkalkulation",
-      "naehe": "kern"
-    }
-  },
-  {
-    "id": "M07-982",
-    "pruefungsteil": "AP1",
-    "wichtigkeit": {
-      "ap1": 3,
-      "ap2": 2,
-      "grund": "ZPA 2024: T1-07.01 SLA-Rechnung"
-    },
-    "modul": "M07",
-    "thema": "SLA & Servicevertrag",
-    "gebiet": "A5",
-    "typ": "rechenweg",
-    "schwierigkeit": 3,
-    "frage": "Ein Hosting-Provider garantiert der Karstedt Serverhosting GmbH eine Verfügbarkeit von 99,7 % pro Monat (30 Tage zu 24 Stunden). Berechne die Gesamtminuten des Monats und die höchstens zulässige Ausfallzeit in Minuten (eine Nachkommastelle).",
-    "einheit": "min",
-    "zwischen": [
-      {
-        "id": "ges",
-        "name": "Gesamtminuten im Monat",
-        "wert": 43200,
-        "punkte": 1
-      }
-    ],
-    "ergebnis": {
-      "id": "e",
-      "name": "Zulässige Ausfallzeit in Minuten",
-      "wert": 129.6,
-      "punkte": 1,
-      "toleranz": 0.001,
-      "folge": "ges*0.003"
-    },
-    "musterweg": [
-      "Gesamtzeit: 30 · 24 · 60 = 43.200 min",
-      "Ausfallanteil 0,3 %: 43.200 min · 0,003 = 129,6 min"
-    ],
-    "erklaerungKurz": "43.200 Minuten · 0,3 % = 129,6 Minuten zulässige Ausfallzeit je Monat.",
-    "erklaerungLang": "Die zulässige Ausfallzeit ist der Anteil, der an 100 % Verfügbarkeit fehlt.\n• Gesamtzeit: 30 · 24 · 60 = 43.200 min\n• Ausfallanteil 0,3 %: 43.200 min · 0,003 = 129,6 min\n• Typischer Fehler: Wer 0,3 % als Faktor 0,03 schreibt, erhält 1.296 statt 129,6 Minuten.\nMerke: 100 % − 99,7 % = 0,3 % = 0,003 als Faktor.",
-    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Kontext",
-    "tipp": "Minuten im Monat = Tage mal Stunden mal 60. Erlaubt ist nur der Rest bis 100 %, als Dezimalzahl geschrieben.",
-    "wissenspunkt": {
-      "id": "M07-sla-verfuegbarkeit",
-      "naehe": "kern"
-    }
-  },
-  {
-    "id": "M07-981",
-    "pruefungsteil": "AP1",
-    "wichtigkeit": {
-      "ap1": 3,
-      "ap2": 1,
-      "grund": "ZPA 2024: T1-07.07 Soll-Ist"
-    },
-    "modul": "M07",
-    "thema": "Soll-Ist & Nachkalkulation",
-    "gebiet": "A5",
-    "typ": "rechenweg",
-    "schwierigkeit": 2,
-    "frage": "Für einen Auftrag der Reinecke Serienfertigung GmbH wurden Sollkosten von 24.000 € kalkuliert; die Nachkalkulation ergibt Istkosten von 27.600 €. Berechne die absolute Abweichung in Euro und die prozentuale Abweichung bezogen auf die Sollkosten.",
-    "einheit": "%",
-    "zwischen": [
-      {
-        "id": "abw",
-        "name": "Absolute Abweichung in €",
-        "wert": 3600,
-        "punkte": 1
-      }
-    ],
-    "ergebnis": {
-      "id": "e",
-      "name": "Prozentuale Abweichung",
-      "wert": 15.0,
-      "punkte": 2,
-      "folge": "abw/24000*100"
-    },
-    "musterweg": [
-      "Absolute Abweichung: 27.600 € − 24.000 € = 3.600 €",
-      "Prozentuale Abweichung: 3.600 € / 24.000 € · 100 = 15 %"
-    ],
-    "erklaerungKurz": "3.600 € Mehrkosten bei 24.000 € Soll sind 15 % Abweichung.",
-    "erklaerungLang": "Die prozentuale Abweichung bezieht die Differenz auf die Sollkosten.\n• Absolute Abweichung: 27.600 € − 24.000 € = 3.600 €\n• Prozentuale Abweichung: 3.600 € / 24.000 € · 100 = 15 %\n• Typischer Fehler: Wer durch die Istkosten teilt, erhält 13,04 % statt 15 %.\nMerke: Ist − Soll = absolute Abweichung; geteilt durch Soll und mal 100 ergibt Prozent.",
-    "verweis": "Modul 07, Abschnitt 7.7 – Soll-Ist-Vergleich und Abweichungsanalyse",
-    "tipp": "Die Bezugsgröße steht in der Aufgabe: Teile die Abweichung durch die Sollkosten, nicht durch die Istkosten.",
-    "wissenspunkt": {
-      "id": "M07-nachkalkulation",
-      "naehe": "kern"
-    }
   },
   {
     "id": "M07-965",
@@ -13156,5 +13198,616 @@
     "erklaerungLang": "Auch eine Unterschreitung des Budgets wird bewertet, nicht nur gefeiert.\n• 30.000 € von 40.000 € sind 75 % – 10.000 € weniger als geplant.\n• Die Hochrechnung lag schon 6.000 € unter Plan; die Automatisierung sparte weitere 6.000 €, die Nacharbeiten kosteten 2.000 € – das spricht teils für Effizienz.\n• Eine so große Abweichung kann aber auch heißen, dass die Vorkalkulation zu großzügig war.\n• Nacharbeiten wegen Kundenverzögerungen sind üblich – künftig mit Puffer einplanen.\nMerke: Jede deutliche Abweichung, ob nach oben oder unten, gehört in die Lessons Learned.",
     "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation",
     "tipp": "Prüfe, woran die Abweichung lag und ob eine so große Unterschreitung nur gut ist. Was würdest du beim nächsten Mal anders planen?"
+  },
+  {
+    "id": "M07-981",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.07 Soll-Ist"
+    },
+    "modul": "M07",
+    "thema": "Soll-Ist & Nachkalkulation",
+    "gebiet": "A5",
+    "typ": "rechenweg",
+    "schwierigkeit": 2,
+    "frage": "Für einen Auftrag der Reinecke Serienfertigung GmbH wurden Sollkosten von 24.000 € kalkuliert; die Nachkalkulation ergibt Istkosten von 27.600 €. Berechne die absolute Abweichung in Euro und die prozentuale Abweichung bezogen auf die Sollkosten.",
+    "einheit": "%",
+    "zwischen": [
+      {
+        "id": "abw",
+        "name": "Absolute Abweichung in €",
+        "wert": 3600,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Prozentuale Abweichung",
+      "wert": 15.0,
+      "punkte": 2,
+      "folge": "abw/24000*100"
+    },
+    "musterweg": [
+      "Absolute Abweichung: 27.600 € − 24.000 € = 3.600 €",
+      "Prozentuale Abweichung: 3.600 € / 24.000 € · 100 = 15 %"
+    ],
+    "erklaerungKurz": "3.600 € Mehrkosten bei 24.000 € Soll sind 15 % Abweichung.",
+    "erklaerungLang": "Die prozentuale Abweichung bezieht die Differenz auf die Sollkosten.\n• Absolute Abweichung: 27.600 € − 24.000 € = 3.600 €\n• Prozentuale Abweichung: 3.600 € / 24.000 € · 100 = 15 %\n• Typischer Fehler: Wer durch die Istkosten teilt, erhält 13,04 % statt 15 %.\nMerke: Ist − Soll = absolute Abweichung; geteilt durch Soll und mal 100 ergibt Prozent.",
+    "verweis": "Modul 07, Abschnitt 7.7 – Soll-Ist-Vergleich und Abweichungsanalyse",
+    "tipp": "Die Bezugsgröße steht in der Aufgabe: Teile die Abweichung durch die Sollkosten, nicht durch die Istkosten.",
+    "wissenspunkt": {
+      "id": "M07-nachkalkulation",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M07-982",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 SLA-Rechnung"
+    },
+    "modul": "M07",
+    "thema": "SLA & Servicevertrag",
+    "gebiet": "A5",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Ein Hosting-Provider garantiert der Karstedt Serverhosting GmbH eine Verfügbarkeit von 99,7 % pro Monat (30 Tage zu 24 Stunden). Berechne die Gesamtminuten des Monats und die höchstens zulässige Ausfallzeit in Minuten (eine Nachkommastelle).",
+    "einheit": "min",
+    "zwischen": [
+      {
+        "id": "ges",
+        "name": "Gesamtminuten im Monat",
+        "wert": 43200,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Zulässige Ausfallzeit in Minuten",
+      "wert": 129.6,
+      "punkte": 1,
+      "toleranz": 0.001,
+      "folge": "ges*0.003"
+    },
+    "musterweg": [
+      "Gesamtzeit: 30 · 24 · 60 = 43.200 min",
+      "Ausfallanteil 0,3 %: 43.200 min · 0,003 = 129,6 min"
+    ],
+    "erklaerungKurz": "43.200 Minuten · 0,3 % = 129,6 Minuten zulässige Ausfallzeit je Monat.",
+    "erklaerungLang": "Die zulässige Ausfallzeit ist der Anteil, der an 100 % Verfügbarkeit fehlt.\n• Gesamtzeit: 30 · 24 · 60 = 43.200 min\n• Ausfallanteil 0,3 %: 43.200 min · 0,003 = 129,6 min\n• Typischer Fehler: Wer 0,3 % als Faktor 0,03 schreibt, erhält 1.296 statt 129,6 Minuten.\nMerke: 100 % − 99,7 % = 0,3 % = 0,003 als Faktor.",
+    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Kontext",
+    "tipp": "Minuten im Monat = Tage mal Stunden mal 60. Erlaubt ist nur der Rest bis 100 %, als Dezimalzahl geschrieben.",
+    "wissenspunkt": {
+      "id": "M07-sla-verfuegbarkeit",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M07-983",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.07 Nachkalkulation"
+    },
+    "modul": "M07",
+    "thema": "Soll-Ist & Nachkalkulation",
+    "gebiet": "A5",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Ein Systemintegrator arbeitet an einer Kundenanlage. Geplant waren 40 Stunden à 85 €/Stunde, tatsächlich benötigt er 52 Stunden. Laut Vertrag werden Stunden über dem Angebot mit dem 1,5-fachen Stundensatz abgerechnet. Berechne die Kosten der geplanten Stunden, die Zahl der Mehrstunden und deren Kosten sowie die Gesamtabrechnung.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "soll",
+        "name": "Kosten der Sollstunden in €",
+        "wert": 3400,
+        "punkte": 1
+      },
+      {
+        "id": "mehr",
+        "name": "Mehrstunden",
+        "wert": 12,
+        "punkte": 1
+      },
+      {
+        "id": "mk",
+        "name": "Kosten der Mehrstunden in €",
+        "wert": 1530,
+        "punkte": 1,
+        "folge": "mehr*85*1.5"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Gesamtabrechnung",
+      "wert": 4930,
+      "punkte": 1,
+      "folge": "soll+mk"
+    },
+    "musterweg": [
+      "Sollstunden: 40 · 85 € = 3.400 €",
+      "Mehrstunden: 52 − 40 = 12 h",
+      "Mehrstunden-Kosten: 12 · 85 € · 1,5 = 1.530 €",
+      "Gesamt: 3.400 € + 1.530 € = 4.930 €"
+    ],
+    "erklaerungKurz": "3.400 € Sollstunden plus 1.530 € Mehrstunden (1,5-facher Satz) ergibt 4.930 €.",
+    "erklaerungLang": "Die Abrechnung folgt dem Vertrag: Sollstunden zum Normalsatz, Mehrstunden zum erhöhten Satz.\n• Sollstunden: 40 · 85 € = 3.400 €\n• Mehrstunden: 52 − 40 = 12 h\n• Mehrstunden-Kosten: 12 · 85 € · 1,5 = 1.530 €\n• Gesamt: 3.400 € + 1.530 € = 4.930 €\n• Typischer Fehler: Wer alle 52 Stunden mit dem 1,5-fachen Satz rechnet, erhält 6.630 € statt 4.930 €.\nMerke: Erst die Mehrstunden bestimmen, dann nur diese mit 1,5 multiplizieren.",
+    "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation",
+    "tipp": "Trenne die Stunden: bis zum Angebot zum normalen Satz, darüber zum 1,5-fachen. Nur die Mehrstunden sind teurer.",
+    "wissenspunkt": {
+      "id": "M07-nachkalkulation",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M07-984",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 SLA-Rechnung"
+    },
+    "modul": "M07",
+    "thema": "SLA & Servicevertrag",
+    "gebiet": "A5",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Ein Cloud-Service-Provider verspricht eine Verfügbarkeit von 99,7 % pro Jahr (365 Tage zu 24 Stunden). Berechne die Gesamtstunden des Jahres und die höchstens zulässige Ausfallzeit in Stunden (zwei Nachkommastellen) und in Minuten (eine Nachkommastelle).",
+    "einheit": "min",
+    "zwischen": [
+      {
+        "id": "ges",
+        "name": "Gesamtstunden im Jahr",
+        "wert": 8760,
+        "punkte": 1
+      },
+      {
+        "id": "h",
+        "name": "Zulässige Ausfallzeit in Stunden",
+        "wert": 26.28,
+        "punkte": 1,
+        "toleranz": 0.005,
+        "folge": "ges*0.003"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Zulässige Ausfallzeit in Minuten",
+      "wert": 1576.8,
+      "punkte": 1,
+      "toleranz": 0.05,
+      "folge": "h*60"
+    },
+    "musterweg": [
+      "Gesamtzeit: 365 · 24 = 8.760 h",
+      "Ausfallanteil 0,3 %: 8.760 h · 0,003 = 26,28 h",
+      "In Minuten: 26,28 h · 60 = 1.576,8 min"
+    ],
+    "erklaerungKurz": "8.760 h · 0,3 % = 26,28 h = 1.576,8 Minuten Ausfallzeit pro Jahr.",
+    "erklaerungLang": "Die zulässige Ausfallzeit ist der Anteil der Gesamtzeit, der an 100 % Verfügbarkeit fehlt.\n• Gesamtzeit: 365 · 24 = 8.760 h\n• Ausfallanteil 0,3 %: 8.760 h · 0,003 = 26,28 h\n• In Minuten: 26,28 h · 60 = 1.576,8 min\n• Typischer Fehler: Wer mit 99,7 % statt mit 0,3 % rechnet, erhält 8.733,72 h. Das ist die garantierte Laufzeit, nicht der Ausfall.\nMerke: Für Minuten die Stunden mit 60 multiplizieren.",
+    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Kontext",
+    "tipp": "Rechne mit dem erlaubten Ausfall, also 100 % minus Verfügbarkeit. Erst die Jahresstunden, dann der Anteil, dann mal 60.",
+    "wissenspunkt": {
+      "id": "M07-sla-verfuegbarkeit",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M07-985",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.07 Nachkalkulation"
+    },
+    "modul": "M07",
+    "thema": "Soll-Ist & Nachkalkulation",
+    "gebiet": "A5",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Ein Projekt war mit 45.000 € Kosten geplant. Tatsächlich entstanden 49.500 €. Berechne die Kostenabweichung in Euro und den Kostenerreichungsgrad der Nachkalkulation in Prozent (Istkosten im Verhältnis zu den Plankosten).",
+    "einheit": "%",
+    "zwischen": [
+      {
+        "id": "abw",
+        "name": "Kostenabweichung in €",
+        "wert": 4500,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Kostenerreichungsgrad",
+      "wert": 110.0,
+      "punkte": 2,
+      "folge": "(45000+abw)/45000*100"
+    },
+    "musterweg": [
+      "Abweichung: 49.500 € − 45.000 € = 4.500 €",
+      "Kostenerreichungsgrad: 49.500 € / 45.000 € · 100 = 110 %"
+    ],
+    "erklaerungKurz": "49.500 € gegen 45.000 € Plan: 110 % Kostenerreichungsgrad, also 10 % über Plan.",
+    "erklaerungLang": "Der Kostenerreichungsgrad setzt die Istkosten ins Verhältnis zu den geplanten Kosten.\n• Abweichung: 49.500 € − 45.000 € = 4.500 €\n• Kostenerreichungsgrad: 49.500 € / 45.000 € · 100 = 110 %\n• Typischer Fehler: Wer Plan durch Ist teilt, erhält 90,91 % statt 110 %.\nMerke: Über 100 % heißt teurer als geplant; Bezugsgröße ist immer der Plan.",
+    "verweis": "Modul 07, Abschnitt 7.7 – Nachkalkulation",
+    "tipp": "Abweichung = Ist minus Plan. Für den Grad teilst du die Istkosten durch die Plankosten, nicht umgekehrt, und nimmst mal 100.",
+    "wissenspunkt": {
+      "id": "M07-nachkalkulation",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M07-986",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 SLA"
+    },
+    "modul": "M07",
+    "thema": "SLA & Servicevertrag",
+    "gebiet": "A5",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Ein Cloud-Dienst sichert im SLA 99,9 % Verfügbarkeit pro Jahr (365 Tage) zu. Berechne die Gesamtstunden des Jahres und die höchstens erlaubte Ausfallzeit in Stunden.",
+    "einheit": "h",
+    "zwischen": [
+      {
+        "id": "ges",
+        "name": "Gesamtstunden im Jahr",
+        "wert": 8760,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Erlaubte Ausfallzeit in Stunden",
+      "wert": 8.76,
+      "punkte": 1,
+      "folge": "ges*0.001"
+    },
+    "musterweg": [
+      "Gesamtzeit: 365 · 24 = 8.760 h",
+      "Ausfallanteil 0,1 % (also 0,001): 8.760 h · 0,001 = 8,76 h"
+    ],
+    "erklaerungKurz": "8.760 h · 0,1 % = 8,76 Stunden Ausfallzeit je Jahr.",
+    "erklaerungLang": "Erlaubte Ausfallzeit = Gesamtzeit · (1 − Verfügbarkeit).\n• Gesamtzeit: 365 · 24 = 8.760 h\n• Ausfallanteil 0,1 % = 0,001: 8.760 h · 0,001 = 8,76 h\n• Typischer Fehler: Wer 0,1 % als Faktor 0,01 schreibt, erhält 87,6 statt 8,76 Stunden.\nMerke: 99,9 % Verfügbarkeit erlauben 0,1 % Ausfall – im Jahr knapp 9 Stunden.",
+    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Kontext",
+    "tipp": "Rechne mit dem Rest bis 100 %, nicht mit der Verfügbarkeit. Schreibe ihn als Dezimalzahl, bevor du ihn mit den Jahresstunden malnimmst.",
+    "wissenspunkt": {
+      "id": "M07-sla-verfuegbarkeit",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M07-987",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.01 Verzug"
+    },
+    "modul": "M07",
+    "thema": "Vertragsstörungen & Mängel",
+    "gebiet": "A5",
+    "typ": "rechenweg",
+    "schwierigkeit": 4,
+    "frage": "Ein Kunde beauftragt die Hinrichs Infrastrukturservice GmbH mit einer Migration (Auftragswert 70.000 €, Lieferfrist 10 Wochen). Es gibt 6 Wochen Verzug. Vereinbart sind 400 € Konventionalstrafe je Woche, höchstens 5 % des Auftragswerts. Berechne die Strafe nach Verzug, die Obergrenze und den fälligen Betrag.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "strafe",
+        "name": "Strafe nach 6 Wochen in €",
+        "wert": 2400,
+        "punkte": 1
+      },
+      {
+        "id": "deckel",
+        "name": "Obergrenze (5 %) in €",
+        "wert": 3500.0,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Fällige Konventionalstrafe",
+      "wert": 2400,
+      "punkte": 1,
+      "folge": "min(strafe, deckel)"
+    },
+    "musterweg": [
+      "Strafe: 6 · 400 € = 2.400 €",
+      "Obergrenze: 70.000 € · 5 % = 3.500 €",
+      "2.400 € liegt unter 3.500 €, die Deckelung greift nicht: fällig sind 2.400 €"
+    ],
+    "erklaerungKurz": "2.400 € Strafe liegen unter der Obergrenze von 3.500 € – 2.400 € sind fällig.",
+    "erklaerungLang": "Bei Verzug fällt die vereinbarte Strafe je Woche an, begrenzt durch die Obergrenze.\n• Strafe: 6 · 400 € = 2.400 €\n• Obergrenze: 70.000 € · 5 % = 3.500 €\n• 2.400 € liegt unter 3.500 €, die Deckelung greift nicht: fällig sind 2.400 €\n• Typischer Fehler: Wer die 10 Wochen Lieferfrist statt der 6 Wochen Verzug nimmt, erhält 4.000 € und landet fälschlich bei der Obergrenze von 3.500 €.\nMerke: Beide Werte ausrechnen und vergleichen – nur wenn die Strafe die Obergrenze übersteigt, greift die Deckelung.",
+    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsstörungen",
+    "tipp": "Rechne Strafe und Obergrenze getrennt aus. Vergleiche dann beide: Fällig ist immer der kleinere Betrag.",
+    "wissenspunkt": {
+      "id": "M07-konventionalstrafe",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M07-988",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 0,
+      "grund": "ZPA 2024: T1-07.01 Konventionalstrafe"
+    },
+    "modul": "M07",
+    "thema": "Vertragsstörungen & Mängel",
+    "gebiet": "A5",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Ein Auftrag an die Tiedemann Netzwerktechnik GmbH über 60.000 € ist mit einer Konventionalstrafe von 0,4 % des Auftragswerts je Werktag Verzug geregelt, maximal 5 % der Auftragssumme. Die Lieferung verspätet sich um 14 Werktage. Berechne die Strafe nach Verzug, die Obergrenze und den fälligen Betrag.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "strafe",
+        "name": "Strafe nach 14 Werktagen in €",
+        "wert": 3360.0,
+        "punkte": 1
+      },
+      {
+        "id": "deckel",
+        "name": "Obergrenze (5 %) in €",
+        "wert": 3000.0,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Fällige Konventionalstrafe",
+      "wert": 3000,
+      "punkte": 1,
+      "folge": "min(strafe, deckel)"
+    },
+    "musterweg": [
+      "Strafe: 60.000 € · 0,4 % · 14 = 3.360 €",
+      "Obergrenze: 60.000 € · 5 % = 3.000 €",
+      "3.360 € übersteigt 3.000 €, die Deckelung greift: fällig sind 3.000 €"
+    ],
+    "erklaerungKurz": "Die errechnete Strafe (3.360 €) übersteigt die Obergrenze – fällig sind 3.000 €.",
+    "erklaerungLang": "Die Konventionalstrafe wird je Werktag berechnet und durch die vereinbarte Obergrenze gedeckelt.\n• Strafe: 60.000 € · 0,4 % · 14 = 3.360 €\n• Obergrenze: 60.000 € · 5 % = 3.000 €\n• 3.360 € übersteigt 3.000 €, die Deckelung greift: fällig sind 3.000 €\n• Typischer Fehler: Wer die Obergrenze vergisst, erhält 3.360 € statt 3.000 €.\nMerke: Fällig ist immer der kleinere Betrag aus Strafe und Obergrenze.",
+    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsstörungen",
+    "tipp": "Strafe = Auftragswert mal Tagessatz mal Tage. Die Obergrenze hängt nur vom Auftragswert ab. Fällig ist der kleinere der beiden Beträge.",
+    "wissenspunkt": {
+      "id": "M07-konventionalstrafe",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M07-989",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 SLA"
+    },
+    "modul": "M07",
+    "thema": "SLA & Servicevertrag",
+    "gebiet": "A5",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Ein SLA garantiert 99,95 % Verfügbarkeit. Der Monat hat 30 Tage. Berechne die Gesamtminuten des Monats und die höchstens erlaubte Ausfallzeit in Minuten.",
+    "einheit": "min",
+    "zwischen": [
+      {
+        "id": "ges",
+        "name": "Gesamtminuten im Monat",
+        "wert": 43200,
+        "punkte": 1
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Erlaubte Ausfallzeit in Minuten",
+      "wert": 21.6,
+      "punkte": 1,
+      "folge": "ges*0.0005"
+    },
+    "musterweg": [
+      "Gesamtzeit: 30 · 24 · 60 = 43.200 min",
+      "Ausfallanteil 0,05 % (also 0,0005): 43.200 min · 0,0005 = 21,6 min"
+    ],
+    "erklaerungKurz": "43.200 min · 0,05 % = 21,6 Minuten Ausfallzeit je Monat.",
+    "erklaerungLang": "Die erlaubte Ausfallzeit ergibt sich aus dem Anteil, der an der Verfügbarkeit fehlt.\n• Gesamtzeit: 30 · 24 · 60 = 43.200 min\n• Ausfallanteil 0,05 % = 0,0005: 43.200 min · 0,0005 = 21,6 min\n• Typischer Fehler: Wer 0,05 % als Faktor 0,005 schreibt, erhält 216 statt 21,6 Minuten.\nMerke: 100 % − 99,95 % = 0,05 % = 0,0005 als Faktor.",
+    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Kontext",
+    "tipp": "Minuten im Monat = Tage mal 24 mal 60. Erlaubt ist nur der Rest bis 100 %; achte beim Umwandeln in eine Dezimalzahl auf die Nullen.",
+    "wissenspunkt": {
+      "id": "M07-sla-verfuegbarkeit",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M07-990",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 SLA"
+    },
+    "modul": "M07",
+    "thema": "SLA & Servicevertrag",
+    "gebiet": "A5",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Die Wittmund Energieversorgung AG vereinbart in einem SLA eine Verfügbarkeit von 99,8 %. Der Monat hat 30 Tage. Berechne die Gesamtstunden des Monats, die höchstens erlaubte Ausfallzeit in Stunden und in Minuten.",
+    "einheit": "min",
+    "zwischen": [
+      {
+        "id": "ges",
+        "name": "Gesamtstunden im Monat",
+        "wert": 720,
+        "punkte": 1
+      },
+      {
+        "id": "h",
+        "name": "Erlaubte Ausfallzeit in Stunden",
+        "wert": 1.44,
+        "punkte": 1,
+        "folge": "ges*0.002"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Erlaubte Ausfallzeit in Minuten",
+      "wert": 86.4,
+      "punkte": 1,
+      "folge": "h*60"
+    },
+    "musterweg": [
+      "Gesamtzeit: 30 · 24 h = 720 h",
+      "Ausfallanteil 0,2 %: 720 h · 0,002 = 1,44 h",
+      "In Minuten: 1,44 h · 60 = 86,4 min"
+    ],
+    "erklaerungKurz": "720 h · 0,2 % = 1,44 h = 86,4 Minuten erlaubte Ausfallzeit je Monat.",
+    "erklaerungLang": "Erlaubte Ausfallzeit = Gesamtzeit · (1 − Verfügbarkeit).\n• Gesamtzeit: 30 · 24 h = 720 h\n• Ausfallanteil 0,2 %: 720 h · 0,002 = 1,44 h\n• In Minuten: 1,44 h · 60 = 86,4 min\n• Typischer Fehler: Wer 1,44 h als 1 Stunde 44 Minuten liest, erhält 104 statt 86,4 Minuten.\nMerke: Der Ausfallanteil ist 100 % minus Verfügbarkeit (hier 0,2 % = 0,002).",
+    "verweis": "Modul 07, Abschnitt 7.1 – Vertragsarten im IT-Kontext",
+    "tipp": "Drei Schritte: Stunden im Monat, davon der Anteil, der bis 100 % fehlt, dann mal 60. Runde nicht zwischendurch.",
+    "wissenspunkt": {
+      "id": "M07-sla-verfuegbarkeit",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M07-997",
+    "pruefungsteil": "AP1",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 2,
+      "grund": "ZPA 2024: T1-07.01 SLA-Rechnung"
+    },
+    "modul": "M07",
+    "thema": "SLA & Servicevertrag",
+    "gebiet": "A5",
+    "typ": "rechenweg",
+    "schwierigkeit": 3,
+    "frage": "Ein Servicevertrag sichert für einen Monat mit 30 Tagen bei Betrieb rund um die Uhr eine Verfügbarkeit von 99,5 % zu. In diesem Monat fiel der Dienst insgesamt 5 Stunden aus. Berechne die Gesamtstunden des Monats, die zulässige Ausfallzeit in Stunden und in Minuten und um wie viele Minuten sie überschritten wurde.",
+    "einheit": "min",
+    "zwischen": [
+      {
+        "id": "std",
+        "name": "Stunden im Monat",
+        "wert": 720,
+        "punkte": 1
+      },
+      {
+        "id": "zul",
+        "name": "Zulässige Ausfallzeit in Stunden",
+        "wert": 3.6,
+        "punkte": 1,
+        "folge": "std*0.005"
+      },
+      {
+        "id": "zulmin",
+        "name": "Zulässige Ausfallzeit in Minuten",
+        "wert": 216,
+        "punkte": 1,
+        "folge": "zul*60"
+      }
+    ],
+    "ergebnis": {
+      "id": "e",
+      "name": "Überschreitung",
+      "wert": 84,
+      "punkte": 1,
+      "folge": "300-zulmin"
+    },
+    "wege": [
+      {
+        "std": {
+          "wert": 43200,
+          "folge": "30*24*60"
+        },
+        "zul": {
+          "wert": 216,
+          "folge": "std*0.005"
+        },
+        "zulmin": "zul"
+      },
+      {
+        "zulmin": {
+          "wert": 1.4,
+          "folge": "5-zul"
+        },
+        "e": {
+          "wert": 84,
+          "folge": "zulmin*60"
+        }
+      }
+    ],
+    "musterweg": [
+      "Gesamtzeit: 30 · 24 h = 720 h",
+      "Erlaubter Ausfall: 720 h · 0,005 = 3,6 h",
+      "In Minuten: 3,6 h · 60 = 216 min",
+      "Überschreitung: 5 · 60 min − 216 min = 84 min"
+    ],
+    "erklaerungKurz": "0,5 % von 720 Stunden sind 3,6 Stunden = 216 Minuten erlaubt; 300 Minuten Ausfall überschreiten das um 84 Minuten.",
+    "erklaerungLang": "Erlaubte Ausfallzeit = Gesamtzeit · (1 − Verfügbarkeit).\n• Gesamtzeit: 30 Tage · 24 h = 720 h.\n• Erlaubter Ausfall: 720 h · 0,5 % = 3,6 h = 216 min.\n• Tatsächlicher Ausfall: 5 h = 300 min.\n• Überschreitung: 300 min − 216 min = 84 min.\n• Typischer Fehler: Wer 3,6 h als 3 Stunden 6 Minuten liest, erhält 114 statt 84 Minuten.\nMerke: 99,5 % Verfügbarkeit heißt 0,5 % erlaubte Ausfallzeit; erst alles in Minuten umrechnen, dann abziehen.",
+    "verweis": "Modul 07, Abschnitt 7.1 SLA & Servicevertrag",
+    "tipp": "Rechne zuerst aus, wie viel Ausfall erlaubt war. Ziehe das vom tatsächlichen Ausfall ab und achte darauf, dass beide dieselbe Einheit haben.",
+    "wissenspunkt": {
+      "id": "M07-sla-verfuegbarkeit",
+      "naehe": "kern"
+    }
+  },
+  {
+    "id": "M07-998",
+    "pruefungsteil": "AP1",
+    "modul": "M07",
+    "thema": "Soll-Ist & Nachkalkulation",
+    "gebiet": "A5",
+    "typ": "rechenweg",
+    "schwierigkeit": 2,
+    "frage": "Ein Techniker arbeitet an drei Tagen je 8 Stunden zu 60 € je Stunde (netto). Berechne die Arbeitsstunden, den Nettobetrag und den Bruttobetrag der Rechnung bei 19 % Umsatzsteuer.",
+    "einheit": "€",
+    "zwischen": [
+      {
+        "id": "h",
+        "name": "Stunden",
+        "wert": 24,
+        "punkte": 1
+      },
+      {
+        "id": "n",
+        "name": "Netto",
+        "wert": 1440,
+        "punkte": 1,
+        "folge": "h*60"
+      }
+    ],
+    "ergebnis": {
+      "id": "b",
+      "name": "Brutto",
+      "wert": 1713.6,
+      "punkte": 1,
+      "folge": "n*1.19"
+    },
+    "musterweg": [
+      "Stunden: 3 · 8 Std. = 24 Std.",
+      "Netto: 24 Std. · 60 €/Std. = 1.440 €",
+      "Brutto: 1.440 € · 1,19 = 1.713,60 €"
+    ],
+    "erklaerungKurz": "Stunden mal Stundensatz ergibt netto; die Umsatzsteuer kommt als Aufschlag von 19 % dazu.",
+    "erklaerungLang": "Rechnungsbeträge werden stufenweise berechnet: Menge, Netto, dann die Umsatzsteuer.\n• Stunden: 3 · 8 = 24 Std.\n• Netto: 24 Std. · 60 € = 1.440 €.\n• Brutto: Netto · 1,19 = 1.440 € + 19 % (273,60 €) = 1.713,60 €.\n• Typischer Fehler: Wer nur einen Tag rechnet, erhält 571,20 € statt 1.713,60 €.\nMerke: Brutto = Netto · (1 + Steuersatz).",
+    "verweis": "Modul 02, Abschnitt 2.1 – Vom Einstandspreis zum Verkaufspreis",
+    "tipp": "Rechne erst die Stunden, dann den Nettobetrag. Die Umsatzsteuer kommt obendrauf: Netto mal 1 plus Steuersatz als Dezimalzahl.",
+    "wichtigkeit": {
+      "ap1": 3,
+      "ap2": 1,
+      "grund": "ZPA 2024: T1-07.07 Nachkalkulation"
+    },
+    "wissenspunkt": {
+      "id": "M07-nachkalkulation",
+      "naehe": "kern"
+    }
   }
 ]

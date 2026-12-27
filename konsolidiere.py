@@ -40,7 +40,8 @@ if unbekannt:
 for modul, zielpfad in ZIEL_DATEIEN.items():
     liste = sorted(gruppen.get(modul, []), key=lambda f: f["id"])
     with io.open(zielpfad, "w", encoding="utf-8") as f:
-        json.dump(liste, f, ensure_ascii=False, indent=1)
+        json.dump(liste, f, ensure_ascii=False, indent=2)
+        f.write("\n")
     print(f"{zielpfad}: {len(liste)} Fragen geschrieben")
 
 # Nachher-Snapshot einlesen und vergleichen

@@ -6,7 +6,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 
 const SRC = path.resolve(__dirname, "..");
-const FAUL = ["Simulation", "Gantt", "Netzplan", "RechenGenerator", "Einstellungen", "Meldungsliste", "Spickzettel", "Glossar", "Kurs", "Kurzseiten", "KursAbschnitte", "Suche"];
+const FAUL = ["Simulation", "Gantt", "Netzplan", "RechenGenerator", "Einstellungen", "Meldungsliste", "Spickzettel", "Glossar", "Kurs", "Kurzseiten", "KursAbschnitte", "Suche", "LetztePruefung"];
 const MUSTER = new RegExp(`from\\s+"(?:@/schirme/|\\./|\\.\\./schirme/)(${FAUL.join("|")})"`);
 
 function dateien(dir: string): string[] {

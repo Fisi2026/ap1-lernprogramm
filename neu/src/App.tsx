@@ -25,12 +25,12 @@ import { Einzelfrage } from "@/schirme/Einzelfrage";
 import { Kopf } from "@/huelle/Kopf";
 import { Speicherwarnung } from "@/huelle/Speicherwarnung";
 import { Ueben } from "@/schirme/Ueben";
-import { Statistik } from "@/schirme/Statistik";
+import { Statistikbereich } from "@/schirme/Statistikbereich";
 import { Markiert } from "@/schirme/Markiert";
 import { browserAblage, netz, schlange, sendeAusstehende } from "@/kern/meldeversand";
 import { Tagesserie } from "@/schirme/Tagesserie";
 /* N38 P3: diese erst beim Betreten (`huelle/faulschirme.ts`). */
-import { Einstellungen, Meldungsliste, Spickzettel, RechenGenerator, Glossar, Gantt, Netzplan, Simulation, Kurs, Kurzseiten, Fehlerdeck, Suche } from "@/huelle/faulschirme";
+import { Einstellungen, Meldungsliste, Spickzettel, RechenGenerator, Glossar, Gantt, Netzplan, Simulation, Kurs, Kurzseiten, Fehlerdeck, Suche, Fallaufgaben } from "@/huelle/faulschirme";
 import { Klausurvorbereitung } from "@/schirme/Klausurvorbereitung";
 import type { SerienLauf } from "@/schirme/serienlauf";
 import { useLernstand } from "@/huelle/useLernstand";
@@ -42,7 +42,7 @@ import { PoolWartet, SchirmLaedt } from "@/huelle/Ladehuelle";
 import { usePoolNachschub, usePoolStatus } from "@/huelle/usePool";
 import { useRoute } from "@/huelle/useRoute";
 import { useSerienLauf } from "@/huelle/useSerienLauf";
-import { FRAGEN, frageMitId, nochmalPool } from "@/daten/laden";
+import { frageMitId, nochmalPool } from "@/daten/laden";
 import { kennzahlen } from "@/kern/kennzahlen";
 import type { Messwert } from "@/huelle/Kopf";
 
@@ -55,6 +55,7 @@ const TITEL: Partial<Record<Bereich, { titel: string; untertitel: string }>> = {
   einst: { titel: "Einstellungen", untertitel: "Prüfung, Üben, Anzeige und Hilfe" },
   fd: { titel: "Fehler-Deck", untertitel: "Was ansteht — hier nach Thema üben oder nebenbei im Karteikasten" },
   markiert: { titel: "Markierte Fragen", untertitel: "Per ★ gemerkt — gezielt wiederholen" },
+  faelle: { titel: "Fallaufgaben", untertitel: "Eine Ausgangslage, mehrere Teile, sofort erklärt" },
   meldungen: { titel: "Meldungen aller Lerner", untertitel: "Geschützt — nur mit Schlüssel" },
   suche: { titel: "Suche", untertitel: "Glossar, Kurs, Kurzseiten, Spickzettel und Fragen auf einmal" },
   spickzettel: { titel: "Spickzettel", untertitel: "Die wichtigsten Fakten, Formeln und Merksätze" },
@@ -87,14 +88,17 @@ interface SchirmKontext {
    ist ein Typfehler, kein stiller „noch nicht gebaut"-Kasten mehr. */
 const SCHIRME: Record<Bereich, (k: SchirmKontext) => ReactNode> = {
   /* E1 (Nutzer-Entscheid 07.12.2026): die Startseite IST der Einstieg; „Üben“ zeigt ihn, bis „Start“ gedrückt ist. */
-  start: ({ lernstand, starteUeben, geheZu }) => <Einstieg lernstand={lernstand} starte={starteUeben} zurSimulation={() => geheZu("sim")} />,
+  start: ({ lernstand, starteUeben, geheZu }) => <Einstieg lernstand={lernstand} starte={starteUeben} zurSimulation={() => geheZu("sim")} zuFaellen={() => geheZu("faelle")} />,
+  faelle: ({ lernstand, route, geheZu }) => (
+    <Fallaufgaben key={route.ziel ?? ""} lernstand={lernstand} ziel={route.ziel ?? null} zurListe={() => geheZu("faelle")} />
+  ),
   frage: ({ lernstand, route, geheZu }) => (
     <Einzelfrage key={route.frageId ?? ""} id={route.frageId} lernstand={lernstand} geheZu={geheZu} />
   ),
   ueben: ({ lernstand, uebenLaeuft, starteUeben, zumEinstieg, geheZu }) => uebenLaeuft
     ? <Ueben lernstand={lernstand} aendereAuswahl={zumEinstieg} />
-    : <Einstieg lernstand={lernstand} starte={starteUeben} zurSimulation={() => geheZu("sim")} />,
-  stat: ({ lernstand, poolDa }) => <Statistik stand={lernstand.stand} fragen={poolDa ? FRAGEN : []} />,
+    : <Einstieg lernstand={lernstand} starte={starteUeben} zurSimulation={() => geheZu("sim")} zuFaellen={() => geheZu("faelle")} />,
+  stat: (k) => <Statistikbereich {...k} />,
   einst: ({ lernstand, geheZu }) => <Einstellungen lernstand={lernstand} oeffneMeldungen={() => geheZu("meldungen")} />,
   fd: ({ lernstand, geheZu }) => <Fehlerdeck lernstand={lernstand} oeffneFrage={(id) => geheZu("frage", id)} />,
   meldungen: ({ geheZu }) => <Meldungsliste oeffneFrage={(id) => geheZu("frage", id)} />,
@@ -111,7 +115,7 @@ const SCHIRME: Record<Bereich, (k: SchirmKontext) => ReactNode> = {
   serie: ({ lernstand, serienLauf, setSerienLauf, geheZu }) => serienLauf ? (
     <Tagesserie lernstand={lernstand} lauf={serienLauf} setzeLauf={setSerienLauf} zumUeben={() => geheZu("ueben")} />
   ) : null,
-  sim: ({ lernstand }) => <Simulation lernstand={lernstand} />,
+  sim: ({ lernstand, geheZu }) => <Simulation lernstand={lernstand} geheZu={geheZu} />,
   unterricht: ({ lernstand }) => <Klausurvorbereitung lernstand={lernstand} />,
 };
 
@@ -146,7 +150,7 @@ function useTitelUndFokus(bereich: string, titel: string, ohneFokus: boolean) {
   useEffect(() => {
     const alt = vorher.current;
     vorher.current = { bereich, ohneFokus };
-    /* A67, SN1: `kurs`, `kurz` und `spickzettel` mit Ziel fokussieren den Abschnitt selbst.
+    /* A67, SN1, N2: `faelle`, `kurs`, `kurz` und `spickzettel` mit Ziel fokussieren den Abschnitt selbst.
        KE1: Fällt das Ziel weg („Alle Module“), verschwindet der gedrückte Knopf – dann auch auf die h1. */
     if (!ohneFokus && (alt.bereich !== bereich || alt.ohneFokus)) titelRef.current?.focus();
   }, [bereich, ohneFokus]);
@@ -212,7 +216,7 @@ function Hinweise({ lernstand }: { lernstand: ReturnType<typeof useLernstand> })
       {/* N33: nie waehrend einer Simulation oder Tagesserie dieses Tabs. */}
       <Updatehinweis lauf={lernstand.lauf} />
       {/* A130 F3: einmalig, wenn die Wanderung auf Fassung 4 etwas umgestellt hat. */}
-      <Umstellungshinweis saetze={lernstand.umgestellt} />
+      <Umstellungshinweis saetze={lernstand.umgestellt} lauf={lernstand.lauf} />
     </>
   );
 }

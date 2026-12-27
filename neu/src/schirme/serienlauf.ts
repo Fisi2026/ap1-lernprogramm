@@ -5,6 +5,7 @@ import { neuerVersuch } from "@/kern/instanz";
 import type { Lernstand } from "@/kern/stand";
 import { istGanz, istObjekt, istText, listeVon } from "@/kern/pruefe";
 import { baueTagesserie } from "@/kern/tagesserie";
+import type { Sicherheitswahl } from "@/kern/uebenablauf";
 
 export interface SerienLauf {
   gebiet: string;
@@ -15,6 +16,8 @@ export interface SerienLauf {
   beantwortet: boolean;
   /** Die Eingabe an `pos` – nach einem Bereichswechsel steht sie wieder da (CR3). */
   antwort?: unknown;
+  /** U4: „Sicher“ oder „Geraten“ an `pos`. */
+  wahl?: Sicherheitswahl;
   /** Geprueft, die Selbsteinschaetzung kann noch fehlen. */
   geprueft?: boolean;
   /** Die Nummer der Ziehung fuer alle Karten der Serie (`neuerVersuch`). */
@@ -43,6 +46,7 @@ function liesSerie(): SerienLauf | null {
     return {
       gebiet: r.gebiet, ids, pos: r.pos, richtig: r.richtig, versuch: r.versuch, fertig: false,
       beantwortet: r.beantwortet === true, geprueft: r.geprueft === true, antwort: r.antwort,
+      wahl: r.wahl === "sicher" || r.wahl === "geraten" ? r.wahl : "",
     };
   } catch { return null; }
 }

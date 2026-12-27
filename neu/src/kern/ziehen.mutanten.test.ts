@@ -2,14 +2,15 @@
    A135 (14.12.2026): TESTS GEGEN UEBERLEBENDE STRYKER-MUTANTEN IN `ziehen.ts`
    Grundlage: Mutationslauf 13.12.2026 (184e9c1), 42 offene Mutanten.
    1. Die Platz-Tabellen (`GEN_PLAETZE`, `FEHLER_PLAETZE`, `PRUEF_PLAETZE`) entstehen beim Laden des Moduls
-      (statische Mutanten) – der Plan-Test laedt darum FRISCH (`vi.resetModules`, wie bei generatoren.ts).
+      (statische Mutanten); der Plan-Test prueft sie wie jeder Leser. ⛔ N9 (26.12.2026): nicht mehr IM Test frisch laden –
+      das zog `verbuchen.ts` und `auswahl.ts` mit, und Stryker zaehlte deren Modulkonstanten als „ueberlebt“ (A166).
    2. Die Sperre der letzten zehn, Faelligkeit auf die Millisekunde, Gegenstuecke, Zug und Buchfuehrung.
    Aequivalent (nicht abgedeckt): `?? []` an `gez`/`nachPunkt` (ein Fremdwert passt nie bzw. faellt an der
    Naehe raus), die Rand-Filter in `besteNaehe` und dessen `?.` (Naehe ist nur "kern"|"rand", nachPunkt liefert
    nur Fragen mit Punkt), `id !== null &&` (faelligeAusDeck liefert nur Karten mit Kandidat).
    ============================================================================ */
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { deckKandidat, faelligeAusDeck, faelligeNachpruefungen, nachDemZiehen, ziehe, type Ziehkontext } from "./ziehen";
+import { deckKandidat, faelligeAusDeck, faelligeNachpruefungen, nachDemZiehen, platzImZyklus, ziehe, ZYKLUS, type Ziehkontext } from "./ziehen";
 import { leererStand, type Lernstand } from "./stand";
 import type { Frage } from "@/daten/typen";
 
@@ -50,9 +51,7 @@ const FEHLER: Record<number, number[]> = {
 };
 
 describe("platzImZyklus – die Plaetze liegen fest", () => {
-  it.each([0, 3, 5])("Fehler-Deck-Quote %i: jede der 60 Positionen", async (quote) => {
-    vi.resetModules();
-    const { platzImZyklus, ZYKLUS } = await import("./ziehen");
+  it.each([0, 3, 5])("Fehler-Deck-Quote %i: jede der 60 Positionen", (quote) => {
     const soll = Array.from({ length: ZYKLUS }, (_, p) =>
       FEHLER[quote]!.includes(p) ? "fehler" : PRUEFUNG.includes(p) ? "pruefung" : GENERATOR.includes(p) ? "generator" : "regel");
     expect(Array.from({ length: ZYKLUS }, (_, p) => platzImZyklus(p, quote))).toEqual(soll);

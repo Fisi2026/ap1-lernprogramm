@@ -10,7 +10,7 @@
    ⛔ Importiert wird relativ mit Endung `.ts`, nie ueber `@/` (E49).
    ============================================================================ */
 import { CONFIG, LEVEL_MAX, LEVEL_MIN, TAG_MS } from "./tabellen/konfig.ts";
-import { GEBIETE, THEMA_GEBIET, THEMA_RELEVANZ } from "./tabellen/gebiete.ts";
+import { GEBIETE, THEMA_FRUEHER, THEMA_GEBIET, THEMA_RELEVANZ } from "./tabellen/gebiete.ts";
 import { wichtigkeitIn, type Teil, type Wichtigkeit } from "./wichtigkeit.ts";
 import { BEREITSCHAFT_AMPEL } from "./tabellen/noten.ts";
 import { pick, pickGewichtet, type Zufall } from "./zufall.ts";
@@ -168,15 +168,29 @@ export function themaKeyTeile(k: unknown): { modul: string | undefined; thema: s
   return { modul: teile[1], thema: teile.slice(2).join(":") };
 }
 type Statistik = Record<string, { richtig: number; gesamt: number } | null | undefined>;
+/** Der Zaehler eines Themas samt dem, was noch unter einem frueheren Namen steht (`THEMA_FRUEHER`); `null` ohne Eintrag. */
+export function themaZaehler(statistik: Statistik | null | undefined, modul: string, thema: string): { richtig: number; gesamt: number } | null {
+  const key = themaKey(modul, thema);
+  const namen = [key, ...Object.keys(THEMA_FRUEHER).filter((alt) => THEMA_FRUEHER[alt] === key)];
+  const alle = namen.map((k) => statistik?.["T:" + k.replace("|", ":")]).filter((e) => !!e);
+  if (alle.length < 2) return alle[0] ?? null;
+  return { richtig: alle.reduce((s, e) => s + e.richtig, 0), gesamt: alle.reduce((s, e) => s + e.gesamt, 0) };
+}
 /** Die geuebten Themen der Statistik mit ihrem Gebiet. Draussen bleiben M09 („Klausurvorbereitung" zaehlt NIE in die
     AP1-Bereitschaft, Nutzer-Entscheid 2026-07-20) und Themen ohne Soll-Gebiet (der Waechter faengt das im Pool ab). */
 function geuebteThemen(statistik: Statistik | null | undefined): Array<{ modul: string; thema: string; gebiet: string; richtig: number; gesamt: number }> {
-  return Object.entries(statistik ?? {}).flatMap(([k, e]) => {
+  const themen = new Set(Object.entries(statistik ?? {}).flatMap(([k, e]) => {
     if (!k.startsWith("T:") || !e || !e.gesamt) return [];
     const { modul, thema } = themaKeyTeile(k);
-    const gebiet = THEMA_GEBIET[themaKey(modul, thema)];
-    if (modul === "M09" || !gebiet) return [];
-    return [{ modul: String(modul), thema, gebiet, richtig: e.richtig, gesamt: e.gesamt }];
+    const key = themaKey(modul, thema);
+    return [THEMA_FRUEHER[key] ?? key];
+  }));
+  return [...themen].flatMap((key) => {
+    const gebiet = THEMA_GEBIET[key];
+    const i = key.indexOf("|"), modul = key.slice(0, i), thema = key.slice(i + 1);
+    const e = themaZaehler(statistik, modul, thema);
+    if (modul === "M09" || !gebiet || !e) return [];
+    return [{ modul, thema, gebiet, richtig: e.richtig, gesamt: e.gesamt }];
   });
 }
 /* FB-R3 (2026-07-23): Fragen je Gebiet aus den T:modul:thema-Einträgen ableiten (roh, ungewichtet).
