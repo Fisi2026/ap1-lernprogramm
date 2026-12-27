@@ -83,3 +83,33 @@ Missbrauch neu bewertet (kein Klick vor dem Senden: Was passiert bei erkennbaren
 und die Sicherheits-Kopfzeilen einen Code hinter `#` zulassen. Was an den Entscheiden rechtlich heikel ist, offen und in einfachen Worten nennen, nicht umdeuten.
 Ein Subagent prüft mit Schwerpunkt Datenschutz und Missbrauch, Funde einarbeiten.
 **Ergebnis:** `P5.md`, höchstens 250 Zeilen, ersetzt `P3.md` als Bauplan; oben „Was sich gegenüber P3 ändert“ (höchstens 15 Zeilen) und nur noch wirklich offene Fragen.
+
+## P6 (A175): Entscheidvorlage aus `docs/befunde/folge_2026-12/offen.md`
+Die Liste ist für den Nutzer zu lang und zu technisch. Er entscheidet bis 10.01.2027.
+- Nur Punkte unter „Von der Leitung geprüft, 26.12.2026“ und danach; alles darüber ist erledigt. Jeden Punkt am heutigen Stand von main messen (Pool, Code, BUILD_LOG 440 bis 448):
+  schon erledigt, noch offen oder überholt? Fundstelle nennen. Punkte mit Empfehlung „so lassen“ und ohne Folge für den Lerner nur sammeln, nicht als Frage stellen.
+- Der Rest wird zu höchstens 12 Fragen, die wichtigsten für die Prüfung am 24.02.2027 zuerst. Je Frage: ein Satz in Alltagssprache ohne Kürzel, ein Beispiel aus der App,
+  Empfehlung mit Grund, Preis der anderen Wahl, betroffene Dateien, Aufwand (klein, mittel, groß). Fachliches (Gesetz, Norm) ohne gelesenen Wortlaut heißt „ungelesen“.
+- Ein Subagent prüft: Ist eine Empfehlung fachlich falsch, fehlt ein Punkt aus der Liste?
+**Ergebnis:** `P6.md`, höchstens 200 Zeilen: Fragen; dann Tabelle „erledigt oder überholt“ mit Beleg; dann „so lassen, gesammelt zu bestätigen“. Kein Patch.
+
+## P7 (A170): Nachtläufe des Mutationstests lesen
+Lies A170 in `aufgaben.json`, BUILD_LOG 440 bis 448, `.github/workflows/mutation.yml`, `tools/stryker_wert*`, Issue 157. Läufe mit `gh run list --workflow mutation.yml` ansehen;
+Protokolle und Artefakte nur lesen (nach `/tmp`). **Kein Lauf wird gestartet, wiederholt oder abgebrochen; Stryker nie selbst ausführen; Issue 157 nicht ändern.** Antwortet GitHub mit 403, `klemmt` mit der Meldung.
+- Läufe vom 26. und 27.12.2026 vergleichen: Commit, Dauer, Ausgang, Mutationswert je Lauf und je Teil. Warum ist der Lauf vom 27.12. (geplant) gescheitert: Wert, Zeitgrenze, Technik?
+- Die 15 Dateien mit den meisten Überlebenden: Datei, Überlebende, ohne Abdeckung, Anteil am Abstand zur Schwelle 91. Je Datei zwei bis drei typische Überlebende im Wortlaut und: echte Testlücke oder gleichwertiger Mutant?
+**Ergebnis:** `P7.md`, höchstens 120 Zeilen, oben in drei Sätzen: Wo stehen wir, warum, was reicht für 91. Dazu `P7_ueberlebende.txt` (Datei, Zeile, Mutant), höchstens 200 KB.
+
+## P8: Tests gegen die Überlebenden, fertiger Patch
+Erst nach P7; steht P7 auf `klemmt`, hier ebenfalls `klemmt`. Grundlage sind `P7.md` und `P7_ueberlebende.txt`.
+- Nur echte Testlücken mit Wirkung für den Lerner (Bewertung, Punkte, Lernstand, Termine) schließen, das Wichtigste zuerst; Ziel: rechnerisch mindestens 91,5 %.
+- Nur Testdateien ändern, nie Programmcode, nie eine Schwelle, Ausnahme oder Prüfregel. Kein Test, der nur den heutigen Code nachspricht: Jeder prüft ein Verhalten, das man in einem Satz erklären kann.
+- In einem getrennten Arbeitsbaum von `origin/main` außerhalb des Repos arbeiten. Jeden neuen Test einmal rot zeigen (die Zeile im Programm von Hand wie der Mutant ändern, danach zurücknehmen), dann grün: `npx vitest run <datei>` in `neu/`.
+- Fällt ein echter Fehler im Programm auf: nicht beheben, in `P8.md` beschreiben.
+**Ergebnis:** `P8.patch` (`git apply --check` gegen main) und `P8.md`, höchstens 100 Zeilen: je Test Verhalten, getroffene Mutanten, Beleg rot und grün; dazu der gerechnete neue Wert.
+
+## P9 (A152): Welche Mutanten tötet nur ein Gleichheitstest?
+Lies A152 in `aufgaben.json` und `docs/plaene/PLAN_REFERENZ_ABLOESEN.md`. Nimm das Artefakt `mutation-json` eines vollständigen Laufs **nach** BUILD_LOG 440 (Commit prüfen); gibt es keins, `klemmt`. Nur lesen, keinen Lauf starten.
+- Zuerst zeigen, dass die Testnummern stimmen: an fünf Mutanten von Hand prüfen, dass der genannte Test die Datei wirklich ausführt.
+- Je Mutant `killedBy` auswerten: Wie viele tötet nur ein Gleichheitstest (Vergleich mit der alten Referenz), je Datei und in welchem Verhalten? Skript mit ablegen. Bricht der Lauf beim ersten Treffer ab, nennt `killedBy` nur einen Test; das prüfen und die Grenze nennen.
+**Ergebnis:** `P9.md`, höchstens 120 Zeilen, mit den Wegen für Stufe 2 aus dem Plan, je Preis und gemessener Empfehlung, und der Frage an den Nutzer in Alltagssprache. Dazu `P9_messen.py`.
