@@ -22,7 +22,7 @@ Rückgabewert 1 = Meldung lesen, beheben, noch einmal.
 - Das Repo ist öffentlich: keine Namen, Adressen, Rechnerpfade. Eine ausnutzbare Lücke nie hier beschreiben, nur „1 Fund, Einzelheiten in der Sitzung“.
 - Keine Aussage ohne Messung (Befehl oder Datei nennen). Ungemessenes heißt „angenommen“. Deutsch, kurz.
 - Höchstens zwei Subagenten je Paket, `model: "sonnet"`.
-- Braucht ein Paket Tests (P8, P13, P18): getrennter Arbeitsbaum von `origin/main` außerhalb des Repos, dort `npm ci` in Wurzel, `neu/` und `.tooling/`, nur nach den vorhandenen
+- Braucht ein Paket Tests (P8, P13, P22): getrennter Arbeitsbaum von `origin/main` außerhalb des Repos, dort `npm ci` in Wurzel, `neu/` und `.tooling/`, nur nach den vorhandenen
   Lockfiles; nichts anderes installieren, kein Lockfile ändern. Scheitert das: Patch trotzdem schreiben, „nicht getestet“ mit der Meldung dazu.
 - Fehlt eine Kennung in der Historie (flacher Klon): `git fetch --unshallow origin`, geht das nicht, `git fetch origin <Kennung>`.
 
@@ -193,3 +193,39 @@ Erste Zeile und `stand.txt`: „KEIN FUND“ oder „n Funde, davon m bestätigt
 - Bekannt: `v2/`, CHANGELOG, `EINSTIEG.md` und die Versionsnummer zieht erst das Release nach; was `check.sh` dazu meldet, als „erwartet“ führen, aber einzeln nennen. `lernplan.test.ts` „hoechstens 1 %“ dauert allein rund 30 s:
   Dauer messen. Kein Zeitlimit und keine Prüfregel ändern. Rot auch ohne den Patch? Dann auf f91dbd77 ohne Patch gegenmessen.
 **Ergebnis:** `P18.md`, höchstens 80 Zeilen: Tabelle Prüfung, Ausgang, Zahlen, Dauer; je rotem Punkt die Meldung und ob sie vom Patch kommt. Der volle `check.sh` am PC bleibt trotzdem Pflicht der Leitung.
+
+## P19, P20, P21: drei neue Prüfrunden für den Stand v2.16.3 (je Paket eine Runde)
+Nutzer-Auftrag vom 28.12.2026 abends: gmail prüft weiter, solange der PC aus ist. P17 und P18 sind überholt. Der neue Stand ist `P19_stand.patch` auf f91dbd77.
+Er wird hier **nur geprüft, nie geändert**. Ob eine Runde als „ohne Fund“ zählt, entscheidet die Leitung web.de.
+1. `bash $D/P19_stand.sh` legt den Prüfstand in `_to_delete/s2163b` an (nicht im Git). Letzte Zeile muss „STAND FERTIG“ heißen. Diffs: `_to_delete/s2163b/_to_delete/diffs/`.
+2. **Genau zwei frische Agenten vom Typ `pruefer`** (Projekt-Agent, Opus; geht der Grenze „sonnet“ oben vor), gleichzeitig, mit den Aufträgen A und B unten im Wortlaut
+   (nicht mit denen von P15). `<S>` = voller Pfad zu `_to_delete/s2163b`. Nichts dazuschreiben: keine Vermutung, keine Ergebnisse früherer Runden. `P15.md` bis `P21.md` vorher nicht lesen.
+3. Jeden Fund **und jeden Hinweis** selbst am Code oder an der Frage nachsehen, wenn möglich mit einer Probe (vitest oder `node tools/plugin/limits_probe.mjs` im Prüfstand). Nichts beheben.
+4. Auch wenn P19 etwas findet, laufen P20 und P21 auf demselben Stand weiter: Sie sollen möglichst alle Funde auf einmal zeigen.
+**Ergebnis:** `P19.md`, `P20.md`, `P21.md`, je höchstens 100 Zeilen: beide Agentenberichte ungekürzt; dann Tabelle Fund, nachgesehen (stimmt, stimmt nicht, unklar), Beleg, Vorschlag.
+Erste Zeile und `stand.txt`: „KEIN FUND“ oder „n Funde, davon m bestätigt“; auch alte leichte Lücken zählen als Fund. Ist ein Agent abgebrochen oder unvollständig: `klemmt`, nie „KEIN FUND“.
+
+**Auftrag A (Code und Plugin):**
+> Prüfe zwei noch nicht committete Diffs einer Lern-App (Prüfung AP1). Arbeitsordner (nur hier lesen): `<S>`. Diffs: `<S>/_to_delete/diffs/plugin.diff` (Hook limits.ts samt Probe limits_probe.mjs, Skill, Regeln, Doku)
+> und `<S>/_to_delete/diffs/code.diff` (Bewertung in neu/src/kern, Tests). Der Arbeitsordner enthält bereits den neuen Stand.
+> Ziel: echte Fehler finden. Spiele ganze Abläufe durch limits.ts durch (erster Prompt, Werkzeugaufrufe, Neustart mit gespeichertem Zustand, Limit-Reset, abgelaufenes Limit-Fenster, Kompaktierung, Chat wird vom fremden zum Projekt-Chat,
+> fehlende Messwerte) und suche verlorene, doppelte oder falsche Meldungen. Prüfe, ob gekürzte Skill- oder Regeltexte eine gültige Regel verloren haben oder ins Leere verweisen. Dann der Bewertungscode: Zählt eine richtige, plausible Eingabe
+> zu einer vorhandenen Frage in pool/ jetzt falsch, oder umgekehrt? Gehe dafür die Fragetypen kalkulation, rechenassistent, rechenweg, konsole, lueckentext und die Netzplan- und Gantt-Felder im Pool durch.
+> Gewollt, KEIN Fund: „mb“ klein geschrieben = Megabyte; „mbps“ klein = Megabit je Sekunde; Zählwörter wie „254 Hosts“ zählen; Werk- und Kalendertage zählen nicht als Tage; „800 Mbit“ im Mbit/s-Schritt zählt; Lösungsfelder ohne genannte
+> Einheit nehmen weiter jede bekannte Einheit; `grep -ie error` und `grep <datei> -e ERROR` bleiben, wie sie sind; falsche Groß-/Kleinschreibung in Pfaden und Dateinamen zählt weiter (Nutzer-Entscheid); Plugin 1.3.40 ist nur vorbereitet, nicht veröffentlicht. Kein Stil, keine Wünsche, keine Randfälle ohne plausible Eingabe.
+> Jede Vermutung zu Ende prüfen (Code Zeile für Zeile, Poolfrage nachschlagen), bevor du sie meldest. „KEIN FUND“ ist ein gutes und erlaubtes Ergebnis. Nur lesen; keine Dateien schreiben, kein git, keine weiteren Agenten.
+> Ausgabe: höchstens 25 Zeilen, Deutsch. Je Fund: Schwere (schwer, mittel, leicht), Datei:Zeile, konkrete Eingabe oder Abfolge, Ist, Soll, neu durch den Diff oder Altlücke. Sonst „KEIN FUND“ und in drei Zeilen, was du geprüft hast.
+
+**Auftrag B (Fragen und Texte):**
+> Prüfe einen noch nicht committeten Diff einer Lern-App (Prüfung AP1, Fachinformatiker Systemintegration). Arbeitsordner (nur hier lesen): `<S>`. Diff: `<S>/_to_delete/diffs/pool.diff` (Fragen in pool/, Kursdateien 04 und 08,
+> BUILD_LOG Eintrag 449, CLAUDE.md, aufgaben.json; neu/src/kern/tabellen/kurs.ts wird aus den Kursdateien erzeugt und steht nicht im Diff), dazu `<S>/_to_delete/diffs/changelog.txt` (Text für die Lerner). Der Arbeitsordner enthält bereits den neuen Stand.
+> Ziel: echte Fehler finden. Löse jede geänderte Frage (M01-007, M01-487, M04-210, -227, -807, -808, -809, -985, M08-113, -609) zuerst selbst, ohne auf die Lösung zu schauen, und vergleiche dann: Stimmen Lösung, akzeptierte Antworten, Erklärung
+> und Kurszeile fachlich und miteinander? Welche andere richtige Antwort eines Azubis würde nicht zählen, welche falsche würde zählen (Bewertungscode: neu/src/kern/bewertung.ts, befehl.ts)? Danach jeden Satz im CHANGELOG-Text und im
+> BUILD_LOG-Eintrag 449 gegen Code, Pool, tools/plugin/ und aufgaben.json halten. Regeln für Fragen: regeln/pool.md.
+> Gewollt, KEIN Fund: Nutzer-Entscheide, die im BUILD_LOG 449 stehen; das Release v2.16.3 und Plugin 1.3.40 sind noch nicht veröffentlicht, der Eintrag 449 wird dann ergänzt. Kein Stil, keine Wünsche.
+> Jede Vermutung zu Ende prüfen, bevor du sie meldest. „KEIN FUND“ ist ein gutes und erlaubtes Ergebnis. Nur lesen; keine Dateien schreiben, kein git, keine weiteren Agenten.
+> Ausgabe: höchstens 25 Zeilen, Deutsch. Je Fund: Schwere (schwer, mittel, leicht), Datei:Zeile oder Frage-ID, was falsch ist, welcher Fall es zeigt, Vorschlag. Sonst „KEIN FUND“ und in drei Zeilen, was du geprüft hast.
+
+## P22: der neue Stand, alle Tests
+Wie P18, aber mit `bash $D/P19_stand.sh` und dem Prüfstand `_to_delete/s2163b`. **Ergebnis:** `P22.md`, höchstens 80 Zeilen, gleiche Tabelle wie bei P18.
+Kern-Tests vom PC zum Vergleich: 4107 von 4108 grün, rot nur `lernplan.test.ts` „hoechstens 1 %“ (Zeitlimit 40 s im Gesamtlauf, allein 25,7 s grün); übrige Tests 1964 grün, 2 übersprungen.
