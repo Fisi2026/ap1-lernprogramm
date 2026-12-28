@@ -8,7 +8,7 @@ P4	fertig	a8a8c960	2026-12-28T00:31:58+00:00	P4.patch + P4.md (7 Dateien, nach P
 P5	fertig	90f9499c	2026-12-28T00:39:22+00:00	P5.md ersetzt P3 als Bauplan (5 offene Fragen, 10 Aenderungen gegenueber P3). Code hinter # gemessen: Service Worker, App-Start, CSP lassen ihn zu, 0 von 138 Anfragen enthalten ihn; iPhone ungemessen. Erkennung persoenlicher Angaben: 9 von 153 Fehlalarme, blosse Namen nicht erkennbar. Pruefung: 15 Funde eingearbeitet. Rechtsquellen im Wortlaut ungelesen
 P6	fertig	c33796dd	2026-12-28T01:34:48+00:00	P6.md (120 Zeilen) + P6_messen.cjs: 8 Fragen (6 klein, 2 mittel), 14 Punkte erledigt oder ueberholt, 23 so lassen (gesammelt zu bestaetigen), M06-119 wartet auf Messung. Gemessen: M04-206 nimmt verkehrte Kardinalitaet als richtig. Gegenpruefung: Funde eingearbeitet, keine Empfehlung fachlich falsch. Gesetze und Normen ungelesen, Nachlese-Liste fuer die Leitung
 P7	fertig	ee8413cc	2026-12-28T02:34:40+00:00	P7.md + P7_ueberlebende.txt (1455): rote Naechte 26. und 27.12. je 90,09 % auf v2.15.0, Grund Wert, nicht Zeit oder Technik; 93,50 % auf 4a40ee4a (Schwelle 91, 1328 ueberlebt + 127 ohne Abdeckung). main f91dbd77 noch ungemessen. 15 Dateien tragen 735 Ueberlebende; 18 Tabellenzeilen als echte Luecke gezeigt, kein Programmfehler. Artefakte aus der Cloud gesperrt (Netzfilter), Grundlage Job-Protokolle; killedBy fehlt, P9 braucht mutation-json
-P8	laeuft	eb50f621	2026-12-28T03:30:24+00:00	-
+P8	laeuft	eb50f621	2026-12-28T03:42:11+00:00	-
 P13	offen	-	-	-
 P9	offen	-	-	-
 P10	offen	-	-	-
