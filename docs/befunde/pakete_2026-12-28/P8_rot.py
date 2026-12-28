@@ -1,4 +1,4 @@
-"""je Mutant: Zeile aendern, Testdatei laufen lassen, zuruecknehmen."""
+"""P8: je Mutant Programmzeile aendern, Testdatei laufen lassen, zuruecknehmen. In neu/ starten, P8.patch angewandt."""
 import subprocess,re,sys
 K='src/kern/'
 M=[ # datei, alt, neu, vorkommen(0-basiert), test
@@ -59,6 +59,8 @@ M=[ # datei, alt, neu, vorkommen(0-basiert), test
 ('neutypen/zahlfeld.ts',r'(\d[\d.]*(?:,\d+)?)\s*T\s?',r'(\d[\D.]*(?:,\d+)?)\s*T\s?','neutypen/zahlfeld.mutanten3'),
 ('neutypen/zahlfeld.ts',r'(\d[\d.]*(?:,\d+)?)\s*T\s?',r'(\d[\d.]*(?:,\d+)?)\sT\s?','neutypen/zahlfeld.mutanten3'),
 ('neutypen/zahlfeld.ts',r'(\d[\d.]*(?:,\d+)?)\s*T\s?',r'(\d[^\d.]*(?:,\d+)?)\s*T\s?','neutypen/zahlfeld.mutanten3'),
+('neutypen/zahlfeld.ts','g.some((e) => e.length > 3 && istDreher','g.some((e) => false && istDreher','neutypen/zahlfeld.mutanten3'),   # Gegenprobe, nicht aus der Liste
+('neutypen/rechenweg.ts','|| !nah(wert, soll, s.tol)) return null;','|| false) return null;','neutypen/rechenweg.mutanten3'),   # Gegenprobe, nicht aus der Liste
 ]
 rot=0
 M=[m for m in M if 'puffer.length' not in m[1]]
