@@ -1,0 +1,105 @@
+diff --git a/neu/src/kern/m04206.test.ts b/neu/src/kern/m04206.test.ts
+new file mode 100644
+index 00000000..e7570c47
+--- /dev/null
++++ b/neu/src/kern/m04206.test.ts
+@@ -0,0 +1,32 @@
++/* M04-206 (Mini-ER-Modell): Die Frage verlangt Kardinalität UND Begründung. Ohne die Aussage „ein Gerät gehört nur einem“
++   schlägt die App nicht mehr „richtig“ vor. Erkannt werden Wörter, nicht der Sinn: „ein Mitarbeiter nur einem Gerät“ rutscht weiter durch. */
++import { describe, expect, it } from "vitest";
++import { FRAGEN } from "@/daten/laden";
++import { einschaetzen } from "./freitext.ts";
++
++const frage = FRAGEN.find((f) => f.id === "M04-206")!;
++const stufe = (kardinalitaet: string): string =>
++  einschaetzen(`Mitarbeiter (Name, Abteilung), Gerät (Seriennummer, Modell), ${kardinalitaet}`, frage).stufe;
++
++describe("M04-206: Begründung der Kardinalität", () => {
++  it.each([
++    "1:n, ein Mitarbeiter hat mehrere Geräte, ein Gerät nur einen Mitarbeiter",
++    "1:n, weil jedes Gerät genau einem Mitarbeiter gehört",
++    "1:n, weil ein Mitarbeiter viele Geräte haben kann, aber jedes Gerät nur zu einer Person gehört",
++    "1:n. Ein Mitarbeiter nutzt viele Geräte, umgekehrt gehört das Gerät einem Mitarbeiter",
++    "1:n, ein Gerät hat einen Besitzer, ein Mitarbeiter hat mehrere Geräte",
++    "n:1, viele Geräte gehören zu einem Mitarbeiter",
++  ])("begründet: „%s“ ist richtig", (a) => { expect(stufe(a)).toBe("richtig"); });
++  it.each([
++    "1:n",
++    "1:n, dazu ein Fremdschlüssel",
++    "1:n, ein Gerät hat mehrere Mitarbeiter",
++    "1:n, weil ein Mitarbeiter nur ein Gerät hat und ein Gerät mehrere Mitarbeiter",
++    "n:1, ein Mitarbeiter hat genau ein Gerät",
++    "1:n, mehrere Mitarbeiter teilen sich ein Gerät",
++  ])("ohne oder mit verkehrter Begründung: „%s“ ist teilweise", (a) => { expect(stufe(a)).toBe("teilweise"); });
++  it("die Musterlösung bleibt richtig, der abgeschriebene Fragetext nicht", () => {
++    expect(einschaetzen(frage.musterloesung, frage).stufe).toBe("richtig");
++    expect(einschaetzen(frage.frage, frage).stufe).not.toBe("richtig");
++  });
++});
+diff --git a/pool/pool_m04.json b/pool/pool_m04.json
+index 743e4f1c..877a391f 100644
+--- a/pool/pool_m04.json
++++ b/pool/pool_m04.json
+@@ -6149,13 +6149,60 @@
+           "1 zu viele",
+           "n:1",
+           "n zu 1"
++        ],
++        [
++          "einem Mitarbeiter",
++          "einen Mitarbeiter",
++          "einem Nutzer",
++          "einen Nutzer",
++          "einem Besitzer",
++          "einen Besitzer",
++          "einem Benutzer",
++          "einen Benutzer",
++          "zu einer Person",
++          "nur ein Mitarbeiter",
++          "nur eine Person",
++          "nur einem",
++          "nur einen",
++          "nur einer",
++          "nur 1",
++          "nur von einem",
++          "nur von einer",
++          "nur zu einem",
++          "nur zu einer",
++          "nur jeweils einem",
++          "genau einem",
++          "genau einen",
++          "genau einer",
++          "einem einzigen",
++          "einen einzigen",
++          "einer einzigen",
++          "lediglich einem",
++          "lediglich einer",
++          "ausschließlich einem",
++          "ausschließlich von einem",
++          "höchstens einem",
++          "höchstens einen",
++          "maximal einem",
++          "maximal einen",
++          "immer einem",
++          "immer einer",
++          "fest einem",
++          "fest einer",
++          "jeweils einem",
++          "gehört einem",
++          "gehört einer",
++          "Gerät einem",
++          "nicht mehreren",
++          "nicht zwei",
++          "nicht geteilt",
++          "keine Mehrfachnutzung"
+         ]
+       ],
+       "kuer": [
+         "Fremdschluessel",
+         "Beziehung",
+-        "Primaerschluessel",
+-        "Mitarbeiter"
++        "Primaerschluessel"
+       ]
+     },
+     "wissenspunkt": {
