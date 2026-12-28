@@ -1,0 +1,6 @@
+- Einheiten: „GByte“ und „Gigabyte“ zählen wie „GB“, „GiByte“ wie „GiB“. Nennt eine Tabellenzeile oder -spalte ihre Einheit, zählt eine Zahl mit falscher Einheit nicht mehr, zum Beispiel MB in einer Mbit-Zeile.
+- Netzplan, Gantt und Rechenwege: „5 Arbeitstage“ zählt jetzt wie „5 Tage“.
+- M04-985 (Linux-Befehle): Beim Suchwort von grep zählt die Groß- und Kleinschreibung. Weitere richtige Schreibweisen zählen.
+- M04-809 (Suche im Array): Mehr richtige Bedingungen zählen.
+- Genauere Erklärungen in M04-210, M04-227, M04-807, M04-808, M08-113 und M08-609; in M01-007 heißt die Schadensstufe 4 jetzt „hoch“.
+- Kurs: Modul 4 erklärt die Groß- und Kleinschreibung bei grep, Modul 8 die Freistellung vor der Prüfung für Auszubildende unter 18.
