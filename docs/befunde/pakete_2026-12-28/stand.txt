@@ -6,7 +6,7 @@ P12	fertig	d10ec4a4	2026-12-27T22:33:41+00:00	P12.md: 77 neue Eintraege = 101 Au
 P14	fertig	08265336	2026-12-27T23:33:21+00:00	P14.md: 402 Aufgaben mit geaenderter Loesung, 150 blind geloest, 150 von 150 gleich der Loesung, keine Erklaerung falsch. 1 sicherer Fund in der Bewertung: M04-985 nimmt grep error fuer ERROR (Gross/Klein zaehlt nicht); 4 kleine Hinweise (M04-210, M04-227, M03-607, M07-052). Rest 252 gelistet, davon 145 Punktelisten ungeprueft. Gesetze und Normen ungelesen
 P4	fertig	a8a8c960	2026-12-28T00:31:58+00:00	P4.patch + P4.md (7 Dateien, nach P1 anwendbar): SKILL.md -2440 B, git.md +1201 B; Regelkern OK; Gegenpruefung rund 90 Teilregeln, kein Verlust, 3 Funde berichtigt. check.sh doku nicht gruen: 1 Problem (Paket fehlt, auf main ohne Patch gleich). Offen: 2 Vorschlaege der Leitung bestaetigen
 P5	fertig	90f9499c	2026-12-28T00:39:22+00:00	P5.md ersetzt P3 als Bauplan (5 offene Fragen, 10 Aenderungen gegenueber P3). Code hinter # gemessen: Service Worker, App-Start, CSP lassen ihn zu, 0 von 138 Anfragen enthalten ihn; iPhone ungemessen. Erkennung persoenlicher Angaben: 9 von 153 Fehlalarme, blosse Namen nicht erkennbar. Pruefung: 15 Funde eingearbeitet. Rechtsquellen im Wortlaut ungelesen
-P6	offen	-	-	-
+P6	laeuft	c33796dd	2026-12-28T01:27:30+00:00	-
 P7	offen	-	-	-
 P8	offen	-	-	-
 P13	offen	-	-	-
