@@ -4,7 +4,7 @@ P2	fertig	80e15151	2026-12-27T19:32:44+00:00	P2.md + P2_entwuerfe.md + P2_messen
 P3	fertig	b82de886	2026-12-27T19:37:58+00:00	P3.md (220 Zeilen, 9 offene Fragen oben): Stufe 1 nur auf dem Geraet, dann Halt; Stufe 2 mit Server nur Frage, Text, Monat, Loeschen nach hoechstens rund 92 Tagen. Pruefung: 12 Funde eingearbeitet, SQL in SQLite erprobt, nicht in D1. Rechtsquellen im Wortlaut ungelesen
 P12	fertig	d10ec4a4	2026-12-27T22:33:41+00:00	P12.md: 77 neue Eintraege = 101 Aufgaben (114 zaehlte 37 innere Kennungen mit), 101 von 101 gleich der Loesung, keine Erklaerung falsch. 1 sicherer Fund: M02-902 erkennt eine richtige Freitext-Antwort nicht (Vorschlag gemessen); 5 kleine Hinweise (M04-807, -808, -809, -236, -142). Gesetze und Normen ungelesen
 P14	fertig	08265336	2026-12-27T23:33:21+00:00	P14.md: 402 Aufgaben mit geaenderter Loesung, 150 blind geloest, 150 von 150 gleich der Loesung, keine Erklaerung falsch. 1 sicherer Fund in der Bewertung: M04-985 nimmt grep error fuer ERROR (Gross/Klein zaehlt nicht); 4 kleine Hinweise (M04-210, M04-227, M03-607, M07-052). Rest 252 gelistet, davon 145 Punktelisten ungeprueft. Gesetze und Normen ungelesen
-P4	laeuft	a8a8c960	2026-12-28T00:29:34+00:00	-
+P4	fertig	a8a8c960	2026-12-28T00:31:58+00:00	P4.patch + P4.md (7 Dateien, nach P1 anwendbar): SKILL.md -2440 B, git.md +1201 B; Regelkern OK; Gegenpruefung rund 90 Teilregeln, kein Verlust, 3 Funde berichtigt. check.sh doku nicht gruen: 1 Problem (Paket fehlt, auf main ohne Patch gleich). Offen: 2 Vorschlaege der Leitung bestaetigen
 P5	offen	-	-	-
 P6	offen	-	-	-
 P7	offen	-	-	-

@@ -94,7 +94,7 @@ index 2305dc5b..0d791d17 100644
  ### 14.12.2026 – Meldungen an die Leitung höchstens 2 Zeilen, Inhalt als Datei (A133, BUILD_LOG 415)
  **Anker:** B-git-25
 diff --git a/regeln/git.md b/regeln/git.md
-index 5e2a2b96..f2918fd7 100644
+index 5e2a2b96..b638b710 100644
 --- a/regeln/git.md
 +++ b/regeln/git.md
 @@ -1,6 +1,7 @@
@@ -138,8 +138,8 @@ index 5e2a2b96..f2918fd7 100644
 -  Schwelle 60 %, „keine Aussage ohne Messung“, kein voller `check.sh`, kein Bump, Meldungen ≤ 2 Zeilen, bei Subagenten
 -  `tools/plugin/fisi/skills/fisi-lernapp/agenten.md`, „Parallel arbeiten = Standard“. (Beleg: B-git-10, B-git-11, B-git-23)
 +  Dateien, Ziel, „fertig“ = …, nur eigener Zweig und die Regeln selbst: Shell-Satz (eigenes Bash, nie die Training Shell – V7), Commit-Weg (kein eigener Commit
-+  bzw. nur `gitc.sh`, dann `git config` nach Abschnitt 7), gemeinsame Dateien tabu, Orchestrator-Regel + Orchestrator-ID (`local_…`), Schwelle 60 % (Notiz + Meldung), „keine Aussage ohne Messung“,
-+  kein voller `check.sh`, kein Bump, Meldungen ≤ 2 Zeilen, bei Subagenten `tools/plugin/fisi/skills/fisi-lernapp/agenten.md` – und jede weitere Regel, die der
++  bzw. nur `gitc.sh`, dann `git config` nach Abschnitt 7), gemeinsame Dateien tabu, Orchestrator-Regel + Orchestrator-ID (`local_…`), Pfad des gemeinsamen Notizordners, Schwelle 60 % (Notiz + Meldung), „keine Aussage ohne Messung“,
++  kein voller `check.sh`, kein Bump (melden: „bereit für Release“; Ausnahme Abschnitt 5), Meldungen ≤ 2 Zeilen, bei Subagenten `tools/plugin/fisi/skills/fisi-lernapp/agenten.md` – und jede weitere Regel, die der
 +  Teil braucht. Jeder Brief an eine Folgesitzung trägt dazu „Parallel arbeiten = Standard“ und „Orchestrator“. (Beleg: B-git-10, B-git-11, B-git-23)
  - Unter-Sitzungen fahren keinen vollen `check.sh`: Einzelprüfung (`bash tools/suite.sh <name>`, `npx vitest run <pfade> --reporter=dot`, bei `neu/` tsc +
    `npx vite build` + `git add -A v2`); Stand als Zweig mit Dateiliste oder `git format-patch` unter `_to_delete/helfer/`. Ausnahme: der Auftrag IST die
