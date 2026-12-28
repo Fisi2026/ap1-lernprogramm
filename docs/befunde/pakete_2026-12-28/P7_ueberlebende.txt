@@ -1,0 +1,1555 @@
+# Überlebende Mutanten des Laufs 52020908800 (Stand 4a40ee4a, 26.12.2026), 1328 überlebt + 127 ohne Abdeckung = 1455
+# Spalten: Datei | Zeile:Spalte | S = überlebt, N = ohne Abdeckung | Mutant als ⟦alt→neu⟧ mit etwas Umgebung (leer = gelöscht). Zeilen gelten für 4a40ee4a.
+## src/kern/abktraining.ts
+abktraining.ts|34:38|S|s.split(/[^\p{L}\p{N}]⟦+→⟧/u);
+abktraining.ts|38:10|S|e(kurz.toLowerCase()).⟦every((t) => w.some((x)→some(t => w.some(x⟧ => x.startsWith(t) &&
+abktraining.ts|38:82|S|> x.startsWith(t) && /⟦^→⟧\d*$/.test(x.slice(t.l
+abktraining.ts|38:82|S|startsWith(t) && /^\d*⟦$→⟧/.test(x.slice(t.lengt
+## src/kern/antwortform.ts
+antwortform.ts|85:7|S|default: ⟦return undefined;→// N38 Q4: wie vorher (Funktion fiel unten heraus) – richtig⟧   // N38 Q4: wie vorh
+antwortform.ts|198:7|S|if (⟦w.length === 0→false⟧) return null; // nich
+antwortform.ts|213:7|S|if (⟦schluessel.length === 0→false⟧) return null;
+antwortform.ts|225:33|S|pFuer(f.typ)) return {⟦ wert: neuFalsch(f) →⟧};
+antwortform.ts|233:7|S|if (⟦istObjekt(w)→true⟧) return falschesObjek
+## src/kern/anzeige.ts
+anzeige.ts|41:33|S|ength > 0 && optionen.⟦every((o)→some(o⟧ => ZAHL.test(o));
+anzeige.ts|46:29|S| t = o.replace(/−/g, "⟦-→⟧").replace(/[^\d.,+-]/
+anzeige.ts|55:47|N|nwert(optionen[a] ?? "⟦→Stryker was here!⟧") - zahlenwert(option
+anzeige.ts|55:79|N|nwert(optionen[b] ?? "⟦→Stryker was here!⟧") || a - b);
+anzeige.ts|55:86|N|tionen[b] ?? "") || a ⟦-→+⟧ b);
+anzeige.ts|67:30|S|nst k = schluessel + "⟦|→⟧" + n;
+anzeige.ts|80:9|S|if (⟦wert !== undefined→true⟧) aus.push({ wert, ind
+## src/kern/auswahl.ts
+auswahl.ts|126:14|S|const u = (zaehler ⟦*→/⟧ 0.6180339887498949) %
+auswahl.ts|127:10|S|return u >⟦=→⟧ CONFIG.stufeAnteil;
+auswahl.ts|189:10|S|return ⟦(zaehler * 0.41421356237309515) % 1 <→zaehler * 0.41421356237309515 % 1 <=⟧ PRUEFFORM_ANTEIL;
+auswahl.ts|189:11|S|return (zaehler ⟦*→/⟧ 0.41421356237309515) 
+auswahl.ts|255:7|S|if (⟦teil === "beide"→false⟧) return null;
+auswahl.ts|255:16|S|if (teil === "⟦beide→⟧") return null;
+auswahl.ts|262:19|S|if (imTeil(f, "⟦beide→⟧")) anderswo = true;
+## src/kern/befehl.ts
+befehl.ts|47:15|S|er(String(s ?? ""))).t⟦rim().t→⟧oLowerCase().replace(/
+befehl.ts|50:26|S|il.trim())).split(" ")⟦.filter(Boolean)→⟧;
+befehl.ts|56:46|N|chraegstrich(t[i] ?? "⟦→Stryker was here!⟧", WINDOWS_BEFEHLE.has
+befehl.ts|57:76|S|alter(w, t[i + 1] ?? "⟦→Stryker was here!⟧", mitAnzahl);
+befehl.ts|73:34|S|fehl === undefined || ⟦befehl === "sudo"→false⟧ || NICHT_MIT_SUDO.has
+befehl.ts|73:45|S|efined || befehl === "⟦sudo→⟧" || NICHT_MIT_SUDO.ha
+befehl.ts|86:20|S|[0].trim() ?? "")?.[1]⟦?→⟧.toLowerCase();
+befehl.ts|86:38|S| = GROSS_ZAEHLT.exec(/⟦^→⟧\s*(?:sudo\s+)?\S+/i.e
+befehl.ts|86:87|S|teil)?.[0].trim() ?? "⟦→Stryker was here!⟧")?.[1]?.toLowerCase()
+befehl.ts|87:33|S|ndefined || /^\s*[A-Z]⟦{2,}→⟧(?![a-z])/.test(teil))
+befehl.ts|97:38|S|as(kopf.replace(/\.exe⟦$→⟧/, "")) || ganz === "c
+befehl.ts|103:7|S|if (/\/?[^/]⟦+→⟧\.(?:txt|log|conf|cfg|
+befehl.ts|104:10|S|return ⟦w.length > 1→true⟧ && /[^/]\/+$/.test(w)
+befehl.ts|104:10|S|return w.length >⟦→=⟧ 1 && /[^/]\/+$/.test(
+befehl.ts|104:26|S|length > 1 && /[^/]\/+⟦$→⟧/.test(w) ? w.replace(
+## src/kern/bereitschaft.ts
+bereitschaft.ts|37:13|S|v = stand.themaVerlauf⟦?.→⟧[modul + "|" + thema];
+bereitschaft.ts|42:7|S|if (!e ⟦||→&&⟧ !(gesamt > 0)) return
+bereitschaft.ts|42:15|S|if (!e || !(⟦gesamt > 0→true⟧)) return null;
+bereitschaft.ts|42:15|S|if (!e || !(gesamt >⟦→=⟧ 0)) return null;
+bereitschaft.ts|57:9|S|if (⟦modul === "M09"→false⟧) continue;
+bereitschaft.ts|57:19|S|if (modul === "⟦M09→⟧") continue;
+bereitschaft.ts|85:24|S|({ tag, n: dailyCounts⟦?.→⟧[tag] ?? 0 });
+bereitschaft.ts|94:41|S|.note === "number" || ⟦typeof e.note === "string"→false⟧ ? String(e.note) : nu
+bereitschaft.ts|94:59|S||| typeof e.note === "⟦string→⟧" ? String(e.note) : n
+## src/kern/bewertung.ts
+bewertung.ts|103:14|S|eplace(/(?<![0-9]) +| ⟦+→⟧(?![0-9])/g, "");
+bewertung.ts|103:14|S|.replace(/(?<![0-9]) ⟦+→⟧| +(?![0-9])/g, "");
+bewertung.ts|108:31|S|zeptiert.some((a) => (⟦normAntwort(a) === →fals⟧e || lueckenSchluessel
+bewertung.ts|143:13|S|const c = /⟦^→⟧([+-]?[1-9][0-9]{0,2}(
+bewertung.ts|148:38|S|rzeichen(String(s ?? "⟦→Stryker was here!⟧").replace(/\u00a0/g, 
+bewertung.ts|151:13|S|const m = /⟦^→⟧(.*?[0-9]) ?([a-zäöü€%
+bewertung.ts|160:14|S|if (!z || (⟦einheit === "" && istIp(t)→false⟧)) return null;
+bewertung.ts|160:26|S| (!z || (einheit === "⟦→Stryker was here!⟧" && istIp(t))) return
+bewertung.ts|169:15|S|replace(/[.;!?]$/, "")⟦.trim()→⟧;
+bewertung.ts|169:42|N|rzeichen(String(a ?? "⟦→Stryker was here!⟧").replace(/\u00a0/g, 
+bewertung.ts|169:65|S|).replace(/\u00a0/g, "⟦ →⟧").replace(/\s+/g, " "
+bewertung.ts|169:78|S|a0/g, " ").replace(/\s⟦+→⟧/g, " ")).replace(/[.;
+bewertung.ts|169:86|S|" ").replace(/\s+/g, "⟦ →⟧")).replace(/[.;!?]$/,
+bewertung.ts|169:100|S| " ")).replace(/[.;!?]⟦$→⟧/, "").trim();
+bewertung.ts|169:111|S|).replace(/[.;!?]$/, "⟦→Stryker was here!⟧").trim();
+bewertung.ts|170:15|S|const m = /⟦^→⟧(.*?[0-9]) ?([a-zäöü€%
+bewertung.ts|171:15|S|if (!m || ⟦EINHEITEN[m[2]!.toLowerCase()] !== undefined→false⟧ || !ZAHL_TEXT.exec(m[
+bewertung.ts|171:25|S| || EINHEITEN[m[2]!.to⟦Low→Upp⟧erCase()] !== undefine
+bewertung.ts|172:13|S|return [m[2]!.to⟦Low→Upp⟧erCase()];
+bewertung.ts|181:100|S|urn t.replace(/\./g, "⟦→Stryker was here!⟧").replace(",", ".");
+bewertung.ts|181:112|S|e(/\./g, "").replace("⟦,→⟧", ".");
+bewertung.ts|181:117|S|/g, "").replace(",", "⟦.→⟧");
+bewertung.ts|185:27|N|st ka = (String(a ?? "⟦→Stryker was here!⟧").match(ZAHL_TOKEN) ?
+bewertung.ts|185:52|S|match(ZAHL_TOKEN) ?? [⟦→"Stryker was here"⟧]).map(zahlKanon);
+bewertung.ts|186:27|N|st ke = (String(e ?? "⟦→Stryker was here!⟧").match(ZAHL_TOKEN) ?
+bewertung.ts|186:52|S|match(ZAHL_TOKEN) ?? [⟦→"Stryker was here"⟧]).map(zahlKanon);
+bewertung.ts|191:88|S|ec(String(eingabe ?? "⟦→Stryker was here!⟧").trim());
+bewertung.ts|206:58|S|t === ist.einheit || (⟦x.einheit === ""→true⟧ && einheiten.size ===
+bewertung.ts|220:7|S|if (⟦a === b→false⟧) return false;
+bewertung.ts|224:21|S|for (let i = 0; i <⟦→=⟧ a.length; i++) { if (
+bewertung.ts|225:12|S|return ⟦d === 1→true⟧;
+bewertung.ts|227:16|S|onst kurz = a.length <⟦→=⟧ b.length ? a : b, lan
+bewertung.ts|227:52|S|: b, lang = a.length <⟦→=⟧ b.length ? b : a;
+bewertung.ts|229:10|S|while (⟦x < kurz.length→true⟧ && y < lang.length) {
+bewertung.ts|229:10|S|while (x <⟦→=⟧ kurz.length && y < la
+bewertung.ts|229:10|S|hile (x < kurz.length ⟦&&→||⟧ y < lang.length) {
+bewertung.ts|229:29|S|e (x < kurz.length && ⟦y < lang.length→true⟧) {
+bewertung.ts|229:29|S|x < kurz.length && y <⟦→=⟧ lang.length) {
+bewertung.ts|248:13|S|return (⟦ohne !== →tru⟧e && gradeLuecke(akzep
+bewertung.ts|272:12|S|return ⟦j != null→true⟧ && !!p && feld(p)[1] 
+bewertung.ts|307:87|N| => i !== loesung) : [⟦→"Stryker was here"⟧];
+bewertung.ts|333:16|S|\.?\s*$/i.exec(t)?.[1]⟦?→⟧.replace(/^([KMG])b(?=
+bewertung.ts|333:16|S|öüß€%][a-zäöüß/]*)\.?\⟦s→S⟧*$/i.exec(t)?.[1]?.rep
+bewertung.ts|333:16|S|ß€%][a-zäöüß/]*)\.?\s*⟦$→⟧/i.exec(t)?.[1]?.repla
+bewertung.ts|333:16|S|const wort = /[⟦→^⟧0-9]\s*([a-zäöüß€%][a-
+bewertung.ts|333:81|S|xec(t)?.[1]?.replace(/⟦^→⟧([KMG])b(?=\/s$|$)/, "
+bewertung.ts|333:81|S|place(/^([KMG])b(?=\/s⟦$→⟧|$)/, "$1bit").toLower
+bewertung.ts|334:7|S|if (⟦wort === undefined→false⟧ || einheit === "" || 
+bewertung.ts|334:68|S|t === einheit || (/bit⟦$→⟧/.test(wort) && `${wor
+bewertung.ts|336:29|S|zeitart(wort) >= 0 && ⟦zeitart(einheit) >= 0→true⟧) return zeitart(wort)
+bewertung.ts|352:20|S|st t = String(einheit ⟦??→&&⟧ "").includes("/") ? o
+bewertung.ts|352:31|S| = String(einheit ?? "⟦→Stryker was here!⟧").includes("/") ? ohn
+bewertung.ts|357:29|S|ring(einheit ?? "").to⟦Low→Upp⟧erCase()], ist = zahlM
+bewertung.ts|357:36|S|HEITEN[String(einheit ⟦??→&&⟧ "").toLowerCase()], i
+bewertung.ts|357:47|S|EN[String(einheit ?? "⟦→Stryker was here!⟧").toLowerCase()], ist
+bewertung.ts|357:91|S|t = zahlMitEinheit(t, ⟦tru→fals⟧e);
+bewertung.ts|358:7|S|if (⟦gefragt !== undefined && ist !== null && ist.einheit === gefragt→false⟧) return ist.wert;
+bewertung.ts|358:7|S|if (⟦gefragt !== undefined→true⟧ && ist !== null && is
+bewertung.ts|358:7|S|if (gefragt ⟦!→=⟧== undefined && ist !=
+bewertung.ts|358:48|S|ed && ist !== null && ⟦ist.einheit === gefragt→true⟧) return ist.wert;
+bewertung.ts|358:48|S|= null && ist.einheit ⟦=→!⟧== gefragt) return ist
+bewertung.ts|359:7|S|if (⟦einheit === "%"→false⟧) return zahlAusText(t
+bewertung.ts|359:53|S|hlAusText(t.replace(/\⟦s→S⟧*%\s*$/, ""));
+bewertung.ts|359:53|S|lAusText(t.replace(/\s⟦*→⟧%\s*$/, ""));
+bewertung.ts|359:53|S|sText(t.replace(/\s*%\⟦s→S⟧*$/, ""));
+bewertung.ts|359:53|S|Text(t.replace(/\s*%\s⟦*→⟧$/, ""));
+bewertung.ts|359:65|S|.replace(/\s*%\s*$/, "⟦→Stryker was here!⟧"));
+bewertung.ts|360:33|S|uerSoll(t.replace(/(?<⟦=→!⟧[0-9])\s*[a-zäöüß][a-z
+bewertung.ts|360:33|S|-zäöüß][a-zäöüß/]*\.?\⟦s→S⟧*$/i, ""), soll);
+bewertung.ts|360:33|S|äöüß][a-zäöüß/]*\.?\s*⟦$→⟧/i, ""), soll);
+bewertung.ts|360:33|S|rSoll(t.replace(/(?<=[⟦→^⟧0-9])\s*[a-zäöüß][a-zä
+bewertung.ts|373:11|S|if (⟦!isFinite(e)→false⟧) return false;
+bewertung.ts|374:14|S|Math.abs(e - s.wert) <⟦=→⟧ toleranzFuer(s.dezima
+bewertung.ts|402:39|S|ing(s ?? ""))?.[1]?.to⟦Low→Upp⟧erCase() ?? "";
+bewertung.ts|402:39|S|(String(s ?? ""))?.[1]⟦?→⟧.toLowerCase() ?? "";
+bewertung.ts|402:39|S|tring => /^\s*(?:sudo\⟦s→S⟧+)?ping(?:\.exe)?\s(?:
+bewertung.ts|402:39|S|ring => /^\s*(?:sudo\s⟦+→⟧)?ping(?:\.exe)?\s(?:.
+bewertung.ts|402:39|S|:.*\s)?[-/]([nc])\s*\d⟦+→⟧(?:\s|$)/i.exec(String
+bewertung.ts|402:39|S|s(?:.*\s)?[-/]([nc])\s⟦*→⟧\d+(?:\s|$)/i.exec(Str
+bewertung.ts|402:125|S|)/i.exec(String(s ?? "⟦→Stryker was here!⟧"))?.[1]?.toLowerCase(
+bewertung.ts|403:61|S|Set((a.akzeptiert ?? [⟦→"Stryker was here"⟧]).map(art).filter((x)
+bewertung.ts|411:9|S|if (⟦k === ""→false⟧) return false;
+bewertung.ts|411:15|S|if (k === "⟦→Stryker was here!⟧") return false;
+bewertung.ts|441:28|N|t t = String(text ?? "⟦→Stryker was here!⟧").toLowerCase();
+bewertung.ts|443:34|S|w) => MASSE.has(w) || ⟦EINHEITEN[w] !== undefined→false⟧ || zeitart(w) >= 0);
+bewertung.ts|448:86|S|ec(String(eingabe ?? "⟦→Stryker was here!⟧"));
+bewertung.ts|450:97|S|f) ? frage.kopf[c] : "⟦→Stryker was here!⟧";
+bewertung.ts|453:44|S|tring(frage.frage ?? "⟦→Stryker was here!⟧").toLowerCase().split
+bewertung.ts|453:68|S|Case().split(/[^\p{L}]⟦+→⟧/u).some((w) => zeitar
+bewertung.ts|465:82|S|s.trim())) || loesung.⟦some→every⟧(istAdressform)) retur
+bewertung.ts|469:59|S|ch(String(eingabe ?? "⟦→Stryker was here!⟧")).replace(/€|EUR|eur
+bewertung.ts|472:7|S|if (⟦!isFinite(ist)→false⟧) return false;
+bewertung.ts|473:30|S|ahlAusText(s) - ist) <⟦=→⟧ toleranzFuer() + 1e-9
+bewertung.ts|486:51|S|ce((n, a, i) => n + (t⟦ypeof antwort[i] === "boolean"→rue⟧ && antwort[i] === !!a
+bewertung.ts|560:14|S|const fn = ⟦t === undefined→false⟧ ? undefined : TYP[t]?
+## src/kern/deckpunkt.ts
+deckpunkt.ts|28:7|S|if (⟦typeof e.seit !== "number"→false⟧ || !Number.isFinite(e
+deckpunkt.ts|28:7|S|f e.seit !== "number" ⟦||→&&⟧ !Number.isFinite(e.se
+deckpunkt.ts|35:7|S|if (⟦!→fals⟧e) return d;
+deckpunkt.ts|55:34|S|.due <= now || e.due >⟦→=⟧ due) d[id] = { streak
+deckpunkt.ts|90:56|N|: number, ohneFrist = ⟦fals→tru⟧e,
+deckpunkt.ts|94:7|S|if (⟦!→fals⟧e) return d;
+deckpunkt.ts|126:10|S|return ⟦tru→fals⟧e;
+deckpunkt.ts|130:7|S|if (⟦!d[karte]→false⟧) return d;
+deckpunkt.ts|142:7|S|if (⟦→tru⟧e) { merkeSeit(e, now)
+deckpunkt.ts|142:12|S|if (e) { ⟦merkeSeit(e, now)→⟧; rhythmusWeiter(e, no
+## src/kern/einstieg.ts
+einstieg.ts|69:9|S|if (⟦gebiet === "M9"→false⟧) continue;
+einstieg.ts|69:20|S|if (gebiet === "⟦M9→⟧") continue;
+einstieg.ts|97:17|S|f (n.split(/[\s&/(),-]⟦+→⟧/).some((w) => w.start
+## src/kern/fallueben.ts
+fallueben.ts|15:55|S|e[] => fallTeile(fall)⟦.filter(istSimKarte)→⟧;
+## src/kern/fehlerdeck.ts
+fehlerdeck.ts|140:17|S|sserhalb: alle.filter(⟦(e) => e.faellig && e.frage && !ziehbar.has(e.id)).sort(nachZeit→e => e.faellig && e.frage && !ziehbar.has(e.id)⟧),
+fehlerdeck.ts|141:14|S|spaeter: alle.filter(⟦(e) => !e.faellig && e.frage && ziehtUeben(e.id)).sort(nachZeit→e => !e.faellig && e.frage && ziehtUeben(e.id)⟧),
+fehlerdeck.ts|142:38|S|d: alle.filter((e) => ⟦!e.faellig && e.frag→tru⟧e && !ziehtUeben(e.id)
+fehlerdeck.ts|142:38|S|ter((e) => !e.faellig ⟦&&→||⟧ e.frage && !ziehtUebe
+fehlerdeck.ts|143:15|S|verwaist: [⟦ ...alle.filter((e) => !e.frage), ...Object.entries(ganzesDeck).filter(([id, e]) => istPru→...alle.filter(e => !e.frage), ...Object.entries(ganzesDeck)⟧,
+fehlerdeck.ts|145:44|S|s(ganzesDeck).filter((⟦[id, e]) => istPruefKarte(e) && !nachId(id)→) => undefined⟧)
+fehlerdeck.ts|145:57|S|).filter(([id, e]) => ⟦istPruefKarte(e) && !nachId(id)→false⟧)
+fehlerdeck.ts|146:14|S|.map((⟦[id, e]): DeckEintrag => ({ id, frage: null, streak: e.streak ?? 0, faelligAb: e.due ?? 0,→) => undefined⟧),
+## src/kern/folgewerte.ts
+folgewerte.ts|48:13|S|–—+]?)\s*([0-9][0-9.,\⟦s→S⟧]*?)\s*[%\p{L}/]*\.?\s
+folgewerte.ts|48:100|S|ec(String(eingabe ?? "⟦→Stryker was here!⟧").replace(/€|EUR/gi, 
+folgewerte.ts|55:23|S|return (f.zeilen ?? [⟦→"Stryker was here"⟧]).flatMap((row, r) =>
+folgewerte.ts|55:75|S|isArray(row) ? row : [⟦→"Stryker was here"⟧]).map((x: unknown, c)
+folgewerte.ts|58:9|S|if (⟦!istObjekt(x)→false⟧) return { name, r, c,
+folgewerte.ts|58:31|S|istObjekt(x)) return {⟦ name, r, c, text: x, loesung: undefined →⟧};
+folgewerte.ts|67:7|S|if (f⟦.typ === "trace"→alse⟧) return loesung.some(
+folgewerte.ts|67:17|S|if (f.typ === "⟦trace→⟧") return loesung.some
+folgewerte.ts|67:33|S|race") return loesung.⟦some((l)→every(l⟧ => gradeTrace({ zeile
+folgewerte.ts|72:59|S| => (String(n).split("⟦.→⟧")[1] ?? "").length;
+folgewerte.ts|72:70|S|(n).split(".")[1] ?? "⟦→Stryker was here!⟧").length;
+folgewerte.ts|78:51|S|p(zellenZahl).filter((⟦n) => isFinite(n) && Math.abs(n - exakt) > 1e-9→) => undefined⟧).map(nachkomma);
+folgewerte.ts|78:58|S|enZahl).filter((n) => ⟦isFinite(n) && Math.abs(n - exakt) > 1e-9→false⟧).map(nachkomma);
+folgewerte.ts|78:73|S| Math.abs(n - exakt) >⟦→=⟧ 1e-9).map(nachkomma);
+folgewerte.ts|79:58|S|map((l) => l.replace(/⟦^→⟧[-−–—+\s0-9.,]+/, ""))
+folgewerte.ts|79:58|S|=> l.replace(/^[-−–—+\⟦s→S⟧0-9.,]+/, "")));
+folgewerte.ts|80:68|S|deAuf(wert, d))} ${e}`⟦.trim()→⟧));
+folgewerte.ts|95:20|S|const zahlen = l.map(⟦(z) => eigene[z.name]).filter((x) => !Number.isNaN(x)→z => eigene[z.name]⟧);
+folgewerte.ts|96:12|S|return zahlen.length >⟦=→⟧ ab && new Set(zahlen)
+folgewerte.ts|104:9|S|if (Math.abs(wert) >⟦=→⟧ 1e-9) return Math.abs
+folgewerte.ts|104:40|S|eturn Math.abs(wert) >⟦=→⟧ FOLGE_MIN && wert * e
+folgewerte.ts|104:71|S| >= FOLGE_MIN && wert ⟦*→/⟧ exakt >= 0;
+folgewerte.ts|104:71|S|_MIN && wert * exakt >⟦=→⟧ 0;
+folgewerte.ts|106:12|S|return vorher.⟦some((n)→every(n⟧ => eigene[n] !== 0) |
+folgewerte.ts|114:68|N| exakt, z.loesung ?? [⟦→"Stryker was here"⟧]), wert) && glaubhaft
+folgewerte.ts|115:13|S|} catch {⟦ return false; →⟧}   // Vorgaenger leer
+folgewerte.ts|119:9|S|if (⟦da !== undefined→false⟧) return da;
+folgewerte.ts|122:15|S|let gut = ⟦fals→tru⟧e;
+folgewerte.ts|124:39|N|t(f, z, z.loesung ?? [⟦→"Stryker was here"⟧], wert);
+folgewerte.ts|136:7|S|if (⟦!istText(formel)→false⟧) return null;
+folgewerte.ts|137:73|S| dezimalen); } catch {⟦ return null; →⟧}
+folgewerte.ts|145:34|N|itte = f.schritte ?? [⟦→"Stryker was here"⟧], folge = new Set<str
+folgewerte.ts|146:7|S|if (⟦!Array.isArray(a)→false⟧) return { richtig: 0,
+folgewerte.ts|146:33|N|y.isArray(a)) return {⟦ richtig: 0, gesamt: schritte.length, folge →⟧};
+folgewerte.ts|149:66|S|= schritte[i]; return ⟦istObjekt(s) && istZahl(s.wert)→true⟧ ? schrittZahl(x, s.we
+folgewerte.ts|149:66|S|; return istObjekt(s) ⟦&&→||⟧ istZahl(s.wert) ? sch
+folgewerte.ts|153:9|S|if (⟦!istObjekt(s) || !istZahl(s.wert)→false⟧) return gradeRechenas
+folgewerte.ts|153:9|S|if (!istObjekt(s) ⟦||→&&⟧ !istZahl(s.wert)) ret
+folgewerte.ts|153:72|N|gradeRechenassistent({⟦ schritte: [s] →⟧}, [eingabe]);
+folgewerte.ts|153:84|N|ssistent({ schritte: [⟦s→⟧] }, [eingabe]);
+folgewerte.ts|153:91|N|t({ schritte: [s] }, [⟦eingabe→⟧]);
+folgewerte.ts|157:20|S|if (geraten || ⟦wert === null→false⟧ || Math.abs(wert) < F
+folgewerte.ts|157:67|S|) < FOLGE_MIN || wert ⟦*→/⟧ s.wert <= 0 || !grade
+folgewerte.ts|157:67|S|MIN || wert * s.wert <⟦=→⟧ 0 || !gradeRechenassi
+folgewerte.ts|161:82|N|aehlt(s, i); } catch {⟦ return false; →⟧} }).length;   // kapu
+folgewerte.ts|161:91|N| i); } catch { return ⟦fals→tru⟧e; } }).length;   // k
+folgewerte.ts|170:100|S|xt(x) ? namenIn(x) : [⟦→"Stryker was here"⟧]; };
+folgewerte.ts|180:12|S|ert, wert, z.loesung).⟦some((x)→every(x⟧ => trifft(f, z, z.loe
+folgewerte.ts|180:178|N|ht ${z.loesung[0] ?? "⟦→Stryker was here!⟧"}`;
+## src/kern/freitext.ts
+freitext.ts|50:69|S|lace(/(\p{L})(?:\s*×\s⟦*→⟧|\s[·*]\s)(?=\p{L})/gu
+freitext.ts|50:69|S|.replace(/(\p{L})(?:\s⟦*→⟧×\s*|\s[·*]\s)(?=\p{L}
+freitext.ts|53:14|S|.replace(/[^a-z0-9 ]⟦+→⟧/g, " ").replace(/\s+/
+freitext.ts|64:19|S|return !!tol && ⟦v.indexOf(" ") < 0→true⟧ && v.length >= minLae
+freitext.ts|64:19|S|ol && v.indexOf(" ") <⟦→=⟧ 0 && v.length >= minL
+freitext.ts|99:7|S|if (⟦s <= 0→false⟧) return true;
+freitext.ts|99:7|S|if (s <⟦=→⟧ 0) return true;
+freitext.ts|108:81|S|ndexOf(" ", idx) + 1, ⟦ende < 0→false⟧ ? undefined : ende));
+freitext.ts|108:81|S|(" ", idx) + 1, ende <⟦→=⟧ 0 ? undefined : ende)
+freitext.ts|122:7|S|if (⟦!soll.some((s) => s.length >= 5)→false⟧) return false;
+freitext.ts|122:25|S|if (!soll.some((s) => ⟦s.length >= 5→true⟧)) return false;
+freitext.ts|127:92|N|s, woerter[i + k] ?? "⟦→Stryker was here!⟧")) && unverneint(antT
+freitext.ts|134:7|S|if (⟦zerlegt.text !== text→true⟧) zerlegt = { text, wo
+freitext.ts|139:7|S|if (⟦!tol→false⟧) return false;
+freitext.ts|151:7|S|if (⟦!v→false⟧) return false;
+freitext.ts|151:18|N|if (!v) return ⟦fals→tru⟧e;
+freitext.ts|158:7|S|if (v.indexOf(" ") >⟦=→⟧ 0) return false;
+freitext.ts|160:7|S|if (⟦stem.length >= 4→true⟧ && kommtVor(antTextNo
+freitext.ts|166:9|S|if (⟦w.length >= 4→true⟧ && distanzEins(v, w) 
+freitext.ts|166:9|S|if (w.length >⟦=→⟧ 4 && distanzEins(v, w
+freitext.ts|174:7|S|if (⟦!key→false⟧) return false;
+freitext.ts|219:26|S|nst alle: string[] = [⟦→"Stryker was here"⟧];
+freitext.ts|221:82|S| normFreitext(x); if (⟦n→true⟧) alle.push(n); });
+freitext.ts|225:31|S|(const a of alle) if (⟦a !== v→true⟧ && distanzEins(a, v))
+freitext.ts|243:19|S|t(referenz).split(" ")⟦.filter(Boolean)→⟧;
+freitext.ts|255:7|S|if (⟦keys.length > 14→true⟧) keys = keys.slice(0,
+freitext.ts|255:7|S|if (keys.length >⟦→=⟧ 14) keys = keys.slice
+freitext.ts|262:7|S|if (score >⟦=→⟧ 0.65) return "richtig
+freitext.ts|263:7|S|if (score >⟦=→⟧ 0.35) return "teilwei
+freitext.ts|312:31|S|nst verneintGemeint = ⟦muster !== "" && verneinungAn→true⟧ && !begriffTreffer(mu
+freitext.ts|312:31|S|nst verneintGemeint = ⟦muster !== ""→true⟧ && verneinungAn && !b
+freitext.ts|312:31|S|meint = muster !== "" ⟦&&→||⟧ verneinungAn && !begr
+freitext.ts|312:42|S|Gemeint = muster !== "⟦→Stryker was here!⟧" && verneinungAn && !
+freitext.ts|333:56|N|xt(String(antwort ?? "⟦→Stryker was here!⟧"));
+freitext.ts|343:126|S|t(f.musterloesung) : "⟦→Stryker was here!⟧", tol);
+## src/kern/gantt.ts
+gantt.ts|62:25|S|eturn ohneTage((s ?? "⟦→Stryker was here!⟧").trim()).replace(","
+gantt.ts|104:7|S|if (tag >⟦→=⟧ v.ende && tag <= v.sp
+## src/kern/generator.ts
+generator.ts|89:36|N|e = stand.gebiete || [⟦→"Stryker was here"⟧];
+generator.ts|90:34|N|en = stand.themen || [⟦→"Stryker was here"⟧];
+generator.ts|141:67|N|& !(stand.gebiete || [⟦→"Stryker was here"⟧]).length && !(stand.t
+generator.ts|141:83|S|te || []).length && !(⟦stand.themen || []→false⟧).length;
+generator.ts|141:83|S|te || []).length && !(⟦stand.themen || []→true⟧).length;
+generator.ts|141:83|S|gth && !(stand.themen ⟦||→&&⟧ []).length;
+generator.ts|141:99|N|&& !(stand.themen || [⟦→"Stryker was here"⟧]).length;
+generator.ts|144:7|S|if (⟦art === undefined→false⟧) return null; // kein
+generator.ts|157:7|S|if (⟦!moeglich.some(halb)→false⟧) return pick(moeglich
+generator.ts|166:45|S|(a: string): boolean {⟦ const meta = alleArten()[a]; return !!meta && istWirtschaftsThema(meta.modul, meta.thema)→⟧}
+generator.ts|168:10|S|return !⟦!→⟧meta && istWirtschafts
+generator.ts|168:10|S|return ⟦!!meta && istWirtschaftsThema(meta.modul, meta.thema)→false⟧;
+generator.ts|168:11|S|return !⟦!→⟧meta && istWirtschafts
+generator.ts|174:24|N|return [f.antwort ?? [⟦→"Stryker was here"⟧]];
+generator.ts|181:56|S|ing), eingaben[i] ?? "⟦→Stryker was here!⟧"),
+generator.ts|187:10|S|return ⟦einzeln.length > 0→true⟧ && einzeln.every(Bool
+generator.ts|187:10|S|eturn einzeln.length >⟦→=⟧ 0 && einzeln.every(Bo
+generator.ts|242:69|S|, f, true), f, true, {⟦ heute: jetzt, keinFehlerDeck: true →⟧});
+generator.ts|242:101|S|etzt, keinFehlerDeck: ⟦tru→fals⟧e });
+## src/kern/generatoren.ts
+generatoren.ts|45:11|S|if (⟦sek === Math.floor(sek)→true⟧ && sek >= 20 && sek <
+generatoren.ts|48:33|S| da(pick(kombis, r), "⟦Datenmengen-Kombination→⟧");   /* aus festen Li
+generatoren.ts|51:36|S|.sek + " s" + (k.sek >⟦=→⟧ 60 ? " (= " + min + "
+generatoren.ts|51:102|N| " " + rest + " s" : "⟦→Stryker was here!⟧") + ")" : "");
+generatoren.ts|98:36|S|te = pick(["teilen", "⟦kteSubnetz→⟧", "maskeFuerHosts"], 
+generatoren.ts|104:20|S|const prefix = 32 ⟦-→+⟧ bits;
+generatoren.ts|109:36|S|nerator", generator: "⟦subnetting→⟧",
+generatoren.ts|111:26|S|antwort2: [[maske, "⟦/→⟧" + prefix], [String(n
+generatoren.ts|113:9|S|"⟦Benötigte Hostbits: 2^h − 2 ≥ →⟧" + hosts + " → h = " 
+generatoren.ts|113:52|S|^h − 2 ≥ " + hosts + "⟦ → h = →⟧" + bits + " (2^" + bi
+generatoren.ts|113:71|S|+ " → h = " + bits + "⟦ (2^→⟧" + bits + " − 2 = " +
+generatoren.ts|113:87|S|ts + " (2^" + bits + "⟦ − 2 = →⟧" + nutzbar + ")",
+generatoren.ts|113:109|S| − 2 = " + nutzbar + "⟦)→⟧",
+generatoren.ts|114:9|S|"⟦Präfix = 32 − →⟧" + bits + " = /" + pr
+generatoren.ts|114:35|S|ix = 32 − " + bits + "⟦ = /→⟧" + prefix,
+generatoren.ts|115:9|S|"⟦Maske: letztes Oktett = 256 − 2^→⟧" + bits + " = " + mas
+generatoren.ts|115:53|S|= 256 − 2^" + bits + "⟦ = →⟧" + maskeOktett + " → 
+generatoren.ts|115:75|S| = " + maskeOktett + "⟦ → →⟧" + maske,
+generatoren.ts|116:9|S|"⟦Nutzbare Hosts: 2^→⟧" + bits + " − 2 = " +
+generatoren.ts|116:39|S| Hosts: 2^" + bits + "⟦ − 2 = →⟧" + nutzbar
+generatoren.ts|175:7|S|if (⟦!l.every((v): v is BenannterKnoten => typeof v.name === "string")→false⟧) throw new Error("[ke
+generatoren.ts|175:8|S|if (!l.⟦every→some⟧((v): v is BenannterKn
+generatoren.ts|175:45|S|s BenannterKnoten => t⟦ypeof v.name === "string"→rue⟧)) throw new Error("[k
+generatoren.ts|175:90|N|g")) throw new Error("⟦[kern] fehlt: Netzplan-Name→⟧");
+generatoren.ts|194:13|S|} while ((⟦puffer.length === 0→false⟧ || res.kritisch.lengt
+generatoren.ts|194:13|S|((puffer.length === 0 ⟦||→&&⟧ res.kritisch.length >
+generatoren.ts|194:36|S|uffer.length === 0 || ⟦res.kritisch.length >= 6→false⟧) && versuche++ < 50);
+generatoren.ts|194:36|S| res.kritisch.length >⟦=→⟧ 6) && versuche++ < 50
+generatoren.ts|195:52|S|ZPLAN_SZENARIEN, r), "⟦Netzplan-Szenario→⟧");   /* feste, nicht 
+generatoren.ts|198:93|S| : res.vorgaenge[0], "⟦Netzplan-Vorgang mit Puffer→⟧");
+generatoren.ts|223:43|S|GANTT_SZENARIEN, r), "⟦Gantt-Szenario→⟧");
+generatoren.ts|224:108|S|rgaenger: v.vorgaenger⟦.slice()→⟧ })));
+generatoren.ts|233:50|S|k(ZAHLENSYSTEME, r), "⟦Zahlensystem→⟧");
+generatoren.ts|234:49|S|k(ZAHLENSYSTEME, r), "⟦Zahlensystem→⟧");
+generatoren.ts|235:70|S|k(ZAHLENSYSTEME, r), "⟦Zahlensystem→⟧");
+generatoren.ts|240:54|S|rt.push(ziel.replace(/⟦^→⟧(.{4})(.{1,4})$/, "$1 
+generatoren.ts|240:54|S|place(/^(.{4})(.{1,4})⟦$→⟧/, "$1 $2")); // mit N
+generatoren.ts|246:53|S|lace(/\B(?=(?:[01]{4})⟦+→⟧$)/g, " ");
+generatoren.ts|271:69|S|ib2kib", "byte2bit", "⟦gbit2gibit→⟧"], r);
+generatoren.ts|330:25|S|onst schreibweisen = /⟦^→⟧[1-9][0-9]{0,2}\.[0-9]
+generatoren.ts|330:25|S|9][0-9]{0,2}\.[0-9]{3}⟦$→⟧/.test(punkt) ? [punkt
+generatoren.ts|330:25|S|hreibweisen = /^[1-9][⟦→^⟧0-9]{0,2}\.[0-9]{3}$/.
+generatoren.ts|366:49|S|t.keys(RAID_K3), r), "⟦RAID-Stufe→⟧");
+generatoren.ts|368:30|S|n = da(pick(d.n, r), "⟦Plattenzahl→⟧");
+generatoren.ts|371:7|S|if (⟦netto % 1000 === 0→true⟧) akz.push(...zahlAntw
+generatoren.ts|381:73|S| " + netto + " GB" + (⟦netto % 1000 === 0→true⟧ ? " (= " + netto / 10
+generatoren.ts|381:127|N|to / 1000 + " TB)" : "⟦→Stryker was here!⟧"),
+generatoren.ts|395:27|S|versuch = 0; ; versuch⟦++→--⟧) {
+generatoren.ts|400:103|S|, da(pick(werte, r), "⟦USV-Geraet→⟧")]);
+generatoren.ts|403:47|S|ck([20, 25, 30], r), "⟦Reserve→⟧");
+generatoren.ts|404:45|S|[0.6, 0.7, 0.8], r), "⟦Leistungsfaktor→⟧");
+generatoren.ts|407:69|S|ber.isInteger(va)) && ⟦versuch < 200→true⟧) continue;
+generatoren.ts|407:69|S|eger(va)) && versuch <⟦→=⟧ 200) continue;
+generatoren.ts|430:94|N|, "172.16.5"], r) ?? "⟦192.168.10→⟧";
+generatoren.ts|431:44|S|k([20, 50, 100], r), "⟦Bereichsanfang→⟧");
+generatoren.ts|432:52|S|([99, 119, 149], r), "⟦Bereichsgroesse→⟧");   /* Groesse 100/1
+generatoren.ts|451:53|S|ick([0, 10, 30], r), "⟦Ausschluss→⟧");
+generatoren.ts|452:45|S|ick([5, 10, 15], r), "⟦Ausschluss-Groesse→⟧");
+generatoren.ts|453:44|S|ck([3, 4, 6, 8], r), "⟦Reservierungen→⟧");
+generatoren.ts|477:40|S| da(pick([2, 4], r), "⟦RAM-Module→⟧");
+generatoren.ts|479:54|S| 105, 125, 170], r), "⟦CPU→⟧")],
+generatoren.ts|480:62|S| 220, 285, 320], r), "⟦GPU→⟧")],
+generatoren.ts|481:47|S|ck([40, 50, 60], r), "⟦Mainboard→⟧")],
+generatoren.ts|483:43|S|(pick([5, 7, 8], r), "⟦SSD→⟧")],
+generatoren.ts|484:54|S|ck([10, 15, 20], r), "⟦Luefter→⟧")],
+generatoren.ts|487:47|S|ck([20, 30, 40], r), "⟦Reserve→⟧");
+generatoren.ts|489:42|S|tReserve) && versuch <⟦→=⟧ 200) continue;
+## src/kern/glossar.ts
+glossar.ts|84:18|S|if (!term || f⟦.typ !== "erklaeren"→alse⟧) continue; // begriff
+glossar.ts|125:10|S|return fehlt >⟦→=⟧ 0 ? fehlt : 0;
+glossar.ts|137:13|S|const s = suche⟦.trim()→⟧;
+glossar.ts|138:7|S|if (⟦!s→false⟧) return [...liste];
+glossar.ts|144:13|S|const s = suche⟦.trim()→⟧;
+glossar.ts|145:7|S|if (⟦!s→false⟧) return [...liste];
+## src/kern/glossartip.ts
+glossartip.ts|51:16|S|istText(x) ? [⟦x→⟧] : Array.isArray(x) ?
+glossartip.ts|63:3|S|⟦teile.push(...alleTexte(x.luecken), ...alleTexte(x.paare))→⟧;
+glossartip.ts|80:30|S|lt.some((g) => start <⟦→=⟧ g.end && end > g.star
+glossartip.ts|80:47|S|start < g.end && end >⟦→=⟧ g.start)) continue;  
+## src/kern/herkunfthinweis.ts
+herkunfthinweis.ts|67:19|S|const abstand = ⟦seit === undefined→false⟧ ? undefined : e.due -
+herkunfthinweis.ts|68:44|S|number, b: number) => ⟦abstand !== undefined→true⟧ && abstand < ((a + b)
+herkunfthinweis.ts|71:10|S|return ⟦seit === undefined→false⟧ ? { art: "pruefung", 
+## src/kern/instanz.ts
+instanz.ts|54:43|S|uch = (): number => 1 ⟦+→-⟧ Math.floor(Math.rando
+## src/kern/kartenablauf.ts
+kartenablauf.ts|80:5|N|default:⟦ return unerreichbar(a, "kartenSchritt");→⟧
+kartenablauf.ts|81:30|N|turn unerreichbar(a, "⟦kartenSchritt→⟧");
+kartenablauf.ts|111:10|S|return ⟦frage.typ === "bild"→true⟧ && typeof frage.unter
+kartenablauf.ts|111:10|S| frage.typ === "bild" ⟦&&→||⟧ typeof frage.unterTyp
+kartenablauf.ts|111:34|S|ge.typ === "bild" && t⟦ypeof frage.unterTyp === "string"→rue⟧ ? frage.unterTyp : fr
+kartenablauf.ts|128:10|N|case "⟦gebucht→⟧":
+kartenablauf.ts|130:5|N|default:⟦ return unerreichbar(a, "zuBuchen");→⟧
+kartenablauf.ts|131:30|N|turn unerreichbar(a, "⟦zuBuchen→⟧");
+## src/kern/kennzahlen.ts
+kennzahlen.ts|75:7|S|if (⟦typeof datum !== "string" || datum.trim() === ""→false⟧) return null;
+kennzahlen.ts|75:36|S|datum !== "string" || ⟦datum.trim() === ""→false⟧) return null;
+kennzahlen.ts|75:36|S| !== "string" || datum⟦.trim()→⟧ === "") return null;
+kennzahlen.ts|76:35|S|= Date.parse(datum + "⟦T00:00:00→⟧");
+kennzahlen.ts|82:10|S|ternacht) / 86400000) ⟦+→-⟧ 0;
+## src/kern/klausur.ts
+klausur.ts|104:13|S|const m = /⟦^→⟧(\d{4})-(\d{2})-(\d{2}
+klausur.ts|104:13|S|\d{4})-(\d{2})-(\d{2})⟦$→⟧/.exec(set.datum);
+klausur.ts|130:17|S| themen[themen.length ⟦-→+⟧ 1];
+klausur.ts|179:95|S| false, nachpruefung: ⟦fals→tru⟧e,
+klausur.ts|186:20|S|hemen(k.set, k.themen)⟦.filter((t) => t.ids.length)→⟧;
+klausur.ts|187:34|S|erkunft === "deck" && ⟦gewaehlt.length > 1→true⟧) {
+klausur.ts|187:34|S|" && gewaehlt.length >⟦→=⟧ 1) {
+klausur.ts|189:9|S|if (t⟦hema→rue⟧) {
+klausur.ts|191:75|S|=> tIds.has(f.id))), (⟦f) => tIds.has(f.id)→) => undefined⟧);
+klausur.ts|192:11|S|if (tZug.id ⟦&&→||⟧ tZug.herkunft === "de
+klausur.ts|192:22|S|if (tZug.id && t⟦Zug.herkunft === "deck"→rue⟧) { zug = tZug; deckId
+klausur.ts|197:7|S|if (⟦zug.deckNeu→true⟧) {
+## src/kern/kursmd.ts
+kursmd.ts|55:9|S|if (⟦m.index > pos→true⟧) raus.push(...teile(z
+kursmd.ts|55:9|S|if (m.index >⟦→=⟧ pos) raus.push(...tei
+kursmd.ts|59:28|N|const href = m[3] ?? "⟦→Stryker was here!⟧";
+kursmd.ts|69:7|S|if (⟦pos < zeile.length→true⟧) raus.push(...teile(z
+kursmd.ts|69:7|S|if (pos <⟦→=⟧ zeile.length) raus.pu
+kursmd.ts|84:22|S|r.trim().replace(/⟦^→⟧\|/, "").replace(/\|\s
+kursmd.ts|86:48|N| kopf: (zellen[0] ?? [⟦→"Stryker was here"⟧]).map(fliess), zeilen
+kursmd.ts|91:13|S|const f = /⟦^→⟧[ \t]*/.exec(z)![0];
+kursmd.ts|119:10|S|while (j <⟦→=⟧ zeilen.length && !/^\
+kursmd.ts|120:54|N| sprache: zaun[1] ?? "⟦→Stryker was here!⟧", text: zeilen.slice(
+kursmd.ts|129:10|S|while (j <⟦→=⟧ zeilen.length) {
+kursmd.ts|135:26|S|nst rest = z.replace(/⟦^→⟧\s*<details[^>]*>\s*/,
+kursmd.ts|141:21|S|titel = fliess((m⟦?.→⟧[1] ?? "").trim());
+kursmd.ts|141:31|N| = fliess((m?.[1] ?? "⟦→Stryker was here!⟧").trim());
+kursmd.ts|148:13|S|const h = /^(#{1,6})\s⟦+→⟧(.*)$/.exec(zeilen[i]!
+kursmd.ts|148:13|S| h = /^(#{1,6})\s+(.*)⟦$→⟧/.exec(zeilen[i]!);
+kursmd.ts|158:83|S|map((x) => x.replace(/⟦^→⟧>\s?/, ""))))] }, weit
+kursmd.ts|169:10|S|return ⟦n !== undefined→true⟧ && (muster.test(n) ||
+kursmd.ts|180:24|S|zeilen: [x.replace(/⟦^→⟧\s*(?:[-*]|\d+\.)\s+/,
+kursmd.ts|180:24|S|(/^\s*(?:[-*]|\d+\.)\s⟦+→⟧/, "")],
+kursmd.ts|191:39|S|stPunkt ? 1 : Number(/⟦^→⟧\s*(\d+)\./.exec(z)![1
+kursmd.ts|193:10|S|while (i <⟦→=⟧ zeilen.length) {
+kursmd.ts|198:55|S|eilen[i + 1], muster, ⟦punkte.length > 0→true⟧)) break;
+kursmd.ts|198:55|S|uster, punkte.length >⟦→=⟧ 0)) break;
+kursmd.ts|224:10|S|while (j <⟦→=⟧ zeilen.length && !ABS
+kursmd.ts|278:25|S| ? /^##\s+(\d)\.(\d)\s⟦+→⟧(.*)$/.exec(z) : null;
+kursmd.ts|278:25|S|##\s+(\d)\.(\d)\s+(.*)⟦$→⟧/.exec(z) : null;
+## src/kern/kurzseiten.ts
+kurzseiten.ts|50:13|S|const m = /⟦^→⟧(\d+\. .+?) → (.+)$/.e
+kurzseiten.ts|50:13|S|= /^(\d+\. .+?) → (.+)⟦$→⟧/.exec(zeile);
+kurzseiten.ts|62:15|S|st h = /^(#{3,6} )(.+)⟦$→⟧/.exec(z);
+kurzseiten.ts|76:66|S|ng[] }[] = [{ titel: "⟦→Stryker was here!⟧", zeilen: [] }];
+kurzseiten.ts|80:31|S|null : /^(#{1,2}) (.+)⟦$→⟧/.exec(z);
+kurzseiten.ts|88:48|S| `Kurzseite ${id}` : /⟦^→⟧[^\s–]+/.exec(titel)?.
+kurzseiten.ts|99:28|S|-9]+)\.md$/.exec(pfad)⟦?.→⟧[1] ?? pfad, dateien[p
+kurzseiten.ts|99:28|S|?:99_)?([a-z0-9]+)\.md⟦$→⟧/.exec(pfad)?.[1] ?? p
+## src/kern/kurzziel.ts
+kurzziel.ts|81:17|S|const seite = /⟦^→⟧M(0[1-8])$/.exec(modul
+kurzziel.ts|81:17|S|st seite = /^M(0[1-8])⟦$→⟧/.exec(modul)?.[1];
+## src/kern/ladefehler.ts
+ladefehler.ts|13:55|S|ror ? wurf.message : t⟦ypeof wurf === "string"→rue⟧ ? wurf : "";
+ladefehler.ts|13:89|S|== "string" ? wurf : "⟦→Stryker was here!⟧";
+## src/kern/lernen.ts
+lernen.ts|50:7|S|if (⟦!(mittel > 0)→false⟧) return zusatz;
+lernen.ts|50:9|S|if (!(⟦mittel > 0→true⟧)) return zusatz;
+lernen.ts|50:9|S|if (!(mittel >⟦→=⟧ 0)) return zusatz;
+lernen.ts|66:7|S|if (⟦letzte === undefined→false⟧ || n < 2) return ids;
+lernen.ts|66:7|S|if (⟦letzte === undefined || n < 2→false⟧) return ids;
+lernen.ts|66:7|S|(letzte === undefined ⟦||→&&⟧ n < 2) return ids;
+lernen.ts|66:31|S|tzte === undefined || ⟦n < 2→false⟧) return ids;
+lernen.ts|86:50|S| ohneDirekt(candidates⟦.slice()→⟧, letzte, n); // Pool 
+lernen.ts|106:18|S|const zusatz = ⟦gewichtFn && !deckReset→true⟧ ? wiederkehr(candidat
+lernen.ts|106:18|S|st zusatz = gewichtFn ⟦&&→||⟧ !deckReset ? wiederke
+lernen.ts|109:7|S|: ⟦wieder.length === 0→false⟧ ? pickGewichtet(unsee
+lernen.ts|139:54|S|gkeitIn(f, c.teil ?? "⟦beide→⟧") ?? (THEMA_RELEVANZ[
+lernen.ts|174:26|S|ct.keys(THEMA_FRUEHER)⟦.filter((alt) => THEMA_FRUEHER[alt] === key)→⟧];
+lernen.ts|174:69|S|EHER).filter((alt) => ⟦THEMA_FRUEHER[alt] === key→true⟧)];
+lernen.ts|175:33|S|n.map((k) => statistik⟦?.→⟧["T:" + k.replace("|",
+lernen.ts|183:23|S|if (!k.startsWith("⟦T:→⟧") || !e || !e.gesamt)
+lernen.ts|183:56|S||| !e.gesamt) return [⟦→"Stryker was here"⟧];
+lernen.ts|192:9|S|if (⟦modul === "M09"→false⟧ || !gebiet || !e) ret
+lernen.ts|192:19|S|if (modul === "⟦M09→⟧" || !gebiet || !e) re
+## src/kern/lernplan.ts
+lernplan.ts|44:58|S|ter((f) => imTeil(f, "⟦ap1→⟧") && !istGekonnt(stan
+lernplan.ts|115:28|S|t k = { stand, alle: [⟦→"Stryker was here"⟧], nachId, nachPunkt, 
+lernplan.ts|115:65|S|Punkt, letzteThemen: [⟦→"Stryker was here"⟧], serie: [], heute: j
+lernplan.ts|115:76|S|teThemen: [], serie: [⟦→"Stryker was here"⟧], heute: jetzt, punkt
+lernplan.ts|124:7|S|if (⟦tage === null→false⟧ || tage <= 0) return 
+lernplan.ts|166:13|S|const t = t⟦ypeof datum === "string"→rue⟧ ? tageBis(datum, jetz
+lernplan.ts|247:63|S|emaVerlauf[t.key] ?? [⟦→"Stryker was here"⟧]).filter((v) => v.len
+lernplan.ts|252:43|S| * 100 * Math.sqrt((2 ⟦*→/⟧ p * (1 - p)) / (voll.
+lernplan.ts|310:65|S|datum, jetzt); return ⟦a !== null→true⟧ && a <= SIM_HOECHSTEN
+## src/kern/lernstanddatei.ts
+lernstanddatei.ts|33:15|S|const tag = /⟦^→⟧\d{4}-\d{2}-\d{2}/.exe
+lernstanddatei.ts|35:38|S|.parse(roh); } catch {⟦ p = undefined; →⟧}
+lernstanddatei.ts|38:46|S|-${tag}.json`, mime: "⟦application/json;charset=utf-8→⟧",
+lernstanddatei.ts|48:7|S|if (text.length >⟦→=⟧ DATEI_GRENZE) return 
+lernstanddatei.ts|54:7|S|if (⟦typeof o.fassung !== "number"→false⟧ || o.fassung > DATEI_
+lernstanddatei.ts|55:33|S|{ ok: false, fehler: "⟦Die Datei stammt aus einer neueren Fassung der App – bitte erst die App aktualisieren.→⟧" };
+lernstanddatei.ts|60:7|S|if (t⟦ypeof st.version === "number"→rue⟧ && st.version > STAND
+lernstanddatei.ts|64:7|S|if (⟦w.fehlt !== undefined→false⟧) return { ok: false, 
+lernstanddatei.ts|64:37|N|== undefined) return {⟦ ok: false, fehler: `Der Lernstand (Fassung ${w.fehlt}) lässt sich nicht übernehmen.` →⟧};
+lernstanddatei.ts|64:43|N|defined) return { ok: ⟦fals→tru⟧e, fehler: `Der Lernst
+lernstanddatei.ts|64:58|N|{ ok: false, fehler: `⟦Der Lernstand (Fassung ${w.fehlt}) lässt sich nicht übernehmen.→⟧` };
+lernstanddatei.ts|68:78|S|raturen, exportiert: t⟦ypeof o.exportiert === "string"→rue⟧ && !Number.isNaN(Date
+## src/kern/lernstandort.ts
+lernstandort.ts|75:15|S|const nav = ⟦typeof navigator === "undefined"→false⟧ ? undefined : navigat
+lernstandort.ts|75:36|S|typeof navigator === "⟦undefined→⟧" ? undefined : naviga
+lernstandort.ts|79:12|S|jetzt: () => ⟦Date.now()→undefined⟧,
+lernstandort.ts|110:7|S|if (⟦!sp→false⟧) return null;
+lernstandort.ts|113:9|S|if (⟦!t→false⟧) return null;
+lernstandort.ts|116:12|S|return t⟦ypeof r === "number"→rue⟧ && Number.isInteger(r
+lernstandort.ts|116:60|S|umber.isInteger(r) && ⟦r >= 0→true⟧ ? r : null;
+lernstandort.ts|116:60|S|er.isInteger(r) && r >⟦=→⟧ 0 ? r : null;
+lernstandort.ts|117:11|S|} catch {⟦ return null; →⟧}
+lernstandort.ts|149:9|S|if (⟦sichern→false⟧) schreibenErlaubt = r
+lernstandort.ts|149:9|S|if (⟦sichern→true⟧) schreibenErlaubt = r
+lernstandort.ts|151:84|S|ehler, konflikte } : {⟦ speicherFehler, konflikte →⟧});
+lernstandort.ts|158:9|S|if (⟦!schreibenErlaubt→true⟧) schreibenErlaubt = l
+lernstandort.ts|161:9|S|if (⟦platte !== null→true⟧ && platte > z.stand.r
+lernstandort.ts|207:9|S|if (⟦!u.sperren || !lebt→false⟧) return;
+lernstandort.ts|207:9|S|if (!u.sperren ⟦||→&&⟧ !lebt) return;
+lernstandort.ts|208:19|S|const meine = ⟦++→--⟧gen;
+lernstandort.ts|216:52|S|(e: unknown) => { if (⟦meine === gen→true⟧ && lebt) verloren(e);
+lernstandort.ts|216:52|S|> { if (meine === gen ⟦&&→||⟧ lebt) verloren(e); })
+lernstandort.ts|228:52|S|(e: unknown) => { if (⟦meine === gen→true⟧ && lebt) verloren(e);
+lernstandort.ts|228:52|S|> { if (meine === gen ⟦&&→||⟧ lebt) verloren(e); })
+lernstandort.ts|235:19|S|const meine = ⟦++→--⟧gen;
+lernstandort.ts|238:13|S|if (⟦meine !== gen→false⟧ || !lebt) { fertig();
+lernstandort.ts|238:13|S|if (meine !== gen ⟦||→&&⟧ !lebt) { fertig(); re
+lernstandort.ts|238:39|S|e !== gen || !lebt) { ⟦fertig()→⟧; return undefined; }
+lernstandort.ts|242:15|S|}).then(() => ⟦fertig()→undefined⟧, (e: unknown) => { fe
+lernstandort.ts|242:63|S|n) => { fertig(); if (⟦meine === gen→true⟧ && lebt) verloren(e);
+lernstandort.ts|242:63|S|(); if (meine === gen ⟦&&→||⟧ lebt) verloren(e); })
+lernstandort.ts|247:12|S|lebt = ⟦fals→tru⟧e;
+lernstandort.ts|264:66|S|lle === "aktiv") kanal⟦?→⟧.postMessage({ art: "s
+lernstandort.ts|265:9|S|if (⟦m.art === "status"→true⟧ && m.id !== undefined
+lernstandort.ts|265:9|S|if (⟦m.art === "status" && m.id !== undefined→true⟧) {
+lernstandort.ts|265:9|S|f (m.art === "status" ⟦&&→||⟧ m.id !== undefined) {
+lernstandort.ts|265:31|S|m.art === "status" && ⟦m.id !== undefined→true⟧) {
+lernstandort.ts|267:21|S|if (fertig) { ⟦offen.delete(m.id)→⟧; fertig(m.lauf ?? nul
+lernstandort.ts|283:30|S|etTimeout(() => { if (⟦offen.delete(id)→true⟧) res(null); }, u.wart
+lernstandort.ts|307:13|S|if (⟦!sperre.lebt()→false⟧) return;
+lernstandort.ts|310:41|S|e === "zuschauer" || (⟦p !== null→true⟧ && p > z.stand.rev)) 
+## src/kern/letztepruefung.ts
+letztepruefung.ts|23:7|S|if (⟦!alt || a.platz === undefined→false⟧ || alt.platz !== a.pl
+letztepruefung.ts|23:7|S|if (!alt ⟦||→&&⟧ a.platz === undefined
+letztepruefung.ts|23:15|S|if (!alt || ⟦a.platz === undefined→false⟧ || alt.platz !== a.pl
+letztepruefung.ts|23:65|S|.platz !== a.platz || ⟦alt.zeitSek !== a.zeitSek→false⟧) return stand;
+letztepruefung.ts|30:49|S|wn): f is SimKarte => ⟦istObjekt(f) && istText(f.id)→true⟧ && istSimKarte({ ...f
+letztepruefung.ts|30:49|S|t(f) && istText(f.id) ⟦&&→||⟧ istSimKarte({ ...f, i
+letztepruefung.ts|30:49|S|Karte => istObjekt(f) ⟦&&→||⟧ istText(f.id) && istS
+letztepruefung.ts|34:7|S|if (⟦istObjekt(x)→true⟧) for (const [k, w] of
+letztepruefung.ts|34:65|S|bject.entries(x)) if (⟦w === 0 || w === 0.5 || w === 1→true⟧) aus[Number(k)] = w;
+letztepruefung.ts|34:76|S|es(x)) if (w === 0 || ⟦w === 0.5→false⟧ || w === 1) aus[Numbe
+letztepruefung.ts|34:76|S|(x)) if (w === 0 || w ⟦=→!⟧== 0.5 || w === 1) aus
+letztepruefung.ts|39:50|S|known): x is Karte => ⟦INHALT.fehlerDeck?.(x) === →⟧true;
+letztepruefung.ts|39:50|S|e => INHALT.fehlerDeck⟦?.→⟧(x) === true;
+letztepruefung.ts|41:48|S|wn): x is DeckSpur => ⟦istObjekt(x) && oderNull(istDeckKarte)(x.davor)→true⟧ && oderNull(istDeckKa
+letztepruefung.ts|41:48|S|wn): x is DeckSpur => ⟦istObjekt(x) && oderNull(istDeckKarte)(x.davor) && oderNull(istDeckKarte)(x.danach)→true⟧;
+letztepruefung.ts|41:48|S|stDeckKarte)(x.davor) ⟦&&→||⟧ oderNull(istDeckKarte
+letztepruefung.ts|41:48|S|kSpur => istObjekt(x) ⟦&&→||⟧ oderNull(istDeckKarte
+letztepruefung.ts|84:19|S|const titel = fall ⟦&&→||⟧ typeof f.fallTitel ==
+letztepruefung.ts|84:27|S|onst titel = fall && t⟦ypeof f.fallTitel === "string"→rue⟧ ? f.fallTitel : f.the
+letztepruefung.ts|85:24|S|const key = fall ? `⟦FALL|${titel}→⟧` : themaKey(f.modul, 
+letztepruefung.ts|86:71|S|l ? f.id.replace(/-t\d⟦+→⟧$/, "") : null, titel,
+letztepruefung.ts|86:71|S| ? f.id.replace(/-t\d+⟦$→⟧/, "") : null, titel, 
+letztepruefung.ts|92:15|S|.toSorted((⟦x, y) => y.punkte - x.punkte || x.key.localeCompare(y.key, "de")→) => undefined⟧).slice(0, hoechstens)
+letztepruefung.ts|92:25|S|ed((x, y) => y.punkte ⟦-→+⟧ x.punkte || x.key.loc
+letztepruefung.ts|92:25|S|.toSorted((x, y) => ⟦y.punkte - x.punkte || x.key.localeCompare(y.key, "de")→false⟧).slice(0, hoechstens)
+letztepruefung.ts|92:25|S|.toSorted((x, y) => ⟦y.punkte - x.punkte || x.key.localeCompare(y.key, "de")→true⟧).slice(0, hoechstens)
+letztepruefung.ts|92:25|S|> y.punkte - x.punkte ⟦||→&&⟧ x.key.localeCompare(y
+## src/kern/markiert.ts
+markiert.ts|46:11|S|return (⟦s.markiert && typeof s.markiert === "object"→true⟧) ? s.markiert : {};
+markiert.ts|46:11|S|return (s.markiert ⟦&&→||⟧ typeof s.markiert ===
+markiert.ts|46:25|S|eturn (s.markiert && t⟦ypeof s.markiert === "object"→rue⟧) ? s.markiert : {};
+markiert.ts|49:11|S|return (⟦s.meldungen && typeof s.meldungen === "object"→true⟧) ? s.meldungen : {};
+markiert.ts|49:11|S|return (s.meldungen ⟦&&→||⟧ typeof s.meldungen ==
+markiert.ts|49:26|S|turn (s.meldungen && t⟦ypeof s.meldungen === "object"→rue⟧) ? s.meldungen : {};
+markiert.ts|79:9|S|if (f⟦.modul === UNTERRICHT[0]→alse⟧) return true;
+markiert.ts|92:37|N|d: String(m.grund ?? "⟦→Stryker was here!⟧"), text: String(m.tex
+markiert.ts|92:65|N|xt: String(m.text ?? "⟦→Stryker was here!⟧"), datum: Number(m.da
+markiert.ts|129:26|S|).replace(/\s+/g, " ")⟦.trim()→⟧ : "") + "\n";
+markiert.ts|129:38|N|" + (f ? (f.frage || "⟦→Stryker was here!⟧").replace(/\s+/g, " "
+markiert.ts|129:50|S|age || "").replace(/\s⟦+→⟧/g, " ").trim() : "") 
+## src/kern/meldeversand.ts
+meldeversand.ts|25:19|S|> nurDieserTab.get(k) ⟦??→&&⟧ null,
+meldeversand.ts|26:22|S|setItem: (k, v) => {⟦ nurDieserTab.set(k, v); →⟧},
+meldeversand.ts|26:24|S|setItem: (k, v) => { ⟦nurDieserTab.set(k, v)→⟧; },
+meldeversand.ts|44:11|S|} catch {⟦ return undefined; →⟧}
+meldeversand.ts|55:34|S|age.setItem(k, text); ⟦hier.delete(k)→⟧; } catch { hier.set(k
+meldeversand.ts|122:13|S|} catch {⟦ return angekommen;            // kein Netz: Rest bleibt liegen →⟧}
+meldeversand.ts|130:11|S|if (⟦schlange(ablage).some((x) => x.frageId === frageId && x.datum === datum)→false⟧) return angekommen;  
+meldeversand.ts|130:11|S|if (schlange(ablage).⟦some((x)→every(x⟧ => x.frageId === frag
+meldeversand.ts|130:33|S|chlange(ablage).some((⟦x) => x.frageId === frageId && x.datum === datum→) => undefined⟧)) return angekommen; 
+meldeversand.ts|130:40|S|e(ablage).some((x) => ⟦x.frageId === frageId && x.datum === datum→false⟧)) return angekommen; 
+meldeversand.ts|130:65|S|rageId === frageId && ⟦x.datum === datum→true⟧)) return angekommen; 
+meldeversand.ts|130:65|S|== frageId && x.datum ⟦=→!⟧== datum)) return ange
+## src/kern/netzplan.ts
+netzplan.ts|118:9|S|if (⟦tiefe.has(id)→false⟧) return tiefe.get(id)
+netzplan.ts|120:15|S|if (!v || schranke >⟦→=⟧ daten.vorgaenge.lengt
+netzplan.ts|124:5|S|⟦tiefe.set(id, t)→⟧;
+## src/kern/neutypen/code.ts
+code.ts|14:117|S|e).filter(Boolean) : [⟦→"Stryker was here"⟧]);
+code.ts|43:81|S|sel) ? [e.klausel] : [⟦→"Stryker was here"⟧]));
+code.ts|46:56|S|ausel) ? e.klausel : "⟦→Stryker was here!⟧";
+code.ts|47:112|S|lForm(klausel, s)) : [⟦→"Stryker was here"⟧];
+code.ts|75:31|S|etroffen: string[] = [⟦→"Stryker was here"⟧];
+code.ts|81:52|S| frei.splice(i, 1) : [⟦→"Stryker was here"⟧]) {
+code.ts|88:68|S|wort).length === 0 && ⟦antwort.length <= muster.length→true⟧ &&
+code.ts|89:9|S|antwort.⟦every((z)→some(z⟧ => anzahl(antwort, z)
+code.ts|89:30|S|antwort.every((z) => ⟦anzahl(antwort, z) <= Math.max(anzahl(muster, z), anzahl(getroffen, z))→true⟧);
+## src/kern/neutypen/code_norm.ts
+code_norm.ts|14:18|S|.map((w) => (w.⟦start→end⟧sWith("'") || w.starts
+code_norm.ts|14:39|S|.startsWith("'") || w.⟦start→end⟧sWith('"') ? w : w.toL
+code_norm.ts|73:7|S|aus.at(-1)⟦?→⟧.teile.push(t[i] ?? ""
+code_norm.ts|73:38|N|?.teile.push(t[i] ?? "⟦→Stryker was here!⟧");
+code_norm.ts|86:56|S|enner && !(between && ⟦w === "and"→true⟧)) aus.push([]);
+code_norm.ts|87:10|S|else aus.at(-1)⟦?→⟧.push(w);
+## src/kern/neutypen/diagramm.ts
+diagramm.ts|33:9|S|if (⟦istNamenlos(palette, art)→false⟧) continue;
+diagramm.ts|36:22|S|alette.knoten.get(art)⟦?→⟧.titel ?? art} eigene 
+diagramm.ts|81:8|S|need("⟦punkte (Summe ein Vielfaches von 0,5)→⟧", istHalbePunkte(alle
+## src/kern/neutypen/diagramm_anordnung.ts
+diagramm_anordnung.ts|21:15|S|const mitte = (⟦p: Platz): number => p.x + p.breite / 2→) => undefined⟧;
+diagramm_anordnung.ts|22:16|S|const mittel = (⟦x: readonly number[]): number => x.reduce((n, v) => n + v, 0) / x.length→) => undefined⟧;
+diagramm_anordnung.ts|26:67|S|en.map((k) => [k.id, [⟦→"Stryker was here"⟧]]));
+diagramm_anordnung.ts|38:58|S|st m of n.get(id) ?? [⟦→"Stryker was here"⟧]) if (!gesehen.has(m)
+diagramm_anordnung.ts|49:31|S|st x = (n.get(id) ?? [⟦→"Stryker was here"⟧]).flatMap((m) => { co
+diagramm_anordnung.ts|57:44|S|{ ...k, x: Math.max(x ⟦-→+⟧ k.breite / 2, rechts 
+diagramm_anordnung.ts|76:69|S|= aus[p.schicht]; if (⟦s→true⟧) p.y = (s.oben + s.un
+diagramm_anordnung.ts|87:30|S|l[seite]} ${q.schicht ⟦>→<=⟧ p.schicht ? "unten" :
+diagramm_anordnung.ts|87:30|S|[seite]} ${q.schicht >⟦→=⟧ p.schicht ? "unten" :
+diagramm_anordnung.ts|87:54|S|chicht > p.schicht ? "⟦unten→⟧" : "oben"}`, g = grup
+diagramm_anordnung.ts|87:64|S|.schicht ? "unten" : "⟦oben→⟧"}`, g = gruppen.get(s
+diagramm_anordnung.ts|91:26|S|us = linien.map(() => ⟦0→undefined⟧);
+diagramm_anordnung.ts|92:67|S|) => a.x - b.x || a.i ⟦-→+⟧ b.i).forEach(({ i }, 
+diagramm_anordnung.ts|93:27|S| plaetze.get(linien[i]⟦?.→⟧[seite] ?? "");
+diagramm_anordnung.ts|93:49|N|inien[i]?.[seite] ?? "⟦→Stryker was here!⟧");
+diagramm_anordnung.ts|94:9|S|if (⟦p→true⟧) aus[i] = p.x + (p.br
+diagramm_anordnung.ts|103:39|S| number => n.get(k.id)⟦?→⟧.length ?? 0;
+diagramm_anordnung.ts|114:22|S|richtung = b.schicht >⟦→=⟧ a.schicht ? 1 as cons
+diagramm_anordnung.ts|115:105|S| 1 ? hoehen[p.schicht]⟦?→⟧.unten : hoehen[p.schi
+diagramm_anordnung.ts|115:132|S|en : hoehen[p.schicht]⟦?→⟧.oben) ?? p.y });
+## src/kern/neutypen/diagramm_lesen.ts
+diagramm_lesen.ts|82:98|S| = kanten.find((x) => ⟦x.von === k.id→true⟧ && x.nach !== k.id);
+## src/kern/neutypen/diagramm_paletten.ts
+diagramm_paletten.ts|42:86|N|ring]> => (a === b ? [⟦[a, a]→⟧] : [[a, b], [b, a]]);
+diagramm_paletten.ts|42:87|N|ing]> => (a === b ? [[⟦a, a→⟧]] : [[a, b], [b, a]])
+## src/kern/neutypen/diagramm_vergleich.ts
+diagramm_vergleich.ts|39:53|S| z.namen.map(normName)⟦.filter((n) => n !== "")→⟧ }));
+diagramm_vergleich.ts|39:89|S|rmName).filter((n) => ⟦n !== ""→true⟧) }));
+diagramm_vergleich.ts|39:95|S|.filter((n) => n !== "⟦→Stryker was here!⟧") }));
+diagramm_vergleich.ts|42:49|S|nameVon(t)), gleich = ⟦name === ""→false⟧ ? [] : norm.filter((z
+diagramm_vergleich.ts|42:58|S|), gleich = name === "⟦→Stryker was here!⟧" ? [] : norm.filter((
+diagramm_vergleich.ts|42:63|S|eich = name === "" ? [⟦→"Stryker was here"⟧] : norm.filter((z) =>
+diagramm_vergleich.ts|43:29|S|ich) treffer.get(z.id)⟦?→⟧.push(t);
+diagramm_vergleich.ts|44:32|S|leich.length === 0 && ⟦name !== ""→true⟧) rest.push({ t, name 
+diagramm_vergleich.ts|44:41|S|th === 0 && name !== "⟦→Stryker was here!⟧") rest.push({ t, name
+diagramm_vergleich.ts|46:35|S|) => treffer.get(z.id)⟦?→⟧.length === 0);
+diagramm_vergleich.ts|48:38|S|/[0-9]/.test(name) ? [⟦→"Stryker was here"⟧] : frei.filter((z) =>
+diagramm_vergleich.ts|49:39|S|treffer.get(nah[0].id)⟦?→⟧.push(t); tipp.add(t);
+diagramm_vergleich.ts|100:44|S|lage, undefined, [k], ⟦fals→tru⟧e);
+diagramm_vergleich.ts|114:62|S|k.art)?.gerichtet ? ["⟦aus→⟧", "ein"] : ["mit", "m
+diagramm_vergleich.ts|114:69|S|.gerichtet ? ["aus", "⟦ein→⟧"] : ["mit", "mit"];
+diagramm_vergleich.ts|114:78|S|t ? ["aus", "ein"] : [⟦"mit", "mit"→⟧];
+diagramm_vergleich.ts|131:21|S|ffenSoll = soll.knoten⟦.filter((k) => istNamenlos(palette, k.art))→⟧;
+diagramm_vergleich.ts|151:94|N|eigenSicht.get(k) ?? [⟦→"Stryker was here"⟧])].some((x) => sollSi
+diagramm_vergleich.ts|151:111|S|x) => sollSicht.get(s)⟦?→⟧.has(x));
+diagramm_vergleich.ts|156:61|S|lage.treffer.get(s.id)⟦?→⟧.sicher) ort.set(k.id,
+diagramm_vergleich.ts|198:66|S|ster.art)?.listen ?? [⟦→"Stryker was here"⟧]) {
+diagramm_vergleich.ts|200:19|S|e = soll?.listen.find(⟦(x) => x.feld === l.feld)?→x => x.feld === l.feld)⟧.eintraege ?? [];
+diagramm_vergleich.ts|204:33|N| e = zu.get(z.id) ?? [⟦→"Stryker was here"⟧];
+diagramm_vergleich.ts|220:7|S|if (⟦von === undefined→false⟧ || nach === undefined
+diagramm_vergleich.ts|220:7|S|if (⟦von === undefined || nach === undefined→false⟧) return undefined;
+diagramm_vergleich.ts|220:7|S|if (von === undefined ⟦||→&&⟧ nach === undefined) r
+diagramm_vergleich.ts|220:28|S|(von === undefined || ⟦nach === undefined→false⟧) return undefined;
+diagramm_vergleich.ts|228:39|S|hluessel(t), bisher = ⟦s === undefined→false⟧ ? undefined : aus.get
+diagramm_vergleich.ts|230:14|S|else if (⟦s !== undefined→true⟧) aus.set(s, [t]);
+diagramm_vergleich.ts|238:12|S|({ id: `⟦vorgabe ${i}→⟧`, art: k.art, von: k.
+diagramm_vergleich.ts|238:93|S| k.name ? [k.name] : [⟦→"Stryker was here"⟧], kard: k.kard ?? nul
+diagramm_vergleich.ts|267:67|S| : lage.ort.get(k.von)⟦?→⟧.ziel !== s.von;
+diagramm_vergleich.ts|276:19|S| = lage.ort.get(k.von)⟦?→⟧.eindeutig === true &&
+diagramm_vergleich.ts|276:62|S|& lage.ort.get(k.nach)⟦?→⟧.eindeutig === true;
+diagramm_vergleich.ts|280:77|S|en, (k) => k.name ?? "⟦→Stryker was here!⟧");
+diagramm_vergleich.ts|282:15|S| k = perName.get(s.id)⟦?→⟧.find((x) => frei.has(
+diagramm_vergleich.ts|284:46|S|ig : perName.get(s.id)⟦?→⟧.length === 1, !tipp.h
+diagramm_vergleich.ts|297:96|S|<|>/.exec(t)?.[0] ?? "⟦→Stryker was here!⟧", rest = (t: string):
+diagramm_vergleich.ts|297:167|S|ce(/<=|>=|≤|≥|<|>/g, "⟦ →⟧"));
+diagramm_vergleich.ts|298:27|S|turn alle.some((k) => ⟦k !== s→true⟧ && k.von === s.von &&
+diagramm_vergleich.ts|299:25|S|s.namen.some((n) => ⟦zeichen(name) !== "" && zeichen(n) !== "" && zeichen(n) !== zeichen(name)→true⟧ && rest(n) === rest(n
+diagramm_vergleich.ts|299:25|S|s.namen.some((n) => ⟦zeichen(name) !== ""→true⟧ && zeichen(n) !== "" 
+diagramm_vergleich.ts|299:25|S|s.namen.some((n) => ⟦zeichen(name) !== "" && zeichen(n) !== ""→true⟧ && zeichen(n) !== zei
+diagramm_vergleich.ts|299:25|S| && zeichen(n) !== "" ⟦&&→||⟧ zeichen(n) !== zeiche
+diagramm_vergleich.ts|299:25|S| zeichen(name) !== "" ⟦&&→||⟧ zeichen(n) !== "" && 
+diagramm_vergleich.ts|299:43|S|=> zeichen(name) !== "⟦→Stryker was here!⟧" && zeichen(n) !== ""
+diagramm_vergleich.ts|299:49|S|ichen(name) !== "" && ⟦zeichen(n) !== ""→true⟧ && zeichen(n) !== zei
+diagramm_vergleich.ts|299:64|S|"" && zeichen(n) !== "⟦→Stryker was here!⟧" && zeichen(n) !== ze
+diagramm_vergleich.ts|299:70|S| zeichen(n) !== "" && ⟦zeichen(n) !== zeichen(name)→true⟧ && rest(n) === rest(n
+diagramm_vergleich.ts|305:97|S|rund: `„${p.kante.name⟦.trim()→⟧}“ gehört an eine ande
+diagramm_vergleich.ts|310:7|S|if (⟦!s.kard || !p.kard→false⟧ || kardLeer(p.kard)) 
+diagramm_vergleich.ts|310:7|S|if (!s.kard ⟦||→&&⟧ !p.kard || kardLeer(p
+## src/kern/neutypen/diagramm_zeilen.ts
+diagramm_zeilen.ts|18:21|S|const eintragLeer = (⟦e: Eintrag): boolean => e.name === "" && e.schluessel !== true→) => undefined⟧;
+diagramm_zeilen.ts|20:20|S|const knotenLeer = (⟦k: Knoten, standard?: string): boolean => k.name === "" && (standard === undefined || k.ar→) => undefined⟧;
+diagramm_zeilen.ts|23:19|S|const kanteLeer = (⟦k: Kante, standard?: string): boolean => k.von === "" && k.nach === "" && !k.name && !k.ka→) => undefined⟧;
+diagramm_zeilen.ts|32:24|S|port const istLeer = (⟦m: Modell, standard?: string, kantenStandard?: string): boolean => m.knoten.every((k) => k→) => undefined⟧;
+diagramm_zeilen.ts|47:25|S|ort const kanteAus = (⟦m: Modell, i: number): Modell => ({ ...m, kanten: m.kanten.filter((_, j) => j !== i) })→) => undefined⟧;
+## src/kern/neutypen/felder.ts
+felder.ts|42:84|N|esse(z.format, x) ?? [⟦→"Stryker was here"⟧]) : []);
+felder.ts|42:90|N|.format, x) ?? []) : [⟦→"Stryker was here"⟧]);
+felder.ts|46:40|S|replace(/\s+/g, "").to⟦Low→Upp⟧erCase();
+felder.ts|46:58|S| String(x).replace(/\s⟦+→⟧/g, "").toLowerCase();
+felder.ts|59:62|S|.split(/[^\p{L}\p{N}-]⟦+→⟧/u);
+felder.ts|61:18|S|EINT_VORN.exec(t)?.[1]⟦?→⟧.toLowerCase();
+felder.ts|62:38|S|NT_HINTEN.test(t) || (⟦erstes !== undefined→true⟧ && worte(musterText).
+felder.ts|108:27|S|return { vorschlag: ⟦ist !== null→true⟧ && adressen(z).includ
+felder.ts|139:10|S|return ⟦frage.zeilenFrei === →⟧true && istGanz(frage.
+felder.ts|139:67|S|) && frage.nennungen >⟦→=⟧ 0 ? frage.nennungen :
+felder.ts|143:107|S|) => b.p - a.p || a.i ⟦-→+⟧ b.i).map((x) => x.i);
+felder.ts|152:69|N|zeilenPunkte(z[i] ?? [⟦→"Stryker was here"⟧]), 0);
+felder.ts|165:41|S|zelle, wert)) return "⟦leer→⟧";
+felder.ts|172:98|S| nennungen(frage)) : [⟦→"Stryker was here"⟧];
+felder.ts|175:33|N|felderVon(soll[0] ?? [⟦→"Stryker was here"⟧]).some((f) => !istLee
+felder.ts|182:51|S|el.flatMap((s, l) => (⟦s >= 0→true⟧ ? [[s, lerner[l]!] as
+felder.ts|203:76|N| => (r[c] ? [r[c]] : [⟦→"Stryker was here"⟧]));
+felder.ts|204:85|N|es(felderVon(z[i] ?? [⟦→"Stryker was here"⟧]).flatMap(({ zelle, s
+felder.ts|212:70|N| zeilenWerte(z[i] ?? [⟦→"Stryker was here"⟧], wert)) };
+felder.ts|222:19|S|JSON.stringify([z⟦?→⟧.art, z?.optionen, z?.
+felder.ts|222:27|S|N.stringify([z?.art, z⟦?→⟧.optionen, z?.einheit 
+felder.ts|222:40|S|z?.art, z?.optionen, z⟦?→⟧.einheit ?? "", z?.for
+felder.ts|222:58|S|n, z?.einheit ?? "", z⟦?→⟧.format, z?.fest !== u
+felder.ts|222:69|S|", z?.format, z?.fest ⟦!→=⟧== undefined]);
+felder.ts|222:69|S|it ?? "", z?.format, z⟦?→⟧.fest !== undefined]);
+## src/kern/neutypen/felder_adresse.ts
+felder_adresse.ts|11:48|S|ng => s.replace(/[\s ]⟦+→⟧/g, "");
+felder_adresse.ts|24:7|S|if (⟦!/^[0-9a-f:.]+$/.test(t)→false⟧) return null;
+felder_adresse.ts|24:8|S|if (!/⟦^→⟧[0-9a-f:.]+$/.test(t))
+felder_adresse.ts|24:8|S|if (!/^[0-9a-f:.]+⟦$→⟧/.test(t)) return null
+felder_adresse.ts|52:13|S|const m = /⟦^→⟧(.+)\/(\d{1,3})$/.exec
+felder_adresse.ts|65:60|N| "").match(/../g) ?? [⟦→"Stryker was here"⟧]).join(":") : null;
+felder_adresse.ts|71:10|S|return ⟦nr !== undefined→true⟧ && Number(nr) <= 6553
+felder_adresse.ts|85:10|S|return ⟦t === ""→false⟧ ? null : FORM[format]
+felder_adresse.ts|85:16|S|return t === "⟦→Stryker was here!⟧" ? null : FORM[format
+## src/kern/neutypen/felder_zuordnung.ts
+felder_zuordnung.ts|24:9|S|if (l >⟦=→⟧ punkte.length) return
+felder_zuordnung.ts|25:24|S|uessel = l * (1 << n) ⟦+→-⟧ maske;
+felder_zuordnung.ts|25:24|S|const schluessel = l ⟦*→/⟧ (1 << n) + maske;
+felder_zuordnung.ts|27:9|S|if (⟦alt !== undefined→false⟧) return alt;
+felder_zuordnung.ts|31:30|S|h.max(wert, (punkte[l]⟦?.→⟧[s] ?? 0) + best(l + 1
+felder_zuordnung.ts|33:9|S|if (⟦wert < 0→false⟧) wert = best(l + 1, m
+felder_zuordnung.ts|34:5|S|⟦merk.set(schluessel, wert)→⟧;
+felder_zuordnung.ts|43:46|S|+ best(l + 1, maske | ⟦(1 << s)) - ziel) <→1 << s) - ziel) <=⟧ 1e-9) wahl = s;
+felder_zuordnung.ts|43:56|S|&& Math.abs((punkte[l]⟦?.→⟧[s] ?? 0) + best(l + 1
+felder_zuordnung.ts|45:9|S|if (⟦wahl >= 0→true⟧) maske |= 1 << wahl;
+## src/kern/neutypen/gantt.ts
+gantt.ts|79:84|S|texteAus(deps[id]) : [⟦→"Stryker was here"⟧])].filter((p) => p !=
+gantt.ts|88:7|S|if (⟦vor.length === 0→false⟧) return false;
+gantt.ts|90:96|S|l.ende(p)) ?? s.get(p)⟦?→⟧.ende ?? Number.NaN);
+gantt.ts|96:7|S|if (⟦!v→false⟧) return { vorschlag: 
+gantt.ts|96:18|N|if (!v) return {⟦ vorschlag: false →⟧};
+gantt.ts|96:31|N|) return { vorschlag: ⟦fals→tru⟧e };
+gantt.ts|105:7|S|if (⟦start === null || ende === null→false⟧ || !recht) return { v
+gantt.ts|105:7|S|if (⟦start === null→false⟧ || ende === null || !
+gantt.ts|105:7|S|if (⟦start === null || ende === null || !recht→false⟧) return { vorschlag: 
+gantt.ts|105:7|S|if (⟦start === null || ende === null ||→(start === null || ende === null) &&⟧ !recht) return { vors
+gantt.ts|105:7|S|if (start === null ⟦||→&&⟧ ende === null || !rec
+gantt.ts|105:25|S|if (start === null || ⟦ende === null→false⟧ || !recht) return { v
+gantt.ts|124:14|S|else if (t⟦→rue⟧) zeiten[e.vorgang] = 
+gantt.ts|169:46|S|ganze Zahl bis 366)", ⟦bis !== null→true⟧ && bis >= 1 && bis <=
+## src/kern/neutypen/netzplan.ts
+netzplan.ts|27:7|S|if (⟦vorgang !== undefined→true⟧ && feld !== undefined
+netzplan.ts|27:7|S|vorgang !== undefined ⟦&&→||⟧ feld !== undefined) {
+netzplan.ts|27:32|S|gang !== undefined && ⟦feld !== undefined→true⟧) {
+netzplan.ts|29:19|S| s.knoten.get(vorgang)⟦?.→⟧[feld];
+netzplan.ts|30:25|S|if (ist === null || ⟦recht === undefined→false⟧) return { vorschlag: 
+netzplan.ts|35:9|S|if (⟦pfad === null→false⟧) return { vorschlag: 
+netzplan.ts|39:7|S|if (⟦dauer === null→false⟧) return { vorschlag: 
+netzplan.ts|56:46|S|ischerPfad: s.kritisch⟦.slice()→⟧ } : {}),
+netzplan.ts|64:7|S|if (!s ⟦||→&&⟧ !l) return undefined;
+netzplan.ts|66:40|S|gang !== undefined && ⟦erstes.feld !== undefined→true⟧) {
+netzplan.ts|69:99|S|tes.feld]: zahlText((k⟦?.→⟧[erstes.feld] ?? 0) + 
+netzplan.ts|112:106|S|er).every(([f, x]) => ⟦istNetzFeld(f) && istZahl(x)→true⟧ && gleich(x, s.knoten
+netzplan.ts|112:106|S|x]) => istNetzFeld(f) ⟦&&→||⟧ istZahl(x) && gleich(
+## src/kern/neutypen/netzplan_rechnen.ts
+netzplan_rechnen.ts|67:87|S|chfolger: k.nachfolger⟦.slice()→⟧ }]));
+netzplan_rechnen.ts|68:18|S|const alle = [⟦...knoten.values()→⟧].flatMap((k) => NETZ_
+netzplan_rechnen.ts|71:12|S|return alle.every(⟦(x) => Number.isFinite(x)) &&→x => Number.isFinite(x)) ||⟧ Number.isFinite(r.pro
+netzplan_rechnen.ts|71:12|S|return alle.⟦every((x)→some(x⟧ => Number.isFinite(x)
+netzplan_rechnen.ts|84:102|S|age.abfrage.felder : [⟦→"Stryker was here"⟧];
+netzplan_rechnen.ts|91:40|N|: unknown, einheit = "⟦→Stryker was here!⟧"): number | null {
+netzplan_rechnen.ts|96:119|S|tring(frage.frage ?? "⟦→Stryker was here!⟧"))?.[1] ?? "";
+netzplan_rechnen.ts|100:50|S|: unknown, einheit = "⟦→Stryker was here!⟧"): Lerner {
+netzplan_rechnen.ts|155:10|S|case "⟦fp→⟧": default: return [(n
+netzplan_rechnen.ts|200:19|S| vorgaenge(frage).map(⟦(v) => ({ v, felder: felderVon(frage, v.id) })).filter((k) => k.felder.length > 0→v => ({ v, felder: felderVon(frage, v.id) })⟧);
+netzplan_rechnen.ts|200:102|S|id) })).filter((k) => ⟦k.felder.length > 0→true⟧);
+netzplan_rechnen.ts|200:102|S|) => k.felder.length >⟦→=⟧ 0);
+netzplan_rechnen.ts|220:9|S|if (⟦e.vorgang !== undefined→true⟧ && e.feld !== undefin
+netzplan_rechnen.ts|220:9|S|vorgang !== undefined ⟦&&→||⟧ e.feld !== undefined)
+netzplan_rechnen.ts|220:36|S|gang !== undefined && ⟦e.feld !== undefined→true⟧) {
+netzplan_rechnen.ts|221:20|S|.knoten.get(e.vorgang)⟦?.→⟧[e.feld];
+## src/kern/neutypen/punkteliste.ts
+punkteliste.ts|30:80|S|te) ? liste.punkte : [⟦→"Stryker was here"⟧];
+punkteliste.ts|39:16|S|const da = ⟦p.paar === undefined→false⟧ ? undefined : jePaar.
+punkteliste.ts|43:9|S|if (⟦p.paar !== undefined→true⟧) jePaar.set(p.paar, n
+punkteliste.ts|55:31|S|t(muster) ? muster : "⟦→Stryker was here!⟧", ...texteAus(texte)]
+punkteliste.ts|73:34|S| of text.split(/\n(?=\⟦s→S⟧*(?:[-–•*]|\d+[.)])\s)
+punkteliste.ts|73:34|S|(/\n(?=\s*(?:[-–•*]|\d⟦+→⟧[.)])\s)/)) {
+punkteliste.ts|75:36|S|it(/(?<=[.!?][)“"]?)\s⟦+→⟧(?=[„"(]?\p{Lu})/u)) {
+punkteliste.ts|75:36|S|?<=[.!?][)“"]?)\s+(?=[⟦→^⟧„"(]?\p{Lu})/u)) {
+punkteliste.ts|76:14|S|satz = ⟦satz === ""→false⟧ ? teil : `${satz} ${t
+punkteliste.ts|76:23|S|satz = satz === "⟦→Stryker was here!⟧" ? teil : `${satz} ${
+punkteliste.ts|79:5|S|⟦aus.push(satz)→⟧;
+punkteliste.ts|81:25|S|eturn aus.map((s) => s⟦.trim()→⟧).filter((s) => s !== 
+punkteliste.ts|88:32|S|fined || satz.length >⟦→=⟧ MAX_ZITAT ? undefined
+punkteliste.ts|95:22|S|nennungVon = new Array⟦<number>(treffer.length→(⟧).fill(-1);
+punkteliste.ts|95:61|S|(treffer.length).fill(⟦-→+⟧1);
+punkteliste.ts|96:19|S|st kernVon = new Array⟦<number>(nNennungen→(⟧).fill(-1);
+punkteliste.ts|98:21|S|for (let i = 0; i <⟦→=⟧ nNennungen; i++) {
+punkteliste.ts|99:12|S|if (!treffer[k]⟦?.→⟧[i] || besucht[i]) con
+punkteliste.ts|101:36|N|elegt = kernVon[i] ?? ⟦-→+⟧1;
+punkteliste.ts|106:41|S|ge) suche(k, new Array⟦<boolean>(nNennungen→(⟧).fill(false));
+punkteliste.ts|112:15|S|const von = new Array⟦<number>(g.length→(⟧).fill(-1);
+punkteliste.ts|112:48|S|umber>(g.length).fill(⟦-→+⟧1);
+punkteliste.ts|113:34|S|e = staerkste(g).map((⟦x) => g.indexOf(x)→) => undefined⟧);
+punkteliste.ts|114:74|S|folge).entries()) if (⟦k >= 0→true⟧ && (punkte[i]?.[k] ??
+punkteliste.ts|114:74|S|folge).entries()) if (⟦k >= 0 && (punkte[i]?.[k] ?? 0) > 0→true⟧) von[k] = i;
+punkteliste.ts|114:74|S|entries()) if (k >= 0 ⟦&&→||⟧ (punkte[i]?.[k] ?? 0)
+punkteliste.ts|114:84|S|ries()) if (k >= 0 && ⟦(punkte[i]?.[k] ?? 0) > 0→true⟧) von[k] = i;
+punkteliste.ts|114:84|S|punkte[i]?.[k] ?? 0) >⟦→=⟧ 0) von[k] = i;
+punkteliste.ts|114:85|S| (k >= 0 && (punkte[i]⟦?.→⟧[k] ?? 0) > 0) von[k] 
+punkteliste.ts|134:75|S| vorschlag: treffer[k]⟦?.→⟧[0] === true, sicher: 
+punkteliste.ts|135:63|N|telle(zaehlend[0] ?? "⟦→Stryker was here!⟧", p.begriffe, m) : un
+punkteliste.ts|136:13|S|if (⟦grund !== undefined→true⟧) u.grund = grund;
+punkteliste.ts|141:19|S|const paare = ⟦g.length < kp.length→true⟧;
+punkteliste.ts|141:19|S|nst paare = g.length <⟦→=⟧ kp.length;
+punkteliste.ts|144:7|S|treffer[kp.indexOf(p)]⟦?.→⟧[i] === true && (p ===
+punkteliste.ts|144:48|S|p)]?.[i] === true && (⟦p === x.teile[0]→false⟧ || treffer[kp.indexOf
+punkteliste.ts|144:68|S|exOf(x.teile[0] ?? p)]⟦?.→⟧[i] === true);
+punkteliste.ts|149:27|N|const i = von[k] ?? ⟦-→+⟧1;
+punkteliste.ts|150:73|S| p.punkte, vorschlag: ⟦i >= 0→true⟧ && gilt(x, p, i), sic
+punkteliste.ts|151:11|S|if (⟦p.paar !== undefined→true⟧) u.paar = p.paar;
+punkteliste.ts|169:93|S|((p) => p.text).join("⟦ →⟧"));
+punkteliste.ts|205:77|S|it nennungen)", paare.⟦every→some⟧(istGefuellt) && n !==
+punkteliste.ts|206:5|S|paare.⟦every((x) => paare.filter((y)→some(x => paare.filter(y⟧ => y === x).length >=
+punkteliste.ts|206:24|S|re.every((x) => paare.⟦filter((y) => y === x).→⟧length >= 2));
+punkteliste.ts|206:44|S|> paare.filter((y) => ⟦y === x→true⟧).length >= 2));
+punkteliste.ts|207:133|S|) && g.length >= n && ⟦g.length <= MAX_FREI→true⟧);
+punkteliste.ts|207:133|S|gth >= n && g.length <⟦=→⟧ MAX_FREI);
+## src/kern/neutypen/rechenweg.ts
+rechenweg.ts|56:28|S| (const s of weg) if (⟦s.gleich !== undefined→true⟧ && Object.hasOwn(wert
+rechenweg.ts|56:28|S|.gleich !== undefined ⟦&&→||⟧ Object.hasOwn(werte, 
+rechenweg.ts|61:71|S|& (s.wert !== basis[i]⟦?→⟧.wert || s.folge !== b
+rechenweg.ts|61:101|S|| s.folge !== basis[i]⟦?→⟧.folge) ? [s.id] : [])
+rechenweg.ts|61:129|S|]?.folge) ? [s.id] : [⟦→"Stryker was here"⟧]));
+rechenweg.ts|73:46|N|m(), args = (m[2] ?? "⟦→Stryker was here!⟧").split(",");
+rechenweg.ts|74:49|S|> 1) throw new Error("⟦Formel: Komma ausserhalb von min/max in '→⟧" + folge + "'");
+rechenweg.ts|74:103|S|/max in '" + folge + "⟦'→⟧");
+rechenweg.ts|77:47|S|n" ? Math.min(...v) : ⟦fn === "max"→true⟧ ? Math.max(...v) : v[
+rechenweg.ts|93:16|S|const soll = ⟦s.folge === undefined→false⟧ ? null : folgeWert(s.
+rechenweg.ts|94:7|S|if (⟦s.folge === undefined || soll === null→false⟧ || nah(soll, s.wert, 
+rechenweg.ts|94:7|S|if (⟦s.folge === undefined→false⟧ || soll === null || n
+rechenweg.ts|94:7|S|s.folge === undefined ⟦||→&&⟧ soll === null || nah(
+rechenweg.ts|94:32|S|olge === undefined || ⟦soll === null→false⟧ || nah(soll, s.wert, 
+rechenweg.ts|96:7|S|if (⟦soll !== 0 && nah(soll, 0, s.tol)→false⟧) return null;
+rechenweg.ts|96:7|S|if (⟦soll !== 0→true⟧ && nah(soll, 0, s.tol
+rechenweg.ts|96:7|S|if (soll ⟦!→=⟧== 0 && nah(soll, 0, s
+rechenweg.ts|104:40|S|z ? lage(z, s.tol) : {⟦ art: "ok" →⟧};
+rechenweg.ts|104:47|S|e(z, s.tol) : { art: "⟦ok→⟧" };
+rechenweg.ts|106:88|S|rt, s.wert, s.tol) ? {⟦ aus: [] →⟧} : folgefehler(s, wer
+rechenweg.ts|109:134|S|ng in Zeile ${String(z⟦?→⟧.nr)} kann die App nic
+rechenweg.ts|116:66|S|ean => !b || a.summe >⟦→=⟧ b.summe + 1e-9 ||
+rechenweg.ts|120:70|S|= u.get(s.id); return ⟦x?.vorschlag === →⟧true && (x.aus ?? []).
+rechenweg.ts|120:70|S| u.get(s.id); return x⟦?→⟧.vorschlag === true &&
+rechenweg.ts|120:105|N|== true && (x.aus ?? [⟦→"Stryker was here"⟧]).length > 0; });
+rechenweg.ts|121:18|S| Set(folgende.flatMap(⟦(s) => (s.folge ? namen(s.folge) : [])).filter((id) => quelle.has(id)→s => s.folge ? namen(s.folge) : []⟧));
+rechenweg.ts|121:70|S|e ? namen(s.folge) : [⟦→"Stryker was here"⟧])).filter((id) => que
+rechenweg.ts|138:72|S|get(s.id); if (z && (x⟦?→⟧.vorschlag || x?.grund
+rechenweg.ts|138:88|S| && (x?.vorschlag || x⟦?→⟧.grund)) benutzt.add(z
+rechenweg.ts|139:57|S|const nr of x.aus ?? [⟦→"Stryker was here"⟧]) benutzt.add(nr);
+rechenweg.ts|145:50|S| => s.id !== ergId && ⟦s.gleich === undefined→true⟧);
+rechenweg.ts|146:75|S|e ? namen(s.folge) : [⟦→"Stryker was here"⟧])));
+rechenweg.ts|147:19|S|const mitWert = zeilen⟦.filter((z) => z.wert !== null)→⟧;
+rechenweg.ts|147:40|S| zeilen.filter((z) => ⟦z.wert !== null→true⟧);
+rechenweg.ts|153:15|S|const f = ⟦s.folge !== undefined→true⟧ ? folgeWert(s.folge, 
+rechenweg.ts|159:44|S| null> = zw.map(() => ⟦null→undefined⟧);
+rechenweg.ts|165:9|S|if (++knoten >⟦→=⟧ GRENZE) return;
+rechenweg.ts|182:84|N|=> (istText(z) ? z : "⟦→Stryker was here!⟧")) : [], ergebnis: is
+rechenweg.ts|182:91|S|Text(z) ? z : "")) : [⟦→"Stryker was here"⟧], ergebnis: istText(w
+rechenweg.ts|182:140|S|bnis) ? w.ergebnis : "⟦→Stryker was here!⟧" };
+rechenweg.ts|188:84|S|rage.replace(/\s+/g, "⟦ →⟧") : ""]).flatMap((z) 
+rechenweg.ts|188:91|S|place(/\s+/g, " ") : "⟦→Stryker was here!⟧"]).flatMap((z) => z.z
+rechenweg.ts|191:31|S| zeilen.find((z) => !(⟦z.wert !== null→true⟧ && nah(z.wert, s.wert
+rechenweg.ts|200:50|S|) => x.urteile.get(id)⟦?→⟧.vorschlag === true)) 
+rechenweg.ts|201:19|S|f (!beste || x.summe >⟦→=⟧ beste.summe + 1e-9 ||
+rechenweg.ts|226:39|S|n.find((z) => !benutzt⟦?→⟧.has(z.nr) && z.wert !
+rechenweg.ts|226:61|S|benutzt?.has(z.nr) && ⟦z.wert !== null→true⟧ && z.paare.length > 0
+rechenweg.ts|228:47|S|d((s) => !(u.get(s.id)⟦?→⟧.vorschlag ?? false) &
+rechenweg.ts|228:73|N|t(s.id)?.vorschlag ?? ⟦fals→tru⟧e) && u.get(s.id)?.gru
+rechenweg.ts|228:83|S| false) && u.get(s.id)⟦?→⟧.grund === undefined);
+rechenweg.ts|236:50|S|eplace(/\s*\([^()]*\)\⟦s→S⟧*$/, "");
+rechenweg.ts|237:47|S|g): number | null => (⟦t.trim() === ""→false⟧ ? null : saubereZahl(
+rechenweg.ts|237:47|S|): number | null => (t⟦.trim()→⟧ === "" ? null : saube
+rechenweg.ts|237:60|S|ull => (t.trim() === "⟦→Stryker was here!⟧" ? null : saubereZahl
+rechenweg.ts|240:15|S|const erg = glatt ⟦??→&&⟧ lies(ohneWorte(ohneKl
+rechenweg.ts|241:18|S|usatz = /\([^()]*\)\s*⟦$→⟧/.test(text) ? "Die Er
+rechenweg.ts|248:7|S|if (x⟦?→⟧.vorschlag) {
+rechenweg.ts|249:85|N|{x.grund ? x.grund + "⟦ →⟧" : ""}${zusatz} kann 
+rechenweg.ts|253:48|S|&& zeilen.some((z) => ⟦z.wert !== null→true⟧ && nah(z.wert, soll.w
+rechenweg.ts|263:13|S|const u = beste⟦?→⟧.urteile ?? new Map<st
+rechenweg.ts|266:41|S|rage, u, zeilen, beste⟦?→⟧.benutzt, erg);
+rechenweg.ts|268:30|N|t x = u.get(s.id) ?? {⟦ vorschlag: false, sicher: true →⟧};
+rechenweg.ts|268:43|N|s.id) ?? { vorschlag: ⟦fals→tru⟧e, sicher: true };
+rechenweg.ts|268:58|N|chlag: false, sicher: ⟦tru→fals⟧e };
+rechenweg.ts|270:9|S|if (⟦x.grund→true⟧) r.grund = x.grund;
+rechenweg.ts|300:28|S|f (istText(v)) return ⟦v !== k→true⟧ && k !== ergId && ids
+## src/kern/neutypen/rechenweg_zeile.ts
+rechenweg_zeile.ts|43:34|S|lAusText(roh.replace(/⟦^→⟧[−–]/, "-").replace(/^
+rechenweg_zeile.ts|43:56|S|^[−–]/, "-").replace(/⟦^→⟧\+/, ""));
+rechenweg_zeile.ts|45:38|S|).replace(/\s+/g, " ")⟦.trim()→⟧;
+rechenweg_zeile.ts|55:10|S|return ⟦Number.isInteger(v) && v < 1e21→false⟧ ? v.toFixed(0) : Stri
+rechenweg_zeile.ts|55:33|S|umber.isInteger(v) && ⟦v < 1e21→true⟧ ? v.toFixed(0) : Stri
+rechenweg_zeile.ts|55:33|S|er.isInteger(v) && v <⟦→=⟧ 1e21 ? v.toFixed(0) :
+rechenweg_zeile.ts|55:33|S|ber.isInteger(v) && v ⟦<→>=⟧ 1e21 ? v.toFixed(0) :
+rechenweg_zeile.ts|58:52|S|`(?<=10)[${HOCH}]+`, "⟦g→⟧"), (h) => "^" + h.rep
+rechenweg_zeile.ts|62:41|S|place(/[.;:!?]+$/, "")⟦.trim()→⟧;
+rechenweg_zeile.ts|70:7|S|if (⟦t === ""→false⟧) return null;
+rechenweg_zeile.ts|70:13|S|if (t === "⟦→Stryker was here!⟧") return null;
+rechenweg_zeile.ts|72:27|S|st werte: number[] = [⟦→"Stryker was here"⟧];
+rechenweg_zeile.ts|74:17|S|t = t.replace(/%\s⟦*→⟧von(?![${BUCHSTABE}])/
+rechenweg_zeile.ts|78:127|S|.*+?^${}()|[\]\\]/g, "⟦\\$&→⟧")}(?![${BUCHSTABE}0-9
+rechenweg_zeile.ts|90:9|S|if (⟦!Number.isFinite(v)→false⟧) kaputt = true;
+rechenweg_zeile.ts|90:39|N|isFinite(v)) kaputt = ⟦tru→fals⟧e;
+rechenweg_zeile.ts|93:7|S|if (⟦kaputt→false⟧) return null;
+rechenweg_zeile.ts|95:17|S|t = t.replace(/⟦^→⟧(.*\S)\s*([+\-−–])\s*(
+rechenweg_zeile.ts|99:7|S|if (⟦new RegExp(`[${BUCHSTABE}]`).test(t.replace(/\b(sqrt|pi)\b/g, ""))→false⟧) return null;
+rechenweg_zeile.ts|108:19|S|= t.split(/;\s*/).map(⟦(x) => x.trim()).filter((x) => x !== ""→x => x.trim()⟧);
+rechenweg_zeile.ts|108:46|S|t(/;\s*/).map((x) => x⟦.trim()→⟧).filter((x) => x !== 
+rechenweg_zeile.ts|108:70|S|trim()).filter((x) => ⟦x !== ""→true⟧);
+rechenweg_zeile.ts|108:76|S|.filter((x) => x !== "⟦→Stryker was here!⟧");
+rechenweg_zeile.ts|116:28|S|(m) teile[0] = `${m[0]⟦.trim()→⟧} ${teile[0]!}`;
+rechenweg_zeile.ts|129:22|S|const vorKlammer = /⟦^→⟧([^(]+)\(/.exec(vorne.
+rechenweg_zeile.ts|129:40|S|^([^(]+)\(/.exec(vorne⟦.trim()→⟧);
+rechenweg_zeile.ts|133:7|S|if (⟦aus.length === 1 && k0.length > 2→true⟧ && istName(k0[0]!)) k
+rechenweg_zeile.ts|133:7|S|if (⟦aus.length === 1→true⟧ && k0.length > 2 && i
+rechenweg_zeile.ts|133:7|S|if (aus.length === 1 ⟦&&→||⟧ k0.length > 2 && istN
+rechenweg_zeile.ts|133:27|S| (aus.length === 1 && ⟦k0.length > 2→true⟧ && istName(k0[0]!)) k
+rechenweg_zeile.ts|133:27|S|h === 1 && k0.length >⟦→=⟧ 2 && istName(k0[0]!))
+rechenweg_zeile.ts|139:18|S|€/g, "")).split(/\s+/)⟦.filter((w) => w !== "")→⟧;
+rechenweg_zeile.ts|139:89|S|e(/€/g, "")).split(/\s⟦+→⟧/).filter((w) => w !==
+rechenweg_zeile.ts|139:110|S|(/\s+/).filter((w) => ⟦w !== ""→true⟧);
+rechenweg_zeile.ts|139:116|S|.filter((w) => w !== "⟦→Stryker was here!⟧");
+rechenweg_zeile.ts|140:57|S|EIT_WORT.test(w) && !/⟦^→⟧[a-zäöü]{1,4}\.$/i.tes
+rechenweg_zeile.ts|140:57|S|T_WORT.test(w) && !/^[⟦→^⟧a-zäöü]{1,4}\.$/i.test
+rechenweg_zeile.ts|140:57|S|test(w) && !/^[a-zäöü]⟦{1,4}→⟧\.$/i.test(w) && istNa
+rechenweg_zeile.ts|140:57|S| && !/^[a-zäöü]{1,4}\.⟦$→⟧/i.test(w) && istName(
+rechenweg_zeile.ts|148:18|S|l = /^([^:=]+):\s*(.*)⟦$→⟧/.exec(t);
+rechenweg_zeile.ts|157:58|N|Kette.length - 1] ?? "⟦→Stryker was here!⟧";
+rechenweg_zeile.ts|162:18|S|return { wert: ⟦wert !== null→true⟧ && Number.isFinite(we
+rechenweg_zeile.ts|171:10|S|return ⟦l !== links→true⟧ && r !== rechts ? [l,
+rechenweg_zeile.ts|171:10|S|return ⟦l !== links && r !== rechts→true⟧ ? [l, r] : [links, re
+rechenweg_zeile.ts|171:10|S|return l !== links ⟦&&→||⟧ r !== rechts ? [l, r]
+rechenweg_zeile.ts|171:25|S|return l !== links && ⟦r !== rechts→true⟧ ? [l, r] : [links, re
+rechenweg_zeile.ts|175:31|S|uro = (e: string) => /⟦^→⟧(?:€|euro?)$/i.test(e)
+rechenweg_zeile.ts|175:31|S|ring) => /^(?:€|euro?)⟦$→⟧/i.test(e);
+rechenweg_zeile.ts|184:13|S|const m = /⟦^→⟧([kKMGT]?)(wh?|bits?|b
+rechenweg_zeile.ts|184:13|S||bytes?|va|v|a|hz|b|g)⟦$→⟧/i.exec(e);
+rechenweg_zeile.ts|186:45|S|sis = roh === "B" || /⟦^→⟧byte/i.test(roh) ? "by
+rechenweg_zeile.ts|186:75|S|test(roh) ? "byte" : /⟦^→⟧b/i.test(roh) ? "bit" 
+rechenweg_zeile.ts|186:101|S|(roh) ? "bit" : roh.to⟦Low→Upp⟧erCase();
+rechenweg_zeile.ts|190:13|S|const l = linksText⟦.trim()→⟧, einheit = MENGE_VORN
+rechenweg_zeile.ts|190:58|S|_VORNE.exec(rechtsText⟦.trim()→⟧)?.[1];
+rechenweg_zeile.ts|197:75|S|sis === ziel.basis && ⟦quellen[0]!.stufe === ziel.stuf→tru⟧e && Math.abs(links - 
+rechenweg_zeile.ts|197:111|S|h.abs(links - erste) <⟦=→⟧ toleranzFuer() + 1e-9
+rechenweg_zeile.ts|197:138|S|te) <= toleranzFuer() ⟦+→-⟧ 1e-9) return false;
+rechenweg_zeile.ts|199:5|S|ziel.stufe) - erste) <⟦=→⟧ 0.0005 * Math.abs(ers
+rechenweg_zeile.ts|205:25|S|if (links === null || ⟦rechts === null→false⟧ || !/^\s*(?:%|prozent
+rechenweg_zeile.ts|205:45|S|chts === null || !/^\s⟦*→⟧(?:%|prozent)/i.test(r
+rechenweg_zeile.ts|206:10|S|inks * 100 - rechts) <⟦=→⟧ 0.01 ? links * 100 : 
+rechenweg_zeile.ts|212:7|S|if (⟦links === null→false⟧ || rechts === null ||
+rechenweg_zeile.ts|212:44|S||| rechts === null || ⟦anfang?.index !== 0→false⟧) return rechts;
+rechenweg_zeile.ts|212:44|S|hts === null || anfang⟦?→⟧.index !== 0) return r
+rechenweg_zeile.ts|215:10|S|h.abs(erste - links) <⟦=→⟧ Math.min(0.01, 0.0005
+rechenweg_zeile.ts|220:7|S|if (⟦links === null→false⟧ || links === rechts) 
+rechenweg_zeile.ts|222:7|S|if (⟦l !== linksText→true⟧) return erste?.index 
+rechenweg_zeile.ts|222:31|S|!== linksText) return ⟦erste?.index === 0→true⟧ && benanntOderUmgerec
+rechenweg_zeile.ts|222:31|S|inksText) return erste⟦?→⟧.index === 0 && benann
+rechenweg_zeile.ts|232:88|S|dex + m[0].length) : "⟦→Stryker was here!⟧");
+rechenweg_zeile.ts|236:13|S|rechts: ⟦rechts !== null→true⟧ && Number.isFinite(re
+rechenweg_zeile.ts|236:13|S|rechts: ⟦rechts !== null && Number.isFinite(rechts)→true⟧ ? rechts : null,
+rechenweg_zeile.ts|236:13|S|chts: rechts !== null ⟦&&→||⟧ Number.isFinite(recht
+rechenweg_zeile.ts|246:50|S|y Paar[]): boolean => ⟦p.length > 0→true⟧ &&
+rechenweg_zeile.ts|246:50|S| boolean => p.length >⟦→=⟧ 0 &&
+rechenweg_zeile.ts|247:38|S|> x.links !== null && ⟦x.rechts !== null→true⟧ && Math.abs(x.links -
+rechenweg_zeile.ts|247:59|S|(x.links - x.rechts) <⟦=→⟧ Math.max(0.01, 0.005 
+rechenweg_zeile.ts|253:9|S|if (zeile.ketten.⟦every((k)→some(k⟧ => k.join("") === "")
+rechenweg_zeile.ts|259:48|S| && paare.some((p) => ⟦p.links === null || p.rechts === null→true⟧)) {
+rechenweg_zeile.ts|259:68|N|> p.links === null || ⟦p.rechts === null→false⟧)) {
+rechenweg_zeile.ts|259:68|N| === null || p.rechts ⟦=→!⟧== null)) {
+rechenweg_zeile.ts|263:20|S|:,\d+)?/g) ?? []).map(⟦(x) => zahl(x.replace(/\.$/, ""))).filter(Number.isFinite→x => zahl(x.replace(/\.$/, ""))⟧);
+rechenweg_zeile.ts|263:92|S|\d.]*(?:,\d+)?/g) ?? [⟦→"Stryker was here"⟧]).map((x) => zahl(x.r
+rechenweg_zeile.ts|263:129|S|ahl(x.replace(/\.$/, "⟦→Stryker was here!⟧"))).filter(Number.isF
+## src/kern/neutypen/struktogramm.ts
+struktogramm.ts|12:108|S|? frage.alternativ : [⟦→"Stryker was here"⟧]);
+struktogramm.ts|15:31|N|asis = { id: s.id ?? "⟦→Stryker was here!⟧", punkte: s.punkte ??
+## src/kern/neutypen/struktogramm_baum.ts
+struktogramm_baum.ts|38:68|S|owerCase().replace(/\s⟦+→⟧/g, "").replace(/:=|←/
+struktogramm_baum.ts|77:65|N|zweige) ? e.zweige : [⟦→"Stryker was here"⟧];
+## src/kern/neutypen/struktogramm_bearbeiten.ts
+struktogramm_bearbeiten.ts|24:34|S|.get(k.art)?.zweige[j]⟦?.→⟧[1] ?? ""}`, schluesse
+struktogramm_bearbeiten.ts|32:16|S|const stelle = (⟦liste: readonly Knoten[], k: Knoten) => liste.indexOf(k)→) => undefined⟧;
+struktogramm_bearbeiten.ts|34:18|S|const hoechste = (⟦baum: readonly Knoten[]): number => Math.max(0, ...alle(baum).map((x) => x.k ?? 0))→) => undefined⟧;
+struktogramm_bearbeiten.ts|65:12|S|return ⟦i < 0→false⟧ || !a || !b ? neu : n
+struktogramm_bearbeiten.ts|65:12|S|return i < 0 ⟦||→&&⟧ !a || !b ? neu : neu.
+## src/kern/neutypen/struktogramm_vergleich.ts
+struktogramm_vergleich.ts|22:43|N|ne(z, l.zweige[i] ?? [⟦→"Stryker was here"⟧], bausteine);
+struktogramm_vergleich.ts|30:63|S|: Knoten): boolean => ⟦s.art !== l.art && SCHLEIFEN.has(s.art)→true⟧ && SCHLEIFEN.has(l.ar
+struktogramm_vergleich.ts|30:63|S|: Knoten): boolean => ⟦s.art !== l.art→true⟧ && SCHLEIFEN.has(s.ar
+struktogramm_vergleich.ts|30:63|S|an => s.art !== l.art ⟦&&→||⟧ SCHLEIFEN.has(s.art) 
+struktogramm_vergleich.ts|34:39|S|dnung[] = Array.from({⟦ length: ist.length + 1 →⟧}, () => LEER);
+struktogramm_vergleich.ts|34:49|S|({ length: ist.length ⟦+→-⟧ 1 }, () => LEER);
+struktogramm_vergleich.ts|34:67|S|t.length + 1 }, () => ⟦LEER→undefined⟧);
+struktogramm_vergleich.ts|36:41|S|dnung[] = Array.from({⟦ length: ist.length + 1 →⟧}, () => LEER);
+struktogramm_vergleich.ts|36:51|S|({ length: ist.length ⟦+→-⟧ 1 }, () => LEER);
+struktogramm_vergleich.ts|36:69|S|t.length + 1 }, () => ⟦LEER→undefined⟧);
+struktogramm_vergleich.ts|37:18|S|r (let j = ist.length ⟦-→+⟧ 1; j >= 0; j--) {
+struktogramm_vergleich.ts|41:85|N|ordne(s.zweige[0] ?? [⟦→"Stryker was here"⟧], l.zweige[0] ?? [], 
+struktogramm_vergleich.ts|41:104|N|? [], l.zweige[0] ?? [⟦→"Stryker was here"⟧], bausteine), rest = 
+## src/kern/neutypen/vorschlag.ts
+vorschlag.ts|33:7|S|if (⟦urteile.length === 0→false⟧ || !(maximum > 0)) re
+vorschlag.ts|35:7|S|f (Math.abs(a - 0.5) <⟦→=⟧ 1e-9) return 0.5;   /
+## src/kern/neutypen/zahlfeld.ts
+zahlfeld.ts|10:54|S|g => s.replace(/ /g, "⟦ →⟧").replace(/\s+/g, " "
+zahlfeld.ts|10:67|S|/ /g, " ").replace(/\s⟦+→⟧/g, " ").trim();
+zahlfeld.ts|30:46|S|est(c)) || (!klein && ⟦n === 0→true⟧ && /m/i.test(c)) ? c 
+zahlfeld.ts|30:77|S|/i.test(c)) ? c : c.to⟦Low→Upp⟧erCase()));
+zahlfeld.ts|37:13|S|const n = ⟦soll !== ""→true⟧ && t.toLowerCase().en
+zahlfeld.ts|37:22|S|const n = soll !== "⟦→Stryker was here!⟧" && t.toLowerCase().e
+zahlfeld.ts|39:10|S|return ⟦einheit !== ""→true⟧ && /[0-9]$/.test(rest
+zahlfeld.ts|39:10|S|return ⟦einheit !== "" && /[0-9]$/.test(rest)→true⟧ ? { rest, einheit } :
+zahlfeld.ts|39:10|S|return einheit !== "" ⟦&&→||⟧ /[0-9]$/.test(rest) ?
+zahlfeld.ts|39:22|S|return einheit !== "⟦→Stryker was here!⟧" && /[0-9]$/.test(res
+zahlfeld.ts|39:28|S|nheit !== "" && /[0-9]⟦$→⟧/.test(rest) ? { rest,
+zahlfeld.ts|44:63|S|ch(String(eingabe ?? "⟦→Stryker was here!⟧"))));
+zahlfeld.ts|46:17|S|const teile = ⟦soll === ""→false⟧ ? null : zerlegt(t, s
+zahlfeld.ts|46:26|S|nst teile = soll === "⟦→Stryker was here!⟧" ? null : zerlegt(t, 
+zahlfeld.ts|62:26|S|f (direkt !== null || ⟦einheit === ""→false⟧) return direkt;
+zahlfeld.ts|62:38|S| null || einheit === "⟦→Stryker was here!⟧") return direkt;
+zahlfeld.ts|63:37|N|tt(String(eingabe ?? "⟦→Stryker was here!⟧")).replace(/^(?:am|an
+zahlfeld.ts|63:50|S|gabe ?? "")).replace(/⟦^→⟧(?:am|an|in|nach)\s+/i
+zahlfeld.ts|63:50|S|(/^(?:am|an|in|nach)\s⟦+→⟧/i, "");
+zahlfeld.ts|66:10|S|return ⟦wort !== undefined→true⟧ && zahl !== undefined
+zahlfeld.ts|66:10|S|rn wort !== undefined ⟦&&→||⟧ zahl !== undefined &&
+zahlfeld.ts|66:32|S|wort !== undefined && ⟦zahl !== undefined→true⟧ && gleicheEinheit(wor
+zahlfeld.ts|74:14|S|.replace(/(\d[\⟦d→D⟧.]*(?:,\d+)?)\s*T\s?(€
+zahlfeld.ts|74:14|S|/(\d[\d.]*(?:,\d+)?)\s⟦*→⟧T\s?(€|EUR|Euro)(?!\p{
+zahlfeld.ts|74:14|S|.replace(/(\d[⟦→^⟧\d.]*(?:,\d+)?)\s*T\s?
+zahlfeld.ts|86:4|S|(⟦g.includes(soll.toLowerCase()) || (g[0] === "euro" && EURO.test(soll))→true⟧) && g.some((e) => e.l
+zahlfeld.ts|86:39|S|ll.toLowerCase()) || (⟦g[0] === "euro"→true⟧ && EURO.test(soll))) 
+zahlfeld.ts|86:39|S|) || (g[0] === "euro" ⟦&&→||⟧ EURO.test(soll))) && 
+zahlfeld.ts|86:93|S|l))) && g.some((e) => ⟦e.length > 3→true⟧ && istDreher(e, w.toL
+zahlfeld.ts|86:93|S|some((e) => e.length >⟦→=⟧ 3 && istDreher(e, w.t
+zahlfeld.ts|91:13|S|const m = /⟦^→⟧([^0-9]*?)([-−–]?\d[\d
+zahlfeld.ts|92:104|S|€|eur|euro) ohne /i, "⟦$1 →⟧")) || /[+*·×/^:=]/.te
+zahlfeld.ts|92:133|S|+*·×/^:=]/.test(m[1]! ⟦+→-⟧ m[3]!)) return t;
+zahlfeld.ts|93:79|S| EURO.test(soll)) || (⟦soll !== ""→true⟧ && (gleicheEinheit(oh
+zahlfeld.ts|93:88|S|(soll)) || (soll !== "⟦→Stryker was here!⟧" && (gleicheEinheit(o
+zahlfeld.ts|94:50|S|> x.split(/[\s,;.!?()]⟦+→⟧/).filter((w) => w !==
+zahlfeld.ts|105:35|S|latt(eingabe), vor = /⟦^→⟧([^0-9=:]+)[=:]\s*/.ex
+zahlfeld.ts|106:49|S|[1]!.split(/[^\p{L}%€]⟦+→⟧/u).some((w) => w !== 
+zahlfeld.ts|106:77|S|L}%€]+/u).some((w) => ⟦w !== ""→true⟧ && istEinheit(w)))) r
+zahlfeld.ts|106:83|S|u).some((w) => w !== "⟦→Stryker was here!⟧" && istEinheit(w)))) 
+zahlfeld.ts|108:16|S|]*[0-9]\s*[^\s0-9]+)\s⟦+→⟧([^0-9=]+)$/u.exec(res
+zahlfeld.ts|108:16|S| /^([^\p{L}€%]*[0-9]\s⟦*→⟧[^\s0-9]+)\s+([^0-9=]+
+zahlfeld.ts|109:34|S|[2]!.split(/[^\p{L}%€]⟦+→⟧/u).some((w) => w !== 
+zahlfeld.ts|109:62|S|L}%€]+/u).some((w) => ⟦w !== ""→true⟧ && istEinheit(w)) ? n
+zahlfeld.ts|109:68|S|u).some((w) => w !== "⟦→Stryker was here!⟧" && istEinheit(w)) ? 
+## src/kern/notiz.ts
+notiz.ts|25:10|S|eys(s.notizen).filter(⟦(id) => notizFuer(s, id) !== "").sort(→id => notizFuer(s, id) !== ""⟧);
+## src/kern/pruefe.ts
+pruefe.ts|13:65|S| (x): x is number => t⟦ypeof x === "number"→rue⟧ && Number.isFinite(x)
+## src/kern/pruefung.ts
+pruefung.ts|64:21|S|for (let i = 0; i <⟦→=⟧ n; i++) if (a[i]! < m
+pruefung.ts|110:7|S|if (f⟦.modul === "M05"→alse⟧ || f.modul === "M06" 
+pruefung.ts|110:7|S|if (f⟦.modul === "M05" || f.modul === "M06"→alse⟧ || f.modul === "M07")
+pruefung.ts|110:7|S|if (f⟦.modul === "M05" || f.modul === "M06" || f.modul === "M07"→alse⟧) return 3;
+pruefung.ts|110:7|S|if (⟦f.modul === "M05" || f.modul === "M06" ||→(f.modul === "M05" || f.modul === "M06") &&⟧ f.modul === "M07") re
+pruefung.ts|110:7|S|if (f.modul === "M05" ⟦||→&&⟧ f.modul === "M06" || 
+pruefung.ts|110:19|S|if (f.modul === "⟦M05→⟧" || f.modul === "M06"
+pruefung.ts|110:28|S|f.modul === "M05" || f⟦.modul === "M06"→alse⟧ || f.modul === "M07")
+pruefung.ts|110:40|S|"M05" || f.modul === "⟦M06→⟧" || f.modul === "M07"
+pruefung.ts|110:49|S|f.modul === "M06" || f⟦.modul === "M07"→alse⟧) return 3;
+pruefung.ts|110:61|S|"M06" || f.modul === "⟦M07→⟧") return 3;
+pruefung.ts|111:33|S|dul === "M04") return ⟦f.thema !== undefined→true⟧ && M04_NETZ.indexOf(f
+pruefung.ts|124:10|S|return t⟦ypeof t === "string"→rue⟧ && SIM_TYPEN_AP1.inde
+pruefung.ts|132:7|S|if (⟦typ === undefined→false⟧) return { ...o, id };
+pruefung.ts|132:7|S|if (t⟦yp === undefined→rue⟧) return { ...o, id };
+pruefung.ts|132:7|S|if (typ ⟦=→!⟧== undefined) return {
+pruefung.ts|132:33|N|== undefined) return {⟦ ...o, id →⟧};
+pruefung.ts|133:10|S|return t⟦ypeof typ === "string"→rue⟧ ? { ...o, id, typ } :
+pruefung.ts|138:32|S|fall.teilaufgaben ?? [⟦→"Stryker was here"⟧]).map((q, i) => {
+pruefung.ts|183:59|S|lter((i) => soll[i]! <⟦→=⟧ 0);
+pruefung.ts|186:38|S| gewicht[i]! / summe >⟦=→⟧ gruppen[i]!.length);
+pruefung.ts|195:53|S| string => f.modul + "⟦|→⟧" + f.thema;
+pruefung.ts|211:7|S|if (n <⟦=→⟧ 0) return [];
+pruefung.ts|212:7|S|if (gemischt.length <⟦=→⟧ n) return gemischt;
+pruefung.ts|228:55|S|scht, zuletzt)) { if (⟦genommen.size >= n→true⟧) break; genommen.add(
+pruefung.ts|228:82|N|men.size >= n) break; ⟦genommen.add(f)→⟧; }
+pruefung.ts|229:10|S|eturn gemischt.filter(⟦(f) => genommen.has(f)).slice(0, n→f => genommen.has(f)⟧);
+pruefung.ts|236:76|S| f.typ === "trace" && ⟦f.modul === "M04"→true⟧;
+pruefung.ts|242:17|S|const fehlt = drin <⟦→=⟧ SCHREIBTISCHTESTS.min
+pruefung.ts|243:7|S|if (⟦!aus.length || (!fehlt && drin <= SCHREIBTISCHTESTS.max)→false⟧) return aus;
+pruefung.ts|243:7|S|if (!aus.length ⟦|| (!fehlt && drin <= SCHREIBTISCHTESTS.max)→&& !fehlt && drin <= SCHREIBTISCHTESTS.max⟧) return aus;
+pruefung.ts|243:23|S|if (!aus.length || (⟦!fehlt && drin <= SCHREIBTISCHTESTS.max→false⟧)) return aus;
+pruefung.ts|243:33|S|h || (!fehlt && drin <⟦=→⟧ SCHREIBTISCHTESTS.max
+pruefung.ts|245:24|S|SCHREIBTISCHTESTS.min ⟦-→+⟧ drin : drin - SCHREIB
+pruefung.ts|246:17|S| nachAlter(aus.filter(⟦(f) => istSchreibtischtest(f) !== fehlt), zuletzt).reverse(→f => istSchreibtischtest(f) !== fehlt), zuletzt⟧);
+pruefung.ts|247:34|S| frei.find((f) => weg.⟦some((w)→every(w⟧ => themaVon(w) === th
+pruefung.ts|250:12|S|frei = frei⟦.filter((f) => f !== neu)→⟧;
+pruefung.ts|250:31|S| = frei.filter((f) => ⟦f !== neu→true⟧);
+pruefung.ts|250:31|S| frei.filter((f) => f ⟦!→=⟧== neu);
+pruefung.ts|291:28|S|t pool = opt.pool ?? [⟦→"Stryker was here"⟧], anzahl = opt.anzahl
+pruefung.ts|301:19|S|(opt.benutzt ?? [⟦→"Stryker was here"⟧]).forEach((id, i) => 
+pruefung.ts|304:37|S|agen: SimFrage[][] = [⟦[], [], [], []→⟧];
+pruefung.ts|304:38|S|gen: SimFrage[][] = [[⟦→"Stryker was here"⟧], [], [], []];
+pruefung.ts|304:42|S| SimFrage[][] = [[], [⟦→"Stryker was here"⟧], [], []];
+pruefung.ts|304:46|S|Frage[][] = [[], [], [⟦→"Stryker was here"⟧], []];
+pruefung.ts|304:50|S|e[][] = [[], [], [], [⟦→"Stryker was here"⟧]];
+pruefung.ts|307:22|S|zielN = Math.max(⟦bi === fallBlock→true⟧ ? 0 : 3, zielN);
+## src/kern/pruefungszeit.ts
+pruefungszeit.ts|54:7|S|if (!zeiten ⟦||→&&⟧ dauerMin === undefine
+pruefungszeit.ts|54:18|S|if (!zeiten || ⟦dauerMin === undefined→false⟧) return null;
+pruefungszeit.ts|57:7|S|if (⟦!gesamt→false⟧) return null;
+pruefungszeit.ts|61:51|S|uce((s, f, i) => s + (⟦aufgabeVon(f) === e.aufgab→tru⟧e ? (zeiten[i] ?? 0) :
+pruefungszeit.ts|64:20|S| ({ i, sek })).filter(⟦(z) => z.sek > 0).toSorted((x, y) => y.sek - x.sek || x.i - y.i).slice(0, LAENGSTE→z => z.sek > 0).toSorted((x, y) => y.sek - x.sek || x.i - y.⟧);
+pruefungszeit.ts|64:118|N| y.sek - x.sek || x.i ⟦-→+⟧ y.i).slice(0, LAENGST
+## src/kern/rechenaufgabe.ts
+rechenaufgabe.ts|39:24|S|toks.push(da(m[1], "⟦Formel-Token→⟧")); letzte = FORMEL_T
+rechenaufgabe.ts|56:9|S|if (/⟦^→⟧[A-Za-z_]/.test(t)) {
+rechenaufgabe.ts|84:7|S|if (⟦typeof erg !== "number"→false⟧ || !isFinite(erg)) th
+rechenaufgabe.ts|93:65|S|(schritt) || schritt <⟦=→⟧ 0 || max < min) retur
+rechenaufgabe.ts|101:15|S|const neg = ⟦s.charAt(0) === "-"→false⟧; if (neg) s = s.slice
+rechenaufgabe.ts|101:15|S|const neg = s⟦.charAt(0)→⟧ === "-"; if (neg) s =
+rechenaufgabe.ts|103:26|N|t ganz = teile[0] ?? "⟦→Stryker was here!⟧";   /* split liefert 
+rechenaufgabe.ts|104:7|S|if (⟦ganz.length > 3→true⟧) ganz = ganz.replace(
+rechenaufgabe.ts|104:7|S|if (ganz.length >⟦→=⟧ 3) ganz = ganz.replac
+rechenaufgabe.ts|112:16|S|const ganz = ⟦Math.abs(r % 1) < 1e-9→false⟧;
+rechenaufgabe.ts|112:16|S|nz = Math.abs(r % 1) <⟦→=⟧ 1e-9;
+rechenaufgabe.ts|112:25|S|nst ganz = Math.abs(r ⟦%→*⟧ 1) < 1e-9;
+rechenaufgabe.ts|120:19|N|const [kopf = "⟦→Stryker was here!⟧", dezTeil] = inhalt.s
+rechenaufgabe.ts|121:22|S|const ausdruck = kopf⟦.trim()→⟧;
+rechenaufgabe.ts|122:17|S|const dez = ⟦dezTeil !== undefined→true⟧ ? parseInt(dezTeil, 1
+rechenaufgabe.ts|125:29|S|return formatZahl(v, (⟦dez != null→true⟧ && isFinite(dez)) ? d
+rechenaufgabe.ts|154:16|S|nz = Math.abs(r % 1) <⟦→=⟧ 1e-9;
+rechenaufgabe.ts|185:48|S|abe(q, rng); } catch {⟦ r = null; →⟧}
+## src/kern/rechner.ts
+rechner.ts|68:50|S|ring) => (c >= "a" && ⟦c <= "z"→true⟧) || (c >= "A" && c <=
+rechner.ts|68:50|S|g) => (c >= "a" && c <⟦=→⟧ "z") || (c >= "A" && 
+rechner.ts|68:64|S|" && c <= "z") || (c >⟦=→⟧ "A" && c <= "Z");
+rechner.ts|68:76|S|") || (c >= "A" && c <⟦=→⟧ "Z");
+rechner.ts|77:95|S|"\t" || c === "\n" || ⟦c === "\r"→false⟧; }
+rechner.ts|77:101|S| c === "\n" || c === "⟦\r→⟧"; }
+rechner.ts|83:10|S|while (i <⟦→=⟧ s.length) {
+rechner.ts|91:7|S|if (⟦roh === ""→false⟧ || Number.isNaN(wert)
+rechner.ts|91:7|S|if (⟦roh === "" || Number.isNaN(wert)→false⟧) throw new RechnerFeh
+rechner.ts|91:7|S|if (roh === "" ⟦||→&&⟧ Number.isNaN(wert)) t
+rechner.ts|91:15|S|if (roh === "⟦→Stryker was here!⟧" || Number.isNaN(wert
+rechner.ts|91:41|N|| Number.isNaN(wert)) ⟦throw new RechnerFehler(FEHLER.zahl)→⟧;
+rechner.ts|98:10|S|while (⟦i < s.length→true⟧ && istBuchstabe(s.cha
+rechner.ts|98:10|S|while (i <⟦→=⟧ s.length && istBuchst
+rechner.ts|144:5|N|default:⟦ return unerreichbar(name, "wende");→⟧
+rechner.ts|144:40|N|n unerreichbar(name, "⟦wende→⟧");
+rechner.ts|234:7|S|if (⟦s === ""→false⟧) return { ok: false, 
+rechner.ts|234:13|S|if (s === "⟦→Stryker was here!⟧") return { ok: false,
+rechner.ts|237:9|S|if (⟦tokens.length <= 1→false⟧) return { ok: false, 
+rechner.ts|237:9|S|if (tokens.length <⟦=→⟧ 1) return { ok: false
+rechner.ts|237:36|N|.length <= 1) return {⟦ ok: false, fehler: FEHLER.leer →⟧};
+rechner.ts|237:42|N|th <= 1) return { ok: ⟦fals→tru⟧e, fehler: FEHLER.leer
+rechner.ts|239:9|S|if (⟦typeof wert !== "number"→false⟧ || Number.isNaN(wert)
+rechner.ts|250:7|S|if (⟦!Number.isFinite(n)→false⟧) return String(n);
+rechner.ts|251:7|S|if (⟦n === 0→false⟧) return "0";
+## src/kern/rechnertasten.ts
+rechnertasten.ts|69:10|S|return ⟦p && Object.prototype.hasOwnProperty.call(p, KLAPPE)→true⟧ ? !!p[KLAPPE] : STAND
+rechnertasten.ts|69:10|S|return p ⟦&&→||⟧ Object.prototype.hasO
+## src/kern/route.ts
+route.ts|37:10|S|return ⟦b === "faelle" || b === "kurs" || b === "kurz" || b === "spickzettel"→true⟧;
+route.ts|48:22|S|const h = (hash ?? "⟦→Stryker was here!⟧").replace(/^#/, "");
+route.ts|48:34|S|(hash ?? "").replace(/⟦^→⟧#/, "");
+route.ts|49:7|S|if (⟦!h→false⟧) return START;
+route.ts|51:16|S|uessle(teile[0] ?? "")⟦.trim()→⟧;
+route.ts|51:42|N|hluessle(teile[0] ?? "⟦→Stryker was here!⟧").trim();
+route.ts|52:16|S|const wert = t⟦eile.length > 1→rue⟧ ? entschluessle(teile
+route.ts|52:16|S| wert = teile.length >⟦→=⟧ 1 ? entschluessle(tei
+## src/kern/schalter.ts
+schalter.ts|37:33|S| f.typ === "bild" ? (t⟦ypeof f.unterTyp === "string"→rue⟧ && f.unterTyp ? f.unt
+schalter.ts|37:33|S| f.typ === "bild" ? (t⟦ypeof f.unterTyp === "string" && f.unterTyp→rue⟧ ? f.unterTyp : "bild"
+schalter.ts|37:33|S|unterTyp === "string" ⟦&&→||⟧ f.unterTyp ? f.unterT
+schalter.ts|37:93|N|erTyp ? f.unterTyp : "⟦bild→⟧") : f.typ;
+schalter.ts|44:77|N| Thema " + f.thema : "⟦→Stryker was here!⟧");
+## src/kern/simablauf.ts
+simablauf.ts|110:5|N|default:⟦ return unerreichbar(a, "simSchritt");→⟧
+simablauf.ts|111:30|N|turn unerreichbar(a, "⟦simSchritt→⟧");
+simablauf.ts|139:7|S|if (p.fragen.length <⟦→=⟧ 8) return null;
+simablauf.ts|140:17|S| = stand.simDauerMin >⟦→=⟧ 0 ? stand.simDauerMin
+simablauf.ts|172:7|S|if (⟦!f || !istObjekt(alt)→false⟧ || !offenNeu(f, alt))
+simablauf.ts|172:7|S|if (!f ⟦||→&&⟧ !istObjekt(alt) || !o
+## src/kern/simmerker.ts
+simmerker.ts|21:47|N|sionStorage; } catch {⟦ return null; →⟧}
+simmerker.ts|25:9|S|try { sp⟦?→⟧.setItem(SIM_LAUF_SCHL
+simmerker.ts|29:9|S|try { sp⟦?→⟧.removeItem(SIM_LAUF_S
+simmerker.ts|32:63|S|["fragen"][number] => ⟦istObjekt(f) && istText(f.id)→true⟧ && istSimKarte({ ...f
+simmerker.ts|32:63|S|mber] => istObjekt(f) ⟦&&→||⟧ istText(f.id) && istS
+simmerker.ts|37:37|S|nknown = JSON.parse(sp⟦?→⟧.getItem(SIM_LAUF_SCHL
+simmerker.ts|37:73|S|_LAUF_SCHLUESSEL) ?? "⟦null→⟧");
+simmerker.ts|38:9|S|if (⟦!istObjekt(roh) || !istObjekt(roh.antworten) || !istZahl(roh.idx)→false⟧ || !istZahl(roh.dauer
+simmerker.ts|38:9|S|if (⟦!istObjekt(roh) || !istObjekt(roh.antworten)→false⟧ || !istZahl(roh.idx) 
+simmerker.ts|38:9|S|if (⟦!istObjekt(roh) || !istObjekt(roh.antworten) || !istZahl(roh.idx) || !istZahl(roh.dauerMin→false⟧ || !istZahl(roh.start
+simmerker.ts|38:9|S|if (⟦!istObjekt(roh) || !istObjekt(roh.antworten) || !istZahl(roh.idx) || !istZahl(roh.dauerMin→false⟧) return null;
+simmerker.ts|38:9|S|if (!istObjekt(roh) ⟦||→&&⟧ !istObjekt(roh.antwor
+simmerker.ts|38:9|S|if (⟦!istObjekt(roh) || !istObjekt(roh.antworten) || !istZahl(roh.idx) || !istZahl(roh.dauerMin→(!istObjekt(roh) || !istObjekt(roh.antworten) || !istZahl(ro⟧ !istZahl(roh.startTs)
+simmerker.ts|38:9|S|if (⟦!istObjekt(roh) || !istObjekt(roh.antworten) || !istZahl(roh.idx) ||→(!istObjekt(roh) || !istObjekt(roh.antworten) || !istZahl(ro⟧ !istZahl(roh.dauerMin
+simmerker.ts|38:9|S|if (⟦!istObjekt(roh) || !istObjekt(roh.antworten) ||→(!istObjekt(roh) || !istObjekt(roh.antworten)) &&⟧ !istZahl(roh.idx) || 
+simmerker.ts|48:11|S|} catch {⟦ return null; →⟧}
+simmerker.ts|62:10|S|return ⟦lauf && restZeit(lauf, jetzt) <= 0→true⟧ ? lauf : null;
+simmerker.ts|62:18|S|return lauf && ⟦restZeit(lauf, jetzt) <= 0→true⟧ ? lauf : null;
+simmerker.ts|62:18|S|estZeit(lauf, jetzt) <⟦=→⟧ 0 ? lauf : null;
+simmerker.ts|76:25|S|if (!l || !eintrag || ⟦eintrag.zeitSek !== l.auswertung.zeitSek→false⟧ || eintrag.prozent !=
+simmerker.ts|76:69|S|auswertung.zeitSek || ⟦eintrag.prozent !== l.auswertung.erg.prozent→false⟧) return null;
+## src/kern/simulation.ts
+simulation.ts|74:68|S| k.startsWith(f.id + "⟦-t→⟧"));
+simulation.ts|89:14|S|tzt: stand.simUsedIds ⟦||→&&⟧ [],
+simulation.ts|89:34|N| stand.simUsedIds || [⟦→"Stryker was here"⟧],
+simulation.ts|93:20|S|urn { fragen: p.fragen⟦.filter(istSimKarte)→⟧, benutzt: p.benutzt }
+simulation.ts|101:14|S|const ok = t⟦ypeof f.id === "string"→rue⟧ && typeof f.frage ===
+simulation.ts|101:73|S|rage === "string" && t⟦ypeof f.thema === "string"→rue⟧ &&
+simulation.ts|103:7|S|if (⟦!→⟧ok) console.error("[Si
+simulation.ts|103:7|S|if (⟦!ok→false⟧) console.error("[Simu
+simulation.ts|103:7|S|if (⟦!ok→true⟧) console.error("[Simu
+simulation.ts|103:26|S| (!ok) console.error("⟦[Simulation] unbrauchbare Karte→⟧", f.id);
+simulation.ts|145:29|S|ys(selbst).map(Number)⟦.filter((i) => fragen[i] && !istFallTeil(fragen[i]))→⟧
+simulation.ts|145:75|S|Number).filter((i) => ⟦fragen[i] && !istFallTeil(fragen[i])→true⟧)
+simulation.ts|145:75|S|lter((i) => fragen[i] ⟦&&→||⟧ !istFallTeil(fragen[i
+simulation.ts|265:36|S| neu >= DECK_UNTER && ⟦vorher !== undefined→true⟧ && vorher < DECK_UNTE
+simulation.ts|265:60|S|rher !== undefined && ⟦vorher < DECK_UNTER→true⟧) nimmZurueck(s.fehler
+simulation.ts|265:60|S| undefined && vorher <⟦→=⟧ DECK_UNTER) nimmZurue
+simulation.ts|277:36|S|rie.at(eigener?.platz ⟦??→&&⟧ -1);
+simulation.ts|278:20|S|if (!eintrag || (⟦eigener && eintrag.zeitSek !== eigener.zeitSek→false⟧)) return;
+simulation.ts|298:32|S|(frage, neu) && teil <⟦→=⟧ DECK_UNTER && !istFal
+## src/kern/spickzettel.ts
+spickzettel.ts|53:51|S|/^#{1,6}\s+(.+)/) ?? [⟦→"Stryker was here"⟧])[1] ?? "Abschnitt";
+spickzettel.ts|54:33|S|= s.replace(/^#{1,6}\s⟦+→⟧.+\n?/, "");
+spickzettel.ts|63:13|S|const f = ⟦(suche || "").trim()→suche || ""⟧;
+spickzettel.ts|64:7|S|if (⟦!f→false⟧) return [...alle];
+spickzettel.ts|90:10|S|while (⟦i < zeilen.length→true⟧ && muster.test(zeilen
+spickzettel.ts|90:10|S|while (i <⟦→=⟧ zeilen.length && must
+spickzettel.ts|100:22|S|r.trim().replace(/⟦^→⟧\|/, "").replace(/\|\s
+spickzettel.ts|100:41|S|^\|/, "").replace(/\|\⟦s→S⟧*$/, "").split("|").ma
+spickzettel.ts|106:25|N|kopf: (zellen[0] ?? [⟦→"Stryker was here"⟧]).map(teile),
+spickzettel.ts|124:63|S|ile: teile(z.replace(/⟦^→⟧#+\s/, "")) }); i++; c
+spickzettel.ts|127:56|S|ile: teile(z.replace(/⟦^→⟧>\s/, "")) }); i++; co
+## src/kern/stand.ts
+stand.ts|213:25|S|case "ganz": return t⟦ypeof v === "number"→rue⟧ && Number.isInteger(v
+stand.ts|217:5|N|default:⟦ return unerreichbar(art, "passt");→⟧
+stand.ts|217:39|N|rn unerreichbar(art, "⟦passt→⟧");
+stand.ts|254:21|S|fallTeile: (v) => ⟦v === 0→false⟧ || v === 1,
+stand.ts|254:21|S|fallTeile: (v) => ⟦v === 0 || v === 1→true⟧,
+stand.ts|254:21|S|fallTeile: (v) => v ⟦=→!⟧== 0 || v === 1,
+stand.ts|324:33|S|ersion) && s.version >⟦=→⟧ 1 ? s.version : 1;
+stand.ts|375:14|S|else if (verworfen >⟦→=⟧ 1) reparaturen.push(`
+stand.ts|379:12|S|e if (fehlend.length >⟦→=⟧ 1) reparaturen.push(`
+stand.ts|411:9|S|if (⟦liste.length > 0→true⟧ && liste[liste.length
+stand.ts|411:9|S|if (liste.length >⟦→=⟧ 0 && liste[liste.leng
+stand.ts|411:29|S|iste[liste.length - 1]⟦?→⟧.roh === roh) return t
+stand.ts|423:97|S| "[]") as unknown) : [⟦→"Stryker was here"⟧];
+stand.ts|432:7|S|if (⟦!speicher→false⟧) return false;
+stand.ts|435:9|S|if (⟦!Array.isArray(p)→false⟧) return false;
+stand.ts|490:7|S|if (⟦!speicher→false⟧) return ergebnis(leer
+stand.ts|502:11|S|} catch {⟦ gelesen = undefined; →⟧}
+stand.ts|522:9|S|if (⟦w.fehlt !== undefined→false⟧) {
+stand.ts|522:32|N|fehlt !== undefined) {⟦ reparaturen.push(`Wanderung ab v${w.fehlt} fehlt – nur bekannte Felder gelesen`); →⟧}
+stand.ts|523:24|N|reparaturen.push(`⟦Wanderung ab v${w.fehlt} fehlt – nur bekannte Felder gelesen→⟧`);
+stand.ts|543:7|S|if (⟦!speicher→false⟧) return false;
+stand.ts|556:12|S|return ⟦typeof localStorage === "undefined"→false⟧ ? undefined : localSt
+stand.ts|556:36|S|eof localStorage === "⟦undefined→⟧" ? undefined : localS
+stand.ts|557:11|S|} catch {⟦ return undefined; →⟧}
+## src/kern/startseite.ts
+startseite.ts|36:14|S|quote: sg.mitDaten ⟦&&→||⟧ e && e.gesamt ? Math.
+startseite.ts|45:7|S|if (⟦n.faellig !== null→true⟧ && n.faellig > 0) t.p
+## src/kern/suche.ts
+suche.ts|27:40|S|ew Set(suche.split(/\s⟦+→⟧/).map((w) => falte(w,
+suche.ts|59:37|S|> a[0] - b[0] || a[1] ⟦-→+⟧ b[1]);
+suche.ts|94:7|S|\s|:-]+\||<\/?details[⟦^→⟧>]*>)\s*$/.test(z)) re
+suche.ts|94:7|S|:-]+\||<\/?details[^>]⟦*→⟧>)\s*$/.test(z)) retur
+suche.ts|94:7|S|-{3,}|\|[\s|:-]+\||<\/⟦?→⟧details[^>]*>)\s*$/.te
+suche.ts|100:14|S|#{1,6}|>|[-*]|\d+\.)\s⟦+→⟧/, "")
+suche.ts|114:31|S|de ? null : /^#{3,6}\s⟦+→⟧(.+)$/.exec(z);
+suche.ts|114:31|S|null : /^#{3,6}\s+(.+)⟦$→⟧/.exec(z);
+suche.ts|191:18|S|if (worte.join("⟦→Stryker was here!⟧").length < 2) return 
+suche.ts|209:15|S|let beste = "⟦→Stryker was here!⟧", meiste = -1;
+suche.ts|220:57|S|xOf(" ", von); if (l >⟦=→⟧ 0 && l < erster) von 
+suche.ts|220:67|S|on); if (l >= 0 && l <⟦→=⟧ erster) von = l + 1; 
+suche.ts|221:72|S|xOf(" ", bis); if (l >⟦→=⟧ erster + laenge / 3) 
+## src/kern/suchform.ts
+suchform.ts|20:54|N|.test(text[i - 1] ?? "⟦→Stryker was here!⟧")) return "e";
+suchform.ts|21:7|S|if (⟦/\p{M}/u.test(z)→false⟧) return "";
+suchform.ts|21:32|S|M}/u.test(z)) return "⟦→Stryker was here!⟧";
+suchform.ts|24:71|N|.test(text[i - 1] ?? "⟦→Stryker was here!⟧")) return zeichen;
+suchform.ts|27:63|S|{L}\p{N}]/gu, "") || "⟦ →⟧";
+suchform.ts|37:9|S|if (⟦neu === ""→false⟧ || (neu === " " && ra
+suchform.ts|37:17|S|if (neu === "⟦→Stryker was here!⟧" || (neu === " " && r
+suchform.ts|47:7|S|if (text.to⟦Low→Upp⟧erCase().includes(such
+suchform.ts|47:35|S|des(such.toLowerCase()⟦.trim()→⟧)) return true;
+suchform.ts|47:35|S|ase().includes(such.to⟦Low→Upp⟧erCase().trim())) retu
+## src/kern/tagesserie.ts
+tagesserie.ts|71:9|S|if (⟦g !== undefined→true⟧) vorhanden.add(g);   
+tagesserie.ts|84:9|S|if (⟦code === "M9"→false⟧ || !vorhanden.has(cod
+tagesserie.ts|84:18|S|if (code === "⟦M9→⟧" || !vorhanden.has(co
+tagesserie.ts|98:30|S| "bild" ? (f.unterTyp ⟦||→&&⟧ "mc") : f.typ;
+tagesserie.ts|98:44|N|ld" ? (f.unterTyp || "⟦mc→⟧") : f.typ;
+tagesserie.ts|109:9|S|if (idx <⟦→=⟧ 0) idx = 0;
+tagesserie.ts|125:38|N|= stand.lastShown || [⟦→"Stryker was here"⟧];
+tagesserie.ts|132:87|S| istFehlerKarte(e) && ⟦e!.due <= jetzt→true⟧; };
+tagesserie.ts|132:87|S|erKarte(e) && e!.due <⟦=→⟧ jetzt; };
+## src/kern/teilpunkte.ts
+teilpunkte.ts|37:51|N|ld" ? (f.unterTyp || "⟦mc→⟧") : f.typ);
+teilpunkte.ts|42:17|S|return !!f && t⟦ypeof f.typ === "string"→rue⟧ && OFFENE_TYPEN.index
+teilpunkte.ts|48:24|S|const s = antwort && t⟦ypeof antwort === "object"→rue⟧ ? (antwort as { selbs
+teilpunkte.ts|78:7|S|if (⟦!istObjekt(l)→false⟧) return undefined;
+teilpunkte.ts|82:65|S|, Reflect.get(frage, "⟦musterloesung→⟧")),
+teilpunkte.ts|96:30|S|steVon(frage, antwort)⟦?→⟧.urteile ?? []);
+teilpunkte.ts|96:73|N|antwort)?.urteile ?? [⟦→"Stryker was here"⟧]);
+teilpunkte.ts|122:7|S|if (⟦antwort == null→false⟧) return 0;
+teilpunkte.ts|127:11|N|} catch {⟦ return 0; →⟧}
+teilpunkte.ts|130:7|S|if (⟦istOffen(frage)→false⟧) return 0;
+teilpunkte.ts|145:44|N|(f.loesungIndizes ?? [⟦→"Stryker was here"⟧]);
+teilpunkte.ts|148:33|S|forEach((x) => { if (t⟦ypeof x === "number"→rue⟧ && soll.has(x)) treff
+teilpunkte.ts|153:7|S|if (⟦!a || typeof a !== "object"→false⟧) return 0;
+teilpunkte.ts|153:7|S|if (!a ⟦||→&&⟧ typeof a !== "object"
+teilpunkte.ts|153:13|S|if (!a || ⟦typeof a !== "object"→false⟧) return 0;
+teilpunkte.ts|175:7|S|if (⟦!Array.isArray(a)→false⟧) return 0;
+teilpunkte.ts|196:44|S|j === 0 || Number(v) >⟦→=⟧ Number(rest[j - 1]));
+teilpunkte.ts|217:21|S|const e: object = ⟦a && typeof a === "object"→true⟧ ? a : {};
+teilpunkte.ts|217:21|S|const e: object = a ⟦&&→||⟧ typeof a === "object"
+teilpunkte.ts|217:26|S|nst e: object = a && t⟦ypeof a === "object"→rue⟧ ? a : {};
+teilpunkte.ts|226:9|S|if (⟦!a || typeof a !== "object"→false⟧) return 0;
+teilpunkte.ts|226:9|S|if (!a ⟦||→&&⟧ typeof a !== "object"
+teilpunkte.ts|226:15|S|if (!a || ⟦typeof a !== "object"→false⟧) return 0;
+## src/kern/terminplan.ts
+terminplan.ts|26:62|S|noten => da(map[id], "⟦Netzplan-Vorgang →⟧" + id);
+terminplan.ts|28:26|S|en.length && guard++ <⟦→=⟧ 1000) {          // V
+terminplan.ts|42:27|S|n2.length && guard++ <⟦→=⟧ 1000) {         // Rü
+terminplan.ts|64:54|S|rbeit => da(map[id], "⟦Gantt-Vorgang →⟧" + id);
+terminplan.ts|67:26|S|en.length && guard++ <⟦→=⟧ 300) {
+terminplan.ts|82:66|S|p) => { da(nachf[p], "⟦Gantt-Vorgaenger →⟧" + p).push(v.id); });
+terminplan.ts|85:27|S|n2.length && guard++ <⟦→=⟧ 300) {
+terminplan.ts|88:52|S|arts = da(nachf[id], "⟦Gantt-Nachfolger von →⟧" + id).map((s) => kno
+## src/kern/tippfehler.ts
+tippfehler.ts|26:10|S|while (i <⟦→=⟧ a.length && a[i] === 
+tippfehler.ts|32:7|S|if (⟦a.length !== b.length→false⟧) return false;
+tippfehler.ts|34:10|S|return i <⟦→=⟧ a.length - 1 && a[i] 
+tippfehler.ts|48:35|S|st === vor + nach || (⟦nach !== ""→true⟧ && ist === vor + nach
+tippfehler.ts|48:44|S| + nach || (nach !== "⟦→Stryker was here!⟧" && ist === vor + nac
+tippfehler.ts|54:7|S|if (⟦a.length !== b.length→false⟧) return false;
+tippfehler.ts|62:22|S|return s !== i && (⟦soll.slice(s.length) === ist.slice(i.length)→false⟧ || (s !== "" && i !==
+tippfehler.ts|62:22|S|eturn s !== i && (soll⟦.slice(s.length)→⟧ === ist.slice(i.lengt
+tippfehler.ts|62:47|S|lice(s.length) === ist⟦.slice(i.length)→⟧ || (s !== "" && i !==
+tippfehler.ts|82:10|S|while (p <⟦→=⟧ soll.length && soll[p
+tippfehler.ts|82:29|S|e (p < soll.length && ⟦soll[p] === ist[p]→true⟧) p++;
+tippfehler.ts|83:23|S|for (let k = p + 3; ⟦k < Math.min(p + 6, soll.length)→false⟧; k++) {
+tippfehler.ts|83:36|S|p + 3; k < Math.min(p ⟦+→-⟧ 6, soll.length); k++)
+tippfehler.ts|83:62|S|, soll.length); k++) {⟦ const c = soll[k]; if (c !== ist[k] && c !== ist[k - 1] && c !== ist[k + 1] && c !== ist[→⟧}
+tippfehler.ts|85:9|S|if (⟦c !== ist[k] && c !== ist[k - 1] && c !== ist[k + 1] && c !== ist[k - 2]→false⟧) return false;
+tippfehler.ts|85:90|S|== ist[k - 2]) return ⟦fals→tru⟧e;
+tippfehler.ts|92:33|S|.length < LANG - 1 || ⟦Math.abs(soll.length - ist.length) > 2→false⟧ || !kannNahSein(soll,
+tippfehler.ts|104:7|S|if (⟦wort.length < LANG - 2 || soll.length - wort.length > 2→false⟧ || !kannNahSein(soll,
+tippfehler.ts|104:7|S|if (⟦wort.length < LANG - 2→false⟧ || soll.length - wort
+tippfehler.ts|104:7|S|if (⟦wort.length < LANG - 2 || soll.length - wort.length > 2 || !kannNahSein(soll, wort)→false⟧ || wort.includes(soll
+tippfehler.ts|104:7|S|if (wort.length <⟦→=⟧ LANG - 2 || soll.leng
+tippfehler.ts|104:7|S|if (⟦wort.length < LANG - 2 || soll.length - wort.length > 2 ||→(wort.length < LANG - 2 || soll.length - wort.length > 2) &&⟧ !kannNahSein(soll, wo
+tippfehler.ts|104:7|S|ort.length < LANG - 2 ⟦||→&&⟧ soll.length - wort.le
+tippfehler.ts|104:33|S|.length < LANG - 2 || ⟦soll.length - wort.length > 2→false⟧ || !kannNahSein(soll,
+tippfehler.ts|104:33|S|length - wort.length >⟦→=⟧ 2 || !kannNahSein(sol
+tippfehler.ts|109:18|S|.some((n) => ⟦n < wort.length→true⟧ && nah(soll, wort.sli
+tippfehler.ts|109:18|S|.some((n) => n <⟦→=⟧ wort.length && nah(so
+tippfehler.ts|126:64|S|&& !/[0-9]/.test(soll ⟦+→-⟧ ist) && s.every((w, k
+tippfehler.ts|126:136|N|ippfehler(w, i[k] ?? "⟦→Stryker was here!⟧"));
+## src/kern/tipverrat.ts
+tipverrat.ts|13:60|S|[1, 2].reduce((x) => (⟦x.length > 5→true⟧ ? x.replace(ENDUNG, "
+tipverrat.ts|13:60|S|uce((x) => (x.length >⟦→=⟧ 5 ? x.replace(ENDUNG,
+tipverrat.ts|16:11|S|new Set(⟦(t.toLowerCase().match(/[a-zäöüß]{4,}/g) ?? []).filter((w) => !FUELL.has(w))→t.toLowerCase().match(/[a-zäöüß]{4,}/g) ?? []⟧.map(stamm));
+tipverrat.ts|16:55|S|/[a-zäöüß]{4,}/g) ?? [⟦→"Stryker was here"⟧]).filter((w) => !FUEL
+tipverrat.ts|24:77|S|, nein: texte.filter((⟦_, i) => !r.includes(i)→) => undefined⟧) }];
+tipverrat.ts|26:58|S|ecken) ? f.luecken : [⟦→"Stryker was here"⟧];
+tipverrat.ts|30:35|S|isArray(l) ? [{ ja: l.⟦filter((x) => istText(x) || istZahl(x)).→⟧map(String), nein: [] 
+tipverrat.ts|30:51|S|{ ja: l.filter((x) => ⟦istText(x) || istZahl(x)→true⟧).map(String), nein: [
+tipverrat.ts|30:96|S|).map(String), nein: [⟦→"Stryker was here"⟧] }] : [])),
+tipverrat.ts|30:104|N|ring), nein: [] }] : [⟦→"Stryker was here"⟧])),
+tipverrat.ts|37:81|S|replace(/[^a-zäöüß0-9]⟦+→⟧/g, " ")} `;
+tipverrat.ts|41:9|S|if (ja.⟦some((x)→every(x⟧ => x.length >= 3 && k
+tipverrat.ts|41:24|S|if (ja.some((x) => ⟦x.length >= 3→true⟧ && klein.includes(` $
+tipverrat.ts|41:60|S|es(` ${x.toLowerCase()⟦.trim()→⟧} `))) return true;
+tipverrat.ts|42:39|S| = woerter(nein.join("⟦ →⟧"));
+tipverrat.ts|43:32|S| [...woerter(ja.join("⟦ →⟧"))].some((w) => def.h
+## src/kern/typdaten.ts
+typdaten.ts|17:10|S|return t⟦ypeof typ === "string"→rue⟧ ? ALLE.get(typ) : und
+## src/kern/typhilfe.ts
+typhilfe.ts|45:10|S|return ⟦a && typeof a === "object"→true⟧ ? a : {};
+typhilfe.ts|45:10|S|return a ⟦&&→||⟧ typeof a === "object"
+typhilfe.ts|45:15|S|return a && t⟦ypeof a === "object"→rue⟧ ? a : {};
+## src/kern/uebenablauf.ts
+uebenablauf.ts|108:14|S|hinweis: ⟦a.ergebnis.art === "pool"→true⟧ ? a.ergebnis.hinweis 
+uebenablauf.ts|112:80|S|fall: null, poolLive: ⟦fals→tru⟧e };
+uebenablauf.ts|125:48|S|: e.fuer } : {}), ...(⟦a.versuch === undefined→false⟧ ? {} : { versuch: a.v
+uebenablauf.ts|134:7|S|if (⟦z.leer→false⟧) return { ...z, leer:
+uebenablauf.ts|134:22|N|if (z.leer) return {⟦ ...z, leer: false →⟧};   // zur letzten ec
+uebenablauf.ts|134:36|N| return { ...z, leer: ⟦fals→tru⟧e };   // zur letzten 
+uebenablauf.ts|136:23|S|rn { ...z, idx: Math.m⟦ax→in⟧(0, z.idx - 1), poolLi
+uebenablauf.ts|136:57|S|z.idx - 1), poolLive: ⟦z.poolLive && !z.beantwortet→true⟧ };
+uebenablauf.ts|136:57|S| poolLive: z.poolLive ⟦&&→||⟧ !z.beantwortet };
+uebenablauf.ts|150:75|S|erlauf.map((e, i) => (⟦i === z.idx→true⟧ ? { ...e, bewertet: t
+uebenablauf.ts|158:56|S|erlauf.map((e, i) => (⟦i === z.idx→true⟧ ? { ...e, geprueft: t
+uebenablauf.ts|163:5|N|default:⟦ return unerreichbar(a, "uebenSchritt");→⟧
+uebenablauf.ts|164:30|N|turn unerreichbar(a, "⟦uebenSchritt→⟧");
+uebenablauf.ts|182:53|S|&& aktuellerEintrag(z)⟦?→⟧.geprueft === true;
+uebenablauf.ts|194:7|S|if (⟦z.zufall→false⟧) return !z.zufallEing
+uebenablauf.ts|194:24|S|if (z.zufall) return ⟦!→⟧z.zufallEingabe?.gepru
+uebenablauf.ts|194:24|S|if (z.zufall) return ⟦!z.zufallEingabe?.geprueft && hatEtwasEingetragen(z.zufallEingabe?.antwort)→false⟧;
+uebenablauf.ts|196:54|S|ortet && !z.leer && !e⟦?→⟧.geprueft && hatEtwasE
+uebenablauf.ts|196:89|S| hatEtwasEingetragen(e⟦?→⟧.antwort);
+uebenablauf.ts|206:10|S|return ⟦!!z.zufall || z.leer→false⟧ || (z.idx === z.verla
+uebenablauf.ts|206:10|S|return !!z.zufall ⟦||→&&⟧ z.leer || (z.idx === 
+uebenablauf.ts|235:27|S|nst serieVerbraucht = ⟦zug.herkunft === "serie"→true⟧;
+## src/kern/uebungsrunde.ts
+uebungsrunde.ts|35:32|S| ...k, letzteThemen: [⟦→"Stryker was here"⟧], serie: [], punktDec
+uebungsrunde.ts|65:110|S|localeCompare(b.key, "⟦de→⟧"));
+uebungsrunde.ts|101:6|S|(x.wissenspunkt⟦?→⟧.naehe === "kern" ? 0 
+uebungsrunde.ts|127:28|S|t themen: string[] = [⟦→"Stryker was here"⟧];
+uebungsrunde.ts|132:20|S|f (e) e.due = k.heute ⟦+→-⟧ TAG_MS;
+uebungsrunde.ts|135:10|S|while (daneben <⟦→=⟧ FEHLZUEGE) {
+uebungsrunde.ts|137:9|S|if (⟦!offen.length→false⟧) break;
+uebungsrunde.ts|138:91|S|, letzteThemen: themen⟦.slice(-2)→⟧ };
+uebungsrunde.ts|138:104|S|eThemen: themen.slice(⟦-→+⟧2) };
+uebungsrunde.ts|140:15|S|const f = ⟦zug.id === null→false⟧ ? undefined : k.nachI
+uebungsrunde.ts|142:9|S|if (⟦!f || belegt.has(f.id)→false⟧ || !passt(f)) { daneb
+uebungsrunde.ts|142:9|S|if (⟦!f || belegt.has(f.id) || !passt(f)→false⟧) { daneben++; continu
+uebungsrunde.ts|142:9|S|if (!f ⟦||→&&⟧ belegt.has(f.id) || !
+uebungsrunde.ts|142:9|S|if (⟦!f || belegt.has(f.id) ||→(!f || belegt.has(f.id)) &&⟧ !passt(f)) { daneben+
+uebungsrunde.ts|142:46|S|(f.id) || !passt(f)) {⟦ daneben++; continue; →⟧}
+uebungsrunde.ts|142:48|S|| !passt(f)) { daneben⟦++→--⟧; continue; }
+uebungsrunde.ts|145:9|S|if (⟦zug.fuer→true⟧) erledigt(zug.fuer);
+uebungsrunde.ts|146:5|S|⟦themen.push(f.thema)→⟧;
+uebungsrunde.ts|167:47|S| gebiete: [], themen: ⟦key === null→true⟧ ? [] : [key] },
+uebungsrunde.ts|167:67|S| key === null ? [] : [⟦key→⟧] },
+## src/kern/uebungssatz.ts
+uebungssatz.ts|27:3|S|⟦istObjekt(x) && istZahl(x.nr)→true⟧ && istZahl(x.punkte) 
+uebungssatz.ts|27:3|S|istObjekt(x) ⟦&&→||⟧ istZahl(x.nr) && istZ
+uebungssatz.ts|31:26|S| (!ok) console.error("⟦[Übungsprüfung] unbrauchbarer Satz→⟧");
+uebungssatz.ts|43:13|S|const m = /⟦^→⟧(FALL-\d+)([a-z])$/.ex
+uebungssatz.ts|43:13|S| = /^(FALL-\d+)([a-z])⟦$→⟧/.exec(id);
+uebungssatz.ts|47:10|S|allFuerSim([fall], {})⟦?→⟧.teile.find((t) => t.i
+uebungssatz.ts|54:9|S|if (f⟦.fallTitel === undefined→alse⟧ || !/^[a-z]\) /.test(
+uebungssatz.ts|54:9|S|if (⟦f.fallTitel === undefined || !/^[a-z]\) /.test(f.frage)→true⟧) return f;
+uebungssatz.ts|54:9|S|if (f.fallTitel ⟦=→!⟧== undefined || !/^[a-
+uebungssatz.ts|54:9|S|llTitel === undefined ⟦||→&&⟧ !/^[a-z]\) /.test(f.f
+uebungssatz.ts|54:38|S|itel === undefined || ⟦!→⟧/^[a-z]\) /.test(f.fra
+uebungssatz.ts|54:39|S|el === undefined || !/⟦^→⟧[a-z]\) /.test(f.frage
+uebungssatz.ts|54:39|S| === undefined || !/^[⟦→^⟧a-z]\) /.test(f.frage)
+uebungssatz.ts|55:15|S|tand.get(f.fallTitel) ⟦??→&&⟧ 0;
+uebungssatz.ts|56:28|S|nd.set(f.fallTitel, n ⟦+→-⟧ 1);
+uebungssatz.ts|57:47|S|tring.fromCharCode(97 ⟦+→-⟧ n) + f.frage.slice(1)
+uebungssatz.ts|57:57|S|Code(97 + n) + f.frage⟦.slice(1)→⟧ };
+uebungssatz.ts|65:44|S|tring, SimKarte>(pool.⟦filter((f) => gesucht.has(f.id)).→⟧map((f) => [f.id, f]))
+## src/kern/validierung.ts
+validierung.ts|67:39|S|cken)", ((f.frage || "⟦→Stryker was here!⟧").match(/___/g) || []
+validierung.ts|89:53|S|flicht (nicht leer)", ⟦sb && typeof sb === "object"→true⟧ && strListe(sb.pflich
+validierung.ts|89:53|S|cht (nicht leer)", sb ⟦&&→||⟧ typeof sb === "object
+validierung.ts|89:59|S|(nicht leer)", sb && t⟦ypeof sb === "object"→rue⟧ && strListe(sb.pflich
+validierung.ts|108:111|S|gth === (f.zeilen || [⟦→"Stryker was here"⟧]).length &&
+validierung.ts|109:86|S|th === (f.spalten || [⟦→"Stryker was here"⟧]).length &&
+validierung.ts|111:91|S|ng.some((row: Roh) => ⟦Array.isArray(row) && row.some(Boolean)→true⟧));
+validierung.ts|115:8|S|s && t⟦ypeof s === "object"→rue⟧ && nichtLeer(s.frage)
+validierung.ts|136:48|S|cken)", ((f.frage || "⟦→Stryker was here!⟧").match(/___/g) || []
+validierung.ts|178:28|S|ok = true, meldung = "⟦→Stryker was here!⟧";
+validierung.ts|180:18|S|(f.schritte || [⟦→"Stryker was here"⟧]).forEach((s: Roh, si
+validierung.ts|185:36|S|n rechenbar" + (ok ? "⟦→Stryker was here!⟧" : " (" + meldung + "
+validierung.ts|188:96|S|" + entartet + ")" : "⟦→Stryker was here!⟧"), !entartet);
+validierung.ts|191:82|S|en.join(",") + ")" : "⟦→Stryker was here!⟧"), offen.length === 0
+validierung.ts|201:18|S|const anzahl = Math.m⟦in→ax⟧(Math.pow(2, varNamen.
+validierung.ts|202:19|S|for (let c = 0; c <⟦→=⟧ anzahl; c++) {
+validierung.ts|226:71|S|oncat((f.schritte || [⟦→"Stryker was here"⟧]).map((s: Roh) => s &
+validierung.ts|228:22|S|(String(txt || "⟦→Stryker was here!⟧").match(/\{[^{}]+\}/g
+validierung.ts|229:26|S|(1, -1).split("|")[0]!⟦.trim()→⟧;
+validierung.ts|245:76|S|ength >= (f.ziele || [⟦→"Stryker was here"⟧]).length &&
+validierung.ts|246:52|N|Roh) => (f.labels || [⟦→"Stryker was here"⟧]).indexOf(z.loesung) 
+validierung.ts|253:79|S|th === (f.spalten || [⟦→"Stryker was here"⟧]).length));
+validierung.ts|261:57|S| (" + fehler + ")" : "⟦→Stryker was here!⟧"), !fehler);
+validierung.ts|272:76|S|ength === (f.kopf || [⟦→"Stryker was here"⟧]).length &&
+validierung.ts|281:85|S|ength >= (f.ziele || [⟦→"Stryker was here"⟧]).length &&
+validierung.ts|282:55|N|) => (f.bausteine || [⟦→"Stryker was here"⟧]).indexOf(z.loesung) 
+## src/kern/verbuchen.ts
+verbuchen.ts|106:15|S|const k = ⟦opt.deckFuer === undefined→false⟧ ? undefined : deck[op
+verbuchen.ts|107:9|S|if (k ⟦&&→||⟧ fehlerKarte(k)) fdFeh
+verbuchen.ts|162:9|S|if (⟦andere === opt.deckFuer→false⟧ || andere === frage.i
+## src/kern/verweis.ts
+verweis.ts|45:23|S|const trenner = f[1] ⟦??→&&⟧ "";
+verweis.ts|45:31|N|st trenner = f[1] ?? "⟦→Stryker was here!⟧";
+## src/kern/wichtigkeit.ts
+wichtigkeit.ts|82:10|S|return e⟦?.→⟧[2] === "AP1" ? "ap1" 
+wichtigkeit.ts|82:37|S| === "AP1" ? "ap1" : e⟦?.→⟧[2] === "AP2" ? "ap2" 
+## src/kern/wortsalat.ts
+wortsalat.ts|20:16|S|const text = antwort.⟦trim().→⟧replace(/[.!?]+$/, "")
+wortsalat.ts|20:39|S|.trim().replace(/[.!?]⟦+→⟧$/, "");
+wortsalat.ts|22:19|S| text.split(/[\s,/]+/)⟦.filter((w) => /\p{L}/u.test(w))→⟧;
+wortsalat.ts|22:30|S|r = text.split(/[\s,/]⟦+→⟧/).filter((w) => /\p{L
+wortsalat.ts|24:32|S|oerter.filter((w) => /⟦^→⟧\p{Lu}/u.test(w)).leng
+## src/kern/zahlen.ts
+zahlen.ts|28:47|S|malen === "number" && ⟦dezimalen >= 0→true⟧) ? Math.floor(dezimal
+zahlen.ts|28:47|S|number" && dezimalen >⟦=→⟧ 0) ? Math.floor(dezim
+zahlen.ts|29:7|S|if (⟦d >= 2→false⟧) return 0.01;
+zahlen.ts|29:7|S|if (d >⟦=→⟧ 2) return 0.01;
+zahlen.ts|37:11|S|t t = String(s ?? "").⟦trim().→⟧replace(/\s| /g, "");
+zahlen.ts|37:23|S|let t = String(s ?? "⟦→Stryker was here!⟧").trim().replace(/\s|
+zahlen.ts|38:7|S|if (⟦t === ""→false⟧) return NaN;
+zahlen.ts|38:13|S|if (t === "⟦→Stryker was here!⟧") return NaN;
+zahlen.ts|41:12|S|else if (/⟦^→⟧-?[1-9]\d{0,2}(\.\d{3}
+zahlen.ts|42:30|S|t.replace(/[.;!?]$/, "⟦→Stryker was here!⟧");
+zahlen.ts|45:31|S| ((t.match(/\./g) ?? [⟦→"Stryker was here"⟧]).length > 1) t = t.r
+zahlen.ts|46:12|S|else if (/^-?0\.\d+⟦$→⟧/.test(t)) { /* A130 F
+zahlen.ts|47:12|S| (/^-?\d{1,3}(\.\d{3})⟦+→⟧$/.test(t)) t = t.repl
+zahlen.ts|55:13|S|const m = t⟦ypeof s === "string"→rue⟧ ? /^\s*(-?[0-9.,\s ]+
+## src/kern/zahlform.ts
+zahlform.ts|13:13|S|st t = String(s ?? "")⟦.trim()→⟧;
+zahlform.ts|13:25|N|onst t = String(s ?? "⟦→Stryker was here!⟧").trim();
+zahlform.ts|14:13|S|const m = /⟦^→⟧([0-9]{1,3})\.([0-9]{1
+zahlform.ts|14:13|S|\.([0-9]{1,3})(\/[0-9]⟦{1,2}→⟧)?$/.exec(t);
+zahlform.ts|14:13|S|]{1,3})(\/[0-9]{1,2})?⟦$→⟧/.exec(t);
+zahlform.ts|14:13|S|,3})\.([0-9]{1,3})(\/[⟦→^⟧0-9]{1,2})?$/.exec(t);
+zahlform.ts|16:7|S|if (⟦m[5] !== undefined→false⟧) return true;
+zahlform.ts|16:34|S|!== undefined) return ⟦tru→fals⟧e;
+zahlform.ts|17:44|S|ome((g) => Number(g) >⟦→=⟧ 255)) return false;
+## src/kern/ziehen.ts
+ziehen.ts|225:25|S|onst gez = e?.gez ?? [⟦→"Stryker was here"⟧];
+ziehen.ts|227:61|S|.wissenspunkt.id) ?? [⟦→"Stryker was here"⟧]).filter((f) =>
+ziehen.ts|245:37|S|((f) => f.wissenspunkt⟦?→⟧.naehe === "kern");
+ziehen.ts|246:31|S|length ? kern : fragen⟦.filter((f) => f.wissenspunkt?.naehe === "rand")→⟧;
+ziehen.ts|246:52|S| fragen.filter((f) => ⟦f.wissenspunkt?.naehe === "rand"→true⟧);
+ziehen.ts|246:52|S|((f) => f.wissenspunkt⟦?→⟧.naehe === "rand");
+ziehen.ts|285:14|S|return ⟦id !== null→true⟧ && id !== karte
+ziehen.ts|323:9|S|if (⟦!ohneWechsel.deckReset→true⟧) r = ohneWechsel;
+## src/kern/zufall.ts
+zufall.ts|45:14|N|return ids[ids.length ⟦-→+⟧ 1];
+## src/server/api.ts
+api.ts|96:68|S|"content-length") ?? "⟦0→⟧");
+api.ts|98:25|S|f (!req.body) return "⟦→Stryker was here!⟧";
+api.ts|119:7|S|if (⟦text === undefined→false⟧) return undefined;
+api.ts|120:42|S|parse(text); } catch {⟦ return undefined; →⟧}
+api.ts|126:51|S|t("content-type") ?? "⟦→Stryker was here!⟧").toLowerCase();
+api.ts|132:10|S|return "⟦ok→⟧";
+api.ts|138:7|S|if (⟦!rl→false⟧) return false;
+api.ts|140:78|S|})).success; } catch {⟦ return false; →⟧}
+api.ts|146:52|S|("authorization") ?? "⟦→Stryker was here!⟧";
+api.ts|147:60|S|") ? kopf.slice(7) : "⟦→Stryker was here!⟧";
+api.ts|148:50|S|uessel(ist, soll)) ? "⟦ja→⟧" : "nein";
+## src/server/fehlerregeln.ts
+fehlerregeln.ts|39:14|S|ace(/\bFALL-\d+(?:-t\d⟦+→⟧|[a-z])?/g, "FALL-??")
+## src/server/regeln.ts
+regeln.ts|41:31|S|tr = (k: string) => (t⟦ypeof o[k] === "string"→rue⟧ ? o[k] : null);
+regeln.ts|77:7|S|if (!a ⟦||→&&⟧ !b) return false;
+regeln.ts|86:19|S|for (let i = 0; i <⟦→=⟧ x.length; i++) d |= (
+## src/server/worker.ts
+worker.ts|33:42|S|ponse(JSON.stringify({⟦ fehler: "interner Fehler" →⟧}), {
+worker.ts|33:52|S|.stringify({ fehler: "⟦interner Fehler→⟧" }), {
+worker.ts|40:40|S|raeumeAuf(env).catch((⟦e: unknown) => protokolliere("aufraeumen_fehler", {}, e)→) => undefined⟧));
+worker.ts|40:70|N|wn) => protokolliere("⟦aufraeumen_fehler→⟧", {}, e)));
