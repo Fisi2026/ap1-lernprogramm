@@ -55,3 +55,25 @@ off("M08-312", "ohne praktische Folge", "Einzelunternehmer haftet unbeschränkt 
 off("M02-902", "P12-Fund", "Druckvolumen: nicht erfüllt, empfohlen sind 750 bis 4.000 Seiten im Monat, benötigt werden 6.000.");
 off("M03-620", "ein Satz zu Lastspitzen", "Bei Lastspitzen reicht die Leistung nicht, der PC stürzt ab.");
 for (const id of ["M04-106", "M06-543", "M06-107", "M03-843", "M08-613", "M03-619", "M06-119", "M04-959", "M08-113"]) zeig(id + " Stufe, Teil", F(id).schwierigkeit + ", " + F(id).pruefungsteil);
+off("M07-120", "altes Geraet vor der Uebernahme geloescht", "(1) Fehler fallen bei wenigen Geräten auf. Man sammelt Erfahrungen für den Zeitplan. (2) (a) Das alte Gerät löschen, danach die Daten übertragen. (b) Betriebssystem und Programme installieren.");
+off("M08-111", "weder Verguetung noch Freizeitausgleich", "Nur im Ausnahmefall, es gibt weder Vergütung noch Freizeitausgleich. Unter 18 gilt das Jugendarbeitsschutzgesetz mit 8 Stunden am Tag.");
+off("M06-751", "Auftragsverarbeitung ohne Vertrag", "(a) Auftragsverarbeitung.");
+off("M06-751", "Geheimhaltungsvertrag ohne Auftragsverarbeitung", "(a) Nötig ist ein Geheimhaltungsvertrag.");
+// Vorschlaege, nur im Speicher: Frage 1 (vierte Pflichtgruppe in M04-206) und Frage 2 (M06-107 ohne „weil“ und aehnliche Woerter)
+{
+const p=pool;
+const f=p.get("M04-206"),n=structuredClone(f);
+n.schluesselbegriffe.pflicht.push(["nur einem Mitarbeiter","nur einen Mitarbeiter","genau einem Mitarbeiter","genau einen Mitarbeiter","einem einzigen Mitarbeiter","nur einer Person","nur zu einem","nur einem","nur einen","nur einer","genau einem","genau einen","genau einer","nicht mehreren","keine Mehrfachnutzung"]);
+const b="Mitarbeiter (Name, Abteilung), Gerät (Seriennummer, Modell), ";
+const A={richtig:[b+"1:n, ein Mitarbeiter hat mehrere Geräte, ein Gerät nur einen Mitarbeiter",b+"1:n, weil jedes Gerät genau einem Mitarbeiter gehört",b+"1:n, weil ein Mitarbeiter viele Geräte haben kann, aber jedes Gerät nur zu einer Person gehört",b+"1:n. Ein Mitarbeiter nutzt viele Geräte, umgekehrt gehört das Gerät einem Mitarbeiter",f.musterloesung],
+falsch:[b+"1:n",b+"1:n, ein Gerät hat mehrere Mitarbeiter",b+"1:n, weil ein Mitarbeiter nur ein Gerät hat und ein Gerät mehrere Mitarbeiter",b+"n:1, ein Mitarbeiter hat genau ein Gerät",f.frage]};
+for(const k in A)for(const a of A[k])console.log(k,L.einschaetzen(a,f).stufe,"->",L.einschaetzen(a,n).stufe,"|",a.slice(0,110).replace(/\n/g," "));
+const pu=(q,a)=>Math.round(100*teilPunkte(q,{nennungen:a}))/100;
+const m=p.get("M06-107"),o=structuredClone(m),leer=["weil","damit","sonst","denn","deshalb","dadurch","ansonsten","sodass"];
+let raus=new Set();o.punkteliste.punkte.forEach(q=>q.begriffe=q.begriffe.map(g=>Array.isArray(g)?g.filter(x=>{const t=leer.includes(x);if(t)raus.add(x);return !t}):g));
+console.log("entfernt",[...raus].join(","));
+const R=[["Absender sieht falsch aus, weil Betrüger echte Adressen nachmachen","Zeitdruck, weil man dann nicht nachdenkt","Rechtschreibfehler, weil echte Firmen ihre Mails kontrollieren"],["Unpersönliche Anrede, weil die Bank mich eigentlich kennt","Anhang, weil da ein Virus drin sein kann","Komischer Link, weil man da sein Passwort eingeben soll"],["Es ist dringend, weil man Angst bekommen soll","Schlechtes Deutsch, weil es oft übersetzt ist","Absender fremd, weil so etwas nicht von der Firma kommt"],["Passwort wird abgefragt, weil das keine seriöse Firma per Mail macht","Gewinn versprochen, weil man klicken soll","Zeitdruck, weil man in Panik handelt"]];
+const X=[["Zeitdruck, weil Banken immer schnell arbeiten","Rechtschreibfehler, weil die Mail alt ist","Unpersönliche Anrede, weil das höflich ist"],["Absender fremd, weil der Server langsam ist","Anhang, weil er Speicherplatz kostet","Link, weil Links blau sind"]];
+for(const a of R)console.log("richtig",pu(m,a),"->",pu(o,a));for(const a of X)console.log("falsch",pu(m,a),"->",pu(o,a));
+const g=p.get("M03-843");console.log("vier Ursachen ohne Pruefung",pu(g,["Gateway fehlt","IP-Routing ist aus","SVI abgeschaltet","VLAN auf dem Trunk nicht erlaubt"]));
+}
