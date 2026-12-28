@@ -1,6 +1,6 @@
 diff --git a/neu/src/kern/m04206.test.ts b/neu/src/kern/m04206.test.ts
 new file mode 100644
-index 00000000..e7570c47
+index 00000000..869cf91f
 --- /dev/null
 +++ b/neu/src/kern/m04206.test.ts
 @@ -0,0 +1,32 @@
@@ -8,9 +8,9 @@ index 00000000..e7570c47
 +   schlägt die App nicht mehr „richtig“ vor. Erkannt werden Wörter, nicht der Sinn: „ein Mitarbeiter nur einem Gerät“ rutscht weiter durch. */
 +import { describe, expect, it } from "vitest";
 +import { FRAGEN } from "@/daten/laden";
-+import { einschaetzen } from "./freitext.ts";
++import { einschaetzen, type Schluesselbegriffe } from "./freitext.ts";
 +
-+const frage = FRAGEN.find((f) => f.id === "M04-206")!;
++const frage = FRAGEN.find((f) => f.id === "M04-206") as unknown as { frage: string; musterloesung: string; schluesselbegriffe: Schluesselbegriffe };
 +const stufe = (kardinalitaet: string): string =>
 +  einschaetzen(`Mitarbeiter (Name, Abteilung), Gerät (Seriennummer, Modell), ${kardinalitaet}`, frage).stufe;
 +

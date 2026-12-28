@@ -1,0 +1,13 @@
+diff --git a/pool/pool_m01.json b/pool/pool_m01.json
+index 9fc4bda9..2525a2f0 100644
+--- a/pool/pool_m01.json
++++ b/pool/pool_m01.json
+@@ -484,7 +484,7 @@
+       ]
+     },
+     "erklaerungKurz": "R1 hat extreme Schadenshöhe (S=5, Projektausfall), daher Maßnahmen zur Verminderung. R2 hat mit 12 die höhere Priorität und lässt sich durch frühe Bestellung und einen zweiten Lieferanten vermindern.",
+-    "erklaerungLang": "Risiko = Eintrittswahrscheinlichkeit (E) × Schadensausmaß (S).\n• R1: niedrige Wahrscheinlichkeit (2), aber katastrophaler Schaden (5) → Verminderung (Dokumentation, Wissenstransfer, Vertretung).\n• R2: höhere Wahrscheinlichkeit (3), moderater Schaden (4) → frühe Bestellung und Lieferanten-Backup senken die Wahrscheinlichkeit.\nMerke: Beide Maßnahmen sind präventiv – sie setzen an, bevor das Risiko eintritt.",
++    "erklaerungLang": "Risiko = Eintrittswahrscheinlichkeit (E) × Schadensausmaß (S).\n• R1: niedrige Wahrscheinlichkeit (2), aber katastrophaler Schaden (5) → Verminderung (Dokumentation, Wissenstransfer, Vertretung).\n• R2: höhere Wahrscheinlichkeit (3), hoher Schaden (4) → frühe Bestellung und Lieferanten-Backup senken die Wahrscheinlichkeit.\nMerke: Beide Maßnahmen sind präventiv – sie setzen an, bevor das Risiko eintritt.",
+     "verweis": "Modul 01, Abschnitt 1.2 – Risikoanalyse und Maßnahmentypen",
+     "tipp": "Frage je Risiko: Kann ich die Ursache beseitigen, E oder S senken, einen anderen dafür einstehen lassen oder es bewusst tragen?",
+     "schluesselbegriffe": {

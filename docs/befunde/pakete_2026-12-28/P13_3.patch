@@ -1,0 +1,36 @@
+diff --git a/neu/src/kern/bewertung.a140.test.ts b/neu/src/kern/bewertung.a140.test.ts
+index 73ed878b..2eae6f10 100644
+--- a/neu/src/kern/bewertung.a140.test.ts
++++ b/neu/src/kern/bewertung.a140.test.ts
+@@ -65,3 +65,18 @@ describe("A140: KiB/MiB/GiB/TiB", () => {
+     expect(zahlMitEinheit("3 Gibibyte")).toEqual({ wert: 3, einheit: "gib" });
+   });
+ });
++
++describe("„GByte“ ist dieselbe Einheit wie „GB“", () => {
++  const schritt = (einheit: string, e: string): boolean =>
++    gradeRechenassistent({ schritte: [{ wert: 5, einheit }] } as unknown as BewertbareFrage, [e]);
++  it.each([["KB", "KByte"], ["MB", "MByte"], ["GB", "GByte"], ["TB", "TByte"]])("%s: Lücke und Rechenschritt nehmen „%s“", (kurz, lang) => {
++    expect(gradeLuecke([`6 ${kurz}`], `6 ${lang}`)).toBe(true);
++    expect(gradeLuecke([`6 ${lang}`], `6 ${kurz}`)).toBe(true);
++    expect(schritt(kurz, `5 ${lang}`)).toBe(true);
++  });
++  it("eine andere Größe bleibt falsch, auch ausgeschrieben", () => {
++    expect(schritt("MB", "5 GByte")).toBe(false);
++    expect(gradeLuecke(["6 TB"], "6 GByte")).toBe(false);
++    expect(gradeLuecke(["45 KiB"], "45 KByte")).toBe(false);
++  });
++});
+diff --git a/neu/src/kern/bewertung.ts b/neu/src/kern/bewertung.ts
+index e4769dac..c7c1bb11 100644
+--- a/neu/src/kern/bewertung.ts
++++ b/neu/src/kern/bewertung.ts
+@@ -123,7 +123,7 @@ export function gradeLuecke(akzeptiert: readonly unknown[], eingabe: unknown): b
+    3. NORM-JAHR: „ISO 9001:2015“ = „ISO 9001“ (M04-030, M05-113) – das Suffix „:19xx/:20xx“ faellt weg. */
+ const EINHEITEN: Readonly<Record<string, string>> = {
+   w: "w", watt: "w", va: "va", "€": "eur", eur: "eur", euro: "eur",
+-  tb: "tb", terabyte: "tb", gb: "gb", gigabyte: "gb", mb: "mb", megabyte: "mb", kb: "kb", kilobyte: "kb",
++  tb: "tb", tbyte: "tb", terabyte: "tb", gb: "gb", gbyte: "gb", gigabyte: "gb", mb: "mb", mbyte: "mb", megabyte: "mb", kb: "kb", kbyte: "kb", kilobyte: "kb",
+   /* A140 (15.12.2026): Binaerpraefixe als EIGENE Einheit – „45 KiB“ = 45, aber „45 KB“ trifft „45 KiB“ nicht. */
+   tib: "tib", tebibyte: "tib", gib: "gib", gibibyte: "gib", mib: "mib", mebibyte: "mib", kib: "kib", kibibyte: "kib",
+   bit: "bit", bits: "bit", byte: "byte", bytes: "byte", host: "host", hosts: "host", adresse: "host", adressen: "host", hostadresse: "host", hostadressen: "host", platte: "platte", platten: "platte", "%": "%",
