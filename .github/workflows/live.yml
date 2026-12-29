@@ -3,7 +3,8 @@ name: Live-Waechter
 # N42 B3 (27.11.2026, BUILD_LOG 316): taeglich die Live-Seite gegen main pruefen (Erreichbarkeit, Sicherheits-Koepfe,
 # Version, neue Fehlerberichte aus D1) - tools/live_waechter.py. Je Ursache EIN Issue (Label live-waechter); ein
 # offenes Issue mit gleichem Titel wird nicht erneut angelegt. Nur lesend: D1 per CLOUDFLARE_D1_LESEN (Token
-# „D1 Read“, vom Nutzer angelegt 27.11.), fehlt es, prueft der Lauf D1 nicht und sagt es im Protokoll.
+# „D1 Read“) aus der Umgebung `live-lesen` (nur main). Fehlt es, laufen die uebrigen Pruefungen, und der Lauf wird am
+# Ende ROT (seit 29.12.2026; vorher nur ein Hinweis im Protokoll).
 on:
   schedule:
     - cron: "41 5 * * *"
@@ -15,6 +16,9 @@ jobs:
   live:
     name: Live-Seite pruefen
     runs-on: ubuntu-latest
+    environment:
+      name: live-lesen
+      deployment: false   # taeglicher Leselauf, keine Auslieferung
     timeout-minutes: 5
     permissions:
       contents: read
@@ -47,3 +51,11 @@ jobs:
             fi
           done
           [ "$n" = "0" ]
+      - name: Lesezugang vorhanden
+        if: always()
+        env:
+          ZUGANG: ${{ secrets.CLOUDFLARE_D1_LESEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' && 'ja' || 'nein' }}
+        run: |
+          [ "$ZUGANG" = "ja" ] && exit 0
+          echo "::error::CLOUDFLARE_D1_LESEN oder CLOUDFLARE_ACCOUNT_ID fehlt in der Umgebung live-lesen - Fehlerberichte nicht geprueft (DEPLOY.md, Einrichtung)."
+          exit 1

@@ -45,11 +45,15 @@ Bei einem Version-Bump legt die Release-Action zusätzlich den Tag an.
 
 **Einrichtung (einmalig, NUR der Nutzer):**
 1. Cloudflare → *My Profile* → *API Tokens* → *Create Token* → Vorlage **„Edit Cloudflare Workers“**,
-   dazu Berechtigung **Account → D1 → Edit**; nur dieses Konto. Token kopieren.
+   dazu Berechtigung **Account → D1 → Edit**; nur dieses Konto, mit Ablaufdatum. Token kopieren.
+   Zweiter Token nur zum Lesen für den Live-Wächter: *Create Custom Token*, einzige Berechtigung **Account → D1 → Read**.
 2. Cloudflare → *Workers & Pages* → Übersicht: die **Account ID** kopieren.
-3. GitHub → Repo → *Settings* → *Secrets and variables* → *Actions* → *New repository secret*:
-   `CLOUDFLARE_API_TOKEN` und `CLOUDFLARE_ACCOUNT_ID`.
-4. Nächster Push: im Actions-Lauf muss der Job „Deploy zu Cloudflare" grün sein (ohne Token: Warnung, übersprungen).
+3. GitHub → Repo → *Settings* → *Environments* (seit 29.12.2026; beide Umgebungen lassen nur den Zweig `main` zu),
+   je *Add environment secret*:
+   `produktion` (Job `deploy` in `ci.yml`): `CLOUDFLARE_API_TOKEN` und `CLOUDFLARE_ACCOUNT_ID`;
+   `live-lesen` (`live.yml`): `CLOUDFLARE_D1_LESEN` und `CLOUDFLARE_ACCOUNT_ID`.
+   Nicht als *Repository secret* anlegen.
+4. Nächster Push: im Actions-Lauf muss der Job „Deploy zu Cloudflare" grün sein (fehlt ein Geheimnis: rot, nichts ausgeliefert).
 5. **Erst dann** Cloudflare → *Workers & Pages* → `ap1-lernprogramm` → *Settings* → *Build* → Git-Repository
    **trennen** (Disconnect). Bis dahin liefern beide Wege aus – harmlos, derselbe Stand.
 
@@ -59,8 +63,9 @@ Bei einem Version-Bump legt die Release-Action zusätzlich den Tag an.
 Von Hand ausliefern ohne Commit: `gh workflow run CI --ref main` (prueft zuerst, liefert nur bei Gruen).
 ⚠️ **Token-Pflege (Nachpruefung NP2):** Der Token hat die Rechte der Vorlage „Edit Cloudflare Workers" + D1 Edit auf
 diesem Konto – mehr, als der Deploy braucht, aber enger laesst Cloudflare es fuer Workers nicht zu. Deshalb **mit
-Ablaufdatum** (Token → *Edit* → *TTL*, sonst neu erstellen) und vor Ablauf erneuern: neuen Token anlegen, GitHub-Secret
-`CLOUDFLARE_API_TOKEN` ueberschreiben, alten Token loeschen, `gh workflow run CI --ref main` als Probe.
+Ablaufdatum** (Token → *Edit* → *TTL*, sonst neu erstellen) und vor Ablauf erneuern: neuen Token anlegen, in der Umgebung
+`produktion` `CLOUDFLARE_API_TOKEN` ueberschreiben, `gh workflow run CI --ref main` als Probe, erst dann den alten Token loeschen.
+Ebenso `CLOUDFLARE_D1_LESEN` in `live-lesen`; Probe: `gh workflow run live.yml --ref main`.
 ⛔ Ein Token gehoert NIE in den Chat und nie in den Namen eines Secrets (26.09.: genau das passiert, Token ersetzt).
 
 ⚠️ **Kein `--force`.** Wird ein Push abgelehnt: melden, nichts erzwingen.

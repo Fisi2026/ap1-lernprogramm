@@ -7,7 +7,7 @@ Prueft die Live-Seite gegen den ausgecheckten Stand von main und meldet je URSAC
   3. version      - der Cache-Name in app-sw.js live == v2/app-sw.js im Repo (Live-Stand = main)
   4. fehler       - neue Fehlerberichte der letzten 26 h aus D1 (Tabelle `fehler`), gruppiert nach bereich+meldung;
                     der Befund nennt nur Bereich, Anzahl, Version und Pruefsumme, den Wortlaut liest man in D1 (`nr`)
-                    (nur mit Lesezugang: CLOUDFLARE_D1_LESEN + CLOUDFLARE_ACCOUNT_ID; ohne: Hinweis, kein Befund)
+                    (nur mit Lesezugang: CLOUDFLARE_D1_LESEN + CLOUDFLARE_ACCOUNT_ID; ohne: Hinweis, kein Befund, live.yml wird rot)
 Ausgabe: JSON-Liste [{"schluessel", "titel", "text"}] nach --aus (Standard stdout); der Workflow live.yml macht daraus
 GitHub-Issues, EINES je Schluessel (ein offenes Issue mit gleichem Titel wird nicht doppelt angelegt).
 Nur LESEN: kein POST auf die App, D1 nur SELECT (regeln: Produktions-D1, PLAN_NEUBAU B1).
@@ -143,7 +143,9 @@ def d1_lesen():
     antwort = json.loads(text)
     if not antwort.get("success"):
         raise RuntimeError("D1-Abfrage: " + json.dumps(antwort.get("errors"))[:200])
-    return antwort["result"][0]["results"]
+    zeilen = antwort["result"][0]["results"]
+    print(f"[live] D1: gelesen, {len(zeilen)} Ursache(n) in den letzten 26 h", file=sys.stderr)
+    return zeilen
 
 
 def fehler_teil(leser):
