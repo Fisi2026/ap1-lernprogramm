@@ -4,6 +4,8 @@
    POST /api/meldung                       – jeder; legt eine Meldung an (201)
    GET  /api/meldungen?status=offen|erledigt|alle – nur mit Schlüssel
    POST /api/meldungen/<nr>/status {status} – nur mit Schlüssel
+   GET  /api/stand                         – jeder; welche Version antwortet, Datenbank erreichbar
+                                             (Rauchtest vor der Freigabe, tools/live_waechter.py)
    POST /api/fehler                        – jeder; Fehlerbericht der Error Boundary (201,
                                              N32/E29/E30 – Regeln in fehlerregeln.ts)
 
@@ -49,6 +51,8 @@ export interface Umgebung {
   MELDE_SCHLUESSEL?: string;
   RL_SCHREIBEN?: Ratenbremse;
   RL_ADMIN?: Ratenbremse;
+  /** Kennung der laufenden Worker-Version (`version_metadata` in wrangler.jsonc). */
+  VERSION?: { id: string };
 }
 
 const STUNDE = 3600_000;
@@ -302,12 +306,23 @@ async function setzeStatus(req: Request, env: Umgebung, jetzt: number): Promise<
   return json(zeile);
 }
 
+/** Selbstauskunft für den Rauchtest: beweist, WELCHE Version antwortet, und dass das Schema zum Code passt.
+    LIMIT 0 prüft Bindung, Tabellen und Spalten, liest aber keine Zeile. Ein Fehler steigt auf → worker.ts meldet 500. */
+async function zeigeStand(req: Request, env: Umgebung, jetzt: number): Promise<Response> {
+  if (req.method !== "GET") return json({ fehler: "nur GET" }, 405);
+  if (await gebremst(env.RL_ADMIN, req, "stand")) return weiseAb("gebremst", req, jetzt, "zu viele Anfragen – bitte später", 429);
+  await env.DB.prepare("SELECT nr, frage_id, grund, text, erstellt, geraet, fassung, version, status, erledigt FROM meldungen LIMIT 0").all();
+  await env.DB.prepare("SELECT nr, bereich, meldung, stack, version, erstellt, geraet FROM fehler LIMIT 0").all();
+  return json({ version: env.VERSION?.id ?? "", datenbank: true });
+}
+
 export async function bearbeite(req: Request, env: Umgebung, jetzt = Date.now()): Promise<Response> {
   const { protocol, hostname, pathname: pfad } = new URL(req.url);
   /* ⛔ ZUERST (N46-4): über Klartext wird nichts gelesen, gezählt oder verglichen. */
   if (protocol === "http:" && !LOKALE_HOSTS.has(hostname)) return weiseAb("http_abgewiesen", req, jetzt, "nur https", 403);
   const offen = OFFENE_WEGE.get(pfad);
   if (offen) return offen(req, env, jetzt);
+  if (pfad === "/api/stand") return zeigeStand(req, env, jetzt);
   if (pfad !== "/api/meldungen" && !pfad.startsWith("/api/meldungen/")) return json({ fehler: "unbekannter Pfad" }, 404);
   const tor = await adminTor(req, env, jetzt);
   if (tor) return tor;

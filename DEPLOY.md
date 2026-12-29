@@ -44,9 +44,10 @@ bash ci2.sh                     # URTEIL-Zeile am Ende ist maßgeblich
 Bei einem Version-Bump legt die Release-Action zusätzlich den Tag an.
 
 **Einrichtung (einmalig, NUR der Nutzer):**
-1. Cloudflare → *My Profile* → *API Tokens* → *Create Token* → Vorlage **„Edit Cloudflare Workers“**,
-   dazu Berechtigung **Account → D1 → Edit**; nur dieses Konto, mit Ablaufdatum. Token kopieren.
-   Zweiter Token nur zum Lesen für den Live-Wächter: *Create Custom Token*, einzige Berechtigung **Account → D1 → Read**.
+1. Cloudflare → *My Profile* → *API Tokens* (https://dash.cloudflare.com/profile/api-tokens) → *Create Token* → Vorlage
+   **„Edit Cloudflare Workers“**, dazu Berechtigung **Account → D1 → Edit**; nur dieses Konto, mit Ablaufdatum. Token kopieren.
+   Zweiter Token nur zum Lesen für den Live-Wächter (`ap1-d1-lesen`): er liegt unter *Manage account* → *Account API tokens*,
+   einzige Berechtigung **Account → D1 → Read**. Der Eintrag „ap1-lernprogramm build token“ ist keiner von beiden.
 2. Cloudflare → *Workers & Pages* → Übersicht: die **Account ID** kopieren.
 3. GitHub → Repo → *Settings* → *Environments* (seit 29.12.2026; beide Umgebungen lassen nur den Zweig `main` zu),
    je *Add environment secret*:
@@ -63,25 +64,29 @@ Bei einem Version-Bump legt die Release-Action zusätzlich den Tag an.
 Von Hand ausliefern ohne Commit: `gh workflow run CI --ref main` (prueft zuerst, liefert nur bei Gruen).
 ⚠️ **Token-Pflege (Nachpruefung NP2):** Der Token hat die Rechte der Vorlage „Edit Cloudflare Workers" + D1 Edit auf
 diesem Konto – mehr, als der Deploy braucht, aber enger laesst Cloudflare es fuer Workers nicht zu. Deshalb **mit
-Ablaufdatum** (Token → *Edit* → *TTL*, sonst neu erstellen) und vor Ablauf erneuern: neuen Token anlegen, in der Umgebung
-`produktion` `CLOUDFLARE_API_TOKEN` ueberschreiben, `gh workflow run CI --ref main` als Probe, erst dann den alten Token loeschen.
-Ebenso `CLOUDFLARE_D1_LESEN` in `live-lesen`; Probe: `gh workflow run live.yml --ref main`.
+Ablaufdatum**. Erneuern (einfachster Weg, so gemacht am 29.12.2026): beim vorhandenen Token drei Punkte → *Roll*, den neuen Wert
+kopieren und in der Umgebung `produktion` bei `CLOUDFLARE_API_TOKEN` einsetzen; der alte Wert gilt sofort nicht mehr. Probe:
+`gh workflow run CI --ref main`. Ebenso `ap1-d1-lesen` → `CLOUDFLARE_D1_LESEN` in `live-lesen`; Probe: `gh workflow run live.yml --ref main`.
 ⛔ Ein Token gehoert NIE in den Chat und nie in den Namen eines Secrets (26.09.: genau das passiert, Token ersetzt).
 
 ⚠️ **Kein `--force`.** Wird ein Push abgelehnt: melden, nichts erzwingen.
 
-## Deploy mit Probelauf, Rollback, D1 Time Travel (N42 B1/B2, gemessen 28.11.2026, BUILD_LOG 320)
+## Deploy mit Probelauf, Rollback, D1 Time Travel (N42 B1/B2, 28.11.2026, BUILD_LOG 320; Ablauf neu seit 29.12.2026, BUILD_LOG 451)
 
 **Deploy (Job „Deploy zu Cloudflare“ in `ci.yml`), in dieser Reihenfolge:**
-1. `wrangler d1 migrations apply ap1-meldungen --remote` – Migrationen laufen NICHT mit der Version mit, darum zuerst
-   (neuer Code darf sich auf das neue Schema verlassen; der alte muss es vertragen).
-2. `wrangler versions upload --message "main <sha7>"` – neue Version mit 0 % Verkehr; die Ausgabe nennt
-   `Worker Version ID:` und `Version Preview URL: https://<id8>-ap1-lernprogramm.fisi2026lernapp.workers.dev` (gemessen 28.11.).
-3. Rauchtest `python3 tools/live_waechter.py --rauchtest --url <Versions-Adresse>`: erreichbar, Koepfe aus `v2/_headers`,
-   Cache-Name = `v2/app-sw.js`; rc 1 = keine Freigabe, live bleibt die vorige Version. ⛔ Die Versions-Adresse laeuft gegen
-   die **Produktions-D1** – das Skript sperrt jedes Nicht-GET an die App (`--probe` prueft den Riegel).
-4. `wrangler versions deploy <id>@100% -y` – Freigabe.
-5. `wrangler triggers deploy` – `versions upload` traegt den Cron `23 3 * * *` (`wrangler.jsonc`) nicht mit.
+1. `wrangler d1 time-travel info` (Rueckholpunkt ins Protokoll), dann `wrangler d1 migrations apply ap1-meldungen --remote` – Migrationen
+   laufen NICHT mit der Version mit, darum zuerst. ⛔ Die alte Version laeuft waehrend des Rauchtests und nach einem roten weiter:
+   eine Migration darf nur ergaenzen. Spalten oder Tabellen entfernen erst im Release NACH dem, das sie nicht mehr benutzt.
+2. `wrangler versions upload --message "main <sha7>"` – die Ausgabe nennt `Worker Version ID:`. Eine Versions-Adresse gibt es nicht
+   mehr (`preview_urls: false`): alte Versionen sind nicht mehr oeffentlich erreichbar.
+3. `wrangler versions deploy <alt>@100% <neu>@0% -y` – die neue Version steht im Deployment, bekommt aber keinen Verkehr.
+4. Rauchtest `python3 tools/live_waechter.py --rauchtest --version-id <neu>`: waehlt die neue Version mit der Kopfzeile
+   `Cloudflare-Workers-Version-Overrides: ap1-lernprogramm="<neu>"`. Geprueft: erreichbar, Koepfe aus `v2/_headers`, Cache-Name,
+   `/api/stand` (nennt die antwortende Version, Datenbank und Schema passen), `/api/meldungen` ohne Schluessel = 401.
+   ⛔ Steht die Version nicht im Deployment, antwortet STILL die alte (gemessen) – darum der Vergleich der Kennung.
+   ⛔ Die Version laeuft gegen die **Produktions-D1**: das Skript sperrt jedes Nicht-GET an die App (`--probe` prueft den Riegel).
+5. Gruen: `wrangler versions deploy <neu>@100% -y`. Rot: der Job setzt `<alt>@100%` und entfernt die neue damit wieder.
+6. `wrangler triggers deploy` – Cron `23 3 * * *`, `workers_dev` und `preview_urls` traegt eine Version nicht mit.
 
 **Rollback (nur Code, nicht D1) – geuebt 28.11.2026:**
 ```
@@ -91,7 +96,7 @@ curl -s "https://ap1-lernprogramm.fisi2026lernapp.workers.dev/app-sw.js?v=$(date
 npx wrangler deployments status                    # aktive Version + Message
 ```
 Gemessen: Befehl 10 s, alter Stand live nach ≤ 12 s; zurueck auf main ebenso (live nach 13 s). Eine alte Version vorab ansehen:
-ihre Versions-Adresse `https://<id8>-ap1-lernprogramm…workers.dev` (der Rauchtest dagegen ist rot, weil der Cache-Name von main abweicht).
+mit 0 % danebenstellen (Schritt 3) und die Kopfzeile aus Schritt 4 mitschicken; danach die laufende wieder allein auf 100 %.
 Nach einem Rollback liefert der naechste Push auf main wieder aus – vorher die Ursache beheben.
 
 **D1 Time Travel (Daten zurueck) – Frist 30 Tage auf diesem Konto, geuebt 28.11.2026 an der Wegwerf-DB `ap1-tt-probe`:**

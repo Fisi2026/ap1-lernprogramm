@@ -460,11 +460,41 @@ describe("Härtung: Absturz wird protokolliert – ohne Inhalt", () => {
   });
 });
 
+describe("GET /api/stand (Rauchtest vor der Freigabe, T2)", () => {
+  const frage = (e: Umgebung, method = "GET") => bearbeite(new Request("https://x/api/stand", { method }), e, T0);
+  it("nennt die laufende Version und liest keine Meldung aus", async () => {
+    const r = await frage({ ...env, VERSION: { id: "v-1" } });
+    expect(r.status).toBe(200);
+    expect(r.headers.get("cache-control")).toBe("no-store");
+    expect(await r.json()).toEqual({ version: "v-1", datenbank: true });
+  });
+  it("ohne Bindung bleibt die Version leer", async () => {
+    expect(await (await frage(env)).json()).toEqual({ version: "", datenbank: true });
+  });
+  it.each(["meldungen", "fehler"])("⛔ fehlt die Tabelle %s, antwortet der Worker mit 500", async (tabelle) => {
+    db.exec("DROP TABLE " + tabelle);
+    const still = vi.spyOn(console, "error").mockImplementation(() => {});
+    const r = await worker.fetch(new Request("https://x/api/stand"), { ...env, ASSETS: { fetch: async () => new Response() } });
+    still.mockRestore();
+    expect(r.status).toBe(500);
+  });
+  it("nur GET, und gebremst wird je Adresse", async () => {
+    const falsch = await frage(env, "POST");
+    expect([falsch.status, await falsch.json()]).toEqual([405, { fehler: "nur GET" }]);
+    const still = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const schluessel: string[] = [];
+    const r = await frage({ ...env, RL_ADMIN: { limit: async ({ key }) => { schluessel.push(key); return { success: false }; } } });
+    still.mockRestore();
+    expect([r.status, await r.json()]).toEqual([429, { fehler: "zu viele Anfragen – bitte später" }]);
+    expect(schluessel).toEqual(["stand:ohne-ip"]);
+  });
+});
+
 /* ⛔ WÄCHTER: `Umgebung` und wrangler.jsonc beschreiben DIESELBEN Bindungen. `wrangler types`
    gibt es hier nicht (wrangler ist keine Abhängigkeit) – der Record unten zwingt den
    Typprüfer, JEDE Bindung aus `Umgebung` zu nennen, und der Test sucht jede in der Konfiguration. */
 describe("Wächter: wrangler.jsonc passt zum Code", () => {
-  const ART: Record<Exclude<keyof Umgebung, "MELDE_SCHLUESSEL">, "d1" | "rl"> = {
+  const ART: Record<Exclude<keyof Umgebung, "MELDE_SCHLUESSEL" | "VERSION">, "d1" | "rl"> = {
     DB: "d1", RL_SCHREIBEN: "rl", RL_ADMIN: "rl",
   };
   const text = fs.readFileSync(path.join(hier, "../../../wrangler.jsonc"), "utf8");
@@ -480,6 +510,12 @@ describe("Wächter: wrangler.jsonc passt zum Code", () => {
     for (const [name, art] of Object.entries(ART)) expect(art === "d1" ? d1 : rl, name).toContain(name);
     expect([...d1, ...rl].sort()).toEqual(Object.keys(ART).sort());
     expect(cfg.assets.binding).toBe("ASSETS");
+  });
+  it("⛔ T2: keine öffentlichen Versions-Adressen, Versionskennung gebunden", () => {
+    const c = cfg as unknown as { workers_dev?: boolean; preview_urls?: boolean; version_metadata?: { binding: string } };
+    expect(c.workers_dev).toBe(true);
+    expect(c.preview_urls).toBe(false);
+    expect(c.version_metadata?.binding).toBe("VERSION" satisfies keyof Umgebung);
   });
   it("Einstieg, Migrationen, API-Weg, Cron und Bremsen sind gültig", () => {
     expect(cfg.main).toBe("neu/src/server/worker.ts");
