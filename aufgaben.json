@@ -4,9 +4,10 @@
   {
    "id": "A178",
    "titel": "Cloudflare-Zugänge in die Umgebungen `produktion` und `live-lesen` umziehen (BUILD_LOG 450): Nutzer trägt neue Schlüssel ein, Probe von Deploy und Live-Wächter auf main, danach die alten entfernen",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 450"
+   "beleg": "BUILD_LOG 450",
+   "erledigt": "BUILD_LOG 451 (alle Zugänge umgezogen, alte Repo-Geheimnisse gelöscht, Gegenprobe Lauf 52586774561)"
   },
   {
    "id": "A177",
@@ -64,9 +65,10 @@
   {
    "id": "A170",
    "titel": "Nachtlauf Mutation gelesen: 93,38 % am 29.12.2026 (Schwelle 91, BUILD_LOG 450); Issue 157 „Mutationstest unter Schwelle“ nur mit Nutzer-OK schließen",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 440"
+   "beleg": "BUILD_LOG 440",
+   "erledigt": "BUILD_LOG 451 (Issue 157 mit Ja des Nutzers geschlossen)"
   },
   {
    "id": "A169",

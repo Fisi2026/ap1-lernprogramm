@@ -14,6 +14,12 @@
   "main": "neu/src/server/worker.ts",
   "compatibility_date": "2026-09-26",
   "compatibility_flags": ["nodejs_compat"],
+  // ⛔ T2 (29.12.2026): KEINE oeffentlichen Versions-Adressen – sonst bleibt jede alte Version samt Schnittstelle
+  //    erreichbar. Wirksam wird die Einstellung mit `wrangler triggers deploy`. Der Rauchtest waehlt die neue Version
+  //    ueber eine Kopfzeile (DEPLOY.md, „Deploy mit Probelauf") und erkennt sie an der Kennung aus VERSION.
+  "workers_dev": true,
+  "preview_urls": false,
+  "version_metadata": { "binding": "VERSION" },
   // ⛔ Audit 26.09.2026 (AUD-A3): Invocation-Logs AUS. Cloudflare schrieb sonst zu JEDER Anfrage
   //    Request-Metadaten mit (Feldliste undokumentiert, 3-7 Tage). Eigene `console.error` aus
   //    worker.ts (`protokolliere`, ohne IP/Koerper) laufen weiter in Workers Logs.

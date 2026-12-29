@@ -387,8 +387,8 @@ jobs:
     concurrency:
       group: deploy-main
       cancel-in-progress: false
-    # N46-1 (A75, 04.12.2026): das Geheimnis steht NICHT mehr am Job, sondern nur an den vier wrangler-Schritten
-    # (Migrationen, Upload, Freigabe, Trigger). npm ci, Checkout, Rauchtest und Bescheinigung sehen es nicht.
+    # N46-1 (A75, 04.12.2026): das Geheimnis steht NICHT mehr am Job, sondern nur an den wrangler-Schritten
+    # (Migrationen, Upload, Danebenstellen, Freigabe, Entfernen, Trigger). npm ci, Checkout, Rauchtest und Bescheinigung sehen es nicht.
     env:
       DEPLOY_AN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' && 'ja' || 'nein' }}
       WRANGLER_SEND_METRICS: "false"
@@ -419,18 +419,23 @@ jobs:
         run: npm ci --ignore-scripts --no-fund --no-audit --loglevel=error
 
       # Migrationen VOR dem Code: ein neuer Worker darf sich auf das neue Schema verlassen.
-      # Bereits eingespielte Migrationen ueberspringt wrangler selbst.
-      - name: D1-Migrationen einspielen
+      # Bereits eingespielte Migrationen ueberspringt wrangler selbst. Die ALTE Version laeuft waehrend des
+      # Rauchtests und nach einem roten weiter: eine Migration darf ihr nichts wegnehmen (DEPLOY.md).
+      # Der Rueckholpunkt davor steht im Protokoll (DEPLOY.md, D1 Time Travel).
+      - name: D1-Rueckholpunkt notieren und Migrationen einspielen
         if: env.DEPLOY_AN == 'ja'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx wrangler d1 migrations apply ap1-meldungen --remote
+        run: |
+          set -euo pipefail
+          npx wrangler d1 time-travel info ap1-meldungen --json
+          npx wrangler d1 migrations apply ap1-meldungen --remote
 
-      # N42 B1 (28.11.2026): Probelauf vor Freigabe. Erst eine Version hochladen (noch 0 % Verkehr), dann den
-      # Rauchtest NUR LESEND gegen ihre Versions-Adresse (die laeuft gegen die Produktions-D1 - live_waechter.py
-      # sperrt jedes Nicht-GET), erst bei Gruen 100 % freigeben. Trigger (Cron) traegt `versions upload` nicht mit:
-      # eigener Schritt. Rezept + Rollback: DEPLOY.md, Abschnitt „Deploy mit Probelauf".
+      # Probelauf vor Freigabe (N42 B1, seit T2 29.12.2026 ohne oeffentliche Versions-Adresse): Version hochladen,
+      # mit 0 % neben die laufende stellen, Rauchtest NUR LESEND per Auswahl-Kopfzeile (die Version laeuft gegen die
+      # Produktions-D1 - live_waechter.py sperrt jedes Nicht-GET), erst bei Gruen 100 %. Bei Rot: Version wieder heraus.
+      # Trigger (Cron, preview_urls) traegt die Version nicht mit: eigener Schritt. Rezept + Rollback: DEPLOY.md.
       - name: Version hochladen (noch ohne Verkehr)
         id: version
         if: env.DEPLOY_AN == 'ja'
@@ -438,25 +443,38 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
+          set -euo pipefail
+          alt=$(npx wrangler deployments status --json | jq -r '.versions | max_by(.percentage) | .version_id')
           npx wrangler versions upload --message "main ${GITHUB_SHA::7}" 2>&1 | tee upload.txt
           id=$(sed -n 's/^Worker Version ID: *\([0-9a-f-]\{36\}\).*/\1/p' upload.txt | head -1)
-          url=$(sed -n 's/^Version Preview URL: *\(https:[^ ]*\).*/\1/p' upload.txt | head -1)
-          if [ -z "$id" ] || [ -z "$url" ]; then echo "::error::Version-ID oder Versions-Adresse nicht gefunden - keine Freigabe"; exit 1; fi
+          if [[ ! "$id" =~ ^[0-9a-f-]{36}$ || ! "$alt" =~ ^[0-9a-f-]{36}$ ]]; then echo "::error::Kennung der neuen oder der laufenden Version nicht gefunden - keine Freigabe"; exit 1; fi
           echo "id=$id" >> "$GITHUB_OUTPUT"
-          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "alt=$alt" >> "$GITHUB_OUTPUT"
 
-      - name: Rauchtest gegen die Versions-Adresse (nur GET)
+      - name: Version mit 0 % neben die laufende stellen
+        id: daneben
         if: env.DEPLOY_AN == 'ja'
         env:
-          VERSION_URL: ${{ steps.version.outputs.url }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          VERSION_ID: ${{ steps.version.outputs.id }}
+          ALT_ID: ${{ steps.version.outputs.alt }}
+        run: npx wrangler versions deploy "$ALT_ID@100%" "$VERSION_ID@0%" --message "Probe ${GITHUB_SHA::7}" -y
+
+      - name: Rauchtest gegen die neue Version (nur GET)
+        if: env.DEPLOY_AN == 'ja'
+        env:
+          VERSION_ID: ${{ steps.version.outputs.id }}
         run: |
-          for versuch in 1 2 3; do
-            python3 tools/live_waechter.py --rauchtest --url "$VERSION_URL" --aus rauch.json && exit 0
-            echo "Versuch $versuch rot - in 10 s erneut"; sleep 10
+          for versuch in 1 2 3 4 5 6; do   # die Umstellung braucht am Rand mehr als 10 s (gemessen 29.12.2026)
+            sleep 10
+            python3 tools/live_waechter.py --rauchtest --version-id "$VERSION_ID" --aus rauch.json && exit 0
+            echo "Versuch $versuch rot"
           done
           echo "::error::Rauchtest rot - Version wird NICHT freigegeben (live bleibt die vorige)"; exit 1
 
       - name: Version freigeben (100 %)
+        id: freigabe
         if: env.DEPLOY_AN == 'ja'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -464,7 +482,15 @@ jobs:
           VERSION_ID: ${{ steps.version.outputs.id }}
         run: npx wrangler versions deploy "$VERSION_ID@100%" --message "main ${GITHUB_SHA::7}" -y
 
-      - name: Trigger (Cron) uebertragen
+      - name: Nicht freigegebene Version wieder entfernen
+        if: (failure() || cancelled()) && steps.version.outcome == 'success' && steps.daneben.outcome != 'skipped' && steps.freigabe.outcome != 'success'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ALT_ID: ${{ steps.version.outputs.alt }}
+        run: npx wrangler versions deploy "$ALT_ID@100%" --message "Rauchtest rot, zurueck (${GITHUB_SHA::7})" -y
+
+      - name: Trigger (Cron) und Adressen uebertragen
         if: env.DEPLOY_AN == 'ja'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

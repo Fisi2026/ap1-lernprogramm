@@ -5,19 +5,22 @@ Prueft die Live-Seite gegen den ausgecheckten Stand von main und meldet je URSAC
   1. erreichbar   - GET / liefert 200
   2. header       - jeder Kopf aus v2/_headers (Block /*) kommt live mit gleichem Wert an
   3. version      - der Cache-Name in app-sw.js live == v2/app-sw.js im Repo (Live-Stand = main)
-  4. fehler       - neue Fehlerberichte der letzten 26 h aus D1 (Tabelle `fehler`), gruppiert nach bereich+meldung;
+  4. server       - GET /api/stand liefert 200 (Datenbank erreichbar, Schema passt) und die erwartete Version;
+                    GET /api/meldungen ohne Schluessel liefert 401
+  5. fehler       - neue Fehlerberichte der letzten 26 h aus D1 (Tabelle `fehler`), gruppiert nach bereich+meldung;
                     der Befund nennt nur Bereich, Anzahl, Version und Pruefsumme, den Wortlaut liest man in D1 (`nr`)
                     (nur mit Lesezugang: CLOUDFLARE_D1_LESEN + CLOUDFLARE_ACCOUNT_ID; ohne: Hinweis, kein Befund, live.yml wird rot)
 Ausgabe: JSON-Liste [{"schluessel", "titel", "text"}] nach --aus (Standard stdout); der Workflow live.yml macht daraus
 GitHub-Issues, EINES je Schluessel (ein offenes Issue mit gleichem Titel wird nicht doppelt angelegt).
 Nur LESEN: kein POST auf die App, D1 nur SELECT (regeln: Produktions-D1, PLAN_NEUBAU B1).
 Riegel (N42 B1, 28.11.2026): anfrage() lehnt jede Nicht-GET-Anfrage ab, die nicht an api.cloudflare.com geht – auch
-die Versions-Adresse (<id8>-ap1-lernprogramm…workers.dev) laeuft gegen die PRODUKTIONS-D1.
-Rauchtest (N42 B1): --rauchtest --url <Versions-Adresse> prueft 1-3 ohne D1 und endet mit rc 1 bei jedem Befund –
-der Deploy-Job gibt die Version nur bei rc 0 frei. Ein Fehler beim D1-Lesen ist ein Befund, kein Abbruch (B3-Rest).
+die noch nicht freigegebene Version laeuft gegen die PRODUKTIONS-D1.
+Rauchtest (N42 B1, seit T2 29.12.2026 ohne Versions-Adresse): --rauchtest --version-id <id> prueft 1-4 an der Version, die
+mit 0 % im Deployment steht (Auswahl per Kopfzeile AUSWAHL), und endet mit rc 1 bei jedem Befund – steht sie nicht im
+Deployment, antwortet still die alte: darum muss /api/stand genau diese Kennung nennen. Der Deploy-Job gibt die Version nur bei rc 0 frei. Ein Fehler beim D1-Lesen ist ein Befund, kein Abbruch (B3-Rest).
 
   python3 tools/live_waechter.py [--url U] [--aus datei.json]
-  python3 tools/live_waechter.py --rauchtest --url https://<id8>-ap1-lernprogramm.fisi2026lernapp.workers.dev
+  python3 tools/live_waechter.py --rauchtest --version-id <Worker Version ID> [--url U]
   python3 tools/live_waechter.py --probe     # Faelle mit bekannter Antwort, ohne Netz
 """
 import hashlib
@@ -31,6 +34,7 @@ import urllib.parse
 
 BASIS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL = "https://ap1-lernprogramm.fisi2026lernapp.workers.dev"
+AUSWAHL = "Cloudflare-Workers-Version-Overrides"
 FENSTER_MS = 26 * 3600 * 1000   # taeglicher Lauf + 2 h Puffer
 
 
@@ -102,7 +106,7 @@ SCHREIB_ERLAUBT = {"api.cloudflare.com"}   # nur die D1-Leseabfrage (SQL-SELECT 
 
 
 def erlaubt(url, methode):
-    """Riegel: an die App (live oder Versions-Adresse) geht nur GET."""
+    """Riegel: an die App (freigegeben oder nicht) geht nur GET."""
     return methode == "GET" or urllib.parse.urlsplit(url).hostname in SCHREIB_ERLAUBT
 
 
@@ -125,8 +129,36 @@ def anfrage(url, methode="GET", daten=None, kopf=None):
         verb.close()
 
 
-def hole(url):
-    return anfrage(url)
+def auswahl_kopf(version_id, konfig=None):
+    """Kopfzeile, die Cloudflare genau diese Version antworten laesst; ohne Kennung keine."""
+    if not version_id:
+        return {}
+    name = re.search(r'^\s*"name"\s*:\s*"([^"]+)"', lies("wrangler.jsonc") if konfig is None else konfig, re.MULTILINE).group(1)
+    return {AUSWAHL: f'{name}="{version_id}"'}
+
+
+def server_befunde(stand, liste, version_id=None):
+    """stand/liste: (status, text) von /api/stand und /api/meldungen (ohne Schluessel)."""
+    b = []
+    try:
+        daten = json.loads(stand[1])
+    except ValueError:
+        daten = None
+    if stand[0] != 200 or not isinstance(daten, dict) or daten.get("datenbank") is not True:
+        b.append(befund("server", "Schnittstelle antwortet nicht richtig", f"/api/stand liefert HTTP {stand[0]}"))
+    elif version_id and daten.get("version") != version_id:
+        b.append(befund("server-version", "Falsche Version antwortet", f"Soll `{version_id}`, ist `{str(daten.get('version'))[:40]}`"))
+    if liste[0] != 401:
+        b.append(befund("server-schutz", "Meldungen ohne Schluessel nicht abgewiesen", f"/api/meldungen liefert HTTP {liste[0]}, Soll 401"))
+    return b
+
+
+def server_teil(url, version_id, holer):
+    try:
+        stand, liste = (holer(url + p) for p in ("/api/stand", "/api/meldungen"))
+    except Exception as e:   # noqa: BLE001 - jeder Netzfehler ist der Befund
+        return [befund("server", "Schnittstelle nicht erreichbar", f"`{type(e).__name__}: {e}`")]
+    return server_befunde((stand[0], stand[2]), (liste[0], liste[2]), version_id)
 
 
 def d1_lesen():
@@ -157,8 +189,12 @@ def fehler_teil(leser):
     return fehler_befunde(zeilen) if zeilen else []
 
 
-def lauf(url, mit_d1=True):
-    b = []
+def lauf(url, mit_d1=True, version_id=None):
+    b, kopfzeile = [], auswahl_kopf(version_id)
+
+    def hole(adresse):
+        return anfrage(adresse, kopf=kopfzeile)
+
     try:
         st, kopf, _ = hole(url + "/?v=" + str(int(time.time())))
     except Exception as e:   # noqa: BLE001 - jeder Netzfehler ist der Befund
@@ -174,6 +210,7 @@ def lauf(url, mit_d1=True):
     soll, ist = cache_name(lies("v2/app-sw.js")), cache_name(sw)
     if sw and soll != ist:
         b.append(befund("version", "Live-Stand weicht von main ab", f"main `{soll}`, live `{ist}`"))
+    b += server_teil(url, version_id, hole)
     if mit_d1:
         b += fehler_teil(d1_lesen)
     return b
@@ -188,7 +225,19 @@ def wirft(f):
 
 
 def probe():
+    gut, zu = (200, '{"version":"v-1","datenbank":true}'), (401, "{}")
     faelle = [
+        ("Auswahl-Kopfzeile", auswahl_kopf("v-1", '{\n  "name": "ap1-x",\n'), {AUSWAHL: 'ap1-x="v-1"'}),
+        ("Auswahl aus wrangler.jsonc", auswahl_kopf("v-1"), {AUSWAHL: 'ap1-lernprogramm="v-1"'}),
+        ("ohne Kennung keine Kopfzeile", auswahl_kopf(None), {}),
+        ("Server gut", server_befunde(gut, zu, "v-1"), []),
+        ("Server gut ohne Soll-Version", server_befunde(gut, zu), []),
+        ("alte Version antwortet", [x["schluessel"] for x in server_befunde(gut, zu, "v-2")], ["server-version"]),
+        ("Server kaputt", [x["schluessel"] for x in server_befunde((500, "{}"), zu, "v-1")], ["server"]),
+        ("Seite statt Schnittstelle", [x["schluessel"] for x in server_befunde((200, "<html>"), zu, "v-1")], ["server"]),
+        ("Meldungen offen", [x["schluessel"] for x in server_befunde(gut, (200, "{}"), "v-1")], ["server-schutz"]),
+        ("Ansicht nicht eingerichtet", [x["schluessel"] for x in server_befunde(gut, (503, "{}"), "v-1")], ["server-schutz"]),
+        ("Server weg", [x["schluessel"] for x in server_teil(URL, "v-1", lambda _: (_ for _ in ()).throw(OSError("weg")))], ["server"]),
         ("header-block", soll_header("/*\n  A: 1\n  B: x y\n/neben\n  C: 3\n"), {"a": "1", "b": "x y"}),
         ("cache", cache_name('x;var CACHE = "ap1-app-2.13.2-e22d6882";'), "ap1-app-2.13.2-e22d6882"),
         ("cache fehlt", cache_name("nichts"), None),
@@ -208,7 +257,7 @@ def probe():
         ("echte _headers lesbar", "strict-transport-security" in soll_header(lies("v2/_headers")), True),
         ("GET an App erlaubt", erlaubt(URL + "/app-sw.js", "GET"), True),
         ("POST an App gesperrt", erlaubt(URL + "/api/meldung", "POST"), False),
-        ("POST an Versions-Adresse gesperrt", erlaubt("https://00997a77-ap1-lernprogramm.fisi2026lernapp.workers.dev/api/fehler", "POST"), False),
+        ("POST an andere App-Adresse gesperrt", erlaubt("https://00997a77-ap1-lernprogramm.fisi2026lernapp.workers.dev/api/fehler", "POST"), False),
         ("POST an D1-API erlaubt", erlaubt("https://api.cloudflare.com/client/v4/accounts/x/d1/database/y/query", "POST"), True),
         ("anfrage wirft vor dem Netz", wirft(lambda: anfrage(URL + "/api/meldung", "POST", b"{}")), "ValueError"),
         ("D1-Fehler = Befund", [x["schluessel"] for x in fehler_teil(lambda: (_ for _ in ()).throw(RuntimeError("D1 weg")))], ["d1"]),
@@ -227,9 +276,10 @@ def main():
         sys.exit(probe())
     url = a[a.index("--url") + 1] if "--url" in a else URL
     rauch = "--rauchtest" in a
-    if rauch and "--url" not in a:
-        sys.exit("[live] --rauchtest braucht --url <Versions-Adresse>")
-    b = lauf(url.rstrip("/"), mit_d1=not rauch)
+    version_id = a[a.index("--version-id") + 1] if "--version-id" in a else None
+    if rauch and not re.fullmatch(r"[0-9a-f-]{36}", version_id or ""):
+        sys.exit("[live] --rauchtest braucht --version-id <Worker Version ID>")
+    b = lauf(url.rstrip("/"), mit_d1=not rauch, version_id=version_id)
     text = json.dumps(b, ensure_ascii=False, indent=1)
     if "--aus" in a:
         with open(a[a.index("--aus") + 1], "w", encoding="utf-8") as f:
