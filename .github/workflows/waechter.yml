@@ -1,0 +1,40 @@
+name: Waechter
+
+# T1b (29.12.2026, BUILD_LOG 452): haelt einen PR an, der eine Pruefung oder die Auslieferung schwaecher macht (tools/schwaechung.js).
+# ⛔ pull_request_target mit Absicht: der Lauf nimmt Workflow und Werkzeug aus MAIN, ein PR kann sie fuer sich nicht aendern.
+#    Darum gilt hier streng: der Code des PR wird nur als Git-Objekt geholt und gelesen, nie ausgecheckt oder ausgefuehrt;
+#    nur Leserechte, keine Geheimnisse, Werte aus dem PR nur ueber Umgebungsvariablen.
+# `edited`: die Freigabe des Nutzers (tools/freigabe.js) steht im PR-Text, danach prueft der Lauf neu.
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+
+permissions: {}
+
+jobs:
+  schwaechung:
+    name: Waechter gegen schwaechere Pruefungen
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Checkout (main, nicht der PR)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Vergleichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          BASIS_MAIN: ${{ github.event.pull_request.base.sha }}
+          KOPF: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          BASIS="$(gh api "repos/$REPO/compare/$BASIS_MAIN...$KOPF" --jq .merge_base_commit.sha)"
+          git fetch -q --depth=1 "https://github.com/$REPO.git" "$BASIS" "$KOPF"
+          gh api "repos/$REPO/pulls/$PR" --jq '.body // ""' > "$RUNNER_TEMP/pr_text.txt"
+          BASIS="$BASIS" PR_TEXT_DATEI="$RUNNER_TEMP/pr_text.txt" node tools/schwaechung.js --ci
