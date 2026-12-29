@@ -376,3 +376,11 @@ Leitung. Hebt den Übergabe-Teil des Blocks 06.12. („an gmail = PR 1, an web.d
 „schließen, Verweise streichen, Plugin 1.3.39“: „ja so umsetzten“. Gemessen: seit der ersten Übergabe in Issue #3 kein Kommentar mehr in PR #1/#2; PR #2 war
 für web.de nie abonnierbar (B-bruecke-26). Zwei Nutzer-Entscheide zu G3b vom 17.12. standen nur in PR #2 (jetzt in A148) – der Grund für EINEN Kanal.
 ►► **Regel:** Übergaben und Nachrichten über Konten nur in Issue #3. Ersetzt den Satz „PR #1/#2 bleiben Weckkanäle“ aus B-git-27.
+
+### 29.12.2026 – Wächter gegen schwächere Prüfungen, Freigabe mit Proton-PIN (BUILD_LOG 452)
+**Anker:** B-git-29
+⛔ **Beleg (Nutzer, 29.12.2026):** auf die Frage, ob er Änderungen an Prüfung und Auslieferung selbst auf GitHub mergen will: „gibt es eine andere möglichkeit wie das
+gesichert sein kann hab keine lust manuell zu drücken“, dann „vlt passworteingabe von mir mit proton api oder sowas mit meinen pin“ und „Ja, mit Proton-PIN“.
+Gemessen: über 138 Commits auf main in 30 Tagen hält der Wächter 9 an, alle an Prüfung oder Auslieferung. Der Lauf nimmt Workflow und Werkzeug aus main
+(`pull_request_target`), der PR wird nur gelesen. `pass-cli session lock`/`unlock` (Proton-Doku): die Sperre gilt auf dem Server, die PIN wird nirgends gespeichert.
+►► **Regel:** Hält der Wächter an, erklärt der Chat jede Stelle und fragt. Freigeben kann nur der Nutzer selbst mit `node tools/freigabe.js <PR>` und seiner PIN.

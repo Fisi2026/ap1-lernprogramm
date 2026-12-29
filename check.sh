@@ -218,6 +218,7 @@ billige_guards(){
     4e19_wichtigkeit \
     4e20_wissenspunkte \
     4e21_regelkern \
+    4e22_schwaechung \
     4e13_geheimnisse \
     4e14_veroeffentlichung \
     4f_buildlog \
