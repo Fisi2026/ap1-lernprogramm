@@ -14,28 +14,29 @@ Dann bleibt die Karte („own_initiative“); sie verliert `source_branch` – d
 
 ```
 - [ ] 1. Etappe abschließen; BUILD_LOG-Eintrag mit „Damit offen: …“ (nächster Griff + Modell-Empfehlung)
-- [ ] 2. check.sh GRÜN → Commit → Push (PR); nach dem Merge gitc.sh nachziehen, git ls-remote origin refs/heads/main == HEAD
+- [ ] 2. check.sh GRÜN → Commit → Push (PR); nach dem Merge gitc.sh nachziehen, im Worktree dazu
+         HEAD auf origin/main setzen (`regeln/git.md` Abschnitt 2); dann git ls-remote origin refs/heads/main == HEAD
 - [ ] 3. Baum sauber: git status --porcelain leer
 - [ ] 4. Offene Fragen an den Nutzer? Dann erst klären
-- [ ] 5. Neue Leit-Sitzung starten (start_session/create_session, target local, IMMER use_worktree: true; Brief: Stand, laufende Unterchats mit IDs und Zweigen, Modell),
-         SOFORT detach_session(<neue ID>) – geteilter Checkout ist nicht detachbar; die neue Leitung ruft zuerst detach_session("self")
-- [ ] 6. Übergabe zusätzlich ins Postfach: gh issue comment 3 --repo Fisi2026/ap1-postfach --body-file <datei> (Issue #3 „an nächste Leitung“,
+- [ ] 5. Übergabe ins Postfach, VOR dem Start der neuen Leitung (sie liest es zuerst): gh issue comment 3 --repo Fisi2026/ap1-postfach --body-file <datei> (Issue #3 „an nächste Leitung“,
          egal welches Konto weiterarbeitet; einziger Kanal)
+- [ ] 6. Neue Leit-Sitzung starten (start_session/create_session, target local, IMMER use_worktree: true; Brief: Stand, laufende Unterchats mit IDs und Zweigen, Modell),
+         SOFORT detach_session(<neue ID>) – geteilter Checkout ist nicht detachbar; die neue Leitung ruft zuerst detach_session("self")
 - [ ] 7. Unterchats die neue ID melden; alte Leitung archiviert sich (archive_session „self“), sonst tut es die neue. Nie den Nutzer
          eine Sitzung archivieren lassen, unter der eine idle Sitzung hängt, die weiterleben soll – sie geht mit (vorher detachen; `regeln/git.md` Abschnitt 8)
 ```
 
-Ein Unterchat übergibt nie selbst (SKILL.md, Abschnitt „Parallel arbeiten“, Regel 5): Notiz in den gemeinsamen Notizordner, Meldung per `SendMessage`/`send_message` an die Leitung, Zug beenden. Ohne Sitzungs-Werkzeug: Rückfall `create_trigger` (veraltet) in
+Ein Unterchat übergibt nie selbst (`regeln/git.md` Abschnitt 6): Notiz in den gemeinsamen Notizordner, Meldung per `SendMessage`/`send_message` an die Leitung, Zug beenden. Ohne Sitzungs-Werkzeug: Rückfall `create_trigger` (veraltet) in
 `regeln/belege/bruecke.md` B-bruecke-27.
 
 **Modell je Etappe** (vor dem Start wählen, nicht mittendrin; im Übergabe-Brief nennen; BUILD_LOG nennt Modell und 7T vorher/nachher):
-
-**Sicherung vor dem Abschalten des PCs** (Nutzer kündigt es an oder die Etappe bricht ab): gestagten Stand und Patches der
-Unterchats nach `_sicherung/` in einen Zweig `sicherung/<leitung>-<JJJJ-MM-TT>` (nie mergen), Postfach-Meldung mit Zweig, Commit,
-Stand je Unterchat (fertig/offen) und nächstem Griff; jede spätere Korrektur als eigene Meldung. Die nächste Leitung löscht den Zweig nach dem Push.
 
 | Etappe | Modell |
 |---|---|
 | Features, Tests, Refactors, Befunde nach festem Plan | Sonnet |
 | Planung, Architektur, Entscheid-Runden, schweres Debugging, breite Änderungen | Opus |
 | rein mechanisch mit Prüfskript | Haiku |
+
+**Sicherung vor dem Abschalten des PCs** (Nutzer kündigt es an oder die Etappe bricht ab): gestagten Stand und Patches der
+Unterchats nach `_sicherung/` in einen Zweig `sicherung/<leitung>-<JJJJ-MM-TT>` (nie mergen), Postfach-Meldung mit Zweig, Commit,
+Stand je Unterchat (fertig/offen) und nächstem Griff; jede spätere Korrektur als eigene Meldung. Die nächste Leitung löscht den Zweig nach dem Push.

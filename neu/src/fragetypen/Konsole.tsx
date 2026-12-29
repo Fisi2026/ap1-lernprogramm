@@ -1,5 +1,5 @@
 /* konsole — je Aufgabe ein Befehl. gradeKonsole vergleicht ueber befehlSchluessel:
-   Klein/Gross egal, Leerzeichen zusammengefasst, um `|` entfernt; um `/`
+   Klein/Gross egal (ausser im Suchwort von `grep`), Leerzeichen zusammengefasst, um `|` entfernt; um `/`
    zaehlen sie (A138). Verglichen wird gegen `aufgaben[i].akzeptiert` — mehrere
    Schreibweisen sind ausdruecklich erlaubt (`ping 127.0.0.1` / `ping localhost`).
 
@@ -56,6 +56,8 @@ export function Konsole({ frage, antwort, aufAntwort, gesperrt }: EingabeProps<"
             <InputGroupInput
               type="text"
               autoComplete="off"
+              autoCapitalize="none"
+              autoCorrect="off"
               spellCheck={false}
               disabled={gesperrt}
               value={stand[i] ?? ""}

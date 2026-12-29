@@ -3,7 +3,7 @@
    `zahlAusText` allein genuegt nicht („10.0.0.0“ → 10000, „1500 falsch“ → 1500). Gelesen wird deshalb ueber
    `zahlMitEinheit`; die Einheit des Feldes darf dastehen oder fehlen, eine ANDERE ist falsch.
    ============================================================================ */
-import { normVorzeichen, ohneGleich, zahlMitEinheit } from "../bewertung.ts";
+import { mitRate, normVorzeichen, ohneGleich, zahlMitEinheit } from "../bewertung.ts";
 import { istDreher } from "../tippfehler.ts";
 import { zahlAusText, ZEITEN } from "../zahlen.ts";
 
@@ -17,12 +17,16 @@ const GLEICHE: ReadonlyArray<readonly string[]> = [
   ["%", "prozent"], ["pkt", "punkt", "punkte", "punkten"],
   ["he", "höheneinheit", "höheneinheiten"],
 ];
+/* 28.12.2026: ausgeschriebene Einheiten („2 Ampere“ im A-Feld, M03-923). Nicht in `GLEICHE`: dort hiesse das „A“ in „Angebot A = 5“ Ampere. */
+const LANG: ReadonlyMap<string, string> = new Map([["ampere", "a"], ["volt", "v"], ["voltampere", "va"], ["kilowatt", "kw"], ["wattstunde", "wh"], ["wattstunden", "wh"],
+  ["kilowattstunde", "kwh"], ["kilowattstunden", "kwh"], ["kilobit", "kbit"], ["megabit", "mbit"], ["gigabit", "gbit"], ["kilobit/s", "kbit/s"], ["megabit/s", "mbit/s"], ["gigabit/s", "gbit/s"]]);
 const istEinheit = (w: string): boolean => GLEICHE.some((g) => g.includes(w.toLowerCase())) || (zahlMitEinheit("1 " + w)?.einheit ?? "") !== "";
 /** „Mb“ (Bit) ist nicht „MB“, „mW“ nicht „MW“: bei kurzen Einheiten zaehlt die Schreibung von b und einem m am Anfang –
     ausser der Lerner tippt alles klein („100 mb“). „MBit“ = „Mbit“ = „Mb“. */
 export function gleicheEinheit(ist: string, soll: string): boolean {
   const i = ist.toLowerCase(), s = soll.toLowerCase();
   if (GLEICHE.some((g) => g.includes(i) && g.includes(s))) return true;
+  if ((LANG.get(i) ?? i) === (LANG.get(s) ?? s) && (LANG.has(i) || LANG.has(s))) return true;
   const kurz = (e: string) => e.replace(/bytes?/gi, "B").replace(/bits?/gi, "b");
   if (kurz(soll).length > 5) return i === s;
   const klein = ist === i, bZaehlt = !klein || /bit|byte/.test(i);
@@ -41,8 +45,8 @@ function zerlegt(eingabe: string, soll: string): { rest: string; einheit: string
 
 /** Die eingegebene Zahl – `null`, wenn es keine saubere Zahl ist (Adresse, Zahl + Wort, fremde Einheit). */
 export function saubereZahl(eingabe: unknown, einheit = ""): number | null {
-  const t = normVorzeichen(glatt(ohneGleich(String(eingabe ?? ""))));
-  const soll = ohnePunkt(glatt(einheit));
+  const soll = ohnePunkt(glatt(einheit)), roh = normVorzeichen(glatt(ohneGleich(String(eingabe ?? ""))));
+  const t = soll.endsWith("/s") ? mitRate(roh) : roh;   // „200 Mbps“, „200 Mbit pro Sekunde“ (M03-919)
   const teile = soll === "" ? null : zerlegt(t, soll);
   if (teile) {
     /* Mit Einheit ist „1.200.150.100“ eine Menge, keine Adresse: `zahlMitEinheit` entscheidet das an einer bekannten Einheit. */
@@ -100,10 +104,12 @@ export function einzigeZahl(eingabe: string, einheit: string): string {
 }
 
 /** KZ1: Worte um das Ergebnis („GP = 4 Tage“, „620 € teurer“) fallen weg – nur ohne weitere Ziffer, hinten nur nach einer Einheit,
-    nie bei `VERDREHT` oder einer Einheit im Vorspann. Den Rest der Worte kann die App nicht lesen: der Aufrufer laesst den Lerner bestaetigen. */
-export function ohneWorte(eingabe: string): string {
+    nie bei `VERDREHT` oder einer fremden Einheit im Vorspann; die Einheit des Feldes darf dort stehen („Dauer in Minuten = 4“). Den Rest der Worte kann die App nicht lesen: der Aufrufer laesst den Lerner bestaetigen. */
+export function ohneWorte(eingabe: string, einheit = ""): string {
+  const soll = ohnePunkt(glatt(einheit));
+  const eigene = (w: string): boolean => soll !== "" && (gleicheEinheit(w, soll) || (EURO.test(w) && EURO.test(soll)));
   const t = glatt(eingabe), vor = /^([^0-9=:]+)[=:]\s*/.exec(t);
-  if (VERDREHT.test(t) || (vor && vor[1]!.split(/[^\p{L}%€]+/u).some((w) => w !== "" && istEinheit(w)))) return t;
+  if (VERDREHT.test(t) || (vor && vor[1]!.split(/[\s()[\],;]+/).filter((w) => !eigene(w)).join(" ").split(/[^\p{L}%€]+/u).some((w) => w !== "" && istEinheit(w)))) return t;
   const rest = vor ? t.slice(vor[0].length) : t;
   const nach = /^([^\p{L}€%]*[0-9]\s*[^\s0-9]+)\s+([^0-9=]+)$/u.exec(rest);
   return nach && !nach[2]!.split(/[^\p{L}%€]+/u).some((w) => w !== "" && istEinheit(w)) ? nach[1]! : rest;

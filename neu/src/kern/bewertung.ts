@@ -19,7 +19,7 @@ import { istEndlich } from "./pruefe.ts";
 import { lueckeMitTippfehler, ohneArtikel, schreibregel } from "./tippfehler.ts";
 import { ohneUmlaute } from "./umlaute.ts";
 import { TYP_DATEN, type TypDaten } from "./tabellen/fragetypen.ts";
-import { toleranzFuer, zahlAusText, zahlFuerSoll, ZEITEN } from "./zahlen.ts";
+import { ohneAm, ohneTage, toleranzFuer, zahlAusText, zahlFuerSoll, ZEITEN } from "./zahlen.ts";
 import { istAdressform, istIp } from "./zahlform.ts";
 
 /** Die Felder, die die Bewerter lesen – je Typ ein Teil davon. */
@@ -42,8 +42,9 @@ export interface BewertbareFrage {
   schritt1?: { loesungIndex?: unknown };
   schritt2?: { loesungIndex?: unknown };
   loesung?: unknown[][];
-  /** KE2: nur `gradeKalkulation` liest sie, um die gefragte Einheit zu finden. */
+  /** KE2: nur `gradeKalkulation` liest sie, um die gefragte Einheit zu finden; bei `trace` heissen die Koepfe `spalten`. */
   kopf?: unknown;
+  spalten?: unknown;
   frage?: unknown;
   /** S3: Folgefehler je Zelle bei kalkulation/trace (`folgewerte.ts`), nur in der Simulation. */
   folgeformeln?: unknown;
@@ -123,9 +124,11 @@ export function gradeLuecke(akzeptiert: readonly unknown[], eingabe: unknown): b
    3. NORM-JAHR: „ISO 9001:2015“ = „ISO 9001“ (M04-030, M05-113) – das Suffix „:19xx/:20xx“ faellt weg. */
 const EINHEITEN: Readonly<Record<string, string>> = {
   w: "w", watt: "w", va: "va", "€": "eur", eur: "eur", euro: "eur",
-  tb: "tb", terabyte: "tb", gb: "gb", gigabyte: "gb", mb: "mb", megabyte: "mb", kb: "kb", kilobyte: "kb",
+  tb: "tb", tbyte: "tb", tbytes: "tb", terabyte: "tb", terabytes: "tb", gb: "gb", gbyte: "gb", gbytes: "gb", gigabyte: "gb", gigabytes: "gb",
+  mb: "mb", mbyte: "mb", mbytes: "mb", megabyte: "mb", megabytes: "mb", kb: "kb", kbyte: "kb", kbytes: "kb", kilobyte: "kb", kilobytes: "kb",
   /* A140 (15.12.2026): Binaerpraefixe als EIGENE Einheit – „45 KiB“ = 45, aber „45 KB“ trifft „45 KiB“ nicht. */
-  tib: "tib", tebibyte: "tib", gib: "gib", gibibyte: "gib", mib: "mib", mebibyte: "mib", kib: "kib", kibibyte: "kib",
+  tib: "tib", tibyte: "tib", tibytes: "tib", tebibyte: "tib", tebibytes: "tib", gib: "gib", gibyte: "gib", gibytes: "gib", gibibyte: "gib", gibibytes: "gib",
+  mib: "mib", mibyte: "mib", mibytes: "mib", mebibyte: "mib", mebibytes: "mib", kib: "kib", kibyte: "kib", kibytes: "kib", kibibyte: "kib", kibibytes: "kib",
   bit: "bit", bits: "bit", byte: "byte", bytes: "byte", host: "host", hosts: "host", adresse: "host", adressen: "host", hostadresse: "host", hostadressen: "host", platte: "platte", platten: "platte", "%": "%",
 };
 /* pruefer 10.12.: Tausendergruppen beginnen nie mit 0 – „0.931“ (gbit2gibit, englisch) ist keine 931. */
@@ -194,7 +197,9 @@ function ohneTausenderpunkt(akzeptiert: readonly unknown[], eingabe: unknown): b
   return akzeptiert.some((a) => normAntwort(a) === normAntwort(glatt));
 }
 function zahlTrifft(akzeptiert: readonly unknown[], eingabe: unknown): boolean {
-  const ist = zahlMitEinheit(eingabe, true);
+  /* 28.12.2026: „110 Prozent“ (M07-921) – nur wo die Loesung selbst „%“ nennt, sonst zaehlte „1.500 Prozent“ im Euro-Feld. */
+  const e = akzeptiert.some((a) => /%/.test(String(a))) ? String(eingabe ?? "").replace(/(?<=[0-9]\s*)prozent(?=[.!]?\s*$)/i, "%") : eingabe;
+  const ist = zahlMitEinheit(e, true);
   if (!ist) return ohneTausenderpunkt(akzeptiert, eingabe);
   const soll = akzeptiert.map((a) => zahlMitEinheit(a)).filter((x): x is { wert: number; einheit: string } => x !== null);
   const einheiten = new Set([...soll.map((x) => x.einheit).filter(Boolean), ...fremdeEinheiten(akzeptiert)]);
@@ -238,6 +243,13 @@ export function distanzEins(a: string, b: string): boolean {
    des Rechenassistenten. Dort ist die Toleranz gefährlich und bleibt aus – Nutzer-Entscheid
    04.08. nach Messung aller vier getippten Typen. NUR `lueckentext` ruft diese Fassung.
    (Die Mindestlaenge `TIPP_MINLAENGE` steht mit ihrer Messung in `tabellen/konfig.ts`.) */
+/* 28.12.2026 (M01-487, M06-028): Zaehlen „5“ und „fünf“ allein, stehen sie auch vor der Einheit fuereinander („fünf Tage“ = „5 Tage“). */
+const ZAHLWORT = /^(?:eins?|zwei|drei|vier|(?:fue|fü)nf|sechs|sieben|acht|neun|zehn|elf|zw(?:oe|ö)lf|[a-zäöüß]*(?:zehn|zig|(?:ss|ß)ig|hundert|tausend))$/;
+function zahlwortFormen(akzeptiert: readonly unknown[], e: string): string[] {
+  const m = /^(\S+)( .+)$/.exec(e);
+  const zahlen = m ? akzeptiert.map(normAntwort).filter((x) => /^\d+$/.test(x) || ZAHLWORT.test(x)) : [];
+  return m && zahlen.includes(m[1]!) ? zahlen.map((x) => x + m[2]!) : [];
+}
 export function gradeLueckeTolerant(akzeptiert: readonly unknown[], eingabe: unknown): boolean {
   if (gradeLuecke(akzeptiert, eingabe)) return true;
   const e = normAntwort(eingabe);
@@ -245,7 +257,7 @@ export function gradeLueckeTolerant(akzeptiert: readonly unknown[], eingabe: unk
      („Warnung“ fuer „Wartung“); Artikel davor stoert nicht. Die Zeilen darunter sind die Regel des Originals (Gleichheitstest). */
   if (schreibregel.an) {
     const ohne = ohneArtikel(e);
-    return (ohne !== e && gradeLuecke(akzeptiert, ohne)) || akzeptiert.some((a) => lueckeMitTippfehler(ohneArtikel(normAntwort(a)), ohne));
+    return (ohne !== e && gradeLuecke(akzeptiert, ohne)) || zahlwortFormen(akzeptiert, e).some((x) => gradeLuecke(akzeptiert, x)) || akzeptiert.some((a) => lueckeMitTippfehler(ohneArtikel(normAntwort(a)), ohne));
   }
   if (e.length < TIPP_MINLAENGE || /[0-9]/.test(e)) return false;
   /* Z400: „nie Analyse“ ist kein Tippfehler von „die Analyse“ (M08-351). */
@@ -327,14 +339,23 @@ const MASSE: ReadonlySet<string> = new Set(["kbit", "mbit", "gbit", "bit/s", "kb
 /** Keine Masse, sondern Zaehlwoerter: „254 Hosts“ im Adressen-Schritt bleibt richtig. */
 const ZAEHLWORT: ReadonlySet<string> = new Set(["host", "platte"]);
 const zeitart = (wort: string): number => ZEITEN.findIndex((g) => g.includes(wort));
+/** Das Einheitenwort in einer Form: „Mb“ mit kleinem b ist Megabit, „MB“ Megabyte; „Megabit“ und „Mbits“ sind „mbit“, „MByte/s“ ist „mb/s“. */
+const einheitWort = (w: string): string => w.replace(/^([KMG])b(?=\/s$|$)/, "$1bit").toLowerCase()
+  .replace(/^(?:(k)ilo)?wattstunden?$/, "$1wh").replace(/^kilowatt$/, "kw").replace(/^(?:(k)ilo|(m)ega|(g)iga|([kmg]))bits?(?=\/s$|$)/, "$1$2$3$4bit").replace(/^(?:(k)ilo|(m)ega|(g)iga|([kmg]))bytes?(?=\/s$)/, "$1$2$3$4b");
+/** „630 MB pro Sekunde“, „630 MB / s“ und „630 MBps“ sind „630 MB/s“ (28.12.2026: zaehlten im Mbit/s-Schritt); „mbps“ und „Mbps“ sind Mbit/s. */
+export const mitRate = (t: string): string => t.replace(/(?<=[0-9]\s*)([kmgt])bps\.?\s*$/i, (g, p: string) => (/Bps/.test(g) ? g : `${p}bit/s`)).replace(/(?<=[0-9]\s*[a-z]+)(?:\s*\/\s*|\s+(?:pro|je)\s+|(?<=[kmgt]b)p)(?:s|sek|sec|sekunde)\.?\s*$/i, "/s");
 /** Steht hinter der Zahl eine andere Masseinheit als die des Schritts? Ohne Einheit am Schritt nie („25 %“ fuer 0,25). */
 function andereEinheit(t: string, einheit: string): boolean {
-  /* „Mb“ mit kleinem b ist Megabit, „MB“ Megabyte; „800 Mbit“ im Mbit/s-Schritt ist nur das vergessene „/s“. */
-  const wort = /[0-9]\s*([a-zäöüß€%][a-zäöüß/]*)\.?\s*$/i.exec(t)?.[1]?.replace(/^([KMG])b(?=\/s$|$)/, "$1bit").toLowerCase();
-  if (wort === undefined || einheit === "" || wort === einheit || (/bit$/.test(wort) && `${wort}/s` === einheit)) return false;
+  /* „800 Mbit“ im Mbit/s-Schritt ist nur das vergessene „/s“. */
+  const roh = /[0-9]\s*([a-zäöüß€%][a-zäöüß/]*)\.?\s*$/i.exec(t)?.[1];
+  if (roh === undefined) return false;
+  const wort = einheitWort(roh);
+  if (einheit === "" || wort === einheit || (/bit$/.test(wort) && `${wort}/s` === einheit)) return false;
+  /* 28.12.2026: Werk- und Kalendertage sind keine Projekttage, wie im Rechenweg. */
+  if (/^(?:werk|kalender)tag/.test(wort) && zeitart(einheit) === zeitart("tag")) return true;
   /* EA1: „21,6 Stunden“ im Minuten-Schritt zaehlte voll. */
   if (zeitart(wort) >= 0 && zeitart(einheit) >= 0) return zeitart(wort) !== zeitart(einheit);
-  const ist = EINHEITEN[wort];
+  const ist = EINHEITEN[wort === "prozent" ? "%" : wort];
   return ist === undefined ? MASSE.has(wort) : !ZAEHLWORT.has(ist) && ist !== EINHEITEN[einheit];
 }
 /* CR2 (23.12.2026): „1.500 €/Monat“ und „1.500 € netto“ – der Zusatz hinter dem Euro sagt nichts ueber den Betrag. */
@@ -348,9 +369,11 @@ const VERNEINT = /\b(?:nicht|nie|niemals|kein\p{L}*|falsch)\s*[.!]?\s*$/iu;
     Einheit („5 GB“ im MB-Schritt) macht den Wert falsch wie in `zahlTrifft` und im Rechenweg. */
 export function schrittZahl(eingabe: unknown, soll: number, einheit: unknown): number {
   if (typeof eingabe !== "string") return zahlFuerSoll(eingabe, soll);
-  const ohneEuro = normVorzeichen(ohneGleich(eingabe)).replace(EURO_ZUSATZ, " $1");
+  const ohneEuro = mitRate(normVorzeichen(ohneGleich(eingabe)).replace(EURO_ZUSATZ, " $1"));
   const t = String(einheit ?? "").includes("/") ? ohneEuro : ohneEuro.replace(ZEIT_ZUSATZ, "");
   if (VERNEINT.test(t)) return NaN;
+  /* 28.12.2026: „Tag 5“ im Schritt mit Einheit „Tag“ (M01-500) ist ein Zeitpunkt wie „5. Tag“; im Schritt „Tage“ (Dauer) nicht. */
+  if (einheit === "Tag" && /^(?:(?:arbeits)?tag\s*[0-9]+\.?|[0-9]+\.\s*(?:arbeits)?tag\.?)$/i.test(ohneAm(t))) return zahlAusText(t.replace(/\D/g, ""));
   if (istAdressform(t) || andereEinheit(t, String(einheit ?? "").toLowerCase())) return NaN;   /* A140: „10.0.0.0“ ist keine 10000 */
   /* Zugprobe P3 (10.12.2026): ein Schritt mit Einheit „%“ fragt den Prozentsatz selbst (M07-536 s2, M07-543 s2: 0,05 %) –
      „0,05 %“ ist dann 0,05, nicht 0,0005. */
@@ -394,8 +417,16 @@ export function gradeTrace(frage: BewertbareFrage, eingaben: unknown): boolean {
   return zeilen.every((row, r) => {
     const z: unknown = eingaben[r];
     return Array.isArray(row) && Array.isArray(z) && z.length === row.length &&
-      row.every((cell, c) => gradeLuecke([String(cell)], z[c]));
+      row.every((_, c) => traceZelle(frage, r, c, z[c]));
   });
+}
+/** Stimmt diese eine Zelle des Schreibtischtests? 28.12.2026: Nennt der Spaltenkopf eine Einheit (M03-315 „(EUR)“, M01-514 „(Wochen)“) oder
+    ist er ein Netzplan-Zeitpunkt (M01-050), gilt dieselbe Regel wie in der Kalkulation; sonst bleibt es beim Textvergleich. */
+export function traceZelle(frage: BewertbareFrage, r: number, c: number, eingabe: unknown): boolean {
+  const zeile: unknown = frage.zeilen![r], row: readonly unknown[] = Array.isArray(zeile) ? zeile : [];
+  const spalten: readonly unknown[] = Array.isArray(frage.spalten) ? frage.spalten : [], kopf = String(spalten[c] ?? "");
+  if (verlangteEinheit(kopf) === undefined && !/^(?:FAZ|FEZ|SAZ|SEZ)$/.test(kopf)) return gradeLuecke([String(row[c])], eingabe);
+  return kalkulationsZelle({ ...frage, kopf: spalten, zeilen: [row.map((x, i) => (i === c ? { loesung: [String(x)] } : { v: x }))] }, 0, c, eingabe);
 }
 /** KZ3 (Z418): `ping -c 4` scheitert unter Windows, `ping -n 4` meint unter Linux etwas anderes. Kennt die Loesung nur den einen Schalter, zaehlt der andere nicht. */
 function andererPing(a: { akzeptiert?: readonly unknown[] }, eingabe: unknown): boolean {
@@ -433,24 +464,48 @@ export function kalkulationsZelle(frage: BewertbareFrage, r: number, c: number, 
   const loesung = Array.isArray(row) ? feld(row[c]).loesung : undefined;
   if (!Array.isArray(row) || !Array.isArray(loesung)) return true;
   const l = loesung.map(String);
-  const ist = ohneEinheitDerZeile(eingabe, frage, row, c);
+  /* 28.12.2026: „= 110“ zaehlte nicht, wo die Loesung auch „110 %“ nennt (M07-921, M03-942). */
+  const glatt = typeof eingabe === "string" ? ohneGleich(eingabe) : eingabe, zahl = ohneEinheitDerZeile(glatt, frage, row, c);
+  /* Eine Einheit hinter „= 5“ zaehlt nur, wo die Loesung selbst eine nennt: „= 5 GB“ bleibt im Netzplan falsch. */
+  const fremd = zahl === glatt && /[\p{L}€%]\.?\s*$/u.test(String(glatt ?? "")) && !l.some((x) => /[\p{L}€%]/u.test(x));
+  /* „= 86,40 Euro“ wie „86,40 Euro“ (M03-942) – nur wo die Frage mit Geld rechnet. */
+  const geld = /(?:€|eur|euro)\.?\s*$/i.test(String(glatt ?? "")) && /€|\beuro?\b/i.test(JSON.stringify([frage.frage, frage.kopf, frage.zeilen]));
+  const ist = fremd && !geld ? eingabe : zahl;
   return gradeLuecke(l, ist) || zahlZelleTrifft(l, ist);
 }
-/** Die Einheit, die eine Beschriftung verlangt: „in Stunden“ geht vor „(kWh)“. „pro Jahr“, „4 Jahre“ und „(Mbit ÷ Mbit/s)“ nennen keine. */
+/** Die Einheit, die eine Beschriftung verlangt: „in Stunden“ geht vor „(kWh)“ und „(Ist − Soll, EUR)“. „pro Jahr“, „4 Jahre“ und „(Mbit ÷ Mbit/s)“ nennen keine. */
 function verlangteEinheit(text: unknown): string | undefined {
   const t = String(text ?? "").toLowerCase();
-  return [...t.matchAll(/(?<!\p{L})in\s+([\p{L}/]+)/gu), ...t.matchAll(/\(([\p{L}/]+)\)/gu)].map((m) => m[1]!)
+  return [...t.matchAll(/(?<!\p{L})in\s+([\p{L}/]+)/gu), ...t.matchAll(/\((?:[^()]*,\s*)?([\p{L}/]+)\)/gu)].map((m) => m[1]!)
     .find((w) => MASSE.has(w) || EINHEITEN[w] !== undefined || zeitart(w) >= 0);
+}
+const NETZPLAN_ZEIT = /^(?:FAZ|FEZ|SAZ|SEZ)$/;
+/** Nennt die Frage eine andere Zeit als Tage? */
+const andereZeitAlsTage = (frage: BewertbareFrage): boolean =>
+  String(frage.frage ?? "").toLowerCase().split(/[^\p{L}]+/u).some((w) => zeitart(w) >= 0 && zeitart(w) !== zeitart("tag"));
+/** 28.12.2026: „12 Punkte“ in einer Nutzwertanalyse, deren Kopf Punkte oder gewichtete Werte nennt (M02-943, M02-924) – nur nicht als Gewicht. */
+const punkteDerNutzwertanalyse = (wort: string, koepfe: readonly unknown[], kopf: unknown): boolean =>
+  /^(?:pkt|punkte?n?)$/.test(wort) && koepfe.some((k) => /punkte|nutzwert|gewichtete/i.test(String(k))) && !/^gewicht(?:ung)?(?!\p{L})/iu.test(String(kopf));
+/** Ist das Wort die verlangte Einheit (`ja`), eine andere (`falsch`) oder gar keine bekannte? */
+function gegenVerlangte(wort: string, soll: string): "ja" | "falsch" | "unbekannt" {
+  const e = EINHEITEN[wort];
+  if (wort === soll || (e !== undefined && e === EINHEITEN[soll]) || (zeitart(wort) >= 0 && zeitart(wort) === zeitart(soll))) return "ja";
+  /* 28.12.2026: „480.000 MB“ in der Mbit-Zeile (M03-050) zaehlte, weil `zahlTrifft` ohne Einheit an der Loesung jede bekannte nimmt. */
+  return MASSE.has(wort) || (e !== undefined && !ZAEHLWORT.has(e)) ? "falsch" : "unbekannt";
 }
 /** KE2 (EP1-3, Z429): Die Einheit, die der Zeilenname oder der Spaltenkopf verlangt, darf hinter der Zahl stehen. Netzplan-Tabellen nennen
     keine: dort zaehlt „Tage“, wenn die Frage keine andere Zeit nennt. Jede andere Einheit bleibt falsch. */
 function ohneEinheitDerZeile(eingabe: unknown, frage: BewertbareFrage, row: readonly unknown[], c: number): unknown {
-  const m = /^(\s*[-−–]?[0-9][0-9.,]*)\s*([\p{L}/]+)\.?\s*$/u.exec(String(eingabe ?? ""));
+  const text = String(eingabe ?? ""), koepfe: readonly unknown[] = Array.isArray(frage.kopf) ? frage.kopf : [], kopf = koepfe[c] ?? "";
+  const andereZeit = andereZeitAlsTage(frage);
+  /* 28.12.2026: „Tag 3“ ist im Netzplan ein Zeitpunkt (M01-503); ein Puffer ist eine Dauer. */
+  if (NETZPLAN_ZEIT.test(String(kopf)) && !andereZeit && /^(?:am\s|(?:arbeits)?tag)/i.test(text.trim())) return ohneTage(text.trim());
+  const m = /^(\s*[-−–+]?[0-9][0-9.,]*(?: [0-9]{3})*)\s*([\p{L}/]+|[€%])\.?\s*$/u.exec(text);
   if (!m) return eingabe;
-  const wort = m[2]!.toLowerCase(), kopf: unknown = Array.isArray(frage.kopf) ? frage.kopf[c] : "";
+  const wort = einheitWort(m[2]!);
+  if (punkteDerNutzwertanalyse(wort, koepfe, kopf)) return m[1];
   const soll = verlangteEinheit(feld(row[0]).v) ?? verlangteEinheit(kopf);
-  if (soll !== undefined) return wort === soll || (zeitart(wort) >= 0 && zeitart(wort) === zeitart(soll)) ? m[1] : eingabe;
-  const andereZeit = String(frage.frage ?? "").toLowerCase().split(/[^\p{L}]+/u).some((w) => zeitart(w) >= 0 && zeitart(w) !== zeitart("tag"));
+  if (soll !== undefined) return { ja: m[1], falsch: "", unbekannt: eingabe }[gegenVerlangte(wort, soll)];
   return /^(?:FAZ|FEZ|SAZ|SEZ|GP|FP)$/.test(String(kopf)) && zeitart(wort) === zeitart("tag") && !andereZeit ? m[1] : eingabe;
 }
 /* N48 P3 (Nutzer-Entscheid 11.10.2026, BUILD_LOG 136): ZAHLENZELLEN WIE DER RECHENASSISTENT.

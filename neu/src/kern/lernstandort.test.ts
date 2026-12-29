@@ -836,6 +836,19 @@ describe("Stand aus einer neueren App (CR2, 23.12.2026)", () => {
     expect(platte(w).neuesFeld).toBe(50);
     expect(a.zustand().speicherFehler).toBe(true);
   });
+  it("auch bei der zweiten Antwort danach nicht; ist wieder Platz, wird erst gesichert und dann geschrieben (P8, 28.12.2026)", async () => {
+    const w = welt(); const a = w.tab({}, false);
+    a.aendere(setze(20));
+    w.sperreSchluessel([DEFEKT_SCHLUESSEL]);
+    w.fremd(neuer(50)); await flush();
+    a.aendere(setze(33));   // merkt den neueren Stand
+    a.aendere(setze(34));   // darf ihn trotzdem nicht ueberschreiben
+    expect(platte(w).neuesFeld).toBe(50);
+    w.sperreSchluessel([]);
+    a.aendere(setze(35));
+    expect(JSON.parse(w.m.get(DEFEKT_SCHLUESSEL) ?? "[]")).toHaveLength(1);
+    expect(platte(w).tagesziel).toBe(35);
+  });
 });
 
 describe("Was beim Uebernehmen des Stands auf der Platte gilt (N9, 26.12.2026)", () => {

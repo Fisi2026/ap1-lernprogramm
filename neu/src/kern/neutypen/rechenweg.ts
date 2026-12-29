@@ -237,7 +237,7 @@ function leseErgebnis(frage: NeuFrage, text: string): { erg: number | null; zusa
   const lies = (t: string): number | null => (t.trim() === "" ? null : saubereZahl(t, einheit(frage)));
   const glatt = lies(ohneKlammer);
   /* KZ1: „GP = 4 Tage“, „620 € teurer“ – ebenso nur zum Bestaetigen. */
-  const erg = glatt ?? lies(ohneWorte(ohneKlammer)) ?? lies(einzigeZahl(ohneWorte(ohneKlammer), einheit(frage)));
+  const erg = glatt ?? lies(ohneWorte(ohneKlammer, einheit(frage))) ?? lies(einzigeZahl(ohneWorte(ohneKlammer, einheit(frage)), einheit(frage)));
   const zusatz = /\([^()]*\)\s*$/.test(text) ? "Die Erläuterung in Klammern" : glatt === null ? "Die Worte neben der Zahl" : "";
   return { erg, zusatz };
 }

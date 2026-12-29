@@ -21,7 +21,7 @@ und `bruecke` steht in `regeln/belege/<thema>.md` – nur lesen, wenn eine Regel
 Beim Arbeiten an passenden Pfaden erinnern die pfadbezogenen Regeln in `.claude/rules/` daran.
 
 ## Riegel (deterministisch, nicht verhandelbar)
-- Vor jedem Commit `bash check.sh` grün (nur Doku: `bash check.sh doku`); committen nur über `bash tools/gitc.sh commit -F <datei>`.
+- Vor jedem Commit `bash check.sh` grün (nur Doku, also `*.md` in der Wurzel außer `0[1-8]_*.md`, in `regeln/` und `entscheide/`, oder `tools/plugin/`: `bash check.sh doku`; `docs/` braucht den vollen Lauf); committen nur über `bash tools/gitc.sh commit -F <datei>`.
 - Push nur über `bash tools/gitc.sh push origin main` (prüft den Stempel, pusht einen PR-Zweig, legt den PR an, Auto-Merge Squash), nie `--force`.
   main nimmt nur PRs an (Ruleset); nach dem Merge `bash tools/gitc.sh nachziehen`. Der Hook `tools/hooks/git_riegel.js` sperrt
   direktes `git commit`, direkten Push auf main und jeden Force-Push.
