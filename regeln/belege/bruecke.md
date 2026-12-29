@@ -264,7 +264,7 @@ Modell, Prompt per `form_input`). `ListAgents` zeigt Cloud-Sitzungen nicht – l
 Cloud-Sitzungen“ zahlt laut Support-Artikel 17152539 nur normale Cloud-Sitzungen, nicht Projects, Routines (geplante Aufgaben) oder Cowork: am 17.10.
 stieg 5h 63 → 77 %, das Guthaben sank nur 98 → 97 $. (4) Cloud-Sitzungen dürfen keine Releases anlegen (HTTP 403, gemessen 14.10.).
 ►► **Regel (Nutzer-Entscheid 17.10. 21:41):** Arbeiter als eigene Cloud-Sitzungen, eine Leitung pusht main (`cherry-pick -n` + grünes `check.sh`),
-geplante Aufgaben nur für PC-Arbeit (Release, Übergabe). Ganzer Weg mit Tabelle: `tools/plugin/projekt_einstieg.md`, „Arbeit in der Cloud verteilen“.
+geplante Aufgaben nur für PC-Arbeit (Release, Übergabe). Ganzer Weg mit Tabelle: am Ende von B-bruecke-27, „Arbeit in der Cloud verteilen“.
 ⚠️ **Nachtrag 17.10. 21:45 (Leitung in der Cloud-Sitzung, angenommen ≠ gemessen):** auch in dieser Cloud-Sitzung stieg die `[limits]`-Zeile 5h 80 → 84 %
 binnen ~10 min – ob das Guthaben die Sitzung trägt, ist damit NICHT belegt (Menü „Nutzung“ prüfen).
 ✅ **Korrektur 18.10. (gemessen 17.10. 22:20 und die ganze Nacht 18.10., BUILD_LOG 220):** Aus einer Cloud-Sitzung gehen `create_session`, `send_message`,
@@ -356,7 +356,7 @@ Dateiname. Fehlt die Training Shell, arbeitet die Cloud-Seite allein.
 Arbeiter als eigene Cloud-Sitzungen (claude.ai/code, über den eingebauten Browser angelegt; Repo, Modell, Berechtigung „Auto“ beim
 Anlegen); sie pushen nur eigene Zweige, nie main, nie Release. Eine Leitung pusht main (`cherry-pick -n`, `check.sh` grün, Commit, Push).
 Geplante Aufgaben nur für PC-Arbeit: sie bekommen kein Repo und zahlen nicht aus dem Guthaben für Cloud-Sitzungen. Wege:
-`tools/plugin/projekt_einstieg.md` („Arbeit in der Cloud verteilen“).
+am Ende dieses Blocks („Arbeit in der Cloud verteilen“).
 
 **Übergabe per geplanter Aufgabe (`create_trigger`) – VERALTET:** seit 07.12.2026 startet die Leitung die neue Leit-Sitzung auf dem
 Desktop per `start_session` (Code-Tab) bzw. `create_session` (MCP `claude-code-remote`), Übergabe zusätzlich ins Postfach. Der alte Weg,
@@ -365,3 +365,18 @@ nur als Rückfall ohne Sitzungs-Werkzeug: `create_trigger` mit `run_once_at` = j
 Übergabe aus der Sitzung <Link> am <Datum Uhrzeit>, Konto <k>. Stand: Commit <sha> auf main. Skill fisi-lernapp laden und normal starten
 (start.sh). Nächster Griff laut BUILD_LOG „Damit offen“.“ Grenzen (gemessen 14.10.): Modell nicht wählbar; „Automatically approve“
 schaltet nur der Nutzer an der Aufgabe ein; die Aufgabe hat kein Repo (gemessen 17.10.) und arbeitet über die Training Shell.
+
+**Bis fisi 1.3.39 in `tools/plugin/projekt_einstieg.md`, am 28.12.2026 wörtlich hierher verschoben. Überholt: Sitzungen laufen seit 07.12.2026 lokal, Release geht im eigenen Bash, git-Autor nach `regeln/git.md`.**
+
+**Arbeit in der Cloud verteilen (gemessen 17.10.2026, BUILD_LOG 220)**
+
+**Grundsatz:** Lange oder parallele Arbeit läuft in **eigenen Cloud-Sitzungen** (claude.ai/code), nicht als Agenten im Leitungs-Chat und nicht als geplante Aufgabe. Eine Leitung (ein Chat) committet und pusht main; die Arbeiter-Sitzungen pushen nur eigene Zweige, die Leitung übernimmt per `cherry-pick -n` + grünem `check.sh`.
+
+| Weg | Repo? | Modell wählbar? | Guthaben „Cloud-Sitzungen“? | Wofür |
+|---|---|---|---|---|
+| Cloud-Sitzung, angelegt über claude.ai/code (Browser, Desktop-Code-Tab → **Cloud**, Handy) | ja, beim Anlegen wählen | ja, Auswahl am Eingabefeld | **ja** (Support-Artikel 17152539) | Arbeiter und Leitung ohne PC-Bedarf |
+| Geplante Aufgabe (`create_trigger`) | **nein** – kein Feld, `add_repo` fehlt in der Sitzung (gemessen) | ja per `update_trigger model`, nur ohne PC-Bindung | **nein** (Routines ausgenommen) | nur Arbeit über den PC (Training Shell): Release, Übergabe |
+| Chat im Projekt / mit PC verknüpft (Cowork) | über `add_repo` | beim Start | **nein** (Cowork/Projects ausgenommen) | Leitung, wenn der PC gebraucht wird |
+| Agent im Chat (`Agent`, `model` setzen) | teilt das Repo des Chats | ja | wie der Chat | kurze Nebenaufgaben; teilt die 2 Kerne der Sitzung |
+
+**Cloud-Sitzung selbst anlegen (ohne Nutzer):** Skill `anthropic-skills:built-in-browser` → `preview_start https://claude.ai/code` (der eingebaute Browser hat eine eigene Anmeldung; Passwort gibt nur der Nutzer ein, sie bleibt gespeichert) → Repository `Fisi2026/ap1-lernprogramm`, Branch `main`, Berechtigungen **Auto**, Modell wählen → Auftrag ins Feld „Prompt“ (`form_input`) → Senden → Sitzungs-Link aus der Adresszeile notieren. Computer-use kann die Claude-App selbst nicht steuern (gemessen: „No requested app could be resolved“). **Steuern/Fortsetzen:** Cloud-Sitzungen sind nicht per `SendMessage` erreichbar (gemessen: `ListAgents` zeigt sie nicht). Lesen und „weiter“ schreiben nur über den eingebauten Browser. **Auftrag an Arbeiter:** allein verständlich; Einrichtung (Skill fisi-lernapp, `git config user.name ap1` / `ap1@users.noreply.github.com`, `npm ci` in Wurzel, `neu/`, `.tooling/`, `pip install --break-system-packages -r tools/requirements-werkzeuge.txt`), eigener Zweig, nie main, nie Release, kein BUILD_LOG, Schlussbericht mit Belegen. **Verbrauch:** Guthaben „Credits für Cloud-Sitzungen“ (Pro 100 $, verfällt 04.11. PT) zahlt nur normale Cloud-Sitzungen; Planvolumen (5h/7T) zahlt Chats im Projekt, geplante Aufgaben und deren Agenten. Stand im Menü „Nutzung“. Am 17.10. stieg 5h 63→77 %, während das Guthaben nur 98→97 $ sank – Leitung deshalb in eine Cloud-Sitzung verlegt. **Grenzen:** Cloud-Sitzungen dürfen keine Releases anlegen (HTTP 403) – Release nur über die Training Shell. Stryker in der Cloud: `--concurrency 2`, Tests vorher committen (`stryker_lauf.sh` rc 3).

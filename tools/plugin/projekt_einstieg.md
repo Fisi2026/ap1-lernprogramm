@@ -11,8 +11,8 @@ Quelle: `tools/plugin/projekt_einstieg.md` im Repo – in JEDEM Konto als Projek
    das hat am 27.09. den Chat verknüpft, als „Link to this computer" nicht angeboten wurde.
 2. **Skill `fisi:fisi-lernapp` benutzen** (Plugin „fisi", je Konto installiert). Er beschreibt den Start:
    `bash tools/start.sh --neuer-chat <gmail|web.de>`, Shells, Arbeitsweg über die Cloud-Seite, Prüfen/Pushen.
-3. **Skill-Liste ansehen:** nur `fisi:fisi-lernapp` (token-wache entfiel mit fisi 1.3.2, E077; agenten-orchestrierung ist seit 1.3.34 dessen Datei `agenten.md`). **Ohne `fisi:`** = alte
-   Konto-Skills (löschen); fehlen sie = Plugin fehlt. `start.sh` zeigt im Abschnitt PLUGIN die SOLL-Fassung
+3. **Skill-Liste ansehen:** `fisi:fisi-lernapp` muss da sein, Skills anderer Herkunft sind normal (token-wache entfiel mit fisi 1.3.2, E077; agenten-orchestrierung ist seit 1.3.34 dessen Datei `agenten.md`). **`fisi-lernapp`, `token-wache`, `agenten-orchestrierung` ohne `fisi:`** = alte
+   Konto-Skills (löschen); fehlt `fisi:fisi-lernapp` = Plugin fehlt. `start.sh` zeigt im Abschnitt PLUGIN die SOLL-Fassung
    und warnt, wenn das Konto älter ist.
 4. Ohne Skill: Ordner verbinden und **`START_PROMPT.md` lesen und exakt danach arbeiten.**
 
@@ -49,18 +49,9 @@ und löscht alte Konto-Skills gleichen Namens. Danach trägt der Chat die Fassun
 `tools/plugin/installiert.txt` ein. Ablauf: `tools/skill_nachtraege.md`.
 Ebenfalls je Konto: **dieses Projekt-Dokument** (Quelle oben) und der Connector „Cloudflare Developer Platform".
 
-## Arbeit in der Cloud verteilen (gemessen 17.10.2026, BUILD_LOG 220)
+## Sitzungen
 
-**Grundsatz:** Lange oder parallele Arbeit läuft in **eigenen Cloud-Sitzungen** (claude.ai/code), nicht als Agenten im Leitungs-Chat und nicht als geplante Aufgabe. Eine Leitung (ein Chat) committet und pusht main; die Arbeiter-Sitzungen pushen nur eigene Zweige, die Leitung übernimmt per `cherry-pick -n` + grünem `check.sh`.
-
-| Weg | Repo? | Modell wählbar? | Guthaben „Cloud-Sitzungen“? | Wofür |
-|---|---|---|---|---|
-| Cloud-Sitzung, angelegt über claude.ai/code (Browser, Desktop-Code-Tab → **Cloud**, Handy) | ja, beim Anlegen wählen | ja, Auswahl am Eingabefeld | **ja** (Support-Artikel 17152539) | Arbeiter und Leitung ohne PC-Bedarf |
-| Geplante Aufgabe (`create_trigger`) | **nein** – kein Feld, `add_repo` fehlt in der Sitzung (gemessen) | ja per `update_trigger model`, nur ohne PC-Bindung | **nein** (Routines ausgenommen) | nur Arbeit über den PC (Training Shell): Release, Übergabe |
-| Chat im Projekt / mit PC verknüpft (Cowork) | über `add_repo` | beim Start | **nein** (Cowork/Projects ausgenommen) | Leitung, wenn der PC gebraucht wird |
-| Agent im Chat (`Agent`, `model` setzen) | teilt das Repo des Chats | ja | wie der Chat | kurze Nebenaufgaben; teilt die 2 Kerne der Sitzung |
-
-**Cloud-Sitzung selbst anlegen (ohne Nutzer):** Skill `anthropic-skills:built-in-browser` → `preview_start https://claude.ai/code` (der eingebaute Browser hat eine eigene Anmeldung; Passwort gibt nur der Nutzer ein, sie bleibt gespeichert) → Repository `Fisi2026/ap1-lernprogramm`, Branch `main`, Berechtigungen **Auto**, Modell wählen → Auftrag ins Feld „Prompt“ (`form_input`) → Senden → Sitzungs-Link aus der Adresszeile notieren. Computer-use kann die Claude-App selbst nicht steuern (gemessen: „No requested app could be resolved“). **Steuern/Fortsetzen:** Cloud-Sitzungen sind nicht per `SendMessage` erreichbar (gemessen: `ListAgents` zeigt sie nicht). Lesen und „weiter“ schreiben nur über den eingebauten Browser. **Auftrag an Arbeiter:** allein verständlich; Einrichtung (Skill fisi-lernapp, `git config user.name ap1` / `ap1@users.noreply.github.com`, `npm ci` in Wurzel, `neu/`, `.tooling/`, `pip install --break-system-packages -r tools/requirements-werkzeuge.txt`), eigener Zweig, nie main, nie Release, kein BUILD_LOG, Schlussbericht mit Belegen. **Verbrauch:** Guthaben „Credits für Cloud-Sitzungen“ (Pro 100 $, verfällt 04.11. PT) zahlt nur normale Cloud-Sitzungen; Planvolumen (5h/7T) zahlt Chats im Projekt, geplante Aufgaben und deren Agenten. Stand im Menü „Nutzung“. Am 17.10. stieg 5h 63→77 %, während das Guthaben nur 98→97 $ sank – Leitung deshalb in eine Cloud-Sitzung verlegt. **Grenzen:** Cloud-Sitzungen dürfen keine Releases anlegen (HTTP 403) – Release nur über die Training Shell. Stryker in der Cloud: `--concurrency 2`, Tests vorher committen (`stryker_lauf.sh` rc 3).
+Sitzungen starten lokal auf dem PC; Cloud nur auf ausdrücklichen Zuruf des Nutzers (`regeln/git.md` Abschnitt 6, der Weg dafür: `regeln/bruecke.md`).
 
 ## Wo was steht (alles im Repo)
 

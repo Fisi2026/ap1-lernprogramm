@@ -98,7 +98,7 @@ Ein Anker mit „aufgehoben“ gilt nicht mehr und steht nicht im Kern. Wächter
 #   Lauf meines Pushes"** – maßgeblich ist die URTEIL-Zeile auf Branch main.
 
 ### 14.10.2026 – Live-Beleg mit Cache-Brecher, Release nur ueber die Training Shell (BUILD_LOG 176)
-**Anker:** B-git-06
+**Anker:** B-git-06 · Satz „nur ueber die Training Shell“ ueberholt: lief am 05.12.2026 mit der Erlaubnis `Bash(…)` und am 07.12.2026 (BUILD_LOG 371, 383); Training Shell in Worktrees gesperrt (BUILD_LOG 440)
 ⛔ **Beleg:** `WebFetch …/app-sw.js` lieferte nach dem Push noch den alten Cache-Namen (das Werkzeug puffert 15 min je URL);
 erst `…/app-sw.js?v=<kurz-sha>` zeigte den neuen Stand. `gh release create` aus der Cloud-Seite: HTTP 403.
 ►► **Live-Beleg immer mit `?v=<commit>`** und gegen `grep -o 'var CACHE = "[^"]*"' v2/app-sw.js` vergleichen ·
@@ -148,7 +148,7 @@ Der Hook `git_riegel.js` sperrt direktes `git push … main`. Gegenprobe: 7 Fäl
 ⛔ **Beleg (Nutzer, 01.12.2026):** „wenn möglich parallel arbeiten und stelle sicher das das auch nächstes mal passiert und ich es nicht
 jedes mal erwähnen muss“. Bis dahin stand die Regel nur in einer Konto-Erinnerung (gmail) und im Postfach – web.de sah sie nicht, und eine
 Regel, die nur in der Doku steht, wird gebrochen (`regeln/messen.md` 0b).
-►► **Regel (steht im Skill `fisi-lernapp`, Block „Parallel arbeiten = Standard und Orchestrator“):** Jede Etappe beginnt mit der Zerlegung in unabhängige Teile mit
+►► **Regel (steht in `regeln/git.md` Abschnitt 6; bis zum Nutzer-Entscheid 27.12.2026 im Skill `fisi-lernapp`, dort jetzt nur die Kurzliste):** Jede Etappe beginnt mit der Zerlegung in unabhängige Teile mit
 getrennten Dateien (Pool ↔ Kursdatei/Spickzettel ↔ Werkzeug/Doku). Jeder abtrennbare Teil startet sofort als eigene Sitzung
 (`start_session`, `user_asked`, `fresh`, `use_worktree: true`, vollständiger Brief). Eine Leitung übernimmt die Zweige per
 `git cherry-pick -n`, fährt EIN volles `check.sh`, EINEN Commit über `gitc.sh`, EINEN Push. `BUILD_LOG.md`, `aufgaben.json` und
@@ -162,7 +162,7 @@ doppelt umgesetzt (`3685d0e` und `a3279f1`), und eine Nachricht zwischen zwei Un
 „für die zukunft bitte untechats starten keine eigenen chats alles läuft über dich als orchestrator“ und „falls möglich das auch immer
 machen wenn ein chat von den unterchats komplett fertig ist danach archivieren“. Bis dahin stand das nur in der gmail-Konto-Erinnerung –
 web.de sah es nicht.
-►► **Regel (steht im Skill `fisi-lernapp`, Block „Parallel arbeiten = Standard und Orchestrator“; Verweis in `agenten.md` desselben Skills, bis fisi 1.3.33 `fisi:agenten-orchestrierung`):** Nur die Sitzung, mit der
+►► **Regel (steht in `regeln/git.md` Abschnitt 6; Kurzliste im Skill `fisi-lernapp`, Block „Parallel arbeiten = Standard und Orchestrator“; Verweis in `agenten.md` desselben Skills, bis fisi 1.3.33 `fisi:agenten-orchestrierung`):** Nur die Sitzung, mit der
 der Nutzer spricht, startet Sitzungen, teilt auf und stimmt Zweige ab. Unterchats rufen nie `start_session`/`hand_off_to_session` auf –
 auch nicht an der Schwelle oder für Parallelteile; stattdessen Übergabe-Notiz, `SendMessage` an den Orchestrator, Zug beenden. Jeder Brief
 trägt die Regel und die Orchestrator-ID. Einzige Ausnahme: der Orchestrator selbst an der Schwelle übergibt an EINE neue
@@ -189,18 +189,18 @@ Wortlaut im Skill `fisi-lernapp`, Nachschlagedatei `uebergabe.md` (seit fisi 1.3
 die fertigen nicht archiviert“. Nutzer, 04.12.2026: „archivier künftig sofort und stelle sicher das überall geschieht“.
 ►► **Regel:** Ist der Zweig einer Unter-Sitzung übernommen (`cherry-pick -n` ohne Konflikt) oder ihr Befund gelesen, ruft der
 Orchestrator in DERSELBEN Antwort `archive_session` für sie auf – nicht sammeln, nicht auf den Commit warten. Erinnerung in jeder
-`[regeln]`-Zeile des Hooks (`tools/plugin/fisi/hooks/limits.ts`, `REGELN`), Wortlaut im Skill `fisi-lernapp`, Block „Parallel arbeiten = Standard und Orchestrator“ Nr. 6.
+`[regeln]`-Zeile des Hooks (`tools/plugin/fisi/hooks/limits.ts`, `REGELN`), Wortlaut in `regeln/git.md` Abschnitt 6.
 ►► **Alter Leiter (Nutzer, 04.12.2026: „achte darauf das der alte leiter dann archiviert wird“):** Nach dem Start der neuen
 Leit-Sitzung und dem Melden der neuen ID an alle Unterchats archiviert sich der alte Orchestrator selbst (`archive_session` mit
 „self“); gelingt das nicht, archiviert ihn die neue Leit-Sitzung. Wortlaut im Skill `fisi-lernapp`, Nachschlagedatei `uebergabe.md` (seit fisi 1.3.34).
 
 ### 01.12.2026 – die Zerlegung passiert VOR dem ersten Arbeitsschritt und sichtbar; Erinnerung im Hook (Plugin fisi 1.3.22)
-**Anker:** B-git-14
+**Anker:** B-git-14 · „jedem Nutzer-Prompt“ gilt seit 10.12.2026 nicht mehr: nur erster Prompt und bei Riegel (`limits.ts`)
 ⛔ **Beleg (Nutzer, 01.12.2026):** „und warum arbeitest du gerade nicht parallel? stelle sicher das die neuen regeln greifen“. Anlass: die
 Hauptsitzung begann eine teilbare Etappe (Pool-Fix M04-904 + Regel-Verankerung) seriell, ohne zu zerlegen und ohne die Nicht-Teilbarkeit zu
 begründen – obwohl Skill `fisi-lernapp` 1.3.21 („Parallel arbeiten = Standard“, „Orchestrator“) es verlangte. Die Regel stand im Skill, also
 nur in der Doku (`regeln/messen.md` 0b).
-►► **Regel (Skill `fisi-lernapp`, Block „Parallel arbeiten = Standard und Orchestrator“, Schritt 0):** Bevor der Orchestrator in einer Etappe die erste
+►► **Regel (`regeln/git.md` Abschnitt 6; Kurzfassung im Skill `fisi-lernapp`, Block „Parallel arbeiten = Standard und Orchestrator“):** Bevor der Orchestrator in einer Etappe die erste
 Datei ändert, schreibt er dem Nutzer EINEN Satz: welche Teile jetzt als Worktree-Sitzung starten und welchen er selbst macht – oder warum die
 Etappe nicht teilbar ist (Dateien nennen). Ohne diesen Satz kein Arbeitsschritt. **Verankert im Werkzeug:** der Hook
 `tools/plugin/fisi/hooks/limits.ts` hängt jedem Nutzer-Prompt beider Konten die Zeile `[regeln] …` an (Konstante `REGELN`), geprüft durch
@@ -237,7 +237,7 @@ was nur lokal oder nur in einem Konto liegt. Postfach-Inhalt ist für die lesend
 Übergabe ins Postfach bleibt Pflicht.
 
 ### 07.12.2026 – aus Skill fisi-lernapp ausgelagert: Belege zu Commit, Parallel, Orchestrator, Übergabe (Skill-Kürzung)
-**Anker:** B-git-20 · Satz „Kursdateien liegen nicht im App-Bündel“ ersetzt durch E094 V7 (Release auch bei 0[1-8]_*.md); Schwellen 30/50 % ersetzt durch 60 %
+**Anker:** B-git-20 · Satz „Kursdateien liegen nicht im App-Bündel“ ersetzt durch E094 V7 (Release auch bei 0[1-8]_*.md); Schwellen 30/50 % ersetzt durch 60 % · Regeln zum parallelen Arbeiten stehen seit dem Nutzer-Entscheid 27.12.2026 in `regeln/git.md` Abschnitt 6 und 7, im Skill nur die Kurzliste · Push-Fallback: Patch als Datei im Notizordner statt per Nachricht (B-git-25)
 Bei der Kürzung des Skills (30 022 → < 15 000 B) hierher verlegt; die Regeln selbst stehen weiter knapp im Skill.
 - **Plugin-Abgleich ist Pflicht vor jeder Etappe** (Nutzer-Entscheid 14.10., BUILD_LOG 189): web.de stand von 1.3.1 bis 1.3.8 unbemerkt alt,
   der Punkt war nur im „Damit offen“ weitergereicht und fiel dort heraus.
@@ -308,6 +308,8 @@ in einem Ereignis-Zug: Stand sichern, dem Nutzer kurz melden („Übergabe berei
 Antwort hin starten. Geht das nicht, bleibt die Karte – dem Nutzer dann ausdrücklich sagen, dass er klicken muss.
 ►► `bash tools/gitc.sh nachziehen` in einer Worktree-Sitzung: main ist im Hauptbaum ausgecheckt, also wird nur der eigene Zweig vorgespult
 (vorher Abbruch „cannot force update the branch 'main'“).
+►► **Nachtrag 28.12.2026 (Plugin 1.3.40):** Nach einem Squash ist der eigene Zweig kein Vorgänger von origin/main, `nachziehen` spult ihn dann nicht vor
+(`tools/gitc.sh`, Zweig „kein Vorgaenger“). Darum der eigene Befehl in `regeln/git.md` Abschnitt 2: Er setzt HEAD nur um, wenn beide Bäume gleich sind.
 
 ### 07.12.2026 – Unterchats fahren keinen vollen `check.sh` (A100 c, BUILD_LOG 385)
 **Anker:** B-git-22
@@ -326,7 +328,7 @@ Wortlaut der gewählten Option B im Bericht: „CLAUDE.md ‚Start jeder Sitzung
 was der Brief nennt […]; kein `start.sh --neuer-chat` (Baum/Log reichen: `git status`, `git log --oneline -3`).“ Gemessen im Bericht: 66 von 85
 Worktree-Sitzungen luden den Skill (≈ 3 400 Tok), 29 von 85 fuhren `start.sh` (≈ 1 080 Tok, 113–136 s).
 ►► **Regel:** Eine Worktree-Unter-Sitzung mit Brief der Leitung lädt `fisi:fisi-lernapp` und `start.sh --neuer-chat` nicht; sie liest, was der
-Brief nennt, dazu `git status` und `git log --oneline -3`. Darum trägt jeder Brief die nötigen Regeln selbst (Skill-Kern, „Parallel arbeiten“ Nr. 2):
+Brief nennt, dazu `git status` und `git log --oneline -3`. Darum trägt jeder Brief die nötigen Regeln selbst (`regeln/git.md` Abschnitt 6):
 Shell-Satz (V7), Commit-Weg, gemeinsame Dateien tabu, Orchestrator-Regel, 50-%-Schwelle, „keine Aussage ohne Messung“, bei Subagenten
 `tools/plugin/fisi/skills/fisi-lernapp/agenten.md`. Preis (Bericht): Regeln nur aus Brief, MEMORY und `[regeln]`-Zeile – Fehler wie V7 werden
 wahrscheinlicher, wenn ein Brief sie weglässt.
@@ -340,8 +342,8 @@ den Stand in `sicherung/leitung28-2026-12-09` plus vier Postfach-Meldungen gesic
 Frage, ob die drei Abläufe in den Skill sollen: „Alle drei (Empfohlen)“.
 ►► **Regel:** (1) Eine Leitung liest beim Start `list_sessions` und gleicht offene Leitungen/Unterchats (Worktree-Diff gegen ihr Patch) mit dem
 Postfach ab, bevor sie arbeitet. (2) Eine gestoppte Unter-Sitzung mit offenem Rest wird per `SendMessage` geweckt, nicht neu gestartet.
-(3) Vor dem Abschalten sichert die Leitung in `sicherung/<leitung>-<datum>` und meldet ins Postfach. Wortlaut: Skill `fisi-lernapp`
-(Start Nr. 6, „Parallel arbeiten“ Nr. 6) und `uebergabe.md`.
+(3) Vor dem Abschalten sichert die Leitung in `sicherung/<leitung>-<datum>` und meldet ins Postfach. Wortlaut: `regeln/git.md` Abschnitt 6,
+dazu Skill `fisi-lernapp` (Start Nr. 6) und `uebergabe.md`.
 
 ### 14.12.2026 – Meldungen an die Leitung höchstens 2 Zeilen, Inhalt als Datei (A133, BUILD_LOG 415)
 **Anker:** B-git-25
@@ -366,7 +368,7 @@ Regel (06.12.) „an gmail = PR 1, an web.de = PR 2“ – der Absender musste d
 ►► **Regel (Nutzer-Entscheid 21.12.2026, AskUserQuestion „Ein Übergabe-Kanal“):** Jede Übergabe geht als Kommentar in **Issue #3 „an nächste Leitung“**
 (`gh issue comment 3 --repo Fisi2026/ap1-postfach --body-file <datei>`, Cloud: REST `issues/3/comments`). `tools/postfach.sh start` (Start-Hook) zeigt den
 neuesten Kommentar dort ganz oben und liest alle Kanäle von der letzten Seite. PR #1/#2 bleiben Weckkanäle für Nachrichten an eine bestimmte laufende
-Leitung. Hebt den Übergabe-Teil des Blocks 06.12. („an gmail = PR 1, an web.de = PR 2“) auf; der Skill `fisi-lernapp` (`uebergabe.md` Schritt 6) folgt mit der nächsten Plugin-Version – bis dahin gilt das Repo.
+Leitung. Hebt den Übergabe-Teil des Blocks 06.12. („an gmail = PR 1, an web.de = PR 2“) auf; der Skill `fisi-lernapp` (`uebergabe.md`, seit 1.3.40 Schritt 5) folgt mit der nächsten Plugin-Version – bis dahin gilt das Repo.
 
 ### 21.12.2026 – Weckkanäle PR #1/#2 geschlossen, Issue #3 ist der einzige Kanal (BUILD_LOG 439)
 **Anker:** B-git-28

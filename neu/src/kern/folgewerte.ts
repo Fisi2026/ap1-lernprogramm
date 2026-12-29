@@ -8,10 +8,10 @@
    ⚠️ Gilt nur in der Simulation (`teilpunkte.ts`); „richtig“ beim Ueben bleibt die ganze Tabelle.
    ⛔ Importiert wird relativ mit Endung `.ts`, nie ueber `@/` (E49).
    ============================================================================ */
-import { gradeRechenassistent, gradeTrace, kalkulationsZelle, schrittZahl, type BewertbareFrage } from "./bewertung.ts";
+import { gradeRechenassistent, kalkulationsZelle, schrittZahl, traceZelle, type BewertbareFrage } from "./bewertung.ts";
 import { istObjekt, istText, istZahl } from "./pruefe.ts";
 import { evalFormel } from "./rechenaufgabe.ts";
-import { rundeAuf, zahlAusText } from "./zahlen.ts";
+import { ohneAm, rundeAuf, zahlAusText } from "./zahlen.ts";
 import { istAdressform, mitKomma } from "./zahlform.ts";
 
 type Zahlen = Record<string, number>;
@@ -43,9 +43,9 @@ export function folgeformelWert(formel: string, werte: Zahlen): number {
   return evalFormel(f, werte);
 }
 
-/** Die Zahl einer Eingabe, auch mit Gleichheitszeichen oder € davor und Einheit dahinter – sonst NaN. */
+/** Die Zahl einer Eingabe, auch mit Gleichheitszeichen, € oder „Tag“ davor (Netzplan, wie `kalkulationsZelle`) und Einheit dahinter – sonst NaN. */
 export function zellenZahl(eingabe: unknown): number {
-  const m = /^\s*=?\s*([-−–—+]?)\s*([0-9][0-9.,\s]*?)\s*[%\p{L}/]*\.?\s*$/u.exec(String(eingabe ?? "").replace(/€|EUR/gi, ""));
+  const m = /^\s*=?\s*([-−–—+]?)\s*([0-9][0-9.,\s]*?)\s*[%\p{L}/]*\.?\s*$/u.exec(ohneAm(String(eingabe ?? "").replace(/€|EUR/gi, "").replace(/^\s*=\s*(?=am\s)/i, "")).replace(/^\s*(?:=\s*)?(?:arbeits)?tag\s*(?=[0-9])/i, ""));
   if (!m || istAdressform(m[2])) return NaN;
   const z = zahlAusText(m[2]);
   return m[1] === "" || m[1] === "+" ? z : -z;
@@ -64,8 +64,8 @@ const zahlenAus = (z: readonly Zelle[], text: (x: Zelle) => unknown): Zahlen => 
 
 /** Wertet eine Eingabe gegen die angegebenen Loesungen – mit demselben Bewerter wie die Zelle selbst. */
 function trifft(f: BewertbareFrage, z: Zelle, loesung: readonly string[], eingabe: unknown): boolean {
-  if (f.typ === "trace") return loesung.some((l) => gradeTrace({ zeilen: [[l]] }, [[eingabe]]));
   const row = f.zeilen![z.r];
+  if (f.typ === "trace") return Array.isArray(row) && loesung.some((l) => traceZelle({ ...f, zeilen: [row.map((x: unknown, c) => (c === z.c ? l : x))] }, 0, z.c, eingabe));
   return Array.isArray(row) && kalkulationsZelle({ ...f, zeilen: [row.map((x: unknown, c) => (c === z.c ? { loesung } : x))] }, 0, z.c, eingabe);
 }
 

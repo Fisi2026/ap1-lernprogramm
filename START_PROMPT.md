@@ -68,8 +68,8 @@
 # ============
 #
 # ══ DER STAND STEHT IN GENAU DIESEN ZWEI ZEILEN – NIRGENDWO SONST IN DIESER DATEI. ══
-# **APP_VERSION 2.16.2 · app-sw ap1-app-2.16.2 · Pool 1690 Fragen + 15 Fälle · 7 von 7 Suiten GRÜN**
-# **LIVE beim Lerner: v2.16.2 · committet auf main: v2.16.2 · PUSH DURCH**
+# **APP_VERSION 2.16.3 · app-sw ap1-app-2.16.3 · Pool 1690 Fragen + 15 Fälle · 7 von 7 Suiten GRÜN**
+# **LIVE beim Lerner: v2.16.3 · committet auf main: v2.16.3 · PUSH DURCH**
 # ►►► **TRAINING SHELL, `device_bash`, 60-s-Deckel, `#ENDE` über 4000 Zeichen, Verknüpfung je Chat:** `regeln/bruecke.md`.
 #   ►► https://ap1-lernprogramm.fisi2026lernapp.workers.dev · Stand-Guard, Tag als Live-Beleg, Bump-Regel: `regeln/git.md`.
 # ►►► **DER NEUBAU `neu/` (React+TS) IST DIE APP** (seit N29, 24.09.; gerechnet wird seit N34 in `neu/src/kern`) – `SCHIENE_NEU.md`, Plan+Entscheide `docs/plaene/PLAN_NEUBAU.md`; WIE gebaut, geprüft und ausgeliefert wird: ARBEITSANLEITUNG unter N25 in `docs/plaene/PLAN_NEUBAU.md`. Die zwei Standzeilen oben gelten IHM; die alte App liegt nur als Referenz in `referenz/`. **Der nächste Griff steht NUR in der Schlusszeile „Damit offen" des letzten BUILD_LOG-Eintrags.**
@@ -135,7 +135,8 @@
 #      ⚠️ **`check.sh` prüft seit 25.08. auch die VERWEIS-ZIELE.** Die `0X_*.md` sind von keiner
 #      Suite abgedeckt; das ist ihr einziges Sicherungsnetz. **Nichts davon nachbauen.**
 #      Für die schnelle Schleife zwischendurch: **`bash tools/suite.sh <name> [name ...]`**.
-#      **Nur `*.md`/`tools/plugin/` geaendert: `bash check.sh doku` genuegt** (Pfad-Tor, Nutzer-Entscheid 08.10.).
+#      **Nur Doku geaendert (`*.md` in der Wurzel ausser `0[1-8]_*.md`, in `regeln/`, `entscheide/`, oder
+#      `tools/plugin/`): `bash check.sh doku` genuegt** (Pfad-Tor, Nutzer-Entscheid 08.10.); `docs/` braucht den vollen Lauf.
 #   ⚠️⚠️ **NICHT DIE RECHENZEIT SPAREN, SONDERN DIE AUFRUFE.** Gemessen 07.09.: **jeder
 #      Verbindungsaufruf kostet rund vier Sekunden Leerlauf**, während **alle Werkzeuge unter
 #      zwei Sekunden** brauchen (Tabelle: BUILD_LOG 07.09.). ►► **Messungen bündeln**, und der
@@ -156,7 +157,7 @@
 #   PFLICHT: eine Kennzahl, Quote oder Mengenaussage melden → `regeln/messen.md`
 #   PFLICHT: ein Python-Skript, das Projektdateien schreibt → `regeln/bruecke.md`
 #   PFLICHT: mehr als einen Einzeiler über die Brücke schicken, Rechner- oder Kontowechsel → `regeln/bruecke.md`
-#   PFLICHT: committen, pushen, Release, Aussage über den Stand beim Lerner → `regeln/git.md` (Regelkern; Herleitung `regeln/belege/git.md` nur bei Bedarf)
+#   PFLICHT: committen, pushen, Release, Aussage über den Stand beim Lerner, eine Sitzung starten, wecken, übernehmen oder archivieren → `regeln/git.md` (Regelkern; Herleitung `regeln/belege/git.md` nur bei Bedarf)
 #   PFLICHT: eine Steuer- oder Protokolldatei suchen → `regeln/dateien.md`
 #   PFLICHT: einen Nutzer-Entscheid festhalten (ab E072 je eine Datei) → `entscheide/README.md`
 #   PFLICHT: ein Mess- oder Hilfsskript schreiben wollen → `WERKZEUGE.md` (es gibt es meist schon)

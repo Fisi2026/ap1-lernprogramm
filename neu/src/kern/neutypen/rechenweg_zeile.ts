@@ -173,7 +173,8 @@ function ohneRate(links: string, rechts: string): [string, string] {
 function umgerechnet(links: string, rechts: string): boolean {
   const a = NUR_MENGE.exec(ohneEnde(links))?.[1], b = NUR_MENGE.exec(ohneEnde(rechts))?.[1];
   const euro = (e: string) => /^(?:€|euro?)$/i.test(e);
-  return a !== undefined && b !== undefined && !gleicheEinheit(a, b) && !(euro(a) && euro(b));
+  const arbeitstag = (e: string) => /^arbeitstag/i.test(e);   // „28 Tage = 20 Arbeitstage“ (M06-989) rechnet um
+  return a !== undefined && b !== undefined && (!gleicheEinheit(a, b) || arbeitstag(a) !== arbeitstag(b)) && !(euro(a) && euro(b));
 }
 
 /** Z319: Umrechnen in der Zeile ist kein Rechenfehler: „1.750.000 Wh = 1.750 kWh · 0,29“, „55 W · 2.000 h · 5 = 550 kWh“ (der Vorsatz k, M, G, T muss den Unterschied genau erklaeren), „30 % = 117“ benennt einen Anteil. Der Lerner bestaetigt die Zeile dann selbst. */

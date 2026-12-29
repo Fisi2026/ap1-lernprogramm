@@ -19,7 +19,7 @@ import { FalschMarke } from "./FalschMarke";
 import { Loesungskasten } from "./Loesungskasten";
 import { Kopfzeile, Zellenfeld } from "./Tabellenteile";
 import type { EingabeProps } from "./vertrag";
-import { gradeTrace } from "@/kern/bewertung";
+import { traceZelle } from "@/kern/bewertung";
 import { tabellenTreffer } from "@/kern/folgewerte";
 import { istText, istWahrheit, listeAus, listeVon } from "@/kern/pruefe";
 
@@ -45,8 +45,8 @@ export function Trace({ frage, antwort, aufAntwort, gesperrt, teilpunkte }: Eing
   const stand: string[][] = listeVon(antwort, listeAus(istText)) ?? zeilen.map((r) => r.map(() => ""));
   const basis = useId();
   /* EA4-17: je Zelle dieselbe Regel wie die Bewertung. */
-  const falsch = (r: number, c: number) => gesperrt && !gradeTrace({ zeilen: [[zeilen[r]?.[c]]] }, [[stand[r]?.[c]]]);
-  const folge = gesperrt && teilpunkte ? tabellenTreffer({ typ: "trace", zeilen, folgeformeln: frage.folgeformeln }, (r, c) => stand[r]?.[c]).folge : undefined;
+  const falsch = (r: number, c: number) => gesperrt && !traceZelle({ frage: frage.frage, spalten, zeilen }, r, c, stand[r]?.[c]);
+  const folge = gesperrt && teilpunkte ? tabellenTreffer({ typ: "trace", frage: frage.frage, spalten, zeilen, folgeformeln: frage.folgeformeln }, (r, c) => stand[r]?.[c]).folge : undefined;
 
   function setze(r: number, c: number, wert: string) {
     aufAntwort(

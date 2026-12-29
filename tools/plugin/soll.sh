@@ -34,7 +34,7 @@ if [ -z "$BUMP" ] || ! git diff --quiet "$BUMP" -- "$P" tools/plugin/projekt_ein
     echo "   Version im Baum ($V) noch nicht committet -> check.sh, Commit, Push, dann Release (skill-aendern.md)"
   else echo "   tools/plugin/fisi seit dem letzten Versionssprung geaendert -> Version erhoehen + Release (skill-aendern.md)"; fi
 fi
-echo "►► CHAT PRUEFT SELBST (Shell sieht das Konto nicht): Skill-Liste NUR ${L% } (ohne 'fisi:' = alte Konto-Skills)"
+echo "►► CHAT PRUEFT SELBST (Shell sieht das Konto nicht): Skill-Liste zeigt ${L% }, kein 'fisi-lernapp', 'token-wache', 'agenten-orchestrierung' ohne 'fisi:' davor (= alte Konto-Skills); andere Skills sind normal"
 [ "$AB" = 0 ] && exit 0
 bash tools/werkzeug_release.sh --pruefe 2>&1 | sed "s/^/   /"
 echo "   PC: B=\"\$(cygpath '<Base directory von fisi:fisi-lernapp>')/../..\"; je Ordner o in skills/<d> und hooks: bash tools/plugin/ordnerhash.sh \"\$B/<o>\" == SOLL (nicht per Glob: rpm/ haelt mehrere fisi-Kopien)."

@@ -47,7 +47,7 @@ else CI="⚠️ ci2.sh nach 30 s nicht fertig - Ausgabe folgt in $H/start_ci.txt
 #   [limits]-Zeilen des Plugin-Hooks (fisi >= 1.3.0: Kontext, 5h, 7T - echte Werte statt Schaetzung).
 #   wache.py bleibt NOTFALL (Selbsttest haelt 4e11), wenn im Chat keine [limits]-Zeile ankommt.
 # 09.12.2026 (Option C): eine Zeile statt drei (derselbe Notfallbefehl steht im Skill fisi-lernapp, Start Nr. 5).
-echo "== WACHE: [limits]-Zeilen des Hooks (E077); keine Zeile -> python3 tools/wache.py start --konto ${2:-<gmail|web.de>}"
+echo "== WACHE: [limits]-Zeilen des Hooks (E077); schon am ersten Prompt keine Zeile -> python3 tools/wache.py start --konto ${2:-<gmail|web.de>}"
 [ "$1" = "--neuer-chat" ] && [ -z "$2" ] && echo "Konto fehlt - Nutzer fragen (gmail|web.de); es steuert den Plugin-Abgleich unten"
 echo "== PLUGIN (Konto/PC-Wechsel)"; bash tools/plugin/soll.sh "${2:-}" 2>&1 | head -7
 echo "== DAMIT OFFEN (letzter BUILD_LOG-Eintrag)"; awk '/^## /{b=""} {b=b $0 "\n"} END{printf "%s", b}' BUILD_LOG.md | sed -n '/Damit offen/,$p' | head -30 | tr '

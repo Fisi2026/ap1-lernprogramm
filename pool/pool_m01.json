@@ -484,7 +484,7 @@
       ]
     },
     "erklaerungKurz": "R1 hat extreme Schadenshöhe (S=5, Projektausfall), daher Maßnahmen zur Verminderung. R2 hat mit 12 die höhere Priorität und lässt sich durch frühe Bestellung und einen zweiten Lieferanten vermindern.",
-    "erklaerungLang": "Risiko = Eintrittswahrscheinlichkeit (E) × Schadensausmaß (S).\n• R1: niedrige Wahrscheinlichkeit (2), aber katastrophaler Schaden (5) → Verminderung (Dokumentation, Wissenstransfer, Vertretung).\n• R2: höhere Wahrscheinlichkeit (3), moderater Schaden (4) → frühe Bestellung und Lieferanten-Backup senken die Wahrscheinlichkeit.\nMerke: Beide Maßnahmen sind präventiv – sie setzen an, bevor das Risiko eintritt.",
+    "erklaerungLang": "Risiko = Eintrittswahrscheinlichkeit (E) × Schadensausmaß (S).\n• R1: niedrige Wahrscheinlichkeit (2), aber katastrophaler Schaden (5) → Verminderung (Dokumentation, Wissenstransfer, Vertretung).\n• R2: höhere Wahrscheinlichkeit (3), hoher Schaden (4) → frühe Bestellung und Lieferanten-Backup senken die Wahrscheinlichkeit.\nMerke: Beide Maßnahmen sind präventiv – sie setzen an, bevor das Risiko eintritt.",
     "verweis": "Modul 01, Abschnitt 1.2 – Risikoanalyse und Maßnahmentypen",
     "tipp": "Frage je Risiko: Kann ich die Ursache beseitigen, E oder S senken, einen anderen dafür einstehen lassen oder es bewusst tragen?",
     "schluesselbegriffe": {
@@ -5230,13 +5230,17 @@
         "5",
         "fünf",
         "5 Tage",
-        "5 Tagen"
+        "5 Tagen",
+        "5 Arbeitstage",
+        "5 Arbeitstagen"
       ],
       [
         "22",
         "zweiundzwanzig",
         "Tag 22",
-        "22. Tag"
+        "22. Tag",
+        "Arbeitstag 22",
+        "22. Arbeitstag"
       ]
     ],
     "erklaerungKurz": "Zweig A endet nach Tag 8, Zweig B erst nach Tag 13 - Zweig A hat also 5 Tage Puffer. Weil die Client-Verteilung auf den LÄNGEREN Zweig wartet, verschiebt eine Verzögerung der Lizenzprüfung um zwei Tage das Projektende von Tag 20 auf Tag 22.",

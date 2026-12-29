@@ -780,7 +780,7 @@ nur in der aktuellen Shell-Sitzung**; dauerhaft wird er erst durch einen Eintrag
 | **Ordner mit Inhalt kopieren** | `xcopy quelle ziel /e` | `cp -r quelle ziel` |
 | **Datei verschieben** | `move quelle ziel` | `mv quelle ziel` |
 | **Textdatei anzeigen** | `type datei.txt` | `cat datei.txt` |
-| **Text in einer Datei suchen** | `findstr "ERROR" datei.log` | `grep "ERROR" datei.log` |
+| **Text in einer Datei suchen** | `findstr "ERROR" datei.log` | `grep "ERROR" datei.log` (beachtet Groß- und Kleinschreibung, `grep -i` nicht) |
 | **Dateien nach Namen suchen** | `dir *.log /s` | `find /var/log -name "*.log"` |
 | **Eigentümer und Gruppe ändern** | – | `chown nutzer:gruppe datei` |
 | **Zustand eines Dienstes** | `sc query dienst` | `systemctl status dienst` |

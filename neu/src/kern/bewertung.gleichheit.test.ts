@@ -54,7 +54,7 @@ const NEU_A130 = ["konsoleZeilen", "lueckenSchluessel"];
 /* Zugprobe P3 (10.12.2026): Zahl mit/ohne Tausenderpunkt und Einheit, Vorzeichen – geprueft in bewertung.zugprobe.test.ts */
 const NEU_ZUGPROBE = ["normVorzeichen", "zahlMitEinheit"];
 /* BR4 (22.12.2026): „= 1.250“ und „1.000 W“ im Rechenschritt, auch fuer Zahlfeld und Folgefehler – geprueft in bewertung.br4.test.ts */
-const NEU_BR4 = ["ohneGleich", "schrittZahl"];
+const NEU_BR4 = ["mitRate", "ohneGleich", "schrittZahl"];   // mitRate: 28.12.2026, auch fuer das Zahlfeld
 
 /** Ergebnis ODER Wurf – beides muss gleich sein. */
 function lauf(fn: Fn, args: unknown[]): unknown {
@@ -95,8 +95,8 @@ function variantenFuer(f: Frage): unknown[] {
 }
 
 it("die Exportmenge ist genau die gepruefte Liste", () => {
-  expect(Object.keys(bewertung).sort()).toEqual([...FUNKTIONEN, "BEWERTER", "TYP", "istAutomatischBewertbar", ...NEU_A130, ...NEU_ZUGPROBE, ...NEU_BR4, "kalkulationsZelle"].sort());   // kalkulationsZelle: KE2, Markierung je Zelle
-  expect(Object.keys(zahlen).sort()).toEqual([...ZAHLEN, "zahlFuerSoll", "ZEITEN", "ohneTage"].sort());   // ZEITEN: EA1, ohneTage: KE2, bewusst neu
+  expect(Object.keys(bewertung).sort()).toEqual([...FUNKTIONEN, "BEWERTER", "TYP", "istAutomatischBewertbar", ...NEU_A130, ...NEU_ZUGPROBE, ...NEU_BR4, "kalkulationsZelle", "traceZelle"].sort());   // Markierung je Zelle: KE2, traceZelle 28.12.2026
+  expect(Object.keys(zahlen).sort()).toEqual([...ZAHLEN, "zahlFuerSoll", "ZEITEN", "ohneAm", "ohneTage"].sort());   // ZEITEN: EA1, ohneTage: KE2, ohneAm: 28.12.2026, bewusst neu
 });
 
 /* N34 T6b (27.09.2026): `istAutomatischBewertbar` zog aus `kern/logik.ts` hierher. L kennt sie nicht –

@@ -66,7 +66,7 @@ Diese Datei trägt keinen Stand (der steht in den Standzeilen von `START_PROMPT.
 - Uncommittetes am PC messen: `tar --mode=u+w` nach `/mnt/user-data/outputs/` → `device_commit_files` nach `_to_delete/helfer/` → am PC `sha1sum`, `tar -xf`,
   messen, danach `git checkout -- <dateien>`. Je Übertragung ein neuer Dateiname (gleicher Name kam in alter Fassung an). Ohne Training Shell arbeitet die Cloud allein. (Beleg: B-bruecke-14, B-bruecke-15, B-bruecke-27)
 - Arbeiter als eigene Cloud-Sitzungen (claude.ai/code; Repo, Modell, Berechtigung „Auto“ beim Anlegen) pushen nur eigene Zweige, nie main oder Release; eine
-  Leitung pusht main (`cherry-pick -n`, `check.sh` grün). Cloud-Sitzungen dürfen keine Releases anlegen und keine Repos (403). Weg: `tools/plugin/projekt_einstieg.md`. (Beleg: B-bruecke-24, B-bruecke-25, B-bruecke-27)
+  Leitung pusht main (`cherry-pick -n`, `check.sh` grün). Cloud-Sitzungen dürfen keine Releases anlegen und keine Repos (403). Weg: `regeln/belege/bruecke.md`, Ende von B-bruecke-27. (Beleg: B-bruecke-24, B-bruecke-25, B-bruecke-27)
 - `create_session`, `send_message`, `get_session`, `list_events` (MCP `claude-code-remote`) legen Arbeiter an und lesen sie; fehlen sie, Cloud-Sitzung über den
   eingebauten Browser. Computer-use kann die Claude-App nicht steuern. Kosten je Sitzung in `get_session` → `usage.cost_usd`, die Leitung führt die Summe laufend.
   Cloud-Guthaben zahlt laut Support nur normale Cloud-Sitzungen (nicht Projects, Routines, Cowork); ob es eine Sitzung trägt, im Menü „Nutzung“ prüfen. (Beleg: B-bruecke-24)

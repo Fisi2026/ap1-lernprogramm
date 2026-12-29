@@ -40,6 +40,28 @@ describe("EP1-2: Zeit mit Einheit", () => {
     expect(ohneTage("3 Stunden")).toBe("3 Stunden");
     expect(netzplan.normZahl("3 Wochen")).not.toBe("3");
   });
+  it("„Arbeitstage“ zählen wie „Tage“: Rechenweg, Netzplan, Gantt und beide Trainings", () => {
+    for (const id of ["M07-119", "M01-980", "M01-981"]) {
+      const f = frage(id), muster = RECHENWEG.loesung(f) as { zeilen: string[]; ergebnis: string };
+      const mit = (e: string): number => summe(RECHENWEG, f, { ...muster, ergebnis: e });
+      const zahl = /[0-9]+/.exec(muster.ergebnis)![0];
+      expect(mit(`${zahl} Arbeitstage`), id).toBe(RECHENWEG.maximum(f));
+      expect(mit(`${zahl} Werktage`), id).toBeLessThan(RECHENWEG.maximum(f));   // dazu zählt meist auch der Samstag
+      expect(mit(`${zahl} Stunden`), id).toBeLessThan(RECHENWEG.maximum(f));
+    }
+    const n = frage("M01-989"), g = frage("M01-905");
+    expect(summe(NETZPLAN, n, jeder(NETZPLAN.loesung(n), (s) => `${s} Arbeitstage`))).toBeCloseTo(NETZPLAN.maximum(n), 6);
+    expect(summe(GANTT, g, jeder(GANTT.loesung(g), (s) => `Arbeitstag ${s}`))).toBe(GANTT.maximum(g));
+    for (const t of ["3 Arbeitstage", "Arbeitstag 3", "3. Arbeitstag"]) { expect(gantt.normZahl(t)).toBe("3"); expect(netzplan.normZahl(t)).toBe("3"); }
+    for (const t of ["3 Werktage", "3 Kalendertage"]) expect(ohneTage(t)).toBe(t);
+  });
+  /* Nutzer-Hinweis 28.12.2026: In Gesetzen und Verträgen zählt die Art der Tage. Unterscheidet eine Frage sie, darf „Arbeitstage“ nicht still als „Tage“ gelten. */
+  it("keine Frage mit getippten Tagen unterscheidet Arbeits-, Werk- und Kalendertage", () => {
+    const inTagen = FRAGEN.filter((f) => f.typ === "netzplan" || /"einheit":"(?:(?:arbeits)?tag(?:en?)?|d)"/i.test(JSON.stringify(f)) ||
+      ((f.typ === "kalkulation" || f.typ === "trace") && /"(?:FAZ|FEZ|SAZ|SEZ|GP|FP)"|in (?:arbeits)?tagen|\((?:arbeits)?tage\)/i.test(JSON.stringify(f))));
+    expect(inTagen.length).toBeGreaterThan(10);
+    expect(inTagen.filter((f) => /(?:werk|kalender|arbeits)tag|frist/i.test(JSON.stringify(f))).map((f) => f.id)).toEqual([]);
+  });
 });
 
 describe("EP1-3, Z429: Einheit in der Kalkulation", () => {

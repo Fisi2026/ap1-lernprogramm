@@ -348,7 +348,7 @@ Suchbegriffe: `Fisi2026`, `ap1-lernprogramm`, `fisi2026lernapp`, `github.com/`, 
 | 19 | `tools/plugin/fisi/skills/fisi-lernapp/SKILL.md:133` | `add_repo Fisi2026/ap1-lernprogramm (push)` | – Name gleich; **P** App-Zugriff (Schritt 16) |
 | 20 | `regeln/bruecke.md:175`, `:218` | `add_repo …`, `gh api repos/…/releases/tags/<tag>` | – (Lehren-Text, nicht ändern); **P** wie 18/19 |
 | 21 | `tools/plugin/projekt_einstieg.md:25,30` | `gh repo clone Fisi2026/ap1-lernprogramm`, „github.com/… → Releases" | – (`:30` stimmt erst nach Schritt 15) |
-| 22 | `tools/plugin/projekt_einstieg.md:63` | Cloud-Sitzung anlegen (Repository wählen) | **P** Repo-Auswahl neu (Schritt 16) |
+| 22 | `regeln/belege/bruecke.md`, B-bruecke-27 (bis fisi 1.3.39 `tools/plugin/projekt_einstieg.md:63`) | Cloud-Sitzung anlegen (Repository wählen) | **P** Repo-Auswahl neu (Schritt 16) |
 | 23 | `tools/einrichten.ps1:7` | `gh repo clone Fisi2026/ap1-lernprogramm "$env:USERPROFILE\Claude\Projects\Training"` | – |
 | 24 | `tools/training-shell/manifest.json:42` | „Klon von Fisi2026/ap1-lernprogramm" (nur Beschreibung) | – |
 | 25 | `tools/start.sh:19–28`, `tools/doku_commit.sh:17,21`, `tools/ungepusht.py:192` | lokaler Ref `origin/main`, `ls-remote` | – nach frischem Klon richtig; im alten Ordner **nicht** mehr benutzen |

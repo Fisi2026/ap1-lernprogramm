@@ -19,11 +19,9 @@ Der Hauptchat macht Briefing, Integration, fachliche Prüfung, Tests, Commit und
   auf dieselben Limits (5h/7T) wie der Hauptchat. Grundlast je Agent rund 55 000–85 000 Tokens, auch ohne Werkzeugaufruf
   (Messwerte: `TASKLIST.md` 0).
 - **Abgrenzung:** Parallele *Sitzungen* (eigene Worktrees, eigene Zweige) sind keine Subagenten – sie sind Standard
-  jeder Etappe und stehen in SKILL.md dieses Skills („Parallel arbeiten = Standard“). Sitzungen startet und archiviert NUR der
-  Orchestrator (SKILL.md, Block „Parallel arbeiten = Standard und Orchestrator“, Nutzer-Entscheid 01.12.2026); ein Unterchat startet keine Sitzung
-  (Werkzeuge des Orchestrators: Code-Tab `start_session`/`SendMessage`/`archive_session`, sonst `create_session`/`send_message`/`archive_session` aus `claude-code-remote`),
-  Subagenten darf er nach dieser Datei nutzen. Den Version-Bump fährt nur die Sitzung des Nutzers; Unter-Sitzungen melden „bereit für
-  Release“; Push-Fallback und Einrichtung der Unter-Sitzung: SKILL.md, Block „Parallel arbeiten = Standard und Orchestrator“ Nr. 9 (Einzelheiten `regeln/git.md`).
+  jeder Etappe. Sitzungen startet und archiviert NUR der Orchestrator (Nutzer-Entscheid 01.12.2026); ein Unterchat startet keine
+  Sitzung, Subagenten darf er nach dieser Datei nutzen. Alles Weitere zu Sitzungen (Werkzeuge, Brief, Version-Bump, Einrichtung,
+  Push-Fallback): `regeln/git.md` Abschnitt 5 bis 7.
 - **Ab 80 % Wochenlimit vor jedem Agenten fragen** – mit geschätztem Verbrauch und der Uhrzeit der letzten Verbrauchsmessung.
 
 ## Welcher Agent – feste Projekt-Agenten zuerst
@@ -78,8 +76,8 @@ Der Agent sieht den Chat nicht; der Auftrag muss allein verständlich sein. Vier
 `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1`, ein Subagent hat dann kein `Agent`-Werkzeug (gemessen 26.11.2026). Ohne diese
 Einstellung (Standard Tiefe 3) gehört „keine weiteren Agenten starten“ in jeden Auftrag.
 
-Große Ergebnisse legt der Agent als Datei ab (Scratchpad bzw. `/tmp/agent_<thema>.md`) und gibt nur Pfad und Kern
-(höchstens 10 Zeilen) zurück.
+Große Ergebnisse legt ein Agent mit Write (`entwurf`, `general-purpose`) als Datei ab; die anderen geben nur den Kern im Bericht zurück.
+Datei: Scratchpad bzw. `/tmp/agent_<thema>.md`; zurück kommen nur Pfad und Kern (höchstens 10 Zeilen).
 
 ## Rechte
 

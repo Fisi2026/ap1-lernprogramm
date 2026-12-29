@@ -6,12 +6,12 @@ nachgezogen – dabei hing `token-wache` in web.de hinter gmail (8509 statt 8938
 Die Handpflege, `tools/skill_sicherung/*.SOLL` und `aktualisieren.sh` sind entfallen (Git-Historie).
 
 ## Aendern
-1. `tools/plugin/fisi/skills/<name>/SKILL.md` bearbeiten (LF, `newline=""`), bei Bedarf `version` in
-   `tools/plugin/fisi/.claude-plugin/plugin.json` hochzaehlen.
+1. `tools/plugin/fisi/skills/<name>/SKILL.md` bearbeiten (LF, `newline=""`), bei Bedarf `version` und `FASSUNG` hochzaehlen
+   (beide Stellen nennt `skill-aendern.md` im Skill).
 2. `python3 tools/plugin/packen.py` → `_to_delete/helfer/fisi-<version>.plugin` (prueft plugin.json und
    die name-Zeile jedes Skills).
-3. **`bash tools/werkzeug_release.sh`** – baut `.plugin` und `.mcpb` und legt das GitHub-Release
-   `werkzeuge-fisi<v>-shell<v>` mit beiden Dateien und dem Projekt-Dokument an (Nutzer-Entscheid 27.09.2026:
+3. Nach Commit, Push und Merge **`bash tools/werkzeug_release.sh`** (Ablauf: `skill-aendern.md` im Skill) – startet `werkzeuge.yml`, das `.plugin` und `.mcpb` baut und das GitHub-Release
+   `werkzeuge-fisi<v>-shell<v>` mit beiden Dateien und dem Projekt-Dokument anlegt (Nutzer-Entscheid 27.09.2026:
    ueberall herunterladbar, auch ohne Klon). Zusaetzlich die `.plugin` per `device_stage_files` holen und mit
    `SendUserFile` schicken. Der Nutzer installiert sie **in BEIDEN Konten**. ⛔ Quellen geaendert ohne
    Versionssprung → das Werkzeug bricht ab (Fingerabdruck in den Release-Notizen).
@@ -19,7 +19,7 @@ Die Handpflege, `tools/skill_sicherung/*.SOLL` und `aktualisieren.sh` sind entfa
 4. **Vermerken:** nach der Installation die Zeile des Kontos in `tools/plugin/installiert.txt` auf die
    neue Fassung setzen. `tools/start.sh` (Abschnitt PLUGIN, `tools/plugin/soll.sh`) warnt je Konto, wenn
    Vermerk und Repo auseinanderliegen. ⛔ **Die Shell sieht das Konto nicht:** ob das Plugin WIRKLICH da ist,
-   sieht nur der Chat in seiner Skill-Liste (nur `fisi:…`) – beim Start ansehen, nicht glauben (27.09.:
+   sieht nur der Chat in seiner Skill-Liste (`fisi:fisi-lernapp` da, keine alten Konto-Skills ohne `fisi:`) – beim Start ansehen, nicht glauben (27.09.:
    gmail lief nach dem PC-Wechsel noch mit den alten Konto-Skills, start.sh meldete nichts).
 
 ## Einmalig nach der ersten Installation (in beiden Konten)

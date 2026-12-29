@@ -6313,7 +6313,7 @@
       }
     ],
     "erklaerungKurz": "Attribut: Sichtbarkeit Name : Typ {Eigenschaften}. Methode: Sichtbarkeit Name( Parameter : Typ ) : Rückgabetyp. {static, final} sind Eigenschaften.",
-    "erklaerungLang": "Der Prüfungskatalog gibt die Reihenfolge der Bestandteile im Klassendiagramm fest vor.\n• Attribut: Sichtbarkeit Attributname : Typ {Eigenschaften} – zuerst das Zeichen, dann der Name, nach dem Doppelpunkt der Datentyp.\n• Methode: Sichtbarkeit Methodenname( parameter1 : Typ, … ) : Rückgabetyp {Eigenschaften} – der Rückgabetyp steht hinter der Parameterliste.\n• Eigenschaften stehen in geschweiften Klammern, zum Beispiel {static} oder {final}; auch {abstract} am Klassennamen gehört in diese Gruppe.\n• Multiplizitäten (1, *, 0..1) stehen dagegen nicht in der Klasse, sondern an den Enden der Beziehungslinien.\nMerke: Erst die Sichtbarkeit, dann der Name, nach dem Doppelpunkt der Typ – Eigenschaften in geschweiften Klammern.",
+    "erklaerungLang": "Der Prüfungskatalog gibt die Reihenfolge der Bestandteile im Klassendiagramm fest vor.\n• Attribut: Sichtbarkeit Attributname : Typ {Eigenschaften} – zuerst das Zeichen, dann der Name, nach dem Doppelpunkt der Datentyp.\n• Methode: Sichtbarkeit Methodenname( parameter1 : Typ, … ) : Rückgabetyp {Eigenschaften} – der Rückgabetyp steht hinter der Parameterliste.\n• Eigenschaften stehen in geschweiften Klammern, zum Beispiel {static} oder {final}; auch {abstract} am Klassennamen gehört in diese Gruppe. Der UML-Standard schreibt static unterstrichen und bei Attributen statt final {readOnly}; in der Prüfung gilt die Form des Katalogs.\n• Multiplizitäten (1, *, 0..1) stehen dagegen nicht in der Klasse, sondern an den Enden der Beziehungslinien.\nMerke: Erst die Sichtbarkeit, dann der Name, nach dem Doppelpunkt der Typ – Eigenschaften in geschweiften Klammern.",
     "verweis": "Modul 04, Abschnitt 4.7: UML-Klassendiagramm, Attribut- und Methodensyntax",
     "wissenspunkt": {
       "id": "M04-uml-klassendiagramm",
@@ -7235,7 +7235,7 @@
       "KI kann überzeugend klingende, aber falsche Antworten erzeugen; die Ergebnisse prüft ein Mensch – eine Übernahme ohne Prüfung wäre gerade falsch."
     ],
     "erklaerungKurz": "Gehen personenbezogene Daten in einen Cloud-Dienst, gilt die DSGVO: Auftragsverarbeitungsvertrag, Verarbeitung möglichst in der EU.",
-    "erklaerungLang": "Bei KI-Software ist die erste Frage, welche Daten hineingehen.\n• Patientendaten sind personenbezogen; ein Cloud-Anbieter verarbeitet sie im Auftrag und braucht dafür einen Auftragsverarbeitungsvertrag.\n• Abrechnungsmodell und Funktionsumfang sind Auswahlkriterien, entscheiden aber nicht über die Zulässigkeit.\nMerke: Personenbezogene Daten in der Cloud → erst Vertrag und Datenschutz, dann Funktionen.",
+    "erklaerungLang": "Bei KI-Software ist die erste Frage, welche Daten hineingehen.\n• Patientendaten sind Gesundheitsdaten und damit besonders geschützte personenbezogene Daten (Art. 9 DSGVO); ein Cloud-Anbieter verarbeitet sie im Auftrag und braucht dafür einen Auftragsverarbeitungsvertrag.\n• Wo die Daten verarbeitet werden, zählt ebenfalls: Außerhalb der EU und des Europäischen Wirtschaftsraums (EWR) gelten zusätzliche Bedingungen.\n• Abrechnungsmodell und Funktionsumfang sind Auswahlkriterien, entscheiden aber nicht über die Zulässigkeit.\nMerke: Personenbezogene Daten in der Cloud → erst Vertrag und Datenschutz, dann Funktionen.",
     "verweis": "Modul 04, Abschnitt 4.3 – KI-Software auswählen",
     "wissenspunkt": {
       "id": "M04-ki-software",
@@ -14724,7 +14724,7 @@
     ],
     "musterloesung": "versuche = 0\nok = false\nwhile versuche < 3 and ok == false\n  read pin\n  versuche = versuche + 1\n  if pin == gespeichert then\n    ok = true\n  end if\nend while\nprint ok",
     "erklaerungKurz": "Beide Bedingungen müssen zugleich gelten (and), und der Zähler versuche muss in jedem Durchlauf steigen.",
-    "erklaerungLang": "Eine Schleife mit zwei Abbruchgründen braucht eine genau durchdachte Bedingung.\n• Weiterlaufen darf sie nur, solange noch Versuche übrig sind UND die PIN noch nicht stimmt. Mit or liefe sie weiter, obwohl eine der beiden Grenzen erreicht ist.\n• Ohne versuche = versuche + 1 bleibt der Zähler bei 0, die Begrenzung wirkt nie.\n• Probe: dreimal falsche PIN, versuche ist 3, die Schleife endet, ausgegeben wird false.\nMerke: „höchstens drei Mal und nur bis zum Erfolg“ = beide Bedingungen mit and verknüpfen.",
+    "erklaerungLang": "Eine Schleife mit zwei Abbruchgründen braucht eine genau durchdachte Bedingung.\n• Weiterlaufen darf sie nur, solange noch Versuche übrig sind UND die PIN noch nicht stimmt. Mit or liefe sie weiter, obwohl eine der beiden Grenzen erreicht ist.\n• Ohne versuche = versuche + 1 bleibt der Zähler bei 0, die Begrenzung wirkt nie. In der Schleife darf diese Zeile vor oder nach dem if stehen, nur nicht darin: Dort zählte sie nur richtige PINs.\n• Probe: dreimal falsche PIN, versuche ist 3, die Schleife endet, ausgegeben wird false.\nMerke: „höchstens drei Mal und nur bis zum Erfolg“ = beide Bedingungen mit and verknüpfen.",
     "verweis": "Modul 04, Abschnitt 4.7 – Pseudocode für Kontrollstrukturen",
     "tipp": "Spiele zwei Fälle durch: sofort die richtige PIN und dreimal die falsche. Wann endet die Schleife, und woher weiß sie, wie oft sie lief?",
     "wichtigkeit": {
@@ -14772,7 +14772,7 @@
     ],
     "musterloesung": "summe = 0\nanzahl = 0\nfor i = 0 to n - 1\n  if m[i] >= 0 then\n    summe = summe + m[i]\n    anzahl = anzahl + 1\n  end if\nend for\nprint summe / anzahl",
     "erklaerungKurz": "Die gültigen Werte müssen mitgezählt werden, und geteilt wird durch diese Anzahl statt durch n.",
-    "erklaerungLang": "Ein Durchschnitt teilt die Summe durch die Zahl der Werte, die wirklich in der Summe stecken.\n• Im if-Block fehlt anzahl = anzahl + 1. Nur dort werden gültige Werte gezählt.\n• summe / n teilt auch durch die ungültigen Werte, das Ergebnis wäre zu klein.\n• Probe mit 20, −1, 22: Summe 42, Anzahl 2, Durchschnitt 21. Der fehlerhafte Code gäbe 42 / 3 = 14 aus.\nMerke: Wer beim Summieren filtert, muss beim Zählen genauso filtern.",
+    "erklaerungLang": "Ein Durchschnitt teilt die Summe durch die Zahl der Werte, die wirklich in der Summe stecken.\n• Im if-Block fehlt anzahl = anzahl + 1. Nur dort werden gültige Werte gezählt. Ob die Zeile vor oder nach der Summenzeile steht, ist egal.\n• summe / n teilt auch durch die ungültigen Werte, das Ergebnis wäre zu klein.\n• Probe mit 20, −1, 22: Summe 42, Anzahl 2, Durchschnitt 21. Der fehlerhafte Code gäbe 42 / 3 = 14 aus.\nMerke: Wer beim Summieren filtert, muss beim Zählen genauso filtern.",
     "verweis": "Modul 04, Abschnitt 4.7 – Pseudocode für Kontrollstrukturen",
     "tipp": "Rechne ein kleines Beispiel mit einem negativen Wert von Hand. Durch welche Zahl teilst du, und wo entsteht sie im Code?",
     "wichtigkeit": {
@@ -14836,7 +14836,15 @@
           "while i < n && position == -1",
           "while position == -1 && i < n",
           "while position == -1 and n > i",
-          "while n > i and position == -1"
+          "while n > i and position == -1",
+          "while position < 0 and i < n",
+          "while i != n and position == -1",
+          "while (i < n) and (position < 0)",
+          "while (i < n and position < 0)",
+          "while (position < 0) and (i < n)",
+          "while (position < 0 and i < n)",
+          "while position == -1 and i != n",
+          "while (i != n) and (position == -1)"
         ],
         "punkte": 2
       }
@@ -20530,7 +20538,11 @@
           "mv -v bericht.txt /home/user/projekt/",
           "mv --target-directory=/home/user/projekt bericht.txt",
           "mv -i bericht.txt /home/user/projekt/",
-          "mv -i bericht.txt /home/user/projekt/bericht.txt"
+          "mv -i bericht.txt /home/user/projekt/bericht.txt",
+          "mv -f bericht.txt /home/user/projekt/",
+          "mv -f bericht.txt /home/user/projekt/bericht.txt",
+          "mv -v bericht.txt /home/user/projekt/bericht.txt",
+          "mv -t /home/user/projekt bericht.txt"
         ]
       },
       {
@@ -20545,12 +20557,21 @@
           "grep -i \"error\" /var/log/syslog",
           "grep -i error /var/log/syslog",
           "cat /var/log/syslog | grep ERROR",
-          "cat /var/log/syslog | grep \"ERROR\""
+          "cat /var/log/syslog | grep \"ERROR\"",
+          "cat /var/log/syslog | grep -i error",
+          "grep -in error /var/log/syslog",
+          "grep --ignore-case error /var/log/syslog",
+          "grep -e ERROR /var/log/syslog",
+          "cat /var/log/syslog | grep -n ERROR",
+          "grep -rn ERROR /var/log/syslog",
+          "grep -ri error /var/log/syslog",
+          "grep -rin error /var/log/syslog",
+          "cat /var/log/syslog | grep -in error"
         ]
       }
     ],
     "erklaerungKurz": "mkdir -p legt Verzeichnisbäume an, mv verschiebt Dateien, grep durchsucht Dateien nach einem Suchbegriff, mit -r auch ganze Verzeichnisbäume.",
-    "erklaerungLang": "Diese Linux-Befehle legen Verzeichnisse an, verschieben Dateien und durchsuchen Inhalte.\n• mkdir -p: erzeugt das Zielverzeichnis samt aller fehlenden übergeordneten Verzeichnisse in einem Schritt, ohne Fehler, falls Teile bereits existieren.\n• mv: verschiebt (oder benennt) eine Datei bzw. ein Verzeichnis; hier wird bericht.txt in den neuen Projektordner verschoben.\n• grep: durchsucht eine Datei nach einem Suchmuster und gibt alle passenden Zeilen aus – essenziell für die Fehlersuche in Logdateien. Die Option -r braucht man erst, wenn ein ganzes VERZEICHNIS durchsucht werden soll; bei einer einzelnen Datei ist sie überflüssig.\nMerke: mkdir -p = Pfad anlegen, mv = verschieben/umbenennen, grep = suchen (mit -r durch ganze Verzeichnisse).",
+    "erklaerungLang": "Diese Linux-Befehle legen Verzeichnisse an, verschieben Dateien und durchsuchen Inhalte.\n• mkdir -p: erzeugt das Zielverzeichnis samt aller fehlenden übergeordneten Verzeichnisse in einem Schritt, ohne Fehler, falls Teile bereits existieren.\n• mv: verschiebt (oder benennt) eine Datei bzw. ein Verzeichnis; hier wird bericht.txt in den neuen Projektordner verschoben.\n• grep: durchsucht eine Datei nach einem Suchmuster und gibt alle passenden Zeilen aus – essenziell für die Fehlersuche in Logdateien. Die Option -r braucht man erst, wenn ein ganzes VERZEICHNIS durchsucht werden soll; bei einer einzelnen Datei ist sie überflüssig.\n• Linux unterscheidet Groß- und Kleinschreibung: grep error findet „ERROR“ nicht, grep -i error schon.\nMerke: mkdir -p = Pfad anlegen, mv = verschieben/umbenennen, grep = suchen (mit -r durch ganze Verzeichnisse).",
     "verweis": "Modul 04, Abschnitt 4.5 – Konsolenbefehle",
     "tipp": "Die Befehle sind englische Kürzel fürs Tun. Denke beim Anlegen an fehlende Oberordner und beim Suchen an die Reihenfolge von Muster und Datei.",
     "wissenspunkt": {

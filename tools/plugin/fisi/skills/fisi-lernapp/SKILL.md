@@ -25,6 +25,7 @@ Repo, gilt das Repo; Widerspruch dem Nutzer melden. Belege und Seltenes: `regeln
 **Ausnahme Unter-Sitzung (Nutzer-Entscheid 09.12.2026, Wortlaut `regeln/git.md`):** Eine Worktree-Sitzung mit Brief der Leitung
 lädt diesen Skill und `start.sh --neuer-chat` nicht; sie liest, was der Brief nennt, dazu `git status` und
 `git log --oneline -3`. Alles andere hier gilt für die Leitung und für Sitzungen ohne Brief.
+Eine Folge-Leitung ist keine Unter-Sitzung: Sie lädt den Skill und fährt `start.sh`, auch wenn sie in einem Worktree mit Brief startet.
 
 ```
 - [ ] 0. Postfach: letzte Übergabe aus Issue #3 lesen – Befehl in der [postfach]-Zeile des ersten Prompts, VOR dem Nachziehen
@@ -38,22 +39,23 @@ lädt diesen Skill und `start.sh --neuer-chat` nicht; sie liest, was der Brief n
 - [ ] 7. Nur lesen, was der nächste Griff braucht
 ```
 
-**4. Plugin-Abgleich – Pflicht vor jeder Etappe, nie nur ins „Damit offen“.** Die Skill-Liste enthält nur `fisi:`-Skills;
-gleichnamige ohne Präfix sind alte Konto-Skills, die der Nutzer löscht.
+**4. Plugin-Abgleich – Pflicht vor jeder Etappe, nie nur ins „Damit offen“.** In der Skill-Liste steht `fisi:fisi-lernapp`,
+aber kein `fisi-lernapp`, `token-wache` oder `agenten-orchestrierung` ohne Präfix `fisi:`: das sind alte Konto-Skills, die der Nutzer löscht. Skills anderer Herkunft sind normal.
 
-**5. Verbrauch:** Der Hook hängt jeder Nachricht `[limits] Kontext … · 5h … · 7T …` an. Werte dem Nutzer NUR bei
+**5. Verbrauch:** Der Hook hängt `[limits] Kontext … · 5h … · 7T …` an den ersten Prompt, danach (Prompt oder Werkzeugergebnis) nur bei
+Anstieg um ≥ 5 Punkte (ab 80 %: ≥ 1) oder anstehendem Riegel; später keine Zeile = nichts Neues. Werte dem Nutzer NUR bei
 `[limits] SCHWELLE …` zeigen – und tun, was sie sagt. Der erste Prompt trägt `[regeln] …` (weitere nur bei Riegel) und `[postfach] …` (Start Schritt 0): befolgen, nicht zeigen.
 Eine eigene Grenze des Nutzers für die Sitzung gilt zusätzlich.
-Keine `[limits]`-Zeile: Notfall `python3 tools/wache.py start --konto <k>` und `bash tools/plugin/soll.sh <konto>`.
+Schon am ersten Prompt keine `[limits]`-Zeile: Notfall `python3 tools/wache.py start --konto <k>` und `bash tools/plugin/soll.sh <konto>`.
 
-**6. Was lesen:**
+**7. Was lesen:**
 
 | Arbeit | Lesen |
 |---|---|
 | Werkzeug, Neubau | `EINSTIEG.md` |
 | Pool, Frage, Verweis, Lehrtext, Spickzettel | `START_PROMPT.md` (Kern), `regeln/pool.md`, `regeln/messen.md` – ganz |
 | Brücke, Rechnerwechsel, Skript schreibt Projektdateien | zusätzlich `regeln/bruecke.md` |
-| Commit, Push, Release, Stand beim Lerner | zusätzlich `regeln/git.md` |
+| Commit, Push, Release, Stand beim Lerner; vor dem Starten, Wecken, Übernehmen oder Archivieren einer Sitzung | zusätzlich `regeln/git.md` |
 | Regel ändern, anzweifeln, im Einzelfall auslegen | `regeln/belege/<thema>.md` (git, messen, pool, bruecke) |
 | zusätzlich bei `neu/` | `SCHIENE_NEU.md`, `docs/plaene/PLAN_NEUBAU.md`, letzter `BUILD_LOG.md`-Eintrag |
 
@@ -77,16 +79,17 @@ welche, sagt `START_PROMPT.md` Abschnitt 6. Im Zweifel lesen.
 - [ ] 1. Nach jeder Änderung die Einzelprüfung: bash tools/suite.sh <name> bzw. vitest auf den Pfad (Zwischenstand neu/: bash check.sh neu)
 - [ ] 2. Alle Dateien fertig – auch BUILD_LOG.md und Doku (KEIN tools/vorlauf.sh, wenn der volle check.sh folgt)
 - [ ] 3. Bei neu/: cd neu && npx vite build, dann git add -A v2   (vor 4: check.sh vergleicht den Bau gegen v2/)
-- [ ] 4. Im Hintergrund: bash check.sh   (nur *.md außer `0[1-8]_*.md`, oder tools/plugin/: bash check.sh doku)
+- [ ] 4. Im Hintergrund: bash check.sh   (nur Doku, siehe unten: bash check.sh doku)
 - [ ] 5. Nur bei „ALLES GRÜN“: bash tools/gitc.sh commit -F _to_delete/helfer/<nachricht>.txt
 - [ ] 6. bash tools/gitc.sh push origin main → Zweig pr/<JJJJ-MM-TT>-<sha7>, PR, Auto-Merge (Squash)
          (ohne gh-Login: nur der Zweig – PR + Auto-Merge über die GitHub-Werkzeuge)
 - [ ] 7. Im Hintergrund: bash tools/ci_warte.sh → Urteil in _to_delete/helfer/ci.urteil (nennt seinen Commit – prüfen)
-- [ ] 8. Beleg: git ls-remote origin refs/heads/pr/… = eigener Commit; nach dem Merge bash tools/gitc.sh nachziehen
+- [ ] 8. Beleg: git ls-remote origin refs/heads/pr/… = eigener Commit; nach dem Merge bash tools/gitc.sh nachziehen,
+         im Worktree dazu HEAD auf origin/main setzen (regeln/git.md Abschnitt 2)
 ```
 
-- Nur `*.md` (außer Kursdateien `0[1-8]_*.md`) / `tools/plugin/`: Schritte 2–8 in EINEM Lauf – `bash tools/hinter.sh dc 'bash tools/doku_commit.sh
-  _to_delete/helfer/<msg>.txt <pfade>'`, dann `bash tools/warte.sh dc 45`.
+- Nur Doku, also `*.md` in der Wurzel (außer Kursdateien `0[1-8]_*.md`), in `regeln/` und `entscheide/`, oder `tools/plugin/` (`docs/` braucht den vollen Lauf): Schritte 4–6 samt Zweig-Beleg in EINEM Lauf – `bash tools/hinter.sh dc 'bash tools/doku_commit.sh
+  _to_delete/helfer/<msg>.txt <pfade>'`, dann `bash tools/warte.sh dc 45` (rc 124 = noch einmal warten); Schritt 7 und das Nachziehen danach selbst.
 - main nur per PR (Ruleset, nur Squash); direkter Push und Force-Push sperrt `git_riegel.js`. Nach dem Squash: `gitc.sh nachziehen`.
 - Rot: beheben, Schritt 4 wiederholen; nie mit rotem Lauf committen. Committen nur über `gitc.sh`, nur eigene Pfade.
 - Push macht der Chat selbst, nie `--force`. Version-Bump vorher erfragen.
@@ -95,41 +98,19 @@ welche, sagt `START_PROMPT.md` Abschnitt 6. Im Zweifel lesen.
 - **Weniger warten:** 2–3 Aufträge je Runde bündeln, Paket vorher per AskUserQuestion abstimmen (Ausnahme: Fix muss sofort zum Lerner – sagen, warum); EIN voller `check.sh` je Runde, kein Vorlauf; während `check.sh`/CI
   weiterbauen; Belege kommen in den nächsten echten Commit, nie als eigener Doku-Push. Committet wird am Ende einer Etappe.
 
-## Parallel arbeiten = Standard und Orchestrator (Nutzer-Entscheide 01.12.2026, Wortlaut `regeln/git.md`)
+## Parallel arbeiten = Standard und Orchestrator (Nutzer-Entscheide 01.12.2026)
 
-Gilt ohne dass der Nutzer es sagt. Sitzungs-Werkzeuge: Code-Tab `start_session` / `SendMessage` / `archive_session`;
-MCP `claude-code-remote` `create_session` / `send_message` / `archive_session` – die Werkzeugliste entscheidet.
+Gilt ohne dass der Nutzer es sagt. **Die Regeln stehen in `regeln/git.md` Abschnitt 6 und 7. Die Leitung liest die Datei ganz, bevor sie die erste
+Sitzung (Unter-Sitzung oder Folge-Leitung) startet, weckt, übernimmt oder archiviert** – nicht erst vor dem Commit. Sofort und ohne Nachlesen gilt:
 
-0. **Zerlegungssatz VOR dem ersten Arbeitsschritt:** bevor der Orchestrator in einer Etappe die erste Datei ändert, schreibt er
-   dem Nutzer EINEN Satz – welche Teile jetzt parallel als Worktree-Sitzung starten und welchen er selbst macht, oder warum die
-   Etappe nicht teilbar ist (Dateien nennen). Ohne diesen Satz kein Arbeitsschritt; nicht um Erlaubnis fragen.
-1. Zerlegen in unabhängige Teile mit getrennten Dateien (z. B. Pool ↔ Kursdatei/Spickzettel ↔ Werkzeug/Doku).
-2. Jeden abtrennbaren Teil SOFORT als eigene Sitzung starten (`target: "local"`, Cloud nur auf Zuruf); Brief: Dateien, Ziel,
-   „fertig“ = …, nur eigener Zweig, diese Regeln + Orchestrator-ID (`local_…`). **Der Brief trägt die nötigen Regeln selbst**
-   (die Unter-Sitzung lädt diesen Skill nicht, Ausnahme oben): mindestens Shell-Satz (eigenes Bash, nie die Training Shell – V7),
-   Commit-Weg (kein eigener Commit bzw. nur `gitc.sh`), gemeinsame Dateien tabu (Nr. 4), Orchestrator-Regel (Nr. 5),
-   Schwelle 60 % (Notiz + Meldung), „keine Aussage ohne Messung“, kein voller `check.sh` (Einzelprüfung; Stand als Zweig oder
-   `format-patch`, `regeln/git.md`), kein Version-Bump (Nr. 7), bei Commits im Worktree `git config user.email/name` (4e14), bei Subagenten der Pfad
-   `tools/plugin/fisi/skills/fisi-lernapp/agenten.md`, Meldungen an die Leitung höchstens 2 Zeilen (Ergebnis mit Zahl, Dateipfad;
-   Befunde als Datei unter `_to_delete/helfer/<auftrag>/`, A133) – und jede weitere Regel, die der Teil braucht.
-3. Eine Leitung übernimmt die Zweige per `git cherry-pick -n`, fährt EIN volles `check.sh`, EINEN Commit, EINEN Push.
-4. Gemeinsame Dateien (`BUILD_LOG.md`, `aufgaben.json`, `pool/*.json`) schreibt nur die Leitung.
-5. **Nur der Orchestrator** (die Sitzung, mit der der Nutzer spricht) startet Sitzungen. Ein Unterchat ruft NIE `start_session`/
-   `create_session` oder `hand_off_to_session` – auch nicht an der Schwelle. Stattdessen: Übergabe-Notiz in den gemeinsamen
-   Notizordner, Meldung per `SendMessage`/`send_message` an die Orchestrator-ID, Zug beenden. Unterchats schreiben einander nicht.
-6. **Archivieren im selben Zug:** ist eine Unter-Sitzung fertig (Zweig per `cherry-pick -n` übernommen, PR gemergt, Befund gelesen
-   oder sauber übergeben) → in derselben Antwort `archive_session` für genau diese Sitzung; „Auto-Archiv bei PR-Schluss“ ersetzt das nicht.
-   Verweigert der Auto-Modus es, dem Nutzer sofort sagen, welche Sitzung offen blieb.
-   **Gestoppte Unter-Sitzung** (`live: false`) mit offenem Rest: per `SendMessage` an ihre `local_…`-ID wecken (startet ihren Zug)
-   statt neu zu starten; Brief = nur der Rest + neue Orchestrator-ID. Vorher ihren Worktree-Diff gegen ihr gesichertes Patch prüfen.
-7. **Release/Version-Bump nur die Hauptsitzung** (`release.sh`); Unter-Sitzungen melden „bereit für Release“; Briefe planen den Bump nicht ein. Release nur bei
-   Änderung an `pool/`, `99_Spickzettel.md` oder den Kursdateien `0[1-8]_*.md` (E094 V7).
-8. **Leitung schlank:** zerlegen, übernehmen, gemeinsame Dateien, ein `check.sh`, Commit/Push. Messungen, Proben, Live-Prüfungen,
-   Recherchen gehen an Unter-Sitzungen.
-9. Einrichtung einer Unter-Sitzung und Push-Fallback (`format-patch`): `regeln/git.md` Abschnitt 7.
+- **Zerlegungssatz VOR der ersten Dateiänderung:** EIN Satz an den Nutzer – welche Teile jetzt als Worktree-Sitzung starten und welchen der
+  Orchestrator selbst macht, oder warum nicht teilbar (Dateien nennen). Ohne diesen Satz kein Arbeitsschritt; nicht um Erlaubnis fragen, starten statt ankündigen.
+- **Jeden abtrennbaren Teil SOFORT als eigene Sitzung starten.** Leitung schlank: Messungen, Proben, Live-Prüfungen, Recherchen gehen an Unter-Sitzungen.
+- **Nur der Orchestrator** (die Sitzung, mit der der Nutzer spricht) startet Sitzungen; ein Unterchat nie, auch nicht an der Schwelle.
+- **Archivieren im selben Zug**, sobald eine Unter-Sitzung übernommen oder gelesen ist.
+- **Release/Version-Bump** nur die Hauptsitzung, oder der Nutzer bestätigt direkt in der Unter-Sitzung (`regeln/git.md` Abschnitt 5).
 
-Sitzungen sind keine Subagenten: Subagenten regelt [agenten.md](agenten.md) (vorher lesen). Jeder Brief an eine Folgesitzung trägt
-„Parallel arbeiten = Standard“ und „Orchestrator“ mit.
+Sitzungen sind keine Subagenten: Subagenten regelt [agenten.md](agenten.md) (vorher lesen).
 
 ## Eine Etappe je Chat – Übergabe bei 60 % oder ETAPPE FERTIG
 
@@ -137,7 +118,7 @@ Ein Chat = eine Etappe: Start, Arbeit, `check.sh`, Commit, Push, BUILD_LOG. Der 
 „⛔ ÜBERGABE FÄLLIG“ ab 60 % Kontext (gegen höchstens 400k) und „⛔ ETAPPE FERTIG“ nach dem eigenen PR-Push. Dann – oder auf
 Zuruf („Übergabe“, „neuer Chat“, „übergib“) – übergibt der **Orchestrator** selbst nach [uebergabe.md](uebergabe.md): die neue
 Leit-Sitzung STARTEN, nie vorschlagen, nie fragen (nur in einem Nutzer-Zug; Einzelheiten und Checkliste dort). Ein Unterchat
-übergibt nie selbst (Regel 5 oben). Modell je Etappe: uebergabe.md.
+übergibt nie selbst („Nur der Orchestrator“ oben). Modell je Etappe: uebergabe.md.
 
 ## Am Ende einer Arbeitsrunde
 

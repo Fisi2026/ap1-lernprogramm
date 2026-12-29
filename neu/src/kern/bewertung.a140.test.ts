@@ -65,3 +65,26 @@ describe("A140: KiB/MiB/GiB/TiB", () => {
     expect(zahlMitEinheit("3 Gibibyte")).toEqual({ wert: 3, einheit: "gib" });
   });
 });
+
+describe("„GByte“ ist dieselbe Einheit wie „GB“", () => {
+  const schritt = (einheit: string, e: string): boolean =>
+    gradeRechenassistent({ schritte: [{ wert: 5, einheit }] } as unknown as BewertbareFrage, [e]);
+  it.each([["KB", "KByte"], ["MB", "MByte"], ["GB", "GByte"], ["TB", "TByte"]])("%s: Lücke und Rechenschritt nehmen „%s“", (kurz, lang) => {
+    expect(gradeLuecke([`6 ${kurz}`], `6 ${lang}`)).toBe(true);
+    expect(gradeLuecke([`6 ${lang}`], `6 ${kurz}`)).toBe(true);
+    expect(schritt(kurz, `5 ${lang}`)).toBe(true);
+  });
+  it("eine andere Größe bleibt falsch, auch ausgeschrieben", () => {
+    expect(schritt("MB", "5 GByte")).toBe(false);
+    expect(gradeLuecke(["6 TB"], "6 GByte")).toBe(false);
+    expect(gradeLuecke(["45 KiB"], "45 KByte")).toBe(false);
+  });
+  it("nie verwechselt: jede Schreibweise trifft nur ihre eigene Einheit (Gibibyte ist nicht Gigabyte, nicht Megabyte)", () => {
+    const formen = [["KB", "KByte", "Kilobyte"], ["MB", "MByte", "Megabyte"], ["GB", "GByte", "Gigabyte"], ["TB", "TByte", "Terabyte"],
+      ["KiB", "Kibibyte"], ["MiB", "Mebibyte"], ["GiB", "Gibibyte"], ["TiB", "Tebibyte"]];
+    formen.forEach((soll, i) => formen.forEach((ist, j) => soll.forEach((a) => ist.forEach((b) => {
+      expect(gradeLuecke([`6 ${a}`], `6 ${b}`), `Lücke ${a}, Eingabe ${b}`).toBe(i === j);
+      expect(schritt(a, `5 ${b}`), `Schritt ${a}, Eingabe ${b}`).toBe(i === j);
+    }))));
+  });
+});
