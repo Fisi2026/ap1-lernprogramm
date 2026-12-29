@@ -2,7 +2,7 @@
 """tools/dora.py - DORA-Kennzahlen aus GitHub (N42 B4, 30.11.2026, E082).
 
 Liest NUR (GET ueber `gh api`) die Laeufe von ci.yml auf main, ihre Jobs und die gemergten PRs. Je Monat (UTC):
-  Deploy-Haeufigkeit  gruene Deploy-Jobs; ein Job ohne Cloudflare-Token (Schritt "Ohne Token kein Deploy" lief) zaehlt nicht
+  Deploy-Haeufigkeit  gruene Deploy-Jobs; ein Job ohne Cloudflare-Token (Schritt "Ohne Token kein Deploy" gruen, bis 29.12.2026) zaehlt nicht
   Liefertempo         Median: erster Commit des PR (Autor-Datum; ohne PR: Kopf-Commit des Laufs) -> Ende des gruenen
                       Deploy-Jobs. Ein Lauf ohne gruenen Deploy (rot, abgebrochen) wird mit dem naechsten gruenen geliefert.
   Ausfallquote        rote Deploy-Jobs / (gruene + rote), jeder Versuch (Re-run) einzeln

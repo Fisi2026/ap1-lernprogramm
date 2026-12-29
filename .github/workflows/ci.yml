@@ -371,13 +371,14 @@ jobs:
 
   # ⛔ Audit 26.09.2026 (AUD-A1): AUSGELIEFERT WIRD NUR NOCH NACH GRUENEM check.sh.
   #    Vorher baute Cloudflare bei JEDEM Push selbst (Git-Anbindung) – parallel zur CI, auch rot.
-  #    Voraussetzung (DEPLOY.md): Secrets CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID, und die
-  #    Git-Anbindung in Cloudflare ist GETRENNT. Fehlt das Token, wird uebersprungen (Warnung, kein Rot).
+  #    Voraussetzung (DEPLOY.md): Secrets CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID in der Umgebung `produktion`
+  #    (nur main), und die Git-Anbindung in Cloudflare ist GETRENNT. Fehlt eins davon, ist der Job ROT (seit 29.12.2026).
   deploy:
     name: Deploy zu Cloudflare (nach gruenem check.sh)
     needs: [check, semgrep]
     if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    environment: produktion          # Umgebungs-Geheimnisse, nur fuer den Zweig main freigegeben (29.12.2026)
     timeout-minutes: 30
     permissions:
       contents: read
@@ -389,12 +390,14 @@ jobs:
     # N46-1 (A75, 04.12.2026): das Geheimnis steht NICHT mehr am Job, sondern nur an den vier wrangler-Schritten
     # (Migrationen, Upload, Freigabe, Trigger). npm ci, Checkout, Rauchtest und Bescheinigung sehen es nicht.
     env:
-      DEPLOY_AN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && 'ja' || 'nein' }}
+      DEPLOY_AN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' && 'ja' || 'nein' }}
       WRANGLER_SEND_METRICS: "false"
     steps:
       - name: Ohne Token kein Deploy
         if: env.DEPLOY_AN != 'ja'
-        run: echo "::warning::CLOUDFLARE_API_TOKEN fehlt - Deploy uebersprungen (DEPLOY.md, Abschnitt Deploy)."
+        run: |
+          echo "::error::CLOUDFLARE_API_TOKEN oder CLOUDFLARE_ACCOUNT_ID fehlt in der Umgebung produktion - nichts ausgeliefert (DEPLOY.md, Einrichtung)."
+          exit 1
 
       - name: Checkout
         if: env.DEPLOY_AN == 'ja'
