@@ -23,6 +23,9 @@ git commit -qam zwei
 erwarte 1 "Aenderung nach dem Lauf committet: Push verweigert"
 bash tools/check_stempel.sh schreibe doku >/dev/null
 erwarte 0 "gruener doku-Lauf passend zum Baum: Push geht"
+echo w > datei.txt; git commit -qam werk
+bash tools/check_stempel.sh schreibe werkzeug >/dev/null
+erwarte 0 "gruener werkzeug-Lauf passend zum Baum: Push geht (BUILD_LOG 460)"
 echo c > neu.txt; bash tools/check_stempel.sh schreibe voll >/dev/null
 erwarte 1 "Lauf ueber Ungecommittetes: Push verweigert"
 bash tools/check_stempel.sh schreibe schnell >/dev/null; git add -A; git commit -qm drei

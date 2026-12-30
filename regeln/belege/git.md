@@ -430,3 +430,10 @@ auf „Darf ich Sicherheits-Updates von GitHub künftig ohne Einzelfrage mergen,
 sein, die 7 Tage Wartezeit entfallen dabei. Der Bestand steht nur im Notizordner der Leitung: Das Repo ist öffentlich,
 offene Schwächen gehören nicht hinein.
 ►► **Regel:** steht im Kern (Abschnitt 2). Grenze: winget kennt nicht jedes Programm und sagt nicht, ob eine Fassung eine Lücke schließt.
+
+### 30.12.2026 – Kurze Prüfung am PC ohne App-Dateien (BUILD_LOG 460)
+**Anker:** B-git-36
+⛔ **Beleg (Nutzer, 30.12.2026):** „müssen wir so oft vollprüfungen machen das dauert ja sehr lang“; auf „Soll ich die kürzere Prüfung am PC für Änderungen ohne App-Dateien bauen?“: „Ja, bauen“. Der Nachteil stand in der
+Frage: Manche Fehler fallen erst auf GitHub auf, dann braucht es eine zweite Runde. Gemessen: voller Lauf am PC gedrosselt rund 12 Minuten, `check.sh teil pruefung` 120 s, GitHub 3 bis 4 Minuten je Lauf, und zwar
+vor dem Merge (Pflicht-Check „check.sh (voll)“) und noch einmal vor der Auslieferung. Der dritte Lauf am PC bringt ohne App-Dateien kaum etwas.
+►► **Regel:** steht im Kern (Abschnitt 2). Grenze: Ein Werkzeug, das App oder Tests namentlich nennen, zählt als App-Datei.

@@ -209,7 +209,7 @@ Hilfsskript hier nachsehen** – am 28.07. entstanden acht Wegwerf-Skripte, eine
 #   `python3 tools/standzeile.py vorab|offen|--probe` .. N51 A4 (12.10.): Auslieferungs-Zeile setzen.
 #                              `vorab` = LIVE = committet = neu/package.json · PUSH DURCH (vor check.sh;
 #                              rc 3, wenn schon Wirkung ungepusht liegt) · `offen` = LIVE aus origin/main.
-#   `bash tools/check_stempel.sh baum|pruefe` .. Push-Sperre: gruener `check.sh` (voll/doku) stempelt den
+#   `bash tools/check_stempel.sh baum|pruefe` .. Push-Sperre: gruener `check.sh` (voll/doku/werkzeug) stempelt den
 #                              Baum, push nur wenn HEAD ihn traegt. Selbsttest `tools/test_check_stempel.sh`.
 #   `cd neu && MESSUNG=1 npx vitest run src/messung` .. N48-Befundliste (P1 Rundlauf, P2 Laengen-Tell)
 #                              nach `_to_delete/helfer/n48_befunde.json`; ohne MESSUNG uebersprungen.
@@ -319,6 +319,9 @@ Werkzeuge: `tools/requirements-werkzeuge.txt` (mit Hashes, `bash tools/einrichte
                                      wichtigen PC-Programme über winget. Ändert nichts. rc 0 nichts offen · 1 offen · 2 eine Quelle war nicht lesbar.
 `... --probe` ........................ 19 Fälle ohne Netz, 11 müssen anschlagen; dabei auch die echte `.github/dependabot.yml`: Kein pip-Eintrag darf in den Ordner eines
                                      anderen greifen (`exclude-paths`, BUILD_LOG 459). `check.sh` 4e26 fährt sie.
+`bash check.sh werkzeug` ............. **kurze Prüfung am PC** (30.12.2026, BUILD_LOG 460): alle Wächter ohne App-Tests und Bau, rund 2 statt 12 Minuten gedrosselt. Stempelt
+                                     für den Push; den vollen Lauf fährt GitHub vor dem Merge. Nur wenn `bash tools/pfad_tor.sh` zustimmt (Vergleich mit origin/main):
+                                     rc 0 kurz reicht · 1 voller Lauf nötig, nennt die Pfade · 2 nicht messbar. `--probe`: 30 Fälle, 21 müssen sperren; `check.sh` 4e27.
 `node tools/stryker_teile.js plan` ... **Mutationstest in Teile zerlegen** (BUILD_LOG 430, Nachtlauf `mutation.yml`): Teilezahl jedes Mal neu
                                      (mindestens 4, mehr wenn ein Teil kalt ueber 200 Min. kaeme; Rate 31,7/Min. gemessen 17.12., danach aus
                                      den Laeufen), Dateien nach Mutantenzahl verteilt. Dazu `mutate`, `teile`, `filtern`, `zusammen`, `messen`, `rate`.

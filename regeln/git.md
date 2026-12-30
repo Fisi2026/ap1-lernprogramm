@@ -26,6 +26,8 @@ Diese Datei trägt keinen Stand (der steht in den Standzeilen von `START_PROMPT.
 ## 2. Commit und Push
 - Committen nur `bash tools/gitc.sh commit -F <datei>` nach grünem `check.sh` (Stempel), nur eigene Pfade; vorher `git log --oneline -3` (fremder Commit =
   zweiter Chat arbeitet mit). Git auf dem Mount kann `index.lock`/`HEAD.lock` nicht löschen – darum immer `gitc.sh`, nichts nachbauen. (Beleg: B-git-03)
+- **Kurze Prüfung am PC:** Sind nur Werkzeuge, Einstellungen oder Doku geändert, reicht `bash check.sh werkzeug` (rund 2 statt 12 Minuten); das Pfad-Tor `tools/pfad_tor.sh` entscheidet, nicht der Chat.
+  Den vollen Lauf fährt GitHub vor dem Merge. App, Fragen, Kurse, `docs/` und die Prüfung selbst: weiter voll. Wird der PR auf GitHub rot, beheben und neu prüfen. (Beleg: B-git-36)
 - Pool-Frage: Der ID-Präfix sagt die Datei (M03-990 steht in `pool/pool_m03.json`, seit 26.12.2026). Nach dem `add` `git diff --cached --stat` lesen: `add` schweigt zu unveränderten Pfaden. (Beleg: B-git-03, B-pool-34)
 - Bei `neu/`: erst `npx vite build` + `git add -A v2`, dann `check.sh` (vergleicht den Bau gegen `v2/`; `deploy_inhalt.py` liest den Git-Index). (Beleg: B-git-20)
 - Push nur `bash tools/gitc.sh push origin main`: Stempel → Zweig `pr/<JJJJ-MM-TT>-<sha7>` → `gh pr create` → `gh pr merge --auto --squash`; wartet nicht.

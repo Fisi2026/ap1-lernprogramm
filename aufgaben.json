@@ -2,11 +2,26 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag. Offene Eintraege tragen 'wer' (nutzer|chat); die Zeile nimmt nur 'chat', 'python3 tools/offen.py nutzer' zeigt die Nutzer-Punkte (start.sh).",
  "aufgaben": [
   {
-   "id": "A188",
-   "titel": "Nach dem Merge messen, ob Dependabot beim Eintrag `/tools` nur noch ruff und shellcheck-py hebt und `tools/semgrep` in Ruhe lässt; PR 177 mit Ja des Nutzers schließen",
+   "id": "A190",
+   "titel": "Kurze Prüfung `check.sh werkzeug` nach dem Merge einmal echt fahren und die Dauer notieren; den Skill `fisi-lernapp` mit der nächsten Plugin-Fassung nachziehen (bis dahin gilt das Repo)",
    "status": "offen",
    "wer": "chat",
-   "beleg": "BUILD_LOG 459"
+   "beleg": "BUILD_LOG 460"
+  },
+  {
+   "id": "A189",
+   "titel": "PR 179 (Dependabot, ruff 0.17.8 und shellcheck-py 0.12.0.1): rot, das neue shellcheck meldet drei Stellen in unseren Skripten. Stellen beheben und beide Fassungen in einem eigenen PR heben, nur mit Ja des Nutzers",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 460"
+  },
+  {
+   "id": "A188",
+   "titel": "Nach dem Merge messen, ob Dependabot beim Eintrag `/tools` nur noch ruff und shellcheck-py hebt und `tools/semgrep` in Ruhe lässt; PR 177 mit Ja des Nutzers schließen",
+   "status": "erledigt",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 459",
+   "erledigt": "BUILD_LOG 460 (Dependabot schloss PR 177 selbst und öffnete PR 179 mit nur zwei Paketen)"
   },
   {
    "id": "A187",
