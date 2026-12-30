@@ -222,6 +222,7 @@ billige_guards(){
     4e23_npm \
     4e24_release \
     4e25_hauptordner \
+    4e26_luecken \
     4e13_geheimnisse \
     4e14_veroeffentlichung \
     4f_buildlog \

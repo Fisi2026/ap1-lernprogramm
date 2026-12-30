@@ -422,3 +422,11 @@ Read und `cat` lesbar), obwohl die Doku ein Nachladen verspricht; nach einem Neu
 fasste den Hauptordner aus einem Worktree heraus nicht an, `start.sh` warnte nicht. Dazu gefunden: Pakete im Hauptordner älter als die Lockfiles (Wurzel 9, `neu/` 163, `.tooling/` 14 abweichend), ohne Meldung.
 Hooks sind nicht gemessen: ihre Dateien waren in den 17 Commits gleich.
 ►► **Regel:** steht im Kern (Abschnitt 2).
+
+### 30.12.2026 – Lücken sofort patchen (BUILD_LOG 458)
+**Anker:** B-git-35
+⛔ **Beleg (Nutzer, 30.12.2026):** „ok prüfe auch bei allem anderen was wir benutzen egal ob entwicklung prüfung oder app nach updates und stlle sicher das sowas immer direkt gepatcht ist um sicherheitslücken zu vermeiden“;
+auf „Darf ich Sicherheits-Updates von GitHub künftig ohne Einzelfrage mergen, wenn alle Prüfungen grün sind?“: „Ja, bei Grün“. Der Nachteil stand in der Frage: Eine ganz neue Version kann selbst fehlerhaft oder manipuliert
+sein, die 7 Tage Wartezeit entfallen dabei. Der Bestand steht nur im Notizordner der Leitung: Das Repo ist öffentlich,
+offene Schwächen gehören nicht hinein.
+►► **Regel:** steht im Kern (Abschnitt 2). Grenze: winget kennt nicht jedes Programm und sagt nicht, ob eine Fassung eine Lücke schließt.
