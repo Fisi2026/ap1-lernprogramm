@@ -5,6 +5,13 @@
     "Bash(bash tools/gitc.sh push origin main)",
     "mcp__ccd_session__start_session",
     "mcp__ccd_session_mgmt__archive_session"
+  ], "deny": [
+    "Read(//**/.dev.vars*)",
+    "Read(~/.ap1-mail/*.dat)",
+    "Read(~/AppData/Roaming/protonmail/**)",
+    "Read(~/AppData/Local/protonmail/**)",
+    "Read(~/AppData/Roaming/xdg.config/.wrangler/config/**)",
+    "Read(~/.wrangler/config/**)"
   ] },
   "env": { "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "1", "CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION": "false", "CLAUDE_CODE_GOAL_CHECKIN_MINUTES": "0" },
   "hooks": {
