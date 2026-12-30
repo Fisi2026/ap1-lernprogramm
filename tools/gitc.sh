@@ -64,6 +64,9 @@ H_PR="_to_delete/helfer"
 nachziehen() {
   git fetch -q origin main || { echo "[nachziehen] ⛔ git fetch origin main gescheitert" >&2; return 1; }
   git rev-parse -q --verify refs/heads/main >/dev/null || { echo "[nachziehen] ⛔ kein lokaler Zweig main" >&2; return 1; }
+  # 30.12.2026 (BUILD_LOG 457): aus einem Worktree heraus zuerst den Hauptordner und den eigenen Zweig nachziehen.
+  #   Dessen Einstellungen gelten fuer ALLE Sitzungen. Geht es nicht ohne Verlust, nennt das Skript den Grund, unten geht es weiter.
+  bash tools/hauptordner.sh --zieh
   local l o art="" akt
   l="$(git rev-parse main)"; o="$(git rev-parse origin/main)"
   if [ "$l" = "$o" ]; then echo "[nachziehen] main = origin/main (${o:0:7}) - nichts zu tun"; return 0; fi
