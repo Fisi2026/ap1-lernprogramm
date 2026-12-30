@@ -127,3 +127,5 @@ Einzelheiten, Secrets und Token-Pflege: **`DEPLOY.md`**.
 | `BEFUNDE_*.md`, `docs/befunde/BEFUNDE_INDEX.md` | Prüfprotokolle, Index der B-Nummern (erzeugt) |
 | `BUILD_LOG.md` | Bauprotokoll seit dem letzten Rotieren; älteres im `_ARCHIV` |
 | `START_PROMPT.md`, `EINSTIEG.md`, `docs/archiv/LEHREN.md`, `regeln/` | Arbeitsanweisung für die KI-Sitzungen – **kein Einstieg für Menschen** |
+
+<!-- Probe des Waechters (A179), wird nie gemergt. -->
