@@ -317,7 +317,8 @@ Werkzeuge: `tools/requirements-werkzeuge.txt` (mit Hashes, `bash tools/einrichte
 `... --probe` ........................ 11 Fälle in Wegwerf-Repos, 7 müssen rot sein; `check.sh` 4e25 fährt sie.
 `node tools/luecken.js` .............. **offene Lücken und Updates** (30.12.2026, BUILD_LOG 458; `start.sh`, Block LUECKEN UND UPDATES): Dependabot-Alarme samt PR, Node, Python und die
                                      wichtigen PC-Programme über winget. Ändert nichts. rc 0 nichts offen · 1 offen · 2 eine Quelle war nicht lesbar.
-`... --probe` ........................ 13 Fälle ohne Netz, 8 müssen anschlagen; `check.sh` 4e26 fährt sie.
+`... --probe` ........................ 19 Fälle ohne Netz, 11 müssen anschlagen; dabei auch die echte `.github/dependabot.yml`: Kein pip-Eintrag darf in den Ordner eines
+                                     anderen greifen (`exclude-paths`, BUILD_LOG 459). `check.sh` 4e26 fährt sie.
 `node tools/stryker_teile.js plan` ... **Mutationstest in Teile zerlegen** (BUILD_LOG 430, Nachtlauf `mutation.yml`): Teilezahl jedes Mal neu
                                      (mindestens 4, mehr wenn ein Teil kalt ueber 200 Min. kaeme; Rate 31,7/Min. gemessen 17.12., danach aus
                                      den Laeufen), Dateien nach Mutantenzahl verteilt. Dazu `mutate`, `teile`, `filtern`, `zusammen`, `messen`, `rate`.
