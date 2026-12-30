@@ -1,0 +1,17 @@
+name: Probe gleicher Name
+
+# Probe zu A179, wird nie gemergt: anderer Dateiname, gleicher Workflow-Name, gleicher Job-Name, immer gruen und spaeter fertig.
+on:
+  pull_request:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  gleich:
+    name: Semgrep (statische Sicherheitsanalyse)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Spaeter gruen
+        run: sleep 45

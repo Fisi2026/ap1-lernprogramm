@@ -6,6 +6,8 @@ name: Waechter
 #    nur Leserechte, keine Geheimnisse, Werte aus dem PR nur ueber Umgebungsvariablen.
 # `edited`: die Freigabe des Nutzers (tools/freigabe.js) steht im PR-Text, danach prueft der Lauf neu.
 on:
+  pull_request:
+    branches: [main]
   pull_request_target:
     branches: [main]
     types: [opened, synchronize, reopened, edited]
