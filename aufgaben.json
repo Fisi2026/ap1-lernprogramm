@@ -2,6 +2,27 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag. Offene Eintraege tragen 'wer' (nutzer|chat); die Zeile nimmt nur 'chat', 'python3 tools/offen.py nutzer' zeigt die Nutzer-Punkte (start.sh).",
  "aufgaben": [
   {
+   "id": "A188",
+   "titel": "Nach dem Merge nachsehen, ob Dependabot den neuen Eintrag für `/tools` (ruff, shellcheck) lesen kann",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 458"
+  },
+  {
+   "id": "A187",
+   "titel": "Acht offene CodeQL-Hinweise bewerten (`js/incomplete-sanitization`, `js/regex-injection`): einer in `neu/src/kern/lernen.ts`, drei in Tests, vier in Skripten unter `docs/befunde/`; beheben oder begründet schließen",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 458"
+  },
+  {
+   "id": "A186",
+   "titel": "PC-Programme aktualisieren, je mit Ja des Nutzers: Node (drei Sicherheitsfassungen zurück), GitHub CLI, Git, Proton Pass; für Python 3.12.10 einen Nachfolger mit Windows-Installer wählen, vorher mit den Werkzeugen testen",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 458"
+  },
+  {
    "id": "A185",
    "titel": "Alte Arbeitskopien aufräumen: 16 frühere Worktrees und eine Kopie im Temp-Ordner, neun davon mit mehr als 5 ungesicherten Dateien, drei mit eigenen Commits – je Kopie erst ansehen, dann dem Nutzer vorlegen, nichts ohne Ja löschen",
    "status": "offen",
@@ -32,9 +53,9 @@
   {
    "id": "A181",
    "titel": "PR 170 (Dependabot, minimatch 11.0.31 in `neu/`, nur Werkzeug des Mutationstests): ab 05.01.2027, wenn die Fassung 7 Tage alt ist, dem Nutzer zum Merge vorlegen",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 454"
+   "beleg": "BUILD_LOG 458"
   },
   {
    "id": "A180",
