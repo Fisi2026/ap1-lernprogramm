@@ -220,6 +220,7 @@ billige_guards(){
     4e21_regelkern \
     4e22_schwaechung \
     4e23_npm \
+    4e24_release \
     4e13_geheimnisse \
     4e14_veroeffentlichung \
     4f_buildlog \
