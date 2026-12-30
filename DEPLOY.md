@@ -170,7 +170,8 @@ Ein Treffer nennt Commit und Lauf; ein Fehler heißt: Datei nicht vom Deploy-Job
   `application/json` und 403 bei fremdem `Origin`/`Sec-Fetch-Site`.
 - **Ratenbremse am Rand** (`ratelimits` in `wrangler.jsonc`): `RL_SCHREIBEN` 10/min, `RL_ADMIN` 30/min, je IP
   und Zweck. ⛔ Die IP ist nur flüchtiger Zählschlüssel, gespeichert wird sie nicht (E8). Fällt die Bremse
-  aus, halten die Grenzen in D1 (jetzt atomar im INSERT).
+  aus, halten beim Schreiben die Grenzen in D1 (jetzt atomar im INSERT); die Ansicht der Meldungen bleibt dann zu (503, seit
+  30.12.2026, T7). Im Protokoll steht `bremse_ausgefallen`.
 - **Aufbewahrung (Cron `23 3 * * *` UTC, `scheduled` in `worker.ts`):** Fehlerberichte nach 90 Tagen, erledigte
   Meldungen 365 Tage nach Erledigung, offene Meldungen 365 Tage nach Eingang (seit A75, Nutzer-Entscheid 04.12.2026, N46-12).
   Die Gerätekennung (`geraet`) wird in beiden Tabellen schon nach 1 Tag geleert, die Zeile bleibt (E098, Nutzer-Entscheid 25.12.2026).

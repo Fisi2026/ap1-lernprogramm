@@ -86,7 +86,7 @@ function json(daten: unknown, status = 200): Response {
 /** Nur hier darf Klartext sein: der eigene Rechner (`wrangler dev`). */
 const LOKALE_HOSTS: ReadonlySet<string> = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
-type Ereignis = "auth_fehlgeschlagen" | "gebremst" | "herkunft_abgewiesen" | "http_abgewiesen";
+type Ereignis = "auth_fehlgeschlagen" | "bremse_ausgefallen" | "gebremst" | "herkunft_abgewiesen" | "http_abgewiesen";
 
 /** Abweisung MIT Protokollzeile (Audit N46-8). ⛔ Ins Protokoll kommen nur Ereignis, Pfad und
     Zeit – keine IP, kein Körper, keine Kennung, kein Schlüssel, keine Suchparameter. */
@@ -136,12 +136,16 @@ function eigenerJsonPost(req: Request): "ok" | "typ" | "herkunft" {
   return "ok";
 }
 
-/** true = gebremst. ⛔ Fällt die Bremse selbst aus, bleibt der Weg offen – die Grenzen in
+/** Was die Bremse sagt. „ausgefallen“ = Bindung fehlt oder antwortet nicht. */
+async function bremsstand(rl: Ratenbremse | undefined, req: Request, zweck: string): Promise<"frei" | "gebremst" | "ausgefallen"> {
+  if (!rl) return "ausgefallen";
+  const ip = req.headers.get("cf-connecting-ip") ?? "ohne-ip";
+  try { return (await rl.limit({ key: zweck + ":" + ip })).success ? "frei" : "gebremst"; } catch { return "ausgefallen"; }
+}
+/** Für die offenen Wege. ⛔ Fällt die Bremse selbst aus, bleibt der Weg offen – die Grenzen in
     D1 halten dann weiter (lieber eine Meldung zu viel als ein Lerner ausgesperrt). */
 async function gebremst(rl: Ratenbremse | undefined, req: Request, zweck: string): Promise<boolean> {
-  if (!rl) return false;
-  const ip = req.headers.get("cf-connecting-ip") ?? "ohne-ip";
-  try { return !(await rl.limit({ key: zweck + ":" + ip })).success; } catch { return false; }
+  return await bremsstand(rl, req, zweck) === "gebremst";
 }
 
 async function berechtigt(req: Request, env: Umgebung): Promise<"ja" | "nein" | "gesperrt"> {
@@ -261,7 +265,10 @@ const OFFENE_WEGE: ReadonlyMap<string, (req: Request, env: Umgebung, jetzt: numb
 /** Eingang der geschützten Ansicht. `null` = weiter. */
 async function adminTor(req: Request, env: Umgebung, jetzt: number): Promise<Response | null> {
   /* ⛔ Die Bremse VOR dem Schlüssel: sonst ließe sich der Schlüssel beliebig oft raten. */
-  if (await gebremst(env.RL_ADMIN, req, "admin")) return weiseAb("gebremst", req, jetzt, "zu viele Versuche – bitte später", 429);
+  const stand = await bremsstand(env.RL_ADMIN, req, "admin");
+  if (stand === "gebremst") return weiseAb("gebremst", req, jetzt, "zu viele Versuche – bitte später", 429);
+  /* ⛔ T7 (30.12.2026): Hier gibt es keine zweite Bremse – fällt sie aus, bleibt die Ansicht zu, auch für den Betreiber. */
+  if (stand === "ausgefallen") return weiseAb("bremse_ausgefallen", req, jetzt, "Ansicht gerade nicht verfügbar – bitte später", 503);
   const b = await berechtigt(req, env);
   if (b === "gesperrt") return json({ fehler: "Ansicht nicht eingerichtet" }, 503);
   if (b === "nein") return weiseAb("auth_fehlgeschlagen", req, jetzt, "Schlüssel falsch", 401);

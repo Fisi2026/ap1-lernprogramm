@@ -52,7 +52,7 @@ let env: Umgebung;
 beforeEach(() => {
   db = new DatabaseSync(":memory:");
   db.exec(SCHEMA);
-  env = { DB: d1(db), MELDE_SCHLUESSEL: SCHLUESSEL };
+  env = { DB: d1(db), MELDE_SCHLUESSEL: SCHLUESSEL, RL_ADMIN: bremse(1_000_000) };
 });
 
 const ID = FRAGE_IDS[0];
@@ -1068,6 +1068,35 @@ describe("Audit N46: Köpfe, Klartext, Protokoll, Frist offener Meldungen", () =
     warnung.mockClear();
     expect((await admin("/api/meldungen")).status).toBe(429);
     erwarte("gebremst", "/api/meldungen");
+  });
+
+  /* T7 (30.12.2026): ohne Bremse ließe sich der Schlüssel beliebig oft raten – also zu, auch für den richtigen. */
+  const kaputt: Ratenbremse = { limit: async () => { throw new Error("weg"); } };
+  it.each<[string, Ratenbremse | undefined]>([["wirft", kaputt], ["fehlt", undefined]])(
+    "T7: Admin-Bremse %s → 503 für jeden Schlüssel, nichts gelesen oder geändert, eine Zeile bremse_ausgefallen", async (_n, rl) => {
+      expect((await melde(gut())).status).toBe(201);
+      const prepare = vi.fn(() => { throw new Error("DB darf nicht angefasst werden"); });
+      const ohne: Umgebung = { DB: { prepare }, MELDE_SCHLUESSEL: SCHLUESSEL, ...(rl ? { RL_ADMIN: rl } : {}) };
+      for (const schluessel of [SCHLUESSEL, FALSCH]) for (const pfad of ["/api/meldungen", "/api/meldungen/1/status"]) {
+        warnung.mockClear();
+        const post = pfad.endsWith("/status");
+        // oxlint-disable-next-line eslint/no-await-in-loop -- je Anfrage wird genau eine Protokollzeile geprueft
+        const r = await bearbeite(new Request("https://x" + pfad, {
+          method: post ? "POST" : "GET", headers: { ...KOPF, authorization: "Bearer " + schluessel }, ...(post ? { body: '{"status":"erledigt"}' } : {}),
+        }), ohne, T0);
+        expect(r.status, pfad).toBe(503);
+        // oxlint-disable-next-line eslint/no-await-in-loop -- wie oben
+        expect(await J(r)).toEqual({ fehler: "Ansicht gerade nicht verfügbar – bitte später" });
+        erwarte("bremse_ausgefallen", pfad);
+      }
+      expect(prepare).not.toHaveBeenCalled();
+    });
+  it("T7: Schreibwege und Stand bleiben bei ausgefallener Bremse offen", async () => {
+    env.RL_ADMIN = kaputt;
+    env.RL_SCHREIBEN = kaputt;
+    expect((await melde(gut())).status).toBe(201);
+    expect((await bearbeite(new Request("https://x/api/stand"), env, T0)).status).toBe(200);
+    expect(protokoll()).toEqual([]);
   });
 
   it("N46-8: fremde Herkunft (offener Weg und Status) → eine Zeile herkunft_abgewiesen", async () => {

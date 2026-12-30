@@ -397,4 +397,5 @@ und nach der PIN-Freigabe grün, 168: ein gleichnamiger Job aus einem anderen Wo
 ⛔ **Beleg (Nutzer, 30.12.2026):** „Ja, T3 bauen“. Gemessen: 13 von 14 `npm ci` in den Workflows liefen mit Installationsskripten, drei `npm install` in `check.sh` ohne Version.
 `electron-to-chromium@1.5.516` (Stunden alt) lehnen npm 11.21.3 und 12.1.0 mit `min-release-age=7` ab (ETARGET), ohne Versionsangabe nehmen sie 1.5.514; `--min-release-age=0`
 hebt es auf. `npm ci` prüft das Alter NICHT: eine junge Version, die schon im Lockfile steht, wird installiert. Ohne Skripte laufen vite, wrangler, esbuild und `wrangler dev`.
+Dependabot (gemessen 30.12.2026, Läufe 52815083367 und 52815092491): hält die 7 Tage bei normalen Updates ein und umgeht sie bei Sicherheitsupdates von selbst.
 ►► **Regel:** steht im Kern (Abschnitt 2). Der Wächter 4e23 liest `*.yml`, `*.sh`, `*.ps1`, `*.bat` und die drei `.npmrc`, nicht `*.js`, `*.py` und Doku.
