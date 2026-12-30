@@ -52,6 +52,9 @@ updates:
   - package-ecosystem: pip
     directory: /tools
     schedule: { interval: weekly, day: monday }
+    # 30.12.2026 (BUILD_LOG 459): Dependabot durchsucht auch Unterordner; PR 177 griff in die Hand-Pins von tools/semgrep ein.
+    # Das Muster gilt relativ zu `directory`; tools/semgrep behaelt seinen eigenen Eintrag oben (Waechter 4e26).
+    exclude-paths: ["semgrep/**"]
     cooldown: { default-days: 7 }
     groups:
       messwerkzeuge-alle: { patterns: ["*"] }

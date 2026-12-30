@@ -3,10 +3,10 @@
  "aufgaben": [
   {
    "id": "A188",
-   "titel": "Nach dem Merge nachsehen, ob Dependabot den neuen Eintrag für `/tools` (ruff, shellcheck) lesen kann",
+   "titel": "Nach dem Merge messen, ob Dependabot beim Eintrag `/tools` nur noch ruff und shellcheck-py hebt und `tools/semgrep` in Ruhe lässt; PR 177 mit Ja des Nutzers schließen",
    "status": "offen",
    "wer": "chat",
-   "beleg": "BUILD_LOG 458"
+   "beleg": "BUILD_LOG 459"
   },
   {
    "id": "A187",
