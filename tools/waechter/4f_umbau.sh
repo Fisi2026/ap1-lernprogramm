@@ -2,7 +2,7 @@
 # Teil von check.sh (N37 U6, E60) - wird dort ueber `waechter` GESOURCT, nie allein aufgerufen.
 if [ -d neu ]; then
   if [ ! -d neu/node_modules ]; then
-    melde "Umbau neu/: node_modules fehlt - 'cd neu && npm install' (ohne das ist jedes Urteil hier wertlos)"
+    melde "Umbau neu/: node_modules fehlt - 'bash tools/einrichten.sh' (ohne das ist jedes Urteil hier wertlos)"
   else
     # N51 A2 (12.10.2026): die vier teuren Laeufe stehen EINMAL in tools/umbau_laeufe.sh; im vollen Lauf
     #   rechnen sie schon im Hintergrund, hier wird nur abgeholt (umbau_hole). Meldungen unveraendert.

@@ -19,7 +19,7 @@ function ladeAjv() {
     ...ausNodePath,
     "/tmp/node_modules/ajv", "/tmp/jt/node_modules/ajv", "ajv"];
   for (const k of kandidaten) { try { return require(k); } catch (e) { /* weiter */ } }
-  console.error("FEHLER: ajv nicht gefunden. Einmalig: npm install ajv --prefix .tooling");
+  console.error("FEHLER: ajv nicht gefunden. Einmalig: bash tools/einrichten.sh");
   process.exit(2);
 }
 const Ajv = ladeAjv();

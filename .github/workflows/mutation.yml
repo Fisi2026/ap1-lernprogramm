@@ -99,7 +99,7 @@ jobs:
           cache-dependency-path: neu/package-lock.json
       - name: Install neu/ dependencies
         working-directory: neu
-        run: npm ci --no-fund --no-audit --loglevel=error
+        run: npm ci --ignore-scripts --no-fund --no-audit --loglevel=error
       - name: Plan und Zwischenstand holen
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:

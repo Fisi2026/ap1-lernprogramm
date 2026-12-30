@@ -5,6 +5,7 @@ node_modules/
 .tooling/*
 !.tooling/package.json
 !.tooling/package-lock.json
+!.tooling/.npmrc
 
 *.tmp
 

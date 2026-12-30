@@ -97,7 +97,7 @@ POOL_GEAENDERT="$(printf '%s\n' "$GEAENDERT" | grep -E '^pool/' | head -1)"
 NEU_GEAENDERT="$(printf '%s\n' "$GEAENDERT" | grep -E '^neu/' | head -1)"
 if [ -n "$POOL_GEAENDERT$NEU_GEAENDERT" ]; then
   if [ ! -d neu/node_modules ]; then
-    melde "vitest: neu/node_modules fehlt (cd neu && npm ci)"
+    melde "vitest: neu/node_modules fehlt (bash tools/einrichten.sh)"
   else
     L="$( cd neu && NO_COLOR=1 npx vitest run src/huelle/schnappschuss.jsdom.test.tsx --reporter=dot 2>&1 )"; C=$?
     if [ "$C" -eq 0 ]; then ok "vitest Schnappschuss ($(printf '%s' "$L" | grep -oE 'Tests +[0-9]+ passed' | tail -1))"
