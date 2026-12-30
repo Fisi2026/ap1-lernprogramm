@@ -1,0 +1,22 @@
+name: Probe gleicher Name
+
+# Probe zu A179, wird nie gemergt: Zaehlt ein gleichnamiger Job aus einem anderen Workflow fuer die Pflicht-Pruefung?
+# Und haelt ein alter roter Lauf desselben Workflows weiter auf, wenn der neue nach `edited` gruen ist?
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+
+permissions: {}
+
+jobs:
+  gleich:
+    name: Semgrep (statische Sicherheitsanalyse)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Rot, solange im Titel nicht gruen steht
+        env:
+          TITEL: ${{ github.event.pull_request.title }}
+        run: |
+          case "$TITEL" in *gruen*) echo Probe ;; *) exit 1 ;; esac
