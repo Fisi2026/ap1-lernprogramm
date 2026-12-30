@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# tools/werkzeug_release.sh [--pruefe|--bauen] - die FERTIGEN Installationsdateien als GitHub-Release (Nutzer-Entscheid 27.09.2026).
+# tools/werkzeug_release.sh [--pruefe|--zustand|--bauen] - die FERTIGEN Installationsdateien als GitHub-Release (Nutzer-Entscheid 27.09.2026).
 #   Im Repo stehen nur die Quellen; `fisi-<v>.plugin` (packen.py) und `training-shell.mcpb` (einspielen.sh)
 #   sind gebaut und gitignored. Damit man sie auf JEDEM Rechner und im Browser ohne Python/Node bekommt,
 #   haengen sie an einem Release "werkzeuge-fisi<v>-shell<v>" (Repo-Seite -> Releases), dazu das
 #   Projekt-Dokument (tools/plugin/projekt_einstieg.md).
-#   bash tools/werkzeug_release.sh            fehlt das Release oder seine Signatur: startet den Workflow
+#   bash tools/werkzeug_release.sh            fehlt das Release: startet den Workflow
 #                                             .github/workflows/werkzeuge.yml (baut, bescheinigt, haengt an)
-#   bash tools/werkzeug_release.sh --pruefe   nur vergleichen: rc 0 = Release passt, 1 = fehlt/veraltet/unsigniert, 2 = stumm
+#   bash tools/werkzeug_release.sh --pruefe   nur vergleichen: rc 0 = Release passt, 1 = fehlt/Entwurf/veraltet/unsigniert, 2 = stumm
+#   bash tools/werkzeug_release.sh --zustand  dasselbe Urteil fuer den Workflow: rc 0 = anlegen oder fertig (aktion=neu|nichts), sonst Abbruch
 #   bash tools/werkzeug_release.sh --bauen    nur bauen nach _to_delete/helfer/werkzeuge (fuer den Workflow)
 # 26.11.2026 (BUILD_LOG 292): gebaut wird in GitHub Actions statt auf dem PC – Herkunft per
 #   actions/attest-build-provenance, das Sigstore-Buendel haengt als <tag>.sigstore.json am Release
@@ -28,16 +29,41 @@ FP="skills=$(for d in tools/plugin/fisi/skills/*/; do printf '%s,' "$(ordnerhash
 TAG="werkzeuge-fisi$PV-shell$SV"
 
 if [ "$MODUS" != --bauen ]; then
-  NOTIZ=$(gh release view "$TAG" --json body -q .body 2>/dev/null); DA=$?
-  FP_REL=$(printf '%s\n' "$NOTIZ" | sed -n 's/^FINGERABDRUCK: //p')
-  SIG=$(gh release view "$TAG" --json assets -q '[.assets[].name|select(endswith(".sigstore.json"))]|length' 2>/dev/null)
-  if [ $DA -eq 0 ] && [ "$FP_REL" != "$FP" ]; then
-    echo "RELEASE: VERALTET $TAG - Quellen geaendert ohne Versionssprung (Release: '$FP_REL', Repo: '$FP') -> Version erhoehen"
-    exit 1
+  # EINE Abfrage, EIN Urteil - fuer den PC und fuer werkzeuge.yml (--zustand). Erste Zeile „<Entwurf?> <Zahl der Signaturen>", dann die Notiz.
+  LAGE=$(gh release view "$TAG" --json body,isDraft,assets -q '"\(.isDraft) \([.assets[].name|select(endswith(".sigstore.json"))]|length)", .body' 2>&1); DA=$?
+  FP_REL=$(printf '%s\n' "$LAGE" | sed -n 's/^FINGERABDRUCK: //p' | tr -d '\r')
+  if [ $DA -ne 0 ]; then
+    case "$LAGE" in
+      *"release not found"*) ZUSTAND=FEHLT ;;
+      *) echo "RELEASE: STUMM (gh: $(printf '%s' "$LAGE" | tr '\n' ' ' | cut -c1-120))"; exit 2 ;;
+    esac
+  else
+    case "$LAGE" in
+      "true "*) ZUSTAND=ENTWURF ;;
+      "false 0"*) ZUSTAND=UNSIGNIERT ;;
+      "false "[1-9]*) ZUSTAND=DA ;;
+      *) echo "RELEASE: STUMM (Antwort von gh nicht lesbar)"; exit 2 ;;
+    esac
   fi
-  if [ $DA -eq 0 ] && [ "${SIG:-0}" -gt 0 ]; then echo "RELEASE: ok $TAG (signiert)"; exit 0; fi
-  ZUSTAND=$([ $DA -eq 0 ] && echo UNSIGNIERT || echo FEHLT)
-  if [ "$MODUS" = --pruefe ]; then echo "RELEASE: $ZUSTAND $TAG -> bash tools/werkzeug_release.sh"; exit 1; fi
+  # ⛔ T6 (30.12.2026): Ein veroeffentlichtes Release wird NIE geaendert. Passt es nicht, hilft nur eine neue Version.
+  if [ "$ZUSTAND" = ENTWURF ]; then
+    echo "RELEASE: ENTWURF $TAG - ein Lauf brach vor dem Veroeffentlichen ab -> Entwurf auf GitHub (Releases) loeschen, dann neu starten"; exit 1
+  fi
+  if [ "$ZUSTAND" != FEHLT ] && [ "$FP_REL" != "$FP" ]; then
+    echo "RELEASE: VERALTET $TAG - Quellen geaendert ohne Versionssprung (Release: '$FP_REL', Repo: '$FP') -> Version erhoehen"; exit 1
+  fi
+  if [ "$ZUSTAND" = UNSIGNIERT ]; then
+    echo "RELEASE: UNSIGNIERT $TAG - wird nicht nachsigniert, Releases bleiben unveraendert -> Version erhoehen"; exit 1
+  fi
+  if [ "$ZUSTAND" = DA ]; then
+    [ "$MODUS" != --zustand ] || [ -z "${GITHUB_OUTPUT:-}" ] || echo "aktion=nichts" >> "$GITHUB_OUTPUT"
+    echo "RELEASE: ok $TAG (signiert)"; exit 0
+  fi
+  if [ "$MODUS" = --zustand ]; then
+    [ -z "${GITHUB_OUTPUT:-}" ] || echo "aktion=neu" >> "$GITHUB_OUTPUT"
+    echo "RELEASE: FEHLT $TAG - wird angelegt"; exit 0
+  fi
+  if [ "$MODUS" = --pruefe ]; then echo "RELEASE: FEHLT $TAG -> bash tools/werkzeug_release.sh"; exit 1; fi
   # ⛔ Das Release zeigt auf main – die Quellen muessen DORT schon liegen (27.09.: das erste Release zeigte auf
   #    einen Commit ohne die neuen Quellen).
   git fetch -q origin main 2>/dev/null
@@ -45,7 +71,7 @@ if [ "$MODUS" != --bauen ]; then
     echo "RELEASE: ABBRUCH - tools/plugin oder tools/training-shell nicht committet/gepusht"; exit 1
   fi
   gh workflow run werkzeuge.yml --ref main >/dev/null || { echo "RELEASE: gh workflow run fehlgeschlagen"; exit 2; }
-  echo "RELEASE: $ZUSTAND $TAG -> Workflow werkzeuge.yml gestartet (gh run list --workflow werkzeuge.yml)"; exit 0
+  echo "RELEASE: FEHLT $TAG -> Workflow werkzeuge.yml gestartet (gh run list --workflow werkzeuge.yml)"; exit 0
 fi
 
 python3 tools/plugin/packen.py >/dev/null || { echo "RELEASE: packen.py fehlgeschlagen"; exit 2; }

@@ -399,3 +399,10 @@ und nach der PIN-Freigabe grün, 168: ein gleichnamiger Job aus einem anderen Wo
 hebt es auf. `npm ci` prüft das Alter NICHT: eine junge Version, die schon im Lockfile steht, wird installiert. Ohne Skripte laufen vite, wrangler, esbuild und `wrangler dev`.
 Dependabot (gemessen 30.12.2026, Läufe 52815083367 und 52815092491): hält die 7 Tage bei normalen Updates ein und umgeht sie bei Sicherheitsupdates von selbst.
 ►► **Regel:** steht im Kern (Abschnitt 2). Der Wächter 4e23 liest `*.yml`, `*.sh`, `*.ps1`, `*.bat` und die drei `.npmrc`, nicht `*.js`, `*.py` und Doku.
+
+### 30.12.2026 – Veröffentlichte Releases bleiben unverändert (BUILD_LOG 455)
+**Anker:** B-git-32
+⛔ **Beleg (Nutzer, 30.12.2026):** „Ja, T6 bauen“. Gemessen: `werkzeuge.yml` konnte mit `gh release upload --clobber` Dateien unter gleichem Namen austauschen; alle 25 Werkzeug-Releases
+sind signiert, der Weg war unbenutzt. GitHubs Schalter „unveränderliche Releases“ war aus (`gh api repos/…/immutable-releases`: `enabled false`). GitHub-Doku: er sperrt Dateien und Tag nach dem
+Veröffentlichen, Titel und Notizen bleiben änderbar; ein gelöschtes Release gibt seinen Tag nicht wieder frei. `gh release create` lädt erst in einen Entwurf und veröffentlicht dann.
+►► **Regel:** steht im Kern (Abschnitt 5). Grenze: Wer Adminrechte hat, kann den Schalter wieder ausschalten.

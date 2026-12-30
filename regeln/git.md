@@ -67,6 +67,8 @@ Diese Datei trägt keinen Stand (der steht in den Standzeilen von `START_PROMPT.
 - `tools/werkzeug_release.sh` nach dem Merge am PC im eigenen Bash (braucht `gh`-Anmeldung; Training Shell nur ohne eigenes Bash, in Worktree-Sitzungen gesperrt);
   im Worktree muss HEAD vorher auf origin/main stehen (Abschnitt 2), sonst bricht es ab (startet `werkzeuge.yml`: baut `.plugin`/`.mcpb` in Actions, signiert, hängt `<tag>.sigstore.json` an);
   Probe `bash tools/werkzeug_release.sh --pruefe` = „ok … (signiert)“. (Beleg: B-git-06, B-git-20)
+- **Ein veröffentlichtes Release wird nie geändert** (Wächter 4e24, `tools/release_fest.sh`): kein Austausch, kein Nachsignieren; passt es nicht, Version erhöhen. Bleibt nach einem Abbruch ein
+  Entwurf liegen, meldet `werkzeug_release.sh` „ENTWURF“: nach Rückfrage auf GitHub löschen, neu starten. (Beleg: B-git-32)
 - Mutationstest (Stryker) nie lokal, kein zusätzlicher `workflow_dispatch`, auch nicht je Paket: den Wert (Schwelle 91 %) liest die Leitung aus dem nächsten
   Nachtlauf (`mutation.yml`); Überlebende gehen als Auftrag in die nächste Runde. Ausnahme nur auf Zuruf. (Beleg: B-git-26)
 

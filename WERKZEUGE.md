@@ -309,6 +309,9 @@ Werkzeuge: `tools/requirements-werkzeuge.txt` (mit Hashes, `bash tools/einrichte
 `node tools/npm_sicher.js` ........... **npm nur ohne Installationsskripte und mit fester Version** (T3, 30.12.2026, BUILD_LOG 453): `*.yml`, `*.sh`, `*.ps1`, `*.bat` und
                                      `min-release-age` in der `.npmrc` je Paketordner. rc 0 sauber · 1 Befunde · 2 nichts geprüft.
 `... --probe` ........................ 37 Fälle, 24 müssen rot sein; `check.sh` 4e23 fährt sie.
+`bash tools/release_fest.sh` ......... **veröffentlichte Releases werden nie geändert** (T6, 30.12.2026, BUILD_LOG 455): kein `gh release upload`/`delete` und kein ändernder
+                                     API-Aufruf in `*.yml`, `*.sh`, `*.ps1`, `*.bat`. rc 0 sauber · 1 Befunde · 2 nichts geprüft.
+`... --probe` ........................ 24 Fälle, 14 müssen rot sein, 12 davon fahren `werkzeug_release.sh` mit nachgestelltem `gh`; `check.sh` 4e24 fährt sie.
 `node tools/stryker_teile.js plan` ... **Mutationstest in Teile zerlegen** (BUILD_LOG 430, Nachtlauf `mutation.yml`): Teilezahl jedes Mal neu
                                      (mindestens 4, mehr wenn ein Teil kalt ueber 200 Min. kaeme; Rate 31,7/Min. gemessen 17.12., danach aus
                                      den Laeufen), Dateien nach Mutantenzahl verteilt. Dazu `mutate`, `teile`, `filtern`, `zusammen`, `messen`, `rate`.
