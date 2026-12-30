@@ -2,11 +2,19 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag. Offene Eintraege tragen 'wer' (nutzer|chat); die Zeile nimmt nur 'chat', 'python3 tools/offen.py nutzer' zeigt die Nutzer-Punkte (start.sh).",
  "aufgaben": [
   {
-   "id": "A179",
-   "titel": "Wächter gegen schwächere Prüfungen scharf stellen (BUILD_LOG 452): nach dem Merge zwei Probe-PRs (einer bleibt stehen, einer läuft durch), Freigabe mit PIN einmal echt durchspielen, dann als Pflicht-Prüfung ins Regelwerk von main (eigenes Ja des Nutzers); Anleitung privat für alle PCs ablegen",
+   "id": "A180",
+   "titel": "T3 nach dem Merge nachsehen (BUILD_LOG 453): Auto-Merge nach der PIN-Freigabe, main-CI samt Deploy, nächste Dependabot-PRs mit der 7-Tage-Grenze",
    "status": "offen",
    "wer": "chat",
-   "beleg": "BUILD_LOG 452"
+   "beleg": "BUILD_LOG 453"
+  },
+  {
+   "id": "A179",
+   "titel": "Wächter gegen schwächere Prüfungen scharf stellen (BUILD_LOG 452): nach dem Merge zwei Probe-PRs (einer bleibt stehen, einer läuft durch), Freigabe mit PIN einmal echt durchspielen, dann als Pflicht-Prüfung ins Regelwerk von main (eigenes Ja des Nutzers); Anleitung privat für alle PCs ablegen",
+   "status": "erledigt",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 452",
+   "erledigt": "BUILD_LOG 453 (Probe-PRs 166 bis 168, Freigabe mit PIN echt durchgespielt, Pflicht-Prüfung im Regelwerk, Anleitung beim Nutzer in Proton Pass)"
   },
   {
    "id": "A178",
@@ -135,9 +143,10 @@
   {
    "id": "A162",
    "titel": "Audit AU18-6: in den Repo-Einstellungen (Code security) „Secret scanning – non-provider patterns“ und „validity checks“ einschalten (öffentliches Repo, kostenlos)",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "nutzer",
-   "beleg": "docs/befunde/BEFUNDE_AUDIT_2026-12-18.md"
+   "beleg": "docs/befunde/BEFUNDE_AUDIT_2026-12-18.md",
+   "erledigt": "BUILD_LOG 453 (30.12.2026 versucht: GitHub nimmt beide Werte ohne Fehler an, sie bleiben aus; laut GitHub-Doku nur für Organisationen)"
   },
   {
    "id": "A161",

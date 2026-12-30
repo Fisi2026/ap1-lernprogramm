@@ -384,3 +384,17 @@ gesichert sein kann hab keine lust manuell zu drücken“, dann „vlt passworte
 Gemessen: über 138 Commits auf main in 30 Tagen hält der Wächter 9 an, alle an Prüfung oder Auslieferung. Der Lauf nimmt Workflow und Werkzeug aus main
 (`pull_request_target`), der PR wird nur gelesen. `pass-cli session lock`/`unlock` (Proton-Doku): die Sperre gilt auf dem Server, die PIN wird nirgends gespeichert.
 ►► **Regel:** Hält der Wächter an, erklärt der Chat jede Stelle und fragt. Freigeben kann nur der Nutzer selbst mit `node tools/freigabe.js <PR>` und seiner PIN.
+
+### 30.12.2026 – Wächter ist Pflicht-Prüfung, Actions-Regel 44096 (BUILD_LOG 453)
+**Anker:** B-git-30
+⛔ **Beleg (gemessen 30.12.2026):** GitHub sperrt `pull_request_target` in öffentlichen Repos seit 02.12.2026 von selbst; der Wächter war bis dahin nie gelaufen
+(`startup_failure`, Lauf 52719205516). Mit Ja des Nutzers erlaubt die Actions-Regel 44096 den Auslöser nur für `waechter.yml`. Probe-PRs: 166 harmlos grün, 167 geschwächt rot
+und nach der PIN-Freigabe grün, 168: ein gleichnamiger Job aus einem anderen Workflow hebt ein Rot nicht auf. Danach mit Ja des Nutzers vierte Pflicht-Prüfung im Regelwerk von main.
+►► **Regel:** Regel 44096 nie löschen. Muss der Wächter weg, erst aus dem Regelwerk nehmen, dann abschalten; beides nur mit Ja des Nutzers.
+
+### 30.12.2026 – npm ohne Installationsskripte, feste Versionen, 7 Tage Abstand (BUILD_LOG 453)
+**Anker:** B-git-31
+⛔ **Beleg (Nutzer, 30.12.2026):** „Ja, T3 bauen“. Gemessen: 13 von 14 `npm ci` in den Workflows liefen mit Installationsskripten, drei `npm install` in `check.sh` ohne Version.
+`electron-to-chromium@1.5.516` (Stunden alt) lehnen npm 11.21.3 und 12.1.0 mit `min-release-age=7` ab (ETARGET), ohne Versionsangabe nehmen sie 1.5.514; `--min-release-age=0`
+hebt es auf. `npm ci` prüft das Alter NICHT: eine junge Version, die schon im Lockfile steht, wird installiert. Ohne Skripte laufen vite, wrangler, esbuild und `wrangler dev`.
+►► **Regel:** steht im Kern (Abschnitt 2). Der Wächter 4e23 liest `*.yml`, `*.sh`, `*.ps1`, `*.bat` und die drei `.npmrc`, nicht `*.js`, `*.py` und Doku.

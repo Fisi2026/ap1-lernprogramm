@@ -86,7 +86,7 @@ if node -e "require('./.tooling/node_modules/jsdom');require('./.tooling/node_mo
 elif [ -L .tooling/node_modules ]; then junction_hinweis ".tooling" "jsdom/ajv/axe-core/jscpd unvollstaendig"   # nie npm ci durch die Junction (pruefer 08.12.)
 elif [ $NUR_PRUEFEN = 1 ]; then offen ".tooling" "fehlt - bash tools/einrichten.sh"
 else
-  if (cd .tooling && npm ci --no-fund --no-audit --loglevel=error) >/dev/null 2>&1; then gesetzt ".tooling" "jsdom, ajv, axe-core nach Lockfile"; else offen ".tooling" "npm ci scheiterte"; fi
+  if (cd .tooling && npm ci --ignore-scripts --no-fund --no-audit --loglevel=error) >/dev/null 2>&1; then gesetzt ".tooling" "jsdom, ajv, axe-core nach Lockfile"; else offen ".tooling" "Installation nach Lockfile scheiterte"; fi
 fi
 # Inhalt statt Zeitstempel (15.10.2026): git pull machte das Lockfile "neuer" ohne Aenderung -> Fehlalarm.
 # Wurzel dazu (26.11.2026, BUILD_LOG 286/287): im frischen Klon fehlte ./node_modules (playwright-core fuer die
@@ -98,7 +98,7 @@ for NM_DIR in . neu; do
   elif [ -L "$NM_DIR/node_modules" ]; then junction_hinweis "$NM_NAME" "$NM_GRUND"
   elif [ $NUR_PRUEFEN = 1 ]; then offen "$NM_NAME" "${NM_GRUND:-weicht ab} - bash tools/einrichten.sh"
   else
-    if (cd "$NM_DIR" && npm ci --no-fund --no-audit --loglevel=error >/dev/null 2>&1); then gesetzt "$NM_NAME" "npm ci nach Lockfile"; else offen "$NM_NAME" "npm ci scheiterte"; fi
+    if (cd "$NM_DIR" && npm ci --ignore-scripts --no-fund --no-audit --loglevel=error >/dev/null 2>&1); then gesetzt "$NM_NAME" "nach Lockfile, ohne Installationsskripte"; else offen "$NM_NAME" "Installation nach Lockfile scheiterte"; fi
   fi
 done
 

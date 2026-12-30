@@ -69,7 +69,7 @@ fi
 # ── 1) Abhaengigkeiten bereitstellen ────────────────────────────────────────────────────────────
 if [ ! -d ".tooling/node_modules/jsdom" ]; then
   echo "[suite] installiere jsdom ajv axe-core nach .tooling ..."
-  ( cd .tooling && timeout 180 npm ci --no-fund --no-audit --loglevel=error ) \
+  ( cd .tooling && timeout 180 npm ci --ignore-scripts --no-fund --no-audit --loglevel=error ) \
     || { echo "[suite] ABBRUCH: npm nicht erreichbar. Ohne jsdom laeuft keine Suite." >&2; exit 3; }
 fi
 # ══════════ SPIEGEL BEREITSTELLEN – FORTSETZEN, NICHT NEU BEGINNEN (geaendert 30.07.2026) ══════════

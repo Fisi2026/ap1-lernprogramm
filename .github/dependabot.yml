@@ -22,6 +22,8 @@ updates:
   - package-ecosystem: npm
     directory: /.tooling
     schedule: { interval: weekly, day: monday }
+    # T3 (30.12.2026): wie min-release-age=7 in der .npmrc - sonst kaeme ein PR fuer eine Fassung, die npm noch ablehnt.
+    cooldown: { default-days: 7 }
     groups:
       tooling-alle: { patterns: ["*"] }
     # 23.11.2026 (BUILD_LOG 232, gemessen): typescript 7 (native, ohne JS-Compiler-API) legt dependency-cruiser lahm -
@@ -34,6 +36,8 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule: { interval: weekly, day: monday }
+    # T3 (30.12.2026): wie min-release-age=7 in der .npmrc - sonst kaeme ein PR fuer eine Fassung, die npm noch ablehnt.
+    cooldown: { default-days: 7 }
     groups:
       betrieb-alle: { patterns: ["*"] }
   # Komplettpruefung 09.10.2026 (ND4): Semgrep-Version fuer den CI-Job `semgrep`.

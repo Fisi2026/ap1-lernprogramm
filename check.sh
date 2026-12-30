@@ -98,7 +98,7 @@ if [ "${CI:-}" != "true" ] && [ "$MODUS" != "doku" ] && [ "$MODUS:$UNTER" != "bl
     case "$NM_RC:$NM_GRUND" in
       1:"fehlt 0,"*) echo "[warnung] $NM_DIR/node_modules weicht vom Lockfile ab ($NM_GRUND) - bei Folgefehlern: bash tools/einrichten.sh" ;;
       *) echo "[FEHLER] $NM_DIR/node_modules passt nicht zum Lockfile: $NM_GRUND"
-         echo "== ABBRUCH vor dem Lauf: bash tools/einrichten.sh  (oder: cd $NM_DIR && npm ci) =="; exit 2 ;;
+         echo "== ABBRUCH vor dem Lauf: bash tools/einrichten.sh  (oder: cd $NM_DIR && npm ci --ignore-scripts) =="; exit 2 ;;
     esac
   done
 fi
@@ -146,8 +146,8 @@ if node tools/pool_query.js idcheck >/dev/null 2>&1; then ok "idcheck (IDs saube
 #     ajv persistent in .tooling (wie jsdom); einmaliger Bootstrap, danach gecacht.
 if [ ! -d "$DIR/.tooling/node_modules/ajv" ] && [ ! -d /tmp/node_modules/ajv ] && [ ! -L "$DIR/.tooling/node_modules" ]; then   # Junction (A100): nie npm ci durch sie
   echo "[info] installiere ajv nach $DIR/.tooling (einmalig, persistent) ..."
-  ( cd "$DIR/.tooling" && timeout 90 npm ci --no-fund --no-audit --loglevel=error ) 2>/dev/null \
-    || timeout 90 npm install ajv --prefix /tmp --no-fund --no-audit --loglevel=error 2>/dev/null
+  ( cd "$DIR/.tooling" && timeout 90 npm ci --ignore-scripts --no-fund --no-audit --loglevel=error ) 2>/dev/null \
+    || echo "[info] .tooling nicht installierbar - bash tools/einrichten.sh; validate_schema wird rot"   # T3: nur nach Lockfile, nie eine freie Version
 fi
 if node tools/validate_schema.js >/dev/null 2>&1; then ok "validate_schema (Schema valide)"; else melde "validate_schema: Schema-Verstoß (node tools/validate_schema.js)"; fi
 # N37 U3 (E60, 27.09.2026): Schema UND die daraus erzeugten TS-Typen (neu/src/daten/frage.generiert.ts) muessen dem
@@ -219,6 +219,7 @@ billige_guards(){
     4e20_wissenspunkte \
     4e21_regelkern \
     4e22_schwaechung \
+    4e23_npm \
     4e13_geheimnisse \
     4e14_veroeffentlichung \
     4f_buildlog \
@@ -382,21 +383,17 @@ elif [ -d /tmp/node_modules/jsdom ]; then
   export NODE_PATH=/tmp/node_modules
 else
   echo "[info] installiere jsdom + axe-core nach $TOOL (einmalig, persistent) ..."
-  if [ ! -L "$TOOL/node_modules" ] && ( cd "$TOOL" && timeout 120 npm ci --no-fund --no-audit --loglevel=error ) 2>/dev/null; then  # nach Lockfile (26.09.2026)
-    export NODE_PATH="$TOOL/node_modules"
+  if [ ! -L "$TOOL/node_modules" ] && ( cd "$TOOL" && timeout 120 npm ci --ignore-scripts --no-fund --no-audit --loglevel=error ) 2>/dev/null; then :  # nach Lockfile (26.09.2026)
   else
-    timeout 120 npm install jsdom axe-core --prefix /tmp --no-fund --no-audit --loglevel=error
-    export NODE_PATH=/tmp/node_modules
+    # T3 (30.12.2026): kein Ausweichen auf eine freie Version aus dem Netz; ohne jsdom werden die Suiten rot.
+    echo "[FEHLER] jsdom fehlt und laesst sich nicht nach Lockfile installieren - bash tools/einrichten.sh"
   fi
+  export NODE_PATH="$TOOL/node_modules"
 fi
-# Nachinstallation, falls jsdom schon da war, axe-core aber noch fehlt (Bestandsinstallationen vor G1.5).
-# ⚠️ timeout ZWINGEND: der Sandbox-Proxy antwortet seit 2026-07-22 nicht mehr mit 403, sondern HÄNGT.
-#    Ohne Deckel blieb der volle check.sh hier unbegrenzt stehen (gemessen: >2 min ohne Ausgabe).
-#    Mit Deckel läuft die Suite danach normal weiter; test_axe fällt dann als einzige Suite aus.
+# axe-core steht im selben Lockfile wie jsdom. Fehlt es, ist die Installation alt oder kaputt: melden statt eine freie
+# Version nachladen (T3, 30.12.2026). ⚠️ timeout an den npm-Aufrufen oben ZWINGEND: ein Proxy kann haengen statt ablehnen.
 if [ ! -d "$NODE_PATH/axe-core" ]; then
-  echo "[info] installiere axe-core nach $(dirname "$NODE_PATH") nach (max. 90 s) ..."
-  timeout 90 npm install axe-core --prefix "$(dirname "$NODE_PATH")" --no-fund --no-audit --loglevel=error 2>/dev/null \
-    || echo "[info] axe-core nicht installierbar (Registry gesperrt) – test_axe faellt lokal aus, laeuft in der CI"
+  echo "[info] axe-core fehlt unter $NODE_PATH - bash tools/einrichten.sh; test_axe faellt lokal aus, laeuft in der CI"
 fi
 # ── Suiten PARALLEL fahren (2026-07-22) ──────────────────────────────────────────────────────
 # WARUM: Gemessen dauert ein einzelner jsdom-Boot ~3,0 s. Bei 41 boot-Aufrufen über alle Suiten

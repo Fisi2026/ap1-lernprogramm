@@ -23,9 +23,9 @@ Voraussetzungen: `git`, Node.js 24 (wie in `.github/workflows/ci.yml`), `npm`, P
 (unter Windows Git Bash). Der Fragenpool und die Werkzeuge liegen im Repository.
 
 ```bash
-npm ci                               # Wurzel
-(cd neu && npm ci)                   # die App
-(cd .tooling && npm ci)              # Prüfwerkzeuge (ajv, jsdom)
+npm ci --ignore-scripts              # Wurzel
+(cd neu && npm ci --ignore-scripts)  # die App
+(cd .tooling && npm ci --ignore-scripts)  # Prüfwerkzeuge (ajv, jsdom)
 pip install -r tools/requirements-werkzeuge.txt
 bash tools/einrichten.sh --pruefen   # meldet, was auf dem Rechner noch fehlt (ändert nichts)
 

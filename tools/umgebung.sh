@@ -56,7 +56,7 @@ else
   fi
 fi
 for M in jsdom ajv axe-core; do
-  if [ -d ".tooling/node_modules/$M" ]; then sag "  .tooling/$M" "installiert"; else sag "  .tooling/$M" "fehlt (npm install jsdom ajv axe-core --prefix .tooling)"; fi
+  if [ -d ".tooling/node_modules/$M" ]; then sag "  .tooling/$M" "installiert"; else sag "  .tooling/$M" "fehlt (bash tools/einrichten.sh)"; fi
 done
 # ⚠️ Der Spiegelpfad MUSS auf node_modules enden – jsdom zieht ueber parse5 echte ESM-Importe,
 #    und deren Aufloesung ignoriert NODE_PATH und sucht nur in Verzeichnissen namens node_modules.

@@ -47,17 +47,17 @@ jobs:
 
       - name: Install test dependencies (ajv fuer Vorpruefungen)
         working-directory: .tooling
-        run: npm ci --no-fund --no-audit --loglevel=error
+        run: npm ci --ignore-scripts --no-fund --no-audit --loglevel=error
       - name: Install neu/ dependencies (4f_qualitaet, 4f_architektur)
         working-directory: neu
-        run: npm ci --no-fund --no-audit --loglevel=error
+        run: npm ci --ignore-scripts --no-fund --no-audit --loglevel=error
       - name: Messwerkzeuge nach tools/requirements-werkzeuge.txt (ruff, shellcheck)
         run: |
           python3 -m venv --system-site-packages "$RUNNER_TEMP/wz"
           "$RUNNER_TEMP/wz/bin/pip" install --quiet --disable-pip-version-check --require-hashes -r tools/requirements-werkzeuge.txt
           echo "$RUNNER_TEMP/wz/bin" >> "$GITHUB_PATH"
       - name: Betriebswerkzeuge nach Lockfile (playwright-core-Typen fuer die tsc-Ratsche)
-        run: npm ci --no-fund --no-audit --loglevel=error
+        run: npm ci --ignore-scripts --no-fund --no-audit --loglevel=error
 
       - name: check.sh teil pruefung
         run: bash check.sh teil pruefung
@@ -84,7 +84,7 @@ jobs:
 
       - name: Install test dependencies (jsdom, ajv, axe-core)
         working-directory: .tooling
-        run: npm ci --no-fund --no-audit --loglevel=error
+        run: npm ci --ignore-scripts --no-fund --no-audit --loglevel=error
 
       - name: check.sh teil suiten
         run: bash check.sh teil suiten
@@ -119,10 +119,10 @@ jobs:
 
       - name: Install test dependencies (ajv)
         working-directory: .tooling
-        run: npm ci --no-fund --no-audit --loglevel=error
+        run: npm ci --ignore-scripts --no-fund --no-audit --loglevel=error
       - name: Install neu/ dependencies
         working-directory: neu
-        run: npm ci --no-fund --no-audit --loglevel=error
+        run: npm ci --ignore-scripts --no-fund --no-audit --loglevel=error
 
       # CI=true (setzt der Runner) schaltet Coverage ein; VITEST_SHARD schaltet die Schwellen im Shard aus (tools/umbau_laeufe.sh).
       - name: check.sh teil tests (Shard)
@@ -161,10 +161,10 @@ jobs:
 
       - name: Install test dependencies (ajv)
         working-directory: .tooling
-        run: npm ci --no-fund --no-audit --loglevel=error
+        run: npm ci --ignore-scripts --no-fund --no-audit --loglevel=error
       - name: Install neu/ dependencies
         working-directory: neu
-        run: npm ci --no-fund --no-audit --loglevel=error
+        run: npm ci --ignore-scripts --no-fund --no-audit --loglevel=error
 
       - name: Blobs der Shards holen
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -201,10 +201,10 @@ jobs:
 
       - name: Install test dependencies (ajv)
         working-directory: .tooling
-        run: npm ci --no-fund --no-audit --loglevel=error
+        run: npm ci --ignore-scripts --no-fund --no-audit --loglevel=error
       - name: Install neu/ dependencies
         working-directory: neu
-        run: npm ci --no-fund --no-audit --loglevel=error
+        run: npm ci --ignore-scripts --no-fund --no-audit --loglevel=error
 
       - name: check.sh teil bau
         run: bash check.sh teil bau
@@ -232,7 +232,7 @@ jobs:
             package-lock.json
 
       - name: Betriebswerkzeuge nach Lockfile (playwright-core)
-        run: npm ci --no-fund --no-audit --loglevel=error
+        run: npm ci --ignore-scripts --no-fund --no-audit --loglevel=error
 
       - name: Rauchtest im echten Browser
         env:
@@ -243,7 +243,7 @@ jobs:
       # (tools/sichtpruefung/axe_grenzen.json). Nur hier, nicht in check.sh: braucht Browser, lokal 254 s (156 Ansichten, W6 26.12.2026).
       - name: axe-core nach Lockfile
         working-directory: .tooling
-        run: npm ci --no-fund --no-audit --loglevel=error
+        run: npm ci --ignore-scripts --no-fund --no-audit --loglevel=error
 
       - name: axe-Ratsche im echten Browser
         env:

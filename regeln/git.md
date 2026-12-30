@@ -30,10 +30,13 @@ Diese Datei trägt keinen Stand (der steht in den Standzeilen von `START_PROMPT.
 - Bei `neu/`: erst `npx vite build` + `git add -A v2`, dann `check.sh` (vergleicht den Bau gegen `v2/`; `deploy_inhalt.py` liest den Git-Index). (Beleg: B-git-20)
 - Push nur `bash tools/gitc.sh push origin main`: Stempel → Zweig `pr/<JJJJ-MM-TT>-<sha7>` → `gh pr create` → `gh pr merge --auto --squash`; wartet nicht.
   Ohne gh-Login nur den Zweig pushen, PR + Auto-Merge über die GitHub-Werkzeuge. „PUSH OFFEN“ setzt `gitc.sh` nur, wenn schon der Zweig-Push scheitert.
-  main nimmt nur PRs (Ruleset, Pflicht-Checks „check.sh (voll)“ + „Semgrep“, nur Squash). (Beleg: B-git-09, B-git-20)
+  main nimmt nur PRs (Ruleset, vier Pflicht-Checks: „check.sh (voll)“, „Semgrep“, CodeQL-Analyse, Wächter gegen schwächere Prüfungen; nur Squash). (Beleg: B-git-09, B-git-20, B-git-30)
 - **Wächter gegen schwächere Prüfungen** (`waechter.yml`, `tools/schwaechung.js`): hält er einen PR an, erklärt der Chat dem Nutzer jede Stelle und fragt. Freigeben kann nur der
   Nutzer selbst im eigenen Terminal mit seiner Proton-PIN (`node tools/freigabe.js <PR>`, gilt nur für genau diesen Commit). Ein Chat startet das nie, fragt nie nach der PIN und
   umgeht den Wächter nicht. Vor dem Push selbst nachsehen: `node tools/schwaechung.js --basis origin/main --kopf HEAD`. (Beleg: B-git-29)
+  ⛔ Die Actions-Regel 44096 „Waechter darf pull_request_target“ (Settings, Actions, Policies) nie löschen: ohne sie startet der Wächter nicht und jeder PR wartet. (Beleg: B-git-30)
+- **npm nur nach Lockfile:** jedes `npm ci` mit `--ignore-scripts`, kein `npm install` ohne genaue Version, je Paketordner eine `.npmrc` mit `min-release-age=7` (Wächter 4e23, `tools/npm_sicher.js`).
+  Ein dringendes Sicherheitsupdate darf einmalig `--min-release-age=0`, mit Begründung im BUILD_LOG. (Beleg: B-git-31)
 - Nie `--force`, kein direkter Push auf main (`tools/hooks/git_riegel.js` sperrt beides). Push abgelehnt → melden, nichts erzwingen. Ein `push.sh` gibt es nicht. (Beleg: B-git-02, B-git-03, B-git-09)
 - Nach dem Merge `bash tools/gitc.sh nachziehen`: setzt main nur bei reinem Rückstand oder gleichem Baum und sauberem Arbeitsbaum, sonst rc 1 mit Hinweis
   (trägt ein Commit den Baum von origin/main: `git rebase --onto origin/main <diesen> main`). In einer Worktree-Sitzung spult es nur den eigenen Zweig vor – nach einem Squash gar nicht. Dort bei sauberem Baum:

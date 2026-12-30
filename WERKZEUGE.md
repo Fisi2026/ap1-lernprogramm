@@ -306,6 +306,9 @@ Werkzeuge: `tools/requirements-werkzeuge.txt` (mit Hashes, `bash tools/einrichte
 `... --probe` ........................ 56 Fälle samt Unterschrift, 37 müssen rot sein; `check.sh` 4e22 fährt sie.
 `node tools/freigabe.js <PR>` ........ **nur der Nutzer, im eigenen Terminal:** zeigt die angehaltenen Stellen, fragt die Proton-PIN ab, gibt genau diesen Commit frei.
                                      `--einrichten` einmalig: Schlüssel in Proton Pass, öffentlicher Teil in `tools/freigabe_schluessel.pem`.
+`node tools/npm_sicher.js` ........... **npm nur ohne Installationsskripte und mit fester Version** (T3, 30.12.2026, BUILD_LOG 453): `*.yml`, `*.sh`, `*.ps1`, `*.bat` und
+                                     `min-release-age` in der `.npmrc` je Paketordner. rc 0 sauber · 1 Befunde · 2 nichts geprüft.
+`... --probe` ........................ 37 Fälle, 24 müssen rot sein; `check.sh` 4e23 fährt sie.
 `node tools/stryker_teile.js plan` ... **Mutationstest in Teile zerlegen** (BUILD_LOG 430, Nachtlauf `mutation.yml`): Teilezahl jedes Mal neu
                                      (mindestens 4, mehr wenn ein Teil kalt ueber 200 Min. kaeme; Rate 31,7/Min. gemessen 17.12., danach aus
                                      den Laeufen), Dateien nach Mutantenzahl verteilt. Dazu `mutate`, `teile`, `filtern`, `zusammen`, `messen`, `rate`.
