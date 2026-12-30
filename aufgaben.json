@@ -2,11 +2,25 @@
  "hinweis": "Einzige Quelle fuer die Schlusszeile 'Damit offen' im BUILD_LOG (Nutzer-Entscheid R7). Zeile erzeugen: python3 tools/offen.py zeile. check.sh 4h_aufgaben prueft Gleichheit mit dem letzten BUILD_LOG-Eintrag. Offene Eintraege tragen 'wer' (nutzer|chat); die Zeile nimmt nur 'chat', 'python3 tools/offen.py nutzer' zeigt die Nutzer-Punkte (start.sh).",
  "aufgaben": [
   {
-   "id": "A183",
-   "titel": "Leseregeln prüfen (BUILD_LOG 456): in einer NEU gestarteten Sitzung eine Wegwerf-Datei `.dev.vars.probe` mit Read und `cat` öffnen, beides muss abgelehnt werden; sonst Muster berichtigen",
+   "id": "A185",
+   "titel": "Alte Arbeitskopien aufräumen: 16 frühere Worktrees und eine Kopie im Temp-Ordner, neun davon mit mehr als 5 ungesicherten Dateien, drei mit eigenen Commits – je Kopie erst ansehen, dann dem Nutzer vorlegen, nichts ohne Ja löschen",
    "status": "offen",
    "wer": "chat",
-   "beleg": "BUILD_LOG 456"
+   "beleg": "BUILD_LOG 457"
+  },
+  {
+   "id": "A184",
+   "titel": "Pakete im Hauptordner auf den Stand der Lockfiles bringen (dort `bash tools/einrichten.sh`), nur mit Ja des Nutzers",
+   "status": "offen",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 457"
+  },
+  {
+   "id": "A183",
+   "titel": "Leseregeln prüfen (BUILD_LOG 456): in einer NEU gestarteten Sitzung eine Wegwerf-Datei `.dev.vars.probe` mit Read und `cat` öffnen, beides muss abgelehnt werden; sonst Muster berichtigen",
+   "status": "erledigt",
+   "wer": "chat",
+   "beleg": "BUILD_LOG 457"
   },
   {
    "id": "A182",

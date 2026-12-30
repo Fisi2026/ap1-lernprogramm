@@ -312,6 +312,9 @@ Werkzeuge: `tools/requirements-werkzeuge.txt` (mit Hashes, `bash tools/einrichte
 `bash tools/release_fest.sh` ......... **veröffentlichte Releases werden nie geändert** (T6, 30.12.2026, BUILD_LOG 455): kein `gh release upload`/`delete` und kein ändernder
                                      API-Aufruf in `*.yml`, `*.sh`, `*.ps1`, `*.bat`. rc 0 sauber · 1 Befunde · 2 nichts geprüft.
 `... --probe` ........................ 24 Fälle, 14 müssen rot sein, 12 davon fahren `werkzeug_release.sh` mit nachgestelltem `gh`; `check.sh` 4e24 fährt sie.
+`bash tools/hauptordner.sh` .......... **der Hauptordner bleibt nicht still zurück** (30.12.2026, BUILD_LOG 457): meldet Rückstand, abweichende `.claude/settings.json` und Pakete, die nicht zum
+                                     Lockfile passen (`start.sh`, Block HAUPTORDNER). rc 0 aktuell · 1 veraltet · 2 nichts geprüft. `--zieh` zieht ihn nach (ruft `gitc.sh nachziehen`).
+`... --probe` ........................ 11 Fälle in Wegwerf-Repos, 7 müssen rot sein; `check.sh` 4e25 fährt sie.
 `node tools/stryker_teile.js plan` ... **Mutationstest in Teile zerlegen** (BUILD_LOG 430, Nachtlauf `mutation.yml`): Teilezahl jedes Mal neu
                                      (mindestens 4, mehr wenn ein Teil kalt ueber 200 Min. kaeme; Rate 31,7/Min. gemessen 17.12., danach aus
                                      den Laeufen), Dateien nach Mutantenzahl verteilt. Dazu `mutate`, `teile`, `filtern`, `zusammen`, `messen`, `rate`.

@@ -81,10 +81,10 @@ else offen "gh-Anmeldung" "PowerShell: gh auth login -h github.com -p https -w  
 # A100 (08.12.2026): Worktrees duerfen node_modules als JUNCTION auf den Hauptbaum haben (regeln/git.md, "Worktree-Einrichtung").
 #   Dann NIE npm ci hier - es schriebe durch die Junction in den Hauptbaum. Nur melden.
 junction_hinweis(){ offen "$1" "${2:-weicht ab} - JUNCTION auf den Hauptbaum: dort npm ci, oder hier Junction loeschen (rmdir) und bash tools/einrichten.sh"; }
-if node -e "require('./.tooling/node_modules/jsdom');require('./.tooling/node_modules/ajv');require('./.tooling/node_modules/axe-core')" >/dev/null 2>&1 && [ -f .tooling/node_modules/jscpd/run-jscpd.js ]; then   # jscpd 5.x: Einstieg run-jscpd.js (bis 4.x bin/jscpd; A48, wie qualitaet_ratsche.py)
-  ok ".tooling" "jsdom, ajv, axe-core laden, jscpd da"
-elif [ -L .tooling/node_modules ]; then junction_hinweis ".tooling" "jsdom/ajv/axe-core/jscpd unvollstaendig"   # nie npm ci durch die Junction (pruefer 08.12.)
-elif [ $NUR_PRUEFEN = 1 ]; then offen ".tooling" "fehlt - bash tools/einrichten.sh"
+if node -e "require('./.tooling/node_modules/jsdom');require('./.tooling/node_modules/ajv');require('./.tooling/node_modules/axe-core')" >/dev/null 2>&1 && [ -f .tooling/node_modules/jscpd/run-jscpd.js ] && node tools/lock_passt.js .tooling >/dev/null; then   # jscpd 5.x: Einstieg run-jscpd.js (bis 4.x bin/jscpd; A48, wie qualitaet_ratsche.py)
+  ok ".tooling" "jsdom, ajv, axe-core laden, passt zum Lockfile"
+elif [ -L .tooling/node_modules ]; then junction_hinweis ".tooling" "jsdom/ajv/axe-core/jscpd unvollstaendig oder andere Fassung"   # nie npm ci durch die Junction (pruefer 08.12.)
+elif [ $NUR_PRUEFEN = 1 ]; then offen ".tooling" "fehlt oder andere Fassung als im Lockfile - bash tools/einrichten.sh"
 else
   if (cd .tooling && npm ci --ignore-scripts --no-fund --no-audit --loglevel=error) >/dev/null 2>&1; then gesetzt ".tooling" "jsdom, ajv, axe-core nach Lockfile"; else offen ".tooling" "Installation nach Lockfile scheiterte"; fi
 fi

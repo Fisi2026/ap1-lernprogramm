@@ -37,11 +37,13 @@ Diese Datei trägt keinen Stand (der steht in den Standzeilen von `START_PROMPT.
   ⛔ Die Actions-Regel 44096 „Waechter darf pull_request_target“ (Settings, Actions, Policies) nie löschen: ohne sie startet der Wächter nicht und jeder PR wartet. (Beleg: B-git-30)
 - **npm nur nach Lockfile:** jedes `npm ci` mit `--ignore-scripts`, kein `npm install` ohne genaue Version, je Paketordner eine `.npmrc` mit `min-release-age=7` (Wächter 4e23, `tools/npm_sicher.js`).
   Ein dringendes Sicherheitsupdate darf einmalig `--min-release-age=0`, mit Begründung im BUILD_LOG. (Beleg: B-git-31)
-- **Schlüsseldateien nie lesen** (Proton Bridge, Wrangler-Anmeldung, `.dev.vars`): `permissions.deny` in `.claude/settings.json`, Wächter 4e17. Das bremst nur: ein Skript kann die Dateien weiter öffnen. (Beleg: B-git-33)
+- **Schlüsseldateien nie lesen** (Proton Bridge, Wrangler-Anmeldung, `.dev.vars`): `permissions.deny` in `.claude/settings.json`, Wächter 4e17. Wirksam erst, wenn der Hauptordner nachgezogen ist. Das bremst nur: ein Skript kann die Dateien weiter öffnen. (Beleg: B-git-33, B-git-34)
 - Nie `--force`, kein direkter Push auf main (`tools/hooks/git_riegel.js` sperrt beides). Push abgelehnt → melden, nichts erzwingen. Ein `push.sh` gibt es nicht. (Beleg: B-git-02, B-git-03, B-git-09)
 - Nach dem Merge `bash tools/gitc.sh nachziehen`: setzt main nur bei reinem Rückstand oder gleichem Baum und sauberem Arbeitsbaum, sonst rc 1 mit Hinweis
-  (trägt ein Commit den Baum von origin/main: `git rebase --onto origin/main <diesen> main`). In einer Worktree-Sitzung spult es nur den eigenen Zweig vor – nach einem Squash gar nicht. Dort bei sauberem Baum:
-  `git fetch origin main && git diff --quiet HEAD origin/main && git reset -q --keep origin/main && echo gesetzt || echo NICHT gesetzt`. „NICHT gesetzt“ heißt: PR noch offen, fremder Commit dabei oder `fetch` gescheitert – klären. (Beleg: B-git-09, B-git-21)
+  (trägt ein Commit den Baum von origin/main: `git rebase --onto origin/main <diesen> main`). In einer Worktree-Sitzung zieht es den **Hauptordner** und den eigenen Zweig nach, auch nach einem Squash (`tools/hauptordner.sh`, nur ohne Verlust).
+  Bleibt der eigene Zweig stehen (`git diff --quiet HEAD origin/main` rc 1): PR noch offen oder fremder Commit dabei – klären. (Beleg: B-git-09, B-git-21, B-git-34)
+- ⛔ **Der Hauptordner darf nicht zurückhängen:** `permissions.deny` gilt für alle Sitzungen in der Fassung von DORT. Nach JEDEM Merge nachziehen; `start.sh` (Block HAUPTORDNER) und Wächter 4e25
+  melden Rückstand, abweichende Einstellungen und alte Pakete. (Beleg: B-git-34)
 - Nach dem Push: `ci2.sh`-URTEIL, bei Bump `git ls-remote --tags origin`, Live-Seite (Abschnitt 3); Tag/Release erst beim Push. (Beleg: B-git-02, B-git-03)
 - Standzeile: `python3 tools/standzeile.py vorab` setzt sie schon VOR `check.sh` auf „LIVE = committet · PUSH DURCH“; scheitert der Zweig-Push, setzt
   `gitc.sh` per Folge-Commit „PUSH OFFEN“. Nach einem Release `BUILD_LOG.md` rotieren. (Quelle Standzeile: Skill `fisi-lernapp`, ersetzt „erst dann Standzeile“ aus B-git-02; Rotieren: B-git-02)

@@ -36,6 +36,8 @@ if [ "$(git rev-parse origin/main 2>/dev/null)" = "$(git rev-parse HEAD)" ]; the
 git branch -q --set-upstream-to=origin/main main 2>/dev/null || true
 bash tools/gitc.sh nachziehen 2>&1 | sed 's/^/[start] /'
 python3 tools/ungepusht.py 2>&1 | head -1
+# 30.12.2026 (BUILD_LOG 457): der Hauptordner lag 17 Commits zurueck, seine Leseregeln fehlten allen Sitzungen - und nichts warnte.
+[ "$CLOUD" = 1 ] || { echo "== HAUPTORDNER"; bash tools/hauptordner.sh 2>&1; }
 echo "== CI"
 # ⛔ 26.09.2026: hier stand nur `grep -i URTEIL` - ci2.sh bricht ohne gh-Anmeldung mit
 #    "ABBRUCH" ab, und der Abschnitt blieb LEER statt zu warnen (frischer PC). Leer heisst jetzt laut.

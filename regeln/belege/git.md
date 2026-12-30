@@ -413,3 +413,12 @@ Veröffentlichen, Titel und Notizen bleiben änderbar; ein gelöschtes Release g
 Dateiwerkzeuge und erkannte Befehle wie `cat`, nicht für ein Skript, das die Datei selbst öffnet. Gemessen: In einer laufenden Sitzung griffen die neuen Regeln nicht (Probedatei `.dev.vars.probe` war mit
 Read und `cat` lesbar), obwohl die Doku ein Nachladen verspricht; nach einem Neustart noch nicht gemessen (A183).
 ►► **Regel:** steht im Kern (Abschnitt 2).
+
+### 30.12.2026 – Der Hauptordner hing 17 Commits zurück (BUILD_LOG 457)
+**Anker:** B-git-34
+⛔ **Beleg (Nutzer, 30.12.2026):** „ja nachziehen aber ist das nicht eine sicherheitslücke das das so lange zurückhängt“, „also ich meine das es überhaupt möglich war das es zurückhängt“, „Ja, bauen“ und
+„prüfe auch ob ähnliches sonst wo auch passiert oder direkt mit geregelt werden kann“. Gemessen: In einer neuen Worktree-Sitzung mit den Leseregeln im Worktree war `.dev.vars.probe` mit Read, `cat` und
+`Get-Content` lesbar; der Hauptordner stand auf b912509a, ohne `permissions.deny`. Nach dem Nachziehen auf 885cdb5e lehnte dieselbe Sitzung alle drei ab. Grund für den Rückstand: `gitc.sh nachziehen`
+fasste den Hauptordner aus einem Worktree heraus nicht an, `start.sh` warnte nicht. Dazu gefunden: Pakete im Hauptordner älter als die Lockfiles (Wurzel 9, `neu/` 163, `.tooling/` 14 abweichend), ohne Meldung.
+Hooks sind nicht gemessen: ihre Dateien waren in den 17 Commits gleich.
+►► **Regel:** steht im Kern (Abschnitt 2).
