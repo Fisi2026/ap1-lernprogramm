@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # tools/check_stempel.sh – N49 W2 (10.10.2026, Nutzer-Entscheid BUILD_LOG 123): PUSH NUR NACH GRUENEM LAUF.
-#   bash tools/check_stempel.sh schreibe <voll|doku>   # ruft check.sh selbst, NUR bei gruenem Ende
+#   bash tools/check_stempel.sh schreibe <voll|doku|werkzeug>   # ruft check.sh selbst, NUR bei gruenem Ende
 #   bash tools/check_stempel.sh pruefe                 # ruft tools/gitc.sh vor jedem push; rc 0 = darf
 #   bash tools/check_stempel.sh baum                   # Fingerabdruck des Arbeitsbaums (zum Nachsehen)
 # Anlass: am 10.10. ging ein Push trotz „1 PROBLEM" hinaus (BUILD_LOG 121/122).
@@ -9,6 +9,7 @@
 # traegt: also alles, was geprueft wurde, ist committet, und nach dem Lauf hat sich nichts mehr geaendert.
 # ⚠️ doku zaehlt wie voll (Nutzer-Entscheid 10.10.: passend zum Pfad-Tor) - das Pfad-Tor in check.sh
 #    laesst den doku-Modus ohnehin nur zu, wenn ausser *.md / tools/plugin/ / _to_delete/ nichts geaendert ist.
+# werkzeug (30.12.2026, BUILD_LOG 460): nur check.sh selbst ruft es, nach dem Pfad-Tor tools/pfad_tor.sh; den vollen Lauf faehrt GitHub vor dem Merge.
 # ⚠️ Notausgang nur fuer den NUTZER: PUSH_OHNE_CHECK=1 (wird laut gemeldet). Ein Chat setzt ihn nie selbst.
 set -u
 cd "$(dirname "$0")/.." || exit 2
@@ -29,7 +30,7 @@ case "${1:-}" in
   baum) baum ;;
   schreibe)
     m="${2:-}"
-    case "$m" in voll|doku) ;; *) echo "[stempel] Modus '$m' stempelt nicht (nur voll|doku)"; exit 0 ;; esac
+    case "$m" in voll|doku|werkzeug) ;; *) echo "[stempel] Modus '$m' stempelt nicht (nur voll|doku|werkzeug)"; exit 0 ;; esac
     mkdir -p "$(dirname "$STEMPEL")"
     b="$(baum)" || { echo "[stempel] ⚠️ Baum nicht messbar - kein Stempel"; exit 0; }
     printf '%s %s %s\n' "$b" "$m" "$(date +%Y-%m-%dT%H:%M:%S)" > "$STEMPEL"

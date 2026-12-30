@@ -4,6 +4,8 @@
 #                                       bash check.sh schnell  (nur Mount/Syntax/vitest kern/ – für reine Inhalts-Tasks)
 #                                       bash check.sh doku     (NUR wenn nur *.md / tools/plugin/ geaendert: Vorpruefungen + alle
 #                                         billigen Waechter + EINSTIEG; Pfad-Tor bricht sonst ab. Nutzer-Entscheid 08.10.2026)
+#                                       bash check.sh werkzeug (nur Werkzeug/Einstellung/Doku geaendert, Pfad-Tor tools/pfad_tor.sh: alle Waechter
+#                                         ohne App-Tests und Bau; den vollen Lauf macht GitHub vor dem Merge. Nutzer-Entscheid 30.12.2026)
 #                                       bash check.sh block start   ⎫ voller Lauf, aber in Haeppchen,
 #                                       bash check.sh block weiter  ⎬ die in die 45 s der Sandbox
 #                                         (so oft, bis "ALLE ERLEDIGT")  passen. Gleiche Abdeckung
@@ -54,6 +56,12 @@ UNTER="${2:-}"
 # N42 B5 (ENTWURF): welche Abschnitte dieser Aufruf faehrt. Voll/alle anderen Modi: alles an (unveraendertes Verhalten).
 #   pruefung = Vorpruefungen + billige Waechter + 4f ohne Umbau · suiten = jsdom-Suiten · tests = vitest neu/ · bau = tsc, oxlint, Bau, gzip, v2/-Drift
 T_VOR=1; T_SUITEN=1; T_GUARDS=1; T_4FREST=1; UMBAU_TEIL="tsc oxlint vitest bau"
+# werkzeug (BUILD_LOG 460) = `teil pruefung` hinter dem Pfad-Tor; nur dieser Weg stempelt am Ende.
+WERKZEUG=0
+if [ "$MODUS" = "werkzeug" ]; then
+  bash tools/pfad_tor.sh || { echo "►► bash check.sh  (voller Lauf)"; exit 1; }
+  WERKZEUG=1; MODUS=teil; UNTER=pruefung
+fi
 if [ "$MODUS" = "teil" ]; then
   T_VOR=0; T_SUITEN=0; T_GUARDS=0; T_4FREST=0; UMBAU_TEIL=""
   case "$UNTER" in
@@ -223,6 +231,7 @@ billige_guards(){
     4e24_release \
     4e25_hauptordner \
     4e26_luecken \
+    4e27_pfad_tor \
     4e13_geheimnisse \
     4e14_veroeffentlichung \
     4f_buildlog \
@@ -557,6 +566,10 @@ fi   # T_SUITEN
 
 abschnitt_4f
 # N49 W2: nur ein gruener VOLLER Lauf stempelt (block/schnell/neu nicht) - tools/gitc.sh push prueft den Stempel.
+if [ "$WERKZEUG" = 1 ] && [ "$FEHLER" -eq 0 ]; then   # Tor noch einmal: waehrend des Laufs kann etwas dazugekommen sein
+  if bash tools/pfad_tor.sh; then bash tools/check_stempel.sh schreibe werkzeug; echo "WERKZEUG-CHECK GRÜN (voller Lauf folgt auf GitHub)"
+  else melde "Pfad-Tor am Ende verweigert - kein Stempel"; fi
+fi
 if [ "$MODUS" = "teil" ]; then   # N42 B5: ein Teil stempelt nie und sagt nie „ALLES GRÜN" - das urteilt der Sammel-Job
   if [ "$FEHLER" -eq 0 ]; then echo "TEIL $UNTER GRÜN"; exit 0; else echo "$FEHLER PROBLEM(E) – siehe oben (TEIL $UNTER)"; exit 1; fi
 fi

@@ -137,6 +137,7 @@
 #      Für die schnelle Schleife zwischendurch: **`bash tools/suite.sh <name> [name ...]`**.
 #      **Nur Doku geaendert (`*.md` in der Wurzel ausser `0[1-8]_*.md`, in `regeln/`, `entscheide/`, oder
 #      `tools/plugin/`): `bash check.sh doku` genuegt** (Pfad-Tor, Nutzer-Entscheid 08.10.); `docs/` braucht den vollen Lauf.
+#      **Nur Werkzeug/Einstellung/Doku ohne App-Dateien: `bash check.sh werkzeug`** (rund 2 statt 12 Min.; voll faehrt GitHub vor dem Merge, BUILD_LOG 460).
 #   ⚠️⚠️ **NICHT DIE RECHENZEIT SPAREN, SONDERN DIE AUFRUFE.** Gemessen 07.09.: **jeder
 #      Verbindungsaufruf kostet rund vier Sekunden Leerlauf**, während **alle Werkzeuge unter
 #      zwei Sekunden** brauchen (Tabelle: BUILD_LOG 07.09.). ►► **Messungen bündeln**, und der
