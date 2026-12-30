@@ -406,3 +406,10 @@ Dependabot (gemessen 30.12.2026, Läufe 52815083367 und 52815092491): hält die 
 sind signiert, der Weg war unbenutzt. GitHubs Schalter „unveränderliche Releases“ war aus (`gh api repos/…/immutable-releases`: `enabled false`). GitHub-Doku: er sperrt Dateien und Tag nach dem
 Veröffentlichen, Titel und Notizen bleiben änderbar; ein gelöschtes Release gibt seinen Tag nicht wieder frei. `gh release create` lädt erst in einen Entwurf und veröffentlicht dann.
 ►► **Regel:** steht im Kern (Abschnitt 5). Grenze: Wer Adminrechte hat, kann den Schalter wieder ausschalten.
+
+### 30.12.2026 – Leseregeln für Schlüsseldateien (BUILD_LOG 456)
+**Anker:** B-git-33
+⛔ **Beleg (Nutzer, 30.12.2026):** „Bauen und mergen“ auf die Frage nach Leseregeln, mit dem Hinweis „Sie bremsen nur, eine echte Sperre sind sie nicht“. Claude-Code-Doku: `Read`-Verbote gelten für die
+Dateiwerkzeuge und erkannte Befehle wie `cat`, nicht für ein Skript, das die Datei selbst öffnet. Gemessen: In einer laufenden Sitzung griffen die neuen Regeln nicht (Probedatei `.dev.vars.probe` war mit
+Read und `cat` lesbar), obwohl die Doku ein Nachladen verspricht; nach einem Neustart noch nicht gemessen (A183).
+►► **Regel:** steht im Kern (Abschnitt 2).

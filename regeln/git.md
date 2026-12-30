@@ -37,6 +37,7 @@ Diese Datei trägt keinen Stand (der steht in den Standzeilen von `START_PROMPT.
   ⛔ Die Actions-Regel 44096 „Waechter darf pull_request_target“ (Settings, Actions, Policies) nie löschen: ohne sie startet der Wächter nicht und jeder PR wartet. (Beleg: B-git-30)
 - **npm nur nach Lockfile:** jedes `npm ci` mit `--ignore-scripts`, kein `npm install` ohne genaue Version, je Paketordner eine `.npmrc` mit `min-release-age=7` (Wächter 4e23, `tools/npm_sicher.js`).
   Ein dringendes Sicherheitsupdate darf einmalig `--min-release-age=0`, mit Begründung im BUILD_LOG. (Beleg: B-git-31)
+- **Schlüsseldateien nie lesen** (Proton Bridge, Wrangler-Anmeldung, `.dev.vars`): `permissions.deny` in `.claude/settings.json`, Wächter 4e17. Das bremst nur: ein Skript kann die Dateien weiter öffnen. (Beleg: B-git-33)
 - Nie `--force`, kein direkter Push auf main (`tools/hooks/git_riegel.js` sperrt beides). Push abgelehnt → melden, nichts erzwingen. Ein `push.sh` gibt es nicht. (Beleg: B-git-02, B-git-03, B-git-09)
 - Nach dem Merge `bash tools/gitc.sh nachziehen`: setzt main nur bei reinem Rückstand oder gleichem Baum und sauberem Arbeitsbaum, sonst rc 1 mit Hinweis
   (trägt ein Commit den Baum von origin/main: `git rebase --onto origin/main <diesen> main`). In einer Worktree-Sitzung spult es nur den eigenen Zweig vor – nach einem Squash gar nicht. Dort bei sauberem Baum:
