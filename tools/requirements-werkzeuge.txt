@@ -1,6 +1,6 @@
 # Messwerkzeuge fuer tools/qualitaet_ratsche.py (N43 M1, BUILD_LOG 121). Seit A70 (BUILD_LOG 365) ohne lizard (+ pathspec, pygments): Komplexitaet misst oxlint. Gepinnt MIT Hashes (wie das npm-Lockfile):
 # ein neues Release kommt erst nach bewusster Aenderung hier an. Hashes je Plattform: win_amd64 (PC) und
-# manylinux x86_64 (CI), gemessen 10.10.2026 per pip download + sha256sum.
+# manylinux x86_64 (CI), 31.12.2026 aus der Liste von pypi.org, gleich PR 179.
 # Installieren: python3 -m pip install --require-hashes -r tools/requirements-werkzeuge.txt
-ruff==0.17.0 --hash=sha256:8ab76bcda86dfd28e13776cb5de3c7bcdcf1ae3d37ed761113d1a5a415dc134c --hash=sha256:bc73e7c133e82d55b5f15897b2a442d72c0cb4a0c886c46801ce3c247150b60c
-shellcheck-py==0.11.0.1 --hash=sha256:784156289ecb17e91c692cd783ab5152333309588cabb10032a047331c63e759 --hash=sha256:1b274df81de5b000ff78db433e7328b87e52e3c38481c60f8e488c3095beef05
+ruff==0.17.8 --hash=sha256:8113402adfdac5d658656755bc8c56f457d28a9396aa6668c97d14df7f6a46d2 --hash=sha256:c7bd5ecaa7d7546b337e0219be60a935b1bb9ef390fa337c7879b691bc022824
+shellcheck-py==0.12.0.1 --hash=sha256:d704211f984dcf4a2af86fa170e93cb1dcdb175da9e2a4d14e4850a8be95b510 --hash=sha256:31ffd1104e3855bcb4801325d499bc132128830dd45d32cb867885123b9aa0ef

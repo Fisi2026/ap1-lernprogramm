@@ -3,7 +3,7 @@
  "aufgaben": [
   {
    "id": "A190",
-   "titel": "Kurze Prüfung `check.sh werkzeug` nach dem Merge einmal echt fahren und die Dauer notieren; den Skill `fisi-lernapp` mit der nächsten Plugin-Fassung nachziehen (bis dahin gilt das Repo)",
+   "titel": "Skill `fisi-lernapp` mit der nächsten Plugin-Fassung um die kurze Prüfung `check.sh werkzeug` ergänzen (bis dahin gilt das Repo)",
    "status": "offen",
    "wer": "chat",
    "beleg": "BUILD_LOG 460"
@@ -11,9 +11,10 @@
   {
    "id": "A189",
    "titel": "PR 179 (Dependabot, ruff 0.17.8 und shellcheck-py 0.12.0.1): rot, das neue shellcheck meldet drei Stellen in unseren Skripten. Stellen beheben und beide Fassungen in einem eigenen PR heben, nur mit Ja des Nutzers",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 460"
+   "beleg": "BUILD_LOG 460",
+   "erledigt": "BUILD_LOG 461 (dreimal cp -R statt cp -r, beide Fassungen gehoben)"
   },
   {
    "id": "A188",
@@ -33,9 +34,10 @@
   {
    "id": "A186",
    "titel": "PC-Programme aktualisieren, je mit Ja des Nutzers (Liste: `node tools/luecken.js`)",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 458"
+   "beleg": "BUILD_LOG 458",
+   "erledigt": "BUILD_LOG 461 (Nutzer hat alle installiert, Python jetzt 3.14)"
   },
   {
    "id": "A185",
@@ -47,9 +49,10 @@
   {
    "id": "A184",
    "titel": "Pakete im Hauptordner auf den Stand der Lockfiles bringen (dort `bash tools/einrichten.sh`), nur mit Ja des Nutzers",
-   "status": "offen",
+   "status": "erledigt",
    "wer": "chat",
-   "beleg": "BUILD_LOG 457"
+   "beleg": "BUILD_LOG 457",
+   "erledigt": "BUILD_LOG 461 (Ja des Nutzers, alle drei Paketordner passen)"
   },
   {
    "id": "A183",

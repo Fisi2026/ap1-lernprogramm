@@ -48,10 +48,14 @@ function python(verzeichnis, ist) {
   return hoechste === ist ? [] : [`PC: Python ${ist}, im Zweig ${zweig} gibt es ${hoechste}`];
 }
 
+/** Den Node-Zweig gibt die CI vor (ci.yml, node-version): OpenJS.NodeJS.LTS bietet seit 31.12.2026 Node 26 an, das ist kein Update fuer Node 24.
+ *  Sicherheitsfassungen im eigenen Zweig meldet node() aus der Liste von nodejs.org. @param {RegExpExecArray} m */
+const andererNodeZweig = m => m[1].startsWith("OpenJS.NodeJS") && teile(m[2])[0] !== teile(m[3])[0];
+
 /** @param {string} text Ausgabe von `winget upgrade` @returns {string[]} */
 function programme(text) {
   if (!/^-{20,}/m.test(text) && !/(keine|no) .*(upgrade|aktualisierung|update)/i.test(text)) throw new Error("Ausgabe von winget nicht erkannt");
-  return text.split(/\r?\n/).flatMap(z => { const m = WICHTIG.exec(z); return m ? [`PC: ${m[1]} ${m[2]} -> ${m[3]}`] : []; });
+  return text.split(/\r?\n/).flatMap(z => { const m = WICHTIG.exec(z); return m && !andererNodeZweig(m) ? [`PC: ${m[1]} ${m[2]} -> ${m[3]}`] : []; });
 }
 
 /** Dependabot durchsucht bei pip auch die Unterordner (PR 177, BUILD_LOG 459): Hat ein Unterordner einen eigenen Eintrag, muss der obere ihn ausnehmen.
@@ -119,6 +123,9 @@ function probe() {
     ["Python aktuell", () => python(verz, "3.12.16"), null],
     ["Python-Liste leer", () => python("", "3.12.16"), "wirft"],
     ["winget nennt Git", () => programme(kopf + "Git   Git.Git   2.56.1   2.56.1.2\r\n"), /Git\.Git 2\.56\.1 -> 2\.56\.1\.2/],
+    ["winget nennt Node im selben Zweig", () => programme(kopf + "Node.js (LTS)  OpenJS.NodeJS.24  24.22.3  24.24.0\n"), /NodeJS\.24 24\.22\.3 -> 24\.24\.0/],
+    ["winget nennt Node im naechsten Zweig", () => programme(kopf + "Node.js (LTS)  OpenJS.NodeJS.LTS  24.24.0  26.15.1\n"), null],
+    ["winget nennt Git mit neuer Hauptfassung", () => programme(kopf + "Git  Git.Git  2.56.1  3.0.0\n"), /Git\.Git 2\.56\.1 -> 3\.0\.0/],
     ["winget nennt nur Fremdes", () => programme(kopf + "Vortex  NexusMods.Vortex  1.12.6  2.12.0\n"), null],
     ["winget ohne Updates", () => programme("Es wurden keine anwendbaren Aktualisierungen gefunden.\n"), null],
     ["winget kaputt", () => programme("Fehler 0x8a15000f\n"), "wirft"],

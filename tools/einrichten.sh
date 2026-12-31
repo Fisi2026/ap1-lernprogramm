@@ -39,7 +39,7 @@ done
 SOLL_NODE="$(sed -n "s/.*node-version: *'\{0,1\}\([0-9]*\).*/\1/p" .github/workflows/ci.yml 2>/dev/null | head -1)"
 IST_NODE="$(node -v 2>/dev/null | sed 's/^v\([0-9]*\).*/\1/')"
 if [ -n "$SOLL_NODE" ] && [ -n "$IST_NODE" ] && [ "$SOLL_NODE" != "$IST_NODE" ]; then
-  offen "node-Version" "hier $IST_NODE, CI $SOLL_NODE - winget install OpenJS.NodeJS.LTS"
+  offen "node-Version" "hier $IST_NODE, CI $SOLL_NODE - winget install OpenJS.NodeJS.$SOLL_NODE"
 fi
 
 # ---- 2. python3: AUSFUEHREN, nicht nur finden ----

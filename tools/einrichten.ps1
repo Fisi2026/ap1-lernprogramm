@@ -18,7 +18,8 @@ function Frisch-Path {
 }
 
 Write-Host '==== 1. Programme (winget) ===='
-$pakete = [ordered]@{ git='Git.Git'; gh='GitHub.cli'; python='Python.Python.3.12'; node='OpenJS.NodeJS.LTS'; jq='jqlang.jq' }
+# Node: der Zweig der CI (.github/workflows/ci.yml, node-version), nicht OpenJS.NodeJS.LTS - das ist seit 31.12.2026 Node 26.
+$pakete = [ordered]@{ git='Git.Git'; gh='GitHub.cli'; python='Python.Python.3.14'; node='OpenJS.NodeJS.24'; jq='jqlang.jq' }
 foreach ($p in $pakete.Keys) {
   # python: AUSFUEHREN statt finden - der Store-Platzhalter unter WindowsApps heisst auch python.exe.
   if ($p -eq 'python') { $global:LASTEXITCODE = 1; python -c 'import sys' *> $null; $da = ($LASTEXITCODE -eq 0) }
