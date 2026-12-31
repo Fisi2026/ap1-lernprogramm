@@ -82,7 +82,7 @@ vorlage() {   # einmal bauen, je Fall kopieren (origin relativ, damit die Kopie 
   git -C H reset -q --hard "$A" && cd "$QUELLE/.." || return 1
 }
 aufbau() {   # <ordner>
-  cp -r "$TMP/vorlage" "$1" && cd "$1" && git -C H worktree add -q -b zweig "$PWD/W" 2>/dev/null
+  cp -R "$TMP/vorlage" "$1" && cd "$1" && git -C H worktree add -q -b zweig "$PWD/W" 2>/dev/null
 }
 gleicher_baum() { git -C "$1" commit-tree "$B^{tree}" -p "$A" -m Squash; }   # andere SHA, Inhalt von B
 

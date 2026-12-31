@@ -367,7 +367,7 @@ spiegle_node_modules(){   # $1 = Quellverzeichnis node_modules; Rueckgabe 0 = vo
     a=$(find "$q/$p" -type f 2>/dev/null | wc -l)
     b=$(find "$SPIEGEL/$p" -type f 2>/dev/null | wc -l)
     [ "$a" = "$b" ] && continue                      # schon vollstaendig da – ueberspringen
-    rm -rf "${SPIEGEL:?}/$p"; cp -r "$q/$p" "$SPIEGEL/$p" 2>/dev/null
+    rm -rf "${SPIEGEL:?}/$p"; cp -R "$q/$p" "$SPIEGEL/$p" 2>/dev/null
     b=$(find "$SPIEGEL/$p" -type f 2>/dev/null | wc -l)
     [ "$a" = "$b" ] || unvollstaendig=1
   done

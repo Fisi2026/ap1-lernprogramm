@@ -77,7 +77,7 @@ fi
 #   Dateien vom Mount passt NICHT in die 45 s der Sandbox – der cp wird abgeschnitten. Und weil
 #   der naechste Aufruf zuerst loeschte, **hat jeder Versuch den Fortschritt des vorigen
 #   weggeworfen.** Am 30.07. musste der cp deshalb von Hand laufen, zweimal.
-#   ►►► `cp -r QUELLE/. ZIEL/` ist idempotent: ein zweiter Lauf vervollstaendigt nur.
+#   ►►► `cp -R QUELLE/. ZIEL/` ist idempotent: ein zweiter Lauf vervollstaendigt nur.
 #   Geloescht wird ab jetzt NUR noch, wenn der Spiegel fremd/defekt ist – und dann mit Ansage.
 QUELLE=".tooling/node_modules"
 # SCHNELLWEG (30.07.2026): Liegt ein gueltiger Stempel im Spiegel, entfaellt das Abzaehlen auf dem
@@ -103,7 +103,7 @@ if [ ! -d "$SPIEGEL/jsdom" ] || [ "$SOLL_N" != "$IST_N" ]; then
   fi
   echo "[suite] spiegle node_modules nach $SPIEGEL ($IST_N von $SOLL_N da) ..."
   mkdir -p "$SPIEGEL"
-  cp -r "$QUELLE/." "$SPIEGEL/" 2>/dev/null
+  cp -R "$QUELLE/." "$SPIEGEL/" 2>/dev/null
   IST_N="$(find "$SPIEGEL" -type f | wc -l)"
   if [ "$SOLL_N" != "$IST_N" ]; then
     echo "[suite] ⚠️ Spiegel noch unvollstaendig ($IST_N von $SOLL_N Dateien)." >&2
